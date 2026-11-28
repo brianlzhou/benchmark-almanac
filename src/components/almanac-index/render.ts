@@ -76,7 +76,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 const int = (n: number) => Number(n).toLocaleString('en-US');
 const ord = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`;
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
-const firstText = (x: number) => (x >= 0.995 ? 'stays first under every nearby weighting' : `stays first under ${pct(x)} of nearby weightings`);
+const firstText = (x: number) => (x >= 0.995 ? 'stays first however we reweight the tests' : `stays first in ${pct(x)} of reweightings`);
 /** A version freezes on the 1st of its month, from data through the day before. */
 export const freezeDay = (v: string) => {
   const [yy, mm] = v.split('.').map(Number);
@@ -117,15 +117,7 @@ export function title(c: Ctx): string {
   return `Almanac Index ${c.v}`;
 }
 export function lede(c: Ctx): string {
-  const [a, b] = c.P.headline.rows;
-  if (!a) return 'No model has enough scores to rank yet.';
-  const gap = b ? a.v - b.v : 0;
-  const top = !b
-    ? `<b>${esc(name(c, a.m))}</b> leads.`
-    : gap < 0.5
-      ? `<b>${esc(name(c, a.m))}</b> and <b>${esc(name(c, b.m))}</b> are ${f1(gap)} points apart at the top.`
-      : `<b>${esc(name(c, a.m))}</b> leads by ${f1(gap)} points over <b>${esc(name(c, b.m))}</b>.`;
-  return `${top} The index picks its own tests from what labs cite in launch posts and system cards, and splits into ${live(c.P).length} domains, each with its own leader.`;
+  return `We rank AI models on the tests labs cite most in their launch posts and system cards, overall and in ${live(c.P).length} domains.`;
 }
 export function versionSeg(c: Ctx): string {
   return c.all.order
@@ -138,21 +130,17 @@ export function versionSeg(c: Ctx): string {
 }
 export function versionNote(c: Ctx): string {
   const x = c.P;
-  if (x.preview) return `This preview uses the tests and weights from data through ${humanDate(x.cutoff)}. Version ${c.v} freezes on ${humanDate(freezeDay(c.v))}. Until then its tests can still change.`;
-  const ranks = 'It ranks every model with the latest scores, so new models join without the tests changing.';
-  if (x.frozen) return `Frozen on ${humanDate(x.frozen)}, from data through ${humanDate(x.cutoff)}. Version ${c.v} pins its tests and weights. ${ranks}`;
-  if (x.rebuilt)
-    return `Version ${c.v} pins its tests and weights from data through ${humanDate(x.cutoff)}. ${ranks} We rebuilt it after the fact from the data as it stands today, so a few later runs may leak into it.`;
-  return `Version ${c.v} froze its tests and weights on ${humanDate(freezeDay(c.v))}, from data through ${humanDate(x.cutoff)}. ${ranks}`;
+  if (x.preview) return `A preview from data through ${humanDate(x.cutoff)}. Its tests can change until it freezes on ${humanDate(freezeDay(c.v))}.`;
+  const froze = x.frozen ? `Tests frozen on ${humanDate(x.frozen)}` : x.rebuilt ? `Tests as of ${humanDate(x.cutoff)}, rebuilt from today's data` : `Tests frozen on ${humanDate(freezeDay(c.v))}`;
+  return `${froze}. Scores update every day.`;
 }
 export function facts(c: Ctx): string {
   const P = c.P;
   const total = P.pool + Object.values(P.dropped).reduce((s, n) => s + n, 0);
   return [
-    `Scores as of <b>${esc(humanDate(c.all.asOf))}</b>`,
-    `<b class="num">${int(P.pool)}</b> of ${int(total)} tests can count`,
-    `<b class="num">${P.domains.reduce((s, d) => s + d.tests.length, 0)}</b> tests on domain boards`,
     `<b class="num">${P.headline.rows.length}</b> models ranked`,
+    `<b class="num">${int(P.pool)}</b> of ${int(total)} tests count`,
+    `Scores as of ${esc(humanDate(c.all.asOf))}`,
   ]
     .map((x) => `<span>${x}</span>`)
     .join('');
@@ -190,9 +178,11 @@ export function overallCaption(c: Ctx): string {
   const P = c.P;
   const a = P.headline.rows[0];
   const prov = P.headline.provisional;
-  const lead = a ? ` ${name(c, a.m)} ${firstText(a.first)}.` : '';
-  const wait = prov.length ? `, so ${list(prov.slice(0, 3).map((r) => name(c, r.m)))} wait below the table` : '';
-  return `We average each model's domain scores, weighting each domain by how much labs use its tests.${lead} A model needs scores in domains holding ${pct(P.settings.domainShare)} of the weight to be ranked${wait}.`;
+  const b = P.headline.rows[1];
+  if (!a) return 'No model has enough scores to rank yet.';
+  const lead = b ? `${name(c, a.m)} leads ${name(c, b.m)} by ${f1(a.v - b.v)} points and ${firstText(a.first)}.` : `${name(c, a.m)} leads.`;
+  const wait = prov.length ? ` ${list(prov.slice(0, 3).map((r) => name(c, r.m)))} ${prov.length === 1 ? 'sits' : 'sit'} below the table until ${prov.length === 1 ? 'it has' : 'they have'} scores in more domains.` : '';
+  return `${lead}${wait}`;
 }
 const COLS: [string | null, string, number, string?][] = [
   ['rank', 'Rank', 46, 'r'],
@@ -228,7 +218,7 @@ export function table(c: Ctx, s: State): string {
     const w = hi > lo ? Math.max(1, ((r.v - lo) / (hi - lo)) * 100) : 100;
     const ts = provisional
       ? `Estimated. Enough scores in ${r.doms} domains holding ${pct(r.share)} of the weight. It needs ${pct(P.settings.domainShare)} to be ranked.`
-      : `Enough scores in ${r.doms} domains holding ${pct(r.share)} of the weight\nFirst under ${pct((r as HeadRow).first)} of nearby weightings`;
+      : `Enough scores in ${r.doms} domains holding ${pct(r.share)} of the weight\nFirst in ${pct((r as HeadRow).first)} of reweightings`;
     const rk = provisional ? '' : String((r as HeadRow).rank);
     return `<tr${provisional ? ' class="ix-prov"' : ''}><td class="r num rank">${rk}</td><td class="ix-m">${who(c, r.m)}</td><td class="ix-lab">${lab(c, r.m)}</td>
 <td tabindex="0"${tipAttr(provisional ? name(c, r.m) : `${rk}. ${name(c, r.m)}`, f1(r.v), ts)}><span class="ix-ix"><span class="ix-fill" style="width:${(w * 0.6).toFixed(1)}%;background:${color(c, r.m)}"></span><span class="num${provisional ? ' ix-est' : ''}">${f1(r.v)}</span></span></td>
@@ -255,7 +245,7 @@ export function changesCaption(c: Ctx): string {
   const ins = ch.domains.reduce((s, d) => s + d.in.length, 0);
   const outs = ch.domains.reduce((s, d) => s + d.out.length, 0);
   const moved = ch.domains.filter((d) => d.leader[0] !== d.leader[1]).length;
-  return `From ${ch.from} to ${ch.to}, ${ins} tests came onto domain boards and ${outs} came off, and ${moved} ${moved === 1 ? 'domain has' : 'domains have'} a new leader. We compare both versions on today's scores, so every change here comes from the tests.`;
+  return `Since ${ch.from}, ${ins} tests joined the domain boards, ${outs} left, and ${moved} ${moved === 1 ? 'domain has' : 'domains have'} a new leader. Both versions use today's scores, so every change comes from the tests.`;
 }
 export function changes(c: Ctx): string {
   const ch = c.all.changes[c.v];
@@ -286,16 +276,16 @@ export function domainsCaption(c: Ctx): string {
   const leaders = new Map<string, number>();
   for (const d of lv) if (d.rows[0]) leaders.set(d.rows[0].m, (leaders.get(d.rows[0].m) ?? 0) + 1);
   const most = [...leaders.entries()].sort((x, y) => y[1] - x[1])[0];
-  const lead = most ? ` ${name(c, most[0])} leads the most domains, ${most[1]} of ${lv.length}.` : '';
-  return `Each domain uses its ${c.P.settings.perDomain} most cited tests that current models took.${lead} Pick a domain to see its board.`;
+  const lead = most ? `${name(c, most[0])} leads ${most[1]} of ${lv.length} domains. ` : '';
+  return `${lead}Each board uses up to ${c.P.settings.perDomain} of the most cited tests in its domain.`;
 }
 function card(c: Ctx, d: Domain, current: string): string {
   if (d.thin)
-    return `<div class="ix-card ix-thin"><span class="ix-nm">${esc(d.name)}</span><span class="ix-sub">Too few tests yet. ${d.pool} tests, but only ${d.ranked} current ${d.ranked === 1 ? 'model has' : 'models have'} enough scores.</span></div>`;
+    return `<div class="ix-card ix-thin"><span class="ix-nm">${esc(d.name)}</span><span class="ix-sub">No board yet: only ${d.ranked} current ${d.ranked === 1 ? 'model has' : 'models have'} enough scores.</span></div>`;
   const [a, b] = d.rows;
   const top5 = d.rows.slice(0, 5);
   const lo = Math.min(...top5.map((r) => r.v)) - 6;
-  const sub = `${b ? `${f1(a.v - b.v)} ahead of ${esc(name(c, b.m))}. ` : ''}${a.first >= 0.995 ? 'First under every weighting.' : `First under ${pct(a.first)} of weightings.`}`;
+  const sub = `${b ? `${f1(a.v - b.v)} ahead of ${esc(name(c, b.m))}.` : ''}${a.first < 0.8 ? ` Close: first in ${pct(a.first)} of reweightings.` : ''}`;
   return `<button type="button" class="ix-card" data-d="${esc(d.id)}" aria-pressed="${d.id === current}"><span class="ix-nm">${esc(d.name)}</span>
 <span class="ix-lead">${mark(c, labOf(c, a.m))}<span class="ix-n">${esc(name(c, a.m))}</span><span class="ix-v num">${f1(a.v)}</span></span>
 <span class="ix-sub">${sub}</span>
@@ -335,7 +325,7 @@ export function board(c: Ctx, current: string): string {
   const tip = (r: (typeof rows)[number]): [string, string, string] => [
     `${r.rank}. ${name(c, r.m)}`,
     f1(r.v),
-    `Real scores on ${r.ref} of the ${k} board tests, ${r.n} tests in this domain\n${pct(r.ev)} of its domain score comes from its own domain results\nFirst under ${pct(r.first)} of nearby weightings`,
+    `Scores on ${r.ref} of the ${k} board tests, ${r.n} tests in this domain\n${pct(r.ev)} of its domain score comes from its own domain results\nFirst in ${pct(r.first)} of reweightings`,
   ];
   const testRows = d.tests
     .map(
@@ -351,11 +341,11 @@ export function board(c: Ctx, current: string): string {
         `<tr><td class="ix-m">${who(c, r.m)}</td>${r.parts.map((p, j) => (p != null ? `<td class="r num">${f1(p)}</td>` : `<td class="r num ix-pred">${r.pred[j] != null ? f1(r.pred[j]!) : ''}</td>`)).join('')}</tr>`,
     )
     .join('')}</tbody></table>`;
-  const cap = `${esc(name(c, a.m))} leads with ${f1(a.v)}${b ? `, ${f1(a.v - b.v)} ahead of ${esc(name(c, b.m))}` : ''}, and ${firstText(a.first)}. We use ${k} of the ${d.pool} tests in this domain.`;
+  const cap = `${esc(name(c, a.m))} leads with ${f1(a.v)}${b ? `, ${f1(a.v - b.v)} ahead of ${esc(name(c, b.m))}` : ''}. The board uses ${k} of the domain's ${d.pool} tests.`;
   return `<div class="ix-bhead"><h3>${esc(d.name)}</h3><p>${cap}</p></div>
 <div class="ix-cols"><ol class="ix-bars">${bars(c, rows, tip)}</ol>
 <div class="ix-scroll"><table class="t ix-tests"><thead><tr><th>Board test</th><th class="r">Weight</th><th class="r">Labs in launch posts</th><th class="r">Labs in system cards</th><th class="r">Current models</th><th>Best score</th></tr></thead><tbody>${testRows}</tbody></table></div></div>
-<details class="ix-details"><summary>Each model's score on each test</summary><p class="ix-small">Gray italics are predicted from the model's overall ability, where it has no score.</p><div class="ix-scroll">${scores}</div></details>`;
+<details class="ix-details"><summary>Each model's score on each test</summary><p class="ix-small">Gray italics are predictions where a model has no score.</p><div class="ix-scroll">${scores}</div></details>`;
 }
 
 // ---- strengths and weaknesses -----------------------------------------------------------------------------------
@@ -383,11 +373,11 @@ export function modelsCaption(c: Ctx, m: string): string {
   const pa = P.place[m];
   const lv = live(P);
   const ids = pa ? Object.keys(pa).filter((k) => lv.some((d) => d.id === k)) : [];
-  const base = 'Here we turn the boards around and rank each model across domains, among models released in the past year.';
+  const base = 'We rank each model in every domain against models from the past year.';
   if (ids.length < 4) return base;
   const best = ids.reduce((x, y) => (pa[y].rank < pa[x].rank ? y : x));
   const worst = ids.reduce((x, y) => (pa[y].rank / pa[y].of > pa[x].rank / pa[x].of ? y : x));
-  return `${base} ${name(c, m)} is ${ord(pa[best].rank)} in ${low(P, best)} but ${ord(pa[worst].rank)} of ${pa[worst].of} in ${low(P, worst)}.`;
+  return `${name(c, m)} is ${ord(pa[best].rank)} in ${low(P, best)} but ${ord(pa[worst].rank)} of ${pa[worst].of} in ${low(P, worst)}. ${base}`;
 }
 export function chips(c: Ctx, m: string): string {
   return c.P.profile.map((x) => `<button type="button" class="ix-chip" data-m="${esc(x)}" aria-pressed="${x === m}">${mark(c, labOf(c, x))}${esc(name(c, x))}</button>`).join('');
@@ -419,7 +409,7 @@ export function profile(c: Ctx, m: string): string {
   const from = info[2] ? ` from ${esc(info[2])}` : '';
   const rel = info[3] ? `, released ${esc(humanDate(info[3]))}` : '';
   const miss = missing.length ? ` Not enough scores yet in ${list(missing.map((d) => esc(low(P, d.id))))}.` : '';
-  return `<p class="ix-prof-sum"><b>${esc(info[0])}</b>${from}${rel}. First in ${firsts} ${firsts === 1 ? 'domain' : 'domains'} and in the top three of ${top3}, out of the ${have.length} where it has enough scores.${miss}</p>
+  return `<p class="ix-prof-sum"><b>${esc(info[0])}</b>${from}${rel}. First in ${firsts} and top three in ${top3} of the ${have.length} domains where it has enough scores.${miss}</p>
 <ul class="ix-plist">${near.length ? `<li class="ix-sep">Leads or close</li>${near.map(line).join('')}` : ''}${far.length ? `<li class="ix-sep">Further back</li>${far.map(line).join('')}` : ''}</ul>`;
 }
 const shade = (r: number) => (r === 1 ? 0.88 : r === 2 ? 0.62 : r === 3 ? 0.44 : r <= 5 ? 0.28 : r <= 10 ? 0.15 : 0.06);
@@ -461,7 +451,7 @@ export const RANK_TOP = 25;
 export function testsCaption(c: Ctx): string {
   const t = c.P.ranking[0];
   if (!t) return '';
-  return `We rank each test family by how much labs use it, and a test's weight on a board is that score squared. ${t.name} tops the list: ${t.launchLabs} labs cited it in launch posts and ${t.cardLabs} in system cards in the year before ${humanDate(c.P.cutoff)}.`;
+  return `${t.name} tops the list: ${t.launchLabs} labs cited it in launch posts and ${t.cardLabs} in system cards in the year before ${humanDate(c.P.cutoff)}. We rank test families by how much labs and independent boards use them.`;
 }
 export function ranking(c: Ctx, open: boolean): string {
   const P = c.P;
@@ -494,15 +484,14 @@ export function how(c: Ctx): string {
   const total = P.pool + Object.values(P.dropped).reduce((a, n) => a + n, 0);
   const rebuilt = c.all.order.filter((v) => c.all.versions[v].rebuilt);
   return [
-    `<b>Versions.</b> On the 1st of each month the index freezes a version, such as ${esc(c.all.main)}, from the data through the day before. A version pins which tests count and how much each one weighs. It keeps ranking models with the latest scores, so a new model joins without the tests moving under it. Next month's tests show as a preview until they freeze.${rebuilt.length ? ` We rebuilt ${list(rebuilt.map(esc))} after the fact, from the data as it stands today.` : ''}`,
-    `<b>Which tests can count.</b> A test counts when it measures what models can do, at least ${s.minModels} models have a score, and the top three models average between 5% and ${s.saturated}%. Labs' internal tests, safety tests, costs, image and video generation, robots and world models stay out. In this version that leaves ${int(P.pool)} of ${int(total)} tests.`,
-    `<b>How much each test counts.</b> Each test gets a relevance score from five measures, each a percentile among the tests that can count. Labs that cited it in launch posts over the past year count ${pct(w.launchLabs)}, labs that cited it in system cards ${pct(w.cardLabs)}, model releases that cited it ${pct(w.releases)}, current models with an independent run ${pct(w.independent)} and current models with any score ${pct(w.current)}. Citations count for the whole test family, so a lab citing Terminal-Bench 2.0 counts for Terminal-Bench. A test's weight is its relevance squared.`,
-    `<b>Which version of a test.</b> A board uses the newest version that at least half as many labs cited in the past six months as the most cited version, so a board moves to a new version once labs have.`,
-    `<b>One scale for every model.</b> Scores go on a 0 to 100 scale, and we fit each model's ability against each test's difficulty across all ${int(P.pool)} tests, as our <a href="/build/">index builder</a> does. Where a model lacks a test, it gets its predicted score, so skipping a hard test never helps.`,
-    `<b>Domains.</b> Each domain is a set of the catalog's subcategories or subject tags. Its board uses the ${s.perDomain} most relevant tests that at least five current models took. A model needs real scores on two or more board tests that hold a fifth of the board's weight, so a model that took one or two niche tests can't lead.`,
-    `<b>The overall index.</b> It averages each model's domain scores, weighting each domain by its tests' total weight. A domain where a model has too few scores gets the model's usual standing from the domains where it is ranked. A model needs scores in domains holding ${pct(s.domainShare)} of the weight to be ranked. Below that it shows as provisional.`,
-    `<b>How sure we are.</b> We redraw every test weight ${s.draws} times, each scaled by a random factor from 0.5 to 1.5, and count how often each leader stays first.`,
-    `<b>Sources.</b> For each model and test, an independent run beats the lab's own number. Current models are those released in the past year.`,
+    `<b>Versions.</b> A version freezes on the 1st of each month from the data through the day before. It fixes which tests count and how much each weighs, and it keeps ranking models with the latest scores.${rebuilt.length ? ` We rebuilt ${list(rebuilt.map(esc))} from today's data.` : ''}`,
+    `<b>Which tests count.</b> A test counts when it measures a capability, at least ${s.minModels} models have scores, and the top three average between 5% and ${s.saturated}%. Labs' internal tests, safety tests, costs, generation models, robots and world models stay out. ${int(P.pool)} of ${int(total)} tests count in this version.`,
+    `<b>Weights.</b> A test's relevance combines five percentiles: labs citing it in launch posts (${pct(w.launchLabs)}) and in system cards (${pct(w.cardLabs)}) over the past year, releases citing it (${pct(w.releases)}), current models with an independent run (${pct(w.independent)}) and current models with any score (${pct(w.current)}). Citations count for the whole family, so Terminal-Bench 2.0 counts for Terminal-Bench. Its weight is its relevance squared.`,
+    `<b>One scale.</b> Scores go on a 0 to 100 scale, and we fit each model's ability against each test's difficulty, as the <a href="/build/">index builder</a> does. A model gets its predicted score on tests it skipped, so skipping a hard test never helps.`,
+    `<b>Domains.</b> Each board holds up to ${s.perDomain} tests, one per family, in the newest version labs have moved to. A model ranks in a domain with scores on two or more board tests that hold a fifth of the board's weight.`,
+    `<b>Overall.</b> We weight each domain by its tests' total weight. A domain where a model lacks scores gets its usual standing from the rest. A model needs scores in domains holding ${pct(s.domainShare)} of the weight to rank.`,
+    `<b>Reweightings.</b> We scale every test's weight by a random factor from 0.5 to 1.5, ${s.draws} times, and count how often each leader stays first.`,
+    `<b>Sources.</b> An independent run beats the lab's own number. Current models are those released in the past year.`,
   ]
     .map((x) => `<li>${x}</li>`)
     .join('');
@@ -510,9 +499,9 @@ export function how(c: Ctx): string {
 export function limits(c: Ctx): string {
   const thin = c.P.domains.filter((d) => d.thin);
   return [
-    thin.length ? `${list(thin.map((d) => esc(d.name)))} ${thin.length === 1 ? 'has' : 'have'} too few public tests that current models took, so no board yet.` : '',
-    `The newest models lean on their labs' own numbers until independent boards run them, and labs pick which tests to report.`,
-    `Scores in other units than percent, such as Elo, are rescaled from the lowest to the highest model on that test, so one weak old model can stretch the scale.`,
+    thin.length ? `${list(thin.map((d) => esc(d.name)))} ${thin.length === 1 ? 'has' : 'have'} no board yet: too few current models took its tests.` : '',
+    `New models lean on their labs' own numbers until independent boards run them, and labs choose what to report.`,
+    `Elo and other non-percent scores are rescaled from the lowest to the highest model, so one weak old model can stretch a test's scale.`,
   ]
     .filter(Boolean)
     .map((x) => `<li>${x}</li>`)

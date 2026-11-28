@@ -11,7 +11,6 @@ import * as R from '../../components/almanac-index/render.ts';
 const all = indexPayload();
 const c = R.ctxOf(all, all.main);
 const state: R.State = { sortKey: 'rank', lbOpen: false, domain: R.defaultDomain(c), who: R.defaultWho(c), rankOpen: false };
-const leader = c.P.headline.rows[0];
 const domainCount = c.P.domains.filter((d) => !d.thin).length;
 const description = `Which AI model leads overall and in each of ${domainCount} domains, from the tests labs cite most in launch posts and system cards. A new version freezes each month.`;
 ---
@@ -64,8 +63,8 @@ const description = `Which AI model leads overall and in each of ${domainCount} 
       <div class="ix-chips" id="ix-chips" role="group" aria-label="Pick a model" set:html={R.chips(c, state.who)} />
       <div class="ix-prof" id="ix-prof" set:html={R.profile(c, state.who)} />
       <div class="ix-heat-head">
-        <h3>All the leading models at once</h3>
-        <p>Each cell is the model's rank among current models in that domain. Darker means closer to first.</p>
+        <h3>Every leading model in every domain</h3>
+        <p>Each cell is the model's rank among current models.</p>
       </div>
       <div class="ix-legend" set:html={R.legend()} />
       <div class="ix-scroll">
@@ -87,7 +86,6 @@ const description = `Which AI model leads overall and in each of ${domainCount} 
     <section id="how" aria-labelledby="ix-h-how">
       <div class="sh">
         <h2 id="ix-h-how">How does it work?</h2>
-        <p>{leader ? `Everything on this page is computed from the almanac's data, and changes as new scores come in.` : ''}</p>
       </div>
       <ol class="ix-how" id="ix-how" set:html={R.how(c)} />
       <h3 class="ix-h3">Known limits</h3>
