@@ -1,0 +1,59 @@
+---
+// The rows of a ClaimTable. The claims page puts its first rows in the HTML and loads the rest from
+// /claims/rows.json (src/scripts/more-rows.ts), which renders this same component, so the rows match.
+import ModelName from './ModelName.astro';
+import { benchById, LEADERBOARDS } from '../lib/data.ts';
+import { claimNote, gapText, pairMeasure, type ClaimPair } from '../lib/claims.ts';
+import { score as fmt, fullDate } from '../lib/format.ts';
+
+interface Props {
+  pairs: ClaimPair[];
+  model: boolean;
+  benchmark: boolean;
+  filter: boolean;
+  hasNotes: boolean;
+  /** Rows arrive hidden (data-later) until the filter script lays them out. */
+  later?: boolean;
+}
+const { pairs, model, benchmark, filter, hasNotes, later = false } = Astro.props;
+const where = (p: ClaimPair) =>
+  [p.board.source === 'epoch' ? 'Epoch AI run' : 'Leaderboard', p.board.setting && p.board.setting !== 'unknown' ? p.board.setting : null, p.board.harness].filter(Boolean).join(', ');
+const r2 = (v: number) => String(Math.round(v * 100) / 100);
+---
+
+{pairs.map((p) => {
+  const note = claimNote(p);
+  const b = benchById.get(p.benchmark);
+  const boardUrl = p.board.source === 'leaderboard' ? LEADERBOARDS[p.benchmark]?.url : 'https://epoch.ai/benchmarks';
+  return (
+    <tr
+      data-lab={filter ? (p.claim.card.lab ?? '') : undefined}
+      data-gap={filter ? (p.same ? 'same' : p.gap > 0 ? 'higher' : 'lower') : undefined}
+      data-text={filter ? (b?.aliases ?? []).join(' ').toLowerCase() || undefined : undefined}
+      data-later={later ? '' : undefined}
+    >
+      {model && (
+        <td>
+          <ModelName id={p.model} />
+          {!benchmark && pairMeasure(p) && <span class="ct-ms">{pairMeasure(p)}</span>}
+        </td>
+      )}
+      {benchmark && (
+        <td>
+          <a href={`/benchmarks/${p.benchmark}/`}>{b?.name ?? p.benchmark}</a>
+          {pairMeasure(p) && <span class="ct-ms">{pairMeasure(p)}</span>}
+        </td>
+      )}
+      <td class="r" data-v={r2(p.claim.value)}>
+        <a href={p.claim.card.url ?? `/cards/#${p.claim.card.id}`} title={`${p.claim.card.title ?? 'Lab document'}, ${fullDate(p.claim.card.date)}`}>{fmt(p.claim.value, p.unit)}</a>
+        {p.claim.asWritten && <small>{p.claim.asWritten}</small>}
+      </td>
+      <td class="r" data-v={r2(p.board.value)}>
+        {boardUrl ? <a href={boardUrl}>{fmt(p.board.value, p.unit)}</a> : fmt(p.board.value, p.unit)}
+        <small>{where(p)}</small>
+      </td>
+      <td class={`r g ${p.same ? 'same' : p.gap > 0 ? 'up' : 'down'}`} data-v={r2(p.gap)}>{gapText(p)}</td>
+      {hasNotes && <td class="why">{note?.reason}</td>}
+    </tr>
+  );
+})}
