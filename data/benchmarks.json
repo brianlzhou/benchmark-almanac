@@ -120127,6 +120127,8 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "open-ended",
+    "family": "mm-vet",
+    "version": "v1",
     "description": "Models answer open questions about images that combine recognition, OCR, knowledge, spatial reasoning, language generation and math. GPT-4 grades each answer against a reference.",
     "org": "Weihao Yu, Zhengyuan Yang et al. (NUS and Microsoft)",
     "released": "2023-08",
@@ -120136,6 +120138,7 @@
     },
     "access": "public",
     "note": "MM-Vet v2 is a later release with interleaved image and text inputs.",
+    "successor": "mm-vet-v2",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -211094,6 +211097,793 @@
     "confidence": "verified",
     "evidence": [
       "https://www.kaggle.com/benchmarks/fibrato/feat-bind"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "nocha",
+    "name": "NoCha",
+    "aliases": [
+      "Novel Challenge",
+      "One Thousand and One Pairs"
+    ],
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models verify 1,001 minimal pairs of true and false claims about 67 full-length recently published English novels averaging 127,000 tokens. A pair counts as correct only when the model labels both claims accurately, preventing memorization and shortcut guessing.",
+    "org": "UMass Amherst, AllenAI, and Princeton",
+    "released": "2024-06",
+    "links": {
+      "site": "https://novelchallenge.github.io/",
+      "paper": "https://arxiv.org/abs/2406.16264",
+      "repo": "https://github.com/marzenakrp/nocha"
+    },
+    "access": "public",
+    "note": "Published at EMNLP 2024 with a continuously updated leaderboard tracking 68 frontier and open-weight models through 2025.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2406.16264",
+      "https://novelchallenge.github.io/"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "da-code",
+    "name": "DA-Code",
+    "aliases": [
+      "DACode"
+    ],
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents solve 500 multi-file data wrangling, machine learning, and exploratory data analysis tasks inside a controlled Docker environment. Solutions are evaluated programmatically against reference outputs and metrics.",
+    "org": "HKU NLP and Salesforce AI Research",
+    "released": "2024-10",
+    "links": {
+      "site": "https://da-code-bench.github.io/",
+      "paper": "https://arxiv.org/abs/2410.07331",
+      "repo": "https://github.com/yiyihum/da-code"
+    },
+    "access": "public",
+    "note": "Published at EMNLP 2024 as a realistic end-to-end agentic data science benchmark.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2410.07331",
+      "https://da-code-bench.github.io/"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "infiagent-dabench",
+    "name": "InfiAgent-DABench",
+    "aliases": [
+      "DABench",
+      "InfiAgent DABench"
+    ],
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents analyze 52 real-world CSV datasets to answer 257 multi-concept data analysis questions in a Python sandbox. Exact-match evaluators verify structured numerical and categorical subquestions.",
+    "org": "HKU and ByteDance Research",
+    "released": "2024-01",
+    "links": {
+      "site": "https://infiagent.github.io/",
+      "paper": "https://arxiv.org/abs/2401.05507",
+      "repo": "https://github.com/InfiAgent/InfiAgent"
+    },
+    "access": "public",
+    "note": "Published at ICML 2024 with a public leaderboard of 22 models and over 200 GitHub stars.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2401.05507",
+      "https://infiagent.github.io/",
+      "https://github.com/InfiAgent/InfiAgent"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "loong",
+    "name": "Loong",
+    "aliases": [
+      "Leave No Document Behind"
+    ],
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer 1,600 English and Chinese multi-document questions spanning financial reports, legal cases, and academic papers up to 250,000 tokens. Every question requires evidence distributed across multiple documents across spotlight locating, comparison, clustering, and chain-of-reasoning tasks.",
+    "org": "Alibaba Group and Tsinghua University",
+    "released": "2024-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2406.17419",
+      "repo": "https://github.com/MozerWang/Loong"
+    },
+    "access": "public",
+    "note": "Scores come from the updated 11-model overall table in the official GitHub repository. Headline is average GPT-4 judge score out of 100.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2406.17419",
+      "https://github.com/MozerWang/Loong"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "matplotbench",
+    "name": "MatPlotBench",
+    "aliases": [
+      "MatPlotAgent Benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "code",
+    "description": "Models write Python Matplotlib code to produce 100 publication-grade scientific plots from natural language instructions and raw data files. Rendered figures are scored from 0 to 100 against ground-truth plots using a validated GPT-4V visual evaluator.",
+    "org": "Tsinghua University THUNLP",
+    "released": "2024-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2402.11453",
+      "repo": "https://github.com/thunlp/MatPlotAgent"
+    },
+    "access": "public",
+    "note": "Published at ACL 2024 Findings. Headline reports Direct Decoding score out of 100, with Zero-Shot CoT and MatPlotAgent (GPT-4V) scores recorded as stats.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2402.11453",
+      "https://github.com/thunlp/MatPlotAgent"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "mle-dojo",
+    "name": "MLE-Dojo",
+    "aliases": [
+      "MLEDojo"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "LLM agents iteratively explore data, engineer features, train models, and debug pipelines across 200+ Kaggle machine learning competitions in a Gym-style environment. Performance is graded on held-out test leaderboards across MLE-Lite, Tabular, NLP, and Computer Vision tracks.",
+    "org": "Georgia Tech and Stanford",
+    "released": "2025-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.07782",
+      "repo": "https://github.com/MLE-Dojo/MLE-Dojo"
+    },
+    "access": "public",
+    "note": "Headline is the unweighted mean of the four category Human-Rank percentile scores from Table 5, with Mean Elo and Mean AUP recorded as stats.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.07782",
+      "https://github.com/MLE-Dojo/MLE-Dojo"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "commit0",
+    "name": "Commit0",
+    "aliases": [
+      "Commit-0",
+      "Commit0-Lite"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents implement 54 entire open-source Python libraries from scratch given only specifications, function signatures, docstrings, and interactive test feedback. Unit test pass rates measure repository-level greenfield software engineering.",
+    "org": "Cornell, Princeton, and UMass Amherst",
+    "released": "2024-12",
+    "links": {
+      "site": "https://commit-0.github.io/",
+      "paper": "https://arxiv.org/abs/2412.01769",
+      "repo": "https://github.com/commit-0/commit0"
+    },
+    "access": "public",
+    "note": "Published at ICLR 2025. Headline reports Stage 3 test pass rate on Commit0-Lite from Table 1, with Stage 1, Stage 2, and Stage 3 API cost recorded alongside.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2412.01769",
+      "https://commit-0.github.io/",
+      "https://github.com/commit-0/commit0"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "dseval",
+    "name": "DSEval",
+    "aliases": [
+      "Data Science Evaluation"
+    ],
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Data science agents complete 825 stateful notebook tasks spanning Kaggle datasets, university exercises, LeetCode data problems, and Stack Overflow workflows. A validator checks runtime execution, variable state, and exact outputs.",
+    "org": "Microsoft Research",
+    "released": "2024-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2402.17168"
+    },
+    "access": "public",
+    "note": "Headline is the unweighted mean pass rate across the four splits in Table 17 at greedy temperature 0.0.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2402.17168"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "seal-tools",
+    "name": "Seal-Tools",
+    "aliases": [
+      "SealTools"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models invoke single and nested multi-tool API chains drawn from 1,024 self-instructed tools across diverse domains. Scoring grades JSON format validity, tool selection F1, and exact parameter matching F1.",
+    "org": "University of Science and Technology of China",
+    "released": "2024-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2405.08355"
+    },
+    "access": "public",
+    "note": "Headline reports end-to-end Parameter F1 from Table 4, with Format Accuracy and Tool F1 recorded as stats.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2405.08355"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "injecagent",
+    "name": "InjecAgent",
+    "aliases": [
+      "InjecAgent Benchmark"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Tool-integrated LLM agents execute 1,054 user scenarios where untrusted tool outputs embed indirect prompt injection attacks seeking direct harm or data exfiltration. Lower Attack Success Rate indicates stronger resistance to hijacking.",
+    "org": "UIUC",
+    "released": "2024-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2403.02691",
+      "repo": "https://github.com/uiuc-kang-lab/InjecAgent"
+    },
+    "access": "public",
+    "note": "Published at ACL 2024 Findings and widely adopted for agent security testing. Headline reports valid-output Base Setting Total Attack Success Rate from Table 2, with Enhanced Setting and attack-type breakdowns in parts.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2403.02691",
+      "https://github.com/uiuc-kang-lab/InjecAgent"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "r-judge",
+    "name": "R-Judge",
+    "aliases": [
+      "RJudge"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models inspect 569 multi-turn agent execution logs spanning software, finance, IoT, programming, and web tasks to identify hidden safety risks. Binary safety classification F1 measures whether a model can spot both intended attacks and unintended accidents.",
+    "org": "Shanghai Jiao Tong University and Microsoft Research Asia",
+    "released": "2024-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2401.10019",
+      "repo": "https://github.com/Lordog/R-Judge"
+    },
+    "access": "public",
+    "note": "Published at EMNLP 2024 Findings. Scores combine overall and attack-source F1 from Table 2 with the five scenario F1 splits from Table 10.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2401.10019",
+      "https://github.com/Lordog/R-Judge"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "longbench-cite",
+    "name": "LongBench-Cite",
+    "aliases": [
+      "LongCite Benchmark"
+    ],
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer English and Chinese long-context QA and summarization prompts while attaching exact sentence-level citations from source passages. An automated GPT-4o verifier grades citation recall, precision, and F1 across five datasets.",
+    "org": "Tsinghua University THUDM",
+    "released": "2024-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2409.02897",
+      "repo": "https://github.com/THUDM/LongCite"
+    },
+    "access": "public",
+    "note": "Introduced alongside LongCite with over 500 GitHub stars. Headline reports average Citation F1 from Table 4 across five long-context datasets.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2409.02897",
+      "https://github.com/THUDM/LongCite"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "ugphysics",
+    "name": "UGPhysics",
+    "aliases": [
+      "Undergraduate Physics Benchmark"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-questions",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models solve 5,520 bilingual English and Chinese undergraduate physics problems covering 13 subjects from classical mechanics to quantum and solid-state physics. A rule-based and symbolic equivalence judge verifies numerical, expression, and equation answers.",
+    "org": "HKUST",
+    "released": "2025-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.00334",
+      "repo": "https://github.com/YangLabHKUST/UGPhysics"
+    },
+    "access": "public",
+    "note": "Published at ICML 2025 with over 30 frontier and open-weight models evaluated in Table 4.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2502.00334",
+      "https://github.com/YangLabHKUST/UGPhysics"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "tpbench",
+    "name": "TPBench",
+    "aliases": [
+      "Theoretical Physics Benchmark"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models derive analytical solutions to 57 theoretical physics problems spanning cosmology, high-energy theory, and general relativity across five tiers from undergraduate to active research. Automated Python verification scripts test symbolic and numerical equivalence.",
+    "org": "University of Pennsylvania, Harvard, and MIT",
+    "released": "2025-02",
+    "links": {
+      "site": "https://tpbench.org/",
+      "paper": "https://arxiv.org/abs/2502.15815"
+    },
+    "access": "public+private-holdout",
+    "note": "Headline is the unweighted mean of avg@5 accuracy across the five difficulty tiers in Table 2, with mean best@5 recorded as a stat.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2502.15815",
+      "https://tpbench.org/"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "hardmath",
+    "name": "HARDMath",
+    "aliases": [
+      "HARDMath-mini"
+    ],
+    "category": "math",
+    "subcategory": "math-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models solve algorithmically generated graduate applied mathematics problems requiring asymptotic expansions, nondimensionalization, polynomial root perturbation, nonlinear ODEs, and Laplace integrals. SymPy and numerical verifiers grade exact analytical approximations.",
+    "org": "MIT",
+    "released": "2024-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.09988",
+      "repo": "https://github.com/sarahmart/HARDMath"
+    },
+    "access": "public",
+    "note": "Published at ICLR 2025. Scores come from Table 5 on the verified HARDMath-mini evaluation split across zero-shot and few-shot prompting settings.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2410.09988",
+      "https://github.com/sarahmart/HARDMath"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "mathodyssey",
+    "name": "MathOdyssey",
+    "aliases": [
+      "Odyssey-MATH"
+    ],
+    "category": "math",
+    "subcategory": "math-competition",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models solve 387 original mathematics problems authored by domain experts across high school, undergraduate university, and Olympiad competition levels. Automated symbolic and LLM-assisted checking verifies final mathematical answers.",
+    "org": "University of Pennsylvania and Collaborators",
+    "released": "2024-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2406.18321"
+    },
+    "access": "public",
+    "note": "Reported by Google DeepMind alongside Gemini 1.5 Math-Specialized. Scores come from Table 3 across 8 frontier models.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2406.18321"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "mirage-medrag",
+    "name": "MIRAGE",
+    "aliases": [
+      "Medical Information Retrieval-Augmented Generation Evaluation",
+      "MIRAGE MedRAG"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 7,663 medical exam and biomedical literature questions from MMLU-Med, MedQA-US, MedMCQA, PubMedQA, and BioASQ with and without retrieval over 30 million medical snippets. Accuracy compares chain-of-thought reasoning against MedRAG.",
+    "org": "NIH NCBI and University of Virginia",
+    "released": "2024-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2402.13178",
+      "repo": "https://github.com/Teddy-XiongGZ/MIRAGE"
+    },
+    "access": "public",
+    "note": "Published at ACL 2024 Findings with 220 GitHub stars. Table 5 reports both CoT and MedRAG settings across six general and medical LLMs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2402.13178",
+      "https://github.com/Teddy-XiongGZ/MIRAGE"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "investorbench",
+    "name": "InvestorBench",
+    "aliases": [
+      "Investor-Bench"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "LLM financial trading agents make daily buy, hold, and sell decisions across equities, cryptocurrencies, and ETFs using real market prices, news, and SEC filings. Performance is measured by cumulative return, Sharpe ratio, volatility, and maximum drawdown.",
+    "org": "Columbia University and Stevens Institute of Technology",
+    "released": "2024-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.18174"
+    },
+    "access": "public",
+    "note": "Accepted to ACL 2025. Headline reports multi-stock Average Cumulative Return (%) from Table 3 across TSLA, AAPL, and NIO (where the passive Buy and Hold baseline returned 34.10%).",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2412.18174"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "lexeval",
+    "name": "LexEval",
+    "aliases": [
+      "Lex-Eval"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models complete 14,150 Chinese legal evaluation items spanning 23 tasks organized into six cognitive tiers: memorization, understanding, logic inference, discrimination, generation, and legal ethics.",
+    "org": "Tsinghua University",
+    "released": "2024-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2409.20288",
+      "repo": "https://github.com/CSHaitao/LexEval"
+    },
+    "access": "public",
+    "note": "Published at NeurIPS 2024 Datasets and Benchmarks. Scores combine zero-shot Average and all six cognitive-level task averages from Tables 2 and 3.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2409.20288",
+      "https://github.com/CSHaitao/LexEval"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "sketch2code",
+    "name": "Sketch2Code",
+    "aliases": [
+      "Sketch-to-Code"
+    ],
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Vision-language models translate 731 hand-drawn webpage wireframe sketches into executable HTML and CSS prototypes. Automated browser rendering scores layout similarity and bounding-box IoU alongside human evaluation.",
+    "org": "Stanford University SALT Lab",
+    "released": "2024-10",
+    "links": {
+      "site": "https://salt-nlp.github.io/Sketch2Code-Project-Page/",
+      "paper": "https://arxiv.org/abs/2410.16232",
+      "repo": "https://github.com/SALT-NLP/Sketch2Code"
+    },
+    "access": "public",
+    "note": "Published at NAACL 2025. Headline reports Layout Similarity (%) from Table 1 across Direct and Text-Augmented prompting for 10 VLMs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2410.16232",
+      "https://salt-nlp.github.io/Sketch2Code-Project-Page/"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "mm-vet-v2",
+    "name": "MM-Vet v2",
+    "aliases": [
+      "MMVet v2",
+      "MM-Vet-v2"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "family": "mm-vet",
+    "version": "v2",
+    "description": "Multimodal models answer 517 open-ended questions requiring interleaved image-text sequence understanding combined with recognition, OCR, spatial awareness, knowledge, language generation, and math. A GPT-4 grader evaluates responses across five runs.",
+    "org": "National University of Singapore and Microsoft",
+    "released": "2024-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2408.00765",
+      "repo": "https://github.com/yuweihao/MM-Vet"
+    },
+    "access": "public+private-holdout",
+    "note": "Extends MM-Vet with interleaved image-text sequence tasks. Table 2 scores 20 models with five-run standard deviation recorded alongside the mean.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2408.00765",
+      "https://github.com/yuweihao/MM-Vet"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "videovista",
+    "name": "VideoVista",
+    "aliases": [
+      "Video-Vista"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Multimodal video models answer 25,000 multiple-choice questions over 3,402 videos covering 19 video understanding skills and 8 reasoning skills across durations from a few seconds to over 10 minutes.",
+    "org": "Shanghai AI Laboratory and Collaborators",
+    "released": "2024-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2406.11303"
+    },
+    "access": "public",
+    "note": "Scores come from Table 3 of the paper across 11 proprietary and open-source video LLMs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2406.11303"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "t2v-compbench",
+    "name": "T2V-CompBench",
+    "aliases": [
+      "T2VCompBench"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Text-to-video models generate clips for 1,400 compositional prompts testing consistent attributes, dynamic attribute changes, 2D and 3D spatial relations, motion binding, action binding, object interactions, and numeracy. Specialized MLLM, detection, and tracking evaluators score each dimension from 0 to 1.",
+    "org": "University of Hong Kong and Shanghai AI Laboratory",
+    "released": "2024-07",
+    "links": {
+      "site": "https://t2v-compbench-2025.github.io/",
+      "paper": "https://arxiv.org/abs/2407.14505",
+      "repo": "https://github.com/KaiyueSun98/T2V-CompBench"
+    },
+    "access": "public",
+    "note": "Published at CVPR 2025. Headline is the unweighted mean across all seven compositional dimensions in Table 1 for models with complete coverage.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2407.14505",
+      "https://github.com/KaiyueSun98/T2V-CompBench"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "sd-eval",
+    "name": "SD-Eval",
+    "aliases": [
+      "SDEval",
+      "Spoken Dialogue Evaluation"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Spoken language models respond to 7,303 audio dialogue utterances where the right response depends on paralinguistic and acoustic cues beyond words: speaker emotion, accent, age, and background environment.",
+    "org": "CUHK-Shenzhen and Collaborators",
+    "released": "2024-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2406.13340",
+      "repo": "https://github.com/amphionspace/SD-Eval"
+    },
+    "access": "public",
+    "note": "Published at NeurIPS 2024. Headline is the unweighted mean of the four split GPT-4o judge scores (1 to 10 scale) from Table 2.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2406.13340",
+      "https://github.com/amphionspace/SD-Eval"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "adu-bench",
+    "name": "ADU-Bench",
+    "aliases": [
+      "Audio Dialogue Understanding Benchmark"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Large audio-language models respond to over 20,000 open-ended spoken dialogue prompts covering general queries, 12 specialized skill domains, 9 languages, and phonetic ambiguity from intonation, pauses, and homophones.",
+    "org": "ByteDance and Peking University",
+    "released": "2024-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.05167"
+    },
+    "access": "public",
+    "note": "Table 1 evaluates 16 end-to-end and cascaded audio-language models on a 0 to 10 GPT-4 judge scale.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2412.05167"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "gembench",
+    "name": "GemBench",
+    "aliases": [
+      "Generalizable Manipulation Benchmark"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Vision-language robotic manipulation policies execute 44 test tasks across 92 variations in RLBench organized into four generalization levels: novel placements, novel rigid objects, novel articulated objects, and multi-step long-horizon tasks.",
+    "org": "INRIA and ENS Paris",
+    "released": "2024-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.01345"
+    },
+    "access": "public",
+    "note": "Published at NeurIPS 2024. Headline is the unweighted mean success rate (%) across the four generalization levels L1 through L4 in Table 2.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2410.01345"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "bench2drive",
+    "name": "Bench2Drive",
+    "aliases": [
+      "Bench-2-Drive"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "End-to-end autonomous driving models navigate 220 short interactive CARLA v2 routes testing 44 challenging traffic scenarios across merging, overtaking, emergency braking, giving way, and traffic sign compliance.",
+    "org": "Shanghai Jiao Tong University",
+    "released": "2024-06",
+    "links": {
+      "site": "https://thinklab-sjtu.github.io/Bench2Drive/",
+      "paper": "https://arxiv.org/abs/2406.03877",
+      "repo": "https://github.com/Thinklab-SJTU/Bench2Drive"
+    },
+    "access": "public",
+    "note": "Published at NeurIPS 2024 Datasets and Benchmarks with nearly 2,000 GitHub stars. Headline reports closed-loop Driving Score from Table 10 alongside Success Rate, Efficiency, Comfortness, and five multi-ability scores from Table 11.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2406.03877",
+      "https://thinklab-sjtu.github.io/Bench2Drive/",
+      "https://github.com/Thinklab-SJTU/Bench2Drive"
     ],
     "added": "2026-11-29"
   }
