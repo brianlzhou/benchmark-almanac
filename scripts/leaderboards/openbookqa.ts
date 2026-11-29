@@ -4,6 +4,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { num, tables } from '../lib/html.ts';
 import { markdownTables } from '../lib/boards/github-markdown.ts';
+import { withHelm } from '../lib/boards/helm.ts';
 
 const FEED = "https://raw.githubusercontent.com/allenai/OpenBookQA/HEAD/README.md";
 const board: Leaderboard = {
@@ -22,4 +23,7 @@ const board: Leaderboard = {
   })));
  },
 };
-export default board;
+export default withHelm(board, {
+  url: 'https://crfm.stanford.edu/helm/lite/latest/#/leaderboard/openbookqa',
+  table: { project: 'lite', group: 'core_scenarios', table: 'Accuracy', column: 'OpenbookQA - EM', scale: 100 },
+});

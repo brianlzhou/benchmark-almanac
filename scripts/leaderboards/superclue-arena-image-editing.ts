@@ -16,7 +16,12 @@ interface ArenaEntry {
 
 export function arenaBoard(benchmark: string, url: string, feed: string, minimum: number, aliases: Record<string, string> = {}): Leaderboard {
   return {
-    benchmark, url, feed, terms: SC_TERMS, aliases,
+    benchmark, url, feed, terms: SC_TERMS,
+    aliases: {
+      'Kling 2.1 Master': 'kling-v2-1-master',
+      'Qwen-Image-2.0-Pro (2026-03-03)': 'qwen-image-2-0-pro',
+      ...aliases,
+    },
     stats: { battles: { name: 'Battles', unit: 'count', note: 'Pairwise comparisons used to calculate the model rating.' } },
     async fetch() {
       arenaPage ??= scChunk('ArenaPage-');
@@ -30,10 +35,17 @@ export function arenaBoard(benchmark: string, url: string, feed: string, minimum
       const entries = jsLiteral<ArenaEntry[]>(js.slice(start + 5).replace(/:!0(?=[,}])/g, ':true').replace(/:!1(?=[,}])/g, ':false'), 0);
       if (entries.length < minimum) throw new Error(`Expected at least ${minimum} rows in ${name}`);
       return entries.map(entry => {
-        const { model, median, ciLow, ciHigh } = entry;
+        const { model: rawModel, median, ciLow, ciHigh } = entry;
         const battles = Number(String(entry.battles).replaceAll(',', ''));
-        if (!model || ![median, ciLow, ciHigh, battles].every(Number.isFinite)) throw new Error(`Incomplete arena entry: ${model}`);
-        const setting = model.match(/\[(\d+p|\d+[x×]\d+)\]$/i)?.[1];
+        if (!rawModel || ![median, ciLow, ciHigh, battles].every(Number.isFinite)) throw new Error(`Incomplete arena entry: ${rawModel}`);
+        const setting = rawModel.match(/\[(\d+p|\d+[x×]\d+)\]$/i)?.[1];
+        const model = (setting ? rawModel.replace(/\s*\[(\d+p|\d+[x×]\d+)\]$/i, '') : rawModel)
+          .replace(/（/g, ' (').replace(/）/g, ')')
+          .replace(/^可灵\s+/, 'Kling ')
+          .replace(/大师版/g, 'Master')
+          .replace(/标准版/g, 'Standard')
+          .replace(/\s+/g, ' ')
+          .trim();
         return { model, setting, score: median, low: ciLow, high: ciHigh, metrics: { battles } };
       });
     },
@@ -46,7 +58,7 @@ export default arenaBoard(
   'https://www.superclueai.com/assets/IEBoard-Bd6Ck5Si.js',
   19,
   {
-    'Qwen-Image-2.0-Pro（2026-03-03）': 'qwen-image-2-0-pro',
+    'Qwen-Image-2.0-Pro (2026-03-03)': 'qwen-image-2-0-pro',
     'Doubao-Seededit-3.0-i2i': 'seededit-3-0',
   },
 );
