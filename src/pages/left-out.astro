@@ -1,0 +1,170 @@
+---
+// The finds we checked and left out of the catalog, grouped by why. Each group shows its newest finds, and the
+// page script loads the rest from /left-out.json for "Show all" and the search.
+import Base from '../layouts/Base.astro';
+import { leftOutByKind, leftOut, splitName } from '../lib/left-out.ts';
+import { fullDate } from '../lib/format.ts';
+
+const FIRST = 20;
+const groups = leftOutByKind();
+const total = leftOut().length;
+const top = groups[0];
+---
+
+<Base title="What we left out" description={`${total.toLocaleString('en-US')} benchmark finds we checked and left out of the almanac, grouped by why.`}>
+  <div class="page">
+    <header class="head">
+      <h1>What we left out</h1>
+      <p class="lede">
+        We checked {total.toLocaleString('en-US')} finds and left them out of the catalog. The largest group, {top.rows.length.toLocaleString('en-US')} of them, {top.are}. Here is <a href="/about/#cataloged">what gets a benchmark in</a>.
+      </p>
+      <nav class="lo-kinds" aria-label="Reasons">
+        {groups.map((g) => <a href={`#${g.id}`}>{g.name} <span class="num">{g.rows.length.toLocaleString('en-US')}</span></a>)}
+      </nav>
+      <input class="lo-search" type="search" placeholder="Search names and reasons" aria-label="Search names and reasons" />
+    </header>
+
+    {
+      groups.map((g) => (
+        <section id={g.id} class="lo-group" data-kind={g.id}>
+          <div class="sh">
+            <h2>
+              {g.name} <span class="num lo-n">{g.rows.length.toLocaleString('en-US')}</span>
+            </h2>
+            {g.blurb && <p>{g.blurb}</p>}
+          </div>
+          <div class="table-wrap">
+            <table class="t lo-t">
+              <thead>
+                <tr><th>Name</th><th>Why</th><th class="nowrap">Checked</th></tr>
+              </thead>
+              <tbody>
+                {g.rows.slice(0, FIRST).map((r) => {
+                  const s = splitName(r.name);
+                  return (
+                    <tr>
+                      <td class="lo-name">
+                        {r.url ? <a href={r.url}>{s.label}</a> : s.label}
+                        {s.list && (
+                          <details class="names">
+                            <summary>{s.count} names</summary>
+                            <p>{s.list}</p>
+                          </details>
+                        )}
+                      </td>
+                      <td class="muted">{r.reason}</td>
+                      <td class="muted num nowrap">{fullDate(r.date)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {g.rows.length > FIRST && (
+            <button type="button" class="more-rows lo-more" data-kind={g.id}>
+              Show all {g.rows.length.toLocaleString('en-US')}
+            </button>
+          )}
+        </section>
+      ))
+    }
+    <p class="lo-none muted" hidden>Nothing matches.</p>
+  </div>
+</Base>
+
+<script>
+  type Row = [string, string | null, string, string, string];
+  let all: Row[] | null = null;
+  const load = async () => (all ??= (await (await fetch('/left-out.json')).json()) as Row[]);
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const row = (r: Row) => `<tr><td class="lo-name">${r[1] ? `<a href="${esc(r[1])}">${esc(r[0])}</a>` : esc(r[0])}</td><td class="muted">${esc(r[2])}</td><td class="muted num nowrap">${day(r[3])}</td></tr>`;
+  const groups = [...document.querySelectorAll<HTMLElement>('.lo-group')];
+  const fill = (g: HTMLElement, rows: Row[]) => {
+    g.querySelector('tbody')!.innerHTML = rows.map(row).join('');
+  };
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.lo-more')) {
+    b.addEventListener('click', async () => {
+      const rows = (await load()).filter((r) => r[4] === b.dataset.kind);
+      fill(b.closest('.lo-group')!, rows);
+      b.hidden = true;
+    });
+  }
+  const box = document.querySelector<HTMLInputElement>('.lo-search')!;
+  const none = document.querySelector<HTMLElement>('.lo-none')!;
+  let timer = 0;
+  box.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(async () => {
+      const q = box.value.trim().toLowerCase();
+      const rows = await load();
+      let shown = 0;
+      for (const g of groups) {
+        const mine = rows.filter((r) => r[4] === g.dataset.kind && (!q || `${r[0]} ${r[2]}`.toLowerCase().includes(q)));
+        fill(g, q ? mine : mine.slice(0, 20));
+        g.hidden = !mine.length;
+        const more = g.querySelector<HTMLButtonElement>('.lo-more');
+        if (more) more.hidden = !!q || mine.length <= 20;
+        shown += mine.length;
+      }
+      none.hidden = shown > 0;
+    }, 150);
+  });
+</script>
+
+<style>
+  .lo-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: 18px;
+  }
+  .lo-kinds a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 14px;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .lo-kinds a:hover {
+    color: var(--ink);
+    border-color: var(--ink-3);
+  }
+  .lo-kinds .num,
+  .lo-n {
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .lo-n {
+    font-weight: 400;
+  }
+  .lo-search {
+    margin-top: 16px;
+    width: min(420px, 100%);
+    font: inherit;
+    font-size: 15px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .lo-group {
+    scroll-margin-top: 80px;
+  }
+  .lo-t td.lo-name {
+    min-width: 180px;
+    max-width: 320px;
+  }
+  .names summary {
+    cursor: pointer;
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  .names p {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin: 4px 0 0;
+  }
+</style>
