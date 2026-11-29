@@ -2,6 +2,7 @@
 // Read the latest monthly public table containing completed evaluations and convert fractions to percentages.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
+import { withHelm } from '../lib/boards/helm.ts';
 
 export const agiApi = 'https://agi-eval.org/commWebApi/model/rank/';
 export const agiTerms = 'AGI-Eval serves its home page at robots.txt and gives no score reuse license on the public rankings.';
@@ -59,4 +60,7 @@ const board: Leaderboard = {
   },
   fetch: () => agiRows('LARGE_LANGUAGE_MODEL', 'FINE_TUNED', 'GSM8K-COT（英）', 112),
 };
-export default board;
+export default withHelm(board, {
+  url: 'https://crfm.stanford.edu/helm/lite/latest/#/leaderboard/gsm',
+  table: { project: 'lite', group: 'core_scenarios', table: 'Accuracy', column: 'GSM8K - EM', scale: 100 },
+});

@@ -6,6 +6,7 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { num, tables, text } from '../lib/html.ts';
+import { withHelm } from '../lib/boards/helm.ts';
 
 const URL = 'https://omni-math.github.io/';
 
@@ -76,4 +77,7 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+export default withHelm(board, {
+  url: 'https://crfm.stanford.edu/helm/capabilities/latest/#/leaderboard/omni_math',
+  table: { project: 'capabilities', group: 'core_scenarios', table: 'Accuracy', column: 'Omni-MATH - Acc', scale: 100 },
+});

@@ -3,8 +3,9 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { paperHtml, PAPER_TERMS } from '../lib/boards/arxiv-throttled.ts';
 import { flatPaperTables, grid, checked } from '../lib/boards/arxiv-span-tables.ts';
 import { num } from '../lib/html.ts';
+import { withOpenVlm } from '../lib/boards/openvlm.ts';
 const feed='https://arxiv.org/html/2203.10244';
-export default {
+const board: Leaderboard = {
   benchmark:'chartqa', static: 'paper', parts: {
   human: { name: 'Human written', group: 'Split' },
   ...Object.fromEntries(['Bar', 'Line', 'Pie'].map(name => [name, { name, group: 'Chart type' }])),
@@ -47,4 +48,14 @@ export default {
     }
     return checked(rows,3);
   },
-} satisfies Leaderboard;
+};
+export default withOpenVlm(board, {
+  label: 'ChartQA_TEST',
+  pick: (e) => e.ChartQA_TEST?.Overall,
+  metricsOf: (e) => {
+    const m: Record<string, number> = {};
+    if (typeof e.ChartQA_TEST?.test_human === 'number') m.human = e.ChartQA_TEST.test_human;
+    if (typeof e.ChartQA_TEST?.test_augmented === 'number') m.generated = e.ChartQA_TEST.test_augmented;
+    return m;
+  },
+});

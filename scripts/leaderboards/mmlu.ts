@@ -4,6 +4,7 @@ import { fetchText } from '../lib/util.ts';
 import { num } from '../lib/html.ts';
 import { markdownTables } from '../lib/boards/github-markdown.ts';
 import { withKaggle } from '../lib/boards/kaggle.ts';
+import { withHelm } from '../lib/boards/helm.ts';
 
 const FEED = "https://raw.githubusercontent.com/hendrycks/test/HEAD/README.md";
 const board: Leaderboard = {
@@ -26,4 +27,10 @@ const board: Leaderboard = {
   });
  },
 };
-export default withKaggle(board, { owner: 'open-benchmarks', slug: 'mmlu', task: 'mmlu_task', scale: 100 });
+export default withHelm(
+  withKaggle(board, { owner: 'open-benchmarks', slug: 'mmlu', task: 'mmlu_task', scale: 100 }),
+  {
+    url: 'https://crfm.stanford.edu/helm/lite/latest/#/leaderboard/mmlu',
+    table: { project: 'lite', group: 'core_scenarios', table: 'Accuracy', column: 'MMLU - EM', scale: 100 },
+  },
+);

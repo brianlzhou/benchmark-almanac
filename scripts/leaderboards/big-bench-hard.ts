@@ -3,9 +3,10 @@
 //  The main table gives PaLM CoT 65.2, while appendix Table 3 says 63.3. Keep the main headline table.
 //  Keep both task groups, the 23 appendix task scores, and the count above the average human rater. Human and composite prior-best rows are not model runs.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
 import { flatPaperTables, grid } from '../lib/boards/arxiv-span-tables.ts';
 import { tables, num } from '../lib/html.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 const FEED = "https://arxiv.org/html/2210.09261";
 
 const board: Leaderboard = {
@@ -14,11 +15,14 @@ const board: Leaderboard = {
     nlp: { name: 'NLP', group: 'Task type' },
     algorithmic: { name: 'Algorithmic', group: 'Task type' },
   },
+  stats: {
+    tasksAboveHumanAverage: { name: 'Tasks above average human rater', unit: 'count', better: 'higher' },
+  },
   url: "https://github.com/suzgunmirac/BIG-Bench-Hard",
   feed: FEED,
   terms: "The authors publish this source publicly. Robots rules permit this path. Source attribution and licensing apply.",
   async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchText(FEED);
+    const html = await paperHtml(FEED);
     const appendix = flatPaperTables(html).map(grid).find(t => t[1]?.[0] === 'BIG-Bench Hard Task');
     const t = tables(html).find(t => t[0]?.some(c => c.text.includes('BBH all')));
     if (!t) throw new Error('BBH main results table missing');
@@ -51,4 +55,4 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+export default withCompassAcademic(board, 'BBH', 'bbh');
