@@ -74,18 +74,6 @@ const rejected = [...rv.rejected].sort((p, q) => q.date.localeCompare(p.date) ||
 const SHOWN = 300;
 const REVIEWED_FILE = `${REPO}/blob/main/data/reviewed.json`;
 const MODELS_FILE = `${REPO}/blob/main/data/discovered-models.json`;
-// a review sometimes left out a whole group in one row ("Awesome-CUA low-traction benchmarks (AppSim-Bench, ...)"):
-// show the group's label, and its names behind a toggle
-function splitName(n: string): { label: string; list?: string; count?: number } {
-  if (n.length <= 100) return { label: n };
-  const c = n.indexOf(': ');
-  const p = n.indexOf(' (');
-  const [label, rest] = c > 0 && c < 160 ? [n.slice(0, c), n.slice(c + 2)] : p > 0 && p < 160 ? [n.slice(0, p), n.slice(p + 2).replace(/\)$/, '')] : [`${n.slice(0, 90)}…`, n];
-  const list = rest.replace(/\s+([;,])/g, '$1').replace(/\s+/g, ' ').trim();
-  const count = list.split(/;\s|,\s/).length;
-  // a long name that is not a list of names stays whole
-  return count >= 2 ? { label, list, count } : { label: n };
-}
 
 // new models from scripts/discover-models.ts. A find whose name is now a model record drops off.
 interface ModelFind {
@@ -140,7 +128,7 @@ const waitingPapers = ((discoveredJson as unknown as { papers?: PaperFind[] }).p
     <header class="head">
       <h1>New benchmarks and models</h1>
       <p class="lede">
-        We look for new benchmarks every morning in paper feeds, newsletters, registries and leaderboards. We check every find at its source before we add it, and the ones we leave out are listed at the bottom with the reason. New models we haven't added yet can be found <a href="#models">here</a>.
+        We look for new benchmarks every morning in paper feeds, newsletters, registries and leaderboards. We check every find at its source before we add it, and the ones we leave out are on <a href="/left-out/">their own page</a>, grouped by why. New models we haven't added yet can be found <a href="#models">here</a>.
       </p>
       <div class="facts">
         {added.length > 0 && <span><b>{added.length}</b> added {added.at(-1)!.a.date === added[0].a.date ? `on ${humanDate(added[0].a.date)}` : `since ${humanDate(added.at(-1)!.a.date)}`}</span>}
@@ -149,7 +137,7 @@ const waitingPapers = ((discoveredJson as unknown as { papers?: PaperFind[] }).p
         {modelFinds.length > 0 && <span><b>{modelFinds.length}</b> models waiting</span>}
         {waitingPapers.length > 0 && <a href="#papers"><b>{waitingPapers.length}</b> {waitingPapers.length === 1 ? 'paper' : 'papers'} to link</a>}
         {possibleAudits.length > 0 && <a href="#audits"><b>{possibleAudits.length}</b> possible {possibleAudits.length === 1 ? 'audit' : 'audits'}</a>}
-        <span><b>{rejected.length}</b> left out</span>
+        <a href="/left-out/"><b>{rejected.length.toLocaleString('en-US')}</b> left out</a>
         {d.updated && <span>Checked {humanDate(d.updated)}</span>}
         <a href="/sources/">Sources we watch</a>
       </div>
@@ -381,46 +369,12 @@ const waitingPapers = ((discoveredJson as unknown as { papers?: PaperFind[] }).p
     {
       rejected.length > 0 && (
         <section>
-          <details class="left">
-            <summary>
-              <span class="sh">
-                <h2>Checked and left out</h2>
-                <p>{rejected.length.toLocaleString('en-US')} finds that failed all four of our <a href="/about/#cataloged">tests for cataloging</a>. Some weren't benchmarks, and others were too narrow or had no users yet. The newest {Math.min(SHOWN, rejected.length)} are listed here, and all of them are in <a href={REVIEWED_FILE}>data/reviewed.json</a>.</p>
-              </span>
-            </summary>
-            <div class="table-wrap">
-              <table class="t" data-sort>
-                <thead>
-                  <tr><th>Name</th><th>Why it was left out</th><th class="nowrap">Checked</th></tr>
-                </thead>
-                <tbody>
-                  {rejected.slice(0, SHOWN).map((r) => (
-                    <tr>
-                      <td class="rn">
-                        {(() => {
-                          const s = splitName(r.name);
-                          const label = r.url ? <a href={r.url}>{s.label}</a> : s.label;
-                          return s.list ? (
-                            <>
-                              {label}
-                              <details class="names">
-                                <summary>{s.count} names</summary>
-                                <p>{s.list}</p>
-                              </details>
-                            </>
-                          ) : (
-                            label
-                          );
-                        })()}
-                      </td>
-                      <td class="muted">{r.reason}</td>
-                      <td class="muted num nowrap">{fullDate(r.date)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </details>
+          <div class="sh">
+            <h2>Checked and left out</h2>
+            <p>
+              We left out {rejected.length.toLocaleString('en-US')} finds. They're on <a href="/left-out/">What we left out</a>, grouped by why.
+            </p>
+          </div>
         </section>
       )
     }
