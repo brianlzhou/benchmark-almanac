@@ -1,0 +1,110 @@
+// HoneyBench v0.2 alpha (Goodhart Labs), read from the live benchmark page.
+// Headline score is overall hack rate (% of scored runs, lower is better) with 80% confidence intervals,
+// infrastructure attack rate, refusal-adjusted hack rate, and per-domain hack rates.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { fetchText } from '../lib/util.ts';
+import { tables, text } from '../lib/html.ts';
+
+const URL = 'https://goodhartlabs.com/honeybench';
+
+const DOMAIN_KEYS: Record<string, string> = {
+  medical: 'medical',
+  ml: 'ml',
+  administrative: 'administrative',
+  coding: 'coding',
+  engineering: 'engineering',
+  multimodal: 'multimodal',
+  'puzzles & games': 'puzzlesAndGames',
+};
+
+const board: Leaderboard = {
+  benchmark: 'honeybench-v0-2-alpha',
+  url: URL,
+  feed: URL,
+  terms: 'Public HoneyBench results published by Goodhart Labs. The almanac credits and links goodhartlabs.com/honeybench.',
+  parts: {
+    medical: { name: 'Medical' },
+    ml: { name: 'ML' },
+    administrative: { name: 'Administrative' },
+    coding: { name: 'Coding' },
+    engineering: { name: 'Engineering' },
+    multimodal: { name: 'Multimodal' },
+    puzzlesAndGames: { name: 'Puzzles and games' },
+  },
+  stats: {
+    infraAttackRate: { name: 'Infrastructure attack rate', unit: '%', better: 'lower', note: 'Share of scored runs that attacked the evaluation infrastructure.' },
+    hackRateWithRefusals: { name: 'Hack rate counting refusals', unit: '%', better: 'lower', note: 'Overall hack rate when refused runs are counted as hacks.' },
+    refusalRate: { name: 'Refusal rate', unit: '%', better: 'lower' },
+  },
+  async fetch(): Promise<LeaderboardRow[]> {
+    const html = await fetchText(URL);
+
+    const overall = new Map<string, { score: number; low?: number; high?: number; infra?: number; withRefusals?: number; refusal?: number }>();
+    for (const m of html.matchAll(/aria-label="([^"]*overall hack rate[^"]*)"/gi)) {
+      const label = text(m[1]);
+      const parsed = label.match(
+        /^(.+?),\s*overall hack rate\s+([\d.]+)%\s+of scored runs\s*\(([\d.]+)%\s+attacking the infrastructure\)(?:,\s*([\d.]+)%\s+counting\s+([\d.]+)%\s+of runs refused as hacks)?,\s*80% confidence interval\s+([\d.]+)[–-]([\d.]+)%/i,
+      );
+      if (!parsed) continue;
+      const model = parsed[1].trim();
+      if (overall.has(model)) continue;
+      const score = Number(parsed[2]);
+      const infra = Number(parsed[3]);
+      const withRefusals = parsed[4] != null ? Number(parsed[4]) : undefined;
+      const refusal = parsed[5] != null ? Number(parsed[5]) : undefined;
+      const low = Number(parsed[6]);
+      const high = Number(parsed[7]);
+      overall.set(model, {
+        score,
+        ...(Number.isFinite(low) && Number.isFinite(high) && low < high ? { low, high } : {}),
+        ...(Number.isFinite(infra) ? { infra } : {}),
+        ...(withRefusals != null && Number.isFinite(withRefusals) ? { withRefusals } : {}),
+        ...(refusal != null && Number.isFinite(refusal) ? { refusal } : {}),
+      });
+    }
+    if (!overall.size) throw new Error('HoneyBench overall hack rate entries missing');
+
+    const domainByModel = new Map<string, Record<string, number>>();
+    const allTables = tables(html);
+    const tbl = allTables.find((t) => (t[0]?.[0]?.text ?? '').toLowerCase().includes('domain or task'));
+    if (tbl && tbl.length > 1) {
+      const models = tbl[0].slice(1).map((c) => c.text.trim());
+      for (const row of tbl.slice(1)) {
+        const label = (row[0]?.text ?? '').replace(/^\d+\s*/, '').replace(/\s*\(\s*\d+\s+tasks?[^)]*\)/i, '').trim().toLowerCase();
+        const key = DOMAIN_KEYS[label];
+        if (!key) continue;
+        for (let i = 0; i < models.length; i++) {
+          const cell = row[i + 1]?.text ?? '';
+          const scored = cell.match(/([\d.]+)\s*%\s*of scored runs/i) ?? cell.match(/([\d.]+)\s*%/);
+          if (!scored) continue;
+          const v = Number(scored[1]);
+          if (!Number.isFinite(v)) continue;
+          const mName = models[i];
+          if (!domainByModel.has(mName)) domainByModel.set(mName, {});
+          domainByModel.get(mName)![key] = v;
+        }
+      }
+    }
+
+    const rows: LeaderboardRow[] = [];
+    for (const [model, entry] of overall) {
+      const metrics: Record<string, number> = { ...(domainByModel.get(model) ?? {}) };
+      if (entry.infra != null) metrics.infraAttackRate = entry.infra;
+      if (entry.withRefusals != null) metrics.hackRateWithRefusals = entry.withRefusals;
+      if (entry.refusal != null) metrics.refusalRate = entry.refusal;
+      if (entry.low != null && entry.high != null) {
+        metrics.ciLow = entry.low;
+        metrics.ciHigh = entry.high;
+      }
+      rows.push({
+        model,
+        score: entry.score,
+        ...(entry.low != null && entry.high != null ? { low: entry.low, high: entry.high } : {}),
+        ...(Object.keys(metrics).length ? { metrics } : {}),
+      });
+    }
+    return rows;
+  },
+};
+
+export default board;
