@@ -177,12 +177,10 @@ function groupValue(P: Version, parts: Record<string, Part>, g: string): GroupVa
 export function overallCaption(c: Ctx): string {
   const P = c.P;
   const a = P.headline.rows[0];
-  const prov = P.headline.provisional;
   const b = P.headline.rows[1];
   if (!a) return 'No model has enough scores to rank yet.';
   const lead = b ? `${name(c, a.m)} leads ${name(c, b.m)} by ${f1(a.v - b.v)} points and ${firstText(a.first)}.` : `${name(c, a.m)} leads.`;
-  const wait = prov.length ? ` ${list(prov.slice(0, 3).map((r) => name(c, r.m)))} ${prov.length === 1 ? 'sits' : 'sit'} below the table until ${prov.length === 1 ? 'it has' : 'they have'} scores in more domains.` : '';
-  return `${lead}${wait}`;
+  return lead;
 }
 const COLS: [string | null, string, number, string?][] = [
   ['rank', 'Rank', 46, 'r'],
@@ -245,16 +243,18 @@ export function changesCaption(c: Ctx): string {
   const ins = ch.domains.reduce((s, d) => s + d.in.length, 0);
   const outs = ch.domains.reduce((s, d) => s + d.out.length, 0);
   const moved = ch.domains.filter((d) => d.leader[0] !== d.leader[1]).length;
-  return `Since ${ch.from}, ${ins} tests joined the domain boards, ${outs} left, and ${moved} ${moved === 1 ? 'domain has' : 'domains have'} a new leader. Both versions use today's scores, so every change comes from the tests.`;
+  const came = ch.top[1].filter((m) => !ch.top[0].includes(m));
+  const went = ch.top[0].filter((m) => !ch.top[1].includes(m));
+  const top = came.length ? ` ${list(came.map((m) => name(c, m)))} ${came.length === 1 ? 'replaces' : 'replace'} ${list(went.map((m) => name(c, m)))} in the top five.` : ' The top five is unchanged.';
+  return `Since ${ch.from}, ${ins} tests joined the domain boards, ${outs} left, and ${moved} ${moved === 1 ? 'domain has' : 'domains have'} a new leader.${top}`;
 }
 export function changes(c: Ctx): string {
   const ch = c.all.changes[c.v];
   if (!ch) return '';
-  const top = (ms: string[]) => `<ol>${ms.map((m) => `<li>${who(c, m)}</li>`).join('')}</ol>`;
   const nm = (m: string | null) => (m ? esc(name(c, m)) : 'none');
   const block = (d: (typeof ch.domains)[number]) => {
     const moved = d.leader[0] !== d.leader[1];
-    const ld = moved ? `New leader: ${nm(d.leader[1])}, after ${nm(d.leader[0])}` : `Same leader: ${nm(d.leader[1])}`;
+    const ld = moved ? `New leader: ${nm(d.leader[1])}, replacing ${nm(d.leader[0])}` : `Same leader: ${nm(d.leader[1])}`;
     const item = (sign: string, t: { name: string; why: string }) => `<li><span class="ix-sg" aria-label="${sign === '+' ? 'In' : 'Out'}">${sign}</span><span>${esc(t.name)}<span class="ix-why">${esc(t.why)}</span></span></li>`;
     return `<div class="ix-chg-d"><span class="ix-nm">${esc(d.name)}</span><span class="ix-ld${moved ? ' ix-moved' : ''}">${ld}</span>${d.in.length || d.out.length ? `<ul>${d.in.map((t) => item('+', t)).join('')}${d.out.map((t) => item('−', t)).join('')}</ul>` : ''}</div>`;
   };
@@ -263,7 +263,7 @@ export function changes(c: Ctx): string {
   const first = order.slice(0, CHG_TOP);
   const rest = order.slice(CHG_TOP);
   const more = rest.length ? `<details class="ix-details ix-chg-more"><summary>Show the other ${rest.length} ${rest.length === 1 ? 'domain' : 'domains'} that changed</summary><div class="ix-chg-list">${rest.map(block).join('')}</div></details>` : '';
-  return `<div class="ix-chg-top"><div><span class="ix-small">Top five in ${esc(ch.from)}</span>${top(ch.top[0])}</div><div><span class="ix-small">Top five in ${esc(ch.to)}</span>${top(ch.top[1])}</div></div><div class="ix-chg-list">${first.map(block).join('')}</div>${more}`;
+  return `<div class="ix-chg-list">${first.map(block).join('')}</div>${more}`;
 }
 
 // ---- domain cards and the selected board ------------------------------------------------------------------------
@@ -277,7 +277,7 @@ export function domainsCaption(c: Ctx): string {
   for (const d of lv) if (d.rows[0]) leaders.set(d.rows[0].m, (leaders.get(d.rows[0].m) ?? 0) + 1);
   const most = [...leaders.entries()].sort((x, y) => y[1] - x[1])[0];
   const lead = most ? `${name(c, most[0])} leads ${most[1]} of ${lv.length} domains. ` : '';
-  return `${lead}Each board uses up to ${c.P.settings.perDomain} of the most cited tests in its domain.`;
+  return lead.trim() || 'No domain has a board yet.';
 }
 function card(c: Ctx, d: Domain, current: string): string {
   if (d.thin)
@@ -373,11 +373,10 @@ export function modelsCaption(c: Ctx, m: string): string {
   const pa = P.place[m];
   const lv = live(P);
   const ids = pa ? Object.keys(pa).filter((k) => lv.some((d) => d.id === k)) : [];
-  const base = 'We rank each model in every domain against models from the past year.';
-  if (ids.length < 4) return base;
+  if (ids.length < 4) return '';
   const best = ids.reduce((x, y) => (pa[y].rank < pa[x].rank ? y : x));
   const worst = ids.reduce((x, y) => (pa[y].rank / pa[y].of > pa[x].rank / pa[x].of ? y : x));
-  return `${name(c, m)} is ${ord(pa[best].rank)} in ${low(P, best)} but ${ord(pa[worst].rank)} of ${pa[worst].of} in ${low(P, worst)}. ${base}`;
+  return `${name(c, m)} is ${ord(pa[best].rank)} in ${low(P, best)} but ${ord(pa[worst].rank)} of ${pa[worst].of} in ${low(P, worst)}.`;
 }
 export function chips(c: Ctx, m: string): string {
   return c.P.profile.map((x) => `<button type="button" class="ix-chip" data-m="${esc(x)}" aria-pressed="${x === m}">${mark(c, labOf(c, x))}${esc(name(c, x))}</button>`).join('');
@@ -451,7 +450,7 @@ export const RANK_TOP = 25;
 export function testsCaption(c: Ctx): string {
   const t = c.P.ranking[0];
   if (!t) return '';
-  return `${t.name} tops the list: ${t.launchLabs} labs cited it in launch posts and ${t.cardLabs} in system cards in the year before ${humanDate(c.P.cutoff)}. We rank test families by how much labs and independent boards use them.`;
+  return `${t.name} tops the list: ${t.launchLabs} labs cited it in launch posts and ${t.cardLabs} in system cards in the year before ${humanDate(c.P.cutoff)}.`;
 }
 export function ranking(c: Ctx, open: boolean): string {
   const P = c.P;
