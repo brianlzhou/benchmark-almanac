@@ -45,7 +45,7 @@ const { rows, start } = Astro.props;
             data-added={addedWindows(s)}
             data-code={s.b.links?.repo ? 'yes' : ''}
             data-review={reviewTokens([s.b.id, ...prev.map((p) => p.b.id)])}
-            data-review-own={prev.length ? reviewTokens([s.b.id]) : undefined}
+            data-review-own={prev.length ? (reviewTokens([s.b.id]) ?? '') : undefined}
             data-text={[...(s.b.aliases ?? []), ...prev.map((p) => p.b.name), facetWords(s.b.id)].join(' ').trim().toLowerCase() || undefined}
           >
             <td class="nm">
