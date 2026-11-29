@@ -5,7 +5,7 @@ const OWNER = "katostevenmubiru";
 const SLUG = "sovereign-africa-benchmarks";
 
 const board: Leaderboard = {
-  benchmark: "ugandan-cultural-context-benchmark",
+  benchmark: "uganda-cultural-and-cognitive-benchmark",
   url: `https://www.kaggle.com/benchmarks/${OWNER}/${SLUG}`,
   feed: kaggleFeed(OWNER, SLUG),
   terms: KAGGLE_TERMS,
