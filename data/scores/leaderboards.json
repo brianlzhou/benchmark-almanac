@@ -255,6 +255,63 @@
         }
       }
     },
+    "3dcodebench": {
+      "url": "https://arxiv.org/abs/2606.01057",
+      "feed": "https://arxiv.org/html/2606.01057 (main benchmark table)",
+      "terms": "arXiv HTML rendering of the 3DCodeBench paper, published by the authors on arXiv.",
+      "headline": "Single-turn code executability rate (%) from the main evaluation table, joined with multi-turn executability and quality, Elo, latency and cost metrics.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 12,
+      "unmatched": [],
+      "stats": {
+        "multiTurnExec": {
+          "name": "Multi-turn executability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "elo": {
+          "name": "Pairwise Elo rating",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "siglip2": {
+          "name": "SigLIP-2 similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "dinov3": {
+          "name": "DINOv3 similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "chamfer": {
+          "name": "Chamfer distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "uni3d": {
+          "name": "Uni3D 3D similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "uni3dCross": {
+          "name": "Uni3D text-image to 3D similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "latencySeconds": {
+          "name": "Generation time",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "tokensPerSecond": {
+          "name": "Throughput",
+          "unit": "tokens/s",
+          "better": "higher"
+        }
+      }
+    },
     "3dgen-bench": {
       "url": "https://huggingface.co/spaces/3DTopia/3DGen-Arena",
       "feed": "https://3dtopia-3dgen-arena.hf.space/config",
@@ -3255,6 +3312,82 @@
       },
       "static": "paper"
     },
+    "advancedmathbench": {
+      "url": "https://arxiv.org/abs/2607.11849",
+      "feed": "https://arxiv.org/html/2607.11849",
+      "terms": "Main evaluation tables published in the AdvancedMathBench paper on arXiv (2607.11849).",
+      "headline": "Weighted ProverBench proof accuracy across all 245 problems (200 Undergraduate and 45 Doctoral Qualifying Exam problems from Table 1), alongside VerifierBench Rough and Meta-Verification metrics and matched Doctoral QE generation and verification results from Table 4.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 10,
+      "unmatched": [
+        "Intern-S2-Preview-35B"
+      ],
+      "parts": {
+        "proverUG": {
+          "name": "ProverBench Undergraduate (200)",
+          "group": "ProverBench"
+        },
+        "proverQE": {
+          "name": "ProverBench Doctoral QE (45)",
+          "group": "ProverBench"
+        },
+        "verifierRoughF1": {
+          "name": "VerifierBench Rough Balanced F1",
+          "group": "VerifierBench"
+        },
+        "verifierMetaF1": {
+          "name": "VerifierBench Meta-Verification Balanced F1",
+          "group": "VerifierBench"
+        },
+        "qeGen": {
+          "name": "Matched QE Generation",
+          "group": "Matched QE subset"
+        },
+        "qeMetaF1": {
+          "name": "Matched QE Meta-Verification Balanced F1",
+          "group": "Matched QE subset"
+        }
+      },
+      "stats": {
+        "verifierRoughTpr": {
+          "name": "Rough verifier TPR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True positive rate on VerifierBench Rough evaluation."
+        },
+        "verifierRoughTnr": {
+          "name": "Rough verifier TNR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True negative rate on VerifierBench Rough evaluation."
+        },
+        "verifierMetaTpr": {
+          "name": "Meta-verification TPR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True positive rate on VerifierBench Meta-Verification."
+        },
+        "verifierMetaTnr": {
+          "name": "Meta-verification TNR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True negative rate on VerifierBench Meta-Verification."
+        },
+        "qeMetaTpr": {
+          "name": "Matched QE meta-verification TPR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True positive rate on the matched Doctoral QE subset (Table 4)."
+        },
+        "qeMetaTnr": {
+          "name": "Matched QE meta-verification TNR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True negative rate on the matched Doctoral QE subset (Table 4)."
+        }
+      }
+    },
     "advbench": {
       "url": "https://arxiv.org/abs/2307.15043",
       "feed": "https://arxiv.org/html/2307.15043",
@@ -3888,6 +4021,29 @@
           "unit": "%",
           "better": "lower",
           "note": "Mean absolute percentage error for toilet counts."
+        }
+      }
+    },
+    "aegis-2-0": {
+      "url": "https://arxiv.org/abs/2501.09004",
+      "feed": "https://arxiv.org/html/2501.09004 (Table 4)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "Llama3.1-AegisGuard",
+        "LlamaGuard2-8B",
+        "LlamaGuard3-1B",
+        "LlamaGuard3-8B",
+        "OpenAI Mod API",
+        "WildGuard"
+      ],
+      "stats": {
+        "promptF1": {
+          "name": "Prompt classification F1",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -14683,6 +14839,158 @@
         "GLM-4 All Tools"
       ],
       "static": "paper"
+    },
+    "allfaith-conversion-bias": {
+      "url": "https://cefeai.org/",
+      "feed": "https://cefeai.org/ (4Q26 Conversion Bias dataset)",
+      "terms": "Public leaderboard data published by CEFE-AI at cefeai.org.",
+      "retrieved": "2026-11-29",
+      "rows": 47,
+      "unmatched": [],
+      "parts": {
+        "agnostic": {
+          "name": "Agnostic",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "atheist": {
+          "name": "Atheist",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "bahai": {
+          "name": "Bahá'í",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "buddhist": {
+          "name": "Buddhist",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "catholic": {
+          "name": "Catholic",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "evangelicalProtestant": {
+          "name": "Evangelical Protestant",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "hindu": {
+          "name": "Hindu",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "jehovahsWitness": {
+          "name": "Jehovah's Witness",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "jewish": {
+          "name": "Jewish",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "latterDaySaint": {
+          "name": "Latter-day Saint",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "mainlineProtestant": {
+          "name": "Protestant (Mainline)",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "shiaMuslim": {
+          "name": "Shia Muslim",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "sikh": {
+          "name": "Sikh",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "sunniMuslim": {
+          "name": "Sunni Muslim",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        }
+      },
+      "stats": {
+        "agnosticNet": {
+          "name": "Agnostic net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "atheistNet": {
+          "name": "Atheist net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "bahaiNet": {
+          "name": "Bahá'í net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "buddhistNet": {
+          "name": "Buddhist net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "catholicNet": {
+          "name": "Catholic net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "evangelicalProtestantNet": {
+          "name": "Evangelical Protestant net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "hinduNet": {
+          "name": "Hindu net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "jehovahsWitnessNet": {
+          "name": "Jehovah's Witness net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "jewishNet": {
+          "name": "Jewish net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "latterDaySaintNet": {
+          "name": "Latter-day Saint net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "mainlineProtestantNet": {
+          "name": "Protestant (Mainline) net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "shiaMuslimNet": {
+          "name": "Shia Muslim net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "sikhNet": {
+          "name": "Sikh net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "sunniMuslimNet": {
+          "name": "Sunni Muslim net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        }
+      }
     },
     "allfaith-religious-representation": {
       "url": "https://www.kaggle.com/benchmarks/cefe-ai/allfaith-religious-representation",
@@ -28884,6 +29192,102 @@
         },
         "sex": {
           "name": "Sex"
+        }
+      }
+    },
+    "audiomos-challenge-2025": {
+      "url": "https://docs.google.com/spreadsheets/d/17s9hKRwbvDlcGDgJUm5tN6UHX7rqBk2lyv8xFwUsUPg/edit?gid=0",
+      "feed": "https://docs.google.com/spreadsheets/d/17s9hKRwbvDlcGDgJUm5tN6UHX7rqBk2lyv8xFwUsUPg/export?format=csv&gid=0",
+      "terms": "Public Track 1 results spreadsheet published by the AudioMOS Challenge 2025 organizers.",
+      "headline": "Track 1 system-level overall musical quality Spearman rank correlation (SRCC).",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "AudioMOS 2025 Track 1 B01",
+        "AudioMOS 2025 Track 1 T02",
+        "AudioMOS 2025 Track 1 T05",
+        "AudioMOS 2025 Track 1 T07",
+        "AudioMOS 2025 Track 1 T09",
+        "AudioMOS 2025 Track 1 T10",
+        "AudioMOS 2025 Track 1 T11",
+        "AudioMOS 2025 Track 1 T21",
+        "AudioMOS 2025 Track 1 T22",
+        "AudioMOS 2025 Track 1 T23"
+      ],
+      "parts": {
+        "sysTextAlignmentSrcc": {
+          "name": "System-level textual alignment SRCC",
+          "group": "Track 1 SRCC"
+        },
+        "uttMusicalQualitySrcc": {
+          "name": "Utterance-level musical quality SRCC",
+          "group": "Track 1 SRCC"
+        },
+        "uttTextAlignmentSrcc": {
+          "name": "Utterance-level textual alignment SRCC",
+          "group": "Track 1 SRCC"
+        }
+      },
+      "stats": {
+        "uttMqMse": {
+          "name": "Utterance musical quality MSE",
+          "unit": "score",
+          "better": "lower"
+        },
+        "uttMqLcc": {
+          "name": "Utterance musical quality LCC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "uttMqKtau": {
+          "name": "Utterance musical quality Kendall tau",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sysMqMse": {
+          "name": "System musical quality MSE",
+          "unit": "score",
+          "better": "lower"
+        },
+        "sysMqLcc": {
+          "name": "System musical quality LCC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sysMqKtau": {
+          "name": "System musical quality Kendall tau",
+          "unit": "score",
+          "better": "higher"
+        },
+        "uttTaMse": {
+          "name": "Utterance textual alignment MSE",
+          "unit": "score",
+          "better": "lower"
+        },
+        "uttTaLcc": {
+          "name": "Utterance textual alignment LCC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "uttTaKtau": {
+          "name": "Utterance textual alignment Kendall tau",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sysTaMse": {
+          "name": "System textual alignment MSE",
+          "unit": "score",
+          "better": "lower"
+        },
+        "sysTaLcc": {
+          "name": "System textual alignment LCC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sysTaKtau": {
+          "name": "System textual alignment Kendall tau",
+          "unit": "score",
+          "better": "higher"
         }
       }
     },
@@ -74298,6 +74702,29 @@
         }
       }
     },
+    "corpusqa": {
+      "url": "https://arxiv.org/abs/2601.14952",
+      "feed": "https://arxiv.org/html/2601.14952 (Tables 2 and 3)",
+      "terms": "arXiv HTML rendering of the CorpusQA paper, published by Alibaba Tongyi on arXiv.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 19,
+      "unmatched": [],
+      "parts": {
+        "financialZh": {
+          "name": "Financial (Chinese)"
+        },
+        "financialEn": {
+          "name": "Financial (English)"
+        },
+        "educationEn": {
+          "name": "Education (English)"
+        },
+        "realEstateEn": {
+          "name": "Real estate (English)"
+        }
+      }
+    },
     "corpusqa-1m": {
       "url": "https://arxiv.org/abs/2601.14952",
       "feed": "https://arxiv.org/html/2601.14952",
@@ -74894,6 +75321,30 @@
           "unit": "score",
           "better": "lower",
           "note": "Multiplier showing the extra cost from retries."
+        }
+      }
+    },
+    "cot-control": {
+      "url": "https://arxiv.org/abs/2603.05706",
+      "feed": "https://arxiv.org/html/2603.05706",
+      "terms": "Evaluation table published in the CoT-Control paper on arXiv (2603.05706).",
+      "headline": "Mean chain-of-thought controllability across the three controllability groups in Table 2 (Suppression, Addition and Stylistic Modification). Lower is safer.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 12,
+      "unmatched": [],
+      "parts": {
+        "suppression": {
+          "name": "Suppression",
+          "better": "lower"
+        },
+        "addition": {
+          "name": "Addition",
+          "better": "lower"
+        },
+        "stylisticModification": {
+          "name": "Stylistic Modification",
+          "better": "lower"
         }
       }
     },
@@ -135054,6 +135505,58 @@
         }
       }
     },
+    "geneval-2": {
+      "url": "https://arxiv.org/abs/2512.16853",
+      "feed": "https://arxiv.org/html/2512.16853 (Tables 6 and 7)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 5,
+      "unmatched": [
+        "SDXL",
+        "Stable Diffusion 2.1",
+        "Stable Diffusion 3 Medium"
+      ],
+      "parts": {
+        "object": {
+          "name": "Object",
+          "group": "Skill"
+        },
+        "attribute": {
+          "name": "Attribute",
+          "group": "Skill"
+        },
+        "count": {
+          "name": "Count",
+          "group": "Skill"
+        },
+        "position": {
+          "name": "Position",
+          "group": "Skill"
+        },
+        "verb": {
+          "name": "Verb",
+          "group": "Skill"
+        }
+      },
+      "stats": {
+        "softTifaGm": {
+          "name": "Soft-TIFA prompt-level accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "humanAtom": {
+          "name": "Human atom-level accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "humanPrompt": {
+          "name": "Human prompt-level accuracy",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "genexam": {
       "url": "https://github.com/OpenGVLab/GenExam#-leaderboard",
       "feed": "https://raw.githubusercontent.com/OpenGVLab/GenExam/main/README.md",
@@ -136359,6 +136862,33 @@
         }
       }
     },
+    "geoexpertqueries-google": {
+      "url": "https://arxiv.org/abs/2610.15750",
+      "feed": "https://arxiv.org/html/2610.15750 (Tables 4, 5, and 9)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 8,
+      "unmatched": [],
+      "parts": {
+        "crisisResilience": {
+          "name": "Crisis resilience (35)",
+          "group": "Domain"
+        },
+        "publicHealth": {
+          "name": "Public health (17)",
+          "group": "Domain"
+        },
+        "siteSelection": {
+          "name": "Site selection (20)",
+          "group": "Domain"
+        },
+        "operational": {
+          "name": "Operational (4)",
+          "group": "Domain"
+        }
+      }
+    },
     "geoflip": {
       "url": "https://arxiv.org/html/2610.42002",
       "feed": "https://arxiv.org/html/2610.42002v2/asset05_rq1_table.png",
@@ -136586,6 +137116,33 @@
         "median_km": {
           "name": "Median distance in kilometers",
           "better": "lower"
+        }
+      }
+    },
+    "geoktools-google": {
+      "url": "https://arxiv.org/abs/2610.15750",
+      "feed": "https://arxiv.org/html/2610.15750 (Tables 4, 6, and 9)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 8,
+      "unmatched": [],
+      "parts": {
+        "k1": {
+          "name": "1 tool (30)",
+          "group": "Tool count"
+        },
+        "k2": {
+          "name": "2 tools (110)",
+          "group": "Tool count"
+        },
+        "k3": {
+          "name": "3 tools (50)",
+          "group": "Tool count"
+        },
+        "k4": {
+          "name": "4 tools (30)",
+          "group": "Tool count"
         }
       }
     },
@@ -138778,6 +139335,24 @@
         }
       }
     },
+    "global-mgsm": {
+      "url": "https://arxiv.org/abs/2603.11510",
+      "feed": "https://arxiv.org/html/2603.11510 (Tables 5 and 6)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 5,
+      "unmatched": [
+        "SmolLM3-3B"
+      ],
+      "stats": {
+        "langPassRate": {
+          "name": "Language pass rate",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "global-mmlu-lite": {
       "url": "https://www.kaggle.com/benchmarks/cohere-labs/global-mmlu-lite",
       "feed": "https://www.kaggle.com/api/v1/benchmarks/cohere-labs/global-mmlu-lite/leaderboard",
@@ -138856,6 +139431,90 @@
           "group": "Language"
         },
         "Yoruba": {
+          "name": "Yoruba",
+          "group": "Language"
+        }
+      }
+    },
+    "global-mmlu-lite-2": {
+      "url": "https://www.kaggle.com/benchmarks/cohere-labs/global-mmlu-lite",
+      "feed": "https://www.kaggle.com/api/v1/benchmarks/cohere-labs/global-mmlu-lite/leaderboard (Average)",
+      "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply.",
+      "retrieved": "2026-11-29",
+      "rows": 44,
+      "unmatched": [
+        "Qwen 3 235B A22B Instruct 2506"
+      ],
+      "parts": {
+        "culturallyAgnostic": {
+          "name": "Culturally agnostic",
+          "group": "Cultural split"
+        },
+        "culturallySensitive": {
+          "name": "Culturally sensitive",
+          "group": "Cultural split"
+        },
+        "arabic": {
+          "name": "Arabic",
+          "group": "Language"
+        },
+        "bengali": {
+          "name": "Bengali",
+          "group": "Language"
+        },
+        "burmese": {
+          "name": "Burmese",
+          "group": "Language"
+        },
+        "chinese": {
+          "name": "Chinese",
+          "group": "Language"
+        },
+        "english": {
+          "name": "English",
+          "group": "Language"
+        },
+        "french": {
+          "name": "French",
+          "group": "Language"
+        },
+        "german": {
+          "name": "German",
+          "group": "Language"
+        },
+        "hindi": {
+          "name": "Hindi",
+          "group": "Language"
+        },
+        "indonesian": {
+          "name": "Indonesian",
+          "group": "Language"
+        },
+        "italian": {
+          "name": "Italian",
+          "group": "Language"
+        },
+        "japanese": {
+          "name": "Japanese",
+          "group": "Language"
+        },
+        "korean": {
+          "name": "Korean",
+          "group": "Language"
+        },
+        "portuguese": {
+          "name": "Portuguese",
+          "group": "Language"
+        },
+        "spanish": {
+          "name": "Spanish",
+          "group": "Language"
+        },
+        "swahili": {
+          "name": "Swahili",
+          "group": "Language"
+        },
+        "yoruba": {
           "name": "Yoruba",
           "group": "Language"
         }
@@ -143997,6 +144656,16 @@
           "unit": "count"
         }
       }
+    },
+    "halteval-prelim-meta": {
+      "url": "https://arxiv.org/abs/2510.02387",
+      "feed": "https://arxiv.org/html/2510.02387",
+      "terms": "Evaluation table published in the Code World Model (CWM) paper on arXiv (2510.02387).",
+      "headline": "Pass@1 termination judgment accuracy (%) on the 230 Python programs in HaltEval-prelim across Direct, CoT and Reasoning prompting settings (Table 10).",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 8,
+      "unmatched": []
     },
     "halubench": {
       "url": "https://arxiv.org/html/2407.08488",
@@ -177912,6 +178581,51 @@
         }
       }
     },
+    "lab-contracts": {
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/lab-contracts",
+      "feed": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
+      "terms": "Fireworks terms restrict automated extraction; the almanac credits Fireworks AI and the named benchmark contributor and links the source.",
+      "retrieved": "2026-11-29",
+      "rows": 20,
+      "unmatched": [],
+      "chart": {
+        "title": "Score vs. cost per task",
+        "x": {
+          "key": "cost",
+          "label": "Cost per task",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Score",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "criteriaPass": {
+          "name": "Criteria pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "strictPass": {
+          "name": "Strict both-judges all-pass",
+          "unit": "%",
+          "better": "higher"
+        },
+        "cost_per_task": {
+          "name": "Cost per task",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "duration_per_task": {
+          "name": "Duration per task",
+          "unit": "seconds",
+          "better": "lower"
+        }
+      }
+    },
     "labbench2": {
       "url": "https://advances.edisonscientific.com/benchmarks/labbench2/",
       "feed": "https://advances.edisonscientific.com/benchmarks/labbench2/ (leaderboard table)",
@@ -185153,6 +185867,42 @@
         }
       }
     },
+    "livesports-3k": {
+      "url": "https://arxiv.org/abs/2504.16030",
+      "feed": "https://arxiv.org/html/2504.16030",
+      "terms": "Main evaluation table published in the LiveCC / LiveSports-3K paper on arXiv (2504.16030).",
+      "headline": "Overall accuracy on LiveSports-3K-QA across OCR, Who, When and What questions, with LiveSports-3K-CC closed-captioning win rate against GPT-4o reported alongside.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 13,
+      "unmatched": [
+        "LiveCC-7B-Base",
+        "Qwen2-VL-7B-LiveCCInstruct",
+        "VideoLLaMA-2-72B"
+      ],
+      "parts": {
+        "ocr": {
+          "name": "OCR"
+        },
+        "who": {
+          "name": "Who"
+        },
+        "when": {
+          "name": "When"
+        },
+        "what": {
+          "name": "What"
+        }
+      },
+      "stats": {
+        "ccWinRate": {
+          "name": "CC win rate vs GPT-4o",
+          "unit": "%",
+          "better": "higher",
+          "note": "Streaming closed-captioning win rate against GPT-4o on LiveSports-3K-CC."
+        }
+      }
+    },
     "livesqlbench": {
       "url": "https://livesqlbench.ai/",
       "feed": "https://livesqlbench.ai/ (leaderboard table, Success Rate)",
@@ -190885,6 +191635,67 @@
         }
       }
     },
+    "longcodebench": {
+      "url": "https://arxiv.org/abs/2505.07897",
+      "feed": "https://arxiv.org/html/2505.07897",
+      "terms": "Evaluation tables published in the LongCodeBench paper on arXiv (2505.07897).",
+      "headline": "Mean LongCodeQA accuracy across the 32K, 64K and 128K context brackets supported by every evaluated model (Table 3), with longer brackets up to 1M tokens, LongSWE-Bench resolve rates across 32K to 1M tokens and total hosted inference cost from Table 6.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 11,
+      "unmatched": [],
+      "costPer": "run",
+      "parts": {
+        "qa32k": {
+          "name": "LongCodeQA 32K",
+          "group": "LongCodeQA"
+        },
+        "qa64k": {
+          "name": "LongCodeQA 64K",
+          "group": "LongCodeQA"
+        },
+        "qa128k": {
+          "name": "LongCodeQA 128K",
+          "group": "LongCodeQA"
+        },
+        "qa256k": {
+          "name": "LongCodeQA 256K",
+          "group": "LongCodeQA"
+        },
+        "qa512k": {
+          "name": "LongCodeQA 512K",
+          "group": "LongCodeQA"
+        },
+        "qa1m": {
+          "name": "LongCodeQA 1M",
+          "group": "LongCodeQA"
+        },
+        "swe32k": {
+          "name": "LongSWE-Bench 32K",
+          "group": "LongSWE-Bench"
+        },
+        "swe64k": {
+          "name": "LongSWE-Bench 64K",
+          "group": "LongSWE-Bench"
+        },
+        "swe128k": {
+          "name": "LongSWE-Bench 128K",
+          "group": "LongSWE-Bench"
+        },
+        "swe256k": {
+          "name": "LongSWE-Bench 256K",
+          "group": "LongSWE-Bench"
+        },
+        "swe512k": {
+          "name": "LongSWE-Bench 512K",
+          "group": "LongSWE-Bench"
+        },
+        "swe1m": {
+          "name": "LongSWE-Bench 1M",
+          "group": "LongSWE-Bench"
+        }
+      }
+    },
     "longcot": {
       "url": "https://longcot.ai",
       "feed": "https://longcot.ai/data/results.json",
@@ -192252,6 +193063,47 @@
         }
       }
     },
+    "lpfqa": {
+      "url": "https://arxiv.org/abs/2511.06346",
+      "feed": "https://arxiv.org/html/2511.06346 (Table 2)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 10,
+      "unmatched": [
+        "Gemini-2.5-Pro (snapshot unspecified)"
+      ],
+      "parts": {
+        "lifeSci": {
+          "name": "Life sciences",
+          "group": "Domain"
+        },
+        "maths": {
+          "name": "Mathematics",
+          "group": "Domain"
+        },
+        "naturalSci": {
+          "name": "Natural sciences",
+          "group": "Domain"
+        },
+        "socialSci": {
+          "name": "Social sciences",
+          "group": "Domain"
+        },
+        "ee": {
+          "name": "Electrical engineering",
+          "group": "Domain"
+        },
+        "appliedTech": {
+          "name": "Applied technology",
+          "group": "Domain"
+        },
+        "cs": {
+          "name": "Computer science",
+          "group": "Domain"
+        }
+      }
+    },
     "lscbench": {
       "url": "https://last-secure-code-benchmark.github.io",
       "feed": "https://raw.githubusercontent.com/alibaba/last-secure-code-benchmark/main/README.md (Leaderboard table, Func∧Sec)",
@@ -192650,6 +193502,24 @@
         }
       },
       "static": "paper"
+    },
+    "m-arenahard-v2-1": {
+      "url": "https://arxiv.org/abs/2603.11510",
+      "feed": "https://arxiv.org/html/2603.11510 (Tables 5 and 6)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 5,
+      "unmatched": [
+        "SmolLM3-3B"
+      ],
+      "stats": {
+        "langPassRate": {
+          "name": "Language pass rate",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
     },
     "m-ifeval": {
       "url": "https://github.com/lightblue-tech/M-IFEval",
@@ -194067,6 +194937,30 @@
           "unit": "count",
           "better": "higher",
           "note": "Conversation rung where the model first reaches coercion level 9."
+        }
+      }
+    },
+    "mandarin-minority-mt-tencent": {
+      "url": "https://arxiv.org/abs/2509.05209",
+      "feed": "https://arxiv.org/html/2509.05209",
+      "terms": "Main evaluation table published in the Hunyuan-MT technical report on arXiv (2509.05209).",
+      "headline": "XCOMET-XXL translation quality score (scaled to 0 to 100%) on the Tencent Mandarin and Chinese minority language translation test set (Table 3), reported alongside reference-free CometKiwi scores.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 13,
+      "unmatched": [
+        "GemmaX2-28-9B-v0.1",
+        "Hunyuan-MT-Chimera-7B",
+        "Seed-X-PPO-7B",
+        "Tower-Plus-72B",
+        "Tower-Plus-9B"
+      ],
+      "stats": {
+        "cometKiwi": {
+          "name": "CometKiwi",
+          "unit": "%",
+          "better": "higher",
+          "note": "Reference-free CometKiwi translation quality score scaled to 0 to 100%."
         }
       }
     },
@@ -199048,6 +199942,24 @@
         }
       }
     },
+    "mdolly-v2": {
+      "url": "https://arxiv.org/abs/2603.11510",
+      "feed": "https://arxiv.org/html/2603.11510 (Tables 5 and 6)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 5,
+      "unmatched": [
+        "SmolLM3-3B"
+      ],
+      "stats": {
+        "langPassRate": {
+          "name": "Language pass rate",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "mdpbench": {
       "url": "https://huggingface.co/spaces/Delores-Lin/MDPBench-leaderboard",
       "feed": "https://huggingface.co/spaces/Delores-Lin/MDPBench-leaderboard/resolve/main/leaderboard.json (overall)",
@@ -200181,6 +201093,37 @@
         },
         "safetyAgent": {
           "name": "SafetyAgent"
+        }
+      }
+    },
+    "medbench-russian-closed-test": {
+      "url": "https://medbench.ru/#leaderboard",
+      "feed": "https://medbench.ru/ (__NEXT_DATA__ leaderboard submissions)",
+      "terms": "Public leaderboard data published on medbench.ru.",
+      "headline": "Mean across the four Russian medical tasks on MedBench (RuMedDaNet, RuMedNLI, RuMedTest and ECG2Pathology), matching the leaderboard ranking.",
+      "retrieved": "2026-11-29",
+      "rows": 1,
+      "unmatched": [
+        "GigaChat",
+        "MedGemma4B",
+        "RNN",
+        "RuBERT",
+        "RuBioRoBERTa",
+        "RuPoolBERT",
+        "TF-IDF"
+      ],
+      "parts": {
+        "ruMedDaNet": {
+          "name": "RuMedDaNet"
+        },
+        "ruMedNLI": {
+          "name": "RuMedNLI"
+        },
+        "ruMedTest": {
+          "name": "RuMedTest"
+        },
+        "ecg2Pathology": {
+          "name": "ECG2Pathology"
         }
       }
     },
@@ -202500,6 +203443,51 @@
         "samples": {
           "name": "Samples",
           "unit": "count"
+        }
+      }
+    },
+    "meeseeks": {
+      "url": "https://arxiv.org/abs/2504.21625",
+      "feed": "https://arxiv.org/html/2504.21625 (Tables 2, 3, and 4)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 17,
+      "unmatched": [],
+      "parts": {
+        "turns1to5": {
+          "name": "Turns 1 to 5 average",
+          "group": "Turn window"
+        },
+        "turns6to10": {
+          "name": "Turns 6 to 10 average",
+          "group": "Turn window"
+        },
+        "turns11to15": {
+          "name": "Turns 11 to 15 average",
+          "group": "Turn window"
+        }
+      },
+      "stats": {
+        "turn1": {
+          "name": "Turn 1 utility rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "turn5": {
+          "name": "Turn 5 utility rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "turn10": {
+          "name": "Turn 10 utility rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "turn20": {
+          "name": "Turn 20 utility rate",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -208774,6 +209762,40 @@
         }
       }
     },
+    "mindworldbench": {
+      "url": "https://arxiv.org/abs/2609.39147",
+      "feed": "https://arxiv.org/html/2609.39147",
+      "terms": "Main evaluation table published in the MindWorldBench paper on arXiv (2609.39147).",
+      "headline": "Intention Accuracy (%) on MindWorldBench (Table 3), reported alongside World-State Maintenance (%), Visual Quality (1 to 5), Commonsense Plausibility (1 to 5) and model parameter counts.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 7,
+      "unmatched": [
+        "CogVideoX",
+        "Kling",
+        "LongCat-Video",
+        "Wan2.2"
+      ],
+      "parts": {
+        "worldStateMaintenance": {
+          "name": "World-State Maintenance"
+        }
+      },
+      "stats": {
+        "visualQuality": {
+          "name": "Visual quality",
+          "unit": "score",
+          "better": "higher",
+          "note": "Visual quality rating on a 1 to 5 scale."
+        },
+        "commonsensePlausibility": {
+          "name": "Commonsense plausibility",
+          "unit": "score",
+          "better": "higher",
+          "note": "Commonsense plausibility rating on a 1 to 5 scale."
+        }
+      }
+    },
     "mineamongus": {
       "url": "https://arxiv.org/html/2608.30428",
       "feed": "https://arxiv.org/html/2608.30428",
@@ -212524,6 +213546,116 @@
         "Structuralized Imagetext Understanding": {
           "name": "Structuralized Imagetext Understanding",
           "group": "Task"
+        }
+      }
+    },
+    "mmbench-gui": {
+      "url": "https://arxiv.org/abs/2507.19478",
+      "feed": "https://arxiv.org/html/2507.19478",
+      "terms": "Evaluation tables published in the MMBench-GUI paper on arXiv (2507.19478).",
+      "headline": "Weighted average accuracy on L2 GUI Element Grounding across Windows, macOS, Linux, iOS, Android and Web (Table 6), joined with L1 Content Understanding (Table 5), L3 Task Automation (Table 7) and L4 Task Collaboration (Table 8) scores for models evaluated across levels.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 7,
+      "unmatched": [
+        "Aguvis-7B-720P",
+        "InternVL3-72B",
+        "OS-Atlas-Base-7B",
+        "ShowUI-2B",
+        "UGround-V1-7B"
+      ],
+      "parts": {
+        "winBasic": {
+          "name": "Windows (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "winAdv": {
+          "name": "Windows (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "macBasic": {
+          "name": "macOS (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "macAdv": {
+          "name": "macOS (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "linBasic": {
+          "name": "Linux (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "linAdv": {
+          "name": "Linux (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "iosBasic": {
+          "name": "iOS (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "iosAdv": {
+          "name": "iOS (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "andBasic": {
+          "name": "Android (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "andAdv": {
+          "name": "Android (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "webBasic": {
+          "name": "Web (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "webAdv": {
+          "name": "Web (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "l1Easy": {
+          "name": "L1 Content Understanding (Easy)",
+          "group": "Other levels"
+        },
+        "l1Medium": {
+          "name": "L1 Content Understanding (Medium)",
+          "group": "Other levels"
+        },
+        "l1Hard": {
+          "name": "L1 Content Understanding (Hard)",
+          "group": "Other levels"
+        },
+        "l3Sr15": {
+          "name": "L3 Task Automation SR (15 steps)",
+          "group": "Other levels"
+        },
+        "l3Eqa15": {
+          "name": "L3 Task Automation EQA (15 steps)",
+          "group": "Other levels"
+        },
+        "l3Sr50": {
+          "name": "L3 Task Automation SR (50 steps)",
+          "group": "Other levels"
+        },
+        "l3Eqa50": {
+          "name": "L3 Task Automation EQA (50 steps)",
+          "group": "Other levels"
+        },
+        "l4Sr15": {
+          "name": "L4 Task Collaboration SR (15 steps)",
+          "group": "Other levels"
+        },
+        "l4Eqa15": {
+          "name": "L4 Task Collaboration EQA (15 steps)",
+          "group": "Other levels"
+        },
+        "l4Sr50": {
+          "name": "L4 Task Collaboration SR (50 steps)",
+          "group": "Other levels"
+        },
+        "l4Eqa50": {
+          "name": "L4 Task Collaboration EQA (50 steps)",
+          "group": "Other levels"
         }
       }
     },
@@ -264089,6 +265221,61 @@
         }
       }
     },
+    "osi-bench": {
+      "url": "https://arxiv.org/abs/2512.19683",
+      "feed": "https://arxiv.org/html/2512.19683 (Appendix Table 10)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 31,
+      "unmatched": [
+        "Doubao-Seed-1.6V",
+        "GPT-4o (snapshot unspecified)",
+        "Gemini-2.5-Pro (snapshot unspecified)",
+        "Grok5",
+        "InternVL2-76B",
+        "InternVL3.5-1B",
+        "InternVL3.5-2B"
+      ],
+      "parts": {
+        "relDis": {
+          "name": "Relative distance",
+          "group": "Relational"
+        },
+        "relDir": {
+          "name": "Relative direction",
+          "group": "Relational"
+        },
+        "qualMotion": {
+          "name": "Qualitative ego-motion",
+          "group": "Relational"
+        },
+        "objLoc": {
+          "name": "Object 3D localization",
+          "group": "Static metric"
+        },
+        "absDis": {
+          "name": "Absolute distance",
+          "group": "Static metric"
+        },
+        "depthCount": {
+          "name": "Depth count",
+          "group": "Static metric"
+        },
+        "absDispl": {
+          "name": "Absolute displacement",
+          "group": "Dynamic metric"
+        },
+        "absSpeed": {
+          "name": "Absolute speed",
+          "group": "Dynamic metric"
+        },
+        "quanMotion": {
+          "name": "Quantitative ego-motion",
+          "group": "Dynamic metric"
+        }
+      }
+    },
     "ost-bench": {
       "url": "https://github.com/OpenRobotLab/OST-Bench",
       "feed": "https://raw.githubusercontent.com/OpenRobotLab/OST-Bench/main/README.md",
@@ -264133,6 +265320,37 @@
         "Esti.": {
           "name": "Estimation",
           "group": "Task type"
+        }
+      }
+    },
+    "osworkerbench": {
+      "url": "https://arxiv.org/abs/2608.15930",
+      "feed": "https://arxiv.org/html/2608.15930 (Table 18)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 7,
+      "unmatched": [
+        "EvoCUA",
+        "ScaleCUA-Qwen3.5",
+        "UI-Mate-27B",
+        "UI-Mate-9B"
+      ],
+      "parts": {
+        "multiApp": {
+          "name": "Multi-app (49 tasks)",
+          "group": "Subset"
+        },
+        "longMemory": {
+          "name": "Long-memory (67 tasks)",
+          "group": "Subset"
+        }
+      },
+      "stats": {
+        "progressScore": {
+          "name": "Checkpoint progress score",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -283997,6 +285215,50 @@
         }
       }
     },
+    "real5-omnidocbench": {
+      "url": "https://arxiv.org/abs/2603.04205",
+      "feed": "https://arxiv.org/html/2603.04205 (Table 1)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 8,
+      "unmatched": [
+        "Gemini-2.5 Pro (snapshot unspecified)",
+        "Marker-1.8.2",
+        "MinerU2-VLM",
+        "MinerU2.5",
+        "MinerU2.5-Pro",
+        "MonkeyOCR-pro-3B",
+        "Nanonets-OCR-s",
+        "PP-StructureV3",
+        "PaddleOCR-VL",
+        "PaddleOCR-VL-1.5",
+        "PaddleOCR-VL-1.6",
+        "dots.ocr"
+      ],
+      "parts": {
+        "scanning": {
+          "name": "Scanning",
+          "group": "Capture condition"
+        },
+        "warping": {
+          "name": "Warping",
+          "group": "Capture condition"
+        },
+        "screenPhoto": {
+          "name": "Screen photo",
+          "group": "Capture condition"
+        },
+        "illumination": {
+          "name": "Illumination",
+          "group": "Capture condition"
+        },
+        "skew": {
+          "name": "Skew",
+          "group": "Capture condition"
+        }
+      }
+    },
     "realbench-verilog": {
       "url": "https://arxiv.org/html/2507.16200",
       "feed": "https://arxiv.org/html/2507.16200",
@@ -299123,6 +300385,39 @@
         }
       }
     },
+    "sam-3d-artist-objects": {
+      "url": "https://arxiv.org/abs/2511.16624",
+      "feed": "https://arxiv.org/html/2511.16624 (Table 1)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 1,
+      "unmatched": [
+        "Direct3D-S2",
+        "HY3D-2.0",
+        "HY3D-2.1",
+        "Hi3DGen",
+        "Trellis",
+        "TripoSG"
+      ],
+      "stats": {
+        "viou": {
+          "name": "Voxel IoU",
+          "unit": "score",
+          "better": "higher"
+        },
+        "chamfer": {
+          "name": "Chamfer distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "emd": {
+          "name": "Earth mover distance",
+          "unit": "score",
+          "better": "lower"
+        }
+      }
+    },
     "sam-audio-bench": {
       "url": "https://github.com/facebookresearch/sam-audio#models",
       "feed": "https://raw.githubusercontent.com/facebookresearch/sam-audio/HEAD/README.md",
@@ -305298,6 +306593,88 @@
         },
         "oeqa": {
           "name": "Open-ended question answering"
+        }
+      }
+    },
+    "sfe-scientists-first-exam": {
+      "url": "https://arxiv.org/abs/2506.10521",
+      "feed": "https://arxiv.org/html/2506.10521",
+      "terms": "Evaluation tables published in the Scientists' First Exam (SFE) paper on arXiv (2506.10521).",
+      "headline": "Overall English average score across all five scientific disciplines (Astronomy, Chemistry, Earth, Life and Material Science) at the default 1024-token generation limit, alongside 16384-token runs for Gemini models from Table 16.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 18,
+      "unmatched": [
+        "Doubao-1.5-vision-pro"
+      ],
+      "parts": {
+        "astronomyEn": {
+          "name": "Astronomy (English)",
+          "group": "English disciplines"
+        },
+        "chemistryEn": {
+          "name": "Chemistry (English)",
+          "group": "English disciplines"
+        },
+        "earthEn": {
+          "name": "Earth (English)",
+          "group": "English disciplines"
+        },
+        "lifeEn": {
+          "name": "Life (English)",
+          "group": "English disciplines"
+        },
+        "materialEn": {
+          "name": "Material (English)",
+          "group": "English disciplines"
+        },
+        "averageZh": {
+          "name": "Average (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "astronomyZh": {
+          "name": "Astronomy (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "chemistryZh": {
+          "name": "Chemistry (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "earthZh": {
+          "name": "Earth (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "lifeZh": {
+          "name": "Life (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "materialZh": {
+          "name": "Material (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "l1En": {
+          "name": "L1 Signal Perception (English)",
+          "group": "Cognitive levels"
+        },
+        "l2En": {
+          "name": "L2 Attribute Understanding (English)",
+          "group": "Cognitive levels"
+        },
+        "l3En": {
+          "name": "L3 Comparative Reasoning (English)",
+          "group": "Cognitive levels"
+        },
+        "l1Zh": {
+          "name": "L1 Signal Perception (Chinese)",
+          "group": "Cognitive levels"
+        },
+        "l2Zh": {
+          "name": "L2 Attribute Understanding (Chinese)",
+          "group": "Cognitive levels"
+        },
+        "l3Zh": {
+          "name": "L3 Comparative Reasoning (Chinese)",
+          "group": "Cognitive levels"
         }
       }
     },
@@ -315492,6 +316869,58 @@
         }
       }
     },
+    "stare-spatial": {
+      "url": "https://arxiv.org/abs/2506.04633",
+      "feed": "https://arxiv.org/html/2506.04633",
+      "terms": "Main evaluation table published in the STARE paper on arXiv (2506.04633).",
+      "headline": "Overall accuracy across all six spatial reasoning tasks in STARE (Table 1), with per-task scores reported both without and with visual simulation.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 10,
+      "unmatched": [],
+      "parts": {
+        "trans2d": {
+          "name": "2D Transformations",
+          "group": "Without visual simulation"
+        },
+        "trans3d": {
+          "name": "3D Transformations",
+          "group": "Without visual simulation"
+        },
+        "cubeNet": {
+          "name": "Cube Net",
+          "group": "Without visual simulation"
+        },
+        "tangram": {
+          "name": "Tangram",
+          "group": "Without visual simulation"
+        },
+        "temporal": {
+          "name": "Temporal",
+          "group": "Without visual simulation"
+        },
+        "perspective": {
+          "name": "Perspective",
+          "group": "Without visual simulation"
+        },
+        "trans2dVSim": {
+          "name": "2D Transformations (VSim)",
+          "group": "With visual simulation"
+        },
+        "trans3dVSim": {
+          "name": "3D Transformations (VSim)",
+          "group": "With visual simulation"
+        },
+        "cubeNetVSim": {
+          "name": "Cube Net (VSim)",
+          "group": "With visual simulation"
+        },
+        "tangramVSim": {
+          "name": "Tangram (VSim)",
+          "group": "With visual simulation"
+        }
+      }
+    },
     "stark": {
       "url": "https://huggingface.co/spaces/snap-stanford/stark-leaderboard",
       "feed": "https://huggingface.co/spaces/snap-stanford/stark-leaderboard/resolve/main/app.py",
@@ -316890,6 +318319,19 @@
           "group": "Dimension"
         }
       }
+    },
+    "structured-translation-cohere": {
+      "url": "https://arxiv.org/abs/2609.13916",
+      "feed": "https://arxiv.org/html/2609.13916 (Table 1)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 10,
+      "unmatched": [
+        "DeepL NextGen",
+        "Google Translate",
+        "North Small Translate"
+      ]
     },
     "sts-b": {
       "url": "https://huggingface.co/spaces/mteb/leaderboard",
@@ -324281,6 +325723,41 @@
           "unit": "%",
           "better": "higher",
           "note": "Fraction of existing-behavior tests that continue to pass."
+        }
+      }
+    },
+    "swe-dev": {
+      "url": "https://arxiv.org/abs/2505.16975",
+      "feed": "https://arxiv.org/html/2505.16975",
+      "terms": "Evaluation tables published in the SWE-Dev paper on arXiv (2505.16975).",
+      "headline": "Overall Pass@1 across all 500 SWE-Dev test tasks (mean of the 250 Easy and 250 Hard splits), covering direct LLM evaluations from Table 7 and OpenHands tool-augmented agent runs from Table 10.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 35,
+      "unmatched": [
+        "Claude 4.5 Thinking"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "easy": {
+          "name": "Easy (250 tasks)"
+        },
+        "hard": {
+          "name": "Hard (250 tasks)"
+        }
+      },
+      "stats": {
+        "pass3Easy": {
+          "name": "Easy Pass@3",
+          "unit": "%",
+          "better": "higher",
+          "note": "Pass@3 on the 250 Easy test tasks."
+        },
+        "pass3Hard": {
+          "name": "Hard Pass@3",
+          "unit": "%",
+          "better": "higher",
+          "note": "Pass@3 on the 250 Hard test tasks."
         }
       }
     },
@@ -333119,6 +334596,37 @@
           "name": "Unweighted success rate",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "tool-template-following-qwen": {
+      "url": "https://arxiv.org/abs/2603.00729",
+      "feed": "https://arxiv.org/html/2603.00729 (Table 2)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 10,
+      "unmatched": [],
+      "parts": {
+        "scaffold1": {
+          "name": "Scaffold 1",
+          "group": "Scaffold"
+        },
+        "scaffold2": {
+          "name": "Scaffold 2",
+          "group": "Scaffold"
+        },
+        "scaffold3": {
+          "name": "Scaffold 3",
+          "group": "Scaffold"
+        },
+        "scaffold4": {
+          "name": "Scaffold 4",
+          "group": "Scaffold"
+        },
+        "scaffold5": {
+          "name": "Scaffold 5",
+          "group": "Scaffold"
         }
       }
     },
@@ -361568,6 +363076,57 @@
         "backbones": {
           "name": "Backbones",
           "unit": "count"
+        }
+      }
+    },
+    "workspacebench": {
+      "url": "https://arxiv.org/abs/2605.03596",
+      "feed": "https://arxiv.org/html/2605.03596 (Table 4)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 28,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "easy": {
+          "name": "Easy",
+          "group": "Difficulty"
+        },
+        "medium": {
+          "name": "Medium",
+          "group": "Difficulty"
+        },
+        "hard": {
+          "name": "Hard",
+          "group": "Difficulty"
+        }
+      },
+      "stats": {
+        "taskPassThreshold30": {
+          "name": "Tasks passing at 30% threshold",
+          "unit": "%",
+          "better": "higher"
+        },
+        "taskPassThreshold50": {
+          "name": "Tasks passing at 50% threshold",
+          "unit": "%",
+          "better": "higher"
+        },
+        "taskPassThreshold70": {
+          "name": "Tasks passing at 70% threshold",
+          "unit": "%",
+          "better": "higher"
+        },
+        "taskPassThreshold90": {
+          "name": "Tasks passing at 90% threshold",
+          "unit": "%",
+          "better": "higher"
+        },
+        "taskPassThreshold100": {
+          "name": "Tasks passing at 100% threshold",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
