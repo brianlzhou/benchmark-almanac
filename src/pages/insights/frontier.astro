@@ -9,7 +9,7 @@ import TrendChart from '../../components/insights/TrendChart.astro';
 import ShareBars from '../../components/insights/ShareBars.astro';
 import ReignStrip from '../../components/insights/ReignStrip.astro';
 import InsightCards from '../../components/insights/InsightCards.astro';
-import { openGap, gapFinding, leadTrend, leadFinding, timeAxis, pct, arenaReigns, arenaYears, eciRecords, eciReigns, costDrops, costFinding, cap, COST_AGO, COST_MIN_MODELS, type TSeries } from '../../lib/insights.ts';
+import { openGap, gapFinding, leadTrend, leadFinding, timeAxis, pct, arenaReigns, arenaYears, eciRecords, eciReigns, costDrops, costFinding, tokenDrops, timeDrops, spendSummary, spendFinding, lessText, cap, COST_AGO, COST_MIN_MODELS, type TSeries } from '../../lib/insights.ts';
 import CostDrops from '../../components/insights/CostDrops.astro';
 import { ARENA } from '../../lib/time-machine.ts';
 import { labColor, onLabColor } from '../../lib/palette.ts';
@@ -45,6 +45,12 @@ const indexLede = `${cap(word(eNow.count))} models have taken the top spot on Ep
 
 // what last year's best score costs now, on the boards that price each task
 const drops = costDrops();
+// the same comparison in tokens and in time per task
+const spends = [
+  { what: 'Money per task', s: spendSummary(drops) },
+  { what: 'Tokens per task', s: spendSummary(tokenDrops()) },
+  { what: 'Time per task', s: spendSummary(timeDrops()) },
+];
 
 const by = (p: (typeof g)[number]) => `By ${fullDate(p.date)}`;
 const eciSeries: TSeries[] = [
@@ -147,6 +153,30 @@ const tips = t.labs.map((l, k) =>
       </ChartDownload>
     </section>
 
+    <section id="spend">
+      <div class="sh">
+        <h2>Fewer tokens, or cheaper ones?</h2>
+        <p>{spendFinding()}</p>
+      </div>
+      <div class="table-wrap">
+        <table class="t">
+          <thead>
+            <tr><th>To match last year's best</th><th class="r">Boards</th><th class="r">Median board</th><th>Biggest drop</th></tr>
+          </thead>
+          <tbody>
+            {spends.map(({ what, s }) => (
+              <tr>
+                <td>{what}</td>
+                <td class="r num">{s.boards}</td>
+                <td class="r num">{lessText(s.median)}</td>
+                <td class="muted">{s.big ? <>{lessText(s.big.fall)} on <a href={`/benchmarks/${s.big.id}/`}>{s.big.name}</a></> : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="method">
       <div class="sh">
         <h2>How this is counted</h2>
@@ -172,6 +202,9 @@ const tips = t.labs.map((l, k) =>
           The cost comparison uses the {drops.length} leaderboards that list a cost per task for runs of at least {word(COST_MIN_MODELS)} models released by {humanDate(COST_AGO)} and three released since. On each one we take the best
           score among models out by then, the cheapest run that reached it then, and the cheapest run that reaches it now, from any model at any setting. A run counts from its model's release date, at the
           cost the board lists. Costs compare only within a board, since boards price runs their own way, so each row shows how many times cheaper the score got rather than one price.
+        </p>
+        <p>
+          Tokens and time follow the same steps, on the boards that list tokens per task or a time per task in seconds. Each board counts tokens its own way, so those too compare only within a board.
         </p>
       </div>
     </section>
