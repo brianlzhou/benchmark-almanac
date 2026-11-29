@@ -1,8 +1,10 @@
 // Read one score and its model metadata from the OpenCompass multimodal results file.
-import type { LeaderboardRow } from '../../leaderboards/types.ts';
+import type { BoardPart, BoardSource, BoardStat, Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
 import { fetchJson } from '../util.ts';
 
 export const OPENVLM_FEED = 'http://opencompass.openxlab.space/assets/OpenVLM.json';
+export const OPENVLM_URL = 'https://rank.opencompass.org.cn/leaderboard-multimodal';
+export const OPENVLM_TERMS = 'OpenCompass OpenVLM public leaderboard JSON (Apache-2.0). https://github.com/open-compass/VLMEvalKit';
 
 export type OpenVlmEntry = Record<string, Record<string, number> | undefined> & {
   META?: { Method?: [string, string?]; Time?: string; Parameters?: string; Verified?: string; OpenSource?: string };
@@ -44,4 +46,41 @@ export async function openvlmRows(pick: (e: OpenVlmEntry) => number | undefined,
     rows.push({ model, score, setting, date, ...openvlmInfo(e.META), metrics: metricsOf?.(e) });
   }
   return rows;
+}
+
+export interface OpenVlmRuns {
+  /** Human-readable label for the OpenVLM benchmark key in the feed description. */
+  label: string;
+  /** Extracts the headline score on the board's exact scale from one OpenVLM entry. */
+  pick: (e: OpenVlmEntry) => number | undefined;
+  /** Optional per-row metrics matching the board's parts or stats keys. */
+  metricsOf?: (e: OpenVlmEntry) => Record<string, number>;
+  /** Extra parts or stats scored only by OpenVLM's runs. */
+  parts?: Record<string, string | BoardPart>;
+  stats?: Record<string, BoardStat>;
+}
+
+export const openvlmSource = (label: string): BoardSource => ({
+  name: 'OpenCompass OpenVLM',
+  url: OPENVLM_URL,
+  feed: `${OPENVLM_FEED} (${label})`,
+  terms: OPENVLM_TERMS,
+});
+
+/** The board with OpenCompass OpenVLM's independent runs added. Either source failing fails the read. */
+export function withOpenVlm(board: Leaderboard, v: OpenVlmRuns): Leaderboard {
+  const own = board.fetch.bind(board);
+  const out: Leaderboard = {
+    ...board,
+    ...(board.parts || v.parts ? { parts: { ...board.parts, ...v.parts } } : {}),
+    ...(board.stats || v.stats ? { stats: { ...board.stats, ...v.stats } } : {}),
+    sources: { ...board.sources, opencompass: openvlmSource(v.label) },
+    async fetch() {
+      const [mine, theirs] = await Promise.all([own(), openvlmRows(v.pick, v.metricsOf)]);
+      if (board.parts) out.parts = { ...board.parts, ...out.parts };
+      if (!theirs.length) throw new Error(`OpenVLM has no rows for ${v.label}`);
+      return [...mine, ...theirs.map((r) => ({ ...r, source: 'opencompass' }))];
+    },
+  };
+  return out;
 }

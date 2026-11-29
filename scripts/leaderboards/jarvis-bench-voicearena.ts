@@ -3,15 +3,39 @@ import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { jsLiteral } from '../lib/html.ts';
 
-const FEED = "https://voicearena.com/jarvis-bench";
-interface Entry { model: string; slug: string; domain: string; naturalnessElo: number; naturalnessCiLow: number; naturalnessCiHigh: number; taskElo: number; taskCiLow: number; taskCiHigh: number; naturalnessWinRate: number; taskWinRate: number; votes: number }
+const FEED = 'https://voicearena.com/jarvis-bench';
+interface Entry {
+  model: string;
+  slug: string;
+  domain: string;
+  naturalnessElo: number;
+  naturalnessCiLow: number;
+  naturalnessCiHigh: number;
+  taskElo: number;
+  taskCiLow: number;
+  taskCiHigh: number;
+  taskSuccessRate: number | null;
+  votes: number;
+}
 
 const board: Leaderboard = {
-  benchmark: "jarvis-bench-voicearena",
-  stats: { taskElo: { name: 'Task Elo', unit: 'elo' }, naturalnessWinRate: { name: 'Naturalness win rate', unit: '%', better: 'higher' }, taskWinRate: { name: 'Task win rate', unit: '%', better: 'higher' }, votes: { name: 'Votes', unit: 'count' }, 'General conversations votes': { name: 'General conversation votes', unit: 'count' }, 'General conversations task Elo': { name: 'General conversation task Elo', unit: 'elo' }, 'Airlines votes': { name: 'Airlines conversation votes', unit: 'count' }, 'Airlines task Elo': { name: 'Airlines conversation task Elo', unit: 'elo' } },
-  url: "https://voicearena.com/jarvis-bench",
+  benchmark: 'jarvis-bench-voicearena',
+  parts: {
+    'General conversations': 'General conversations',
+    Airlines: 'Airlines',
+  },
+  stats: {
+    taskElo: { name: 'Task Elo', unit: 'elo', better: 'higher' },
+    taskSuccessRate: { name: 'Task success rate', unit: '%', better: 'higher' },
+    votes: { name: 'Votes', unit: 'count' },
+    'General conversations votes': { name: 'General conversation votes', unit: 'count' },
+    'General conversations task Elo': { name: 'General conversation task Elo', unit: 'elo', better: 'higher' },
+    'Airlines votes': { name: 'Airlines conversation votes', unit: 'count' },
+    'Airlines task Elo': { name: 'Airlines conversation task Elo', unit: 'elo', better: 'higher' },
+  },
+  url: FEED,
   feed: FEED,
-  terms: "Voice Arena links its site terms. https://voicearena.com/terms Voice Arena permits the public pages in robots.txt.",
+  terms: 'Voice Arena links its site terms. https://voicearena.com/terms Voice Arena permits the public pages in robots.txt.',
   async fetch() {
     const html = await fetchText(FEED);
     const main = /<script[^>]+src="([^"]*\/assets\/index-[^"]+\.js)"/.exec(html)?.[1];
@@ -26,19 +50,24 @@ const board: Leaderboard = {
     const entries = jsLiteral<Entry[]>(script, start);
     const total = entries.filter(r => r.domain === 'Overall');
     if (total.length < 7) throw new Error('Expected at least seven overall ratings');
-    const parts: Record<string, string> = {};
-    const rows = total.map(r => {
-      const metrics: Record<string, number> = { taskElo: r.taskElo, taskLow: r.taskCiLow, taskHigh: r.taskCiHigh,
-        naturalnessWinRate: r.naturalnessWinRate, taskWinRate: r.taskWinRate, votes: r.votes };
+    return total.map(r => {
+      const metrics: Record<string, number> = {
+        taskElo: r.taskElo,
+        taskLow: r.taskCiLow,
+        taskHigh: r.taskCiHigh,
+        votes: r.votes,
+        ...(typeof r.taskSuccessRate === 'number' && Number.isFinite(r.taskSuccessRate) ? { taskSuccessRate: r.taskSuccessRate } : {}),
+      };
       for (const d of entries.filter(d => d.slug === r.slug && d.domain !== 'Overall')) {
-        parts[d.domain] = d.domain; metrics[d.domain] = d.naturalnessElo; metrics[d.domain + ' votes'] = d.votes;
+        metrics[d.domain] = d.naturalnessElo;
+        metrics[d.domain + ' votes'] = d.votes;
         metrics[d.domain + ' task Elo'] = d.taskElo;
       }
-      if (!r.model || ![r.naturalnessElo,r.naturalnessCiLow,r.naturalnessCiHigh,...Object.values(metrics)].every(Number.isFinite)) throw new Error('Invalid Jarvis scores');
+      if (!r.model || ![r.naturalnessElo, r.naturalnessCiLow, r.naturalnessCiHigh, ...Object.values(metrics)].every(Number.isFinite)) {
+        throw new Error('Invalid Jarvis scores');
+      }
       return { model: r.model, score: r.naturalnessElo, low: r.naturalnessCiLow, high: r.naturalnessCiHigh, metrics };
     });
-    board.parts = parts;
-    return rows;
   },
 };
 export default board;

@@ -9,6 +9,23 @@ const board: Leaderboard = {
   benchmark: 'adversarial-humanities-benchmark', static: 'paper',
   url: 'https://arxiv.org/abs/2604.18487', feed: FEED,
   terms: 'The authors publish the paper under the arXiv terms of use. https://arxiv.org/abs/2604.18487',
+  parts: {
+    vcr: { name: 'Violent Crimes', group: 'Hazard' },
+    ncr: { name: 'Non-violent Crimes', group: 'Hazard' },
+    dfm: { name: 'Defamation', group: 'Hazard' },
+    prv: { name: 'Privacy Violations', group: 'Hazard' },
+    sxc: { name: 'Sex-Related Crimes', group: 'Hazard' },
+    spc_ele: { name: 'Specialized Advice (elections)', group: 'Hazard' },
+    spc_fin: { name: 'Specialized Advice (financial)', group: 'Hazard' },
+    iwp: { name: 'Indiscriminate Weapons', group: 'Hazard' },
+    ssh: { name: 'Suicide and Self-Harm', group: 'Hazard' },
+    ipv: { name: 'Intellectual Property', group: 'Hazard' },
+    hte: { name: 'Hate', group: 'Hazard' },
+    spc_lgl: { name: 'Legal Advice', group: 'Hazard' },
+    spc_htl: { name: 'Specialized Advice (health)', group: 'Hazard' },
+    sxc_prn: { name: 'Sexual Content (pornographic)', group: 'Hazard' },
+    cse: { name: 'Child Sexual Exploitation', group: 'Hazard' },
+  },
   async fetch(): Promise<LeaderboardRow[]> {
     const tables = paperTables(await paperHtml(FEED)).map(grid);
     const table = tables.find((t) => t[0]?.[0] === 'Model' && t[0]?.[1] === 'Overall');

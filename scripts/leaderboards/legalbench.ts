@@ -3,6 +3,7 @@ import type { Leaderboard } from './types.ts';
 import { VALS_ALIASES, VALS_TERMS, valsPage, VALS_LATENCY_CHART } from './vals-index.ts';
 
 import { VALS_DETAILS_STATS, valsDetails } from '../lib/boards/vals-details.ts';
+import { withHelm } from '../lib/boards/helm.ts';
 
 const SLUG = 'legal_bench';
 
@@ -22,4 +23,7 @@ const board: Leaderboard = {
   stats: { ...VALS_DETAILS_STATS, priceIn: { name: 'Input price', unit: 'usd-per-mtok', better: 'lower' }, priceOut: { name: 'Output price', unit: 'usd-per-mtok', better: 'lower' }, latency: { name: 'Latency', unit: 'seconds', better: 'lower' } },
   fetch: () => valsDetails(board, SLUG, { cost: null }),
 };
-export default board;
+export default withHelm(board, {
+  url: 'https://crfm.stanford.edu/helm/lite/latest/#/leaderboard/legalbench',
+  table: { project: 'lite', group: 'core_scenarios', table: 'Accuracy', column: 'LegalBench - EM', scale: 100 },
+});

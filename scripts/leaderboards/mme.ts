@@ -8,6 +8,7 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { ghRaw, mdTables } from './big-bench-extra-hard.ts';
+import { withOpenVlm } from '../lib/boards/openvlm.ts';
 
 const REPO = 'BradyFU/Awesome-Multimodal-Large-Language-Models';
 const FEED = ghRaw(REPO, 'README.md', 'Evaluation');
@@ -58,4 +59,23 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+const MME_OPENVLM_PARTS = [
+  ['Existence', 'Existence'], ['Count', 'Count'], ['Position', 'Position'], ['Color', 'Color'],
+  ['Posters', 'Poster'], ['Celebrity', 'Celebrity'], ['Scene', 'Scene'], ['Landmark', 'Landmark'],
+  ['Artwork', 'Artwork'], ['OCR', 'OCR'], ['Cognition', 'Cognition'],
+  ['Commonsense Reasoning', 'Commonsense Reasoning'], ['Numerical Calculation', 'Numerical Calculation'],
+  ['Text Translation', 'Text Translation'], ['Code Reasoning', 'Code Reasoning'],
+] as const;
+
+export default withOpenVlm(board, {
+  label: 'MME (Perception)',
+  pick: (e) => e.MME?.Perception,
+  metricsOf: (e) => {
+    const m: Record<string, number> = {};
+    for (const [src, dst] of MME_OPENVLM_PARTS) {
+      const v = e.MME?.[src];
+      if (typeof v === 'number' && Number.isFinite(v)) m[dst] = v;
+    }
+    return m;
+  },
+});

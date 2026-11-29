@@ -14,12 +14,14 @@ export const MTEB_MODEL_STATS = {
 interface TaskRow {
   score: number;
   model: { name: string; url?: string; openWeights?: boolean; license?: string; totalParamsB?: number;
-    activeParamsB?: number; embeddingDim?: number; maxTokens?: number; memoryUsageMb?: number };
+    activeParamsB?: number; embeddingDim?: number; maxTokens?: number; memoryUsageMb?: number; modelType?: string };
 }
 export async function taskScores(feed: string, name: string, metric: string, minimum: number, scale = 1) {
   const data = await fetchJson<{ task: { name: string; mainScore: string }; rows: TaskRow[] }>(feed);
   if (data.task.name !== name || data.task.mainScore !== metric) throw new Error(`Unexpected task or metric for ${name}`);
   if (data.rows.length < minimum) throw new Error(`Expected at least ${minimum} scores for ${name}`);
+  const counts = new Map<string, number>();
+  for (const { model } of data.rows) counts.set(model.name, (counts.get(model.name) ?? 0) + 1);
   return data.rows.map(({ model, score }) => {
     if (!model.name || !Number.isFinite(score)) throw new Error(`Missing name or score in ${name}`);
     const metrics: Record<string, number> = {};
@@ -27,7 +29,8 @@ export async function taskScores(feed: string, name: string, metric: string, min
       const value = model[key];
       if (typeof value === 'number' && value >= 0) metrics[key] = value;
     }
-    return { model: model.name, score: score * scale, open: model.openWeights ?? undefined,
+    const setting = (counts.get(model.name) ?? 0) > 1 && model.modelType ? model.modelType : undefined;
+    return { model: model.name, ...(setting ? { setting } : {}), score: score * scale, open: model.openWeights ?? undefined,
       params: model.totalParamsB != null && model.totalParamsB > 0 ? model.totalParamsB : undefined,
       license: model.license || undefined, link: model.url || undefined, metrics };
   });

@@ -1,5 +1,6 @@
 ---
 import ChartDownload from '../components/ChartDownload.astro';
+import { FIRST_ROWS } from '../lib/claims-page.ts';
 import { creditLine, LAB_CARDS } from '../lib/credits.ts';
 import Base from '../layouts/Base.astro';
 import PairScatter, { type PairPt } from '../components/PairScatter.astro';
@@ -132,14 +133,16 @@ const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).
         <Dropdown filterKey="gap" label="Gap" options={gapOptions} />
         <span class="count muted" data-count>{claimPairs.length.toLocaleString('en-US')} pairs</span>
       </div>
-      <ClaimTable pairs={claimPairs} filter />
+      <ClaimTable pairs={claimPairs} filter first={FIRST_ROWS} more="/claims/rows.json" />
     </section>
   </div>
 </Base>
 
 <script>
   import { wireFilter } from '../scripts/filter.ts';
-  wireFilter('claims');
+  import { loadMoreRows } from '../scripts/more-rows.ts';
+  // the HTML holds the first rows of the table, and the rest arrive from /claims/rows.json before the filter starts
+  void loadMoreRows(document.querySelector<HTMLTableElement>('table[data-more]')).then(() => wireFilter('claims'));
 </script>
 
 <style>

@@ -2,8 +2,9 @@
 // Training datasets are whole-benchmark configurations. JIG parsing scores are not QA scores.
 // These rows are the paper’s static results. They will not refresh with later model evaluations.
 import type { Leaderboard } from './types.ts';
-import { fetchText } from '../lib/util.ts';
-import { tables, num, text } from '../lib/html.ts';
+import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import { tables, num } from '../lib/html.ts';
+import { withOpenVlm } from '../lib/boards/openvlm.ts';
 
 const FEED = "https://arxiv.org/html/1603.07396";
 const board: Leaderboard = {
@@ -13,7 +14,7 @@ const board: Leaderboard = {
   terms: "Public maker-published results. Robots rules checked on 2026-11-08. Scores remain credited to the source.",
   
   async fetch() {
-    const t = tables(await fetchText(FEED)).find(t => t[0]?.map(c=>c.text).join('|') === 'Method|Training set|Accuracy');
+    const t = tables(await paperHtml(FEED)).find(t => t[0]?.map(c=>c.text).join('|') === 'Method|Training set|Accuracy');
     if (!t) throw new Error('AI2D accuracy table missing');
     return t.slice(1).map(r => ({model:r[0].text, setting:`trained on ${r[1].text}`, score:num(r[2].text)!}));
   },
@@ -28,4 +29,7 @@ board.fetch = async () => (await readRows()).map(r => {
   return ambiguous ? {...r, model: `${r.model} (snapshot unspecified)`} : r;
 });
 
-export default board;
+export default withOpenVlm(board, {
+  label: 'AI2D',
+  pick: (e) => e.AI2D?.Overall,
+});

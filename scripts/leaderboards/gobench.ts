@@ -1,7 +1,7 @@
 // GoBench Track 1 evaluates models playing full games of 9x9 Go directly without tools.
 // The author's page embeds the live Bradley-Terry Elo ratings, 95% confidence intervals,
 // cost per move and seconds per move in Next.js page data alongside the rendered Track 1 table.
-// KataGo reference opponents are listed on the board and excluded via notModels.
+// KataGo reference rows (fastest and strongest) are kept as unlisted reference entries (never in data/models.json).
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { text } from '../lib/html.ts';
@@ -37,7 +37,6 @@ const board: Leaderboard = {
   url: PAGE,
   feed: `${PAGE} (__NEXT_DATA__ Track 1 standings)`,
   terms: 'The author publishes the benchmark code and summary results under the MIT License at https://github.com/RolandGao/gobench/blob/main/LICENSE and rolandgao.com robots.txt allows the leaderboard page.',
-  notModels: /^KataGo\b/i,
   chart: {
     title: 'Elo versus cost per move',
     x: { key: 'costPerMove', label: 'Cost per move', unit: '$', better: 'lower', log: true },

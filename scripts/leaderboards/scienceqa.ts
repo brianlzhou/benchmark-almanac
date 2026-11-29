@@ -5,6 +5,7 @@
 // human and random baselines and entries without an Avg are dropped.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
+import { withOpenVlm } from '../lib/boards/openvlm.ts';
 
 const PAGE = 'https://scienceqa.github.io/leaderboard.html';
 const FEED = 'https://scienceqa.github.io/javascript/leaderboard-data.js';
@@ -81,4 +82,7 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+export default withOpenVlm(board, {
+  label: 'ScienceQA_TEST',
+  pick: (e) => e.ScienceQA_TEST?.Overall,
+});

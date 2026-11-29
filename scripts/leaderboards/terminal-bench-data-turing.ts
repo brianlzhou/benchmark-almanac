@@ -1,9 +1,9 @@
 // Turing measures pass rate over three runs per task with Terminus-2. The benchmark page bundle includes its results table and category breakdown.
-import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import type { Leaderboard } from './types.ts';
+import { turingBundle } from './frontier-agentic-stem-turing.ts';
 import { jsLiteral } from '../lib/html.ts';
 
-const feed = "https://labs.turing.com/assets/index-BZIruKnx.js";
+const feed = "https://labs.turing.com/";
 
 const board: Leaderboard = {
   benchmark: "terminal-bench-data-turing",
@@ -17,7 +17,7 @@ const board: Leaderboard = {
     wallMinutes: { name: 'Wall time', unit: 'minutes', better: 'lower' },
   },
   async fetch() {
-    const body = (await fetchText(feed)).split('slug:"terminal-bench",name:"Terminal-Bench Data"')[1] ?? '';
+    const body = (await turingBundle(feed)).split('slug:"terminal-bench",name:"Terminal-Bench Data"')[1] ?? '';
     const tag = 'kind:"results",rows:';
     const start = body.indexOf(tag);
     if (start < 0) throw new Error('Missing Turing results');

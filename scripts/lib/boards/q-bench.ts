@@ -11,7 +11,10 @@ export function qbenchBoard(track: 'single-image-perception' | 'image-pair-perce
   const label = track === 'single-image-perception' ? 'A1-Single' : 'A1-Pair';
   return {
     benchmark: `q-bench-${track}`, url: 'https://github.com/Q-Future/Q-Bench', feed: FEED,
-    terms: 'The authors publish these official results; source repository licensing and attribution requirements apply.',
+    terms: 'The authors publish these official results under source repository licensing and attribution requirements.',
+    aliases: {
+      'Gemini-Pro (gemini-pro-vision)': 'gemini-1-0-pro-vision',
+    },
     async fetch() {
       const source = await fetchText(FEED);
       const section = source.split(`**Perception, ${label}**`)[1]?.split(/\n\*\*Perception,|\n## /)[0] ?? '';
@@ -27,7 +30,19 @@ export function qbenchBoard(track: 'single-image-perception' | 'image-pair-perce
           const value = num(r[i]);
           if (i !== col && value !== undefined) metrics[t[0][i]] = value * 100;
         }
-        rows.push({ model: r[0], score: score * 100, metrics });
+        const raw = r[0].trim();
+        let model = raw;
+        let setting: string | undefined;
+        if (/^GPT-4V-Turbo\s*\(gpt-4-vision-preview\)$/i.test(raw)) {
+          model = 'GPT-4V';
+          setting = 'Turbo';
+        } else if (/^GPT-4V\s*\(old version\)$/i.test(raw)) {
+          model = 'GPT-4V';
+          setting = 'old version';
+        } else if (/^(?:GPT-4V|Qwen-VL-Max|Qwen-VL-Plus)\s*\([^)]+\)$/i.test(raw)) {
+          model = raw.replace(/\s*\([^)]+\)$/, '').trim();
+        }
+        rows.push({ model, ...(setting ? { setting } : {}), score: score * 100, metrics });
       }
       if (!rows.length) throw new Error(`Q-Bench ${label}: no accuracy rows`);
       return rows;

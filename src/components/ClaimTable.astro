@@ -3,10 +3,8 @@
 // in the lab's document, the board's best number with its setting and harness, the gap between them, and our
 // note on why they differ where we have checked. The styles are global under .ct, so the claims page's thousand
 // rows don't each carry Astro's scoping attributes.
-import ModelName from './ModelName.astro';
-import { benchById, LEADERBOARDS } from '../lib/data.ts';
-import { claimNote, gapText, pairMeasure, type ClaimPair } from '../lib/claims.ts';
-import { score as fmt, fullDate } from '../lib/format.ts';
+import ClaimRows from './ClaimRows.astro';
+import { claimNote, type ClaimPair } from '../lib/claims.ts';
 
 interface Props {
   pairs: ClaimPair[];
@@ -15,17 +13,16 @@ interface Props {
   benchmark?: boolean;
   /** Attributes for the filter script on the claims page. */
   filter?: boolean;
+  /** Only the first rows go in the HTML, and the page script loads the rest from this file. */
+  first?: number;
+  more?: string;
 }
-const { pairs, model = true, benchmark = true, filter = false } = Astro.props;
-
-const where = (p: ClaimPair) =>
-  [p.board.source === 'epoch' ? 'Epoch AI run' : 'Leaderboard', p.board.setting && p.board.setting !== 'unknown' ? p.board.setting : null, p.board.harness].filter(Boolean).join(', ');
-const r2 = (v: number) => String(Math.round(v * 100) / 100);
+const { pairs, model = true, benchmark = true, filter = false, first, more } = Astro.props;
 const hasNotes = pairs.some((p) => claimNote(p));
 ---
 
 <div class="table-wrap">
-  <table class="t ct" data-sort data-rows={filter ? '' : undefined}>
+  <table class="t ct" data-sort data-rows={filter ? '' : undefined} data-more={more}>
     <thead>
       <tr>
         {model && <th>Model</th>}
@@ -37,41 +34,7 @@ const hasNotes = pairs.some((p) => claimNote(p));
       </tr>
     </thead>
     <tbody>
-      {pairs.map((p) => {
-        const note = claimNote(p);
-        const b = benchById.get(p.benchmark);
-        const boardUrl = p.board.source === 'leaderboard' ? LEADERBOARDS[p.benchmark]?.url : 'https://epoch.ai/benchmarks';
-        return (
-          <tr
-            data-lab={filter ? (p.claim.card.lab ?? '') : undefined}
-            data-gap={filter ? (p.same ? 'same' : p.gap > 0 ? 'higher' : 'lower') : undefined}
-            data-text={filter ? (b?.aliases ?? []).join(' ').toLowerCase() || undefined : undefined}
-          >
-            {model && (
-              <td>
-                <ModelName id={p.model} />
-                {!benchmark && pairMeasure(p) && <span class="ct-ms">{pairMeasure(p)}</span>}
-              </td>
-            )}
-            {benchmark && (
-              <td>
-                <a href={`/benchmarks/${p.benchmark}/`}>{b?.name ?? p.benchmark}</a>
-                {pairMeasure(p) && <span class="ct-ms">{pairMeasure(p)}</span>}
-              </td>
-            )}
-            <td class="r" data-v={r2(p.claim.value)}>
-              <a href={p.claim.card.url ?? `/cards/#${p.claim.card.id}`} title={`${p.claim.card.title ?? 'Lab document'}, ${fullDate(p.claim.card.date)}`}>{fmt(p.claim.value, p.unit)}</a>
-              {p.claim.asWritten && <small>{p.claim.asWritten}</small>}
-            </td>
-            <td class="r" data-v={r2(p.board.value)}>
-              {boardUrl ? <a href={boardUrl}>{fmt(p.board.value, p.unit)}</a> : fmt(p.board.value, p.unit)}
-              <small>{where(p)}</small>
-            </td>
-            <td class={`r g ${p.same ? 'same' : p.gap > 0 ? 'up' : 'down'}`} data-v={r2(p.gap)}>{gapText(p)}</td>
-            {hasNotes && <td class="why">{note?.reason}</td>}
-          </tr>
-        );
-      })}
+      <ClaimRows pairs={first ? pairs.slice(0, first) : pairs} model={model} benchmark={benchmark} filter={filter} hasNotes={hasNotes} />
     </tbody>
   </table>
 </div>

@@ -10,9 +10,13 @@ const board: Leaderboard = {
   url: 'https://www.designarena.ai/leaderboard?tab=office&section=slides&board=slides',
   feed: daFeed(BOARD),
   terms: DA_TERMS,
+  harnesses: 'system',
   aliases: DA_ALIASES,
   stats: DA_STATS_FULL,
   chart: DA_CHART_SPEED,
-  fetch: () => daRows(BOARD),
+  fetch: async () => (await daRows(BOARD)).map((r) => {
+    const m = r.model.match(/^(.*\S)\s*\((Claude Code|PPTX)\)$/);
+    return m ? { ...r, model: m[1], harness: m[2] } : r;
+  }),
 };
 export default board;

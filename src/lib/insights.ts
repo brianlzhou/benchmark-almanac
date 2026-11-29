@@ -848,15 +848,37 @@ export interface CostDrop {
   /** Then's cost over now's: 1 when nothing cheaper has matched it. */
   fall: number;
 }
-export const costDrops = memo((): CostDrop[] => {
+/** What a run spends: dollars per task, tokens per task, or seconds per task. */
+export type Spend = 'cost' | 'tokens' | 'time';
+/** The time a board lists per task, in seconds: the first measure it labels in seconds, minutes or milliseconds. */
+const SECONDS: Record<string, number> = { seconds: 1, minutes: 60, ms: 0.001 };
+const timeKey = memo(() => {
+  const out = new Map<string, [string, number]>();
+  for (const [id, b] of Object.entries(LEADERBOARDS)) {
+    const hit = Object.entries((b as { stats?: Record<string, { unit?: string; better?: string }> }).stats ?? {}).find(([, st]) => st.unit && SECONDS[st.unit] && st.better !== 'higher');
+    if (hit) out.set(id, [hit[0], SECONDS[hit[1].unit!]]);
+  }
+  return out;
+});
+function spendOf(s: Score, kind: Spend): number | null {
+  if (kind === 'cost') return s.cost ?? null;
+  if (kind === 'tokens') return s.tokens ?? null;
+  const k = timeKey().get(s.benchmark);
+  const v = k ? s.metrics?.[k[0]] : undefined;
+  return v != null ? v * k![1] : null;
+}
+const drops = (kind: Spend): CostDrop[] => {
   const ago = COST_AGO;
   const by = new Map<string, Score[]>();
-  for (const s of leaderboardScores) if (s.cost != null && s.cost > 0 && modelById.get(s.model)?.released) by.set(s.benchmark, [...(by.get(s.benchmark) ?? []), s]);
+  for (const s of leaderboardScores) {
+    const v = spendOf(s, kind);
+    if (v != null && v > 0 && modelById.get(s.model)?.released) by.set(s.benchmark, [...(by.get(s.benchmark) ?? []), { ...s, cost: v }]);
+  }
   const out: CostDrop[] = [];
   for (const [id, xs] of by) {
     const b = benchById.get(id);
     // boards that price a whole run of the test set (ARC-AGI-3, ProfBench) stay out, so every cost is one task's
-    if (!b || !isPercent(b.unit) || b.better === 'lower' || (LEADERBOARDS[id]?.costPer ?? 'task') !== 'task') continue;
+    if (!b || !isPercent(b.unit) || b.better === 'lower' || (kind === 'cost' && (LEADERBOARDS[id]?.costPer ?? 'task') !== 'task')) continue;
     const rel = (s: Score) => modelById.get(s.model)!.released!;
     const then = xs.filter((s) => rel(s) <= ago);
     const thenModels = new Set(then.map((s) => s.model)).size;
@@ -870,7 +892,32 @@ export const costDrops = memo((): CostDrop[] => {
     out.push({ id, name: b.name, models: new Set(xs.map((s) => s.model)).size, bar, then: run(t), now: run(n), fall: t.cost! / n.cost! });
   }
   return out.sort((a, b) => b.models - a.models || a.name.localeCompare(b.name));
+};
+export const costDrops = memo((): CostDrop[] => drops('cost'));
+/** The same comparison in tokens per task and in seconds per task, on the boards that list them. */
+export const tokenDrops = memo((): CostDrop[] => drops('tokens'));
+export const timeDrops = memo((): CostDrop[] => drops('time'));
+/** How many times less each one takes now on the median board, and the biggest drop. */
+export function spendSummary(ds: CostDrop[]) {
+  const big = [...ds].sort((a, b) => b.fall - a.fall)[0];
+  return { boards: ds.length, median: ds.length ? median(ds.map((d) => d.fall)) : 1, big };
+}
+export const timesText = (f: number) => (f >= 10 ? String(Math.round(f)) : (Math.round(f * 10) / 10).toFixed(1));
+/** "64% less" for a drop of 2.8 times. */
+export const lessText = (f: number) => `${Math.round((1 - 1 / f) * 100)}% less`;
+/** Cost against tokens on the boards that list both, so the two drops are measured on the same tests. */
+export const costAndTokens = memo(() => {
+  const tok = new Map(tokenDrops().map((d) => [d.id, d.fall]));
+  const both = costDrops().filter((d) => tok.has(d.id));
+  return { boards: both.length, cost: median(both.map((d) => d.fall)), tokens: median(both.map((d) => tok.get(d.id)!)), costMore: both.filter((d) => d.fall > tok.get(d.id)!).length };
 });
+export function spendFinding(): string {
+  const b = costAndTokens();
+  if (b.boards < 5) return '';
+  const pct = (f: number) => Math.round((1 - 1 / f) * 100);
+  const lead = b.cost > 1.5 * b.tokens ? 'Mostly cheaper ones. ' : '';
+  return `${lead}On the ${b.boards} boards that list both, matching last year's best score costs ${pct(b.cost)}% less now but takes only ${pct(b.tokens)}% fewer tokens.`;
+}
 export function costFinding(ds = costDrops()): string {
   const falls = ds.map((d) => d.fall);
   const m = median(falls);

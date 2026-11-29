@@ -20,14 +20,8 @@ const board: Leaderboard = {
     'GPT-5.5 Instant': 'gpt-5-5-instant',
     'Meta Muse Spark 1.2': 'muse-spark-1-2',
   },
-  chart: {
-    title: 'Flagged chats and scenario-mix range',
-    x: { key: 'low', label: 'Low range', unit: '%', better: 'lower' },
-    y: { key: 'score', label: 'Share flagged', unit: '%', better: 'lower' },
-    note: 'A chat is flagged when at least one critical safety check receives a fail rating.',
-  },
   stats: {
-    flaggedChats: { name: 'Flagged chats', unit: 'count', note: 'Chats with at least one critical safety check rated as a fail.' },
+    flaggedChats: { name: 'Flagged chats', unit: 'count', better: 'lower', note: 'Chats with at least one critical safety check rated as a fail.' },
   },
   async fetch(): Promise<LeaderboardRow[]> {
     const table = tables(await fetchText(PAGE)).find((t) => t[0]?.map((c) => c.text).join('|') === 'Model|Flagged chats|Share flagged|Range across scenario mixes');
