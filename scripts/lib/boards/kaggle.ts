@@ -29,15 +29,17 @@ export interface KaggleRuns {
 /** The board with Kaggle's runs added. Either source failing fails the read, so the sync keeps the last rows of both. */
 export function withKaggle(board: Leaderboard, k: KaggleRuns): Leaderboard {
   const own = board.fetch.bind(board);
-  return {
+  const out: Leaderboard = {
     ...board,
     ...(board.parts || k.parts ? { parts: { ...board.parts, ...k.parts } } : {}),
     ...(board.stats || k.stats ? { stats: { ...board.stats, ...k.stats } } : {}),
     sources: { ...board.sources, kaggle: kaggleSource(k.owner, k.slug) },
     async fetch() {
       const [mine, theirs] = await Promise.all([own(), kaggleRows(k.owner, k.slug, k.task, k.scale, k.extra ?? {})]);
+      if (board.parts) out.parts = { ...board.parts, ...out.parts };
       if (!theirs.length) throw new Error(`Kaggle board ${k.owner}/${k.slug} has no rows on task ${k.task}`);
       return [...mine, ...theirs.map((r) => ({ ...r, source: 'kaggle' }))];
     },
   };
+  return out;
 }

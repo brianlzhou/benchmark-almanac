@@ -7,6 +7,7 @@
 // registry and stay unmatched. The five scored dimensions are parts. Category costs are dollars per page.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
+import { withKaggle } from '../lib/boards/kaggle.ts';
 
 const FEED = 'https://raw.githubusercontent.com/run-llama/ParseBench/main/leaderboard.csv';
 
@@ -57,4 +58,4 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+export default withKaggle(board, { owner: 'llamaindex-org', slug: 'parsebench', task: 'Score', scale: 100 });

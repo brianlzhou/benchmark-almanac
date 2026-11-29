@@ -2,6 +2,7 @@
 // Keep Pass@1 separately. release_date is the model release, not the run date.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
+import { withKaggle } from '../lib/boards/kaggle.ts';
 const url='https://www.mercor.com/apex/apex-agents-leaderboard/';
 const board:Leaderboard={benchmark:'apex-agents-1-1',measures:{passAt1:'pass-1'},url,feed:`${url} (__NEXT_DATA__, mean-score, v1.1)`,
  terms:'Mercor terms prohibit automated scraping; the Almanac credits Mercor and links the original source.',
@@ -27,4 +28,32 @@ const board:Leaderboard={benchmark:'apex-agents-1-1',measures:{passAt1:'pass-1'}
   if(!rows.length)throw new Error('No APEX-Agents v1.1 rows');return rows;
  }
 };
-export default board;
+export default withKaggle(board, {
+  owner: 'mercor',
+  slug: 'apex-agents-1-1',
+  task: 'Mean Score (Overall)',
+  scale: 100,
+  extra: {
+    passAt1: { task: '(Overall)', scale: 100 },
+    passAt4: { task: 'Pass@4', scale: 100 },
+    passHat4: { task: 'Pass^4', scale: 100 },
+    meanCorporateLaw: { task: 'Mean Score - Corporate Law', scale: 100 },
+    meanManagementConsulting: { task: 'Mean Score - Management Consulting', scale: 100 },
+    meanInvestmentBanking: { task: 'Mean Score - Investment Banking', scale: 100 },
+    avgTurns: { task: 'Avg Turns', scale: 1 },
+    avgTokensMillions: { task: 'Avg Tokens (M)', scale: 1 },
+    estTotalCostUsd: { task: 'Est. Total Cost ($)', scale: 1 },
+  },
+  parts: {
+    meanCorporateLaw: { name: 'Corporate law', group: 'Domain' },
+    meanManagementConsulting: { name: 'Management consulting', group: 'Domain' },
+    meanInvestmentBanking: { name: 'Investment banking', group: 'Domain' },
+  },
+  stats: {
+    passAt4: { name: 'pass@4', unit: '%', better: 'higher' },
+    passHat4: { name: 'pass^4', unit: '%', better: 'higher' },
+    avgTurns: { name: 'Average turns', unit: 'count', better: 'lower' },
+    avgTokensMillions: { name: 'Average tokens', unit: 'millions', better: 'lower' },
+    estTotalCostUsd: { name: 'Estimated total cost', unit: 'usd', better: 'lower' },
+  },
+});

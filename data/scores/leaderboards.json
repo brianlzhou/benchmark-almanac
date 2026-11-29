@@ -18753,13 +18753,27 @@
       "url": "https://www.mercor.com/apex/apex-agents-leaderboard/",
       "feed": "https://www.mercor.com/apex/apex-agents-leaderboard/ (__NEXT_DATA__, mean-score, v1.1)",
       "terms": "Mercor terms prohibit automated scraping; the Almanac credits Mercor and links the original source.",
-      "retrieved": "2026-11-28",
-      "rows": 77,
+      "retrieved": "2026-11-29",
+      "rows": 98,
       "unmatched": [
         "Beam",
         "Nemotron 3.5 Bolt",
         "Qwen3.5"
       ],
+      "parts": {
+        "meanCorporateLaw": {
+          "name": "Corporate law",
+          "group": "Domain"
+        },
+        "meanManagementConsulting": {
+          "name": "Management consulting",
+          "group": "Domain"
+        },
+        "meanInvestmentBanking": {
+          "name": "Investment banking",
+          "group": "Domain"
+        }
+      },
       "stats": {
         "passAt1Error": {
           "name": "Pass at 1 confidence half-width",
@@ -18768,10 +18782,43 @@
         "samples": {
           "name": "Samples",
           "unit": "count"
+        },
+        "passAt4": {
+          "name": "pass@4",
+          "unit": "%",
+          "better": "higher"
+        },
+        "passHat4": {
+          "name": "pass^4",
+          "unit": "%",
+          "better": "higher"
+        },
+        "avgTurns": {
+          "name": "Average turns",
+          "unit": "count",
+          "better": "lower"
+        },
+        "avgTokensMillions": {
+          "name": "Average tokens",
+          "unit": "millions",
+          "better": "lower"
+        },
+        "estTotalCostUsd": {
+          "name": "Estimated total cost",
+          "unit": "usd",
+          "better": "lower"
         }
       },
       "measures": {
         "passAt1": "pass-1"
+      },
+      "sources": {
+        "kaggle": {
+          "name": "Kaggle Benchmarks",
+          "url": "https://www.kaggle.com/benchmarks/mercor/apex-agents-1-1",
+          "feed": "https://www.kaggle.com/api/v1/benchmarks/mercor/apex-agents-1-1/leaderboard",
+          "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply."
+        }
       }
     },
     "apex-swe": {
@@ -138365,9 +138412,17 @@
       "url": "https://www.kaggle.com/benchmarks/open-benchmarks/gpqa-few-shot-diamond-set",
       "feed": "https://www.kaggle.com/api/v1/benchmarks/open-benchmarks/gpqa-few-shot-diamond-set/leaderboard",
       "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply.",
-      "retrieved": "2026-11-28",
-      "rows": 20,
-      "unmatched": []
+      "retrieved": "2026-11-29",
+      "rows": 57,
+      "unmatched": [],
+      "sources": {
+        "kaggle-zero-shot": {
+          "name": "Kaggle Benchmarks (Zero-shot)",
+          "url": "https://www.kaggle.com/benchmarks/open-benchmarks/gpqa-zero-shot-diamond-set",
+          "feed": "https://www.kaggle.com/api/v1/benchmarks/open-benchmarks/gpqa-zero-shot-diamond-set/leaderboard",
+          "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply."
+        }
+      }
     },
     "gpqa-extended": {
       "url": "https://github.com/idavidrein/gpqa",
@@ -262338,8 +262393,8 @@
       "url": "https://parsebench.ai",
       "feed": "https://raw.githubusercontent.com/run-llama/ParseBench/main/leaderboard.csv (Overall)",
       "terms": "Repository file in run-llama/ParseBench, licensed Apache-2.0.",
-      "retrieved": "2026-11-28",
-      "rows": 85,
+      "retrieved": "2026-11-29",
+      "rows": 119,
       "unmatched": [
         "AWS Textract",
         "Azure Document Intelligence",
@@ -262446,6 +262501,14 @@
           "name": "Layout cost per page",
           "unit": "usd",
           "better": "lower"
+        }
+      },
+      "sources": {
+        "kaggle": {
+          "name": "Kaggle Benchmarks",
+          "url": "https://www.kaggle.com/benchmarks/llamaindex-org/parsebench",
+          "feed": "https://www.kaggle.com/api/v1/benchmarks/llamaindex-org/parsebench/leaderboard",
+          "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply."
         }
       }
     },
@@ -270612,7 +270675,7 @@
       "feed": "https://posttrainbench.com/scores.js",
       "terms": "Generated data file on the PostTrainBench site; the benchmark repository (aisa-group/PostTrainBench) is MIT-licensed.",
       "retrieved": "2026-11-29",
-      "rows": 13,
+      "rows": 29,
       "unmatched": [],
       "chart": {
         "title": "Performance vs. runtime",
@@ -270744,6 +270807,34 @@
         "gemma-3-4b-pt: humaneval": {
           "name": "humaneval",
           "group": "gemma-3-4b-pt"
+        },
+        "kaggleHumanEval": {
+          "name": "HumanEval (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleHealthBench": {
+          "name": "HealthBench (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleGsm8k": {
+          "name": "GSM8K (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleGpqaMain": {
+          "name": "GPQA Main (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleArenaHard": {
+          "name": "Arena Hard (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleAime2025": {
+          "name": "AIME 2025 (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleBfcl": {
+          "name": "BFCL (Kaggle)",
+          "group": "Kaggle benchmark"
         }
       },
       "stats": {
@@ -270757,6 +270848,14 @@
           "better": "lower",
           "note": "Average time spent post-training, converted from hours."
         }
+      },
+      "sources": {
+        "kaggle": {
+          "name": "Kaggle Benchmarks",
+          "url": "https://www.kaggle.com/benchmarks/aisa-group/kaggle-posttrainbench",
+          "feed": "https://www.kaggle.com/api/v1/benchmarks/aisa-group/kaggle-posttrainbench/leaderboard",
+          "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply."
+        }
       }
     },
     "posttrainbench-1-2": {
@@ -270764,7 +270863,7 @@
       "feed": "https://posttrainbench.com/scores-v1.2.js",
       "terms": "Generated data file on the PostTrainBench site; the benchmark repository (aisa-group/PostTrainBench) is MIT-licensed.",
       "retrieved": "2026-11-29",
-      "rows": 26,
+      "rows": 38,
       "unmatched": [],
       "chart": {
         "title": "Performance vs. runtime",
@@ -270880,6 +270979,30 @@
         "gemma-3-4b-pt: humaneval": {
           "name": "humaneval",
           "group": "gemma-3-4b-pt"
+        },
+        "kaggleHumanEval": {
+          "name": "HumanEval (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleHealthBench": {
+          "name": "HealthBench (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleGsm8k": {
+          "name": "GSM8K (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleGpqaMain": {
+          "name": "GPQA Main (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleArenaHard": {
+          "name": "Arena Hard (Kaggle)",
+          "group": "Kaggle benchmark"
+        },
+        "kaggleAime2025": {
+          "name": "AIME 2025 (Kaggle)",
+          "group": "Kaggle benchmark"
         }
       },
       "stats": {
@@ -270892,6 +271015,14 @@
           "unit": "seconds",
           "better": "lower",
           "note": "Average time spent post-training, converted from hours."
+        }
+      },
+      "sources": {
+        "kaggle": {
+          "name": "Kaggle Benchmarks",
+          "url": "https://www.kaggle.com/benchmarks/aisa-group/kaggle-posttrainbench-v1-2",
+          "feed": "https://www.kaggle.com/api/v1/benchmarks/aisa-group/kaggle-posttrainbench-v1-2/leaderboard",
+          "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply."
         }
       }
     },
