@@ -5,6 +5,7 @@
 import type { Leaderboard } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
 import { HELM_ALIASES, HELM_BUCKET, HELM_TERMS, helmNewest } from './helm-capabilities.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 
 interface Cell {
   value: string | number;
@@ -61,4 +62,4 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+export default withCompassAcademic(board, 'IFEval', 'IFEval');

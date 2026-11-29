@@ -3,6 +3,7 @@
 // The Space joins its score matrix to model display names and sizes by model abbreviation.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
+import { withHelm } from '../lib/boards/helm.ts';
 
 const base = 'https://opencompass.oss-cn-shanghai.aliyuncs.com/dev-assets/hf-research/';
 
@@ -48,4 +49,8 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+export default withHelm(board, {
+  url: 'https://crfm.stanford.edu/helm/classic/latest/#/leaderboard/hellaswag',
+  table: { project: 'classic', group: 'core_scenarios', table: 'Accuracy', column: 'HellaSwag - EM', scale: 100 },
+  latency: false,
+});

@@ -9,6 +9,8 @@ export interface HelmRuns {
   url: string;
   /** HELM bucket project, group file, table title, column header and scale. */
   table: HelmTable;
+  /** Set false when this HELM suite table does not publish observed inference time. */
+  latency?: boolean;
   /** Extra stats to declare beside HELM's observed inference time. */
   stats?: Record<string, BoardStat>;
 }
@@ -25,14 +27,15 @@ const LATENCY_STAT: BoardStat = { name: 'Observed inference time', unit: 'second
 /** The board with Stanford HELM's independent runs added. Either source failing fails the read. */
 export function withHelm(board: Leaderboard, h: HelmRuns): Leaderboard {
   const own = board.fetch.bind(board);
-  const stats = {
-    ...(board.stats && 'latency' in board.stats ? {} : { latency: LATENCY_STAT }),
+  const addLatency = h.latency !== false && !(board.stats && 'latency' in board.stats);
+  const mergedStats = {
+    ...(addLatency ? { latency: LATENCY_STAT } : {}),
     ...h.stats,
     ...board.stats,
   };
   const out: Leaderboard = {
     ...board,
-    stats,
+    ...(Object.keys(mergedStats).length ? { stats: mergedStats } : {}),
     aliases: { ...HELM_ALIASES, ...board.aliases },
     sources: { ...board.sources, helm: helmSource(h.url, h.table) },
     async fetch() {

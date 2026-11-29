@@ -5,6 +5,7 @@
 // ("O1-Preview(2024-09-12)") becomes the row date so the resolver picks that snapshot.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 
 const FEED = 'https://kor-bench.github.io/static/data/kor_leaderboard_data.json';
 
@@ -89,4 +90,4 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+export default withCompassAcademic(board, 'KorBench', 'korbench_single');

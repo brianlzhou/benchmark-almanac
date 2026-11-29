@@ -3,6 +3,7 @@ import type { Leaderboard } from "./types.ts";
 import { fetchText } from "../lib/util.ts";
 import { tables } from "../lib/html.ts";
 import { VALS_ALIASES, VALS_LATENCY_CHART } from "./vals-index.ts";
+import { withCompassAcademic } from "../lib/boards/compass-academic.ts";
 const board: Leaderboard = {
   benchmark: "aime-2024",
   url: "https://www.vals.ai/benchmarks/aime",
@@ -38,4 +39,4 @@ const board: Leaderboard = {
     });
   },
 };
-export default board;
+export default withCompassAcademic(board, 'AIME2024', 'aime2024');

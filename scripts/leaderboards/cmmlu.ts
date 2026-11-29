@@ -1,8 +1,9 @@
 // CMMLU: the official README publishes mean accuracy in percent across 67 Chinese subjects. Both zero-shot and five-shot tables are retained, with subject-group accuracies as metrics.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { num, tables } from '../lib/html.ts';
+import { num } from '../lib/html.ts';
 import { mdTables } from './big-bench-extra-hard.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 const FEED = "https://raw.githubusercontent.com/haonan-li/CMMLU/master/README.md";
 // Undated API families do not identify a snapshot. Keep these as unlisted entries.
 const identity = (name: string) => /^(?:GPT[ -]?4o(?:[ -]?mini)?|GPT[ -]?4(?:[ -]?Turbo)?|GPT-3[.-]5(?:-Turbo)?|ChatGPT|Gemini[ -]1[.-]5[ -](?:Pro|Flash)|Gemini[ -]2[.-]5[ -](?:Pro|Flash)|Gemini[ -]2[.-]0[ -]Flash|Claude[ -]?3[.-]5[ -]Sonnet|DeepSeek[ -](?:R1|V3))$/i.test(name) ? `${name} (snapshot unspecified)` : name;
@@ -38,4 +39,4 @@ const board: Leaderboard = {
     return out;
   },
 };
-export default board;
+export default withCompassAcademic(board, 'CMMLU', 'cmmlu');
