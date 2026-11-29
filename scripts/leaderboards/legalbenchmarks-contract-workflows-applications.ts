@@ -6,6 +6,18 @@ import { nextFlight, jsonAfter } from '../lib/html.ts';
 
 export const applicationsUrl = 'https://www.legalbenchmarks.ai/leaderboard/applications';
 export const applicationsTerms = 'Legal Benchmarks publishes application rankings. Its robots.txt allows the page. No separate score reuse license was identified.';
+function parseApplication(name: string): { model: string; harness: string } {
+  const m = name.match(/^(.+?)\s*\(([^)]+)\)$/);
+  if (!m) return { model: name, harness: name };
+  const harness = m[1].trim();
+  const inner = m[2].trim();
+  const model = /^(?:Fable|Sonnet|Opus|Haiku)\b/i.test(inner) ? `Claude ${inner}`
+    : /^V\d/i.test(inner) && /DeepSeek/i.test(harness) ? `DeepSeek ${inner}`
+    : /^\d+(?:\.\d+)?$/.test(inner) && /Grok/i.test(harness) ? `Grok ${inner}`
+    : inner;
+  return { model, harness };
+}
+
 export async function applicationRows(key: 'draftingData' | 'extractionData', min: number): Promise<LeaderboardRow[]> {
   const flight = nextFlight(await fetchText(applicationsUrl));
   type Entry = { name: string; provider: string; reliability: number; usefulness: number };
@@ -14,7 +26,8 @@ export async function applicationRows(key: 'draftingData' | 'extractionData', mi
   return entries.map(r => {
     if (!r.name || !r.provider || !Number.isFinite(r.reliability) || !Number.isFinite(r.usefulness))
       throw new Error('Invalid Legal Benchmarks application');
-    return { model: r.name, harness: r.name, agentOrg: r.provider, score: r.reliability, metrics: { form: r.usefulness } };
+    const { model, harness } = parseApplication(r.name);
+    return { model, harness, agentOrg: r.provider, score: r.reliability, metrics: { form: r.usefulness } };
   });
 }
 const board: Leaderboard = {

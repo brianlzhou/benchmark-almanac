@@ -98,8 +98,11 @@ export function vlaEvalHarnessBoard(opts: VlaBoardOptions): Leaderboard {
           : entry.overall_score;
         if (typeof score !== 'number' || !Number.isFinite(score)) continue;
 
-        const model = (entry.display_name || entry.name_in_paper || entry.model || '').trim();
-        if (!model) continue;
+        const rawModel = (entry.display_name || entry.name_in_paper || entry.model || '').trim();
+        if (!rawModel) continue;
+        const fromMatch = rawModel.match(/\s*\((from [^)]+)\)$/);
+        const model = fromMatch ? rawModel.slice(0, fromMatch.index).trim() : rawModel;
+        const setting = [formatWeightType(entry.weight_type), fromMatch?.[1]].filter(Boolean).join(', ') || undefined;
 
         const metrics: Record<string, number> = {};
         for (const [metricKey, spec] of Object.entries(opts.partSpecs)) {
@@ -113,7 +116,7 @@ export function vlaEvalHarnessBoard(opts: VlaBoardOptions): Leaderboard {
         rows.push({
           model,
           score,
-          setting: formatWeightType(entry.weight_type),
+          setting,
           link: cleanLink(entry.reported_paper),
           ...(typeof entry.params === 'number' && Number.isFinite(entry.params) && entry.params > 0
             ? { params: entry.params }
