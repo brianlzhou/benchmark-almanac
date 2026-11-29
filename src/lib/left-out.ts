@@ -4,12 +4,13 @@
 import reviewedJson from '../../data/reviewed.json';
 import kindsJson from '../../data/left-out-kinds.json';
 
-export type Kind = 'unused' | 'narrow' | 'thin' | 'copy' | 'dupe' | 'training' | 'notbench' | 'scores' | 'other';
+export type Kind = 'unused' | 'narrow' | 'thin' | 'scoring' | 'copy' | 'dupe' | 'training' | 'notbench' | 'scores' | 'other';
 
 export const KINDS: { id: Kind; name: string; blurb: string; are?: string }[] = [
   { id: 'unused', name: 'Too little use', blurb: 'Few users, stars or upvotes, and no lab, leaderboard or established group behind it yet.', are: "had too little use" },
   { id: 'narrow', name: 'Too narrow', blurb: 'A specialized task outside general AI ability, such as telling bird species apart by their calls.', are: "were too narrow" },
   { id: 'thin', name: 'Too thin to rank models', blurb: 'A handful of items, unrelated tasks, or scoring the page never explains.', are: "were too thin to rank models" },
+  { id: 'scoring', name: 'Scoring we can\'t trust', blurb: 'A grader that accepts wrong answers, a judge with no check on it, or a score almost no model can earn.', are: "had scoring we can't trust" },
   { id: 'copy', name: 'A copy or part of another test', blurb: 'Ports, re-uploads, subsets, harder tiers and single parts of a larger suite.', are: "are copies or parts of another test" },
   { id: 'dupe', name: 'Already in the catalog', blurb: 'The test, or the score, is recorded under another name.', are: "are already in the catalog" },
   { id: 'training', name: 'Training data, not a test', blurb: 'Training sets and environments with no held-out evaluation.', are: "are training data, not tests" },
@@ -34,6 +35,7 @@ const RULES: [Kind, RegExp][] = [
   ['notbench', /not a (new |reusable |model )?(benchmark|evaluation|test)|not an evaluation|method evaluated|vendor|survey|hobby project|demonstration/],
   ['scores', /no (readable |usable |public )?scores?|names no models|no per-model|paid evaluation/],
   ['thin', /\b(one|two|three|a few|few|single) (elementary )?(prompts?|questions?|items?|tasks?|quer(y|ies))\b|unrelated (prompts|tasks)|without (describing|documenting)|hard to interpret|never explains|no coverage|meaningful overall score|grader works/],
+  ['scoring', /substring|judge scores?|grader (accepts|can)|earns? zero|almost every model gets|accepts an answer/],
   ['unused', /stars|upvotes|no outside use|no users|no current model|inclusion test|too new|too small|no reuse/],
   ['narrow', /narrow|specialized|outside general|species|shared task/],
 ];
