@@ -5,6 +5,7 @@
 // random baselines are skipped. Keep validation discipline scores and test scores. MMMU-Pro (mmmu-pro.ts) reads the same file through mmmuRows.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
+import { withOpenVlm } from '../lib/boards/openvlm.ts';
 
 export const MMMU_FEED = 'https://mmmu-benchmark.github.io/leaderboard_data.json';
 export const MMMU_TERMS =
@@ -117,4 +118,24 @@ const board: Leaderboard = {
   aliases: MMMU_ALIASES,
   fetch: () => mmmuRows('validation'),
 };
-export default board;
+const MMMU_OPENVLM_PARTS = [
+  ['Art & Design', 'artDesign'],
+  ['Business', 'business'],
+  ['Science', 'science'],
+  ['Health & Medicine', 'healthMedicine'],
+  ['Humanities & Social Science', 'humanSocialSci'],
+  ['Tech & Engineering', 'techEng'],
+] as const;
+
+export default withOpenVlm(board, {
+  label: 'MMMU_VAL',
+  pick: (e) => e.MMMU_VAL?.Overall,
+  metricsOf: (e) => {
+    const m: Record<string, number> = {};
+    for (const [src, dst] of MMMU_OPENVLM_PARTS) {
+      const v = e.MMMU_VAL?.[src];
+      if (typeof v === 'number' && Number.isFinite(v)) m[dst] = v;
+    }
+    return m;
+  },
+});

@@ -2,6 +2,7 @@
 import type { Leaderboard } from './types.ts';
 import { paperHtml, PAPER_TERMS } from '../lib/boards/arxiv-throttled.ts';
 import { inlinePaperTables } from '../lib/boards/arxiv-inline-tables.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 const URL = 'https://arxiv.org/html/1903.00161';
 const board: Leaderboard = {
   benchmark: 'drop', static: 'paper', url: URL, feed: URL + ' (main results, test F1)', terms: PAPER_TERMS,
@@ -43,4 +44,4 @@ const board: Leaderboard = {
     });
   },
 };
-export default board;
+export default withCompassAcademic(board, 'Drop', 'drop');
