@@ -5,12 +5,15 @@ import { fetchText } from '../lib/util.ts';
 import { jsonAt } from '../lib/html.ts';
 
 const url = 'https://labs.turing.com/benchmarks/frontier-agentic-stem';
-export async function turingPage(page: string, slug: string) {
+export async function turingBundle(page = 'https://labs.turing.com/') {
   const root = new URL('/', page).href;
   const script = (await fetchText(root)).match(/src="(\/assets\/index-[\w-]+\.js)"/)?.[1];
   if (!script) throw new Error('Missing Turing app script');
   await new Promise(resolve => setTimeout(resolve, 1000));
-  const js = await fetchText(new URL(script, root).href);
+  return fetchText(new URL(script, root).href);
+}
+export async function turingPage(page: string, slug: string) {
+  const js = await turingBundle(page);
   const start = js.indexOf('slug:"' + slug + '"');
   if (start < 0) throw new Error('Cannot find Turing page ' + slug);
   return js.slice(start).split(/,\w+=\{slug:/, 1)[0];

@@ -15,7 +15,17 @@ const names: Record<string, string> = {
   fastconformer_ctc: 'ehzawad FastConformer-CTC', wav2vec2: 'Wav2Vec2',
   whistle_bn_bd: 'Whistle bn-BD', whistle_bn_bd_a100: 'Whistle bn-BD',
   rumble_bn: 'Rumble bn-BD', rumble_bn_rec: 'Rumble bn-BD',
-}; 
+  rumble_bn_v2: 'Rumble-2-Flash bn', rumble_bn_v2_rec: 'Rumble-2-Flash bn',
+  indic_transcribe_core: 'Indic-Transcribe-core', hima_asr: 'Hima-ASR',
+};
+const settings: Record<string, string> = {
+  whistle_bn_bd: '55M, CPU engine',
+  whistle_bn_bd_a100: '55M, A100, greedy',
+  rumble_bn: 'greedy',
+  rumble_bn_rec: 'recommended decoding',
+  rumble_bn_v2: 'greedy',
+  rumble_bn_v2_rec: 'recommended decoding',
+};
 
 const feed = "https://raw.githubusercontent.com/ehzawad/bengali-asr-benchmark/main/outputs_clean/summary_clean.json";
 const board: Leaderboard = {
@@ -32,7 +42,7 @@ const board: Leaderboard = {
       const [lo, hi] = r.wer_ci_reference_clustered;
       if (!model || ![r.wer, r.cer, r.n, r.word_errors, r.ref_words, r.wer_full_set, lo, hi].every(Number.isFinite))
         throw new Error('Unknown model or incomplete BanSpeech results for ' + key);
-      const setting = key === 'whistle_bn_bd' ? '55M, CPU engine' : key === 'whistle_bn_bd_a100' ? '55M, A100, greedy' : undefined;
+      const setting = settings[key];
       return { model, setting, score: 100 * r.wer, low: 100 * lo, high: 100 * hi,
         metrics: { characterErrorRate: 100 * r.cer, wordErrors: r.word_errors,
           fullSetWordErrorRate: 100 * r.wer_full_set } };
