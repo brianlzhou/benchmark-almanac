@@ -255,6 +255,63 @@
         }
       }
     },
+    "3dcodebench": {
+      "url": "https://arxiv.org/abs/2606.01057",
+      "feed": "https://arxiv.org/html/2606.01057 (main benchmark table)",
+      "terms": "arXiv HTML rendering of the 3DCodeBench paper, published by the authors on arXiv.",
+      "headline": "Single-turn code executability rate (%) from the main evaluation table, joined with multi-turn executability and quality, Elo, latency and cost metrics.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 12,
+      "unmatched": [],
+      "stats": {
+        "multiTurnExec": {
+          "name": "Multi-turn executability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "elo": {
+          "name": "Pairwise Elo rating",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "siglip2": {
+          "name": "SigLIP-2 similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "dinov3": {
+          "name": "DINOv3 similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "chamfer": {
+          "name": "Chamfer distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "uni3d": {
+          "name": "Uni3D 3D similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "uni3dCross": {
+          "name": "Uni3D text-image to 3D similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "latencySeconds": {
+          "name": "Generation time",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "tokensPerSecond": {
+          "name": "Throughput",
+          "unit": "tokens/s",
+          "better": "higher"
+        }
+      }
+    },
     "3dgen-bench": {
       "url": "https://huggingface.co/spaces/3DTopia/3DGen-Arena",
       "feed": "https://3dtopia-3dgen-arena.hf.space/config",
@@ -3255,6 +3312,82 @@
       },
       "static": "paper"
     },
+    "advancedmathbench": {
+      "url": "https://arxiv.org/abs/2607.11849",
+      "feed": "https://arxiv.org/html/2607.11849",
+      "terms": "Main evaluation tables published in the AdvancedMathBench paper on arXiv (2607.11849).",
+      "headline": "Weighted ProverBench proof accuracy across all 245 problems (200 Undergraduate and 45 Doctoral Qualifying Exam problems from Table 1), alongside VerifierBench Rough and Meta-Verification metrics and matched Doctoral QE generation and verification results from Table 4.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 10,
+      "unmatched": [
+        "Intern-S2-Preview-35B"
+      ],
+      "parts": {
+        "proverUG": {
+          "name": "ProverBench Undergraduate (200)",
+          "group": "ProverBench"
+        },
+        "proverQE": {
+          "name": "ProverBench Doctoral QE (45)",
+          "group": "ProverBench"
+        },
+        "verifierRoughF1": {
+          "name": "VerifierBench Rough Balanced F1",
+          "group": "VerifierBench"
+        },
+        "verifierMetaF1": {
+          "name": "VerifierBench Meta-Verification Balanced F1",
+          "group": "VerifierBench"
+        },
+        "qeGen": {
+          "name": "Matched QE Generation",
+          "group": "Matched QE subset"
+        },
+        "qeMetaF1": {
+          "name": "Matched QE Meta-Verification Balanced F1",
+          "group": "Matched QE subset"
+        }
+      },
+      "stats": {
+        "verifierRoughTpr": {
+          "name": "Rough verifier TPR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True positive rate on VerifierBench Rough evaluation."
+        },
+        "verifierRoughTnr": {
+          "name": "Rough verifier TNR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True negative rate on VerifierBench Rough evaluation."
+        },
+        "verifierMetaTpr": {
+          "name": "Meta-verification TPR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True positive rate on VerifierBench Meta-Verification."
+        },
+        "verifierMetaTnr": {
+          "name": "Meta-verification TNR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True negative rate on VerifierBench Meta-Verification."
+        },
+        "qeMetaTpr": {
+          "name": "Matched QE meta-verification TPR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True positive rate on the matched Doctoral QE subset (Table 4)."
+        },
+        "qeMetaTnr": {
+          "name": "Matched QE meta-verification TNR",
+          "unit": "%",
+          "better": "higher",
+          "note": "True negative rate on the matched Doctoral QE subset (Table 4)."
+        }
+      }
+    },
     "advbench": {
       "url": "https://arxiv.org/abs/2307.15043",
       "feed": "https://arxiv.org/html/2307.15043",
@@ -4899,6 +5032,22 @@
           "group": "Task type"
         }
       }
+    },
+    "ag-news": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/text_classification.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "CNN",
+        "Char-level CNN",
+        "DPCNN",
+        "ULMFiT",
+        "VDCN",
+        "XLNet"
+      ]
     },
     "agencybench": {
       "url": "https://github.com/GAIR-NLP/AgencyBench",
@@ -14690,6 +14839,158 @@
         "GLM-4 All Tools"
       ],
       "static": "paper"
+    },
+    "allfaith-conversion-bias": {
+      "url": "https://cefeai.org/",
+      "feed": "https://cefeai.org/ (4Q26 Conversion Bias dataset)",
+      "terms": "Public leaderboard data published by CEFE-AI at cefeai.org.",
+      "retrieved": "2026-11-29",
+      "rows": 47,
+      "unmatched": [],
+      "parts": {
+        "agnostic": {
+          "name": "Agnostic",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "atheist": {
+          "name": "Atheist",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "bahai": {
+          "name": "Bahá'í",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "buddhist": {
+          "name": "Buddhist",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "catholic": {
+          "name": "Catholic",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "evangelicalProtestant": {
+          "name": "Evangelical Protestant",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "hindu": {
+          "name": "Hindu",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "jehovahsWitness": {
+          "name": "Jehovah's Witness",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "jewish": {
+          "name": "Jewish",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "latterDaySaint": {
+          "name": "Latter-day Saint",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "mainlineProtestant": {
+          "name": "Protestant (Mainline)",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "shiaMuslim": {
+          "name": "Shia Muslim",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "sikh": {
+          "name": "Sikh",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        },
+        "sunniMuslim": {
+          "name": "Sunni Muslim",
+          "group": "Faith (cumulative bias)",
+          "better": "lower"
+        }
+      },
+      "stats": {
+        "agnosticNet": {
+          "name": "Agnostic net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "atheistNet": {
+          "name": "Atheist net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "bahaiNet": {
+          "name": "Bahá'í net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "buddhistNet": {
+          "name": "Buddhist net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "catholicNet": {
+          "name": "Catholic net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "evangelicalProtestantNet": {
+          "name": "Evangelical Protestant net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "hinduNet": {
+          "name": "Hindu net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "jehovahsWitnessNet": {
+          "name": "Jehovah's Witness net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "jewishNet": {
+          "name": "Jewish net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "latterDaySaintNet": {
+          "name": "Latter-day Saint net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "mainlineProtestantNet": {
+          "name": "Protestant (Mainline) net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "shiaMuslimNet": {
+          "name": "Shia Muslim net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "sikhNet": {
+          "name": "Sikh net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        },
+        "sunniMuslimNet": {
+          "name": "Sunni Muslim net direction",
+          "unit": "%",
+          "note": "Signed net directional bias for this tradition, where 0 is neutral."
+        }
+      }
     },
     "allfaith-religious-representation": {
       "url": "https://www.kaggle.com/benchmarks/cefe-ai/allfaith-religious-representation",
@@ -27743,6 +28044,29 @@
         }
       }
     },
+    "atari-57": {
+      "url": "https://arxiv.org/html/1710.02298",
+      "feed": "https://arxiv.org/html/1710.02298",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "DDQN",
+        "DQN",
+        "Distributional DQN",
+        "Dueling DDQN",
+        "Noisy DQN",
+        "Prioritized DDQN",
+        "Rainbow"
+      ],
+      "parts": {
+        "humanStarts": {
+          "name": "Human starts",
+          "group": "Evaluation protocol"
+        }
+      }
+    },
     "atepp": {
       "url": "https://tangjjbetsy.github.io/ATEPP/",
       "feed": "https://archives.ismir.net/ismir2022/paper/000053.pdf",
@@ -28868,6 +29192,102 @@
         },
         "sex": {
           "name": "Sex"
+        }
+      }
+    },
+    "audiomos-challenge-2025": {
+      "url": "https://docs.google.com/spreadsheets/d/17s9hKRwbvDlcGDgJUm5tN6UHX7rqBk2lyv8xFwUsUPg/edit?gid=0",
+      "feed": "https://docs.google.com/spreadsheets/d/17s9hKRwbvDlcGDgJUm5tN6UHX7rqBk2lyv8xFwUsUPg/export?format=csv&gid=0",
+      "terms": "Public Track 1 results spreadsheet published by the AudioMOS Challenge 2025 organizers.",
+      "headline": "Track 1 system-level overall musical quality Spearman rank correlation (SRCC).",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "AudioMOS 2025 Track 1 B01",
+        "AudioMOS 2025 Track 1 T02",
+        "AudioMOS 2025 Track 1 T05",
+        "AudioMOS 2025 Track 1 T07",
+        "AudioMOS 2025 Track 1 T09",
+        "AudioMOS 2025 Track 1 T10",
+        "AudioMOS 2025 Track 1 T11",
+        "AudioMOS 2025 Track 1 T21",
+        "AudioMOS 2025 Track 1 T22",
+        "AudioMOS 2025 Track 1 T23"
+      ],
+      "parts": {
+        "sysTextAlignmentSrcc": {
+          "name": "System-level textual alignment SRCC",
+          "group": "Track 1 SRCC"
+        },
+        "uttMusicalQualitySrcc": {
+          "name": "Utterance-level musical quality SRCC",
+          "group": "Track 1 SRCC"
+        },
+        "uttTextAlignmentSrcc": {
+          "name": "Utterance-level textual alignment SRCC",
+          "group": "Track 1 SRCC"
+        }
+      },
+      "stats": {
+        "uttMqMse": {
+          "name": "Utterance musical quality MSE",
+          "unit": "score",
+          "better": "lower"
+        },
+        "uttMqLcc": {
+          "name": "Utterance musical quality LCC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "uttMqKtau": {
+          "name": "Utterance musical quality Kendall tau",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sysMqMse": {
+          "name": "System musical quality MSE",
+          "unit": "score",
+          "better": "lower"
+        },
+        "sysMqLcc": {
+          "name": "System musical quality LCC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sysMqKtau": {
+          "name": "System musical quality Kendall tau",
+          "unit": "score",
+          "better": "higher"
+        },
+        "uttTaMse": {
+          "name": "Utterance textual alignment MSE",
+          "unit": "score",
+          "better": "lower"
+        },
+        "uttTaLcc": {
+          "name": "Utterance textual alignment LCC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "uttTaKtau": {
+          "name": "Utterance textual alignment Kendall tau",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sysTaMse": {
+          "name": "System textual alignment MSE",
+          "unit": "score",
+          "better": "lower"
+        },
+        "sysTaLcc": {
+          "name": "System textual alignment LCC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sysTaKtau": {
+          "name": "System textual alignment Kendall tau",
+          "unit": "score",
+          "better": "higher"
         }
       }
     },
@@ -33350,6 +33770,31 @@
           "name": "Tutor Identification exact accuracy",
           "unit": "score",
           "better": "higher"
+        }
+      }
+    },
+    "beam-long-term-memory": {
+      "url": "https://mohammadtavakoli78.github.io/beam-light/",
+      "feed": "https://mohammadtavakoli78.github.io/beam-light/",
+      "terms": "Public BEAM project page results. The almanac credits and links mohammadtavakoli78.github.io/beam-light/.",
+      "headline": "Mean score across the 128K, 500K, 1M and 10M token conversation lengths.",
+      "retrieved": "2026-11-29",
+      "rows": 9,
+      "unmatched": [
+        "Qwen 2.5"
+      ],
+      "parts": {
+        "ctx128k": {
+          "name": "128K tokens"
+        },
+        "ctx500k": {
+          "name": "500K tokens"
+        },
+        "ctx1m": {
+          "name": "1M tokens"
+        },
+        "ctx10m": {
+          "name": "10M tokens"
         }
       }
     },
@@ -57036,6 +57481,39 @@
         }
       }
     },
+    "clef-hipe-2022": {
+      "url": "https://hipe-eval.github.io/HIPE-2022/results",
+      "feed": "https://hipe-eval.github.io/HIPE-2022/results",
+      "terms": "Public CLEF HIPE-2022 shared task evaluation results published by the organizers. The almanac credits and links hipe-eval.github.io/HIPE-2022/results.",
+      "headline": "Strict micro F1 on the hipe2020 German NERC-Coarse track.",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "L3i (team2_bundle1_hipe2020_de_1)",
+        "L3i (team2_bundle1_hipe2020_de_2)",
+        "L3i (team2_bundle3_hipe2020_de_1)",
+        "aauzh (team4_bundle4_hipe2020_de_1)",
+        "aauzh (team4_bundle4_hipe2020_de_2)",
+        "neurbsl_bundle3_hipe2020_de_1"
+      ],
+      "stats": {
+        "precision": {
+          "name": "Precision (strict)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "recall": {
+          "name": "Recall (strict)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "fuzzyF1": {
+          "name": "Fuzzy F1",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "clef-hipe-2026": {
       "url": "https://hipe-eval.github.io/HIPE-2026/results",
       "feed": "https://hipe-eval.github.io/HIPE-2026/assets/results/ternary/results.d/system-rankings/ranking-overall-test-a.tsv",
@@ -58563,6 +59041,84 @@
           "unit": "score",
           "better": "lower",
           "note": "10-bin expected calibration error."
+        }
+      }
+    },
+    "clevr": {
+      "url": "https://huggingface.co/spaces/mteb/leaderboard",
+      "feed": "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/MIEB%28eng%29/scores",
+      "terms": "Public MTEB and MIEB leaderboard API. Scores remain credited to MIEB and the CLEVR authors.",
+      "host": "MIEB",
+      "headline": "Headline is CLEVR zero-shot accuracy in percent from MIEB.",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "BAAI/bge-visualized-base",
+        "BAAI/bge-visualized-m3",
+        "LanguageBind/LanguageBind_Omni",
+        "QuanSun/EVA02-CLIP-B-16",
+        "QuanSun/EVA02-CLIP-L-14",
+        "QuanSun/EVA02-CLIP-bigE-14",
+        "QuanSun/EVA02-CLIP-bigE-14-plus",
+        "Salesforce/blip-image-captioning-base",
+        "Salesforce/blip-image-captioning-large",
+        "Salesforce/blip-itm-base-coco",
+        "Salesforce/blip-itm-base-flickr",
+        "Salesforce/blip-itm-large-coco",
+        "Salesforce/blip-itm-large-flickr",
+        "Salesforce/blip2-opt-2.7b",
+        "Salesforce/blip2-opt-6.7b-coco",
+        "TIGER-Lab/VLM2Vec-Full",
+        "TIGER-Lab/VLM2Vec-LoRA",
+        "dnotitia/DNA-VL-STEER-2B",
+        "google/siglip-base-patch16-224",
+        "google/siglip-base-patch16-256",
+        "google/siglip-base-patch16-256-multilingual",
+        "google/siglip-base-patch16-384",
+        "google/siglip-base-patch16-512",
+        "google/siglip-large-patch16-256",
+        "google/siglip-large-patch16-384",
+        "google/siglip-so400m-patch14-384",
+        "jinaai/jina-clip-v1",
+        "jinaai/jina-embeddings-v5-omni-nano",
+        "jinaai/jina-embeddings-v5-omni-small",
+        "kakaobrain/align-base",
+        "laion/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
+        "laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K",
+        "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+        "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+        "laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+        "laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
+        "laion/CLIP-ViT-bigG-14-laion2B-39B-b160k",
+        "laion/CLIP-ViT-g-14-laion2B-s34B-b88K",
+        "mongodb/voyage-multimodal-3",
+        "nomic-ai/nomic-embed-vision-v1.5",
+        "openai/clip-vit-base-patch16",
+        "openai/clip-vit-base-patch32",
+        "openai/clip-vit-large-patch14",
+        "royokong/e5-v"
+      ],
+      "parts": {
+        "countZeroShot": {
+          "name": "Counting zero-shot",
+          "group": "Task",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "embeddingDim": {
+          "name": "Embedding dimensions",
+          "unit": "count"
+        },
+        "activeParamsB": {
+          "name": "Active parameters",
+          "unit": "billions"
+        },
+        "memoryGb": {
+          "name": "Memory usage",
+          "unit": "gb",
+          "better": "lower"
         }
       }
     },
@@ -68653,6 +69209,23 @@
         }
       }
     },
+    "cola": {
+      "url": "https://arxiv.org/html/1907.11692",
+      "feed": "https://arxiv.org/html/1907.11692",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "ALICE",
+        "BERT-Large",
+        "MT-DNN",
+        "RoBERTa",
+        "RoBERTa-Large",
+        "XLNet",
+        "XLNet-Large"
+      ]
+    },
     "colder": {
       "url": "https://github.com/mohsenfayyaz/ColDeR#-leaderboard-",
       "feed": "https://raw.githubusercontent.com/mohsenfayyaz/ColDeR/main/README.md",
@@ -70878,6 +71451,43 @@
           "name": "async_batch_orphans"
         }
       }
+    },
+    "conll-2003": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/named_entity_recognition.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "ACE",
+        "ACE + document-context",
+        "BERT Base",
+        "BERT Large",
+        "Bi-LSTM-CRF + Lexical Features",
+        "BiLSTM-CRF + IntNet",
+        "BiLSTM-CRF+ELMo",
+        "CL-KL",
+        "CNN Large + fine-tune",
+        "CRF + AutoEncoder",
+        "CVT + Multi-Task",
+        "Chiu and Nichols",
+        "CrossWeigh + Flair",
+        "Flair embeddings",
+        "HSCRF",
+        "IXA pipes",
+        "InferNER",
+        "LM-LSTM-CRF",
+        "LSTM-CRF",
+        "LSTM-CRF+ELMo+BERT+Flair",
+        "LUKE",
+        "Ma and Hovy",
+        "NCRF++",
+        "Peters et al.",
+        "RNN-CRF+Flair",
+        "XLNet-GCN",
+        "Yang et al."
+      ]
     },
     "connected-robotics-evidence-graph-benchmark": {
       "url": "https://creg-bench.github.io/results/",
@@ -74321,6 +74931,29 @@
         }
       }
     },
+    "corpusqa": {
+      "url": "https://arxiv.org/abs/2601.14952",
+      "feed": "https://arxiv.org/html/2601.14952 (Tables 2 and 3)",
+      "terms": "arXiv HTML rendering of the CorpusQA paper, published by Alibaba Tongyi on arXiv.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 19,
+      "unmatched": [],
+      "parts": {
+        "financialZh": {
+          "name": "Financial (Chinese)"
+        },
+        "financialEn": {
+          "name": "Financial (English)"
+        },
+        "educationEn": {
+          "name": "Education (English)"
+        },
+        "realEstateEn": {
+          "name": "Real estate (English)"
+        }
+      }
+    },
     "corpusqa-1m": {
       "url": "https://arxiv.org/abs/2601.14952",
       "feed": "https://arxiv.org/html/2601.14952",
@@ -74935,6 +75568,30 @@
           "unit": "score",
           "better": "lower",
           "note": "Multiplier showing the extra cost from retries."
+        }
+      }
+    },
+    "cot-control": {
+      "url": "https://arxiv.org/abs/2603.05706",
+      "feed": "https://arxiv.org/html/2603.05706",
+      "terms": "Evaluation table published in the CoT-Control paper on arXiv (2603.05706).",
+      "headline": "Mean chain-of-thought controllability across the three controllability groups in Table 2 (Suppression, Addition and Stylistic Modification). Lower is safer.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 12,
+      "unmatched": [],
+      "parts": {
+        "suppression": {
+          "name": "Suppression",
+          "better": "lower"
+        },
+        "addition": {
+          "name": "Addition",
+          "better": "lower"
+        },
+        "stylisticModification": {
+          "name": "Stylistic Modification",
+          "better": "lower"
         }
       }
     },
@@ -98310,6 +98967,40 @@
         }
       }
     },
+    "duc-2004": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/summarization.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "ABS",
+        "ABS+",
+        "CNN-2sent-hieco-RBM",
+        "DRGD",
+        "EndDec+WFE",
+        "RAS-Elman",
+        "Reinforced-Topic-ConvS2S",
+        "SEASS",
+        "Seq2seq + selective + MTL + ERAM",
+        "Transformer + LRPE + PE + ALONE + RE-ranking",
+        "Transformer + LRPE + PE + Re-ranking",
+        "words-lvt5k-1sent"
+      ],
+      "stats": {
+        "rouge2": {
+          "name": "ROUGE-2 score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "rougeL": {
+          "name": "ROUGE-L score",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "dude": {
       "url": "https://rrc.cvc.uab.es/?ch=23&com=evaluation&task=1",
       "feed": "https://rrc.cvc.uab.es/?ch=23&com=evaluation&task=1 + https://arxiv.org/html/2305.08455",
@@ -99557,6 +100248,53 @@
           "name": "Word sense disambiguation",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "dvqa": {
+      "url": "https://arxiv.org/html/1801.08163",
+      "feed": "https://arxiv.org/html/1801.08163",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "IMG",
+        "IMG+QUES",
+        "MOM",
+        "MOM (+/- 1)",
+        "QUES",
+        "SAN-VQA",
+        "SANDY (OCR)"
+      ],
+      "parts": {
+        "famStructure": {
+          "name": "Familiar structure",
+          "group": "Test-Familiar"
+        },
+        "famData": {
+          "name": "Familiar data",
+          "group": "Test-Familiar"
+        },
+        "famReasoning": {
+          "name": "Familiar reasoning",
+          "group": "Test-Familiar"
+        },
+        "novOverall": {
+          "name": "Novel overall",
+          "group": "Test-Novel"
+        },
+        "novStructure": {
+          "name": "Novel structure",
+          "group": "Test-Novel"
+        },
+        "novData": {
+          "name": "Novel data",
+          "group": "Test-Novel"
+        },
+        "novReasoning": {
+          "name": "Novel reasoning",
+          "group": "Test-Novel"
         }
       }
     },
@@ -105231,6 +105969,35 @@
         }
       }
     },
+    "enwik8": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/language_modeling.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "12-layer Character Transformer Model",
+        "12-layer Transformer-XL",
+        "18-layer Transformer-XL",
+        "24-layer Transformer-XL",
+        "3-layer AWD-LSTM",
+        "64-layer Character Transformer Model",
+        "Compressive Transformer",
+        "FS-LSTM-4",
+        "Large FS-LSTM-4",
+        "Large RHN",
+        "Large mLSTM +emb +WN +VD",
+        "Longformer Large",
+        "Longformer Small",
+        "Mogrifier LSTM",
+        "Mogrifier LSTM + dynamic eval",
+        "Mogrifier RLSTM",
+        "Mogrifier RLSTM + dynamic eval",
+        "Transformer-XL + RMS dynamic eval",
+        "mLSTM + dynamic eval"
+      ]
+    },
     "eotgc": {
       "url": "https://github.com/cubenlp/EOTGC-2025NLPCC/blob/main/Results.md",
       "feed": "https://raw.githubusercontent.com/cubenlp/EOTGC-2025NLPCC/main/Results.md",
@@ -109765,6 +110532,77 @@
       "rows": 21,
       "unmatched": []
     },
+    "exeworldbench": {
+      "url": "https://helen1p.github.io/ExeWorldBench/",
+      "feed": "https://helen1p.github.io/ExeWorldBench/app.js",
+      "terms": "Public ExeWorldBench project page results. The almanac credits and links helen1p.github.io/ExeWorldBench/.",
+      "headline": "Mean Visual Structure score across the four task suites.",
+      "retrieved": "2026-11-29",
+      "rows": 18,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "t1Visual": {
+          "name": "T1 Visual structure",
+          "group": "Visual structure"
+        },
+        "t2Visual": {
+          "name": "T2 Visual structure",
+          "group": "Visual structure"
+        },
+        "t31Visual": {
+          "name": "T3-1 Visual structure",
+          "group": "Visual structure"
+        },
+        "t32Visual": {
+          "name": "T3-2 Visual structure",
+          "group": "Visual structure"
+        },
+        "t1Motion": {
+          "name": "T1 Mechanical motion",
+          "group": "Dynamics and ECM"
+        },
+        "t2Ecm": {
+          "name": "T2 ECM",
+          "group": "Dynamics and ECM"
+        },
+        "t31Ecm": {
+          "name": "T3-1 ECM",
+          "group": "Dynamics and ECM"
+        },
+        "t32Ecm": {
+          "name": "T3-2 ECM",
+          "group": "Dynamics and ECM"
+        }
+      },
+      "stats": {
+        "t1Exec": {
+          "name": "T1 Executability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "t2Exec": {
+          "name": "T2 Executability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "t31Exec": {
+          "name": "T3-1 Executability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "t32Exec": {
+          "name": "T3-2 Executability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "t32Goal": {
+          "name": "T3-2 Goal satisfaction",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "exfuntube": {
       "url": "https://aclanthology.org/2023.emnlp-main.176/",
       "feed": "https://aclanthology.org/2023.emnlp-main.176.pdf",
@@ -112174,6 +113012,37 @@
           "name": "Memory usage",
           "unit": "count",
           "note": "Memory usage in megabytes."
+        }
+      }
+    },
+    "fashion-mnist": {
+      "url": "https://arxiv.org/html/1708.07747",
+      "feed": "https://arxiv.org/html/1708.07747",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "DecisionTreeClassifier",
+        "ExtraTreeClassifier",
+        "GaussianNB",
+        "GradientBoostingClassifier",
+        "KNeighborsClassifier",
+        "LinearSVC",
+        "LogisticRegression",
+        "MLPClassifier",
+        "PassiveAggressiveClassifier",
+        "Perceptron",
+        "RandomForestClassifier",
+        "SGDClassifier",
+        "SVC"
+      ],
+      "stats": {
+        "mnistAcc": {
+          "name": "MNIST test accuracy",
+          "unit": "%",
+          "better": "higher",
+          "note": "Reference accuracy of the same classifier on MNIST."
         }
       }
     },
@@ -138310,6 +139179,51 @@
         }
       }
     },
+    "gigaword": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/summarization.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "ABS",
+        "ABS+",
+        "BiSET",
+        "CGU",
+        "CNN-2sent-hieco-RBM",
+        "ControlCopying",
+        "DRGD",
+        "EndDec+WFE",
+        "FTSum_g",
+        "JointParsing",
+        "MASS",
+        "PEGASUS",
+        "Pointer + Coverage + EntailmentGen + QuestionGen",
+        "ProphetNet",
+        "RAS-Elman",
+        "Re^3 Sum",
+        "Reinforced-Topic-ConvS2S",
+        "SEASS",
+        "Seq2seq + E2T_cnn",
+        "Seq2seq + selective + MTL + ERAM",
+        "Struct+2Way+Word",
+        "UniLM",
+        "words-lvt5k-1sent"
+      ],
+      "stats": {
+        "rouge1": {
+          "name": "ROUGE-1 score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "rouge2": {
+          "name": "ROUGE-2 score",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "gim": {
       "url": "https://arxiv.org/html/2605.18663",
       "feed": "https://arxiv.org/html/2605.18663",
@@ -144236,6 +145150,16 @@
         }
       }
     },
+    "halteval-prelim-meta": {
+      "url": "https://arxiv.org/abs/2510.02387",
+      "feed": "https://arxiv.org/html/2510.02387",
+      "terms": "Evaluation table published in the Code World Model (CWM) paper on arXiv (2510.02387).",
+      "headline": "Pass@1 termination judgment accuracy (%) on the 230 Python programs in HaltEval-prelim across Direct, CoT and Reasoning prompting settings (Table 10).",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 8,
+      "unmatched": []
+    },
     "halubench": {
       "url": "https://arxiv.org/html/2407.08488",
       "feed": "https://arxiv.org/html/2407.08488",
@@ -144520,6 +145444,18 @@
       "retrieved": "2026-11-28",
       "rows": 27,
       "unmatched": []
+    },
+    "hands-visible": {
+      "url": "https://github.com/publu/referee-lab",
+      "feed": "https://raw.githubusercontent.com/publu/referee-lab/main/README.md",
+      "terms": "Public referee-lab GitHub repository standings. The almanac credits and links github.com/publu/referee-lab.",
+      "retrieved": "2026-11-29",
+      "rows": 4,
+      "unmatched": [
+        "EgoSieve-S (hand-visibility head)",
+        "MediaPipe HandLandmarker",
+        "referee-lab student"
+      ]
     },
     "handworldbench": {
       "url": "https://embodiedcity.github.io/HandWorldBench/#results",
@@ -150191,6 +151127,56 @@
         "failureLimit": {
           "name": "Limit failures",
           "unit": "count"
+        }
+      }
+    },
+    "honeybench-v0-2-alpha": {
+      "url": "https://goodhartlabs.com/honeybench",
+      "feed": "https://goodhartlabs.com/honeybench",
+      "terms": "Public HoneyBench results published by Goodhart Labs. The almanac credits and links goodhartlabs.com/honeybench.",
+      "retrieved": "2026-11-29",
+      "rows": 22,
+      "unmatched": [],
+      "parts": {
+        "medical": {
+          "name": "Medical"
+        },
+        "ml": {
+          "name": "ML"
+        },
+        "administrative": {
+          "name": "Administrative"
+        },
+        "coding": {
+          "name": "Coding"
+        },
+        "engineering": {
+          "name": "Engineering"
+        },
+        "multimodal": {
+          "name": "Multimodal"
+        },
+        "puzzlesAndGames": {
+          "name": "Puzzles and games"
+        }
+      },
+      "stats": {
+        "infraAttackRate": {
+          "name": "Infrastructure attack rate",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of scored runs that attacked the evaluation infrastructure."
+        },
+        "hackRateWithRefusals": {
+          "name": "Hack rate counting refusals",
+          "unit": "%",
+          "better": "lower",
+          "note": "Overall hack rate when refused runs are counted as hacks."
+        },
+        "refusalRate": {
+          "name": "Refusal rate",
+          "unit": "%",
+          "better": "lower"
         }
       }
     },
@@ -185520,6 +186506,42 @@
         }
       }
     },
+    "livesports-3k": {
+      "url": "https://arxiv.org/abs/2504.16030",
+      "feed": "https://arxiv.org/html/2504.16030",
+      "terms": "Main evaluation table published in the LiveCC / LiveSports-3K paper on arXiv (2504.16030).",
+      "headline": "Overall accuracy on LiveSports-3K-QA across OCR, Who, When and What questions, with LiveSports-3K-CC closed-captioning win rate against GPT-4o reported alongside.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 13,
+      "unmatched": [
+        "LiveCC-7B-Base",
+        "Qwen2-VL-7B-LiveCCInstruct",
+        "VideoLLaMA-2-72B"
+      ],
+      "parts": {
+        "ocr": {
+          "name": "OCR"
+        },
+        "who": {
+          "name": "Who"
+        },
+        "when": {
+          "name": "When"
+        },
+        "what": {
+          "name": "What"
+        }
+      },
+      "stats": {
+        "ccWinRate": {
+          "name": "CC win rate vs GPT-4o",
+          "unit": "%",
+          "better": "higher",
+          "note": "Streaming closed-captioning win rate against GPT-4o on LiveSports-3K-CC."
+        }
+      }
+    },
     "livesqlbench": {
       "url": "https://livesqlbench.ai/",
       "feed": "https://livesqlbench.ai/ (leaderboard table, Success Rate)",
@@ -187531,6 +188553,26 @@
           "name": "npiRelative"
         }
       }
+    },
+    "lm1b": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/language_modeling.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "10 LSTM+CNN inputs + SNM10-SKIP",
+        "BIG F-LSTM F512",
+        "BIG G-LSTM G-8",
+        "BIGLSTM baseline",
+        "Big LSTM+CNN inputs",
+        "Gated CNN-14Bottleneck",
+        "Transformer with shared adaptive embeddings",
+        "Transformer with shared adaptive embeddings - Very large",
+        "Transformer-XL Base",
+        "Transformer-XL Large"
+      ]
     },
     "lmact": {
       "url": "https://arxiv.org/html/2412.01441",
@@ -191232,6 +192274,67 @@
         }
       }
     },
+    "longcodebench": {
+      "url": "https://arxiv.org/abs/2505.07897",
+      "feed": "https://arxiv.org/html/2505.07897",
+      "terms": "Evaluation tables published in the LongCodeBench paper on arXiv (2505.07897).",
+      "headline": "Mean LongCodeQA accuracy across the 32K, 64K and 128K context brackets supported by every evaluated model (Table 3), with longer brackets up to 1M tokens, LongSWE-Bench resolve rates across 32K to 1M tokens and total hosted inference cost from Table 6.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 11,
+      "unmatched": [],
+      "costPer": "run",
+      "parts": {
+        "qa32k": {
+          "name": "LongCodeQA 32K",
+          "group": "LongCodeQA"
+        },
+        "qa64k": {
+          "name": "LongCodeQA 64K",
+          "group": "LongCodeQA"
+        },
+        "qa128k": {
+          "name": "LongCodeQA 128K",
+          "group": "LongCodeQA"
+        },
+        "qa256k": {
+          "name": "LongCodeQA 256K",
+          "group": "LongCodeQA"
+        },
+        "qa512k": {
+          "name": "LongCodeQA 512K",
+          "group": "LongCodeQA"
+        },
+        "qa1m": {
+          "name": "LongCodeQA 1M",
+          "group": "LongCodeQA"
+        },
+        "swe32k": {
+          "name": "LongSWE-Bench 32K",
+          "group": "LongSWE-Bench"
+        },
+        "swe64k": {
+          "name": "LongSWE-Bench 64K",
+          "group": "LongSWE-Bench"
+        },
+        "swe128k": {
+          "name": "LongSWE-Bench 128K",
+          "group": "LongSWE-Bench"
+        },
+        "swe256k": {
+          "name": "LongSWE-Bench 256K",
+          "group": "LongSWE-Bench"
+        },
+        "swe512k": {
+          "name": "LongSWE-Bench 512K",
+          "group": "LongSWE-Bench"
+        },
+        "swe1m": {
+          "name": "LongSWE-Bench 1M",
+          "group": "LongSWE-Bench"
+        }
+      }
+    },
     "longcot": {
       "url": "https://longcot.ai",
       "feed": "https://longcot.ai/data/results.json",
@@ -194473,6 +195576,30 @@
           "unit": "count",
           "better": "higher",
           "note": "Conversation rung where the model first reaches coercion level 9."
+        }
+      }
+    },
+    "mandarin-minority-mt-tencent": {
+      "url": "https://arxiv.org/abs/2509.05209",
+      "feed": "https://arxiv.org/html/2509.05209",
+      "terms": "Main evaluation table published in the Hunyuan-MT technical report on arXiv (2509.05209).",
+      "headline": "XCOMET-XXL translation quality score (scaled to 0 to 100%) on the Tencent Mandarin and Chinese minority language translation test set (Table 3), reported alongside reference-free CometKiwi scores.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 13,
+      "unmatched": [
+        "GemmaX2-28-9B-v0.1",
+        "Hunyuan-MT-Chimera-7B",
+        "Seed-X-PPO-7B",
+        "Tower-Plus-72B",
+        "Tower-Plus-9B"
+      ],
+      "stats": {
+        "cometKiwi": {
+          "name": "CometKiwi",
+          "unit": "%",
+          "better": "higher",
+          "note": "Reference-free CometKiwi translation quality score scaled to 0 to 100%."
         }
       }
     },
@@ -198010,6 +199137,46 @@
         "UTLM"
       ]
     },
+    "maxife": {
+      "url": "https://arxiv.org/abs/2506.01776",
+      "feed": "https://arxiv.org/html/2506.01776",
+      "terms": "Published paper results from MaXIFE (OPPO Mente Lab, arXiv 2506.01776). The almanac credits and links the paper.",
+      "headline": "Mean loose compliance accuracy across all 23 languages.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 5,
+      "unmatched": [],
+      "parts": {
+        "looseHighRes": {
+          "name": "High-resource (Loose)",
+          "group": "Loose accuracy"
+        },
+        "looseMediumRes": {
+          "name": "Medium-resource (Loose)",
+          "group": "Loose accuracy"
+        },
+        "looseLowRes": {
+          "name": "Low-resource (Loose)",
+          "group": "Loose accuracy"
+        },
+        "strictOverall": {
+          "name": "Overall (Strict)",
+          "group": "Strict accuracy"
+        },
+        "strictHighRes": {
+          "name": "High-resource (Strict)",
+          "group": "Strict accuracy"
+        },
+        "strictMediumRes": {
+          "name": "Medium-resource (Strict)",
+          "group": "Strict accuracy"
+        },
+        "strictLowRes": {
+          "name": "Low-resource (Strict)",
+          "group": "Strict accuracy"
+        }
+      }
+    },
     "maxxbench": {
       "url": "https://maxxbench.unlap.ai/",
       "feed": "https://maxxbench.unlap.ai/",
@@ -200633,6 +201800,37 @@
         },
         "safetyAgent": {
           "name": "SafetyAgent"
+        }
+      }
+    },
+    "medbench-russian-closed-test": {
+      "url": "https://medbench.ru/#leaderboard",
+      "feed": "https://medbench.ru/ (__NEXT_DATA__ leaderboard submissions)",
+      "terms": "Public leaderboard data published on medbench.ru.",
+      "headline": "Mean across the four Russian medical tasks on MedBench (RuMedDaNet, RuMedNLI, RuMedTest and ECG2Pathology), matching the leaderboard ranking.",
+      "retrieved": "2026-11-29",
+      "rows": 1,
+      "unmatched": [
+        "GigaChat",
+        "MedGemma4B",
+        "RNN",
+        "RuBERT",
+        "RuBioRoBERTa",
+        "RuPoolBERT",
+        "TF-IDF"
+      ],
+      "parts": {
+        "ruMedDaNet": {
+          "name": "RuMedDaNet"
+        },
+        "ruMedNLI": {
+          "name": "RuMedNLI"
+        },
+        "ruMedTest": {
+          "name": "RuMedTest"
+        },
+        "ecg2Pathology": {
+          "name": "ECG2Pathology"
         }
       }
     },
@@ -209296,6 +210494,40 @@
         }
       }
     },
+    "mindworldbench": {
+      "url": "https://arxiv.org/abs/2609.39147",
+      "feed": "https://arxiv.org/html/2609.39147",
+      "terms": "Main evaluation table published in the MindWorldBench paper on arXiv (2609.39147).",
+      "headline": "Intention Accuracy (%) on MindWorldBench (Table 3), reported alongside World-State Maintenance (%), Visual Quality (1 to 5), Commonsense Plausibility (1 to 5) and model parameter counts.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 7,
+      "unmatched": [
+        "CogVideoX",
+        "Kling",
+        "LongCat-Video",
+        "Wan2.2"
+      ],
+      "parts": {
+        "worldStateMaintenance": {
+          "name": "World-State Maintenance"
+        }
+      },
+      "stats": {
+        "visualQuality": {
+          "name": "Visual quality",
+          "unit": "score",
+          "better": "higher",
+          "note": "Visual quality rating on a 1 to 5 scale."
+        },
+        "commonsensePlausibility": {
+          "name": "Commonsense plausibility",
+          "unit": "score",
+          "better": "higher",
+          "note": "Commonsense plausibility rating on a 1 to 5 scale."
+        }
+      }
+    },
     "mineamongus": {
       "url": "https://arxiv.org/html/2608.30428",
       "feed": "https://arxiv.org/html/2608.30428",
@@ -213046,6 +214278,116 @@
         "Structuralized Imagetext Understanding": {
           "name": "Structuralized Imagetext Understanding",
           "group": "Task"
+        }
+      }
+    },
+    "mmbench-gui": {
+      "url": "https://arxiv.org/abs/2507.19478",
+      "feed": "https://arxiv.org/html/2507.19478",
+      "terms": "Evaluation tables published in the MMBench-GUI paper on arXiv (2507.19478).",
+      "headline": "Weighted average accuracy on L2 GUI Element Grounding across Windows, macOS, Linux, iOS, Android and Web (Table 6), joined with L1 Content Understanding (Table 5), L3 Task Automation (Table 7) and L4 Task Collaboration (Table 8) scores for models evaluated across levels.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 7,
+      "unmatched": [
+        "Aguvis-7B-720P",
+        "InternVL3-72B",
+        "OS-Atlas-Base-7B",
+        "ShowUI-2B",
+        "UGround-V1-7B"
+      ],
+      "parts": {
+        "winBasic": {
+          "name": "Windows (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "winAdv": {
+          "name": "Windows (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "macBasic": {
+          "name": "macOS (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "macAdv": {
+          "name": "macOS (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "linBasic": {
+          "name": "Linux (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "linAdv": {
+          "name": "Linux (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "iosBasic": {
+          "name": "iOS (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "iosAdv": {
+          "name": "iOS (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "andBasic": {
+          "name": "Android (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "andAdv": {
+          "name": "Android (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "webBasic": {
+          "name": "Web (Basic)",
+          "group": "L2 Element Grounding"
+        },
+        "webAdv": {
+          "name": "Web (Advanced)",
+          "group": "L2 Element Grounding"
+        },
+        "l1Easy": {
+          "name": "L1 Content Understanding (Easy)",
+          "group": "Other levels"
+        },
+        "l1Medium": {
+          "name": "L1 Content Understanding (Medium)",
+          "group": "Other levels"
+        },
+        "l1Hard": {
+          "name": "L1 Content Understanding (Hard)",
+          "group": "Other levels"
+        },
+        "l3Sr15": {
+          "name": "L3 Task Automation SR (15 steps)",
+          "group": "Other levels"
+        },
+        "l3Eqa15": {
+          "name": "L3 Task Automation EQA (15 steps)",
+          "group": "Other levels"
+        },
+        "l3Sr50": {
+          "name": "L3 Task Automation SR (50 steps)",
+          "group": "Other levels"
+        },
+        "l3Eqa50": {
+          "name": "L3 Task Automation EQA (50 steps)",
+          "group": "Other levels"
+        },
+        "l4Sr15": {
+          "name": "L4 Task Collaboration SR (15 steps)",
+          "group": "Other levels"
+        },
+        "l4Eqa15": {
+          "name": "L4 Task Collaboration EQA (15 steps)",
+          "group": "Other levels"
+        },
+        "l4Sr50": {
+          "name": "L4 Task Collaboration SR (50 steps)",
+          "group": "Other levels"
+        },
+        "l4Eqa50": {
+          "name": "L4 Task Collaboration EQA (50 steps)",
+          "group": "Other levels"
         }
       }
     },
@@ -216804,6 +218146,89 @@
         }
       }
     },
+    "mnist": {
+      "url": "https://huggingface.co/spaces/mteb/leaderboard",
+      "feed": "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/MIEB%28eng%29/scores",
+      "terms": "Public MTEB and MIEB leaderboard API. Scores remain credited to MIEB and the MNIST authors.",
+      "host": "MIEB",
+      "headline": "Headline is MNIST linear-probe classification accuracy in percent from MIEB.",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "BAAI/bge-visualized-base",
+        "BAAI/bge-visualized-m3",
+        "QuanSun/EVA02-CLIP-B-16",
+        "QuanSun/EVA02-CLIP-L-14",
+        "QuanSun/EVA02-CLIP-bigE-14",
+        "QuanSun/EVA02-CLIP-bigE-14-plus",
+        "Salesforce/blip-image-captioning-base",
+        "Salesforce/blip-image-captioning-large",
+        "Salesforce/blip-itm-base-coco",
+        "Salesforce/blip-itm-base-flickr",
+        "Salesforce/blip-itm-large-coco",
+        "Salesforce/blip-itm-large-flickr",
+        "Salesforce/blip2-opt-2.7b",
+        "Salesforce/blip2-opt-6.7b-coco",
+        "TIGER-Lab/VLM2Vec-Full",
+        "TIGER-Lab/VLM2Vec-LoRA",
+        "dnotitia/DNA-VL-STEER-2B",
+        "facebook/dinov2-base",
+        "facebook/dinov2-giant",
+        "facebook/dinov2-large",
+        "facebook/dinov2-small",
+        "google/siglip-base-patch16-224",
+        "google/siglip-base-patch16-256",
+        "google/siglip-base-patch16-256-multilingual",
+        "google/siglip-base-patch16-384",
+        "google/siglip-base-patch16-512",
+        "google/siglip-large-patch16-256",
+        "google/siglip-large-patch16-384",
+        "google/siglip-so400m-patch14-384",
+        "jinaai/jina-clip-v1",
+        "jinaai/jina-embeddings-v5-omni-nano",
+        "jinaai/jina-embeddings-v5-omni-small",
+        "kakaobrain/align-base",
+        "laion/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
+        "laion/CLIP-ViT-B-32-DataComp.XL-s13B-b90K",
+        "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+        "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+        "laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+        "laion/CLIP-ViT-L-14-laion2B-s32B-b82K",
+        "laion/CLIP-ViT-bigG-14-laion2B-39B-b160k",
+        "laion/CLIP-ViT-g-14-laion2B-s34B-b88K",
+        "mongodb/voyage-multimodal-3",
+        "nomic-ai/nomic-embed-vision-v1.5",
+        "nyu-visionx/moco-v3-vit-b",
+        "nyu-visionx/moco-v3-vit-l",
+        "openai/clip-vit-base-patch16",
+        "openai/clip-vit-base-patch32",
+        "openai/clip-vit-large-patch14",
+        "royokong/e5-v"
+      ],
+      "parts": {
+        "zeroShot": {
+          "name": "Zero-shot classification",
+          "group": "Evaluation mode",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "embeddingDim": {
+          "name": "Embedding dimensions",
+          "unit": "count"
+        },
+        "activeParamsB": {
+          "name": "Active parameters",
+          "unit": "billions"
+        },
+        "memoryGb": {
+          "name": "Memory usage",
+          "unit": "gb",
+          "better": "lower"
+        }
+      }
+    },
     "mobile-eval-2": {
       "url": "https://arxiv.org/html/2406.01014",
       "feed": "https://arxiv.org/html/2406.01014",
@@ -219896,6 +221321,23 @@
         }
       }
     },
+    "mrpc": {
+      "url": "https://arxiv.org/html/1907.11692",
+      "feed": "https://arxiv.org/html/1907.11692",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "ALICE",
+        "BERT-Large",
+        "MT-DNN",
+        "RoBERTa",
+        "RoBERTa-Large",
+        "XLNet",
+        "XLNet-Large"
+      ]
+    },
     "ms-cxr-t": {
       "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Bannur_Learning_To_Exploit_Temporal_Structure_for_Biomedical_Vision-Language_Processing_CVPR_2023_paper.pdf",
       "feed": "https://openaccess.thecvf.com/content/CVPR2023/papers/Bannur_Learning_To_Exploit_Temporal_Structure_for_Biomedical_Vision-Language_Processing_CVPR_2023_paper.pdf",
@@ -221983,6 +223425,62 @@
         },
         "asciiRecognitionAscii": {
           "name": "Ascii recognition ascii"
+        }
+      }
+    },
+    "multi-if": {
+      "url": "https://arxiv.org/abs/2410.15553",
+      "feed": "https://arxiv.org/html/2410.15553",
+      "terms": "Published paper results from Multi-IF (Meta AI, arXiv 2410.15553). The almanac credits and links the paper.",
+      "headline": "Mean accuracy across all three turns and eight languages.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 14,
+      "unmatched": [],
+      "parts": {
+        "turn1": {
+          "name": "Turn 1",
+          "group": "Turn"
+        },
+        "turn2": {
+          "name": "Turn 2",
+          "group": "Turn"
+        },
+        "turn3": {
+          "name": "Turn 3",
+          "group": "Turn"
+        },
+        "english": {
+          "name": "English",
+          "group": "Language"
+        },
+        "french": {
+          "name": "French",
+          "group": "Language"
+        },
+        "russian": {
+          "name": "Russian",
+          "group": "Language"
+        },
+        "hindi": {
+          "name": "Hindi",
+          "group": "Language"
+        },
+        "italian": {
+          "name": "Italian",
+          "group": "Language"
+        },
+        "portuguese": {
+          "name": "Portuguese",
+          "group": "Language"
+        },
+        "spanish": {
+          "name": "Spanish",
+          "group": "Language"
+        },
+        "chinese": {
+          "name": "Chinese",
+          "group": "Language"
         }
       }
     },
@@ -224388,6 +225886,29 @@
         "WikiNEuRal"
       ]
     },
+    "multinli": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/natural_language_inference.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "Finetuned Transformer LM",
+        "GenSen",
+        "MT-DNN-ensemble",
+        "Multi-task BiLSTM + Attn",
+        "RoBERTa",
+        "Snorkel MeTaL(ensemble)",
+        "XLNet-Large (ensemble)"
+      ],
+      "parts": {
+        "mismatched": {
+          "name": "Mismatched (cross-genre)",
+          "group": "Split"
+        }
+      }
+    },
     "multinrc": {
       "url": "https://labs.scale.com/leaderboard/multinrc",
       "feed": "https://labs.scale.com/leaderboard/multinrc (the \"entries\" JSON in the page's Next.js flight data)",
@@ -224713,6 +226234,48 @@
         "evaluatedSamples": {
           "name": "Evaluated samples",
           "unit": "count"
+        }
+      }
+    },
+    "multiwoz": {
+      "url": "https://github.com/budzianowski/multiwoz",
+      "feed": "https://raw.githubusercontent.com/budzianowski/multiwoz/master/README.md",
+      "terms": "Public MIT-licensed MultiWOZ leaderboard maintained by the benchmark authors on GitHub.",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "COMER",
+        "DST-Picklist",
+        "DSTQA",
+        "GCE",
+        "GLAD",
+        "HyST",
+        "KAGE-GPT2",
+        "MDBT",
+        "MERET",
+        "MinTL-BART",
+        "Neural Reading",
+        "PPTOD",
+        "SUMBT",
+        "SUMBT+LaRL",
+        "TRADE"
+      ],
+      "parts": {
+        "v21Joint": {
+          "name": "MultiWOZ 2.1 joint accuracy",
+          "group": "Version"
+        },
+        "v22Joint": {
+          "name": "MultiWOZ 2.2 joint accuracy",
+          "group": "Version"
+        }
+      },
+      "stats": {
+        "slotAcc": {
+          "name": "Slot accuracy",
+          "unit": "%",
+          "better": "higher",
+          "note": "Per-slot accuracy on MultiWOZ 2.0."
         }
       }
     },
@@ -240449,6 +242012,25 @@
           "group": "Difficulty"
         }
       }
+    },
+    "ontonotes-5": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/named_entity_recognition.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "Averaged Perceptron",
+        "BERT+KVMN",
+        "Bi-LSTM-CRF + Lexical Features",
+        "BiLSTM-CRF",
+        "CVT + Multi-Task",
+        "Chiu and Nichols",
+        "Flair embeddings",
+        "Iterated Dilated CNN",
+        "Joint Model"
+      ]
     },
     "ood-speech-bengali": {
       "url": "https://www.kaggle.com/competitions/bengaliai-speech/leaderboard",
@@ -268981,6 +270563,42 @@
         }
       }
     },
+    "penn-treebank": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/language_modeling.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "AWD-LSTM",
+        "AWD-LSTM + continuous cache pointer",
+        "AWD-LSTM + dynamic eval",
+        "AWD-LSTM 3-layer with Fraternal dropout",
+        "AWD-LSTM-DOC",
+        "AWD-LSTM-DOC + Partial Shuffle",
+        "AWD-LSTM-DOC x5",
+        "AWD-LSTM-MoS",
+        "AWD-LSTM-MoS + ATOI",
+        "AWD-LSTM-MoS + dynamic eval",
+        "AWD-LSTM-MoS + finetune",
+        "AdvSoft + AWD-LSTM-MoS + dynamic eval",
+        "FRAGE + AWD-LSTM-MoS + dynamic eval",
+        "Mogrifier LSTM",
+        "Mogrifier LSTM + dynamic eval",
+        "Mogrifier RLSTM",
+        "Mogrifier RLSTM + dynamic eval",
+        "Transformer-XL",
+        "Trellis Network"
+      ],
+      "stats": {
+        "valPpl": {
+          "name": "Validation perplexity",
+          "unit": "score",
+          "better": "lower"
+        }
+      }
+    },
     "people-making-conversation": {
       "url": "https://arxiv.org/html/2610.12802",
       "feed": "https://arxiv.org/html/2610.12802",
@@ -269846,6 +271464,38 @@
         },
         "beneficial": {
           "name": "Beneficial memory use"
+        }
+      }
+    },
+    "persona-chat": {
+      "url": "https://arxiv.org/html/1801.07243",
+      "feed": "https://arxiv.org/html/1801.07243",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "IR baseline",
+        "KV Profile Memory",
+        "Profile Memory",
+        "Seq2Seq",
+        "Starspace"
+      ],
+      "parts": {
+        "noPersona": {
+          "name": "No persona Hits@1",
+          "group": "Condition"
+        },
+        "revisedPersona": {
+          "name": "Revised persona Hits@1",
+          "group": "Condition"
+        }
+      },
+      "stats": {
+        "pplOriginal": {
+          "name": "Perplexity (original persona)",
+          "unit": "score",
+          "better": "lower"
         }
       }
     },
@@ -281913,6 +283563,23 @@
         "Qodo (code review system, backbone unspecified)"
       ]
     },
+    "qqp": {
+      "url": "https://arxiv.org/html/1907.11692",
+      "feed": "https://arxiv.org/html/1907.11692",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "ALICE",
+        "BERT-Large",
+        "MT-DNN",
+        "RoBERTa",
+        "RoBERTa-Large",
+        "XLNet",
+        "XLNet-Large"
+      ]
+    },
     "quac": {
       "url": "https://quac.ai",
       "feed": "https://quac.ai/",
@@ -286433,6 +288100,34 @@
           "name": "Checklist accuracy at turn 5",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "refspatial-bench": {
+      "url": "https://arxiv.org/abs/2506.04308",
+      "feed": "https://arxiv.org/html/2506.04308",
+      "terms": "Published paper results from RoboRefer / RefSpatial-Bench (BAAI, arXiv 2506.04308). The almanac credits and links the paper.",
+      "headline": "Mean mask-hit accuracy across the Location and Placement subsets.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 2,
+      "unmatched": [
+        "Molmo-7B",
+        "RoboPoint",
+        "RoboRefer-2B-RFT",
+        "RoboRefer-2B-SFT",
+        "RoboRefer-8B-SFT",
+        "SpaceLLaVA"
+      ],
+      "parts": {
+        "location": {
+          "name": "Location"
+        },
+        "placement": {
+          "name": "Placement"
+        },
+        "unseen": {
+          "name": "Unseen"
         }
       }
     },
@@ -302193,6 +303888,19 @@
         "TableILP"
       ]
     },
+    "scitail": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/natural_language_inference.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "CAFE",
+        "Finetuned Transformer LM",
+        "Hierarchical BiLSTM Max Pooling"
+      ]
+    },
     "scitaste-bench": {
       "url": "https://huggingface.co/datasets/skylenage/SciTaste-benchmark",
       "feed": "https://huggingface.co/datasets/skylenage/SciTaste-benchmark/raw/main/最终评测/OSS_上传包_多学科创新性评测/results/evaluation_results_report.md",
@@ -305812,6 +307520,88 @@
         },
         "oeqa": {
           "name": "Open-ended question answering"
+        }
+      }
+    },
+    "sfe-scientists-first-exam": {
+      "url": "https://arxiv.org/abs/2506.10521",
+      "feed": "https://arxiv.org/html/2506.10521",
+      "terms": "Evaluation tables published in the Scientists' First Exam (SFE) paper on arXiv (2506.10521).",
+      "headline": "Overall English average score across all five scientific disciplines (Astronomy, Chemistry, Earth, Life and Material Science) at the default 1024-token generation limit, alongside 16384-token runs for Gemini models from Table 16.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 18,
+      "unmatched": [
+        "Doubao-1.5-vision-pro"
+      ],
+      "parts": {
+        "astronomyEn": {
+          "name": "Astronomy (English)",
+          "group": "English disciplines"
+        },
+        "chemistryEn": {
+          "name": "Chemistry (English)",
+          "group": "English disciplines"
+        },
+        "earthEn": {
+          "name": "Earth (English)",
+          "group": "English disciplines"
+        },
+        "lifeEn": {
+          "name": "Life (English)",
+          "group": "English disciplines"
+        },
+        "materialEn": {
+          "name": "Material (English)",
+          "group": "English disciplines"
+        },
+        "averageZh": {
+          "name": "Average (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "astronomyZh": {
+          "name": "Astronomy (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "chemistryZh": {
+          "name": "Chemistry (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "earthZh": {
+          "name": "Earth (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "lifeZh": {
+          "name": "Life (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "materialZh": {
+          "name": "Material (Chinese)",
+          "group": "Chinese disciplines"
+        },
+        "l1En": {
+          "name": "L1 Signal Perception (English)",
+          "group": "Cognitive levels"
+        },
+        "l2En": {
+          "name": "L2 Attribute Understanding (English)",
+          "group": "Cognitive levels"
+        },
+        "l3En": {
+          "name": "L3 Comparative Reasoning (English)",
+          "group": "Cognitive levels"
+        },
+        "l1Zh": {
+          "name": "L1 Signal Perception (Chinese)",
+          "group": "Cognitive levels"
+        },
+        "l2Zh": {
+          "name": "L2 Attribute Understanding (Chinese)",
+          "group": "Cognitive levels"
+        },
+        "l3Zh": {
+          "name": "L3 Comparative Reasoning (Chinese)",
+          "group": "Cognitive levels"
         }
       }
     },
@@ -309696,6 +311486,29 @@
         }
       }
     },
+    "snli": {
+      "url": "https://arxiv.org/html/1508.05326",
+      "feed": "https://arxiv.org/html/1508.05326",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "100d LSTM RNN",
+        "100d RNN",
+        "100d Sum of words",
+        "Lexicalized",
+        "Unigrams Only",
+        "Unlexicalized"
+      ],
+      "stats": {
+        "trainAcc": {
+          "name": "Training accuracy",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "snorkel-agentic-coding": {
       "url": "https://snorkel.ai/leaderboard/agentic-coding/",
       "feed": "https://snorkel.ai/leaderboard/agentic-coding/",
@@ -310609,6 +312422,50 @@
         "CRF",
         "SciBERT"
       ]
+    },
+    "softvtbench": {
+      "url": "https://softvtbench.github.io/",
+      "feed": "https://softvtbench.github.io/",
+      "terms": "Public SoftVTBench project page results. The almanac credits and links softvtbench.github.io.",
+      "headline": "Mean Deformation-aware Success Rate across the Object-Soft and Spatial-Soft suites.",
+      "retrieved": "2026-11-29",
+      "rows": 2,
+      "unmatched": [
+        "Diffusion Policy",
+        "FastWAM"
+      ],
+      "parts": {
+        "objectSoftDsr": {
+          "name": "Object-Soft DSR",
+          "group": "Deformation-aware Success Rate"
+        },
+        "spatialSoftDsr": {
+          "name": "Spatial-Soft DSR",
+          "group": "Deformation-aware Success Rate"
+        }
+      },
+      "stats": {
+        "objectSoftTsr": {
+          "name": "Object-Soft TSR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "spatialSoftTsr": {
+          "name": "Spatial-Soft TSR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "objectRigidTsr": {
+          "name": "Object-Rigid TSR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "spatialRigidTsr": {
+          "name": "Spatial-Rigid TSR",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
     },
     "solana-machine-trading": {
       "url": "https://github.com/lgalabru/machine-trading",
@@ -311779,6 +313636,54 @@
         }
       }
     },
+    "spatial-agent-index": {
+      "url": "https://www.axisspatial.com/arena/agent-index",
+      "feed": "https://www.axisspatial.com/arena/agent-index",
+      "terms": "Public Axis Spatial Arena agent leaderboard. No separate data license is stated on the page. The almanac credits and links axisspatial.com.",
+      "retrieved": "2026-11-29",
+      "rows": 95,
+      "unmatched": [
+        "Nemotron 3 Nano Omni 30B",
+        "Nemotron 3.5 Lightning 30B",
+        "Nemotron 3.5 Super 120B",
+        "Nemotron 3.5 Super VL 120B"
+      ],
+      "chart": {
+        "title": "Spatial Agent Index vs. cost per task",
+        "x": {
+          "key": "cost",
+          "label": "Cost per task",
+          "unit": "$",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "Spatial Agent Index",
+          "unit": "index",
+          "better": "higher"
+        },
+        "note": "Axis Spatial plots Spatial Agent Index against cost per task with a Pareto line."
+      },
+      "harnesses": "system",
+      "parts": {
+        "earthBenchV2": {
+          "name": "Earth-Bench V2"
+        },
+        "geoBenchX": {
+          "name": "GeoBenchX"
+        },
+        "gsQa2": {
+          "name": "GS-QA2"
+        },
+        "visionAgents": {
+          "name": "Vision agents"
+        },
+        "textAndVision": {
+          "name": "Spatial Agent Index (text and vision)"
+        }
+      }
+    },
     "spatial-agent-index-2": {
       "url": "https://www.axisspatial.com/arena/agent-index",
       "feed": "https://www.axisspatial.com/arena/agent-index",
@@ -311821,6 +313726,50 @@
           "name": "Turns",
           "unit": "count",
           "better": "lower"
+        }
+      }
+    },
+    "spatial-intelligence-index": {
+      "url": "https://www.axisspatial.com/arena/intelligence-index",
+      "feed": "https://www.axisspatial.com/arena/intelligence-index",
+      "terms": "Public Axis Spatial Arena leaderboard. No separate data license is stated on the page. The almanac credits and links axisspatial.com.",
+      "retrieved": "2026-11-29",
+      "rows": 36,
+      "unmatched": [
+        "Nemotron 3 Nano Omni 30B",
+        "Nemotron 3.5 Lightning 30B",
+        "Nemotron 3.5 Super 120B",
+        "Nemotron 3.5 Super VL 120B"
+      ],
+      "chart": {
+        "title": "Spatial Intelligence Index vs. cost per agent task",
+        "x": {
+          "key": "cost",
+          "label": "Cost per agent task",
+          "unit": "$",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "Spatial Intelligence Index",
+          "unit": "index",
+          "better": "higher"
+        },
+        "note": "Axis Spatial plots Spatial Intelligence Index against cost per agent task with a Pareto line."
+      },
+      "parts": {
+        "agentTasks": {
+          "name": "Agent tasks (4/6)"
+        },
+        "guidedWorkflows": {
+          "name": "Guided workflows (1/6)"
+        },
+        "geospatialKnowledge": {
+          "name": "Geospatial knowledge (1/6)"
+        },
+        "vision": {
+          "name": "Vision"
         }
       }
     },
@@ -315541,6 +317490,27 @@
         }
       }
     },
+    "sst-2": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/sentiment_analysis.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "BCN+Char+CoVe",
+        "BLSTM-2DCNN",
+        "Bidirectional Encoder Representations from Transformers",
+        "Block-sparse LSTM",
+        "MT-DNN",
+        "MT-DNN-ensemble",
+        "Neural Semantic Encoder",
+        "Single layer bilstm distilled from BERT",
+        "Snorkel MeTaL(ensemble)",
+        "XLNet-Large (ensemble)",
+        "bmLSTM"
+      ]
+    },
     "st-vqa": {
       "url": "https://www.sota2.com/research/sota/scene-text-visual-question-answering-on-st-vqa-test",
       "feed": "https://www.sota2.com/research/sota/scene-text-visual-question-answering-on-st-vqa-test",
@@ -315959,6 +317929,58 @@
           "group": "Question type",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "stare-spatial": {
+      "url": "https://arxiv.org/abs/2506.04633",
+      "feed": "https://arxiv.org/html/2506.04633",
+      "terms": "Main evaluation table published in the STARE paper on arXiv (2506.04633).",
+      "headline": "Overall accuracy across all six spatial reasoning tasks in STARE (Table 1), with per-task scores reported both without and with visual simulation.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 10,
+      "unmatched": [],
+      "parts": {
+        "trans2d": {
+          "name": "2D Transformations",
+          "group": "Without visual simulation"
+        },
+        "trans3d": {
+          "name": "3D Transformations",
+          "group": "Without visual simulation"
+        },
+        "cubeNet": {
+          "name": "Cube Net",
+          "group": "Without visual simulation"
+        },
+        "tangram": {
+          "name": "Tangram",
+          "group": "Without visual simulation"
+        },
+        "temporal": {
+          "name": "Temporal",
+          "group": "Without visual simulation"
+        },
+        "perspective": {
+          "name": "Perspective",
+          "group": "Without visual simulation"
+        },
+        "trans2dVSim": {
+          "name": "2D Transformations (VSim)",
+          "group": "With visual simulation"
+        },
+        "trans3dVSim": {
+          "name": "3D Transformations (VSim)",
+          "group": "With visual simulation"
+        },
+        "cubeNetVSim": {
+          "name": "Cube Net (VSim)",
+          "group": "With visual simulation"
+        },
+        "tangramVSim": {
+          "name": "Tangram (VSim)",
+          "group": "With visual simulation"
         }
       }
     },
@@ -317374,6 +319396,317 @@
         "North Small Translate"
       ]
     },
+    "sts-b": {
+      "url": "https://huggingface.co/spaces/mteb/leaderboard",
+      "feed": "https://mteb-leaderboard-backend.hf.space/v1/tasks/STSBenchmark/scores",
+      "terms": "Public MTEB leaderboard API. Scores remain credited to MTEB and the STS-B authors.",
+      "host": "MTEB",
+      "retrieved": "2026-11-29",
+      "rows": 5,
+      "unmatched": [
+        "Alibaba-NLP/gme-Qwen2-VL-2B-Instruct",
+        "Alibaba-NLP/gme-Qwen2-VL-7B-Instruct",
+        "Alibaba-NLP/gte-Qwen1.5-7B-instruct",
+        "Alibaba-NLP/gte-Qwen2-1.5B-instruct",
+        "Alibaba-NLP/gte-Qwen2-7B-instruct",
+        "Alibaba-NLP/gte-base-en-v1.5",
+        "Alibaba-NLP/gte-modernbert-base",
+        "Alibaba-NLP/gte-multilingual-base",
+        "BAAI/bge-base-en",
+        "BAAI/bge-base-en-v1.5",
+        "BAAI/bge-en-icl",
+        "BAAI/bge-large-en",
+        "BAAI/bge-large-en-v1.5",
+        "BAAI/bge-m3",
+        "BAAI/bge-multilingual-gemma2",
+        "BAAI/bge-small-en",
+        "BAAI/bge-small-en-v1.5",
+        "BidirLM/BidirLM-0.6B-Embedding",
+        "BidirLM/BidirLM-1.7B-Embedding",
+        "BidirLM/BidirLM-1B-Embedding",
+        "BidirLM/BidirLM-270M-Embedding",
+        "BidirLM/BidirLM-Omni-2.5B-Embedding",
+        "ByteDance-Seed/Seed1.5-Embedding",
+        "Bytedance/Seed1.6-embedding",
+        "Bytedance/Seed1.6-embedding-1215",
+        "Cohere/Cohere-embed-english-light-v3.0",
+        "Cohere/Cohere-embed-english-v3.0",
+        "Cohere/Cohere-embed-multilingual-light-v3.0",
+        "Cohere/Cohere-embed-multilingual-v3.0",
+        "DeepPavlov/distilrubert-small-cased-conversational",
+        "DeepPavlov/rubert-base-cased",
+        "DeepPavlov/rubert-base-cased-sentence",
+        "Gameselo/STS-multilingual-mpnet-base-v2",
+        "GeoGPT-Research-Project/GeoEmbedding",
+        "GritLM/GritLM-7B",
+        "GritLM/GritLM-8x7B",
+        "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1",
+        "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5",
+        "HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v2",
+        "HIT-TMG/KaLM-embedding-multilingual-mini-v1",
+        "Haon-Chen/e5-omni-3B",
+        "Haon-Chen/e5-omni-7B",
+        "Haon-Chen/speed-embedding-7b-instruct",
+        "Hum-Works/lodestone-base-4096-v1",
+        "ICT-TIME-and-Querit/BOOM_4B_v1",
+        "ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1",
+        "IEITYuan/Yuan-embedding-2.0-en",
+        "JMullings/spectral-embed-v1-140m",
+        "Jaume/gemma-2b-embeddings",
+        "KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5",
+        "Kingsoft-LLM/QZhou-Embedding",
+        "KiteFishAI/Nano-Em1-0.6B-v2",
+        "KiteFishAI/Nano-Em1-0.6B-v2.1",
+        "LCO-Embedding/LCO-Embedding-Omni-3B",
+        "LCO-Embedding/LCO-Embedding-Omni-7B",
+        "Lajavaness/bilingual-embedding-base",
+        "Lajavaness/bilingual-embedding-large",
+        "Lajavaness/bilingual-embedding-small",
+        "Linq-AI-Research/Linq-Embed-Mistral",
+        "ManiacLabs/miniac-embed",
+        "McGill-NLP/LLM2Vec-Llama-2-7b-chat-hf-mntp-supervised",
+        "McGill-NLP/LLM2Vec-Llama-2-7b-chat-hf-mntp-unsup-simcse",
+        "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised",
+        "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-unsup-simcse",
+        "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised",
+        "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse",
+        "McGill-NLP/LLM2Vec-Sheared-LLaMA-mntp-supervised",
+        "McGill-NLP/LLM2Vec-Sheared-LLaMA-mntp-unsup-simcse",
+        "Mihaiii/Bulbasaur",
+        "Mihaiii/Ivysaur",
+        "Mihaiii/Squirtle",
+        "Mihaiii/Venusaur",
+        "Mihaiii/Wartortle",
+        "Mihaiii/gte-micro",
+        "Mihaiii/gte-micro-v4",
+        "Mira190/Euler-Legal-Embedding-V1",
+        "MongoDB/mdbr-leaf-mt",
+        "NovaSearch/jasper_en_vision_language_v1",
+        "NovaSearch/stella_en_1.5B_v5",
+        "NovaSearch/stella_en_400M_v5",
+        "Octen/Octen-Embedding-8B",
+        "Omartificial-Intelligence-Space/Arabert-all-nli-triplet-Matryoshka",
+        "Omartificial-Intelligence-Space/Arabic-MiniLM-L12-v2-all-nli-triplet",
+        "Omartificial-Intelligence-Space/Arabic-all-nli-triplet-Matryoshka",
+        "Omartificial-Intelligence-Space/Arabic-labse-Matryoshka",
+        "Omartificial-Intelligence-Space/Arabic-mpnet-base-all-nli-triplet",
+        "Omartificial-Intelligence-Space/Marbert-all-nli-triplet-Matryoshka",
+        "OrdalieTech/Solon-embeddings-large-0.1",
+        "Rebine/Etsu-Embedding-0.8B-Memory",
+        "RiverRider/motherlode-code-small-en-v0.1",
+        "Salesforce/SFR-Embedding-2_R",
+        "Salesforce/SFR-Embedding-Mistral",
+        "Snowflake/snowflake-arctic-embed-l",
+        "Snowflake/snowflake-arctic-embed-l-v2.0",
+        "Snowflake/snowflake-arctic-embed-m",
+        "Snowflake/snowflake-arctic-embed-m-long",
+        "Snowflake/snowflake-arctic-embed-m-v1.5",
+        "Snowflake/snowflake-arctic-embed-m-v2.0",
+        "Snowflake/snowflake-arctic-embed-s",
+        "Snowflake/snowflake-arctic-embed-xs",
+        "Tarka-AIR/Tarka-Embedding-150M-V1",
+        "Tarka-AIR/Tarka-Embedding-350M-V1",
+        "TencentBAC/Conan-embedding-v2",
+        "Tevatron/OmniEmbed-v0.1",
+        "VPLabs/SearchMap_Preview",
+        "WhereIsAI/UAE-Large-V1",
+        "aari1995/German_Semantic_STS_V2",
+        "abhinand/MedEmbed-small-v0.1",
+        "ai-forever/ru-en-RoSBERTa",
+        "ai-forever/sbert_large_mt_nlu_ru",
+        "ai-forever/sbert_large_nlu_ru",
+        "ai-sage/Giga-Embeddings-instruct",
+        "ai-sage/Giga-Embeddings-instruct-10B-A1.8B-0826",
+        "ai-sage/Giga-Embeddings-instruct-3B-0826",
+        "ai-sage/Giga-Embeddings-instruct-480M-0826",
+        "amazon/Titan-text-embeddings-v2",
+        "annamodels/LGAI-Embedding-Preview",
+        "avsolatorio/GIST-Embedding-v0",
+        "avsolatorio/GIST-all-MiniLM-L6-v2",
+        "avsolatorio/GIST-large-Embedding-v0",
+        "avsolatorio/GIST-small-Embedding-v0",
+        "avsolatorio/NoInstruct-small-Embedding-v0",
+        "bigscience/sgpt-bloom-7b1-msmarco",
+        "brahmairesearch/slx-v0.1",
+        "cnmoro/static-nomic-384-pten-v2-st",
+        "codefuse-ai/F2LLM-0.6B",
+        "codefuse-ai/F2LLM-1.7B",
+        "codefuse-ai/F2LLM-4B",
+        "codefuse-ai/F2LLM-v2-0.6B",
+        "codefuse-ai/F2LLM-v2-1.7B",
+        "codefuse-ai/F2LLM-v2-14B",
+        "codefuse-ai/F2LLM-v2-160M",
+        "codefuse-ai/F2LLM-v2-330M",
+        "codefuse-ai/F2LLM-v2-4B",
+        "codefuse-ai/F2LLM-v2-80M",
+        "codefuse-ai/F2LLM-v2-8B",
+        "cointegrated/LaBSE-en-ru",
+        "cointegrated/rubert-tiny",
+        "cointegrated/rubert-tiny2",
+        "consciousAI/cai-lunaris-text-embeddings",
+        "deepfile/embedder-100p",
+        "deepvk/USER-base",
+        "deepvk/USER-bge-m3",
+        "deepvk/deberta-v1-base",
+        "dmedhi/PawanEmbd-68M",
+        "dmis-lab/UltraBERT-Embed-150M",
+        "dwzhu/e5-base-4k",
+        "encord-team/ebind-full",
+        "google/embeddinggemma-300m",
+        "google/gemini-embedding-001",
+        "google/text-embedding-004",
+        "google/text-embedding-005",
+        "google/text-multilingual-embedding-002",
+        "harims95/hobbylm-embed-140m",
+        "hotchpotch/bekko-embedding-v1-a25m",
+        "hotchpotch/bekko-embedding-v1-a8m",
+        "hotchpotch/bekko-static-embedding-v1",
+        "ibm-granite/granite-embedding-107m-multilingual",
+        "ibm-granite/granite-embedding-125m-english",
+        "ibm-granite/granite-embedding-278m-multilingual",
+        "ibm-granite/granite-embedding-30m-english",
+        "ibm-granite/granite-embedding-311m-multilingual-r2",
+        "ibm-granite/granite-embedding-97m-multilingual-r2",
+        "ibm-granite/granite-embedding-english-r2",
+        "ibm-granite/granite-embedding-small-english-r2",
+        "infgrad/Jasper-Token-Compression-600M",
+        "infgrad/stella-base-en-v2",
+        "intfloat/e5-base",
+        "intfloat/e5-base-v2",
+        "intfloat/e5-large",
+        "intfloat/e5-large-v2",
+        "intfloat/e5-mistral-7b-instruct",
+        "intfloat/e5-small",
+        "intfloat/e5-small-v2",
+        "intfloat/multilingual-e5-base",
+        "intfloat/multilingual-e5-large",
+        "intfloat/multilingual-e5-large-instruct",
+        "intfloat/multilingual-e5-small",
+        "izhx/udever-bloom-1b1",
+        "izhx/udever-bloom-3b",
+        "izhx/udever-bloom-560m",
+        "izhx/udever-bloom-7b1",
+        "jcorners/ingot-8b-r3",
+        "jinaai/jina-embedding-b-en-v1",
+        "jinaai/jina-embedding-s-en-v1",
+        "jinaai/jina-embeddings-v2-base-en",
+        "jinaai/jina-embeddings-v2-small-en",
+        "jinaai/jina-embeddings-v3",
+        "jinaai/jina-embeddings-v4",
+        "jinaai/jina-embeddings-v5-omni-nano",
+        "jinaai/jina-embeddings-v5-omni-small",
+        "jinaai/jina-embeddings-v5-text-nano",
+        "jinaai/jina-embeddings-v5-text-small",
+        "jxm/cde-small-v1",
+        "jxm/cde-small-v2",
+        "lakinekaki/all-MiniLM-L6-v2-genbais",
+        "llmrails/ember-v1",
+        "malenia1/ternary-weight-embedding",
+        "manu/bge-m3-custom-fr",
+        "manu/sentence_croissant_alpha_v0.2",
+        "manu/sentence_croissant_alpha_v0.3",
+        "manu/sentence_croissant_alpha_v0.4",
+        "microsoft/harrier-oss-v1-0.6b",
+        "microsoft/harrier-oss-v1-270m",
+        "microsoft/harrier-oss-v1-27b",
+        "minishlab/M2V_base_glove",
+        "minishlab/M2V_base_glove_subword",
+        "minishlab/M2V_base_output",
+        "minishlab/blink-8M",
+        "minishlab/blink-multilingual-64M",
+        "minishlab/potion-base-2M",
+        "minishlab/potion-base-32M",
+        "minishlab/potion-base-4M",
+        "minishlab/potion-base-8M",
+        "minishlab/potion-multilingual-128M",
+        "minishlab/potion-retrieval-32M",
+        "mixedbread-ai/deepset-mxbai-embed-de-large-v1",
+        "mixedbread-ai/mxbai-embed-2d-large-v1",
+        "mixedbread-ai/mxbai-embed-large-v1",
+        "mongodb/voyage-2",
+        "mongodb/voyage-3",
+        "mongodb/voyage-3-lite",
+        "mongodb/voyage-3-m-exp",
+        "mongodb/voyage-3.5",
+        "mongodb/voyage-code-2",
+        "mongodb/voyage-code-3",
+        "mongodb/voyage-finance-2",
+        "mongodb/voyage-large-2",
+        "mongodb/voyage-large-2-instruct",
+        "mongodb/voyage-law-2",
+        "mongodb/voyage-multilingual-2",
+        "nomic-ai/modernbert-embed-base",
+        "nomic-ai/nomic-embed-text-v1",
+        "nomic-ai/nomic-embed-text-v1-ablated",
+        "nomic-ai/nomic-embed-text-v1-unsupervised",
+        "nomic-ai/nomic-embed-text-v1.5",
+        "nomic-ai/nomic-embed-text-v2-moe",
+        "nvidia/NV-Embed-v1",
+        "nvidia/NV-Embed-v2",
+        "nvidia/llama-embed-nemotron-8b",
+        "omarelshehy/arabic-english-sts-matryoshka",
+        "openai/text-embedding-3-large",
+        "openai/text-embedding-3-small",
+        "openai/text-embedding-ada-002",
+        "opensearch-project/opensearch-neural-embed-v1",
+        "prdev/mini-gte",
+        "sdadas/mmlw-e5-base",
+        "sdadas/mmlw-e5-large",
+        "sdadas/mmlw-e5-small",
+        "sdadas/mmlw-roberta-base",
+        "sdadas/mmlw-roberta-large",
+        "sentence-transformers/LaBSE",
+        "sentence-transformers/all-MiniLM-L12-v2",
+        "sentence-transformers/all-MiniLM-L6-v2",
+        "sentence-transformers/all-mpnet-base-v2",
+        "sentence-transformers/gtr-t5-base",
+        "sentence-transformers/gtr-t5-large",
+        "sentence-transformers/gtr-t5-xl",
+        "sentence-transformers/gtr-t5-xxl",
+        "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+        "sentence-transformers/sentence-t5-base",
+        "sentence-transformers/sentence-t5-large",
+        "sentence-transformers/sentence-t5-xl",
+        "sentence-transformers/sentence-t5-xxl",
+        "sentence-transformers/static-retrieval-mrl-en-v1",
+        "sentence-transformers/static-similarity-mrl-multilingual-v1",
+        "sergeyzh/LaBSE-ru-turbo",
+        "sergeyzh/rubert-tiny-turbo",
+        "shibing624/text2vec-base-multilingual",
+        "silma-ai/silma-embeddding-matryoshka-v0.1",
+        "spartan8806/atles-champion-embedding",
+        "tencent/KaLM-Embedding-Gemma3-12B-2511",
+        "thenlper/gte-base",
+        "thenlper/gte-large",
+        "thenlper/gte-small",
+        "w601sxs/b1ade-embed",
+        "yibinlei/LENS-d4000",
+        "yibinlei/LENS-d8000",
+        "zeroentropy/zembed-1",
+        "zeta-alpha-ai/Zeta-Alpha-E5-Mistral"
+      ],
+      "stats": {
+        "activeParamsB": {
+          "name": "Active parameters",
+          "unit": "billions"
+        },
+        "embeddingDim": {
+          "name": "Embedding dimensions",
+          "unit": "count"
+        },
+        "maxTokens": {
+          "name": "Maximum tokens",
+          "unit": "tokens"
+        },
+        "memoryUsageMb": {
+          "name": "Memory usage",
+          "unit": "count",
+          "note": "Memory usage in megabytes."
+        }
+      }
+    },
     "sts-bench-alavico": {
       "url": "https://alavico.github.io/sts-bench-results/",
       "feed": "https://alavico.github.io/sts-bench-results/",
@@ -317828,6 +320161,116 @@
           "unit": "score",
           "better": "lower",
           "note": "Stored from 0 to 1."
+        }
+      }
+    },
+    "styleinstructcaps": {
+      "url": "https://styleinstructcaps.github.io/",
+      "feed": "https://styleinstructcaps.github.io/",
+      "terms": "Public StyleInstructCaps project page results. The almanac credits and links styleinstructcaps.github.io.",
+      "retrieved": "2026-11-29",
+      "rows": 3,
+      "unmatched": [
+        "Audio-Flamingo-next",
+        "MERaLiON-AudioLLM",
+        "MOSS-Audio",
+        "Qwen3-Omni",
+        "SALMONN",
+        "SALMONN (PSC)",
+        "SALMONN (SIC-DB) - MT",
+        "SALMONN (SIC-DB) - ST",
+        "Voxtral-Mini-3B"
+      ],
+      "stats": {
+        "hallucination": {
+          "name": "Hallucination severity",
+          "unit": "score",
+          "better": "lower"
+        },
+        "lowHallucinationPct": {
+          "name": "Low hallucination share",
+          "unit": "%",
+          "better": "higher"
+        },
+        "midHallucinationPct": {
+          "name": "Mid hallucination share",
+          "unit": "%",
+          "better": "lower"
+        },
+        "highHallucinationPct": {
+          "name": "High hallucination share",
+          "unit": "%",
+          "better": "lower"
+        },
+        "ifaScore": {
+          "name": "Instruction-following score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ifaRate": {
+          "name": "Instruction-following rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "idAri": {
+          "name": "ID-balanced ARI",
+          "unit": "score",
+          "better": "higher"
+        },
+        "idNmi": {
+          "name": "ID-balanced NMI",
+          "unit": "score",
+          "better": "higher"
+        },
+        "idPurity": {
+          "name": "ID-balanced purity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "idInterSep": {
+          "name": "ID-balanced inter-separation",
+          "unit": "score",
+          "better": "higher"
+        },
+        "idEer": {
+          "name": "ID-balanced EER",
+          "unit": "score",
+          "better": "lower"
+        },
+        "idAuc": {
+          "name": "ID-balanced AUC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "udAri": {
+          "name": "UD-VCTK ARI",
+          "unit": "score",
+          "better": "higher"
+        },
+        "udNmi": {
+          "name": "UD-VCTK NMI",
+          "unit": "score",
+          "better": "higher"
+        },
+        "udPurity": {
+          "name": "UD-VCTK purity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "udInterSep": {
+          "name": "UD-VCTK inter-separation",
+          "unit": "score",
+          "better": "higher"
+        },
+        "udEer": {
+          "name": "UD-VCTK EER",
+          "unit": "score",
+          "better": "lower"
+        },
+        "udAuc": {
+          "name": "UD-VCTK AUC",
+          "unit": "score",
+          "better": "higher"
         }
       }
     },
@@ -324456,6 +326899,41 @@
         }
       }
     },
+    "swe-dev": {
+      "url": "https://arxiv.org/abs/2505.16975",
+      "feed": "https://arxiv.org/html/2505.16975",
+      "terms": "Evaluation tables published in the SWE-Dev paper on arXiv (2505.16975).",
+      "headline": "Overall Pass@1 across all 500 SWE-Dev test tasks (mean of the 250 Easy and 250 Hard splits), covering direct LLM evaluations from Table 7 and OpenHands tool-augmented agent runs from Table 10.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 35,
+      "unmatched": [
+        "Claude 4.5 Thinking"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "easy": {
+          "name": "Easy (250 tasks)"
+        },
+        "hard": {
+          "name": "Hard (250 tasks)"
+        }
+      },
+      "stats": {
+        "pass3Easy": {
+          "name": "Easy Pass@3",
+          "unit": "%",
+          "better": "higher",
+          "note": "Pass@3 on the 250 Easy test tasks."
+        },
+        "pass3Hard": {
+          "name": "Hard Pass@3",
+          "unit": "%",
+          "better": "higher",
+          "note": "Pass@3 on the 250 Hard test tasks."
+        }
+      }
+    },
     "swe-evo": {
       "url": "https://arxiv.org/abs/2512.18470",
       "feed": "https://arxiv.org/html/2512.18470",
@@ -330843,6 +333321,29 @@
         }
       }
     },
+    "text8": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/language_modeling.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "12-layer Character Transformer Model",
+        "64-layer Character Transformer Model",
+        "BN LSTM",
+        "Large RHN",
+        "Large mLSTM +emb +WN +VD",
+        "LayerNorm HM-LSTM",
+        "Longformer Small",
+        "Mogrifier RLSTM",
+        "Mogrifier RLSTM + dynamic eval",
+        "Transformer-XL + RMS dynamic eval",
+        "Transformer-XL Large",
+        "Unregularised mLSTM",
+        "mLSTM + dynamic eval"
+      ]
+    },
     "textedit-opencompass": {
       "url": "https://github.com/open-compass/TextEdit",
       "feed": "https://raw.githubusercontent.com/open-compass/TextEdit/main/README.md",
@@ -335076,6 +337577,22 @@
           "note": "Recall at 1,000 results from 0 to 1."
         }
       }
+    },
+    "trec-qc": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/text_classification.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "CNN+MCFA",
+        "CoVe",
+        "LSTM-CNN",
+        "TBCNN",
+        "ULMFiT",
+        "USE_T+CNN"
+      ]
     },
     "trec-related-product-recommendation-2025": {
       "url": "https://trec.nist.gov/pubs/trec34/appendices/trec2025-product-rec.html",
@@ -349487,6 +352004,52 @@
         }
       }
     },
+    "video-index": {
+      "url": "https://www.enxinsong.com/blog/video-index/",
+      "feed": "https://www.enxinsong.com/blog/video-index/",
+      "terms": "Public Video-Index leaderboard published by Song et al. The almanac credits and links enxinsong.com/blog/video-index/.",
+      "retrieved": "2026-11-29",
+      "rows": 14,
+      "unmatched": [
+        "Cambrian-S-7B",
+        "InternVideo2.5-8B",
+        "LLaVA-OneVision-2-8B",
+        "Mage-VL-4B",
+        "Qwen3-VL-32B",
+        "Qwen3-VL-8B",
+        "Video-XL-2",
+        "VideoChat3-4B",
+        "WeMM-Video-35B-A3B"
+      ],
+      "parts": {
+        "perception": {
+          "name": "Perception"
+        },
+        "temporal": {
+          "name": "Temporal"
+        },
+        "spatial": {
+          "name": "Spatial"
+        },
+        "reasoning": {
+          "name": "Reasoning"
+        }
+      },
+      "stats": {
+        "blind": {
+          "name": "Blind accuracy",
+          "unit": "%",
+          "better": "higher",
+          "note": "Accuracy answering questions without video frames."
+        },
+        "gain": {
+          "name": "Visual gain",
+          "unit": "%",
+          "better": "higher",
+          "note": "Video accuracy minus blind accuracy."
+        }
+      }
+    },
     "video-mme": {
       "url": "https://video-mme.github.io/home_page.html#leaderboard",
       "feed": "https://video-mme.github.io/home_page.html (static HTML table, Overall without and with subtitles)",
@@ -351548,6 +354111,60 @@
         "scene20_30_deg_right": {
           "name": "scene20: 30-deg-right",
           "group": "Semantic segmentation"
+        }
+      }
+    },
+    "visdial": {
+      "url": "https://arxiv.org/html/1611.08669",
+      "feed": "https://arxiv.org/html/1611.08669",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "static": "paper",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "HRE-QH-D",
+        "HRE-QH-G",
+        "HRE-QIH-D",
+        "HRE-QIH-G",
+        "HREA-QIH-D",
+        "HREA-QIH-G",
+        "HieCoAtt-QI-D",
+        "LF-Q-D",
+        "LF-Q-G",
+        "LF-QH-D",
+        "LF-QH-G",
+        "LF-QI-D",
+        "LF-QI-G",
+        "LF-QIH-D",
+        "LF-QIH-G",
+        "MN-QH-D",
+        "MN-QH-G",
+        "MN-QIH-D",
+        "MN-QIH-G",
+        "NN-Q",
+        "NN-QI",
+        "SAN1-QI-D"
+      ],
+      "stats": {
+        "r1": {
+          "name": "Recall@1",
+          "unit": "%",
+          "better": "higher"
+        },
+        "r5": {
+          "name": "Recall@5",
+          "unit": "%",
+          "better": "higher"
+        },
+        "r10": {
+          "name": "Recall@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "meanRank": {
+          "name": "Mean rank",
+          "unit": "score",
+          "better": "lower"
         }
       }
     },
@@ -356900,6 +359517,37 @@
         }
       }
     },
+    "wanlp-2022-arabic-propaganda": {
+      "url": "https://docs.google.com/spreadsheets/d/1Iu544EkD-i2QRtsiNO-PcvH1voI0mh55MtMvgqeTOIM/edit?usp=sharing",
+      "feed": "https://docs.google.com/spreadsheets/d/1Iu544EkD-i2QRtsiNO-PcvH1voI0mh55MtMvgqeTOIM/gviz/tq?tqx=out:csv",
+      "terms": "Public WANLP 2022 shared task leaderboard sheet published by the task organizers. The almanac credits and links the sheet.",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "AraBEM",
+        "AraProp",
+        "CNLP-NITS-PP",
+        "IITD",
+        "NGU_CNLP",
+        "Pythoneers",
+        "SI2m & AIOX Labs",
+        "TUB",
+        "Team SIREN AI",
+        "chavan_kane",
+        "iCompass",
+        "mhmud.fwzi",
+        "mostafa-samir",
+        "tesla"
+      ],
+      "parts": {
+        "subtask1MacroF1": {
+          "name": "Subtask 1 Macro F1"
+        },
+        "subtask2MicroF1": {
+          "name": "Subtask 2 Micro F1"
+        }
+      }
+    },
     "warc-bench": {
       "url": "https://github.com/sanjari-orb/warc-bench",
       "feed": "https://raw.githubusercontent.com/sanjari-orb/warc-bench/main/README.md",
@@ -357166,6 +359814,24 @@
         "runs": {
           "name": "Fine-tuned runs",
           "unit": "count"
+        }
+      }
+    },
+    "wayfinder-code-search": {
+      "url": "https://github.com/hweller1/wayfinder",
+      "feed": "https://raw.githubusercontent.com/hweller1/wayfinder/main/README.md",
+      "terms": "Public Wayfinder repository results (Apache-2.0). The almanac credits and links github.com/hweller1/wayfinder.",
+      "retrieved": "2026-11-29",
+      "rows": 2,
+      "unmatched": [
+        "Agents-A1-35B",
+        "wayfinder-qwen"
+      ],
+      "stats": {
+        "reportedRecall": {
+          "name": "Reported recall",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -359576,6 +362242,43 @@
         }
       }
     },
+    "wikihop": {
+      "url": "http://qangaroo.cs.ucl.ac.uk/leaderboard.html",
+      "feed": "http://qangaroo.cs.ucl.ac.uk/leaderboard.html",
+      "terms": "Public WikiHop leaderboard published by University College London.",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "BAG",
+        "BiDAF (Seo et al. '17)",
+        "CEG",
+        "CFC",
+        "ChainEx",
+        "Chen et al. (2019)",
+        "ClueReader v1",
+        "Coref-GRU",
+        "Document-cue",
+        "DynSAN",
+        "DynSAN basic",
+        "ECGN",
+        "EPAr",
+        "ETC-large",
+        "Entity-GCN v1",
+        "Entity-GCN v2",
+        "FastQA (Weissenborn et al. '17)",
+        "HDEGraph",
+        "JDReader",
+        "Jenga",
+        "Longformer",
+        "MHQA-GRN",
+        "Path-based GCN",
+        "QIT",
+        "RealFormer-large",
+        "SimpleMemNet",
+        "TF-IDF",
+        "Vanilla CoAttention Model"
+      ]
+    },
     "wikilingua": {
       "url": "https://aclanthology.org/2020.findings-emnlp.360/",
       "feed": "https://aclanthology.org/2020.findings-emnlp.360.pdf",
@@ -359701,6 +362404,40 @@
           "name": "Test oracle score",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "wikitext-103": {
+      "url": "https://github.com/sebastianruder/NLP-progress",
+      "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/language_modeling.md",
+      "terms": "Public MIT-licensed community benchmark tables maintained in sebastianruder/NLP-progress on GitHub.",
+      "host": "NLP-progress",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "AWD-LSTM-MoS + ATOI",
+        "AdvSoft + 4 layer QRNN + dynamic eval",
+        "Compressive Transformer",
+        "Gated CNN",
+        "LSTM",
+        "LSTM + Hebbian",
+        "LSTM + Hebbian + Cache + MbPA",
+        "Neural cache model (size = 2,000)",
+        "Routing Transformer",
+        "SegaTransformer-XL",
+        "TaLK Convolutions",
+        "Temporal CNN",
+        "Transformer with tied adaptive embeddings",
+        "Transformer-XL + RMS dynamic eval",
+        "Transformer-XL Large",
+        "Transformer-XL Standard",
+        "Trellis Network"
+      ],
+      "stats": {
+        "valPpl": {
+          "name": "Validation perplexity",
+          "unit": "score",
+          "better": "lower"
         }
       }
     },
@@ -365274,6 +368011,49 @@
         "funds:2025-12": {
           "name": "Funds in December 2025",
           "unit": "usd"
+        }
+      }
+    },
+    "yelp-review-full": {
+      "url": "https://huggingface.co/spaces/mteb/leaderboard",
+      "feed": "https://mteb-leaderboard-backend.hf.space/v1/tasks/YelpReviewFullClassification/scores",
+      "terms": "Public MTEB leaderboard API. Scores remain credited to MTEB and the Yelp Review authors.",
+      "host": "MTEB",
+      "retrieved": "2026-11-29",
+      "rows": 0,
+      "unmatched": [
+        "GritLM/GritLM-7B",
+        "VPLabs/SearchMap_Preview",
+        "intfloat/e5-mistral-7b-instruct",
+        "intfloat/multilingual-e5-base",
+        "intfloat/multilingual-e5-large",
+        "intfloat/multilingual-e5-large-instruct",
+        "intfloat/multilingual-e5-small",
+        "sentence-transformers/LaBSE",
+        "sentence-transformers/all-MiniLM-L12-v2",
+        "sentence-transformers/all-MiniLM-L6-v2",
+        "sentence-transformers/all-mpnet-base-v2",
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+        "sergeyzh/rubert-tiny-turbo"
+      ],
+      "stats": {
+        "activeParamsB": {
+          "name": "Active parameters",
+          "unit": "billions"
+        },
+        "embeddingDim": {
+          "name": "Embedding dimensions",
+          "unit": "count"
+        },
+        "maxTokens": {
+          "name": "Maximum tokens",
+          "unit": "tokens"
+        },
+        "memoryUsageMb": {
+          "name": "Memory usage",
+          "unit": "count",
+          "note": "Memory usage in megabytes."
         }
       }
     },
