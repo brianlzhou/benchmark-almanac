@@ -7,6 +7,8 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
 import { withKaggle } from '../lib/boards/kaggle.ts';
+import { withHelm } from '../lib/boards/helm.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 
 const FEED = 'https://huggingface.co/datasets/TIGER-Lab/mmlu_pro_leaderboard_submission/resolve/main/results.csv';
 
@@ -114,4 +116,14 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default withKaggle(board, { owner: 'open-benchmarks', slug: 'mmlu-pro', task: 'mmlu_pro_task', scale: 100 });
+export default withCompassAcademic(
+  withHelm(
+    withKaggle(board, { owner: 'open-benchmarks', slug: 'mmlu-pro', task: 'mmlu_pro_task', scale: 100 }),
+    {
+      url: 'https://crfm.stanford.edu/helm/capabilities/latest/#/leaderboard/mmlu_pro',
+      table: { project: 'capabilities', group: 'core_scenarios', table: 'Accuracy', column: 'MMLU-Pro - COT correct', scale: 100 },
+    },
+  ),
+  'MMLU-Pro',
+  'mmlu_pro',
+);

@@ -5,6 +5,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { num } from '../lib/html.ts';
 import { markdownTables } from '../lib/boards/github-markdown.ts';
+import { withOpenVlm } from '../lib/boards/openvlm.ts';
 
 const FEED = "https://raw.githubusercontent.com/tianyi-lab/HallusionBench/HEAD/README.md";
 const board: Leaderboard = {
@@ -50,4 +51,15 @@ const board: Leaderboard = {
   });
  },
 };
-export default board;
+export default withOpenVlm(board, {
+  label: 'HallusionBench',
+  pick: (e) => e.HallusionBench?.aAcc,
+  metricsOf: (e) => {
+    const h = e.HallusionBench;
+    if (!h) return {};
+    const m: Record<string, number> = {};
+    if (typeof h.qAcc === 'number' && Number.isFinite(h.qAcc)) m['Question Pair Acc'] = h.qAcc;
+    if (typeof h.fAcc === 'number' && Number.isFinite(h.fAcc)) m['Figure Acc'] = h.fAcc;
+    return m;
+  },
+});

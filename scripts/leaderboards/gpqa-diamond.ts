@@ -4,6 +4,7 @@
 import type { Leaderboard } from './types.ts';
 import { KAGGLE_TERMS, kaggleFeed, kaggleRowsWithBounds } from './kaggle-game-arena.ts';
 import { kaggleSource } from '../lib/boards/kaggle.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 
 const board: Leaderboard = {
   benchmark: 'gpqa-diamond',
@@ -28,4 +29,4 @@ const board: Leaderboard = {
     ];
   },
 };
-export default board;
+export default withCompassAcademic(board, 'GPQA_diamond', 'GPQA_diamond');

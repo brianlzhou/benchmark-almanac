@@ -3,6 +3,7 @@
 // Keep published counts and convert them to category accuracies with the denominators in OCRBench/OCRBench/OCRBench.json.
 import type { Leaderboard } from './types.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
+import { withOpenVlm } from '../lib/boards/openvlm.ts';
 
 const FEED = 'https://huggingface.co/spaces/echo840/ocrbench-leaderboard/resolve/main/OCRBench.csv';
 const categories = {
@@ -38,4 +39,31 @@ const board: Leaderboard = {
     });
   },
 };
-export default board;
+const OPENVLM_OCR_CATS: [string, string, number][] = [
+  ['Text Recognition', 'Text Recognition', 300],
+  ['Scene Text-Centric VQA', 'Scene Text-centric VQA', 200],
+  ['Doc-Oriented VQA', 'Doc-oriented VQA', 200],
+  ['KIE', 'Key Information Extraction', 200],
+  ['HMER', 'Handwritten Mathematical Expression Recognition', 100],
+];
+
+export default withOpenVlm(board, {
+  label: 'OCRBench',
+  pick: (e) => {
+    const v = e.OCRBench?.['Final Score'];
+    return typeof v === 'number' && Number.isFinite(v) ? v / 10 : undefined;
+  },
+  metricsOf: (e) => {
+    const o = e.OCRBench;
+    if (!o) return {};
+    const m: Record<string, number> = {};
+    for (const [name, src, total] of OPENVLM_OCR_CATS) {
+      const v = o[src];
+      if (typeof v === 'number' && Number.isFinite(v)) {
+        m[name] = v;
+        m[name + ' accuracy'] = (100 * v) / total;
+      }
+    }
+    return m;
+  },
+});

@@ -5,6 +5,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { num, tables } from '../lib/html.ts';
 import { withKaggle } from '../lib/boards/kaggle.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 
 const FEED = 'https://www.vals.ai/benchmarks/math500';
 const board: Leaderboard = {
@@ -64,4 +65,8 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default withKaggle(board, { owner: 'open-benchmarks', slug: 'math-500', task: 'math_500_task', scale: 100 });
+export default withCompassAcademic(
+  withKaggle(board, { owner: 'open-benchmarks', slug: 'math-500', task: 'math_500_task', scale: 100 }),
+  'Math-500',
+  'math_prm800k_500',
+);

@@ -4,6 +4,7 @@ import type { Leaderboard } from './types.ts';
 import { EVALPLUS_ALIASES, EVALPLUS_FEED, EVALPLUS_PAGE, EVALPLUS_STATS, EVALPLUS_TERMS } from './humaneval-plus.ts';
 
 import { evalplusRows } from '../lib/boards/evalplus.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 
 const board: Leaderboard = {
   benchmark: 'humaneval',
@@ -15,4 +16,4 @@ const board: Leaderboard = {
   stats: EVALPLUS_STATS,
   fetch: () => evalplusRows('humaneval'),
 };
-export default board;
+export default withCompassAcademic(board, 'HumanEval', 'openai_humaneval');

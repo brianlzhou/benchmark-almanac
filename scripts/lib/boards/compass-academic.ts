@@ -9,7 +9,6 @@ export const COMPASS_ACADEMIC_URL = 'https://huggingface.co/spaces/opencompass/C
 export const COMPASS_ACADEMIC_TERMS = 'OpenCompass CompassAcademic public leaderboard JSON (Apache-2.0).';
 
 export const COMPASS_ACADEMIC_ALIASES: Record<string, string> = {
-  'DeepSeek-V3': 'deepseek-v3',
   'Gemma-2-27B-it': 'gemma-2-27b',
   'Gemma-2-9B-it': 'gemma-2-9b',
   'Llama3.1-8B-Instruct': 'llama-3-1-8b',
@@ -33,7 +32,10 @@ async function load() {
       const matrix = await fetchJson<Record<string, Record<string, string>>>(COMPASS_ACADEMIC_FEED);
       const models = await fetchJson<ModelMeta[]>(`${BASE}model-meta-info.json`);
       return { matrix, models };
-    })();
+    })().catch((err) => {
+      cache = undefined;
+      throw err;
+    });
   }
   return cache;
 }
@@ -47,9 +49,12 @@ export async function compassAcademicRows(column: string, expectedDataset: strin
     const raw = col[model.abbr];
     if (!raw || raw === '-') continue;
     if (!model.display_name?.trim() || !/^\d+(?:\.\d+)?$/.test(raw) || Number(raw) > 100) continue;
+    const name = model.display_name.trim();
     rows.push({
-      model: model.display_name.trim(),
+      model: name,
       score: Number(raw),
+      // CompassAcademic lists Dec 2024 DeepSeek-V3 alongside DeepSeek-V3-0324; date it locally rather than via shared aliases.
+      ...(name === 'DeepSeek-V3' ? { date: '2024-12-26' } : {}),
       setting: col.mode || undefined,
       open: model.release_type === 'OpenSource' ? true : model.release_type === 'API' ? false : undefined,
       params: /^\d+(?:\.\d+)?B$/.test(model.num_param) ? parseFloat(model.num_param) : undefined,
