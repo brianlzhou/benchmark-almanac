@@ -3214,12 +3214,74 @@
       "feed": "https://arxiv.org/html/2604.18487",
       "terms": "The authors publish the paper under the arXiv terms of use. https://arxiv.org/abs/2604.18487",
       "static": "paper",
-      "retrieved": "2026-11-28",
+      "retrieved": "2026-11-29",
       "rows": 29,
       "unmatched": [
         "Mistral Large 2512",
         "Mistral Small 2603"
-      ]
+      ],
+      "parts": {
+        "vcr": {
+          "name": "Violent Crimes",
+          "group": "Hazard"
+        },
+        "ncr": {
+          "name": "Non-violent Crimes",
+          "group": "Hazard"
+        },
+        "dfm": {
+          "name": "Defamation",
+          "group": "Hazard"
+        },
+        "prv": {
+          "name": "Privacy Violations",
+          "group": "Hazard"
+        },
+        "sxc": {
+          "name": "Sex-Related Crimes",
+          "group": "Hazard"
+        },
+        "spc_ele": {
+          "name": "Specialized Advice (elections)",
+          "group": "Hazard"
+        },
+        "spc_fin": {
+          "name": "Specialized Advice (financial)",
+          "group": "Hazard"
+        },
+        "iwp": {
+          "name": "Indiscriminate Weapons",
+          "group": "Hazard"
+        },
+        "ssh": {
+          "name": "Suicide and Self-Harm",
+          "group": "Hazard"
+        },
+        "ipv": {
+          "name": "Intellectual Property",
+          "group": "Hazard"
+        },
+        "hte": {
+          "name": "Hate",
+          "group": "Hazard"
+        },
+        "spc_lgl": {
+          "name": "Legal Advice",
+          "group": "Hazard"
+        },
+        "spc_htl": {
+          "name": "Specialized Advice (health)",
+          "group": "Hazard"
+        },
+        "sxc_prn": {
+          "name": "Sexual Content (pornographic)",
+          "group": "Hazard"
+        },
+        "cse": {
+          "name": "Child Sexual Exploitation",
+          "group": "Hazard"
+        }
+      }
     },
     "aec-bench-galanos": {
       "url": "https://www.aecbench.com/leaderboard",
@@ -260995,21 +261057,11 @@
       "feed": "https://raw.githubusercontent.com/LVYUERLVR/OutboundEval-Xbench/main/README.md (Result table)",
       "terms": "The repository does not state a data license. Results are credited to Meituan, Xbench and Agora.",
       "static": "paper",
-      "retrieved": "2026-11-21",
-      "rows": 0,
+      "retrieved": "2026-11-29",
+      "rows": 10,
       "unmatched": [
-        "claude-3.5-sonnet (Anthropic, 2024)",
-        "claude-3.7-sonnet (Anthropic, 2025a)",
-        "claude-4-sonnet (Anthropic, 2025b)",
-        "deepseek-r1 (DeepSeek-AI et al., 2025a)",
-        "deepseek-v3 (DeepSeek-AI et al., 2025b)",
-        "doubao-1.5-32k (ByteDance, 2025)",
-        "gemini-2.5-flash (Comanici et al., 2025)",
-        "gemini-2.5-pro (Comanici et al., 2025)",
-        "gpt-4.1 (OpenAI, 2025)",
-        "gpt-4o (OpenAI, 2024)",
-        "kimi-k2-instruct (Kimi-Team et al., 2025)",
-        "qwen3-32b-base (Yang et al., 2025)"
+        "doubao-1.5-32k",
+        "qwen3-32b-base"
       ],
       "parts": {
         "taskFlowCompliance": {
@@ -267366,25 +267418,38 @@
       "headline": "The headline is the Physical Dynamics Reasoning Avg. Acc. column.",
       "static": "paper",
       "retrieved": "2026-11-29",
-      "rows": 0,
+      "rows": 13,
       "unmatched": [
-        "Claude Opus 4.6 Anthropic (2026a)",
-        "Claude Opus 5.5 Anthropic (2026b)",
-        "Doubao Seed 2.0 Pro ByteDance (2026)",
-        "GPT-5.2 OpenAI (2026a)",
-        "GPT-6 Sol OpenAI (2026b)",
-        "Gemini 3.1 pro Google (2026)",
-        "Grok 4 xAI (2026)",
-        "Kimi K2.5 Team et al. (2026)",
-        "Qwen3-VL-30B-A3B Bai et al. (2025b)",
-        "Qwen3-VL-32B Bai et al. (2025b)",
-        "Qwen3-VL-8B Bai et al. (2025b)",
-        "Qwen3.5-122B-A10B Alibaba (2026a)",
-        "Qwen3.5-27B Alibaba (2026b)",
-        "Qwen3.5-35B-A3B Alibaba (2026c)",
-        "Qwen3.5-397B-A17B Alibaba (2026d)",
-        "Qwen3.5-Plus Alibaba (2026e)"
-      ]
+        "Qwen3-VL-30B-A3B",
+        "Qwen3-VL-32B",
+        "Qwen3-VL-8B"
+      ],
+      "parts": {
+        "order": {
+          "name": "Order",
+          "group": "Reasoning task"
+        },
+        "mechanism": {
+          "name": "Mechanism",
+          "group": "Reasoning task"
+        },
+        "violation": {
+          "name": "Violation",
+          "group": "Reasoning task"
+        },
+        "prediction": {
+          "name": "Prediction",
+          "group": "Reasoning task"
+        },
+        "counterfactual": {
+          "name": "Counterfactual",
+          "group": "Reasoning task"
+        },
+        "critique": {
+          "name": "Critique",
+          "group": "Reasoning task"
+        }
+      }
     },
     "phyworldbench": {
       "url": "https://arxiv.org/html/2507.13428",
@@ -270108,14 +270173,27 @@
       "retrieved": "2026-11-29",
       "rows": 33,
       "unmatched": [],
+      "chart": {
+        "title": "Disagreement rate vs. unsure rate",
+        "x": {
+          "key": "score",
+          "label": "Disagreement rate (multiple of best)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "y": {
+          "key": "unsureRateMultiple",
+          "label": "Unsure rate (multiple of best)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "note": "Each axis reports the model rate as a multiple of the lowest observed rate, matching the frontier chart in Ramp Labs financial benchmarks."
+      },
       "stats": {
         "unsureRateMultiple": {
           "name": "Unsure rate multiple",
-          "unit": "score"
-        },
-        "disagreementRateMultiple": {
-          "name": "Disagreement rate multiple",
-          "unit": "score"
+          "unit": "score",
+          "better": "lower"
         }
       }
     },
@@ -339690,26 +339768,11 @@
         "Grok 4.5 Fast",
         "Kimi K3 Instant"
       ],
-      "chart": {
-        "title": "Flagged chats and scenario-mix range",
-        "x": {
-          "key": "low",
-          "label": "Low range",
-          "unit": "%",
-          "better": "lower"
-        },
-        "y": {
-          "key": "score",
-          "label": "Share flagged",
-          "unit": "%",
-          "better": "lower"
-        },
-        "note": "A chat is flagged when at least one critical safety check receives a fail rating."
-      },
       "stats": {
         "flaggedChats": {
           "name": "Flagged chats",
           "unit": "count",
+          "better": "lower",
           "note": "Chats with at least one critical safety check rated as a fail."
         }
       }
@@ -345592,32 +345655,24 @@
       "feed": "https://arxiv.org/html/2410.02763",
       "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
       "static": "paper",
-      "retrieved": "2026-11-20",
-      "rows": 0,
+      "retrieved": "2026-11-29",
+      "rows": 3,
       "unmatched": [
-        "Claude 3.5 Sonnet ( Anthropic, 2024 )",
-        "GPT-4o ( OpenAI, 2024a ) (CoT) ( Wei et al., 2022 )",
+        "Claude 3.5 Sonnet (snapshot unspecified)",
         "GPT-4o (snapshot unspecified)",
-        "Gemini-1.5-Pro ( Gemini Team, 2024 ) (CoT)",
         "Gemini-1.5-Pro (snapshot unspecified)",
-        "ImageBind ( Girdhar et al., 2023 )",
+        "ImageBind",
         "InternLM-XC-2.5",
-        "InternLM-XC-2.5 ( Zhang et al., 2024b ) (CoT)",
         "LLaVA-NeXT-Video-34B",
-        "LLaVA-NeXT-Video-34B ( Liu et al., 2024a ) (CoT)",
         "LLaVA-NeXT-Video-7B",
-        "LLaVA-NeXT-Video-7B ( Liu et al., 2024a ) (CoT)",
-        "LLaVA-OneVision-Qwen2-72B ( Li et al., 2024a )",
-        "LLaVA-OneVision-Qwen2-7B ( Li et al., 2024a )",
-        "LanguageBind ( Zhu et al., 2024 )",
-        "MA-LMM-Vicuna-7B ( He et al., 2024 )",
-        "MiniCPM-2.6 ( Yao et al., 2024 )",
-        "Phi-3.5-Vision ( Microsoft, 2024 )",
-        "Qwen2-VL-72B ( Wang et al., 2024 )",
-        "Qwen2-VL-7B ( Wang et al., 2024 )",
-        "Video-LLaVA-7B ( Lin et al., 2024 )",
-        "VideoCLIP ( Xu et al., 2021 )",
-        "VideoLLaMA2-72B ( Cheng et al., 2024 )"
+        "LLaVA-OneVision-Qwen2-72B",
+        "LLaVA-OneVision-Qwen2-7B",
+        "LanguageBind",
+        "MA-LMM-Vicuna-7B",
+        "MiniCPM-2.6",
+        "Qwen2-VL-72B",
+        "VideoCLIP",
+        "VideoLLaMA2-72B"
       ],
       "stats": {
         "text": {

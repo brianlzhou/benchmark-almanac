@@ -145938,7 +145938,7 @@
     "level": "university",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Models approve expenses, reject them, or request human review. Ramp compares their decisions with human expense reviews.",
+    "description": "Models approve expenses, reject them, or request human review. Ramp compares their decisions with human reviewers, and reports each model's disagreement rate as a multiple of the best model's rate (1.00 is the best).",
     "org": "Ramp Labs",
     "released": "2026-03",
     "links": {
@@ -145946,7 +145946,8 @@
       "leaderboard": "https://builders.ramp.com/post/financial-benchmarks"
     },
     "access": "private",
-    "unit": "%",
+    "unit": "score",
+    "metric": "Disagreement rate, as a multiple of the best model's",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
@@ -172114,7 +172115,7 @@
     "format": "agent-task",
     "family": "speko-s2s",
     "version": "10-turn",
-    "description": "Voice agents answer a weather request with a tool, handle an interruption, and recall an earlier detail. A language model grades task success.",
+    "description": "Voice agents answer a weather request with a tool, handle an interruption, and recall an earlier detail over a ten-turn call. Speko ranks models by median conversation latency in milliseconds, alongside model-judged task success and instruction scores.",
     "org": "Speko",
     "released": "2026-07",
     "links": {
@@ -172124,8 +172125,9 @@
     "access": "unknown",
     "note": "Speko published task success and response time for nine ranked models across 15 sessions per model. It excluded a tenth model that spoke its tool calls.",
     "successor": "speko-s2s-20-turn",
-    "unit": "%",
-    "better": "higher",
+    "unit": "score",
+    "metric": "Median conversation latency (ms)",
+    "better": "lower",
     "confidence": "verified",
     "evidence": [
       "https://speko.com/blog/gpt-realtime-2-1-mini-fastest",
