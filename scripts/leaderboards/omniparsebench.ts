@@ -8,7 +8,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { num } from '../lib/html.ts';
 
-const FEED = 'https://raw.githubusercontent.com/datalab-to/omni_parse_bench/main/README.md';
+const FEED = 'https://raw.githubusercontent.com/datalab-to/omni_parse_bench/main/docs/leaderboard.md';
 
 const board: Leaderboard = {
   benchmark: 'omniparsebench',
@@ -18,12 +18,14 @@ const board: Leaderboard = {
     layout: { name: 'Layout', group: 'Category' },
   },
   url: 'https://github.com/datalab-to/omni_parse_bench',
-  feed: `${FEED} (Results table, headline)`,
-  terms: 'README table in the datalab-to/omni_parse_bench repository (code Apache-2.0); only the published numbers are read.',
+  feed: `${FEED} (All rows table, headline)`,
+  terms: 'Leaderboard table in the datalab-to/omni_parse_bench repository (code Apache-2.0), reading only the published numbers.',
   stats: { refusals: { name: 'Refusals', unit: 'count', better: 'lower' } },
   async fetch() {
     const md = await fetchText(FEED);
-    const lines = md.slice(md.indexOf('## Results')).split('\n').filter((l) => l.startsWith('|'));
+    const start = md.indexOf('## All rows');
+    if (start < 0) throw new Error('Missing Omni Parse Bench All rows section');
+    const lines = md.slice(start).split('\n').filter((l) => l.startsWith('|'));
     const split = (l: string) => l.split('|').slice(1, -1).map((c) => c.trim());
     const head = split(lines[0] ?? '');
     const [iName, iHead, iCost] = [head.indexOf('parser'), head.indexOf('headline'), head.indexOf('USD / 1,000 pages')];

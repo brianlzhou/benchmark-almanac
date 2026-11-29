@@ -8,12 +8,12 @@ import { PHAIL_PAGE, PHAIL_TERMS, phailRows } from './phail-droid-everyday.ts';
 const board: Leaderboard = {
   benchmark: 'phail',
   url: PHAIL_PAGE,
-  feed: `${PHAIL_PAGE} (server-rendered table, "Pick and Place" Reliability)`,
+  feed: `${PHAIL_PAGE} (home page Pick and Place ranked list)`,
   terms: PHAIL_TERMS,
   aliases: {
     // the model page lists GR00T N1.6 as the base model fine-tuned for this task
     'GR00T': 'gr00t-n1-6',
   },
-  fetch: () => phailRows('Pick and Place', true),
+  fetch: () => phailRows('pick-and-place-droid-v1.0', true),
 };
 export default board;

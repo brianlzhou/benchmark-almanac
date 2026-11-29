@@ -20,7 +20,8 @@ const board: Leaderboard = {
     const table = tables(html).find(t => t[0]?.[1]?.text === 'Solved' && t[1]?.at(-1)?.html.includes('/runs/upi-'));
     if (!table || table.length < 6 || table[0].length !== 8) throw new Error('Missing UPI Desk results');
     return table.slice(1).map(r => {
-      const model = text(r[0].html.split('<span')[0]);
+      const rawName = text(r[0].html.match(/^<span[^>]*>([\s\S]*?)(?:<span|<\/span>)/)?.[1] ?? r[0].html.split('<span')[0]);
+      const model = rawName.replace(/\s*\([^)]*reasoning_effort=[^)]*\)$/, '').trim();
       const solved = r[1].text.match(/(\d+) of (\d+) solved.*?([\d.]+)%/);
       const pass = r[4].text.match(/([\d.]+)%\s*\(k=\s*(\d+)/);
       const errs = r[5].text.match(/([\d.]+)%\s*\/\s*([\d.]+)%/);
