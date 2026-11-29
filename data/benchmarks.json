@@ -211888,5 +211888,666 @@
       "https://github.com/Thinklab-SJTU/Bench2Drive"
     ],
     "added": "2026-11-29"
+  },
+  {
+    "id": "bigpatent",
+    "name": "BIGPATENT",
+    "aliases": [
+      "BigPatent"
+    ],
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models write abstractive summaries of 1.3 million US patent documents spanning nine Cooperative Patent Classification codes, with salient content distributed evenly across long technical filings. Scored by ROUGE-1, ROUGE-2 and ROUGE-L.",
+    "org": "Northeastern University",
+    "released": "2019-06",
+    "links": {
+      "paper": "https://aclanthology.org/P19-1212/"
+    },
+    "access": "public",
+    "note": "Published at ACL 2019. Standard large-scale benchmark for long-document abstractive summarization.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "ROUGE-1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/P19-1212/"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "blurb",
+    "name": "BLURB",
+    "aliases": [
+      "Biomedical Language Understanding and Reasoning Benchmark"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models solve 13 biomedical NLP datasets grouped into six task categories: named entity recognition, PICO extraction, relation extraction, sentence similarity, document classification and question answering. The BLURB score macro-averages the six task group scores.",
+    "org": "Microsoft Research",
+    "released": "2020-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2007.15779",
+      "site": "https://microsoft.github.io/BLURB/",
+      "leaderboard": "https://microsoft.github.io/BLURB/leaderboard.html"
+    },
+    "access": "public",
+    "note": "Introduced alongside PubMedBERT in ACM Transactions on Computing for Healthcare. Combines existing biomedical corpora under a unified evaluation protocol.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Macro-averaged BLURB score",
+    "confidence": "verified",
+    "evidence": [
+      "https://microsoft.github.io/BLURB/leaderboard.html",
+      "https://microsoft.github.io/BLURB/",
+      "https://arxiv.org/abs/2007.15779"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "clinc150",
+    "name": "CLINC150",
+    "aliases": [
+      "OOS-Eval",
+      "CLINC-150"
+    ],
+    "category": "instruction-following-chat",
+    "subcategory": "chat-multi-turn",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models classify 23,700 user utterances across 150 in-scope task-oriented intents in ten domains while rejecting out-of-scope queries. Scored by in-scope intent accuracy and out-of-scope recall.",
+    "org": "Clinc",
+    "released": "2019-09",
+    "links": {
+      "paper": "https://aclanthology.org/D19-1131/",
+      "repo": "https://github.com/clinc/oos-eval"
+    },
+    "access": "public",
+    "note": "Published at EMNLP-IJCNLP 2019. Widely used to evaluate intent detection and out-of-distribution rejection in conversational assistants.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "In-scope accuracy (Full)",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/D19-1131/",
+      "https://github.com/clinc/oos-eval"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "cogs",
+    "name": "COGS",
+    "aliases": [
+      "Compositional Generalization Challenge based on Semantic Interpretation"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models parse English sentences into logical forms and are tested on 21,000 out-of-distribution compositional generalization examples covering novel lexical roles and deeper syntactic recursion. Scored by exact sequence match accuracy.",
+    "org": "Johns Hopkins University",
+    "released": "2020-10",
+    "links": {
+      "paper": "https://aclanthology.org/2020.emnlp-main.731/",
+      "repo": "https://github.com/najoungkim/COGS"
+    },
+    "access": "public",
+    "note": "Published at EMNLP 2020. Standard diagnostic benchmark for structural and lexical compositional generalization in sequence-to-sequence models.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Generalization exact match accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2020.emnlp-main.731/",
+      "https://github.com/najoungkim/COGS"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "cosmos-qa",
+    "name": "Cosmos QA",
+    "aliases": [
+      "CosmosQA"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-commonsense",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 35,588 four-way multiple-choice reading comprehension questions about everyday personal narratives that require causal commonsense reasoning beyond the literal text. Scored by test accuracy.",
+    "org": "Allen Institute for AI and University of California, Santa Barbara",
+    "released": "2019-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/1909.00277",
+      "site": "https://wilburone.github.io/cosmos/",
+      "leaderboard": "https://wilburone.github.io/cosmos/"
+    },
+    "access": "public+private-holdout",
+    "note": "Published at EMNLP-IJCNLP 2019. Questions focus on likely causes and effects of events described in blog stories.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Test accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://wilburone.github.io/cosmos/",
+      "https://arxiv.org/abs/1909.00277"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "crafter",
+    "name": "Crafter",
+    "aliases": [
+      "CrafterReward-v1"
+    ],
+    "category": "games-long-horizon",
+    "subcategory": "games-video-games",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents explore a procedurally generated 2D open-world survival game from pixel observations to unlock 22 nested crafting and survival achievements within a 1M step interaction budget. Scored by the geometric mean of achievement unlock rates.",
+    "org": "Google Brain and University of Toronto",
+    "released": "2021-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2109.06780",
+      "repo": "https://github.com/danijar/crafter",
+      "leaderboard": "https://github.com/danijar/crafter#scoreboards"
+    },
+    "access": "public",
+    "note": "Published at ICLR 2022. Evaluates exploration, long-horizon credit assignment and generalization in reinforcement learning and LLM agents.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Crafter score (geometric mean of 22 achievements)",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/danijar/crafter",
+      "https://arxiv.org/abs/2109.06780"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "dart-nlg",
+    "name": "DART",
+    "aliases": [
+      "DART Data-to-Text",
+      "Open-Domain Structured Data Record to Text Generation"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models generate fluent English descriptions from structured RDF triple sets across 82,191 examples drawn from Wikipedia tables, WikiSQL, WebNLG and Cleaned E2E. Scored by BLEU, METEOR, TER, MoverScore, BERTScore, BLEURT and PARENT.",
+    "org": "Yale University",
+    "released": "2020-07",
+    "links": {
+      "paper": "https://aclanthology.org/2021.naacl-main.37/",
+      "repo": "https://github.com/Yale-LILY/dart"
+    },
+    "access": "public",
+    "note": "Published at NAACL-HLT 2021. Standard benchmark for open-domain hierarchical triple-to-text generation.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "BLEU",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2021.naacl-main.37/",
+      "https://github.com/Yale-LILY/dart"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "dialogsum",
+    "name": "DialogSum",
+    "aliases": [
+      "DialogSum Dataset"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models summarize 13,460 real-life spoken-style English dialogues covering everyday scenarios such as shopping, travel and medical visits, evaluated against multiple reference summaries on the test split. Scored by ROUGE-1, ROUGE-2 and ROUGE-L.",
+    "org": "Westlake University and Zhejiang University",
+    "released": "2021-05",
+    "links": {
+      "paper": "https://aclanthology.org/2021.findings-acl.449/",
+      "repo": "https://github.com/cylnlp/dialogsum"
+    },
+    "access": "public",
+    "note": "Published in Findings of ACL-IJCNLP 2021. Complements SAMSum with face-to-face spoken scenarios and multi-reference test summaries.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "ROUGE-1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2021.findings-acl.449/",
+      "https://github.com/cylnlp/dialogsum"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "docred",
+    "name": "DocRED",
+    "aliases": [
+      "Document-Level Relation Extraction Dataset"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models extract inter-sentence entity relations and supporting evidence across 5,053 Wikipedia documents spanning 96 Wikidata relation types. Scored by Ign F1, which excludes relational facts shared with the training set.",
+    "org": "Tsinghua University",
+    "released": "2019-06",
+    "links": {
+      "paper": "https://aclanthology.org/P19-1074/",
+      "repo": "https://github.com/thunlp/DocRED"
+    },
+    "access": "public+private-holdout",
+    "note": "Published at ACL 2019. Canonical benchmark for document-level relation extraction requiring multi-sentence coreference and logical reasoning.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Test Ign F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/P19-1074/",
+      "https://github.com/thunlp/DocRED"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "fetaqa",
+    "name": "FeTaQA",
+    "aliases": [
+      "Free-form Table Question Answering"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models write free-form multi-sentence answers to 10,330 questions over Wikipedia tables that require integrating discontinuous cells rather than extracting a short span. Scored by sacreBLEU, ROUGE, METEOR, BERTScore and BLEURT.",
+    "org": "Yale University",
+    "released": "2021-04",
+    "links": {
+      "paper": "https://aclanthology.org/2022.tacl-1.3/",
+      "repo": "https://github.com/Yale-LILY/FeTaQA"
+    },
+    "access": "public",
+    "note": "Published in TACL 2022. Extends WikiTableQuestions with human-authored explanatory answers.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "sacreBLEU",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2022.tacl-1.3/",
+      "https://github.com/Yale-LILY/FeTaQA"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "hybridqa",
+    "name": "HybridQA",
+    "aliases": [
+      "Hybrid QA"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models answer 70,000 multi-hop questions that require reasoning jointly across Wikipedia tables and hyperlinked text passages. Scored by exact match and token F1 across in-table and in-passage answer subsets.",
+    "org": "University of California, Santa Barbara",
+    "released": "2020-04",
+    "links": {
+      "paper": "https://aclanthology.org/2020.findings-emnlp.91/",
+      "repo": "https://github.com/wenhuchen/HybridQA"
+    },
+    "access": "public+private-holdout",
+    "note": "Published in Findings of EMNLP 2020. Pioneers heterogeneous table-and-text multi-hop question answering.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Test exact match",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2020.findings-emnlp.91/",
+      "https://github.com/wenhuchen/HybridQA"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "ledgar",
+    "name": "LEDGAR",
+    "aliases": [
+      "Labeled Electronic Data Gathering, Analysis, and Retrieval"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models classify 846,274 legal contract provisions extracted from SEC EDGAR filings into topic labels across prototypical, top-100 frequent and leaf label subsets. Scored by macro and micro F1.",
+    "org": "Zurich University of Applied Sciences and Legal Tech Lab",
+    "released": "2020-05",
+    "links": {
+      "paper": "https://aclanthology.org/2020.lrec-1.155/"
+    },
+    "access": "public",
+    "note": "Published at LREC 2020 and later included as a core contract classification benchmark in LexGLUE.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Macro F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2020.lrec-1.155/"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "maven",
+    "name": "MAVEN",
+    "aliases": [
+      "Massive General Domain Event Detection"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models detect and classify event trigger mentions across 4,480 Wikipedia documents covering 168 general-domain FrameNet-derived event types. Scored by micro-averaged F1 averaged over ten runs.",
+    "org": "Tsinghua University",
+    "released": "2020-04",
+    "links": {
+      "paper": "https://aclanthology.org/2020.emnlp-main.129/",
+      "repo": "https://github.com/THU-KEG/MAVEN-dataset"
+    },
+    "access": "public+private-holdout",
+    "note": "Published at EMNLP 2020. Large-scale general-domain event detection benchmark with an order of magnitude more event types and mentions than ACE 2005.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Trigger classification F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2020.emnlp-main.129/",
+      "https://github.com/THU-KEG/MAVEN-dataset"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "mediasum",
+    "name": "MediaSum",
+    "aliases": [
+      "MediaSum Dataset"
+    ],
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models summarize 463,596 multi-speaker media interview transcripts from NPR and CNN averaging 30 turns and 1,554 words into concise overview descriptions. Scored by ROUGE-1, ROUGE-2 and ROUGE-L.",
+    "org": "Microsoft Cognitive Services Research",
+    "released": "2021-03",
+    "links": {
+      "paper": "https://aclanthology.org/2021.naacl-main.474/",
+      "repo": "https://github.com/zcgzcgzcg1/MediaSum"
+    },
+    "access": "public",
+    "note": "Published at NAACL-HLT 2021. Large-scale benchmark for multi-party spoken interview summarization and dialogue transfer learning.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "ROUGE-1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2021.naacl-main.474/",
+      "https://github.com/zcgzcgzcg1/MediaSum"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "multi-news",
+    "name": "Multi-News",
+    "aliases": [
+      "MultiNews"
+    ],
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models write abstractive summaries synthesizing clusters of multiple related news articles from Newser across 56,216 article-summary pairs. Scored by ROUGE-1, ROUGE-2 and ROUGE-SU.",
+    "org": "Yale University",
+    "released": "2019-06",
+    "links": {
+      "paper": "https://aclanthology.org/P19-1102/",
+      "repo": "https://github.com/Alex-Fabbri/Multi-News"
+    },
+    "access": "public",
+    "note": "Published at ACL 2019. Standard large-scale benchmark for multi-document abstractive summarization.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "ROUGE-1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/P19-1102/",
+      "https://github.com/Alex-Fabbri/Multi-News"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "musique",
+    "name": "MuSiQue",
+    "aliases": [
+      "MuSiQue-Ans",
+      "MuSiQue-Full",
+      "Multihop Questions via Single-hop Question Composition"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models answer 25,000 two-to-four-hop reading comprehension questions composed bottom-up from single-hop queries with strict filtering against disconnected reasoning shortcuts. Scored by answer F1 and supporting paragraph F1.",
+    "org": "Stony Brook University and Allen Institute for AI",
+    "released": "2021-08",
+    "links": {
+      "paper": "https://aclanthology.org/2022.tacl-1.31/",
+      "repo": "https://github.com/StonyBrookNLP/musique"
+    },
+    "access": "public+private-holdout",
+    "note": "Published in TACL 2022. Standard benchmark for genuine multi-hop reasoning and retrieval-augmented generation.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "MuSiQue-Ans test Answer F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2022.tacl-1.31/",
+      "https://github.com/StonyBrookNLP/musique"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "samsum",
+    "name": "SAMSum",
+    "aliases": [
+      "SAMSum Corpus"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models produce concise abstractive summaries of 16,369 everyday messenger-style dialogues written by linguists with realistic informal chat conventions. Scored by ROUGE-1, ROUGE-2 and ROUGE-L.",
+    "org": "Samsung R&D Institute Poland",
+    "released": "2019-11",
+    "links": {
+      "paper": "https://aclanthology.org/D19-5409/"
+    },
+    "access": "public",
+    "note": "Published at the NewSum 2019 workshop at EMNLP-IJCNLP. Primary benchmark for abstractive dialogue summarization.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "ROUGE-1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/D19-5409/"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "scicite",
+    "name": "SciCite",
+    "aliases": [
+      "SciCite Citation Intent"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-questions",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models classify the intent of 11,020 in-text citations from computer science and biomedical research papers into Background, Method or Result Comparison. Scored by macro-averaged F1.",
+    "org": "Allen Institute for AI",
+    "released": "2019-04",
+    "links": {
+      "paper": "https://aclanthology.org/N19-1361/",
+      "repo": "https://github.com/allenai/scicite"
+    },
+    "access": "public",
+    "note": "Published at NAACL-HLT 2019. Standard benchmark for scientific literature understanding and citation intent classification.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Macro F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/N19-1361/",
+      "https://github.com/allenai/scicite"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "totto",
+    "name": "ToTTo",
+    "aliases": [
+      "ToTTo Controlled Table-to-Text"
+    ],
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models write a single faithful English sentence describing highlighted cells in 120,761 Wikipedia tables without introducing unsupported facts. Scored against multiple references by BLEU and PARENT on overall, overlap and nonoverlap splits.",
+    "org": "Google Research",
+    "released": "2020-04",
+    "links": {
+      "paper": "https://aclanthology.org/2020.emnlp-main.89/",
+      "repo": "https://github.com/google-research-datasets/ToTTo"
+    },
+    "access": "public+private-holdout",
+    "note": "Published at EMNLP 2020. Designed to measure table-grounded generation faithfulness and generalization to unseen table headers.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall BLEU",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2020.emnlp-main.89/",
+      "https://github.com/google-research-datasets/ToTTo"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "tweeteval",
+    "name": "TweetEval",
+    "aliases": [
+      "TweetEval Benchmark"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models solve seven unified Twitter classification tasks: emoji prediction, emotion recognition, hate speech detection, irony detection, offensive language identification, sentiment analysis and stance detection. The overall ALL(TE) score averages the seven task scores.",
+    "org": "Cardiff University",
+    "released": "2020-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2010.12421",
+      "repo": "https://github.com/cardiffnlp/tweeteval",
+      "leaderboard": "https://github.com/cardiffnlp/tweeteval#tweeteval-leaderboard-test-set"
+    },
+    "access": "public",
+    "note": "Published in Findings of EMNLP 2020. Standard multi-task evaluation suite for social media language models.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "ALL(TE) macro average",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/cardiffnlp/tweeteval",
+      "https://arxiv.org/abs/2010.12421"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "vitaminc",
+    "name": "VitaminC",
+    "aliases": [
+      "Vitamin C Fact Verification"
+    ],
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models verify 488,904 claims against contrastive pairs of real and synthetic Wikipedia revisions where subtle factual edits flip whether evidence supports or refutes the claim. Scored by test classification accuracy.",
+    "org": "MIT",
+    "released": "2021-03",
+    "links": {
+      "paper": "https://aclanthology.org/2021.naacl-main.52/",
+      "repo": "https://github.com/TalSchuster/VitaminC"
+    },
+    "access": "public",
+    "note": "Published at NAACL-HLT 2021. Built specifically to eliminate claim-only shortcuts and test sensitivity to factual evidence updates.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "VitaminC real test accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2021.naacl-main.52/",
+      "https://github.com/TalSchuster/VitaminC"
+    ],
+    "added": "2026-11-29"
+  },
+  {
+    "id": "wikievents",
+    "name": "WikiEvents",
+    "aliases": [
+      "WikiEvents Document-Level Event Extraction"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models extract document-level event arguments and coreference links across 246 Wikipedia and news articles covering 50 event types where arguments frequently appear in different sentences from triggers. Scored by argument classification Head F1 and Coref F1.",
+    "org": "University of Illinois Urbana-Champaign",
+    "released": "2021-04",
+    "links": {
+      "paper": "https://aclanthology.org/2021.naacl-main.69/"
+    },
+    "access": "public",
+    "note": "Published at NAACL-HLT 2021. Benchmark for long-range document-level event argument extraction with coreference-aware evaluation.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Argument classification Head F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2021.naacl-main.69/"
+    ],
+    "added": "2026-11-29"
   }
 ]
