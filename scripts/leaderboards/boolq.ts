@@ -3,6 +3,7 @@
 // per uploader). The score is the BoolQ column: accuracy, the board's only BoolQ number. Rows carry the submission date.
 import type { Leaderboard } from './types.ts';
 import { SUPERGLUE_ALIASES, SUPERGLUE_FEED, SUPERGLUE_PAGE, SUPERGLUE_TERMS, superglueRows } from './superglue.ts';
+import { withHelm } from '../lib/boards/helm.ts';
 
 const board: Leaderboard = {
   verified: 'approved for publication by SuperGLUE administrators',
@@ -37,4 +38,8 @@ const board: Leaderboard = {
     return rows.map(row => ({ ...row, ...details.get(JSON.stringify([row.model, row.date, row.score])) }));
   },
 };
-export default board;
+export default withHelm(board, {
+  url: 'https://crfm.stanford.edu/helm/classic/latest/#/leaderboard/boolq',
+  table: { project: 'classic', group: 'core_scenarios', table: 'Accuracy', column: 'BoolQ - EM', scale: 100 },
+  latency: false,
+});

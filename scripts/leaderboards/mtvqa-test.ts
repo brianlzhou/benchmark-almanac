@@ -6,6 +6,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { num, tables } from '../lib/html.ts';
 import { ghRaw } from './big-bench-extra-hard.ts';
+import { withOpenVlm } from '../lib/boards/openvlm.ts';
 
 const REPO = 'bytedance/MTVQA';
 const FEED = ghRaw(REPO, 'README.md');
@@ -65,4 +66,22 @@ const board: Leaderboard = {
     return rows;
   },
 };
-export default board;
+const OPENVLM_MTVQA_LANGS: [string, string][] = [
+  ['ar', 'AR'], ['de', 'DE'], ['fr', 'FR'], ['it', 'IT'], ['ja', 'JA'],
+  ['ko', 'KR'], ['ru', 'RU'], ['th', 'TH'], ['vi', 'VI'],
+];
+
+export default withOpenVlm(board, {
+  label: 'MTVQA',
+  pick: (e) => e.MTVQA?.Overall,
+  metricsOf: (e) => {
+    const t = e.MTVQA;
+    if (!t) return {};
+    const m: Record<string, number> = {};
+    for (const [k, src] of OPENVLM_MTVQA_LANGS) {
+      const v = t[src];
+      if (typeof v === 'number' && Number.isFinite(v)) m[k] = v;
+    }
+    return m;
+  },
+});

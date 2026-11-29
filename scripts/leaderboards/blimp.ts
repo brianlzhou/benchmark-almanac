@@ -3,6 +3,7 @@
 // Linguistic-category means remain metrics; family labels are not guessed checkpoint IDs.
 import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
+import { withHelm } from '../lib/boards/helm.ts';
 
 const FEED = "https://raw.githubusercontent.com/alexwarstadt/blimp/master/raw_results/summary/models_summary.jsonl";
 const board: Leaderboard = {
@@ -26,4 +27,8 @@ const board: Leaderboard = {
 const all=(await fetchText(FEED)).trim().split(/\r?\n/).map(line=>JSON.parse(line));const data=all.filter(r=>r.UID!=='overall');const overall=all.find(r=>r.UID==='overall'&&r.linguistics_term==='overall');if(!overall||data.length!==67)throw new Error('BLiMP aggregate or 67 paradigms missing');return ['ngram','lstm','txl','gpt2'].map(key=>{const groups=new Map<string,number[]>();for(const r of data){if(typeof r[key]!=='number')throw new Error('Missing model accuracy');const a=groups.get(r.linguistics_term)??[];a.push(r[key]);groups.set(r.linguistics_term,a);}return {model:`BLiMP ${key} family`,score:overall[key]*100,setting:'Equal-weight paradigm mean',metrics:Object.fromEntries([...groups].map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length*100]))};});
  },
 };
-export default board;
+export default withHelm(board, {
+  url: 'https://crfm.stanford.edu/helm/classic/latest/#/leaderboard/blimp',
+  table: { project: 'classic', group: 'blimp', column: 'EM', scale: 100 },
+  latency: false,
+});

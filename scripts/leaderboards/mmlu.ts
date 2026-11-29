@@ -5,6 +5,7 @@ import { num } from '../lib/html.ts';
 import { markdownTables } from '../lib/boards/github-markdown.ts';
 import { withKaggle } from '../lib/boards/kaggle.ts';
 import { withHelm } from '../lib/boards/helm.ts';
+import { withCompassAcademic } from '../lib/boards/compass-academic.ts';
 
 const FEED = "https://raw.githubusercontent.com/hendrycks/test/HEAD/README.md";
 const board: Leaderboard = {
@@ -27,10 +28,14 @@ const board: Leaderboard = {
   });
  },
 };
-export default withHelm(
-  withKaggle(board, { owner: 'open-benchmarks', slug: 'mmlu', task: 'mmlu_task', scale: 100 }),
-  {
-    url: 'https://crfm.stanford.edu/helm/lite/latest/#/leaderboard/mmlu',
-    table: { project: 'lite', group: 'core_scenarios', table: 'Accuracy', column: 'MMLU - EM', scale: 100 },
-  },
+export default withCompassAcademic(
+  withHelm(
+    withKaggle(board, { owner: 'open-benchmarks', slug: 'mmlu', task: 'mmlu_task', scale: 100 }),
+    {
+      url: 'https://crfm.stanford.edu/helm/lite/latest/#/leaderboard/mmlu',
+      table: { project: 'lite', group: 'core_scenarios', table: 'Accuracy', column: 'MMLU - EM', scale: 100 },
+    },
+  ),
+  'MMLU',
+  'mmlu',
 );
