@@ -142,8 +142,21 @@ export function wireFilter(name: string) {
     if (left > 0) more.textContent = `Show ${Math.min(PAGE, left).toLocaleString('en-US')} more of ${left.toLocaleString('en-US')}`;
   }
 
+  // while a filter that also matches folded versions is on (the review verdict), the count is the records that match
+  // it themselves, so a Flawed family counts its Flawed versions, not every version it holds. A family row keeps its
+  // own value for such a key in data-<key>-own.
+  const ownMatch = (r: HTMLElement) =>
+    selects.every((s) => {
+      const key = keyOf(s);
+      const vs = valuesOf(s);
+      if (!vs.length || !kidKeys.has(key)) return true;
+      const have = (r.dataset[`${key}Own`] ?? r.dataset[key] ?? '').split(' ');
+      return vs.some((v) => have.includes(v));
+    });
+
   function apply() {
     const text = (q?.value ?? '').trim().toLowerCase();
+    const kidOn = selects.some((s) => kidKeys.has(keyOf(s)) && valuesOf(s).length > 0);
     let shown = 0;
     matched = [];
     for (const r of rows) {
@@ -161,9 +174,14 @@ export function wireFilter(name: string) {
         });
       if (ok) {
         // a row that folds a family counts each of its versions (data-n)
-        shown += Number(r.dataset.n ?? 1);
+        if (!kidOn) shown += Number(r.dataset.n ?? 1);
+        else if (ownMatch(r)) shown += 1;
         matched.push(r);
       }
+    }
+    if (kidOn) {
+      const on = new Set(matched);
+      for (const k of kids) if (on.has(parentOf.get(k)!) && kidMatch(k)) shown += 1;
     }
     limit = PAGE;
     reveal();
