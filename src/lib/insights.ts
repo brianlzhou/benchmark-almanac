@@ -9,6 +9,7 @@ import { makerParts, makerId } from './makers.ts';
 import { makerKind, MAKER_KINDS, type MakerKind } from './maker-kinds.ts';
 import { reportingData, FIRST_YEAR, isFrontierRelease } from './reporting.ts';
 import { isSafetyEval } from './eval-kind.ts';
+import { facetsOf, shown } from './facets.ts';
 import { FRONTIER, FRONTIER_MODEL_TOP } from './reporting-view.ts';
 import { leaderRows } from './leaders.ts';
 import { contestedDays } from './reigns.ts';
@@ -158,6 +159,61 @@ export function reportingTrend(frontier = false, safety = false, models = false)
   const k = `${+frontier}${+safety}${+models}`;
   if (!reportingCache.has(k)) reportingCache.set(k, reportingTrendOf(frontier, safety, models));
   return reportingCache.get(k)!;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// One prompt, one answer: of the benchmarks each release names, the share that give the model one prompt and score
+// one answer, with no tools, terminal, browser or other environment. It reads each benchmark's interaction and
+// environment tags (data/facets.json), so it describes how a benchmark is built, not how a lab ran it. Untagged
+// benchmarks don't count. Per area and half year, under the same three switches as reportingTrend.
+
+/** A point needs this many benchmark mentions to show. */
+export const ONE_CALL_MIN = 20;
+export interface OneCallTrend {
+  periods: Period[];
+  all: Val[];
+  areas: { id: string; name: string; vals: Val[] }[];
+}
+/** One prompt and one answer, with no environment: interaction "single" and environment "none". */
+export function isOneCall(id: string): boolean | undefined {
+  const f = facetsOf(id);
+  if (!f?.interaction) return undefined;
+  return f.interaction === 'single' && shown(f, 'environment').length === 0;
+}
+const oneCallCache = new Map<string, OneCallTrend>();
+export function oneCallTrend(frontier = false, safety = false, models = false): OneCallTrend {
+  const k = `${+frontier}${+safety}${+models}`;
+  const hit = oneCallCache.get(k);
+  if (hit) return hit;
+  const d = reportingData();
+  const periods = halves(`${FIRST_YEAR}-H1`);
+  const at = new Map(periods.map((p, i) => [p.key, i]));
+  const ids = AREAS.filter((a) => a.id !== 'other').map((a) => a.id);
+  const tally = new Map(['all', ...ids].map((id) => [id, periods.map(() => [0, 0])]));
+  for (const rel of d.rels) {
+    const i = at.get(halfKey(rel.date));
+    if (i === undefined) continue;
+    if (frontier && !FRONTIER.has(d.labs[rel.lab].id)) continue;
+    if (models && !rel.f) continue;
+    for (const [bi] of rel.r) {
+      const b = d.benches[bi];
+      const one = isOneCall(b.id);
+      if (one === undefined || (!safety && b.safety)) continue;
+      for (const row of [tally.get('all')!, tally.get(b.area)]) {
+        if (!row) continue;
+        row[i][1]++;
+        if (one) row[i][0]++;
+      }
+    }
+  }
+  const share = ([n, t]: number[]): Val => ({ v: t >= ONE_CALL_MIN ? n / t : null, of: [n, t] });
+  const out: OneCallTrend = {
+    periods,
+    all: tally.get('all')!.map(share),
+    areas: AREAS.filter((a) => a.id !== 'other').map((a) => ({ id: a.id, name: a.name, vals: tally.get(a.id)!.map(share) })),
+  };
+  oneCallCache.set(k, out);
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------------------------

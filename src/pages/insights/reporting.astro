@@ -15,7 +15,7 @@ import { symbolsSvg, swarmSvg, SWARMS, heroHead, heroLede, printsHtml, printsHea
 import Crumbs from '../../components/Crumbs.astro';
 import TrendChart from '../../components/insights/TrendChart.astro';
 import InsightCards from '../../components/insights/InsightCards.astro';
-import { reportingTrend, claimTrend, carried, launchLife, trendSeries, timeAxis, pct, CARRY_MIN, LIFE_MONTHS, LIFE_GRACE, type Val, type TSeries } from '../../lib/insights.ts';
+import { reportingTrend, oneCallTrend, claimTrend, carried, launchLife, trendSeries, timeAxis, pct, CARRY_MIN, LIFE_MONTHS, LIFE_GRACE, ONE_CALL_MIN, type Val, type TSeries } from '../../lib/insights.ts';
 import { AS_OF } from '../../lib/data.ts';
 import { humanDate } from '../../lib/format.ts';
 import CarryList from '../../components/insights/CarryList.astro';
@@ -227,6 +227,34 @@ const trendViews = [false, true].flatMap((fr) =>
     ];
     return { key: `rp-t-${+fr}${+fm}${+sf}`, lede, panels };
   });
+
+// One prompt, one answer: the share of the benchmarks each area's releases named that give the model one prompt and
+// score one answer, under the same three switches. Every panel shares one scale, so areas compare at a glance.
+const oneCallViews = [false, true].flatMap((fr) =>
+  [false, true].flatMap((fm) => [false, true].map((sf) => ({ fr, fm, sf }))),
+).map(({ fr, fm, sf }) => {
+  const t = oneCallTrend(fr, sf, fm);
+  const who = fr ? 'frontier labs' : 'labs';
+  const firstAt = (vals: Val[]) => vals.findIndex((v) => v.v !== null);
+  const lastAt = (vals: Val[]) => vals.findLastIndex((v) => v.v !== null);
+  const a = firstAt(t.all);
+  const b = lastAt(t.all);
+  // the area that mostly still is one prompt and one answer, and the one that fell the most, leaving out Agents and
+  // tools, which is mostly agent tasks by what it tests
+  const live = t.areas.filter((x) => x.id !== 'agents' && x.vals[b]?.v != null && firstAt(x.vals) < b);
+  const top = [...live].sort((x, y) => y.vals[b].v! - x.vals[b].v!)[0];
+  const drop = (x: (typeof live)[number]) => x.vals[firstAt(x.vals)].v! - x.vals[b].v!;
+  const fell = [...live].sort((x, y) => drop(y) - drop(x))[0];
+  const tops = top ? ` ${top.name} tests mostly still are, at ${pct(top.vals[b].v!)}.` : '';
+  const fells = fell && fell !== top ? ` ${fell.name} fell the most, from ${pct(fell.vals[firstAt(fell.vals)].v!)} in ${t.periods[firstAt(fell.vals)].name} to ${pct(fell.vals[b].v!)}.` : '';
+  const lede = `In ${t.periods[a].name}, ${pct(t.all[a].v!)} of the benchmarks ${who} named${forModels({ models: fm })} were one prompt and one answer. In ${t.periods[b].name}, ${pct(t.all[b].v!)} are.${tops}${fells}`;
+  const detail = (v: Val) => (v.of ? `${v.of[0]} of ${v.of[1]} benchmarks named` : undefined);
+  const panels = [
+    { id: 'all', name: 'Every area', s: trendSeries({ key: 'all', label: 'Every area', color: 'var(--ink)', periods: t.periods, vals: t.all, share: true, detail }) },
+    ...t.areas.map((x) => ({ id: x.id, name: x.name, s: trendSeries({ key: x.id, label: x.name, color: `var(--area-${x.id})`, periods: t.periods, vals: x.vals, share: true, detail }) })),
+  ];
+  return { key: `rp-t-${+fr}${+fm}${+sf}`, lede, panels };
+});
 ---
 
 <Base title="What labs report" description={`Which benchmarks AI labs named for their model releases in ${year}, from the canon every lab names to the long tail only one lab does.`} film="reporting">
@@ -371,6 +399,29 @@ const trendViews = [false, true].flatMap((fr) =>
                 </div>
               ))}
             </div>
+            </ChartDownload>
+          </div>
+        ))
+      }
+    </section>
+
+    <section id="one-call">
+      {
+        oneCallViews.map((v) => (
+          <div class={`rp-t ${v.key}`}>
+            <div class="sh">
+              <h2>Which tests are still one prompt and one answer?</h2>
+              <p>{v.lede}</p>
+            </div>
+            <ChartDownload credit={creditLine([LAUNCH_POSTS])} name={`one-prompt-one-answer-${v.key}`} deck="The share of the benchmarks named in launch posts that give the model one prompt and score one answer, with no tools or environment, half year by half year since 2024.">
+              <div class="rp-grid4">
+                {v.panels.map((p) => (
+                  <div>
+                    <h3>{p.name}</h3>
+                    <TrendChart series={[p.s]} x={trendAxis} y={{ unit: '%', min: 0, max: 100 }} label={`${p.name}: share of named benchmarks that are one prompt and one answer, each half year since 2024`} w={290} h={200} nh={220} />
+                  </div>
+                ))}
+              </div>
             </ChartDownload>
           </div>
         ))
@@ -588,6 +639,11 @@ const trendViews = [false, true].flatMap((fr) =>
         <p>
           The charts over time count by half year from 2024. We have read far fewer launch posts from 2024 than from later years ({reportingTrend().releases[0]} from the first half of 2024, {Math.max(...reportingTrend().releases)} from the busiest half year since), so the
           earliest points rest on fewer releases. Hover a point to see how many. The latest half year isn't over yet, so its point is hollow.
+        </p>
+        <p>
+          One prompt and one answer comes from each benchmark's tags: the model gets one turn, with no tools, terminal, browser or other environment. Multi-turn chats and code that runs in a sandbox
+          don't count. The tags describe how a benchmark is built, not how a lab ran it, so a lab that ran Humanity's Last Exam with search still counts it as one prompt and one answer. Benchmarks
+          we haven't tagged are left out, and a point needs {ONE_CALL_MIN} named benchmarks to show.
         </p>
         <p>
           A benchmark stays in launch posts until no release has named any version of it for {LIFE_GRACE} months. We can only tell that for benchmarks last named before {humanDate(lifeCut)}, so a benchmark
@@ -1148,6 +1204,29 @@ const trendViews = [false, true].flatMap((fr) =>
   }
   .rp-trend h3 {
     font-size: 17px;
+    font-weight: 600;
+  }
+  .rp-grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 32px;
+  }
+  @media (max-width: 1100px) {
+    .rp-grid4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .rp-grid4 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .rp-grid4 > div {
+    min-width: 0;
+  }
+  .rp-grid4 h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
     font-weight: 600;
   }
   .rp-tsub {
