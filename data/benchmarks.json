@@ -1419,7 +1419,7 @@
       "AA-Robotics v0.1"
     ],
     "category": "robotics-embodied",
-    "subcategory": "robotics-simulation",
+    "subcategory": "robotics-real",
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
@@ -28556,6 +28556,184 @@
     "evidence": [
       "https://github.com/capgym/cap-x",
       "https://capgym.github.io/"
+    ]
+  },
+  {
+    "id": "embodiedswe-bench",
+    "name": "EmbodiedSWE-Bench",
+    "aliases": [
+      "EmbodiedSWE"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Coding agents program simulated robots for 28 everyday tasks. Hidden graders score progress from 0 to 1 and give partial credit for intermediate steps.",
+    "org": "ByteDance Seed + Yale + Princeton + CMU + Stanford + UCLA + University of Washington",
+    "released": "2026-09",
+    "links": {
+      "site": "https://embodiedswe.github.io/",
+      "repo": "https://github.com/EmbodiedSWE/EmbodiedSWE",
+      "paper": "https://arxiv.org/abs/2609.27308",
+      "leaderboard": "https://embodiedswe.github.io/"
+    },
+    "access": "public",
+    "note": "The six suites use 17 robot embodiments. Each model has four hours per run. The authors also report full task success.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://embodiedswe.github.io/",
+      "https://github.com/EmbodiedSWE/EmbodiedSWE",
+      "https://arxiv.org/abs/2609.27308"
+    ]
+  },
+  {
+    "id": "rle-bench",
+    "name": "RLE-Bench",
+    "aliases": [],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Coding agents develop robot controllers, policies, perception code and mechanical designs in simulation. The RLE Index averages task scores across four workflows.",
+    "org": "Harvard + Georgia Tech",
+    "released": "2026-09",
+    "links": {
+      "site": "https://rle-bench.github.io/",
+      "leaderboard": "https://rle-bench.github.io/",
+      "paper": "https://arxiv.org/abs/2609.34210",
+      "repo": "https://github.com/RLE-Bench/RLE-Bench"
+    },
+    "access": "public",
+    "note": "The index ranges from 0 to 100. Tasks have separate time, interaction and compute budgets.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://rle-bench.github.io/",
+      "https://arxiv.org/abs/2609.34210",
+      "https://github.com/RLE-Bench/RLE-Bench"
+    ]
+  },
+  {
+    "id": "bigym-2",
+    "name": "BiGym 2.0",
+    "aliases": [
+      "BiGym2"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "code",
+    "description": "An agent watches one demonstration and writes a control program for a simulated humanoid. The score measures success across hidden episodes of 20 household tasks.",
+    "org": "Imperial College London",
+    "released": "2026-10",
+    "links": {
+      "site": "https://bigym2.github.io/",
+      "leaderboard": "https://bigym2.github.io/",
+      "repo": "https://github.com/swirl-uk/BiGym2",
+      "paper": "https://arxiv.org/abs/2610.07594"
+    },
+    "access": "public",
+    "note": "Each coding agent gets three independent sessions per task. The evaluator tests each final program on 100 hidden episodes.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://bigym2.github.io/",
+      "https://github.com/swirl-uk/BiGym2",
+      "https://arxiv.org/abs/2610.07594"
+    ]
+  },
+  {
+    "id": "autoenvbench",
+    "name": "AutoEnvBench",
+    "aliases": [
+      "ENPIRE",
+      "AutoEnvBench (ENPIRE)"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Coding agents improve robot policies for Push-T and pin insertion. The evaluator tracks the Push-T score and pin insertion success rate against elapsed time.",
+    "org": "NVIDIA + CMU + UC Berkeley",
+    "released": "2026-06",
+    "links": {
+      "site": "https://research.nvidia.com/labs/gear/enpire/",
+      "paper": "https://arxiv.org/abs/2606.19980",
+      "repo": "https://github.com/NVlabs/ENPIRE"
+    },
+    "access": "public",
+    "note": "ENPIRE is the harness. Its separate RoboCasa experiment uses simulation. The physical comparison reports task-specific curves without an overall score.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://research.nvidia.com/labs/gear/enpire/",
+      "https://arxiv.org/abs/2606.19980",
+      "https://github.com/NVlabs/ENPIRE"
+    ]
+  },
+  {
+    "id": "project-fetch-phase-two",
+    "name": "Project Fetch: Phase Two",
+    "aliases": [
+      "Project Fetch"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "university",
+    "scoring": "expert-graded",
+    "format": "code",
+    "description": "An agent writes programs for a real robot dog to find and retrieve a beach ball. Researchers time each completed objective and assess whether the robot succeeds.",
+    "org": "Anthropic",
+    "released": "2026-06",
+    "links": {
+      "site": "https://www.anthropic.com/research/project-fetch-phase-two"
+    },
+    "access": "private",
+    "note": "The November 2025 study compared human teams with and without Claude. Phase two omits the physical-controller task and reports no aggregate score.",
+    "unit": "minutes",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.anthropic.com/research/project-fetch-phase-two",
+      "https://www.anthropic.com/research/project-fetch-robot-dog"
+    ]
+  },
+  {
+    "id": "labrobotbench",
+    "name": "LabRobotBench",
+    "aliases": [
+      "LabRobotBench V0.1"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "version": "0.1",
+    "description": "Agents diagnose and resume interrupted experiments in a simulated robotic lab. The score averages partial credit for the workflow each agent recovers across three tasks.",
+    "org": "Gamow Labs",
+    "released": "2026-10",
+    "links": {
+      "site": "https://gamowlabs.com/lab-robot-bench-v0-1",
+      "leaderboard": "https://gamowlabs.com/benchmarks"
+    },
+    "access": "private",
+    "note": "The authors chose the rubric after the runs. It credits work already complete at handover. V0.2 studies simulation fidelity separately.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://gamowlabs.com/lab-robot-bench-v0-1",
+      "https://gamowlabs.com/benchmarks"
     ]
   },
   {
@@ -143960,9 +144138,10 @@
   },
   {
     "id": "pantograph-frontier-llm-robot-benchmark-pandroid",
-    "name": "Pantograph frontier-LLM robot benchmark (Pandroid)",
+    "name": "Pantograph-Bench",
     "aliases": [
-      "Benchmarking Frontier LLMs on Robots"
+      "Benchmarking Frontier LLMs on Robots",
+      "Pantograph frontier-LLM robot benchmark (Pandroid)"
     ],
     "category": "robotics-embodied",
     "subcategory": "robotics-real",
