@@ -15,7 +15,7 @@ const board: Leaderboard = {
     runSeconds: { name: 'Run time', unit: 'seconds', better: 'lower' },
   },
   async fetch() {
-    return checked(await primeRows(this.url, environment, 1, 2), 2);
+    return checked(await primeRows(this.url, environment, 1, 2, ['gsfq07fabntz8ep12g5xhcvq', 't2tnaf20lm2fsvhibv2jrdcr']), 2);
   },
 };
 export default board;
