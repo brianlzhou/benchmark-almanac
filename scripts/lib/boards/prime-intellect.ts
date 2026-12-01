@@ -24,6 +24,7 @@ export interface PrimeBaseEvaluation {
 }
 
 type PrimeWithMetrics = PrimeBaseEvaluation & {
+  status?: string;
   detailedMetrics?: { metricsStats?: Record<string, { mean?: number }> };
   metadata?: { avg_metrics?: Record<string, number> };
 };
@@ -88,26 +89,39 @@ export async function fetchPrimeEvaluations<T extends PrimeBaseEvaluation>(
     const payload = await fetchJson<{ result: { data: { json: T | null } } }>(primeByIdFeed(environmentId, eid));
     const entry = payload.result.data.json;
     if (!entry || entry._id !== eid) throw new Error(`Missing Prime Intellect evaluation ${eid}`);
-    if (options.fillMetrics) {
+    byId.set(eid, entry);
+    await wait(150);
+  }
+
+  if (options.fillMetrics) {
+    for (const entry of byId.values()) {
       const m = entry as unknown as PrimeWithMetrics;
+      if (m.status && m.status !== 'COMPLETED') continue;
       const hasDetailed = Object.keys(m.detailedMetrics?.metricsStats ?? {}).length > 0;
       const hasAvg = Object.keys(m.metadata?.avg_metrics ?? {}).length > 0;
-      if (!hasDetailed && !hasAvg) {
-        const means = await sampleMetricMeans(environmentId, eid);
+      if (options.metricTarget === 'avg_metrics') {
+        if (!hasAvg) {
+          const means = hasDetailed
+            ? Object.fromEntries(
+                Object.entries(m.detailedMetrics!.metricsStats!)
+                  .filter(([, v]) => typeof v.mean === 'number' && Number.isFinite(v.mean))
+                  .map(([k, v]) => [k, v.mean!]),
+              )
+            : await sampleMetricMeans(environmentId, entry._id);
+          if (Object.keys(means).length) m.metadata = { ...(m.metadata ?? {}), avg_metrics: means };
+        }
+      } else if (!hasDetailed) {
+        // Compute from per-sample rollout columns so detailedMetrics.metricsStats matches the original metric set
+        // (metadata.avg_metrics can include extra operational fields like num_turns or malformed_submission_count).
+        const means = await sampleMetricMeans(environmentId, entry._id);
         if (Object.keys(means).length) {
-          if (options.metricTarget === 'avg_metrics') {
-            m.metadata = { ...(m.metadata ?? {}), avg_metrics: means };
-          } else {
-            m.detailedMetrics = {
-              ...(m.detailedMetrics ?? {}),
-              metricsStats: Object.fromEntries(Object.entries(means).map(([k, mean]) => [k, { mean }])),
-            };
-          }
+          m.detailedMetrics = {
+            ...(m.detailedMetrics ?? {}),
+            metricsStats: Object.fromEntries(Object.entries(means).map(([k, mean]) => [k, { mean }])),
+          };
         }
       }
     }
-    byId.set(eid, entry);
-    await wait(150);
   }
 
   return [...byId.values()];
