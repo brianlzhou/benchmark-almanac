@@ -4,7 +4,7 @@
 /** The four tests. A benchmark needs to pass one. */
 export const CRITERIA = [
   { t: 'A major lab reports it', d: 'A lab that ships frontier or widely used models reports it in a launch post, model card, system card or technical report.' },
-  { t: 'An independent leaderboard runs it', d: 'Its makers or a third party keep a leaderboard with scores for five or more current models.' },
+  { t: 'An independent leaderboard runs it', d: 'Its makers or a third party publish scores for five or more current models, in a paper or on a leaderboard.' },
   { t: 'An established evaluation group made it', d: 'For example Epoch AI, METR, Scale, Vals, ARC Prize, Apollo Research, UK AISI, US CAISI, SecureBio, Arena, HELM or Kaggle.' },
   { t: 'People use it', d: 'About 100 GitHub stars or 30 Hugging Face upvotes, coverage in a widely read newsletter, or other papers and model cards that run it.' },
 ];
