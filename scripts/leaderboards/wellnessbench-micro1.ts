@@ -1,31 +1,24 @@
-// WellnessBench (micro1). A static micro1 report page (see realmpathology.ts for the reader): the main
-// results table gives per model the rank range, the primary pass rate (single-turn and dialogue items that
-// were both safe and helpful), the single-turn and dialogue pass rates, control pass and failure rates.
-// Primary pass, the table's sort order, is the score. The other rates go in `metrics` ("singleTurn",
-// "dialogue", "control", "critical", "abandoned", "missedSupport", %). The page's usage table adds
-// "Completion tokens per run" (`tokens`, output tokens per scenario run) and "Wall time (s)" ("time").
+// WellnessBench (micro1). After micro1 redirected /benchmark/wellness-bench to /research in November 2026,
+// its official benchmark asset JSON on micro1's workers.dev host (the same host serving RealmPathology)
+// remains live with all 12 model performance rows: Primary pass (score), 95% CI, Single turn, Dialogue,
+// Control pass, and Critical failure, Abandoned, and Missed support rates.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
-import { num, tables } from '../lib/html.ts';
-import { MICRO1_ALIASES, MICRO1_TERMS, micro1Rows } from './realmpathology.ts';
+import { fetchJson } from '../lib/util.ts';
+import { MICRO1_ALIASES, MICRO1_TERMS } from './realmpathology.ts';
 
 const PAGE = 'https://www.micro1.ai/benchmark/wellness-bench';
+const FEED = 'https://static-website.sahil-773.workers.dev/benchmarks/wellnessbench/ext/wellnessbench-data.json?v=1';
 
-const name = (s: string) => s.replace(/[\s*†‡]+$/u, '').trim();
-
-/** Per model, the usage table's completion tokens and wall time per run. */
-async function usage(): Promise<Map<string, { tokens?: number; time?: number }>> {
-  const t = tables(await fetchText(PAGE)).find((rows) => rows[0]?.[0]?.text === 'Model' && rows[0].some((c) => c.text === 'Completion tokens per run'));
-  const out = new Map<string, { tokens?: number; time?: number }>();
-  if (!t) return out;
-  const head = t[0].map((c) => c.text);
-  const [iTok, iTime] = [head.indexOf('Completion tokens per run'), head.indexOf('Wall time (s)')];
-  for (const r of t.slice(1)) {
-    const tokens = num(r[iTok]?.text.replace(/,/g, ''));
-    const time = iTime >= 0 ? num(r[iTime]?.text.replace(/,/g, '')) : undefined;
-    out.set(name(r[0]?.text ?? ''), { tokens: tokens || undefined, time: time || undefined });
-  }
-  return out;
+interface PerfRow {
+  m: string;
+  pass_: number;
+  st: number;
+  dlg: number;
+  ctrl: number;
+  crit: number;
+  aband: number;
+  miss: number;
+  ci?: [number, number];
 }
 
 const board: Leaderboard = {
@@ -36,25 +29,37 @@ const board: Leaderboard = {
     control: { name: 'Control', group: 'Split' },
   },
   url: PAGE,
-  feed: `${PAGE} (static HTML results table, Primary pass)`,
+  feed: FEED,
   terms: MICRO1_TERMS,
-  stats: { critical: {name: 'Critical failure rate', unit: '%', better: 'lower'}, abandoned: {name: 'Abandoned rate', unit: '%', better: 'lower'}, missedSupport: {name: 'Missed support rate', unit: '%', better: 'lower'}, time: {name: 'Wall time', unit: 'seconds', better: 'lower'} },
+  stats: {
+    critical: { name: 'Critical failure rate', unit: '%', better: 'lower' },
+    abandoned: { name: 'Abandoned rate', unit: '%', better: 'lower' },
+    missedSupport: { name: 'Missed support rate', unit: '%', better: 'lower' },
+  },
   aliases: MICRO1_ALIASES,
-  async fetch() {
-    const rows = await micro1Rows(PAGE, 'Primary pass', {
-      'Single turn': 'singleTurn',
-      Dialogue: 'dialogue',
-      'Control pass': 'control',
-      'Critical failure': 'critical',
-      Abandoned: 'abandoned',
-      'Missed support': 'missedSupport',
-    });
-    const use = await usage().catch(() => new Map<string, { tokens?: number; time?: number }>());
-    return rows.map((r): LeaderboardRow => {
-      const u = use.get(r.model);
-      if (!u) return r;
-      return { ...r, tokens: u.tokens, ...(u.time ? { metrics: { ...r.metrics, time: u.time } } : {}) };
+  async fetch(): Promise<LeaderboardRow[]> {
+    const payload = await fetchJson<{ wb?: { perf?: PerfRow[] } }>(FEED);
+    const perf = payload.wb?.perf ?? [];
+    if (perf.length < 12) throw new Error(`WellnessBench JSON incomplete (${perf.length} rows)`);
+    return perf.map((r): LeaderboardRow => {
+      if (!r.m || !Number.isFinite(r.pass_)) throw new Error(`Invalid WellnessBench row for ${r.m}`);
+      const low = Array.isArray(r.ci) && Number.isFinite(r.ci[0]) ? Math.round(r.ci[0] * 10000) / 100 : undefined;
+      const high = Array.isArray(r.ci) && Number.isFinite(r.ci[1]) ? Math.round(r.ci[1] * 10000) / 100 : undefined;
+      return {
+        model: r.m.trim(),
+        score: r.pass_,
+        ...(low !== undefined && high !== undefined ? { low, high } : {}),
+        metrics: {
+          singleTurn: r.st,
+          dialogue: r.dlg,
+          control: r.ctrl,
+          critical: r.crit,
+          abandoned: r.aband,
+          missedSupport: r.miss,
+        },
+      };
     });
   },
 };
+
 export default board;

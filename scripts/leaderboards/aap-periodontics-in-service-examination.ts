@@ -61,12 +61,21 @@ const board: Leaderboard = {
     correct: { name: 'Correct answers', unit: 'count', better: 'higher' },
   },
   async fetch(): Promise<LeaderboardRow[]> {
-    const res = await fetch(FEED, {
-      headers: { 'user-agent': 'benchmark-almanac (+https://github.com/brianlzhou/benchmark-almanac)' },
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!res.ok) throw new Error(`Europe PMC fetch failed: ${res.status}`);
-    const xml = await res.text();
+    let xml = '';
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const res = await fetch(FEED, {
+          headers: { 'user-agent': 'benchmark-almanac (+https://github.com/brianlzhou/benchmark-almanac)' },
+          signal: AbortSignal.timeout(45000),
+        });
+        if (!res.ok) throw new Error(`Europe PMC fetch failed: ${res.status}`);
+        xml = await res.text();
+        break;
+      } catch (e) {
+        if (attempt >= 3) throw e;
+        await new Promise((r) => setTimeout(r, 3000 * attempt));
+      }
+    }
     const wraps = xml.match(/<table-wrap[\s\S]*?<\/table-wrap>/gi) ?? [];
     const t2 = wraps.find((w) => /Google Gemini/i.test(w) && /Difficult Questions/i.test(w));
     if (!t2) throw new Error('AAP Periodontics Table 2 missing in PMC11873669 XML');

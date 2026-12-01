@@ -18,7 +18,8 @@ const board: Leaderboard = {
     const table = typeof html === 'string' ? tables(html)[0] : undefined;
     const headers = table?.[0].map(c=>c.text);
     const expected = Number(typeof html === 'string' && html.match(/Rank: 1\/(\d+)/)?.[1]);
-    if (!table || !headers || headers.slice(0,3).join('|') !== 'Name|Params (B)|Average (lower=better)' || headers.length < 17 ||
+    const head3 = headers?.slice(0,3).join('|');
+    if (!table || !headers || (head3 !== 'Name|Total (B)|Average ↓' && head3 !== 'Name|Params (B)|Average (lower=better)') || headers.length < 17 ||
         table.length !== expected+1 || expected < 95) throw new Error('Incomplete compression ranking');
     const parts = headers.slice(3);
     board.parts = Object.fromEntries(parts.map(k=>[k,k]));
