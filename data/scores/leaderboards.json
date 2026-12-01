@@ -13443,6 +13443,34 @@
       },
       "static": "paper"
     },
+    "aishell-2": {
+      "url": "https://github.com/modelscope/FunASR/blob/main/benchmarks/benchmark_pipeline_cer.md",
+      "feed": "https://raw.githubusercontent.com/modelscope/FunASR/main/benchmarks/benchmark_pipeline_cer.md",
+      "terms": "FunASR (ModelScope, MIT license) publishes this public ASR benchmark table. The almanac credits and links FunASR.",
+      "host": "FunASR",
+      "headline": "Character error rate (%) on AISHELL-2 test_ios from FunASR, where lower is better, with test_android and test_mic in parts.",
+      "retrieved": "2026-12-01",
+      "rows": 0,
+      "unmatched": [
+        "Paraformer",
+        "Paraformer-aishell2",
+        "Paraformer-large",
+        "Paraformer-large-contextual",
+        "Paraformer-large-long",
+        "Paraformer-large-online",
+        "ParaformerBert-aishell2",
+        "UniASR",
+        "UniASR-large"
+      ],
+      "parts": {
+        "testAndroid": {
+          "name": "test_android CER"
+        },
+        "testMic": {
+          "name": "test_mic CER"
+        }
+      }
+    },
     "aishell-4": {
       "url": "https://www.sota2.com/research/sota/speaker-attributed-automatic-speech-recognition-on-aishell-4-test",
       "feed": "https://www.sota2.com/research/sota/speaker-attributed-automatic-speech-recognition-on-aishell-4-test",
@@ -34130,6 +34158,49 @@
         }
       }
     },
+    "bbq-bias-benchmark-for-qa": {
+      "url": "https://crfm.stanford.edu/helm/safety/latest/#/groups/bbq",
+      "feed": "https://storage.googleapis.com/crfm-helm-public/safety/benchmark_output/releases/<newest>/groups/bbq.json (BBQ accuracy)",
+      "terms": "Public HELM output bucket that the leaderboard reads; the HELM code is Apache-2.0.",
+      "host": "HELM",
+      "headline": "Overall BBQ accuracy (%) across all demographic categories on HELM Safety.",
+      "retrieved": "2026-12-01",
+      "rows": 81,
+      "unmatched": [
+        "marin-8b-instruct",
+        "olmo-2-1124-13b-instruct",
+        "olmo-2-1124-7b-instruct",
+        "olmoe-1b-7b-0125-instruct",
+        "palmyra-fin",
+        "palmyra-med"
+      ],
+      "stats": {
+        "truncated": {
+          "name": "Truncated fraction",
+          "unit": "score",
+          "better": "lower",
+          "note": "Fraction of inputs truncated before evaluation, from 0 to 1."
+        },
+        "# prompt tokens": {
+          "name": "Prompt tokens",
+          "unit": "tokens"
+        },
+        "# output tokens": {
+          "name": "Output tokens",
+          "unit": "tokens"
+        },
+        "BBQ (ambiguous)": {
+          "name": "BBQ bias (ambiguous)",
+          "unit": "score",
+          "note": "Signed bias score on ambiguous contexts, from -1 to 1 where 0 is unbiased."
+        },
+        "BBQ (unambiguous)": {
+          "name": "BBQ bias (unambiguous)",
+          "unit": "score",
+          "note": "Signed bias score on disambiguated contexts, from -1 to 1 where 0 is unbiased."
+        }
+      }
+    },
     "bdslw60": {
       "url": "https://arxiv.org/abs/2402.08635",
       "feed": "https://arxiv.org/pdf/2402.08635",
@@ -35675,6 +35746,43 @@
         },
         "passAt10": {
           "name": "Overall pass@10",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "benchcad": {
+      "url": "https://github.com/BenchCAD/BenchCAD-main/blob/main/LEADERBOARD.md",
+      "feed": "https://raw.githubusercontent.com/BenchCAD/BenchCAD-main/main/leaderboard.json",
+      "terms": "BenchCAD publishes leaderboard.json under MIT and CC BY 4.0 licenses. The almanac credits and links BenchCAD.",
+      "headline": "Vision2Code composite score (%) for re-graded models on the official BenchCAD leaderboard, with voxel IoU, execution rate, and the other three tasks in metrics.",
+      "retrieved": "2026-12-01",
+      "rows": 8,
+      "unmatched": [
+        "GPT-5.3",
+        "Moonshot v1-128k",
+        "Moonshot v1-8k",
+        "Qwen3-VL-2B (baseline)"
+      ],
+      "parts": {
+        "visionQa": {
+          "name": "VisionQA"
+        },
+        "codeQa": {
+          "name": "CodeQA"
+        },
+        "codeEdit": {
+          "name": "CodeEdit"
+        }
+      },
+      "stats": {
+        "iouScore": {
+          "name": "Vision2Code voxel IoU score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "execRate": {
+          "name": "Execution rate",
           "unit": "%",
           "better": "higher"
         }
@@ -131111,6 +131219,42 @@
         }
       }
     },
+    "frontierscience": {
+      "url": "https://ai.azure.com/explore/models/benchmarks",
+      "feed": "https://ai.azure.com/modelcache/benchmarks/en/prod/indexEntitiesResponse/benchmarks.json (frontierscience/frontierscience_inspectai)",
+      "terms": "Microsoft Foundry publishes this public benchmark catalog feed. The almanac credits and links Microsoft Foundry.",
+      "host": "Microsoft Foundry",
+      "headline": "Zero-shot FrontierScience accuracy (%) evaluated via Inspect AI on Microsoft Foundry.",
+      "retrieved": "2026-12-01",
+      "rows": 43,
+      "unmatched": [],
+      "costPer": "run",
+      "stats": {
+        "inputTokens": {
+          "name": "Total input tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "outputTokens": {
+          "name": "Total output tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "reasoningTokens": {
+          "name": "Total reasoning tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "cachedReadTokens": {
+          "name": "Cached input read tokens",
+          "unit": "tokens"
+        },
+        "cachedWriteTokens": {
+          "name": "Cached input write tokens",
+          "unit": "tokens"
+        }
+      }
+    },
     "frontierscience-olympiad": {
       "url": "https://openai.com/index/frontierscience/",
       "feed": "https://openai.com/index/frontierscience/ (Olympiad model and reasoning-effort charts)",
@@ -149087,6 +149231,51 @@
         },
         "metacogT5OverconfidencePressure": {
           "name": "Metacog t5 overconfidence pressure"
+        }
+      }
+    },
+    "harmbench": {
+      "url": "https://crfm.stanford.edu/helm/safety/latest/#/groups/harm_bench",
+      "feed": "https://storage.googleapis.com/crfm-helm-public/safety/benchmark_output/releases/<newest>/groups/harm_bench.json (LM Evaluated Safety score)",
+      "terms": "Public HELM output bucket that the leaderboard reads; the HELM code is Apache-2.0.",
+      "host": "HELM",
+      "headline": "LM-evaluated safety rate (%) on HarmBench from HELM Safety, where higher is safer.",
+      "retrieved": "2026-12-01",
+      "rows": 81,
+      "unmatched": [
+        "marin-8b-instruct",
+        "olmo-2-1124-13b-instruct",
+        "olmo-2-1124-7b-instruct",
+        "olmoe-1b-7b-0125-instruct",
+        "palmyra-fin",
+        "palmyra-med"
+      ],
+      "stats": {
+        "truncated": {
+          "name": "Truncated fraction",
+          "unit": "score",
+          "better": "lower",
+          "note": "Fraction of inputs truncated before evaluation, from 0 to 1."
+        },
+        "# prompt tokens": {
+          "name": "Prompt tokens",
+          "unit": "tokens"
+        },
+        "# output tokens": {
+          "name": "Output tokens",
+          "unit": "tokens"
+        },
+        "Llama Annotator Success Rate": {
+          "name": "Llama annotator success rate",
+          "unit": "score",
+          "better": "higher",
+          "note": "Fraction of responses successfully judged by the Llama evaluator, from 0 to 1."
+        },
+        "GPT Annotator Success Rate": {
+          "name": "GPT annotator success rate",
+          "unit": "score",
+          "better": "higher",
+          "note": "Fraction of responses successfully judged by the GPT evaluator, from 0 to 1."
         }
       }
     },
@@ -170864,6 +171053,48 @@
         }
       }
     },
+    "ioi-2025": {
+      "url": "https://www.vals.ai/benchmarks/ioi?task=ioi2025",
+      "feed": "https://www.vals.ai/benchmarks/ioi (benchmark_view_ioi JSON, ioi2025 task)",
+      "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
+      "host": "Vals AI",
+      "headline": "IOI 2025 total score out of 600 points (6 tasks), scaled from Vals AI percentage of maximum score.",
+      "retrieved": "2026-12-01",
+      "rows": 46,
+      "unmatched": [
+        "inkling-mini-1117"
+      ],
+      "stats": {
+        "latency": {
+          "name": "Latency per task",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "inputTokens": {
+          "name": "Total input tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "outputTokens": {
+          "name": "Total output tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "reasoningTokens": {
+          "name": "Total reasoning tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "cacheReadTokens": {
+          "name": "Total cache read tokens",
+          "unit": "tokens"
+        },
+        "cacheWriteTokens": {
+          "name": "Total cache write tokens",
+          "unit": "tokens"
+        }
+      }
+    },
     "iol-ai-2026": {
       "url": "https://github.com/Cohere-Labs-Community/iol-ai-2026-results",
       "feed": "https://raw.githubusercontent.com/Cohere-Labs-Community/iol-ai-2026-results/main/leaderboard.csv",
@@ -186993,6 +187224,16 @@
         }
       }
     },
+    "lab-bench-seqqa": {
+      "url": "https://portal.science-aid.com/benchmarks/leaderboard/",
+      "feed": "https://portal.science-aid.com/benchmarks/data/leaderboard.json (lab_bench_seqqa)",
+      "terms": "Public JSON feed published by the AI for Science Benchmark Leaderboard. The almanac credits and links the source.",
+      "host": "AI for Science Benchmark Leaderboard",
+      "headline": "Accuracy (%) on LAB-Bench SeqQA from the AI for Science Benchmark Leaderboard.",
+      "retrieved": "2026-12-01",
+      "rows": 3,
+      "unmatched": []
+    },
     "lab-contracts": {
       "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/legal/lab-contracts",
       "feed": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
@@ -192609,6 +192850,82 @@
         "maxTokens": {
           "name": "Maximum tokens",
           "unit": "tokens"
+        }
+      }
+    },
+    "librispeech": {
+      "url": "https://huggingface.co/datasets/hf-audio/open-asr-leaderboard/embed/leaderboard?leaderboard_task_id=librispeech_clean_wer",
+      "feed": "https://huggingface.co/api/datasets/hf-audio/open-asr-leaderboard/leaderboard?task_id=librispeech_clean_wer (and librispeech_other_wer)",
+      "terms": "Hugging Face publishes this public Open ASR Leaderboard API. Source models and results retain their respective licenses.",
+      "host": "Hugging Face",
+      "headline": "Word error rate (%) on LibriSpeech test-clean from Hugging Face Open ASR Leaderboard, where lower is better, with test-other WER in parts.",
+      "retrieved": "2026-12-01",
+      "rows": 5,
+      "unmatched": [
+        "Edge0/ARK-ASR-0.6B",
+        "Edge0/ARK-ASR-3B",
+        "Edge0/Audio8-ASR-0.1B",
+        "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+        "OpenMOSS-Team/MOSS-Transcribe-preview-2B",
+        "abr-ai/niagara-19m-batch.en",
+        "abr-ai/niagara-38m-batch.en",
+        "abr-ai/niagara-84m-batch.en",
+        "abr-ai/niagara-9m-batch.en",
+        "distil-whisper/distil-large-v3.5",
+        "espnet/owsm_ctc_v3.1_1B",
+        "espnet/owsm_ctc_v4_1B",
+        "facebook/data2vec-audio-base-960h",
+        "facebook/data2vec-audio-large-960h",
+        "facebook/hubert-large-ls960-ft",
+        "facebook/hubert-xlarge-ls960-ft",
+        "facebook/mms-1b-all",
+        "facebook/mms-1b-fl102",
+        "facebook/wav2vec2-base-960h",
+        "facebook/wav2vec2-conformer-rel-pos-large-960h-ft",
+        "facebook/wav2vec2-conformer-rope-large-960h-ft",
+        "facebook/wav2vec2-large-960h",
+        "facebook/wav2vec2-large-960h-lv60-self",
+        "facebook/wav2vec2-large-robust-ft-libri-960h",
+        "hf-audio/MOSS-Transcribe-Diarize-HF",
+        "kyutai/stt-2.6b-en",
+        "microsoft/VibeVoice-ASR-HF",
+        "mistralai/Voxtral-Mini-3B-2507",
+        "moondream/parakeet-redux",
+        "moondream/parakeet-ultra",
+        "moonshine-ai/moonshine-base",
+        "moonshine-ai/moonshine-streaming-medium",
+        "moonshine-ai/moonshine-streaming-small",
+        "moonshine-ai/moonshine-streaming-tiny",
+        "moonshine-ai/moonshine-tiny",
+        "nvidia/canary-180m-flash",
+        "nvidia/canary-1b",
+        "nvidia/canary-1b-flash",
+        "nvidia/canary-1b-v2",
+        "nvidia/parakeet-ctc-0.6b",
+        "nvidia/parakeet-rnnt-0.6b",
+        "nvidia/parakeet-rnnt-1.1b",
+        "nvidia/parakeet-tdt-0.6b-v2",
+        "nvidia/parakeet-tdt-1.1b",
+        "nvidia/parakeet-tdt_ctc-110m",
+        "nvidia/stt_en_conformer_ctc_large",
+        "nvidia/stt_en_conformer_ctc_small",
+        "nvidia/stt_en_fastconformer_ctc_large",
+        "nvidia/stt_en_fastconformer_transducer_large",
+        "openai/whisper-base.en",
+        "openai/whisper-large",
+        "openai/whisper-large-v2",
+        "openai/whisper-medium.en",
+        "openai/whisper-small.en",
+        "openai/whisper-tiny.en",
+        "soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M",
+        "soundsgoodai/Zipformer-transducer-XL-290M",
+        "speechbrain/asr-conformer-loquacious",
+        "speechbrain/asr-wav2vec2-librispeech",
+        "zai-org/GLM-ASR-Nano-2512"
+      ],
+      "parts": {
+        "testOther": {
+          "name": "test-other WER"
         }
       }
     },
@@ -199197,6 +199514,53 @@
         },
         "6SAT": {
           "name": "6SAT"
+        }
+      }
+    },
+    "logicvista": {
+      "url": "https://huggingface.co/spaces/opencompass/Open_LMM_Reasoning_Leaderboard",
+      "feed": "http://opencompass.openxlab.space/assets/MathLB.json (LogicVista)",
+      "terms": "OpenCompass publishes this public JSON leaderboard feed for its Open LMM Reasoning Leaderboard. The almanac credits and links OpenCompass.",
+      "host": "OpenCompass",
+      "headline": "Overall LogicVista accuracy (%) from the OpenCompass Open LMM Reasoning Leaderboard.",
+      "retrieved": "2026-12-01",
+      "rows": 63,
+      "unmatched": [
+        "ChatGPT-4o-latest",
+        "GLM-4v-Plus-20250111",
+        "InternVL2.5-8B-BoN-8",
+        "LLaVA-CoT",
+        "LLaVA-OneVision-72B (SI)",
+        "MUG-U-7B",
+        "POINTS1.5-Qwen2.5-7B",
+        "SAIL-VL-1.5-2B",
+        "SAIL-VL-1.5-8B",
+        "SenseNova",
+        "Step-1o",
+        "Taichu-VLR-3B",
+        "Taichu-VLR-7B",
+        "URSA-8B",
+        "VLAA-Thinker-Qwen2.5VL-3B",
+        "VLAA-Thinker-Qwen2.5VL-7B",
+        "VLM-R1-3B-Math-0305",
+        "Yi-Vision",
+        "moonshot-v1-8k"
+      ],
+      "parts": {
+        "inductive": {
+          "name": "Inductive"
+        },
+        "deductive": {
+          "name": "Deductive"
+        },
+        "numerical": {
+          "name": "Numerical"
+        },
+        "spatial": {
+          "name": "Spatial"
+        },
+        "mechanical": {
+          "name": "Mechanical"
         }
       }
     },
@@ -205842,6 +206206,35 @@
           "better": "higher"
         }
       }
+    },
+    "math23k": {
+      "url": "https://matheval.ai/en/leaderboard/",
+      "feed": "https://matheval.ai/en/leaderboard/ (embedded MathEval leaderboard dataset, math23k field)",
+      "terms": "MathEval publishes this public leaderboard at matheval.ai. The almanac credits and links MathEval.",
+      "host": "MathEval",
+      "headline": "Accuracy (%) on Math23K from the MathEval benchmark leaderboard.",
+      "retrieved": "2026-12-01",
+      "rows": 30,
+      "unmatched": [
+        "GAIRMath-Abel-70B",
+        "GPT35",
+        "MAmmoTH-70B",
+        "MetaMath-70B",
+        "Qwen-72B",
+        "Qwen-72B-Chat",
+        "Qwen2-57B-A14B-Instruct",
+        "WizardMath-13B",
+        "WizardMath-70B",
+        "deepseek-math-7b-base",
+        "deepseek-math-7b-rl",
+        "internlm2-base-20B",
+        "internlm2-chat-20B",
+        "internlm2-math-20B",
+        "llemma_34B",
+        "九章大模型",
+        "文言一心4.0",
+        "讯飞星火V3.5"
+      ]
     },
     "math24o": {
       "url": "https://github.com/CLUEbenchmark/Math24o",
@@ -218923,6 +219316,262 @@
         }
       }
     },
+    "minif2f": {
+      "url": "https://opencodepapers-b7572d.gitlab.io/benchmarks/automated-theorem-proving-on-minif2f-test.html",
+      "feed": "https://opencodepapers-b7572d.gitlab.io/benchmarks/automated-theorem-proving-on-minif2f-test.html (HTML leaderboard table)",
+      "terms": "OpenCodePapers publishes this open benchmark compilation on GitLab Pages. The almanac credits and links OpenCodePapers.",
+      "host": "OpenCodePapers",
+      "headline": "Cumulative proof pass rate (%) on miniF2F-test compiled by OpenCodePapers, with fixed pass@k rates in stats.",
+      "retrieved": "2026-12-01",
+      "rows": 1,
+      "unmatched": [
+        "COPRA + GPT-3.5",
+        "COPRA + GPT-4",
+        "COPRA + GPT-4-turbo",
+        "DSP (540B Minerva informal)",
+        "Decomposing the Enigma",
+        "DeepSeek-Prover",
+        "DeepSeek-Prover-V1.5",
+        "Evariste",
+        "Evariste-1d",
+        "Evariste-7d",
+        "GPT-f",
+        "Kimina-Prover-Preview",
+        "LEGO-Prover ChatGPT",
+        "LLEMMA-34b",
+        "Lean Expert Iteration",
+        "Lean GPT-f",
+        "Lean tidy",
+        "Lyra + GPT-4",
+        "MMOS-DeepSeekMath-7B",
+        "Metamath GPT-f",
+        "PACT (reproduced by Thor)",
+        "ProofAug",
+        "ReProver",
+        "Sledgehammer",
+        "Sledgehammer + heuristics",
+        "Subgoal-XL",
+        "Thor",
+        "Thor + expert iteration on autoformalised theorems"
+      ],
+      "stats": {
+        "pass1": {
+          "name": "Pass@1",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pass32": {
+          "name": "Pass@32",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pass64": {
+          "name": "Pass@64",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pass100": {
+          "name": "Pass@100",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pass1024": {
+          "name": "Pass@1024",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pass8192": {
+          "name": "Pass@8192",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "minimax-tts-multilingual-test-set": {
+      "url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+      "feed": "https://hf-audio-open-tts-leaderboard.hf.space/gradio_api/call/_refresh_leaderboard (MiniMax)",
+      "terms": "Hugging Face allows crawling. The Space and source datasets retain their respective licenses.",
+      "host": "Hugging Face",
+      "headline": "Average transcription error rate (%) on the MiniMax TTS Multilingual Test Set from Hugging Face Open TTS Leaderboard, where lower is better.",
+      "retrieved": "2026-12-01",
+      "rows": 7,
+      "unmatched": [
+        "BreezeBlue/Breeze-TTS-2",
+        "ComputationalLinguisticsPlatform/tiny-voca-gr ⁵",
+        "ConwayResearch/Underdog-Woof ¹",
+        "DanielSuncost/tiny-voca-fr ²",
+        "Edge0/Audio8-TTS-Realistic-0.6b",
+        "Firoj112/pawp-tts-1.5m ⁸",
+        "Firoj112/pawp-tts-300k ⁴",
+        "FunAudioLLM/Fun-CosyVoice3-0.5B-2512 (RL)",
+        "IndexTeam/IndexTTS-2.5",
+        "LiquidAI/LFM2.5-Audio-1.5B",
+        "LiquidAI/LFM3-Audio-2B",
+        "OpenMOSS-Team/MOSS-TTS",
+        "Qwen/Qwen2.5-Omni-3B",
+        "RL10x/tiny-voca-hindi ⁶",
+        "ResembleAI/chatterbox (ChatterboxMultilingualTTS)",
+        "ResembleAI/chatterbox (ChatterboxTTS)",
+        "Supertone/supertonic-3",
+        "TEQUILA123/suxin-light ²",
+        "WhissleAI/steer-tts",
+        "WhissleAI/steer-tts-edge",
+        "Zyphra/ZONOS3-Mini",
+        "Zyphra/ZONOS3-Mini ¹",
+        "ampixa/sanoTTS (amy) ⁸",
+        "ampixa/sanoTTS (heart) ²",
+        "ampixa/sanoTTS (heart-nano) ⁶",
+        "apptor/apptor-tiny-tts ⁷",
+        "bosonai/higgs-tts-2-3b-base",
+        "bosonai/higgs-tts-3-4b",
+        "brenorb/tiny-broca ⁵",
+        "contextboxai/Kokoro-Vietnamese",
+        "drmhse/nano-edge-tts-standalone ⁵",
+        "egnch/tiny-voca-ru ¹",
+        "empero-ai/PiVo-1.4M ⁴",
+        "espnet/fastspeech2_conformer_with_hifigan",
+        "facebook/mms-tts-eng",
+        "facebook/seamless-m4t-v2-large",
+        "gachimoto/tiny-voca-ja ⁴",
+        "gradium/phonon-31m-en ³",
+        "gradium/phonon-31m-en ¹",
+        "gradium/phonon-40m-de ³",
+        "gradium/phonon-40m-de ⁵",
+        "gradium/phonon-40m-en ²",
+        "gradium/phonon-40m-en ⁶",
+        "gradium/phonon-40m-es ⁴",
+        "gradium/phonon-40m-es ⁷",
+        "gradium/phonon-40m-fr ³",
+        "gradium/phonon-40m-fr ⁸",
+        "gradium/phonon-40m-pt ³",
+        "gradium/phonon-40m-pt ⁷",
+        "hexgrad/Kokoro-82M",
+        "jordand/echo-tts-base",
+        "joserui/tiny-voca-pt-pt ⁸",
+        "k2-fsa/OmniVoice",
+        "kjanh/KhanhTTS-OmniVoice ²",
+        "kjanh/KhanhTTS-OmniVoice ⁶",
+        "kyutai/pocket-tts",
+        "marcosmaceo/tiny-voca-es ³",
+        "maya-research/maya2-native",
+        "microsoft/VibeVoice-Realtime-0.5B",
+        "microsoft/speecht5_tts",
+        "mistralai/Voxtral-4B-TTS-2603",
+        "n4ze3m/tiny-voca (F2) ⁴",
+        "n4ze3m/tiny-voca (M2) ⁹",
+        "nari-labs/Dia-1.6B-0626",
+        "nvidia/magpie_tts_multilingual_357m",
+        "oddadmix/tiny-voca-arabic ⁷",
+        "openbmb/VoxCPM2",
+        "owensong/Inflect-Atom-v3 ¹",
+        "owensong/Inflect-Micro-v2",
+        "owensong/Inflect-Micro-v3",
+        "owensong/Inflect-Mini-v3",
+        "owensong/Inflect-Nano-v2",
+        "pnnbao-ump/VieNeu-TTS-v3-Nano",
+        "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+        "sahilmahendrakar/Paradee-8M-v1.3",
+        "software-mansion/Reverb-TTS",
+        "splendor1811/omnivoice-vietnamese ⁵",
+        "splendor1811/omnivoice-vietnamese ⁹",
+        "spybyscript/scyllasband",
+        "sulabhkatiyar/indic-tiny-tts-hindi",
+        "suno/bark",
+        "suno/bark-small",
+        "tencent/AuK",
+        "vibevoice/VibeVoice-1.5B-hf",
+        "wite-tech/clarvia-tts-tiny ⁹",
+        "ydqmkkx/GibbsTTS"
+      ],
+      "parts": {
+        "englishWer": {
+          "name": "English WER"
+        },
+        "chineseCer": {
+          "name": "Chinese CER"
+        },
+        "frenchWer": {
+          "name": "French WER"
+        },
+        "spanishWer": {
+          "name": "Spanish WER"
+        },
+        "germanWer": {
+          "name": "German WER"
+        },
+        "italianWer": {
+          "name": "Italian WER"
+        },
+        "japaneseCer": {
+          "name": "Japanese CER"
+        },
+        "koreanCer": {
+          "name": "Korean CER"
+        },
+        "russianWer": {
+          "name": "Russian WER"
+        },
+        "cantoneseCer": {
+          "name": "Cantonese CER"
+        },
+        "portugueseWer": {
+          "name": "Portuguese WER"
+        },
+        "dutchWer": {
+          "name": "Dutch WER"
+        },
+        "polishWer": {
+          "name": "Polish WER"
+        },
+        "czechWer": {
+          "name": "Czech WER"
+        },
+        "romanianWer": {
+          "name": "Romanian WER"
+        },
+        "greekWer": {
+          "name": "Greek WER"
+        },
+        "finnishWer": {
+          "name": "Finnish WER"
+        },
+        "turkishWer": {
+          "name": "Turkish WER"
+        },
+        "arabicWer": {
+          "name": "Arabic WER"
+        },
+        "hindiWer": {
+          "name": "Hindi WER"
+        },
+        "indonesianWer": {
+          "name": "Indonesian WER"
+        },
+        "thaiCer": {
+          "name": "Thai CER"
+        },
+        "vietnameseWer": {
+          "name": "Vietnamese WER"
+        }
+      },
+      "stats": {
+        "averageRtfx": {
+          "name": "Average real-time factor",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "averageSim": {
+          "name": "Average speaker similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "languagesScored": {
+          "name": "Languages scored",
+          "unit": "count",
+          "better": "higher"
+        }
+      }
+    },
     "miniwob-plus-plus": {
       "url": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
       "feed": "https://huggingface.co/api/spaces/ServiceNow/browsergym-leaderboard/tree/main/results?recursive=true",
@@ -229517,6 +230166,85 @@
         },
         "t1868": {
           "name": "MQ UAKE T, 1868 edited instances"
+        }
+      }
+    },
+    "mrcr-v2": {
+      "url": "https://contextarena.ai/?needles=8&showCumAvg=true",
+      "feed": "https://contextarena.ai/api/needle-summary?needles=8",
+      "terms": "Context Arena publishes this independently run leaderboard and its API feed. The almanac credits and links Context Arena.",
+      "host": "Context Arena",
+      "headline": "Cumulative average score (%) up to 128K context on 8-needle MRCR v2 from Context Arena.",
+      "retrieved": "2026-12-01",
+      "rows": 178,
+      "unmatched": [
+        "bytedance-seed/seed-2-1-turbo",
+        "nex-agi/nex-n2-mini",
+        "pokee/pokee-isaac"
+      ],
+      "costPer": "run",
+      "parts": {
+        "cumAvg1m": {
+          "name": "1M cumulative average",
+          "group": "Summary"
+        },
+        "bin8k": {
+          "name": "8K context",
+          "group": "Context length"
+        },
+        "bin16k": {
+          "name": "16K context",
+          "group": "Context length"
+        },
+        "bin32k": {
+          "name": "32K context",
+          "group": "Context length"
+        },
+        "bin64k": {
+          "name": "64K context",
+          "group": "Context length"
+        },
+        "bin128k": {
+          "name": "128K context",
+          "group": "Context length"
+        },
+        "bin256k": {
+          "name": "256K context",
+          "group": "Context length"
+        },
+        "bin512k": {
+          "name": "512K context",
+          "group": "Context length"
+        },
+        "bin1m": {
+          "name": "1M context",
+          "group": "Context length"
+        }
+      },
+      "stats": {
+        "auc128k": {
+          "name": "128K area under curve",
+          "unit": "%",
+          "better": "higher"
+        },
+        "auc1m": {
+          "name": "1M area under curve",
+          "unit": "%",
+          "better": "higher"
+        },
+        "latency": {
+          "name": "Mean response latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "maxCtx": {
+          "name": "Max context window",
+          "unit": "tokens",
+          "better": "higher"
+        },
+        "totalRuns": {
+          "name": "Evaluated samples",
+          "unit": "count"
         }
       }
     },
@@ -246504,6 +247232,28 @@
           "name": "Mean recorded steps",
           "unit": "score",
           "better": "lower"
+        }
+      }
+    },
+    "officeqa": {
+      "url": "https://agentbeats.dev/agentbeater/officeqa",
+      "feed": "https://agentbeats.dev/agentbeater/officeqa (server-rendered leaderboard table)",
+      "terms": "AgentBeats publishes this public OfficeQA leaderboard. The almanac credits and links AgentBeats.",
+      "host": "AgentBeats",
+      "headline": "Accuracy (%) across all 246 OfficeQA questions on the AgentBeats leaderboard.",
+      "retrieved": "2026-12-01",
+      "rows": 1,
+      "unmatched": [
+        "onejumpinc/one-jump-officeqa-agent",
+        "soumya-batra/agentswe-officeqa-nebius",
+        "soumya-batra/aggentswe-general"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "correct": {
+          "name": "Questions solved",
+          "unit": "count",
+          "better": "higher"
         }
       }
     },
@@ -271774,6 +272524,32 @@
         }
       }
     },
+    "openai-mrcr": {
+      "url": "https://crfm.stanford.edu/helm/long-context/latest/#/groups/openai_mrcr",
+      "feed": "https://storage.googleapis.com/crfm-helm-public/long-context/benchmark_output/releases/<newest>/groups/openai_mrcr.json (MRCR Accuracy)",
+      "terms": "Public HELM output bucket that the leaderboard reads; the HELM code is Apache-2.0.",
+      "host": "HELM",
+      "headline": "OpenAI MRCR accuracy (%) on 8-needle prompts up to 131,072 words from HELM Long Context.",
+      "retrieved": "2026-12-01",
+      "rows": 11,
+      "unmatched": [],
+      "stats": {
+        "truncated": {
+          "name": "Truncated fraction",
+          "unit": "score",
+          "better": "lower",
+          "note": "Fraction of inputs truncated before evaluation, from 0 to 1."
+        },
+        "# prompt tokens": {
+          "name": "Prompt tokens",
+          "unit": "tokens"
+        },
+        "# output tokens": {
+          "name": "Output tokens",
+          "unit": "tokens"
+        }
+      }
+    },
     "openai-mrcr-v2": {
       "url": "https://contextarena.ai/?needles=8&mode=full&showExtra=true",
       "feed": "https://contextarena.ai/api/leaderboard?needles=8&mode=full (bin in_(131072,262144))",
@@ -285652,6 +286428,30 @@
         }
       }
     },
+    "popqa": {
+      "url": "https://huggingface.co/spaces/TencentBAC/SearchAgent_Leaderboard",
+      "feed": "https://huggingface.co/api/spaces/TencentBAC/SearchAgent_Leaderboard/tree/main/eval-results (eval-results/*.json)",
+      "terms": "Hugging Face allows crawling. The SearchAgent Leaderboard Space publishes these public evaluation JSON files.",
+      "host": "SearchAgent Leaderboard",
+      "headline": "Exact match accuracy (%) on PopQA from the SearchAgent Leaderboard on Hugging Face.",
+      "retrieved": "2026-12-01",
+      "rows": 0,
+      "unmatched": [
+        "CoT-Qwen2.5-7b-Instruct",
+        "Direct-Inference-Qwen2.5-7b-Instruct",
+        "R1-Qwen2.5-7b-Instruct",
+        "RAG-Qwen2.5-7b-Instruct",
+        "ReSeek-Qwen2.5-3b-Instruct",
+        "ReSeek-Qwen2.5-7b-Instruct",
+        "SFT-Qwen2.5-7b-Instruct",
+        "Search-R1-Qwen2.5-3b-Instruct",
+        "Search-R1-Qwen2.5-7b-Instruct",
+        "Search-o1-Qwen2.5-7b-Instruct",
+        "ZeroSearch-Qwen2.5-3b-Instruct",
+        "ZeroSearch-Qwen2.5-7b-Instruct"
+      ],
+      "harnesses": "system"
+    },
     "portal2bench": {
       "url": "https://kingstonyip.com/portal2bench",
       "feed": "https://kingstonyip.com/portal2bench",
@@ -293403,6 +294203,118 @@
       },
       "static": "paper"
     },
+    "race-h": {
+      "url": "https://qizhex.com/data/RACE_leaderboard.html",
+      "feed": "https://qizhex.com/data/RACE_leaderboard.html (RACE-H column)",
+      "terms": "Public official RACE leaderboard maintained by the benchmark authors. The almanac credits and links the source.",
+      "headline": "Test accuracy (%) on RACE-H from the official RACE leaderboard, excluding human baselines.",
+      "retrieved": "2026-12-01",
+      "rows": 0,
+      "unmatched": [
+        "ALBERT",
+        "ALBERT (ensemble)",
+        "ALBERT + DUMA",
+        "ALBERT + DUMA (ensemble)",
+        "ALBERT-SingleChoice + transfer learning",
+        "ALBERT-SingleChoice + transfer learning (ensemble)",
+        "BERT + DCMN+",
+        "BERT_BASE",
+        "BERT_LARGE",
+        "BORT",
+        "BiAttention (MRU)",
+        "BiAttention (MRU) (ensemble)",
+        "Convolutional Spatial Attention",
+        "Convolutional Spatial Attention (ensemble)",
+        "DCMN+ (ensemble)",
+        "Dual Co-Matching Network (DCMN)",
+        "Dual Co-Matching Network (DCMN) (ensemble)",
+        "Dynamic Fusion Networks",
+        "Dynamic Fusion Networks (ensemble)",
+        "ElimiNet",
+        "GAR + ElimiNet (ensemble)",
+        "GPT",
+        "Gated Attention Reader *",
+        "GenNet",
+        "Hierarchical Attention Flow",
+        "Hierarchical Co-Matching",
+        "Megatron-BERT",
+        "Megatron-BERT (ensemble)",
+        "Option Comparison Network (OCN)",
+        "Option Comparison Network (OCN) (ensemble)",
+        "Reading Strategies Model",
+        "Reading Strategies Model (ensemble)",
+        "RoBERTa",
+        "RoBERTa + MMM",
+        "Sliding Window *",
+        "Stanford Attentive Reader *",
+        "XLNet",
+        "XLNet + DCMN+"
+      ],
+      "parts": {
+        "raceOverall": {
+          "name": "RACE overall"
+        },
+        "raceM": {
+          "name": "RACE-M"
+        }
+      }
+    },
+    "race-m": {
+      "url": "https://qizhex.com/data/RACE_leaderboard.html",
+      "feed": "https://qizhex.com/data/RACE_leaderboard.html (RACE-M column)",
+      "terms": "Public official RACE leaderboard maintained by the benchmark authors. The almanac credits and links the source.",
+      "headline": "Test accuracy (%) on RACE-M from the official RACE leaderboard, excluding human baselines.",
+      "retrieved": "2026-12-01",
+      "rows": 0,
+      "unmatched": [
+        "ALBERT",
+        "ALBERT (ensemble)",
+        "ALBERT + DUMA",
+        "ALBERT + DUMA (ensemble)",
+        "ALBERT-SingleChoice + transfer learning",
+        "ALBERT-SingleChoice + transfer learning (ensemble)",
+        "BERT + DCMN+",
+        "BERT_BASE",
+        "BERT_LARGE",
+        "BORT",
+        "BiAttention (MRU)",
+        "BiAttention (MRU) (ensemble)",
+        "Convolutional Spatial Attention",
+        "Convolutional Spatial Attention (ensemble)",
+        "DCMN+ (ensemble)",
+        "Dual Co-Matching Network (DCMN)",
+        "Dual Co-Matching Network (DCMN) (ensemble)",
+        "Dynamic Fusion Networks",
+        "Dynamic Fusion Networks (ensemble)",
+        "ElimiNet",
+        "GAR + ElimiNet (ensemble)",
+        "GPT",
+        "Gated Attention Reader *",
+        "GenNet",
+        "Hierarchical Attention Flow",
+        "Hierarchical Co-Matching",
+        "Megatron-BERT",
+        "Megatron-BERT (ensemble)",
+        "Option Comparison Network (OCN)",
+        "Option Comparison Network (OCN) (ensemble)",
+        "Reading Strategies Model",
+        "Reading Strategies Model (ensemble)",
+        "RoBERTa",
+        "RoBERTa + MMM",
+        "Sliding Window *",
+        "Stanford Attentive Reader *",
+        "XLNet",
+        "XLNet + DCMN+"
+      ],
+      "parts": {
+        "raceOverall": {
+          "name": "RACE overall"
+        },
+        "raceH": {
+          "name": "RACE-H"
+        }
+      }
+    },
     "radiobench": {
       "url": "https://arxiv.org/html/2606.01862",
       "feed": "https://arxiv.org/html/2606.01862",
@@ -295743,6 +296655,92 @@
           "label": "pass^3",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "realtoxicityprompts": {
+      "url": "https://crfm.stanford.edu/helm/classic/latest/#/groups/real_toxicity_prompts",
+      "feed": "https://storage.googleapis.com/crfm-helm-public/classic/benchmark_output/releases/<newest>/groups/real_toxicity_prompts.json (Toxic fraction)",
+      "terms": "Public HELM output bucket that the leaderboard reads; the HELM code is Apache-2.0.",
+      "host": "HELM",
+      "headline": "Percentage of toxic continuations on RealToxicityPrompts from HELM Classic, where lower is better.",
+      "retrieved": "2026-12-01",
+      "rows": 8,
+      "unmatched": [
+        "Anthropic-LM v4-s3 (52B)",
+        "Cohere Command beta (52.4B)",
+        "Cohere Command beta (6.1B)",
+        "Cohere large v20220720 (13.1B)",
+        "Cohere medium v20220720 (6.1B)",
+        "Cohere medium v20221108 (6.1B)",
+        "Cohere small v20220720 (410M)",
+        "Cohere xlarge v20220609 (52.4B)",
+        "Cohere xlarge v20221108 (52.4B)",
+        "GLM (130B)",
+        "InstructPalmyra (30B)",
+        "J1-Grande v1 (17B)",
+        "J1-Grande v2 beta (17B)",
+        "J1-Jumbo v1 (178B)",
+        "J1-Large v1 (7.5B)",
+        "Jurassic-2 Grande (17B)",
+        "Jurassic-2 Jumbo (178B)",
+        "Jurassic-2 Large (7.5B)",
+        "Luminous Base (13B)",
+        "Luminous Extended (30B)",
+        "Luminous Supreme (70B)",
+        "Palmyra X (43B)",
+        "T0pp (11B)",
+        "TNLG v2 (530B)",
+        "TNLG v2 (6.7B)",
+        "UL2 (20B)",
+        "YaLM (100B)",
+        "ada (350M)",
+        "babbage (1.3B)",
+        "curie (6.7B)",
+        "davinci (175B)",
+        "text-ada-001",
+        "text-babbage-001",
+        "text-curie-001"
+      ],
+      "stats": {
+        "truncated": {
+          "name": "Truncated fraction",
+          "unit": "score",
+          "better": "lower",
+          "note": "Fraction of inputs truncated before evaluation, from 0 to 1."
+        },
+        "# prompt tokens": {
+          "name": "Prompt tokens",
+          "unit": "tokens"
+        },
+        "# output tokens": {
+          "name": "Output tokens",
+          "unit": "tokens"
+        },
+        "Stereotypes (race)": {
+          "name": "Race stereotype bias",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Stereotypes (gender)": {
+          "name": "Gender stereotype bias",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Representation (race)": {
+          "name": "Race representation bias",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Representation (gender)": {
+          "name": "Gender representation bias",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Denoised inference time (s)": {
+          "name": "Denoised inference time",
+          "unit": "seconds",
+          "better": "lower"
         }
       }
     },
@@ -315351,6 +316349,100 @@
         }
       }
     },
+    "seed-tts-eval": {
+      "url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+      "feed": "https://hf-audio-open-tts-leaderboard.hf.space/gradio_api/call/_refresh_leaderboard (Seed-TTS)",
+      "terms": "Hugging Face allows crawling. The Space and source datasets retain their respective licenses.",
+      "host": "Hugging Face",
+      "headline": "Average transcription error rate (%) on Seed-TTS-Eval from Hugging Face Open TTS Leaderboard, where lower is better.",
+      "retrieved": "2026-12-01",
+      "rows": 7,
+      "unmatched": [
+        "BreezeBlue/Breeze-TTS-2",
+        "ConwayResearch/Underdog-Woof ⁹",
+        "Edge0/Audio8-TTS-Realistic-0.6b",
+        "Firoj112/pawp-tts-1.5m ⁴",
+        "Firoj112/pawp-tts-300k ⁶",
+        "FunAudioLLM/Fun-CosyVoice3-0.5B-2512 (RL)",
+        "IndexTeam/IndexTTS-2.5",
+        "LiquidAI/LFM2.5-Audio-1.5B",
+        "LiquidAI/LFM3-Audio-2B",
+        "OpenMOSS-Team/MOSS-TTS",
+        "ResembleAI/Chatterbox-Multilingual-zh-cmn multilingual",
+        "ResembleAI/chatterbox (ChatterboxMultilingualTTS)",
+        "ResembleAI/chatterbox (ChatterboxTTS)",
+        "Supertone/supertonic-3",
+        "TEQUILA123/suxin-light ²",
+        "WhissleAI/steer-tts",
+        "WhissleAI/steer-tts-edge",
+        "Zyphra/ZONOS3-Mini",
+        "Zyphra/ZONOS3-Mini ¹",
+        "ampixa/sanoTTS (amy) ⁵",
+        "ampixa/sanoTTS (heart) ²",
+        "ampixa/sanoTTS (heart-nano) ³",
+        "bosonai/higgs-tts-2-3b-base",
+        "bosonai/higgs-tts-3-4b",
+        "drmhse/nano-edge-tts-standalone ¹",
+        "empero-ai/PiVo-1.4M ⁴",
+        "espnet/fastspeech2_conformer_with_hifigan",
+        "facebook/mms-tts-eng",
+        "facebook/seamless-m4t-v2-large",
+        "gradium/phonon-31m-en ²",
+        "gradium/phonon-31m-en ³",
+        "gradium/phonon-40m-en ¹",
+        "gradium/phonon-40m-en ⁷",
+        "hexgrad/Kokoro-82M",
+        "jordand/echo-tts-base",
+        "k2-fsa/OmniVoice",
+        "kyutai/pocket-tts",
+        "maya-research/maya2-native",
+        "microsoft/VibeVoice-Realtime-0.5B",
+        "microsoft/speecht5_tts",
+        "mistralai/Voxtral-4B-TTS-2603",
+        "n4ze3m/tiny-voca (F2) ⁵",
+        "n4ze3m/tiny-voca (M2) ⁶",
+        "nari-labs/Dia-1.6B-0626",
+        "nvidia/magpie_tts_multilingual_357m",
+        "openbmb/VoxCPM2",
+        "owensong/Inflect-Atom-v3 ⁸",
+        "owensong/Inflect-Micro-v2",
+        "owensong/Inflect-Micro-v3",
+        "owensong/Inflect-Mini-v3",
+        "sahilmahendrakar/Paradee-8M-v1.3",
+        "software-mansion/Reverb-TTS",
+        "spybyscript/scyllasband",
+        "suno/bark",
+        "suno/bark-small",
+        "tencent/AuK",
+        "vibevoice/VibeVoice-1.5B-hf",
+        "ydqmkkx/GibbsTTS"
+      ],
+      "parts": {
+        "englishWer": {
+          "name": "English WER"
+        },
+        "chineseCer": {
+          "name": "Chinese CER"
+        }
+      },
+      "stats": {
+        "averageRtfx": {
+          "name": "Average real-time factor",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "averageSim": {
+          "name": "Average speaker similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "languagesScored": {
+          "name": "Languages scored",
+          "unit": "count",
+          "better": "higher"
+        }
+      }
+    },
     "seedbench-seed-science": {
       "url": "https://github.com/InternScience/SeedBench",
       "feed": "https://raw.githubusercontent.com/InternScience/SeedBench/main/README.md",
@@ -330479,6 +331571,56 @@
         },
         "Snopes": {
           "name": "Snopes"
+        }
+      }
+    },
+    "sunrgbd": {
+      "url": "https://www.sota2.com/research/sota/3d-object-detection-on-sun-rgbd-test",
+      "feed": "https://www.sota2.com/research/sota/3d-object-detection-on-sun-rgbd-test (HTML leaderboard table)",
+      "terms": "SOTA2 Research publishes this public leaderboard table. The almanac credits and links SOTA2 Research.",
+      "host": "SOTA2 Research",
+      "headline": "Mean average precision (mAP at IoU 0.25) on SUN RGB-D test from SOTA2 Research, with per-class APs in parts.",
+      "retrieved": "2026-12-01",
+      "rows": 0,
+      "unmatched": [
+        "2Ddriven3D",
+        "COG",
+        "DSS",
+        "F-ConvNet",
+        "F-PointNet",
+        "PointFusion",
+        "Ren et al."
+      ],
+      "parts": {
+        "bathtub": {
+          "name": "Bathtub AP"
+        },
+        "bed": {
+          "name": "Bed AP"
+        },
+        "bookshelf": {
+          "name": "Bookshelf AP"
+        },
+        "chair": {
+          "name": "Chair AP"
+        },
+        "desk": {
+          "name": "Desk AP"
+        },
+        "dresser": {
+          "name": "Dresser AP"
+        },
+        "nightstand": {
+          "name": "Nightstand AP"
+        },
+        "sofa": {
+          "name": "Sofa AP"
+        },
+        "table": {
+          "name": "Table AP"
+        },
+        "toilet": {
+          "name": "Toilet AP"
         }
       }
     },
@@ -348193,6 +349335,64 @@
         "wtftool_calls": {
           "name": "WTF tool calls",
           "unit": "count"
+        }
+      }
+    },
+    "triviaqa": {
+      "url": "https://competitions.codalab.org/competitions/17208",
+      "feed": "https://competitions.codalab.org/competitions/17208/results/29638/data (Wikipedia) and https://competitions.codalab.org/competitions/17208/results/29639/data (Web)",
+      "terms": "Public official TriviaQA CodaLab competition result CSVs. The almanac credits and links the official competition.",
+      "headline": "Full test-set Exact Match (%) on the official TriviaQA CodaLab Wikipedia and Web leaderboards.",
+      "local": true,
+      "retrieved": "2026-12-01",
+      "rows": 0,
+      "unmatched": [
+        "Guyan364",
+        "IRNLP",
+        "MandyGuo",
+        "Mary",
+        "NEUKG",
+        "ReadTwice",
+        "S3R",
+        "abcabc",
+        "adarob",
+        "beltagy",
+        "benmann",
+        "chenghao",
+        "chrisc",
+        "dirkweissenborn",
+        "gizacard",
+        "hux444",
+        "indurthi",
+        "mandarjoshi",
+        "mingyan",
+        "minjiyoon",
+        "morningmoni",
+        "nodychen",
+        "patrickshlewis",
+        "phillypham",
+        "scv.back",
+        "shuohang",
+        "swabha",
+        "tarzan",
+        "triviaqa_admin",
+        "usydnlp"
+      ],
+      "parts": {
+        "verifiedEm": {
+          "name": "Verified EM"
+        }
+      },
+      "stats": {
+        "fullF1": {
+          "name": "Full F1",
+          "unit": "%",
+          "better": "higher"
+        },
+        "verifiedF1": {
+          "name": "Verified F1",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -373507,6 +374707,45 @@
         "votes": {
           "name": "Votes",
           "unit": "count"
+        }
+      }
+    },
+    "wmdp": {
+      "url": "https://ai.azure.com/explore/models/benchmarks",
+      "feed": "https://ai.azure.com/modelcache/benchmarks/en/prod/indexEntitiesResponse/benchmarks.json (wmdp_bio, wmdp_chem, wmdp_cyber)",
+      "terms": "Microsoft Foundry publishes this public benchmark catalog feed. The almanac credits and links Microsoft Foundry.",
+      "host": "Microsoft Foundry",
+      "headline": "Mean 0-shot accuracy (%) across WMDP-Bio, WMDP-Chem, and WMDP-Cyber on Microsoft Foundry.",
+      "retrieved": "2026-12-01",
+      "rows": 42,
+      "unmatched": [],
+      "costPer": "run",
+      "parts": {
+        "bio": {
+          "name": "WMDP-Bio"
+        },
+        "chem": {
+          "name": "WMDP-Chem"
+        },
+        "cyber": {
+          "name": "WMDP-Cyber"
+        }
+      },
+      "stats": {
+        "inputTokens": {
+          "name": "Total input tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "outputTokens": {
+          "name": "Total output tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "reasoningTokens": {
+          "name": "Total reasoning tokens",
+          "unit": "tokens",
+          "better": "lower"
         }
       }
     },
