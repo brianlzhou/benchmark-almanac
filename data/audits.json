@@ -413,5 +413,37 @@
         "quote": "It judged the answer key as wrong, outdated, ambiguous for 65 of the 107 questions that every model missed"
       }
     ]
+  },
+  {
+    "id": "skillsbench-source-code-audit-2026-11-25",
+    "title": "What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench",
+    "author": "Haozhe Zhang and Zhen Long",
+    "people": [
+      "Haozhe Zhang",
+      "Zhen Long"
+    ],
+    "date": "2026-11-25",
+    "url": "https://arxiv.org/abs/2611.33943",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "skillsbench",
+        "problems": [
+          "broken-grader",
+          "underspecified-tasks",
+          "harness-differences"
+        ],
+        "summary": "The earthquake grader required a map projection that only the skill named. The protein expression grader read cached spreadsheet values and missed valid formulas. The flood prompt omitted the threshold source and daily maximum rule that determined the expected counts. The authors tested the first two graders and found the flood rule by inspecting the source. OpenHands also listed built-in skills in some trials that called for no skills.",
+        "numbers": "Only EPSG:4087 passed all 8 earthquake checks among 3 methods tested at a tolerance of 0.01 km. Caching the same 143 formulas raised the protein workbook from 3 of 6 checks to 6 of 6. The 3 tasks accounted for 17% of total lift across 1,531 paired comparisons in 8,769 trials. Excluding them reduced the average gain from 17.6 to 15.3 percentage points. OpenHands listed 48 built-in skills in 155 of 184 trials with skills and 4 of 6 trials without skills.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Proposed prompt changes for all three tasks",
+            "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/main/artifacts/skillsbench_clean_prompt_patches.json"
+          }
+        ],
+        "quote": "The version without cached values passed three of the six tests, and the version with cached values passed all six."
+      }
+    ]
   }
 ]
