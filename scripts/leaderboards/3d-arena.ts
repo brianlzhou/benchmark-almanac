@@ -4,6 +4,12 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
 const API='https://3d-arena-3d-arena.hf.space/api/leaderboard';
 interface Entry {name:string;rank:string;score:number|null;votes:number;open_source:boolean}
+async function readSlice(kind:string):Promise<Entry[]>{
+  for(let attempt=1;;attempt++){
+    try{return await fetchJson<Entry[]>(API+'?vote_type='+kind);}
+    catch(e){if(attempt>=4||!/^(429|5\d\d)\b/.test((e as Error).message))throw e;await new Promise(r=>setTimeout(r,3000*attempt));}
+  }
+}
 const board:Leaderboard={
   benchmark:'3d-arena', stats: { votes: { name: 'Votes', unit: 'count' } }, parts: {
   renderRating: { name: 'Render', group: 'Dimension' },
@@ -11,11 +17,11 @@ const board:Leaderboard={
 },url:'https://huggingface.co/spaces/3d-arena/3d-arena',feed:API+'?vote_type=all',
   terms:'Public 3D Arena API. The Space repository is MIT-licensed. The almanac credits and links the source.',
   async fetch():Promise<LeaderboardRow[]>{
-    const all=await fetchJson<Entry[]>(API+'?vote_type=all');
+    const all=await readSlice('all');
     const slices:Record<string,Map<string,Entry>>={};
     for(const kind of ['render','topology']){
-      await new Promise(r=>setTimeout(r,2100));
-      slices[kind]=new Map((await fetchJson<Entry[]>(API+'?vote_type='+kind)).map(r=>[r.name,r]));
+      await new Promise(r=>setTimeout(r,2500));
+      slices[kind]=new Map((await readSlice(kind)).map(r=>[r.name,r]));
     }
     const rows:LeaderboardRow[]=[];
     for(const r of all){

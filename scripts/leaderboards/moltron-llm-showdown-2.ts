@@ -3,11 +3,11 @@ import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { tables,num } from '../lib/html.ts';
 
-const FEED = "https://ageofmoltron.com/leaderboard";
+const FEED = "https://moltron.io/leaderboard";
 
 const board: Leaderboard = {
   benchmark: "moltron-llm-showdown-2",
-  url: "https://ageofmoltron.com/leaderboard",
+  url: "https://moltron.io/leaderboard",
   feed: FEED,
   terms: "No score reuse license verified. The robots URL returns HTML.",
   async fetch() {
