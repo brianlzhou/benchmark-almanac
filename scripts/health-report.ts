@@ -8,7 +8,8 @@
 //   - links that stopped working (data/audits/link-health.json, when the link check has run)
 // usage: node scripts/health-report.ts [out.md]
 import { existsSync, writeFileSync } from 'node:fs';
-import { dataPath, key, readJson, today } from './lib/util.ts';
+import { dataPath, readJson, today } from './lib/util.ts';
+import { nameKey } from '../src/lib/tasks.ts';
 
 const opt = <T>(path: string, fallback: T): T => (existsSync(path) ? readJson<T>(path) : fallback);
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
@@ -32,16 +33,31 @@ const flagged = Object.entries(review).sort((a, b) => b[1].length - a[1].length)
 const kinds = new Map<string, number>();
 for (const [, fs] of flagged) for (const f of fs) kinds.set(f.kind, (kinds.get(f.kind) ?? 0) + 1);
 
-// a find stays in the discovery queue after someone catalogs it, so leave out the ones whose paper, repo or page a
-// cataloged benchmark already links
+// a find stays in the discovery queue after someone catalogs or rejects it, so align with src/lib/tasks.ts
 const norm = (u: string) => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
-const catalog = readJson<{ name: string; links?: Record<string, string>; evidence?: string[] }[]>(dataPath('benchmarks.json'));
+const catalog = readJson<{ id: string; name: string; aliases?: string[]; links?: Record<string, string>; evidence?: string[] }[]>(dataPath('benchmarks.json'));
 const catalogLinks = catalog.flatMap((b) => [...Object.values(b.links ?? {}), ...(b.evidence ?? [])]);
-const names = new Set(catalog.map((b) => key(b.name)));
+const idsByName = new Map<string, string[]>();
+for (const b of catalog) {
+  for (const n of [b.name, ...(b.aliases ?? [])]) {
+    const k = nameKey(n);
+    idsByName.set(k, [...(idsByName.get(k) ?? []), b.id]);
+  }
+}
 const linked = new Set(catalogLinks.map(norm));
 const arxivIds = new Set(catalogLinks.flatMap((u) => u.match(/\d{4}\.\d{4,5}/g) ?? []));
-const cataloged = (x: { name: string; url: string; repo?: string; arxiv?: string }) => names.has(key(x.name)) || (x.arxiv && arxivIds.has(x.arxiv)) || [x.url, x.repo].some((u) => u && linked.has(norm(u)));
-const found = opt<{ items: { name: string; url: string; repo?: string; arxiv?: string; decision?: string }[] }>(dataPath('discovered.json'), { items: [] }).items.filter((x) => x.decision === 'catalog' && !cataloged(x));
+const reviewed = opt<{ rejected?: (string | { name: string })[] }>(dataPath('reviewed.json'), {});
+const rejected = new Set((reviewed.rejected ?? []).map((r) => nameKey(typeof r === 'string' ? r : r.name)));
+const handled = (x: { name: string; url: string; repo?: string; arxiv?: string; sameNameAs?: string }) => {
+  const nk = nameKey(x.name);
+  return (
+    rejected.has(nk) ||
+    (idsByName.get(nk) ?? []).some((id) => id !== x.sameNameAs) ||
+    Boolean(x.arxiv && arxivIds.has(x.arxiv)) ||
+    [x.url, x.repo].some((u) => u && linked.has(norm(u)))
+  );
+};
+const found = opt<{ items: { name: string; url: string; repo?: string; arxiv?: string; sameNameAs?: string; decision?: string }[] }>(dataPath('discovered.json'), { items: [] }).items.filter((x) => x.decision === 'catalog' && !handled(x));
 const audits = opt<{ items: { title: string; url: string }[] }>(dataPath('discovered-audits.json'), { items: [] }).items;
 const links = opt<{ results: Record<string, { ok: boolean; status?: number; note?: string }> }>(dataPath('audits', 'link-health.json'), { results: {} }).results;
 const broken = Object.entries(links).filter(([, r]) => r.ok === false && r.status !== 403 && r.status !== 429);
@@ -78,7 +94,7 @@ else {
   out.push('');
 }
 out.push(`## Ready for the catalog (${found.length})`, '');
-out.push(found.length ? found.map((x) => `- [${x.name}](${x.url})`).join('\n') : 'Nothing waiting.', '');
+out.push(found.length ? found.map((x) => `- [${x.name.replace(/\$/g, '')}](${x.url})`).join('\n') : 'Nothing waiting.', '');
 out.push(`## Possible audits of cataloged benchmarks (${audits.length})`, '');
 out.push(audits.length ? audits.slice(0, 15).map((x) => `- [${x.title.slice(0, 110)}](${x.url})`).join('\n') : 'Nothing waiting.', '');
 if (Object.keys(links).length) {
