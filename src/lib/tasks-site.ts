@@ -4,7 +4,7 @@
 import discoveredJson from '../../data/discovered.json';
 import reviewedJson from '../../data/reviewed.json';
 import auditFindsJson from '../../data/discovered-audits.json';
-import { benchmarks, models, cards, systemCards, LEADERBOARDS, epochScores, viaBoardScores, collectedScores, leaderboardScores, cardScores, featuredModels } from './data.ts';
+import { benchmarks, models, cards, systemCards, LEADERBOARDS, LEADERBOARDS_RETRIEVED, UNREAD_LEADERBOARDS, epochScores, viaBoardScores, collectedScores, leaderboardScores, cardScores, featuredModels } from './data.ts';
 import { LEVELS } from './taxonomy.ts';
 import { openTasks, type AuditFind, type Find, type TaskGroup } from './tasks.ts';
 
@@ -22,6 +22,8 @@ export function siteTasks(): TaskGroup[] {
     models,
     docs: [...cards, ...systemCards],
     boards: LEADERBOARDS,
+    unread: UNREAD_LEADERBOARDS,
+    boardsRetrieved: LEADERBOARDS_RETRIEVED,
     // independent runs from Epoch AI: its own, and boards it copied. Claims it collected don't count.
     epoch: new Set([...epochScores, ...viaBoardScores].map((s) => s.benchmark)),
     modelPages: new Set(featuredModels.map((m) => m.id)),

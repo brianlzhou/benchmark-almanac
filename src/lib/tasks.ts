@@ -69,6 +69,28 @@ export interface AuditFind {
   benchmarks: string[];
 }
 
+export interface TaskBoard {
+  retrieved?: string | null;
+  static?: 'paper';
+  sources?: Record<string, unknown>;
+  local?: true;
+  failed?: { date: string; error: string };
+}
+
+export interface UnreadBoard {
+  since: string;
+  date: string;
+  error: string;
+}
+
+export interface BrokenBoard {
+  date: string;
+  error: string;
+  since?: string;
+  never?: true;
+  local?: true;
+}
+
 export interface TaskInput {
   /** The public site, for the page links in prefilled forms. */
   site: string;
@@ -77,7 +99,11 @@ export interface TaskInput {
   /** Launch posts and system cards: which lab named which benchmark. */
   docs: { lab: string; results: { benchmark: string }[] }[];
   /** The boards scripts/sync-leaderboards.ts reads, by benchmark id. */
-  boards: Record<string, { retrieved?: string | null; failed?: { date: string; error: string } }>;
+  boards: Record<string, TaskBoard>;
+  /** Importers that have failed every read so far (data/scores/leaderboards.json `unread`). */
+  unread?: Record<string, UnreadBoard>;
+  /** Date of the latest sync recorded on data/scores/leaderboards.json. */
+  boardsRetrieved?: string | null;
   /** Benchmarks with Epoch AI runs. */
   epoch: Set<string>;
   /** Models with a page of their own. */
@@ -111,16 +137,48 @@ export const nameKey = (s: string) =>
     .replace(/\b(benchmark|the)\b/g, '')
     .replace(/[^a-z0-9]/g, '');
 
-/** The boards whose importer failed: recorded by the sync, or last read before the most recent full sync. */
-function brokenBoards(boards: TaskInput['boards']): Map<string, { date: string; error: string }> {
+const LOCAL_STALE_DAYS = 3;
+const isStaticPaper = (b: TaskBoard) => b.static === 'paper' && !b.sources;
+const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+
+/**
+ * The boards whose importer needs attention: recorded failures (`failed`), importers that have never read
+ * (`unread`), local boards not read for at least 3 days, and non-static daily boards behind the last full sync.
+ * Pure paper tables (`static: 'paper'` without live `sources`) only re-read about once a month, so they are
+ * broken only when a read actually fails.
+ */
+export function brokenBoards(
+  boards: TaskInput['boards'],
+  unread?: TaskInput['unread'],
+  boardsRetrieved?: string | null,
+): Map<string, BrokenBoard> {
   const count = new Map<string, number>();
-  for (const b of Object.values(boards)) if (b.retrieved) count.set(b.retrieved, (count.get(b.retrieved) ?? 0) + 1);
-  // the date most boards share is the last full sync. A partial run touches only a few boards.
+  for (const b of Object.values(boards)) {
+    if (b.retrieved && !b.local && !isStaticPaper(b)) {
+      count.set(b.retrieved, (count.get(b.retrieved) ?? 0) + 1);
+    }
+  }
+  // the date most daily boards share is the last full sync. A partial run touches only a few boards.
   const full = [...count.entries()].sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0]?.[0] ?? '';
-  const out = new Map<string, { date: string; error: string }>();
+  const asOf = boardsRetrieved && (!full || boardsRetrieved > full) ? boardsRetrieved : full;
+  const out = new Map<string, BrokenBoard>();
   for (const [id, b] of Object.entries(boards)) {
-    if (b.failed) out.set(id, b.failed);
-    else if (b.retrieved && b.retrieved < full) out.set(id, { date: b.retrieved, error: '' });
+    if (b.failed) {
+      out.set(id, { date: b.failed.date, error: b.failed.error, ...(b.local ? { local: true as const } : {}) });
+    } else if (b.local) {
+      if (b.retrieved && asOf && daysBetween(b.retrieved, asOf) >= LOCAL_STALE_DAYS) {
+        out.set(id, { date: b.retrieved, error: '', local: true });
+      }
+    } else if (isStaticPaper(b)) {
+      continue;
+    } else if (b.retrieved && full && b.retrieved < full) {
+      out.set(id, { date: b.retrieved, error: '' });
+    }
+  }
+  for (const [id, u] of Object.entries(unread ?? {})) {
+    if (!out.has(id) && !boards[id]) {
+      out.set(id, { date: u.date, error: u.error, since: u.since, never: true });
+    }
   }
   return out;
 }
@@ -247,7 +305,7 @@ export function openTasks(input: TaskInput): TaskGroup[] {
 
   // 8. official leaderboards we link but don't read yet
   const importer = benchmarks
-    .filter((b) => b.links?.leaderboard && !NO_IMPORT.test(b.links.leaderboard) && !read(b.id))
+    .filter((b) => b.links?.leaderboard && !NO_IMPORT.test(b.links.leaderboard) && !read(b.id) && !input.unread?.[b.id])
     .map((b) => ({
       ...bench('importer', b, nLabs(b.id) ? `${nLabs(b.id)} ${nLabs(b.id) === 1 ? 'lab reports' : 'labs report'} it. We link its leaderboard but don't read it.` : 'We link its leaderboard but don\'t read it.', GUIDE, undefined, { label: 'Leaderboard', url: b.links!.leaderboard! }),
       file: `scripts/leaderboards/${b.id}.ts`,
@@ -255,12 +313,21 @@ export function openTasks(input: TaskInput): TaskGroup[] {
 
   // 9. importers whose last run failed
   const benchById = new Map(benchmarks.map((b) => [b.id, b]));
-  const broken = [...brokenBoards(input.boards).entries()]
+  const broken = [...brokenBoards(input.boards, input.unread, input.boardsRetrieved).entries()]
     .filter(([id]) => benchById.has(id))
     .map(([id, f]) => {
       const b = benchById.get(id)!;
       const file = `scripts/leaderboards/${id}.ts`;
-      const since = f.error ? `It failed on ${f.date}: ${f.error.replace(/[.\s]+$/, '')}.` : `Its last good read was ${f.date}.`;
+      const err = f.error.replace(/[.\s]+$/, '');
+      const since = f.never
+        ? err
+          ? `It has never read the board (failing since ${f.since ?? f.date}): ${err}.`
+          : `It has never read the board (failing since ${f.since ?? f.date}).`
+        : f.error
+          ? `It failed on ${f.date}: ${err}.`
+          : f.local
+            ? `Only a maintainer's computer can read it, and its last good read was ${f.date}.`
+            : `Its last good read was ${f.date}.`;
       return {
         ...bench('broken', b, since, form('bug.yml', { title: `Bug: the ${b.name} importer fails`, page: benchPage(b), what: `The importer ${file} fails. ${since}` }), undefined, { label: 'Importer', url: `${REPO}/blob/main/${file}` }),
         file,
