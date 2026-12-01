@@ -13,6 +13,6 @@ const board: Leaderboard = {
     progress_reward: { name: 'Progress reward', unit: 'score', better: 'higher' },
     success_reward: { name: 'Success reward', unit: 'score', better: 'higher' },
   },
-  fetch() { return primeRows(this.url, env, 100, 1); },
+  fetch() { return primeRows(this.url, env, 100, 1, ['g2bvkptjscsywy54n928qg4v']); },
 };
 export default board;
