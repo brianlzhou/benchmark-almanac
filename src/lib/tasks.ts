@@ -125,7 +125,7 @@ const isPublic = (b: Benchmark) => b.access === 'public' || b.access === 'public
 const levelFits = (b: Benchmark) =>
   b.category !== 'safety-alignment' && b.category !== 'other' && b.scoring !== 'preference' && b.scoring !== 'head-to-head' && !/\bindex\b/i.test(b.name);
 /** Artificial Analysis allows only its index numbers, which its API importer reads, so its other boards never get importers. */
-const NO_IMPORT = /artificialanalysis\.ai/;
+const NO_IMPORT = /artificialanalysis\.ai|huggingface\.co\/spaces\/ArtificialAnalysis\//i;
 
 /** The name key the data scripts use (scripts/lib/util.ts and the New page), so a cataloged find drops off. */
 export const nameKey = (s: string) =>

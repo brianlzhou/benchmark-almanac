@@ -135,3 +135,20 @@ test('unread importers appear in broken tasks and are excluded from missing-impo
   assert.match(broken.find((t) => t.id === 'broken:never-read')!.detail, /never read.*2026-11-23.*502 Bad Gateway/);
   assert.match(broken.find((t) => t.id === 'broken:local-stale')!.detail, /maintainer's computer.*2026-11-24/);
 });
+
+test('Artificial Analysis web and Hugging Face Space leaderboards are excluded from importer tasks', () => {
+  const groups = openTasks(
+    baseInput({
+      benchmarks: [
+        bench('aa-web', 'AA Web Board', 'https://artificialanalysis.ai/evaluations/sample'),
+        bench('aa-hf', 'AA Image Arena', 'https://huggingface.co/spaces/ArtificialAnalysis/Text-to-Image-Leaderboard'),
+        bench('normal-lb', 'Normal Board', 'https://example.com/leaderboard'),
+      ],
+    }),
+  );
+  const importer = groups.find((g) => g.kind === 'importer')?.tasks ?? [];
+  assert.deepEqual(
+    importer.map((t) => t.id),
+    ['importer:normal-lb'],
+  );
+});
