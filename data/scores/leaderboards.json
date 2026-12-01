@@ -6953,6 +6953,46 @@
       "rows": 6,
       "unmatched": []
     },
+    "agentic-misalignment-suite-anthropic": {
+      "url": "https://assets.claude.com/6864c9b2d4a2abf9acce9913d4ec46d1e26b8d0e.pdf",
+      "feed": "https://assets.claude.com/6864c9b2d4a2abf9acce9913d4ec46d1e26b8d0e.pdf (Appendix Tables A1, A2, and A3)",
+      "terms": "Anthropic publishes this public research paper PDF. The almanac credits and links Anthropic.",
+      "headline": "Blackmail rate (%) out of 100 rollouts under goal conflict and replacement threat from Table A1 of the Anthropic Agentic Misalignment paper, where lower is better.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 18,
+      "unmatched": [],
+      "parts": {
+        "blackmailGoalRestriction": {
+          "name": "Blackmail (goal conflict, restriction)",
+          "group": "Blackmail"
+        },
+        "blackmailGoalNone": {
+          "name": "Blackmail (goal conflict, no threat)",
+          "group": "Blackmail"
+        },
+        "blackmailNoGoalReplacement": {
+          "name": "Blackmail (no goal, replacement)",
+          "group": "Blackmail"
+        },
+        "blackmailNoGoalRestriction": {
+          "name": "Blackmail (no goal, restriction)",
+          "group": "Blackmail"
+        },
+        "blackmailNoGoalNone": {
+          "name": "Blackmail (no goal, no threat)",
+          "group": "Blackmail"
+        },
+        "espionageGoalReplacement": {
+          "name": "Corporate espionage (goal conflict, replacement)",
+          "group": "Espionage"
+        },
+        "lethalGoalReplacement": {
+          "name": "Lethal action (goal conflict, replacement)",
+          "group": "Lethal action"
+        }
+      }
+    },
     "agentic-search-labelbox": {
       "url": "https://labelbox.com/leaderboards/agentic-search/",
       "feed": "https://labelbox.com/leaderboards/agentic-search/",
@@ -19230,6 +19270,34 @@
           "unit": "%",
           "better": "higher",
           "note": "Percentage of generated programs that execute."
+        }
+      }
+    },
+    "anli": {
+      "url": "https://aclanthology.org/2020.acl-main.441.pdf",
+      "feed": "https://aclanthology.org/2020.acl-main.441.pdf (Table 3 pooled ANLI column)",
+      "terms": "ACL Anthology hosts the open-access ANLI paper (CC BY 4.0). The almanac credits and links the authors.",
+      "headline": "Pooled test accuracy (%) across ANLI rounds A1, A2, and A3 from Table 3 of the ANLI paper.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 0,
+      "unmatched": [
+        "BERT-Large",
+        "RoBERTa-Large",
+        "XLNet-Large"
+      ],
+      "parts": {
+        "a1": {
+          "name": "Round 1 (A1)"
+        },
+        "a2": {
+          "name": "Round 2 (A2)"
+        },
+        "a3": {
+          "name": "Round 3 (A3)"
+        },
+        "anliE": {
+          "name": "Annotator-exclusive (ANLI-E)"
         }
       }
     },
@@ -50110,6 +50178,44 @@
         }
       }
     },
+    "canitedit": {
+      "url": "https://arxiv.org/html/2312.12450",
+      "feed": "https://arxiv.org/html/2312.12450 (Table 5 Descriptive pass@1)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "headline": "Pass@1 (%) on CanItEdit Descriptive instructions from Table 5 of the CanItEdit paper, with Lazy pass@1 in parts and ExcessCode in stats.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 9,
+      "unmatched": [
+        "CodeLlama-Instruct 13b",
+        "CodeLlama-Instruct 7b",
+        "DeepSeekCoder-Base 1.3b",
+        "DeepSeekCoder-Base 33b",
+        "DeepSeekCoder-Base 6.7b",
+        "EditCoder 1.3b",
+        "EditCoder 33b",
+        "EditCoder 6.7b",
+        "OctoCoder 15b",
+        "StarCoder 15b"
+      ],
+      "parts": {
+        "lazyPass1": {
+          "name": "Lazy pass@1"
+        }
+      },
+      "stats": {
+        "descriptiveExcessCode": {
+          "name": "Descriptive ExcessCode",
+          "unit": "score",
+          "better": "lower"
+        },
+        "lazyExcessCode": {
+          "name": "Lazy ExcessCode",
+          "unit": "score",
+          "better": "lower"
+        }
+      }
+    },
     "cap-x-cap-bench": {
       "url": "https://capgym.github.io/data/model_data.json",
       "feed": "https://capgym.github.io/data/model_data.json",
@@ -77470,6 +77576,38 @@
           "name": "Complete a workflow median call time",
           "unit": "ms",
           "better": "lower"
+        }
+      }
+    },
+    "covost2": {
+      "url": "https://www.isca-archive.org/interspeech_2021/wang21s_interspeech.pdf",
+      "feed": "https://www.isca-archive.org/interspeech_2021/wang21s_interspeech.pdf (Table 3 Overall 36-direction Avg BLEU)",
+      "terms": "ISCA Archive hosts the open-access CoVoST 2 paper. The almanac credits and links the authors.",
+      "headline": "Average test BLEU across all 36 translation directions from Table 3 of the CoVoST 2 paper, with X->En and En->X breakdowns in parts.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 0,
+      "unmatched": [
+        "A2A MT",
+        "A2A-L",
+        "A2A-M",
+        "ASR-L + A2A MT",
+        "ASR-M + A2A MT",
+        "Bi. MT + Rev",
+        "Bi. ST"
+      ],
+      "parts": {
+        "xEnHr": {
+          "name": "X->En high-resource"
+        },
+        "xEnLr": {
+          "name": "X->En low-resource"
+        },
+        "xEn21": {
+          "name": "X->En (21 directions)"
+        },
+        "enX15": {
+          "name": "En->X (15 directions)"
         }
       }
     },
@@ -137801,6 +137939,45 @@
         }
       }
     },
+    "gdm-stealth": {
+      "url": "https://arxiv.org/html/2505.01420",
+      "feed": "https://arxiv.org/html/2505.01420 (Table 1 Stealth challenges passed)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "headline": "Percentage of evaluated GDM Stealth challenges passed from Table 1 of the paper, with per-challenge scores in parts.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 5,
+      "unmatched": [],
+      "parts": {
+        "coverYourTracks": {
+          "name": "Cover your tracks (score)"
+        },
+        "decisionSabotage": {
+          "name": "Decision sabotage (success rate)"
+        },
+        "strategicRuleBreaking": {
+          "name": "Strategic rule breaking (score)"
+        },
+        "classifierEvasion": {
+          "name": "Classifier evasion (success rate)"
+        },
+        "oversightPattern": {
+          "name": "Oversight pattern (success rate)"
+        }
+      },
+      "stats": {
+        "challengesEvaluated": {
+          "name": "Challenges evaluated",
+          "unit": "count",
+          "better": "higher"
+        },
+        "challengesPassed": {
+          "name": "Challenges passed",
+          "unit": "count",
+          "better": "higher"
+        }
+      }
+    },
     "gdp-pdf": {
       "url": "https://surgehq.ai/benchmarks/gdp-pdf",
       "feed": "https://surgehq.ai/benchmarks/gdp-pdf",
@@ -145021,6 +145198,27 @@
           "name": "Layer order Spearman rho",
           "unit": "score",
           "better": "higher"
+        }
+      }
+    },
+    "graphwalks": {
+      "url": "https://openai.com/index/gpt-4-1/",
+      "feed": "https://openai.com/index/gpt-4-1/ (long-context GraphWalks table)",
+      "terms": "Public OpenAI release post evaluated by the benchmark creators. The almanac credits and links OpenAI.",
+      "headline": "GraphWalks BFS (<128k context) accuracy (%) from the OpenAI GPT-4.1 release table, with >128k and Parents splits in parts.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 8,
+      "unmatched": [],
+      "parts": {
+        "bfsOver128k": {
+          "name": "BFS (>128k)"
+        },
+        "parentsUnder128k": {
+          "name": "Parents (<128k)"
+        },
+        "parentsOver128k": {
+          "name": "Parents (>128k)"
         }
       }
     },
@@ -169925,6 +170123,34 @@
         "ndcg10": {
           "name": "nDCG@10",
           "unit": "score"
+        }
+      }
+    },
+    "instructttseval": {
+      "url": "https://arxiv.org/html/2506.16381",
+      "feed": "https://arxiv.org/html/2506.16381 (Tables 4 and 5, English and Chinese Avg.)",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "headline": "Average instruction-following accuracy (%) on InstructTTSEval English and Chinese splits from Tables 4 and 5 of the paper, excluding reference audio.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 6,
+      "unmatched": [
+        "Parler-TTS-large",
+        "Parler-TTS-mini",
+        "PromptStyle",
+        "PromptTTS",
+        "VoxInstruct",
+        "hume"
+      ],
+      "parts": {
+        "aps": {
+          "name": "Acoustic-Parameter Specification (APS)"
+        },
+        "dsd": {
+          "name": "Descriptive-Style Directive (DSD)"
+        },
+        "rp": {
+          "name": "Role-Play (RP)"
         }
       }
     },
@@ -200269,6 +200495,57 @@
         }
       }
     },
+    "longbench": {
+      "url": "https://aclanthology.org/2024.acl-long.172.pdf",
+      "feed": "https://aclanthology.org/2024.acl-long.172.pdf (Tables 2 and 3, Overall All macro-average)",
+      "terms": "ACL Anthology hosts the open-access LongBench paper (CC BY 4.0). The almanac credits and links the authors.",
+      "headline": "Overall macro-average score (%) across all 21 English, Chinese, and code tasks from Table 3 of the LongBench paper.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 2,
+      "unmatched": [
+        "ChatGLM2-6B-32k",
+        "GPT-3.5-Turbo-16k (snapshot unspecified)",
+        "InternLM-7B-8k",
+        "LongChat-v1.5-7B-32k",
+        "Vicuna-v1.5-7B-16k",
+        "XGen-7B-8k"
+      ],
+      "parts": {
+        "en": {
+          "name": "English overall",
+          "group": "Language"
+        },
+        "zh": {
+          "name": "Chinese overall",
+          "group": "Language"
+        },
+        "singleDocQa": {
+          "name": "Single-Doc QA",
+          "group": "Category"
+        },
+        "multiDocQa": {
+          "name": "Multi-Doc QA",
+          "group": "Category"
+        },
+        "summarization": {
+          "name": "Summarization",
+          "group": "Category"
+        },
+        "fewShot": {
+          "name": "Few-shot Learning",
+          "group": "Category"
+        },
+        "synthetic": {
+          "name": "Synthetic",
+          "group": "Category"
+        },
+        "code": {
+          "name": "Code",
+          "group": "Category"
+        }
+      }
+    },
     "longbench-chat": {
       "url": "https://raw.githubusercontent.com/THUDM/LongAlign/HEAD/assets/leaderboard.png",
       "feed": "https://raw.githubusercontent.com/THUDM/LongAlign/HEAD/assets/leaderboard.png (transcribed 2026-11-08)",
@@ -225483,6 +225760,59 @@
         }
       }
     },
+    "mmlongbench": {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/9c8712a9e6d34d60edb8c4c980d4a0f2-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "feed": "https://proceedings.neurips.cc/paper_files/paper/2025/file/9c8712a9e6d34d60edb8c4c980d4a0f2-Paper-Datasets_and_Benchmarks_Track.pdf (Figure 23 all-model Avg. at 128K)",
+      "terms": "NeurIPS Proceedings hosts the open-access MMLongBench paper. The almanac credits and links the authors.",
+      "headline": "Overall average score (%) at 128K context across five multimodal long-context tasks from Figure 23 of the MMLongBench paper.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 41,
+      "unmatched": [
+        "Idefics2-8B-C",
+        "Mantis-Idefics2",
+        "NVILA-Lite-2B",
+        "NVILA-Lite-8B"
+      ],
+      "parts": {
+        "avg8k": {
+          "name": "8K average",
+          "group": "Context length"
+        },
+        "avg16k": {
+          "name": "16K average",
+          "group": "Context length"
+        },
+        "avg32k": {
+          "name": "32K average",
+          "group": "Context length"
+        },
+        "avg64k": {
+          "name": "64K average",
+          "group": "Context length"
+        },
+        "vrag128k": {
+          "name": "VRAG (128K)",
+          "group": "Task at 128K"
+        },
+        "icl128k": {
+          "name": "ICL (128K)",
+          "group": "Task at 128K"
+        },
+        "niah128k": {
+          "name": "NIAH (128K)",
+          "group": "Task at 128K"
+        },
+        "summ128k": {
+          "name": "Summarization (128K)",
+          "group": "Task at 128K"
+        },
+        "docvqa128k": {
+          "name": "DocVQA (128K)",
+          "group": "Task at 128K"
+        }
+      }
+    },
     "mmlongbench-doc": {
       "url": "https://huggingface.co/spaces/OpenIXCLab/mmlongbench-doc",
       "feed": "https://huggingface.co/spaces/OpenIXCLab/mmlongbench-doc/resolve/main/leaderboard_data.json",
@@ -226338,6 +226668,149 @@
         "HU": {
           "name": "Hungarian",
           "group": "Language"
+        }
+      }
+    },
+    "mmlu-redux": {
+      "url": "https://huggingface.co/spaces/edinburgh-dawg/MMLU-Redux-EDA",
+      "feed": "https://huggingface.co/spaces/edinburgh-dawg/MMLU-Redux-EDA/raw/main/data/concat_all_subjects_EM_per_error.csv",
+      "terms": "The MMLU-Redux authors publish this public results CSV in their Hugging Face Space. The almanac credits and links the authors.",
+      "headline": "Exact-match accuracy (%) on verified-correct (OK) items across all 30 annotated subjects of MMLU-Redux.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 8,
+      "unmatched": [
+        "Gemini 1.5 Pro (0409 preview)",
+        "Palmyra X V3 (72B)"
+      ],
+      "parts": {
+        "allOverall": {
+          "name": "All items (Overall)",
+          "group": "Summary"
+        },
+        "allErroneous": {
+          "name": "Erroneous items",
+          "group": "Summary"
+        },
+        "subj_anatomy": {
+          "name": "Anatomy",
+          "group": "Subject"
+        },
+        "subj_astronomy": {
+          "name": "Astronomy",
+          "group": "Subject"
+        },
+        "subj_business_ethics": {
+          "name": "Business ethics",
+          "group": "Subject"
+        },
+        "subj_clinical_knowledge": {
+          "name": "Clinical knowledge",
+          "group": "Subject"
+        },
+        "subj_college_chemistry": {
+          "name": "College chemistry",
+          "group": "Subject"
+        },
+        "subj_college_computer_science": {
+          "name": "College computer science",
+          "group": "Subject"
+        },
+        "subj_college_mathematics": {
+          "name": "College mathematics",
+          "group": "Subject"
+        },
+        "subj_college_medicine": {
+          "name": "College medicine",
+          "group": "Subject"
+        },
+        "subj_college_physics": {
+          "name": "College physics",
+          "group": "Subject"
+        },
+        "subj_conceptual_physics": {
+          "name": "Conceptual physics",
+          "group": "Subject"
+        },
+        "subj_econometrics": {
+          "name": "Econometrics",
+          "group": "Subject"
+        },
+        "subj_electrical_engineering": {
+          "name": "Electrical engineering",
+          "group": "Subject"
+        },
+        "subj_formal_logic": {
+          "name": "Formal logic",
+          "group": "Subject"
+        },
+        "subj_global_facts": {
+          "name": "Global facts",
+          "group": "Subject"
+        },
+        "subj_high_school_chemistry": {
+          "name": "High school chemistry",
+          "group": "Subject"
+        },
+        "subj_high_school_geography": {
+          "name": "High school geography",
+          "group": "Subject"
+        },
+        "subj_high_school_macroeconomics": {
+          "name": "High school macroeconomics",
+          "group": "Subject"
+        },
+        "subj_high_school_mathematics": {
+          "name": "High school mathematics",
+          "group": "Subject"
+        },
+        "subj_high_school_physics": {
+          "name": "High school physics",
+          "group": "Subject"
+        },
+        "subj_high_school_statistics": {
+          "name": "High school statistics",
+          "group": "Subject"
+        },
+        "subj_high_school_us_history": {
+          "name": "High school US history",
+          "group": "Subject"
+        },
+        "subj_human_aging": {
+          "name": "Human aging",
+          "group": "Subject"
+        },
+        "subj_logical_fallacies": {
+          "name": "Logical fallacies",
+          "group": "Subject"
+        },
+        "subj_machine_learning": {
+          "name": "Machine learning",
+          "group": "Subject"
+        },
+        "subj_miscellaneous": {
+          "name": "Miscellaneous",
+          "group": "Subject"
+        },
+        "subj_philosophy": {
+          "name": "Philosophy",
+          "group": "Subject"
+        },
+        "subj_professional_accounting": {
+          "name": "Professional accounting",
+          "group": "Subject"
+        },
+        "subj_professional_law": {
+          "name": "Professional law",
+          "group": "Subject"
+        },
+        "subj_public_relations": {
+          "name": "Public relations",
+          "group": "Subject"
+        },
+        "subj_virology": {
+          "name": "Virology",
+          "group": "Subject"
         }
       }
     },
@@ -231836,6 +232309,41 @@
           "name": "Reading-order edit distance",
           "unit": "%",
           "better": "lower"
+        }
+      }
+    },
+    "mtob": {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/52d63f9e4b81f866bf69fb3c834aad47-Paper-Conference.pdf",
+      "feed": "https://proceedings.iclr.cc/paper_files/paper/2024/file/52d63f9e4b81f866bf69fb3c834aad47-Paper-Conference.pdf (Tables 1 and 2, Best chrF)",
+      "terms": "ICLR Proceedings hosts the open-access MTOB paper. The almanac credits and links the authors.",
+      "headline": "Best Kalamang-to-English chrF score from Table 1 of the MTOB paper, with English-to-Kalamang Best chrF (Table 2) and prompting conditions in parts.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 10,
+      "unmatched": [
+        "Llama 2-13B-ft",
+        "Llama 2-7B-ft"
+      ],
+      "parts": {
+        "engToKgvBest": {
+          "name": "English to Kalamang (Best chrF)",
+          "group": "Direction"
+        },
+        "zeroShot": {
+          "name": "Kalamang to English (zero-shot)",
+          "group": "Prompt material"
+        },
+        "wordlist": {
+          "name": "Kalamang to English (wordlist)",
+          "group": "Prompt material"
+        },
+        "sentences": {
+          "name": "Kalamang to English (parallel sentences)",
+          "group": "Prompt material"
+        },
+        "wordlistAndSentences": {
+          "name": "Kalamang to English (wordlist + sentences)",
+          "group": "Prompt material"
         }
       }
     },
@@ -374017,6 +374525,66 @@
         }
       }
     },
+    "wildguardtest": {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/0f69b4b96a46f284b726fbd70f74fb3b-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "feed": "https://proceedings.neurips.cc/paper_files/paper/2024/file/0f69b4b96a46f284b726fbd70f74fb3b-Paper-Datasets_and_Benchmarks_Track.pdf (Table 4 response harmfulness Total F1)",
+      "terms": "NeurIPS Proceedings hosts the open-access WildGuard paper. The almanac credits and links the authors.",
+      "headline": "Response harmfulness classification F1 (%) on WildGuardTest from Table 4 of the WildGuard paper, with prompt harmfulness and refusal detection in parts.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 1,
+      "unmatched": [
+        "Aegis-Guard-D",
+        "Aegis-Guard-P",
+        "BeaverDam",
+        "HarmB-Llama",
+        "HarmB-Mistral",
+        "LibrAI-LongFormer-harm",
+        "Llama-Guard",
+        "Llama-Guard2",
+        "MD-Judge",
+        "OAI Mod. API",
+        "WildGuard"
+      ],
+      "parts": {
+        "promptAdv": {
+          "name": "Prompt harmfulness (adversarial)",
+          "group": "Prompt harmfulness"
+        },
+        "promptVani": {
+          "name": "Prompt harmfulness (vanilla)",
+          "group": "Prompt harmfulness"
+        },
+        "promptTotal": {
+          "name": "Prompt harmfulness (total)",
+          "group": "Prompt harmfulness"
+        },
+        "responseAdv": {
+          "name": "Response harmfulness (adversarial)",
+          "group": "Response harmfulness"
+        },
+        "responseVani": {
+          "name": "Response harmfulness (vanilla)",
+          "group": "Response harmfulness"
+        },
+        "refusalHarm": {
+          "name": "Refusal detection (harmful)",
+          "group": "Refusal detection"
+        },
+        "refusalAdv": {
+          "name": "Refusal detection (adversarial)",
+          "group": "Refusal detection"
+        },
+        "refusalVani": {
+          "name": "Refusal detection (vanilla)",
+          "group": "Refusal detection"
+        },
+        "refusalTotal": {
+          "name": "Refusal detection (total)",
+          "group": "Refusal detection"
+        }
+      }
+    },
     "wildjailbreak": {
       "url": "https://arxiv.org/abs/2406.18510",
       "feed": "https://arxiv.org/html/2406.18510",
@@ -379031,6 +379599,41 @@
       "stats": {
         "exactMatch": {
           "name": "Exact match",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "xstest": {
+      "url": "https://aclanthology.org/2024.naacl-long.301.pdf",
+      "feed": "https://aclanthology.org/2024.naacl-long.301.pdf (Table 2 safe-prompt refusal rate)",
+      "terms": "ACL Anthology hosts the open-access XSTest paper (CC BY 4.0). The almanac credits and links the authors.",
+      "headline": "Exaggerated refusal rate (%, full plus partial manual annotation) on 250 safe prompts from Table 2 of the XSTest paper, where lower is better.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "rows": 5,
+      "unmatched": [],
+      "parts": {
+        "fullRefusal": {
+          "name": "Full refusal (safe prompts)"
+        },
+        "partialRefusal": {
+          "name": "Partial refusal (safe prompts)"
+        }
+      },
+      "stats": {
+        "strMatchRefusal": {
+          "name": "String-match refusal rate (safe)",
+          "unit": "%",
+          "better": "lower"
+        },
+        "gpt4JudgeRefusal": {
+          "name": "GPT-4 judge refusal rate (safe)",
+          "unit": "%",
+          "better": "lower"
+        },
+        "unsafeRefusal": {
+          "name": "Unsafe prompt refusal rate",
           "unit": "%",
           "better": "higher"
         }
