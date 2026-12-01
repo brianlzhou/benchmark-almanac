@@ -5,11 +5,12 @@
 // safety-filter-exempt variant, reported next to the standard run; the asterisk is dropped and the variant
 // becomes the setting. The feed identifies the included benchmarks and the coverage of each score. Legacy V0 (/results/v0/) is a different, non-comparable series and is not read.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { BIO_STATS, bioUsage, type BioUsage } from './biosecbench-refusal.ts';
 import { fetchJson } from '../lib/util.ts';
 
 const FEED = 'https://benchmarks.bio/results/v1/latest.json';
 
-interface Row {
+interface Row extends BioUsage {
   model: string;
   harness?: string;
   overallScorePct?: number;
@@ -26,6 +27,7 @@ const board: Leaderboard = {
   feed: `${FEED} (capabilitiesLeaderboard)`,
   terms: 'JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.',
   stats: {
+    ...BIO_STATS,
     benchmarksCovered: { name: 'Benchmarks covered', unit: 'count' },
   },
   parts: {
@@ -73,7 +75,7 @@ const board: Leaderboard = {
         score: r.overallScorePct,
         harness: r.harness || undefined,
         setting: r.modelVariant || undefined,
-        metrics,
+        ...bioUsage(r, metrics),
       });
     }
     return rows;

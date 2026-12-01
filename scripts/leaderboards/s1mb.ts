@@ -12,7 +12,7 @@ interface S1mbSummary {
   payload: {
     benchmarks: { id: string }[];
     categories: { id: string; benchmarks: string[] }[];
-    models: { run_id: string; model: { id: string; adapter?: string } }[];
+    models: { run_id: string; model: { id: string; adapter?: string; total_params?: number; active_params?: number } }[];
     results: {
       model: number;
       benchmark: number;
@@ -24,6 +24,12 @@ interface S1mbSummary {
 
 const mean100 = (vals: number[]): number => +(vals.reduce((a, b) => a + b, 0) / vals.length * 100).toFixed(2);
 
+function billions(count?: number): number | undefined {
+  if (typeof count !== 'number' || !Number.isSafeInteger(count) || count <= 0) return undefined;
+  const value = count / 1e9;
+  return value < 0.001 ? value : Number(value.toFixed(3));
+}
+
 const board: Leaderboard = {
   benchmark: 's1mb',
   url: 'https://huggingface.co/spaces/hotchpotch/S1MB-leaderboard',
@@ -34,6 +40,7 @@ const board: Leaderboard = {
     japaneseV1: { name: 'Japanese v1', unit: 'score', better: 'higher' },
   },
   stats: {
+    activeParamsB: { name: 'Active parameters', unit: 'billions' },
     englishRawAcc: { name: 'English v1 mean accuracy', unit: '%', better: 'higher', note: 'Unweighted mean raw accuracy across completed English v1 tasks.' },
   },
   async fetch(): Promise<LeaderboardRow[]> {
@@ -74,6 +81,9 @@ const board: Leaderboard = {
       if (!modelId) continue;
 
       const metrics: Record<string, number> = {};
+      const params = billions(entry.model.total_params);
+      const activeParamsB = billions(entry.model.active_params);
+      if (activeParamsB !== undefined) metrics.activeParamsB = activeParamsB;
       if (b.ja.length === jaSet.size && jaSet.size > 0) metrics.japaneseV1 = mean100(b.ja);
       if (b.engAcc.length > 0) metrics.englishRawAcc = mean100(b.engAcc);
 
@@ -83,6 +93,7 @@ const board: Leaderboard = {
 
       rows.push({
         model: modelId,
+        ...(params !== undefined ? { params } : {}),
         score: mean100(b.eng),
         ...(entry.model.adapter ? { setting: entry.model.adapter } : {}),
         ...(link ? { link } : {}),

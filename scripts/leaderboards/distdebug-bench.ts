@@ -12,6 +12,7 @@ interface DistDebugPayload {
   rows: {
     model: string;
     harness: string;
+    weights?: string;
     reasoning_effort?: string;
     attempts_per_bug?: number;
     values: {
@@ -92,6 +93,7 @@ const board: Leaderboard = {
         high: v.block_coverage_ci?.[1],
         date,
         trials: r.attempts_per_bug,
+        ...(r.weights === 'open' || r.weights === 'proprietary' ? { open: r.weights === 'open' } : {}),
         metrics,
       };
     });

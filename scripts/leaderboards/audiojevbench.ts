@@ -18,10 +18,12 @@ const slices = { clean: 'Clean audio', noisy_le5db: 'Noisy (≤ 5 dB SNR)', snr_
 const numeric = ['Capability', 'Intelligence', 'I_public', 'I_sealed', 'Calibration', 'Speed', 'Cost', 'gap',
   'p50_s', 'p95_s', 'p50_adj_s', 'p95_adj_s'] as const;
 type System = Record<typeof numeric[number], number> & { key: string, table: string, composite: {B: number},
-  cost: {usd_per_1000: number}, robustness: Record<string, {acc: number | null}> };
+  n_latency?: number, cost: {usd_per_1000: number}, robustness: Record<string, {acc: number | null}> };
 const board: Leaderboard = {
   benchmark: 'audiojevbench', url, feed,
-  stats: { Capability:{name:'Capability score',unit:'%',better:'higher'}, Intelligence:{name:'Intelligence score',unit:'%',better:'higher'}, I_public:{name:'Public intelligence',unit:'score',better:'higher'}, I_sealed:{name:'Sealed intelligence',unit:'score',better:'higher'}, Calibration:{name:'Calibration score',unit:'%',better:'higher'}, Speed:{name:'Speed score',unit:'%',better:'higher'}, Cost:{name:'Cost score',unit:'%',better:'higher'}, gap:{name:'Robustness gap',unit:'score',better:'lower'}, p50_s:{name:'Median latency',unit:'seconds',better:'lower'}, p95_s:{name:'95th percentile latency',unit:'seconds',better:'lower'}, p50_adj_s:{name:'Adjusted median latency',unit:'seconds',better:'lower'}, p95_adj_s:{name:'Adjusted 95th percentile latency',unit:'seconds',better:'lower'} },
+  stats: { Capability:{name:'Capability score',unit:'%',better:'higher'}, Intelligence:{name:'Intelligence score',unit:'%',better:'higher'}, I_public:{name:'Public intelligence',unit:'score',better:'higher'}, I_sealed:{name:'Sealed intelligence',unit:'score',better:'higher'}, Calibration:{name:'Calibration score',unit:'%',better:'higher'}, Speed:{name:'Speed score',unit:'%',better:'higher'}, Cost:{name:'Cost score',unit:'%',better:'higher'}, gap:{name:'Robustness gap',unit:'score',better:'lower'}, p50_s:{name:'Median latency',unit:'seconds',better:'lower'}, p95_s:{name:'95th percentile latency',unit:'seconds',better:'lower'}, p50_adj_s:{name:'Adjusted median latency',unit:'seconds',better:'lower'}, p95_adj_s:{name:'Adjusted 95th percentile latency',unit:'seconds',better:'lower'},
+    latencySamples: { name: 'Latency samples', unit: 'count', note: 'Number of timed observations used to calculate the latency percentiles.' },
+  },
   chart: {
     title: 'Capability versus cost',
     x: { key: 'cost', label: 'Cost per decision', unit: '$', better: 'lower', log: true },
@@ -38,6 +40,9 @@ const board: Leaderboard = {
       const model = names[r.key.split(' (')[0]] ?? r.key.split(' (')[0];
       if (!model || !Number.isFinite(r.composite.B)) throw new Error('Invalid AudioJevBench system');
       const metrics: Record<string, number> = {};
+      if (typeof r.n_latency === 'number' && Number.isSafeInteger(r.n_latency) && r.n_latency > 0) {
+        metrics.latencySamples = r.n_latency;
+      }
       for (const key of numeric) {
         if (typeof r[key] === 'number') metrics[key] = r[key];
       }
