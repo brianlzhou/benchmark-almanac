@@ -50,6 +50,7 @@ const board: Leaderboard = {
   feed: FEED,
   terms: 'Context Arena publishes this independently run leaderboard and its API feed. The almanac credits and links Context Arena.',
   headline: 'Cumulative average score (%) up to 128K context on 8-needle MRCR v2 from Context Arena.',
+  costPer: 'run',
   aliases: {
     'nvidia/nemotron-3-super-120b-a12b': 'nemotron-3-super',
   },

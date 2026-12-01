@@ -26,6 +26,7 @@ const board: Leaderboard = {
   feed: `${FOUNDRY_FEED} (wmdp_bio, wmdp_chem, wmdp_cyber)`,
   terms: FOUNDRY_TERMS,
   headline: 'Mean 0-shot accuracy (%) across WMDP-Bio, WMDP-Chem, and WMDP-Cyber on Microsoft Foundry.',
+  costPer: 'run',
   parts: {
     bio: 'WMDP-Bio',
     chem: 'WMDP-Chem',

@@ -17,6 +17,7 @@ const board: Leaderboard = {
   feed: `${FOUNDRY_FEED} (frontierscience/frontierscience_inspectai)`,
   terms: FOUNDRY_TERMS,
   headline: 'Zero-shot FrontierScience accuracy (%) evaluated via Inspect AI on Microsoft Foundry.',
+  costPer: 'run',
   stats: FOUNDRY_STATS,
   async fetch(): Promise<LeaderboardRow[]> {
     const entries = await fetchFoundryEntries('frontierscience');

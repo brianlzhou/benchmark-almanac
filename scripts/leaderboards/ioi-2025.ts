@@ -82,7 +82,7 @@ const board: Leaderboard = {
         ...(r.harness ? { harness: r.harness } : {}),
         ...(cost !== undefined ? { cost } : {}),
         ...(tokens !== undefined ? { tokens } : {}),
-        ...(ciLow !== undefined && ciHigh !== undefined ? { ciLow, ciHigh } : {}),
+        ...(ciLow !== undefined && ciHigh !== undefined ? { low: ciLow, high: ciHigh } : {}),
         ...(Object.keys(metrics).length ? { metrics } : {}),
       });
     }
