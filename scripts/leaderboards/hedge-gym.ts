@@ -21,11 +21,13 @@ const board: Leaderboard = {
     const small = s.match(/\| 2020 \| 0\.0352 \| 0\.0173 \|[\s\S]*?\| 2022 \| 0\.0281 \| 0\.0144 \|/);
     const large = s.match(/\| 2020 \| 0\.0263 \| 0\.0219 \|[\s\S]*?\| 2022 \| 0\.0232 \| 0\.0189 \|/);
     if (!small || !large) throw new Error('Hedge Gym README results tables changed');
+    const pooled = s.match(/^\| Real crisis \| Untrained \(4B\) \| Trained, ([1-9]\d*) seeds pooled \|/m);
     const rows: LeaderboardRow[] = [
       { model: 'Qwen3-1.7B', setting: 'untrained', score: (0.0352 + 0.0281) / 2, metrics: { crisis2020: 0.0352, crisis2022: 0.0281 } },
       { model: 'Qwen3-1.7B', setting: 'trained in synthetic worlds', score: (0.0173 + 0.0144) / 2, metrics: { crisis2020: 0.0173, crisis2022: 0.0144 } },
       { model: 'Qwen3-4B', setting: 'untrained', score: (0.0263 + 0.0232) / 2, metrics: { crisis2020: 0.0263, crisis2022: 0.0232 } },
-      { model: 'Qwen3-4B', setting: 'trained in synthetic worlds', score: (0.0219 + 0.0189) / 2, metrics: { crisis2020: 0.0219, crisis2022: 0.0189 } },
+      { model: 'Qwen3-4B', setting: 'trained in synthetic worlds', score: (0.0219 + 0.0189) / 2, metrics: { crisis2020: 0.0219, crisis2022: 0.0189 },
+        ...(pooled ? { trials: Number(pooled[1]) } : {}) },
     ];
     return checked(rows, 4);
   },

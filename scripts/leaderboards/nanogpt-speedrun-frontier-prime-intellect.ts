@@ -6,7 +6,7 @@ import { fetchText } from '../lib/util.ts';
 
 const PAGE = 'https://www.primeintellect.ai/research/nanogpt-speedrun';
 const ORIGIN = 'https://www.primeintellect.ai';
-interface Run { name?: string; label?: string; record?: number; cost?: number; totalTokens?: number; tokens?: number; calls?: number; harness?: string; effort?: string; seed?: string; contract?: string }
+interface Run { name?: string; label?: string; record?: number; cost?: number; totalTokens?: number; tokens?: number; calls?: number; harness?: string; effort?: string; seed?: string; contract?: string; traceId?: string }
 const board: Leaderboard = {
   benchmark: 'nanogpt-speedrun-frontier-prime-intellect', harnesses: 'system', url: PAGE, feed: `${PAGE} (Next.js chunk with embedded runs JSON)`,
   terms: 'Prime Intellect publishes these experiment results in the public research page bundle. Separate score reuse terms are not stated.',
@@ -27,7 +27,9 @@ const board: Leaderboard = {
     const data = JSON.parse(payload) as { runs?: Run[] };
     const rows: LeaderboardRow[] = (data.runs ?? []).flatMap((run) => {
       if (!run.name || typeof run.record !== 'number') return [];
-      return [{ model: run.name, setting: [run.effort, run.seed, run.contract].filter(Boolean).join(', ') || undefined, harness: run.harness, score: run.record, cost: run.cost, tokens: run.tokens ?? run.totalTokens, ...(typeof run.calls === 'number' ? { metrics: { calls: run.calls } } : {}) }];
+      return [{ model: run.name, setting: [run.effort, run.seed, run.contract].filter(Boolean).join(', ') || undefined, harness: run.harness, score: run.record, cost: run.cost, tokens: run.tokens ?? run.totalTokens,
+        ...(run.traceId ? { link: `${PAGE}/traces/${encodeURIComponent(run.traceId)}` } : {}),
+        ...(typeof run.calls === 'number' ? { metrics: { calls: run.calls } } : {}) }];
     });
     if (rows.length < 50) throw new Error(`NanoGPT Speedrun Frontier: ${rows.length} runs, expected at least 50`);
     return rows;

@@ -69,6 +69,7 @@ const board: Leaderboard = {
       if (s2 != null) metrics.subtask2MicroF1 = s2;
       rows.push({
         model: team,
+        ...(cols[0] ? { submitter: cols[0] } : {}),
         score: micro,
         ...(Object.keys(metrics).length ? { metrics } : {}),
       });
