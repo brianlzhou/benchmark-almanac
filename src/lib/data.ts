@@ -106,7 +106,7 @@ export interface BoardPart {
   unit?: string;
   better?: 'higher' | 'lower';
 }
-const lb = JSON.parse(leaderboardsText) as { retrieved: string | null; boards: Record<string, Board>; rows: BoardRow[]; others?: BoardRow[] };
+const lb = JSON.parse(leaderboardsText) as { retrieved: string | null; boards: Record<string, Board>; unread?: Record<string, { since: string; date: string; error: string }>; rows: BoardRow[]; others?: BoardRow[] };
 if (!Array.isArray(lb.rows)) {
   lb.rows = [];
   lb.others = [];
@@ -118,6 +118,8 @@ if (!Array.isArray(lb.rows)) {
 }
 /** Official leaderboards: the boards each benchmark's makers publish, read by scripts/sync-leaderboards.ts. */
 export const LEADERBOARDS = lb.boards;
+export const LEADERBOARDS_RETRIEVED = lb.retrieved;
+export const UNREAD_LEADERBOARDS = lb.unread ?? {};
 
 /** What a board's "±" is, checked against the board's own pages (data/intervals.json). */
 export interface IntervalInfo {
