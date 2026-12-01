@@ -218039,5 +218039,51 @@
       "https://arxiv.org/abs/2608.25939",
       "https://github.com/solis-team/XRepoTest"
     ]
+  },
+  {
+    "id": "fmr-bench-amazon",
+    "name": "FMR-Bench (Amazon)",
+    "aliases": [
+      "FMR-Bench"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Agents complete held-out tasks drawn from across Amazon’s businesses, from retail to chip design. Amazon reports pass@1 and a rubric score for code quality.",
+    "org": "Amazon",
+    "released": "2026-12",
+    "links": {
+      "site": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    "access": "private",
+    "note": "In-house, run by Amazon Frontier Model Research. Its three parts are AI SWE, Ultra Long Horizon and Code Quality. Amazon says the task data is kept out of training. The scoring method is not described, so the scoring field is a guess.",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "ai-swe",
+        "name": "AI SWE",
+        "kind": "part"
+      },
+      {
+        "id": "ultra-long-horizon",
+        "name": "Ultra Long Horizon",
+        "kind": "part"
+      },
+      {
+        "id": "code-quality",
+        "name": "Code Quality",
+        "kind": "part",
+        "unit": "score",
+        "note": "A rubric score."
+      }
+    ],
+    "confidence": "likely",
+    "evidence": [
+      "https://www.aboutamazon.com/amazon-ergo",
+      "https://huggingface.co/Amazon-FMR/Ergo"
+    ]
   }
 ]
