@@ -3,15 +3,15 @@ import type { Leaderboard } from './types.ts';
 import { tables } from '../lib/html.ts';
 import { fetchText } from '../lib/util.ts';
 
-const feed = "https://ageofmoltron.com/leaderboard";
+const feed = "https://moltron.io/leaderboard";
 
 
 const board: Leaderboard = {
   benchmark: "moltron-llm-showdown-1",
   stats: { firstTryValid: { name: 'First-try valid attempts', unit: 'count' }, valid: { name: 'Valid attempts', unit: 'count' }, 'Avg tries to working': { name: 'Average tries to working', unit: 'count', better: 'lower' }, '1st-try rate': { name: 'First-try rate', unit: '%', better: 'higher' }, 'Gen time (working)': { name: 'Generation time for working attempts', unit: 'seconds', better: 'lower' }, 'Gen time (all attempts)': { name: 'Generation time for all attempts', unit: 'seconds', better: 'lower' }, botyp: { name: 'Botyp score', unit: '%', better: 'higher' }, bobest: { name: 'Bobest score', unit: '%', better: 'higher' } },
-  url: "https://ageofmoltron.com/leaderboard",
+  url: "https://moltron.io/leaderboard",
   feed,
-  terms: "The page publishes prompts and standings without an explicit reuse license. https://ageofmoltron.com/leaderboard The robots.txt route returns HTML.",
+  terms: "The page publishes prompts and standings without an explicit reuse license. https://moltron.io/leaderboard The robots.txt route returns HTML.",
   async fetch() {
     const page = (await fetchText(feed)).split(/<section class="ver-panel" data-ver="v1\.0"[^>]*>/)[1]?.split('</section>')[0];
     if (!page) throw new Error('Missing v1.0 standings');

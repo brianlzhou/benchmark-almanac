@@ -4,9 +4,9 @@ import type { Leaderboard } from './types.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 import { text } from '../lib/html.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
-const feed = 'https://euroeval.com/leaderboards/french';
+const feed = 'https://euroeval.com/leaderboards-csv/french_generative.csv';
 export default {
-  benchmark:'orangesum',url:feed,feed,host:'EuroEval',
+  benchmark:'orangesum',url:'https://euroeval.com/leaderboards/french',feed,host:'EuroEval',
   terms:'EuroEval code is MIT licensed. https://github.com/EuroEval/EuroEval',
   stats: { chrf4: { name: 'Character n-gram F-score at order 4', unit: 'score', better: 'higher' } },
   aliases: {
@@ -28,19 +28,11 @@ export default {
   },
 
   async fetch() {
-    const page = await fetchText(feed);
-    const script = page.match(/<script\b[^>]*src="([^"]*\/index-[^"]+\.js)"/)?.[1];
-    if (!script) throw new Error('Missing EuroEval entry script');
-    const url = new URL(script,feed);
-    await new Promise(resolve => setTimeout(resolve,1000));
-    const entry = await fetchText(url.href);
-    const asset = entry.match(/"\/src\/frontend\/csv\/french_generative\.csv"[^}]{0,120}?import\(\x60([^\x60]+)\x60\)/)?.[1];
-    if (!asset) throw new Error('Missing French CSV module');
-    await new Promise(resolve => setTimeout(resolve,1000));
-    const module = await fetchText(new URL(asset,url).href);
-    const data = module.match(/\n(Rank,Model,[^\x60]+)\x60/);
-    if (!data) throw new Error('Missing French leaderboard CSV');
-    const records = parseCsv(data[1]);
+    const csv = await fetchText(feed);
+    const start = csv.indexOf('\nRank,Model,');
+    const body = start >= 0 ? csv.slice(start + 1) : csv.slice(csv.indexOf('Rank,Model,'));
+    if (!body.startsWith('Rank,Model,')) throw new Error('Missing French leaderboard CSV');
+    const records = parseCsv(body);
     const key = Object.keys(records[0] ?? {}).find(k => text(k) === 'orange_sum');
     if (!key) throw new Error('Missing OrangeSum column');
     const rows = records.filter(r => r[key] !== '-' && !/\([^)]*\bval\)$/.test(text(r.Model))).map(r => {
