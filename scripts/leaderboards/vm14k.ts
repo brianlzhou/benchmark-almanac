@@ -15,4 +15,27 @@ const board:Leaderboard={
     passAt1Medium:{name:'Medium pass@1',unit:'%',better:'higher'},
     passAt1Hard:{name:'Hard pass@1',unit:'%',better:'higher'},
   },
-  async fetch(){const ts=paperTables(await paperHtml(URL)).map(grid);const t=ts.find(x=>x.some(r=>r.includes('pass@3'))&&x[1]?.[0]==='Models');if(!t)throw new Error('VM14K table missing');const rows:LeaderboardRow[]=[];for(const r of t.slice(2)){const model=r[0];const score=Number(r[1]);if(!model||model.includes('models')||!Number.isFinite(score))continue;rows.push({model:model.replace(/\s*\[.*$/,'').trim(),score,metrics:{easy:Number(r[2]),medium:Number(r[3]),hard:Number(r[4]),passAt1:Number(r[5]),passAt1Easy:Number(r[6]),passAt1Medium:Number(r[7]),passAt1Hard:Number(r[8])}});}return checked(rows,10);}};export default board;
+  async fetch() {
+    const ts = paperTables(await paperHtml(URL)).map(grid);
+    const t = ts.find(x => x.some(r => r.includes('pass@3')) && x[1]?.[0] === 'Models');
+    if (!t) throw new Error('VM14K table missing');
+    const rows: LeaderboardRow[] = [];
+    let open: boolean | undefined;
+    for (const r of t.slice(2)) {
+      const model = r[0];
+      if (model && r.every(cell => cell === model)) {
+        if (model === 'Closed-source models') open = false;
+        else if (model === 'Open-source models' || model === 'Open-source medical specialized models') open = true;
+        else open = undefined;
+        continue;
+      }
+      const score = Number(r[1]);
+      if (!model || model.includes('models') || !Number.isFinite(score)) continue;
+      rows.push({ model: model.replace(/\s*\[.*$/, '').trim(), score, open,
+        metrics: { easy: Number(r[2]), medium: Number(r[3]), hard: Number(r[4]), passAt1: Number(r[5]),
+          passAt1Easy: Number(r[6]), passAt1Medium: Number(r[7]), passAt1Hard: Number(r[8]) } });
+    }
+    return checked(rows, 10);
+  },
+};
+export default board;

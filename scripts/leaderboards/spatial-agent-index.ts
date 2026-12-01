@@ -58,6 +58,9 @@ const board: Leaderboard = {
     visionAgents: { name: 'Vision agents' },
     textAndVision: { name: 'Spatial Agent Index (text and vision)' },
   },
+  stats: {
+    turns: { name: 'Average turns', unit: 'count', better: 'lower', note: 'Average agent turns per task.' },
+  },
   async fetch(): Promise<LeaderboardRow[]> {
     const html = await fetchText(URL);
     const allTables = tables(html);
@@ -99,6 +102,19 @@ const board: Leaderboard = {
       }
     }
 
+    const turnsByKey = new Map<string, number>();
+    const turnsTable = allTables.find(([header]) =>
+      header?.some((c) => c.text === 'Model') && header.some((c) => c.text === 'Turns'));
+    if (turnsTable) {
+      const modelColumn = turnsTable[0].findIndex((c) => c.text === 'Model');
+      const turnsColumn = turnsTable[0].findIndex((c) => c.text === 'Turns');
+      for (const cells of turnsTable.slice(1)) {
+        const entry = parseEntry(cells[modelColumn]?.text ?? '');
+        const turns = num(cells[turnsColumn]?.text);
+        if (entry.model && turns !== undefined) turnsByKey.set(entryKey(entry), turns);
+      }
+    }
+
     const headers = main[0].map((c) => c.text.toLowerCase());
     const iModel = headers.indexOf('model');
     const iTextOnly = headers.findIndex((h) => h.includes('spatial agent index: text only'));
@@ -133,6 +149,8 @@ const board: Leaderboard = {
         if (v != null) metrics[k] = v;
       }
       const cost = costByKey.get(key);
+      const turns = turnsByKey.get(key);
+      if (turns !== undefined) metrics.turns = turns;
       const tokens = tokensByKey.get(key);
       rows.push({
         model: e.model,
