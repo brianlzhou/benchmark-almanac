@@ -5,7 +5,7 @@ import { fetchJson } from '../lib/util.ts';
 
 const ENV_ID = 'soy0a3et0kgsfyl2floaetn5';
 const PAGE = 'https://app.primeintellect.ai/dashboard/environments/pandelis/zerolang-editing/evals';
-const FEED = `https://app.primeintellect.ai/api/trpc/environments.getEvaluationsFromMongoDB?input=${encodeURIComponent(JSON.stringify({ json: { environmentId: ENV_ID, skip: 0, limit: 100 } }))}`;
+const FEED = `https://app.primeintellect.ai/api/trpc/environments.getEvaluations?input=${encodeURIComponent(JSON.stringify({ json: { environmentId: ENV_ID, skip: 0, limit: 100 } }))}`;
 
 interface EvalEntry {
   _id: string;
