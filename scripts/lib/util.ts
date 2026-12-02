@@ -17,7 +17,10 @@ export function writeJson(path: string, value: unknown) {
 /** Loose match key: "SWE-bench Verified" and "SWE Bench verified" meet; versions stay apart. */
 export function key(name: string): string {
   return name
+    // compatibility forms become plain ones: subscript and superscript digits ("π₀.₅", "π³"), full-width letters
+    .normalize('NFKC')
     .toLowerCase()
+    .replace(/π/g, 'pi')
     .replace(/&/g, 'and')
     .replace(/\+/g, 'plus')
     .replace(/τ/g, 'tau')

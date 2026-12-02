@@ -3,44 +3,50 @@
 import type { BoardPart, Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
 import { fetchJson } from '../util.ts';
 
-const FEED = 'https://allenai.github.io/vla-evaluation-harness/leaderboard/leaderboard.json';
+const FEED = 'https://allenai.github.io/vla-evaluation-harness/leaderboard/data.json';
 const URL = 'https://allenai.github.io/vla-evaluation-harness/leaderboard/';
 
-interface VlaEntry {
-  model?: string;
-  display_name?: string;
-  name_in_paper?: string;
-  benchmark: string;
-  overall_score: number | null;
-  suite_scores?: Record<string, number | null>;
-  task_scores?: Record<string, number | null>;
-  reported_paper?: string | null;
-  weight_type?: string | null;
-  params?: number | null;
+// Since December 2026 the harness collects each model's reported scores from many papers. For each metric it gives
+// the median over those papers (the number its page shows), the count of papers, and the number from the model's own
+// paper when there is one.
+interface VlaMetric {
+  median: number | null;
+  papers?: number;
+  first_party?: number | null;
+  /** Each reporting paper's arXiv id and its number. */
+  reports?: Record<string, number>;
+}
+
+interface VlaModel {
+  name: string;
+  /** The model's own paper (an arXiv id), which may not be the paper that reports a given score. */
+  paper?: string | null;
+  metrics: Record<string, VlaMetric | undefined>;
 }
 
 interface VlaPayload {
-  last_updated?: string;
-  results: VlaEntry[];
+  generated?: string;
+  benchmarks: Record<string, { name: string; metrics: string[] }>;
+  models: Record<string, Record<string, VlaModel>>;
 }
 
 export interface VlaPartSpec {
-  /** Key in `suite_scores` or `task_scores` from the harness JSON. */
+  /** The metric key in the harness JSON. */
   sourceKey: string;
   /** Plain English label declared in `Leaderboard.parts`. */
   name: string;
-  /** Whether to read from `suite_scores` or `task_scores`. */
+  /** Where the old harness file kept it. The new file has one flat list of metrics, so this is only a label. */
   source: 'suite' | 'task';
 }
 
 export interface VlaBoardOptions {
   benchmark: string;
-  /** Exact `benchmark` key inside `leaderboard.json`. */
+  /** Exact benchmark key inside the harness's `data.json`. */
   vlaBenchmark: string;
   headline?: string;
   /**
-   * When set, uses `suite_scores[headlineSuite]` as the headline score instead of `overall_score`.
-   * Used for suite-only boards such as Kinetix where the harness intentionally leaves `overall_score` null.
+   * When set, uses this metric as the headline score instead of `overall`.
+   * Used for boards such as Kinetix where the harness leaves `overall` empty for most entries.
    */
   headlineSuite?: string;
   /** Static mapping of metric key to source key and plain English part label. */
@@ -57,16 +63,8 @@ function loadPayload(): Promise<VlaPayload> {
   return cached;
 }
 
-function cleanLink(raw: string | null | undefined): string | undefined {
-  if (!raw) return undefined;
-  const trimmed = raw.trim();
-  return /^https?:\/\/\S+$/.test(trimmed) ? trimmed : undefined;
-}
-
-function formatWeightType(wt: string | null | undefined): string | undefined {
-  if (wt === 'shared') return 'Shared weights';
-  if (wt === 'finetuned') return 'Finetuned';
-  return undefined;
+function arxivLink(ids: string[]): string | undefined {
+  return ids.length === 1 && /^\d{4}\.\d{4,5}$/.test(ids[0]) ? `https://arxiv.org/abs/${ids[0]}` : undefined;
 }
 
 export function vlaEvalHarnessBoard(opts: VlaBoardOptions): Leaderboard {
@@ -81,46 +79,38 @@ export function vlaEvalHarnessBoard(opts: VlaBoardOptions): Leaderboard {
     url: URL,
     feed: FEED,
     terms: 'The AllenAI VLA Evaluation Harness publishes its benchmark leaderboard as a public JSON file in its open-source repository.',
+    stats: { papers: { name: 'Papers', unit: 'count', note: 'How many papers report this score. The board gives the median over them.' } },
     ...(opts.headline ? { headline: opts.headline } : {}),
     parts,
     async fetch(): Promise<LeaderboardRow[]> {
       const payload = await loadPayload();
-      if (!Array.isArray(payload.results)) {
-        throw new Error('Unexpected VLA Evaluation Harness payload: missing results array');
+      const models = payload.models?.[opts.vlaBenchmark];
+      if (!payload.benchmarks?.[opts.vlaBenchmark] || !models) {
+        throw new Error(`VLA Evaluation Harness data has no benchmark ${opts.vlaBenchmark}`);
       }
+      const value = (m: VlaMetric | undefined) => (typeof m?.median === 'number' && Number.isFinite(m.median) ? m.median : undefined);
 
       const rows: LeaderboardRow[] = [];
-      for (const entry of payload.results) {
-        if (entry.benchmark !== opts.vlaBenchmark) continue;
+      for (const entry of Object.values(models)) {
+        const head = entry.metrics[opts.headlineSuite ?? 'overall'];
+        const score = value(head);
+        if (score === undefined) continue;
+        const model = entry.name?.trim();
+        if (!model) continue;
 
-        const score = opts.headlineSuite
-          ? entry.suite_scores?.[opts.headlineSuite]
-          : entry.overall_score;
-        if (typeof score !== 'number' || !Number.isFinite(score)) continue;
-
-        const rawModel = (entry.display_name || entry.name_in_paper || entry.model || '').trim();
-        if (!rawModel) continue;
-        const fromMatch = rawModel.match(/\s*\((from [^)]+)\)$/);
-        const model = fromMatch ? rawModel.slice(0, fromMatch.index).trim() : rawModel;
-        const setting = [formatWeightType(entry.weight_type), fromMatch?.[1]].filter(Boolean).join(', ') || undefined;
-
+        // the page shows the median over every paper that reports the model, and says how many there are
         const metrics: Record<string, number> = {};
+        if (head?.papers) metrics.papers = head.papers;
         for (const [metricKey, spec] of Object.entries(opts.partSpecs)) {
-          const bag = spec.source === 'suite' ? entry.suite_scores : entry.task_scores;
-          const val = bag?.[spec.sourceKey];
-          if (typeof val === 'number' && Number.isFinite(val)) {
-            metrics[metricKey] = val;
-          }
+          const val = value(entry.metrics[spec.sourceKey]);
+          if (val !== undefined) metrics[metricKey] = val;
         }
 
         rows.push({
           model,
           score,
-          setting,
-          link: cleanLink(entry.reported_paper),
-          ...(typeof entry.params === 'number' && Number.isFinite(entry.params) && entry.params > 0
-            ? { params: entry.params }
-            : {}),
+          // the source of the number, when one paper gives it. `entry.paper` is the model's own paper, which may not report this test.
+          link: arxivLink(Object.keys(head?.reports ?? {})),
           ...(Object.keys(metrics).length ? { metrics } : {}),
         });
       }

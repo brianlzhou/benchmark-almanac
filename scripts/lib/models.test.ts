@@ -28,7 +28,14 @@ test('"non-reasoning" and "no reasoning" keep the whole label', () => {
 });
 
 test('names with no ASCII letters or digits never match', () => {
-  assert.equal(resolve('π₀.₅'), null);
+  assert.equal(resolve('★★★'), null);
+  assert.equal(resolve('—'), null);
+});
+
+test('subscript digits and π read as plain ones', () => {
+  assert.equal(resolve('π₀')?.id, 'pi0');
+  assert.equal(resolve('π₀.₅')?.id, 'pi0-5');
+  assert.equal(resolve('π0.5')?.id, 'pi0-5');
 });
 
 test('an alias to a model that does not exist is skipped', () => {
