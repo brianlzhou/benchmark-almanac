@@ -176,6 +176,7 @@ interface HfModel {
   id: string;
   author?: string;
   createdAt?: string;
+  lastModified?: string;
   pipeline_tag?: string;
   tags?: string[];
   trendingScore?: number;
@@ -183,7 +184,7 @@ interface HfModel {
   safetensors?: { total?: number };
   cardData?: { license?: string; license_name?: string };
 }
-const EXPAND = ['createdAt', 'pipeline_tag', 'tags', 'safetensors', 'cardData', 'trendingScore', 'likes'].map((e) => `expand[]=${e}`).join('&');
+const EXPAND = ['createdAt', 'lastModified', 'pipeline_tag', 'tags', 'safetensors', 'cardData', 'trendingScore', 'likes'].map((e) => `expand[]=${e}`).join('&');
 
 /** A Hugging Face repo as a find, or nothing when it is a copy, another account's fine-tune or an untracked task. */
 function hfFind(m: HfModel): Found | undefined {
@@ -206,20 +207,38 @@ function hfFind(m: HfModel): Found | undefined {
 /**
  * New repos from the Hugging Face accounts of the labs we catalog, once 25 people have liked one. Big labs also
  * publish many research artifacts, and likes tell a release from those within a day or two.
+ *
+ * A lab can make a repo months before launch and keep it private: Google made google/cellgemma-e4b in September
+ * 2026 and opened it on 2026-12-01. Its creation date is old, so the account's recently changed repos are read too,
+ * and one we have never listed counts as new. The first run of an account only records what it lists.
  */
 export async function hfLabs(x: ModelReader) {
-  for (const org of x.hfAccounts) {
-    const list = await x.r.json<HfModel[]>(`https://huggingface.co/api/models?author=${encodeURIComponent(org)}&sort=createdAt&direction=-1&limit=20&${EXPAND}`).catch((e: Error) => {
+  const list = (org: string, sort: string) =>
+    x.r.json<HfModel[]>(`https://huggingface.co/api/models?author=${encodeURIComponent(org)}&sort=${sort}&direction=-1&limit=20&${EXPAND}`).catch((e: Error) => {
       x.r.note(`${org}: ${e.message}`);
       return [] as HfModel[];
     });
+  for (const org of x.hfAccounts) {
+    const made = await list(org, 'createdAt');
     x.r.read();
-    for (const m of list) {
+    for (const m of made) {
       if ((m.createdAt ?? '').slice(0, 10) < x.from) break;
       if ((m.likes ?? 0) < 25) continue;
       const f = hfFind(m);
       if (f) x.add(f, { source: `Hugging Face (${org})`, kind: 'hf-lab', url: f.url });
     }
+    await new Promise((r) => setTimeout(r, 200));
+    const changed = await list(org, 'lastModified');
+    const k = `hf:${org}`;
+    const prev = x.seen[k] ? new Set(x.seen[k]) : null;
+    for (const m of changed) {
+      if (!prev || prev.has(m.id) || (m.createdAt ?? '').slice(0, 10) >= x.from) continue;
+      if ((m.lastModified ?? '').slice(0, 10) < x.from || (m.likes ?? 0) < 25) continue;
+      const f = hfFind(m);
+      if (f) x.add({ ...f, created: m.lastModified?.slice(0, 10) }, { source: `Hugging Face (${org})`, kind: 'hf-lab', url: f.url });
+    }
+    // every repo either list has shown, newest last, so an old repo that changes later is not news
+    x.seen[k] = [...new Set([...(x.seen[k] ?? []), ...made.map((m) => m.id), ...changed.map((m) => m.id)])].slice(-500);
     await new Promise((r) => setTimeout(r, 200));
   }
 }
@@ -352,15 +371,19 @@ const LAUNCH_TITLE = /^(?:introducing|announcing|meet|releasing|launching|presen
 /**
  * The model a launch post names: "Introducing Inkling 2 Small", "Inkling: Our Open-Weights Model", or failing that
  * the first model its opening paragraphs say they release. The page must talk about a model, and the name must
- * carry a version or size unless the title itself says model.
+ * carry a version or size unless the title or the lead calls it a model. A title that launches two models
+ * ("Introducing Gemini 4 Live & Gemini 4 Live Translate") gives the first.
  */
 export function launchedModel(title: string, lead: string): string | undefined {
   if (!MODEL_WORD.test(lead)) return undefined;
   const t = title.replace(/\s*[|–—]\s*[^|–—]*$/, '').trim();
   const intro = t.match(LAUNCH_TITLE)?.[1];
   const colon = t.match(/^([^:]{2,40}):\s*(.+)$/);
-  let name = intro?.replace(/[:,]\s.*$/, '').trim() ?? (colon && MODEL_WORD.test(colon[2]) ? colon[1].trim() : undefined);
-  if (name && !/\d/.test(name) && !MODEL_WORD.test(t)) name = undefined;
+  const head = colon?.[1].trim();
+  // "CellGemma: Predicting cell responses…" says model only in the lead: "we're releasing CellGemma, our open model"
+  const called = !!head && new RegExp(`\\b${head.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:,| is| was)\\s+(?:a|an|our|the|its)\\s+(?:[\\w-]+\\s+){0,4}models?\\b`, 'i').test(lead);
+  let name = intro?.replace(/[:,]\s.*$/, '').replace(/\s+(?:&|and)\s.*$/, '').trim() ?? (colon && (MODEL_WORD.test(colon[2]) || called) ? head : undefined);
+  if (name && !/\d/.test(name) && !MODEL_WORD.test(t) && !called) name = undefined;
   if (name && (name.length > 40 || NOT_NAME.test(name) || LABEL.test(name) || names(name).length)) name = undefined;
   return name ?? (VERB.test(t) || intro ? modelMentions(lead.slice(0, 2000))[0]?.name : undefined);
 }
