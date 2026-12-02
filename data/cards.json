@@ -53712,5 +53712,90 @@
         "as_written": "Briefcase-AA 1.1 Elo, quoted from an independently run public leaderboard"
       }
     ]
+  },
+  {
+    "id": "cognition-swe-2-1-2026-11-24",
+    "lab": "cognition",
+    "model": "swe-2-1",
+    "date": "2026-11-24",
+    "title": "Introducing SWE-2.1 (Cognition blog)",
+    "url": "https://cognition.com/blog/swe-2-1",
+    "tier": "flagship",
+    "notes": "Scores come from the two printed tables. Cognition uses upstream or self-reported scores when they exist and otherwise its own framework, and runs its SWE models in the Devin CLI harness. A simulated clock charges one second per call plus a fixed time per output token. ProgramBench uses a 250k-token context with up to three compactions. ExploitGym flag capture, which also counts real exploits of unintended vulnerabilities, is 44.8. SWE-2.1 is trained with pure reinforcement learning on Kimi K3. SWE-2.1 Ultrafast is the same model served on Cerebras at about 600 tokens per second, and SWE-2.1 Cyber, a version with looser safeguards, runs Devin Security scans. It is free on Devin Desktop and CLI through December 8.",
+    "results": [
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 50.0,
+        "unit": "%",
+        "as_written": "Terminal-Bench 4.1"
+      },
+      {
+        "benchmark": "frontiercode-2-0",
+        "score": 41.3,
+        "unit": "%",
+        "as_written": "FrontierCode 2.0"
+      },
+      {
+        "benchmark": "programbench",
+        "measure": "almost",
+        "score": 44.0,
+        "unit": "%",
+        "as_written": "ProgramBench, tasks passing at least 95% of tests"
+      },
+      {
+        "benchmark": "swe-atlas",
+        "score": 71.0,
+        "unit": "%",
+        "as_written": "SWE-Atlas QA"
+      },
+      {
+        "benchmark": "swe-marathon-1-2",
+        "score": 54.9,
+        "unit": "%",
+        "as_written": "SWE Marathon v1.2"
+      },
+      {
+        "benchmark": "exploitbench",
+        "score": 80.0,
+        "unit": "%",
+        "as_written": "ExploitBench, union of flags over five runs, 3-hour simulated clock"
+      },
+      {
+        "benchmark": "exploitgym",
+        "score": 27.3,
+        "unit": "%",
+        "as_written": "ExploitGym Success, pass@1 over 869 tasks, 6-hour timeout, mitigations disabled, upstream agent-as-a-judge"
+      },
+      {
+        "benchmark": "cwe-bench-2",
+        "score": 65.8,
+        "unit": "%",
+        "as_written": "CWE-Bench v2 Public"
+      }
+    ]
+  },
+  {
+    "id": "google-gemini-4-live-2026-12-02",
+    "lab": "google",
+    "model": "gemini-4-live",
+    "date": "2026-12-02",
+    "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate (Google blog)",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "tier": "mid",
+    "notes": "Scores are chart labels from the evals methodology PDF (deepmind.google/models/evals-methodology/gemini-4-live), run on production checkpoints at pass@1 with high thinking. Artificial Analysis ran Tau Voice V2. ProactiveVideoQA covers only the WEB and EGO subsets (82.7% of turns), with synthesized audio for the text prompts. Gemini 4 Live also scores 0.620 Global IA-QTF1 on OmniInteract, which the catalog does not list yet, and starts its first audio in 0.39 seconds on Big Bench Audio. Its Big Bench Audio accuracy is a scatter point without a printed value. Gemini 4 Live Translate’s scores on Google’s 1,500-segment test (FLORAS, ACL 60/60 and MCIF) are not recorded because the catalog has no record for that test. The model card says both models build mainly on Gemini 3 Pro.",
+    "results": [
+      {
+        "benchmark": "tau-voice",
+        "score": 79.6,
+        "unit": "%",
+        "as_written": "Tau Voice V2 Accuracy, AA reported, High"
+      },
+      {
+        "benchmark": "proactive-videoqa",
+        "score": 49.8,
+        "unit": "score",
+        "as_written": "ProactiveVideoQA PAUC@0.5, WEB and EGO subsets, High"
+      }
+    ]
   }
 ]
