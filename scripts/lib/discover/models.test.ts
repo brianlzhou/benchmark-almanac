@@ -8,9 +8,14 @@ test("a lab's launch post names its model", () => {
   assert.equal(launchedModel('Introducing Inkling 2 Small', lead), 'Inkling 2 Small');
   assert.equal(launchedModel('Inkling: Our Open-Weights Model', 'Inkling is our first open-weights model.'), 'Inkling');
   assert.equal(launchedModel('Introducing SWE-2 Flash | Cognition', 'SWE-2 Flash is a coding model.'), 'SWE-2 Flash');
+  // a title with no model word, when the lead calls the name a model
+  assert.equal(launchedModel('CellGemma: Predicting cell responses to treatments', "Today we're releasing CellGemma, our open foundation model for cell biology."), 'CellGemma');
+  // two models in one title: the first
+  assert.equal(launchedModel('Introducing Gemini 4 Live & Gemini 4 Live Translate', 'Gemini 4 Live is our real-time voice model.'), 'Gemini 4 Live');
   // a product or a research post is not a model launch
   assert.equal(launchedModel('One Year of Tinker: Turning Your Expertise into Custom Models', 'Tinker turned one this month.'), undefined);
   assert.equal(launchedModel('Announcing Safety Research Grants', 'We fund research on model safety.'), undefined);
+  assert.equal(launchedModel('Antigravity: Our agentic development platform', 'Antigravity, our agentic development platform, runs on Gemini models.'), undefined);
 });
 
 test('a news index page gives each post with its title and date', () => {
