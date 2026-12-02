@@ -1,7 +1,8 @@
 // Shared reader for Prime Intellect Environments Hub evaluations.
-// Prime Intellect's list query (getEvaluationsFromMongoDB) began filtering to show_on_leaderboard=true on 2026-11-26,
-// hiding older public runs that remain publicly accessible by id via getEvaluationByIdFromMongoDB (and per-sample
-// metrics via getEvaluationResultsPaginated). This helper merges both so new leaderboard runs are picked up live
+// Prime Intellect's list query (getEvaluations) began filtering to show_on_leaderboard=true on 2026-11-26,
+// hiding older public runs that remain publicly accessible by id via getEvaluationById (and per-sample
+// metrics via getEvaluationResultsPaginated). The two queries were named getEvaluationsFromMongoDB and
+// getEvaluationByIdFromMongoDB until December 2026. This helper merges both so new leaderboard runs are picked up live
 // while existing public runs keep their full scores and metrics.
 import { fetchJson } from '../util.ts';
 
@@ -9,10 +10,10 @@ const API = 'https://app.primeintellect.ai/api/trpc/environments.';
 const META_SAMPLE_KEYS = new Set(['id', 'example_id', 'rollout_number', 'prompt', 'completion', 'answer', 'reward', 'numSteps', 'totalTime', 'info', 'trace_id']);
 
 export const primeListFeed = (environmentId: string, skip = 0) =>
-  API + 'getEvaluationsFromMongoDB?input=' + encodeURIComponent(JSON.stringify({ json: { environmentId, skip, limit: 100 } }));
+  API + 'getEvaluations?input=' + encodeURIComponent(JSON.stringify({ json: { environmentId, skip, limit: 100 } }));
 
 export const primeByIdFeed = (environmentId: string, evaluationId: string) =>
-  API + 'getEvaluationByIdFromMongoDB?input=' + encodeURIComponent(JSON.stringify({ json: { environmentId, evaluationId } }));
+  API + 'getEvaluationById?input=' + encodeURIComponent(JSON.stringify({ json: { environmentId, evaluationId } }));
 
 export const primeResultsFeed = (environmentId: string, evaluationId: string, page = 1, limit = 100) =>
   API + 'getEvaluationResultsPaginated?input=' + encodeURIComponent(JSON.stringify({ json: { environmentId, evaluationId, page, limit, grouped: false } }));
@@ -29,7 +30,7 @@ type PrimeWithMetrics = PrimeBaseEvaluation & {
   metadata?: { avg_metrics?: Record<string, number> };
 };
 
-/** Compute mean per-sample metric columns when getEvaluationByIdFromMongoDB omits detailedMetrics/avg_metrics. */
+/** Compute mean per-sample metric columns when getEvaluationById omits detailedMetrics/avg_metrics. */
 async function sampleMetricMeans(environmentId: string, evaluationId: string): Promise<Record<string, number>> {
   const sums = new Map<string, number>();
   const counts = new Map<string, number>();

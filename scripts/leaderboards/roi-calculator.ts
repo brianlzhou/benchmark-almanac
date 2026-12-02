@@ -7,7 +7,7 @@ import { checked } from '../lib/boards/arxiv-span-tables.ts';
 const url = 'https://app.primeintellect.ai/dashboard/environments/dsm/roi-calculator/evals';
 const environmentId = 'oyjxmwsnqvbtgqikgxf1iktv';
 function pageUrl(skip: number) {
-  const endpoint = new URL('https://app.primeintellect.ai/api/trpc/environments.getEvaluationsFromMongoDB');
+  const endpoint = new URL('https://app.primeintellect.ai/api/trpc/environments.getEvaluations');
   endpoint.searchParams.set('input', JSON.stringify({ json: { environmentId, skip, limit: 100 } }));
   return endpoint.href;
 }
