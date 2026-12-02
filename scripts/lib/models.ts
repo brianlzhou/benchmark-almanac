@@ -51,7 +51,7 @@ export function makeResolver(extra: Record<string, string> = {}) {
   const withSetting = new Map<string, Resolved>();
   for (const m of models) for (const [n, setting] of Object.entries(m.settingAliases ?? {})) if (key(n)) withSetting.set(key(n), { id: m.id, setting, variant: true });
   // an importer's own aliases. One that points at a model we do not have is dropped, so it cannot write rows
-  // for a nonexistent id. A name with no ASCII letters or digits ("π₀.₅") keys to "" and is never looked up.
+  // for a nonexistent id. A name with no ASCII letters or digits keys to "" and is never looked up.
   const ids = new Set(models.map((m) => m.id));
   const extraKeys = new Map<string, string>();
   for (const [n, id] of Object.entries(extra)) {
