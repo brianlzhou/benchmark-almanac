@@ -328,11 +328,17 @@ export function hubStageA(slug: string, description: string): number {
 const NON_SITE_URL =
   /^https?:\/\/(?:[\w-]+\.)?(?:x\.com|twitter\.com|bsky\.app|arxiv\.org|openreview\.net|reddit\.com|news\.ycombinator\.com)\/|^https?:\/\/huggingface\.co\/papers\/|\/content\//i;
 const hasSite = (url: string) => /^https?:\/\//i.test(url) && !NON_SITE_URL.test(url);
+// Hosted evaluation platforms and benchmark hubs: linking a runnable eval or live board on one of these earns an extra
+// platform signal even when first discovered on X or in a paper (before a registry reader crawls it).
+const EVAL_PLATFORM =
+  /^https?:\/\/(?:[\w-]+\.)?(?:kaggle\.com\/benchmarks|harborframework\.com|primeintellect\.ai|tinker\.thinkingmachines\.ai|thinkingmachines\.ai\/tinker|huggingface\.co\/(?:datasets|spaces)\/|inspect\.ai-safety-institute\.org\.uk|fireworks\.ai\/specialized-intelligence-index|vals\.ai\/benchmarks|lmarena\.ai|arena\.ai|epoch\.ai\/benchmarks|crfm\.stanford\.edu\/helm|rank\.opencompass\.org\.cn|github\.com\/(?:UKGovernmentBEIS\/inspect_evals|laude-institute\/harbor|open-compass\/|EleutherAI\/lm-evaluation-harness))/i;
+const hasEvalPlatform = (c: Candidate) => EVAL_PLATFORM.test(c.url) || (!!c.repo && EVAL_PLATFORM.test(c.repo));
 
 export function stageB(c: Candidate): number {
   let s = 0;
   if (c.stageA >= 5) s += 3;
   if (c.repo || c.url.includes('huggingface.co/datasets') || hasSite(c.url) || c.curated.length) s += 2;
+  if (!c.registries.length && hasEvalPlatform(c)) s += 2;
   if (c.general) s += 2;
   if (c.niche) s -= 3;
   if (KNOWN_ORGS.test(`${c.org ?? ''} ${c.repo ?? ''}`)) s += 2;

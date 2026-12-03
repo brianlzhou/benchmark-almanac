@@ -74,4 +74,9 @@ test('Stage B promotes benchmark launches with dedicated sites or strong tractio
   assert.ok(stageB(cand({ name: 'Inference Arena', url: 'https://x.com/my_cat_can_code/status/2128203717522641218', upvotes: 38 })) < 8);
   // Generic /content/ marketing articles without traction stay on watch even from a known org
   assert.ok(stageB(cand({ name: 'AI Evaluation Framework', org: 'Vals AI', url: 'https://www.vals.ai/content/ai-evaluation-framework', feeds: ['Vals AI site'] })) < 8);
+  // Benchmarks hosted on eval platforms (Kaggle Benchmarks, Harbor, Prime Intellect, Tinker, HF Spaces) earn the platform bonus
+  assert.ok(stageB(cand({ name: 'KaggleEval', url: 'https://www.kaggle.com/benchmarks/org/eval', upvotes: 0 })) >= 9);
+  assert.ok(stageB(cand({ name: 'HarborEval', url: 'https://hub.harborframework.com/datasets/org/eval', upvotes: 0 })) >= 9);
+  assert.ok(stageB(cand({ name: 'TinkerEval', url: 'https://thinkingmachines.ai/tinker/evals/foo', upvotes: 0 })) >= 9);
+  assert.ok(stageB(cand({ name: 'PrimeEval', url: 'https://app.primeintellect.ai/dashboard/environments/org/eval', upvotes: 0 })) >= 9);
 });
