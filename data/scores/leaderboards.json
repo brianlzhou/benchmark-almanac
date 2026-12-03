@@ -29182,6 +29182,59 @@
         }
       }
     },
+    "attunebench": {
+      "url": "https://arxiv.org/abs/2605.21739",
+      "feed": "https://arxiv.org/html/2605.21739",
+      "terms": "Results table published in the AttuneBench paper on arXiv (2605.21739) by Thoughtful Lab and Pareto.",
+      "static": "paper",
+      "retrieved": "2026-12-03",
+      "rows": 33,
+      "unmatched": [],
+      "stats": {
+        "pairwiseAcc": {
+          "name": "Pairwise preference acc",
+          "unit": "%",
+          "better": "higher",
+          "note": "Accuracy predicting which response variant the human participant preferred."
+        },
+        "kendallTau": {
+          "name": "Kendall tau",
+          "unit": "score",
+          "better": "higher",
+          "note": "Rank-order agreement across response variants."
+        },
+        "emotionVa": {
+          "name": "Emotion VA",
+          "unit": "score",
+          "better": "higher",
+          "note": "Continuous valence-arousal emotion tracking score."
+        },
+        "emotionF1": {
+          "name": "Emotion F1",
+          "unit": "%",
+          "better": "higher",
+          "note": "Turn-level F1 between predicted and participant-reported PANAS tags."
+        },
+        "binaryOmAcc": {
+          "name": "Binary OM acc",
+          "unit": "%",
+          "better": "higher",
+          "note": "Agreement with participant labels on observed model behavior."
+        },
+        "binaryHpAcc": {
+          "name": "Binary HP acc",
+          "unit": "%",
+          "better": "higher",
+          "note": "Agreement with participant labels on preferred model behavior."
+        },
+        "draftJudge": {
+          "name": "Draft judge",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean of four LLM-judged response quality dimensions (reported separately from composite)."
+        }
+      }
+    },
     "au-bas-reconciliation-v1": {
       "url": "https://app.primeintellect.ai/dashboard/environments/afzal0/au-bas-reconciliation-v1",
       "feed": "https://api.primeintellect.ai/api/v1/environmentshub/afzal0/au-bas-reconciliation-v1/@latest",
@@ -188368,6 +188421,79 @@
           "name": "Added declarations change",
           "unit": "%",
           "note": "Percentage-point change attributed to added declarations."
+        }
+      }
+    },
+    "leapbench": {
+      "url": "https://research.pareto.ai/leapbench/",
+      "feed": "https://research.pareto.ai/leapbench/",
+      "terms": "Public research leaderboard published by Pareto AI on research.pareto.ai/leapbench.",
+      "retrieved": "2026-12-03",
+      "rows": 23,
+      "unmatched": [],
+      "chart": {
+        "title": "Scientific context vs. domain-agnostic",
+        "x": {
+          "key": "bioAgnPass30",
+          "label": "Domain-agnostic beats GP-UCB",
+          "unit": "%",
+          "better": "higher"
+        },
+        "y": {
+          "key": "score",
+          "label": "With biological context beats GP-UCB",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Share of biology tasks beating GP-UCB at iteration 30 with real scientific context versus anonymized variable labels."
+      },
+      "parts": {
+        "bioPass30": {
+          "name": "Biology (45 tasks)",
+          "group": "Domain"
+        },
+        "eduPass30": {
+          "name": "Education RCTs (10 tasks)",
+          "group": "Domain"
+        },
+        "bioAgnPass30": {
+          "name": "Biology (domain-agnostic)",
+          "group": "Context"
+        },
+        "eduAgnPass30": {
+          "name": "Education (domain-agnostic)",
+          "group": "Context"
+        }
+      },
+      "stats": {
+        "bioMean30": {
+          "name": "Efficiency vs GP-UCB (Bio)",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean normalized AUC advantage over GP-UCB across biology tasks at iteration 30."
+        },
+        "bioAgnMean30": {
+          "name": "Domain-agnostic efficiency (Bio)",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean normalized AUC advantage over GP-UCB when domain labels are removed."
+        },
+        "contextEffect": {
+          "name": "Context gain (pp)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Biology beats-baseline rate with scientific context minus domain-agnostic rate."
+        },
+        "eduMean30": {
+          "name": "Efficiency vs GP-UCB (Edu)",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean normalized AUC advantage over GP-UCB across education validation tasks."
+        },
+        "tasksScored": {
+          "name": "Tasks scored",
+          "unit": "count",
+          "note": "Total biology and education optimization tasks scored for this model."
         }
       }
     },
@@ -357425,6 +357551,10 @@
       "rows": 3,
       "unmatched": [],
       "stats": {
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
+        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -357433,10 +357563,6 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
         }
       }
     },
