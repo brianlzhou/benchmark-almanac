@@ -1513,6 +1513,35 @@
     "added": "2026-11-19"
   },
   {
+    "id": "aaaworld",
+    "name": "AAAWorld",
+    "aliases": [],
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "expert-graded",
+    "format": "code",
+    "description": "Agents build playable browser games from prompts. People play each game and rate its quality as a percentage of the reference game’s quality.",
+    "org": "National University of Singapore",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.38800",
+      "repo": "https://github.com/InfRec-Cardinal/AAAWorld",
+      "site": "https://bench.cardinal-agi.com/aaaworld/",
+      "dataset": "https://huggingface.co/datasets/Lance1573/AAAWorld-Open-Set"
+    },
+    "access": "public+private-holdout",
+    "note": "The public set has 135 prompts from a pool of 1,001 games. All eight models attempted the easy tier, but only two reached the hard tier.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.38800",
+      "https://github.com/InfRec-Cardinal/AAAWorld"
+    ],
+    "added": "2026-12-02"
+  },
+  {
     "id": "aacr-bench",
     "name": "AACR-Bench",
     "aliases": [
@@ -23338,6 +23367,35 @@
       "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "biobench-hard",
+    "name": "BioBench-Hard",
+    "aliases": [
+      "BioBenchHard"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-lab",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents complete 80 biology data analysis tasks. Scripts or model judges grade their work, and the leaderboard reports the percentage of runs that pass.",
+    "org": "LatchBio",
+    "released": "2026-12",
+    "links": {
+      "site": "https://blog.latch.bio/p/biobench-hard-latchs-latest-frontier",
+      "leaderboard": "https://benchmarks.bio/biobenchhard"
+    },
+    "access": "private",
+    "note": "LatchBio runs each task eight times per model and harness. Refusals, timeouts and errors count as failures.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/biobenchhard",
+      "https://blog.latch.bio/p/biobench-hard-latchs-latest-frontier"
+    ],
+    "added": "2026-12-02"
   },
   {
     "id": "biochemistry-knowledge-improvement-openai",
@@ -57409,6 +57467,34 @@
     "added": "2026-11-08"
   },
   {
+    "id": "drivestreambench",
+    "name": "DriveStreamBench",
+    "aliases": [],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models watch driving video and alert when a user’s requested event occurs. The score balances alerts within two seconds against silence when the event is absent.",
+    "org": "AMAP, Alibaba Group",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.40972",
+      "repo": "https://github.com/AMAP-ML/DriveStreamBench",
+      "dataset": "https://github.com/AMAP-ML/DriveStreamBench/releases/tag/v1.0.0"
+    },
+    "access": "public",
+    "note": "The main score averages five event categories. GPT-5.4 and Gemini 3.1 Pro appear only in a separate comparison on shortened clips.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.40972",
+      "https://github.com/AMAP-ML/DriveStreamBench"
+    ],
+    "added": "2026-12-02"
+  },
+  {
     "id": "drivingbench",
     "name": "DrivingBench",
     "category": "robotics-embodied",
@@ -61809,6 +61895,37 @@
       "https://www.superclueai.com/data/embodied_list/E_World2/2026%E5%B9%B47%E6%9C%88.xlsx"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "embodiedexplorebench",
+    "name": "EmbodiedExploreBench",
+    "aliases": [
+      "EmbodiedExploreGym"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents explore 3D scenes, ask characters for clues and act on what they learn. Rules and model judges check whether the agent met every task requirement.",
+    "org": "NJU-LINK and Alibaba AMAP",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.36464",
+      "repo": "https://github.com/NJU-LINK/EmbodiedExploreGym",
+      "site": "https://nju-link.github.io/EmbodiedExploreGym.github.io/",
+      "dataset": "https://huggingface.co/datasets/NJU-LINK/EmbodiedExploreBench"
+    },
+    "access": "public",
+    "note": "Gemini 4 Argon completed 67.43% of the 307 tasks. The simulator handles movement between locations so the test can focus on planning.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.36464",
+      "https://github.com/NJU-LINK/EmbodiedExploreGym"
+    ],
+    "added": "2026-12-02"
   },
   {
     "id": "embodiedintentbench",
@@ -114389,6 +114506,37 @@
       "https://arxiv.org/abs/2607.26357"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "marrbench",
+    "name": "MarrBench",
+    "aliases": [],
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents inspect images and write programs that draw the results. The grader reruns each program without the image and compares its output with hidden reference maps.",
+    "org": "Hong Kong University of Science and Technology and Zhejiang University",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.38006",
+      "site": "https://ocean-mind-lab.github.io/projects/marrbench/",
+      "leaderboard": "https://ocean-mind-lab.github.io/projects/marrbench/",
+      "repo": "https://github.com/OceanMind-Lab/MarrBench",
+      "dataset": "https://huggingface.co/datasets/OceanMind-Lab/MarrBench"
+    },
+    "access": "public",
+    "note": "The overall score weights all 54 tasks equally. The public package includes data for 42 tasks. The other 12 require separate source data.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.38006",
+      "https://ocean-mind-lab.github.io/projects/marrbench/",
+      "https://github.com/OceanMind-Lab/MarrBench"
+    ],
+    "added": "2026-12-02"
   },
   {
     "id": "mars-bench",
@@ -189608,6 +189756,38 @@
     "added": "2026-11-01"
   },
   {
+    "id": "tae-bench",
+    "name": "TAE-Bench",
+    "aliases": [
+      "Tool-Use Agent Efficiency Benchmark"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents use tools to solve 191 tasks with files. Checkers grade final answers, and evidence graphs identify which tool calls contributed to successful runs.",
+    "org": "Xiaomi Research (SeerRay Lab)",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.38972",
+      "repo": "https://github.com/SeerRay-Lab/TAE-Bench",
+      "leaderboard": "https://seerray-lab.github.io/TAE-Bench/",
+      "dataset": "https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench"
+    },
+    "access": "public",
+    "note": "GPT-6 Astra solved 166 of 191 tasks. The authors report the effective interaction rate only for runs with correct final answers.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.38972",
+      "https://github.com/SeerRay-Lab/TAE-Bench",
+      "https://seerray-lab.github.io/TAE-Bench/"
+    ],
+    "added": "2026-12-02"
+  },
+  {
     "id": "tailor-bench",
     "name": "TailOR",
     "aliases": [
@@ -217950,6 +218130,38 @@
     "added": "2026-11-20"
   },
   {
+    "id": "mu-bench-shanghai-ai-lab",
+    "name": "μ-Bench (Shanghai AI Lab)",
+    "aliases": [
+      "μ-Bench multi-user voice",
+      "Multi-User Task Completion in Shared Interaction Voice Agents"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Voice agents serve several speakers in one conversation. A session passes when the agent meets every user goal, privacy rule and required final state.",
+    "org": "Shanghai AI Laboratory and Shanghai Jiao Tong University",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.34920",
+      "repo": "https://github.com/lqh1106/mu-bench",
+      "site": "https://lqh1106.github.io/mu-bench/",
+      "leaderboard": "https://lqh1106.github.io/mu-bench/#leaderboard"
+    },
+    "access": "public",
+    "note": "Grok Voice 3.0 led on the 392 cases without tools at 62.24%. GPT-Realtime-2 led on the 408 cases with tools at 65.44%.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.34920",
+      "https://lqh1106.github.io/mu-bench/"
+    ],
+    "added": "2026-12-02"
+  },
+  {
     "id": "tau-bench-2-0",
     "name": "τ-bench 2.0",
     "aliases": [
@@ -218143,217 +218355,5 @@
       "https://github.com/tomerkeren42/TASTE-task-synthesis-from-tool-sequence-evolution"
     ],
     "added": "2026-11-15"
-  },
-  {
-    "id": "biobench-hard",
-    "name": "BioBench-Hard",
-    "aliases": [
-      "BioBenchHard"
-    ],
-    "category": "science-reasoning",
-    "subcategory": "science-lab",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Agents complete 80 biology data analysis tasks. Scripts or model judges grade their work, and the leaderboard reports the percentage of runs that pass.",
-    "org": "LatchBio",
-    "released": "2026-12",
-    "links": {
-      "site": "https://blog.latch.bio/p/biobench-hard-latchs-latest-frontier",
-      "leaderboard": "https://benchmarks.bio/biobenchhard"
-    },
-    "access": "private",
-    "note": "LatchBio runs each task eight times per model and harness. Refusals, timeouts and errors count as failures.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://benchmarks.bio/biobenchhard",
-      "https://blog.latch.bio/p/biobench-hard-latchs-latest-frontier"
-    ],
-    "added": "2026-12-02"
-  },
-  {
-    "id": "mu-bench-shanghai-ai-lab",
-    "name": "μ-Bench (Shanghai AI Lab)",
-    "aliases": [
-      "μ-Bench multi-user voice",
-      "Multi-User Task Completion in Shared Interaction Voice Agents"
-    ],
-    "category": "audio-video",
-    "subcategory": "audio-speech",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Voice agents serve several speakers in one conversation. A session passes when the agent meets every user goal, privacy rule and required final state.",
-    "org": "Shanghai AI Laboratory and Shanghai Jiao Tong University",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.34920",
-      "repo": "https://github.com/lqh1106/mu-bench",
-      "site": "https://lqh1106.github.io/mu-bench/",
-      "leaderboard": "https://lqh1106.github.io/mu-bench/#leaderboard"
-    },
-    "access": "public",
-    "note": "Grok Voice 3.0 led on the 392 cases without tools at 62.24%. GPT-Realtime-2 led on the 408 cases with tools at 65.44%.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.34920",
-      "https://lqh1106.github.io/mu-bench/"
-    ],
-    "added": "2026-12-02"
-  },
-  {
-    "id": "marrbench",
-    "name": "MarrBench",
-    "aliases": [],
-    "category": "multimodal-vision",
-    "subcategory": "vision-spatial",
-    "level": "university",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Agents inspect images and write programs that draw the results. The grader reruns each program without the image and compares its output with hidden reference maps.",
-    "org": "Hong Kong University of Science and Technology and Zhejiang University",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.38006",
-      "site": "https://ocean-mind-lab.github.io/projects/marrbench/",
-      "leaderboard": "https://ocean-mind-lab.github.io/projects/marrbench/",
-      "repo": "https://github.com/OceanMind-Lab/MarrBench",
-      "dataset": "https://huggingface.co/datasets/OceanMind-Lab/MarrBench"
-    },
-    "access": "public",
-    "note": "The overall score weights all 54 tasks equally. The public package includes data for 42 tasks. The other 12 require separate source data.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.38006",
-      "https://ocean-mind-lab.github.io/projects/marrbench/",
-      "https://github.com/OceanMind-Lab/MarrBench"
-    ],
-    "added": "2026-12-02"
-  },
-  {
-    "id": "tae-bench",
-    "name": "TAE-Bench",
-    "aliases": [
-      "Tool-Use Agent Efficiency Benchmark"
-    ],
-    "category": "tool-use",
-    "subcategory": "tools-function-calling",
-    "level": "university",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Agents use tools to solve 191 tasks with files. Checkers grade final answers, and evidence graphs identify which tool calls contributed to successful runs.",
-    "org": "Xiaomi Research (SeerRay Lab)",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.38972",
-      "repo": "https://github.com/SeerRay-Lab/TAE-Bench",
-      "leaderboard": "https://seerray-lab.github.io/TAE-Bench/",
-      "dataset": "https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench"
-    },
-    "access": "public",
-    "note": "GPT-6 Astra solved 166 of 191 tasks. The authors report the effective interaction rate only for runs with correct final answers.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.38972",
-      "https://github.com/SeerRay-Lab/TAE-Bench",
-      "https://seerray-lab.github.io/TAE-Bench/"
-    ],
-    "added": "2026-12-02"
-  },
-  {
-    "id": "aaaworld",
-    "name": "AAAWorld",
-    "aliases": [],
-    "category": "coding",
-    "subcategory": "coding-projects",
-    "level": "expert",
-    "scoring": "expert-graded",
-    "format": "code",
-    "description": "Agents build playable browser games from prompts. People play each game and rate its quality as a percentage of the reference game’s quality.",
-    "org": "National University of Singapore",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.38800",
-      "repo": "https://github.com/InfRec-Cardinal/AAAWorld",
-      "site": "https://bench.cardinal-agi.com/aaaworld/",
-      "dataset": "https://huggingface.co/datasets/Lance1573/AAAWorld-Open-Set"
-    },
-    "access": "public+private-holdout",
-    "note": "The public set has 135 prompts from a pool of 1,001 games. All eight models attempted the easy tier, but only two reached the hard tier.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.38800",
-      "https://github.com/InfRec-Cardinal/AAAWorld"
-    ],
-    "added": "2026-12-02"
-  },
-  {
-    "id": "embodiedexplorebench",
-    "name": "EmbodiedExploreBench",
-    "aliases": [
-      "EmbodiedExploreGym"
-    ],
-    "category": "robotics-embodied",
-    "subcategory": "robotics-simulation",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Agents explore 3D scenes, ask characters for clues and act on what they learn. Rules and model judges check whether the agent met every task requirement.",
-    "org": "NJU-LINK and Alibaba AMAP",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.36464",
-      "repo": "https://github.com/NJU-LINK/EmbodiedExploreGym",
-      "site": "https://nju-link.github.io/EmbodiedExploreGym.github.io/",
-      "dataset": "https://huggingface.co/datasets/NJU-LINK/EmbodiedExploreBench"
-    },
-    "access": "public",
-    "note": "Gemini 4 Argon completed 67.43% of the 307 tasks. The simulator handles movement between locations so the test can focus on planning.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.36464",
-      "https://github.com/NJU-LINK/EmbodiedExploreGym"
-    ],
-    "added": "2026-12-02"
-  },
-  {
-    "id": "drivestreambench",
-    "name": "DriveStreamBench",
-    "aliases": [],
-    "category": "audio-video",
-    "subcategory": "video-understanding",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Models watch driving video and alert when a user’s requested event occurs. The score balances alerts within two seconds against silence when the event is absent.",
-    "org": "AMAP, Alibaba Group",
-    "released": "2026-10",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.40972",
-      "repo": "https://github.com/AMAP-ML/DriveStreamBench",
-      "dataset": "https://github.com/AMAP-ML/DriveStreamBench/releases/tag/v1.0.0"
-    },
-    "access": "public",
-    "note": "The main score averages five event categories. GPT-5.4 and Gemini 3.1 Pro appear only in a separate comparison on shortened clips.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.40972",
-      "https://github.com/AMAP-ML/DriveStreamBench"
-    ],
-    "added": "2026-12-02"
   }
 ]
