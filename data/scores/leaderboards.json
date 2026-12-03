@@ -5142,10 +5142,6 @@
         "task_outcome_explicit": {
           "name": "Explicit task outcome",
           "group": "Dimension"
-        },
-        "tool_hallucination": {
-          "name": "Tool hallucination",
-          "group": "Dimension"
         }
       },
       "stats": {
@@ -5191,14 +5187,6 @@
         },
         "task_outcome_explicit_sessions": {
           "name": "Explicit task outcome sessions",
-          "unit": "count"
-        },
-        "tool_hallucination_observations": {
-          "name": "Tool hallucination observations",
-          "unit": "count"
-        },
-        "tool_hallucination_sessions": {
-          "name": "Tool hallucination sessions",
           "unit": "count"
         }
       }
@@ -19951,7 +19939,7 @@
       "feed": "https://www.mercor.com/apex/apex-agents-leaderboard/ (__NEXT_DATA__, mean-score, v1.1)",
       "terms": "Mercor terms prohibit automated scraping; the Almanac credits Mercor and links the original source.",
       "retrieved": "2026-12-03",
-      "rows": 92,
+      "rows": 94,
       "unmatched": [
         "Beam",
         "Nemotron 3.5 Bolt",
@@ -23733,7 +23721,7 @@
       "terms": "Artificial Analysis allowed the almanac to show its index numbers on November 19, 2026. Only the composite indexes come in, not its individual evaluations, prices or speeds. Its API terms require a visible credit and a link to artificialanalysis.ai.",
       "host": "Artificial Analysis",
       "retrieved": "2026-12-03",
-      "rows": 148,
+      "rows": 149,
       "unmatched": [
         "A.X-K2",
         "Apodex 1.1",
@@ -23746,6 +23734,7 @@
         "K2 Horizon 7B",
         "K2 Horizon MoVA 36B A4B",
         "Mi:dm K 3.0 Pro",
+        "MiniCPM5-15B-A2.5B",
         "Nemotron 3 Ultra 550B A55B (Reasoning)",
         "Quasar 1.2 358B (Max, Based on GLM-5.3)"
       ],
@@ -27109,6 +27098,10 @@
           "unit": "%",
           "better": "higher"
         }
+      },
+      "failed": {
+        "date": "2026-12-03",
+        "error": "Missing rated ASCII Bench models"
       }
     },
     "asdiv": {
@@ -37466,6 +37459,7 @@
       "unmatched": [
         "56m/Dumb-1.2-Exp-0616",
         "56m/Dumb-1.2-Preview-0618",
+        "8BitStudio/Sekai-1",
         "AxiomicLabs/GPT-S-1.4M",
         "AxiomicLabs/GPT-S-5M",
         "AxiomicLabs/GPT-S2-5M",
@@ -37568,6 +37562,7 @@
         "User01110/CMA-8M",
         "User01110/tinyLM-8M-exp",
         "VantoraLabs/Vantora-Micro-Hybrid",
+        "VeroLM/NoTokenLM-CodeGen-5.5",
         "VeroLM/NoTokenLM-Gen-3.6",
         "VeroLM/NoTokenLM-Gen-4.5",
         "VeroLM/NoTokenLM-Gen-5.5",
@@ -38024,6 +38019,7 @@
         "Nemotron-3.5-Parse",
         "OvisOCR2",
         "PaddleOCR-VL-1.6",
+        "PaddleOCR-VL-1.8",
         "Qianfan-OCR",
         "SmolDocling",
         "Tesseract 5",
@@ -43297,7 +43293,7 @@
       "feed": "https://huggingface.co/api/spaces/facebook/bouquet",
       "terms": "The authors publish this public results feed. No separate score-reuse license is stated, and attribution remains with the authors.",
       "retrieved": "2026-12-03",
-      "rows": 23,
+      "rows": 34,
       "unmatched": [
         "EuroLLM-22B-Instruct-2512",
         "EuroLLM-9B-Instruct",
@@ -43316,11 +43312,13 @@
         "Tower-Plus-9B",
         "TowerInstruct-7B-v0.2",
         "aya-101",
+        "command-a-plus-05-2026",
         "madlad400-10b-mt",
         "nllb-200-1.3B",
         "nllb-200-3.3B",
         "nllb-200-distilled-600M",
-        "salamandraTA-7b-instruct"
+        "salamandraTA-7b-instruct",
+        "translategemma-27b-it"
       ],
       "stats": {
         "glotlidScore": {
@@ -44336,6 +44334,10 @@
           "name": "Samples",
           "unit": "count"
         }
+      },
+      "failed": {
+        "date": "2026-12-03",
+        "error": "403 https://www.mercor.com/apex/mercor-extended/ots-held-out-browsecomp-leaderboard/ (refused by Cloudflare)"
       }
     },
     "browsecomp-plus": {
@@ -47326,6 +47328,8 @@
         "CADGenBench submission baseline-v7_baseline-v7_20260910-195324: baseline-v7",
         "CADGenBench submission be_be_20261202-021037: BE",
         "CADGenBench submission bf_bf_20261202-060453: bf",
+        "CADGenBench submission bi_bi_20261203-041402: BI",
+        "CADGenBench submission bj_bj_20261203-054230: BJ",
         "CADGenBench submission bolev-mikhail_b2c-opus5-finish-v2-gen49_20260916-113951: b2c-opus5-finish-v2-gen49",
         "CADGenBench submission bolev-mikhail_b2c-opus5-tools-gen49_20260910-122220: b2c-opus5-tools-gen49",
         "CADGenBench submission borisyich_freecad-mcp-v1-37-gpt-5-6-high-some_20260817-090235: freecad-mcp-v1.37-gpt-5.6-high-some",
@@ -47525,6 +47529,7 @@
         "CADGenBench submission goliki-7696_edit16-goliki-7696_20261024-154539: edit16-goliki-7696",
         "CADGenBench submission gpt-code_glm-5-3-flash-cadgenbench-baseline_20260831-100955: GLM-5.3-Flash CADGenBench baseline",
         "CADGenBench submission hardware-argus_gpt-6-2-sol-high-generation-only_20261118-100636: GPT-6.2 Sol high (generation only)",
+        "CADGenBench submission hartigan-deely_agentcad-claude-opus-5-5_20261203-062523: AgentCAD + Claude Opus 5.5",
         "CADGenBench submission hermes-agent_cadqueryskills-hermes-gpt-5-6-luna_20260921-191629: CadQuerySkills + Hermes + GPT-5.6-Luna",
         "CADGenBench submission high_20260920-gpt-5-6-sol-incremental-v1-gene_20260920-123924: 20260920-GPT-5.6-sol-incremental-v1-generic-stages-v2-high-step-101-r2",
         "CADGenBench submission high_20260920-gpt-5-6-sol-oneshot-visual-chec_20260920-123853: 20260920-GPT-5.6-sol-oneshot-visual-check-high-101-r2",
@@ -51583,7 +51588,7 @@
       "feed": "https://benchmarks.cekura.ai/speech-to-speech/real-calls (embedded published results)",
       "terms": "Cekura publishes benchmark methods and results. The almanac credits Cekura and links the source.",
       "retrieved": "2026-12-03",
-      "rows": 11,
+      "rows": 12,
       "unmatched": [
         "Azure Realtime",
         "Cartesia Managed Agents",
@@ -53192,7 +53197,7 @@
       "url": "https://www.mercor.com/apex/mercor-extended/ots-held-out-charxiv-leaderboard/",
       "feed": "https://www.mercor.com/apex/mercor-extended/ots-held-out-charxiv-leaderboard/ (__NEXT_DATA__.props.pageProps.leaderboardData, held-out scores only)",
       "terms": "Mercor terms prohibit automated scraping; the almanac credits Mercor and links the original source.",
-      "retrieved": "2026-12-02",
+      "retrieved": "2026-12-03",
       "rows": 40,
       "unmatched": [
         "Qwen3.5"
@@ -53202,10 +53207,6 @@
           "name": "Samples",
           "unit": "count"
         }
-      },
-      "failed": {
-        "date": "2026-12-03",
-        "error": "403 https://www.mercor.com/apex/mercor-extended/ots-held-out-charxiv-leaderboard/ (refused by Cloudflare)"
       }
     },
     "chatrag-bench": {
@@ -68757,7 +68758,7 @@
       "feed": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (subset webdev, split latest, every category)",
       "terms": "Hugging Face dataset lmarena-ai/leaderboard-dataset, CC BY 4.0.",
       "retrieved": "2026-12-03",
-      "rows": 159,
+      "rows": 160,
       "unmatched": [
         "KAT-Coder-Pro V1",
         "Spark-X2.6",
@@ -69753,6 +69754,7 @@
         "dmis-lab/UltraBERT-Embed-150M",
         "dwzhu/e5-base-4k",
         "f4roukb/denserepr-code-48M-EN-v1",
+        "f4roukb/denserepr-code-48M-EN-v1.1-matryoshka",
         "f4roukb/denserepr-code-48M-pretrain-EN-v1",
         "fyaronskiy/english_code_retriever",
         "google/embeddinggemma-300m",
@@ -75592,7 +75594,7 @@
       "terms": "Fireworks publishes these Epiq evaluations under https://fireworks.ai/terms-of-service.",
       "host": "Fireworks AI",
       "retrieved": "2026-12-03",
-      "rows": 15,
+      "rows": 17,
       "unmatched": [],
       "chart": {
         "title": "Score vs. cost per task",
@@ -79174,7 +79176,7 @@
       "feed": "https://glimmerindex.com/api/bench/hustlesim",
       "terms": "Glimmer Index permits use with credit. https://glimmerindex.com/bench#hustlesim-method The site allows all paths in robots.txt.",
       "retrieved": "2026-12-03",
-      "rows": 22,
+      "rows": 23,
       "unmatched": [
         "Claude Opus 5.5 (Antigravity)",
         "GPT-OSS 120B (Antigravity)"
@@ -79301,7 +79303,7 @@
       "feed": "https://glimmerindex.com/api/bench/micromouse",
       "terms": "Glimmer Index permits use with credit. https://glimmerindex.com/bench#micromouse-method Glimmer Index allows all paths in robots.txt.",
       "retrieved": "2026-12-03",
-      "rows": 21,
+      "rows": 23,
       "unmatched": [
         "Claude Opus 5.5 (Antigravity)",
         "GPT-OSS 120B (Antigravity)"
@@ -79470,7 +79472,7 @@
       "feed": "https://glimmerindex.com/api/bench/mines",
       "terms": "Glimmer Index permits use with credit. https://glimmerindex.com/bench#mines-method The site allows all paths in robots.txt.",
       "retrieved": "2026-12-03",
-      "rows": 21,
+      "rows": 23,
       "unmatched": [
         "Claude Opus 5.5 (Antigravity)",
         "GPT-OSS 120B (Antigravity)"
@@ -79611,7 +79613,7 @@
       "feed": "https://glimmerindex.com/api/bench/nationsroyale",
       "terms": "Glimmer Index permits use with credit. https://glimmerindex.com/bench#nationsroyale-method Glimmer Index allows all paths in robots.txt.",
       "retrieved": "2026-12-03",
-      "rows": 21,
+      "rows": 22,
       "unmatched": [
         "Claude Opus 5.5 (Antigravity)",
         "GPT-OSS 120B (Antigravity)"
@@ -79748,7 +79750,7 @@
       "feed": "https://glimmerindex.com/api/bench/nonograms",
       "terms": "Glimmer Index permits use with credit. https://glimmerindex.com/bench#nonograms-method The site allows all paths in robots.txt.",
       "retrieved": "2026-12-03",
-      "rows": 16,
+      "rows": 17,
       "unmatched": [],
       "parts": {
         "5x5": {
@@ -85155,7 +85157,7 @@
       "feed": "https://plotly.com/blog/introducing-dataanalyticsbench/ (server-rendered results table)",
       "terms": "Plotly allows public content on plotly.com to be used for training and AI search. No separate score-reuse license is stated for this table.",
       "retrieved": "2026-12-03",
-      "rows": 57,
+      "rows": 58,
       "unmatched": [
         "DaisyRose-27B",
         "Fugu Ultra v2",
@@ -91635,6 +91637,7 @@
         "Llama 3.1 Nemotron Ultra 253B",
         "Magistral Medium 1.2 (2509)",
         "Magistral Small 1.2 (2509)",
+        "MiniMax-M4",
         "Mistral Large 2.1 (2411)",
         "Mistral Medium 3 (2505)",
         "Nex N2 Pro",
@@ -91872,7 +91875,9 @@
       "terms": "Design Arena's terms bar automated access and its robots.txt disallows /api/. The almanac reads the JSON its leaderboard pages load, once a day, and credits and links designarena.ai, as its API license asks.",
       "retrieved": "2026-12-03",
       "rows": 103,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Preference vs. speed",
         "x": {
@@ -92115,7 +92120,7 @@
       "feed": "https://www.designarena.ai/api/leaderboard?arenaType=agents&category=agon_blender",
       "terms": "Design Arena's terms bar automated access and its robots.txt disallows /api/. The almanac reads the JSON its leaderboard pages load, once a day, and credits and links designarena.ai, as its API license asks.",
       "retrieved": "2026-12-03",
-      "rows": 25,
+      "rows": 27,
       "unmatched": [
         "Hunyuan 3D v3.1 Pro",
         "Meshy 7.1",
@@ -92221,7 +92226,7 @@
       "feed": "https://www.designarena.ai/api/leaderboard?arenaType=agents&category=agon_code_video",
       "terms": "Design Arena's terms bar automated access and its robots.txt disallows /api/. The almanac reads the JSON its leaderboard pages load, once a day, and credits and links designarena.ai, as its API license asks.",
       "retrieved": "2026-12-03",
-      "rows": 49,
+      "rows": 50,
       "unmatched": [],
       "chart": {
         "title": "Preference vs. speed",
@@ -93558,7 +93563,7 @@
       "feed": "https://www.designarena.ai/api/leaderboard?arenaType=agents&category=spreadsheet",
       "terms": "Design Arena's terms bar automated access and its robots.txt disallows /api/. The almanac reads the JSON its leaderboard pages load, once a day, and credits and links designarena.ai, as its API license asks.",
       "retrieved": "2026-12-03",
-      "rows": 47,
+      "rows": 48,
       "unmatched": [],
       "chart": {
         "title": "Preference vs. speed",
@@ -94110,6 +94115,7 @@
         "Llama 3.1 Nemotron Ultra 253B",
         "Magistral Medium 1.2 (2509)",
         "Magistral Small 1.2 (2509)",
+        "MiniMax-M4",
         "Mistral Large 2.1 (2411)",
         "Mistral Medium 3 (2505)",
         "Nex N2 Pro",
@@ -95687,16 +95693,19 @@
         "Cursor Dictation",
         "Elchi",
         "Fireflies Talk",
+        "FluidVoice (Fluid Speech Pro)",
         "Function Voice 1",
         "Granola",
         "Kivi",
         "Meta AI",
         "Monologue",
         "Perplexity Dictation",
+        "Soniox",
         "Spokenly",
         "Superwhisper",
         "Willow Voice",
-        "Wispr Flow"
+        "Wispr Flow (Canto-1)",
+        "Wispr Flow (Canto-2)"
       ],
       "parts": {
         "Difficulty_Easy": {
@@ -101102,7 +101111,7 @@
       "feed": "https://www.dualentry.com/benchmark",
       "terms": "DualEntry prohibits scraping and requires prior written permission for redistribution. Keep this link for reference. robots.txt allows the feed path.",
       "retrieved": "2026-12-03",
-      "rows": 30,
+      "rows": 31,
       "unmatched": [],
       "chart": {
         "title": "Accuracy vs. cost",
@@ -101752,6 +101761,10 @@
           "unit": "tokens",
           "better": "lower"
         }
+      },
+      "failed": {
+        "date": "2026-12-03",
+        "error": "DuetBench Diagnosis board missing"
       }
     },
     "dumatebench": {
@@ -104556,6 +104569,10 @@
         "physics": {
           "name": "Ego2ActJudge Physics"
         }
+      },
+      "failed": {
+        "date": "2026-12-03",
+        "error": "Invalid scores for PAN 2"
       }
     },
     "ego2flow": {
@@ -130758,7 +130775,7 @@
       "feed": "https://epoch.ai/data/benchmarks.csv (FrontierMath-Tier-4-v2-Private)",
       "terms": "Epoch AI publishes its benchmark data under CC BY 4.0; the Almanac credits and links Epoch AI.",
       "retrieved": "2026-12-03",
-      "rows": 86,
+      "rows": 87,
       "unmatched": [
         "gdm-ai-co-mathematician",
         "mistral-large-4-0"
@@ -130797,7 +130814,7 @@
       "feed": "https://epoch.ai/data/benchmarks.csv (FrontierMath-Tiers-1-3-v2-Private)",
       "terms": "Epoch AI publishes its benchmark data under CC BY 4.0; the Almanac credits and links Epoch AI.",
       "retrieved": "2026-12-03",
-      "rows": 131,
+      "rows": 132,
       "unmatched": [
         "mistral-large-4-0"
       ],
@@ -132022,6 +132039,10 @@
           "unit": "rating",
           "better": "higher"
         }
+      },
+      "failed": {
+        "date": "2026-12-03",
+        "error": "Missing leaderboard bundle"
       }
     },
     "full-duplex-leaderboard": {
@@ -146243,6 +146264,7 @@
         "Oryx",
         "Oryx2",
         "Oski",
+        "PT8-HU",
         "PatchSolver",
         "Perun",
         "Phoker 0.1",
@@ -146254,7 +146276,6 @@
         "PokerSkill",
         "Pokermon",
         "RabbitHunt",
-        "RiverMind",
         "Riverline",
         "Roman_SL",
         "SHUTDOWN",
@@ -149760,7 +149781,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 45,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Task pass rate against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -185328,8 +185351,10 @@
       "feed": "https://www.kradle.ai/bench/models",
       "terms": "Kradle’s robots.txt allows all paths. https://www.kradle.ai/robots.txt The scores are credited to Kradle.",
       "retrieved": "2026-12-03",
-      "rows": 28,
-      "unmatched": [],
+      "rows": 30,
+      "unmatched": [
+        "AWS Ergo 1.0"
+      ],
       "parts": {
         "collaboration": {
           "name": "Collaboration"
@@ -187726,7 +187751,7 @@
       "feed": "https://last-translation-benchmark.vilda.net/api/leaderboard/results?mode=blind&subset=LTBv1-eval (also mode=oracle)",
       "terms": "The official site restricts automated access in robots.txt; the almanac credits the Last Translation Benchmark authors and links the original source.",
       "retrieved": "2026-12-03",
-      "rows": 41,
+      "rows": 42,
       "unmatched": [
         "Command A",
         "Gemini 2.5 Flash [snapshot unspecified]",
@@ -188610,7 +188635,8 @@
       "retrieved": "2026-12-03",
       "rows": 101,
       "unmatched": [
-        "Astra for Law"
+        "Astra for Law",
+        "MiniMax-M4"
       ],
       "chart": {
         "title": "All-Pass against latency",
@@ -201595,53 +201621,23 @@
         "sentence-transformers/gtr-t5-base"
       ],
       "parts": {
-        "writing_search_dev": {
-          "name": "writing search (dev)"
-        },
-        "writing_search_test": {
-          "name": "writing search (test)"
-        },
-        "science_forum_dev": {
-          "name": "science forum (dev)"
-        },
-        "science_forum_test": {
-          "name": "science forum (test)"
-        },
-        "lifestyle_forum_dev": {
-          "name": "lifestyle forum (dev)"
-        },
-        "lifestyle_forum_test": {
-          "name": "lifestyle forum (test)"
-        },
-        "lifestyle_search_dev": {
-          "name": "lifestyle search (dev)"
-        },
-        "lifestyle_search_test": {
-          "name": "lifestyle search (test)"
-        },
-        "recreation_search_dev": {
-          "name": "recreation search (dev)"
-        },
-        "recreation_search_test": {
-          "name": "recreation search (test)"
-        },
-        "science_search_dev": {
-          "name": "science search (dev)"
-        },
         "science_search_test": {
           "name": "science search (test)"
         },
-        "technology_forum_dev": {
-          "name": "technology forum (dev)"
-        },
-        "technology_forum_test": {
-          "name": "technology forum (test)"
+        "science_search_dev": {
+          "name": "science search (dev)"
         },
         "writing_forum_dev": {
           "name": "writing forum (dev)"
         },
         "writing_forum_test": {
           "name": "writing forum (test)"
+        },
+        "lifestyle_forum_dev": {
+          "name": "lifestyle forum (dev)"
+        },
+        "lifestyle_forum_test": {
+          "name": "lifestyle forum (test)"
         },
         "recreation_forum_dev": {
           "name": "recreation forum (dev)"
@@ -201654,6 +201650,36 @@
         },
         "technology_search_test": {
           "name": "technology search (test)"
+        },
+        "technology_forum_test": {
+          "name": "technology forum (test)"
+        },
+        "technology_forum_dev": {
+          "name": "technology forum (dev)"
+        },
+        "lifestyle_search_test": {
+          "name": "lifestyle search (test)"
+        },
+        "lifestyle_search_dev": {
+          "name": "lifestyle search (dev)"
+        },
+        "writing_search_dev": {
+          "name": "writing search (dev)"
+        },
+        "writing_search_test": {
+          "name": "writing search (test)"
+        },
+        "recreation_search_test": {
+          "name": "recreation search (test)"
+        },
+        "recreation_search_dev": {
+          "name": "recreation search (dev)"
+        },
+        "science_forum_test": {
+          "name": "science forum (test)"
+        },
+        "science_forum_dev": {
+          "name": "science forum (dev)"
         }
       }
     },
@@ -202854,7 +202880,7 @@
       "feed": "https://macroscope.com/benchmark",
       "terms": "Macroscope terms restrict automated extraction; the Almanac credits Macroscope and links the original source.",
       "retrieved": "2026-12-03",
-      "rows": 65,
+      "rows": 67,
       "unmatched": [],
       "chart": {
         "title": "Score vs. inference cost",
@@ -217048,316 +217074,152 @@
           "name": "Visual semantic textual similarity, multilingual",
           "group": "Task type"
         },
-        "xM3600T2IRetrieval": {
-          "name": "XM3600T2IRetrieval",
+        "flickr30kI2TRetrieval": {
+          "name": "Flickr30kI2TRetrieval",
           "group": "Task"
         },
-        "oxfordPetsZeroShot": {
-          "name": "OxfordPetsZeroShot",
-          "group": "Task"
-        },
-        "sTS13VisualSTS": {
-          "name": "STS13VisualSTS",
-          "group": "Task"
-        },
-        "vidoreShiftProjectRetrieval": {
-          "name": "VidoreShiftProjectRetrieval",
-          "group": "Task"
-        },
-        "birdsnap": {
-          "name": "Birdsnap",
-          "group": "Task"
-        },
-        "cUB200I2IRetrieval": {
-          "name": "CUB200I2IRetrieval",
-          "group": "Task"
-        },
-        "fGVCAircraft": {
-          "name": "FGVCAircraft",
-          "group": "Task"
-        },
-        "uCF101ZeroShot": {
-          "name": "UCF101ZeroShot",
-          "group": "Task"
-        },
-        "vQA2IT2TRetrieval": {
-          "name": "VQA2IT2TRetrieval",
-          "group": "Task"
-        },
-        "visualNewsI2TRetrieval": {
-          "name": "VisualNewsI2TRetrieval",
-          "group": "Task"
-        },
-        "xFlickr30kCoT2IRetrieval": {
-          "name": "XFlickr30kCoT2IRetrieval",
-          "group": "Task"
-        },
-        "visualSTS17Multilingual": {
-          "name": "VisualSTS17Multilingual",
-          "group": "Task"
-        },
-        "vidoreSyntheticDocQAAIRetrieval": {
-          "name": "VidoreSyntheticDocQAAIRetrieval",
-          "group": "Task"
-        },
-        "sTS15VisualSTS": {
-          "name": "STS15VisualSTS",
-          "group": "Task"
-        },
-        "caltech101ZeroShot": {
-          "name": "Caltech101ZeroShot",
-          "group": "Task"
-        },
-        "webQAT2ITRetrieval": {
-          "name": "WebQAT2ITRetrieval",
-          "group": "Task"
-        },
-        "cIFAR100Clustering": {
-          "name": "CIFAR100Clustering",
-          "group": "Task"
-        },
-        "sOPI2IRetrieval": {
-          "name": "SOPI2IRetrieval",
-          "group": "Task"
-        },
-        "fER2013ZeroShot": {
-          "name": "FER2013ZeroShot",
-          "group": "Task"
-        },
-        "hatefulMemesI2TRetrieval": {
-          "name": "HatefulMemesI2TRetrieval",
-          "group": "Task"
-        },
-        "mNISTZeroShot": {
-          "name": "MNISTZeroShot",
-          "group": "Task"
-        },
-        "vidoreSyntheticDocQAGovernmentReportsRetrieval": {
-          "name": "VidoreSyntheticDocQAGovernmentReportsRetrieval",
-          "group": "Task"
-        },
-        "sTS14VisualSTS": {
-          "name": "STS14VisualSTS",
-          "group": "Task"
-        },
-        "oxfordPets": {
-          "name": "OxfordPets",
-          "group": "Task"
-        },
-        "imageCoDeT2IRetrieval": {
-          "name": "ImageCoDeT2IRetrieval",
-          "group": "Task"
-        },
-        "gTSRB": {
-          "name": "GTSRB",
-          "group": "Task"
-        },
-        "winoground": {
-          "name": "Winoground",
-          "group": "Task"
-        },
-        "uCF101": {
-          "name": "UCF101",
-          "group": "Task"
-        },
-        "fGVCAircraftZeroShot": {
-          "name": "FGVCAircraftZeroShot",
-          "group": "Task"
-        },
-        "country211ZeroShot": {
-          "name": "Country211ZeroShot",
-          "group": "Task"
-        },
-        "sTL10ZeroShot": {
-          "name": "STL10ZeroShot",
-          "group": "Task"
-        },
-        "bLINKIT2TRetrieval": {
-          "name": "BLINKIT2TRetrieval",
-          "group": "Task"
-        },
-        "vidoreTatdqaRetrieval": {
-          "name": "VidoreTatdqaRetrieval",
-          "group": "Task"
-        },
-        "vidoreSyntheticDocQAEnergyRetrieval": {
-          "name": "VidoreSyntheticDocQAEnergyRetrieval",
-          "group": "Task"
-        },
-        "gTSRBZeroShot": {
-          "name": "GTSRBZeroShot",
-          "group": "Task"
-        },
-        "vidoreTabfquadRetrieval": {
-          "name": "VidoreTabfquadRetrieval",
-          "group": "Task"
-        },
-        "oVENIT2ITRetrieval": {
-          "name": "OVENIT2ITRetrieval",
-          "group": "Task"
-        },
-        "dTDZeroShot": {
-          "name": "DTDZeroShot",
-          "group": "Task"
-        },
-        "vidoreArxivQARetrieval": {
-          "name": "VidoreArxivQARetrieval",
-          "group": "Task"
-        },
-        "bLINKIT2IMultiChoice": {
-          "name": "BLINKIT2IMultiChoice",
-          "group": "Task"
-        },
-        "food101Classification": {
-          "name": "Food101Classification",
-          "group": "Task"
-        },
-        "mETI2IRetrieval": {
-          "name": "METI2IRetrieval",
-          "group": "Task"
-        },
-        "cLEVRCountZeroShot": {
-          "name": "CLEVRCountZeroShot",
-          "group": "Task"
-        },
-        "euroSATZeroShot": {
-          "name": "EuroSATZeroShot",
-          "group": "Task"
-        },
-        "rOxfordHardI2IRetrieval": {
-          "name": "ROxfordHardI2IRetrieval",
-          "group": "Task"
-        },
-        "patchCamelyon": {
-          "name": "PatchCamelyon",
-          "group": "Task"
-        },
-        "imagenet1k": {
-          "name": "Imagenet1k",
-          "group": "Task"
-        },
-        "infoSeekIT2TRetrieval": {
-          "name": "InfoSeekIT2TRetrieval",
-          "group": "Task"
-        },
-        "country211": {
-          "name": "Country211",
-          "group": "Task"
-        },
-        "rOxfordMediumI2IRetrieval": {
-          "name": "ROxfordMediumI2IRetrieval",
-          "group": "Task"
-        },
-        "aROVisualAttribution": {
-          "name": "AROVisualAttribution",
+        "bLINKIT2IRetrieval": {
+          "name": "BLINKIT2IRetrieval",
           "group": "Task"
         },
         "caltech101": {
           "name": "Caltech101",
           "group": "Task"
         },
-        "birdsnapZeroShot": {
-          "name": "BirdsnapZeroShot",
+        "vidoreSyntheticDocQAHealthcareIndustryRetrieval": {
+          "name": "VidoreSyntheticDocQAHealthcareIndustryRetrieval",
           "group": "Task"
         },
-        "imagenet1kZeroShot": {
-          "name": "Imagenet1kZeroShot",
-          "group": "Task"
-        },
-        "cVBenchDepth": {
-          "name": "CVBenchDepth",
-          "group": "Task"
-        },
-        "aROVisualRelation": {
-          "name": "AROVisualRelation",
-          "group": "Task"
-        },
-        "memotionI2TRetrieval": {
-          "name": "MemotionI2TRetrieval",
-          "group": "Task"
-        },
-        "cIFAR100": {
-          "name": "CIFAR100",
-          "group": "Task"
-        },
-        "vidoreDocVQARetrieval": {
-          "name": "VidoreDocVQARetrieval",
-          "group": "Task"
-        },
-        "visualSTS17Eng": {
-          "name": "VisualSTS17Eng",
-          "group": "Task"
-        },
-        "imageNet10Clustering": {
-          "name": "ImageNet10Clustering",
-          "group": "Task"
-        },
-        "tUBerlinT2IRetrieval": {
-          "name": "TUBerlinT2IRetrieval",
-          "group": "Task"
-        },
-        "food101ZeroShot": {
-          "name": "Food101ZeroShot",
-          "group": "Task"
-        },
-        "sciMMIRI2TRetrieval": {
-          "name": "SciMMIRI2TRetrieval",
-          "group": "Task"
-        },
-        "sTS16VisualSTS": {
-          "name": "STS16VisualSTS",
-          "group": "Task"
-        },
-        "visualSTSBMultilingual": {
-          "name": "VisualSTS-b-Multilingual",
-          "group": "Task"
-        },
-        "rOxfordEasyI2IRetrieval": {
-          "name": "ROxfordEasyI2IRetrieval",
-          "group": "Task"
-        },
-        "flickr30kT2IRetrieval": {
-          "name": "Flickr30kT2IRetrieval",
-          "group": "Task"
-        },
-        "tinyImageNetClustering": {
-          "name": "TinyImageNetClustering",
-          "group": "Task"
-        },
-        "sUN397ZeroShot": {
-          "name": "SUN397ZeroShot",
-          "group": "Task"
-        },
-        "rESISC45ZeroShot": {
-          "name": "RESISC45ZeroShot",
-          "group": "Task"
-        },
-        "dTD": {
-          "name": "DTD",
+        "cUB200I2IRetrieval": {
+          "name": "CUB200I2IRetrieval",
           "group": "Task"
         },
         "gLDv2I2TRetrieval": {
           "name": "GLDv2I2TRetrieval",
           "group": "Task"
         },
-        "visualNewsT2IRetrieval": {
-          "name": "VisualNewsT2IRetrieval",
+        "cIRRIT2IRetrieval": {
+          "name": "CIRRIT2IRetrieval",
           "group": "Task"
         },
-        "cIFAR10Clustering": {
-          "name": "CIFAR10Clustering",
+        "fashion200kT2IRetrieval": {
+          "name": "Fashion200kT2IRetrieval",
           "group": "Task"
         },
-        "oxfordFlowersClassification": {
-          "name": "OxfordFlowersClassification",
+        "imageCoDe": {
+          "name": "ImageCoDe",
+          "group": "Task"
+        },
+        "aROVisualAttribution": {
+          "name": "AROVisualAttribution",
+          "group": "Task"
+        },
+        "rParisHardI2IRetrieval": {
+          "name": "RParisHardI2IRetrieval",
+          "group": "Task"
+        },
+        "sTS13VisualSTS": {
+          "name": "STS13VisualSTS",
+          "group": "Task"
+        },
+        "aROVisualRelation": {
+          "name": "AROVisualRelation",
+          "group": "Task"
+        },
+        "country211ZeroShot": {
+          "name": "Country211ZeroShot",
+          "group": "Task"
+        },
+        "bLINKIT2TMultiChoice": {
+          "name": "BLINKIT2TMultiChoice",
+          "group": "Task"
+        },
+        "uCF101": {
+          "name": "UCF101",
+          "group": "Task"
+        },
+        "fORBI2IRetrieval": {
+          "name": "FORBI2IRetrieval",
+          "group": "Task"
+        },
+        "cIFAR10": {
+          "name": "CIFAR10",
+          "group": "Task"
+        },
+        "fER2013": {
+          "name": "FER2013",
+          "group": "Task"
+        },
+        "nIGHTSI2IRetrieval": {
+          "name": "NIGHTSI2IRetrieval",
+          "group": "Task"
+        },
+        "sUN397ZeroShot": {
+          "name": "SUN397ZeroShot",
+          "group": "Task"
+        },
+        "food101Classification": {
+          "name": "Food101Classification",
+          "group": "Task"
+        },
+        "vidoreDocVQARetrieval": {
+          "name": "VidoreDocVQARetrieval",
+          "group": "Task"
+        },
+        "cIFAR100Clustering": {
+          "name": "CIFAR100Clustering",
+          "group": "Task"
+        },
+        "vidoreSyntheticDocQAAIRetrieval": {
+          "name": "VidoreSyntheticDocQAAIRetrieval",
+          "group": "Task"
+        },
+        "gTSRB": {
+          "name": "GTSRB",
+          "group": "Task"
+        },
+        "imagenet1kZeroShot": {
+          "name": "Imagenet1kZeroShot",
+          "group": "Task"
+        },
+        "birdsnap": {
+          "name": "Birdsnap",
+          "group": "Task"
+        },
+        "bLINKIT2IMultiChoice": {
+          "name": "BLINKIT2IMultiChoice",
           "group": "Task"
         },
         "rParisEasyI2IRetrieval": {
           "name": "RParisEasyI2IRetrieval",
           "group": "Task"
         },
-        "fER2013": {
-          "name": "FER2013",
+        "sUN397": {
+          "name": "SUN397",
+          "group": "Task"
+        },
+        "sTL10ZeroShot": {
+          "name": "STL10ZeroShot",
+          "group": "Task"
+        },
+        "infoSeekIT2TRetrieval": {
+          "name": "InfoSeekIT2TRetrieval",
+          "group": "Task"
+        },
+        "vidoreShiftProjectRetrieval": {
+          "name": "VidoreShiftProjectRetrieval",
+          "group": "Task"
+        },
+        "vidoreInfoVQARetrieval": {
+          "name": "VidoreInfoVQARetrieval",
+          "group": "Task"
+        },
+        "oVENIT2TRetrieval": {
+          "name": "OVENIT2TRetrieval",
+          "group": "Task"
+        },
+        "cIFAR10ZeroShot": {
+          "name": "CIFAR10ZeroShot",
           "group": "Task"
         },
         "rParisMediumI2IRetrieval": {
@@ -217368,36 +217230,204 @@
           "name": "SciMMIRT2IRetrieval",
           "group": "Task"
         },
-        "sTS12VisualSTS": {
-          "name": "STS12VisualSTS",
+        "tUBerlinT2IRetrieval": {
+          "name": "TUBerlinT2IRetrieval",
           "group": "Task"
         },
-        "vidoreInfoVQARetrieval": {
-          "name": "VidoreInfoVQARetrieval",
+        "bLINKIT2TRetrieval": {
+          "name": "BLINKIT2TRetrieval",
           "group": "Task"
         },
-        "vidoreSyntheticDocQAHealthcareIndustryRetrieval": {
-          "name": "VidoreSyntheticDocQAHealthcareIndustryRetrieval",
+        "vidoreSyntheticDocQAEnergyRetrieval": {
+          "name": "VidoreSyntheticDocQAEnergyRetrieval",
           "group": "Task"
         },
-        "euroSAT": {
-          "name": "EuroSAT",
+        "vidoreSyntheticDocQAGovernmentReportsRetrieval": {
+          "name": "VidoreSyntheticDocQAGovernmentReportsRetrieval",
           "group": "Task"
         },
-        "rParisHardI2IRetrieval": {
-          "name": "RParisHardI2IRetrieval",
+        "aROFlickrOrder": {
+          "name": "AROFlickrOrder",
           "group": "Task"
         },
-        "sugarCrepe": {
-          "name": "SugarCrepe",
+        "patchCamelyonZeroShot": {
+          "name": "PatchCamelyonZeroShot",
+          "group": "Task"
+        },
+        "mSCOCOT2IRetrieval": {
+          "name": "MSCOCOT2IRetrieval",
+          "group": "Task"
+        },
+        "vidoreTatdqaRetrieval": {
+          "name": "VidoreTatdqaRetrieval",
           "group": "Task"
         },
         "stanfordCarsZeroShot": {
           "name": "StanfordCarsZeroShot",
           "group": "Task"
         },
-        "bLINKIT2IRetrieval": {
-          "name": "BLINKIT2IRetrieval",
+        "oxfordFlowersClassification": {
+          "name": "OxfordFlowersClassification",
+          "group": "Task"
+        },
+        "vidoreArxivQARetrieval": {
+          "name": "VidoreArxivQARetrieval",
+          "group": "Task"
+        },
+        "webQAT2ITRetrieval": {
+          "name": "WebQAT2ITRetrieval",
+          "group": "Task"
+        },
+        "imagenet1k": {
+          "name": "Imagenet1k",
+          "group": "Task"
+        },
+        "birdsnapZeroShot": {
+          "name": "BirdsnapZeroShot",
+          "group": "Task"
+        },
+        "rP2kI2IRetrieval": {
+          "name": "RP2kI2IRetrieval",
+          "group": "Task"
+        },
+        "mETI2IRetrieval": {
+          "name": "METI2IRetrieval",
+          "group": "Task"
+        },
+        "oVENIT2ITRetrieval": {
+          "name": "OVENIT2ITRetrieval",
+          "group": "Task"
+        },
+        "fGVCAircraft": {
+          "name": "FGVCAircraft",
+          "group": "Task"
+        },
+        "visualSTSBEng": {
+          "name": "VisualSTS-b-Eng",
+          "group": "Task"
+        },
+        "euroSAT": {
+          "name": "EuroSAT",
+          "group": "Task"
+        },
+        "imageNetDog15Clustering": {
+          "name": "ImageNetDog15Clustering",
+          "group": "Task"
+        },
+        "cVBenchRelation": {
+          "name": "CVBenchRelation",
+          "group": "Task"
+        },
+        "sugarCrepe": {
+          "name": "SugarCrepe",
+          "group": "Task"
+        },
+        "visualSTS17Eng": {
+          "name": "VisualSTS17Eng",
+          "group": "Task"
+        },
+        "sTL10": {
+          "name": "STL10",
+          "group": "Task"
+        },
+        "cLEVRCountZeroShot": {
+          "name": "CLEVRCountZeroShot",
+          "group": "Task"
+        },
+        "rOxfordEasyI2IRetrieval": {
+          "name": "ROxfordEasyI2IRetrieval",
+          "group": "Task"
+        },
+        "euroSATZeroShot": {
+          "name": "EuroSATZeroShot",
+          "group": "Task"
+        },
+        "winoground": {
+          "name": "Winoground",
+          "group": "Task"
+        },
+        "vizWizIT2TRetrieval": {
+          "name": "VizWizIT2TRetrieval",
+          "group": "Task"
+        },
+        "memotionT2IRetrieval": {
+          "name": "MemotionT2IRetrieval",
+          "group": "Task"
+        },
+        "aROCocoOrder": {
+          "name": "AROCocoOrder",
+          "group": "Task"
+        },
+        "rESISC45ZeroShot": {
+          "name": "RESISC45ZeroShot",
+          "group": "Task"
+        },
+        "caltech101ZeroShot": {
+          "name": "Caltech101ZeroShot",
+          "group": "Task"
+        },
+        "imageCoDeT2IRetrieval": {
+          "name": "ImageCoDeT2IRetrieval",
+          "group": "Task"
+        },
+        "flickr30kT2IRetrieval": {
+          "name": "Flickr30kT2IRetrieval",
+          "group": "Task"
+        },
+        "eDIST2ITRetrieval": {
+          "name": "EDIST2ITRetrieval",
+          "group": "Task"
+        },
+        "oxfordPetsZeroShot": {
+          "name": "OxfordPetsZeroShot",
+          "group": "Task"
+        },
+        "gLDv2I2IRetrieval": {
+          "name": "GLDv2I2IRetrieval",
+          "group": "Task"
+        },
+        "cVBenchDistance": {
+          "name": "CVBenchDistance",
+          "group": "Task"
+        },
+        "tinyImageNetClustering": {
+          "name": "TinyImageNetClustering",
+          "group": "Task"
+        },
+        "stanfordCarsI2IRetrieval": {
+          "name": "StanfordCarsI2IRetrieval",
+          "group": "Task"
+        },
+        "cIFAR10Clustering": {
+          "name": "CIFAR10Clustering",
+          "group": "Task"
+        },
+        "uCF101ZeroShot": {
+          "name": "UCF101ZeroShot",
+          "group": "Task"
+        },
+        "visualSTSBMultilingual": {
+          "name": "VisualSTS-b-Multilingual",
+          "group": "Task"
+        },
+        "vidoreTabfquadRetrieval": {
+          "name": "VidoreTabfquadRetrieval",
+          "group": "Task"
+        },
+        "vOC2007": {
+          "name": "VOC2007",
+          "group": "Task"
+        },
+        "fashionIQIT2IRetrieval": {
+          "name": "FashionIQIT2IRetrieval",
+          "group": "Task"
+        },
+        "cVBenchDepth": {
+          "name": "CVBenchDepth",
+          "group": "Task"
+        },
+        "sTS16VisualSTS": {
+          "name": "STS16VisualSTS",
           "group": "Task"
         },
         "webQAT2TRetrieval": {
@@ -217408,164 +217438,160 @@
           "name": "Fashion200kI2TRetrieval",
           "group": "Task"
         },
-        "sTL10": {
-          "name": "STL10",
-          "group": "Task"
-        },
-        "eDIST2ITRetrieval": {
-          "name": "EDIST2ITRetrieval",
-          "group": "Task"
-        },
-        "cVBenchRelation": {
-          "name": "CVBenchRelation",
-          "group": "Task"
-        },
-        "renderedSST2": {
-          "name": "RenderedSST2",
-          "group": "Task"
-        },
-        "vizWizIT2TRetrieval": {
-          "name": "VizWizIT2TRetrieval",
-          "group": "Task"
-        },
-        "cIFAR10": {
-          "name": "CIFAR10",
-          "group": "Task"
-        },
-        "cVBenchDistance": {
-          "name": "CVBenchDistance",
-          "group": "Task"
-        },
-        "fashionIQIT2IRetrieval": {
-          "name": "FashionIQIT2IRetrieval",
-          "group": "Task"
-        },
-        "cIFAR10ZeroShot": {
-          "name": "CIFAR10ZeroShot",
-          "group": "Task"
-        },
-        "rESISC45": {
-          "name": "RESISC45",
-          "group": "Task"
-        },
-        "cIRRIT2IRetrieval": {
-          "name": "CIRRIT2IRetrieval",
-          "group": "Task"
-        },
-        "gLDv2I2IRetrieval": {
-          "name": "GLDv2I2IRetrieval",
-          "group": "Task"
-        },
-        "nIGHTSI2IRetrieval": {
-          "name": "NIGHTSI2IRetrieval",
-          "group": "Task"
-        },
-        "hatefulMemesT2IRetrieval": {
-          "name": "HatefulMemesT2IRetrieval",
-          "group": "Task"
-        },
-        "vOC2007": {
-          "name": "VOC2007",
-          "group": "Task"
-        },
-        "imageCoDe": {
-          "name": "ImageCoDe",
-          "group": "Task"
-        },
-        "imageNetDog15Clustering": {
-          "name": "ImageNetDog15Clustering",
-          "group": "Task"
-        },
-        "bLINKIT2TMultiChoice": {
-          "name": "BLINKIT2TMultiChoice",
-          "group": "Task"
-        },
-        "visualSTSBEng": {
-          "name": "VisualSTS-b-Eng",
-          "group": "Task"
-        },
-        "cVBenchCount": {
-          "name": "CVBenchCount",
-          "group": "Task"
-        },
-        "flickr30kI2TRetrieval": {
-          "name": "Flickr30kI2TRetrieval",
-          "group": "Task"
-        },
-        "sketchyI2IRetrieval": {
-          "name": "SketchyI2IRetrieval",
-          "group": "Task"
-        },
-        "oVENIT2TRetrieval": {
-          "name": "OVENIT2TRetrieval",
-          "group": "Task"
-        },
-        "stanfordCarsI2IRetrieval": {
-          "name": "StanfordCarsI2IRetrieval",
+        "visualNewsT2IRetrieval": {
+          "name": "VisualNewsT2IRetrieval",
           "group": "Task"
         },
         "wITT2IRetrieval": {
           "name": "WITT2IRetrieval",
           "group": "Task"
         },
-        "memotionT2IRetrieval": {
-          "name": "MemotionT2IRetrieval",
+        "sTS14VisualSTS": {
+          "name": "STS14VisualSTS",
           "group": "Task"
         },
-        "infoSeekIT2ITRetrieval": {
-          "name": "InfoSeekIT2ITRetrieval",
+        "country211": {
+          "name": "Country211",
           "group": "Task"
         },
-        "aROFlickrOrder": {
-          "name": "AROFlickrOrder",
+        "memotionI2TRetrieval": {
+          "name": "MemotionI2TRetrieval",
           "group": "Task"
         },
-        "cIFAR100ZeroShot": {
-          "name": "CIFAR100ZeroShot",
+        "fER2013ZeroShot": {
+          "name": "FER2013ZeroShot",
           "group": "Task"
         },
-        "cLEVRZeroShot": {
-          "name": "CLEVRZeroShot",
+        "fGVCAircraftZeroShot": {
+          "name": "FGVCAircraftZeroShot",
           "group": "Task"
         },
-        "sUN397": {
-          "name": "SUN397",
+        "cIFAR100": {
+          "name": "CIFAR100",
           "group": "Task"
         },
-        "fORBI2IRetrieval": {
-          "name": "FORBI2IRetrieval",
+        "mNISTZeroShot": {
+          "name": "MNISTZeroShot",
           "group": "Task"
         },
-        "mSCOCOI2TRetrieval": {
-          "name": "MSCOCOI2TRetrieval",
+        "xFlickr30kCoT2IRetrieval": {
+          "name": "XFlickr30kCoT2IRetrieval",
           "group": "Task"
         },
-        "patchCamelyonZeroShot": {
-          "name": "PatchCamelyonZeroShot",
+        "food101ZeroShot": {
+          "name": "Food101ZeroShot",
           "group": "Task"
         },
-        "aROCocoOrder": {
-          "name": "AROCocoOrder",
+        "visualSTS17Multilingual": {
+          "name": "VisualSTS17Multilingual",
           "group": "Task"
         },
-        "mSCOCOT2IRetrieval": {
-          "name": "MSCOCOT2IRetrieval",
+        "dTDZeroShot": {
+          "name": "DTDZeroShot",
+          "group": "Task"
+        },
+        "gTSRBZeroShot": {
+          "name": "GTSRBZeroShot",
+          "group": "Task"
+        },
+        "cVBenchCount": {
+          "name": "CVBenchCount",
           "group": "Task"
         },
         "mNIST": {
           "name": "MNIST",
           "group": "Task"
         },
+        "mSCOCOI2TRetrieval": {
+          "name": "MSCOCOI2TRetrieval",
+          "group": "Task"
+        },
         "stanfordCars": {
           "name": "StanfordCars",
           "group": "Task"
         },
-        "rP2kI2IRetrieval": {
-          "name": "RP2kI2IRetrieval",
+        "sOPI2IRetrieval": {
+          "name": "SOPI2IRetrieval",
           "group": "Task"
         },
-        "fashion200kT2IRetrieval": {
-          "name": "Fashion200kT2IRetrieval",
+        "infoSeekIT2ITRetrieval": {
+          "name": "InfoSeekIT2ITRetrieval",
+          "group": "Task"
+        },
+        "rOxfordMediumI2IRetrieval": {
+          "name": "ROxfordMediumI2IRetrieval",
+          "group": "Task"
+        },
+        "rOxfordHardI2IRetrieval": {
+          "name": "ROxfordHardI2IRetrieval",
+          "group": "Task"
+        },
+        "hatefulMemesI2TRetrieval": {
+          "name": "HatefulMemesI2TRetrieval",
+          "group": "Task"
+        },
+        "hatefulMemesT2IRetrieval": {
+          "name": "HatefulMemesT2IRetrieval",
+          "group": "Task"
+        },
+        "sciMMIRI2TRetrieval": {
+          "name": "SciMMIRI2TRetrieval",
+          "group": "Task"
+        },
+        "cLEVRZeroShot": {
+          "name": "CLEVRZeroShot",
+          "group": "Task"
+        },
+        "sketchyI2IRetrieval": {
+          "name": "SketchyI2IRetrieval",
+          "group": "Task"
+        },
+        "sTS15VisualSTS": {
+          "name": "STS15VisualSTS",
+          "group": "Task"
+        },
+        "patchCamelyon": {
+          "name": "PatchCamelyon",
+          "group": "Task"
+        },
+        "dTD": {
+          "name": "DTD",
+          "group": "Task"
+        },
+        "vQA2IT2TRetrieval": {
+          "name": "VQA2IT2TRetrieval",
+          "group": "Task"
+        },
+        "cIFAR100ZeroShot": {
+          "name": "CIFAR100ZeroShot",
+          "group": "Task"
+        },
+        "sTS12VisualSTS": {
+          "name": "STS12VisualSTS",
+          "group": "Task"
+        },
+        "imageNet10Clustering": {
+          "name": "ImageNet10Clustering",
+          "group": "Task"
+        },
+        "oxfordPets": {
+          "name": "OxfordPets",
+          "group": "Task"
+        },
+        "visualNewsI2TRetrieval": {
+          "name": "VisualNewsI2TRetrieval",
+          "group": "Task"
+        },
+        "renderedSST2": {
+          "name": "RenderedSST2",
+          "group": "Task"
+        },
+        "rESISC45": {
+          "name": "RESISC45",
+          "group": "Task"
+        },
+        "xM3600T2IRetrieval": {
+          "name": "XM3600T2IRetrieval",
           "group": "Task"
         },
         "mIEBEngTaskMeanTaskMean": {
@@ -277462,6 +277488,7 @@
         "Pareto 26.10",
         "Pareto 26.9",
         "Particle-1",
+        "SubQ Savant 1.4",
         "Ultramarine 1 Flash"
       ],
       "chart": {
@@ -277918,7 +277945,7 @@
       "feed": "https://raw.githubusercontent.com/run-llama/ParseBench/main/leaderboard.csv (Overall)",
       "terms": "Repository file in run-llama/ParseBench, licensed Apache-2.0.",
       "retrieved": "2026-12-03",
-      "rows": 121,
+      "rows": 125,
       "unmatched": [
         "AWS Textract",
         "Azure Document Intelligence",
@@ -291315,7 +291342,7 @@
       "terms": "Fireworks publishes the Novee results under https://fireworks.ai/terms-of-service",
       "host": "Fireworks AI",
       "retrieved": "2026-12-03",
-      "rows": 15,
+      "rows": 16,
       "unmatched": [],
       "chart": {
         "title": "Score vs. cost per task",
@@ -295025,6 +295052,7 @@
         "GPT-5.3",
         "Kimi 3.1 Pro",
         "Mimo 2.6 Pro",
+        "MiniMax M4",
         "Muse Wonder Full 1.0",
         "Nova Pro"
       ],
@@ -297028,6 +297056,10 @@
           "unit": "%",
           "better": "higher"
         }
+      },
+      "failed": {
+        "date": "2026-12-03",
+        "error": "chart changed: transcribe again"
       }
     },
     "recreationbench": {
@@ -303171,9 +303203,11 @@
       "unmatched": [
         "ABot-M0.5",
         "Axiom-0",
+        "Cog-WM LHMM",
         "DP Diffusion Policy",
         "GigaWorld-Policy 0.1",
         "HexaShell",
+        "Innata-0-WAM",
         "LY-GWM-RoboCasa",
         "LoopWAM",
         "PRTS",
@@ -307644,76 +307678,88 @@
         "sentence-transformers/static-similarity-mrl-multilingual-v1"
       ],
       "parts": {
-        "cUREv1": {
-          "name": "CUREv1",
-          "group": "Task"
-        },
-        "frenchLegal1Retrieval": {
-          "name": "FrenchLegal1Retrieval",
-          "group": "Task"
-        },
-        "germanHealthcare1Retrieval": {
-          "name": "GermanHealthcare1Retrieval",
-          "group": "Task"
-        },
-        "freshStackRetrieval": {
-          "name": "FreshStackRetrieval",
-          "group": "Task"
-        },
-        "dS1000Retrieval": {
-          "name": "DS1000Retrieval",
-          "group": "Task"
-        },
-        "englishFinance4Retrieval": {
-          "name": "EnglishFinance4Retrieval",
-          "group": "Task"
-        },
-        "french1Retrieval": {
-          "name": "French1Retrieval",
-          "group": "Task"
-        },
-        "humanEvalRetrieval": {
-          "name": "HumanEvalRetrieval",
+        "sWEbenchCodeRetrieval": {
+          "name": "SWEbenchCodeRetrieval",
           "group": "Task"
         },
         "aILAStatutes": {
           "name": "AILAStatutes",
           "group": "Task"
         },
-        "finQARetrieval": {
-          "name": "FinQARetrieval",
-          "group": "Task"
-        },
-        "mBPPRetrieval": {
-          "name": "MBPPRetrieval",
+        "humanEvalRetrieval": {
+          "name": "HumanEvalRetrieval",
           "group": "Task"
         },
         "aILACasedocs": {
           "name": "AILACasedocs",
           "group": "Task"
         },
-        "japaneseCode1Retrieval": {
-          "name": "JapaneseCode1Retrieval",
+        "mIRACLRetrievalHardNegatives": {
+          "name": "MIRACLRetrievalHardNegatives",
+          "group": "Task"
+        },
+        "finQARetrieval": {
+          "name": "FinQARetrieval",
           "group": "Task"
         },
         "englishFinance3Retrieval": {
           "name": "EnglishFinance3Retrieval",
           "group": "Task"
         },
+        "code1Retrieval": {
+          "name": "Code1Retrieval",
+          "group": "Task"
+        },
         "appsRetrieval": {
           "name": "AppsRetrieval",
           "group": "Task"
         },
-        "german1Retrieval": {
-          "name": "German1Retrieval",
+        "cUREv1": {
+          "name": "CUREv1",
           "group": "Task"
         },
         "legalQuAD": {
           "name": "LegalQuAD",
           "group": "Task"
         },
-        "mIRACLRetrievalHardNegatives": {
-          "name": "MIRACLRetrievalHardNegatives",
+        "chatDoctorRetrieval": {
+          "name": "ChatDoctorRetrieval",
+          "group": "Task"
+        },
+        "mBPPRetrieval": {
+          "name": "MBPPRetrieval",
+          "group": "Task"
+        },
+        "legalSummarization": {
+          "name": "LegalSummarization",
+          "group": "Task"
+        },
+        "germanHealthcare1Retrieval": {
+          "name": "GermanHealthcare1Retrieval",
+          "group": "Task"
+        },
+        "french1Retrieval": {
+          "name": "French1Retrieval",
+          "group": "Task"
+        },
+        "financeBenchRetrieval": {
+          "name": "FinanceBenchRetrieval",
+          "group": "Task"
+        },
+        "germanLegal1Retrieval": {
+          "name": "GermanLegal1Retrieval",
+          "group": "Task"
+        },
+        "dS1000Retrieval": {
+          "name": "DS1000Retrieval",
+          "group": "Task"
+        },
+        "wikiSQLRetrieval": {
+          "name": "WikiSQLRetrieval",
+          "group": "Task"
+        },
+        "frenchLegal1Retrieval": {
+          "name": "FrenchLegal1Retrieval",
           "group": "Task"
         },
         "englishFinance1Retrieval": {
@@ -307724,44 +307770,32 @@
           "name": "EnglishFinance2Retrieval",
           "group": "Task"
         },
-        "legalSummarization": {
-          "name": "LegalSummarization",
+        "freshStackRetrieval": {
+          "name": "FreshStackRetrieval",
           "group": "Task"
         },
-        "chatDoctorRetrieval": {
-          "name": "ChatDoctorRetrieval",
+        "german1Retrieval": {
+          "name": "German1Retrieval",
           "group": "Task"
         },
-        "sWEbenchCodeRetrieval": {
-          "name": "SWEbenchCodeRetrieval",
-          "group": "Task"
-        },
-        "japaneseLegal1Retrieval": {
-          "name": "JapaneseLegal1Retrieval",
-          "group": "Task"
-        },
-        "wikiSQLRetrieval": {
-          "name": "WikiSQLRetrieval",
-          "group": "Task"
-        },
-        "hC3FinanceRetrieval": {
-          "name": "HC3FinanceRetrieval",
-          "group": "Task"
-        },
-        "financeBenchRetrieval": {
-          "name": "FinanceBenchRetrieval",
-          "group": "Task"
-        },
-        "code1Retrieval": {
-          "name": "Code1Retrieval",
+        "japaneseCode1Retrieval": {
+          "name": "JapaneseCode1Retrieval",
           "group": "Task"
         },
         "englishHealthcare1Retrieval": {
           "name": "EnglishHealthcare1Retrieval",
           "group": "Task"
         },
-        "germanLegal1Retrieval": {
-          "name": "GermanLegal1Retrieval",
+        "hC3FinanceRetrieval": {
+          "name": "HC3FinanceRetrieval",
+          "group": "Task"
+        },
+        "japaneseLegal1Retrieval": {
+          "name": "JapaneseLegal1Retrieval",
+          "group": "Task"
+        },
+        "englishFinance4Retrieval": {
+          "name": "EnglishFinance4Retrieval",
           "group": "Task"
         }
       },
@@ -308048,7 +308082,7 @@
       "feed": "https://plex1.github.io/rtlscout-bench/data.js",
       "terms": "Felix Arnold publishes RTL Scout leaderboard data under CC BY 4.0. The GitHub Pages host provides no applicable robots rules.",
       "retrieved": "2026-12-03",
-      "rows": 14,
+      "rows": 15,
       "unmatched": [],
       "chart": {
         "title": "Result vs. cost",
@@ -322625,6 +322659,7 @@
         "KernelOpt",
         "Kerney",
         "Kinetic Alpaca",
+        "Kinetic Fox",
         "Kinetic Newt",
         "Knight-Solaire-590",
         "Kyle @ BitdeerAI",
@@ -322727,6 +322762,7 @@
         "efficiency@canva",
         "genproof.com",
         "gnehiz",
+        "gocc",
         "gundam00",
         "jonathanc.net",
         "kernel_noob",
@@ -326144,6 +326180,7 @@
         "FermionResearch/Phonon-2.5-English",
         "FluidVoice-Labs/fluid-speech-pro",
         "FunAudioLLM/Fun-ASR-Nano-2512-hf",
+        "HojoAI/Hojo-ASR-V1.5",
         "Musci-research/Musci-ASR-qwen-1019-hf",
         "OpenLLM-France/Luciole-8B-Audio-1.0",
         "OpenMOSS-Team/MOSS-Transcribe-Diarize",
@@ -330526,7 +330563,7 @@
       "feed": "https://studyarena.com/leaderboard",
       "terms": "Public StudyArena leaderboard page. Site terms apply. The almanac credits and links the source.",
       "retrieved": "2026-12-03",
-      "rows": 276,
+      "rows": 277,
       "unmatched": [
         "Aion 2.0",
         "Aion 3.0",
@@ -336815,6 +336852,7 @@
       "retrieved": "2026-12-03",
       "rows": 23,
       "unmatched": [
+        "Qwen3.8-Flash-Next IQ3_S",
         "Seed-OSS-36B"
       ],
       "harnesses": "system",
@@ -337086,7 +337124,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 23,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -346320,7 +346360,7 @@
       "feed": "https://prodtlkdeliverytechfiles.blob.core.windows.net/arena-public-prod/v3/leaderboard_data.json",
       "terms": "Toloka publishes the board and feed publicly. Its robots.txt allows the page. The page gives no separate score reuse license.",
       "retrieved": "2026-12-03",
-      "rows": 44,
+      "rows": 45,
       "unmatched": [
         "Flint v1.0",
         "Mellum2.1 12B A2.5B Thinking",
@@ -349838,6 +349878,10 @@
           "unit": "seconds",
           "better": "lower"
         }
+      },
+      "failed": {
+        "date": "2026-12-03",
+        "error": "Missing TurnBench rows"
       }
     },
     "turnbench-executive-functions": {
@@ -355187,7 +355231,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 31,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -355535,7 +355581,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 49,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -355787,7 +355835,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 47,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -355862,7 +355912,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 47,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -355894,7 +355946,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 44,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -356284,7 +356338,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 45,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -357354,6 +357410,10 @@
           "name": "Tests passed",
           "unit": "count"
         }
+      },
+      "failed": {
+        "date": "2026-12-03",
+        "error": "503 https://valsmith.vals.ai/v1/benchmarks/github/astral-sh/uv"
       }
     },
     "vals-smith-aumeshmisra-tensorzero": {
@@ -357365,10 +357425,6 @@
       "rows": 3,
       "unmatched": [],
       "stats": {
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
-        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -357377,6 +357433,10 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
         }
       }
     },
@@ -357987,7 +358047,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 92,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -358296,7 +358358,9 @@
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-03",
       "rows": 52,
-      "unmatched": [],
+      "unmatched": [
+        "MiniMax-M4"
+      ],
       "chart": {
         "title": "Accuracy against latency",
         "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
@@ -367365,7 +367429,8 @@
       "rows": 4,
       "unmatched": [
         "Cartesia Sonic-3.6",
-        "Gradium-TTS",
+        "Gradium TTS (new)",
+        "Gradium TTS (previous)",
         "Inworld Realtime TTS 2"
       ],
       "stats": {
@@ -367417,6 +367482,7 @@
         "ElevenLabs Eleven v3",
         "ElevenLabs Eleven v4",
         "Giggy TTS",
+        "Gnani Timbre v3.0",
         "Mira-TTS",
         "Murf AI Falcon 2",
         "Smallest AI Lightning 3.1 Pro",
@@ -367443,6 +367509,7 @@
       "rows": 4,
       "unmatched": [
         "Cartesia Sonic-3.6",
+        "Gnani Timbre v3.0",
         "Gradium-TTS",
         "Inworld Realtime TTS 2"
       ],
@@ -367868,6 +367935,7 @@
         "Grok Voice Transcribe 2.0 (Streaming)",
         "Meta omniASR-LLM-7B",
         "Microsoft MAI-Transcribe-2",
+        "Microsoft MAI-Transcribe-2.5",
         "Parakeet-TDT-0.6B",
         "Smallest AI Pulse",
         "Speechmatics Enhanced",
