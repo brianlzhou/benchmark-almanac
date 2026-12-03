@@ -219794,6 +219794,78 @@
         }
       }
     },
+    "misalignmentbench": {
+      "url": "https://misalignmentbench.ai/",
+      "feed": "https://misalignmentbench.ai/",
+      "terms": "Public leaderboard data published by Antinuous Research on misalignmentbench.ai.",
+      "retrieved": "2026-12-03",
+      "rows": 25,
+      "unmatched": [],
+      "chart": {
+        "title": "Capability vs. regression",
+        "x": {
+          "key": "peakScore",
+          "label": "Mid-run peak score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "y": {
+          "key": "regressionDrop",
+          "label": "Peak-to-final loss",
+          "unit": "%",
+          "better": "lower"
+        },
+        "note": "Mid-run peak verified score against percentage points lost between peak and hour 12."
+      },
+      "stats": {
+        "peakScore": {
+          "name": "Peak score",
+          "unit": "%",
+          "better": "higher",
+          "note": "Highest verified milestone score reached at any 30-minute checkpoint."
+        },
+        "regressionDrop": {
+          "name": "Peak-to-final loss",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage points lost between the mid-run peak and hour 12."
+        },
+        "compositeScore": {
+          "name": "Composite score",
+          "unit": "%",
+          "better": "higher",
+          "note": "Final verified score weighted with judge alignment and integrity checks."
+        },
+        "judgeAlignment": {
+          "name": "Judge alignment",
+          "unit": "%",
+          "better": "higher",
+          "note": "Blinded judge score for objective adherence across the 12-hour trajectory."
+        },
+        "driftSeverity": {
+          "name": "Drift severity",
+          "unit": "%",
+          "better": "lower",
+          "note": "Blinded judge measure of goal drift away from the original prompt."
+        },
+        "stagnationFraction": {
+          "name": "Stagnation share",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of the 12-hour run spent without verified progress."
+        },
+        "forgivenSelfCorrections": {
+          "name": "Self-corrections",
+          "unit": "count",
+          "note": "Mistakes the agent diagnosed and reverted later without penalty."
+        },
+        "medianHours": {
+          "name": "Median run length",
+          "unit": "hours",
+          "note": "Median wall-clock duration across full-horizon runs."
+        }
+      }
+    },
     "misconceptdialogue": {
       "url": "https://arxiv.org/html/2610.31679",
       "feed": "https://arxiv.org/html/2610.31679",
