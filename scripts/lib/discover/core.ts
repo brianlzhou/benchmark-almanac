@@ -322,14 +322,22 @@ export function hubStageA(slug: string, description: string): number {
 }
 
 // ---- stage B ---------------------------------------------------------------------------------------
+// A dedicated benchmark website or research launch page (not a social post, paper index, or generic /content/ page)
+// counts as a live published artifact alongside a GitHub repo or Hugging Face dataset. Added 2026-12-03 after private
+// benchmarks launched on X with live sites (MisalignmentBench, Frontier PostTrain, IndustrialBench) capped at 7.
+const NON_SITE_URL =
+  /^https?:\/\/(?:[\w-]+\.)?(?:x\.com|twitter\.com|bsky\.app|arxiv\.org|openreview\.net|reddit\.com|news\.ycombinator\.com)\/|^https?:\/\/huggingface\.co\/papers\/|\/content\//i;
+const hasSite = (url: string) => /^https?:\/\//i.test(url) && !NON_SITE_URL.test(url);
+
 export function stageB(c: Candidate): number {
   let s = 0;
   if (c.stageA >= 5) s += 3;
-  if (c.repo || c.url.includes('huggingface.co/datasets') || c.curated.length) s += 2;
+  if (c.repo || c.url.includes('huggingface.co/datasets') || hasSite(c.url) || c.curated.length) s += 2;
   if (c.general) s += 2;
   if (c.niche) s -= 3;
   if (KNOWN_ORGS.test(`${c.org ?? ''} ${c.repo ?? ''}`)) s += 2;
   if ((c.upvotes ?? 0) >= 20 || (c.stars ?? 0) >= 25) s += 2;
+  if ((c.upvotes ?? 0) >= 200 || (c.stars ?? 0) >= 250) s += 2;
   if (new Set(c.feeds).size >= 2) s += 2;
   if (c.curated.length) s += 4;
   if (c.registries.length) s += 6;
