@@ -187265,6 +187265,61 @@
         }
       }
     },
+    "labopsbench": {
+      "url": "https://valenlabs.com/labopsbench",
+      "feed": "https://valenlabs.com/labopsbench/data/data.js (window.LOB_DATA)",
+      "terms": "The site states no terms of use and has no robots.txt. Its leaderboard reads window.LOB_DATA from data/data.js.",
+      "retrieved": "2026-12-03",
+      "rows": 9,
+      "unmatched": [],
+      "chart": {
+        "title": "Score against time",
+        "x": {
+          "key": "minutes",
+          "label": "Median run minutes",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Mean score",
+          "better": "higher"
+        },
+        "note": "The board plots each agent’s mean score across all 28 tasks against its median minutes per attempt."
+      },
+      "harnesses": "system",
+      "parts": {
+        "takeover": {
+          "name": "Take over a halted run"
+        },
+        "fullShift": {
+          "name": "Run a full shift"
+        },
+        "controller": {
+          "name": "Submit a controller"
+        },
+        "cleanAll": {
+          "name": "Without filter blocks"
+        }
+      },
+      "stats": {
+        "minutes": {
+          "name": "Median run minutes",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "blocked": {
+          "name": "Filter-blocked attempts",
+          "unit": "count",
+          "better": "lower"
+        },
+        "refused": {
+          "name": "Refused attempts",
+          "unit": "count",
+          "better": "lower"
+        }
+      }
+    },
     "labrobotbench": {
       "url": "https://gamowlabs.com/benchmarks",
       "feed": "https://gamowlabs.com/assets/data/benchmarks.json (benchmarks.labrobotbench.configurations)",
@@ -357425,6 +357480,10 @@
       "rows": 3,
       "unmatched": [],
       "stats": {
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
+        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -357433,10 +357492,6 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
         }
       }
     },

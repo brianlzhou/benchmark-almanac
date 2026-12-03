@@ -218355,5 +218355,33 @@
       "https://github.com/tomerkeren42/TASTE-task-synthesis-from-tool-sequence-evolution"
     ],
     "added": "2026-11-15"
+  },
+  {
+    "id": "labopsbench",
+    "name": "LabOpsBench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "28 tasks testing whether an AI agent can operate a simulated automated wet-lab workcell with a robotic arm, dispensers, incubators and plate readers across a shift. Tasks span three families: taking over a halted run, running a full shift end to end while orders and instrument faults arrive, and submitting a Python controller scored on held-out shifts. An isolated verifier replays the agent log and scores each task from 0 at a simple scripted policy and 20 at a baseline solution to 100 at an upper bound on net value.",
+    "org": "Valen Labs",
+    "released": "2026-12",
+    "links": {
+      "site": "https://valenlabs.com/labopsbench",
+      "leaderboard": "https://valenlabs.com/labopsbench",
+      "paper": "https://valenlabs.com/labopsbench/method"
+    },
+    "access": "private",
+    "note": "Models run in coding harnesses such as Codex CLI, Claude Code and OpenCode across three attempts per task with a six-hour wall-clock limit per attempt. Five tasks also include camera images of barcode labels or cell micrographs. Provider safety filters blocked some attempts on six tasks, so the board also reports scores without filter blocks.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://valenlabs.com/labopsbench",
+      "https://valenlabs.com/labopsbench/method",
+      "https://valenlabs.com/labopsbench/data/data.js"
+    ],
+    "added": "2026-12-03"
   }
 ]
