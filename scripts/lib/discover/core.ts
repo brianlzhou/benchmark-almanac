@@ -182,7 +182,7 @@ const INTRO =
 const METHOD = /\b(we propose a (?:novel )?(?:method|framework|approach|model|algorithm)|achiev\w+ state[- ]of[- ]the[- ]art|outperform\w*)\b/i;
 const STUDY = /\b(we benchmark \d+|benchmarking study|empirical (?:benchmark )?study)\b/i;
 // a new benchmark usually reports a model sweep: "We evaluate 18 closed- and open-weight models"
-const SWEEP =
+export const SWEEP =
   /\b(?:evaluat|test|assess|compar)\w*\s+(?:\d{1,3}|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty)\s+(?:[\w-]+\s+){0,4}?(?:models|LLMs|VLMs|MLLMs|agents|systems)\b/i;
 export const GENERAL = /\b(LLMs?|language models?|agents?|agentic|VLMs?|MLLMs?|multimodal|foundation models?|coding|computer[- ]use|reasoning models?|frontier models?|AI[- ](?:systems?|models?|agents?))\b/i;
 export const NICHE = /\b(crowd counting|defect detection|pathology|fusion|hardware|FPGA|GPU kernel speed|segmentation of|remote sensing|shampoo|traffic sign)\b/i;

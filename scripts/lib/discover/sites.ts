@@ -20,13 +20,22 @@ import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { readJson, dataPath, key } from '../util.ts';
-import { FROM, GENERAL, NICHE, KNOWN_ORGS, seen, names, phraseNames, launchNames, stageA, paperName, githubRepo, type Reader } from './core.ts';
+import { FROM, TODAY, GENERAL, NICHE, KNOWN_ORGS, seen, names, phraseNames, launchNames, stageA, paperName, githubRepo, type Reader } from './core.ts';
 import { decode, parseFeed, stripTags } from './text.ts';
 
 export const SKIP_HOSTS =
   /(^|\.)(github\.com|github\.io|githubusercontent\.com|gitlab\.com|huggingface\.co|hf\.co|hf\.space|arxiv\.org|openreview\.net|aclanthology\.org|paperswithcode\.com|semanticscholar\.org|researchgate\.net|doi\.org|zenodo\.org|ieee\.org|acm\.org|springer\.com|nature\.com|science\.org|sciencedirect\.com|wiley\.com|neurips\.cc|mlr\.press|thecvf\.com|ceur-ws\.org|isca-archive\.org|ncbi\.nlm\.nih\.gov|physionet\.org|wikipedia\.org|web\.archive\.org|x\.com|twitter\.com|bsky\.app|linkedin\.com|reddit\.com|youtube\.com|youtu\.be|medium\.com|substack\.com|google\.com|googleapis\.com|notion\.site|vercel\.app|netlify\.app|pages\.dev|chatgpt\.site|streamlit\.app|gradio\.live|modelscope\.cn|codalab\.org|codabench\.org|eval\.ai|bytednsdoc\.com|washingtonpost\.com|nytimes\.com|theverge\.com|techcrunch\.com|wired\.com|reuters\.com|bloomberg\.com|ft\.com|wsj\.com|cnbc\.com|forbes\.com|venturebeat\.com|developer\.android\.com|openai\.com|anthropic\.com|claude\.com|meta\.com|deepseek\.com|moonshot\.ai|moonshot\.cn|kimi\.com|artificialanalysis\.ai|scale\.com|kaggle\.com)$/i;
 /** Pages a site lists that are never launches: tags, authors, legal pages, files. */
 const SKIP_PATH = /\/(?:tags?|categor(?:y|ies)|authors?|page\/\d+|privacy|terms|legal|careers?|jobs|pricing|login|signup|cart|shop|docs?\/api|changelog|feed|rss|wp-content|cdn-cgi)(?:\/|$)|\.(?:pdf|png|jpe?g|gif|svg|webp|mp4|zip|csv|json|xml)$/i;
+/** Non-English localized prefixes and documentation subtrees filtered before MAX_PAGES caps apply. */
+export const NON_ENGLISH_PREFIX = /^\/(?:ja|zh|zh-hant|cn|ko|fr|de|es|pt|ru|tr|id|pl|it|nl|vi|th|ar|he|uk|cs|sv)\//i;
+export const DOCS_PREFIX = /^\/docs(?:\/|$)/i;
+/** Academic and government domains excluded from single-record site expansion. */
+const ACADEMIC_HOST = /\.(?:edu|gov|ac\.[a-z]{2,3}|edu\.[a-z]{2,3})$/i;
+const MULTI_TLD = /\.(?:co|org|ac|edu|gov|com|net)\.[a-z]{2}$/i;
+/** Hub paths fetched as a fallback when a site has neither a sitemap nor an RSS/Atom feed. */
+export const HUB_PATHS = ['/', '/research', '/blog', '/benchmarks', '/leaderboard'] as const;
+const SITEMAP_CHILDREN = 8;
 /** Paths worth opening, best first: a benchmark or leaderboard page, then a post. */
 const BENCH_PATH = /bench|eval|leaderboard|arena|gym|exam|index|scorecard|ranking/i;
 const POST_PATH = /\/(?:blog|news|research|posts?|p|articles?|updates?|insights|writing|notes|resources|lab|labs|reports?)\//i;
@@ -55,16 +64,67 @@ const benchWord = /\b(?:bench(?:mark)?|eval|arena|gym|exam|index|leaderboard)\b|
 const LEAD_WORDS = /^(?:why|how|what|when|where|who|before|after|inside|introducing|announcing|meet|launching|releasing)\s+/i;
 const UA_TOKEN = 'benchmark-almanac';
 
+/** Curated allowlist of high-signal eval vendors, safety orgs, and labs to watch even before 2+ catalog links exist. */
+export const SEED_SITES: readonly { host: string; org: string }[] = [
+  { host: 'pareto.ai', org: 'Pareto' },
+  { host: 'antinuous.com', org: 'Antinuous' },
+  { host: 'freesolo.co', org: 'FreeSolo' },
+  { host: 'axilon.com', org: 'Axilon' },
+  { host: 'openssi.dev', org: 'OpenSSI' },
+  { host: 'phylo.bio', org: 'Phylo' },
+  { host: 'you.com', org: 'You.com' },
+  { host: 'palisaderesearch.org', org: 'Palisade Research' },
+  { host: 'redwoodresearch.org', org: 'Redwood Research' },
+  { host: 'blog.redwoodresearch.org', org: 'Redwood Research' },
+  { host: 'browserbase.com', org: 'Browserbase' },
+  { host: 'e2b.dev', org: 'E2B' },
+  { host: 'baseten.co', org: 'Baseten' },
+  { host: 'valenlabs.com', org: 'Valen Labs' },
+  { host: 'decagon.ai', org: 'Decagon' },
+  { host: 'snorkel.ai', org: 'Snorkel AI' },
+];
+
 export interface Site {
   host: string;
   org: string;
   records: number;
+  rootRecords?: number;
 }
 
-/** Every site that two or more cataloged records link to, with the maker most of them name. */
-export function catalogSites(min = 2): Site[] {
-  const registry = readJson<{ org?: string; links?: Record<string, string | string[]> }[]>(dataPath('benchmarks.json'));
-  const count = new Map<string, Map<string, number>>();
+export interface CatalogRecord {
+  org?: string;
+  released?: string;
+  links?: Record<string, string | string[] | undefined>;
+}
+
+/** Registrable root domain for a hostname: "labs.turing.com" -> "turing.com", "a.b.co.uk" -> "b.co.uk". */
+export function rootDomain(host: string): string {
+  const h = host.toLowerCase().replace(/^www\./, '');
+  const parts = h.split('.').filter(Boolean);
+  if (parts.length <= 2) return h;
+  return MULTI_TLD.test(h) ? parts.slice(-3).join('.') : parts.slice(-2).join('.');
+}
+
+/** YYYY-MM string `months` calendar months before `fromDate` (YYYY-MM-DD). */
+export function monthsAgoYYYYMM(months: number, fromDate = TODAY): string {
+  const [y, m] = fromDate.slice(0, 7).split('-').map(Number);
+  const total = y * 12 + (m - 1) - months;
+  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, '0')}`;
+}
+
+/** Pure builder behind `catalogSites`, accepting a benchmark list for deterministic testing. */
+export function buildCatalogSites(
+  registry: CatalogRecord[],
+  min = 2,
+  opts: { today?: string; seeds?: readonly { host: string; org: string }[] } = {},
+): Site[] {
+  const cutoff = monthsAgoYYYYMM(24, opts.today ?? TODAY);
+  const seeds = opts.seeds ?? SEED_SITES;
+  const hostOrgs = new Map<string, Map<string, number>>();
+  const hostLatest = new Map<string, string>();
+  const rootOrgs = new Map<string, Map<string, number>>();
+  const rootCount = new Map<string, number>();
+
   for (const b of registry) {
     const hosts = new Set<string>();
     for (const [kind, v] of Object.entries(b.links ?? {}))
@@ -77,16 +137,70 @@ export function catalogSites(min = 2): Site[] {
           // a malformed link names no site
         }
       }
+    const roots = new Set<string>();
     for (const h of hosts) {
-      const orgs = count.get(h) ?? new Map<string, number>();
+      const orgs = hostOrgs.get(h) ?? new Map<string, number>();
       orgs.set(b.org ?? '', (orgs.get(b.org ?? '') ?? 0) + 1);
-      count.set(h, orgs);
+      hostOrgs.set(h, orgs);
+      const rel = (b.released ?? '').slice(0, 7);
+      if (rel > (hostLatest.get(h) ?? '')) hostLatest.set(h, rel);
+      const r = rootDomain(h);
+      if (!SKIP_HOSTS.test(r)) roots.add(r);
+    }
+    for (const r of roots) {
+      rootCount.set(r, (rootCount.get(r) ?? 0) + 1);
+      const orgs = rootOrgs.get(r) ?? new Map<string, number>();
+      orgs.set(b.org ?? '', (orgs.get(b.org ?? '') ?? 0) + 1);
+      rootOrgs.set(r, orgs);
     }
   }
-  return [...count]
-    .map(([host, orgs]) => ({ host, org: [...orgs].sort((a, b) => b[1] - a[1])[0][0], records: [...orgs.values()].reduce((a, b) => a + b, 0) }))
-    .filter((s) => s.records >= min)
-    .sort((a, b) => b.records - a.records);
+
+  const dominant = (orgs?: Map<string, number>) => (orgs?.size ? [...orgs].sort((a, b) => b[1] - a[1])[0][0] : '');
+  const sum = (orgs?: Map<string, number>) => (orgs ? [...orgs.values()].reduce((a, b) => a + b, 0) : 0);
+  const byHost = new Map<string, Site>();
+
+  for (const [host, orgs] of hostOrgs) {
+    const records = sum(orgs);
+    const root = rootDomain(host);
+    const rootRecords = Math.max(records, rootCount.get(root) ?? 0);
+    const recentSingle = min <= 2 && records === 1 && !ACADEMIC_HOST.test(host) && (hostLatest.get(host) ?? '') >= cutoff;
+    if (records >= min || recentSingle) byHost.set(host, { host, org: dominant(orgs), records, rootRecords });
+  }
+
+  // Root-domain promotion: when a subdomain has >= 2 records, also watch its registrable root domain.
+  for (const [host, orgs] of hostOrgs) {
+    const records = sum(orgs);
+    if (records < 2) continue;
+    const root = rootDomain(host);
+    if (root === host || SKIP_HOSTS.test(root) || byHost.has(root)) continue;
+    const direct = sum(hostOrgs.get(root));
+    const org = dominant(rootOrgs.get(root)) || dominant(orgs);
+    byHost.set(root, { host: root, org, records: direct, rootRecords: Math.max(direct, rootCount.get(root) ?? 0) });
+  }
+
+  // Merge curated allowlist, keeping higher record counts when already cataloged.
+  for (const seed of seeds) {
+    const host = seed.host.toLowerCase().replace(/^www\./, '');
+    if (SKIP_HOSTS.test(host)) continue;
+    const root = rootDomain(host);
+    const rootRecords = rootCount.get(root) ?? 0;
+    const existing = byHost.get(host);
+    if (existing) {
+      if (!existing.org) existing.org = seed.org;
+      existing.rootRecords = Math.max(existing.rootRecords ?? existing.records, rootRecords);
+    } else {
+      const direct = sum(hostOrgs.get(host));
+      byHost.set(host, { host, org: seed.org, records: direct, rootRecords: Math.max(direct, rootRecords) });
+    }
+  }
+
+  return [...byHost.values()].sort((a, b) => (b.rootRecords ?? b.records) - (a.rootRecords ?? a.records) || b.records - a.records || a.host.localeCompare(b.host));
+}
+
+/** Sites to watch: cataloged makers (min records, recent non-academic singletons, promoted root domains) plus curated seeds. */
+export function catalogSites(min = 2): Site[] {
+  const registry = readJson<CatalogRecord[]>(dataPath('benchmarks.json'));
+  return buildCatalogSites(registry, min);
 }
 
 // ---- robots.txt ------------------------------------------------------------------------------------
@@ -227,6 +341,69 @@ export function pageFinds(html: string, url: string): { names: string[]; introdu
   return { names: [], introduced: false, title: head, text };
 }
 
+/** Extracts same-site links from a hub page whose address looks like a benchmark or post. */
+export function extractHubLinks(html: string, baseUrl: string, host: string): Entry[] {
+  const out: Entry[] = [];
+  const seenUrls = new Set<string>();
+  for (const m of html.matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) {
+    const raw = decode((m[1] ?? m[2] ?? '').trim());
+    if (!raw || /^(?:mailto:|javascript:|tel:|#)/i.test(raw)) continue;
+    let abs: string;
+    try {
+      const u = new URL(raw, baseUrl);
+      u.hash = '';
+      abs = u.toString();
+    } catch {
+      continue;
+    }
+    const p = pathOf(abs);
+    if (!sameSite(abs, host) || NON_ENGLISH_PREFIX.test(p) || DOCS_PREFIX.test(p) || pageRank(abs) === 0) continue;
+    const norm = abs.replace(/\/$/, '');
+    if (seenUrls.has(norm)) continue;
+    seenUrls.add(norm);
+    out.push({ url: abs });
+  }
+  return out;
+}
+
+/** Filters entries (locale/docs, same-site, robots) and picks new ones by date or list diff. */
+export function selectFreshEntries(
+  rawEntries: Entry[],
+  host: string,
+  robots: Robots,
+  from: string,
+  prevSeen?: string[],
+): { entries: Entry[]; fresh: Entry[]; mode: string; ids?: string[]; isBaseline: boolean } {
+  const entries = rawEntries.filter((e) => {
+    const p = pathOf(e.url);
+    return sameSite(e.url, host) && allowed(robots, p) && !NON_ENGLISH_PREFIX.test(p) && !DOCS_PREFIX.test(p);
+  });
+  const dated = entries.filter((e) => e.date);
+  const inWindow = dated.filter((e) => e.date! >= from);
+  // a site that dates most pages in the window stamps every page with the build date: compare lists instead
+  const fakeBuildDates = inWindow.length > 30 && inWindow.length > dated.length * 0.5;
+  const large = entries.length > MAX_PAGES;
+  const trustDates = !fakeBuildDates && (large ? dated.length > 0 : dated.length >= entries.length * 0.8);
+  if (trustDates) {
+    const picked = inWindow.slice(0, MAX_PAGES);
+    return { entries: large ? picked : entries, fresh: picked, mode: 'dates', isBaseline: false };
+  }
+  const worth = entries.filter((e) => pageRank(e.url) > 0);
+  if (worth.length > MAX_UNDATED) return { entries, fresh: [], mode: 'too many undated pages', isBaseline: false };
+  const ids = worth.map((e) => short(pathOf(e.url)));
+  const isBaseline = !prevSeen;
+  const old = new Set(prevSeen ?? ids);
+  const fresh = worth.filter((e) => !old.has(short(pathOf(e.url))));
+  return { entries, fresh, mode: isBaseline ? 'list, first baseline' : 'list', ids, isBaseline };
+}
+
+/** How a find on a watched site is attributed: curated on trusted orgs for launches or dedicated /benchmarks/ pages. */
+export function siteAttribution(site: Site, entryUrl: string, introduced: boolean, rank: number): { curated: { source: string; url: string } } | { feed: string } {
+  return (introduced || rank === 2) && (site.rootRecords ?? site.records) >= 3
+    ? { curated: { source: `${site.org} site`, url: entryUrl } }
+    : { feed: `${site.org} site` };
+}
+
 // ---- the reader ------------------------------------------------------------------------------------
 export async function sites(r: Reader) {
   const list = catalogSites();
@@ -262,13 +439,13 @@ export async function sites(r: Reader) {
     const robotsTxt = await r.text(`${base}/robots.txt`, { timeout: 15_000, tries: 1 }).catch(() => '');
     const robots = parseRobots(/<html/i.test(robotsTxt) ? '' : robotsTxt);
     if (!allowed(robots, '/')) return void stats.push(`${site.host}\tbarred by robots.txt`);
-    // sitemaps first, then the home page's feed
+    // sitemaps first, then the home page's feed, then HTML hub pages
     let entries: Entry[] = [];
     let how = 'sitemap';
-    const queue = robots.sitemaps.length ? robots.sitemaps.slice(0, 3) : [`${base}/sitemap.xml`];
+    const queue = robots.sitemaps.length ? robots.sitemaps.slice(0, SITEMAP_CHILDREN) : [`${base}/sitemap.xml`];
     let fetched = 0;
     const siteLate = () => late() || Date.now() - t0 > SITE_SECONDS * 1000;
-    while (queue.length && fetched < 4 && !siteLate()) {
+    while (queue.length && fetched < SITEMAP_CHILDREN + 1 && !siteLate()) {
       const sm = queue.shift()!;
       if (!allowed(robots, pathOf(sm))) continue;
       fetched++;
@@ -278,7 +455,7 @@ export async function sites(r: Reader) {
       if (index) {
         // child sitemaps: the ones changed in the window, else the post and page lists
         const kids = es.filter((e) => !e.date || e.date >= FROM).sort((a, b) => Number(POSTS_MAP.test(b.url)) - Number(POSTS_MAP.test(a.url)));
-        queue.push(...kids.slice(0, 3).map((e) => e.url));
+        queue.push(...kids.slice(0, SITEMAP_CHILDREN).map((e) => e.url));
       } else entries.push(...es);
     }
     if (!entries.length && !siteLate()) {
@@ -290,48 +467,48 @@ export async function sites(r: Reader) {
         const xml = allowed(robots, pathOf(url)) ? await capped(url).catch(() => '') : '';
         entries = parseFeed(xml).map((p) => ({ url: p.link, date: p.date, title: p.title }));
       }
+      if (!entries.length && !siteLate()) {
+        how = 'hub';
+        const seenHub = new Set<string>();
+        const delayMs = Math.min(5, Math.max(0, robots.delay)) * 1000;
+        let hubFetches = 0;
+        for (const hp of HUB_PATHS) {
+          if (siteLate()) break;
+          if (!allowed(robots, hp)) continue;
+          let html = '';
+          if (hp === '/') html = home;
+          else {
+            if (hubFetches > 0 && delayMs > 0) await new Promise((res) => setTimeout(res, delayMs));
+            hubFetches++;
+            html = await r.text(`${base}${hp}`, { timeout: 15_000, tries: 1 }).catch(() => '');
+          }
+          if (!html) continue;
+          for (const e of extractHubLinks(html, `${base}${hp}`, site.host)) {
+            const norm = e.url.replace(/\/$/, '');
+            if (seenHub.has(norm)) continue;
+            seenHub.add(norm);
+            entries.push(e);
+          }
+        }
+      }
       if (!entries.length) {
         if (!home) unreadable++;
         else noSitemap++;
-        return void stats.push(`${site.host}\t${home ? 'no sitemap or feed' : 'unreadable'}\t${Date.now() - t0} ms`);
+        return void stats.push(`${site.host}\t${home ? 'no sitemap, feed, or hub links' : 'unreadable'}\t${Date.now() - t0} ms`);
       }
     }
     r.read(entries.length);
-    // a site that lists more pages than a maker writes is a store or a docs site: keep only its dated new pages
-    const large = entries.length > MAX_PAGES;
-    if (large) entries = entries.filter((e) => e.date && e.date >= FROM).slice(0, MAX_PAGES);
-    entries = entries.filter((e) => sameSite(e.url, site.host) && allowed(robots, pathOf(e.url)));
-    const dated = entries.filter((e) => e.date);
-    const inWindow = dated.filter((e) => e.date! >= FROM);
-    // a site that dates most pages in the window stamps every page with the build date: compare lists instead
-    const trustDates = large || (dated.length >= entries.length * 0.8 && !(inWindow.length > 30 && inWindow.length > dated.length * 0.5));
-    let fresh: Entry[] = [];
-    let mode = 'dates';
-    if (trustDates) fresh = inWindow;
-    else {
-      const worth = entries.filter((e) => pageRank(e.url) > 0);
-      if (worth.length > MAX_UNDATED) mode = 'too many undated pages';
-      else {
-        mode = 'list';
-        const ids = worth.map((e) => short(pathOf(e.url)));
-        const name = `site:${site.host}`;
-        const prev = seen[name];
-        if (!prev) {
-          baselines++;
-          mode = 'list, first baseline';
-        }
-        const old = new Set(prev ?? ids);
-        fresh = worth.filter((e) => !old.has(short(pathOf(e.url))));
-        if (ids.length) r.remember(name, ids);
-      }
-    }
+    const name = `site:${site.host}`;
+    const sel = selectFreshEntries(entries, site.host, robots, FROM, seen[name]);
+    if (sel.isBaseline) baselines++;
+    if (sel.ids?.length) r.remember(name, sel.ids);
     let n = 0;
-    for (const entry of fresh) {
+    for (const entry of sel.fresh) {
       const rank = pageRank(entry.url);
       if (rank) (pending.push({ site, entry, rank, robots }), n++);
     }
-    stats.push(`${site.host}\t${how}\t${entries.length} pages\t${mode}\t${n} new\t${Date.now() - t0} ms`);
-    if (process.env.SITES_DEBUG) listed.push(...entries.map((e) => `${site.host}\t${mode}\t${e.url}`));
+    stats.push(`${site.host}\t${how}\t${sel.entries.length} pages\t${sel.mode}\t${n} new\t${Date.now() - t0} ms`);
+    if (process.env.SITES_DEBUG) listed.push(...sel.entries.map((e) => `${site.host}\t${sel.mode}\t${e.url}`));
   }
 
   // read the sites, a few at a time
@@ -366,22 +543,22 @@ export async function sites(r: Reader) {
           if (pagesOpened >= PAGES_TOTAL || Date.now() - started >= budget) break;
           pagesOpened++;
           const html = await r.text(p.entry.url, { timeout: 20_000, tries: 1 }).catch(() => '');
-          if (html) found(p.site, p.entry, html);
+          if (html) found(p.site, p.entry, html, p.rank);
           await new Promise((res) => setTimeout(res, Math.min(10, Math.max(1, p.robots.delay)) * 1000));
         }
       }
     }),
   );
 
-  function found(site: Site, entry: Entry, html: string) {
+  function found(site: Site, entry: Entry, html: string, rank: number) {
     const f = pageFinds(html, entry.url);
     if (!f.names.length) return;
     const all = `${f.title} ${f.text}`;
     const repo = [...html.matchAll(/href="(https:\/\/github\.com\/[^"]+)"/g)].map((m) => githubRepo(m[1])).find((x) => !!x && !/\/(?:sponsors|orgs|topics|features|about|login)\b/.test(x));
     for (const nm of f.names.filter((n) => n.length <= 60)) {
-      // a launch on the site of a maker with three or more cataloged benchmarks is the maker's own word, like a lab's
-      // launch post. Anything else waits on the watch list for a second source.
-      const how = f.introduced && site.records >= 3 ? { curated: { source: `${site.org} site`, url: entry.url } } : { feed: `${site.org} site` };
+      // a launch or dedicated benchmark page on the site of a maker with three or more cataloged benchmarks is the
+      // maker's own word, like a lab's launch post. Anything else waits on the watch list for a second source.
+      const how = siteAttribution(site, entry.url, f.introduced, rank);
       r.add(
         {
           key: key(nm),

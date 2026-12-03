@@ -11,17 +11,17 @@
 //   Stage B sums evidence across sources. 8 points or more: catalog it. 5 to 7: watch it for 14 days.
 // Names already in data/benchmarks.json are skipped.
 //
-// usage: node scripts/discover.ts [--days 3] [--only <source id>] [--dry]
-//   --only runs one reader, even for a source not yet marked automated. --dry writes nothing and lists the finds.
+// usage: node scripts/discover.ts [--days 3] [--only <source id[,id...]>] [--dry]
+//   --only runs one or more readers, even for sources not yet marked automated. --dry writes nothing and lists the finds.
 import { readJson, writeJson, dataPath, daysAgo, githubHeaders } from './lib/util.ts';
 import { FROM, TODAY, knownFind, byKey, touched, seen, storePath, stageB, makeReader, papersForCatalog, type Candidate, type Reader, type Store, type Tally } from './lib/discover/core.ts';
-import { hfDailyPapers, arxiv, openreview } from './lib/discover/papers.ts';
+import { hfDailyPapers, arxiv, openreview, neuripsVirtual } from './lib/discover/papers.ts';
 import { ainews, zvi, importAi, epochSubstack, interconnects, semianalysis, dwarkesh, primeBlog } from './lib/discover/newsletters.ts';
 import { saveAudits } from './lib/discover/audits.ts';
 import { bluesky } from './lib/discover/social.ts';
 import { xGrok, X_SECONDS } from './lib/discover/x.ts';
-import { epochHub, inspectEvals, hfOfficial, harbor, harborRegistry, primeHub, everyEvalEver, vlmevalkit, awesomeAiLeaderboard, awesomeCua, benchmarkList, hfBenchmarkResults } from './lib/discover/registries.ts';
-import { vals, arena, kaggle } from './lib/discover/leaderboards.ts';
+import { epochHub, inspectEvals, evalscope, opencompass, hfOfficial, harbor, harborRegistry, primeHub, everyEvalEver, vlmevalkit, awesomeAiLeaderboard, awesomeCua, benchmarkList, hfBenchmarkResults, hfSpaces } from './lib/discover/registries.ts';
+import { vals, arena, kaggle, fireworksSii, benchmarksBio, snorkelWp } from './lib/discover/leaderboards.ts';
 import { labs } from './lib/discover/labs.ts';
 import { sites } from './lib/discover/sites.ts';
 
@@ -39,17 +39,24 @@ const READERS: Record<string, { run: (r: Reader) => Promise<void>; seconds?: num
   x: { run: xGrok, seconds: X_SECONDS },
   'hf-daily-papers': { run: hfDailyPapers },
   arxiv: { run: arxiv, seconds: 240 },
+  'neurips-virtual': { run: neuripsVirtual, seconds: 120 },
   'openreview-eval-track': { run: openreview, seconds: 120 },
   'epoch-hub': { run: epochHub, seconds: 150 },
   'inspect-evals': { run: inspectEvals },
+  evalscope: { run: evalscope },
+  opencompass: { run: opencompass },
   'harbor-hub': { run: harbor },
   'harbor-registry': { run: harborRegistry },
   'prime-hub': { run: primeHub },
   'every-eval-ever': { run: everyEvalEver },
   'hf-official-benchmarks': { run: hfOfficial },
   'hf-benchmark-results': { run: hfBenchmarkResults, seconds: 180 },
+  'hf-spaces': { run: hfSpaces },
   vlmevalkit: { run: vlmevalkit },
   vals: { run: vals },
+  'fireworks-sii': { run: fireworksSii },
+  'benchmarks-bio': { run: benchmarksBio },
+  'snorkel-wp': { run: snorkelWp },
   lmarena: { run: arena },
   'kaggle-benchmarks': { run: kaggle, seconds: 120 },
   'lab-cards': { run: labs, seconds: 150 },
@@ -62,13 +69,16 @@ const DEFAULT_SECONDS = 90;
 
 const log = (...a: unknown[]) => console.log(...a);
 const arg = (f: string) => (process.argv.includes(f) ? (process.argv[process.argv.indexOf(f) + 1] ?? '') : undefined);
-const ONLY = arg('--only');
-const DRY = process.argv.includes('--dry');
+const ONLY = arg('--only')
+  ?.split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+const DRY = process.argv.includes('--dry') || process.argv.includes('--dry-run');
 const sources = readJson<{ id: string; name: string; automated: boolean }[]>(dataPath('sources.json'));
 const missing = sources.filter((s) => s.automated && !READERS[s.id]).map((s) => s.id);
 if (missing.length) log(`  No reader for automated sources: ${missing.join(', ')}`);
-if (ONLY !== undefined && !READERS[ONLY]) throw new Error(`no reader for "${ONLY}". Readers: ${Object.keys(READERS).join(', ')}`);
-const toRun = sources.filter((s) => (ONLY ? s.id === ONLY : s.automated && READERS[s.id]));
+for (const id of ONLY ?? []) if (!READERS[id]) throw new Error(`no reader for "${id}". Readers: ${Object.keys(READERS).join(', ')}`);
+const toRun = sources.filter((s) => (ONLY?.length ? ONLY.includes(s.id) : s.automated && READERS[s.id]));
 
 interface Result {
   id: string;

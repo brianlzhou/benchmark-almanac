@@ -1,11 +1,21 @@
-// Paper feeds: Hugging Face Daily Papers, the arXiv API, and the NeurIPS Evaluations and Datasets track on OpenReview.
+// Paper feeds: Hugging Face Daily Papers, the arXiv API, NeurIPS Virtual Orals/Spotlights, and the NeurIPS
+// Evaluations and Datasets track on OpenReview.
 import { noteAudit } from './audits.ts';
 import { key, daysAgo } from '../util.ts';
-import { DAYS, FROM, TODAY, GENERAL, NICHE, stageA, paperName, isoDate, githubRepo, type Reader } from './core.ts';
-import { decode } from './text.ts';
+import { DAYS, FROM, TODAY, GENERAL, NICHE, SWEEP, stageA, paperName, isoDate, arxivId, githubRepo, type Reader } from './core.ts';
+import { decode, stripTags } from './text.ts';
+
+const ARTIFACT_LINK = /https?:\/\/(?!arxiv\.org\/)(?:github\.com|huggingface\.co\/(?:datasets|spaces)|[a-z0-9.-]+\.[a-z]{2,}\/\S)/i;
+
+/** Stage A for HF Daily Papers: high-upvote model sweeps with an artifact link pass even without "benchmark". */
+export function hfPaperStageA(title: string, abs: string, upvotes: number, hasArtifactLink: boolean): number {
+  const raw = stageA(title, abs, hasArtifactLink);
+  if (raw < 5 && upvotes >= 15 && SWEEP.test(abs) && hasArtifactLink) return 5;
+  return raw;
+}
 
 export async function hfDailyPapers(r: Reader) {
-  type P = { paper: { id: string; title: string; summary: string; upvotes?: number; githubRepo?: string; githubStars?: number; organization?: { name?: string; fullname?: string } }; title?: string; summary?: string };
+  type P = { paper: { id: string; title: string; summary: string; upvotes?: number; githubRepo?: string; githubStars?: number; projectPage?: string; organization?: { name?: string; fullname?: string } }; title?: string; summary?: string };
   for (let d = 0; d <= DAYS; d++) {
     const list = await r.json<P[]>(`https://huggingface.co/api/daily_papers?date=${daysAgo(d)}&limit=100`).catch(() => [] as P[]);
     r.read(list.length);
@@ -15,9 +25,11 @@ export async function hfDailyPapers(r: Reader) {
       const abs = it.summary ?? p.summary ?? '';
       // a paper that audits a cataloged benchmark goes to its own queue, whatever its Stage A score
       noteAudit({ key: `https://arxiv.org/abs/${p.id}`, title, text: abs, url: `https://arxiv.org/abs/${p.id}`, source: 'Hugging Face papers', date: daysAgo(d) });
-      const a = stageA(title, abs, !!p.githubRepo);
+      const hasLink = !!(p.githubRepo || p.projectPage || ARTIFACT_LINK.test(abs));
+      const a = hfPaperStageA(title, abs, p.upvotes ?? 0, hasLink);
       if (a < 5) continue;
       const name = paperName(title, abs);
+      const repo = p.githubRepo ?? githubRepo((abs.match(/https?:\/\/github\.com\/[\w.-]+\/[\w.-]+/) ?? [])[0]?.replace(/[.)]+$/, '') ?? '');
       r.add(
         {
           key: p.id,
@@ -27,7 +39,7 @@ export async function hfDailyPapers(r: Reader) {
           url: `https://huggingface.co/papers/${p.id}`,
           arxiv: p.id,
           org: p.organization?.fullname ?? p.organization?.name,
-          repo: p.githubRepo,
+          repo,
           upvotes: p.upvotes,
           stars: p.githubStars,
           stageA: a,
@@ -53,28 +65,42 @@ export const WIDE_GENERAL = new RegExp(
   'i',
 );
 
+/** Builds the primary benchmark query across all categories plus a tight core-AI secondary query for hidden-title evals. */
+export function arxivQueries(from = FROM, today = TODAY): { q: string; max: number }[] {
+  const window = `submittedDate:[${from.replace(/-/g, '')}0000 TO ${today.replace(/-/g, '')}2359]`;
+  const allCats = [...ARXIV_CORE, ...ARXIV_WIDE].map((c) => `cat:${c}`).join(' OR ');
+  const coreCats = ARXIV_CORE.map((c) => `cat:${c}`).join(' OR ');
+  return [
+    { q: `(ti:benchmark OR abs:benchmark) AND (${allCats}) AND ${window}`, max: 8000 },
+    { q: `(abs:"leaderboard" OR abs:"evaluation suite" OR abs:"testbed" OR abs:"eval suite") AND (${coreCats}) AND ${window}`, max: 2000 },
+  ];
+}
+
 export async function arxiv(r: Reader) {
   // the arXiv API terms ask for no more than one request every three seconds, and slices of at most 2,000 results.
   // A three-day window holds about 400 papers. A long window pages on, up to 8,000.
-  const cats = [...ARXIV_CORE, ...ARXIV_WIDE].map((c) => `cat:${c}`).join(' OR ');
-  const q = `(ti:benchmark OR abs:benchmark) AND (${cats}) AND submittedDate:[${FROM.replace(/-/g, '')}0000 TO ${TODAY.replace(/-/g, '')}2359]`;
   const PAGE = 1000;
   const entries: string[] = [];
-  for (let start = 0; start < 8000; start += PAGE) {
-    if (start) await new Promise((res) => setTimeout(res, 3500));
-    const url = `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(q)}&sortBy=submittedDate&sortOrder=descending&start=${start}&max_results=${PAGE}`;
-    const xml = await r.text(url, { timeout: 90_000, tries: 4, wait: 5000 });
-    const page = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1]);
-    entries.push(...page);
-    const total = Number((xml.match(/<opensearch:totalResults[^>]*>(\d+)/) ?? [])[1] ?? 0);
-    if (page.length < PAGE || start + PAGE >= total) break;
+  let reqs = 0;
+  for (const { q, max } of arxivQueries(FROM, TODAY)) {
+    for (let start = 0; start < max; start += PAGE) {
+      if (reqs++) await new Promise((res) => setTimeout(res, 3500));
+      const url = `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(q)}&sortBy=submittedDate&sortOrder=descending&start=${start}&max_results=${PAGE}`;
+      const xml = await r.text(url, { timeout: 90_000, tries: 4, wait: 5000 });
+      const page = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1]);
+      entries.push(...page);
+      const total = Number((xml.match(/<opensearch:totalResults[^>]*>(\d+)/) ?? [])[1] ?? 0);
+      if (page.length < PAGE || start + PAGE >= total) break;
+    }
   }
   const text = (s: string) => decode(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+  const seenIds = new Set<string>();
   for (const e of entries) {
     const id = (e.match(/<id>https?:\/\/arxiv\.org\/abs\/([^<v]+)/) ?? [])[1];
     const title = text((e.match(/<title>([\s\S]*?)<\/title>/) ?? [])[1] ?? '');
     const abs = text((e.match(/<summary>([\s\S]*?)<\/summary>/) ?? [])[1] ?? '');
-    if (!id || !title) continue;
+    if (!id || !title || seenIds.has(id)) continue;
+    seenIds.add(id);
     r.read();
     // a paper outside the AI categories counts only when it tests language, multimodal, agent or foundation models
     const paperCats = [...e.matchAll(/<category[^>]*\bterm="([^"]+)"/g)].map((c) => c[1]);
@@ -83,11 +109,117 @@ export async function arxiv(r: Reader) {
     const a = stageA(title, abs, /github\.com|huggingface\.co\/datasets/.test(e));
     if (a < 5) continue;
     const repo = githubRepo((abs.match(/https?:\/\/github\.com\/[\w.-]+\/[\w.-]+/) ?? [])[0]?.replace(/[.)]+$/, '') ?? '');
+    const name = paperName(title, abs);
     r.add(
-      { key: id, name: paperName(title, abs), introduced: paperName(title, abs) !== title, title, url: `https://arxiv.org/abs/${id}`, arxiv: id, repo, stageA: a, general: WIDE_GENERAL.test(`${title} ${abs}`), niche: NICHE.test(`${title} ${abs}`) },
+      { key: id, name, introduced: name !== title, title, url: `https://arxiv.org/abs/${id}`, arxiv: id, repo, stageA: a, general: WIDE_GENERAL.test(`${title} ${abs}`), niche: NICHE.test(`${title} ${abs}`) },
       { feed: 'arxiv' },
     );
   }
+}
+
+export interface NeuripsVirtualPaper {
+  id: string;
+  title: string;
+  abstract: string;
+  url: string;
+  kind: 'oral' | 'spotlight';
+}
+
+/** Parses Oral and Spotlight paper cards from neurips.cc/virtual/<year>/events/* HTML pages (allowed by robots.txt). */
+export function parseNeuripsVirtualHtml(html: string, kind: 'oral' | 'spotlight' = 'oral'): NeuripsVirtualPaper[] {
+  const abstracts = new Map<string, string>();
+  for (const m of html.matchAll(/<div\b[^>]*class="abstract-text"[^>]*id="abstract-(\d+)"[^>]*>([\s\S]*?)<\/div>/gi)) {
+    abstracts.set(m[1], decode(stripTags(m[2])).replace(/\s+/g, ' ').trim());
+  }
+  const out: NeuripsVirtualPaper[] = [];
+  const seenIds = new Set<string>();
+  for (const m of html.matchAll(/<h3\b[^>]*class="event-title"[^>]*>\s*<a\b[^>]*href="(\/virtual\/\d{4}\/[^"]+\/(\d+))"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const [, path, id, rawTitle] = m;
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
+    const title = decode(stripTags(rawTitle)).replace(/\s+/g, ' ').trim();
+    if (!title) continue;
+    out.push({ id, title, abstract: abstracts.get(id) ?? '', url: `https://neurips.cc${path}`, kind });
+  }
+  return out;
+}
+
+/**
+ * Unauthenticated reader for NeurIPS Oral and Spotlight papers via the robots.txt-allowed /virtual/<year>/events/*
+ * HTML pages (neurips.cc/robots.txt disallows /static, so this avoids /static/virtual/data/*).
+ */
+export async function neuripsVirtual(r: Reader) {
+  const curYear = Number(TODAY.slice(0, 4));
+  let year = curYear;
+  let oralHtml = '';
+  for (const y of [curYear, curYear - 1]) {
+    const html = await r.text(`https://neurips.cc/virtual/${y}/events/oral`, { timeout: 45_000, tries: 1 }).catch(() => '');
+    if (parseNeuripsVirtualHtml(html, 'oral').length > 0) {
+      year = y;
+      oralHtml = html;
+      break;
+    }
+  }
+  if (!oralHtml) {
+    r.note(`no NeurIPS virtual program found for ${curYear} or ${curYear - 1}`);
+    return;
+  }
+
+  const locSlugs = new Set<string>();
+  for (const m of oralHtml.matchAll(new RegExp(`/virtual/${year}/loc/([a-z0-9-]+)/events/oral`, 'gi'))) locSlugs.add(m[1].toLowerCase());
+  const spotSlug =
+    oralHtml.match(new RegExp(`/virtual/${year}/(?:loc/[a-z0-9-]+/)?events/(spotlights?[-a-z0-9]*)`, 'i'))?.[1] ?? `spotlights-${year}`;
+
+  const pages: { url: string; kind: 'oral' | 'spotlight'; html?: string }[] = [
+    { url: `https://neurips.cc/virtual/${year}/events/oral`, kind: 'oral', html: oralHtml },
+    { url: `https://neurips.cc/virtual/${year}/events/${spotSlug}`, kind: 'spotlight' },
+  ];
+  for (const loc of locSlugs) {
+    pages.push({ url: `https://neurips.cc/virtual/${year}/loc/${loc}/events/oral`, kind: 'oral' });
+    pages.push({ url: `https://neurips.cc/virtual/${year}/loc/${loc}/events/${spotSlug}`, kind: 'spotlight' });
+  }
+
+  const byId = new Map<string, NeuripsVirtualPaper>();
+  const fetchedUrls = new Set<string>();
+  for (const p of pages) {
+    if (fetchedUrls.has(p.url)) continue;
+    fetchedUrls.add(p.url);
+    const html = p.html ?? (await r.text(p.url, { timeout: 45_000, tries: 1 }).catch(() => ''));
+    if (!html) continue;
+    for (const paper of parseNeuripsVirtualHtml(html, p.kind)) {
+      if (!byId.has(paper.id)) byId.set(paper.id, paper);
+    }
+  }
+
+  const all = [...byId.values()];
+  r.read(all.length);
+  const ids = all.map((p) => `${year}:${p.id}`);
+  const added = new Set(await r.fresh('neuripsVirtual', ids, async () => []));
+  for (const p of all) {
+    if (!added.has(`${year}:${p.id}`)) continue;
+    const hasArtifact = ARTIFACT_LINK.test(p.abstract);
+    const a = stageA(p.title, p.abstract, hasArtifact);
+    if (a < 5) continue;
+    const name = paperName(p.title, p.abstract);
+    const repo = githubRepo((p.abstract.match(/https?:\/\/github\.com\/[\w.-]+\/[\w.-]+/) ?? [])[0]?.replace(/[.)]+$/, '') ?? '');
+    const ax = arxivId(p.abstract);
+    r.add(
+      {
+        key: ax ?? (key(name) || `neurips-${year}-${p.id}`),
+        name,
+        introduced: name !== p.title,
+        title: p.title,
+        url: p.url,
+        arxiv: ax,
+        repo,
+        stageA: a,
+        general: WIDE_GENERAL.test(`${p.title} ${p.abstract}`),
+        niche: NICHE.test(`${p.title} ${p.abstract}`),
+      },
+      { feed: `NeurIPS ${year} Virtual` },
+    );
+  }
+  r.remember('neuripsVirtual', ids);
 }
 
 /**

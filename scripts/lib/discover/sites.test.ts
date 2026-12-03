@@ -1,7 +1,21 @@
 // Tests for reading the sites of cataloged makers: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRobots, allowed, parseSitemap, pageRank, pageFinds, SKIP_HOSTS } from './sites.ts';
+import {
+  parseRobots,
+  allowed,
+  parseSitemap,
+  pageRank,
+  pageFinds,
+  SKIP_HOSTS,
+  SEED_SITES,
+  rootDomain,
+  monthsAgoYYYYMM,
+  buildCatalogSites,
+  extractHubLinks,
+  selectFreshEntries,
+  siteAttribution,
+} from './sites.ts';
 import { WIDE_GENERAL } from './papers.ts';
 
 test('robots.txt: this reader follows its own group when there is one, else the group for every agent', () => {
@@ -73,4 +87,120 @@ test('code, paper and social hosts, and sites whose terms forbid reading, are sk
 test('a robotics or vision paper counts when it tests the models the almanac covers', () => {
   assert.equal(WIDE_GENERAL.test('We benchmark 12 vision-language-action policies on long-horizon tasks'), true);
   assert.equal(WIDE_GENERAL.test('A benchmark for crowd counting in dense scenes'), false);
+});
+
+test('extractHubLinks keeps same-site ranked links and drops off-site, locale, docs, and skipped paths', () => {
+  const html = `
+    <a href="/benchmarks/alpha-bench">Alpha</a>
+    <a href="/benchmarks/alpha-bench/#scores">Alpha dup</a>
+    <a href="https://valenlabs.com/research/new-eval">Research post</a>
+    <a href="/ja/benchmarks/alpha-bench">Japanese</a>
+    <a href="/docs/getting-started">Docs</a>
+    <a href="/pricing">Pricing</a>
+    <a href="https://other.com/benchmarks/other-bench">Offsite</a>
+    <a href="mailto:hi@valenlabs.com">Email</a>
+  `;
+  const entries = extractHubLinks(html, 'https://valenlabs.com/research', 'valenlabs.com');
+  assert.deepEqual(
+    entries.map((e) => e.url),
+    ['https://valenlabs.com/benchmarks/alpha-bench', 'https://valenlabs.com/research/new-eval'],
+  );
+});
+
+test('rootDomain extracts registrable domains including multi-part public suffixes', () => {
+  assert.equal(rootDomain('labs.turing.com'), 'turing.com');
+  assert.equal(rootDomain('advances.edisonscientific.com'), 'edisonscientific.com');
+  assert.equal(rootDomain('index.openrsi.foundation'), 'openrsi.foundation');
+  assert.equal(rootDomain('www.blog.latch.bio'), 'latch.bio');
+  assert.equal(rootDomain('research.lab.co.uk'), 'lab.co.uk');
+});
+
+test('buildCatalogSites includes recent non-academic singletons, promotes root domains, aggregates rootRecords, and merges SEED_SITES', () => {
+  assert.equal(monthsAgoYYYYMM(24, '2026-12-03'), '2024-12');
+  const registry = [
+    // Subdomain with 3 records -> promotes root domain latch.bio with rootRecords = 3
+    { org: 'LatchBio', released: '2026-10', links: { blog: 'https://blog.latch.bio/p/a' } },
+    { org: 'LatchBio', released: '2026-11', links: { blog: 'https://blog.latch.bio/p/b' } },
+    { org: 'LatchBio', released: '2026-12', links: { blog: 'https://blog.latch.bio/p/c' } },
+    // Recent non-academic singleton -> included
+    { org: 'Andon Labs', released: '2026-08', links: { site: 'https://andonlabs.com/vending' } },
+    // Old non-academic singleton -> excluded
+    { org: 'OldCo', released: '2022-05', links: { site: 'https://oldco.ai/bench' } },
+    // Recent academic singleton -> excluded
+    { org: 'MIT', released: '2026-09', links: { site: 'https://lab.mit.edu/bench' } },
+    { org: 'Oxford', released: '2026-09', links: { site: 'https://nlp.ox.ac.uk/bench' } },
+    // Seed site already in catalog -> keeps higher record count and catalog org
+    { org: 'Snorkel AI', released: '2026-11', links: { leaderboard: 'https://snorkel.ai/leaderboard/a' } },
+    { org: 'Snorkel AI', released: '2026-12', links: { leaderboard: 'https://snorkel.ai/leaderboard/b' } },
+  ];
+  const sites = buildCatalogSites(registry, 2, {
+    today: '2026-12-03',
+    seeds: [
+      { host: 'snorkel.ai', org: 'Snorkel Seed' },
+      { host: 'valenlabs.com', org: 'Valen Labs' },
+    ],
+  });
+  const byHost = new Map(sites.map((s) => [s.host, s]));
+  assert.equal(byHost.get('blog.latch.bio')?.records, 3);
+  assert.equal(byHost.get('blog.latch.bio')?.rootRecords, 3);
+  assert.equal(byHost.get('latch.bio')?.records, 0);
+  assert.equal(byHost.get('latch.bio')?.rootRecords, 3);
+  assert.equal(byHost.get('latch.bio')?.org, 'LatchBio');
+  assert.equal(byHost.has('andonlabs.com'), true);
+  assert.equal(byHost.has('oldco.ai'), false);
+  assert.equal(byHost.has('lab.mit.edu'), false);
+  assert.equal(byHost.has('nlp.ox.ac.uk'), false);
+  assert.equal(byHost.get('snorkel.ai')?.records, 2);
+  assert.equal(byHost.get('snorkel.ai')?.org, 'Snorkel AI');
+  assert.equal(byHost.get('valenlabs.com')?.records, 0);
+  assert.ok(SEED_SITES.some((s) => s.host === 'pareto.ai'));
+  assert.ok(SEED_SITES.some((s) => s.host === 'blog.redwoodresearch.org'));
+});
+
+test('siteAttribution promotes pageRank === 2 pages on trusted orgs using rootRecords', () => {
+  const promotedRoot = { host: 'latch.bio', org: 'LatchBio', records: 0, rootRecords: 3 };
+  assert.deepEqual(siteAttribution(promotedRoot, 'https://latch.bio/benchmarks/cellbench', false, 2), {
+    curated: { source: 'LatchBio site', url: 'https://latch.bio/benchmarks/cellbench' },
+  });
+  // Blog post (rank 1) without explicit launch wording stays a feed
+  assert.deepEqual(siteAttribution(promotedRoot, 'https://latch.bio/blog/update', false, 1), {
+    feed: 'LatchBio site',
+  });
+  // Small org (< 3 rootRecords) stays a feed even on rank 2
+  const smallOrg = { host: 'newlab.ai', org: 'NewLab', records: 2, rootRecords: 2 };
+  assert.deepEqual(siteAttribution(smallOrg, 'https://newlab.ai/benchmarks/foo', false, 2), {
+    feed: 'NewLab site',
+  });
+});
+
+test('selectFreshEntries filters non-English locales and /docs/ before MAX_PAGES and rejects fake build dates on large sitemaps', () => {
+  const robots = parseRobots('User-agent: *\nAllow: /');
+  // 21,000 localized + docs pages plus 50 real English pages all stamped with today's build date
+  const raw = [
+    ...Array.from({ length: 15_000 }, (_, i) => ({ url: `https://cursor.com/ja/blog/post-${i}`, date: '2026-12-03' })),
+    ...Array.from({ length: 6_000 }, (_, i) => ({ url: `https://cursor.com/docs/page-${i}`, date: '2026-12-03' })),
+    ...Array.from({ length: 40 }, (_, i) => ({ url: `https://cursor.com/blog/post-${i}`, date: '2026-12-03' })),
+    { url: 'https://cursor.com/benchmarks/cursorbench-5', date: '2026-12-03' },
+  ];
+  // First run: fake build dates detected -> records baseline instead of dumping all 41 pages
+  const first = selectFreshEntries(raw, 'cursor.com', robots, '2026-11-30');
+  assert.equal(first.entries.length, 41);
+  assert.equal(first.mode, 'list, first baseline');
+  assert.equal(first.fresh.length, 0);
+  assert.equal(first.isBaseline, true);
+
+  // Second run with one new page added: only the new page surfaces
+  const nextRaw = [...raw, { url: 'https://cursor.com/benchmarks/cursorbench-6', date: '2026-12-03' }];
+  const second = selectFreshEntries(nextRaw, 'cursor.com', robots, '2026-11-30', first.ids);
+  assert.equal(second.mode, 'list');
+  assert.deepEqual(
+    second.fresh.map((e) => e.url),
+    ['https://cursor.com/benchmarks/cursorbench-6'],
+  );
+
+  // Large sitemap (> 20k English pages) where ALL pages have today's build date must NOT force trustDates
+  const hugeFake = Array.from({ length: 20_500 }, (_, i) => ({ url: `https://huge.ai/product/item-${i}`, date: '2026-12-03' }));
+  const hugeRes = selectFreshEntries(hugeFake, 'huge.ai', robots, '2026-11-30');
+  assert.equal(hugeRes.mode, 'too many undated pages');
+  assert.equal(hugeRes.fresh.length, 0);
 });

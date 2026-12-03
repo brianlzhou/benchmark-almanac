@@ -1,8 +1,8 @@
-// Groups that build and run their own benchmarks: Vals AI, Arena through its Hugging Face dataset, and Kaggle
-// Benchmarks, where anyone can publish a benchmark and run models on it.
+// Groups that build and run their own benchmarks: Vals AI, Arena through its Hugging Face dataset, Kaggle
+// Benchmarks, Fireworks Specialized Intelligence Index, LatchBio's benchmarks.bio, and Snorkel AI.
 import { key, readJson, dataPath } from '../util.ts';
-import { FROM, GENERAL, NICHE, humanize, type Reader } from './core.ts';
-import { parseFeed, decode } from './text.ts';
+import { FROM, GENERAL, NICHE, humanize, githubRepo, type Reader } from './core.ts';
+import { parseFeed, decode, stripTags } from './text.ts';
 
 // Vals AI announces each new benchmark on its blog, and each post links the benchmark's page. Its robots.txt
 // allows everything but three form endpoints, and the site has no terms page.
@@ -129,4 +129,151 @@ export async function kaggle(r: Reader) {
     );
   }
   r.remember('kaggle', passing);
+}
+
+// Fireworks Specialized Intelligence Index: public JSON index documented via llms.txt (robots.txt Allow: /).
+export const FIREWORKS_SII_MIN_RESULTS = 5;
+export interface FireworksSiiBenchmark {
+  id: string;
+  name: string;
+  url?: string;
+  domain?: string;
+  contributor?: string | null;
+  description?: string | null;
+  status?: string;
+  source_url?: string | null;
+  last_updated?: string | null;
+  result_count?: number;
+  results?: unknown[];
+}
+export function parseFireworksSii(data: { benchmarks?: FireworksSiiBenchmark[] }): FireworksSiiBenchmark[] {
+  return (data.benchmarks ?? []).filter((b) => {
+    if (!b.id || !b.name?.trim()) return false;
+    if (b.status && b.status !== 'published') return false;
+    const count = b.result_count ?? (Array.isArray(b.results) ? b.results.length : 0);
+    return count >= FIREWORKS_SII_MIN_RESULTS;
+  });
+}
+export async function fireworksSii(r: Reader) {
+  const API = 'https://fireworks.ai/specialized-intelligence-index/api/index.json';
+  const data = await r.json<{ benchmarks?: FireworksSiiBenchmark[] }>(API, { timeout: 60_000 });
+  const list = parseFireworksSii(data);
+  r.read(data.benchmarks?.length ?? 0);
+  const ids = list.map((b) => b.id);
+  const byId = new Map(list.map((b) => [b.id, b]));
+  const added = await r.fresh('fireworksSii', ids, async () => []);
+  for (const id of added) {
+    const b = byId.get(id)!;
+    const name = b.name.trim();
+    const siiUrl = b.url || `https://fireworks.ai/specialized-intelligence-index/benchmarks/${b.id}`;
+    const url = b.source_url?.trim() || siiUrl;
+    const desc = b.description?.trim() ?? '';
+    const repo = githubRepo(b.source_url ?? '');
+    r.add(
+      {
+        key: key(name),
+        name,
+        title: desc.slice(0, 160) || name,
+        url,
+        org: b.contributor?.trim() || undefined,
+        repo,
+        introduced: true,
+        stageA: 5,
+        general: true,
+        niche: NICHE.test(`${name} ${desc}`),
+      },
+      { registry: { source: 'Fireworks SII', url: siiUrl } },
+    );
+  }
+  r.remember('fireworksSii', ids);
+}
+
+// LatchBio benchmarks.bio: single public JSON listing biology and biosecurity benchmarks (robots.txt Allow: /).
+export interface BenchmarksBioEntry {
+  id: string;
+  label?: string;
+  description?: string;
+  canonicalUrl?: string;
+  assessment?: string;
+}
+export function parseBenchmarksBio(data: { benchmarks?: BenchmarksBioEntry[] }): BenchmarksBioEntry[] {
+  return (data.benchmarks ?? []).filter((b) => !!(b.id && (b.label?.trim() || b.id.trim())));
+}
+export async function benchmarksBio(r: Reader) {
+  const API = 'https://benchmarks.bio/results/v1/latest.json';
+  const data = await r.json<{ benchmarks?: BenchmarksBioEntry[] }>(API, { timeout: 45_000 });
+  const list = parseBenchmarksBio(data);
+  r.read(list.length);
+  const ids = list.map((b) => b.id);
+  const byId = new Map(list.map((b) => [b.id, b]));
+  const added = await r.fresh('benchmarksBio', ids, async () => []);
+  for (const id of added) {
+    const b = byId.get(id)!;
+    const name = (b.label ?? b.id).trim();
+    const url = b.canonicalUrl?.trim() || `https://benchmarks.bio/${b.id}`;
+    const desc = b.description?.trim() ?? '';
+    r.add(
+      {
+        key: key(name),
+        name,
+        title: desc.slice(0, 160) || name,
+        url,
+        org: 'LatchBio',
+        introduced: true,
+        stageA: 5,
+        general: true,
+        niche: false,
+      },
+      { registry: { source: 'benchmarks.bio', url } },
+    );
+  }
+  r.remember('benchmarksBio', ids);
+}
+
+// Snorkel AI WordPress REST API for its benchmark custom post type (allowed by snorkel.ai/robots.txt).
+export interface SnorkelWpPost {
+  id: number | string;
+  slug?: string;
+  link?: string;
+  date?: string;
+  title?: { rendered?: string };
+  excerpt?: { rendered?: string };
+}
+export function parseSnorkelWp(posts: SnorkelWpPost[]): { id: string; name: string; url: string; excerpt: string; date: string }[] {
+  const out: { id: string; name: string; url: string; excerpt: string; date: string }[] = [];
+  for (const p of posts) {
+    const name = decode(stripTags(p.title?.rendered ?? '')).replace(/\s+/g, ' ').trim();
+    const url = p.link?.trim() ?? '';
+    if (!name || !url) continue;
+    const excerpt = decode(stripTags(p.excerpt?.rendered ?? '')).replace(/\s+/g, ' ').trim();
+    out.push({ id: String(p.id), name, url, excerpt, date: (p.date ?? '').slice(0, 10) });
+  }
+  return out;
+}
+export async function snorkelWp(r: Reader) {
+  const API = 'https://snorkel.ai/wp-json/wp/v2/benchmark?per_page=100&_fields=id,slug,link,date,modified,title,excerpt';
+  const raw = await r.json<SnorkelWpPost[]>(API, { timeout: 45_000 });
+  const list = parseSnorkelWp(raw);
+  r.read(list.length);
+  const ids = list.map((p) => p.id);
+  const byId = new Map(list.map((p) => [p.id, p]));
+  const added = await r.fresh('snorkelWp', ids, async () => []);
+  for (const id of added) {
+    const p = byId.get(id)!;
+    r.add(
+      {
+        key: key(p.name),
+        name: p.name,
+        title: p.excerpt.slice(0, 160) || p.name,
+        url: p.url,
+        org: 'Snorkel AI',
+        introduced: true,
+        stageA: 6,
+        general: true,
+        niche: NICHE.test(`${p.name} ${p.excerpt}`),
+      },
+      { curated: { source: 'Snorkel AI', url: p.url } },
+    );
+  }
+  r.remember('snorkelWp', ids);
 }
