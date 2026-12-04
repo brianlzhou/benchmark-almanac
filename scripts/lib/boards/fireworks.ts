@@ -5,12 +5,15 @@ import { fetchJson } from '../util.ts';
 type Metric = { value: number | null; unit: string; label: string };
 type Run = { model: string; metrics: Record<string, Metric>; confidence_interval_95?: string | null; per_run_scores?: number[] | null; raw?: { reasoning?: string; harness?: string; ciHalf?: number; ci?: { lo?: number; hi?: number; runs?: number } } };
 const FEED='https://fireworks.ai/specialized-intelligence-index/api/index.json';
+type FeedPayload = { benchmarks: { id: string; last_updated: string; headline_metric: { unit: string }; results: Run[] }[] };
+let cachedFeed: Promise<FeedPayload> | undefined;
+const readFeed = () => (cachedFeed ??= fetchJson<FeedPayload>(FEED));
 export function fireworksBoard(benchmark:string,slug:string):Leaderboard {
  return {benchmark,url:`https://fireworks.ai/specialized-intelligence-index/benchmarks/${slug}`,feed:FEED,
   terms:'Fireworks terms restrict automated extraction; the almanac credits Fireworks AI and the named benchmark contributor and links the source.',
   chart:{title:'Score vs. cost per task',x:{key:'cost',label:'Cost per task',unit:'$',better:'lower'},y:{key:'score',label:'Score',unit:'%',better:'higher'}},
   async fetch():Promise<LeaderboardRow[]> {
-   const data=await fetchJson<{benchmarks:{id:string;last_updated:string;headline_metric:{unit:string};results:Run[]}[]}>(FEED);
+   const data=await readFeed();
    const source=data.benchmarks.find(b=>b.id===slug);
    if(!source||source.headline_metric.unit!=='percent')throw new Error('Fireworks benchmark or unit changed');
    const rows=source.results.map(r=>{
