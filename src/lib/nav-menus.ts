@@ -69,6 +69,72 @@ const ART = {
     `<path d="M8 30H16V26H28V20H40V15H52V9H58" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/>`,
   models:
     `<rect x="6" y="8" width="52" height="7" rx="2" fill="${INK}" opacity="0.5"/><rect x="6" y="8" width="34" height="7" rx="2" fill="${C1}"/><rect x="6" y="19" width="52" height="7" rx="2" fill="${INK}" opacity="0.5"/><rect x="6" y="19" width="20" height="7" rx="2" fill="${C2}"/><rect x="6" y="30" width="52" height="4" rx="2" fill="${INK}" opacity="0.5"/><rect x="6" y="30" width="42" height="4" rx="2" fill="${C3}"/>`,
+  claims:
+    `<line x1="8" x2="56" y1="34" y2="6" stroke="${INK}" stroke-width="1" stroke-dasharray="2.5 2"/>` +
+    [
+      [18, 28, C2],
+      [26, 26, C2],
+      [34, 24, C2],
+      [40, 21, C2],
+      [48, 17, C2],
+      [24, 20, C3],
+      [32, 15, C3],
+      [42, 11, C3],
+      [30, 21, C1],
+      [46, 12, C1],
+    ]
+      .map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.1" fill="${c}"/>`)
+      .join(''),
+  cards:
+    `<rect x="8" y="8" width="15" height="24" rx="2.5" fill="none" stroke="${INK}" stroke-width="1.2"/><rect x="11" y="12" width="9" height="2.5" rx="1" fill="${C1}"/><line x1="11" x2="20" y1="19" y2="19" stroke="${INK}" stroke-width="1.2"/><line x1="11" x2="18" y1="24" y2="24" stroke="${INK}" stroke-width="1.2"/>` +
+    `<rect x="25" y="6" width="15" height="26" rx="2.5" fill="none" stroke="${INK}" stroke-width="1.2"/><rect x="28" y="10" width="9" height="2.5" rx="1" fill="${C2}"/><line x1="28" x2="37" y1="17" y2="17" stroke="${INK}" stroke-width="1.2"/><line x1="28" x2="35" y1="22" y2="22" stroke="${INK}" stroke-width="1.2"/>` +
+    `<rect x="42" y="9" width="15" height="23" rx="2.5" fill="none" stroke="${INK}" stroke-width="1.2"/><rect x="45" y="13" width="9" height="2.5" rx="1" fill="${C3}"/><line x1="45" x2="54" y1="20" y2="20" stroke="${INK}" stroke-width="1.2"/><line x1="45" x2="52" y1="25" y2="25" stroke="${INK}" stroke-width="1.2"/>`,
+  recent:
+    base +
+    [
+      [10, 8, INK],
+      [18, 12, INK],
+      [26, 10, INK],
+      [34, 15, INK],
+      [42, 20, C1],
+      [50, 26, C3],
+    ]
+      .map(([x, h, c]) => `<rect x="${x}" y="${35 - Number(h)}" width="5" height="${h}" rx="1.2" fill="${c}"/>`)
+      .join(''),
+  leftOut:
+    [10, 20, 30]
+      .map(
+        (y, i) =>
+          `<rect x="8" y="${y - 3}" width="${[28, 22, 32][i]}" height="5" rx="1.5" fill="${INK}" opacity="0.65"/>` +
+          `<path d="M46 ${y - 2.5}l5 5M51 ${y - 2.5}l-5 5" stroke="${i === 1 ? C2 : INK}" stroke-width="1.5" stroke-linecap="round"/>`,
+      )
+      .join(''),
+  views:
+    [
+      [8, 7, C1],
+      [34, 7, C2],
+      [8, 22, C3],
+      [34, 22, INK],
+    ]
+      .map(
+        ([x, y, c]) =>
+          `<rect x="${x}" y="${y}" width="22" height="11" rx="2.5" fill="none" stroke="${INK}" stroke-width="1.1"/><rect x="${Number(x) + 3}" y="${Number(y) + 3}" width="9" height="2.5" rx="1" fill="${c}"/><line x1="${Number(x) + 3}" x2="${Number(x) + 18}" y1="${Number(y) + 8}" y2="${Number(y) + 8}" stroke="${INK}" stroke-width="1"/>`,
+      )
+      .join(''),
+  audits:
+    `<path d="M10 11l2.5 2.5 4.5-5" fill="none" stroke="${C3}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="22" x2="54" y1="11" y2="11" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` +
+    `<path d="M10 21l2.5 2.5 4.5-5" fill="none" stroke="${C3}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="22" x2="48" y1="21" y2="21" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` +
+    `<circle cx="13" cy="30" r="3" fill="${C2}"/><line x1="22" x2="42" y1="30" y2="30" stroke="${C2}" stroke-width="2" stroke-linecap="round" opacity="0.7"/>`,
+  sources:
+    [10, 20, 30]
+      .map(
+        (y, i) =>
+          `<circle cx="12" cy="${y}" r="3" fill="${[C1, C2, C3][i]}"/><path d="M16 ${y}C26 ${y} 28 20 38 20" fill="none" stroke="${INK}" stroke-width="1.3"/>`,
+      )
+      .join('') +
+    `<rect x="39" y="11" width="16" height="18" rx="3" fill="none" stroke="${INK}" stroke-width="1.3"/><line x1="43" x2="51" y1="17" y2="17" stroke="${C1}" stroke-width="1.6" stroke-linecap="round"/><line x1="43" x2="51" y1="22" y2="22" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`,
+  contribute:
+    `<rect x="12" y="7" width="40" height="26" rx="4" fill="none" stroke="${INK}" stroke-width="1.2" stroke-dasharray="3 2.5"/><path d="M32 14v12M26 20h12" stroke="${C1}" stroke-width="2" stroke-linecap="round"/>`,
 };
 
 export const PLAYGROUND: NavMenu = {
@@ -87,13 +153,35 @@ export const PLAYGROUND: NavMenu = {
 export const INSIGHTS: NavMenu = {
   href: '/insights/',
   title: 'How AI evaluation is changing',
-  under: ['/insights/'],
+  under: ['/insights/', '/claims/'],
   items: [
     { href: '/insights/reporting/', name: 'What labs report', line: 'Benchmarks in launch posts', art: ART.reporting },
     { href: '/insights/evals/', name: 'How are evals changing?', line: 'New tests and how fast they fill', art: ART.evals },
     { href: '/insights/frontier/', name: 'How fast is the frontier moving?', line: 'Best models over time', art: ART.frontier },
     { href: '/insights/models/', name: 'How do new models get tested?', line: 'Claims against independent runs', art: ART.models },
+    { href: '/claims/', name: 'Claims vs. official scores', line: 'Lab numbers beside leaderboards', art: ART.claims },
   ],
+};
+
+export const MORE_MENU: NavMenu = {
+  href: '#more',
+  title: 'About the catalog',
+  under: ['/new/', '/left-out/', '/views/', '/audits/', '/sources/', '/contribute/'],
+  items: [
+    { href: '/new/', name: 'New this month', line: 'Recent benchmarks and boards', art: ART.recent },
+    { href: '/left-out/', name: 'What we left out', line: 'Finds checked and rejected', art: ART.leftOut },
+    { href: '/views/', name: 'Views', line: 'Curated slices of the catalog', art: ART.views },
+    { href: '/audits/', name: 'Audits', line: 'Data checks and known issues', art: ART.audits },
+    { href: '/sources/', name: 'Sources', line: 'Where every score comes from', art: ART.sources },
+    { href: '/contribute/', name: 'Contribute', line: 'Add a benchmark or fix data', art: ART.contribute },
+  ],
+};
+
+/** Previews for nav links that fold into More on mid-size screens (960 to 1259px). */
+export const FOLD_PREVIEWS: Record<string, { line: string; art: string }> = {
+  '/cards/': { line: 'Launch posts and system cards', art: ART.cards },
+  '/insights/': { line: 'How AI evaluation is changing', art: ART.reporting },
+  '/playground/': { line: 'Tools to explore the data', art: ART.compare },
 };
 
 export const NAV_MENUS: Record<string, NavMenu> = { [PLAYGROUND.href]: PLAYGROUND, [INSIGHTS.href]: INSIGHTS };

@@ -11,7 +11,7 @@ import SearchBox from '../components/SearchBox.astro';
 import CiteButton, { type CiteInfo } from '../components/CiteButton.astro';
 import SeoHead, { type Film } from '../components/SeoHead.astro';
 import { SITE_DESCRIPTION } from '../lib/site.ts';
-import { NAV_MENUS } from '../lib/nav-menus.ts';
+import { NAV_MENUS, MORE_MENU, FOLD_PREVIEWS } from '../lib/nav-menus.ts';
 
 interface Props {
   title?: string;
@@ -52,6 +52,7 @@ const NAV: { id: string; label: string; links: { href: string; label: string; fo
     links: [
       { href: '/benchmarks/', label: 'Benchmarks' },
       { href: '/arenas/', label: 'Arenas' },
+      { href: '/indexes/', label: 'Indexes' },
     ],
   },
   {
@@ -73,13 +74,7 @@ const NAV: { id: string; label: string; links: { href: string; label: string; fo
     ],
   },
 ];
-const MORE = [
-  { href: '/new/', label: 'New this month' },
-  { href: '/views/', label: 'Views' },
-  { href: '/audits/', label: 'Audits' },
-  { href: '/sources/', label: 'Sources' },
-  { href: '/contribute/', label: 'Contribute' },
-];
+const MORE = MORE_MENU.items;
 // the same links in one list, for the footer
 const NAV_LINKS = NAV.flatMap((g) => g.links);
 const FOLDS = NAV_LINKS.filter((n) => n.fold);
@@ -155,25 +150,37 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
             ))
           }
           <div class="ng ng-work" role="group" aria-label="About the catalog">
-            <button class="more-b" type="button" popovertarget="more" aria-haspopup="true" data-on={moreOn || undefined} data-fold-on={foldOn || undefined} data-fold-menu-on={foldMenuOn || undefined}>
-              More
-              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
-            </button>
-            <div class="more-p" id="more" popover>
-              {
-                FOLDS.map((n) => (
-                  <a href={n.href} class:list={['fold-c', { 'fold-cm': n.fold === 'menu' }]} aria-current={current(n.href) ? 'page' : undefined}>
-                    {n.label}
-                  </a>
-                ))
-              }
-              {
-                MORE.map((n, i) => (
-                  <a href={n.href} class:list={{ first: i === 0 }} aria-current={current(n.href) ? 'page' : undefined}>
-                    {n.label}
-                  </a>
-                ))
-              }
+            <div class="nd nd-more">
+              <button class="more-b" type="button" aria-haspopup="true" data-on={moreOn || undefined} data-fold-on={foldOn || undefined} data-fold-menu-on={foldMenuOn || undefined}>
+                More
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+              </button>
+              <div class="nd-p more-p">
+                <p class="nd-h">{MORE_MENU.title}</p>
+                <ul>
+                  {FOLDS.map((n) => {
+                    const prev = FOLD_PREVIEWS[n.href];
+                    return (
+                      <li class:list={['fold-c', { 'fold-cm': n.fold === 'menu' }]}>
+                        <a href={n.href} class="nd-i" aria-current={current(n.href) ? 'page' : undefined}>
+                          {prev && <svg class="nd-art" width="64" height="40" viewBox="0 0 64 40" aria-hidden="true" set:html={prev.art} />}
+                          <span class="nd-n">{n.label}</span>
+                          {prev && <span class="nd-l">{prev.line}</span>}
+                        </a>
+                      </li>
+                    );
+                  })}
+                  {MORE.map((it, i) => (
+                    <li class:list={{ first: i === 0 }}>
+                      <a href={it.href} class="nd-i" aria-current={current(it.href) ? 'page' : undefined}>
+                        <svg class="nd-art" width="64" height="40" viewBox="0 0 64 40" aria-hidden="true" set:html={it.art} />
+                        <span class="nd-n">{it.name}</span>
+                        <span class="nd-l">{it.line}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
             <a href="/submit/" class="cta" aria-current={current('/submit/') ? 'page' : undefined}>Submit</a>
           </div>
@@ -219,7 +226,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
           <div>
             <h2>Explore</h2>
             <ul>
-              {[...NAV_LINKS.filter((n) => !n.fold), { href: '/cards/', label: 'Model cards' }, { href: '/insights/', label: 'Insights' }, { href: '/playground/', label: 'Playground' }, { href: '/compare/', label: 'Compare models' }, { href: '/build/', label: 'Build your own index' }, { href: '/progress/', label: 'Progress over time' }, { href: '/time-machine/', label: 'Time machine' }, { href: '/new/', label: 'New this month' }, { href: '/views/', label: 'Views' }, { href: '/audits/', label: 'Audits' }, { href: '/contribute/', label: 'Contribute' }]
+              {[...NAV_LINKS.filter((n) => !n.fold), { href: '/cards/', label: 'Model cards' }, { href: '/insights/', label: 'Insights' }, { href: '/playground/', label: 'Playground' }, { href: '/compare/', label: 'Compare models' }, { href: '/build/', label: 'Build your own index' }, { href: '/progress/', label: 'Progress over time' }, { href: '/time-machine/', label: 'Time machine' }, { href: '/new/', label: 'New this month' }, { href: '/left-out/', label: 'What we left out' }, { href: '/views/', label: 'Views' }, { href: '/audits/', label: 'Audits' }, { href: '/contribute/', label: 'Contribute' }]
                 .filter((n, i, xs) => xs.findIndex((y) => y.href === n.href) === i)
                 .map((n) => (
                   <li><a href={n.href}>{n.label}</a></li>
@@ -275,16 +282,12 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
         },
         true,
       );
-      // the More menu opens in the top layer, so it is placed under its button by hand: right edges aligned
-      const moreB = document.querySelector<HTMLElement>('.more-b');
-      const moreP = document.getElementById('more');
-      moreP?.addEventListener('beforetoggle', (e) => {
-        if ((e as ToggleEvent).newState !== 'open' || !moreB) return;
-        const r = moreB.getBoundingClientRect();
-        moreP.style.top = `${Math.round(r.bottom + 8)}px`;
-        moreP.style.right = `${Math.max(12, Math.round(document.documentElement.clientWidth - r.right))}px`;
+      // Escape closes an open header preview menu when opened via keyboard or click
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const active = document.activeElement as HTMLElement | null;
+        if (active?.closest('.nd')) active.blur();
       });
-      moreP?.addEventListener('toggle', (e) => moreB?.setAttribute('aria-expanded', String((e as ToggleEvent).newState === 'open')));
       document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
         const root = document.documentElement;
         const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -473,7 +476,8 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     transition: background-color 140ms ease, color 140ms ease;
   }
   .more-b:hover,
-  .more-b[aria-expanded='true'] {
+  .nd-more:hover .more-b,
+  .nd-more:focus-within .more-b {
     color: var(--ink);
     background: var(--panel);
   }
@@ -484,41 +488,12 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     color: var(--ink-4);
     transition: rotate 140ms ease;
   }
-  .more-b[aria-expanded='true'] svg {
+  .nd-more:hover .more-b svg,
+  .nd-more:focus-within .more-b svg {
     rotate: 180deg;
   }
-  /* the open menu, in the style of the site's dropdowns. The script places it under the button. */
-  .more-p {
-    position: fixed;
-    inset: auto;
-    margin: 0;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 188px;
-    padding: 6px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--bg);
-    color: var(--ink);
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.14), 0 0 0 1px var(--line);
-  }
-  .more-p:popover-open {
-    display: flex;
-    animation: find-in 140ms ease-out;
-  }
-  .more-p a {
-    padding: 8px 10px;
-    border-radius: 7px;
-    color: var(--ink-2);
-  }
-  .more-p a:hover,
-  .more-p a:focus-visible {
-    color: var(--ink);
-    background: var(--hover);
-  }
-  .more-p a[aria-current='page'] {
-    color: var(--ink);
-    font-weight: 500;
+  .nd-more .nd-p {
+    right: 0;
   }
   /* the links that live in the row on wide screens show in the menu only on mid-size ones */
   .more-p .fold-c {
@@ -534,6 +509,8 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
   /* only when a link marked fold: 'menu' sits above it; with none, the menu starts with no gap */
   .more-p .fold-cm ~ .first {
     margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
   }
   .more-b[data-fold-menu-on] {
     color: var(--ink);
@@ -570,9 +547,11 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     .more-p .fold-c {
       display: block;
     }
-    /* a space, not a rule, sets the folded links apart from the pages about the catalog */
+    /* a subtle divider sets the folded links apart from the pages about the catalog */
     .more-p .first {
-      margin-top: 8px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
     }
     .more-b[data-fold-on] {
       color: var(--ink);
@@ -846,30 +825,52 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     /* the menu lists every page: the folded links sit back in their groups, and More's pages show as a group */
     nav a.fold,
     nav a.fold-m,
+    nav .nd.fold,
     nav[popover] .ng-say {
       display: flex;
     }
+    nav[popover] .nd:not(.nd-more) .nd-p {
+      display: none;
+    }
+    .nd-more {
+      display: block;
+    }
     .more-b,
+    .more-p .nd-h,
+    .more-p .nd-art,
+    .more-p .nd-l,
     .more-p .fold-c {
       display: none;
     }
-    .more-p {
-      display: flex;
+    .nd-more .nd-p {
       position: static;
-      min-width: 0;
+      width: auto;
       padding: 0;
       border-radius: 0;
       background: none;
       box-shadow: none;
-      animation: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: none;
+    }
+    .nd-more .nd-p::before {
+      display: none;
     }
     .more-p .first {
       margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
     }
-    .more-p a {
+    nav .more-p a.nd-i {
+      display: block;
       padding: 10px 12px;
       border-radius: 8px;
       color: var(--ink-3);
+    }
+    nav .more-p .nd-n {
+      font-size: 16px;
+      font-weight: 400;
     }
     .ng-work {
       margin-left: 0;
