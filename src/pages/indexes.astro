@@ -1,0 +1,468 @@
+---
+// Composite benchmark indexes: every index that combines other benchmarks into one score (IRT latent fits,
+// weighted averages, and domain suites). Shows how major indexes rank the same models side by side, which
+// underlying benchmarks appear across the most indexes, and a filterable directory of every composite index.
+import Base from '../layouts/Base.astro';
+import AreaMark from '../components/AreaMark.astro';
+import ModelName from '../components/ModelName.astro';
+import Dropdown, { type Option } from '../components/Dropdown.astro';
+import { allIndexes, majorIndexMatrix, sharedComponents } from '../lib/indexes.ts';
+import { benchById, SATURATED } from '../lib/data.ts';
+import { AA_SITE } from '../lib/aa-index.ts';
+import { score as fmt, monthYear } from '../lib/format.ts';
+
+const all = allIndexes();
+const byId = new Map(all.map((x) => [x.id, x]));
+const latest = all.filter((x) => x.latest);
+const fits = latest.filter((x) => x.method === 'fit').length;
+const avgs = latest.filter((x) => x.method === 'average').length;
+const distinctComponents = new Set(latest.flatMap((x) => x.components.map((c) => c.b.id))).size;
+const withScores = latest.filter((x) => x.scores.length > 0).length;
+
+const matrix = majorIndexMatrix(16);
+const hasAA = matrix.cols.some((c) => c.isAA);
+const shared = sharedComponents(2).slice(0, 16);
+
+const methodOptions: Option[] = [
+  { value: '', label: 'All methods' },
+  { value: 'average', label: 'Average / weighted', count: avgs },
+  { value: 'fit', label: 'Latent fit (IRT)', count: fits },
+];
+const scoredOptions: Option[] = [
+  { value: '', label: 'With or without scores' },
+  { value: 'yes', label: 'With live scores', count: withScores },
+];
+const recipeOptions: Option[] = [
+  { value: '', label: 'Any recipe' },
+  { value: 'named', label: 'Constituents cataloged', count: latest.filter((x) => x.components.length > 0).length },
+];
+
+const fmtCell = (v: number, unit: string) => (unit === '%' ? fmt(v, '%') : unit === 'index' ? String(Math.round(v * 10) / 10) : fmt(v, unit));
+const rankClass = (r: number) => (r === 1 ? 'rk r1' : r <= 3 ? 'rk r3' : 'rk');
+---
+
+<Base
+  title="Indexes"
+  description={`${latest.length} composite AI benchmark indexes, comparing how major indexes rank the same models, what tests they share underneath, and how their recipes change across versions.`}
+>
+  <div class="page">
+    <header class="head">
+      <h1>Indexes</h1>
+      <p class="lede">
+        Benchmarks that combine other benchmarks into one score, either by averaging a chosen recipe or fitting a latent capability scale. Compare how major indexes rank the same models, and see which underlying tests they share.
+      </p>
+      <div class="facts">
+        <span><b>{latest.length}</b> composite indexes</span>
+        <span><b>{all.length - latest.length}</b> earlier versions</span>
+        <span><b>{fits}</b> latent fits, <b>{avgs}</b> averages</span>
+        <span><b>{distinctComponents}</b> constituent benchmarks cataloged</span>
+      </div>
+    </header>
+
+    {matrix.rows.length > 0 && (
+      <section id="compare">
+        <div class="sh-row">
+          <div class="sh">
+            <h2>How the major indexes rank the same models</h2>
+            <p>
+              Top models appearing across at least three major live indexes. Each cell shows the model’s rank on that index and its score underneath. Spread is the gap between its highest and lowest rank across indexes.
+            </p>
+          </div>
+          <a class="more" href="/build/">Build your own index</a>
+        </div>
+        <div class="table-wrap">
+          <table class="t ix-mx" data-sort>
+            <thead>
+              <tr>
+                <th>Model</th>
+                {matrix.cols.map((c) => (
+                  <th class="r">
+                    <a class="ix-col-hd" href={c.href}>{c.short}</a>
+                  </th>
+                ))}
+                <th class="r" title="Difference between highest and lowest rank across shown indexes">Spread</th>
+              </tr>
+            </thead>
+            <tbody>
+              {matrix.rows.map((row) => (
+                <tr>
+                  <td><ModelName id={row.model} size={15} /></td>
+                  {row.cells.map((cell, ci) => (
+                    <td class="r num nowrap" data-v={cell ? cell.rank : 9999}>
+                      {cell ? (
+                        <div class="ix-cell">
+                          <span class={rankClass(cell.rank)}>#{cell.rank}</span>
+                          <small class="muted">{fmtCell(cell.value, matrix.cols[ci].unit)}</small>
+                        </div>
+                      ) : (
+                        <span class="muted">-</span>
+                      )}
+                    </td>
+                  ))}
+                  <td class="r num muted" data-v={row.spread}>{row.spread}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {hasAA && (
+          <p class="ix-credit muted">
+            Intelligence Index v5 scores come from <a href={AA_SITE}>Artificial Analysis</a>, used with permission.
+          </p>
+        )}
+      </section>
+    )}
+
+    {shared.length > 0 && (
+      <section id="shared">
+        <div class="sh">
+          <h2>Which benchmarks power the most indexes?</h2>
+          <p>
+            Constituent tests shared by two or more current indexes. When several indexes rely on the same benchmark, their rankings move together, and a saturated test drags down headroom across all of them.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="t" data-sort>
+            <thead>
+              <tr>
+                <th>Constituent benchmark</th>
+                <th class="r">Indexes</th>
+                <th>Used in</th>
+                <th>Leader</th>
+                <th class="r">Best score</th>
+                <th>Headroom</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shared.map((sc) => (
+                <tr>
+                  <td>
+                    <a class="ix-comp" href={`/benchmarks/${sc.summary.b.id}/`}>
+                      <AreaMark area={sc.summary.area} size={9} />
+                      <span>{sc.summary.b.name}</span>
+                    </a>
+                  </td>
+                  <td class="r num" data-v={sc.indexes.length}>{sc.indexes.length}</td>
+                  <td class="ix-used">
+                    {sc.indexes.slice(0, 4).map((ix, i) => (
+                      <>{i > 0 && ', '}<a href={`/benchmarks/${ix.id}/`}>{ix.name}</a></>
+                    ))}
+                    {sc.indexes.length > 4 && <span class="muted"> +{sc.indexes.length - 4} more</span>}
+                  </td>
+                  <td>{sc.summary.best ? <ModelName id={sc.summary.best.model} size={15} /> : <span class="muted">No score</span>}</td>
+                  <td class="r num nowrap" data-v={sc.summary.best?.value ?? ''}>{sc.summary.best ? fmt(sc.summary.best.value, sc.summary.b.unit) : ''}</td>
+                  <td>
+                    {sc.saturated ? (
+                      <span class="ix-tag sat">Past {SATURATED}%</span>
+                    ) : (
+                      <span class="ix-tag open">Open</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section id="all">
+      <div class="sh">
+        <h2>Every composite index</h2>
+        <p>
+          Click any index to inspect its constituent benchmarks, version-to-version recipe changes, and rank correlation with Epoch Capabilities Index.
+        </p>
+      </div>
+      <div class="filters" data-filter="indexes">
+        <input class="field grow" type="search" placeholder="Search indexes, makers, or constituent tests" aria-label="Search indexes" data-q />
+        <Dropdown filterKey="method" label="Method" options={methodOptions} />
+        <Dropdown filterKey="scored" label="Scores" options={scoredOptions} />
+        <Dropdown filterKey="recipe" label="Recipe" options={recipeOptions} />
+        <span class="count muted" data-count>{latest.length} indexes</span>
+      </div>
+      <div class="table-wrap">
+        <table class="t" data-rows data-sort>
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Maker</th>
+              <th>Method</th>
+              <th>Constituents</th>
+              <th>Leader</th>
+              <th class="r">Models</th>
+              <th class="r">Released</th>
+            </tr>
+          </thead>
+          <tbody>
+            {latest.map((ix) => {
+              const top = ix.scores[0];
+              const searchWords = [ix.summary.b.org ?? '', ...ix.components.map((c) => c.b.name)].join(' ').toLowerCase();
+              const prevRows = ix.earlier.map((eid) => byId.get(eid)).filter((x): x is typeof ix => !!x);
+              return (
+                <>
+                  <tr
+                    data-group={prevRows.length ? ix.id : undefined}
+                    data-method={ix.method}
+                    data-scored={ix.scores.length > 0 ? 'yes' : 'no'}
+                    data-recipe={ix.components.length > 0 ? 'named' : 'none'}
+                    data-text={searchWords}
+                  >
+                    <td>
+                      <div class="ix-name-cell">
+                        <a class="ix-title" href={`/benchmarks/${ix.id}/`}>{ix.summary.b.name}</a>
+                        {prevRows.length > 0 && (
+                          <button type="button" class="ix-ver-btn" data-toggle={ix.id} aria-expanded="false">
+                            {prevRows.length} earlier {prevRows.length === 1 ? 'version' : 'versions'}
+                          </button>
+                        )}
+                      </div>
+                      {ix.diff && (
+                        <div class="ix-sub-diff muted">
+                          vs {ix.diff.prevName}: {ix.diff.added.length > 0 && `+${ix.diff.added.length} added`}{ix.diff.added.length > 0 && ix.diff.dropped.length > 0 && ', '}{ix.diff.dropped.length > 0 && `−${ix.diff.dropped.length} dropped`}
+                        </div>
+                      )}
+                    </td>
+                    <td class="muted">{ix.summary.b.org ?? ''}</td>
+                    <td class="nowrap">
+                      <span class={`ix-m ${ix.method}`}>{ix.method === 'fit' ? 'Latent fit' : 'Average'}</span>
+                    </td>
+                    <td>
+                      {ix.components.length > 0 ? (
+                        <div class="ix-comp-list">
+                          <span class="num ix-comp-n">{ix.components.length}</span>
+                          <span class="muted ix-comp-preview">
+                            {ix.components.slice(0, 3).map((c, i) => (
+                              <>{i > 0 && ', '}<a href={`/benchmarks/${c.b.id}/`}>{c.b.name}</a></>
+                            ))}
+                            {ix.components.length > 3 && ` +${ix.components.length - 3}`}
+                          </span>
+                        </div>
+                      ) : (
+                        <span class="muted">Not listed</span>
+                      )}
+                    </td>
+                    <td>
+                      {top ? (
+                        <span class="ix-lead">
+                          <ModelName id={top.model} size={15} />
+                          <small class="muted num">{fmtCell(top.value, ix.unit)}</small>
+                        </span>
+                      ) : (
+                        <span class="muted">No score</span>
+                      )}
+                    </td>
+                    <td class="r num muted" data-v={ix.scores.length}>{ix.scores.length || ''}</td>
+                    <td class="r num muted nowrap" data-v={ix.summary.b.released ?? ''}>{monthYear(ix.summary.b.released)}</td>
+                  </tr>
+                  {prevRows.map((old) => {
+                    const otop = old.scores[0];
+                    return (
+                      <tr class="ix-child" data-parent={ix.id} hidden>
+                        <td>
+                          <a class="ix-child-link" href={`/benchmarks/${old.id}/`}>{old.summary.b.name}</a>
+                          {old.diff && (
+                            <div class="ix-sub-diff muted">
+                              vs {benchById.get(old.diff.prevId)?.name ?? old.diff.prevId}: {old.diff.added.length > 0 && `+${old.diff.added.length}`}{old.diff.added.length > 0 && old.diff.dropped.length > 0 && ' / '}{old.diff.dropped.length > 0 && `−${old.diff.dropped.length}`}
+                            </div>
+                          )}
+                        </td>
+                        <td class="muted">{old.summary.b.org ?? ''}</td>
+                        <td class="nowrap muted">{old.method === 'fit' ? 'Latent fit' : 'Average'}</td>
+                        <td class="muted num">{old.components.length ? `${old.components.length} tests` : 'Not listed'}</td>
+                        <td>{otop ? <ModelName id={otop.model} size={14} /> : <span class="muted">No score</span>}</td>
+                        <td class="r num muted">{old.scores.length || ''}</td>
+                        <td class="r num muted nowrap">{monthYear(old.summary.b.released)}</td>
+                      </tr>
+                    );
+                  })}
+                </>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { wireFilter } from '../scripts/filter.ts';
+  wireFilter('indexes');
+</script>
+
+<style>
+  .ix-col-hd {
+    color: var(--ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ix-col-hd:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ix-cell {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .ix-cell small {
+    font-size: 11.5px;
+  }
+  .rk {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .rk.r1 {
+    color: var(--ink);
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--panel);
+  }
+  .rk.r3 {
+    color: var(--ink);
+  }
+  .ix-credit {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .ix-comp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .ix-comp:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ix-used {
+    font-size: 13px;
+    color: var(--ink-2);
+    max-width: 34ch;
+  }
+  .ix-used a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .ix-used a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ix-tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .ix-tag.sat {
+    color: var(--status-warn);
+    background: color-mix(in srgb, var(--status-warn) 12%, var(--bg));
+  }
+  .ix-tag.open {
+    color: var(--status-good);
+    background: color-mix(in srgb, var(--status-good) 12%, var(--bg));
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .grow {
+    flex: 1 1 220px;
+  }
+  .count {
+    font-size: 13px;
+    margin-left: auto;
+  }
+  .ix-name-cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+  }
+  .ix-title {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .ix-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ix-ver-btn {
+    border: 0;
+    background: var(--panel);
+    color: var(--ink-3);
+    font: 400 11.5px / 1 var(--sans);
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .ix-ver-btn:hover,
+  .ix-ver-btn[aria-expanded='true'] {
+    color: var(--ink);
+  }
+  .ix-sub-diff {
+    margin-top: 3px;
+    font-size: 12px;
+  }
+  .ix-m {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .ix-m.fit {
+    color: var(--ink);
+  }
+  .ix-comp-list {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    max-width: 34ch;
+  }
+  .ix-comp-n {
+    font-weight: 500;
+    color: var(--ink);
+    flex: none;
+  }
+  .ix-comp-preview a {
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+  .ix-comp-preview a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .ix-lead {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .ix-child td:first-child {
+    padding-left: 24px;
+  }
+  .ix-child-link {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .ix-child-link:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+</style>

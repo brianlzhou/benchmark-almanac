@@ -1,28 +1,73 @@
 ---
 import ChartDownload from '../components/ChartDownload.astro';
-import { FIRST_ROWS } from '../lib/claims-page.ts';
+import { FIRST_ROWS, LEGEND_LABS, labBucket, modelRecencyTags, benchRecencyTags } from '../lib/claims-page.ts';
 import { creditLine, LAB_CARDS } from '../lib/credits.ts';
 import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import InsightCards from '../components/insights/InsightCards.astro';
 import PairScatter, { type PairPt } from '../components/PairScatter.astro';
 import ClaimTable from '../components/ClaimTable.astro';
 import Dropdown, { type Option } from '../components/Dropdown.astro';
 import LabMark from '../components/LabMark.astro';
 import { benchById, labById, modelById } from '../lib/data.ts';
 import { claimPairs, claimStats, claimGroups, labOfPair, gapText, SAME_WITHIN } from '../lib/claims.ts';
+import { labColor } from '../lib/palette.ts';
 import { score as fmt } from '../lib/format.ts';
 
 const all = claimStats(claimPairs);
 const differ = all.labHigher + all.labLower;
 const pts = (n: number) => `${n < 10 ? n.toFixed(1) : Math.round(n)} ${n === 1 ? 'point' : 'points'}`;
 const pct = claimPairs.filter((p) => p.unit === '%');
-const scatter: PairPt[] = pct.map((p) => ({
-  x: p.claim.value,
-  y: p.board.value,
-  model: p.model,
-  tv: `${fmt(p.claim.value)} against ${fmt(p.board.value)}`,
-  tn: `${modelById.get(p.model)?.name ?? p.model} on ${benchById.get(p.benchmark)?.name ?? p.benchmark}`,
-  ts: `${gapText(p)}. ${p.board.source === 'epoch' ? 'Epoch AI run' : 'Leaderboard'}${p.board.harness ? `, ${p.board.harness}` : ''}`,
-}));
+const pctStats = claimStats(pct);
+const scatter: PairPt[] = pct.map((p) => {
+  const m = modelById.get(p.model);
+  const b = benchById.get(p.benchmark);
+  return {
+    x: p.claim.value,
+    y: p.board.value,
+    model: p.model,
+    tv: `${fmt(p.claim.value)} against ${fmt(p.board.value)}`,
+    tn: `${m?.name ?? p.model} on ${b?.name ?? p.benchmark}`,
+    ts: `${gapText(p)}. ${p.board.source === 'epoch' ? 'Epoch AI run' : 'Leaderboard'}${p.board.harness ? `, ${p.board.harness}` : ''}`,
+    attrs: {
+      'data-lab': labBucket(m?.lab),
+      'data-mrec': modelRecencyTags(m?.released) || undefined,
+      'data-brec': benchRecencyTags(b?.released) || undefined,
+      'data-gap': p.same ? 'same' : p.gap > 0 ? 'higher' : 'lower',
+      'data-gap-v': String(Math.round(p.gap * 10) / 10),
+    },
+  };
+});
+
+const bucketStats = new Map<string, { total: number; higher: number; lower: number }>();
+for (const p of pct) {
+  const k = labBucket(modelById.get(p.model)?.lab);
+  const cur = bucketStats.get(k) ?? { total: 0, higher: 0, lower: 0 };
+  cur.total++;
+  if (!p.same && p.gap > 0) cur.higher++;
+  else if (!p.same && p.gap < 0) cur.lower++;
+  bucketStats.set(k, cur);
+}
+const legendLabs = [
+  ...LEGEND_LABS.filter((id) => (bucketStats.get(id)?.total ?? 0) > 0).map((id) => {
+    const s = bucketStats.get(id)!;
+    return {
+      id,
+      name: labById.get(id)?.name ?? id,
+      color: labColor(id),
+      total: s.total,
+      higher: s.higher,
+      lower: s.lower,
+    };
+  }),
+  ...((bucketStats.get('other')?.total ?? 0) > 0
+    ? (() => {
+        const s = bucketStats.get('other')!;
+        return [{ id: 'other', name: 'Other labs', color: 'var(--lab-other)', total: s.total, higher: s.higher, lower: s.lower }];
+      })()
+    : []),
+];
+
 const byBench = claimGroups((p) => p.benchmark, 4);
 const byLab = claimGroups(labOfPair, 5);
 const labOptions: Option[] = [
@@ -37,15 +82,32 @@ const gapOptions: Option[] = [
   { value: 'lower', label: 'Lab number lower', count: claimPairs.filter((p) => !p.same && p.gap < 0).length },
   { value: 'same', label: 'Same number', count: claimPairs.filter((p) => p.same).length },
 ];
+const countTag = (fn: (p: (typeof claimPairs)[number]) => string, tag: string) =>
+  claimPairs.filter((p) => fn(p).split(' ').includes(tag)).length;
+const mTag = (p: (typeof claimPairs)[number]) => modelRecencyTags(modelById.get(p.model)?.released);
+const bTag = (p: (typeof claimPairs)[number]) => benchRecencyTags(benchById.get(p.benchmark)?.released);
+const modelRecOptions: Option[] = [
+  { value: '', label: 'All models' },
+  { value: '6m', label: 'Last 6 months', count: countTag(mTag, '6m') },
+  { value: '2026', label: '2026 releases', count: countTag(mTag, '2026') },
+  { value: '2025', label: '2025 or newer', count: countTag(mTag, '2025') },
+];
+const benchRecOptions: Option[] = [
+  { value: '', label: 'All benchmarks' },
+  { value: '2026', label: '2026 benchmarks', count: countTag(bTag, '2026') },
+  { value: '2025', label: '2025 or newer', count: countTag(bTag, '2025') },
+  { value: '2024', label: '2024 or newer', count: countTag(bTag, '2024') },
+];
 const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}`;
 ---
 
-<Base title="How do claims and official scores differ?" description={`${all.pairs.toLocaleString('en-US')} scores labs reported for their own models, each beside the same model's score on the benchmark's own leaderboard, with the gap and what differs between the runs.`}>
+<Base title="How do claims and official scores differ?" description={`${all.pairs.toLocaleString('en-US')} scores labs reported for their own models, each beside the same model's score on the benchmark's own leaderboard, with the gap and what differs between the runs.`} crumbs={[{ href: '/insights/', label: 'Insights' }]}>
   <div class="page">
     <header class="head">
+      <Crumbs items={[{ href: '/insights/', label: 'Insights' }]} />
       <h1>How do claims and official scores differ?</h1>
       <p class="lede">
-        When a lab reports a score for its own model, the benchmark's own leaderboard often lists the same model. We set the two numbers side by side. Most gaps come from how the runs differ: the harness, the effort level, tools, the number of attempts or the task subset. A gap alone doesn't show that a lab overstated anything.
+        The scores reported by a frontier lab evaluating its model on a benchmark and the independent benchmark's score sometimes differ; this is often because of differences in the task setup, such as the harness, the effort level, tools, or the number of attempts. Are these gaps skewed to favor the lab's reported result? We collect all {all.pairs.toLocaleString('en-US')} pairs from the system cards and announcements of {all.models.toLocaleString('en-US')} models. These pairs exist in {all.benchmarks.toLocaleString('en-US')} benchmarks. The following result is updated automatically:
       </p>
       <div class="facts">
         <span><b>{all.pairs.toLocaleString('en-US')}</b> pairs</span>
@@ -59,12 +121,103 @@ const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).
       <div class="sh">
         <h2>{all.labHigher} of {differ} gaps favor the lab, by {pts(all.medianGap)} at the median</h2>
         <p>
-          Each dot is one model on one benchmark scored in percent, with the lab's number across and the leaderboard's up. Dots on the dashed line agree. Dots below it are where the lab's number is higher. The {all.same} pairs on the line usually mean one side copied the other, often a leaderboard that lists the lab's own number.
+          Each dot is one model on one benchmark scored in percent, with the lab's number across and the leaderboard's up. Dots on the dashed line agree. Dots in the warm lower triangle are where the lab reported a higher score, and dots in the green upper triangle are where the lab reported a lower score. For the {all.same.toLocaleString('en-US')} pairs with the same results, these are often frontier labs reporting the independent evaluator's result, or the result of private evals that can only be run by the evaluator.
         </p>
       </div>
       <ChartDownload credit={creditLine([LAB_CARDS, 'official leaderboards'])} deckFrom="@lede" counts="Every percentage score where the lab’s own number and the benchmark’s leaderboard cover the same model." leaves="Scores in other units, and pairs missing either number.">
-        <PairScatter points={scatter} xLabel="The lab's number" yLabel="The leaderboard's number" label="Lab claims against leaderboard scores" band={5} height={680} />
-        <p class="key muted">The gray band is within 5 points either way. Colors follow each model's lab, and gray is any lab outside the eight we color.</p>
+        <div class="claims-stage" data-claims-scatter>
+          <PairScatter
+            id="claims"
+            points={scatter}
+            xLabel="The lab's number"
+            yLabel="The leaderboard's number"
+            label="Lab claims against leaderboard scores"
+            band={5}
+            lowerShade="Lab reported higher"
+            upperShade="Lab reported lower"
+            height={680}
+          />
+          <aside class="claims-rail" aria-label="Scatter legend and filters">
+            <div class="rail-stats">
+              <div>
+                <div class="rv num" data-st="pairs">{pct.length.toLocaleString('en-US')}</div>
+                <div class="rl">Pairs shown</div>
+              </div>
+              <div>
+                <div class="rv num"><span class="up" data-st="higher">{pctStats.labHigher.toLocaleString('en-US')}</span><span class="sep">/</span><span class="down" data-st="lower">{pctStats.labLower.toLocaleString('en-US')}</span></div>
+                <div class="rl">Lab higher / lower</div>
+              </div>
+              <div>
+                <div class="rv num" data-st="median">{signed(pctStats.medianGap)}</div>
+                <div class="rl">Median gap (pts)</div>
+              </div>
+            </div>
+
+            <div class="rail-block">
+              <div class="rail-hd">
+                <span>Lab color <span class="rail-sub">higher / lower</span></span>
+                <button type="button" class="rail-clear" data-clear-labs data-dl-skip hidden>All labs</button>
+              </div>
+              <div class="leg-grid" role="group" aria-label="Filter scatter by lab">
+                {legendLabs.map((l) => (
+                  <button
+                    type="button"
+                    class="leg-item"
+                    data-leg={l.id}
+                    aria-pressed="false"
+                    title={`${l.name}: ${l.total} pairs (${l.higher} lab higher, ${l.lower} lab lower, ${l.total - l.higher - l.lower} same)`}
+                  >
+                    <span class="leg-dot" style={`background:${l.color}`} aria-hidden="true"></span>
+                    <span class="leg-name">{l.name}</span>
+                    <span class="leg-n num" data-leg-count={l.id}><span class="up" data-hi>{l.higher}</span><span class="sep">/</span><span class="down" data-lo>{l.lower}</span></span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="rail-block rail-filters" data-dl-skip>
+              <div class="rail-hd">
+                <span>Filter scatter</span>
+                <button type="button" class="rail-clear" data-reset-scatter hidden>Reset</button>
+              </div>
+              <div class="flt-group">
+                <span class="flt-lbl">Models</span>
+                <div class="seg" role="group" aria-label="Filter scatter by model release date" data-sc-group="mrec">
+                  <button type="button" data-sc-val="" aria-pressed="true">All</button>
+                  <button type="button" data-sc-val="6m" aria-pressed="false">Last 6 mo</button>
+                  <button type="button" data-sc-val="2026" aria-pressed="false">2026</button>
+                  <button type="button" data-sc-val="2025" aria-pressed="false">2025+</button>
+                </div>
+              </div>
+              <div class="flt-group">
+                <span class="flt-lbl">Benchmarks</span>
+                <div class="seg" role="group" aria-label="Filter scatter by benchmark release date" data-sc-group="brec">
+                  <button type="button" data-sc-val="" aria-pressed="true">All</button>
+                  <button type="button" data-sc-val="2026" aria-pressed="false">2026</button>
+                  <button type="button" data-sc-val="2025" aria-pressed="false">2025+</button>
+                  <button type="button" data-sc-val="2024" aria-pressed="false">2024+</button>
+                </div>
+              </div>
+              <div class="flt-group">
+                <span class="flt-lbl">Gap</span>
+                <div class="seg" role="group" aria-label="Filter scatter by gap direction" data-sc-group="gap">
+                  <button type="button" data-sc-val="" aria-pressed="true">All</button>
+                  <button type="button" data-sc-val="higher" aria-pressed="false">Lab higher</button>
+                  <button type="button" data-sc-val="lower" aria-pressed="false">Lab lower</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rail-block rail-shade">
+              <div class="rail-hd"><span>Reading the diagonal</span></div>
+              <ul class="shade-key">
+                <li><span class="sw sw-hi" aria-hidden="true"></span><span>Warm side: lab reported higher</span></li>
+                <li><span class="sw sw-lo" aria-hidden="true"></span><span>Green side: lab reported lower</span></li>
+                <li><span class="sw sw-band" aria-hidden="true"></span><span>Gray band: within 5 points either way</span></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
       </ChartDownload>
     </section>
 
@@ -130,10 +283,19 @@ const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).
       <div class="filters" data-filter="claims">
         <input class="field grow" type="search" placeholder="Search models and benchmarks" aria-label="Search models and benchmarks" data-q />
         <Dropdown filterKey="lab" label="Lab" options={labOptions} search />
+        <Dropdown filterKey="mrec" label="Models" options={modelRecOptions} />
+        <Dropdown filterKey="brec" label="Benchmarks" options={benchRecOptions} />
         <Dropdown filterKey="gap" label="Gap" options={gapOptions} />
         <span class="count muted" data-count>{claimPairs.length.toLocaleString('en-US')} pairs</span>
       </div>
       <ClaimTable pairs={claimPairs} filter first={FIRST_ROWS} more="/claims/rows.json" />
+    </section>
+
+    <section id="more-insights">
+      <div class="sh">
+        <h2>More insights</h2>
+      </div>
+      <InsightCards except="claims" />
     </section>
   </div>
 </Base>
@@ -143,12 +305,358 @@ const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).
   import { loadMoreRows } from '../scripts/more-rows.ts';
   // the HTML holds the first rows of the table, and the rest arrive from /claims/rows.json before the filter starts
   void loadMoreRows(document.querySelector<HTMLTableElement>('table[data-more]')).then(() => wireFilter('claims'));
+
+  const stage = document.querySelector<HTMLElement>('[data-claims-scatter]');
+  const fig = stage?.querySelector<HTMLElement>('[data-ps="claims"]');
+  if (stage && fig) {
+    const svgs = [...fig.querySelectorAll<SVGSVGElement>('svg')];
+    const primary = svgs[0];
+    const ptsAll = svgs.map((s) => [...s.querySelectorAll<SVGGElement>('[data-pt]')]);
+    const legBtns = [...stage.querySelectorAll<HTMLButtonElement>('[data-leg]')];
+    const legCounts = new Map([...stage.querySelectorAll<HTMLElement>('[data-leg-count]')].map((el) => [el.dataset.legCount!, el]));
+    const clearLabs = stage.querySelector<HTMLButtonElement>('[data-clear-labs]');
+    const resetAll = stage.querySelector<HTMLButtonElement>('[data-reset-scatter]');
+    const stPairs = stage.querySelector<HTMLElement>('[data-st="pairs"]');
+    const stHigher = stage.querySelector<HTMLElement>('[data-st="higher"]');
+    const stLower = stage.querySelector<HTMLElement>('[data-st="lower"]');
+    const stMedian = stage.querySelector<HTMLElement>('[data-st="median"]');
+
+    const labs = new Set<string>();
+    const state = { mrec: '', brec: '', gap: '' };
+    const hasTag = (raw: string | undefined, want: string) => !want || (raw ?? '').split(' ').includes(want);
+    const fmtSigned = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}`;
+
+    function applyScatter() {
+      const counts = new Map<string, { total: number; higher: number; lower: number }>();
+      let shown = 0;
+      let higher = 0;
+      let lower = 0;
+      const gaps: number[] = [];
+
+      ptsAll.forEach((pts, idx) => {
+        const countHere = idx === 0 && primary === svgs[0];
+        for (const pt of pts) {
+          const d = pt.dataset;
+          const nonLabOk =
+            hasTag(d.mrec, state.mrec) &&
+            hasTag(d.brec, state.brec) &&
+            (!state.gap || d.gap === state.gap);
+          const lab = d.lab ?? 'other';
+          if (countHere && nonLabOk) {
+            const cur = counts.get(lab) ?? { total: 0, higher: 0, lower: 0 };
+            cur.total++;
+            if (d.gap === 'higher') cur.higher++;
+            else if (d.gap === 'lower') cur.lower++;
+            counts.set(lab, cur);
+          }
+          const ok = nonLabOk && (labs.size === 0 || labs.has(lab));
+          pt.toggleAttribute('hidden', !ok);
+          if (countHere && ok) {
+            shown++;
+            if (d.gap === 'higher') {
+              higher++;
+              gaps.push(Number(d.gapV));
+            } else if (d.gap === 'lower') {
+              lower++;
+              gaps.push(Number(d.gapV));
+            }
+          }
+        }
+      });
+
+      for (const b of legBtns) {
+        const id = b.dataset.leg!;
+        const s = counts.get(id) ?? { total: 0, higher: 0, lower: 0 };
+        const el = legCounts.get(id);
+        if (el) {
+          const hiEl = el.querySelector('[data-hi]');
+          const loEl = el.querySelector('[data-lo]');
+          if (hiEl) hiEl.textContent = s.higher.toLocaleString('en-US');
+          if (loEl) loEl.textContent = s.lower.toLocaleString('en-US');
+        }
+        const name = b.querySelector('.leg-name')?.textContent ?? id;
+        b.title = `${name}: ${s.total.toLocaleString('en-US')} pairs (${s.higher.toLocaleString('en-US')} lab higher, ${s.lower.toLocaleString('en-US')} lab lower, ${(s.total - s.higher - s.lower).toLocaleString('en-US')} same)`;
+        const active = labs.has(id);
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('dim', labs.size > 0 && !active);
+        b.classList.toggle('zero', s.total === 0 && !active);
+      }
+
+      if (stPairs) stPairs.textContent = shown.toLocaleString('en-US');
+      if (stHigher) stHigher.textContent = higher.toLocaleString('en-US');
+      if (stLower) stLower.textContent = lower.toLocaleString('en-US');
+      if (stMedian) {
+        if (!gaps.length) stMedian.textContent = '0.0';
+        else {
+          gaps.sort((a, b) => a - b);
+          const mid = Math.floor(gaps.length / 2);
+          const med = gaps.length % 2 ? gaps[mid] : (gaps[mid - 1] + gaps[mid]) / 2;
+          stMedian.textContent = fmtSigned(med);
+        }
+      }
+
+      const anyFilter = labs.size > 0 || Boolean(state.mrec || state.brec || state.gap);
+      if (clearLabs) clearLabs.hidden = labs.size === 0;
+      if (resetAll) resetAll.hidden = !anyFilter;
+    }
+
+    for (const b of legBtns) {
+      b.addEventListener('click', () => {
+        const id = b.dataset.leg!;
+        if (labs.has(id)) labs.delete(id);
+        else labs.add(id);
+        applyScatter();
+      });
+    }
+
+    clearLabs?.addEventListener('click', () => {
+      labs.clear();
+      applyScatter();
+    });
+
+    for (const group of stage.querySelectorAll<HTMLElement>('[data-sc-group]')) {
+      const key = group.dataset.scGroup as keyof typeof state;
+      const btns = [...group.querySelectorAll<HTMLButtonElement>('[data-sc-val]')];
+      for (const b of btns) {
+        b.addEventListener('click', () => {
+          state[key] = b.dataset.scVal ?? '';
+          for (const other of btns) other.setAttribute('aria-pressed', String(other === b));
+          applyScatter();
+        });
+      }
+    }
+
+    resetAll?.addEventListener('click', () => {
+      labs.clear();
+      state.mrec = '';
+      state.brec = '';
+      state.gap = '';
+      for (const group of stage.querySelectorAll<HTMLElement>('[data-sc-group]')) {
+        for (const b of group.querySelectorAll<HTMLButtonElement>('[data-sc-val]')) {
+          b.setAttribute('aria-pressed', String((b.dataset.scVal ?? '') === ''));
+        }
+      }
+      applyScatter();
+    });
+  }
 </script>
 
 <style>
-  .key {
-    margin-top: 12px;
+  .claims-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 690px) minmax(290px, 1fr);
+    gap: 28px 36px;
+    align-items: start;
+  }
+  .claims-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 12px;
+    min-width: 0;
+  }
+  .rail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rail-stats .rv {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .rail-stats .rv .up {
+    color: var(--status-warn);
+  }
+  .rail-stats .rv .down {
+    color: var(--status-good);
+  }
+  .rail-stats .rv .sep {
+    color: var(--ink-3);
+    margin: 0 3px;
+    font-weight: 400;
+  }
+  .rail-stats .rl {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .rail-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rail-hd {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .rail-sub {
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-3);
+    opacity: 0.8;
+  }
+  .rail-clear {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: 500 12px / 1 var(--sans);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-2);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .rail-clear:hover {
+    color: var(--ink);
+  }
+  .leg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 7px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink);
+    font: 400 13px / 1.2 var(--sans);
+    text-align: left;
+    cursor: pointer;
+    transition: opacity 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .leg-item:hover {
+    background: var(--panel);
+  }
+  .leg-item[aria-pressed='true'] {
+    background: var(--panel);
+    border-color: var(--line-2);
+    font-weight: 500;
+  }
+  .leg-item.dim {
+    opacity: 0.4;
+  }
+  .leg-item.zero {
+    opacity: 0.45;
+  }
+  .leg-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .leg-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .leg-n {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    flex: none;
+  }
+  .leg-n .up {
+    color: var(--status-warn);
+  }
+  .leg-n .down {
+    color: var(--status-good);
+  }
+  .leg-n .sep {
+    color: var(--ink-3);
+    margin: 0 1px;
+  }
+  .rail-filters {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    gap: 10px;
+  }
+  .flt-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .flt-lbl {
     font-size: 13px;
+    color: var(--ink-2);
+  }
+  .flt-group .seg {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .flt-group .seg button {
+    padding: 7px 11px;
+    font-size: 12.5px;
+  }
+  .rail-shade {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .shade-key {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .shade-key li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .sw {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex: none;
+    border: 1px solid var(--line);
+  }
+  .sw-hi {
+    background: color-mix(in srgb, var(--status-warn) 18%, var(--bg));
+    border-color: color-mix(in srgb, var(--status-warn) 35%, var(--line));
+  }
+  .sw-lo {
+    background: color-mix(in srgb, var(--status-good) 16%, var(--bg));
+    border-color: color-mix(in srgb, var(--status-good) 35%, var(--line));
+  }
+  .sw-band {
+    background: var(--panel);
+  }
+  @media (max-width: 980px) {
+    .claims-stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .claims-rail {
+      padding-top: 0;
+      max-width: 640px;
+    }
   }
   .lab {
     display: inline-flex;

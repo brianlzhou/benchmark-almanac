@@ -2,10 +2,11 @@
 // The Insights pages as cards: each one's title, its lead finding and a small chart of its lead series. The
 // overview lists all of them, and each page ends with the others.
 import { reportingTrend, evalTrend, openGap, checkable, reportingFinding, evalFinding, gapFinding, CHECK_FROM } from '../../lib/insights.ts';
+import { claimPairs, claimStats } from '../../lib/claims.ts';
 
 interface Props {
   /** The page this sits on, left out of the list. */
-  except?: 'reporting' | 'evals' | 'frontier' | 'models';
+  except?: 'reporting' | 'evals' | 'frontier' | 'models' | 'claims';
 }
 const { except } = Astro.props;
 
@@ -13,7 +14,15 @@ type Line = { label: string; color: string; vals: (number | null)[]; fmt: (v: nu
 const share = (v: number) => `${Math.round(100 * v)}%`;
 const gap = openGap();
 const ck = checkable();
-const all: { key: NonNullable<Props['except']>; href: string; title: string; finding: string; what: string; lines: Line[]; zero: boolean }[] = [
+const cs = claimStats(claimPairs);
+const cDiffer = cs.labHigher + cs.labLower;
+const cPts = (n: number) => `${n < 10 ? n.toFixed(1) : Math.round(n)} ${n === 1 ? 'point' : 'points'}`;
+const pctClaims = claimPairs.filter((p) => p.unit === '%' && !p.same);
+// a representative sample of differing percentage pairs for the compact scatter card
+const scatterStep = Math.max(1, Math.floor(pctClaims.length / 90));
+const scatterPts = pctClaims.filter((_, i) => i % scatterStep === 0);
+
+const all: { key: NonNullable<Props['except']>; href: string; title: string; finding: string; what: string; lines?: Line[]; zero?: boolean; scatter?: boolean }[] = [
   {
     key: 'reporting',
     href: '/insights/reporting/',
@@ -50,25 +59,34 @@ const all: { key: NonNullable<Props['except']>; href: string; title: string; fin
     title: 'How do new models get tested?',
     finding: `Of the benchmarks labs named in launch posts since ${CHECK_FROM}, an official leaderboard or Epoch AI has scored the same model on ${share(ck.total.run / ck.total.named)}.`,
     what: `Share of the benchmarks labs named that others scored on the same model, each year since ${CHECK_FROM}`,
-    lines: [{ label: '', color: 'var(--ink)', vals: ck.years.map((y) => y.run / y.named), fmt: share }],
+    lines: [{ label: ck.years.at(-1)?.year ?? '', color: 'var(--ink)', vals: ck.years.map((y) => y.run / y.named), fmt: share }],
     zero: true,
+  },
+  {
+    key: 'claims',
+    href: '/claims/',
+    title: 'Claims vs. official scores',
+    finding: `${cs.labHigher} of ${cDiffer} gaps favor the lab, by ${cPts(cs.medianGap)} at the median across ${cs.pairs.toLocaleString('en-US')} paired scores.`,
+    what: 'Lab-reported scores against independent leaderboard scores on percentage benchmarks',
+    scatter: true,
   },
 ];
 const cards = all.filter((c) => c.key !== except);
-// four cards sit two by two, so each title keeps to one line and the charts line up
+// four cards sit two by two; five sit three over two
 
 // a small line chart in a 300 by 84 box, with the last value named at the right
 const W = 300;
 const H = 84;
 const R = 64;
 function spark(c: (typeof all)[number]) {
-  const vals = c.lines.flatMap((l) => l.vals).filter((v): v is number => v !== null);
+  const lines = c.lines ?? [];
+  const vals = lines.flatMap((l) => l.vals).filter((v): v is number => v !== null);
   const lo = c.zero ? 0 : Math.min(...vals);
   const hi = Math.max(...vals);
-  const n = Math.max(...c.lines.map((l) => l.vals.length));
+  const n = Math.max(...lines.map((l) => l.vals.length));
   const X = (i: number) => 4 + (i / Math.max(1, n - 1)) * (W - R - 8);
   const Y = (v: number) => H - 6 - ((v - lo) / (hi - lo || 1)) * (H - 16);
-  const out = c.lines.map((l) => {
+  const out = lines.map((l) => {
     const pts = l.vals.map((v, i) => (v === null ? null : { x: X(i), y: Y(v), v })).filter((p): p is { x: number; y: number; v: number } => !!p);
     const last = pts.at(-1)!;
     return { l, d: pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(''), last, ty: last.y + 4 };
@@ -82,24 +100,44 @@ function spark(c: (typeof all)[number]) {
   }
   return out;
 }
+const SX = (v: number) => 6 + (Math.max(0, Math.min(100, v)) / 100) * (W - R - 12);
+const SY = (v: number) => H - 6 - (Math.max(0, Math.min(100, v)) / 100) * (H - 14);
 ---
 
-<ul class="ic" style={`--n:${cards.length === 4 ? 2 : cards.length}`}>
+<ul class="ic" style={`--n:${cards.length === 4 ? 2 : Math.min(3, cards.length)}`}>
   {
     cards.map((c) => (
       <li>
         <a href={c.href}>
           <h3>{c.title}</h3>
           <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={c.what}>
-            {spark(c).map((s) => (
+            {c.scatter ? (
               <g>
-                <path d={s.d} stroke={s.l.color} />
-                <circle cx={s.last.x} cy={s.last.y} r="3.5" fill={s.l.color} />
-                <text x={s.last.x + 8} y={s.ty}>
-                  {[s.l.label, s.l.fmt(s.last.v)].filter(Boolean).join(' ')}
+                <line x1={SX(0)} y1={SY(0)} x2={SX(100)} y2={SY(100)} stroke="var(--ink-4)" stroke-width="1" stroke-dasharray="3 2.5" />
+                {scatterPts.map((p) => (
+                  <circle
+                    cx={SX(p.claim.value).toFixed(1)}
+                    cy={SY(p.board.value).toFixed(1)}
+                    r="2.1"
+                    fill={p.gap > 0 ? 'var(--lab-anthropic)' : 'var(--lab-google)'}
+                    opacity="0.72"
+                  />
+                ))}
+                <text x={SX(100) + 8} y={SY(58)}>
+                  {share(cs.labHigher / cDiffer)} higher
                 </text>
               </g>
-            ))}
+            ) : (
+              spark(c).map((s) => (
+                <g>
+                  <path d={s.d} stroke={s.l.color} />
+                  <circle cx={s.last.x} cy={s.last.y} r="3.5" fill={s.l.color} />
+                  <text x={s.last.x + 8} y={s.ty}>
+                    {[s.l.label, s.l.fmt(s.last.v)].filter(Boolean).join(' ')}
+                  </text>
+                </g>
+              ))
+            )}
           </svg>
           <p>{c.finding}</p>
         </a>

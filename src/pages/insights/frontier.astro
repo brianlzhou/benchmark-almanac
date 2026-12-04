@@ -1,7 +1,7 @@
 ---
-// How fast the frontier moves: the best capabilities index score of closed and open models each month, how many
-// months open models trail, and which lab held number one on the most benchmark-days each half year.
-// The series come from src/lib/insights.ts.
+// How fast the frontier moves: closed and open models across multiple indices (Epoch Capabilities Index, Arena Text
+// Elo, Self-Reported Index, and Artificial Analysis Intelligence Index), how long number one lasts on each, which lab
+// held number one on the most benchmark-days, and how cost, tokens and time per task have fallen.
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import ChartDownload from '../../components/ChartDownload.astro';
@@ -9,26 +9,183 @@ import TrendChart from '../../components/insights/TrendChart.astro';
 import ShareBars from '../../components/insights/ShareBars.astro';
 import ReignStrip from '../../components/insights/ReignStrip.astro';
 import InsightCards from '../../components/insights/InsightCards.astro';
-import { openGap, gapFinding, leadTrend, leadFinding, timeAxis, pct, arenaReigns, arenaYears, eciRecords, eciReigns, costDrops, costFinding, tokenDrops, timeDrops, spendSummary, spendFinding, lessText, cap, COST_AGO, COST_MIN_MODELS, type TSeries } from '../../lib/insights.ts';
+import {
+  openGap,
+  openGapArena,
+  openGapSri,
+  openGapAa,
+  openGapCounts,
+  gapFinding,
+  leadTrend,
+  leadFinding,
+  timeAxis,
+  pct,
+  arenaReigns,
+  arenaYears,
+  eciRecords,
+  eciReigns,
+  sriReigns,
+  aaReigns,
+  costDrops,
+  costFinding,
+  tokenDrops,
+  timeDrops,
+  spendSummary,
+  spendFinding,
+  lessText,
+  cap,
+  COST_AGO,
+  COST_MIN_MODELS,
+  type GapPoint,
+  type TSeries,
+} from '../../lib/insights.ts';
 import CostDrops from '../../components/insights/CostDrops.astro';
 import { ARENA } from '../../lib/time-machine.ts';
+import { AA_SITE } from '../../lib/aa-index.ts';
 import { labColor, onLabColor } from '../../lib/palette.ts';
-import { ECI_CREDIT, POOL_CREDIT, creditLine } from '../../lib/credits.ts';
-import { ECI_DECK, CLOCK_NOTE } from '../../lib/figure-text.ts';
+import { ECI_CREDIT, POOL_CREDIT, LAB_CARDS, creditLine } from '../../lib/credits.ts';
+import { ECI_DECK, SRI_DECK, CLOCK_NOTE } from '../../lib/figure-text.ts';
 import { fullDate, humanDate } from '../../lib/format.ts';
 
 const word = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
+const med = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length % 2 ? s[s.length >> 1] : (s[(s.length >> 1) - 1] + s[s.length >> 1]) / 2;
+};
 
 const g = openGap();
-const axis = timeAxis(2023);
+const gArena = openGapArena();
+const gSri = openGapSri();
+const gAa = openGapAa();
+const counts = openGapCounts();
 const round = (v: number) => String(Math.round(v));
+const dec1 = (v: number) => (Math.round(v * 10) / 10).toFixed(1);
 const now = g.at(-1)!;
 const before = g.find((p) => p.date >= `${Number(now.date.slice(0, 4)) - 2}${now.date.slice(4)}`) ?? g[0];
 const perYear = (now.closed - before.closed) / ((Date.parse(now.date) - Date.parse(before.date)) / (365.25 * 864e5));
 const recs = eciRecords();
 const recIn = (y: string) => recs.filter((r) => r.d.startsWith(y)).length;
 const thisYear = now.date.slice(0, 4);
-const lede = `The best capabilities index score rose about ${Math.round(perYear)} points a year over the last two years, and the index set ${word(recIn(thisYear))} new records in ${thisYear} so far, against ${word(recIn(String(Number(thisYear) - 2)))} in ${Number(thisYear) - 2}. Open models trail the best closed model by about ${word(Math.round(now.lag))} months.`;
+const lagRange = [g, gArena, gSri, gAa].filter((xs) => xs.length).map((xs) => Math.round(xs.at(-1)!.lag));
+const minLag = Math.min(...lagRange);
+const maxLag = Math.max(...lagRange);
+const lede = `The best capabilities index score rose about ${Math.round(perYear)} points a year over the last two years, and set ${word(recIn(thisYear))} new records in ${thisYear} so far, against ${word(recIn(String(Number(thisYear) - 2)))} in ${Number(thisYear) - 2}. Across four indices, open models trail the best closed model by ${minLag === maxLag ? `about ${word(minLag)}` : `${word(minLag)} to ${word(maxLag)}`} months.`;
+
+type GapView = {
+  key: 'eci' | 'arena' | 'sri' | 'aa';
+  tab: string;
+  name: string;
+  href?: string;
+  unit: string;
+  fmt: (v: number) => string;
+  points: GapPoint[];
+  axis: ReturnType<typeof timeAxis>;
+  credit?: string;
+  deck: string;
+  yAxis: string;
+  note: string;
+  closedN: number;
+  openN: number;
+};
+
+const makeSeries = (pts: GapPoint[], fmtVal: (v: number) => string): { main: TSeries[]; lag: TSeries[]; lo: number } => {
+  const by = (p: GapPoint) => `By ${fullDate(p.date)}`;
+  const step = Math.max(...pts.map((p) => p.closed)) > 500 ? 50 : 10;
+  const lo = Math.floor(Math.min(...pts.map((p) => p.open)) / step) * step;
+  return {
+    lo,
+    main: [
+      { key: 'closed', label: 'Closed weights', color: 'var(--ink)', step: true, pts: pts.map((p) => ({ x: p.x, y: p.closed, tv: fmtVal(p.closed), tn: p.closedModel, ts: `The best closed model by ${fullDate(p.date)}` })) },
+      { key: 'open', label: 'Open weights', color: 'var(--ink-3)', step: true, pts: pts.map((p) => ({ x: p.x, y: p.open, tv: fmtVal(p.open), tn: p.openModel, ts: `The best open model by ${fullDate(p.date)}` })) },
+    ],
+    lag: [
+      {
+        key: 'lag',
+        label: 'Months behind',
+        color: 'var(--ink)',
+        pts: pts.map((p) => ({ x: p.x, y: Math.round(p.lag * 10) / 10, tv: `${Math.round(p.lag)} months`, tn: by(p), ts: `${p.openModel} matched what closed models reached ${Math.round(p.lag)} months earlier` })),
+      },
+    ],
+  };
+};
+
+const gapViews: GapView[] = [
+  {
+    key: 'eci',
+    tab: 'Capabilities Index',
+    name: 'Epoch Capabilities Index',
+    unit: 'Capabilities index',
+    fmt: round,
+    points: g,
+    axis: timeAxis(2023),
+    credit: ECI_CREDIT,
+    deck: `${ECI_DECK} Each line is the best score of any model released by that month, by whether its weights are published.`,
+    yAxis: 'Epoch Capabilities Index, higher is more capable',
+    note: 'We take the best score on Epoch AI’s Capabilities Index of any model released by the end of each month.',
+    closedN: counts.eci.closed,
+    openN: counts.eci.open,
+  },
+  {
+    key: 'arena',
+    tab: 'Arena Text Elo',
+    name: 'Arena Text Elo',
+    href: '/benchmarks/lmarena-elo/',
+    unit: 'Arena Elo',
+    fmt: round,
+    points: gArena,
+    axis: timeAxis(2023),
+    credit: 'Source: Arena text leaderboard (lmarena.ai)',
+    deck: 'Best Arena Text Elo rating of any model released by each month, by whether its weights are published.',
+    yAxis: 'Arena Text Elo rating, higher is better',
+    note: 'We take the best Arena Text Elo rating of any model released by the end of each month, based on human preference battles.',
+    closedN: counts.arena.closed,
+    openN: counts.arena.open,
+  },
+  {
+    key: 'sri',
+    tab: 'Self-Reported Index',
+    name: 'Self-Reported Index',
+    href: '/methodology/#self-reported',
+    unit: 'Self-Reported Index',
+    fmt: round,
+    points: gSri,
+    axis: timeAxis(2023),
+    credit: creditLine([LAB_CARDS]),
+    deck: `${SRI_DECK} Each line is the best score of any model released by that month, by whether its weights are published.`,
+    yAxis: 'Self-Reported Index (ECI scale), higher is more capable',
+    note: 'We take the best Self-Reported Index score of any model released by the end of each month, fit to the scores labs publish themselves.',
+    closedN: counts.sri.closed,
+    openN: counts.sri.open,
+  },
+  ...(gAa.length
+    ? [
+        {
+          key: 'aa' as const,
+          tab: 'AA Intelligence Index',
+          name: 'AA Intelligence Index',
+          href: AA_SITE,
+          unit: 'Intelligence Index',
+          fmt: dec1,
+          points: gAa,
+          axis: timeAxis(2025),
+          credit: 'Source: Artificial Analysis Intelligence Index (artificialanalysis.ai)',
+          deck: 'Best Artificial Analysis Intelligence Index score of any model released by each month, by whether its weights are published.',
+          yAxis: 'Artificial Analysis Intelligence Index, higher is more capable',
+          note: 'We take the best Artificial Analysis Intelligence Index score of any model released by the end of each month.',
+          closedN: counts.aa.closed,
+          openN: counts.aa.open,
+        },
+      ]
+    : []),
+];
+
+const gapRendered = gapViews.map((v) => {
+  const s = makeSeries(v.points, v.fmt);
+  const last = v.points.at(-1)!;
+  const since24 = v.points.filter((p) => p.date >= '2024-01-01');
+  const medLag = Math.round(med((since24.length ? since24 : v.points).map((p) => p.lag)));
+  return { ...v, ...s, last, medLag, finding: gapFinding(v.points) };
+});
 
 // Arena's number one, from its daily snapshots
 const reigns = arenaReigns();
@@ -37,11 +194,48 @@ const ayNow = ay.at(-1)!;
 const ayPrev = ay.at(-2)!;
 const arenaLede = `${cap(word(ayNow.count))} models have held Arena's number one in ${ayNow.year} so far, for a median of ${Math.round(ayNow.median)} days each. In ${ayPrev.year}, ${word(ayPrev.count)} held it for a median of ${Math.round(ayPrev.median)} days. ${reigns.at(-1)!.name} is on top now.`;
 
-// the index's number one: each model that set a new best, by its release date
-const eReigns = eciReigns();
-const ey = arenaYears(eReigns);
-const [eNow, ePrev, eFirst] = [ey.at(-1)!, ey.at(-2)!, ey[0]];
-const indexLede = `${cap(word(eNow.count))} models have taken the top spot on Epoch AI’s Capabilities Index in ${eNow.year} so far, for a median of ${Math.round(eNow.median)} days each. In ${ePrev.year}, ${word(ePrev.count)} held it for a median of ${Math.round(ePrev.median)} days, and in ${eFirst.year}, ${word(eFirst.count)} for ${Math.round(eFirst.median)}.`;
+// Number one across each capability index, by release date
+const indexReignCopy = (label: string, rs: ReturnType<typeof eciReigns>) => {
+  const ys = arenaYears(rs);
+  const latest = ys.at(-1)!;
+  const prev = ys.length > 1 ? ys.at(-2)! : null;
+  const first = ys.length > 2 ? ys[0] : null;
+  return `${cap(word(latest.count))} models have taken the top spot on ${label} in ${latest.year} so far, for a median of ${Math.round(latest.median)} days each.${prev ? ` In ${prev.year}, ${word(prev.count)} held it for a median of ${Math.round(prev.median)} days${first ? `, and in ${first.year}, ${word(first.count)} for ${Math.round(first.median)}` : ''}.` : ''} ${rs.at(-1)!.name} is on top now.`;
+};
+
+const indexReignViews = [
+  {
+    key: 'eci',
+    tab: 'Capabilities Index',
+    reigns: eciReigns(),
+    lede: indexReignCopy('Epoch AI’s Capabilities Index', eciReigns()),
+    credit: ECI_CREDIT,
+    deck: "Each model that set a new best on Epoch AI's Capabilities Index, from its release date until a newer model scored higher.",
+    label: "Each model that held the best capabilities index score, along time, in its lab's color",
+  },
+  {
+    key: 'sri',
+    tab: 'Self-Reported Index',
+    reigns: sriReigns(),
+    lede: indexReignCopy('the Self-Reported Index', sriReigns()),
+    credit: creditLine([LAB_CARDS]),
+    deck: 'Each model that set a new best on the Self-Reported Index, from its release date until a newer model scored higher.',
+    label: "Each model that held the best Self-Reported Index score, along time, in its lab's color",
+  },
+  ...(aaReigns().length > 1
+    ? [
+        {
+          key: 'aa',
+          tab: 'AA Intelligence Index',
+          reigns: aaReigns(),
+          lede: indexReignCopy('the Artificial Analysis Intelligence Index', aaReigns()),
+          credit: 'Source: Artificial Analysis Intelligence Index (artificialanalysis.ai)',
+          deck: 'Each model that set a new best on the Artificial Analysis Intelligence Index, from its release date until a newer model scored higher.',
+          label: "Each model that held the best Artificial Analysis Intelligence Index score, along time, in its lab's color",
+        },
+      ]
+    : []),
+];
 
 // what last year's best score costs now, on the boards that price each task
 const drops = costDrops();
@@ -52,21 +246,6 @@ const spends = [
   { what: 'Time per task', s: spendSummary(timeDrops()) },
 ];
 
-const by = (p: (typeof g)[number]) => `By ${fullDate(p.date)}`;
-const eciSeries: TSeries[] = [
-  { key: 'closed', label: 'Closed weights', color: 'var(--ink)', step: true, pts: g.map((p) => ({ x: p.x, y: p.closed, tv: round(p.closed), tn: p.closedModel, ts: `The best closed model by ${fullDate(p.date)}` })) },
-  { key: 'open', label: 'Open weights', color: 'var(--ink-3)', step: true, pts: g.map((p) => ({ x: p.x, y: p.open, tv: round(p.open), tn: p.openModel, ts: `The best open model by ${fullDate(p.date)}` })) },
-];
-const lo = Math.floor(Math.min(...g.map((p) => p.open)) / 10) * 10;
-const lagSeries: TSeries[] = [
-  {
-    key: 'lag',
-    label: 'Months behind',
-    color: 'var(--ink)',
-    pts: g.map((p) => ({ x: p.x, y: Math.round(p.lag * 10) / 10, tv: `${Math.round(p.lag)} months`, tn: by(p), ts: `${p.openModel} matched what closed models reached ${Math.round(p.lag)} months earlier` })),
-  },
-];
-
 const t = leadTrend();
 const half = (k: string) => `${k.slice(0, 4)} ${k.endsWith('H1') ? 'H1' : 'H2'}`;
 const cats = t.labs.map((l) => ({ key: l.id, label: l.name, color: labColor(l.id === 'other' ? undefined : l.id), ink: onLabColor(l.id === 'other' ? undefined : l.id) }));
@@ -75,7 +254,7 @@ const tips = t.labs.map((l, k) =>
 );
 ---
 
-<Base title="How fast is the frontier moving?" description="How fast the best AI models improve, how far open models trail closed ones, and which lab held number one on the most benchmarks over time." crumbs={[{ href: '/insights/', label: 'Insights' }]}>
+<Base title="How fast is the frontier moving?" description="How fast the best AI models improve across four indices, how far open models trail closed ones, and which lab held number one on the most benchmarks over time." crumbs={[{ href: '/insights/', label: 'Insights' }]}>
   <div class="page fr-page">
     <header class="head">
       <Crumbs items={[{ href: '/insights/', label: 'Insights' }]} />
@@ -83,19 +262,54 @@ const tips = t.labs.map((l, k) =>
       <p class="lede">{lede}</p>
     </header>
 
-    <section id="open">
+    <section id="open" data-tab-group="open">
       <div class="sh">
         <h2>How far behind are open models?</h2>
-        <p>{gapFinding(g)} We take the best score on Epoch AI’s Capabilities Index of any model released by the end of each month.</p>
+        {gapRendered.map((v, i) => (
+          <p data-tab-pane={v.key} hidden={i !== 0}>{v.finding} {v.note}</p>
+        ))}
       </div>
-      <ChartDownload credit={ECI_CREDIT} name="open-and-closed" deck={`${ECI_DECK} Each line is the best score of any model released by that month, by whether its weights are published.`} yAxis="Epoch Capabilities Index, higher is more capable">
-        <TrendChart series={eciSeries} x={axis} y={{ min: lo, title: 'Capabilities index' }} label="The best capabilities index score of closed and open models, each month since 2023" w={1120} h={400} nh={300} dots={false} legend />
-      </ChartDownload>
-      <h3 class="fr-h3">Months behind</h3>
-      <p class="fr-sub">How long ago a closed model first reached the open models’ best, each month</p>
-      <ChartDownload credit={ECI_CREDIT} name="open-models-months-behind" deck="How many months before each month a closed model first reached the best open model’s capabilities index score.">
-        <TrendChart series={lagSeries} x={axis} y={{}} label="Months open models trail closed models, each month since 2023" w={1120} h={220} nh={200} dots={false} />
-      </ChartDownload>
+      <div class="ctl-row fr-ctl">
+        <div class="seg" role="group" aria-label="Index for open vs closed models">
+          {gapRendered.map((v, i) => (
+            <button type="button" data-tab={v.key} aria-pressed={i === 0 ? 'true' : 'false'}>{v.tab}</button>
+          ))}
+        </div>
+      </div>
+      {gapRendered.map((v, i) => (
+        <div data-tab-pane={v.key} hidden={i !== 0}>
+          <ChartDownload credit={v.credit} name={`open-and-closed-${v.key}`} deck={v.deck} yAxis={v.yAxis}>
+            <TrendChart series={v.main} x={v.axis} y={{ min: v.lo, title: v.unit }} label={`The best ${v.name} score of closed and open models, each month`} w={1120} h={400} nh={300} dots={false} legend />
+          </ChartDownload>
+          <h3 class="fr-h3">Months behind</h3>
+          <p class="fr-sub">How long ago a closed model first reached the open models’ best on {v.name}, each month</p>
+          <ChartDownload credit={v.credit} name={`open-models-months-behind-${v.key}`} deck={`How many months before each month a closed model first reached the best open model’s ${v.name} score.`}>
+            <TrendChart series={v.lag} x={v.axis} y={{}} label={`Months open models trail closed models on ${v.name}`} w={1120} h={220} nh={200} dots={false} />
+          </ChartDownload>
+        </div>
+      ))}
+
+      <h3 class="fr-h3">Across all four measures</h3>
+      <p class="fr-sub">Every index tracks a different mix of tests, so the open-weight gap varies depending on how you measure it.</p>
+      <div class="table-wrap">
+        <table class="t">
+          <thead>
+            <tr><th>Measure</th><th>Best closed</th><th>Best open</th><th class="r">Behind today</th><th class="r">Median lag</th><th class="r">Models</th></tr>
+          </thead>
+          <tbody>
+            {gapRendered.map((v) => (
+              <tr>
+                <td>{v.href ? <a href={v.href}>{v.name}</a> : v.name}</td>
+                <td>{v.last.closedModel} <span class="muted num">({v.fmt(v.last.closed)})</span></td>
+                <td>{v.last.openModel} <span class="muted num">({v.fmt(v.last.open)})</span></td>
+                <td class="r num">{Math.round(v.last.lag)} mo</td>
+                <td class="r num">{v.medLag} mo</td>
+                <td class="r muted num">{v.closedN} / {v.openN}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="arena">
@@ -108,14 +322,27 @@ const tips = t.labs.map((l, k) =>
       </ChartDownload>
     </section>
 
-    <section id="index-number-one">
+    <section id="index-number-one" data-tab-group="reigns">
       <div class="sh">
-        <h2>How long does the index's number one last?</h2>
-        <p>{indexLede} {eReigns.at(-1)!.name} is on top now.</p>
+        <h2>How long does number one last on each index?</h2>
+        {indexReignViews.map((v, i) => (
+          <p data-tab-pane={v.key} hidden={i !== 0}>{v.lede}</p>
+        ))}
       </div>
-      <ChartDownload credit={ECI_CREDIT} name="index-number-one" deck="Each model that set a new best on Epoch AI's Capabilities Index, from its release date until a newer model scored higher.">
-        <ReignStrip reigns={eReigns} label="Each model that held the best capabilities index score, along time, in its lab's color" />
-      </ChartDownload>
+      <div class="ctl-row fr-ctl">
+        <div class="seg" role="group" aria-label="Index for number one reigns">
+          {indexReignViews.map((v, i) => (
+            <button type="button" data-tab={v.key} aria-pressed={i === 0 ? 'true' : 'false'}>{v.tab}</button>
+          ))}
+        </div>
+      </div>
+      {indexReignViews.map((v, i) => (
+        <div data-tab-pane={v.key} hidden={i !== 0}>
+          <ChartDownload credit={v.credit} name={`index-number-one-${v.key}`} deck={v.deck}>
+            <ReignStrip reigns={v.reigns} label={v.label} />
+          </ChartDownload>
+        </div>
+      ))}
     </section>
 
     <section id="number-one">
@@ -183,15 +410,14 @@ const tips = t.labs.map((l, k) =>
       </div>
       <div class="fr-method">
         <p>
-          The capabilities index is Epoch AI’s. It puts models on one scale from many benchmarks. A line holds the best score of any model released by each month’s end, among the models whose weights we know are
-          published or not. A model counts from its release date, so a model scored later still counts from the month it came out.
+          Open and closed weights are compared on four measures: Epoch AI’s Capabilities Index, Arena’s text Elo leaderboard, our <a href="/methodology/#self-reported">Self-Reported Index</a> (fit to scores labs publish in launch posts and system cards), and the <a href={AA_SITE}>Artificial Analysis</a> Intelligence Index (used with permission). On each one, a line holds the best score of any model released by each month’s end, among models whose weights we know are published or not. A model counts from its release date, so a model scored later still counts from the month it came out.
         </p>
         <p>
           The months behind are counted back from each month to the day a closed model first scored as high as the best open model had by then. When the best open model improves, the gap shrinks. When a
-          closed model sets a new best, the gap grows a month at a time.
+          closed model sets a new best, the gap grows a month at a time. The models column in the summary table lists closed / open models with release dates on each measure.
         </p>
         <p>
-          The index's number one is the model with the best score among the models released by each day. A model takes the top spot on its release date, even if Epoch AI scored it later, and holds it
+          Each index's number one is the model with the best score among models released by each day. A model takes the top spot on its release date, even if it was scored later, and holds it
           until a model released after it scores higher.
         </p>
         <p>
@@ -218,7 +444,24 @@ const tips = t.labs.map((l, k) =>
   </div>
 </Base>
 
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('[data-tab-group]')) {
+    const btns = [...group.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panes = [...group.querySelectorAll<HTMLElement>('[data-tab-pane]')];
+    for (const b of btns) {
+      b.addEventListener('click', () => {
+        const key = b.dataset.tab!;
+        for (const o of btns) o.setAttribute('aria-pressed', String(o === b));
+        for (const p of panes) p.hidden = p.dataset.tabPane !== key;
+      });
+    }
+  }
+</script>
+
 <style>
+  .fr-ctl {
+    margin-bottom: 18px;
+  }
   .fr-h3 {
     margin-top: 48px;
     font-size: 17px;

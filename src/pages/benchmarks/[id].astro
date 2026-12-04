@@ -47,6 +47,7 @@ import BoardMeasures from '../../components/BoardMeasures.astro';
 import { arenaCategories } from '../../lib/arena-categories.ts';
 import { boardParts } from '../../lib/board-parts.ts';
 import FacetList from '../../components/FacetList.astro';
+import IndexAnatomy from '../../components/IndexAnatomy.astro';
 import { launchOf, compact } from '../../lib/traction.ts';
 import { claimsForBenchmark, claimStats } from '../../lib/claims.ts';
 import type { ChangeKind } from '../../lib/types.ts';
@@ -717,6 +718,8 @@ const cite = {
         </section>
       )
     }
+
+    <IndexAnatomy id={b.id} />
 
     {
       s.shown.length > 0 && (

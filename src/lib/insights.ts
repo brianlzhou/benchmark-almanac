@@ -3,6 +3,8 @@
 // function caches its result, since the overview page and a subpage both ask for it in one build.
 
 import { benchmarks, models, modelById, eciByModel, allSummaries, isPercent, AS_OF, SATURATED, labById, cards, systemCards, benchById, leaderboardScores, epochScores, viaBoardScores, LEADERBOARDS } from './data.ts';
+import { aaByModel } from './aa-index.ts';
+import { selfReported } from './self-reported.ts';
 import { ARENA } from './time-machine.ts';
 import { claimPairs } from './claims.ts';
 import { makerParts, makerId } from './makers.ts';
@@ -328,26 +330,65 @@ export interface GapPoint {
   closedModel: string;
   openModel: string;
 }
-export const openGap = memo((): GapPoint[] => {
+/** Closed vs open best-so-far by month, for any model-to-score map. */
+export function openGapFor(scores: Map<string, number>, startYear = 2023): GapPoint[] {
   const pts = models
-    .filter((m) => m.released && eciByModel.has(m.id) && (m.weights === 'open' || m.weights === 'closed'))
-    .map((m) => ({ id: m.id, name: m.name, d: m.released!, eci: eciByModel.get(m.id)!.eci, open: m.weights === 'open' }))
+    .filter((m) => m.released && scores.has(m.id) && (m.weights === 'open' || m.weights === 'closed'))
+    .map((m) => ({ id: m.id, name: m.name, d: m.released!, v: scores.get(m.id)!, open: m.weights === 'open' }))
     .sort((a, b) => a.d.localeCompare(b.d));
   const out: GapPoint[] = [];
-  for (let y = 2023, mo = 1; ; mo === 12 ? (y++, (mo = 1)) : mo++) {
+  for (let y = startYear, mo = 1; ; mo === 12 ? (y++, (mo = 1)) : mo++) {
     const end = new Date(Date.UTC(y, mo, 0)).toISOString().slice(0, 10);
     const date = end > AS_OF ? AS_OF : end;
     const upTo = pts.filter((p) => p.d <= date);
-    const bestOf = (open: boolean) => upTo.filter((p) => p.open === open).sort((a, b) => b.eci - a.eci)[0];
+    const bestOf = (open: boolean) => upTo.filter((p) => p.open === open).sort((a, b) => b.v - a.v)[0];
     const c = bestOf(false);
     const o = bestOf(true);
     if (c && o) {
-      const caught = pts.find((p) => !p.open && p.eci >= o.eci)!;
-      out.push({ date, x: yearFrac(date), closed: c.eci, open: o.eci, lag: Math.max(0, monthsBetween(caught.d, date)), closedModel: c.name, openModel: o.name });
+      const caught = pts.find((p) => !p.open && p.v >= o.v);
+      const lag = caught ? Math.max(0, monthsBetween(caught.d, date)) : 0;
+      out.push({ date, x: yearFrac(date), closed: c.v, open: o.v, lag, closedModel: c.name, openModel: o.name });
     }
     if (date === AS_OF) break;
   }
   return out;
+}
+const eciScoreMap = memo(() => new Map([...eciByModel.entries()].map(([id, e]) => [id, e.eci])));
+const arenaScoreMap = memo(() => {
+  const best = new Map<string, number>();
+  for (const s of leaderboardScores) {
+    if (s.benchmark !== 'lmarena-elo' || !modelById.has(s.model)) continue;
+    const cur = best.get(s.model);
+    if (cur === undefined || s.value > cur) best.set(s.model, s.value);
+  }
+  return best;
+});
+const srScoreMap = memo(() => new Map([...selfReported.entries()].map(([id, s]) => [id, s.value])));
+const aaScoreMap = memo(() => new Map([...aaByModel.entries()].map(([id, s]) => [id, s.value])));
+
+export const openGap = memo((): GapPoint[] => openGapFor(eciScoreMap(), 2023));
+export const openGapArena = memo((): GapPoint[] => openGapFor(arenaScoreMap(), 2023));
+export const openGapSri = memo((): GapPoint[] => openGapFor(srScoreMap(), 2023));
+export const openGapAa = memo((): GapPoint[] => openGapFor(aaScoreMap(), 2025));
+
+export const openGapCounts = memo(() => {
+  const count = (m: Map<string, number>) => {
+    let closed = 0;
+    let open = 0;
+    for (const id of m.keys()) {
+      const w = modelById.get(id)?.weights;
+      if (!modelById.get(id)?.released) continue;
+      if (w === 'closed') closed++;
+      else if (w === 'open') open++;
+    }
+    return { closed, open };
+  };
+  return {
+    eci: count(eciScoreMap()),
+    arena: count(arenaScoreMap()),
+    sri: count(srScoreMap()),
+    aa: count(aaScoreMap()),
+  };
 });
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -598,13 +639,13 @@ const firstFull = <T extends { v: number | null }>(vals: T[], periods: Period[])
 export function reportingFinding(t = reportingTrend()): string {
   const a = firstFull(t.fresh, t.periods);
   const b = t.fresh.length - 1;
-  return `In ${t.periods[a].name}, ${pct(t.fresh[a].v!)} of the benchmarks labs named had come out in the year before the release. In ${t.periods[b].name}, ${pct(t.fresh[b].v!)} had.`;
+  return `In ${t.periods[a].name}, ${pct(t.fresh[a].v!)} of the benchmarks labs mentioned were created in the year before release. In ${t.periods[b].name}, ${pct(t.fresh[b].v!)} were.`;
 }
 
 export function evalFinding(t = evalTrend()): string {
   const a = t.periods.findIndex((p) => p.key === '2023');
   const b = t.periods.length - 1;
-  return `Agent tasks made up ${pct(t.agent[a].v!)} of the new benchmarks in 2023 and ${pct(t.agent[b].v!)} in ${t.periods[b].key}. Multiple-choice tests fell from ${pct(t.choice[a].v!)} to ${pct(t.choice[b].v!)}.`;
+  return `Agentic tasks only made up ${pct(t.agent[a].v!)} of the new benchmarks in 2023, but make up ${pct(t.agent[b].v!)} of new evals in ${t.periods[b].key}. New benchmarks that were scored by multiple-choice tests fell from ${pct(t.choice[a].v!)} in 2023 to ${pct(t.choice[b].v!)} in ${t.periods[b].key}.`;
 }
 
 /** The latest month since release, up to a year, that every cohort's curve reaches. */
@@ -625,8 +666,10 @@ export function saturationFinding(cs = saturationCohorts()): string {
 export function gapFinding(g = openGap()): string {
   const now = g.at(-1)!;
   const mo = Math.round(now.lag);
-  const avg = Math.round(median(g.filter((p) => p.date >= '2024-01-01').map((p) => p.lag)));
-  return `The best open model today, ${now.openModel}, scores what the best closed model scored ${word(mo)} months ago. Since 2024 the median gap has been ${word(avg)} months.`;
+  const since24 = g.filter((p) => p.date >= '2024-01-01');
+  const avg = Math.round(median((since24.length ? since24 : g).map((p) => p.lag)));
+  const startY = (since24.length ? since24[0].date : g[0].date).slice(0, 4);
+  return `The best open model today, ${now.openModel}, scores what the best closed model scored ${word(mo)} ${mo === 1 ? 'month' : 'months'} ago. Since ${startY}, the median gap has been ${word(avg)} ${avg === 1 ? 'month' : 'months'}.`;
 }
 
 export function leadFinding(t = leadTrend()): string {
@@ -987,14 +1030,23 @@ export function costFinding(ds = costDrops()): string {
 // Epoch AI's number one: each model that set a new best on the capabilities index, from its release date until the
 // next one, in the shape ReignStrip draws.
 
-export const eciReigns = memo((): ArenaReign[] => {
-  const recs = eciRecords().filter((r, i, a) => i === a.length - 1 || a[i + 1].d > r.d);
-  const out = recs.map((r, i) => {
-    const end = recs[i + 1]?.d ?? AS_OF;
-    return { name: r.name, lab: r.lab ?? '', start: r.d, end, days: Math.max(1, Math.round((Date.parse(end) - Date.parse(r.d)) / DAY)), current: i === recs.length - 1 };
+function reignsFor(scores: Map<string, number>): ArenaReign[] {
+  const pts = models
+    .filter((m) => m.released && scores.has(m.id))
+    .map((m) => ({ name: m.name, lab: m.lab, d: m.released!, e: scores.get(m.id)! }))
+    .sort((a, b) => a.d.localeCompare(b.d) || b.e - a.e);
+  let best = -Infinity;
+  const recs: typeof pts = [];
+  for (const p of pts) if (p.e > best) (best = p.e), recs.push(p);
+  const clean = recs.filter((r, i, a) => i === a.length - 1 || a[i + 1].d > r.d);
+  return clean.map((r, i) => {
+    const end = clean[i + 1]?.d ?? AS_OF;
+    return { name: r.name, lab: r.lab ?? '', start: r.d, end, days: Math.max(1, Math.round((Date.parse(end) - Date.parse(r.d)) / DAY)), current: i === clean.length - 1 };
   });
-  return out;
-});
+}
+export const eciReigns = memo((): ArenaReign[] => reignsFor(eciScoreMap()));
+export const sriReigns = memo((): ArenaReign[] => reignsFor(srScoreMap()));
+export const aaReigns = memo((): ArenaReign[] => reignsFor(aaScoreMap()));
 
 // ---------------------------------------------------------------------------------------------------------------
 // How long benchmarks stay in launch posts: for the benchmark families labs first named in each year, the share

@@ -1,0 +1,265 @@
+---
+// Composite index breakdown shown on /benchmarks/[id]/ whenever facets.combines is set:
+// lists the constituent benchmarks with live leaders and saturation status, version-to-version recipe
+// changes (added/dropped tests), and rank agreement against Epoch AI's Capabilities Index.
+import AreaMark from './AreaMark.astro';
+import ModelName from './ModelName.astro';
+import { benchById, isPercent, SATURATED } from '../lib/data.ts';
+import { indexById, eciAgreement } from '../lib/indexes.ts';
+import { score as fmt } from '../lib/format.ts';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const rec = indexById(id);
+const agree = rec ? eciAgreement(rec) : null;
+const methodLabel = rec?.method === 'fit' ? 'Latent scale fit (IRT)' : 'Average of constituent benchmarks';
+const showLimit = 24;
+---
+
+{
+  rec && (rec.components.length > 0 || rec.diff || agree) && (
+    <section class="ix-sec" id="index-anatomy">
+      <div class="sh-row">
+        <div class="sh">
+          <h2>Inside this index</h2>
+          <p>
+            {`${methodLabel}${rec.components.length > 0 ? `, combining ${rec.components.length} ${rec.components.length === 1 ? 'benchmark' : 'benchmarks'} we catalog.` : '.'} `}See all composite indexes on <a href="/indexes/">Indexes</a>.
+          </p>
+        </div>
+      </div>
+
+      {rec.diff && (
+        <div class="ix-diff">
+          <span class="ix-diff-lbl">Changed from <a href={`/benchmarks/${rec.diff.prevId}/`}>{rec.diff.prevName}</a></span>
+          <div class="ix-chips">
+            {rec.diff.added.map((cid) => (
+              <a class="ix-chip add" href={`/benchmarks/${cid}/`}>+ {benchById.get(cid)?.name ?? cid}</a>
+            ))}
+            {rec.diff.dropped.map((cid) => (
+              <a class="ix-chip drop" href={`/benchmarks/${cid}/`}>− {benchById.get(cid)?.name ?? cid}</a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {rec.components.length > 0 && (
+        <div class="table-wrap">
+          <table class="t" data-sort>
+            <thead>
+              <tr>
+                <th>Constituent benchmark</th>
+                <th>Leader</th>
+                <th class="r">Best score</th>
+                <th class="r">Models</th>
+                <th>Headroom</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rec.components.slice(0, showLimit).map((c) => {
+                const sat = isPercent(c.b.unit) && c.b.better !== 'lower' && c.best !== undefined && c.best.value >= SATURATED;
+                return (
+                  <tr>
+                    <td>
+                      <a class="ix-comp" href={`/benchmarks/${c.b.id}/`}>
+                        <AreaMark area={c.area} size={9} />
+                        <span>{c.b.name}</span>
+                      </a>
+                    </td>
+                    <td>{c.best ? <ModelName id={c.best.model} size={15} /> : <span class="muted">No score</span>}</td>
+                    <td class="r num" data-v={c.best?.value ?? ''}>{c.best ? fmt(c.best.value, c.b.unit) : ''}</td>
+                    <td class="r num muted" data-v={c.nScores}>{c.nScores || ''}</td>
+                    <td>
+                      {sat ? (
+                        <span class="ix-tag sat">Past {SATURATED}%</span>
+                      ) : c.best ? (
+                        <span class="ix-tag open">Open</span>
+                      ) : (
+                        <span class="muted">Unscored</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {rec.components.length > showLimit && (
+            <p class="ix-more muted">
+              Showing {showLimit} of {rec.components.length} constituent benchmarks. Full list in the <a href="#about">About</a> table below.
+            </p>
+          )}
+        </div>
+      )}
+
+      {agree && (
+        <div class="ix-agree">
+          <div class="ix-agree-stat">
+            <span class="v num">{agree.rho.toFixed(2)}</span>
+            <span class="l">Spearman rank correlation with Epoch Capabilities Index across {agree.overlap} shared models</span>
+          </div>
+          {(agree.higherHere.length > 0 || agree.lowerHere.length > 0) && (
+            <div class="ix-movers">
+              {agree.higherHere.length > 0 && (
+                <div>
+                  <span class="ix-m-hd">Ranked higher here than on ECI</span>
+                  <ul>
+                    {agree.higherHere.map((m) => (
+                      <li>
+                        <ModelName id={m.model} size={15} />
+                        <span class="muted num">#{m.hereRank} vs #{m.eciRank}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {agree.lowerHere.length > 0 && (
+                <div>
+                  <span class="ix-m-hd">Ranked lower here than on ECI</span>
+                  <ul>
+                    {agree.lowerHere.map((m) => (
+                      <li>
+                        <ModelName id={m.model} size={15} />
+                        <span class="muted num">#{m.hereRank} vs #{m.eciRank}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .ix-diff {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--panel);
+    font-size: 13.5px;
+  }
+  .ix-diff-lbl {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .ix-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ix-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+  }
+  .ix-chip.add {
+    color: var(--status-good);
+    background: color-mix(in srgb, var(--status-good) 10%, var(--bg));
+    border-color: color-mix(in srgb, var(--status-good) 30%, var(--line));
+  }
+  .ix-chip.drop {
+    color: var(--status-bad);
+    background: color-mix(in srgb, var(--status-bad) 9%, var(--bg));
+    border-color: color-mix(in srgb, var(--status-bad) 28%, var(--line));
+  }
+  .ix-comp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .ix-comp:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ix-tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .ix-tag.sat {
+    color: var(--status-warn);
+    background: color-mix(in srgb, var(--status-warn) 12%, var(--bg));
+  }
+  .ix-tag.open {
+    color: var(--status-good);
+    background: color-mix(in srgb, var(--status-good) 12%, var(--bg));
+  }
+  .ix-more {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .ix-agree {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+    gap: 24px 40px;
+    align-items: start;
+  }
+  .ix-agree-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ix-agree-stat .v {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .ix-agree-stat .l {
+    font-size: 13.5px;
+    color: var(--ink-3);
+    line-height: 1.4;
+  }
+  .ix-movers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 28px;
+  }
+  .ix-m-hd {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+  }
+  .ix-movers ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .ix-movers li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+  @media (max-width: 780px) {
+    .ix-agree,
+    .ix-movers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

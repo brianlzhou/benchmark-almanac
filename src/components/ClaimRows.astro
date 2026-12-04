@@ -2,8 +2,9 @@
 // The rows of a ClaimTable. The claims page puts its first rows in the HTML and loads the rest from
 // /claims/rows.json (src/scripts/more-rows.ts), which renders this same component, so the rows match.
 import ModelName from './ModelName.astro';
-import { benchById, LEADERBOARDS } from '../lib/data.ts';
+import { benchById, modelById, LEADERBOARDS } from '../lib/data.ts';
 import { claimNote, gapText, pairMeasure, type ClaimPair } from '../lib/claims.ts';
+import { benchRecencyTags, modelRecencyTags } from '../lib/claims-page.ts';
 import { score as fmt, fullDate } from '../lib/format.ts';
 
 interface Props {
@@ -29,6 +30,8 @@ const r2 = (v: number) => String(Math.round(v * 100) / 100);
     <tr
       data-lab={filter ? (p.claim.card.lab ?? '') : undefined}
       data-gap={filter ? (p.same ? 'same' : p.gap > 0 ? 'higher' : 'lower') : undefined}
+      data-mrec={filter ? modelRecencyTags(modelById.get(p.model)?.released) || undefined : undefined}
+      data-brec={filter ? benchRecencyTags(b?.released) || undefined : undefined}
       data-text={filter ? (b?.aliases ?? []).join(' ').toLowerCase() || undefined : undefined}
       data-later={later ? '' : undefined}
     >
