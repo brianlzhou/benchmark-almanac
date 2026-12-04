@@ -1,7 +1,7 @@
 // Tests for reading registries and hubs: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resultsModels } from './registries.ts';
+import { resultsModels, parseHfSpaces } from './registries.ts';
 
 test('a dataset card whose results table names current models from two labs', () => {
   // ShadowBench's card, 2026-11-05
@@ -11,4 +11,25 @@ test('a dataset card whose results table names current models from two labs', ()
 
 test('models named outside a table do not count', () => {
   assert.deepEqual(resultsModels('We generated the questions with Claude Opus 5.5 and GPT-6.1 Terra.'), { models: 0, labs: 0 });
+});
+
+test('parseHfSpaces filters aggregators and low-like spaces, keeps known orgs, and normalizes names', () => {
+  const parsed = parseHfSpaces([
+    { id: 'TabBioMed/leaderboard', likes: 19, createdAt: '2026-11-05T00:00:00Z' },
+    { id: 'muset-ai/DeepResearch-Bench-Leaderboard', likes: 52, createdAt: '2026-03-25T00:00:00Z' },
+    { id: 'allenai/new-eval-leaderboard', likes: 4, createdAt: '2026-12-02T00:00:00Z' },
+    { id: 'randomuser/tiny-leaderboard', likes: 3, createdAt: '2026-12-02T00:00:00Z' },
+    { id: 'ArtificialAnalysis/llm-leaderboard', likes: 500, createdAt: '2026-01-01T00:00:00Z' },
+    { id: 'HuggingFaceH4/open_llm_leaderboard', likes: 9000, createdAt: '2024-01-01T00:00:00Z' },
+    { id: 'lmarena-ai/chatbot-arena-leaderboard', likes: 4000, createdAt: '2024-01-01T00:00:00Z' },
+    { id: 'VIDraft/global-llm-leaderboard', likes: 53, createdAt: '2026-09-02T00:00:00Z' },
+  ]);
+  assert.deepEqual(
+    parsed.map((s) => [s.id, s.name]),
+    [
+      ['TabBioMed/leaderboard', 'TabBioMed'],
+      ['muset-ai/DeepResearch-Bench-Leaderboard', 'DeepResearch-Bench'],
+      ['allenai/new-eval-leaderboard', 'new-eval'],
+    ],
+  );
 });

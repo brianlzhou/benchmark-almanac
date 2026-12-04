@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { key, githubHeaders, readJson, dataPath, daysAgo } from '../util.ts';
-import { FROM, GENERAL, NICHE, knownId, names, hubStageA, humanize, arxivId, githubRepo, type Reader } from './core.ts';
+import { FROM, GENERAL, NICHE, KNOWN_ORGS, knownId, names, hubStageA, humanize, arxivId, githubRepo, type Reader } from './core.ts';
 
 export async function epochHub(r: Reader) {
   const zipBytes = await r.bytes('https://epoch.ai/data/benchmark_data.zip', { timeout: 100_000 });
@@ -20,17 +20,75 @@ export async function epochHub(r: Reader) {
   r.remember('epoch', rows);
 }
 
+const DIR_HELPERS = /^_|^(?:utils?|common|helpers?|shared|base|metrics?|templates?|demo|collections?|tests?|__pycache__)$/i;
+
+/** Folder names in a GitHub repo directory as of the commit before FROM, for first-run diffs. */
+async function githubDirsBefore(r: Reader, apiRepo: string, path: string): Promise<string[]> {
+  type Entry = { name: string; type: string };
+  const gh = { headers: githubHeaders() };
+  const [base] = await r.json<{ sha: string }[]>(`${apiRepo}/commits?path=${encodeURIComponent(path)}&until=${FROM}T00:00:00Z&per_page=1`, gh);
+  if (!base?.sha) return [];
+  const list = await r.json<Entry[]>(`${apiRepo}/contents/${path}?ref=${base.sha}`, gh);
+  return list.filter((e) => e.type === 'dir' && !DIR_HELPERS.test(e.name)).map((e) => e.name);
+}
+
 export async function inspectEvals(r: Reader) {
   type Entry = { name: string; type: string };
-  const list = await r.json<Entry[]>('https://api.github.com/repos/UKGovernmentBEIS/inspect_evals/contents/register', { headers: githubHeaders() });
-  const dirs = list.filter((e) => e.type === 'dir').map((e) => e.name);
-  r.read(dirs.length);
-  for (const d of await r.fresh('inspect', dirs))
+  const REPO = 'https://api.github.com/repos/UKGovernmentBEIS/inspect_evals';
+  const gh = { headers: githubHeaders() };
+  const [regList, srcList] = await Promise.all([
+    r.json<Entry[]>(`${REPO}/contents/register`, gh).catch(() => [] as Entry[]),
+    r.json<Entry[]>(`${REPO}/contents/src/inspect_evals`, gh).catch(() => [] as Entry[]),
+  ]);
+  const regDirs = regList.filter((e) => e.type === 'dir' && !DIR_HELPERS.test(e.name)).map((e) => e.name);
+  const srcDirs = srcList.filter((e) => e.type === 'dir' && !DIR_HELPERS.test(e.name)).map((e) => e.name);
+  if (!regDirs.length && !srcDirs.length) throw new Error('inspect_evals returned no directories');
+  r.read(new Set([...regDirs, ...srcDirs]).size);
+  const regAdded = regDirs.length ? await r.fresh('inspect', regDirs) : [];
+  const srcAdded = srcDirs.length ? await r.fresh('inspectSrc', srcDirs, () => githubDirsBefore(r, REPO, 'src/inspect_evals')) : [];
+  const emitted = new Set<string>();
+  for (const [d, subdir] of [...regAdded.map((d) => [d, 'register'] as const), ...srcAdded.map((d) => [d, 'src/inspect_evals'] as const)]) {
+    if (emitted.has(d)) continue;
+    emitted.add(d);
+    const nm = humanize(d);
     r.add(
-      { key: key(d), name: d, title: d, url: `https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/${d}`, stageA: 5, general: true },
+      { key: key(nm), name: nm, title: nm, url: `https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/${subdir}/${d}`, stageA: 5, general: true },
       { registry: { source: 'Inspect Evals', url: 'https://github.com/UKGovernmentBEIS/inspect_evals' } },
     );
-  r.remember('inspect', dirs);
+  }
+  r.remember('inspect', regDirs);
+  r.remember('inspectSrc', srcDirs);
+}
+
+// EvalScope (ModelScope) and OpenCompass: lightweight folder-diff readers over benchmark config directories.
+export async function evalscope(r: Reader) {
+  type Entry = { name: string; type: string };
+  const REPO = 'https://api.github.com/repos/modelscope/evalscope';
+  const PATH = 'evalscope/benchmarks';
+  const list = await r.json<Entry[]>(`${REPO}/contents/${PATH}`, { headers: githubHeaders() });
+  const dirs = list.filter((e) => e.type === 'dir' && !DIR_HELPERS.test(e.name)).map((e) => e.name);
+  r.read(dirs.length);
+  for (const d of await r.fresh('evalscope', dirs, () => githubDirsBefore(r, REPO, PATH))) {
+    const nm = humanize(d);
+    const url = `https://github.com/modelscope/evalscope/tree/main/${PATH}/${d}`;
+    r.add({ key: key(nm), name: nm, title: `${nm} in EvalScope`, url, stageA: 5, general: true }, { registry: { source: 'EvalScope', url: 'https://github.com/modelscope/evalscope' } });
+  }
+  r.remember('evalscope', dirs);
+}
+
+export async function opencompass(r: Reader) {
+  type Entry = { name: string; type: string };
+  const REPO = 'https://api.github.com/repos/open-compass/opencompass';
+  const PATH = 'opencompass/configs/datasets';
+  const list = await r.json<Entry[]>(`${REPO}/contents/${PATH}`, { headers: githubHeaders() });
+  const dirs = list.filter((e) => e.type === 'dir' && !DIR_HELPERS.test(e.name)).map((e) => e.name);
+  r.read(dirs.length);
+  for (const d of await r.fresh('opencompass', dirs, () => githubDirsBefore(r, REPO, PATH))) {
+    const nm = humanize(d);
+    const url = `https://github.com/open-compass/opencompass/tree/main/${PATH}/${d}`;
+    r.add({ key: key(nm), name: nm, title: `${nm} in OpenCompass`, url, stageA: 5, general: true }, { registry: { source: 'OpenCompass', url: 'https://github.com/open-compass/opencompass' } });
+  }
+  r.remember('opencompass', dirs);
 }
 
 // Harbor's official registry: the datasets the Terminal-Bench team itself adapted and lists in its CLI
@@ -363,4 +421,90 @@ export async function hfBenchmarkResults(r: Reader) {
     );
   }
   r.remember('hfBenchmarkResults', ids);
+}
+
+// Hugging Face Spaces hosting standalone benchmark leaderboards.
+export const HF_SPACE_MIN_LIKES = 15;
+export const HF_SPACE_SKIP_AUTHORS = new Set([
+  'artificialanalysis',
+  'artificial-analysis',
+  'openevals',
+  'mlabonne',
+  'open-llm-leaderboard',
+  'open-llm-leaderboard-old',
+  'huggingfaceh4',
+  'lmarena-ai',
+  'lmsys',
+  'evaleval',
+  'clefourrier',
+]);
+const HF_SPACE_SKIP_SLUG = /^(?:global-llm-leaderboard|open-llm-leaderboard|huggingface-official-benchmark-leaderboards|awesome-.*leaderboard|test|demo|template|sandbox)/i;
+const HF_SPACE_GENERIC_SLUG = /^(?:leaderboard|leaderboards|eval-leaderboard|benchmark-leaderboard|benchmarks?|arena|evals?)$/i;
+
+export interface HfSpace {
+  id: string;
+  likes?: number;
+  private?: boolean;
+  tags?: string[];
+  createdAt?: string;
+  lastModified?: string;
+}
+export interface ParsedHfSpace {
+  id: string;
+  author: string;
+  name: string;
+  likes: number;
+  tags: string;
+  createdAt: string;
+}
+export function parseHfSpaces(spaces: HfSpace[]): ParsedHfSpace[] {
+  const out: ParsedHfSpace[] = [];
+  const seenIds = new Set<string>();
+  for (const s of spaces) {
+    if (!s.id || s.private || seenIds.has(s.id)) continue;
+    seenIds.add(s.id);
+    const [author = '', slug = ''] = s.id.split('/');
+    if (!author || !slug) continue;
+    if (HF_SPACE_SKIP_AUTHORS.has(author.toLowerCase())) continue;
+    if (HF_SPACE_SKIP_SLUG.test(slug)) continue;
+    const likes = s.likes ?? 0;
+    if (likes < HF_SPACE_MIN_LIKES && !KNOWN_ORGS.test(author)) continue;
+    const rawName = HF_SPACE_GENERIC_SLUG.test(slug) ? author : slug.replace(/[-_ ]+leaderboards?$/i, '');
+    const name = rawName.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    if (key(name).length < 3 || HF_SPACE_GENERIC_SLUG.test(name)) continue;
+    out.push({ id: s.id, author, name, likes, tags: (s.tags ?? []).join(' '), createdAt: (s.createdAt ?? '').slice(0, 10) });
+  }
+  return out;
+}
+export async function hfSpaces(r: Reader) {
+  const [recent, trending] = await Promise.all([
+    r.json<HfSpace[]>('https://huggingface.co/api/spaces?search=leaderboard&sort=lastModified&direction=-1&limit=100'),
+    r.json<HfSpace[]>('https://huggingface.co/api/spaces?search=leaderboard&sort=trendingScore&direction=-1&limit=100').catch(() => [] as HfSpace[]),
+  ]);
+  const combined = [...recent, ...trending];
+  r.read(new Set(combined.map((s) => s.id)).size);
+  const passing = parseHfSpaces(combined);
+  const ids = passing.map((s) => s.id);
+  const byId = new Map(passing.map((s) => [s.id, s]));
+  const added = await r.fresh('hfSpaces', ids, async () => passing.filter((s) => s.createdAt && s.createdAt < FROM).map((s) => s.id));
+  for (const id of added) {
+    const s = byId.get(id)!;
+    const url = `https://huggingface.co/spaces/${s.id}`;
+    const text = `${s.name} ${s.tags}`;
+    r.add(
+      {
+        key: key(s.name),
+        name: s.name,
+        title: `${s.name} (Hugging Face Space, ${s.likes} likes)`,
+        url,
+        org: s.author,
+        upvotes: s.likes,
+        stageA: 5,
+        general: GENERAL.test(text) || /\b(?:llm|slm|agent|coding|rag|bench|eval|asr|tts|ocr|vlm|multimodal|math|reason|bio|med)\b/i.test(text),
+        niche: NICHE.test(text),
+      },
+      { feed: 'Hugging Face Spaces' },
+    );
+  }
+  r.remember('hfSpaces', ids);
 }
