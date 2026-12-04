@@ -1,7 +1,7 @@
 // Tests for telling new benchmarks from cataloged ones: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { knownFind, stageA, introBench, paperName } from './core.ts';
+import { knownFind, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
 
 test('a cataloged benchmark with no paper link meets a paper with its name as known', () => {
   // GDPx is cataloged from SemiAnalysis's post and site, with no paper. The paper then waits on the New page,
@@ -46,4 +46,37 @@ test('an abstract that introduces a model, a training Gym, or results on a known
   assert.equal(introBench(gym), undefined);
   assert.ok(stageA('How Complete Must an Environment Be to Train a Capable GUI Agent?', gym, false) < 5);
   assert.equal(introBench('We present SWE-bench results for twelve agents, and we develop WebArena agents that plan.'), undefined);
+});
+
+const cand = (over: Partial<Candidate>): Candidate => ({
+  key: 'test',
+  name: 'TestBench',
+  title: 'TestBench',
+  url: 'https://example.com/bench',
+  first: '2026-12-03',
+  last: '2026-12-03',
+  feeds: ['X (via Grok)'],
+  curated: [],
+  registries: [],
+  stageA: 5,
+  general: true,
+  niche: false,
+  score: 0,
+  decision: 'watch',
+  ...over,
+});
+
+test('Stage B promotes benchmark launches with dedicated sites or strong traction past watch', () => {
+  // MisalignmentBench (2,753 likes + live research post, no GitHub repo) and Frontier PostTrain (75 likes + site)
+  assert.ok(stageB(cand({ name: 'MisalignmentBench', org: 'Antinuous', url: 'https://antinuous.com/research/introducing-misalignmentbench', upvotes: 2753 })) >= 8);
+  assert.ok(stageB(cand({ name: 'Frontier PostTrain', org: 'Freesolo', url: 'https://freesolo.co/frontier-posttrain', upvotes: 75 })) >= 8);
+  // An X-only post with modest likes and no live site/repo stays on watch
+  assert.ok(stageB(cand({ name: 'Inference Arena', url: 'https://x.com/my_cat_can_code/status/2128203717522641218', upvotes: 38 })) < 8);
+  // Generic /content/ marketing articles without traction stay on watch even from a known org
+  assert.ok(stageB(cand({ name: 'AI Evaluation Framework', org: 'Vals AI', url: 'https://www.vals.ai/content/ai-evaluation-framework', feeds: ['Vals AI site'] })) < 8);
+  // Benchmarks hosted on eval platforms (Kaggle Benchmarks, Harbor, Prime Intellect, Tinker, HF Spaces) earn the platform bonus
+  assert.ok(stageB(cand({ name: 'KaggleEval', url: 'https://www.kaggle.com/benchmarks/org/eval', upvotes: 0 })) >= 9);
+  assert.ok(stageB(cand({ name: 'HarborEval', url: 'https://hub.harborframework.com/datasets/org/eval', upvotes: 0 })) >= 9);
+  assert.ok(stageB(cand({ name: 'TinkerEval', url: 'https://thinkingmachines.ai/tinker/evals/foo', upvotes: 0 })) >= 9);
+  assert.ok(stageB(cand({ name: 'PrimeEval', url: 'https://app.primeintellect.ai/dashboard/environments/org/eval', upvotes: 0 })) >= 9);
 });
