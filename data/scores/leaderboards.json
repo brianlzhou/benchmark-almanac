@@ -29560,6 +29560,51 @@
         }
       }
     },
+    "audiodecisionbench": {
+      "url": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0",
+      "feed": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0/raw/main/README.md",
+      "terms": "Apache-2.0 dataset card and evaluation documentation published by Decagon Labs on Hugging Face.",
+      "retrieved": "2026-12-03",
+      "rows": 3,
+      "unmatched": [
+        "Clef-Omni",
+        "Decibel-30B-A3B-v0",
+        "Whisper → Gemini 4 Carbon",
+        "shlv/AudioJev"
+      ],
+      "parts": {
+        "publicOverall": {
+          "name": "Public set (1,989 items)",
+          "group": "Split",
+          "note": "Expected accuracy on the 1,989 public items."
+        },
+        "nonSpeech": {
+          "name": "Not about what was said",
+          "group": "Public set",
+          "note": "Expected accuracy on 1,419 non-transcription public items."
+        },
+        "textChanges": {
+          "name": "Text changes answer",
+          "group": "Public set",
+          "note": "Group accuracy on 144 public groups where text flips the answer."
+        },
+        "somethingElse": {
+          "name": "Picks something else",
+          "group": "Public set",
+          "note": "Recall on 233 public items where none of the named options fit."
+        },
+        "emotion": {
+          "name": "Emotion (CREMA-D)",
+          "group": "Public set",
+          "note": "Expected accuracy on 85 CREMA-D emotion items."
+        },
+        "groupAccuracy": {
+          "name": "Every item in group right",
+          "group": "Public set",
+          "note": "Group accuracy across 259 public groups."
+        }
+      }
+    },
     "audiojevbench": {
       "url": "https://benchmarkheaven.com/audio-jev-bench",
       "feed": "https://raw.githubusercontent.com/fstandhartinger/model-market-comparison/main/data/audiojev-preview.json",
@@ -31253,6 +31298,25 @@
           "name": "Elo",
           "unit": "elo",
           "better": "higher"
+        }
+      }
+    },
+    "autorlbench": {
+      "url": "https://thinking-space.github.io/AutoRLBench/#leaderboard",
+      "feed": "https://raw.githubusercontent.com/Thinking-Space/AutoRLBench/main/page/trace-data.js",
+      "terms": "Published in the AutoRLBench GitHub repository under Apache 2.0 with attribution to the authors.",
+      "retrieved": "2026-12-03",
+      "rows": 15,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "issue": {
+          "name": "Issue diagnosis",
+          "group": "Evaluation level"
+        },
+        "solution": {
+          "name": "Solution repair",
+          "group": "Evaluation level"
         }
       }
     },
@@ -39808,6 +39872,84 @@
         "Pi"
       ],
       "harnesses": "system"
+    },
+    "biosecbench-respvirus-countermeasures": {
+      "url": "https://benchmarks.bio/respvirus-countermeasures",
+      "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.biosecbench-respvirus-countermeasures)",
+      "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
+      "retrieved": "2026-12-03",
+      "rows": 30,
+      "unmatched": [],
+      "reference": [
+        "Pi"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "turns": {
+          "name": "Average turns",
+          "unit": "count",
+          "better": "lower",
+          "note": "Mean number of turns per task attempt with reported turns."
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens",
+          "better": "lower",
+          "note": "Mean total token count per task attempt with reported token usage."
+        }
+      }
+    },
+    "biosecbench-respvirus-surveillance": {
+      "url": "https://benchmarks.bio/respvirus-surveillance",
+      "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.biosecbench-respvirus-surveillance)",
+      "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
+      "retrieved": "2026-12-03",
+      "rows": 42,
+      "unmatched": [],
+      "reference": [
+        "Pi"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "turns": {
+          "name": "Average turns",
+          "unit": "count",
+          "better": "lower",
+          "note": "Mean number of turns per task attempt with reported turns."
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens",
+          "better": "lower",
+          "note": "Mean total token count per task attempt with reported token usage."
+        }
+      }
+    },
+    "biosecbench-structure": {
+      "url": "https://benchmarks.bio/biosec-structure",
+      "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.biosecbench-structure)",
+      "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
+      "retrieved": "2026-12-03",
+      "rows": 47,
+      "unmatched": [],
+      "reference": [
+        "Pi"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "turns": {
+          "name": "Average turns",
+          "unit": "count",
+          "better": "lower",
+          "note": "Mean number of turns per task attempt with reported turns."
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens",
+          "better": "lower",
+          "note": "Mean total token count per task attempt with reported token usage."
+        }
+      }
     },
     "biosecbench-surveillance": {
       "url": "https://benchmarks.bio/results/v1/",
@@ -51932,6 +52074,32 @@
         "CellCaution: Reasoning About Cell Composition": {
           "name": "CellCaution: Reasoning About Cell Composition",
           "unit": "%"
+        }
+      }
+    },
+    "cellmicroscopybench": {
+      "url": "https://benchmarks.bio/cellmicroscopy",
+      "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.cellmicroscopybench)",
+      "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
+      "retrieved": "2026-12-03",
+      "rows": 32,
+      "unmatched": [],
+      "reference": [
+        "Pi"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "turns": {
+          "name": "Average turns",
+          "unit": "count",
+          "better": "lower",
+          "note": "Mean number of turns per task attempt with reported turns."
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens",
+          "better": "lower",
+          "note": "Mean total token count per task attempt with reported token usage."
         }
       }
     },
@@ -73229,6 +73397,68 @@
         }
       }
     },
+    "convex-coding-evals": {
+      "url": "https://www.convex.dev/evals/coding/no-guidelines",
+      "feed": "https://fabulous-panther-525.convex.cloud/api/query (runs:leaderboardScores, experiment=no_guidelines)",
+      "terms": "Convex publishes public coding evaluation results on convex.dev and open-sources the evaluation suite on GitHub.",
+      "retrieved": "2026-12-03",
+      "rows": 33,
+      "unmatched": [],
+      "costPer": "run",
+      "parts": {
+        "fundamentals": {
+          "name": "Fundamentals",
+          "group": "Category"
+        },
+        "dataModeling": {
+          "name": "Data modeling",
+          "group": "Category"
+        },
+        "queries": {
+          "name": "Queries",
+          "group": "Category"
+        },
+        "mutations": {
+          "name": "Mutations",
+          "group": "Category"
+        },
+        "actions": {
+          "name": "Actions",
+          "group": "Category"
+        },
+        "idioms": {
+          "name": "Idioms",
+          "group": "Category"
+        },
+        "clients": {
+          "name": "Clients",
+          "group": "Category"
+        },
+        "components": {
+          "name": "Components",
+          "group": "Category"
+        },
+        "vectorSearch": {
+          "name": "Vector search",
+          "group": "Category"
+        },
+        "fileStorage": {
+          "name": "File storage",
+          "group": "Category"
+        },
+        "errors": {
+          "name": "Error handling",
+          "group": "Category"
+        }
+      },
+      "stats": {
+        "latency": {
+          "name": "Average run duration",
+          "unit": "seconds",
+          "better": "lower"
+        }
+      }
+    },
     "convfinqa": {
       "url": "https://arxiv.org/html/2210.03849",
       "feed": "https://arxiv.org/html/2210.03849",
@@ -73320,6 +73550,17 @@
       "retrieved": "2026-11-29",
       "rows": 6,
       "unmatched": []
+    },
+    "cooperation-bench": {
+      "url": "https://labs.scale.com/leaderboard/cooperation-bench",
+      "feed": "https://labs.scale.com/leaderboard/cooperation-bench (the \"entries\" JSON in the page's Next.js flight data)",
+      "terms": "Public leaderboard pages on labs.scale.com, which robots.txt allows. Scale's website terms (August 2021) license use of the site through supported browsers for internal purposes.",
+      "retrieved": "2026-12-03",
+      "rows": 21,
+      "unmatched": [
+        "Avalon-M1-Mini"
+      ],
+      "harnesses": "system"
     },
     "cooperative-codenames-bittker": {
       "url": "https://app.primeintellect.ai/dashboard/environments/maxbittker/codenames/evals",
@@ -130000,6 +130241,37 @@
         }
       }
     },
+    "frontier-posttrain": {
+      "url": "https://freesolo.co/frontier-posttrain",
+      "feed": "https://freesolo.co/frontier-posttrain",
+      "terms": "Public leaderboard page on freesolo.co. robots.txt allows all paths.",
+      "retrieved": "2026-12-03",
+      "rows": 6,
+      "unmatched": [],
+      "chart": {
+        "title": "Elo vs. average cost",
+        "x": {
+          "key": "cost",
+          "label": "Average cost",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Elo",
+          "unit": "elo",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "pctHuman": {
+          "name": "Share of human baseline",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean percentage of human MLE baseline across seven enterprise environments."
+        }
+      }
+    },
     "frontier-rsi": {
       "url": "https://frontier-rsi.org/",
       "feed": "https://frontier-rsi.org/data.js (window.FRSI: every task's trials per model)",
@@ -130190,6 +130462,44 @@
         "l3": {
           "name": "Level 3",
           "group": "Difficulty"
+        }
+      }
+    },
+    "frontierai4s": {
+      "url": "https://openssi.dev/frontier-ai4s/",
+      "feed": "https://openssi.dev/frontier-ai4s/data/ssi.js",
+      "terms": "OpenSSI publishes public FrontierAI4S leaderboard data and open-source environments with attribution.",
+      "retrieved": "2026-12-03",
+      "rows": 2,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "proteinsGenomes": {
+          "name": "Proteins and genomes",
+          "group": "Domain"
+        },
+        "cellsBrainsMedicine": {
+          "name": "Cells, brains and medicine",
+          "group": "Domain"
+        },
+        "moleculesMaterials": {
+          "name": "Molecules and materials",
+          "group": "Domain"
+        },
+        "physics": {
+          "name": "Physics",
+          "group": "Domain"
+        },
+        "earthForecasting": {
+          "name": "Earth and forecasting",
+          "group": "Domain"
+        }
+      },
+      "stats": {
+        "frontierWins": {
+          "name": "Tasks beating frontier",
+          "unit": "count",
+          "better": "higher"
         }
       }
     },
@@ -168773,6 +169083,66 @@
       "retrieved": "2026-12-03",
       "rows": 30,
       "unmatched": []
+    },
+    "industrialbench": {
+      "url": "https://axilon.com/research/industrialbench/",
+      "feed": "https://axilon.com/research/industrialbench/",
+      "terms": "Public research report on axilon.com. Axilon states no robots.txt restriction on the page.",
+      "retrieved": "2026-12-03",
+      "rows": 12,
+      "unmatched": [],
+      "chart": {
+        "title": "Core track pass rate vs. full run cost",
+        "x": {
+          "key": "cost",
+          "label": "Cost per full run",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Pass rate",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "costPer": "run",
+      "parts": {
+        "rca": {
+          "name": "RCA (40 tasks)",
+          "group": "Core track",
+          "note": "Root-cause analysis pass rate on 40 core tasks."
+        },
+        "pdm": {
+          "name": "PdM (40 tasks)",
+          "group": "Core track",
+          "note": "Predictive maintenance pass rate on 40 core tasks."
+        },
+        "plc": {
+          "name": "PLC (21 tasks)",
+          "group": "Core track",
+          "note": "PLC logic repair pass rate on 21 core tasks."
+        },
+        "frontier": {
+          "name": "Frontier track (137 tasks)",
+          "group": "Track",
+          "note": "Pass rate on the 137-task frontier track."
+        }
+      },
+      "stats": {
+        "meanCredit": {
+          "name": "Mean partial credit",
+          "unit": "%",
+          "better": "higher",
+          "note": "Core track mean score including partial credit such as 0.5 for right station and wrong part."
+        },
+        "errors": {
+          "name": "Run errors",
+          "unit": "count",
+          "better": "lower",
+          "note": "Core track runs that ended without a gradable answer."
+        }
+      }
     },
     "industrybench": {
       "url": "https://arxiv.org/html/2605.10267",
@@ -239706,6 +240076,14 @@
         }
       }
     },
+    "newtonometry": {
+      "url": "https://surgehq.ai/benchmarks/newtonometry",
+      "feed": "https://surgehq.ai/benchmarks/newtonometry",
+      "terms": "Surge AI's terms of service prohibit automated data extraction; the almanac credits Surge AI and links the original source.",
+      "retrieved": "2026-12-03",
+      "rows": 31,
+      "unmatched": []
+    },
     "next-qa": {
       "url": "https://github.com/doc-doc/NExT-QA",
       "feed": "https://raw.githubusercontent.com/doc-doc/NExT-QA/main/README.md",
@@ -273689,6 +274067,57 @@
         "error": "OpenResearch blog component chunks not found"
       }
     },
+    "openrsi-ai-infra-bench": {
+      "url": "https://openrsi.foundation/OpenRSI-AI-Infra-Bench/",
+      "feed": "https://raw.githubusercontent.com/OpenRSI-Foundation/OpenRSI-AI-Infra-Bench/main/results/main.json",
+      "terms": "OpenRSI Foundation and SGLang-Omni publish public benchmark results under an open repository license with attribution.",
+      "retrieved": "2026-12-03",
+      "rows": 6,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "tts": {
+          "name": "TTS (5 tasks)",
+          "group": "Track"
+        },
+        "asr": {
+          "name": "ASR (3 tasks)",
+          "group": "Track"
+        },
+        "cosyvoice3": {
+          "name": "CosyVoice3 (0.5B)",
+          "group": "TTS"
+        },
+        "mossTts": {
+          "name": "MOSS-TTS v1.5",
+          "group": "TTS"
+        },
+        "fishS2Pro": {
+          "name": "Fish Audio S2-Pro",
+          "group": "TTS"
+        },
+        "qwen3Tts06b": {
+          "name": "Qwen3-TTS 0.6B",
+          "group": "TTS"
+        },
+        "qwen3Tts17b": {
+          "name": "Qwen3-TTS 1.7B",
+          "group": "TTS"
+        },
+        "qwen3Asr17b": {
+          "name": "Qwen3-ASR 1.7B",
+          "group": "ASR"
+        },
+        "whisperLargeV3": {
+          "name": "Whisper Large v3",
+          "group": "ASR"
+        },
+        "mossTranscribeDiarize": {
+          "name": "MOSS-Transcribe-Diarize",
+          "group": "ASR"
+        }
+      }
+    },
     "openrsi-index-ace-playbook-repair": {
       "url": "https://index.openrsi.foundation/tasks/ace-playbook-repair.html",
       "feed": "https://index.openrsi.foundation/tasks/ace-playbook-repair.html",
@@ -300253,6 +300682,49 @@
           "name": "Errors",
           "unit": "count",
           "better": "lower"
+        }
+      }
+    },
+    "revenuebench": {
+      "url": "https://snorkel.ai/leaderboard/revenuebench/",
+      "feed": "https://snorkel.ai/benchmark-data/revenuebench_leaderboard.json",
+      "terms": "Snorkel website terms prohibit automated extraction and republication. The almanac credits Snorkel AI and Rox and links the source.",
+      "retrieved": "2026-12-03",
+      "rows": 49,
+      "unmatched": [],
+      "chart": {
+        "title": "All-Pass vs. cost per task",
+        "x": {
+          "key": "cost",
+          "label": "Cost per task",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "All-Pass",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "rubricScore": {
+          "name": "Score",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean rubric score across completed runs."
+        },
+        "criteria": {
+          "name": "Criteria",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of individual rubric criteria passed."
+        },
+        "totalTokens": {
+          "name": "Tokens per task",
+          "unit": "tokens",
+          "better": "lower",
+          "note": "Mean total tokens used per task."
         }
       }
     },
@@ -342139,6 +342611,51 @@
         }
       }
     },
+    "tau-entity": {
+      "url": "https://taubench.com/leaderboard?benchmark=voice&domain=intake",
+      "feed": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/manifest.json (voice_v2_domain_submissions, voice-v2-entity)",
+      "terms": "The public source permits automated reading under robots.txt, subject to its license and attribution requirements.",
+      "retrieved": "2026-12-03",
+      "rows": 3,
+      "unmatched": [],
+      "parts": {
+        "language_en": {
+          "name": "English",
+          "group": "Language"
+        },
+        "language_es": {
+          "name": "Spanish",
+          "group": "Language"
+        },
+        "language_pt": {
+          "name": "Portuguese",
+          "group": "Language"
+        },
+        "language_hi": {
+          "name": "Hindi",
+          "group": "Language"
+        },
+        "language_zh": {
+          "name": "Chinese",
+          "group": "Language"
+        },
+        "language_ko": {
+          "name": "Korean",
+          "group": "Language"
+        }
+      },
+      "stats": {
+        "scoredTrials": {
+          "name": "Scored trials",
+          "unit": "count"
+        },
+        "errorTrials": {
+          "name": "Error trials",
+          "unit": "count",
+          "better": "lower"
+        }
+      }
+    },
     "tau-rec": {
       "url": "https://arxiv.org/html/2606.10156",
       "feed": "https://arxiv.org/html/2606.10156",
@@ -357425,6 +357942,10 @@
       "rows": 3,
       "unmatched": [],
       "stats": {
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
+        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -357433,10 +357954,6 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
         }
       }
     },
