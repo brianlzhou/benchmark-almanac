@@ -1,10 +1,12 @@
 // USACO: whole-set pass@1 in percent on 307 problems. Section 3.1 names the exact GPT snapshots.
 // Zero-shot and seven inference methods evaluate the full set. The separate human-tutoring subset is excluded.
-// These are the paper's static results and will not refresh with new model releases.
+// These are the paper's static results and will not refresh with new model releases. HAL (Princeton) runs agents on
+// the same 307 problems, scored by the share solved, and its runs sit beside the paper's.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { num, text } from '../lib/html.ts';
 const FEED = "https://arxiv.org/html/2404.10952";
 import { paperTables } from '../lib/boards/arxiv-nested-tables.ts';
+import { withHal } from '../lib/boards/hal.ts';
 const board: Leaderboard = {
   benchmark: "usaco", static: 'paper',
   url: "https://princeton-nlp.github.io/USACOBench/",
@@ -18,4 +20,4 @@ const board: Leaderboard = {
     if(rows.length!==19)throw new Error('USACO expected 19 configurations');return rows;
   },
 };
-export default board;
+export default withHal(board, 'usaco');
