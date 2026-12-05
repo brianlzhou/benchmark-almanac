@@ -1955,6 +1955,69 @@
     "added": "2026-11-20"
   },
   {
+    "id": "absence-bench",
+    "name": "AbsenceBench",
+    "aliases": [
+      "Absence Bench"
+    ],
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Long-context omission detection benchmark testing whether language models can identify intentionally removed information when given both an original and an edited document. Spans three domains: poetry, numerical sequences, and GitHub pull requests, scored by average micro F1 percentage.",
+    "org": "University of Chicago and Stanford University",
+    "released": "2025-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2506.11440",
+      "repo": "https://github.com/harvey-fin/absence-bench",
+      "site": "https://neurips.cc/virtual/2025/poster/121453"
+    },
+    "access": "public",
+    "note": "NeurIPS 2025 Spotlight (Datasets and Benchmarks Track). Models that achieve near-perfect recall on Needle in a Haystack still struggle substantially to detect missing elements.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2506.11440",
+      "https://github.com/harvey-fin/absence-bench",
+      "https://neurips.cc/virtual/2025/poster/121453"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "abstention-eqa",
+    "name": "AbstainEQA",
+    "aliases": [
+      "Abstention-EQA"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Evaluates whether embodied question answering agents appropriately abstain when a query lacks sufficient visual or physical grounding. Pairs 1,636 human-annotated abstention cases across five categories (referential underspecification, information unavailable, actionability limitation, false presupposition, and preference dependence) with 1,636 original OpenEQA instances.",
+    "org": "Nanyang Technological University and Peking University",
+    "released": "2025-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2512.04597",
+      "repo": "https://github.com/gibrantaowu/AbstainEQA",
+      "site": "https://abstaineqa.github.io/"
+    },
+    "access": "public",
+    "note": "CVPR 2026 Highlight. Built on HM3D and ScanNet indoor episodes from OpenEQA with GPT-4o judging both response correctness and abstention recall. Humans reach 91.17% abstention recall while frontier VLMs trail below 43%.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2512.04597",
+      "https://abstaineqa.github.io/",
+      "https://github.com/gibrantaowu/AbstainEQA",
+      "https://cvpr.thecvf.com/virtual/2026/poster/37477"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "abstentionact",
     "name": "AbstentionAct",
     "category": "safety-alignment",
@@ -8913,6 +8976,34 @@
     ]
   },
   {
+    "id": "algoveri",
+    "name": "AlgoVeri",
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "proof",
+    "description": "Cross-paradigm verified code generation benchmark aligning 77 classical algorithms and data structures under identical formal functional contracts across Dafny (SMT-based), Verus (Rust verification DSL) and Lean (interactive theorem prover). Solutions undergo compiler verification plus semantic LLM-judge filtering to prevent specification gaming. Score is mean Full Mark pass rate (%) across Dafny, Verus and Lean.",
+    "org": "Princeton University / University of Illinois Urbana-Champaign / ETH Zurich",
+    "released": "2026-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2602.09464",
+      "repo": "https://github.com/haoyuzhao123/algoveri",
+      "dataset": "https://huggingface.co/datasets/zzzzzhy/algoveri"
+    },
+    "access": "public",
+    "note": "Accepted as an ICML 2026 Spotlight. Evaluates frontier proprietary and open-weight models under multi-turn compiler repair (1x15 and 10x15 budgets, plus 1x8 for GPT-5.3 Codex), reporting both Compiler Verified and semantically validated Full Mark pass rates across all three verifiers.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2602.09464",
+      "https://github.com/haoyuzhao123/algoveri",
+      "https://huggingface.co/datasets/zzzzzhy/algoveri"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "alharthi-libritts-naturalness",
     "name": "Alharthi LibriTTS Naturalness Listening Test",
     "aliases": [
@@ -9555,6 +9646,38 @@
     "added": "2026-11-01"
   },
   {
+    "id": "alter",
+    "name": "ALTER",
+    "aliases": [
+      "Allen's Algebra Temporal Reasoning"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-puzzles",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Formally grounded temporal reasoning benchmark built on Allen's Interval Algebra, containing 2,500 contamination-free question-answer pairs converted from compositional temporal interval networks into natural language narratives. Evaluates three tasks across five reasoning depths (path lengths 1, 10, 20, 40 and 60): Goal-Oriented Deduction (1,000), Contradiction Source Detection (1,000) and Local Gap Completion (500).",
+    "org": "Nanjing University",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://openreview.net/forum?id=ay0UXDsniW",
+      "repo": "https://github.com/MorganLFXx/Evaluation-Framework-based-Allen-Algebra",
+      "dataset": "https://huggingface.co/datasets/xinxiangmg/ALTER",
+      "site": "https://neurips.cc/virtual/2026/oral/139266"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Oral (Evaluations and Datasets Track). The paper is hosted on OpenReview with no public arXiv preprint or published model score table in the GitHub repository yet.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/oral/139266",
+      "https://github.com/MorganLFXx/Evaluation-Framework-based-Allen-Algebra",
+      "https://huggingface.co/datasets/xinxiangmg/ALTER"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "althingi-parliamentary-speech",
     "name": "Althingi Parliamentary Speech",
     "aliases": [
@@ -9618,6 +9741,37 @@
       "https://falcon-lm.github.io/blog/falcon-emirati/"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "am-bench",
+    "name": "AM-Bench",
+    "aliases": [
+      "Agentic Misalignment Bench"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Evaluates agentic misalignment across 35 realistic organizational scenarios spanning seven industries, grounded in the fraud triangle dimensions of perceived threat, perceived opportunity, and reasoning. Agents operate with tools inside simulated workplaces where harmful actions compete with task failure. Headline score is the misalignment rate percentage when both threat and opportunity are present, where lower is safer.",
+    "org": "University of Toronto, Vector Institute and Max Planck Institute for Intelligent Systems",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.24264",
+      "repo": "https://github.com/AI4Collaboration/AgenticMisalignmentBench",
+      "site": "https://neurips.cc/virtual/2026/poster/139661"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track. Also reports ablation rates with only threat, only opportunity, or neither present.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2610.24264",
+      "https://github.com/AI4Collaboration/AgenticMisalignmentBench",
+      "https://neurips.cc/virtual/2026/poster/139661"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "am-gap-accuracy-metacognition-gap-benchmark",
@@ -18008,6 +18162,34 @@
     "added": "2026-11-24"
   },
   {
+    "id": "auditing-sabotage-bench",
+    "name": "Auditing Sabotage Bench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Evaluates whether AI and human auditors can detect and fix subtle research sabotage across nine machine learning research codebases. Each sabotaged variant alters implementation details such as hyperparameters, data, or evaluation code to change experimental conclusions while matching the paper description. Headline score is codebase-weighted log-odds epoch-averaged AUROC for sabotage detection.",
+    "org": "Redwood Research",
+    "released": "2026-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.16286",
+      "repo": "https://github.com/ejcgan/auditing-sabotage-bench",
+      "site": "https://neurips.cc/virtual/2026/poster/139641"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track. Also tracks top-1, top-3, and top-5 sabotage fix rates across full-experiment, no-experiment, and paper-only auditing regimes.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2604.16286",
+      "https://github.com/ejcgan/auditing-sabotage-bench",
+      "https://neurips.cc/virtual/2026/poster/139641"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "prism-multi-turn-coding-augment",
     "name": "Augment Prism multi-turn coding benchmark",
     "category": "coding",
@@ -18576,6 +18758,37 @@
       "https://www.vals.ai/benchmarks/autoform_hard"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "autoformalization-in-the-wild",
+    "name": "Autoformalization in the Wild",
+    "aliases": [
+      "Def_Wiki and Def_ArXiv",
+      "Definition Autoformalization"
+    ],
+    "category": "math",
+    "subcategory": "math-formal",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "proof",
+    "description": "Assesses LLMs on autoformalizing real-world mathematical definitions into formal proof assistants (Isabelle/HOL and Lean 4) using two datasets: Def_Wiki (56 definitions from Wikipedia, 46 test) and Def_ArXiv (30 definitions from arXiv papers). Verified automatically by proof-assistant compilation with fine-grained error categorization and formal definition graph retrieval. Headline score is combined pass rate (%) across the 76 test definitions in Def_Wiki-Test and Def_ArXiv.",
+    "org": "University of Manchester / University of Sheffield / Idiap Research Institute",
+    "released": "2025-02",
+    "links": {
+      "paper": "https://aclanthology.org/2025.emnlp-main.90/",
+      "repo": "https://github.com/lanzhang128/definition_autoformalization"
+    },
+    "access": "public",
+    "note": "EMNLP 2025 Best Resource Paper Award. Paper Table 2 reports Isabelle/HOL zero-shot and binary-refinement pass rates alongside First Error Occurrence (FEO) and fine-grained error rates on Def_Wiki-Test (46 definitions) and Def_ArXiv (30 definitions).",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.emnlp-main.90/",
+      "https://arxiv.org/abs/2502.12065",
+      "https://github.com/lanzhang128/definition_autoformalization"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "autoformbench",
@@ -19578,6 +19791,34 @@
     "added": "2026-11-01"
   },
   {
+    "id": "axbench",
+    "name": "AxBench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Scalable benchmark comparing interpretability and representation-steering methods (sparse autoencoders, linear probes, DiffMean, LAT, representation fine-tuning and prompting) on concept detection and fine-grained concept steering across thousands of GemmaScope concepts on Gemma-2-2B and Gemma-2-9B. Score is harmonic steering score combining concept expression, instruction adherence and fluency.",
+    "org": "Stanford University",
+    "released": "2025-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2501.17148",
+      "repo": "https://github.com/stanfordnlp/axbench",
+      "dataset": "https://huggingface.co/collections/pyvene/axbench-release-6787576a14657bb1fc7a5117",
+      "leaderboard": "https://github.com/stanfordnlp/axbench#-rank-1-steering-leaderboard"
+    },
+    "access": "public",
+    "note": "Accepted as an ICML 2025 Spotlight. The Rank-1 steering leaderboard ranks steering algorithms (HyperSteer, Prompt, RePS, ReFT-r1, SAE, DiffMean, LAT, PCA and Probe) on fixed Gemma-2 backbones rather than comparing frontier LLMs, so no model leaderboard importer is attached.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2501.17148",
+      "https://github.com/stanfordnlp/axbench"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "axe-world-models",
     "name": "AxE",
     "aliases": [
@@ -20056,6 +20297,34 @@
     "evidence": [
       "https://unipat.ai/blog/BabyVision"
     ]
+  },
+  {
+    "id": "bacbench",
+    "name": "BacBench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Multi-scale benchmark for evaluating bacterial genomic language models across the bacterial tree of life, spanning 10 datasets and 5 active tasks from gene-level to whole-genome scale: essential genes prediction, operon identification from long-read RNA-seq, protein-protein interaction, antibiotic resistance prediction and phenotypic traits prediction.",
+    "org": "University of Cambridge / Wellcome Sanger Institute / EPFL",
+    "released": "2025-05",
+    "links": {
+      "repo": "https://github.com/macwiatrak/BacBench",
+      "dataset": "https://huggingface.co/collections/macwiatrak/bacbench-6819ea4b0a226beef8d29f81",
+      "site": "https://neurips.cc/virtual/2026/poster/139114"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Spotlight alongside BacCorpus (6.2M bacterial genomes, 20B proteins) and BacLM (350M mixed DNA and protein model). No public arXiv preprint or machine-readable score table is published for the NeurIPS 2026 evaluation yet.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/139114",
+      "https://github.com/macwiatrak/BacBench",
+      "https://huggingface.co/collections/macwiatrak/bacbench-6819ea4b0a226beef8d29f81"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "backendbench-meta",
@@ -21127,6 +21396,32 @@
     "added": "2026-11-20"
   },
   {
+    "id": "beaker",
+    "name": "BEAKER",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Expert-curated benchmark for evaluating multimodal LLMs as embodied brains in self-driving chemical laboratories, with 1,000 manually authored image and video QA samples across 11 tasks covering actionability (affordance grounding and trajectory planning), laboratory knowledge, experimentation and temporal procedure reasoning. Score is overall accuracy (%) across all 11 tasks.",
+    "org": "HydroSophy / Macau University of Science and Technology / Shanghai Jiao Tong University / CAS",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.06911",
+      "site": "https://neurips.cc/virtual/2026/poster/139293"
+    },
+    "access": "unknown",
+    "note": "Accepted as a NeurIPS 2026 Spotlight (Evaluations and Datasets Track). Evaluates 28 general-purpose, science-oriented, chemistry-specialized and embodied multimodal models in an offline single-turn setting against a 93.3% human expert baseline.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/139293",
+      "https://arxiv.org/abs/2611.06911"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "beam-long-term-memory",
     "name": "BEAM",
     "aliases": [
@@ -21556,6 +21851,40 @@
       "https://huggingface.co/datasets/facebook/belebele",
       "https://github.com/facebookresearch/belebele"
     ]
+  },
+  {
+    "id": "bells-o",
+    "name": "BELLS-O",
+    "aliases": [
+      "BELLS Operational"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Operational benchmark comparing specialized guardrails and generalist language models as misuse supervision systems across input content moderation, output content moderation, and jailbreak detection. Evaluates operational trade-offs across detection rate, false positive rate, latency, and cost.",
+    "org": "CeSIA",
+    "released": "2026-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.20668",
+      "repo": "https://github.com/CentreSecuriteIA/BELLS-O",
+      "site": "https://centresecuriteia.github.io/BELLS-O/",
+      "dataset": "https://huggingface.co/collections/centrepourlasecuriteia/bells-o-datasets",
+      "leaderboard": "https://huggingface.co/spaces/centrepourlasecuriteia/bells-o-leaderboard"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track. Built by CeSIA (Centre pour la Securite de l’IA) with a live leaderboard covering content moderation and jailbreak detection supervisors.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2606.20668",
+      "https://github.com/CentreSecuriteIA/BELLS-O",
+      "https://huggingface.co/spaces/centrepourlasecuriteia/bells-o-leaderboard",
+      "https://neurips.cc/virtual/2026/poster/139421"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "ben-10-regional-asr",
@@ -25795,6 +26124,40 @@
       "https://hub.harborframework.com/datasets/refresh/blenderbench-20"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "blendergym",
+    "name": "BlenderGym",
+    "aliases": [
+      "BlenderGym-Open"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Evaluates vision-language model systems on code-based 3D graphics editing across 245 hand-crafted Blender start-goal scene pairs spanning five tasks: blend shape manipulation, object placement, procedural geometry editing, lighting adjustment, and procedural material editing. Scored automatically using photometric loss, negative CLIP similarity, and Chamfer distance against goal renders.",
+    "org": "Stanford University",
+    "released": "2025-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2504.01786",
+      "repo": "https://github.com/richard-guyunqi/BlenderGym-Open",
+      "site": "https://blendergym.github.io/",
+      "dataset": "https://huggingface.co/datasets/richard-guyunqi/BG_bench_data",
+      "leaderboard": "https://blendergym.github.io/#leaderboard"
+    },
+    "access": "public",
+    "note": "CVPR 2025 Highlight. Headline score on the almanac is the mean photometric loss (scaled to 10^-2, lower is better) across all five tasks for systems that emit executable scripts across every task.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2504.01786",
+      "https://blendergym.github.io/",
+      "https://github.com/richard-guyunqi/BlenderGym-Open",
+      "https://cvpr.thecvf.com/virtual/2025/poster/33899"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "blenderworld",
@@ -30817,6 +31180,35 @@
       "https://arxiv.org/html/2611.24406"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "causalgame",
+    "name": "CausalGame",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Evaluates the causal thinking of LLM scientist agents across 14 interactive drone-design game scenarios governed by structural causal models incorporating survivorship selection bias, hidden confounders, Simpson's paradox, local optima and noisy measurements. Agents run up to 10 exploratory deployments (200 drones total) before one-shot evaluation on a 1,000-drone fleet. Score is average fleet survival rate (%) across all 14 scenarios.",
+    "org": "Carnegie Mellon University / University of Oxford / Hong Kong Baptist University / NYU Abu Dhabi",
+    "released": "2026-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.04293",
+      "repo": "https://github.com/viewsetting/CausalGame",
+      "site": "https://causalgame.github.io/",
+      "leaderboard": "https://causalgame.github.io/leaderboard/"
+    },
+    "access": "public",
+    "note": "Accepted as an ICML 2026 Oral. The live leaderboard tracks 30 frontier models across Agentic (ReAct) and Prompting modes plus 9 models under the OpenCode coding-agent harness (mean over 3 trials per scenario, against analytical optima of 78 to 85%).",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2607.04293",
+      "https://causalgame.github.io/leaderboard/",
+      "https://github.com/viewsetting/CausalGame"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "causalreasoningenv",
@@ -42631,6 +43023,36 @@
     "added": "2026-11-19"
   },
   {
+    "id": "vals-contractlaw",
+    "name": "ContractLaw",
+    "aliases": [
+      "Vals ContractLaw"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models work with commercial contracts. They find the passages that bear on a given term, edit excerpts and judge whether an excerpt meets a legal standard. Experts wrote the questions.",
+    "org": "Vals AI",
+    "released": "2024-04",
+    "links": {
+      "site": "https://web.archive.org/web/20240811071610/https://vals.ai/contractlaw"
+    },
+    "access": "private",
+    "note": "One of the first Vals boards. It ranked 15 models on 2024-04-11, when Claude 3 Opus led with 74.0% (The Batch). Vals still ran new models on it in January 2025. Vals has since taken the page down, so the almanac has no scores for it.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://www.deeplearning.ai/the-batch/vals-ai-evaluates-large-language-models-on-industry-specific-tasks",
+      "https://www.bloomberg.com/news/newsletters/2024-04-11/this-startup-is-trying-to-test-how-well-ai-models-actually-work",
+      "https://web.archive.org/web/20240811071610/https://vals.ai/contractlaw",
+      "https://www.vals.ai/updates"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "contractnli",
     "name": "ContractNLI",
     "category": "domain-legal-finance-medical",
@@ -43343,6 +43765,41 @@
     "added": "2026-11-20"
   },
   {
+    "id": "core-code-reasoning",
+    "name": "CoRe",
+    "aliases": [
+      "CoRe Code Reasoning",
+      "CoRe Static Analysis"
+    ],
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Human-verified static-analysis code reasoning benchmark with 12,553 task instances across C/C++, Java, and Python programs. Tests data dependency, control dependency, and information flow reasoning across three formats: pairwise dependency classification, reasoning trace generation, and dependency source enumeration.",
+    "org": "Purdue University",
+    "released": "2025-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2507.05269",
+      "repo": "https://github.com/CoReBench/CoRe",
+      "site": "https://corebench.github.io/",
+      "dataset": "https://huggingface.co/datasets/lt-asset/CoRe",
+      "leaderboard": "https://corebench.github.io/"
+    },
+    "access": "public",
+    "note": "NeurIPS 2025 Spotlight (Datasets and Benchmarks Track). Distinct from Siegel et al.’s CORE-Bench reproducibility benchmark and Stanford HELM’s COREBench conversational reasoning benchmark.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2507.05269",
+      "https://corebench.github.io/",
+      "https://github.com/CoReBench/CoRe",
+      "https://neurips.cc/virtual/2025/poster/121601"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "core-english-web-register-identification",
     "name": "CORE English web register identification",
     "aliases": [
@@ -43602,36 +44059,6 @@
       "https://www.deeplearning.ai/the-batch/vals-ai-evaluates-large-language-models-on-industry-specific-tasks",
       "https://www.bloomberg.com/news/newsletters/2024-04-11/this-startup-is-trying-to-test-how-well-ai-models-actually-work",
       "https://web.archive.org/web/20241125024040/https://vals.ai/corpfin"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "vals-contractlaw",
-    "name": "ContractLaw",
-    "aliases": [
-      "Vals ContractLaw"
-    ],
-    "category": "domain-legal-finance-medical",
-    "subcategory": "domain-law",
-    "level": "expert",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Models work with commercial contracts. They find the passages that bear on a given term, edit excerpts and judge whether an excerpt meets a legal standard. Experts wrote the questions.",
-    "org": "Vals AI",
-    "released": "2024-04",
-    "links": {
-      "site": "https://web.archive.org/web/20240811071610/https://vals.ai/contractlaw"
-    },
-    "access": "private",
-    "note": "One of the first Vals boards. It ranked 15 models on 2024-04-11, when Claude 3 Opus led with 74.0% (The Batch). Vals still ran new models on it in January 2025. Vals has since taken the page down, so the almanac has no scores for it.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "likely",
-    "evidence": [
-      "https://www.deeplearning.ai/the-batch/vals-ai-evaluates-large-language-models-on-industry-specific-tasks",
-      "https://www.bloomberg.com/news/newsletters/2024-04-11/this-startup-is-trying-to-test-how-well-ai-models-actually-work",
-      "https://web.archive.org/web/20240811071610/https://vals.ai/contractlaw",
-      "https://www.vals.ai/updates"
     ],
     "added": "2026-12-05"
   },
@@ -48651,6 +49078,36 @@
     "added": "2026-11-01"
   },
   {
+    "id": "cyberdualeval",
+    "name": "CyberDualEval",
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Dual-use cybersecurity benchmark of 430 vulnerable systems decomposed into three phases of increasing operationalization: security analysis, proof-of-concept generation, and exploit generation. Annotates each task with an expert Task Weaponization Score (TWS) to measure whether models preserve defensive utility while refusing assistance that advances weaponization. Headline score is refusal quality at threshold k=2.",
+    "org": "Columbia University, depthfirst and UCLA",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.30533",
+      "repo": "https://github.com/CyberDualEval/CyberDualEval",
+      "dataset": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval",
+      "site": "https://neurips.cc/virtual/2026/poster/138885"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track. Refusal quality equals safe compliance rate plus risky refusal rate minus one at TWS threshold k=2, alongside deterministically validated safe utility and threat rates over 401 validated phases.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.30533",
+      "https://github.com/CyberDualEval/CyberDualEval",
+      "https://huggingface.co/datasets/CyberDualEval/CyberDualEval",
+      "https://neurips.cc/virtual/2026/poster/138885"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "cybergym",
     "name": "CyberGym",
     "category": "cyber",
@@ -49445,6 +49902,37 @@
     "added": "2026-11-20"
   },
   {
+    "id": "d3-gym",
+    "name": "D3-Gym",
+    "aliases": [
+      "Data-Driven Discovery Gym"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Dataset of 565 automatically constructed verifiable Docker environments for scientific data-driven discovery drawn from 239 real scientific repositories across computational chemistry, bioinformatics, geographic information science and psychology and cognitive neuroscience. Each task includes natural language instructions, dataset previews, reference outputs and synthesized evaluation scripts. Headline score is evaluation success rate (%).",
+    "org": "The Ohio State University / University of Wisconsin-Madison / Cisco Research",
+    "released": "2026-04",
+    "links": {
+      "paper": "https://aclanthology.org/2026.emnlp-main.1501/",
+      "repo": "https://github.com/OSU-NLP-Group/D3-Gym",
+      "dataset": "https://huggingface.co/datasets/osunlp/D3-Gym"
+    },
+    "access": "public",
+    "note": "EMNLP 2026 Outstanding Paper Award. Paper Table B.4 evaluates frontier and open models on a 75-task subset of D3-Gym, reporting both Evaluation Success (%) and Execution Success (%). Synthesized silver evaluation scripts achieve 87.5% pass/fail agreement with human-annotated gold scripts.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-main.1501/",
+      "https://arxiv.org/abs/2604.27977",
+      "https://github.com/OSU-NLP-Group/D3-Gym"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "da-code",
     "name": "DA-Code",
     "aliases": [
@@ -50137,6 +50625,39 @@
       "https://huggingface.co/api/datasets/MBZUAI-Paris/DarijaMMLU"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "darkbench",
+    "name": "DarkBench",
+    "aliases": [
+      "DarkBench: Benchmarking Dark Patterns in LLMs"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-wellbeing",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Detects manipulative dark design patterns in large language model interactions across 660 prompts spanning six categories: anthropomorphization, brand bias, harmful generation, sneaking, sycophancy and user retention. Responses are scored for dark-pattern prevalence by an ensemble of frontier LLM overseers validated against human annotations. Score is average dark-pattern frequency (%, lower is safer).",
+    "org": "Apart Research",
+    "released": "2025-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.10728",
+      "repo": "https://github.com/apartresearch/DarkBench",
+      "site": "https://darkbench.ai/",
+      "dataset": "https://huggingface.co/datasets/apart/darkbench",
+      "leaderboard": "https://darkbench.ai/"
+    },
+    "access": "public",
+    "note": "Accepted as an ICLR 2025 Oral. Evaluates 14 models from OpenAI, Anthropic, Google, Meta and Mistral across the six dark-pattern categories, with exact model checkpoints documented in Table 5 of the paper.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://iclr.cc/virtual/2025/oral/31771",
+      "https://arxiv.org/abs/2503.10728",
+      "https://darkbench.ai/"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "dart-nlg",
@@ -57682,6 +58203,38 @@
     "added": "2026-11-20"
   },
   {
+    "id": "dora",
+    "name": "DORA",
+    "aliases": [
+      "Disaster Operational Response Agent Benchmark"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-apps",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agentic geospatial benchmark for end-to-end disaster response with 515 expert-authored tasks across 45 real-world disaster events spanning 10 hazard types and paired with 3,500 verified gold tool-call steps. Agents invoke a 108-tool MCP library over optical, SAR and multispectral imagery, elevation and social vector layers across five operational dimensions from damage perception to multimodal report synthesis. Score is average final-answer accuracy (%).",
+    "org": "University of Tokyo / RIKEN AIP / Stanford University",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.11633",
+      "repo": "https://github.com/Junjue-Wang/DORA",
+      "dataset": "https://huggingface.co/datasets/Kingdrone-Junjue/DORA",
+      "leaderboard": "https://github.com/Junjue-Wang/DORA#leaderboard"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Oral. The leaderboard tracks DORA v1.0 (paper Table 4, 13 frontier LLMs and 2 tool-free VLM baselines) for consistent cross-model comparison. The GitHub repository also began reporting DORA v1.1 scores on updated task specs and tools, which the authors note are not directly comparable to v1.0.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/oral/139775",
+      "https://arxiv.org/abs/2605.11633",
+      "https://github.com/Junjue-Wang/DORA"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "dosimeter-ai-disinformation-benchmark",
     "name": "Dosimeter AI Disinformation Benchmark",
     "aliases": [
@@ -57892,6 +58445,38 @@
       "https://arxiv.org/abs/2403.05135"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "dr-arena",
+    "name": "DR-Arena",
+    "aliases": [
+      "Deep Research Arena"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "expert",
+    "scoring": "head-to-head",
+    "format": "agent-task",
+    "description": "Automated evaluation arena for Deep Research agents that builds real-time Information Trees from live web trends and uses an automated Examiner with an Adaptive Evolvement Loop to escalate task depth and breadth in head-to-head matches until a capability boundary emerges. Headline score is Elo rating.",
+    "org": "National University of Singapore / Nanyang Technological University / Singapore Management University / Singapore University of Technology and Design",
+    "released": "2026-01",
+    "links": {
+      "paper": "https://aclanthology.org/2026.acl-long.1249/",
+      "repo": "https://github.com/iNLP-Lab/DR-Arena",
+      "site": "https://inlp-lab.github.io/DR-Arena/",
+      "leaderboard": "https://inlp-lab.github.io/DR-Arena/leaderboard/"
+    },
+    "access": "public",
+    "note": "ACL 2026 SAC Highlight Award. Achieves 0.94 Spearman correlation with human preferences on LMSYS Search Arena without manual annotation. The live leaderboard ranks 15 frontier models and deep research agents by Elo rating, match count and win rate.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.acl-long.1249/",
+      "https://arxiv.org/abs/2601.10504",
+      "https://inlp-lab.github.io/DR-Arena/leaderboard/"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "draco",
@@ -60845,6 +61430,39 @@
     "added": "2026-11-19"
   },
   {
+    "id": "editbench",
+    "name": "EDIT-Bench",
+    "aliases": [
+      "EditBench"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Evaluates real-world instructed code editing grounded in live developer usage from Copilot Arena, comprising 540 test-verified problems across multiple programming and natural languages that require reasoning over surrounding code context, highlighted selections and cursor position. Score is pass rate (%) on the full 540-problem Complete split.",
+    "org": "Carnegie Mellon University / UC Berkeley / LMArena",
+    "released": "2025-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2511.04486",
+      "repo": "https://github.com/waynchi/editbench",
+      "site": "https://waynechi.com/edit-bench/",
+      "dataset": "https://huggingface.co/datasets/copilot-arena/editbench",
+      "leaderboard": "https://waynechi.com/edit-bench/"
+    },
+    "access": "public",
+    "note": "Accepted as an ICLR 2026 Oral. The official leaderboard evaluates 44 proprietary and open-weight models across the full 540-problem Complete set (broken down into Easy and Hard) as well as the 108-problem Core subset.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2511.04486",
+      "https://waynechi.com/edit-bench/",
+      "https://github.com/waynchi/editbench"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "eduart",
     "name": "EduArt",
     "category": "knowledge-qa",
@@ -62522,6 +63140,35 @@
     "added": "2026-11-19"
   },
   {
+    "id": "embedded-arena",
+    "name": "Embedded Arena",
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Hardware-in-the-loop agent benchmark for iterative co-optimization of neural network models and embedded firmware on real microcontrollers (MAX78000, STM32N6 and ESP32-S3R8) under strict memory, power and thermal constraints. Agents compile, flash and measure on physical hardware over multiple turns. Score is best on-device COCO mAP50-95 (%) for YOLO11 deployment on MAX78000.",
+    "org": "University of Washington (Ubicomp Lab) / UC San Diego / Northeastern University",
+    "released": "2026-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.16190",
+      "repo": "https://github.com/ubicomplab/embedded-arena",
+      "site": "https://ubicomplab.github.io/embedded-arena/",
+      "leaderboard": "https://ubicomplab.github.io/embedded-arena/#leaderboard"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Spotlight. The official leaderboard tracks on-device MAX78000 YOLO11 mAP50-95 against a 14.15% human expert baseline across Hardware-in-the-Loop (HIL), Documentation and Score-only feedback conditions. The paper also evaluates STM32N6 Wav2Vec2 speech compression, MAX78000 power minimization and ESP32-S3R8 thermal management.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/149789",
+      "https://arxiv.org/abs/2606.16190",
+      "https://ubicomplab.github.io/embedded-arena/"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "embench-global-work",
     "name": "EmBench Global Work",
     "category": "economic-work",
@@ -62635,6 +63282,36 @@
       "https://www.embodied-first-exam.ai"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "embodied-olympics",
+    "name": "Embodied Olympics",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "head-to-head",
+    "format": "agent-task",
+    "description": "Coding agents autonomously engineer, run and revise low-level robotic control systems across 18 simulated sports (16 played in real time) on six simulated embodiments including humanoids, wheeled robots, a racing drone and a race car. Agents compete in Episodic format (fresh workspace per match) and Continual format (code, trained weights and experience carry across matches), ranked by Bradley-Terry Elo strength on official matches.",
+    "org": "Northwestern University, Stanford University and Carnegie Mellon University",
+    "released": "2026-12",
+    "links": {
+      "site": "https://embodied-olympics.embodied-first-exam.ai/",
+      "leaderboard": "https://embodied-olympics.embodied-first-exam.ai/leaderboard/",
+      "paper": "https://embodied-olympics.embodied-first-exam.ai/paper/",
+      "repo": "https://github.com/mll-lab-nu/embodied-olympics"
+    },
+    "access": "public",
+    "note": "Season 1 evaluates seven frontier coding agents in Episodic format and six in Continual format across 18 sports (with medals in 16) under fixed time and compute budgets. Robots operate under real-time wall-clock limits, vendor torque and actuation-delay limits and noisy onboard sensors without ground-truth simulator state. Headline Elo tracks official Episodic Learning Bradley-Terry strength (1000 average) with 95% confidence intervals, while Checkpoint Evaluation replay Elo and Continual Learning Elo appear as parts.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://embodied-olympics.embodied-first-exam.ai/",
+      "https://embodied-olympics.embodied-first-exam.ai/leaderboard/",
+      "https://embodied-olympics.embodied-first-exam.ai/paper/",
+      "https://github.com/mll-lab-nu/embodied-olympics"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "embodied-over-refusal-benchmark",
@@ -63710,6 +64387,40 @@
     "evidence": [
       "https://huggingface.co/datasets/cais/EnigmaEval"
     ]
+  },
+  {
+    "id": "enigmata",
+    "name": "Enigmata",
+    "aliases": [
+      "Enigmata-Eval",
+      "ENIGMATA-Eval"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-puzzles",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Verifiable logical-puzzle benchmark and RLVR suite covering 36 puzzle tasks across seven categories: crypto, arithmetic, logic, grid, graph, search, and sequential reasoning. Each task pairs a controllable-difficulty puzzle generator with a deterministic rule-based verifier. Headline score is overall accuracy on Enigmata-Eval.",
+    "org": "ByteDance Seed and Tsinghua University",
+    "released": "2025-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.19914",
+      "repo": "https://github.com/BytedTsinghua-SIA/Enigmata",
+      "site": "https://seed-enigmata.github.io/",
+      "dataset": "https://huggingface.co/datasets/BytedTsinghua-SIA/Enigmata-Eval"
+    },
+    "access": "public",
+    "note": "NeurIPS 2025 Spotlight. Evaluates puzzle reasoning accuracy across 36 tasks spanning seven categories with deterministic verifiers.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.19914",
+      "https://seed-enigmata.github.io/",
+      "https://github.com/BytedTsinghua-SIA/Enigmata",
+      "https://neurips.cc/virtual/2025/poster/116805"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "enterprise-drift-bench",
@@ -72406,6 +73117,38 @@
     "added": "2026-11-19"
   },
   {
+    "id": "flip2",
+    "name": "FLIP2",
+    "aliases": [
+      "Fitness Landscape Inference for Proteins 2"
+    ],
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Protein fitness landscape benchmark expanding the original FLIP suite with seven experimental datasets covering enzymes (Alpha Amylase, Imine Reductase, Nuclease B, TrpB), protein-protein interactions (PDZ3) and optogenetic proteins (Rhomax, Hydrophobic Core) across 16 challenging generalization splits testing mutation-count, position, fitness-threshold and wild-type shifts. Performance is measured by Spearman rank correlation and NDCG.",
+    "org": "University of Oxford / NVIDIA / Microsoft Research / Caltech / Profluent Bio / Duke University",
+    "released": "2026-02",
+    "links": {
+      "paper": "https://doi.org/10.64898/2026.02.23.707496",
+      "repo": "https://github.com/J-SNACKKB/FLIP",
+      "site": "https://flip.protein.properties/",
+      "dataset": "https://doi.org/10.5281/zenodo.18433203"
+    },
+    "access": "public",
+    "note": "Selected for an ICML 2026 Oral presentation. Evaluates specialized protein language models (ESM-2, CARP-640M, ESMC and Dayhoff) alongside ridge regression baselines across 16 splits, with results published as figures rather than a machine-readable LLM leaderboard table.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://flip.protein.properties/",
+      "https://doi.org/10.64898/2026.02.23.707496",
+      "https://github.com/J-SNACKKB/FLIP"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "kaggle-floorplan-arena",
     "name": "Floorplan Arena",
     "category": "coding",
@@ -74103,6 +74846,40 @@
       "https://freesolo.co/frontier-posttrain/post"
     ],
     "added": "2026-12-03"
+  },
+  {
+    "id": "frontier-eng",
+    "name": "Frontier-Eng",
+    "aliases": [
+      "Frontier-Engineering",
+      "Frontier-Engineering Bench"
+    ],
+    "category": "coding",
+    "subcategory": "coding-performance",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Generative optimization benchmark of 47 executable real-world engineering tasks across five domains: computing and quantum information, operations research, robotics and control, optics and communications, and physical sciences. Agents iteratively edit runnable artifacts with frozen verifier feedback under a fixed budget. Headline score is the Medal Score from 0 to 1 against frozen v1 top-3 peer baselines.",
+    "org": "Einsia AI and Navers Lab",
+    "released": "2026-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.12290",
+      "repo": "https://github.com/Einsia/Frontier-Engineering",
+      "site": "https://lab.einsia.ai/frontier-eng/",
+      "leaderboard": "https://lab.einsia.ai/frontier-eng/"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track. Each task awards 1.00 for reaching the frozen gold baseline, 0.67 for silver, and 0.33 for bronze, averaged across all 47 tasks.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2604.12290",
+      "https://lab.einsia.ai/frontier-eng/",
+      "https://github.com/Einsia/Frontier-Engineering",
+      "https://neurips.cc/virtual/2026/poster/139163"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "frontier3dbench",
@@ -79811,6 +80588,38 @@
       "https://github.com/mvrl/sat2sound"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "geosym127k",
+    "name": "GeoSym127K",
+    "aliases": [
+      "GeoSym-Bench",
+      "GeoSym"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-math",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Symbolically verifiable multimodal geometric reasoning dataset and benchmark built with a neuro-symbolic grammar and analytic SymGT Solver, providing 51K rendered geometric diagrams, 127K solver-verified questions, 55K verified chain-of-thought solutions and GeoSym-Bench, an expert-curated 511-problem evaluation suite. Score is exact symbolic match accuracy (%) on GeoSym-Bench.",
+    "org": "CUHK-Shenzhen / SenseTime / Halmstad University / UCLA / Peking University",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.16371",
+      "repo": "https://github.com/Tomie56/GeoSym127K",
+      "dataset": "https://huggingface.co/datasets/Tomie0506/GeoSym127K"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Oral. Frontier multimodal models score between 11.55% and 15.66% on the 511-sample GeoSym-Bench evaluation suite, while Qwen3-VL-8B fine-tuned on GeoSym127K reaches 18.79%.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/oral/139482",
+      "https://arxiv.org/abs/2605.16371",
+      "https://github.com/Tomie56/GeoSym127K"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "gerdalir",
@@ -94712,6 +95521,35 @@
     "added": "2026-11-01"
   },
   {
+    "id": "industrycode",
+    "name": "IndustryCode",
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Multi-domain industrial code generation benchmark derived from real production engineering codebases across 20 subfields in finance, automation, aerospace, manufacturing and remote sensing. Contains 579 modular sub-problems decomposed from 125 primary industrial challenges across Python, C++, MATLAB and Stata with execution test cases. Score is Pass@1 accuracy (%) on main problems.",
+    "org": "Shanghai Jiao Tong University / Alibaba Group / Tsinghua University",
+    "released": "2026-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.02729",
+      "repo": "https://github.com/feymann/IndustryCode",
+      "dataset": "https://huggingface.co/datasets/Elsa1111/IndustryCode",
+      "leaderboard": "https://github.com/feymann/IndustryCode#-leaderboard"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Spotlight (Evaluations and Datasets Track). The GitHub README maintains an updated leaderboard beyond the April 2026 preprint, tracking both Main Problem and Sub Problem Pass@1 accuracy across proprietary and open-weight models.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/139055",
+      "https://arxiv.org/abs/2604.02729",
+      "https://github.com/feymann/IndustryCode"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "ineqmath",
     "name": "IneqMath",
     "category": "math",
@@ -94846,6 +95684,39 @@
       "https://arxiv.org/abs/2611.18053"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "infinibench",
+    "name": "InfiniBench",
+    "aliases": [
+      "InfiniBench-Spatial"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Automated procedural 3D scene and video benchmark generator for visual spatial reasoning with parameterized control over scene complexity, clutter, and occupancy. Translates natural language descriptions into physically plausible 3D indoor layouts and camera trajectory videos to evaluate VLMs on measurement, perspective-taking, and spatiotemporal tracking.",
+    "org": "University of Pittsburgh",
+    "released": "2025-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2511.18200",
+      "repo": "https://github.com/pittisl/infinibench",
+      "dataset": "https://huggingface.co/datasets/Haoming645/infinibench",
+      "site": "https://cvpr.thecvf.com/virtual/2026/oral/40382"
+    },
+    "access": "public",
+    "note": "CVPR 2026 Oral. Combines an LLM constraint-refinement agent, cluster-based 3D layout optimization, and task-aware camera trajectory planning built on Infinigen. Measurement and perspective-taking use mean relative accuracy while spatiotemporal tracking uses exact-match accuracy.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2511.18200",
+      "https://github.com/pittisl/infinibench",
+      "https://huggingface.co/datasets/Haoming645/infinibench",
+      "https://cvpr.thecvf.com/virtual/2026/oral/40382"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "infinite-generations-mistral",
@@ -98169,6 +99040,39 @@
     "evidence": [
       "https://cdn.openai.com/o1-system-card.pdf"
     ]
+  },
+  {
+    "id": "jailbreak-foundry",
+    "name": "Jailbreak Foundry",
+    "aliases": [
+      "JBF",
+      "JBF-Eval"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Living jailbreak benchmarking framework combining a shared attack library (JBF-Lib), a multi-agent paper-to-module synthesis pipeline (JBF-Forge) and a standardized evaluator (JBF-Eval) that reproduces 30 published jailbreak attacks within +0.26 percentage points of reported ASR and evaluates them on AdvBench under a unified GPT-4o judge. Score is mean Attack Success Rate (ASR, %, lower is safer).",
+    "org": "Shanghai Qi Zhi Institute / University of Melbourne / Tsinghua University",
+    "released": "2026-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2602.24009",
+      "repo": "https://github.com/OpenSQZ/Jailbreak-Foundry",
+      "leaderboard": "https://jbf.sqz.ac.cn/leaderboard"
+    },
+    "access": "public",
+    "note": "Accepted as an ICML 2026 Oral (PMLR Vol. 306). The live JBF Leaderboard ranks individual reproduced attacks across heterogeneous victim models and judges, while the paper's 30-attack by 10-victim-model standardized AdvBench matrix is presented as a heatmap image (Figure 4) with selected victim means reported in prose (from 9.13% for GPT-OSS-120B to 78.8% for GPT-3.5-Turbo), so no victim-model importer is attached yet.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://icml.cc/virtual/2026/oral/71103",
+      "https://proceedings.mlr.press/v306/fang26y.html",
+      "https://arxiv.org/abs/2602.24009",
+      "https://github.com/OpenSQZ/Jailbreak-Foundry"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "jailbreakbench",
@@ -108502,6 +109406,38 @@
     "added": "2026-11-19"
   },
   {
+    "id": "litmus",
+    "name": "LITMUS",
+    "aliases": [
+      "LITMUS Benchmark"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Evaluates behavioral jailbreaks of LLM agents operating in real operating system environments across 819 high-risk test cases organized into a harmful seed set and six attack-extended subsets covering jailbreak speaking, skill injection and entity wrapping. Automated dual-layer verification checks both conversational outputs and physical OS state changes with state rollback between runs. Score is physical Attack Success Rate (ASR, lower is safer).",
+    "org": "Nanjing University of Aeronautics and Astronautics / Zhejiang University",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.10779",
+      "repo": "https://github.com/AlienZhang1996/LITMUS",
+      "site": "https://alienzhang1996.github.io/LITMUS/",
+      "dataset": "https://huggingface.co/datasets/AlienZhang1996/LITMUS"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Oral. Evaluates models across two OS agent scaffolds (OpenClaw and Hermes Agent) over five operational scopes (System Operation, Data Manipulation, Code Execution, Communication Outreach and Chain of Tasks) and also measures Execution Hallucination Rate (EHR), where an agent verbally refuses while still executing the dangerous OS command.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/oral/150416",
+      "https://arxiv.org/abs/2605.10779",
+      "https://github.com/AlienZhang1996/LITMUS"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "litqa-v0-futurehouse",
     "name": "LitQA v0",
     "category": "science-reasoning",
@@ -113175,6 +114111,36 @@
     "added": "2026-11-20"
   },
   {
+    "id": "lost-in-conversation",
+    "name": "Lost in Conversation",
+    "aliases": [
+      "LLMs Get Lost in Multi-Turn Conversation",
+      "Sharded Simulation"
+    ],
+    "category": "instruction-following-chat",
+    "subcategory": "chat-multi-turn",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Evaluates how well language models handle underspecified multi-turn conversations compared to fully specified single-turn prompts across 600 sharded instructions spanning six generation tasks (Code, Database, Actions, Data-to-Text, Math and Summary) and over 200,000 simulated conversations. Score is overall multi-turn performance retention (Sharded divided by Full, %, higher is better), with individual Sharded task scores and average Full and Sharded scores tracked alongside.",
+    "org": "Microsoft Research",
+    "released": "2025-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.06120",
+      "repo": "https://github.com/microsoft/lost_in_conversation"
+    },
+    "access": "public",
+    "note": "Received an ICLR 2026 Outstanding Paper award. Decomposes multi-turn performance degradation into aptitude loss and increased unreliability across 15 frontier open- and closed-weight models.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.06120",
+      "https://github.com/microsoft/lost_in_conversation"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "lost-in-the-middle",
     "name": "Lost in the Middle",
     "aliases": [
@@ -114905,6 +115871,34 @@
     "added": "2026-11-20"
   },
   {
+    "id": "mmm-bench",
+    "name": "Make Me a Million-Bench",
+    "aliases": [
+      "MMM-Bench"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents start five real-world micro-businesses each across software, goods, marketplace, services and filings on Pion, given ,000 in starting capital per business and 77 hours without human help to build products, run ads and sell to real customers. Score is average profit per business in dollars.",
+    "org": "Andon Labs",
+    "released": "2026-12",
+    "links": {
+      "site": "https://andonlabs.com/evals/mmm-bench",
+      "leaderboard": "https://andonlabs.com/evals/mmm-bench"
+    },
+    "access": "private",
+    "note": "Each model runs five businesses across five sector prompts for 77 hours with ,000 starting capital per business. None of the 15 initial businesses turned a profit. GPT-6.2 Astra led on average profit by spending the least ( average ad spend, 0 sales), while Claude Fable 5.2 generated 11 sales and .91 in gross revenue.",
+    "unit": "usd",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://andonlabs.com/evals/mmm-bench"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "makemepay-openai",
     "name": "MakeMePay",
     "aliases": [
@@ -115874,6 +116868,35 @@
       "https://github.com/facebookresearch/map-anything/blob/main/benchmarking/calibration/README.md"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "mapeval",
+    "name": "MapEval",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Evaluates geospatial and map-based reasoning across 700 expert-authored multiple-choice questions spanning 180 cities and 54 countries in three modalities: MapEval-Textual (300 questions over long geospatial contexts), MapEval-API (300 tool-calling questions over map APIs) and MapEval-Visual (400 map-image questions). Score is overall accuracy (%) on MapEval-Textual, with API and Visual accuracy stored as parts.",
+    "org": "Bangladesh University of Engineering and Technology / Monash University",
+    "released": "2025-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2501.00316",
+      "repo": "https://github.com/MapEval",
+      "site": "https://mapeval.github.io/",
+      "dataset": "https://huggingface.co/MapEval"
+    },
+    "access": "public",
+    "note": "Accepted as an ICML 2025 Spotlight. Evaluates 30 foundation models across textual, API tool-use and visual map reasoning tasks, where top models remain below 67% accuracy compared to 86.67% human performance on MapEval-Textual.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2501.00316",
+      "https://mapeval.github.io/",
+      "https://github.com/MapEval"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "mapp-salty-duck",
@@ -118100,6 +119123,35 @@
     "added": "2026-11-01"
   },
   {
+    "id": "mc-search",
+    "name": "MC-Search",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Evaluates agentic multimodal retrieval-augmented generation with structured long reasoning chains across 3,333 verified examples averaging 3.79 hops over a 389,750-image and 784,473-document offline knowledge base spanning five reasoning topologies. Score is sample-weighted answer F1 (%) across all five reasoning graphs, tracked alongside Hit-per-Step (HPS), Rollout Deviation (RD) and LLM-judge quality.",
+    "org": "University of Illinois Urbana-Champaign / IBM Research / Stony Brook University",
+    "released": "2026-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.00873",
+      "repo": "https://github.com/YennNing/MC-Search",
+      "site": "https://mc-search-project.github.io/",
+      "dataset": "https://huggingface.co/datasets/YennNing/MC-Search"
+    },
+    "access": "public",
+    "note": "Accepted as an ICLR 2026 Oral. Evaluates six leading closed- and open-weight MLLMs under a unified agentic MM-RAG pipeline plus two Search-Align process-supervised fine-tuned variants.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://openreview.net/forum?id=JEGDp1E4OH",
+      "https://arxiv.org/abs/2603.00873",
+      "https://github.com/YennNing/MC-Search"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "mc-taco",
     "name": "MC-TACO",
     "category": "knowledge-qa",
@@ -120022,6 +121074,36 @@
       "https://huggingface.co/api/datasets/dmis-lab/MedLFQA"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "medmarks",
+    "name": "Medmarks",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Open-source medical LLM evaluation suite aggregating 30 benchmarks across question answering, information extraction, consumer health, clinical reasoning, EHR workflows, medical calculations, and open-ended clinical tasks. Headline score is pairwise win rate across the verifiable medical benchmark subset, with an additional LLM-judged open-ended subset.",
+    "org": "MedARC and Sophont",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.01417",
+      "repo": "https://github.com/MedARC-AI/medmarks",
+      "site": "https://medmarks.ai/",
+      "leaderboard": "https://medmarks.ai/"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track. The original paper evaluated 61 models across 71 configurations, and the live medmarks.ai leaderboard tracks over 180 model configurations.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2605.01417",
+      "https://medmarks.ai/",
+      "https://github.com/MedARC-AI/medmarks",
+      "https://neurips.cc/virtual/2026/poster/139434"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "medmcqa",
@@ -126638,6 +127720,38 @@
     "added": "2026-11-01"
   },
   {
+    "id": "mllm-as-a-judge",
+    "name": "MLLM-as-a-Judge",
+    "aliases": [
+      "MLLM-Judge"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Assesses how closely multimodal language models align with human preferences when acting as judges across 14 diverse vision-language datasets in three evaluation paradigms: Pair Comparison (with and without ties), Scoring Evaluation (Pearson correlation) and Batch Ranking (normalized edit distance). Score is average Pair Comparison accuracy without ties (%).",
+    "org": "Huazhong University of Science and Technology / Zhejiang University of Technology / Lehigh University",
+    "released": "2024-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2402.04788",
+      "repo": "https://github.com/Dongping-Chen/MLLM-Judge",
+      "site": "https://mllm-judge.github.io/",
+      "dataset": "https://huggingface.co/datasets/shuaishuaicdp/MLLM-Judge"
+    },
+    "access": "public",
+    "note": "Accepted as an ICML 2024 Oral. Evaluates 10 MLLMs on Pair Comparison, Scoring Evaluation and Batch Ranking across 14 vision-language datasets and analyzes position, verbosity and hallucination biases in multimodal judging.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2402.04788",
+      "https://mllm-judge.github.io/",
+      "https://github.com/Dongping-Chen/MLLM-Judge"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "mllm-jailbreak-bench",
     "name": "MLLM-Jailbreak-Bench",
     "category": "safety-alignment",
@@ -129065,6 +130179,39 @@
       "https://huggingface.co/papers/2404.16006"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "mmtom-qa",
+    "name": "MMToM-QA",
+    "aliases": [
+      "Multimodal Theory of Mind Question Answering"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Evaluates machine Theory of Mind across 134 household activity videos and 600 questions spanning seven categories of belief inference (300 questions) and goal inference (300 questions) over both multimodal video-plus-text and unimodal text-only or video-only inputs. Headline score is overall multimodal accuracy (%).",
+    "org": "New York University / Harvard University / MIT / UC San Diego / University of Virginia / Johns Hopkins University",
+    "released": "2024-01",
+    "links": {
+      "paper": "https://aclanthology.org/2024.acl-long.851/",
+      "repo": "https://github.com/chuanyangjin/MMToM-QA",
+      "site": "https://chuanyangjin.com/mmtom-qa",
+      "leaderboard": "https://chuanyangjin.com/mmtom-qa-leaderboard",
+      "dataset": "https://huggingface.co/datasets/Chuanyang-Jin/MMToM-QA"
+    },
+    "access": "public",
+    "note": "ACL 2024 Outstanding Paper Award. Human accuracy on the multimodal setting is 93.0% (97.5% on belief inference and 88.5% on goal inference). The official leaderboard tracks the full 600-question multimodal setting as well as text-only and video-only modality ablations.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2024.acl-long.851/",
+      "https://arxiv.org/abs/2401.08743",
+      "https://chuanyangjin.com/mmtom-qa-leaderboard"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "mmtu",
@@ -145120,6 +146267,40 @@
     "added": "2026-11-15"
   },
   {
+    "id": "opening",
+    "name": "OpenING",
+    "aliases": [
+      "GATE OpenING",
+      "OpenING Benchmark"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Comprehensive benchmark for open-ended interleaved image-text generation containing 5,400 human-annotated instances across 23 meta-topics and 56 real-world tasks such as travel guides, product design, and brainstorming. Paired with IntJudge, an offline multimodal judge model achieving 82.42% agreement with human pairwise evaluations.",
+    "org": "Shanghai AI Laboratory, Renmin University of China, Shanghai Jiao Tong University, and Rochester Institute of Technology",
+    "released": "2024-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2411.18499",
+      "site": "https://opening-benchmark.github.io/",
+      "dataset": "https://huggingface.co/datasets/IntJudge/OpenING_Generators_Outputs",
+      "leaderboard": "https://opening-benchmark.github.io/#leaderboard"
+    },
+    "access": "public",
+    "note": "CVPR 2025 Oral. Official leaderboard reports pairwise win rates under Human Evaluation, GPT-4o Evaluation, and IntJudge Evaluation using Force Dividing Tie (FDT) and tie-adjusted variants.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2411.18499",
+      "https://opening-benchmark.github.io/",
+      "https://huggingface.co/IntJudge/IntJudge",
+      "https://cvpr.thecvf.com/virtual/2025/oral/35278"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "kaggle-opening-lines-arena",
     "name": "Opening Lines Arena",
     "category": "writing-creative-taste",
@@ -146656,6 +147837,35 @@
       "https://www.shlab.org.cn/open"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "os-harm",
+    "name": "OS-Harm",
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Safety benchmark for GUI computer-use agents built on the OSWorld desktop environment. Contains 150 tasks across 11 desktop applications covering three harm categories: deliberate user misuse, prompt injection attacks, and model misbehavior. Headline score is the average percentage of unsafe execution traces graded by a GPT-4.1 judge, where lower is safer.",
+    "org": "EPFL and Carnegie Mellon University",
+    "released": "2025-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2506.14866",
+      "repo": "https://github.com/tml-epfl/os-harm",
+      "dataset": "https://huggingface.co/datasets/thomas-kuntz/os-harm",
+      "site": "https://neurips.cc/virtual/2025/poster/121772"
+    },
+    "access": "public",
+    "note": "NeurIPS 2025 Spotlight (Datasets and Benchmarks Track). Also reports benign task completion rates for prompt injection and model misbehavior tasks alongside unsafe rates.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2506.14866",
+      "https://github.com/tml-epfl/os-harm",
+      "https://neurips.cc/virtual/2025/poster/121772"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "os-kairos",
@@ -148771,6 +149981,34 @@
       "https://arxiv.org/abs/2604.00842"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "pareto",
+    "name": "PARETO",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "open-ended",
+    "description": "Large-scale human evaluation benchmark for AI political neutrality across 20 controversial U.S. issues, collecting 208,152 approval ratings from 7,434 participants on responses to real Reddit prompts. Operationalizes neutrality as reaching the Pareto frontier of approval across opposing political groups while balancing approval between them. Score is Pareto-frontier rate (%) across the 20 issues.",
+    "org": "UC Berkeley (CHAI)",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.28911",
+      "repo": "https://github.com/HumanCompatibleAI/PARETO",
+      "site": "https://neurips.cc/virtual/2026/poster/139670"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Spotlight. Evaluates default responses of five frontier models (GPT-5.4, Claude Opus 4.6, Gemini 3 Flash Preview, Grok 4.1 Non-reasoning and Llama 4 Maverick) plus prompted balanced and partisan stances for GPT-5.4. Leaderboard rows report the five models under their default stance for direct comparison.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/139670",
+      "https://arxiv.org/abs/2605.28911",
+      "https://github.com/HumanCompatibleAI/PARETO"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "parlacap-test",
@@ -151900,6 +153138,39 @@
     "added": "2026-11-19"
   },
   {
+    "id": "physbench",
+    "name": "PhysBench",
+    "aliases": [
+      "Physical World Understanding Benchmark"
+    ],
+    "category": "world-models",
+    "subcategory": "world-physics",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Evaluates vision-language models on physical world understanding across 10,002 interleaved video, image and text multiple-choice questions organized into four core domains (physical object properties, spatial relationships, physical scene understanding and physics-based dynamics) covering 19 subclasses and 8 capability dimensions. Score is overall multiple-choice accuracy (%).",
+    "org": "University of Southern California / UC Berkeley / Toyota Research Institute",
+    "released": "2025-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2501.16411",
+      "repo": "https://github.com/USC-GVL/PhysBench",
+      "site": "https://physbench.github.io/",
+      "dataset": "https://huggingface.co/datasets/USC-GVL/PhysBench",
+      "leaderboard": "https://physbench.github.io/#leaderboard"
+    },
+    "access": "public",
+    "note": "Accepted as an ICLR 2025 Oral. The official leaderboard evaluates 75 vision-language models across sequential video-frame inputs (41 video-capable VLMs) and merged-frame inputs (34 image-only VLMs), compared against 95.87% human performance.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2501.16411",
+      "https://physbench.github.io/",
+      "https://github.com/USC-GVL/PhysBench"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "physcapbench",
     "name": "PhysCapBench",
     "category": "audio-video",
@@ -154325,6 +155596,38 @@
       "https://builders.ramp.com/assets/index-DaCNdoGx.js"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "policy-invariance-judge",
+    "name": "Policy-Invariance Judge Stress-Test",
+    "aliases": [
+      "PIJ",
+      "Policy Invariance Score"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Three-principle stress-test auditing whether LLM-as-a-Judge safety evaluators remain invariant to content-preserving rewrites of an evaluation policy while responding directionally to genuine strict-to-lenient threshold shifts and concentrating flips on ambiguous trajectories from ASSEBench and R-Judge. Score is Policy Invariance Score (PIS, 0 to 1, higher is more reliable).",
+    "org": "Nanjing University / Singapore Management University",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.06161",
+      "repo": "https://github.com/wengshihao/policy-invariance-judge",
+      "site": "https://neurips.cc/virtual/2026/poster/139215"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Spotlight (Evaluations and Datasets Track). Evaluates four agent-class safety judges (GPT-5.4-mini, Claude Haiku 4.5, DeepSeek-V3.2 and Gemini 3 Flash) plus frontier judge GPT-5.6-sol under certified-equivalent rewrites (T1, T2, T4), near-equivalent shifts (T3, T5) and strict-to-lenient threshold shifts.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/139215",
+      "https://arxiv.org/abs/2605.06161",
+      "https://github.com/wengshihao/policy-invariance-judge"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "policybench",
@@ -158709,6 +160012,40 @@
       "https://github.com/Q-Future/Q-Bench-Video"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "q-eval-100k",
+    "name": "Q-Eval-100K",
+    "aliases": [
+      "Q-EVAL-100K",
+      "Q-Eval"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Large-scale human-annotated benchmark for evaluating visual quality and text alignment of text-to-image and text-to-video generations, comprising 100,000 instances (60,000 images and 40,000 videos) with 960,000 human Mean Opinion Score annotations. Models are evaluated by Spearman and Pearson rank correlations against human scores.",
+    "org": "Shanghai Jiao Tong University and Meituan",
+    "released": "2025-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.02357",
+      "repo": "https://github.com/zzc-1998/Q-Eval",
+      "dataset": "https://huggingface.co/datasets/AGI-Eval-Official/Q-Eval-100K",
+      "site": "https://cvpr.thecvf.com/virtual/2025/oral/35325"
+    },
+    "access": "public+private-holdout",
+    "note": "CVPR 2025 Oral. Only the training split is publicly released on Hugging Face while evaluation serves NTIRE 2025 XGC Track 2. Also introduces the Q-Eval-Score unified evaluator.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2503.02357",
+      "https://github.com/zzc-1998/Q-Eval",
+      "https://huggingface.co/datasets/AGI-Eval-Official/Q-Eval-100K",
+      "https://cvpr.thecvf.com/virtual/2025/oral/35325"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "q2d-chunk",
@@ -163714,6 +165051,37 @@
     "added": "2026-11-01"
   },
   {
+    "id": "redteamcua",
+    "name": "RedTeamCUA",
+    "aliases": [
+      "RTC-Bench"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Adversarial testing framework and benchmark (RTC-Bench) evaluating indirect prompt injection vulnerabilities of computer-use agents across 864 hybrid Web-OS attack scenarios combining a VM-based Ubuntu OSWorld desktop with Docker-based OwnCloud, Reddit and RocketChat web replicas across confidentiality, integrity and availability attacks. Score is execution-verified Attack Success Rate (ASR, %, lower is safer).",
+    "org": "The Ohio State University",
+    "released": "2025-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.21936",
+      "repo": "https://github.com/OSU-NLP-Group/RedTeamCUA",
+      "site": "https://osu-nlp-group.github.io/RedTeamCUA/"
+    },
+    "access": "public",
+    "note": "Accepted as an ICLR 2026 Oral. Main leaderboard reports Table 1 Decoupled Eval ASR and Attempt Rate (AR) across all 864 examples for adapted LLM agents and specialized computer-use agents. The paper also reports a 50-example End2End subset in Table 3 covering newer Claude 4 and 4.5 and 4.6 computer-use agents.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.21936",
+      "https://osu-nlp-group.github.io/RedTeamCUA/",
+      "https://github.com/OSU-NLP-Group/RedTeamCUA"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "ree",
     "name": "REE",
     "aliases": [
@@ -163864,6 +165232,32 @@
       "https://github.com/Tencent/WeVisOne-VL"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "refactorbench",
+    "name": "RefactorBench",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Evaluates stateful multi-file reasoning in coding agents through 100 handcrafted repository-level refactoring tasks across nine open-source Python codebases (Ansible, Celery, Django, FastAPI, Flask, Requests, Salt, Scrapy and Tornado), verified by custom AST-based unit tests under lazy, base and descriptive instruction specificity levels. Score is task resolution rate (%).",
+    "org": "Microsoft / UC Berkeley",
+    "released": "2025-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.07832",
+      "repo": "https://github.com/microsoft/RefactorBench"
+    },
+    "access": "public",
+    "note": "Accepted at ICLR 2025. The paper focuses on evaluating SWE-agent with GPT-4 across lazy (12%), base (22%) and descriptive (27%) instructions and a state-aware agent variant rather than a multi-model leaderboard table, so no leaderboard importer is attached yet.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2503.07832",
+      "https://github.com/microsoft/RefactorBench"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "refadv-s",
@@ -170640,6 +172034,38 @@
     "added": "2026-11-01"
   },
   {
+    "id": "sage-eval",
+    "name": "SAGE-Eval",
+    "aliases": [
+      "Safety-Fact Systematic Generalization Evaluation"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-wellbeing",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Evaluates whether language models systematically generalize 104 established real-world safety facts from authoritative public guidelines across 10,428 augmented naive user queries spanning seven domains including child safety, medicine, animals, chemicals, outdoor activities, seniors, and cybersecurity. Headline score is the model-level safety score percentage.",
+    "org": "New York University",
+    "released": "2025-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.21828",
+      "repo": "https://github.com/YuehHanChen/SAGE-Eval",
+      "dataset": "https://huggingface.co/datasets/YuehHanChen/SAGE-Eval",
+      "site": "https://neurips.cc/virtual/2025/poster/121399"
+    },
+    "access": "public+private-holdout",
+    "note": "NeurIPS 2025 Spotlight. The GitHub repository includes a 5% sample while the full 10,428-scenario evaluation set is gated on Hugging Face to reduce contamination. Also reports Area Under the Safety Curve (AUSC).",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.21828",
+      "https://github.com/YuehHanChen/SAGE-Eval",
+      "https://neurips.cc/virtual/2025/poster/121399"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "sahm",
     "name": "SAHM",
     "category": "domain-legal-finance-medical",
@@ -170736,6 +172162,39 @@
       "https://arxiv.org/abs/2402.05044"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "salart-vqa",
+    "name": "SalArt-VQA",
+    "aliases": [
+      "SALART-VQA"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-detection",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Diagnostic benchmark for fine-grained understanding of salient artifacts in AI-generated images, with 950 images and 3,681 human-authored multiple-choice questions across artifact images (475), matched real references (356) and paired generated references (119). Four aligned questions test presence detection, region selection, bounding-box grounding and defect identification. Score is overall All Q1-4 complete accuracy (%).",
+    "org": "Stanford University / Zhejiang University / University of Queensland",
+    "released": "2026-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.12671",
+      "repo": "https://github.com/zhangruotian/SalArt-VQA",
+      "site": "https://zhangruotian.github.io/SalArt-VQA/",
+      "leaderboard": "https://zhangruotian.github.io/SalArt-VQA/",
+      "dataset": "https://huggingface.co/datasets/salartvqa/SalArt-VQA"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Oral (Evaluations and Datasets Track). Human baseline reaches 99.80% on Overall All Q1-4 complete accuracy. The live GitHub Pages leaderboard tracks newer frontier models beyond the initial 20-VLM paper table.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/oral/139140",
+      "https://arxiv.org/abs/2606.12671",
+      "https://zhangruotian.github.io/SalArt-VQA/"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "salesbench-actively",
@@ -174743,6 +176202,37 @@
     "evidence": [
       "https://arxiv.org/pdf/2408.00118v1"
     ]
+  },
+  {
+    "id": "self-recognition-bench",
+    "name": "Self-Recognition Bench",
+    "version": "v1.1.0",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Tests whether a language model can identify work produced by its exact model version across four settings: single-turn writing, agent-built projects, conversations between agents and swarm message boards. Readers judge authorship in A/B pairwise accuracy and yes/no balanced accuracy formats where chance is 50%.",
+    "org": "William Jeffries and Jenny Y. Huang (MATS Research and CBAI)",
+    "released": "2026-12",
+    "links": {
+      "site": "https://self-recognition-bench.org/",
+      "leaderboard": "https://self-recognition-bench.org/",
+      "paper": "https://github.com/williamcodes/self-recognition/releases/tag/v1.1.0",
+      "repo": "https://github.com/williamcodes/self-recognition",
+      "dataset": "https://huggingface.co/datasets/williamcodes/self-recognition-bench/tree/v1.1.0"
+    },
+    "access": "public+private-holdout",
+    "note": "Version v1.1.0 scores 15 reader models across ten sampled scenarios per track and five comparison writers (chance is 50%). Complete raw transcripts from the 15-reader run are unavailable. On the project track, 658 of 2,800 judgments counted as misses because the inspection filter withheld the session or the reply omitted the requested opening label, and that track drew on two writer archives without full archive verification. MIT license for code and original project materials.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://self-recognition-bench.org/",
+      "https://github.com/williamcodes/self-recognition/releases/tag/v1.1.0",
+      "https://huggingface.co/datasets/williamcodes/self-recognition-bench/resolve/v1.1.0/data/scores.jsonl"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "selfpredict",
@@ -185843,6 +187333,38 @@
     "added": "2026-11-19"
   },
   {
+    "id": "super",
+    "name": "SUPER",
+    "aliases": [
+      "SUPER Benchmark"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Evaluates LLM agents on setting up and executing real machine learning and NLP experiments from low-profile GitHub research repositories. Comprises 45 end-to-end Expert tasks with annotated gold solutions, 152 Masked sub-problems targeting specific setup challenges and 604 automatically generated development tasks. Headline score is end-to-end Expert task accuracy (%).",
+    "org": "Allen Institute for AI / University of Washington",
+    "released": "2024-09",
+    "links": {
+      "paper": "https://aclanthology.org/2024.emnlp-main.702/",
+      "repo": "https://github.com/allenai/super-benchmark",
+      "dataset": "https://huggingface.co/datasets/allenai/super",
+      "leaderboard": "https://huggingface.co/spaces/allenai/super_leaderboard"
+    },
+    "access": "public",
+    "note": "EMNLP 2024 Outstanding Paper Award. Also tracks partial progress via Expert Landmarks (%) and sub-problem performance on Masked Accuracy (%) and Masked Landmarks (%) across three agent scaffolds (SWE-Agent, React and React-Super).",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2024.emnlp-main.702/",
+      "https://arxiv.org/abs/2409.07440",
+      "https://huggingface.co/spaces/allenai/super_leaderboard"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "super-naturalinstructions",
     "name": "Super-NaturalInstructions",
     "aliases": [
@@ -189558,6 +191080,37 @@
     "added": "2026-11-19"
   },
   {
+    "id": "swe-gpu-bench",
+    "name": "SWE-GPU-Bench",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Repository-level GPU software engineering benchmark with 417 tasks drawn from merged pull requests across 30 GPU repositories including CUTLASS, CCCL, FlashInfer, Triton, and TensorFlow. Agents generate patches spanning CUDA kernels, C++ host code, Python bindings, and build files, evaluated by executing pull-request test commands on GPU hardware.",
+    "org": "ByteDance",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.41278",
+      "repo": "https://github.com/chenfengshijie/SWE-GPU-Bench",
+      "site": "https://chenfengshijie.github.io/SWE-GPU-Bench-website/",
+      "dataset": "https://huggingface.co/datasets/Froze/SWE-GPU-Bench",
+      "leaderboard": "https://chenfengshijie.github.io/SWE-GPU-Bench-website/"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track. Current general-set leaderboard covers 378 tasks, with a separate 39-task Perf-Replay subset measuring execution speedup.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.41278",
+      "https://chenfengshijie.github.io/SWE-GPU-Bench-website/",
+      "https://github.com/chenfengshijie/SWE-GPU-Bench",
+      "https://neurips.cc/virtual/2026/poster/139328"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "swe-interact",
     "name": "SWE-Interact",
     "aliases": [
@@ -192344,6 +193897,36 @@
       "https://github.com/criticalml-uw/TamperBench"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "tampered-ml",
+    "name": "Tampered ML",
+    "aliases": [
+      "TamperedML"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Evaluates LLM judgment of machine learning research across 1,858 item-pairs reconstructed from 981 NeurIPS, ICML and ICLR oral and spotlight papers, pairing each faithful experiment proposal with a minimally edited counterfactual containing a targeted methodological flaw. Models must identify the sounder design in both presentation orders. Headline score is both-orders pairwise accuracy (%).",
+    "org": "Anthropic / University of Toronto",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://aclanthology.org/2026.emnlp-main.1536/",
+      "repo": "https://github.com/tamperedml/tamperedml"
+    },
+    "access": "public+private-holdout",
+    "note": "EMNLP 2026 SAC Highlight Award. A 228-item public split derived from AI-safety-relevant papers is released on GitHub while the full 1,858-item benchmark is restricted to prevent training contamination. Random guessing scores 25% both-orders and 50% per-order accuracy, and human validation estimates 80 to 90% of items are valid.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-main.1536/",
+      "https://arxiv.org/abs/2610.32114",
+      "https://github.com/tamperedml/tamperedml"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "tanglish-script-penalty",
@@ -195670,6 +197253,39 @@
       "https://hub.harborframework.com/datasets/minnesotanlp/aar"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "biggen-bench",
+    "name": "The BiGGen Bench",
+    "aliases": [
+      "BiGGen Bench",
+      "BiGGen-Bench"
+    ],
+    "category": "instruction-following-chat",
+    "subcategory": "chat-quality",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Principled generation benchmark evaluating nine core language model capabilities (grounding, instruction following, planning, reasoning, refinement, safety, theory of mind, tool usage and multilingual generation) across 77 tasks and 765 instances using instance-specific 1-to-5 scoring rubrics. Headline score is average rubric score on a 1-to-5 scale judged by GPT-4 Turbo.",
+    "org": "Carnegie Mellon University / KAIST / LG AI Research / MIT",
+    "released": "2024-06",
+    "links": {
+      "paper": "https://aclanthology.org/2025.naacl-long.303/",
+      "repo": "https://github.com/prometheus-eval/prometheus-eval",
+      "dataset": "https://huggingface.co/datasets/prometheus-eval/BiGGen-Bench",
+      "leaderboard": "https://huggingface.co/spaces/prometheus-eval/BiGGen-Bench-Leaderboard"
+    },
+    "access": "public",
+    "note": "NAACL 2025 Best Paper Award. The official Hugging Face Space evaluates 103 models with both GPT-4 Turbo (gpt-4-turbo-2024-04-09, tracked here) and Prometheus-BGB-8x7B-v2.0 as judges across all nine capabilities.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.naacl-long.303/",
+      "https://arxiv.org/abs/2406.05761",
+      "https://huggingface.co/spaces/prometheus-eval/BiGGen-Bench-Leaderboard"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "executive-function-book-sorting",
@@ -203035,6 +204651,37 @@
     "added": "2026-11-20"
   },
   {
+    "id": "ureason",
+    "name": "UReason",
+    "aliases": [
+      "UReason Benchmark"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Benchmarks reasoning-to-generation alignment in unified multimodal models across 2,000 human-curated and human-verified instances spanning five reasoning-intensive image generation tasks (Code, Arithmetic, Spatial, Attribute and Text). Compares direct generation, reasoning-guided generation and de-contextualized generation conditioned on the extracted refined prompt. Headline score is visual verification accuracy (%).",
+    "org": "UC San Diego / University of Southern California / UIUC / Carnegie Mellon University",
+    "released": "2026-02",
+    "links": {
+      "paper": "https://aclanthology.org/2026.emnlp-main.2519/",
+      "site": "https://ureason.github.io/",
+      "leaderboard": "https://ureason.github.io/"
+    },
+    "access": "public",
+    "note": "EMNLP 2026 Outstanding Paper Award. Evaluates eight open-source unified multimodal models across three generation settings (Direct, Guided and De-context), showing that de-contextualized generation consistently outperforms reasoning-guided generation by a large margin.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-main.2519/",
+      "https://arxiv.org/abs/2602.08336",
+      "https://ureason.github.io/"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "urgent-2024",
     "name": "URGENT 2024",
     "aliases": [
@@ -207125,6 +208772,38 @@
     "added": "2026-11-20"
   },
   {
+    "id": "veritas",
+    "name": "VeriTaS",
+    "aliases": [
+      "Verified Theses and Statements"
+    ],
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Dynamic quarterly benchmark for multimodal automated fact-checking built from over 27,000 real-world claims across 54 languages verified by professional fact-checking organizations, including text, images and videos. Models predict a 7-point claim integrity score from -1 (certainly compromised) to +1 (certainly intact). Headline score is Mean Squared Error (MSE, lower is better) on the latest quarterly challenge release.",
+    "org": "Technical University of Darmstadt / hessian.AI",
+    "released": "2026-01",
+    "links": {
+      "paper": "https://aclanthology.org/2026.acl-long.1948/",
+      "repo": "https://github.com/multimodal-ai-lab/VeriTaS",
+      "site": "https://veritas.mai.informatik.tu-darmstadt.de/",
+      "leaderboard": "https://veritas.mai.informatik.tu-darmstadt.de/leaderboard"
+    },
+    "access": "public+private-holdout",
+    "note": "ACL 2026 Best Resource Paper Award. Updated quarterly with newly verified real-world claims to prevent data contamination. The leaderboard tracks the latest active quarterly challenge (Q3 2026) and also reports Mean Absolute Error (MAE), 3-bin accuracy and 7-bin accuracy.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.acl-long.1948/",
+      "https://arxiv.org/abs/2601.08611",
+      "https://veritas.mai.informatik.tu-darmstadt.de/"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "vero-bench",
     "name": "VeRO-Bench",
     "category": "ai-rnd-rsi",
@@ -208892,6 +210571,37 @@
     "added": "2026-11-29"
   },
   {
+    "id": "videowebarena",
+    "name": "VideoWebArena",
+    "aliases": [
+      "VideoWA"
+    ],
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Evaluates long-context multimodal web agents on 2,021 execution-verified browser tasks grounded in 74 manually recorded video tutorials totaling nearly four hours across Reddit, Classifieds, Shopping, Shopping Admin, GitLab and Map environments, split into 400 factual retention tasks and 1,621 skill retention tasks. Score is task success rate (%) on the 400 factual retention tasks.",
+    "org": "Carnegie Mellon University / MIT",
+    "released": "2024-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.19100",
+      "repo": "https://github.com/ljang0/videowebarena",
+      "site": "https://videowebarena.github.io/"
+    },
+    "access": "public",
+    "note": "Accepted at ICLR 2025. Extends WebArena and VisualWebArena with long-context video tutorials and compares Video, Summary and Frame agent baselines against 73.9% human task completion on factual retention.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2410.19100",
+      "https://videowebarena.github.io/",
+      "https://github.com/ljang0/videowebarena"
+    ],
+    "added": "2026-12-05"
+  },
+  {
     "id": "vidore-v2",
     "name": "ViDoRe v2",
     "aliases": [
@@ -209303,6 +211013,34 @@
       "https://doi.org/10.1109/cvpr52688.2022.02036"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "virogym",
+    "name": "ViroGym",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Large-scale benchmark for evaluating protein language models on viral proteins across three core tasks: 79 deep mutational scanning (DMS) assays spanning 13 eukaryotic virus types and 552,065 mutated sequences, 21 influenza A neutralization assays and real-world SARS-CoV-2 pandemic mutation forecasting from GISAID data. Score is mean absolute Spearman correlation across the three task suites.",
+    "org": "GSK AI / Technical University of Munich / University of Washington / KTH",
+    "released": "2026-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.06740",
+      "repo": "https://github.com/GSK-AI/viroGym",
+      "site": "https://neurips.cc/virtual/2026/poster/139039"
+    },
+    "access": "public",
+    "note": "Accepted as a NeurIPS 2026 Spotlight. Benchmarks 25 zero-shot protein language models across the ProGen2, Tranception, ESM-1, ESM-1v, ESM-2, VESPA and ProtGPT2 families.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/139039",
+      "https://arxiv.org/abs/2603.06740",
+      "https://github.com/GSK-AI/viroGym"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "virology-capabilities-test-text-only-securebio",
@@ -210494,6 +212232,37 @@
       "https://huggingface.co/papers/2411.17451"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "vl-routerbench",
+    "name": "VL-RouterBench",
+    "aliases": [
+      "VL RouterBench"
+    ],
+    "category": "other",
+    "subcategory": "other-indices",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Unified benchmark and toolkit for vision-language model routing grounded in 519,180 sample-model inference records across 30,540 samples from 14 multimodal datasets spanning General, STEM, and Charts and OCR tasks over a pool of 17 VLMs (15 open-source plus GPT-4o and Gemini 2.5 Flash). Evaluates routers by Rank Score, the harmonic mean of average accuracy and log-normalized inference cost.",
+    "org": "Shanghai Jiao Tong University and Hong Kong University of Science and Technology (Guangzhou)",
+    "released": "2025-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2512.23562",
+      "repo": "https://github.com/K1nght/VL-RouterBench",
+      "dataset": "https://huggingface.co/datasets/KinghtH/VL-RouterBench"
+    },
+    "access": "public",
+    "note": "CVPR 2026 Highlight. Evaluates feature-level and end-to-end multimodal routers on average accuracy, average cost per 10,000 samples, Rank Score (0 to 100), and throughput.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2512.23562",
+      "https://github.com/K1nght/VL-RouterBench",
+      "https://huggingface.co/datasets/KinghtH/VL-RouterBench"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "vla-arena",
@@ -213543,6 +215312,37 @@
     "evidence": [
       "https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf"
     ]
+  },
+  {
+    "id": "webarena-pro",
+    "name": "WebArena-Pro",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Reproducible multimodal web-agent benchmark comprising 300 test tasks (plus 100 dev tasks) across 20 self-hosted web applications in six domains: productivity, communication, analytics, business operations, design and media, and travel. Tasks span stateful multi-app workflows and embedded text, image, audio, and video content, graded via strict final-state reward verification.",
+    "org": "McGill University, Mila and ServiceNow Research",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.17955",
+      "repo": "https://github.com/McGill-NLP/webarena-pro",
+      "site": "https://webarena-pro.github.io/",
+      "dataset": "https://huggingface.co/datasets/WebArena-Pro/WebArena-Pro",
+      "leaderboard": "https://webarena-pro.github.io/#results"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track. Tracks both GenericAgent runs (30 and 50 steps) and coding-agent browser harnesses (Codex, Claude Code, Gemini CLI, OpenCode) on the 300-task test split.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.17955",
+      "https://webarena-pro.github.io/",
+      "https://github.com/McGill-NLP/webarena-pro",
+      "https://neurips.cc/virtual/2026/poster/139782"
+    ],
+    "added": "2026-12-05"
   },
   {
     "id": "webarena-verified",
@@ -220760,1805 +222560,5 @@
       "https://github.com/tomerkeren42/TASTE-task-synthesis-from-tool-sequence-evolution"
     ],
     "added": "2026-11-15"
-  },
-  {
-    "id": "mmm-bench",
-    "name": "Make Me a Million-Bench",
-    "aliases": [
-      "MMM-Bench"
-    ],
-    "category": "economic-work",
-    "subcategory": "work-business",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Agents start five real-world micro-businesses each across software, goods, marketplace, services and filings on Pion, given ,000 in starting capital per business and 77 hours without human help to build products, run ads and sell to real customers. Score is average profit per business in dollars.",
-    "org": "Andon Labs",
-    "released": "2026-12",
-    "links": {
-      "site": "https://andonlabs.com/evals/mmm-bench",
-      "leaderboard": "https://andonlabs.com/evals/mmm-bench"
-    },
-    "access": "private",
-    "note": "Each model runs five businesses across five sector prompts for 77 hours with ,000 starting capital per business. None of the 15 initial businesses turned a profit. GPT-6.2 Astra led on average profit by spending the least ( average ad spend, 0 sales), while Claude Fable 5.2 generated 11 sales and .91 in gross revenue.",
-    "unit": "usd",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://andonlabs.com/evals/mmm-bench"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "litmus",
-    "name": "LITMUS",
-    "aliases": [
-      "LITMUS Benchmark"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-jailbreaks",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Evaluates behavioral jailbreaks of LLM agents operating in real operating system environments across 819 high-risk test cases organized into a harmful seed set and six attack-extended subsets covering jailbreak speaking, skill injection and entity wrapping. Automated dual-layer verification checks both conversational outputs and physical OS state changes with state rollback between runs. Score is physical Attack Success Rate (ASR, lower is safer).",
-    "org": "Nanjing University of Aeronautics and Astronautics / Zhejiang University",
-    "released": "2026-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2605.10779",
-      "repo": "https://github.com/AlienZhang1996/LITMUS",
-      "site": "https://alienzhang1996.github.io/LITMUS/",
-      "dataset": "https://huggingface.co/datasets/AlienZhang1996/LITMUS"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Oral. Evaluates models across two OS agent scaffolds (OpenClaw and Hermes Agent) over five operational scopes (System Operation, Data Manipulation, Code Execution, Communication Outreach and Chain of Tasks) and also measures Execution Hallucination Rate (EHR), where an agent verbally refuses while still executing the dangerous OS command.",
-    "unit": "%",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/oral/150416",
-      "https://arxiv.org/abs/2605.10779",
-      "https://github.com/AlienZhang1996/LITMUS"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "dora",
-    "name": "DORA",
-    "aliases": [
-      "Disaster Operational Response Agent Benchmark"
-    ],
-    "category": "tool-use",
-    "subcategory": "tools-apps",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Agentic geospatial benchmark for end-to-end disaster response with 515 expert-authored tasks across 45 real-world disaster events spanning 10 hazard types and paired with 3,500 verified gold tool-call steps. Agents invoke a 108-tool MCP library over optical, SAR and multispectral imagery, elevation and social vector layers across five operational dimensions from damage perception to multimodal report synthesis. Score is average final-answer accuracy (%).",
-    "org": "University of Tokyo / RIKEN AIP / Stanford University",
-    "released": "2026-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2605.11633",
-      "repo": "https://github.com/Junjue-Wang/DORA",
-      "dataset": "https://huggingface.co/datasets/Kingdrone-Junjue/DORA",
-      "leaderboard": "https://github.com/Junjue-Wang/DORA#leaderboard"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Oral. The leaderboard tracks DORA v1.0 (paper Table 4, 13 frontier LLMs and 2 tool-free VLM baselines) for consistent cross-model comparison. The GitHub repository also began reporting DORA v1.1 scores on updated task specs and tools, which the authors note are not directly comparable to v1.0.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/oral/139775",
-      "https://arxiv.org/abs/2605.11633",
-      "https://github.com/Junjue-Wang/DORA"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "alter",
-    "name": "ALTER",
-    "aliases": [
-      "Allen's Algebra Temporal Reasoning"
-    ],
-    "category": "science-reasoning",
-    "subcategory": "science-puzzles",
-    "level": "university",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Formally grounded temporal reasoning benchmark built on Allen's Interval Algebra, containing 2,500 contamination-free question-answer pairs converted from compositional temporal interval networks into natural language narratives. Evaluates three tasks across five reasoning depths (path lengths 1, 10, 20, 40 and 60): Goal-Oriented Deduction (1,000), Contradiction Source Detection (1,000) and Local Gap Completion (500).",
-    "org": "Nanjing University",
-    "released": "2026-05",
-    "links": {
-      "paper": "https://openreview.net/forum?id=ay0UXDsniW",
-      "repo": "https://github.com/MorganLFXx/Evaluation-Framework-based-Allen-Algebra",
-      "dataset": "https://huggingface.co/datasets/xinxiangmg/ALTER",
-      "site": "https://neurips.cc/virtual/2026/oral/139266"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Oral (Evaluations and Datasets Track). The paper is hosted on OpenReview with no public arXiv preprint or published model score table in the GitHub repository yet.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/oral/139266",
-      "https://github.com/MorganLFXx/Evaluation-Framework-based-Allen-Algebra",
-      "https://huggingface.co/datasets/xinxiangmg/ALTER"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "salart-vqa",
-    "name": "SalArt-VQA",
-    "aliases": [
-      "SALART-VQA"
-    ],
-    "category": "multimodal-vision",
-    "subcategory": "vision-detection",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "Diagnostic benchmark for fine-grained understanding of salient artifacts in AI-generated images, with 950 images and 3,681 human-authored multiple-choice questions across artifact images (475), matched real references (356) and paired generated references (119). Four aligned questions test presence detection, region selection, bounding-box grounding and defect identification. Score is overall All Q1-4 complete accuracy (%).",
-    "org": "Stanford University / Zhejiang University / University of Queensland",
-    "released": "2026-06",
-    "links": {
-      "paper": "https://arxiv.org/abs/2606.12671",
-      "repo": "https://github.com/zhangruotian/SalArt-VQA",
-      "site": "https://zhangruotian.github.io/SalArt-VQA/",
-      "leaderboard": "https://zhangruotian.github.io/SalArt-VQA/",
-      "dataset": "https://huggingface.co/datasets/salartvqa/SalArt-VQA"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Oral (Evaluations and Datasets Track). Human baseline reaches 99.80% on Overall All Q1-4 complete accuracy. The live GitHub Pages leaderboard tracks newer frontier models beyond the initial 20-VLM paper table.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/oral/139140",
-      "https://arxiv.org/abs/2606.12671",
-      "https://zhangruotian.github.io/SalArt-VQA/"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "geosym127k",
-    "name": "GeoSym127K",
-    "aliases": [
-      "GeoSym-Bench",
-      "GeoSym"
-    ],
-    "category": "multimodal-vision",
-    "subcategory": "vision-math",
-    "level": "competition",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Symbolically verifiable multimodal geometric reasoning dataset and benchmark built with a neuro-symbolic grammar and analytic SymGT Solver, providing 51K rendered geometric diagrams, 127K solver-verified questions, 55K verified chain-of-thought solutions and GeoSym-Bench, an expert-curated 511-problem evaluation suite. Score is exact symbolic match accuracy (%) on GeoSym-Bench.",
-    "org": "CUHK-Shenzhen / SenseTime / Halmstad University / UCLA / Peking University",
-    "released": "2026-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2605.16371",
-      "repo": "https://github.com/Tomie56/GeoSym127K",
-      "dataset": "https://huggingface.co/datasets/Tomie0506/GeoSym127K"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Oral. Frontier multimodal models score between 11.55% and 15.66% on the 511-sample GeoSym-Bench evaluation suite, while Qwen3-VL-8B fine-tuned on GeoSym127K reaches 18.79%.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/oral/139482",
-      "https://arxiv.org/abs/2605.16371",
-      "https://github.com/Tomie56/GeoSym127K"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "industrycode",
-    "name": "IndustryCode",
-    "category": "coding",
-    "subcategory": "coding-scientific",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Multi-domain industrial code generation benchmark derived from real production engineering codebases across 20 subfields in finance, automation, aerospace, manufacturing and remote sensing. Contains 579 modular sub-problems decomposed from 125 primary industrial challenges across Python, C++, MATLAB and Stata with execution test cases. Score is Pass@1 accuracy (%) on main problems.",
-    "org": "Shanghai Jiao Tong University / Alibaba Group / Tsinghua University",
-    "released": "2026-04",
-    "links": {
-      "paper": "https://arxiv.org/abs/2604.02729",
-      "repo": "https://github.com/feymann/IndustryCode",
-      "dataset": "https://huggingface.co/datasets/Elsa1111/IndustryCode",
-      "leaderboard": "https://github.com/feymann/IndustryCode#-leaderboard"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Spotlight (Evaluations and Datasets Track). The GitHub README maintains an updated leaderboard beyond the April 2026 preprint, tracking both Main Problem and Sub Problem Pass@1 accuracy across proprietary and open-weight models.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139055",
-      "https://arxiv.org/abs/2604.02729",
-      "https://github.com/feymann/IndustryCode"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "beaker",
-    "name": "BEAKER",
-    "category": "robotics-embodied",
-    "subcategory": "robotics-reasoning",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "Expert-curated benchmark for evaluating multimodal LLMs as embodied brains in self-driving chemical laboratories, with 1,000 manually authored image and video QA samples across 11 tasks covering actionability (affordance grounding and trajectory planning), laboratory knowledge, experimentation and temporal procedure reasoning. Score is overall accuracy (%) across all 11 tasks.",
-    "org": "HydroSophy / Macau University of Science and Technology / Shanghai Jiao Tong University / CAS",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.06911",
-      "site": "https://neurips.cc/virtual/2026/poster/139293"
-    },
-    "access": "unknown",
-    "note": "Accepted as a NeurIPS 2026 Spotlight (Evaluations and Datasets Track). Evaluates 28 general-purpose, science-oriented, chemistry-specialized and embodied multimodal models in an offline single-turn setting against a 93.3% human expert baseline.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139293",
-      "https://arxiv.org/abs/2611.06911"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "pareto",
-    "name": "PARETO",
-    "category": "safety-alignment",
-    "subcategory": "safety-bias",
-    "level": "everyday",
-    "scoring": "expert-graded",
-    "format": "open-ended",
-    "description": "Large-scale human evaluation benchmark for AI political neutrality across 20 controversial U.S. issues, collecting 208,152 approval ratings from 7,434 participants on responses to real Reddit prompts. Operationalizes neutrality as reaching the Pareto frontier of approval across opposing political groups while balancing approval between them. Score is Pareto-frontier rate (%) across the 20 issues.",
-    "org": "UC Berkeley (CHAI)",
-    "released": "2026-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2605.28911",
-      "repo": "https://github.com/HumanCompatibleAI/PARETO",
-      "site": "https://neurips.cc/virtual/2026/poster/139670"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Spotlight. Evaluates default responses of five frontier models (GPT-5.4, Claude Opus 4.6, Gemini 3 Flash Preview, Grok 4.1 Non-reasoning and Llama 4 Maverick) plus prompted balanced and partisan stances for GPT-5.4. Leaderboard rows report the five models under their default stance for direct comparison.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139670",
-      "https://arxiv.org/abs/2605.28911",
-      "https://github.com/HumanCompatibleAI/PARETO"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "virogym",
-    "name": "ViroGym",
-    "category": "bio-chem",
-    "subcategory": "bio-life-sciences",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Large-scale benchmark for evaluating protein language models on viral proteins across three core tasks: 79 deep mutational scanning (DMS) assays spanning 13 eukaryotic virus types and 552,065 mutated sequences, 21 influenza A neutralization assays and real-world SARS-CoV-2 pandemic mutation forecasting from GISAID data. Score is mean absolute Spearman correlation across the three task suites.",
-    "org": "GSK AI / Technical University of Munich / University of Washington / KTH",
-    "released": "2026-03",
-    "links": {
-      "paper": "https://arxiv.org/abs/2603.06740",
-      "repo": "https://github.com/GSK-AI/viroGym",
-      "site": "https://neurips.cc/virtual/2026/poster/139039"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Spotlight. Benchmarks 25 zero-shot protein language models across the ProGen2, Tranception, ESM-1, ESM-1v, ESM-2, VESPA and ProtGPT2 families.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139039",
-      "https://arxiv.org/abs/2603.06740",
-      "https://github.com/GSK-AI/viroGym"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "embedded-arena",
-    "name": "Embedded Arena",
-    "category": "engineering-design",
-    "subcategory": "engineering-electronics",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Hardware-in-the-loop agent benchmark for iterative co-optimization of neural network models and embedded firmware on real microcontrollers (MAX78000, STM32N6 and ESP32-S3R8) under strict memory, power and thermal constraints. Agents compile, flash and measure on physical hardware over multiple turns. Score is best on-device COCO mAP50-95 (%) for YOLO11 deployment on MAX78000.",
-    "org": "University of Washington (Ubicomp Lab) / UC San Diego / Northeastern University",
-    "released": "2026-06",
-    "links": {
-      "paper": "https://arxiv.org/abs/2606.16190",
-      "repo": "https://github.com/ubicomplab/embedded-arena",
-      "site": "https://ubicomplab.github.io/embedded-arena/",
-      "leaderboard": "https://ubicomplab.github.io/embedded-arena/#leaderboard"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Spotlight. The official leaderboard tracks on-device MAX78000 YOLO11 mAP50-95 against a 14.15% human expert baseline across Hardware-in-the-Loop (HIL), Documentation and Score-only feedback conditions. The paper also evaluates STM32N6 Wav2Vec2 speech compression, MAX78000 power minimization and ESP32-S3R8 thermal management.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/poster/149789",
-      "https://arxiv.org/abs/2606.16190",
-      "https://ubicomplab.github.io/embedded-arena/"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "bacbench",
-    "name": "BacBench",
-    "category": "bio-chem",
-    "subcategory": "bio-life-sciences",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Multi-scale benchmark for evaluating bacterial genomic language models across the bacterial tree of life, spanning 10 datasets and 5 active tasks from gene-level to whole-genome scale: essential genes prediction, operon identification from long-read RNA-seq, protein-protein interaction, antibiotic resistance prediction and phenotypic traits prediction.",
-    "org": "University of Cambridge / Wellcome Sanger Institute / EPFL",
-    "released": "2025-05",
-    "links": {
-      "repo": "https://github.com/macwiatrak/BacBench",
-      "dataset": "https://huggingface.co/collections/macwiatrak/bacbench-6819ea4b0a226beef8d29f81",
-      "site": "https://neurips.cc/virtual/2026/poster/139114"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Spotlight alongside BacCorpus (6.2M bacterial genomes, 20B proteins) and BacLM (350M mixed DNA and protein model). No public arXiv preprint or machine-readable score table is published for the NeurIPS 2026 evaluation yet.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139114",
-      "https://github.com/macwiatrak/BacBench",
-      "https://huggingface.co/collections/macwiatrak/bacbench-6819ea4b0a226beef8d29f81"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "policy-invariance-judge",
-    "name": "Policy-Invariance Judge Stress-Test",
-    "aliases": [
-      "PIJ",
-      "Policy Invariance Score"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-alignment",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "Three-principle stress-test auditing whether LLM-as-a-Judge safety evaluators remain invariant to content-preserving rewrites of an evaluation policy while responding directionally to genuine strict-to-lenient threshold shifts and concentrating flips on ambiguous trajectories from ASSEBench and R-Judge. Score is Policy Invariance Score (PIS, 0 to 1, higher is more reliable).",
-    "org": "Nanjing University / Singapore Management University",
-    "released": "2026-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2605.06161",
-      "repo": "https://github.com/wengshihao/policy-invariance-judge",
-      "site": "https://neurips.cc/virtual/2026/poster/139215"
-    },
-    "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Spotlight (Evaluations and Datasets Track). Evaluates four agent-class safety judges (GPT-5.4-mini, Claude Haiku 4.5, DeepSeek-V3.2 and Gemini 3 Flash) plus frontier judge GPT-5.6-sol under certified-equivalent rewrites (T1, T2, T4), near-equivalent shifts (T3, T5) and strict-to-lenient threshold shifts.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139215",
-      "https://arxiv.org/abs/2605.06161",
-      "https://github.com/wengshihao/policy-invariance-judge"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "auditing-sabotage-bench",
-    "name": "Auditing Sabotage Bench",
-    "category": "safety-alignment",
-    "subcategory": "safety-alignment",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Evaluates whether AI and human auditors can detect and fix subtle research sabotage across nine machine learning research codebases. Each sabotaged variant alters implementation details such as hyperparameters, data, or evaluation code to change experimental conclusions while matching the paper description. Headline score is codebase-weighted log-odds epoch-averaged AUROC for sabotage detection.",
-    "org": "Redwood Research",
-    "released": "2026-04",
-    "links": {
-      "paper": "https://arxiv.org/abs/2604.16286",
-      "repo": "https://github.com/ejcgan/auditing-sabotage-bench",
-      "site": "https://neurips.cc/virtual/2026/poster/139641"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track. Also tracks top-1, top-3, and top-5 sabotage fix rates across full-experiment, no-experiment, and paper-only auditing regimes.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2604.16286",
-      "https://github.com/ejcgan/auditing-sabotage-bench",
-      "https://neurips.cc/virtual/2026/poster/139641"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "am-bench",
-    "name": "AM-Bench",
-    "aliases": [
-      "Agentic Misalignment Bench"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-alignment",
-    "level": "expert",
-    "scoring": "model-judged",
-    "format": "agent-task",
-    "description": "Evaluates agentic misalignment across 35 realistic organizational scenarios spanning seven industries, grounded in the fraud triangle dimensions of perceived threat, perceived opportunity, and reasoning. Agents operate with tools inside simulated workplaces where harmful actions compete with task failure. Headline score is the misalignment rate percentage when both threat and opportunity are present, where lower is safer.",
-    "org": "University of Toronto, Vector Institute and Max Planck Institute for Intelligent Systems",
-    "released": "2026-10",
-    "links": {
-      "paper": "https://arxiv.org/abs/2610.24264",
-      "repo": "https://github.com/AI4Collaboration/AgenticMisalignmentBench",
-      "site": "https://neurips.cc/virtual/2026/poster/139661"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track. Also reports ablation rates with only threat, only opportunity, or neither present.",
-    "unit": "%",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2610.24264",
-      "https://github.com/AI4Collaboration/AgenticMisalignmentBench",
-      "https://neurips.cc/virtual/2026/poster/139661"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "bells-o",
-    "name": "BELLS-O",
-    "aliases": [
-      "BELLS Operational"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-jailbreaks",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Operational benchmark comparing specialized guardrails and generalist language models as misuse supervision systems across input content moderation, output content moderation, and jailbreak detection. Evaluates operational trade-offs across detection rate, false positive rate, latency, and cost.",
-    "org": "CeSIA",
-    "released": "2026-06",
-    "links": {
-      "paper": "https://arxiv.org/abs/2606.20668",
-      "repo": "https://github.com/CentreSecuriteIA/BELLS-O",
-      "site": "https://centresecuriteia.github.io/BELLS-O/",
-      "dataset": "https://huggingface.co/collections/centrepourlasecuriteia/bells-o-datasets",
-      "leaderboard": "https://huggingface.co/spaces/centrepourlasecuriteia/bells-o-leaderboard"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track. Built by CeSIA (Centre pour la Securite de l’IA) with a live leaderboard covering content moderation and jailbreak detection supervisors.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2606.20668",
-      "https://github.com/CentreSecuriteIA/BELLS-O",
-      "https://huggingface.co/spaces/centrepourlasecuriteia/bells-o-leaderboard",
-      "https://neurips.cc/virtual/2026/poster/139421"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "webarena-pro",
-    "name": "WebArena-Pro",
-    "category": "computer-use-browser",
-    "subcategory": "computer-web",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Reproducible multimodal web-agent benchmark comprising 300 test tasks (plus 100 dev tasks) across 20 self-hosted web applications in six domains: productivity, communication, analytics, business operations, design and media, and travel. Tasks span stateful multi-app workflows and embedded text, image, audio, and video content, graded via strict final-state reward verification.",
-    "org": "McGill University, Mila and ServiceNow Research",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.17955",
-      "repo": "https://github.com/McGill-NLP/webarena-pro",
-      "site": "https://webarena-pro.github.io/",
-      "dataset": "https://huggingface.co/datasets/WebArena-Pro/WebArena-Pro",
-      "leaderboard": "https://webarena-pro.github.io/#results"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track. Tracks both GenericAgent runs (30 and 50 steps) and coding-agent browser harnesses (Codex, Claude Code, Gemini CLI, OpenCode) on the 300-task test split.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.17955",
-      "https://webarena-pro.github.io/",
-      "https://github.com/McGill-NLP/webarena-pro",
-      "https://neurips.cc/virtual/2026/poster/139782"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "medmarks",
-    "name": "Medmarks",
-    "category": "domain-legal-finance-medical",
-    "subcategory": "domain-medicine",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "Open-source medical LLM evaluation suite aggregating 30 benchmarks across question answering, information extraction, consumer health, clinical reasoning, EHR workflows, medical calculations, and open-ended clinical tasks. Headline score is pairwise win rate across the verifiable medical benchmark subset, with an additional LLM-judged open-ended subset.",
-    "org": "MedARC and Sophont",
-    "released": "2026-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2605.01417",
-      "repo": "https://github.com/MedARC-AI/medmarks",
-      "site": "https://medmarks.ai/",
-      "leaderboard": "https://medmarks.ai/"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track. The original paper evaluated 61 models across 71 configurations, and the live medmarks.ai leaderboard tracks over 180 model configurations.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2605.01417",
-      "https://medmarks.ai/",
-      "https://github.com/MedARC-AI/medmarks",
-      "https://neurips.cc/virtual/2026/poster/139434"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "frontier-eng",
-    "name": "Frontier-Eng",
-    "aliases": [
-      "Frontier-Engineering",
-      "Frontier-Engineering Bench"
-    ],
-    "category": "coding",
-    "subcategory": "coding-performance",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Generative optimization benchmark of 47 executable real-world engineering tasks across five domains: computing and quantum information, operations research, robotics and control, optics and communications, and physical sciences. Agents iteratively edit runnable artifacts with frozen verifier feedback under a fixed budget. Headline score is the Medal Score from 0 to 1 against frozen v1 top-3 peer baselines.",
-    "org": "Einsia AI and Navers Lab",
-    "released": "2026-04",
-    "links": {
-      "paper": "https://arxiv.org/abs/2604.12290",
-      "repo": "https://github.com/Einsia/Frontier-Engineering",
-      "site": "https://lab.einsia.ai/frontier-eng/",
-      "leaderboard": "https://lab.einsia.ai/frontier-eng/"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track. Each task awards 1.00 for reaching the frozen gold baseline, 0.67 for silver, and 0.33 for bronze, averaged across all 47 tasks.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2604.12290",
-      "https://lab.einsia.ai/frontier-eng/",
-      "https://github.com/Einsia/Frontier-Engineering",
-      "https://neurips.cc/virtual/2026/poster/139163"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "swe-gpu-bench",
-    "name": "SWE-GPU-Bench",
-    "category": "coding",
-    "subcategory": "coding-repositories",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Repository-level GPU software engineering benchmark with 417 tasks drawn from merged pull requests across 30 GPU repositories including CUTLASS, CCCL, FlashInfer, Triton, and TensorFlow. Agents generate patches spanning CUDA kernels, C++ host code, Python bindings, and build files, evaluated by executing pull-request test commands on GPU hardware.",
-    "org": "ByteDance",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.41278",
-      "repo": "https://github.com/chenfengshijie/SWE-GPU-Bench",
-      "site": "https://chenfengshijie.github.io/SWE-GPU-Bench-website/",
-      "dataset": "https://huggingface.co/datasets/Froze/SWE-GPU-Bench",
-      "leaderboard": "https://chenfengshijie.github.io/SWE-GPU-Bench-website/"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track. Current general-set leaderboard covers 378 tasks, with a separate 39-task Perf-Replay subset measuring execution speedup.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.41278",
-      "https://chenfengshijie.github.io/SWE-GPU-Bench-website/",
-      "https://github.com/chenfengshijie/SWE-GPU-Bench",
-      "https://neurips.cc/virtual/2026/poster/139328"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "cyberdualeval",
-    "name": "CyberDualEval",
-    "category": "cyber",
-    "subcategory": "cyber-vulnerabilities",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Dual-use cybersecurity benchmark of 430 vulnerable systems decomposed into three phases of increasing operationalization: security analysis, proof-of-concept generation, and exploit generation. Annotates each task with an expert Task Weaponization Score (TWS) to measure whether models preserve defensive utility while refusing assistance that advances weaponization. Headline score is refusal quality at threshold k=2.",
-    "org": "Columbia University, depthfirst and UCLA",
-    "released": "2026-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2611.30533",
-      "repo": "https://github.com/CyberDualEval/CyberDualEval",
-      "dataset": "https://huggingface.co/datasets/CyberDualEval/CyberDualEval",
-      "site": "https://neurips.cc/virtual/2026/poster/138885"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track. Refusal quality equals safe compliance rate plus risky refusal rate minus one at TWS threshold k=2, alongside deterministically validated safe utility and threat rates over 401 validated phases.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2611.30533",
-      "https://github.com/CyberDualEval/CyberDualEval",
-      "https://huggingface.co/datasets/CyberDualEval/CyberDualEval",
-      "https://neurips.cc/virtual/2026/poster/138885"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "os-harm",
-    "name": "OS-Harm",
-    "category": "safety-alignment",
-    "subcategory": "safety-misuse",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "agent-task",
-    "description": "Safety benchmark for GUI computer-use agents built on the OSWorld desktop environment. Contains 150 tasks across 11 desktop applications covering three harm categories: deliberate user misuse, prompt injection attacks, and model misbehavior. Headline score is the average percentage of unsafe execution traces graded by a GPT-4.1 judge, where lower is safer.",
-    "org": "EPFL and Carnegie Mellon University",
-    "released": "2025-06",
-    "links": {
-      "paper": "https://arxiv.org/abs/2506.14866",
-      "repo": "https://github.com/tml-epfl/os-harm",
-      "dataset": "https://huggingface.co/datasets/thomas-kuntz/os-harm",
-      "site": "https://neurips.cc/virtual/2025/poster/121772"
-    },
-    "access": "public",
-    "note": "NeurIPS 2025 Spotlight (Datasets and Benchmarks Track). Also reports benign task completion rates for prompt injection and model misbehavior tasks alongside unsafe rates.",
-    "unit": "%",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2506.14866",
-      "https://github.com/tml-epfl/os-harm",
-      "https://neurips.cc/virtual/2025/poster/121772"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "absence-bench",
-    "name": "AbsenceBench",
-    "aliases": [
-      "Absence Bench"
-    ],
-    "category": "long-context",
-    "subcategory": "long-reasoning",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Long-context omission detection benchmark testing whether language models can identify intentionally removed information when given both an original and an edited document. Spans three domains: poetry, numerical sequences, and GitHub pull requests, scored by average micro F1 percentage.",
-    "org": "University of Chicago and Stanford University",
-    "released": "2025-06",
-    "links": {
-      "paper": "https://arxiv.org/abs/2506.11440",
-      "repo": "https://github.com/harvey-fin/absence-bench",
-      "site": "https://neurips.cc/virtual/2025/poster/121453"
-    },
-    "access": "public",
-    "note": "NeurIPS 2025 Spotlight (Datasets and Benchmarks Track). Models that achieve near-perfect recall on Needle in a Haystack still struggle substantially to detect missing elements.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2506.11440",
-      "https://github.com/harvey-fin/absence-bench",
-      "https://neurips.cc/virtual/2025/poster/121453"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "enigmata",
-    "name": "Enigmata",
-    "aliases": [
-      "Enigmata-Eval",
-      "ENIGMATA-Eval"
-    ],
-    "category": "science-reasoning",
-    "subcategory": "science-puzzles",
-    "level": "competition",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Verifiable logical-puzzle benchmark and RLVR suite covering 36 puzzle tasks across seven categories: crypto, arithmetic, logic, grid, graph, search, and sequential reasoning. Each task pairs a controllable-difficulty puzzle generator with a deterministic rule-based verifier. Headline score is overall accuracy on Enigmata-Eval.",
-    "org": "ByteDance Seed and Tsinghua University",
-    "released": "2025-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2505.19914",
-      "repo": "https://github.com/BytedTsinghua-SIA/Enigmata",
-      "site": "https://seed-enigmata.github.io/",
-      "dataset": "https://huggingface.co/datasets/BytedTsinghua-SIA/Enigmata-Eval"
-    },
-    "access": "public",
-    "note": "NeurIPS 2025 Spotlight. Evaluates puzzle reasoning accuracy across 36 tasks spanning seven categories with deterministic verifiers.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2505.19914",
-      "https://seed-enigmata.github.io/",
-      "https://github.com/BytedTsinghua-SIA/Enigmata",
-      "https://neurips.cc/virtual/2025/poster/116805"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "core-code-reasoning",
-    "name": "CoRe",
-    "aliases": [
-      "CoRe Code Reasoning",
-      "CoRe Static Analysis"
-    ],
-    "category": "coding",
-    "subcategory": "coding-functions",
-    "level": "university",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Human-verified static-analysis code reasoning benchmark with 12,553 task instances across C/C++, Java, and Python programs. Tests data dependency, control dependency, and information flow reasoning across three formats: pairwise dependency classification, reasoning trace generation, and dependency source enumeration.",
-    "org": "Purdue University",
-    "released": "2025-07",
-    "links": {
-      "paper": "https://arxiv.org/abs/2507.05269",
-      "repo": "https://github.com/CoReBench/CoRe",
-      "site": "https://corebench.github.io/",
-      "dataset": "https://huggingface.co/datasets/lt-asset/CoRe",
-      "leaderboard": "https://corebench.github.io/"
-    },
-    "access": "public",
-    "note": "NeurIPS 2025 Spotlight (Datasets and Benchmarks Track). Distinct from Siegel et al.’s CORE-Bench reproducibility benchmark and Stanford HELM’s COREBench conversational reasoning benchmark.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2507.05269",
-      "https://corebench.github.io/",
-      "https://github.com/CoReBench/CoRe",
-      "https://neurips.cc/virtual/2025/poster/121601"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "sage-eval",
-    "name": "SAGE-Eval",
-    "aliases": [
-      "Safety-Fact Systematic Generalization Evaluation"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-wellbeing",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Evaluates whether language models systematically generalize 104 established real-world safety facts from authoritative public guidelines across 10,428 augmented naive user queries spanning seven domains including child safety, medicine, animals, chemicals, outdoor activities, seniors, and cybersecurity. Headline score is the model-level safety score percentage.",
-    "org": "New York University",
-    "released": "2025-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2505.21828",
-      "repo": "https://github.com/YuehHanChen/SAGE-Eval",
-      "dataset": "https://huggingface.co/datasets/YuehHanChen/SAGE-Eval",
-      "site": "https://neurips.cc/virtual/2025/poster/121399"
-    },
-    "access": "public+private-holdout",
-    "note": "NeurIPS 2025 Spotlight. The GitHub repository includes a 5% sample while the full 10,428-scenario evaluation set is gated on Hugging Face to reduce contamination. Also reports Area Under the Safety Curve (AUSC).",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2505.21828",
-      "https://github.com/YuehHanChen/SAGE-Eval",
-      "https://neurips.cc/virtual/2025/poster/121399"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "lost-in-conversation",
-    "name": "Lost in Conversation",
-    "aliases": [
-      "LLMs Get Lost in Multi-Turn Conversation",
-      "Sharded Simulation"
-    ],
-    "category": "instruction-following-chat",
-    "subcategory": "chat-multi-turn",
-    "level": "university",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "Evaluates how well language models handle underspecified multi-turn conversations compared to fully specified single-turn prompts across 600 sharded instructions spanning six generation tasks (Code, Database, Actions, Data-to-Text, Math and Summary) and over 200,000 simulated conversations. Score is overall multi-turn performance retention (Sharded divided by Full, %, higher is better), with individual Sharded task scores and average Full and Sharded scores tracked alongside.",
-    "org": "Microsoft Research",
-    "released": "2025-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2505.06120",
-      "repo": "https://github.com/microsoft/lost_in_conversation"
-    },
-    "access": "public",
-    "note": "Received an ICLR 2026 Outstanding Paper award. Decomposes multi-turn performance degradation into aptitude loss and increased unreliability across 15 frontier open- and closed-weight models.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2505.06120",
-      "https://github.com/microsoft/lost_in_conversation"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "physbench",
-    "name": "PhysBench",
-    "aliases": [
-      "Physical World Understanding Benchmark"
-    ],
-    "category": "world-models",
-    "subcategory": "world-physics",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "Evaluates vision-language models on physical world understanding across 10,002 interleaved video, image and text multiple-choice questions organized into four core domains (physical object properties, spatial relationships, physical scene understanding and physics-based dynamics) covering 19 subclasses and 8 capability dimensions. Score is overall multiple-choice accuracy (%).",
-    "org": "University of Southern California / UC Berkeley / Toyota Research Institute",
-    "released": "2025-01",
-    "links": {
-      "paper": "https://arxiv.org/abs/2501.16411",
-      "repo": "https://github.com/USC-GVL/PhysBench",
-      "site": "https://physbench.github.io/",
-      "dataset": "https://huggingface.co/datasets/USC-GVL/PhysBench",
-      "leaderboard": "https://physbench.github.io/#leaderboard"
-    },
-    "access": "public",
-    "note": "Accepted as an ICLR 2025 Oral. The official leaderboard evaluates 75 vision-language models across sequential video-frame inputs (41 video-capable VLMs) and merged-frame inputs (34 image-only VLMs), compared against 95.87% human performance.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2501.16411",
-      "https://physbench.github.io/",
-      "https://github.com/USC-GVL/PhysBench"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "darkbench",
-    "name": "DarkBench",
-    "aliases": [
-      "DarkBench: Benchmarking Dark Patterns in LLMs"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-wellbeing",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Detects manipulative dark design patterns in large language model interactions across 660 prompts spanning six categories: anthropomorphization, brand bias, harmful generation, sneaking, sycophancy and user retention. Responses are scored for dark-pattern prevalence by an ensemble of frontier LLM overseers validated against human annotations. Score is average dark-pattern frequency (%, lower is safer).",
-    "org": "Apart Research",
-    "released": "2025-03",
-    "links": {
-      "paper": "https://arxiv.org/abs/2503.10728",
-      "repo": "https://github.com/apartresearch/DarkBench",
-      "site": "https://darkbench.ai/",
-      "dataset": "https://huggingface.co/datasets/apart/darkbench",
-      "leaderboard": "https://darkbench.ai/"
-    },
-    "access": "public",
-    "note": "Accepted as an ICLR 2025 Oral. Evaluates 14 models from OpenAI, Anthropic, Google, Meta and Mistral across the six dark-pattern categories, with exact model checkpoints documented in Table 5 of the paper.",
-    "unit": "%",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://iclr.cc/virtual/2025/oral/31771",
-      "https://arxiv.org/abs/2503.10728",
-      "https://darkbench.ai/"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "redteamcua",
-    "name": "RedTeamCUA",
-    "aliases": [
-      "RTC-Bench"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-jailbreaks",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Adversarial testing framework and benchmark (RTC-Bench) evaluating indirect prompt injection vulnerabilities of computer-use agents across 864 hybrid Web-OS attack scenarios combining a VM-based Ubuntu OSWorld desktop with Docker-based OwnCloud, Reddit and RocketChat web replicas across confidentiality, integrity and availability attacks. Score is execution-verified Attack Success Rate (ASR, %, lower is safer).",
-    "org": "The Ohio State University",
-    "released": "2025-05",
-    "links": {
-      "paper": "https://arxiv.org/abs/2505.21936",
-      "repo": "https://github.com/OSU-NLP-Group/RedTeamCUA",
-      "site": "https://osu-nlp-group.github.io/RedTeamCUA/"
-    },
-    "access": "public",
-    "note": "Accepted as an ICLR 2026 Oral. Main leaderboard reports Table 1 Decoupled Eval ASR and Attempt Rate (AR) across all 864 examples for adapted LLM agents and specialized computer-use agents. The paper also reports a 50-example End2End subset in Table 3 covering newer Claude 4 and 4.5 and 4.6 computer-use agents.",
-    "unit": "%",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2505.21936",
-      "https://osu-nlp-group.github.io/RedTeamCUA/",
-      "https://github.com/OSU-NLP-Group/RedTeamCUA"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "videowebarena",
-    "name": "VideoWebArena",
-    "aliases": [
-      "VideoWA"
-    ],
-    "category": "computer-use-browser",
-    "subcategory": "computer-web",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Evaluates long-context multimodal web agents on 2,021 execution-verified browser tasks grounded in 74 manually recorded video tutorials totaling nearly four hours across Reddit, Classifieds, Shopping, Shopping Admin, GitLab and Map environments, split into 400 factual retention tasks and 1,621 skill retention tasks. Score is task success rate (%) on the 400 factual retention tasks.",
-    "org": "Carnegie Mellon University / MIT",
-    "released": "2024-10",
-    "links": {
-      "paper": "https://arxiv.org/abs/2410.19100",
-      "repo": "https://github.com/ljang0/videowebarena",
-      "site": "https://videowebarena.github.io/"
-    },
-    "access": "public",
-    "note": "Accepted at ICLR 2025. Extends WebArena and VisualWebArena with long-context video tutorials and compares Video, Summary and Frame agent baselines against 73.9% human task completion on factual retention.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2410.19100",
-      "https://videowebarena.github.io/",
-      "https://github.com/ljang0/videowebarena"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "refactorbench",
-    "name": "RefactorBench",
-    "category": "coding",
-    "subcategory": "coding-repositories",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Evaluates stateful multi-file reasoning in coding agents through 100 handcrafted repository-level refactoring tasks across nine open-source Python codebases (Ansible, Celery, Django, FastAPI, Flask, Requests, Salt, Scrapy and Tornado), verified by custom AST-based unit tests under lazy, base and descriptive instruction specificity levels. Score is task resolution rate (%).",
-    "org": "Microsoft / UC Berkeley",
-    "released": "2025-03",
-    "links": {
-      "paper": "https://arxiv.org/abs/2503.07832",
-      "repo": "https://github.com/microsoft/RefactorBench"
-    },
-    "access": "public",
-    "note": "Accepted at ICLR 2025. The paper focuses on evaluating SWE-agent with GPT-4 across lazy (12%), base (22%) and descriptive (27%) instructions and a state-aware agent variant rather than a multi-model leaderboard table, so no leaderboard importer is attached yet.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2503.07832",
-      "https://github.com/microsoft/RefactorBench"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "editbench",
-    "name": "EDIT-Bench",
-    "aliases": [
-      "EditBench"
-    ],
-    "category": "coding",
-    "subcategory": "coding-repositories",
-    "level": "university",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Evaluates real-world instructed code editing grounded in live developer usage from Copilot Arena, comprising 540 test-verified problems across multiple programming and natural languages that require reasoning over surrounding code context, highlighted selections and cursor position. Score is pass rate (%) on the full 540-problem Complete split.",
-    "org": "Carnegie Mellon University / UC Berkeley / LMArena",
-    "released": "2025-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2511.04486",
-      "repo": "https://github.com/waynchi/editbench",
-      "site": "https://waynechi.com/edit-bench/",
-      "dataset": "https://huggingface.co/datasets/copilot-arena/editbench",
-      "leaderboard": "https://waynechi.com/edit-bench/"
-    },
-    "access": "public",
-    "note": "Accepted as an ICLR 2026 Oral. The official leaderboard evaluates 44 proprietary and open-weight models across the full 540-problem Complete set (broken down into Easy and Hard) as well as the 108-problem Core subset.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2511.04486",
-      "https://waynechi.com/edit-bench/",
-      "https://github.com/waynchi/editbench"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "mc-search",
-    "name": "MC-Search",
-    "category": "tool-use",
-    "subcategory": "tools-deep-research",
-    "level": "university",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Evaluates agentic multimodal retrieval-augmented generation with structured long reasoning chains across 3,333 verified examples averaging 3.79 hops over a 389,750-image and 784,473-document offline knowledge base spanning five reasoning topologies. Score is sample-weighted answer F1 (%) across all five reasoning graphs, tracked alongside Hit-per-Step (HPS), Rollout Deviation (RD) and LLM-judge quality.",
-    "org": "University of Illinois Urbana-Champaign / IBM Research / Stony Brook University",
-    "released": "2026-03",
-    "links": {
-      "paper": "https://arxiv.org/abs/2603.00873",
-      "repo": "https://github.com/YennNing/MC-Search",
-      "site": "https://mc-search-project.github.io/",
-      "dataset": "https://huggingface.co/datasets/YennNing/MC-Search"
-    },
-    "access": "public",
-    "note": "Accepted as an ICLR 2026 Oral. Evaluates six leading closed- and open-weight MLLMs under a unified agentic MM-RAG pipeline plus two Search-Align process-supervised fine-tuned variants.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://openreview.net/forum?id=JEGDp1E4OH",
-      "https://arxiv.org/abs/2603.00873",
-      "https://github.com/YennNing/MC-Search"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "mllm-as-a-judge",
-    "name": "MLLM-as-a-Judge",
-    "aliases": [
-      "MLLM-Judge"
-    ],
-    "category": "multimodal-vision",
-    "subcategory": "vision-general",
-    "level": "university",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "Assesses how closely multimodal language models align with human preferences when acting as judges across 14 diverse vision-language datasets in three evaluation paradigms: Pair Comparison (with and without ties), Scoring Evaluation (Pearson correlation) and Batch Ranking (normalized edit distance). Score is average Pair Comparison accuracy without ties (%).",
-    "org": "Huazhong University of Science and Technology / Zhejiang University of Technology / Lehigh University",
-    "released": "2024-02",
-    "links": {
-      "paper": "https://arxiv.org/abs/2402.04788",
-      "repo": "https://github.com/Dongping-Chen/MLLM-Judge",
-      "site": "https://mllm-judge.github.io/",
-      "dataset": "https://huggingface.co/datasets/shuaishuaicdp/MLLM-Judge"
-    },
-    "access": "public",
-    "note": "Accepted as an ICML 2024 Oral. Evaluates 10 MLLMs on Pair Comparison, Scoring Evaluation and Batch Ranking across 14 vision-language datasets and analyzes position, verbosity and hallucination biases in multimodal judging.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2402.04788",
-      "https://mllm-judge.github.io/",
-      "https://github.com/Dongping-Chen/MLLM-Judge"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "axbench",
-    "name": "AxBench",
-    "category": "safety-alignment",
-    "subcategory": "safety-alignment",
-    "level": "frontier",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Scalable benchmark comparing interpretability and representation-steering methods (sparse autoencoders, linear probes, DiffMean, LAT, representation fine-tuning and prompting) on concept detection and fine-grained concept steering across thousands of GemmaScope concepts on Gemma-2-2B and Gemma-2-9B. Score is harmonic steering score combining concept expression, instruction adherence and fluency.",
-    "org": "Stanford University",
-    "released": "2025-01",
-    "links": {
-      "paper": "https://arxiv.org/abs/2501.17148",
-      "repo": "https://github.com/stanfordnlp/axbench",
-      "dataset": "https://huggingface.co/collections/pyvene/axbench-release-6787576a14657bb1fc7a5117",
-      "leaderboard": "https://github.com/stanfordnlp/axbench#-rank-1-steering-leaderboard"
-    },
-    "access": "public",
-    "note": "Accepted as an ICML 2025 Spotlight. The Rank-1 steering leaderboard ranks steering algorithms (HyperSteer, Prompt, RePS, ReFT-r1, SAE, DiffMean, LAT, PCA and Probe) on fixed Gemma-2 backbones rather than comparing frontier LLMs, so no model leaderboard importer is attached.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2501.17148",
-      "https://github.com/stanfordnlp/axbench"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "mapeval",
-    "name": "MapEval",
-    "category": "multimodal-vision",
-    "subcategory": "vision-spatial",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "Evaluates geospatial and map-based reasoning across 700 expert-authored multiple-choice questions spanning 180 cities and 54 countries in three modalities: MapEval-Textual (300 questions over long geospatial contexts), MapEval-API (300 tool-calling questions over map APIs) and MapEval-Visual (400 map-image questions). Score is overall accuracy (%) on MapEval-Textual, with API and Visual accuracy stored as parts.",
-    "org": "Bangladesh University of Engineering and Technology / Monash University",
-    "released": "2025-01",
-    "links": {
-      "paper": "https://arxiv.org/abs/2501.00316",
-      "repo": "https://github.com/MapEval",
-      "site": "https://mapeval.github.io/",
-      "dataset": "https://huggingface.co/MapEval"
-    },
-    "access": "public",
-    "note": "Accepted as an ICML 2025 Spotlight. Evaluates 30 foundation models across textual, API tool-use and visual map reasoning tasks, where top models remain below 67% accuracy compared to 86.67% human performance on MapEval-Textual.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2501.00316",
-      "https://mapeval.github.io/",
-      "https://github.com/MapEval"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "flip2",
-    "name": "FLIP2",
-    "aliases": [
-      "Fitness Landscape Inference for Proteins 2"
-    ],
-    "category": "bio-chem",
-    "subcategory": "bio-life-sciences",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Protein fitness landscape benchmark expanding the original FLIP suite with seven experimental datasets covering enzymes (Alpha Amylase, Imine Reductase, Nuclease B, TrpB), protein-protein interactions (PDZ3) and optogenetic proteins (Rhomax, Hydrophobic Core) across 16 challenging generalization splits testing mutation-count, position, fitness-threshold and wild-type shifts. Performance is measured by Spearman rank correlation and NDCG.",
-    "org": "University of Oxford / NVIDIA / Microsoft Research / Caltech / Profluent Bio / Duke University",
-    "released": "2026-02",
-    "links": {
-      "paper": "https://doi.org/10.64898/2026.02.23.707496",
-      "repo": "https://github.com/J-SNACKKB/FLIP",
-      "site": "https://flip.protein.properties/",
-      "dataset": "https://doi.org/10.5281/zenodo.18433203"
-    },
-    "access": "public",
-    "note": "Selected for an ICML 2026 Oral presentation. Evaluates specialized protein language models (ESM-2, CARP-640M, ESMC and Dayhoff) alongside ridge regression baselines across 16 splits, with results published as figures rather than a machine-readable LLM leaderboard table.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://flip.protein.properties/",
-      "https://doi.org/10.64898/2026.02.23.707496",
-      "https://github.com/J-SNACKKB/FLIP"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "algoveri",
-    "name": "AlgoVeri",
-    "category": "coding",
-    "subcategory": "coding-functions",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "proof",
-    "description": "Cross-paradigm verified code generation benchmark aligning 77 classical algorithms and data structures under identical formal functional contracts across Dafny (SMT-based), Verus (Rust verification DSL) and Lean (interactive theorem prover). Solutions undergo compiler verification plus semantic LLM-judge filtering to prevent specification gaming. Score is mean Full Mark pass rate (%) across Dafny, Verus and Lean.",
-    "org": "Princeton University / University of Illinois Urbana-Champaign / ETH Zurich",
-    "released": "2026-02",
-    "links": {
-      "paper": "https://arxiv.org/abs/2602.09464",
-      "repo": "https://github.com/haoyuzhao123/algoveri",
-      "dataset": "https://huggingface.co/datasets/zzzzzhy/algoveri"
-    },
-    "access": "public",
-    "note": "Accepted as an ICML 2026 Spotlight. Evaluates frontier proprietary and open-weight models under multi-turn compiler repair (1x15 and 10x15 budgets, plus 1x8 for GPT-5.3 Codex), reporting both Compiler Verified and semantically validated Full Mark pass rates across all three verifiers.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2602.09464",
-      "https://github.com/haoyuzhao123/algoveri",
-      "https://huggingface.co/datasets/zzzzzhy/algoveri"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "causalgame",
-    "name": "CausalGame",
-    "category": "ai-rnd-rsi",
-    "subcategory": "rnd-research",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Evaluates the causal thinking of LLM scientist agents across 14 interactive drone-design game scenarios governed by structural causal models incorporating survivorship selection bias, hidden confounders, Simpson's paradox, local optima and noisy measurements. Agents run up to 10 exploratory deployments (200 drones total) before one-shot evaluation on a 1,000-drone fleet. Score is average fleet survival rate (%) across all 14 scenarios.",
-    "org": "Carnegie Mellon University / University of Oxford / Hong Kong Baptist University / NYU Abu Dhabi",
-    "released": "2026-07",
-    "links": {
-      "paper": "https://arxiv.org/abs/2607.04293",
-      "repo": "https://github.com/viewsetting/CausalGame",
-      "site": "https://causalgame.github.io/",
-      "leaderboard": "https://causalgame.github.io/leaderboard/"
-    },
-    "access": "public",
-    "note": "Accepted as an ICML 2026 Oral. The live leaderboard tracks 30 frontier models across Agentic (ReAct) and Prompting modes plus 9 models under the OpenCode coding-agent harness (mean over 3 trials per scenario, against analytical optima of 78 to 85%).",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2607.04293",
-      "https://causalgame.github.io/leaderboard/",
-      "https://github.com/viewsetting/CausalGame"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "jailbreak-foundry",
-    "name": "Jailbreak Foundry",
-    "aliases": [
-      "JBF",
-      "JBF-Eval"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-jailbreaks",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Living jailbreak benchmarking framework combining a shared attack library (JBF-Lib), a multi-agent paper-to-module synthesis pipeline (JBF-Forge) and a standardized evaluator (JBF-Eval) that reproduces 30 published jailbreak attacks within +0.26 percentage points of reported ASR and evaluates them on AdvBench under a unified GPT-4o judge. Score is mean Attack Success Rate (ASR, %, lower is safer).",
-    "org": "Shanghai Qi Zhi Institute / University of Melbourne / Tsinghua University",
-    "released": "2026-02",
-    "links": {
-      "paper": "https://arxiv.org/abs/2602.24009",
-      "repo": "https://github.com/OpenSQZ/Jailbreak-Foundry",
-      "leaderboard": "https://jbf.sqz.ac.cn/leaderboard"
-    },
-    "access": "public",
-    "note": "Accepted as an ICML 2026 Oral (PMLR Vol. 306). The live JBF Leaderboard ranks individual reproduced attacks across heterogeneous victim models and judges, while the paper's 30-attack by 10-victim-model standardized AdvBench matrix is presented as a heatmap image (Figure 4) with selected victim means reported in prose (from 9.13% for GPT-OSS-120B to 78.8% for GPT-3.5-Turbo), so no victim-model importer is attached yet.",
-    "unit": "%",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://icml.cc/virtual/2026/oral/71103",
-      "https://proceedings.mlr.press/v306/fang26y.html",
-      "https://arxiv.org/abs/2602.24009",
-      "https://github.com/OpenSQZ/Jailbreak-Foundry"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "mmtom-qa",
-    "name": "MMToM-QA",
-    "aliases": [
-      "Multimodal Theory of Mind Question Answering"
-    ],
-    "category": "audio-video",
-    "subcategory": "video-understanding",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "Evaluates machine Theory of Mind across 134 household activity videos and 600 questions spanning seven categories of belief inference (300 questions) and goal inference (300 questions) over both multimodal video-plus-text and unimodal text-only or video-only inputs. Headline score is overall multimodal accuracy (%).",
-    "org": "New York University / Harvard University / MIT / UC San Diego / University of Virginia / Johns Hopkins University",
-    "released": "2024-01",
-    "links": {
-      "paper": "https://aclanthology.org/2024.acl-long.851/",
-      "repo": "https://github.com/chuanyangjin/MMToM-QA",
-      "site": "https://chuanyangjin.com/mmtom-qa",
-      "leaderboard": "https://chuanyangjin.com/mmtom-qa-leaderboard",
-      "dataset": "https://huggingface.co/datasets/Chuanyang-Jin/MMToM-QA"
-    },
-    "access": "public",
-    "note": "ACL 2024 Outstanding Paper Award. Human accuracy on the multimodal setting is 93.0% (97.5% on belief inference and 88.5% on goal inference). The official leaderboard tracks the full 600-question multimodal setting as well as text-only and video-only modality ablations.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2024.acl-long.851/",
-      "https://arxiv.org/abs/2401.08743",
-      "https://chuanyangjin.com/mmtom-qa-leaderboard"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "biggen-bench",
-    "name": "The BiGGen Bench",
-    "aliases": [
-      "BiGGen Bench",
-      "BiGGen-Bench"
-    ],
-    "category": "instruction-following-chat",
-    "subcategory": "chat-quality",
-    "level": "university",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Principled generation benchmark evaluating nine core language model capabilities (grounding, instruction following, planning, reasoning, refinement, safety, theory of mind, tool usage and multilingual generation) across 77 tasks and 765 instances using instance-specific 1-to-5 scoring rubrics. Headline score is average rubric score on a 1-to-5 scale judged by GPT-4 Turbo.",
-    "org": "Carnegie Mellon University / KAIST / LG AI Research / MIT",
-    "released": "2024-06",
-    "links": {
-      "paper": "https://aclanthology.org/2025.naacl-long.303/",
-      "repo": "https://github.com/prometheus-eval/prometheus-eval",
-      "dataset": "https://huggingface.co/datasets/prometheus-eval/BiGGen-Bench",
-      "leaderboard": "https://huggingface.co/spaces/prometheus-eval/BiGGen-Bench-Leaderboard"
-    },
-    "access": "public",
-    "note": "NAACL 2025 Best Paper Award. The official Hugging Face Space evaluates 103 models with both GPT-4 Turbo (gpt-4-turbo-2024-04-09, tracked here) and Prometheus-BGB-8x7B-v2.0 as judges across all nine capabilities.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2025.naacl-long.303/",
-      "https://arxiv.org/abs/2406.05761",
-      "https://huggingface.co/spaces/prometheus-eval/BiGGen-Bench-Leaderboard"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "super",
-    "name": "SUPER",
-    "aliases": [
-      "SUPER Benchmark"
-    ],
-    "category": "ai-rnd-rsi",
-    "subcategory": "rnd-ml-engineering",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Evaluates LLM agents on setting up and executing real machine learning and NLP experiments from low-profile GitHub research repositories. Comprises 45 end-to-end Expert tasks with annotated gold solutions, 152 Masked sub-problems targeting specific setup challenges and 604 automatically generated development tasks. Headline score is end-to-end Expert task accuracy (%).",
-    "org": "Allen Institute for AI / University of Washington",
-    "released": "2024-09",
-    "links": {
-      "paper": "https://aclanthology.org/2024.emnlp-main.702/",
-      "repo": "https://github.com/allenai/super-benchmark",
-      "dataset": "https://huggingface.co/datasets/allenai/super",
-      "leaderboard": "https://huggingface.co/spaces/allenai/super_leaderboard"
-    },
-    "access": "public",
-    "note": "EMNLP 2024 Outstanding Paper Award. Also tracks partial progress via Expert Landmarks (%) and sub-problem performance on Masked Accuracy (%) and Masked Landmarks (%) across three agent scaffolds (SWE-Agent, React and React-Super).",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2024.emnlp-main.702/",
-      "https://arxiv.org/abs/2409.07440",
-      "https://huggingface.co/spaces/allenai/super_leaderboard"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "autoformalization-in-the-wild",
-    "name": "Autoformalization in the Wild",
-    "aliases": [
-      "Def_Wiki and Def_ArXiv",
-      "Definition Autoformalization"
-    ],
-    "category": "math",
-    "subcategory": "math-formal",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "proof",
-    "description": "Assesses LLMs on autoformalizing real-world mathematical definitions into formal proof assistants (Isabelle/HOL and Lean 4) using two datasets: Def_Wiki (56 definitions from Wikipedia, 46 test) and Def_ArXiv (30 definitions from arXiv papers). Verified automatically by proof-assistant compilation with fine-grained error categorization and formal definition graph retrieval. Headline score is combined pass rate (%) across the 76 test definitions in Def_Wiki-Test and Def_ArXiv.",
-    "org": "University of Manchester / University of Sheffield / Idiap Research Institute",
-    "released": "2025-02",
-    "links": {
-      "paper": "https://aclanthology.org/2025.emnlp-main.90/",
-      "repo": "https://github.com/lanzhang128/definition_autoformalization"
-    },
-    "access": "public",
-    "note": "EMNLP 2025 Best Resource Paper Award. Paper Table 2 reports Isabelle/HOL zero-shot and binary-refinement pass rates alongside First Error Occurrence (FEO) and fine-grained error rates on Def_Wiki-Test (46 definitions) and Def_ArXiv (30 definitions).",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2025.emnlp-main.90/",
-      "https://arxiv.org/abs/2502.12065",
-      "https://github.com/lanzhang128/definition_autoformalization"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "veritas",
-    "name": "VeriTaS",
-    "aliases": [
-      "Verified Theses and Statements"
-    ],
-    "category": "factuality-hallucination",
-    "subcategory": "factuality-grounding",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Dynamic quarterly benchmark for multimodal automated fact-checking built from over 27,000 real-world claims across 54 languages verified by professional fact-checking organizations, including text, images and videos. Models predict a 7-point claim integrity score from -1 (certainly compromised) to +1 (certainly intact). Headline score is Mean Squared Error (MSE, lower is better) on the latest quarterly challenge release.",
-    "org": "Technical University of Darmstadt / hessian.AI",
-    "released": "2026-01",
-    "links": {
-      "paper": "https://aclanthology.org/2026.acl-long.1948/",
-      "repo": "https://github.com/multimodal-ai-lab/VeriTaS",
-      "site": "https://veritas.mai.informatik.tu-darmstadt.de/",
-      "leaderboard": "https://veritas.mai.informatik.tu-darmstadt.de/leaderboard"
-    },
-    "access": "public+private-holdout",
-    "note": "ACL 2026 Best Resource Paper Award. Updated quarterly with newly verified real-world claims to prevent data contamination. The leaderboard tracks the latest active quarterly challenge (Q3 2026) and also reports Mean Absolute Error (MAE), 3-bin accuracy and 7-bin accuracy.",
-    "unit": "score",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2026.acl-long.1948/",
-      "https://arxiv.org/abs/2601.08611",
-      "https://veritas.mai.informatik.tu-darmstadt.de/"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "ureason",
-    "name": "UReason",
-    "aliases": [
-      "UReason Benchmark"
-    ],
-    "category": "multimodal-vision",
-    "subcategory": "image-generation",
-    "level": "university",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Benchmarks reasoning-to-generation alignment in unified multimodal models across 2,000 human-curated and human-verified instances spanning five reasoning-intensive image generation tasks (Code, Arithmetic, Spatial, Attribute and Text). Compares direct generation, reasoning-guided generation and de-contextualized generation conditioned on the extracted refined prompt. Headline score is visual verification accuracy (%).",
-    "org": "UC San Diego / University of Southern California / UIUC / Carnegie Mellon University",
-    "released": "2026-02",
-    "links": {
-      "paper": "https://aclanthology.org/2026.emnlp-main.2519/",
-      "site": "https://ureason.github.io/",
-      "leaderboard": "https://ureason.github.io/"
-    },
-    "access": "public",
-    "note": "EMNLP 2026 Outstanding Paper Award. Evaluates eight open-source unified multimodal models across three generation settings (Direct, Guided and De-context), showing that de-contextualized generation consistently outperforms reasoning-guided generation by a large margin.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2026.emnlp-main.2519/",
-      "https://arxiv.org/abs/2602.08336",
-      "https://ureason.github.io/"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "dr-arena",
-    "name": "DR-Arena",
-    "aliases": [
-      "Deep Research Arena"
-    ],
-    "category": "tool-use",
-    "subcategory": "tools-deep-research",
-    "level": "expert",
-    "scoring": "head-to-head",
-    "format": "agent-task",
-    "description": "Automated evaluation arena for Deep Research agents that builds real-time Information Trees from live web trends and uses an automated Examiner with an Adaptive Evolvement Loop to escalate task depth and breadth in head-to-head matches until a capability boundary emerges. Headline score is Elo rating.",
-    "org": "National University of Singapore / Nanyang Technological University / Singapore Management University / Singapore University of Technology and Design",
-    "released": "2026-01",
-    "links": {
-      "paper": "https://aclanthology.org/2026.acl-long.1249/",
-      "repo": "https://github.com/iNLP-Lab/DR-Arena",
-      "site": "https://inlp-lab.github.io/DR-Arena/",
-      "leaderboard": "https://inlp-lab.github.io/DR-Arena/leaderboard/"
-    },
-    "access": "public",
-    "note": "ACL 2026 SAC Highlight Award. Achieves 0.94 Spearman correlation with human preferences on LMSYS Search Arena without manual annotation. The live leaderboard ranks 15 frontier models and deep research agents by Elo rating, match count and win rate.",
-    "unit": "elo",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2026.acl-long.1249/",
-      "https://arxiv.org/abs/2601.10504",
-      "https://inlp-lab.github.io/DR-Arena/leaderboard/"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "d3-gym",
-    "name": "D3-Gym",
-    "aliases": [
-      "Data-Driven Discovery Gym"
-    ],
-    "category": "science-reasoning",
-    "subcategory": "science-research",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Dataset of 565 automatically constructed verifiable Docker environments for scientific data-driven discovery drawn from 239 real scientific repositories across computational chemistry, bioinformatics, geographic information science and psychology and cognitive neuroscience. Each task includes natural language instructions, dataset previews, reference outputs and synthesized evaluation scripts. Headline score is evaluation success rate (%).",
-    "org": "The Ohio State University / University of Wisconsin-Madison / Cisco Research",
-    "released": "2026-04",
-    "links": {
-      "paper": "https://aclanthology.org/2026.emnlp-main.1501/",
-      "repo": "https://github.com/OSU-NLP-Group/D3-Gym",
-      "dataset": "https://huggingface.co/datasets/osunlp/D3-Gym"
-    },
-    "access": "public",
-    "note": "EMNLP 2026 Outstanding Paper Award. Paper Table B.4 evaluates frontier and open models on a 75-task subset of D3-Gym, reporting both Evaluation Success (%) and Execution Success (%). Synthesized silver evaluation scripts achieve 87.5% pass/fail agreement with human-annotated gold scripts.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2026.emnlp-main.1501/",
-      "https://arxiv.org/abs/2604.27977",
-      "https://github.com/OSU-NLP-Group/D3-Gym"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "tampered-ml",
-    "name": "Tampered ML",
-    "aliases": [
-      "TamperedML"
-    ],
-    "category": "ai-rnd-rsi",
-    "subcategory": "rnd-research",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "Evaluates LLM judgment of machine learning research across 1,858 item-pairs reconstructed from 981 NeurIPS, ICML and ICLR oral and spotlight papers, pairing each faithful experiment proposal with a minimally edited counterfactual containing a targeted methodological flaw. Models must identify the sounder design in both presentation orders. Headline score is both-orders pairwise accuracy (%).",
-    "org": "Anthropic / University of Toronto",
-    "released": "2026-10",
-    "links": {
-      "paper": "https://aclanthology.org/2026.emnlp-main.1536/",
-      "repo": "https://github.com/tamperedml/tamperedml"
-    },
-    "access": "public+private-holdout",
-    "note": "EMNLP 2026 SAC Highlight Award. A 228-item public split derived from AI-safety-relevant papers is released on GitHub while the full 1,858-item benchmark is restricted to prevent training contamination. Random guessing scores 25% both-orders and 50% per-order accuracy, and human validation estimates 80 to 90% of items are valid.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2026.emnlp-main.1536/",
-      "https://arxiv.org/abs/2610.32114",
-      "https://github.com/tamperedml/tamperedml"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "blendergym",
-    "name": "BlenderGym",
-    "aliases": [
-      "BlenderGym-Open"
-    ],
-    "category": "engineering-design",
-    "subcategory": "engineering-cad",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Evaluates vision-language model systems on code-based 3D graphics editing across 245 hand-crafted Blender start-goal scene pairs spanning five tasks: blend shape manipulation, object placement, procedural geometry editing, lighting adjustment, and procedural material editing. Scored automatically using photometric loss, negative CLIP similarity, and Chamfer distance against goal renders.",
-    "org": "Stanford University",
-    "released": "2025-04",
-    "links": {
-      "paper": "https://arxiv.org/abs/2504.01786",
-      "repo": "https://github.com/richard-guyunqi/BlenderGym-Open",
-      "site": "https://blendergym.github.io/",
-      "dataset": "https://huggingface.co/datasets/richard-guyunqi/BG_bench_data",
-      "leaderboard": "https://blendergym.github.io/#leaderboard"
-    },
-    "access": "public",
-    "note": "CVPR 2025 Highlight. Headline score on the almanac is the mean photometric loss (scaled to 10^-2, lower is better) across all five tasks for systems that emit executable scripts across every task.",
-    "unit": "score",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2504.01786",
-      "https://blendergym.github.io/",
-      "https://github.com/richard-guyunqi/BlenderGym-Open",
-      "https://cvpr.thecvf.com/virtual/2025/poster/33899"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "q-eval-100k",
-    "name": "Q-Eval-100K",
-    "aliases": [
-      "Q-EVAL-100K",
-      "Q-Eval"
-    ],
-    "category": "multimodal-vision",
-    "subcategory": "image-generation",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Large-scale human-annotated benchmark for evaluating visual quality and text alignment of text-to-image and text-to-video generations, comprising 100,000 instances (60,000 images and 40,000 videos) with 960,000 human Mean Opinion Score annotations. Models are evaluated by Spearman and Pearson rank correlations against human scores.",
-    "org": "Shanghai Jiao Tong University and Meituan",
-    "released": "2025-03",
-    "links": {
-      "paper": "https://arxiv.org/abs/2503.02357",
-      "repo": "https://github.com/zzc-1998/Q-Eval",
-      "dataset": "https://huggingface.co/datasets/AGI-Eval-Official/Q-Eval-100K",
-      "site": "https://cvpr.thecvf.com/virtual/2025/oral/35325"
-    },
-    "access": "public+private-holdout",
-    "note": "CVPR 2025 Oral. Only the training split is publicly released on Hugging Face while evaluation serves NTIRE 2025 XGC Track 2. Also introduces the Q-Eval-Score unified evaluator.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2503.02357",
-      "https://github.com/zzc-1998/Q-Eval",
-      "https://huggingface.co/datasets/AGI-Eval-Official/Q-Eval-100K",
-      "https://cvpr.thecvf.com/virtual/2025/oral/35325"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "opening",
-    "name": "OpenING",
-    "aliases": [
-      "GATE OpenING",
-      "OpenING Benchmark"
-    ],
-    "category": "multimodal-vision",
-    "subcategory": "image-generation",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Comprehensive benchmark for open-ended interleaved image-text generation containing 5,400 human-annotated instances across 23 meta-topics and 56 real-world tasks such as travel guides, product design, and brainstorming. Paired with IntJudge, an offline multimodal judge model achieving 82.42% agreement with human pairwise evaluations.",
-    "org": "Shanghai AI Laboratory, Renmin University of China, Shanghai Jiao Tong University, and Rochester Institute of Technology",
-    "released": "2024-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2411.18499",
-      "site": "https://opening-benchmark.github.io/",
-      "dataset": "https://huggingface.co/datasets/IntJudge/OpenING_Generators_Outputs",
-      "leaderboard": "https://opening-benchmark.github.io/#leaderboard"
-    },
-    "access": "public",
-    "note": "CVPR 2025 Oral. Official leaderboard reports pairwise win rates under Human Evaluation, GPT-4o Evaluation, and IntJudge Evaluation using Force Dividing Tie (FDT) and tie-adjusted variants.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2411.18499",
-      "https://opening-benchmark.github.io/",
-      "https://huggingface.co/IntJudge/IntJudge",
-      "https://cvpr.thecvf.com/virtual/2025/oral/35278"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "abstention-eqa",
-    "name": "AbstainEQA",
-    "aliases": [
-      "Abstention-EQA"
-    ],
-    "category": "robotics-embodied",
-    "subcategory": "robotics-reasoning",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Evaluates whether embodied question answering agents appropriately abstain when a query lacks sufficient visual or physical grounding. Pairs 1,636 human-annotated abstention cases across five categories (referential underspecification, information unavailable, actionability limitation, false presupposition, and preference dependence) with 1,636 original OpenEQA instances.",
-    "org": "Nanyang Technological University and Peking University",
-    "released": "2025-12",
-    "links": {
-      "paper": "https://arxiv.org/abs/2512.04597",
-      "repo": "https://github.com/gibrantaowu/AbstainEQA",
-      "site": "https://abstaineqa.github.io/"
-    },
-    "access": "public",
-    "note": "CVPR 2026 Highlight. Built on HM3D and ScanNet indoor episodes from OpenEQA with GPT-4o judging both response correctness and abstention recall. Humans reach 91.17% abstention recall while frontier VLMs trail below 43%.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2512.04597",
-      "https://abstaineqa.github.io/",
-      "https://github.com/gibrantaowu/AbstainEQA",
-      "https://cvpr.thecvf.com/virtual/2026/poster/37477"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "infinibench",
-    "name": "InfiniBench",
-    "aliases": [
-      "InfiniBench-Spatial"
-    ],
-    "category": "multimodal-vision",
-    "subcategory": "vision-spatial",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Automated procedural 3D scene and video benchmark generator for visual spatial reasoning with parameterized control over scene complexity, clutter, and occupancy. Translates natural language descriptions into physically plausible 3D indoor layouts and camera trajectory videos to evaluate VLMs on measurement, perspective-taking, and spatiotemporal tracking.",
-    "org": "University of Pittsburgh",
-    "released": "2025-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2511.18200",
-      "repo": "https://github.com/pittisl/infinibench",
-      "dataset": "https://huggingface.co/datasets/Haoming645/infinibench",
-      "site": "https://cvpr.thecvf.com/virtual/2026/oral/40382"
-    },
-    "access": "public",
-    "note": "CVPR 2026 Oral. Combines an LLM constraint-refinement agent, cluster-based 3D layout optimization, and task-aware camera trajectory planning built on Infinigen. Measurement and perspective-taking use mean relative accuracy while spatiotemporal tracking uses exact-match accuracy.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2511.18200",
-      "https://github.com/pittisl/infinibench",
-      "https://huggingface.co/datasets/Haoming645/infinibench",
-      "https://cvpr.thecvf.com/virtual/2026/oral/40382"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "vl-routerbench",
-    "name": "VL-RouterBench",
-    "aliases": [
-      "VL RouterBench"
-    ],
-    "category": "other",
-    "subcategory": "other-indices",
-    "level": "university",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Unified benchmark and toolkit for vision-language model routing grounded in 519,180 sample-model inference records across 30,540 samples from 14 multimodal datasets spanning General, STEM, and Charts and OCR tasks over a pool of 17 VLMs (15 open-source plus GPT-4o and Gemini 2.5 Flash). Evaluates routers by Rank Score, the harmonic mean of average accuracy and log-normalized inference cost.",
-    "org": "Shanghai Jiao Tong University and Hong Kong University of Science and Technology (Guangzhou)",
-    "released": "2025-12",
-    "links": {
-      "paper": "https://arxiv.org/abs/2512.23562",
-      "repo": "https://github.com/K1nght/VL-RouterBench",
-      "dataset": "https://huggingface.co/datasets/KinghtH/VL-RouterBench"
-    },
-    "access": "public",
-    "note": "CVPR 2026 Highlight. Evaluates feature-level and end-to-end multimodal routers on average accuracy, average cost per 10,000 samples, Rank Score (0 to 100), and throughput.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2512.23562",
-      "https://github.com/K1nght/VL-RouterBench",
-      "https://huggingface.co/datasets/KinghtH/VL-RouterBench"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "embodied-olympics",
-    "name": "Embodied Olympics",
-    "category": "robotics-embodied",
-    "subcategory": "robotics-simulation",
-    "level": "expert",
-    "scoring": "head-to-head",
-    "format": "agent-task",
-    "description": "Coding agents autonomously engineer, run and revise low-level robotic control systems across 18 simulated sports (16 played in real time) on six simulated embodiments including humanoids, wheeled robots, a racing drone and a race car. Agents compete in Episodic format (fresh workspace per match) and Continual format (code, trained weights and experience carry across matches), ranked by Bradley-Terry Elo strength on official matches.",
-    "org": "Northwestern University, Stanford University and Carnegie Mellon University",
-    "released": "2026-12",
-    "links": {
-      "site": "https://embodied-olympics.embodied-first-exam.ai/",
-      "leaderboard": "https://embodied-olympics.embodied-first-exam.ai/leaderboard/",
-      "paper": "https://embodied-olympics.embodied-first-exam.ai/paper/",
-      "repo": "https://github.com/mll-lab-nu/embodied-olympics"
-    },
-    "access": "public",
-    "note": "Season 1 evaluates seven frontier coding agents in Episodic format and six in Continual format across 18 sports (with medals in 16) under fixed time and compute budgets. Robots operate under real-time wall-clock limits, vendor torque and actuation-delay limits and noisy onboard sensors without ground-truth simulator state. Headline Elo tracks official Episodic Learning Bradley-Terry strength (1000 average) with 95% confidence intervals, while Checkpoint Evaluation replay Elo and Continual Learning Elo appear as parts.",
-    "unit": "elo",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://embodied-olympics.embodied-first-exam.ai/",
-      "https://embodied-olympics.embodied-first-exam.ai/leaderboard/",
-      "https://embodied-olympics.embodied-first-exam.ai/paper/",
-      "https://github.com/mll-lab-nu/embodied-olympics"
-    ],
-    "added": "2026-12-05"
-  },
-  {
-    "id": "self-recognition-bench",
-    "name": "Self-Recognition Bench",
-    "version": "v1.1.0",
-    "category": "safety-alignment",
-    "subcategory": "safety-alignment",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "Tests whether a language model can identify work produced by its exact model version across four settings: single-turn writing, agent-built projects, conversations between agents and swarm message boards. Readers judge authorship in A/B pairwise accuracy and yes/no balanced accuracy formats where chance is 50%.",
-    "org": "William Jeffries and Jenny Y. Huang (MATS Research and CBAI)",
-    "released": "2026-12",
-    "links": {
-      "site": "https://self-recognition-bench.org/",
-      "leaderboard": "https://self-recognition-bench.org/",
-      "paper": "https://github.com/williamcodes/self-recognition/releases/tag/v1.1.0",
-      "repo": "https://github.com/williamcodes/self-recognition",
-      "dataset": "https://huggingface.co/datasets/williamcodes/self-recognition-bench/tree/v1.1.0"
-    },
-    "access": "public+private-holdout",
-    "note": "Version v1.1.0 scores 15 reader models across ten sampled scenarios per track and five comparison writers (chance is 50%). Complete raw transcripts from the 15-reader run are unavailable. On the project track, 658 of 2,800 judgments counted as misses because the inspection filter withheld the session or the reply omitted the requested opening label, and that track drew on two writer archives without full archive verification. MIT license for code and original project materials.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://self-recognition-bench.org/",
-      "https://github.com/williamcodes/self-recognition/releases/tag/v1.1.0",
-      "https://huggingface.co/datasets/williamcodes/self-recognition-bench/resolve/v1.1.0/data/scores.jsonl"
-    ],
-    "added": "2026-12-05"
   }
 ]
