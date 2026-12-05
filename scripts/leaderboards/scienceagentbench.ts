@@ -1,12 +1,14 @@
 // ScienceAgentBench tests whether agents can write programs for data-driven scientific tasks.
 // Table 3 gives success on the best of three attempts per task, with and without expert knowledge.
 // The results use the original benchmark evaluation preceding the 2026 verified split.
+// HAL (Princeton) also runs it on the same 102 tasks, scored by success rate, and its runs sit beside the paper's.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
 import { checked, grid, paperTables } from '../lib/boards/arxiv-span-tables.ts';
+import { withHal } from '../lib/boards/hal.ts';
 
 const url = 'https://arxiv.org/html/2410.05080';
-export default {
+const paper = {
   benchmark: 'scienceagentbench', static: 'paper', url, feed: url,
   terms: 'The authors publish Table 3 on arXiv. https://arxiv.org/abs/2410.05080',
   aliases: {
@@ -40,3 +42,4 @@ export default {
     return checked(rows, 34);
   },
 } satisfies Leaderboard;
+export default withHal(paper, 'scienceagentbench');
