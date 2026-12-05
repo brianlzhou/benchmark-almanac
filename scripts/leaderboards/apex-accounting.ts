@@ -1,7 +1,7 @@
 // APEX-Accounting: the primary ranking is mean rubric score (0-100), not full-task Pass@1.
 // Read every model/harness row from the official Next.js payload. Other pass metrics and intervals stay secondary.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { readLiveOrArchived } from '../lib/wayback.ts';
 const PAGE = 'https://www.mercor.com/apex/apex-accounting-leaderboard/';
 interface Run {model_name: string; model_id: string; company?: string; effort?: string; score: Record<string, Record<string, number>>; error?: Record<string, Record<string, number>>}
 const board: Leaderboard = {
@@ -19,7 +19,7 @@ const board: Leaderboard = {
  },
  aliases: {'Muse Wonder 1.0': 'muse-wonder'},
  async fetch() {
-  const html = await fetchText(PAGE);
+  const html = await readLiveOrArchived(board, PAGE);
   const payload = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
   if (!payload) throw new Error('Mercor Next.js payload missing');
   const data = JSON.parse(payload).props.pageProps;

@@ -2,7 +2,7 @@
 // Preserve every Pass@1 model/harness configuration, including the hidden Inspect board.
 // The source supplies confidence half-widths and, for some runs, sample counts.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { readLiveOrArchived } from '../lib/wayback.ts';
 const PAGE = 'https://www.mercor.com/apex/apex-swe-leaderboard/';
 interface Run {
   model_name: string; effort?: string; descriptors?: string[];
@@ -19,7 +19,7 @@ const board: Leaderboard = {
     meanScoreError: { name: 'Mean score confidence half-width', unit: '%' },
   },
   async fetch() {
-    const html = await fetchText(PAGE);
+    const html = await readLiveOrArchived(board, PAGE);
     const payload = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
     if (!payload) throw new Error('Mercor Next.js payload missing');
     const data = JSON.parse(payload).props.pageProps;

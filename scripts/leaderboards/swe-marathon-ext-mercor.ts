@@ -1,7 +1,7 @@
 // SWE-Marathon-Ext measures how much of a SaaS product an agent can build from a specification.
 // Read mean pass rate and the two grading suites from Mercor's own chart descriptions.
 import type { Leaderboard } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { readLiveOrArchived } from '../lib/wayback.ts';
 import { text } from '../lib/html.ts';
 
 const page = 'https://www.mercor.com/blog/swe-marathon-ext-can-ai-build-a-whole-saas-product/';
@@ -11,7 +11,7 @@ const board: Leaderboard = {
   terms: 'Mercor allows the blog in robots.txt. Its terms restrict scraping and copying at https://www.mercor.com/terms-of-service/.',
   reference: [harness], parts: { deterministic: 'Deterministic backend API', cua: 'Computer-use agent browser interface' },
   async fetch() {
-    const html = await fetchText(page);
+    const html = await readLiveOrArchived(board, page);
     const alts = [...html.matchAll(/<img\b[^>]*?\balt="([^"]*)"/g)].map(m => text(m[1]));
     const overall = alts.find(a => a.startsWith('SWE-Marathon-Ext leaderboard.'));
     const split = alts.find(a => a.includes("deterministic backend-API pass rate"));

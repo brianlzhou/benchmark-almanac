@@ -1,7 +1,7 @@
 // CoworkerBench (Mercor): 100 one-workday tasks with model coworkers.
 // Reads the public results page (pass@1, 95% intervals, pass@3, pass^3, cost per run and 8 workplace dimensions).
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { readLiveOrArchived } from '../lib/wayback.ts';
 import { text as htmlText } from '../lib/html.ts';
 
 const URL = 'https://coworkerbench.mercor.com/results/';
@@ -54,7 +54,7 @@ const board: Leaderboard = {
     note: 'Single-run pass rate against average API cost per workday task.',
   },
   async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchText(URL);
+    const html = await readLiveOrArchived(board, URL);
     const tblMatches = [...html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/gi)].map((m) => m[0]);
     if (tblMatches.length < 1) throw new Error('CoworkerBench: missing results table');
 
