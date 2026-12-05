@@ -2,7 +2,7 @@
 // Preserve every Mean Score model/harness configuration, on the current 400-task extended evaluation.
 // The source supplies confidence half-widths and, for some runs, sample counts.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { readLiveOrArchived } from '../lib/wayback.ts';
 const PAGE = 'https://www.mercor.com/apex/apex-v1-leaderboard/';
 interface Run {
   model_name: string; effort?: string; descriptors?: string[];
@@ -19,7 +19,7 @@ const board: Leaderboard = {
     passAt1Error: { name: 'Pass@1 confidence half-width', unit: '%' },
   },
   async fetch() {
-    const html = await fetchText(PAGE);
+    const html = await readLiveOrArchived(board, PAGE);
     const payload = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
     if (!payload) throw new Error('Mercor Next.js payload missing');
     const data = JSON.parse(payload).props.pageProps;

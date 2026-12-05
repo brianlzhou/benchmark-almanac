@@ -182,6 +182,12 @@ export interface Leaderboard {
    * user chose on 2026-11-26 to combine official boards with Kaggle's reruns this way, with each row's source shown.
    */
   sources?: Record<string, BoardSource>;
+  /**
+   * Set by `fetch()` when the site refused the read and the rows came from the page's newest Wayback Machine capture
+   * (scripts/lib/wayback.ts): the capture's day and address. The sync dates the board by the capture, and keeps the
+   * stored rows when the capture is no newer than they are.
+   */
+  archived?: { date: string; url: string };
   fetch(): Promise<LeaderboardRow[]>;
 }
 /** One part of a benchmark that a board scores on its own. */
