@@ -15,7 +15,7 @@
 //   --only runs one or more readers, even for sources not yet marked automated. --dry writes nothing and lists the finds.
 import { readJson, writeJson, dataPath, daysAgo, githubHeaders } from './lib/util.ts';
 import { FROM, TODAY, knownFind, byKey, touched, seen, storePath, stageB, makeReader, papersForCatalog, type Candidate, type Reader, type Store, type Tally } from './lib/discover/core.ts';
-import { hfDailyPapers, arxiv, openreview, neuripsVirtual, icmlVirtual, iclrVirtual, aclAnthology } from './lib/discover/papers.ts';
+import { hfDailyPapers, arxiv, openreview, neuripsVirtual, icmlVirtual, iclrVirtual, cvprVirtual, aclAnthology } from './lib/discover/papers.ts';
 import { ainews, zvi, importAi, epochSubstack, interconnects, semianalysis, dwarkesh, primeBlog } from './lib/discover/newsletters.ts';
 import { saveAudits } from './lib/discover/audits.ts';
 import { bluesky } from './lib/discover/social.ts';
@@ -42,6 +42,7 @@ const READERS: Record<string, { run: (r: Reader) => Promise<void>; seconds?: num
   'neurips-virtual': { run: neuripsVirtual, seconds: 180 },
   'icml-virtual': { run: icmlVirtual, seconds: 120 },
   'iclr-virtual': { run: iclrVirtual, seconds: 120 },
+  'cvpr-virtual': { run: cvprVirtual, seconds: 120 },
   'acl-anthology': { run: aclAnthology, seconds: 120 },
   'openreview-eval-track': { run: openreview, seconds: 120 },
   'epoch-hub': { run: epochHub, seconds: 150 },

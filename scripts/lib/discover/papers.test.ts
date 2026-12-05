@@ -1,4 +1,4 @@
-// Tests for paper feeds: arXiv queries, HF Daily Papers sweep boost, MiniConf (NeurIPS/ICML/ICLR) virtual HTML,
+// Tests for paper feeds: arXiv queries, HF Daily Papers sweep boost, MiniConf (NeurIPS/ICML/ICLR/CVPR) virtual HTML,
 // and ACL Anthology XML parsing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,6 +15,7 @@ import {
   hfPaperStageA,
   miniconfAttribution,
   parseAclAnthologyXml,
+  parseMiniconfAwardsHtml,
   parseMiniconfVirtualHtml,
   parseNeuripsVirtualHtml,
 } from './papers.ts';
@@ -59,7 +60,7 @@ test('extractMiniconfLocs discovers all satellite location slugs regardless of t
   assert.deepEqual(extractMiniconfLocs(html, 2025), ['san-diego', 'mexico-city']);
 });
 
-test('extractMiniconfTracks discovers spotlight and Evaluations & Datasets / Datasets & Benchmarks track slugs', () => {
+test('extractMiniconfTracks discovers spotlight, highlight, award-candidate, and eval track slugs', () => {
   const neurips2026 = `
     <a href="/virtual/2026/events/oral">Orals</a>
     <a href="/virtual/2026/events/spotlights-2026">Spotlights</a>
@@ -68,6 +69,8 @@ test('extractMiniconfTracks discovers spotlight and Evaluations & Datasets / Dat
   `;
   assert.deepEqual(extractMiniconfTracks(neurips2026, 2026), {
     spotlights: ['spotlights-2026'],
+    highlights: [],
+    awardCandidates: [],
     evalTracks: [{ slug: 'evaluations-datasets-2026', label: 'Evaluations & Datasets' }],
   });
 
@@ -77,6 +80,8 @@ test('extractMiniconfTracks discovers spotlight and Evaluations & Datasets / Dat
   `;
   assert.deepEqual(extractMiniconfTracks(neurips2025, 2025), {
     spotlights: ['spotlights-2025'],
+    highlights: [],
+    awardCandidates: [],
     evalTracks: [{ slug: 'datasets-benchmarks-2025', label: 'Datasets & Benchmarks' }],
   });
 
@@ -86,6 +91,22 @@ test('extractMiniconfTracks discovers spotlight and Evaluations & Datasets / Dat
   `;
   assert.deepEqual(extractMiniconfTracks(icml2026, 2026), {
     spotlights: ['2026spotlightposters'],
+    highlights: [],
+    awardCandidates: [],
+    evalTracks: [],
+  });
+
+  const cvpr2026 = `
+    <a href="/virtual/2026/events/Oral">Orals</a>
+    <a href="/virtual/2026/events/Highlights2026">Highlights</a>
+    <a href="/virtual/2026/events/AwardCandidates2026">Award Candidates</a>
+    <a href="/virtual/2026/events/ArtProgram2026">Art</a>
+    <a href="/virtual/2026/events/workshop">Workshops</a>
+  `;
+  assert.deepEqual(extractMiniconfTracks(cvpr2026, 2026), {
+    spotlights: [],
+    highlights: ['Highlights2026'],
+    awardCandidates: ['AwardCandidates2026'],
     evalTracks: [],
   });
 });
@@ -202,6 +223,24 @@ test('miniconfAttribution emits curated for Orals/Spotlights (reaching catalog i
   const spotHow = miniconfAttribution('ICML', { year: 2026, kind: 'spotlight', url: 'https://icml.cc/virtual/2026/poster/2' });
   assert.deepEqual(spotHow, { curated: { source: 'ICML 2026 Spotlight', url: 'https://icml.cc/virtual/2026/poster/2' } });
 
+  const cvprHighHow = miniconfAttribution('CVPR', {
+    year: 2026,
+    kind: 'highlight',
+    url: 'https://cvpr.thecvf.com/virtual/2026/poster/37679',
+  });
+  assert.deepEqual(cvprHighHow, {
+    curated: { source: 'CVPR 2026 Highlight', url: 'https://cvpr.thecvf.com/virtual/2026/poster/37679' },
+  });
+
+  const cvprAwardHow = miniconfAttribution('CVPR', {
+    year: 2026,
+    kind: 'award',
+    url: 'https://cvpr.thecvf.com/virtual/2026/poster/37703',
+  });
+  assert.deepEqual(cvprAwardHow, {
+    curated: { source: 'CVPR 2026 Award Candidate', url: 'https://cvpr.thecvf.com/virtual/2026/poster/37703' },
+  });
+
   const posterHow = miniconfAttribution('NeurIPS', {
     year: 2026,
     kind: 'poster',
@@ -227,8 +266,96 @@ test('miniconfAttribution emits curated for Orals/Spotlights (reaching catalog i
     decision: 'watch',
   };
   assert.ok(stageB({ ...baseCand, curated: [oralHow.curated!] }) >= 8);
+  assert.ok(stageB({ ...baseCand, curated: [cvprHighHow.curated!] }) >= 8);
+  assert.ok(stageB({ ...baseCand, curated: [cvprAwardHow.curated!] }) >= 8);
   assert.equal(stageB({ ...baseCand, feeds: [posterHow.feed!] }), 7);
   assert.ok(stageB({ ...baseCand, feeds: [posterHow.feed!, 'arxiv'] }) >= 8);
+});
+
+test('parseMiniconfAwardsHtml and dedupeMiniconfPapers handle CVPR Highlights and Award Candidates', () => {
+  const awardsHtml = `
+    <table>
+      <tr>
+        <td><div>Highlight</div></td>
+        <td>
+          <div class="displaycards" id="event-34077">
+            <div class="virtual-card">
+              <a class="small-title" href="/virtual/2025/poster/34077">VisionBench: Evaluating Multimodal Models</a>
+            </div>
+            <details>
+              <summary>Abstract</summary>
+              <div class="text-start p-4"><p>We introduce VisionBench, a benchmark evaluating 16 VLMs. Code: https://github.com/cv/visionbench.</p></div>
+            </details>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><div>Best Paper Award</div></td>
+        <td>
+          <div class="displaycards" id="event-35367">
+            <div class="virtual-card">
+              <a class="small-title" href="/virtual/2025/oral/35367">SpatialBench: 3D Reasoning Benchmark</a>
+            </div>
+            <details>
+              <summary>Abstract</summary>
+              <div class="text-start p-4">We introduce SpatialBench for 3D reasoning.</div>
+            </details>
+          </div>
+        </td>
+      </tr>
+    </table>
+  `;
+  const parsed = parseMiniconfAwardsHtml(awardsHtml, 'cvpr.thecvf.com', 'highlight', 2025);
+  assert.deepEqual(parsed, [
+    {
+      id: '34077',
+      year: 2025,
+      title: 'VisionBench: Evaluating Multimodal Models',
+      abstract: 'We introduce VisionBench, a benchmark evaluating 16 VLMs. Code: https://github.com/cv/visionbench.',
+      url: 'https://cvpr.thecvf.com/virtual/2025/poster/34077',
+      kind: 'highlight',
+    },
+    {
+      id: '35367',
+      year: 2025,
+      title: 'SpatialBench: 3D Reasoning Benchmark',
+      abstract: 'We introduce SpatialBench for 3D reasoning.',
+      url: 'https://cvpr.thecvf.com/virtual/2025/oral/35367',
+      kind: 'award',
+    },
+  ]);
+
+  // Award Candidate outranks Oral and Highlight when the same paper appears on multiple CVPR lists
+  const deduped = dedupeMiniconfPapers([
+    {
+      id: '37679',
+      year: 2026,
+      title: 'WorldBench: Evaluating World Models',
+      abstract: 'Highlight abstract.',
+      url: 'https://cvpr.thecvf.com/virtual/2026/poster/37679',
+      kind: 'highlight',
+    },
+    {
+      id: '40273',
+      year: 2026,
+      title: 'WorldBench: Evaluating World Models',
+      abstract: 'Oral abstract.',
+      url: 'https://cvpr.thecvf.com/virtual/2026/oral/40273',
+      kind: 'oral',
+    },
+    {
+      id: '37703',
+      year: 2026,
+      title: 'WorldBench — Evaluating World Models',
+      abstract: '',
+      url: 'https://cvpr.thecvf.com/virtual/2026/poster/37703',
+      kind: 'award',
+    },
+  ]);
+  assert.equal(deduped.length, 1);
+  assert.equal(deduped[0].kind, 'award');
+  assert.equal(deduped[0].id, '37703');
+  assert.equal(deduped[0].abstract, 'Oral abstract.');
 });
 
 test('cleanAbstractUrl and extractAbstractLinks strip trailing LaTeX braces and punctuation from repo and site URLs', () => {
@@ -285,4 +412,35 @@ test('parseAclAnthologyXml parses main volumes, skips tutorials/srw, and extract
     curated: { source: 'ACL 2026 Best Resource Paper', url: 'https://aclanthology.org/2026.acl-long.1/' },
   });
   assert.deepEqual(aclAttribution(papers[1]), { feed: 'ACL 2026' });
+});
+
+test('parseAclAnthologyXml strips <fixed-case> tags without inserting stray spaces in acronyms and preserves <par/> breaks', () => {
+  const xml = `
+    <collection id="2024.acl">
+      <volume id="long" type="proceedings">
+        <paper id="1">
+          <title><fixed-case>A</fixed-case>pp<fixed-case>W</fixed-case>orld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents</title>
+          <abstract>Interactive coding agents need realistic tests.<par/>We introduce <fixed-case>A</fixed-case>pp<fixed-case>W</fixed-case>orld, a benchmark for autonomous agents.</abstract>
+          <award>Best Resource Paper</award>
+        </paper>
+        <paper id="2">
+          <title><fixed-case>HSC</fixed-case>ode<fixed-case>C</fixed-case>omp: Benchmarking <fixed-case>ADEPT</fixed-case>-<fixed-case>SQL</fixed-case> and <fixed-case>LLM</fixed-case>s</title>
+          <abstract>We present <fixed-case>HSC</fixed-case>ode<fixed-case>C</fixed-case>omp for evaluating coding models.</abstract>
+        </paper>
+      </volume>
+    </collection>
+  `;
+  const papers = parseAclAnthologyXml(xml, 'acl', 2024);
+  assert.equal(papers.length, 2);
+  assert.equal(
+    papers[0].title,
+    'AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents',
+  );
+  assert.equal(
+    papers[0].abstract,
+    'Interactive coding agents need realistic tests. We introduce AppWorld, a benchmark for autonomous agents.',
+  );
+  assert.equal(papers[0].award, 'Best Resource Paper');
+  assert.equal(papers[1].title, 'HSCodeComp: Benchmarking ADEPT-SQL and LLMs');
+  assert.equal(papers[1].abstract, 'We present HSCodeComp for evaluating coding models.');
 });
