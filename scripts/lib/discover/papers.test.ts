@@ -1,7 +1,23 @@
-// Tests for paper feeds: arXiv queries, HF Daily Papers sweep boost, and NeurIPS Virtual HTML parsing.
+// Tests for paper feeds: arXiv queries, HF Daily Papers sweep boost, MiniConf (NeurIPS/ICML/ICLR) virtual HTML,
+// and ACL Anthology XML parsing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arxivQueries, hfPaperStageA, parseNeuripsVirtualHtml } from './papers.ts';
+import { stageB, type Candidate } from './core.ts';
+import {
+  aclAttribution,
+  arxivQueries,
+  cleanAbstractUrl,
+  conferenceYears,
+  dedupeMiniconfPapers,
+  extractAbstractLinks,
+  extractMiniconfLocs,
+  extractMiniconfTracks,
+  hfPaperStageA,
+  miniconfAttribution,
+  parseAclAnthologyXml,
+  parseMiniconfVirtualHtml,
+  parseNeuripsVirtualHtml,
+} from './papers.ts';
 
 test('arxivQueries includes a tight ARXIV_CORE secondary query for hidden-title benchmarks', () => {
   const qs = arxivQueries('2026-11-30', '2026-12-03');
@@ -25,7 +41,56 @@ test('hfPaperStageA promotes high-upvote sweep papers with an artifact link even
   assert.ok(hfPaperStageA(title, abs, 25, false) < 5);
 });
 
-test('parseNeuripsVirtualHtml extracts titles, links, and abstracts from Oral and Spotlight cards', () => {
+test('conferenceYears defaults to current and previous year and respects CONF_YEARS', () => {
+  assert.deepEqual(conferenceYears(2026, ''), [2026, 2025]);
+  assert.deepEqual(conferenceYears(2026, undefined), [2026, 2025]);
+  assert.deepEqual(conferenceYears(2026, '2024, 2026, 2025, 2024, nope'), [2026, 2025, 2024]);
+});
+
+test('extractMiniconfLocs discovers all satellite location slugs regardless of trailing path', () => {
+  const html = `
+    <a href="/virtual/2026/loc/sydney/calendar">Sydney</a>
+    <a href="/virtual/2026/loc/atlanta/events/oral">Atlanta</a>
+    <a href="/virtual/2026/loc/paris/events/evaluations-datasets-2026">Paris</a>
+    <a href="/virtual/2025/loc/san-diego/events/oral">San Diego 2025</a>
+    <a href="/virtual/2025/loc/mexico-city/calendar">Mexico City 2025</a>
+  `;
+  assert.deepEqual(extractMiniconfLocs(html, 2026), ['sydney', 'atlanta', 'paris']);
+  assert.deepEqual(extractMiniconfLocs(html, 2025), ['san-diego', 'mexico-city']);
+});
+
+test('extractMiniconfTracks discovers spotlight and Evaluations & Datasets / Datasets & Benchmarks track slugs', () => {
+  const neurips2026 = `
+    <a href="/virtual/2026/events/oral">Orals</a>
+    <a href="/virtual/2026/events/spotlights-2026">Spotlights</a>
+    <a href="/virtual/2026/loc/sydney/events/evaluations-datasets-2026">Evals</a>
+    <a href="/virtual/2026/events/workshop">Workshops</a>
+  `;
+  assert.deepEqual(extractMiniconfTracks(neurips2026, 2026), {
+    spotlights: ['spotlights-2026'],
+    evalTracks: [{ slug: 'evaluations-datasets-2026', label: 'Evaluations & Datasets' }],
+  });
+
+  const neurips2025 = `
+    <a href="/virtual/2025/events/spotlights-2025">Spotlights</a>
+    <a href="/virtual/2025/events/datasets-benchmarks-2025">D&B</a>
+  `;
+  assert.deepEqual(extractMiniconfTracks(neurips2025, 2025), {
+    spotlights: ['spotlights-2025'],
+    evalTracks: [{ slug: 'datasets-benchmarks-2025', label: 'Datasets & Benchmarks' }],
+  });
+
+  const icml2026 = `
+    <a href="/virtual/2026/events/oral">Orals</a>
+    <a href="/virtual/2026/events/2026spotlightposters">Spotlight Posters</a>
+  `;
+  assert.deepEqual(extractMiniconfTracks(icml2026, 2026), {
+    spotlights: ['2026spotlightposters'],
+    evalTracks: [],
+  });
+});
+
+test('parseNeuripsVirtualHtml and parseMiniconfVirtualHtml keep oral/poster cards and drop workshop cards', () => {
   const html = `
     <div class="card">
       <h3 class="event-title">
@@ -35,15 +100,189 @@ test('parseNeuripsVirtualHtml extracts titles, links, and abstracts from Oral an
         We introduce mRNABench, a benchmark evaluating 12 models. Code: https://github.com/bio/mrnabench.
       </div>
     </div>
+    <div class="card">
+      <h3 class="event-title">
+        <a href="/virtual/2026/workshop/999001">Workshop on Evaluating Something</a>
+      </h3>
+      <div class="abstract-text" id="abstract-999001">A workshop session.</div>
+    </div>
+    <div class="card">
+      <h3 class="event-title">
+        <a href="/virtual/2026/loc/atlanta/poster/139584">EvalTrackBench: Multimodal Benchmark</a>
+      </h3>
+      <div class="abstract-text" id="abstract-139584">Abstract for poster.</div>
+    </div>
   `;
-  const papers = parseNeuripsVirtualHtml(html, 'oral');
-  assert.deepEqual(papers, [
+  const neurips = parseNeuripsVirtualHtml(html, 'oral');
+  assert.deepEqual(neurips, [
     {
       id: '139560',
+      year: 2026,
       title: 'mRNABench: A curated benchmark for mRNA property prediction',
       abstract: 'We introduce mRNABench, a benchmark evaluating 12 models. Code: https://github.com/bio/mrnabench.',
       url: 'https://neurips.cc/virtual/2026/oral/139560',
       kind: 'oral',
     },
+    {
+      id: '139584',
+      year: 2026,
+      title: 'EvalTrackBench: Multimodal Benchmark',
+      abstract: 'Abstract for poster.',
+      url: 'https://neurips.cc/virtual/2026/loc/atlanta/poster/139584',
+      kind: 'oral',
+    },
   ]);
+
+  const icml = parseMiniconfVirtualHtml(html, 'icml.cc', 'spotlight');
+  assert.equal(icml.length, 2);
+  assert.equal(icml[0].url, 'https://icml.cc/virtual/2026/oral/139560');
+  assert.equal(icml[0].kind, 'spotlight');
+});
+
+test('dedupeMiniconfPapers deduplicates by normalized title preferring oral > spotlight > poster', () => {
+  const deduped = dedupeMiniconfPapers([
+    {
+      id: '101',
+      year: 2026,
+      title: 'AgentBench: Evaluating LLM Agents',
+      abstract: 'Long abstract from poster.',
+      url: 'https://neurips.cc/virtual/2026/poster/101',
+      kind: 'poster',
+      trackLabel: 'Evaluations & Datasets',
+    },
+    {
+      id: '102',
+      year: 2026,
+      title: 'AgentBench — Evaluating LLM Agents!',
+      abstract: 'Spotlight abstract.',
+      url: 'https://neurips.cc/virtual/2026/poster/102',
+      kind: 'spotlight',
+    },
+    {
+      id: '103',
+      year: 2026,
+      title: 'agentbench: evaluating llm agents',
+      abstract: '',
+      url: 'https://neurips.cc/virtual/2026/oral/103',
+      kind: 'oral',
+    },
+    {
+      id: '201',
+      year: 2026,
+      title: 'SpotBench: Another Benchmark',
+      abstract: 'Poster version.',
+      url: 'https://neurips.cc/virtual/2026/poster/201',
+      kind: 'poster',
+      trackLabel: 'Evaluations & Datasets',
+    },
+    {
+      id: '202',
+      year: 2026,
+      title: 'SpotBench: Another Benchmark',
+      abstract: 'Spotlight version.',
+      url: 'https://neurips.cc/virtual/2026/poster/202',
+      kind: 'spotlight',
+    },
+  ]);
+
+  assert.equal(deduped.length, 2);
+  const first = deduped.find((p) => p.id === '103');
+  assert.ok(first);
+  assert.equal(first.kind, 'oral');
+  assert.equal(first.abstract, 'Spotlight abstract.');
+  const second = deduped.find((p) => p.id === '202');
+  assert.ok(second);
+  assert.equal(second.kind, 'spotlight');
+});
+
+test('miniconfAttribution emits curated for Orals/Spotlights (reaching catalog in stageB) and feed for track posters', () => {
+  const oralHow = miniconfAttribution('NeurIPS', { year: 2026, kind: 'oral', url: 'https://neurips.cc/virtual/2026/oral/1' });
+  assert.deepEqual(oralHow, { curated: { source: 'NeurIPS 2026 Oral', url: 'https://neurips.cc/virtual/2026/oral/1' } });
+
+  const spotHow = miniconfAttribution('ICML', { year: 2026, kind: 'spotlight', url: 'https://icml.cc/virtual/2026/poster/2' });
+  assert.deepEqual(spotHow, { curated: { source: 'ICML 2026 Spotlight', url: 'https://icml.cc/virtual/2026/poster/2' } });
+
+  const posterHow = miniconfAttribution('NeurIPS', {
+    year: 2026,
+    kind: 'poster',
+    url: 'https://neurips.cc/virtual/2026/poster/3',
+    trackLabel: 'Evaluations & Datasets',
+  });
+  assert.deepEqual(posterHow, { feed: 'NeurIPS 2026 Evaluations & Datasets' });
+
+  const baseCand: Candidate = {
+    key: 'testbench',
+    name: 'TestBench',
+    title: 'TestBench: A New Benchmark',
+    url: 'https://neurips.cc/virtual/2026/oral/1',
+    first: '2026-12-05',
+    last: '2026-12-05',
+    feeds: [],
+    curated: [],
+    registries: [],
+    stageA: 7,
+    general: true,
+    niche: false,
+    score: 0,
+    decision: 'watch',
+  };
+  assert.ok(stageB({ ...baseCand, curated: [oralHow.curated!] }) >= 8);
+  assert.equal(stageB({ ...baseCand, feeds: [posterHow.feed!] }), 7);
+  assert.ok(stageB({ ...baseCand, feeds: [posterHow.feed!, 'arxiv'] }) >= 8);
+});
+
+test('cleanAbstractUrl and extractAbstractLinks strip trailing LaTeX braces and punctuation from repo and site URLs', () => {
+  assert.equal(cleanAbstractUrl('https://github.com/org/repo}'), 'https://github.com/org/repo');
+  assert.equal(cleanAbstractUrl('https://github.com/org/repo.}'), 'https://github.com/org/repo');
+  assert.equal(cleanAbstractUrl('https://mybench.github.io/}.'), 'https://mybench.github.io/');
+  assert.equal(cleanAbstractUrl('https://mybench.ai}{project}'), 'https://mybench.ai');
+
+  const abs =
+    'We introduce BraceBench. Code at \\url{https://github.com/myorg/brace-bench.git} and website at \\href{https://bracebench.ai/}{here}. See https://arxiv.org/abs/2605.12345}.';
+  assert.deepEqual(extractAbstractLinks(abs), {
+    repo: 'https://github.com/myorg/brace-bench',
+    site: 'https://bracebench.ai/',
+    arxiv: '2605.12345',
+  });
+});
+
+test('parseAclAnthologyXml parses main volumes, skips tutorials/srw, and extracts awards for curated attribution', () => {
+  const xml = `
+    <collection id="2026.acl">
+      <volume id="long" type="proceedings">
+        <paper id="1">
+          <title><fixed-case>L</fixed-case>ing<fixed-case>B</fixed-case>ench: Multilingual Reasoning Benchmark</title>
+          <abstract>We introduce LingBench, a benchmark evaluating 15 LLMs. Code: <url>https://github.com/nlp/lingbench}</url>.</abstract>
+          <award name="Best Resource Paper"/>
+        </paper>
+        <paper id="2">
+          <title>PlainBench: Another Evaluation Suite</title>
+          <abstract>We present PlainBench for evaluating language models.</abstract>
+        </paper>
+      </volume>
+      <volume id="tutorials" type="proceedings">
+        <paper id="1">
+          <title>Tutorial on Benchmarks</title>
+          <abstract>We introduce a tutorial benchmark overview.</abstract>
+        </paper>
+      </volume>
+    </collection>
+  `;
+  const papers = parseAclAnthologyXml(xml, 'acl', 2026);
+  assert.equal(papers.length, 2);
+  assert.deepEqual(papers[0], {
+    id: '2026.acl-long.1',
+    venue: 'acl',
+    venueLabel: 'ACL',
+    year: 2026,
+    volume: 'long',
+    title: 'LingBench: Multilingual Reasoning Benchmark',
+    abstract: 'We introduce LingBench, a benchmark evaluating 15 LLMs. Code: https://github.com/nlp/lingbench}.',
+    url: 'https://aclanthology.org/2026.acl-long.1/',
+    award: 'Best Resource Paper',
+  });
+  assert.deepEqual(aclAttribution(papers[0]), {
+    curated: { source: 'ACL 2026 Best Resource Paper', url: 'https://aclanthology.org/2026.acl-long.1/' },
+  });
+  assert.deepEqual(aclAttribution(papers[1]), { feed: 'ACL 2026' });
 });

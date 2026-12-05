@@ -1,8 +1,8 @@
-// Paper feeds: Hugging Face Daily Papers, the arXiv API, NeurIPS Virtual Orals/Spotlights, and the NeurIPS
-// Evaluations and Datasets track on OpenReview.
+// Paper feeds: Hugging Face Daily Papers, the arXiv API, MiniConf virtual proceedings (NeurIPS, ICML, ICLR),
+// ACL Anthology proceedings (ACL, EMNLP, NAACL, EACL), and the NeurIPS Evaluations and Datasets track on OpenReview.
 import { noteAudit } from './audits.ts';
 import { key, daysAgo } from '../util.ts';
-import { DAYS, FROM, TODAY, GENERAL, NICHE, SWEEP, stageA, paperName, isoDate, arxivId, githubRepo, type Reader } from './core.ts';
+import { DAYS, FROM, TODAY, GENERAL, NICHE, SWEEP, seen, stageA, paperName, isoDate, arxivId, githubRepo, type How, type Reader } from './core.ts';
 import { decode, stripTags } from './text.ts';
 
 const ARTIFACT_LINK = /https?:\/\/(?!arxiv\.org\/)(?:github\.com|huggingface\.co\/(?:datasets|spaces)|[a-z0-9.-]+\.[a-z]{2,}\/\S)/i;
@@ -117,109 +117,410 @@ export async function arxiv(r: Reader) {
   }
 }
 
-export interface NeuripsVirtualPaper {
+/** Years to scan for conference proceedings: defaults to [curYear, curYear - 1], overridable via CONF_YEARS=2024,2025,2026. */
+export function conferenceYears(curYear = Number(TODAY.slice(0, 4)), env = process.env.CONF_YEARS): number[] {
+  if (env?.trim()) {
+    const parsed = [
+      ...new Set(
+        env
+          .split(',')
+          .map((s) => Number(s.trim()))
+          .filter((y) => Number.isInteger(y) && y >= 2000 && y <= 2100),
+      ),
+    ].sort((a, b) => b - a);
+    if (parsed.length) return parsed;
+  }
+  return [curYear, curYear - 1];
+}
+
+/** Strips trailing punctuation and LaTeX closing braces (e.g. `\url{https://...}` or `\href{...}{...}`) from URLs. */
+export function cleanAbstractUrl(url: string): string {
+  return url.replace(/}.*$/, '').replace(/[)\]}>.,;:!?'"`]+$/, '');
+}
+
+const NON_PROJECT_SITE =
+  /^https?:\/\/(?:[\w-]+\.)?(?:arxiv\.org|openreview\.net|github\.com|neurips\.cc|icml\.cc|iclr\.cc|aclanthology\.org|doi\.org|creativecommons\.org|orcid\.org)(?:\/|$)/i;
+
+/** Extracts cleaned GitHub repo, project site, and arXiv ID from a conference paper abstract. */
+export function extractAbstractLinks(abstract: string): { repo?: string; site?: string; arxiv?: string } {
+  const urls = [...abstract.matchAll(/https?:\/\/[^\s<>"']+/g)].map((m) => cleanAbstractUrl(m[0])).filter(Boolean);
+  let repo: string | undefined;
+  let site: string | undefined;
+  for (const u of urls) {
+    if (!repo) {
+      const r = githubRepo(u);
+      if (r) {
+        repo = r;
+        continue;
+      }
+    }
+    if (!site && !NON_PROJECT_SITE.test(u) && /^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i.test(u)) {
+      site = u;
+    }
+  }
+  const arxiv = arxivId(abstract);
+  return { ...(repo ? { repo } : {}), ...(site ? { site } : {}), ...(arxiv ? { arxiv } : {}) };
+}
+
+export type MiniconfKind = 'oral' | 'spotlight' | 'poster';
+
+export interface MiniconfPaper {
   id: string;
+  year: number;
   title: string;
   abstract: string;
   url: string;
-  kind: 'oral' | 'spotlight';
+  kind: MiniconfKind;
+  trackLabel?: string;
 }
 
-/** Parses Oral and Spotlight paper cards from neurips.cc/virtual/<year>/events/* HTML pages (allowed by robots.txt). */
-export function parseNeuripsVirtualHtml(html: string, kind: 'oral' | 'spotlight' = 'oral'): NeuripsVirtualPaper[] {
+export type NeuripsVirtualPaper = MiniconfPaper;
+
+const KIND_RANK: Record<MiniconfKind, number> = { oral: 3, spotlight: 2, poster: 1 };
+
+const normalizeConfTitle = (title: string) =>
+  title
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+/** Extracts all satellite location slugs (e.g. sydney, atlanta, paris, san-diego, mexico-city) from a MiniConf page. */
+export function extractMiniconfLocs(html: string, year: number): string[] {
+  const locs = new Set<string>();
+  for (const m of html.matchAll(new RegExp(`/virtual/${year}/loc/([a-z0-9-]+)/`, 'gi'))) {
+    locs.add(m[1].toLowerCase());
+  }
+  return [...locs];
+}
+
+/** Discovers spotlight slugs and Evaluations & Datasets / Datasets & Benchmarks track slugs from MiniConf HTML. */
+export function extractMiniconfTracks(
+  html: string,
+  year: number,
+): { spotlights: string[]; evalTracks: { slug: string; label: string }[] } {
+  const spotlights: string[] = [];
+  const evalTracks: { slug: string; label: string }[] = [];
+  const seenSpot = new Set<string>();
+  const seenEval = new Set<string>();
+  for (const m of html.matchAll(new RegExp(`/virtual/${year}/(?:loc/[a-z0-9-]+/)?events/([a-z0-9-]+)`, 'gi'))) {
+    const slug = m[1];
+    const lo = slug.toLowerCase();
+    if (/spotlight/.test(lo) && !seenSpot.has(lo)) {
+      seenSpot.add(lo);
+      spotlights.push(slug);
+    } else if (/(?:evaluations?-datasets?|datasets?-benchmarks?)/.test(lo) && !seenEval.has(lo)) {
+      seenEval.add(lo);
+      const label = /evaluations?-datasets?/.test(lo) ? 'Evaluations & Datasets' : 'Datasets & Benchmarks';
+      evalTracks.push({ slug, label });
+    }
+  }
+  return { spotlights, evalTracks };
+}
+
+/**
+ * Parses Oral, Spotlight, and Track Poster paper cards from MiniConf /virtual/<year>/events/* HTML pages
+ * (allowed by robots.txt on neurips.cc, icml.cc, and iclr.cc; avoids disallowed /static/* paths).
+ * Restricts cards to /(oral|poster)/<id> links so workshop/tutorial/social cards are ignored.
+ */
+export function parseMiniconfVirtualHtml(
+  html: string,
+  host: string,
+  kind: MiniconfKind = 'oral',
+  year?: number,
+  trackLabel?: string,
+): MiniconfPaper[] {
   const abstracts = new Map<string, string>();
   for (const m of html.matchAll(/<div\b[^>]*class="abstract-text"[^>]*id="abstract-(\d+)"[^>]*>([\s\S]*?)<\/div>/gi)) {
     abstracts.set(m[1], decode(stripTags(m[2])).replace(/\s+/g, ' ').trim());
   }
-  const out: NeuripsVirtualPaper[] = [];
+  const out: MiniconfPaper[] = [];
   const seenIds = new Set<string>();
-  for (const m of html.matchAll(/<h3\b[^>]*class="event-title"[^>]*>\s*<a\b[^>]*href="(\/virtual\/\d{4}\/[^"]+\/(\d+))"[^>]*>([\s\S]*?)<\/a>/gi)) {
-    const [, path, id, rawTitle] = m;
+  for (const m of html.matchAll(
+    /<h3\b[^>]*class="event-title"[^>]*>\s*<a\b[^>]*href="(\/virtual\/(\d{4})\/(?:loc\/[a-z0-9-]+\/)?(?:oral|poster)\/(\d+))"[^>]*>([\s\S]*?)<\/a>/gi,
+  )) {
+    const [, path, hrefYear, id, rawTitle] = m;
     if (seenIds.has(id)) continue;
     seenIds.add(id);
     const title = decode(stripTags(rawTitle)).replace(/\s+/g, ' ').trim();
     if (!title) continue;
-    out.push({ id, title, abstract: abstracts.get(id) ?? '', url: `https://neurips.cc${path}`, kind });
+    out.push({
+      id,
+      year: year ?? Number(hrefYear),
+      title,
+      abstract: abstracts.get(id) ?? '',
+      url: `https://${host}${path}`,
+      kind,
+      ...(trackLabel ? { trackLabel } : {}),
+    });
   }
   return out;
 }
 
-/**
- * Unauthenticated reader for NeurIPS Oral and Spotlight papers via the robots.txt-allowed /virtual/<year>/events/*
- * HTML pages (neurips.cc/robots.txt disallows /static, so this avoids /static/virtual/data/*).
- */
-export async function neuripsVirtual(r: Reader) {
-  const curYear = Number(TODAY.slice(0, 4));
-  let year = curYear;
-  let oralHtml = '';
-  for (const y of [curYear, curYear - 1]) {
-    const html = await r.text(`https://neurips.cc/virtual/${y}/events/oral`, { timeout: 45_000, tries: 1 }).catch(() => '');
-    if (parseNeuripsVirtualHtml(html, 'oral').length > 0) {
-      year = y;
-      oralHtml = html;
-      break;
+/** Backward-compatible wrapper for parsing NeurIPS virtual program HTML pages. */
+export function parseNeuripsVirtualHtml(html: string, kind: MiniconfKind = 'oral', trackLabel?: string): NeuripsVirtualPaper[] {
+  return parseMiniconfVirtualHtml(html, 'neurips.cc', kind, undefined, trackLabel);
+}
+
+/** Deduplicates conference papers by normalized title (within each year), preferring oral > spotlight > poster. */
+export function dedupeMiniconfPapers(papers: MiniconfPaper[]): MiniconfPaper[] {
+  const byTitle = new Map<string, MiniconfPaper>();
+  for (const p of papers) {
+    const norm = `${p.year}:${normalizeConfTitle(p.title) || p.id}`;
+    const prev = byTitle.get(norm);
+    if (!prev) {
+      byTitle.set(norm, p);
+      continue;
+    }
+    const rNew = KIND_RANK[p.kind];
+    const rPrev = KIND_RANK[prev.kind];
+    if (rNew > rPrev || (rNew === rPrev && p.abstract.length > prev.abstract.length)) {
+      byTitle.set(norm, p.abstract ? p : { ...p, abstract: prev.abstract });
+    } else if (!prev.abstract && p.abstract) {
+      byTitle.set(norm, { ...prev, abstract: p.abstract });
     }
   }
-  if (!oralHtml) {
-    r.note(`no NeurIPS virtual program found for ${curYear} or ${curYear - 1}`);
+  return [...byTitle.values()];
+}
+
+/** Stage B attribution for MiniConf papers: Orals/Spotlights are curated; track posters remain a feed signal. */
+export function miniconfAttribution(confLabel: string, p: Pick<MiniconfPaper, 'year' | 'kind' | 'url' | 'trackLabel'>): How {
+  if (p.kind === 'oral' || p.kind === 'spotlight') {
+    const kindLabel = p.kind === 'oral' ? 'Oral' : 'Spotlight';
+    return { curated: { source: `${confLabel} ${p.year} ${kindLabel}`, url: p.url } };
+  }
+  return { feed: `${confLabel} ${p.year} ${p.trackLabel ?? 'Datasets & Benchmarks'}` };
+}
+
+interface MiniconfConfig {
+  host: string;
+  label: string;
+  seenKey: string;
+}
+
+/**
+ * Generalized unauthenticated reader for MiniConf virtual proceedings (NeurIPS, ICML, ICLR) via the
+ * robots.txt-allowed /virtual/<year>/events/* and /virtual/<year>/loc/<loc>/events/* HTML pages
+ * (all three hosts disallow /static, /search, and ?page= in robots.txt).
+ */
+export async function miniconfVirtual(r: Reader, cfg: MiniconfConfig) {
+  const years = conferenceYears();
+  const raw: MiniconfPaper[] = [];
+  const foundYears: number[] = [];
+
+  for (const year of years) {
+    if (r.signal.aborted) break;
+    const baseOralUrl = `https://${cfg.host}/virtual/${year}/events/oral`;
+    const oralHtml = await r.text(baseOralUrl, { timeout: 45_000, tries: 2 }).catch(() => '');
+    const oralCards = parseMiniconfVirtualHtml(oralHtml, cfg.host, 'oral', year);
+    if (!oralHtml || !oralCards.length) continue;
+
+    foundYears.push(year);
+    const locSlugs = extractMiniconfLocs(oralHtml, year);
+    const { spotlights, evalTracks } = extractMiniconfTracks(oralHtml, year);
+    // Some years (e.g. ICLR 2025) host /events/spotlight-posters without linking it in the oral page navbar.
+    const spotSlugs = spotlights.length ? spotlights : ['spotlight-posters', `spotlights-${year}`];
+
+    const pages: { url: string; kind: MiniconfKind; trackLabel?: string; html?: string }[] = [
+      { url: baseOralUrl, kind: 'oral', html: oralHtml },
+      ...spotSlugs.map((slug) => ({ url: `https://${cfg.host}/virtual/${year}/events/${slug}`, kind: 'spotlight' as const })),
+      ...evalTracks.map((t) => ({
+        url: `https://${cfg.host}/virtual/${year}/events/${t.slug}`,
+        kind: 'poster' as const,
+        trackLabel: t.label,
+      })),
+    ];
+    for (const loc of locSlugs) {
+      pages.push({ url: `https://${cfg.host}/virtual/${year}/loc/${loc}/events/oral`, kind: 'oral' });
+      for (const slug of spotSlugs) {
+        pages.push({ url: `https://${cfg.host}/virtual/${year}/loc/${loc}/events/${slug}`, kind: 'spotlight' });
+      }
+      for (const t of evalTracks) {
+        pages.push({
+          url: `https://${cfg.host}/virtual/${year}/loc/${loc}/events/${t.slug}`,
+          kind: 'poster',
+          trackLabel: t.label,
+        });
+      }
+    }
+
+    const fetchedUrls = new Set<string>();
+    for (const page of pages) {
+      if (r.signal.aborted) break;
+      if (fetchedUrls.has(page.url)) continue;
+      fetchedUrls.add(page.url);
+      const html = page.html ?? (await r.text(page.url, { timeout: 45_000, tries: 2 }).catch(() => ''));
+      if (!html) continue;
+      raw.push(...parseMiniconfVirtualHtml(html, cfg.host, page.kind, year, page.trackLabel));
+    }
+  }
+
+  const all = dedupeMiniconfPapers(raw);
+  if (!all.length) {
+    r.note(`no ${cfg.label} virtual program found for ${years.join(', ')}`);
     return;
   }
 
-  const locSlugs = new Set<string>();
-  for (const m of oralHtml.matchAll(new RegExp(`/virtual/${year}/loc/([a-z0-9-]+)/events/oral`, 'gi'))) locSlugs.add(m[1].toLowerCase());
-  const spotSlug =
-    oralHtml.match(new RegExp(`/virtual/${year}/(?:loc/[a-z0-9-]+/)?events/(spotlights?[-a-z0-9]*)`, 'i'))?.[1] ?? `spotlights-${year}`;
-
-  const pages: { url: string; kind: 'oral' | 'spotlight'; html?: string }[] = [
-    { url: `https://neurips.cc/virtual/${year}/events/oral`, kind: 'oral', html: oralHtml },
-    { url: `https://neurips.cc/virtual/${year}/events/${spotSlug}`, kind: 'spotlight' },
-  ];
-  for (const loc of locSlugs) {
-    pages.push({ url: `https://neurips.cc/virtual/${year}/loc/${loc}/events/oral`, kind: 'oral' });
-    pages.push({ url: `https://neurips.cc/virtual/${year}/loc/${loc}/events/${spotSlug}`, kind: 'spotlight' });
-  }
-
-  const byId = new Map<string, NeuripsVirtualPaper>();
-  const fetchedUrls = new Set<string>();
-  for (const p of pages) {
-    if (fetchedUrls.has(p.url)) continue;
-    fetchedUrls.add(p.url);
-    const html = p.html ?? (await r.text(p.url, { timeout: 45_000, tries: 1 }).catch(() => ''));
-    if (!html) continue;
-    for (const paper of parseNeuripsVirtualHtml(html, p.kind)) {
-      if (!byId.has(paper.id)) byId.set(paper.id, paper);
-    }
-  }
-
-  const all = [...byId.values()];
   r.read(all.length);
-  const ids = all.map((p) => `${year}:${p.id}`);
-  const added = new Set(await r.fresh('neuripsVirtual', ids, async () => []));
+  const seenId = (p: MiniconfPaper) => `${p.year}:${p.kind}:${p.id}`;
+  const ids = all.map(seenId);
+  const added = new Set(await r.fresh(cfg.seenKey, ids, async () => []));
   for (const p of all) {
-    if (!added.has(`${year}:${p.id}`)) continue;
-    const hasArtifact = ARTIFACT_LINK.test(p.abstract);
+    if (!added.has(seenId(p))) continue;
+    const links = extractAbstractLinks(p.abstract);
+    const hasArtifact = !!(links.repo || links.site || ARTIFACT_LINK.test(p.abstract));
     const a = stageA(p.title, p.abstract, hasArtifact);
     if (a < 5) continue;
     const name = paperName(p.title, p.abstract);
-    const repo = githubRepo((p.abstract.match(/https?:\/\/github\.com\/[\w.-]+\/[\w.-]+/) ?? [])[0]?.replace(/[.)]+$/, '') ?? '');
-    const ax = arxivId(p.abstract);
     r.add(
       {
-        key: ax ?? (key(name) || `neurips-${year}-${p.id}`),
+        key: links.arxiv ?? (key(name) || `${cfg.label.toLowerCase()}-${p.year}-${p.id}`),
         name,
         introduced: name !== p.title,
         title: p.title,
         url: p.url,
-        arxiv: ax,
-        repo,
+        arxiv: links.arxiv,
+        repo: links.repo,
         stageA: a,
         general: WIDE_GENERAL.test(`${p.title} ${p.abstract}`),
         niche: NICHE.test(`${p.title} ${p.abstract}`),
       },
-      { feed: `NeurIPS ${year} Virtual` },
+      miniconfAttribution(cfg.label, p),
     );
   }
-  r.remember('neuripsVirtual', ids);
+  const prior = (seen[cfg.seenKey] ?? []).filter((id) => /^\d{4}:(?:oral|spotlight|poster):/.test(id));
+  r.remember(cfg.seenKey, [...new Set([...prior, ...ids])]);
+}
+
+export async function neuripsVirtual(r: Reader) {
+  await miniconfVirtual(r, { host: 'neurips.cc', label: 'NeurIPS', seenKey: 'neuripsVirtual' });
+}
+
+export async function icmlVirtual(r: Reader) {
+  await miniconfVirtual(r, { host: 'icml.cc', label: 'ICML', seenKey: 'icmlVirtual' });
+}
+
+export async function iclrVirtual(r: Reader) {
+  await miniconfVirtual(r, { host: 'iclr.cc', label: 'ICLR', seenKey: 'iclrVirtual' });
+}
+
+export interface AclAnthologyPaper {
+  id: string;
+  venue: string;
+  venueLabel: string;
+  year: number;
+  volume: string;
+  title: string;
+  abstract: string;
+  url: string;
+  award?: string;
+}
+
+const ACL_VENUES: { slug: string; label: string }[] = [
+  { slug: 'acl', label: 'ACL' },
+  { slug: 'emnlp', label: 'EMNLP' },
+  { slug: 'naacl', label: 'NAACL' },
+  { slug: 'eacl', label: 'EACL' },
+];
+const ACL_MAIN_VOLUME = /^(?:main|long|short|demos?|industry)$/i;
+
+const xmlText = (s: string) => decode(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+
+/** Parses main proceedings papers (and awards) from official ACL Anthology XML files. */
+export function parseAclAnthologyXml(xml: string, venueSlug: string, year: number): AclAnthologyPaper[] {
+  const venueLabel = ACL_VENUES.find((v) => v.slug === venueSlug)?.label ?? venueSlug.toUpperCase();
+  const out: AclAnthologyPaper[] = [];
+  const seenIds = new Set<string>();
+
+  for (const vm of xml.matchAll(/<volume\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/volume>/gi)) {
+    const [, volId, volBody] = vm;
+    if (!ACL_MAIN_VOLUME.test(volId)) continue;
+    for (const pm of volBody.matchAll(/<paper\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/paper>/gi)) {
+      const [, paperId, paperBody] = pm;
+      const rawTitle = paperBody.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '';
+      const title = xmlText(rawTitle);
+      if (!title) continue;
+      const id = `${year}.${venueSlug}-${volId}.${paperId}`;
+      if (seenIds.has(id)) continue;
+      seenIds.add(id);
+      const rawAbs = paperBody.match(/<abstract>([\s\S]*?)<\/abstract>/i)?.[1] ?? '';
+      const abstract = xmlText(rawAbs);
+      const rawAward = paperBody.match(/<award\b[^>]*name="([^"]+)"/i)?.[1];
+      const award = rawAward ? xmlText(rawAward) : undefined;
+      out.push({
+        id,
+        venue: venueSlug,
+        venueLabel,
+        year,
+        volume: volId,
+        title,
+        abstract,
+        url: `https://aclanthology.org/${id}/`,
+        ...(award ? { award } : {}),
+      });
+    }
+  }
+  return out;
+}
+
+/** Stage B attribution for ACL Anthology: award papers are curated; regular main proceedings papers are a feed signal. */
+export function aclAttribution(p: Pick<AclAnthologyPaper, 'venueLabel' | 'year' | 'url' | 'award'>): How {
+  if (p.award) return { curated: { source: `${p.venueLabel} ${p.year} ${p.award}`, url: p.url } };
+  return { feed: `${p.venueLabel} ${p.year}` };
+}
+
+/**
+ * Unauthenticated reader for ACL, EMNLP, NAACL, and EACL main proceedings via the official ACL Anthology
+ * GitHub XML metadata repository (documented at https://aclanthology.org/faq/api/).
+ */
+export async function aclAnthology(r: Reader) {
+  const years = conferenceYears();
+  const all: AclAnthologyPaper[] = [];
+
+  for (const year of years) {
+    for (const venue of ACL_VENUES) {
+      if (r.signal.aborted) break;
+      const url = `https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/${year}.${venue.slug}.xml`;
+      const xml = await r.text(url, { timeout: 45_000, tries: 2 }).catch(() => '');
+      if (!xml) continue;
+      all.push(...parseAclAnthologyXml(xml, venue.slug, year));
+    }
+  }
+
+  if (!all.length) {
+    r.note(`no ACL Anthology proceedings found for ${years.join(', ')}`);
+    return;
+  }
+
+  r.read(all.length);
+  const seenId = (p: AclAnthologyPaper) => (p.award ? `${p.id}:award` : p.id);
+  const ids = all.map(seenId);
+  const added = new Set(await r.fresh('aclAnthology', ids, async () => []));
+  for (const p of all) {
+    if (!added.has(seenId(p))) continue;
+    const links = extractAbstractLinks(p.abstract);
+    const hasArtifact = !!(links.repo || links.site || ARTIFACT_LINK.test(p.abstract));
+    const a = stageA(p.title, p.abstract, hasArtifact);
+    if (a < 5) continue;
+    const name = paperName(p.title, p.abstract);
+    r.add(
+      {
+        key: links.arxiv ?? (key(name) || p.id),
+        name,
+        introduced: name !== p.title,
+        title: p.title,
+        url: p.url,
+        arxiv: links.arxiv,
+        repo: links.repo,
+        stageA: a,
+        general: WIDE_GENERAL.test(`${p.title} ${p.abstract}`),
+        niche: NICHE.test(`${p.title} ${p.abstract}`),
+      },
+      aclAttribution(p),
+    );
+  }
+  const prior = seen.aclAnthology ?? [];
+  r.remember('aclAnthology', [...new Set([...prior, ...ids])]);
 }
 
 /**
