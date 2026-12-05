@@ -505,6 +505,42 @@ export function boardUpdates(id: string): BoardUpdates | undefined {
   // a paper's table beside a live source still gains models from that source
   return { kind: board.static === 'paper' && !board.sources ? 'paper' : 'daily', last: board.retrieved, days };
 }
+
+// A board URL and a benchmark link name the same source when they match after the scheme, "www" and a .pdf or .html
+// ending, share an arXiv id or a proceedings paper's hash, share a GitHub repository, or one is a page inside the other.
+const linkKey = (u: string) =>
+  u.split('#')[0].split('?')[0].replace(/^https?:\/\/(www\.)?/, '').replace(/\.(pdf|html?)$/i, '').replace(/\/+$/, '').toLowerCase();
+const paperId = (u: string) => u.match(/(\d{4}\.\d{4,5})/)?.[1] ?? u.match(/\b([0-9a-f]{32})\b/)?.[1];
+const ghRepo = (u: string) => linkKey(u).match(/^(?:raw\.githubusercontent\.com|github\.com)\/([^/]+\/[^/]+)/)?.[1];
+function sameSource(a: string, b: string): boolean {
+  const [ka, kb] = [linkKey(a), linkKey(b)];
+  if (!ka || !kb) return false;
+  if (ka === kb || ka.startsWith(`${kb}/`) || kb.startsWith(`${ka}/`)) return true;
+  const [xa, xb] = [paperId(a), paperId(b)];
+  if (xa && xa === xb) return true;
+  const [ra, rb] = [ghRepo(a), ghRepo(b)];
+  return !!ra && ra === rb;
+}
+
+/**
+ * A benchmark that only one paper's results table scores: its board is that fixed table with no other source, and no
+ * launch post, system card or Epoch AI row reports it. `makers` is true when the table's link is one of the
+ * benchmark's own (its paper, repository or project page). False means we can't tell from the links: often the same
+ * paper at a later venue, sometimes another group's. Benchmark pages say so and /benchmarks/ filters on it. It goes
+ * away by itself once a lab, another board or Epoch AI scores the benchmark.
+ */
+export function onlyOnePaper(id: string): { makers: boolean } | undefined {
+  const board = LEADERBOARDS[id];
+  if (board?.static !== 'paper' || board.sources) return undefined;
+  if (!(lbByBench.get(id)?.length || sysByBench.get(id)?.length || unlistedByBench.get(id)?.length)) return undefined;
+  if (citesByBench.get(id)?.length || docCitesByBench.get(id)?.length) return undefined;
+  if (epochByBench.get(id)?.length || viaByBench.get(id)?.length || claimsByBench.get(id)?.length) return undefined;
+  // the records' evidence list (the paper, its later venues, the repo) isn't in the Benchmark type, which pages don't need
+  const b = benchById.get(id) as (Benchmark & { evidence?: unknown[] }) | undefined;
+  const own = [...Object.values(b?.links ?? {}), ...(b?.evidence ?? [])].filter((u): u is string => typeof u === 'string');
+  return { makers: own.some((u) => sameSource(board.url, u)) };
+}
+
 const citesByBench = groupBy(
   cards.flatMap((c) => c.results.map((r) => ({ card: c, result: r }))),
   (x) => x.result.benchmark,

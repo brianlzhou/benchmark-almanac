@@ -11,7 +11,7 @@ import { effortView, usd, costUnit } from '../../lib/effort.ts';
 import type { EntryView } from '../../lib/data.ts';
 import EffortChart from '../../components/EffortChart.astro';
 import { untested } from '../../lib/coverage.ts';
-import { host, unreadWhy } from '../../lib/unread.ts';
+import { boardLinkKind, boardLinkText, unreadWhy } from '../../lib/unread.ts';
 import ModelName from '../../components/ModelName.astro';
 import LabMark from '../../components/LabMark.astro';
 import AuthorsWords from '../../components/AuthorsWords.astro';
@@ -33,7 +33,7 @@ import LinkIcon from '../../components/LinkIcon.astro';
 import { makerParts, makerId, makers } from '../../lib/makers.ts';
 import { isArena } from '../../lib/counts.ts';
 import { familyOf } from '../../lib/reigns.ts';
-import { benchmarks, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardScores, systemScores, unlistedScores, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates } from '../../lib/data.ts';
+import { benchmarks, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardScores, systemScores, unlistedScores, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
 import { poolViews, aheadElsewhere, firstPast, newerClaims } from '../../lib/pools.ts';
 import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
@@ -150,6 +150,7 @@ const alsoRuns = Object.values(official?.sources ?? {});
 const alsoText = alsoRuns.length ? ` (with ${alsoRuns.map((o) => o.name).join(' and ')} runs)` : '';
 // whether the board still updates on its own: read daily, a paper's fixed table, or stopped when reads keep failing
 const updates = boardUpdates(b.id);
+const onePaper = onlyOnePaper(b.id);
 // a board a third party runs, such as Vals AI's MATH-500 board, goes by its runner's name, not as the benchmark's own
 const boardHost = official?.host;
 // a fixed table from the benchmark's paper, read like a board but never gaining newer models
@@ -310,7 +311,13 @@ const links = [
   },
   b.links?.paper && { kind: 'paper', href: b.links.paper, label: 'Paper', note: hostname(b.links.paper) },
   b.links?.dataset && { kind: 'dataset', href: b.links.dataset, label: 'Dataset', note: hostname(b.links.dataset) },
-  b.links?.leaderboard && { kind: 'leaderboard', href: b.links.leaderboard, label: 'Leaderboard', note: hostname(b.links.leaderboard) },
+  b.links?.leaderboard && {
+    kind: 'leaderboard',
+    href: b.links.leaderboard,
+    // a README or a paper's table doesn't update like a live board, so it isn't called one
+    label: boardLinkKind(b.links.leaderboard) === 'live' ? 'Leaderboard' : 'Results table',
+    note: hostname(b.links.leaderboard),
+  },
   b.links?.kaggle && b.links.kaggle !== b.links.leaderboard && { kind: 'leaderboard', href: b.links.kaggle, label: 'Kaggle leaderboard', note: 'kaggle.com' },
   b.links?.site && { kind: 'site', href: b.links.site, label: hostname(b.links.site) },
 ].filter(Boolean) as { kind: LinkKind; href: string; label: string; note?: string; volatile?: boolean }[];
@@ -639,6 +646,14 @@ const cite = {
                     </dd>
                   </div>
                 )}
+                {onePaper && (
+                  <div>
+                    <dt>Who has run it</dt>
+                    <dd>
+                      {onePaper.makers ? 'Only its makers, in their paper' : 'Only one paper’s results table'}{onePaper.makers && b.released && <span class="muted">, {longMonthYear(b.released)}</span>}
+                    </dd>
+                  </div>
+                )}
                 {s.refreshed && !(updates?.kind === 'stopped' && updates.last === s.refreshed) && (
                   <div>
                     <dt>Scores refreshed</dt>
@@ -711,7 +726,7 @@ const cite = {
           </div>
           {b.links?.leaderboard && (
             <a class="live" href={b.links.leaderboard}>
-              See the live leaderboard on {host(b.links.leaderboard)}
+              {boardLinkText(b.links.leaderboard)}
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
           )}
@@ -757,7 +772,7 @@ const cite = {
                         <>
                           {' '}A rating ranks a model only against others rated in the same arena at the same time, so these don’t show who leads.{' '}
                           {unreadWhy(b.links?.leaderboard) ?? ''}{' '}
-                          {b.links?.leaderboard && <a href={b.links.leaderboard}>See the live leaderboard on {host(b.links.leaderboard)}</a>}
+                          {b.links?.leaderboard && <a href={b.links.leaderboard}>{boardLinkText(b.links.leaderboard)}</a>}
                         </>
                       )}
                     </>

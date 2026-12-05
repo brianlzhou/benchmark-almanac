@@ -11,7 +11,7 @@ import { score as fmt, monthYear } from '../lib/format.ts';
 import { nextVersion } from '../lib/reigns.ts';
 import { issuesByBenchmark, unresolved, PROBLEMS } from '../lib/audits.ts';
 import { familySize } from '../lib/counts.ts';
-import { ADDED_FROM, METHOD_GROUP, STATUS, STATUS_RANK, FIRST_ROWS, earlier, vlabel, reviewTokens, citeTip, windowCounts, type Row } from '../lib/benchmark-table.ts';
+import { ADDED_FROM, METHOD_GROUP, STATUS, STATUS_RANK, FIRST_ROWS, runBy, earlier, vlabel, reviewTokens, citeTip, windowCounts, type Row } from '../lib/benchmark-table.ts';
 
 interface Props {
   rows: Row[];
@@ -44,6 +44,7 @@ const { rows, start } = Astro.props;
             data-status={s.status.replace(/ /g, '-')}
             data-added={addedWindows(s)}
             data-code={s.b.links?.repo ? 'yes' : ''}
+            data-runby={runBy(s)}
             data-review={reviewTokens([s.b.id, ...prev.map((p) => p.b.id)])}
             data-review-own={prev.length ? (reviewTokens([s.b.id]) ?? '') : undefined}
             data-text={[...(s.b.aliases ?? []), ...prev.map((p) => p.b.name), facetWords(s.b.id)].join(' ').trim().toLowerCase() || undefined}
