@@ -277,7 +277,7 @@ for (const r of boards.rows) {
 
 // the info column (scripts/sync-leaderboards.ts): what a board says about an entry beyond its score
 {
-  const INFO_KEYS = new Set(['submitter', 'agentOrg', 'verified', 'models', 'run', 'link', 'trials', 'low', 'high', 'open', 'license', 'params', 'source']);
+  const INFO_KEYS = new Set(['submitter', 'agentOrg', 'verified', 'models', 'run', 'link', 'trials', 'low', 'high', 'open', 'license', 'params', 'source', 'removed', 'seen']);
   const all = [...boards.rows, ...((boards as { others?: unknown[][] }).others ?? [])];
   for (const r of all) {
     if (r.length <= 9) continue;
@@ -291,7 +291,9 @@ for (const r of boards.rows) {
     for (const k of Object.keys(i)) if (!INFO_KEYS.has(k)) fail(`${at}: unknown info key ${k}`);
     if (i.models !== undefined && (!Array.isArray(i.models) || i.models.length < 2 || i.models.some((m) => typeof m !== 'string' || (!m.startsWith('~') && !modelIds.has(m)))))
       fail(`${at}: info.models must list two or more known model ids or ~names`);
-    if (i.run !== undefined && !/^\d{4}-\d\d-\d\d$/.test(String(i.run))) fail(`${at}: info.run is not a date`);
+    for (const k of ['run', 'removed', 'seen']) if (i[k] !== undefined && !/^\d{4}-\d\d-\d\d$/.test(String(i[k]))) fail(`${at}: info.${k} is not a date`);
+    // a row the board no longer lists (scripts/lib/removed.ts) carries both dates, the last sighting first
+    if ((i.removed === undefined) !== (i.seen === undefined) || (i.removed !== undefined && String(i.seen) > String(i.removed))) fail(`${at}: info.removed and info.seen must come together, seen first`);
     // a row from another source names one its board lists (scripts/lib/boards/kaggle.ts)
     if (i.source !== undefined && !(boards.boards as Record<string, { sources?: Record<string, unknown> }>)[String(r[0])]?.sources?.[String(i.source)]) fail(`${at}: info.source ${i.source} is not one of its board's sources`);
     if (i.link !== undefined && !/^https?:\/\/\S+$/.test(String(i.link))) fail(`${at}: info.link is not a web address`);

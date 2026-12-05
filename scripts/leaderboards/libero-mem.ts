@@ -17,5 +17,4 @@ export default vlaEvalHarnessBoard({
     t9: { source: 'task', sourceKey: 'T9', name: 'Task 9' },
     t10: { source: 'task', sourceKey: 'T10', name: 'Task 10' },
   },
-  minimum: 4,
 });

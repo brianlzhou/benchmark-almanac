@@ -51,7 +51,6 @@ export interface VlaBoardOptions {
   headlineSuite?: string;
   /** Static mapping of metric key to source key and plain English part label. */
   partSpecs: Record<string, VlaPartSpec>;
-  minimum: number;
 }
 
 let cached: Promise<VlaPayload> | null = null;
@@ -115,9 +114,8 @@ export function vlaEvalHarnessBoard(opts: VlaBoardOptions): Leaderboard {
         });
       }
 
-      if (rows.length < opts.minimum) {
-        throw new Error(`Expected at least ${opts.minimum} rows for ${opts.benchmark}, got ${rows.length}`);
-      }
+      // no minimum row count (the user's call on 2026-12-05): the harness file shrinks when it drops papers, and the
+      // sync keeps the rows it no longer lists, marked removed. A read with no rows still fails in the sync.
       return rows;
     },
   };

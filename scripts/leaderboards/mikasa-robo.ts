@@ -12,5 +12,4 @@ export default vlaEvalHarnessBoard({
     rememberColor5: { source: 'task', sourceKey: 'RememberColor5', name: 'Remember color 5' },
     rememberColor9: { source: 'task', sourceKey: 'RememberColor9', name: 'Remember color 9' },
   },
-  minimum: 10,
 });

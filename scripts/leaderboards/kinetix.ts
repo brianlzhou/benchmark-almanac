@@ -12,5 +12,4 @@ export default vlaEvalHarnessBoard({
     d3: { source: 'suite', sourceKey: 'd3', name: 'Delay 3' },
     d4: { source: 'suite', sourceKey: 'd4', name: 'Delay 4' },
   },
-  minimum: 8,
 });
