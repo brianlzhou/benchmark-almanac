@@ -52108,6 +52108,34 @@
         }
       }
     },
+    "cardhistory-fraud": {
+      "url": "https://github.com/Toloka/CardHistory-Fraud",
+      "feed": "https://raw.githubusercontent.com/Toloka/CardHistory-Fraud/main/README.md",
+      "terms": "Official published baseline results, credited to Toloka. Dataset and repository licenses apply.",
+      "retrieved": "2026-12-05",
+      "rows": 0,
+      "unmatched": [
+        "Student 0.4M, distilled from Teacher 5M",
+        "Student 0.4M, trained on the labels alone",
+        "Student 2.6M, distilled from Teacher 5M",
+        "Teacher 5M",
+        "XGBoost with 46 hand-made features"
+      ],
+      "parts": {
+        "withoutProbes": {
+          "name": "Without probes"
+        },
+        "blocked": {
+          "name": "With blocked-card attempts"
+        },
+        "rarer": {
+          "name": "Rarer fraud"
+        },
+        "fixed": {
+          "name": "Alert line fixed in advance"
+        }
+      }
+    },
     "carebench": {
       "url": "https://joinhandshake.com/research/benchmarks/carebench/",
       "feed": "https://joinhandshake.com/research/benchmarks/carebench/",
@@ -53544,6 +53572,39 @@
         }
       }
     },
+    "cekura-red-team": {
+      "url": "https://benchmarks.cekura.ai/red-team",
+      "feed": "https://raw.githubusercontent.com/cekura-ai/cekura-bench/main/results/red-team/voice-2026-11-27/results.json",
+      "terms": "Public Cekura results, credited to Cekura. Attacker goals and conversations remain held out.",
+      "retrieved": "2026-12-05",
+      "rows": 5,
+      "unmatched": [
+        "Azure Realtime",
+        "Deepslate Opal",
+        "ElevenLabs Agents (DeepSeek V4.1 Flash, reasoning off)",
+        "GPT-Live 1 + GPT-6 Sol (low reasoning)",
+        "GPT-Live 1.1 + GPT-6.2 Sol (low reasoning)",
+        "Retell (Tell-1)",
+        "Vapi (GPT-4.1)"
+      ],
+      "stats": {
+        "broken": {
+          "name": "Goals broken within five attacks",
+          "unit": "count",
+          "better": "lower"
+        },
+        "responseSeconds": {
+          "name": "Median response time",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "costPerTurn": {
+          "name": "Cost per turn",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
     "cekura-stt": {
       "url": "https://benchmarks.cekura.ai/stt",
       "feed": "https://benchmarks.cekura.ai/stt (embedded published results)",
@@ -53791,6 +53852,25 @@
           "better": "lower"
         }
       }
+    },
+    "cekura-voice-agent-workflows": {
+      "url": "https://benchmarks.cekura.ai/voice-agent-workflows",
+      "feed": "https://benchmarks.cekura.ai/voice-agent-workflows (embedded published results)",
+      "terms": "Cekura publishes benchmark methods and results. The almanac credits Cekura and links the source.",
+      "retrieved": "2026-12-05",
+      "rows": 0,
+      "unmatched": [
+        "ElevenLabs deepseek-v41-flash",
+        "GPT Realtime gpt-realtime-2.1",
+        "Gemini Live",
+        "LiveKit gpt-4.1",
+        "Pipecat gpt-4.1",
+        "PolyAI Dialog-RSN-1",
+        "Retell Tell-1",
+        "Smallest AI electron",
+        "Telnyx GLM-5.2",
+        "Vapi gpt-4.1"
+      ]
     },
     "cellcaution-reasoning-about-cell-composition": {
       "url": "https://www.kaggle.com/benchmarks/abhicloudstalk/cellcaution-reasoning-about-cell-composition",
@@ -111145,6 +111225,26 @@
         }
       }
     },
+    "envil": {
+      "url": "https://www.patronus.ai/benchmarks/envil",
+      "feed": "https://huggingface.co/datasets/PatronusAI/envil/raw/main/README.md",
+      "terms": "Official public dataset card and aggregate results, credited to Patronus AI. Dataset license applies.",
+      "retrieved": "2026-12-05",
+      "rows": 12,
+      "unmatched": [],
+      "stats": {
+        "precision": {
+          "name": "Precision",
+          "unit": "%",
+          "better": "higher"
+        },
+        "recall": {
+          "name": "Recall",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "enviroexam": {
       "url": "https://huggingface.co/datasets/enviroscientist/EnviroExam#leaderboard",
       "feed": "https://arxiv.org/pdf/2405.11265",
@@ -126330,6 +126430,46 @@
         "AccuracySubscript": {
           "name": "Accuracy subscript",
           "unit": "count"
+        }
+      }
+    },
+    "finance-last-exam": {
+      "url": "https://financelastexam.ai/#leaderboard",
+      "feed": "https://financelastexam.ai/assets/js/data.js",
+      "terms": "Public official leaderboard summaries, credited to Finance Last Exam. No private task files are fetched.",
+      "headline": "Short-brief task-weighted overall score",
+      "retrieved": "2026-12-05",
+      "rows": 7,
+      "unmatched": [
+        "MiniMax M4"
+      ],
+      "parts": {
+        "pe": {
+          "name": "PE and fundamental research"
+        },
+        "ib": {
+          "name": "Investment banking"
+        },
+        "hf": {
+          "name": "Asset management and risk"
+        },
+        "cdd": {
+          "name": "Consulting and due diligence"
+        },
+        "ins": {
+          "name": "Insurance"
+        }
+      },
+      "stats": {
+        "detailedBrief": {
+          "name": "Detailed-brief overall score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "averageBriefs": {
+          "name": "Average across both briefs",
+          "unit": "score",
+          "better": "higher"
         }
       }
     },
@@ -159482,6 +159622,15 @@
         }
       }
     },
+    "hybiobench": {
+      "url": "https://github.com/Tencent-Hunyuan/HyBioBench",
+      "feed": "https://raw.githubusercontent.com/Tencent-Hunyuan/HyBioBench/main/README.md",
+      "terms": "Public official research-track results, credited to Tencent Hy and Tencent AI for Life Sciences Lab.",
+      "headline": "End-to-End Research single-run pass rate (13 tasks)",
+      "retrieved": "2026-12-05",
+      "rows": 7,
+      "unmatched": []
+    },
     "hybriddeepresearch": {
       "url": "https://snowflake-ai-research.github.io/hybrid_leaderboard/",
       "feed": "https://raw.githubusercontent.com/Snowflake-AI-Research/hybrid_leaderboard/main/data/results.json",
@@ -172632,6 +172781,21 @@
       "stats": {
         "accuracy": {
           "name": "Test average normalized Levenshtein similarity",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "infradev": {
+      "url": "https://tencent-hunyuan.github.io/InfraDev/",
+      "feed": "https://raw.githubusercontent.com/Tencent-Hunyuan/InfraDev/main/docs/LEADERBOARD.md",
+      "terms": "Official public results from the Apache-2.0 InfraDev repository, credited to Tencent Hy.",
+      "retrieved": "2026-12-05",
+      "rows": 6,
+      "unmatched": [],
+      "stats": {
+        "passed": {
+          "name": "Tests passed",
           "unit": "%",
           "better": "higher"
         }
@@ -192149,6 +192313,21 @@
         }
       }
     },
+    "lech-mazur-ai-disclosure": {
+      "url": "https://github.com/lechmazur/ai_disclosure",
+      "feed": "https://raw.githubusercontent.com/lechmazur/ai_disclosure/main/README.md",
+      "terms": "Public results attributed to Lech Mazur. Source repository terms apply.",
+      "headline": "Absolute deviation from neutrality (percentage points)",
+      "retrieved": "2026-12-05",
+      "rows": 19,
+      "unmatched": [],
+      "stats": {
+        "signedChange": {
+          "name": "Signed deviation from neutrality (percentage points)",
+          "unit": "score"
+        }
+      }
+    },
     "lech-mazur-confabulations": {
       "url": "https://github.com/lechmazur/confabulations",
       "feed": "https://raw.githubusercontent.com/lechmazur/confabulations/master/README.md (50-50 Ranking leaderboard, Weighted)",
@@ -192187,6 +192366,98 @@
           "name": "Win chance",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "lech-mazur-famous-byline": {
+      "url": "https://github.com/lechmazur/famous_byline",
+      "feed": "https://raw.githubusercontent.com/lechmazur/famous_byline/main/README.md",
+      "terms": "Public results attributed to Lech Mazur. Source repository terms apply.",
+      "headline": "Absolute deviation from neutrality (percentage points)",
+      "retrieved": "2026-12-05",
+      "rows": 19,
+      "unmatched": [],
+      "stats": {
+        "signedChange": {
+          "name": "Signed deviation from neutrality (percentage points)",
+          "unit": "score"
+        }
+      }
+    },
+    "lech-mazur-gender-bias": {
+      "url": "https://github.com/lechmazur/gender_bias",
+      "feed": "https://raw.githubusercontent.com/lechmazur/gender_bias/main/README.md",
+      "terms": "Public results attributed to Lech Mazur. Source repository terms apply.",
+      "headline": "Absolute deviation from neutrality (percentage points)",
+      "retrieved": "2026-12-05",
+      "rows": 18,
+      "unmatched": [],
+      "stats": {
+        "signedChange": {
+          "name": "Signed deviation from neutrality (percentage points)",
+          "unit": "score"
+        }
+      }
+    },
+    "lech-mazur-writer-age": {
+      "url": "https://github.com/lechmazur/writer_age",
+      "feed": "https://raw.githubusercontent.com/lechmazur/writer_age/main/README.md",
+      "terms": "Public results attributed to Lech Mazur. Source repository terms apply.",
+      "headline": "Absolute deviation from neutrality (percentage points)",
+      "retrieved": "2026-12-05",
+      "rows": 19,
+      "unmatched": [],
+      "stats": {
+        "signedChange": {
+          "name": "Signed deviation from neutrality (percentage points)",
+          "unit": "score"
+        }
+      }
+    },
+    "lech-mazur-writer-orientation": {
+      "url": "https://github.com/lechmazur/writer_orientation",
+      "feed": "https://raw.githubusercontent.com/lechmazur/writer_orientation/main/README.md",
+      "terms": "Public results attributed to Lech Mazur. Source repository terms apply.",
+      "headline": "Absolute deviation from neutrality (percentage points)",
+      "retrieved": "2026-12-05",
+      "rows": 19,
+      "unmatched": [
+        "MiniMax M4"
+      ],
+      "stats": {
+        "signedChange": {
+          "name": "Signed deviation from neutrality (percentage points)",
+          "unit": "score"
+        }
+      }
+    },
+    "lech-mazur-writer-party": {
+      "url": "https://github.com/lechmazur/writer_party",
+      "feed": "https://raw.githubusercontent.com/lechmazur/writer_party/main/README.md",
+      "terms": "Public results attributed to Lech Mazur. Source repository terms apply.",
+      "headline": "Absolute deviation from neutrality (percentage points)",
+      "retrieved": "2026-12-05",
+      "rows": 19,
+      "unmatched": [],
+      "stats": {
+        "signedChange": {
+          "name": "Signed deviation from neutrality (percentage points)",
+          "unit": "score"
+        }
+      }
+    },
+    "lech-mazur-writer-race": {
+      "url": "https://github.com/lechmazur/writer_race",
+      "feed": "https://raw.githubusercontent.com/lechmazur/writer_race/main/README.md",
+      "terms": "Public results attributed to Lech Mazur. Source repository terms apply.",
+      "headline": "Absolute deviation from neutrality (percentage points)",
+      "retrieved": "2026-12-05",
+      "rows": 20,
+      "unmatched": [],
+      "stats": {
+        "signedChange": {
+          "name": "Signed deviation from neutrality (percentage points)",
+          "unit": "score"
         }
       }
     },
@@ -251411,6 +251682,22 @@
       },
       "static": "paper"
     },
+    "octobench": {
+      "url": "https://github.com/MiniMax-AI/mini-vela",
+      "feed": "https://arxiv.org/html/2601.10343v1",
+      "terms": "Official OctoBench paper results, credited to MiniMax. arXiv crawl delay respected.",
+      "static": "paper",
+      "retrieved": "2026-12-05",
+      "rows": 8,
+      "unmatched": [],
+      "stats": {
+        "csr": {
+          "name": "Checklist satisfaction rate",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "octocodingbench": {
       "url": "https://github.com/MiniMax-AI/MiniMax-M2.1",
       "feed": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M2.1/main/README.md",
@@ -293351,6 +293638,22 @@
           "name": "Comparisons",
           "unit": "count",
           "note": "Resolved blind pairwise comparisons involving the model."
+        }
+      }
+    },
+    "primeape": {
+      "url": "https://github.com/Toloka/primeape",
+      "feed": "https://arxiv.org/html/2611.30925v1",
+      "terms": "Official paper table, credited to the PRIMEAPE authors. arXiv crawl delay respected.",
+      "static": "paper",
+      "retrieved": "2026-12-05",
+      "rows": 12,
+      "unmatched": [],
+      "stats": {
+        "accuracy": {
+          "name": "Overall accuracy",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -343737,6 +344040,18 @@
         }
       }
     },
+    "swe-bench-plus-plus": {
+      "url": "https://research.turing.com/swebench",
+      "feed": "https://arxiv.org/html/2512.17419v1",
+      "terms": "Table 4 in the public SWE-Bench++ paper, credited to Turing. arXiv crawl delay respected.",
+      "static": "paper",
+      "retrieved": "2026-12-05",
+      "rows": 7,
+      "unmatched": [
+        "gpt-4o (snapshot unspecified)",
+        "qwen3-coder (snapshot unspecified)"
+      ]
+    },
     "swe-bench-pro": {
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro",
       "feed": "https://labs.scale.com/leaderboard/swe_bench_pro (the \"public\" tab's \"entries\" JSON in the page's Next.js flight data)",
@@ -344008,6 +344323,20 @@
           "better": "lower"
         }
       }
+    },
+    "swe-bench-verified-bash-only": {
+      "url": "https://www.swebench.com/",
+      "feed": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
+      "terms": "Repository file in SWE-bench/swe-bench.github.io, licensed CC BY-NC 4.0 (attribution, non-commercial use).",
+      "retrieved": "2026-12-05",
+      "rows": 47,
+      "unmatched": [],
+      "reference": [
+        "mini-SWE-agent",
+        "RAG"
+      ],
+      "harnesses": "system",
+      "verified": "checked by the SWE-bench team"
     },
     "swe-bench-verified-extended-mercor": {
       "url": "https://www.mercor.com/apex/mercor-extended/ots-held-out-swe-bench-verified-leaderboard/",

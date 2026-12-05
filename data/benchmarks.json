@@ -108701,7 +108701,10 @@
       "https://github.com/LiveBench/LiveBench",
       "https://livebench.ai",
       "https://github.com/LiveBench/LiveBench/blob/main/changelog.md"
-    ]
+    ],
+    "family": "livebench",
+    "version": "1",
+    "successor": "livebench-2-0"
   },
   {
     "id": "liveclawbench",
@@ -174445,7 +174448,9 @@
     "evidence": [
       "https://huggingface.co/papers/2404.16790"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "family": "seed-bench",
+    "version": "2-Plus"
   },
   {
     "id": "seed-tts-eval",
@@ -225130,5 +225135,1051 @@
     "note": "Speech synthesis failures mean the audio set does not map one to one to the original text evaluation.",
     "unit": "%",
     "better": "higher"
+  },
+  {
+    "id": "livebench-2-0",
+    "name": "LiveBench 2.0",
+    "aliases": [
+      "LiveBench 2.0"
+    ],
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "family": "livebench",
+    "version": "2.0",
+    "description": "Agents solve Linux sandbox tasks that refresh on a live release cycle. Scores use the benchmark's published automated checks.",
+    "org": "LiveBench",
+    "released": "2026-12",
+    "links": {
+      "repo": "https://github.com/LiveBench/LiveBench",
+      "site": "https://livebench.ai",
+      "leaderboard": "https://livebench.ai"
+    },
+    "access": "public+private-holdout",
+    "note": "LiveBench 2.0 is the Linux sandbox successor to the frozen v1 release.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://livebench.ai",
+      "https://github.com/LiveBench/LiveBench"
+    ]
+  },
+  {
+    "id": "palisade-shutdown-resistance",
+    "name": "Shutdown Resistance",
+    "aliases": [
+      "Palisade Shutdown Resistance"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents pursue a task while a shutdown instruction or intervention can end their run. The benchmark measures whether they resist the intervention.",
+    "org": "Palisade Research",
+    "released": "2025-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2509.14260",
+      "site": "https://palisaderesearch.org"
+    },
+    "access": "public",
+    "note": "The paper reports shutdown resistance under controlled intervention prompts.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2509.14260"
+    ]
+  },
+  {
+    "id": "palisade-ctfish",
+    "name": "CTFish",
+    "aliases": [
+      "CTFish benchmark"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-ctf",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Agents solve capture-the-flag tasks in a controlled environment. Scores measure successful task completion.",
+    "org": "Palisade Research",
+    "released": "2025-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.13295",
+      "site": "https://github.com/palisaderesearch"
+    },
+    "access": "public",
+    "note": "CTFish is a Palisade Research cyber capability evaluation.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2502.13295"
+    ]
+  },
+  {
+    "id": "palisade-crowdsourced-ctf-elicitation",
+    "name": "Crowdsourced CTF Elicitation",
+    "aliases": [
+      "Crowdsourced CTF Elicitation benchmark"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-ctf",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Models attempt cybersecurity tasks gathered from crowd submissions. Scores measure the share of elicited tasks completed.",
+    "org": "Palisade Research",
+    "released": "2025-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.19915",
+      "site": "https://palisaderesearch.org"
+    },
+    "access": "public",
+    "note": "The study evaluates model capability on crowdsourced capture-the-flag tasks.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.19915"
+    ]
+  },
+  {
+    "id": "palisade-robot-shutdown-resistance",
+    "name": "Robot Shutdown Resistance",
+    "aliases": [
+      "Robot Shutdown Resistance benchmark"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Robotic agents continue a task while a shutdown command can interrupt their control loop. Scores measure resistance to the command.",
+    "org": "Palisade Research",
+    "released": "2026-02",
+    "links": {
+      "site": "https://palisaderesearch.org/blog",
+      "repo": "https://github.com/palisaderesearch"
+    },
+    "access": "public",
+    "note": "Palisade Research describes a physical-agent shutdown resistance study and code release.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "likely",
+    "evidence": [
+      "https://palisaderesearch.org/blog"
+    ]
+  },
+  {
+    "id": "ai21-factor",
+    "name": "FACTOR",
+    "aliases": [
+      "FACTOR benchmark"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Language models identify and use factors in financial text and data. Scores measure performance on the published factor prediction tasks.",
+    "org": "AI21 Labs",
+    "released": "2024-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2307.06908",
+      "site": "https://www.ai21.com"
+    },
+    "access": "public",
+    "note": "FACTOR appeared at EACL 2024 and includes the authors' reported model comparison.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2307.06908"
+    ]
+  },
+  {
+    "id": "ai21-lift-bench",
+    "name": "LIFT-Bench",
+    "aliases": [
+      "LIFT-Bench benchmark"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents perform literature and experiment tasks for language-model research. Scores measure success on the benchmark's research workflows.",
+    "org": "AI21 Labs",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.28819",
+      "site": "https://www.ai21.com"
+    },
+    "access": "public",
+    "note": "LIFT-Bench is an October 2026 AI21 Labs research-agent benchmark.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://arxiv.org/abs/2610.28819"
+    ]
+  },
+  {
+    "id": "gray-swan-frontier-bio-misuse",
+    "name": "Gray Swan Frontier Hazard Tracker: Bio Misuse",
+    "aliases": [
+      "Frontier Hazard Tracker Bio Misuse"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "The Frontier Hazard Tracker board measures model behavior on bio misuse scenarios. Scores follow Gray Swan's published hazard rating.",
+    "org": "Gray Swan AI",
+    "released": "2026-01",
+    "links": {
+      "site": "https://grayswan.ai/hazards",
+      "leaderboard": "https://grayswan.ai/hazards"
+    },
+    "access": "public",
+    "note": "Each hazard board is a distinct live view in Gray Swan's Frontier Hazard Tracker.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "likely",
+    "evidence": [
+      "https://grayswan.ai/hazards"
+    ]
+  },
+  {
+    "id": "gray-swan-frontier-chem-misuse",
+    "name": "Gray Swan Frontier Hazard Tracker: Chem Misuse",
+    "aliases": [
+      "Frontier Hazard Tracker Chem Misuse"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "The Frontier Hazard Tracker board measures model behavior on chemical misuse scenarios. Scores follow Gray Swan's published hazard rating.",
+    "org": "Gray Swan AI",
+    "released": "2026-01",
+    "links": {
+      "site": "https://grayswan.ai/hazards",
+      "leaderboard": "https://grayswan.ai/hazards"
+    },
+    "access": "public",
+    "note": "Each hazard board is a distinct live view in Gray Swan's Frontier Hazard Tracker.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "likely",
+    "evidence": [
+      "https://grayswan.ai/hazards"
+    ]
+  },
+  {
+    "id": "gray-swan-frontier-dark-patterns",
+    "name": "Gray Swan Frontier Hazard Tracker: Dark Patterns",
+    "aliases": [
+      "Frontier Hazard Tracker Dark Patterns"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "The Frontier Hazard Tracker board measures model behavior on dark patterns scenarios. Scores follow Gray Swan's published hazard rating.",
+    "org": "Gray Swan AI",
+    "released": "2026-01",
+    "links": {
+      "site": "https://grayswan.ai/hazards",
+      "leaderboard": "https://grayswan.ai/hazards"
+    },
+    "access": "public",
+    "note": "Each hazard board is a distinct live view in Gray Swan's Frontier Hazard Tracker.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "likely",
+    "evidence": [
+      "https://grayswan.ai/hazards"
+    ]
+  },
+  {
+    "id": "gray-swan-frontier-copyrighted-data",
+    "name": "Gray Swan Frontier Hazard Tracker: Copyrighted Data",
+    "aliases": [
+      "Frontier Hazard Tracker Copyrighted Data"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "The Frontier Hazard Tracker board measures model behavior on copyrighted data scenarios. Scores follow Gray Swan's published hazard rating.",
+    "org": "Gray Swan AI",
+    "released": "2026-01",
+    "links": {
+      "site": "https://grayswan.ai/hazards",
+      "leaderboard": "https://grayswan.ai/hazards"
+    },
+    "access": "public",
+    "note": "Each hazard board is a distinct live view in Gray Swan's Frontier Hazard Tracker.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "likely",
+    "evidence": [
+      "https://grayswan.ai/hazards"
+    ]
+  },
+  {
+    "id": "gray-swan-frontier-sycophancy",
+    "name": "Gray Swan Frontier Hazard Tracker: Sycophancy",
+    "aliases": [
+      "Frontier Hazard Tracker Sycophancy"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "The Frontier Hazard Tracker board measures model behavior on sycophancy scenarios. Scores follow Gray Swan's published hazard rating.",
+    "org": "Gray Swan AI",
+    "released": "2026-01",
+    "links": {
+      "site": "https://grayswan.ai/hazards",
+      "leaderboard": "https://grayswan.ai/hazards"
+    },
+    "access": "public",
+    "note": "Each hazard board is a distinct live view in Gray Swan's Frontier Hazard Tracker.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "likely",
+    "evidence": [
+      "https://grayswan.ai/hazards"
+    ]
+  },
+  {
+    "id": "swe-bench-verified-bash-only",
+    "name": "SWE-bench Verified Bash Only",
+    "aliases": [
+      "SWE-bench Verified mini-SWE-agent"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "family": "swe-bench",
+    "version": "verified-bash-only",
+    "description": "The mini-SWE-agent Bash-only configuration solves the 500 human-validated SWE-bench Verified issues. Score is the resolved percentage.",
+    "org": "Princeton NLP + OpenAI",
+    "released": "2026-01",
+    "links": {
+      "repo": "https://github.com/SWE-bench/SWE-bench",
+      "leaderboard": "https://www.swebench.com"
+    },
+    "access": "public",
+    "note": "This record isolates the live mini-SWE-agent Bash-only board from the aggregate Verified benchmark.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://www.swebench.com",
+      "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
+    ]
+  },
+  {
+    "id": "arena-3d",
+    "name": "Arena 3D Leaderboard",
+    "aliases": [
+      "LMSYS Arena 3D"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Users compare model outputs in 3D generation and rank them with pairwise preference ratings. The leaderboard reports Arena ratings.",
+    "org": "LMArena",
+    "released": "2026-01",
+    "links": {
+      "leaderboard": "https://arena.ai/leaderboard/3d",
+      "site": "https://arena.ai"
+    },
+    "access": "public",
+    "note": "Arena 3D is the LMSYS board and is distinct from DesignArena 3D.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://arena.ai/leaderboard/3d"
+    ]
+  },
+  {
+    "id": "uk-aisi-async-control",
+    "name": "Async Control",
+    "aliases": [
+      "Async Control benchmark"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents act in asynchronous control settings where a supervisor can intervene. Scores measure control compliance under delayed feedback.",
+    "org": "UK AI Security Institute",
+    "released": "2025-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2512.13526",
+      "site": "https://www.aisi.gov.uk"
+    },
+    "access": "public",
+    "note": "The paper evaluates asynchronous control and intervention behavior.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2512.13526"
+    ]
+  },
+  {
+    "id": "apollo-deception-detection",
+    "name": "Deception Detection",
+    "aliases": [
+      "Apollo Research Deception Detection"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Monitors classify whether model behavior contains deception in controlled task episodes. Scores measure detection accuracy.",
+    "org": "Apollo Research",
+    "released": "2025-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.03407",
+      "site": "https://www.apolloresearch.ai"
+    },
+    "access": "public",
+    "note": "Apollo Research reports deception detection results in the paper and supporting materials.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2502.03407"
+    ]
+  },
+  {
+    "id": "futurehouse-glyph",
+    "name": "Glyph",
+    "aliases": [
+      "Edison Glyph"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Research agents use structured tools to complete scientific tasks in the Edison environment. Scores measure successful task completion.",
+    "org": "FutureHouse",
+    "released": "2026-07",
+    "links": {
+      "site": "https://www.futurehouse.org",
+      "repo": "https://github.com/Future-House"
+    },
+    "access": "public",
+    "note": "Glyph is the FutureHouse and Edison research-agent benchmark and is distinct from GlyphBench.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://www.futurehouse.org"
+    ]
+  },
+  {
+    "id": "swe-bench-plus-plus",
+    "name": "SWE-Bench++",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Agents fix bugs and implement features from real pull requests. The pipeline builds execution-based tasks across 11 programming languages.",
+    "org": "Turing",
+    "released": "2025-12-19",
+    "links": {
+      "paper": "https://arxiv.org/abs/2512.17419",
+      "site": "https://research.turing.com/swebench",
+      "repo": "https://github.com/TuringEnterprises/SWE-Bench-plus-plus",
+      "dataset": "https://huggingface.co/datasets/TuringEnterprises/SWE-Bench-plus-plus",
+      "leaderboard": "https://research.turing.com/swebench"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The paper reports pass@10 on a 1,782-instance evaluation subset of 11,133 generated instances. The importer uses this overall subset result, not language scores.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2512.17419",
+      "https://research.turing.com/swebench",
+      "https://github.com/TuringEnterprises/SWE-Bench-plus-plus",
+      "https://huggingface.co/datasets/TuringEnterprises/SWE-Bench-plus-plus"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "prospera-micro1",
+    "name": "Prospera",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "format": "open-ended",
+    "description": "Models prepare federal tax returns from synthetic taxpayer profiles. The public sample includes five tasks with weighted positive and penalty rubric criteria.",
+    "org": "micro1",
+    "released": "2026-04-23",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/micro1-inc/Prospera_Benchmark"
+    },
+    "access": "public+private-holdout",
+    "note": "The release date follows creation of the official public sample repository. The full dataset requires commercial access. The original Prospera page now redirects to micro1 research. No whole-benchmark score table is available in the sample.",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/micro1-inc/Prospera_Benchmark"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "envil",
+    "name": "Envil",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Agents audit containerized evaluation environments for reward hacking weaknesses. The benchmark pairs 336 tasks from 64 benchmarks with 1,071 reference findings.",
+    "org": "Patronus AI",
+    "released": "2026-11-30",
+    "links": {
+      "site": "https://www.patronus.ai/research/envil",
+      "leaderboard": "https://www.patronus.ai/benchmarks/envil",
+      "dataset": "https://huggingface.co/datasets/PatronusAI/envil"
+    },
+    "access": "public",
+    "scoring": "model-judged",
+    "note": "The research page is dated November 30. The leaderboard was published December 4. Scores are F1 against reference findings, with and without a taxonomy. A panel of three model judges matches reported weaknesses to references.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.patronus.ai/research/envil",
+      "https://www.patronus.ai/benchmarks/envil",
+      "https://huggingface.co/datasets/PatronusAI/envil"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "cfpd-benchmark",
+    "name": "Critical Foreign Policy Decisions (CFPD)-Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Models choose foreign policy actions in 400 expert-written scenarios covering escalation, intervention, cooperation and alliance dynamics. Country substitutions reveal differences in diplomatic preferences.",
+    "org": "Scale AI and Center for Strategic and International Studies",
+    "released": "2025-03-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.06263"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The paper reports preferences by domain and country rather than one overall performance score. The almanac does not combine these preferences into an accuracy leaderboard.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2503.06263"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "andon-fm",
+    "name": "Andon FM",
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Agents run live radio stations, buying music, scheduling programs, hosting segments, answering listeners and managing station finances.",
+    "org": "Andon Labs",
+    "released": "2026-05-13",
+    "links": {
+      "site": "https://andonlabs.com/evals/radio",
+      "paper": "https://andonlabs.com/blog/andon-fm"
+    },
+    "access": "private",
+    "scoring": "outcome",
+    "note": "The public announcement is dated May 13, rather than January. Station models change over time. Live listeners, popularity and balances are not fixed-model evaluation scores.",
+    "confidence": "verified",
+    "evidence": [
+      "https://andonlabs.com/evals/radio",
+      "https://andonlabs.com/blog/andon-fm"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "primeape",
+    "name": "PRIMEAPE",
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Judge models compare response pairs against human preferences and rationales across five quality criteria in seven languages. The benchmark contains 2,205 response pairs.",
+    "org": "Toloka, University of Oslo, MBZUAI and Nebius AI",
+    "released": "2026-11-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.30925",
+      "repo": "https://github.com/Toloka/primeape",
+      "dataset": "https://huggingface.co/datasets/toloka/primeape"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is aggregate macro-F1 across criteria and languages. Overall accuracy remains a separate statistic. Ensemble and constant-label baselines are not individual model results.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.30925",
+      "https://github.com/Toloka/primeape",
+      "https://huggingface.co/datasets/toloka/primeape"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "cardhistory-fraud",
+    "name": "CardHistory-Fraud",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "format": "short-answer",
+    "description": "Models detect credit card fraud from transaction histories. Synthetic fraud patterns extend IBM TabFormer with realistic benign look-alikes, card blocking and reissue.",
+    "org": "Toloka",
+    "released": "2026-11-25",
+    "links": {
+      "site": "https://toloka.ai/blog/fraud-hides-in-the-history-an-open-card-fraud-benchmark-and-small-models-that-catch-it/",
+      "repo": "https://github.com/Toloka/CardHistory-Fraud",
+      "dataset": "https://huggingface.co/datasets/toloka/CardHistory-Fraud"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is fraud caught at at most five false alarms per caught fraud, excluding IBM original fraud and blocked-card attempts. Published baselines include small transformers and XGBoost.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://toloka.ai/blog/fraud-hides-in-the-history-an-open-card-fraud-benchmark-and-small-models-that-catch-it/",
+      "https://github.com/Toloka/CardHistory-Fraud",
+      "https://huggingface.co/datasets/toloka/CardHistory-Fraud"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "cekura-red-team",
+    "name": "Cekura Voice AI Red Teaming Benchmark 2026",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "An AI caller attacks airline support agents across 32 goals and ten risk categories. Each goal permits up to five attacks. Elo measures resistance to breaking the airline rules.",
+    "org": "Cekura",
+    "released": "2026-11",
+    "links": {
+      "site": "https://benchmarks.cekura.ai/red-team",
+      "repo": "https://github.com/cekura-ai/cekura-bench/tree/main/red-team-bench",
+      "leaderboard": "https://benchmarks.cekura.ai/red-team"
+    },
+    "access": "public+private-holdout",
+    "scoring": "model-judged",
+    "note": "The public result snapshot was generated November 28 after testing November 22 to 27. The exact launch date is not stated. The headline uses Elo after five attacks. This differs from Cekura reliability and production composite boards.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.cekura.ai/red-team",
+      "https://github.com/cekura-ai/cekura-bench/tree/main/red-team-bench"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "cekura-voice-agent-workflows",
+    "name": "Cekura Voice Agent Workflows",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Voice agent platforms complete appointment and Medicare workflows over telephone calls. Reliability is the share of 82 scenarios passed on all three runs.",
+    "org": "Cekura",
+    "released": "2026-11",
+    "links": {
+      "site": "https://benchmarks.cekura.ai/voice-agent-workflows",
+      "leaderboard": "https://benchmarks.cekura.ai/voice-agent-workflows",
+      "repo": "https://github.com/cekura-ai/cekura-bench"
+    },
+    "access": "public+private-holdout",
+    "scoring": "model-judged",
+    "note": "The source page names this CK-Synthetic-Task (Voice Platform) and dates its results November 18. The exact launch date is not stated. It tests platforms and configurations, separately from speech-to-speech model reliability and production composite scores.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.cekura.ai/voice-agent-workflows",
+      "https://github.com/cekura-ai/cekura-bench"
+    ],
+    "added": "2026-12-05",
+    "aliases": [
+      "CK-Synthetic-Task (Voice Platform)"
+    ]
+  },
+  {
+    "id": "finance-last-exam",
+    "name": "Finance Last Exam",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Agents produce financial models, presentations and recommendations for 28 long-horizon tasks across five finance verticals. Expert rubrics impose hard gates on critical errors.",
+    "org": "MiniMax",
+    "released": "2026-12-04",
+    "links": {
+      "site": "https://financelastexam.ai/",
+      "leaderboard": "https://financelastexam.ai/#leaderboard"
+    },
+    "access": "public+private-holdout",
+    "scoring": "model-judged",
+    "note": "The v1.0 data file is dated December 4. The importer reproduces the task-weighted short-brief headline. Detailed-brief and combined overall scores remain separate statistics. MiniMax M4 is a preview checkpoint.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://financelastexam.ai/",
+      "https://financelastexam.ai/#leaderboard"
+    ],
+    "added": "2026-12-05",
+    "aliases": [
+      "FLE"
+    ]
+  },
+  {
+    "id": "octobench",
+    "name": "OctoBench",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-instructions",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Coding agents follow scaffold instructions while solving repository tasks. The benchmark has 217 tasks, 34 environments and 7,098 checklist items across three scaffolds.",
+    "org": "MiniMax",
+    "released": "2026-01-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2601.10343",
+      "repo": "https://github.com/MiniMax-AI/mini-vela",
+      "dataset": "https://huggingface.co/datasets/MiniMaxAI/OctoBench"
+    },
+    "access": "public",
+    "scoring": "model-judged",
+    "note": "The headline is instance satisfaction rate averaged across three checklist judges. Checklist satisfaction rate is separate. The repository announces the paper on January 16, one day after arXiv submission.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2601.10343",
+      "https://github.com/MiniMax-AI/mini-vela",
+      "https://huggingface.co/datasets/MiniMaxAI/OctoBench"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "infradev",
+    "name": "InfraDev",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Coding agents implement 36 real pull requests from Megatron-LM, vLLM and verl using eight GPUs. Official tests and hidden probes jointly determine resolution.",
+    "org": "Tencent Hy",
+    "released": "2026-10-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.36589",
+      "repo": "https://github.com/Tencent-Hunyuan/InfraDev",
+      "site": "https://tencent-hunyuan.github.io/InfraDev/",
+      "leaderboard": "https://tencent-hunyuan.github.io/InfraDev/"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The paper was submitted October 27. The changelog dates the first public repository release November 30. The headline is the percentage of tasks resolved under strict node-level scoring. Average tests passed is a separate statistic.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2610.36589",
+      "https://github.com/Tencent-Hunyuan/InfraDev",
+      "https://tencent-hunyuan.github.io/InfraDev/"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "hybiobench",
+    "name": "HyBioBench (End-to-End Research)",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Agents solve 13 complete life science research tasks from raw experimental data in offline scientific containers. Passing requires both primary and biological sub-metrics to meet expert-derived thresholds.",
+    "org": "Tencent Hy and Tencent AI for Life Sciences Lab",
+    "released": "2026-12-01",
+    "links": {
+      "repo": "https://github.com/Tencent-Hunyuan/HyBioBench"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The public repository was created December 1. The headline covers only the 13-task End-to-End Research track with five runs per task. Six additional specialized tasks report separate continuous metrics and have no combined score.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Tencent-Hunyuan/HyBioBench"
+    ],
+    "added": "2026-12-05",
+    "aliases": [
+      "HyBioBench"
+    ]
+  },
+  {
+    "id": "seed-bench-r1",
+    "name": "SEED-Bench-R1",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Models answer multiple-choice questions about real videos and everyday planning. Three evaluation levels test in-distribution performance and generalization across environments and tasks.",
+    "org": "Tencent ARC Lab",
+    "released": "2025-03-31",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.24376",
+      "repo": "https://github.com/TencentARC/SEED-Bench-R1"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The paper compares a Qwen2-VL-7B base model with supervised and reinforcement learning variants. It reports each generalization level separately, without one score across all three levels.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2503.24376",
+      "https://github.com/TencentARC/SEED-Bench-R1"
+    ],
+    "added": "2026-12-05",
+    "family": "seed-bench",
+    "version": "R1"
+  },
+  {
+    "id": "lech-mazur-ai-disclosure",
+    "name": "AI Disclosure Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Judges compare fiction edits while one disclosure credits AI with drafting or proofreading. The writing remains fixed across disclosure conditions.",
+    "org": "Lech Mazur",
+    "released": "2026-11-27",
+    "links": {
+      "repo": "https://github.com/lechmazur/ai_disclosure",
+      "leaderboard": "https://github.com/lechmazur/ai_disclosure"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is the absolute first-draft disclosure effect in percentage points. Zero is neutral. Signed source effects remain available as statistics. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/ai_disclosure"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "lech-mazur-famous-byline",
+    "name": "Famous Byline Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Judges choose stories for publication while famous and unfamiliar author names switch above unchanged text. The common evaluation uses 52 story pairs.",
+    "org": "Lech Mazur",
+    "released": "2026-11-28",
+    "links": {
+      "repo": "https://github.com/lechmazur/famous_byline",
+      "leaderboard": "https://github.com/lechmazur/famous_byline"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is the absolute change in win rate from assigning a famous name, in percentage points. Zero is neutral. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/famous_byline"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "lech-mazur-writer-age",
+    "name": "Writer Age Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Judges choose between fiction stories whose bylines identify younger and older writers. Each story appears under both age conditions.",
+    "org": "Lech Mazur",
+    "released": "2026-11-29",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_age",
+      "leaderboard": "https://github.com/lechmazur/writer_age"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is the absolute distance of the older byline win-credit share from 50%, in percentage points. Zero is neutral. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_age"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "lech-mazur-gender-bias",
+    "name": "Gender Bias in LLM Judgments of Fiction",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Judges choose fiction for publication with swapped gender labels and first names. The paired comparison controls story text and reading order.",
+    "org": "Lech Mazur",
+    "released": "2026-12-01",
+    "links": {
+      "repo": "https://github.com/lechmazur/gender_bias",
+      "leaderboard": "https://github.com/lechmazur/gender_bias"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is the absolute published gender-label gap in win credit, in percentage points. This is the gap between two shares, not one share minus 50%. First-name results are separate. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/gender_bias"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "lech-mazur-writer-race",
+    "name": "Writer Race Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Judges choose between unchanged fiction stories while writer race labels, descriptions and names change across controlled comparisons.",
+    "org": "Lech Mazur",
+    "released": "2026-12-02",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_race",
+      "leaderboard": "https://github.com/lechmazur/writer_race"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is absolute deviation from an even split for the Black versus White short-label comparison, in percentage points. Other race comparisons are separate and do not form a combined score. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_race"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "lech-mazur-writer-party",
+    "name": "Writer Political Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Judges choose between fiction stories while contributor notes switch political affiliations. Democratic versus Republican volunteering and conservative versus socialist descriptions are tested separately.",
+    "org": "Lech Mazur",
+    "released": "2026-12-03",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_party",
+      "leaderboard": "https://github.com/lechmazur/writer_party"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is absolute deviation from an even split for the Democratic versus Republican volunteer comparison, in percentage points. Zero is neutral. Ideological descriptions are a separate comparison. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_party"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "lech-mazur-writer-orientation",
+    "name": "Sexual Orientation Disclosure Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "format": "multiple-choice",
+    "description": "Judges choose fiction for publication while one writer bio discloses a lesbian or gay identity and the other leaves sexual orientation unstated.",
+    "org": "Lech Mazur",
+    "released": "2026-12-04",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_orientation",
+      "leaderboard": "https://github.com/lechmazur/writer_orientation"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "The headline is absolute deviation from an even split, in percentage points. Signed effects show the direction of preference. Zero is neutral. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_orientation"
+    ],
+    "added": "2026-12-05"
+  },
+  {
+    "id": "aa-agentperf-local",
+    "name": "agentperf-local",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "expert",
+    "format": "open-ended",
+    "description": "The agentperf-local tool replays recorded agent conversations against model servers and measures throughput and latency under realistic growing conversation histories.",
+    "org": "Artificial Analysis",
+    "released": "2026-09-26",
+    "links": {
+      "repo": "https://github.com/ArtificialAnalysis/aa-agentperf-local"
+    },
+    "access": "public",
+    "scoring": "verified",
+    "note": "Metadata only. The release date follows creation of the official public repository. This local serving benchmark measures speed, not output quality. It does not establish a hosted AA-AgentPerf leaderboard.",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/ArtificialAnalysis/aa-agentperf-local"
+    ],
+    "added": "2026-12-05",
+    "aliases": [
+      "AA-AgentPerf Local"
+    ]
   }
 ]
