@@ -11,7 +11,7 @@ import { monthYear, humanDate } from '../../lib/format.ts';
 import { epochReviews, VERDICTS as EPOCH_VERDICTS, type EpochVerdict } from '../../lib/epoch-reviews.ts';
 import reviewedJson from '../../../data/reviewed.json';
 import { familySize, benchmarkCount } from '../../lib/counts.ts';
-import { FIRST_ROWS, rows, all, byId, earlier, METHOD_GROUP, STATUS } from '../../lib/benchmark-table.ts';
+import { FIRST_ROWS, rows, all, byId, earlier, METHOD_GROUP, STATUS, runBy } from '../../lib/benchmark-table.ts';
 
 // a row stands for its whole family, and every version counts (src/lib/counts.ts)
 const inRows = (f: (s: (typeof rows)[number]) => boolean) => rows.filter(f).reduce((n, s) => n + familySize(s.b), 0);
@@ -46,6 +46,12 @@ const statusOptions: Option[] = [
 const codeOptions: Option[] = [
   { value: '', label: 'With or without code' },
   { value: 'yes', label: 'Public code', count: inRows((s) => !!s.b.links?.repo) },
+];
+// who has scored it: one paper's table only (often its makers'), or a lab, a board or Epoch AI (benchmark-table.ts runBy)
+const runByOptions: Option[] = [
+  { value: '', label: 'Anyone' },
+  { value: 'others', label: 'A lab, a board or Epoch AI', count: inRows((s) => runBy(s) === 'others') },
+  { value: 'paper', label: 'Only one paper', count: inRows((s) => runBy(s) === 'paper') },
 ];
 // each count is the reviewed records themselves, as Epoch AI counts them, not every version of their families
 const reviewCount = (v?: EpochVerdict) => [...epochReviews].filter(([id, r]) => byId.has(id) && (!v || r.verdict === v)).length;
@@ -153,6 +159,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
           <Dropdown filterKey="status" label="Status" options={statusOptions} />
           <Dropdown filterKey="added" label="Last added" options={addedOptions(rows)} />
           <Dropdown filterKey="code" label="Code" options={codeOptions} />
+          <Dropdown filterKey="runby" label="Who ran it" options={runByOptions} />
           <Dropdown filterKey="review" label="Epoch AI review" options={reviewOptions} />
           <Dropdown filterKey="counted" label="Cited in launch posts and system cards" options={countedOptions} viewOnly />
         </div>

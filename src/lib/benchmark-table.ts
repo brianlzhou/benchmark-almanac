@@ -1,6 +1,6 @@
 // The rows of the benchmarks table (/benchmarks/). The page renders the first FIRST_ROWS of them, and
 // /benchmarks/rows.json holds the rest, so the page's HTML stays small (src/components/BenchmarkRows.astro).
-import { allSummaries, monthsBetween, AS_OF } from './data.ts';
+import { allSummaries, monthsBetween, AS_OF, onlyOnePaper, type BenchSummary } from './data.ts';
 import { familyOf } from './reigns.ts';
 import { isArena } from './counts.ts';
 import { epochReviewOf, type EpochVerdict } from './epoch-reviews.ts';
@@ -8,6 +8,16 @@ import { monthYear } from './format.ts';
 
 /** Rows the page itself renders: one page of the filter script (PAGE in src/scripts/filter.ts). */
 export const FIRST_ROWS = 150;
+
+/**
+ * Who has scored a benchmark, for the Who ran it filter: 'paper' when one paper's results table is the only source
+ * (data.ts onlyOnePaper), 'others' when a lab, a board or Epoch AI has scored it, and '' when nobody has.
+ */
+export function runBy(s: BenchSummary): '' | 'paper' | 'others' {
+  if (onlyOnePaper(s.b.id)) return 'paper';
+  const scored = [s.leaderboardBoard, s.epochBoard, s.viaBoard, s.cardBoard, s.claimBoard, s.systems, s.unlisted, s.cites, s.docCites].some((x) => x.length > 0);
+  return scored ? 'others' : '';
+}
 
 // where the newest score came from, for the Last added column's tooltip
 export const ADDED_FROM: Record<string, string> = { leaderboard: 'its leaderboard', epoch: 'Epoch AI', card: 'a model card' };

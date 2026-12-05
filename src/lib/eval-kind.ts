@@ -4,7 +4,7 @@
 // tasks"). Safety means it measures a propensity or was built for a risk. Untagged benchmarks fall back to the older
 // rules: private tasks, no public leaderboard and a lab we track among the makers, and the Safety area. A row for a
 // benchmark carries `evalAttrs(b)`, which a reader settings menu, not on the site yet, will use to hide rows.
-import { labs, LEADERBOARDS } from './data.ts';
+import { labs, LEADERBOARDS, onlyOnePaper } from './data.ts';
 import { areaOf } from './taxonomy.ts';
 import { facetsOf, shown } from './facets.ts';
 import type { Benchmark } from './types.ts';
@@ -39,7 +39,14 @@ export function isCapabilityEval(b: Pick<Benchmark, 'id' | 'category'>): boolean
   return !['safety', 'other'].includes(areaOf(b.category));
 }
 
-/** The attributes the settings menu will use to hide a benchmark's row: spread them onto the element. */
+/**
+ * The attributes the settings menu will use to hide a benchmark's row: spread them onto the element.
+ * `data-eval-one-paper` marks a benchmark that only one paper's results table scores (data.ts onlyOnePaper).
+ */
 export function evalAttrs(b: Pick<Benchmark, 'id' | 'access' | 'org' | 'links' | 'category'>): Record<string, string> {
-  return { ...(isInternalEval(b) ? { 'data-eval-internal': '' } : {}), ...(isSafetyEval(b) ? { 'data-eval-safety': '' } : {}) };
+  return {
+    ...(isInternalEval(b) ? { 'data-eval-internal': '' } : {}),
+    ...(isSafetyEval(b) ? { 'data-eval-safety': '' } : {}),
+    ...(onlyOnePaper(b.id) ? { 'data-eval-one-paper': '' } : {}),
+  };
 }
