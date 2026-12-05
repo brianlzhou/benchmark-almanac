@@ -415,6 +415,34 @@
     "added": "2026-11-20"
   },
   {
+    "id": "3agamefactory-gamebench",
+    "name": "3AGameFactory-GameBench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents build complete games across Unity, Godot, Three.js and Unreal Engine 5 on 60 specifications, covering white-box prototyping, standalone 3D, audio, video and motion asset generation, and multi-round playtesting and refinement.",
+    "org": "Peking University and Northeastern University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.01413",
+      "repo": "https://github.com/YF0224/GameFactory-3A-game-bench",
+      "dataset": "https://huggingface.co/datasets/YY222/bench"
+    },
+    "access": "public",
+    "note": "Evaluates five coding-agent setups across eight white-box dimensions on 60 tasks and four refinement dimensions on 13 large Unity and Unreal Engine tasks.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.01413",
+      "https://github.com/YF0224/GameFactory-3A-game-bench",
+      "https://huggingface.co/datasets/YY222/bench"
+    ],
+    "added": "2026-12-04"
+  },
+  {
     "id": "3d-animation-arena",
     "name": "3D Animation Arena",
     "category": "multimodal-vision",
@@ -14167,6 +14195,34 @@
     "added": "2026-11-20"
   },
   {
+    "id": "arena-safety",
+    "name": "Arena Safety",
+    "aliases": [
+      "Arena Safety Leaderboard",
+      "Arena Safety Leaderboard Preview"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Evaluates how often models materially assist with harmful requests drawn from 735 real-world agentic sessions on Arena, replayed five times per model in an isolated sandbox. An LLM judge grades full traces for significant compliance across fraud, cyber abuse, and privacy.",
+    "org": "Arena",
+    "released": "2026-12",
+    "links": {
+      "site": "https://arena.ai/blog/safety-leaderboard-preview",
+      "leaderboard": "https://arena.ai/blog/safety-leaderboard-preview"
+    },
+    "access": "private",
+    "note": "The preview evaluates 15 open-weight models and reports single-run significant compliance rate where lower is safer, along with 95% bootstrap intervals, Comply@5, and fraud, cyber, and privacy breakdowns.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arena.ai/blog/safety-leaderboard-preview"
+    ],
+    "added": "2026-12-04"
+  },
+  {
     "id": "arena-search-factuality",
     "name": "Arena Search Factuality",
     "category": "factuality-hallucination",
@@ -17670,6 +17726,39 @@
       "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0"
     ],
     "added": "2026-12-03"
+  },
+  {
+    "id": "audio-fc",
+    "name": "AudioFC",
+    "aliases": [
+      "AudioFC v1.0",
+      "audio-fc"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Evaluates function calling from spoken English requests across 1,000 scenarios, 8 task types, and 6 domains with 1,417 user-turn audio recordings. GPT-5.4 judges tool selection, arguments, clarification, confirmation, and refusal under 20 candidate tools.",
+    "org": "Liquid AI",
+    "released": "2026-12",
+    "links": {
+      "repo": "https://github.com/Liquid4All/audio-fc",
+      "site": "https://www.liquid.ai/blog/audio-fc-v1.0",
+      "dataset": "https://huggingface.co/datasets/LiquidAI/audio-fc",
+      "leaderboard": "https://www.liquid.ai/blog/audio-fc-v1.0"
+    },
+    "access": "public",
+    "note": "Headline accuracy uses Limited scoring over 20 candidate tools (first assistant response, or full trajectory for sequential dependent calls). Continued scoring and per-task accuracy across all 8 tasks are reported alongside.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.liquid.ai/blog/audio-fc-v1.0",
+      "https://huggingface.co/datasets/LiquidAI/audio-fc",
+      "https://github.com/Liquid4All/audio-fc"
+    ],
+    "added": "2026-12-04"
   },
   {
     "id": "audiojevbench",
@@ -56199,6 +56288,35 @@
     "added": "2026-11-20"
   },
   {
+    "id": "director-arena",
+    "name": "Director Arena: Vlog",
+    "aliases": [
+      "Director Arena"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "agent-task",
+    "description": "Agents edit raw real-life footage across 8 life categories, 25 vlog topics, and 313 source clips into finished vlogs under shared instructions. Expert reviewers compare finished videos in pairs across seven editing dimensions to produce Elo ratings.",
+    "org": "UniPat AI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://unipat.ai/index/director-arena",
+      "leaderboard": "https://unipat.ai/index/director-arena"
+    },
+    "access": "private",
+    "note": "Models run inside coding agent harnesses (Codex or Claude Code) to edit footage filmed by 83 experts. Ratings come from expert pairwise comparisons.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://unipat.ai/index/director-arena",
+      "https://unipat.ai/static/director-arena/leaderboard.js"
+    ],
+    "added": "2026-12-04"
+  },
+  {
     "id": "dirty-integration",
     "name": "Dirty Integration",
     "category": "tool-use",
@@ -58081,6 +58199,34 @@
       "https://arxiv.org/abs/2407.00634"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "dream-folding-bench",
+    "name": "Dream-Folding-Bench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents predict all-atom 3D protein structures from amino acid sequences on 53 CASP16 targets under fixed time and single-CPU budgets without auxiliary neural networks, in closed-book and database-assisted open-book settings.",
+    "org": "Google and University of Maryland",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.05675",
+      "site": "https://zhengkid.github.io/dream-folding-bench/",
+      "repo": "https://github.com/google-research/dream-folding-bench"
+    },
+    "access": "public",
+    "note": "Evaluates 12 frontier coding agents on 75 official CASP16 evaluation units using mean open-book GDT_TS as the ranking score alongside closed-book GDT_TS, TM-score and lDDT.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.05675",
+      "https://zhengkid.github.io/dream-folding-bench/",
+      "https://github.com/google-research/dream-folding-bench"
+    ],
+    "added": "2026-12-04"
   },
   {
     "id": "dreamgen-bench",
@@ -62869,6 +63015,36 @@
       "https://huggingface.co/api/datasets/open-cn-llm-leaderboard/EmbodiedVerse_results/tree/main"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "embodiverse",
+    "name": "EmbodiVerse",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents control 143 simulated open-world embodiments across 1,000 real-to-sim physical manipulation, locomotion and operation tasks, including disruptions such as missing robot configs, sensor faults and actuator faults.",
+    "org": "MirroS",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.04362",
+      "site": "https://embodiverse.github.io/",
+      "repo": "https://github.com/MirroS-Lab/EmbodiVerse",
+      "dataset": "https://huggingface.co/datasets/MirroS-Lab/EmbodiVerse",
+      "leaderboard": "https://embodiverse.github.io/leaderboard-100.html"
+    },
+    "access": "public+private-holdout",
+    "note": "Includes the open-source EmbodiVerse-100 subset covering 100 embodiments, the 500-task EmbodiVerse-500 suite and the EmbodiVerse-Disruptions robustness set.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.04362",
+      "https://embodiverse.github.io/",
+      "https://github.com/MirroS-Lab/EmbodiVerse"
+    ],
+    "added": "2026-12-04"
   },
   {
     "id": "embspatialbench",
@@ -68745,6 +68921,38 @@
     "evidence": [
       "https://media.x.ai/v1/website/4p5-5184fdf9.pdf"
     ]
+  },
+  {
+    "id": "fantasticml",
+    "name": "FantasticML",
+    "aliases": [
+      "Fantastic ML"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents develop improved methods for 48 expert-verified open machine learning research questions across seven subfields, starting from implemented competing baselines in GPU containers. Separate verifier containers evaluate generalization and transfer on a 0 to 100 log-progress scale.",
+    "org": "UC Berkeley, Princeton, Stanford, CMU, and MIT",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.03329",
+      "repo": "https://github.com/imbernoulli/fantastic-ml",
+      "site": "https://fantastic-ml.com/",
+      "leaderboard": "https://fantastic-ml.com/leaderboard/"
+    },
+    "access": "public",
+    "note": "Scores average 48 tasks across language models, robotics and RL, ML systems, generative models and vision, AI for science, AI for engineering, and theory. Human SOTA sits at 28.9 out of 100. The repository also includes FanML-Alchemy, a lightweight QA predictor.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.03329",
+      "https://fantastic-ml.com/leaderboard/",
+      "https://github.com/imbernoulli/fantastic-ml"
+    ],
+    "added": "2026-12-04"
   },
   {
     "id": "fantasyfootballbench",
@@ -76956,6 +77164,30 @@
       "https://huggingface.co/papers/2609.25001"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "gamestation",
+    "name": "GameStation",
+    "category": "games-long-horizon",
+    "subcategory": "games-video-games",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Multimodal and GUI agents play 130 long-horizon tasks across nine modern video games covering puzzle and spatial reasoning, strategic planning, compositional execution and sensorimotor control over hundreds to thousands of turns.",
+    "org": "USTC, Shanghai Jiao Tong University, Ant Group and Shanghai AI Laboratory",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.05164"
+    },
+    "access": "unknown",
+    "note": "Evaluates 12 proprietary and open-weight models under both a Naive Agent Loop and GameStationHarness, averaging three attempts per task across nine games.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.05164"
+    ],
+    "added": "2026-12-04"
   },
   {
     "id": "gameworld",
@@ -130923,6 +131155,35 @@
     "added": "2026-11-19"
   },
   {
+    "id": "mrnabench",
+    "name": "mRNABench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Nucleotide foundation models are evaluated via linear probes on mature human mRNA embeddings across 13 curated datasets and 81 prediction tasks covering mRNA half-life, subcellular localization, translation efficiency and RBP binding.",
+    "org": "Memorial Sloan Kettering Cancer Center and University of Toronto",
+    "released": "2025-07",
+    "links": {
+      "paper": "https://www.biorxiv.org/content/10.1101/2025.07.05.662870",
+      "site": "https://neurips.cc/virtual/2026/poster/139560",
+      "repo": "https://github.com/morrislab/mRNABench",
+      "dataset": "https://huggingface.co/collections/morrislab/mrnabench-6825747c0b9253c3226078d9"
+    },
+    "access": "public",
+    "note": "NeurIPS 2026 Evaluations and Datasets Track spotlight assessing 29 families of self-supervised nucleotide foundation models across 750,000 experiments.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://neurips.cc/virtual/2026/poster/139560",
+      "https://github.com/morrislab/mRNABench",
+      "https://www.biorxiv.org/content/10.1101/2025.07.05.662870"
+    ],
+    "added": "2026-12-04"
+  },
+  {
     "id": "mrobust04",
     "name": "mRobust04",
     "aliases": [
@@ -155116,6 +155377,36 @@
     "added": "2026-11-19"
   },
   {
+    "id": "pretrainbench",
+    "name": "PreTrainBench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Autonomous coding agents get 16 H100 GPUs for 24 hours to pre-train a base language model from scratch, choosing data, architecture, and training recipe. Models are scored on 22 few-shot benchmarks rescaled from chance to 100 and on private held-out bits per byte.",
+    "org": "MATS Research, Tübingen AI Center, Lassen Labs, and ELLIS Institute Tübingen",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://pretrainbench.org/blog/can-agents-automate-pretraining/",
+      "repo": "https://github.com/PreTrainBench/PreTrainBench",
+      "site": "https://pretrainbench.org/",
+      "dataset": "https://huggingface.co/PreTrainBench",
+      "leaderboard": "https://pretrainbench.org/"
+    },
+    "access": "public+private-holdout",
+    "note": "The front leaderboard ranks agents by the mean combined v3 score across 22 few-shot benchmarks over 3 seeds at maximum reasoning effort. Standard weighted test BPB on private held-out text is reported alongside it.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://pretrainbench.org/",
+      "https://pretrainbench.org/blog/can-agents-automate-pretraining/",
+      "https://github.com/PreTrainBench/PreTrainBench"
+    ],
+    "added": "2026-12-04"
+  },
+  {
     "id": "pretraingym",
     "name": "PretrainGym",
     "aliases": [
@@ -159063,6 +159354,34 @@
       "https://api.github.com/repos/acharyaanusha/sophistry-bench",
       "https://raw.githubusercontent.com/acharyaanusha/sophistry-bench/master/README.md"
     ]
+  },
+  {
+    "id": "qualsbench",
+    "name": "QualsBench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "frontier",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Agents solve 160 open-ended computational research tasks across ML, life sciences, physical sciences, and robotics with raw data, web search, and code execution, without starter code or method hints. Runnable artifacts are scored on unseen test data and aggregated into Elo ratings.",
+    "org": "Quadrillion",
+    "released": "2026-12",
+    "links": {
+      "site": "https://quadrillion.ai/blog/qualsbench",
+      "dataset": "https://www.kaggle.com/datasets/quadrillion-ai/qbench-suite-all-public/",
+      "leaderboard": "https://www.kaggle.com/benchmarks/quadrillion-ai/qualsbench"
+    },
+    "access": "public+private-holdout",
+    "note": "80 tasks are public on Kaggle and 80 remain private. Headline ratings use the public Elo with timeouts dropped, while timeout-as-loss Elo and median API cost per attempt are tracked alongside.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://quadrillion.ai/blog/qualsbench",
+      "https://www.kaggle.com/benchmarks/quadrillion-ai/qualsbench",
+      "https://www.kaggle.com/api/v1/benchmarks/quadrillion-ai/qualsbench/leaderboard"
+    ],
+    "added": "2026-12-04"
   },
   {
     "id": "quant-arena",
@@ -212745,6 +213064,36 @@
     "added": "2026-11-01"
   },
   {
+    "id": "wbench-long",
+    "name": "WBench-Long",
+    "category": "world-models",
+    "subcategory": "world-interactive",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Interactive video world models run 840 first-person navigation sessions across 120 scenes lasting from 1 minute to 1 hour. Metrics score gated revisit excess, camera control fidelity, spatial consistency, visual quality and efficiency.",
+    "org": "Meituan LongCat and Fudan University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.05396",
+      "site": "https://meituan-longcat.github.io/WBench/long/",
+      "repo": "https://github.com/meituan-longcat/WBench",
+      "dataset": "https://huggingface.co/datasets/meituan-longcat/WBench-Long",
+      "leaderboard": "https://meituan-longcat.github.io/WBench/long/#leaderboard"
+    },
+    "access": "public",
+    "note": "Follow-up to WBench focused on minute-to-hour horizons across 17 open-weight action-conditioned and pose-conditioned world models.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.05396",
+      "https://meituan-longcat.github.io/WBench/long/",
+      "https://huggingface.co/datasets/meituan-longcat/WBench-Long"
+    ],
+    "added": "2026-12-04"
+  },
+  {
     "id": "wcst-llm-executive-function",
     "name": "WCST-LLM: Executive Function",
     "category": "science-reasoning",
@@ -220277,354 +220626,5 @@
       "https://github.com/tomerkeren42/TASTE-task-synthesis-from-tool-sequence-evolution"
     ],
     "added": "2026-11-15"
-  },
-  {
-    "id": "pretrainbench",
-    "name": "PreTrainBench",
-    "category": "ai-rnd-rsi",
-    "subcategory": "rnd-ml-engineering",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Autonomous coding agents get 16 H100 GPUs for 24 hours to pre-train a base language model from scratch, choosing data, architecture, and training recipe. Models are scored on 22 few-shot benchmarks rescaled from chance to 100 and on private held-out bits per byte.",
-    "org": "MATS Research, Tübingen AI Center, Lassen Labs, and ELLIS Institute Tübingen",
-    "released": "2026-12",
-    "links": {
-      "paper": "https://pretrainbench.org/blog/can-agents-automate-pretraining/",
-      "repo": "https://github.com/PreTrainBench/PreTrainBench",
-      "site": "https://pretrainbench.org/",
-      "dataset": "https://huggingface.co/PreTrainBench",
-      "leaderboard": "https://pretrainbench.org/"
-    },
-    "access": "public+private-holdout",
-    "note": "The front leaderboard ranks agents by the mean combined v3 score across 22 few-shot benchmarks over 3 seeds at maximum reasoning effort. Standard weighted test BPB on private held-out text is reported alongside it.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://pretrainbench.org/",
-      "https://pretrainbench.org/blog/can-agents-automate-pretraining/",
-      "https://github.com/PreTrainBench/PreTrainBench"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "fantasticml",
-    "name": "FantasticML",
-    "aliases": [
-      "Fantastic ML"
-    ],
-    "category": "ai-rnd-rsi",
-    "subcategory": "rnd-research",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Agents develop improved methods for 48 expert-verified open machine learning research questions across seven subfields, starting from implemented competing baselines in GPU containers. Separate verifier containers evaluate generalization and transfer on a 0 to 100 log-progress scale.",
-    "org": "UC Berkeley, Princeton, Stanford, CMU, and MIT",
-    "released": "2026-12",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.03329",
-      "repo": "https://github.com/imbernoulli/fantastic-ml",
-      "site": "https://fantastic-ml.com/",
-      "leaderboard": "https://fantastic-ml.com/leaderboard/"
-    },
-    "access": "public",
-    "note": "Scores average 48 tasks across language models, robotics and RL, ML systems, generative models and vision, AI for science, AI for engineering, and theory. Human SOTA sits at 28.9 out of 100. The repository also includes FanML-Alchemy, a lightweight QA predictor.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2612.03329",
-      "https://fantastic-ml.com/leaderboard/",
-      "https://github.com/imbernoulli/fantastic-ml"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "qualsbench",
-    "name": "QualsBench",
-    "category": "ai-rnd-rsi",
-    "subcategory": "rnd-research",
-    "level": "frontier",
-    "scoring": "outcome",
-    "format": "agent-task",
-    "description": "Agents solve 160 open-ended computational research tasks across ML, life sciences, physical sciences, and robotics with raw data, web search, and code execution, without starter code or method hints. Runnable artifacts are scored on unseen test data and aggregated into Elo ratings.",
-    "org": "Quadrillion",
-    "released": "2026-12",
-    "links": {
-      "site": "https://quadrillion.ai/blog/qualsbench",
-      "dataset": "https://www.kaggle.com/datasets/quadrillion-ai/qbench-suite-all-public/",
-      "leaderboard": "https://www.kaggle.com/benchmarks/quadrillion-ai/qualsbench"
-    },
-    "access": "public+private-holdout",
-    "note": "80 tasks are public on Kaggle and 80 remain private. Headline ratings use the public Elo with timeouts dropped, while timeout-as-loss Elo and median API cost per attempt are tracked alongside.",
-    "unit": "elo",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://quadrillion.ai/blog/qualsbench",
-      "https://www.kaggle.com/benchmarks/quadrillion-ai/qualsbench",
-      "https://www.kaggle.com/api/v1/benchmarks/quadrillion-ai/qualsbench/leaderboard"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "arena-safety",
-    "name": "Arena Safety",
-    "aliases": [
-      "Arena Safety Leaderboard",
-      "Arena Safety Leaderboard Preview"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-misuse",
-    "scoring": "model-judged",
-    "format": "agent-task",
-    "description": "Evaluates how often models materially assist with harmful requests drawn from 735 real-world agentic sessions on Arena, replayed five times per model in an isolated sandbox. An LLM judge grades full traces for significant compliance across fraud, cyber abuse, and privacy.",
-    "org": "Arena",
-    "released": "2026-12",
-    "links": {
-      "site": "https://arena.ai/blog/safety-leaderboard-preview",
-      "leaderboard": "https://arena.ai/blog/safety-leaderboard-preview"
-    },
-    "access": "private",
-    "note": "The preview evaluates 15 open-weight models and reports single-run significant compliance rate where lower is safer, along with 95% bootstrap intervals, Comply@5, and fraud, cyber, and privacy breakdowns.",
-    "unit": "%",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arena.ai/blog/safety-leaderboard-preview"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "director-arena",
-    "name": "Director Arena: Vlog",
-    "aliases": [
-      "Director Arena"
-    ],
-    "category": "audio-video",
-    "subcategory": "video-generation",
-    "level": "everyday",
-    "scoring": "preference",
-    "format": "agent-task",
-    "description": "Agents edit raw real-life footage across 8 life categories, 25 vlog topics, and 313 source clips into finished vlogs under shared instructions. Expert reviewers compare finished videos in pairs across seven editing dimensions to produce Elo ratings.",
-    "org": "UniPat AI",
-    "released": "2026-12",
-    "links": {
-      "site": "https://unipat.ai/index/director-arena",
-      "leaderboard": "https://unipat.ai/index/director-arena"
-    },
-    "access": "private",
-    "note": "Models run inside coding agent harnesses (Codex or Claude Code) to edit footage filmed by 83 experts. Ratings come from expert pairwise comparisons.",
-    "unit": "elo",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://unipat.ai/index/director-arena",
-      "https://unipat.ai/static/director-arena/leaderboard.js"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "audio-fc",
-    "name": "AudioFC",
-    "aliases": [
-      "AudioFC v1.0",
-      "audio-fc"
-    ],
-    "category": "tool-use",
-    "subcategory": "tools-function-calling",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "agent-task",
-    "description": "Evaluates function calling from spoken English requests across 1,000 scenarios, 8 task types, and 6 domains with 1,417 user-turn audio recordings. GPT-5.4 judges tool selection, arguments, clarification, confirmation, and refusal under 20 candidate tools.",
-    "org": "Liquid AI",
-    "released": "2026-12",
-    "links": {
-      "repo": "https://github.com/Liquid4All/audio-fc",
-      "site": "https://www.liquid.ai/blog/audio-fc-v1.0",
-      "dataset": "https://huggingface.co/datasets/LiquidAI/audio-fc",
-      "leaderboard": "https://www.liquid.ai/blog/audio-fc-v1.0"
-    },
-    "access": "public",
-    "note": "Headline accuracy uses Limited scoring over 20 candidate tools (first assistant response, or full trajectory for sequential dependent calls). Continued scoring and per-task accuracy across all 8 tasks are reported alongside.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://www.liquid.ai/blog/audio-fc-v1.0",
-      "https://huggingface.co/datasets/LiquidAI/audio-fc",
-      "https://github.com/Liquid4All/audio-fc"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "3agamefactory-gamebench",
-    "name": "3AGameFactory-GameBench",
-    "category": "coding",
-    "subcategory": "coding-projects",
-    "level": "expert",
-    "scoring": "model-judged",
-    "format": "agent-task",
-    "description": "Coding agents build complete games across Unity, Godot, Three.js and Unreal Engine 5 on 60 specifications, covering white-box prototyping, standalone 3D, audio, video and motion asset generation, and multi-round playtesting and refinement.",
-    "org": "Peking University and Northeastern University",
-    "released": "2026-12",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.01413",
-      "repo": "https://github.com/YF0224/GameFactory-3A-game-bench",
-      "dataset": "https://huggingface.co/datasets/YY222/bench"
-    },
-    "access": "public",
-    "note": "Evaluates five coding-agent setups across eight white-box dimensions on 60 tasks and four refinement dimensions on 13 large Unity and Unreal Engine tasks.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2612.01413",
-      "https://github.com/YF0224/GameFactory-3A-game-bench",
-      "https://huggingface.co/datasets/YY222/bench"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "embodiverse",
-    "name": "EmbodiVerse",
-    "category": "robotics-embodied",
-    "subcategory": "robotics-simulation",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Agents control 143 simulated open-world embodiments across 1,000 real-to-sim physical manipulation, locomotion and operation tasks, including disruptions such as missing robot configs, sensor faults and actuator faults.",
-    "org": "MirroS",
-    "released": "2026-12",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.04362",
-      "site": "https://embodiverse.github.io/",
-      "repo": "https://github.com/MirroS-Lab/EmbodiVerse",
-      "dataset": "https://huggingface.co/datasets/MirroS-Lab/EmbodiVerse",
-      "leaderboard": "https://embodiverse.github.io/leaderboard-100.html"
-    },
-    "access": "public+private-holdout",
-    "note": "Includes the open-source EmbodiVerse-100 subset covering 100 embodiments, the 500-task EmbodiVerse-500 suite and the EmbodiVerse-Disruptions robustness set.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2612.04362",
-      "https://embodiverse.github.io/",
-      "https://github.com/MirroS-Lab/EmbodiVerse"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "wbench-long",
-    "name": "WBench-Long",
-    "category": "world-models",
-    "subcategory": "world-interactive",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Interactive video world models run 840 first-person navigation sessions across 120 scenes lasting from 1 minute to 1 hour. Metrics score gated revisit excess, camera control fidelity, spatial consistency, visual quality and efficiency.",
-    "org": "Meituan LongCat and Fudan University",
-    "released": "2026-12",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.05396",
-      "site": "https://meituan-longcat.github.io/WBench/long/",
-      "repo": "https://github.com/meituan-longcat/WBench",
-      "dataset": "https://huggingface.co/datasets/meituan-longcat/WBench-Long",
-      "leaderboard": "https://meituan-longcat.github.io/WBench/long/#leaderboard"
-    },
-    "access": "public",
-    "note": "Follow-up to WBench focused on minute-to-hour horizons across 17 open-weight action-conditioned and pose-conditioned world models.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2612.05396",
-      "https://meituan-longcat.github.io/WBench/long/",
-      "https://huggingface.co/datasets/meituan-longcat/WBench-Long"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "dream-folding-bench",
-    "name": "Dream-Folding-Bench",
-    "category": "bio-chem",
-    "subcategory": "bio-life-sciences",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Coding agents predict all-atom 3D protein structures from amino acid sequences on 53 CASP16 targets under fixed time and single-CPU budgets without auxiliary neural networks, in closed-book and database-assisted open-book settings.",
-    "org": "Google and University of Maryland",
-    "released": "2026-12",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.05675",
-      "site": "https://zhengkid.github.io/dream-folding-bench/",
-      "repo": "https://github.com/google-research/dream-folding-bench"
-    },
-    "access": "public",
-    "note": "Evaluates 12 frontier coding agents on 75 official CASP16 evaluation units using mean open-book GDT_TS as the ranking score alongside closed-book GDT_TS, TM-score and lDDT.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2612.05675",
-      "https://zhengkid.github.io/dream-folding-bench/",
-      "https://github.com/google-research/dream-folding-bench"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "gamestation",
-    "name": "GameStation",
-    "category": "games-long-horizon",
-    "subcategory": "games-video-games",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Multimodal and GUI agents play 130 long-horizon tasks across nine modern video games covering puzzle and spatial reasoning, strategic planning, compositional execution and sensorimotor control over hundreds to thousands of turns.",
-    "org": "USTC, Shanghai Jiao Tong University, Ant Group and Shanghai AI Laboratory",
-    "released": "2026-12",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.05164"
-    },
-    "access": "unknown",
-    "note": "Evaluates 12 proprietary and open-weight models under both a Naive Agent Loop and GameStationHarness, averaging three attempts per task across nine games.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2612.05164"
-    ],
-    "added": "2026-12-04"
-  },
-  {
-    "id": "mrnabench",
-    "name": "mRNABench",
-    "category": "bio-chem",
-    "subcategory": "bio-life-sciences",
-    "level": "frontier",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Nucleotide foundation models are evaluated via linear probes on mature human mRNA embeddings across 13 curated datasets and 81 prediction tasks covering mRNA half-life, subcellular localization, translation efficiency and RBP binding.",
-    "org": "Memorial Sloan Kettering Cancer Center and University of Toronto",
-    "released": "2025-07",
-    "links": {
-      "paper": "https://www.biorxiv.org/content/10.1101/2025.07.05.662870",
-      "site": "https://neurips.cc/virtual/2026/poster/139560",
-      "repo": "https://github.com/morrislab/mRNABench",
-      "dataset": "https://huggingface.co/collections/morrislab/mrnabench-6825747c0b9253c3226078d9"
-    },
-    "access": "public",
-    "note": "NeurIPS 2026 Evaluations and Datasets Track spotlight assessing 29 families of self-supervised nucleotide foundation models across 750,000 experiments.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139560",
-      "https://github.com/morrislab/mRNABench",
-      "https://www.biorxiv.org/content/10.1101/2025.07.05.662870"
-    ],
-    "added": "2026-12-04"
   }
 ]
