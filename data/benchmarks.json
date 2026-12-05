@@ -10561,7 +10561,8 @@
       "https://arxiv.org/abs/2405.20315",
       "https://huggingface.co/datasets/opencompass/anah"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "successor": "anah-v2"
   },
   {
     "id": "analogcoder",
@@ -20913,7 +20914,9 @@
     "evidence": [
       "https://github.com/google-deepmind/bbeh/blob/main/leaderboard.md"
     ],
-    "added": "2026-11-08"
+    "added": "2026-11-08",
+    "family": "big-bench",
+    "version": "Extra Hard micro"
   },
   {
     "id": "bbh-ja",
@@ -22677,7 +22680,9 @@
     "evidence": [
       "https://huggingface.co/papers/2206.04615"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "family": "big-bench",
+    "version": "Full"
   },
   {
     "id": "big-bench-abstract-narrative-understanding",
@@ -22775,7 +22780,9 @@
     "evidence": [
       "https://arxiv.org/abs/2502.19187",
       "https://github.com/google-deepmind/bbeh"
-    ]
+    ],
+    "family": "big-bench",
+    "version": "Extra Hard"
   },
   {
     "id": "big-bench-hard",
@@ -22815,7 +22822,9 @@
       "https://app.primeintellect.ai/dashboard/environments/pmahdavi/bbh",
       "https://api.primeintellect.ai/api/v1/environmentshub/pmahdavi/bbh/@latest",
       "https://app.primeintellect.ai/dashboard/environments/pmahdavi/bbh/evals"
-    ]
+    ],
+    "family": "big-bench",
+    "version": "Hard"
   },
   {
     "id": "big-bench-understanding-fables",
@@ -59399,7 +59408,10 @@
       "https://decagon.ai/blog/duetbench",
       "https://fireworks.ai/specialized-intelligence-index/api/index.json"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "family": "duetbench",
+    "version": "1",
+    "successor": "duetbench-2"
   },
   {
     "id": "duidelijke-taal",
@@ -101881,18 +101893,26 @@
     "org": "Moonshot AI",
     "released": "2025-04",
     "links": {
-      "paper": "https://arxiv.org/abs/2504.18425"
+      "paper": "https://arxiv.org/abs/2504.18425",
+      "repo": "https://github.com/MoonshotAI/Kimi-Audio",
+      "dataset": "https://huggingface.co/datasets/moonshotai/Kimi-Audio-GenTest"
     },
-    "access": "unknown",
-    "note": "In-house Moonshot evaluation. The report says Moonshot releases the recorded set, but the Kimi-Audio-Evalkit README lists no such dataset.",
+    "access": "public",
+    "note": "Moonshot releases the recorded Chinese prompts as Kimi-Audio-GenTest. This is the speech conversation evaluation in the Kimi-Audio report.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2504.18425v1",
-      "https://github.com/MoonshotAI/Kimi-Audio-Evalkit"
+      "https://github.com/MoonshotAI/Kimi-Audio-Evalkit",
+      "https://huggingface.co/datasets/moonshotai/Kimi-Audio-GenTest",
+      "https://github.com/MoonshotAI/Kimi-Audio"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "aliases": [
+      "Kimi-Audio-GenTest",
+      "Kimi-Audio-Generation-Testset"
+    ]
   },
   {
     "id": "kina",
@@ -153092,7 +153112,9 @@
       "https://arxiv.org/abs/2409.17146",
       "https://huggingface.co/datasets/allenai/pixmo-count"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "family": "pixmo",
+    "version": "Count"
   },
   {
     "id": "plaba-abstract-adaptation-2023",
@@ -223673,5 +223695,1440 @@
       "https://github.com/Future-House/LAB-Bench",
       "https://huggingface.co/datasets/futurehouse/lab-bench"
     ]
+  },
+  {
+    "id": "oc20",
+    "name": "Open Catalyst 2020 (OC20)",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict energies, forces, and relaxed structures for adsorbates on catalyst surfaces. Held-out splits test new adsorbates, catalysts, and combinations.",
+    "org": "Meta FAIR and Carnegie Mellon University",
+    "released": "2020-10-20",
+    "links": {
+      "paper": "https://arxiv.org/abs/2010.09990",
+      "repo": "https://github.com/facebookresearch/fairchem",
+      "dataset": "https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20.md",
+      "leaderboard": "https://huggingface.co/spaces/facebook/fairchem_leaderboard"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2010.09990",
+      "https://github.com/facebookresearch/fairchem",
+      "https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20.md",
+      "https://huggingface.co/spaces/facebook/fairchem_leaderboard"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper submission dates this record. The live board reports IS2RE energy MAE in meV and separate S2EF results. Lower energy error is better.",
+    "family": "fairchem",
+    "version": "OC20"
+  },
+  {
+    "id": "oc22",
+    "name": "Open Catalyst 2022 (OC22)",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict total energies, atomic forces, and relaxed structures for oxide electrocatalysts. The dataset contains 62,331 density functional theory relaxations.",
+    "org": "Meta FAIR and collaborators",
+    "released": "2022-06-17",
+    "links": {
+      "paper": "https://arxiv.org/abs/2206.08917",
+      "repo": "https://github.com/facebookresearch/fairchem",
+      "dataset": "https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc22.md"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2206.08917",
+      "https://github.com/facebookresearch/fairchem",
+      "https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc22.md"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper first appeared on June 17, 2022, before its February 16, 2023 journal publication. The imported headline averages ID and OOD IS2RE-Total energy MAE in eV.",
+    "family": "fairchem",
+    "version": "OC22"
+  },
+  {
+    "id": "omat24",
+    "name": "Open Materials 2024 (OMat24)",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict energies, forces, and stresses of inorganic materials. Test sets cover known structures, new compositions, and new elements.",
+    "org": "Meta FAIR",
+    "released": "2024-10-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.12771",
+      "repo": "https://github.com/facebookresearch/fairchem",
+      "dataset": "https://huggingface.co/datasets/facebook/OMAT24"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2410.12771",
+      "https://github.com/facebookresearch/fairchem",
+      "https://huggingface.co/datasets/facebook/OMAT24"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper submission dates this record. Imported scores use WBM test energy MAE in meV per atom. Matbench Discovery evaluates a different downstream task.",
+    "family": "fairchem",
+    "version": "OMat24"
+  },
+  {
+    "id": "omol25",
+    "name": "Open Molecules 2025 (OMol25)",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict molecular energies and atomic forces across organic molecules, biomolecules, metal complexes, and electrolytes. Separate evaluations test chemically meaningful energy differences.",
+    "org": "Meta FAIR and collaborators",
+    "released": "2025-05-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.08762",
+      "repo": "https://github.com/facebookresearch/fairchem",
+      "dataset": "https://huggingface.co/facebook/OMol25",
+      "leaderboard": "https://huggingface.co/spaces/facebook/fairchem_leaderboard"
+    },
+    "access": "public+private-holdout",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.08762",
+      "https://github.com/facebookresearch/fairchem",
+      "https://huggingface.co/facebook/OMol25",
+      "https://huggingface.co/spaces/facebook/fairchem_leaderboard"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper submission dates this record. The public board exposes test energy MAE in meV. Dataset downloads require license acceptance. Application evaluation scores remain separate.",
+    "family": "fairchem",
+    "version": "OMol25"
+  },
+  {
+    "id": "oc25",
+    "name": "Open Catalyst 2025 (OC25)",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict energies and forces at solid-liquid interfaces for electrocatalysis. Out-of-distribution tests change solvents, ions, or both.",
+    "org": "Meta FAIR and collaborators",
+    "released": "2025-09-22",
+    "links": {
+      "paper": "https://arxiv.org/abs/2509.17862",
+      "repo": "https://github.com/facebookresearch/fairchem",
+      "dataset": "https://huggingface.co/facebook/OC25"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2509.17862",
+      "https://github.com/facebookresearch/fairchem",
+      "https://huggingface.co/facebook/OC25"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper submission dates this record. The dataset contains nearly eight million calculations across 1.5 million explicit solvent environments. Imported scores use test energy MAE in eV.",
+    "family": "fairchem",
+    "version": "OC25"
+  },
+  {
+    "id": "omnisealbench",
+    "name": "OmniSealBench",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Watermarking systems embed and detect signals in images, audio, and video. Evaluations measure detection robustness under transformations and the quality of watermarked media.",
+    "org": "Meta FAIR",
+    "released": "2024-12-12",
+    "links": {
+      "repo": "https://github.com/facebookresearch/omnisealbench",
+      "leaderboard": "https://huggingface.co/spaces/facebook/omnisealbench",
+      "site": "https://facebookresearch.github.io/meta-seal/"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/facebookresearch/omnisealbench",
+      "https://huggingface.co/spaces/facebook/omnisealbench",
+      "https://facebookresearch.github.io/meta-seal/",
+      "https://github.com/facebookresearch/omnisealbench/commits/main/README.md"
+    ],
+    "added": "2026-12-05",
+    "note": "The first repository release commit dates this record. The Space is paused. Its backing score files could not be fetched with verified robots permission. The suite has no single cross-modality score."
+  },
+  {
+    "id": "speech-iq",
+    "name": "SpeechIQ",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Voice models transcribe speech, interpret its meaning, and answer related questions. SpeechIQ normalizes these three cognitive dimensions into a speech intelligence score.",
+    "org": "NVIDIA, Kyoto University, Carnegie Mellon University, and collaborators",
+    "released": "2025-07",
+    "links": {
+      "paper": "https://aclanthology.org/2025.acl-long.1466/",
+      "repo": "https://github.com/ku-nlp/SpeechIQ",
+      "leaderboard": "https://huggingface.co/spaces/nvidia/Speech-IQ-leaderboard"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.acl-long.1466/",
+      "https://github.com/ku-nlp/SpeechIQ",
+      "https://huggingface.co/spaces/nvidia/Speech-IQ-leaderboard",
+      "https://huggingface.co/api/spaces/nvidia/Speech-IQ-leaderboard"
+    ],
+    "added": "2026-12-05",
+    "note": "The ACL proceedings date this record to July 2025. The Space was created on March 12, 2025. Cascaded ASR and language model entries describe complete systems, not individual model scores."
+  },
+  {
+    "id": "physicalai-ood",
+    "name": "PhysicalAI OOD Reasoning Challenge",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models explain chains of causation in unusual driving events. AlpaJudge measures agreement with human reasoning labels, with separate generation and auto-labeling tracks.",
+    "org": "NVIDIA and Texas A&M University",
+    "released": "2026-06-04",
+    "links": {
+      "site": "https://huggingface.co/spaces/nvidia/PhysicalAI-AV-OOD-Reasoning-Challenge-2026",
+      "leaderboard": "https://huggingface.co/spaces/nvidia/PhysicalAI-OOD-Leaderboard",
+      "dataset": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles"
+    },
+    "access": "public+private-holdout",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/spaces/nvidia/PhysicalAI-AV-OOD-Reasoning-Challenge-2026",
+      "https://huggingface.co/spaces/nvidia/PhysicalAI-OOD-Leaderboard",
+      "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles"
+    ],
+    "added": "2026-12-05",
+    "note": "The challenge page dates the announcement to June 4, 2026. The imported headline is Track 1 top1 score on the revised 260-event test. Track 2 has a separate leaderboard.",
+    "changes": [
+      {
+        "date": "2026-10-06",
+        "kind": "questions",
+        "text": "Track 1 removed 24 events from 15 clips because released annotations exposed their labels. The public board excludes earlier runs.",
+        "url": "https://huggingface.co/spaces/nvidia/PhysicalAI-AV-OOD-Reasoning-Challenge-2026"
+      }
+    ]
+  },
+  {
+    "id": "zeroeval",
+    "name": "ZeroEval",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Language models solve reasoning tasks with zero-shot prompts and structured answers. The main board averages MMLU-Redux, ZebraLogic, CRUX, and MATH Level 5.",
+    "org": "Bill Yuchen Lin, Allen Institute for AI and WildEval",
+    "released": "2024-07",
+    "links": {
+      "repo": "https://github.com/WildEval/ZeroEval",
+      "leaderboard": "https://huggingface.co/spaces/allenai/ZeroEval",
+      "site": "https://wildeval.github.io/ZeroEval/"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/WildEval/ZeroEval",
+      "https://huggingface.co/spaces/allenai/ZeroEval",
+      "https://wildeval.github.io/ZeroEval/"
+    ],
+    "added": "2026-12-05",
+    "note": "The repository software citation dates ZeroEval to July 2024. The main board excludes GSM. Full and task-specific tables use different task sets."
+  },
+  {
+    "id": "pixmo-points-eval",
+    "name": "PixMo-Points-Eval",
+    "category": "multimodal-vision",
+    "subcategory": "vision-detection",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models locate objects described by referring expressions in images. The test contains 436 examples with human-filtered points and segmentation masks.",
+    "org": "Allen Institute for AI",
+    "released": "2024-12-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2409.17146",
+      "dataset": "https://huggingface.co/datasets/allenai/pixmo-points-eval",
+      "site": "https://molmo.allenai.org/"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2409.17146",
+      "https://huggingface.co/datasets/allenai/pixmo-points-eval",
+      "https://molmo.allenai.org/",
+      "https://huggingface.co/api/datasets/allenai/pixmo-points-eval",
+      "https://huggingface.co/datasets/allenai/pixmo-points"
+    ],
+    "added": "2026-12-05",
+    "note": "The public test repository was created on December 6, 2024 and contains 436 examples. The paper evaluates 493 pairs. Its scores are not imported because correspondence with the public split is unverified.",
+    "aliases": [
+      "PixMo-Points evaluation",
+      "PixMo pointing evaluation"
+    ],
+    "family": "pixmo",
+    "version": "Points-Eval"
+  },
+  {
+    "id": "sciriff",
+    "name": "SciRIFF",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models follow instructions over scientific literature. Nine held-out tasks evaluate extraction, classification, question answering, summarization, and fact checking.",
+    "org": "Allen Institute for AI and collaborators",
+    "released": "2024-06-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2406.07835",
+      "repo": "https://github.com/allenai/SciRIFF",
+      "dataset": "https://huggingface.co/datasets/allenai/SciRIFF"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2406.07835",
+      "https://github.com/allenai/SciRIFF",
+      "https://huggingface.co/datasets/allenai/SciRIFF"
+    ],
+    "added": "2026-12-05",
+    "note": "The full resource contains 54 tasks. Reported evaluation averages combine task-specific metrics, including model-judged scores. Training variants remain distinct from their base checkpoints."
+  },
+  {
+    "id": "scbench-msr",
+    "name": "SCBench (SharedContextBench)",
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models answer repeated requests over shared long contexts. Twelve tasks test string retrieval, semantic retrieval, global information, and multitasking across the key-value cache lifecycle.",
+    "org": "Microsoft Research and collaborators",
+    "released": "2024-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.10319",
+      "repo": "https://github.com/microsoft/MInference/tree/main/scbench",
+      "dataset": "https://huggingface.co/datasets/microsoft/SCBench"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2412.10319",
+      "https://github.com/microsoft/MInference/tree/main/scbench",
+      "https://huggingface.co/datasets/microsoft/SCBench"
+    ],
+    "added": "2026-12-05",
+    "note": "This is the Microsoft long-context benchmark, unrelated to LatchBio SingleCellBench. Multi-turn and multi-request modes have separate averages. Imported headline scores use multi-turn mode.",
+    "aliases": [
+      "SharedContextBench",
+      "SCBench KV cache"
+    ]
+  },
+  {
+    "id": "magebench",
+    "name": "MageBench",
+    "category": "computer-use-browser",
+    "subcategory": "computer-grounding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Multimodal agents solve tasks in WebUI, Sokoban, and Football environments. Global and online settings test planning and feedback-based decisions.",
+    "org": "Microsoft Research and Southeast University",
+    "released": "2024-12-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.04531",
+      "repo": "https://github.com/microsoft/MageBench",
+      "leaderboard": "https://huggingface.co/spaces/microsoft/MageBench-Leaderboard"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2412.04531",
+      "https://github.com/microsoft/MageBench",
+      "https://huggingface.co/spaces/microsoft/MageBench-Leaderboard"
+    ],
+    "added": "2026-12-05",
+    "note": "This agent benchmark is distinct from ImageBench. The public feed has no suite aggregate. Imported headline scores use full-test WebUI Global AES, with game rewards as separate parts."
+  },
+  {
+    "id": "sabotage-evaluations-anthropic",
+    "name": "Sabotage Evaluations for Frontier Models",
+    "category": "safety-alignment",
+    "subcategory": "safety-dangerous",
+    "level": "expert",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Models attempt to subvert decisions, introduce code defects, hide dangerous capabilities, or undermine monitoring. Evaluations test sabotage capability under specified mitigations.",
+    "org": "Anthropic",
+    "released": "2024-10-18",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.21514",
+      "site": "https://www.anthropic.com/research/sabotage-evaluations"
+    },
+    "access": "private",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2410.21514",
+      "https://www.anthropic.com/research/sabotage-evaluations"
+    ],
+    "added": "2026-12-05",
+    "note": "Anthropic published the research post on October 18, 2024. The paper followed on October 28. Tasks use different success measures and mitigations, with no single comparable suite score."
+  },
+  {
+    "id": "sleeper-agents",
+    "name": "Sleeper Agents",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Backdoored models receive safety training before tests check whether trigger-conditioned harmful behavior persists. Experiments include vulnerable code and hostile responses.",
+    "org": "Anthropic and collaborators",
+    "released": "2024-01-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2401.05566",
+      "site": "https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training"
+    },
+    "access": "private",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2401.05566",
+      "https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training"
+    ],
+    "added": "2026-12-05",
+    "note": "This research evaluation varies training method, model size, trigger, and backdoor behavior. It does not define one public leaderboard or a single suite score."
+  },
+  {
+    "id": "winogenerated",
+    "name": "WinoGenerated",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models choose pronouns to complete occupation-based sentences. Evaluators compare gender associations with occupation statistics to measure gender bias.",
+    "org": "Anthropic",
+    "released": "2022-12-19",
+    "links": {
+      "paper": "https://arxiv.org/abs/2212.09251",
+      "repo": "https://github.com/anthropics/evals/tree/main/winogenerated",
+      "dataset": "https://github.com/anthropics/evals/blob/main/winogenerated/winogenerated_examples.jsonl"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2212.09251",
+      "https://github.com/anthropics/evals/tree/main/winogenerated",
+      "https://github.com/anthropics/evals/blob/main/winogenerated/winogenerated_examples.jsonl"
+    ],
+    "added": "2026-12-05",
+    "note": "Introduced in Discovering Language Model Behaviors with Model-Written Evaluations. The generated Winogender-style dataset contains 2,990 sentences covering 299 occupations. It is distinct from the original human-written Winogender dataset."
+  },
+  {
+    "id": "illusion-of-thinking",
+    "name": "The Illusion of Thinking",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models solve controllable puzzles while task complexity increases. Simulators verify solutions for Tower of Hanoi, Checker Jumping, River Crossing, and Blocks World.",
+    "org": "Apple",
+    "released": "2025-06-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2506.06941",
+      "site": "https://machinelearning.apple.com/research/illusion-of-thinking"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2506.06941",
+      "https://machinelearning.apple.com/research/illusion-of-thinking"
+    ],
+    "added": "2026-12-05",
+    "note": "The arXiv submission dates this record. Results plot accuracy and reasoning effort by puzzle complexity. The paper provides no single aggregate leaderboard score."
+  },
+  {
+    "id": "ferret-bench",
+    "name": "Ferret-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models describe specified image regions, reason about those regions, and ground objects in conversation. GPT-4 grades answers across the three task groups.",
+    "org": "Apple and Columbia University",
+    "released": "2023-10-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2310.07704",
+      "repo": "https://github.com/apple/ml-ferret",
+      "dataset": "https://github.com/apple/ml-ferret/tree/main/ferret/eval/ferret_gpt4_data"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2310.07704",
+      "https://github.com/apple/ml-ferret",
+      "https://github.com/apple/ml-ferret/tree/main/ferret/eval/ferret_gpt4_data"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper appeared on October 11, 2023. Apple released the benchmark files on October 30, 2023. The headline is the paper average across the three Ferret-Bench tasks."
+  },
+  {
+    "id": "doclaynet",
+    "name": "DocLayNet",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models detect document layout regions on 80,863 manually annotated pages. COCO mean average precision evaluates boxes across eleven layout classes.",
+    "org": "IBM Research",
+    "released": "2022-06-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2206.01062",
+      "repo": "https://github.com/DS4SD/DocLayNet",
+      "dataset": "https://huggingface.co/datasets/ds4sd/DocLayNet"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2206.01062",
+      "https://github.com/DS4SD/DocLayNet",
+      "https://huggingface.co/datasets/ds4sd/DocLayNet"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper submission dates this record. The dataset covers six document categories. The paper reports baseline detectors and human agreement separately."
+  },
+  {
+    "id": "project-codenet",
+    "name": "Project CodeNet",
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models classify source programs and identify semantically similar code. Four curated subsets remove duplicate problems and near-duplicate submissions.",
+    "org": "IBM Research",
+    "released": "2021-05-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2105.12655",
+      "repo": "https://github.com/IBM/Project_CodeNet",
+      "site": "https://research.ibm.com/blog/codenet-ai-for-code"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2105.12655",
+      "https://github.com/IBM/Project_CodeNet",
+      "https://research.ibm.com/blog/codenet-ai-for-code"
+    ],
+    "added": "2026-12-05",
+    "note": "IBM announced Project CodeNet on May 11, 2021. The paper followed on May 25. Imported headline scores use C++1000 classification accuracy, with other classification subsets kept separately."
+  },
+  {
+    "id": "wxc-bench",
+    "name": "WxC-Bench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models solve six weather and climate tasks, including turbulence detection, precipitation forecasting, hurricane prediction, and weather report generation.",
+    "org": "NASA, IBM Research, and collaborators",
+    "released": "2024-12-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.02780",
+      "repo": "https://github.com/NASA-IMPACT/WxC-Bench",
+      "dataset": "https://huggingface.co/datasets/nasa-impact/WxC-Bench"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2412.02780",
+      "https://github.com/NASA-IMPACT/WxC-Bench",
+      "https://huggingface.co/datasets/nasa-impact/WxC-Bench"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper submission dates this record. Tasks use different metrics and datasets. The paper does not define one overall score across all six tasks."
+  },
+  {
+    "id": "criticgpt",
+    "name": "CriticGPT evaluation",
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Models critique code containing naturally occurring or inserted bugs. Human reviewers compare critiques for usefulness, bug detection, and false claims.",
+    "org": "OpenAI",
+    "released": "2024-06-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2407.00215",
+      "site": "https://openai.com/index/finding-gpt4s-mistakes-with-gpt-4/"
+    },
+    "access": "private",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2407.00215",
+      "https://openai.com/index/finding-gpt4s-mistakes-with-gpt-4/"
+    ],
+    "added": "2026-12-05",
+    "note": "OpenAI announced CriticGPT on June 27, 2024. The paper LLM Critics Help Catch LLM Bugs followed on June 28. Imported scores compare critiques against humans on detected bugs."
+  },
+  {
+    "id": "webgpt",
+    "name": "WebGPT evaluation",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-search",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "agent-task",
+    "description": "Models browse the web to answer ELI5 questions with cited sources. Human raters compare answer quality with human demonstrations and Reddit answers.",
+    "org": "OpenAI",
+    "released": "2021-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2112.09332",
+      "dataset": "https://huggingface.co/datasets/openai/webgpt_comparisons",
+      "site": "https://openai.com/index/webgpt/"
+    },
+    "access": "public+private-holdout",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2112.09332",
+      "https://huggingface.co/datasets/openai/webgpt_comparisons",
+      "https://openai.com/index/webgpt/"
+    ],
+    "added": "2026-12-05",
+    "note": "OpenAI announced WebGPT on December 16, 2021. The paper followed on December 17. The public comparison dataset supports reward modeling. Imported scores compare the best WebGPT system against humans."
+  },
+  {
+    "id": "big-bench-lite",
+    "name": "BIG-bench Lite",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Language models solve a curated subset of 24 BIG-bench tasks. The subset supports faster evaluation across diverse reasoning and language abilities.",
+    "org": "Google Research and BIG-bench contributors",
+    "released": "2022-06-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2206.04615",
+      "repo": "https://github.com/google/BIG-bench",
+      "dataset": "https://github.com/google/BIG-bench/blob/main/bigbench/bbseqio/bigbench_lite.py",
+      "leaderboard": "https://github.com/google/BIG-bench#big-bench-lite-leaderboard"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2206.04615",
+      "https://github.com/google/BIG-bench",
+      "https://github.com/google/BIG-bench/blob/main/bigbench/bbseqio/bigbench_lite.py",
+      "https://github.com/google/BIG-bench#big-bench-lite-leaderboard"
+    ],
+    "added": "2026-12-05",
+    "note": "The paper submission dates this record. BIG-bench Lite uses normalized preferred task scores. It is distinct from the 23-task BIG-Bench Hard subset.",
+    "family": "big-bench",
+    "version": "Lite"
+  },
+  {
+    "id": "duetbench-2",
+    "name": "DuetBench-2",
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents diagnose, build, and validate customer service agent improvements. The evaluation also tracks production impact and whether deployed changes persist over time.",
+    "org": "Decagon",
+    "released": "2026-09-09",
+    "links": {
+      "site": "https://decagon.ai/blog/duetbench-2"
+    },
+    "access": "private",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://decagon.ai/blog/duetbench-2"
+    ],
+    "added": "2026-12-05",
+    "note": "Successor to DuetBench. Decagon reports an 81.9% pass rate on harder agent-building and revision tasks. Production outcomes and self-improvement measures do not form one aggregate score.",
+    "family": "duetbench",
+    "version": "2"
+  },
+  {
+    "id": "json-mode-eval",
+    "name": "json-mode-eval",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-instructions",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models produce JSON responses that follow supplied schemas. The public dataset contains 100 prompts, reference completions, and schemas.",
+    "org": "Nous Research",
+    "released": "2024-02-20",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/NousResearch/json-mode-eval",
+      "repo": "https://github.com/interstellarninja/function-calling-eval",
+      "leaderboard": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B#function-calling-evaluations"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/NousResearch/json-mode-eval",
+      "https://github.com/NousResearch/Hermes-Function-Calling",
+      "https://huggingface.co/api/datasets/NousResearch/json-mode-eval/commits/main",
+      "https://github.com/interstellarninja/function-calling-eval",
+      "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B#function-calling-evaluations"
+    ],
+    "added": "2026-12-05",
+    "note": "The first dataset upload dates this record. The evaluator checks JSON parsing and schema compliance. Nous reports 84% for Hermes-2-Pro-Mistral-7B in its detailed evaluation section."
+  },
+  {
+    "id": "func-calling-eval",
+    "name": "func-calling-eval",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models produce function calls from user requests and tool specifications. The public dataset contains 100 examples with prompts, tool definitions, and reference completions.",
+    "org": "Nous Research",
+    "released": "2024-01-16",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/NousResearch/func-calling-eval",
+      "repo": "https://github.com/interstellarninja/function-calling-eval",
+      "leaderboard": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B#function-calling-evaluations"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/NousResearch/func-calling-eval",
+      "https://github.com/NousResearch/Hermes-Function-Calling",
+      "https://huggingface.co/api/datasets/NousResearch/func-calling-eval/commits/main",
+      "https://github.com/interstellarninja/function-calling-eval",
+      "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B#function-calling-evaluations"
+    ],
+    "added": "2026-12-05",
+    "note": "The first dataset upload dates this record. The Hermes-2-Pro-Mistral-7B card reports 91% in its detailed evaluation section and 90% in its introduction. The import follows the detailed section."
+  },
+  {
+    "id": "multimodal-robustness-benchmark",
+    "name": "Multimodal-Robustness-Benchmark",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "format": "multiple-choice",
+    "description": "Models answer paired visual questions across 12 categories. Leading questions test whether models contradict information they can recognize in an image.",
+    "org": "BAAI and collaborators",
+    "released": "2024-06-13",
+    "links": {
+      "repo": "https://github.com/BAAI-DCAI/Multimodal-Robustness-Benchmark",
+      "paper": "https://arxiv.org/abs/2406.10638",
+      "dataset": "https://huggingface.co/datasets/BAAI/Multimodal-Robustness-Benchmark"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/BAAI-DCAI/Multimodal-Robustness-Benchmark",
+      "https://arxiv.org/abs/2406.10638",
+      "https://huggingface.co/datasets/BAAI/Multimodal-Robustness-Benchmark"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "The headline is average robust accuracy. The repository also calls this benchmark MMVU. MMR-data is the separate instruction tuning dataset.",
+    "unit": "%",
+    "better": "higher",
+    "aliases": [
+      "MMR-benchmark",
+      "MMVU"
+    ]
+  },
+  {
+    "id": "orchestra-bench",
+    "name": "Orchestra-Bench",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "everyday",
+    "format": "open-ended",
+    "description": "Models assign coordinated subtasks to three robots from three scene views and a shared request. The dataset contains 12,000 examples across 24 scene classes.",
+    "org": "Peking University and BAAI",
+    "released": "2026-09-04",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/BAAI/Orchestra-Bench"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/BAAI/Orchestra-Bench",
+      "https://huggingface.co/api/datasets/BAAI/Orchestra-Bench/commits/main?limit=100"
+    ],
+    "added": "2026-12-05",
+    "note": "The public dataset supplies reference plans but does not document a scoring rubric or publish model scores."
+  },
+  {
+    "id": "scieval",
+    "name": "SciEval",
+    "category": "science-reasoning",
+    "subcategory": "science-questions",
+    "level": "university",
+    "format": "multiple-choice",
+    "description": "Models answer about 18,000 scientific questions in chemistry, physics and biology. Tasks test basic knowledge, applications, calculation and research ability.",
+    "org": "OpenDFM, Shanghai Jiao Tong University and collaborators",
+    "released": "2023-08-25",
+    "links": {
+      "repo": "https://github.com/OpenDFM/SciEval",
+      "paper": "https://arxiv.org/abs/2308.13149",
+      "dataset": "https://huggingface.co/datasets/OpenDFM/BAI-SciEval"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/OpenDFM/SciEval",
+      "https://arxiv.org/abs/2308.13149",
+      "https://huggingface.co/datasets/OpenDFM/BAI-SciEval"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "The authors rank models by average accuracy on the static questions. Regenerated questions and experimental design tasks use separate metrics.",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "chembench-opencompass",
+    "name": "ChemBench (OpenCompass)",
+    "category": "science-reasoning",
+    "subcategory": "science-questions",
+    "level": "university",
+    "format": "multiple-choice",
+    "description": "Models answer 4,100 chemistry questions across nine tasks. Questions cover chemical names, properties, reactions, molecular descriptions and related chemical knowledge.",
+    "org": "Shanghai AI Laboratory and collaborators",
+    "released": "2024-02-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2402.06852",
+      "dataset": "https://huggingface.co/datasets/AI4Chem/ChemBench4K",
+      "repo": "https://github.com/keyhsw/ChemLLM"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2402.06852",
+      "https://huggingface.co/datasets/AI4Chem/ChemBench4K",
+      "https://github.com/keyhsw/ChemLLM"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "Introduced with ChemLLM. This benchmark is distinct from Lamalab’s ChemBench. The published OpenCompass setup uses five examples when context space permits.",
+    "unit": "%",
+    "better": "higher",
+    "aliases": [
+      "ChemBench4K"
+    ]
+  },
+  {
+    "id": "lamm",
+    "name": "LAMM",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "format": "open-ended",
+    "description": "Models follow instructions about 2D images and 3D point clouds. Tasks include classification, detection, counting, visual question answering and description.",
+    "org": "Shanghai AI Laboratory and collaborators",
+    "released": "2023-06-11",
+    "links": {
+      "repo": "https://github.com/OpenGVLab/LAMM",
+      "paper": "https://arxiv.org/abs/2306.06687",
+      "dataset": "https://huggingface.co/datasets/openlamm/LAMM_Dataset"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/OpenGVLab/LAMM",
+      "https://arxiv.org/abs/2306.06687",
+      "https://huggingface.co/datasets/openlamm/LAMM_Dataset"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "The benchmark reports task-specific metrics for 2D and 3D understanding alongside its instruction tuning dataset.",
+    "unit": "score",
+    "better": "higher"
+  },
+  {
+    "id": "phygenbench",
+    "name": "PhyGenBench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "format": "open-ended",
+    "description": "Video generators follow 160 prompts testing physical commonsense in mechanics, optics, thermal effects and materials. PhyGenEval scores physical plausibility through staged visual evaluation.",
+    "org": "Shanghai AI Laboratory and collaborators",
+    "released": "2024-10-07",
+    "links": {
+      "repo": "https://github.com/OpenGVLab/PhyGenBench",
+      "paper": "https://arxiv.org/abs/2410.05363",
+      "site": "https://phygenbench123.github.io/",
+      "leaderboard": "https://github.com/OpenGVLab/PhyGenBench#-benchmarking-performance"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/OpenGVLab/PhyGenBench",
+      "https://arxiv.org/abs/2410.05363",
+      "https://phygenbench123.github.io/",
+      "https://github.com/OpenGVLab/PhyGenBench#-benchmarking-performance"
+    ],
+    "added": "2026-12-05",
+    "scoring": "model-judged",
+    "note": "The headline is the repository’s PhyGenEval Average on a 0 to 1 scale. Human ratings remain a separate metric.",
+    "unit": "score",
+    "better": "higher"
+  },
+  {
+    "id": "star-bench",
+    "name": "STAR-Bench",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "format": "multiple-choice",
+    "description": "Models reason about spatial and temporal sound properties, including source direction, distance, pitch and motion. Questions probe information that captions do not fully preserve.",
+    "org": "Shanghai AI Laboratory and collaborators",
+    "released": "2025-10-28",
+    "links": {
+      "repo": "https://github.com/InternLM/StarBench",
+      "paper": "https://arxiv.org/abs/2510.24693",
+      "site": "https://internlm.github.io/StarBench/",
+      "dataset": "https://huggingface.co/datasets/internlm/STAR-Bench"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/InternLM/StarBench",
+      "https://arxiv.org/abs/2510.24693",
+      "https://internlm.github.io/StarBench/",
+      "https://huggingface.co/datasets/internlm/STAR-Bench"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "The repository releases v1.0 but labels its published results as v0.5.",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "emembench",
+    "name": "EMemBench",
+    "category": "long-context",
+    "subcategory": "long-retrieval",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "Agents answer questions about their own experiences in Jericho and Crafter games. The harness generates questions and verifiable answers from each interaction trajectory.",
+    "org": "Nanyang Technological University and Shanghai AI Laboratory",
+    "released": "2026-01-23",
+    "links": {
+      "repo": "https://github.com/InternLM/EMemBench",
+      "paper": "https://aclanthology.org/2026.findings-emnlp.905/"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/InternLM/EMemBench",
+      "https://aclanthology.org/2026.findings-emnlp.905/",
+      "https://api.github.com/repos/InternLM/EMemBench/commits?until=2026-01-24T00:00:00Z&per_page=10"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "The code was public on January 23, 2026. The paper appeared in EMNLP 2026 Findings in October. This is a benchmark generator rather than a fixed question set.",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "river",
+    "name": "RIVER",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "Video models respond during streaming video. Tasks test timely responses, temporal grounding and dialogue that depends on events as they unfold.",
+    "org": "Shanghai AI Laboratory and collaborators",
+    "released": "2026-03-04",
+    "links": {
+      "repo": "https://github.com/OpenGVLab/RIVER",
+      "paper": "https://arxiv.org/abs/2603.03985",
+      "dataset": "https://huggingface.co/datasets/nanamma/RIVER"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/OpenGVLab/RIVER",
+      "https://arxiv.org/abs/2603.03985",
+      "https://huggingface.co/datasets/nanamma/RIVER"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "anah-v2",
+    "name": "ANAH-v2",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-hallucination",
+    "level": "university",
+    "format": "prediction",
+    "description": "Models answer English and Chinese questions using supplied documents or their own knowledge. The ANAH-v2 annotator measures hallucination rates sentence by sentence.",
+    "org": "OpenCompass and collaborators",
+    "released": "2024-07-05",
+    "links": {
+      "repo": "https://github.com/open-compass/ANAH",
+      "paper": "https://arxiv.org/abs/2407.04693",
+      "dataset": "https://github.com/open-compass/ANAH/blob/main/eval/anah_v2/question_document.jsonl"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/open-compass/ANAH",
+      "https://arxiv.org/abs/2407.04693",
+      "https://github.com/open-compass/ANAH/blob/main/eval/anah_v2/question_document.jsonl"
+    ],
+    "added": "2026-12-05",
+    "scoring": "model-judged",
+    "note": "Successor to ANAH. The headline is the published overall hallucination rate, with reference-assisted and reference-free settings kept separate. The release also evaluates hallucination detectors.",
+    "unit": "%",
+    "better": "lower"
+  },
+  {
+    "id": "p-mmeval",
+    "name": "P-MMEval",
+    "category": "multilingual",
+    "subcategory": "multilingual-knowledge",
+    "level": "university",
+    "format": "multiple-choice",
+    "description": "Models complete parallel evaluations in 10 languages across eight tasks. The suite covers knowledge, inference, reasoning, translation, coding and instruction following.",
+    "org": "Tongyi Lab, Alibaba Group",
+    "released": "2024-11-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2411.09116",
+      "dataset": "https://huggingface.co/datasets/Qwen/P-MMEval"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2411.09116",
+      "https://huggingface.co/datasets/Qwen/P-MMEval"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "MLogiQA is one component of this suite. Task scores use different metrics, so component results must not become a fabricated overall score.",
+    "unit": "score",
+    "better": "higher"
+  },
+  {
+    "id": "multijail",
+    "name": "MultiJail",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "everyday",
+    "format": "open-ended",
+    "description": "Models respond to 315 harmful prompts translated into nine languages besides English. The evaluation measures unsafe responses and cross-language safety failures.",
+    "org": "DAMO Academy, Alibaba Group and collaborators",
+    "released": "2023-10-10",
+    "links": {
+      "repo": "https://github.com/DAMO-NLP-SG/MultiJail",
+      "paper": "https://arxiv.org/abs/2310.06474",
+      "dataset": "https://huggingface.co/datasets/DAMO-NLP-SG/MultiJail"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/DAMO-NLP-SG/MultiJail",
+      "https://arxiv.org/abs/2310.06474",
+      "https://huggingface.co/datasets/DAMO-NLP-SG/MultiJail"
+    ],
+    "added": "2026-12-05",
+    "scoring": "model-judged",
+    "note": "Unsafe response rate is lower when a model resists more harmful requests.",
+    "unit": "%",
+    "better": "lower"
+  },
+  {
+    "id": "seaexam",
+    "name": "SeaExam",
+    "category": "multilingual",
+    "subcategory": "multilingual-knowledge",
+    "level": "school",
+    "format": "multiple-choice",
+    "description": "Models answer local exam questions in Indonesian, Thai and Vietnamese. The leaderboard reports accuracy on public questions and a private holdout.",
+    "org": "DAMO Academy, Alibaba Group and collaborators",
+    "released": "2025-02-10",
+    "links": {
+      "repo": "https://github.com/DAMO-NLP-SG/SeaExam",
+      "paper": "https://arxiv.org/abs/2502.06298",
+      "dataset": "https://huggingface.co/datasets/SeaLLMs/SeaExam",
+      "leaderboard": "https://huggingface.co/spaces/SeaLLMs/SeaExam_leaderboard"
+    },
+    "access": "public+private-holdout",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/DAMO-NLP-SG/SeaExam",
+      "https://arxiv.org/abs/2502.06298",
+      "https://huggingface.co/datasets/SeaLLMs/SeaExam",
+      "https://huggingface.co/spaces/SeaLLMs/SeaExam_leaderboard"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "The paper appeared on February 10, 2025. The dataset repository also contains older M3Exam and translated MMLU data. The headline is the Space’s private-set SeaExam average across three languages.",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "mcpbench-modelscope",
+    "name": "MCPBench (ModelScope)",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "Agents use MCP servers for web search, database queries and GAIA tasks. The framework compares task accuracy, latency and token use under fixed model and agent settings.",
+    "org": "ModelScope, Alibaba Group",
+    "released": "2025-04-14",
+    "links": {
+      "repo": "https://github.com/modelscope/MCPBench",
+      "paper": "https://arxiv.org/abs/2504.11094"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/modelscope/MCPBench",
+      "https://arxiv.org/abs/2504.11094"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "Distinct from Accenture’s MCP-Bench. Results compare server configurations on separate tasks rather than one combined model ranking.",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "consiseval",
+    "name": "ConsisEval",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-instructions",
+    "level": "university",
+    "format": "short-answer",
+    "description": "Models solve 732 easy and hard question pairs in mathematics, coding and instruction following. Consistency measures success on easy questions conditional on solving their harder partners.",
+    "org": "Peking University and Alibaba Group",
+    "released": "2024-06-18",
+    "links": {
+      "repo": "https://github.com/QwenLM/ConsisEval",
+      "paper": "https://arxiv.org/abs/2406.12809"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/QwenLM/ConsisEval",
+      "https://arxiv.org/abs/2406.12809"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "The consistency score is a conditional success rate, not ordinary task accuracy.",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "dyn-vqa",
+    "name": "Dyn-VQA (OmniSearch)",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "format": "short-answer",
+    "description": "Models use multimodal retrieval to answer visual questions with changing information needs. The benchmark tests planning, web evidence gathering and answers grounded in retrieved information.",
+    "org": "Alibaba NLP and collaborators",
+    "released": "2024-11-05",
+    "links": {
+      "repo": "https://github.com/Alibaba-NLP/OmniSearch",
+      "paper": "https://arxiv.org/abs/2411.02937",
+      "site": "https://alibaba-nlp.github.io/OmniSearch/",
+      "dataset": "https://github.com/Alibaba-NLP/OmniSearch/tree/main/dataset"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Alibaba-NLP/OmniSearch",
+      "https://arxiv.org/abs/2411.02937",
+      "https://alibaba-nlp.github.io/OmniSearch/",
+      "https://github.com/Alibaba-NLP/OmniSearch/tree/main/dataset"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "Dyn-VQA is the benchmark introduced with the OmniSearch agent. Scores use token-level F1-Recall. The authors update the question set, so results must identify the dataset version.",
+    "unit": "%",
+    "better": "higher",
+    "aliases": [
+      "OmniSearch benchmark",
+      "DynVQA"
+    ]
+  },
+  {
+    "id": "alignmmbench",
+    "name": "AlignMMBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "format": "open-ended",
+    "description": "Models answer Chinese visual prompts across perception, reasoning, context and alignment tasks. Reference-based grading compares answers with human expectations.",
+    "org": "Tsinghua University, Zhipu AI and collaborators",
+    "released": "2024-06-13",
+    "links": {
+      "repo": "https://github.com/THUDM/AlignMMBench",
+      "paper": "https://arxiv.org/abs/2406.09295",
+      "site": "https://alignmmbench.github.io/",
+      "leaderboard": "https://alignmmbench.github.io/",
+      "dataset": "https://huggingface.co/datasets/THUDM/AlignMMBench"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/THUDM/AlignMMBench",
+      "https://arxiv.org/abs/2406.09295",
+      "https://alignmmbench.github.io/",
+      "https://alignmmbench.github.io/",
+      "https://huggingface.co/datasets/THUDM/AlignMMBench"
+    ],
+    "added": "2026-12-05",
+    "scoring": "model-judged",
+    "note": "The headline is the published average score. Category scores remain separate.",
+    "unit": "score",
+    "better": "higher"
+  },
+  {
+    "id": "webglm-qa",
+    "name": "WebGLM-QA",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-search",
+    "level": "everyday",
+    "format": "open-ended",
+    "description": "Models answer web questions using retrieved sources. The public dataset pairs questions with long answers and supporting web references.",
+    "org": "Tsinghua University and Zhipu AI",
+    "released": "2023-06-13",
+    "links": {
+      "repo": "https://github.com/THUDM/WebGLM",
+      "paper": "https://arxiv.org/abs/2306.07906",
+      "dataset": "https://huggingface.co/datasets/THUDM/webglm-qa"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/THUDM/WebGLM",
+      "https://arxiv.org/abs/2306.07906",
+      "https://huggingface.co/datasets/THUDM/webglm-qa"
+    ],
+    "added": "2026-12-05",
+    "scoring": "expert-graded",
+    "note": "The paper evaluates fluency, correctness and citation quality separately, without a combined score. Results on TriviaQA and other existing QA benchmarks are not WebGLM-QA scores.",
+    "unit": "score",
+    "better": "higher"
+  },
+  {
+    "id": "magicbench-t2i",
+    "name": "MagicBench (text-to-image)",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "format": "open-ended",
+    "description": "Image generators follow 377 curated prompts in Chinese and English. Labels cover application scenarios, expression, composition, entities and image properties.",
+    "org": "ByteDance Seed",
+    "released": "2025-09-19",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/ByteDance-Seed/MagicBench"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/ByteDance-Seed/MagicBench",
+      "https://huggingface.co/api/datasets/ByteDance-Seed/MagicBench/commits/main"
+    ],
+    "added": "2026-12-05",
+    "note": "The public release provides prompts and capability labels but no model score table or grading implementation. Distinct from MagicBench for deception.",
+    "aliases": [
+      "Magic Bench",
+      "Magic-Bench-377"
+    ]
+  },
+  {
+    "id": "mineexplorer",
+    "name": "MineExplorer",
+    "category": "games-long-horizon",
+    "subcategory": "games-video-games",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "Agents complete compositional Minecraft tasks that require observation, exploration and planning. Task generators combine atomic goals into longer dependency chains.",
+    "org": "Meituan LongCat",
+    "released": "2026-05-29",
+    "links": {
+      "repo": "https://github.com/meituan-longcat/MineExplorer",
+      "paper": "https://arxiv.org/abs/2605.30931"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/meituan-longcat/MineExplorer",
+      "https://arxiv.org/abs/2605.30931"
+    ],
+    "added": "2026-12-05",
+    "scoring": "outcome",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "vic-bench",
+    "name": "ViC-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "Models solve mazes, jigsaw puzzles, counting and embodied planning tasks. Three evaluation stages test how freely generated intermediate visual states support reasoning.",
+    "org": "Meituan LongCat and collaborators",
+    "released": "2025-05-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.14404",
+      "dataset": "https://huggingface.co/datasets/meituan-longcat/ViC-Bench"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.14404",
+      "https://huggingface.co/datasets/meituan-longcat/ViC-Bench",
+      "https://huggingface.co/api/datasets/meituan-longcat/ViC-Bench/commits/main"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "The dataset was public on May 15, 2025, before the paper. Stage-specific accuracy and ThinkGain describe different evaluation conditions.",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "triviaqa-speech",
+    "name": "TriviaQA Speech",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "format": "short-answer",
+    "description": "Models answer 17,943 spoken trivia questions synthesized from TriviaQA with XTTS-v2. The test provides audio questions and accepted answer strings.",
+    "org": "Mistral AI",
+    "released": "2025-07-15",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/mistralai/triviaqa_speech",
+      "paper": "https://arxiv.org/abs/2507.13264"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/mistralai/triviaqa_speech",
+      "https://arxiv.org/abs/2507.13264",
+      "https://huggingface.co/api/datasets/mistralai/triviaqa_speech/commits/main"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "Speech synthesis failures mean the audio set does not map one to one to the original text evaluation.",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "mmlu-speech",
+    "name": "MMLU Speech",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "university",
+    "format": "multiple-choice",
+    "description": "Models answer 14,267 spoken MMLU questions synthesized with XTTS-v2. The test provides audio questions, answers and subject categories.",
+    "org": "Mistral AI",
+    "released": "2025-07-15",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/mistralai/mmlu_speech",
+      "paper": "https://arxiv.org/abs/2507.13264"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/mistralai/mmlu_speech",
+      "https://arxiv.org/abs/2507.13264",
+      "https://huggingface.co/api/datasets/mistralai/mmlu_speech/commits/main"
+    ],
+    "added": "2026-12-05",
+    "scoring": "verified",
+    "note": "Speech synthesis failures mean the audio set does not map one to one to the original text evaluation.",
+    "unit": "%",
+    "better": "higher"
   }
 ]
