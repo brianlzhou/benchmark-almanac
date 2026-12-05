@@ -1,7 +1,7 @@
 // APEX-Agents v1.1: the FAQ identifies Mean Score as the primary ranking metric.
 // Keep Pass@1 separately. release_date is the model release, not the run date.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { readLiveOrArchived } from '../lib/wayback.ts';
 import { withKaggle } from '../lib/boards/kaggle.ts';
 const url='https://www.mercor.com/apex/apex-agents-leaderboard/';
 const board:Leaderboard={benchmark:'apex-agents-1-1',measures:{passAt1:'pass-1'},url,feed:`${url} (__NEXT_DATA__, mean-score, v1.1)`,
@@ -9,7 +9,7 @@ const board:Leaderboard={benchmark:'apex-agents-1-1',measures:{passAt1:'pass-1'}
  stats:{passAt1Error:{name:'Pass at 1 confidence half-width',unit:'%'},samples:{name:'Samples',unit:'count'}},
  aliases:{'Muse Wonder 1.0':'muse-wonder'},
  async fetch():Promise<LeaderboardRow[]> {
-  const raw=(await fetchText(url)).match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  const raw=(await readLiveOrArchived(board, url)).match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
   if(!raw)throw new Error('Mercor Next.js data missing');
   const p=JSON.parse(raw).props.pageProps;
   if(p.benchmark.dataLink!=='https://huggingface.co/datasets/mercor/apex-agents-v1.1')throw new Error('APEX-Agents version changed');

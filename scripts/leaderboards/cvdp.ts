@@ -1,7 +1,7 @@
 // CVDP evaluates Verilog design and verification. Mercor's embedded leaderboard contains Pass@1,
 // mean score, margins and sample counts for every published reasoning effort.
 import type { Leaderboard } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { readLiveOrArchived } from '../lib/wayback.ts';
 const feed = "https://www.mercor.com/apex/oss-benchmarks/oss-cvdp-leaderboard/";
 const board: Leaderboard = {
   benchmark: 'cvdp',
@@ -16,7 +16,7 @@ const board: Leaderboard = {
   host: 'Mercor',
   aliases: { 'Muse Wonder 1.0': 'muse-wonder' },
   async fetch() {
-    const raw = (await fetchText(feed)).match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+    const raw = (await readLiveOrArchived(board, feed)).match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
     if (!raw) throw new Error('Mercor page data missing');
     const page = JSON.parse(raw).props.pageProps;
     if (page.benchmark.leaderboardKey !== 'oss-cvdp-leaderboard' || page.leaderboardData.length < 27) throw new Error('Incomplete CVDP data');

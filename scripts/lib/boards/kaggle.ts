@@ -37,6 +37,9 @@ export function withKaggle(board: Leaderboard, k: KaggleRuns): Leaderboard {
     async fetch() {
       const [mine, theirs] = await Promise.all([own(), kaggleRows(k.owner, k.slug, k.task, k.scale, k.extra ?? {})]);
       if (board.parts) out.parts = { ...board.parts, ...out.parts };
+      // a board read from an archived copy says so on the wrapper too, which is what the sync sees
+      if (board.archived) out.archived = board.archived;
+      else delete out.archived;
       if (!theirs.length) throw new Error(`Kaggle board ${k.owner}/${k.slug} has no rows on task ${k.task}`);
       return [...mine, ...theirs.map((r) => ({ ...r, source: 'kaggle' }))];
     },

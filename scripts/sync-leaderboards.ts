@@ -64,7 +64,7 @@ const COLUMNS = ['benchmark', 'model', 'setting', 'harness', 'score', 'date', 'c
 const OTHER_COLUMNS = ['benchmark', 'name', 'setting', 'harness', 'score', 'date', 'cost', 'tokens', 'metrics', 'info'];
 interface Store {
   retrieved: string | null;
-  boards: Record<string, { url: string; feed: string; terms: string; host?: string; headline?: string; static?: 'paper'; retrieved: string; rows: number; unmatched: string[]; chart?: Leaderboard['chart']; costPer?: 'run'; reference?: string[]; harnesses?: 'system'; verified?: string; parts?: Record<string, BoardPart>; stats?: Leaderboard['stats']; measures?: Record<string, string>; sources?: Record<string, BoardSource>; local?: true; failed?: { date: string; error: string } }>;
+  boards: Record<string, { url: string; feed: string; terms: string; host?: string; headline?: string; static?: 'paper'; retrieved: string; rows: number; unmatched: string[]; chart?: Leaderboard['chart']; costPer?: 'run'; reference?: string[]; harnesses?: 'system'; verified?: string; parts?: Record<string, BoardPart>; stats?: Leaderboard['stats']; measures?: Record<string, string>; sources?: Record<string, BoardSource>; local?: true; failed?: { date: string; error: string }; archived?: Leaderboard['archived'] }>;
   columns: string[];
   rows: Row[];
   otherColumns?: string[];
@@ -330,6 +330,11 @@ for (const f of files) {
       for (const r of rows.sort((a, b) => b[4] - a[4]).slice(0, 8)) console.log(`      ${r[4]}  ${r[1]}${r[2] ? ` (${r[2]})` : ''}${r[3] ? ` [${r[3]}]` : ''}${r[9] ? `  ${JSON.stringify(r[9]).slice(0, 160)}` : ''}`);
       continue;
     }
+    // rows read from an archived copy of a page that refused the read replace the stored ones only when the copy is
+    // newer than they are (scripts/lib/wayback.ts)
+    const archived = board.archived;
+    if (archived && kept?.retrieved && archived.date <= kept.retrieved)
+      throw new Error(`the site refused the read, and its newest Wayback Machine capture (${archived.date}) is no newer than the stored rows`);
     if (!rows.length && !others.length) throw new Error('no rows');
     // a parser that breaks quietly often returns a handful of rows: keep the last good board instead
     const before = store.rows.filter((r) => r[0] === board.benchmark).length + (store.others ?? []).filter((r) => r[0] === board.benchmark).length;
@@ -341,7 +346,7 @@ for (const f of files) {
     const parts = partsOf(board, [...rows, ...others]);
     const stats = statsOf(board, [...rows, ...others], parts);
     const measures = measuresOf(board, [...rows, ...others]);
-    store.boards[board.benchmark] = { url: board.url, feed: board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: today(), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
+    store.boards[board.benchmark] = { url: board.url, feed: archived ? `${board.feed}, read from the Wayback Machine capture of ${archived.date} (${archived.url}) because the site refused the sync's read` : board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: archived?.date ?? today(), ...(archived ? { archived } : {}), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
     if (store.unread) delete store.unread[board.benchmark];
   } catch (e) {
     failed++;

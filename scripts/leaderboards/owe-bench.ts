@@ -2,7 +2,7 @@
 // The headline score is Mean@8: each task's eight attempts averaged, then the 26 tasks averaged. Best@8 and the
 // board's Elo go in metrics, with the 95% interval across tasks that Mercor reports for Mean@8.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { readLiveOrArchived } from '../lib/wayback.ts';
 const PAGE = 'https://www.mercor.com/apex/open-world-engineer-leaderboard/';
 interface Run {
   model_name: string;
@@ -38,7 +38,7 @@ const board: Leaderboard = {
     Inkling: 'inkling',
   },
   async fetch() {
-    const html = await fetchText(PAGE);
+    const html = await readLiveOrArchived(board, PAGE);
     const payload = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
     if (!payload) throw new Error('Mercor Next.js payload missing');
     const page = JSON.parse(payload).props.pageProps;

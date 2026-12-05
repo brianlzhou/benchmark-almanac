@@ -1,11 +1,11 @@
 // Mercor's extended benchmarks embed held-out results in Next.js pageProps.leaderboardData.
 // Use only score, never original_score: the latter belongs to the benchmark being extended.
 import type { Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
-import { fetchText } from '../util.ts';
+import { readLiveOrArchived } from '../wayback.ts';
 interface Row { model_name: string; model_id: string; effort?: string; score: Record<string, number>; error?: Record<string, number>; n_samples?: number }
 export function mercorExtended(benchmark: string, slug: string, opts?: { meanScore?: boolean }): Leaderboard {
   const url = `https://www.mercor.com/apex/mercor-extended/${slug}/`;
-  return { benchmark, url, feed: `${url} (__NEXT_DATA__.props.pageProps.leaderboardData, held-out scores only)`,
+  const board: Leaderboard = { benchmark, url, feed: `${url} (__NEXT_DATA__.props.pageProps.leaderboardData, held-out scores only)`,
     stats: {
       samples: { name: 'Samples', unit: 'count' },
       ...(opts?.meanScore ? { meanScore: { name: 'Mean score', unit: '%', better: 'higher' } } : {}),
@@ -13,7 +13,7 @@ export function mercorExtended(benchmark: string, slug: string, opts?: { meanSco
     terms: 'Mercor terms prohibit automated scraping; the almanac credits Mercor and links the original source.',
     aliases: { 'Muse Wonder 1.0': 'muse-wonder', 'Kimi K2.7 Code': 'kimi-k2-7-code' },
     async fetch(): Promise<LeaderboardRow[]> {
-      const html = await fetchText(url);
+      const html = await readLiveOrArchived(board, url);
       const raw = html.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
       if (!raw) throw new Error('Mercor Next.js data missing');
       const page = JSON.parse(raw).props.pageProps;
@@ -43,4 +43,5 @@ export function mercorExtended(benchmark: string, slug: string, opts?: { meanSco
       return rows;
     },
   };
+  return board;
 }
