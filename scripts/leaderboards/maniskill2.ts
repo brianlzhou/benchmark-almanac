@@ -12,5 +12,4 @@ export default vlaEvalHarnessBoard({
     pickSingleEgad: { source: 'task', sourceKey: 'PickSingleEGAD', name: 'Pick single EGAD' },
     pickClutterYcb: { source: 'task', sourceKey: 'PickClutterYCB', name: 'Pick clutter YCB' },
   },
-  minimum: 10,
 });

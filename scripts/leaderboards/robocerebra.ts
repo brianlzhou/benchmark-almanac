@@ -13,5 +13,4 @@ export default vlaEvalHarnessBoard({
     memoryExecution: { source: 'suite', sourceKey: 'memory_execution', name: 'Memory execution' },
     mix: { source: 'suite', sourceKey: 'mix', name: 'Mix' },
   },
-  minimum: 8,
 });

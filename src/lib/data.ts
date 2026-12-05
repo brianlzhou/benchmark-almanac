@@ -17,6 +17,7 @@ import harnessesJson from '../../data/harnesses.json';
 import intervalsJson from '../../data/intervals.json';
 import type { Benchmark, Card, Harness, Lab, Model, Resource, Score, ScoreInfo } from './types.ts';
 import { areaOf } from './taxonomy.ts';
+import { fullDate } from './format.ts';
 
 export const labs = labsJson as Lab[];
 export const models = modelsJson as Model[];
@@ -383,10 +384,9 @@ export function sourceLabel(x: Pick<Score, 'source' | 'via' | 'from'> & Partial<
     const board = x.benchmark ? LEADERBOARDS[x.benchmark] : undefined;
     // a board that adds another source's runs names the source of each run (scripts/lib/boards/kaggle.ts)
     const other = x.info?.source ? board?.sources?.[x.info.source] : undefined;
-    if (other) return `${other.name} run`;
-    if (board?.host) return `${board.host} leaderboard`;
-    if (board?.static === 'paper') return 'Benchmark paper';
-    return 'Official leaderboard';
+    const label = other ? `${other.name} run` : board?.host ? `${board.host} leaderboard` : board?.static === 'paper' ? 'Benchmark paper' : 'Official leaderboard';
+    // an entry the board has since deleted keeps its score here, with the day it went missing (scripts/lib/removed.ts)
+    return x.info?.removed ? `${label}, removed from the source on ${fullDate(x.info.removed)}` : label;
   }
   if (x.source === 'epoch') return 'Epoch AI run';
   if (x.source === 'card') return 'Lab model card';

@@ -239,6 +239,10 @@ export interface ScoreInfo {
    * reruns beside an open test's official board. Absent for the board's own rows.
    */
   source?: string;
+  /** For an entry the board no longer lists: the first read without it (YYYY-MM-DD). The score stays, with a note. */
+  removed?: string;
+  /** For such an entry, the last read that listed it. */
+  seen?: string;
 }
 
 /** A harness or agent in data/harnesses.json. */

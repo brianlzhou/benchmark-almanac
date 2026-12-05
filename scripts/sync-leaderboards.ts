@@ -6,13 +6,15 @@
 // in `others`, which have no model record, it is the date the board gives, if any. A board that fails keeps its last rows, so one broken site never empties
 // the data.
 //
-// usage: node scripts/sync-leaderboards.ts [--only id,id | --local] [--dry] [--allow-drop] [--parts-only] [--rematch]
+// usage: node scripts/sync-leaderboards.ts [--only id,id | --local] [--dry] [--allow-drop] [--forget] [--parts-only] [--rematch]
 // --local reads only the boards GitHub's runners can't reach (scripts/lib/local-boards.ts). On GitHub (GITHUB_ACTIONS
 // set) a full sync skips them and keeps their last rows, and a maintainer's computer reads them with --local.
 // --rematch reads no board either: it matches each board's stored unlisted entries again, so a model or alias added
 // to data/models.json (or to an importer) takes effect without fetching anything.
 // With --dry and SYNC_DUMP=<file>, each board's full rows, others and harness declarations are appended to that
 // file as one JSON line, so a change to an importer can be compared with the rows it gave before.
+// A row a board stops listing stays, marked removed with the day it went missing (scripts/lib/removed.ts). --forget
+// drops such rows instead, for a run after an importer change that renamed rows or fixed a wrong read.
 import { readdirSync, existsSync, writeFileSync, appendFileSync } from 'node:fs';
 import { begin, observe, review, type Flag } from './lib/feed-fields.ts';
 import { join } from 'node:path';
@@ -22,6 +24,7 @@ import { readScores, writeScores } from './lib/scores.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
 import { withoutNonModels } from './lib/not-models.ts';
 import { makeResolver } from './lib/models.ts';
+import { vanished, type StoredRow } from './lib/removed.ts';
 import type { BoardPart, BoardSource, Leaderboard, LeaderboardRow } from './leaderboards/types.ts';
 
 // a board's parts as stored: each declared part the rows actually score, written out in full
@@ -57,6 +60,9 @@ interface Info {
   params?: number;
   /** The key of the other source the run came from (Leaderboard.sources), for a board that adds one. */
   source?: string;
+  /** For a row the board no longer lists: the first read without it, and the last read with it (scripts/lib/removed.ts). */
+  removed?: string;
+  seen?: string;
 }
 type Row = [string, string, string | null, string | null, number, string | null, number | null, number | null, (Metrics | null)?, Info?];
 const COLUMNS = ['benchmark', 'model', 'setting', 'harness', 'score', 'date', 'cost', 'tokens', 'metrics', 'info'];
@@ -83,6 +89,7 @@ const partsOnly = process.argv.includes('--parts-only');
 const rematch = process.argv.includes('--rematch');
 const only = partsOnly || rematch ? [] : process.argv.includes('--local') ? Object.keys(LOCAL_BOARDS) : arg('--only')?.split(',');
 const dry = process.argv.includes('--dry');
+const forget = process.argv.includes('--forget');
 
 const clean = (s: string | undefined) => s?.replace(/\s+/g, ' ').trim() || undefined;
 /** A board's "2023-5-11" as "2023-05-11", so dates compare as text and pass the data checks. */
@@ -200,7 +207,8 @@ function rematchBoard(board: Leaderboard) {
   store.others = (store.others ?? []).filter((r) => r[0] !== board.benchmark).concat(left);
   const kept = store.boards[board.benchmark];
   kept.rows = store.rows.filter((r) => r[0] === board.benchmark).length;
-  kept.unmatched = [...new Set(left.map((r) => r[1]))].sort();
+  // entries the board no longer lists aren't names to place, as in a read
+  kept.unmatched = [...new Set(left.filter((r) => !r[9]?.removed).map((r) => r[1]))].sort();
   console.log(`  ${board.benchmark}: ${moved.length} unlisted entries now match (${[...new Set(moved.map((r) => r[1]))].join(', ')})`);
 }
 
@@ -332,16 +340,34 @@ for (const f of files) {
     }
     if (!rows.length && !others.length) throw new Error('no rows');
     // a parser that breaks quietly often returns a handful of rows: keep the last good board instead
-    const before = store.rows.filter((r) => r[0] === board.benchmark).length + (store.others ?? []).filter((r) => r[0] === board.benchmark).length;
+    const oldRows = store.rows.filter((r) => r[0] === board.benchmark);
+    const oldOthers = (store.others ?? []).filter((r) => r[0] === board.benchmark);
+    // rows already kept as removed weren't on the board at the last read, so they don't count toward its size
+    const before = [...oldRows, ...oldOthers].filter((r) => !r[9]?.removed).length;
     const now = rows.length + others.length;
     if (before >= 20 && now < before / 2 && !process.argv.includes('--allow-drop'))
       throw new Error(`${now} entries against ${before} last time; rerun with --allow-drop if the board really shrank`);
-    store.rows = store.rows.filter((r) => r[0] !== board.benchmark).concat(rows);
-    store.others = (store.others ?? []).filter((r) => r[0] !== board.benchmark).concat(others);
+    // rows the board no longer lists stay, marked removed, so a source that deletes a score doesn't erase it here.
+    // An unlisted entry whose name now names a model counts as that model's row.
+    const gone = forget
+      ? undefined
+      : vanished({ rows: oldRows as StoredRow[], others: oldOthers as StoredRow[] }, { rows: rows as StoredRow[], others: others as StoredRow[] }, {
+          today: today(),
+          seen: kept?.retrieved ?? today(),
+          place: (name, setting) => {
+            const hit = resolve(name);
+            return hit ? { id: hit.id, setting: settingOf(setting, hit) } : undefined;
+          },
+        });
+    if (gone?.removed || gone?.restored)
+      console.log(`    ${board.benchmark}: ${gone.removed ? `${gone.removed} entries the board no longer lists kept as removed` : ''}${gone.removed && gone.restored ? ', ' : ''}${gone.restored ? `${gone.restored} removed entries listed again` : ''}`);
+    const keptRows = (gone?.rows ?? []) as Row[];
+    store.rows = store.rows.filter((r) => r[0] !== board.benchmark).concat(rows, keptRows);
+    store.others = (store.others ?? []).filter((r) => r[0] !== board.benchmark).concat(others, (gone?.others ?? []) as Row[]);
     const parts = partsOf(board, [...rows, ...others]);
     const stats = statsOf(board, [...rows, ...others], parts);
     const measures = measuresOf(board, [...rows, ...others]);
-    store.boards[board.benchmark] = { url: board.url, feed: board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: today(), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
+    store.boards[board.benchmark] = { url: board.url, feed: board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: today(), rows: rows.length + keptRows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
     if (store.unread) delete store.unread[board.benchmark];
   } catch (e) {
     failed++;
