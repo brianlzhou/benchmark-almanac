@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { launchSite } from './newsletters.ts';
+import { storyBenchmarks } from './text.ts';
 
 test('a launch post that names its benchmark only by the site it links', () => {
   // Dwarkesh Patel's post of 2026-11-05 never writes "Clocktower Bench"
@@ -11,4 +12,26 @@ test('a launch post that names its benchmark only by the site it links', () => {
 
 test('a post whose title is not about a benchmark launches nothing', () => {
   assert.equal(launchSite('<a href="https://clocktowerbench.com/">x</a>', 'What Robert Caro learned about power'), undefined);
+});
+
+test('Import AI stories name benchmarks whose names have no benchmark word', () => {
+  // Import AI 484 (2026-12-07): the name is only in the story text and the "Read more" link title
+  const higgs =
+    '<p><strong>New benchmark tests voice cloning in 110 languages:<br /></strong><em>…Phisher’s paradise…<br /></em>How well can AI systems clone voices? That’s the question startup BosonAI is asking with Higgs-Multilingual, an open source text-to-speech benchmark.</p>' +
+    '<p><strong>Testing:</strong> To test out the models, each system gets a short recording.</p>' +
+    '<p><strong>Read more:</strong> <a href="https://www.boson.ai/blog/higgs-multilingual">Higgs-Multilingual: an open TTS benchmark for zero-shot voice cloning in 110 languages (BosonAI blog)</a>.</p><p>***</p>';
+  // Import AI 483: the story says the researchers built it, and links no paper title with a colon
+  const matscope =
+    '<p><strong><span>Chinese benchmark shows AI systems struggle to do fully autonomous science experiments:<br /></span></strong><em><span>…The very impressive narrow capabilities…</span></em></p>' +
+    '<p>Researchers with Shanghai Jiao Tong University have built MatScope, a series of tests for autonomous materials science.<br /><strong>Read more:</strong> <a href="https://arxiv.org/abs/2611.12014">Benchmarking language models and agents for scientific reasoning in evolving materials science (arXiv)</a>.</p>';
+  // an older layout: the headline shares a bold run with the *** rule and names the benchmark itself
+  const kilt =
+    '<br><br><strong>***<br><br>KILT: 11 data sets, 5 types of test, one big benchmark:<br></strong><em>&#8230;Think your AI system can use its own knowledge? Test it on KILT&#8230;</em><br>Facebook has built a benchmark for knowledge-intensive language tasks, called KILT.';
+  // a story about a model, not a benchmark, names nothing
+  const model =
+    '<p><strong>Yes, AI models can now semi-autonomously start a popular Hugging Face profile:<br /></strong><em>…Towards a sustainably independent superintelligence…<br /></em>A group of European researchers recently released Atlas, a model that scores well on several tests.</p>';
+  assert.deepEqual(storyBenchmarks(higgs), [{ name: 'Higgs-Multilingual', url: 'https://www.boson.ai/blog/higgs-multilingual' }]);
+  assert.deepEqual(storyBenchmarks(matscope).map((m) => m.name), ['MatScope']);
+  assert.deepEqual(storyBenchmarks(kilt).map((m) => m.name), ['KILT']);
+  assert.deepEqual(storyBenchmarks(model), []);
 });
