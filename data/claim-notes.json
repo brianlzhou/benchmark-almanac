@@ -975,5 +975,58 @@
       "https://matharena.ai/?comp=apex--apex_2025",
       "https://arxiv.org/pdf/2606.19348"
     ]
+  },
+  {
+    "model": "kimi-k3-1-pro",
+    "benchmark": "zerobench",
+    "cause": "setup",
+    "reason": "Moonshot reports 39% without tools and 63% with Python, and the board lists the 63% from Moonshot's own card.",
+    "evidence": [
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "https://www.kimi.com/blog/kimi-k3-1-pro",
+      "https://zerobench.github.io/"
+    ]
+  },
+  {
+    "model": "gemini-4-argon",
+    "benchmark": "healthbench-professional",
+    "cause": "metric",
+    "reason": "Google's 68.8% comes before the length adjustment, which brings it to 56.5%, while Kaggle's headline score includes the adjustment.",
+    "evidence": [
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "https://www.kaggle.com/api/v1/benchmarks/openai/healthbench-professional/leaderboard"
+    ]
+  },
+  {
+    "model": "muse-spark-1-1",
+    "benchmark": "mrcr-v2",
+    "cause": "setup",
+    "reason": "Meta tests eight needles in prompts of 512K to 1M tokens, while Context Arena averages eight-needle scores up to 128K tokens.",
+    "evidence": [
+      "https://research.meta.ai/static/muse-spark-1-1-evaluation-report",
+      "https://contextarena.ai/?needles=8&showCumAvg=true",
+      "https://contextarena.ai/api/needle-summary?needles=8"
+    ]
+  },
+  {
+    "model": "muse-wonder",
+    "benchmark": "gdp-pdf",
+    "cause": "setup",
+    "reason": "Meta quotes Surge's October score of 30.8% for Muse Wonder at max effort, while Surge's December board gives the same model 54.8%.",
+    "evidence": [
+      "https://research.meta.ai/blog/muse-wonder",
+      "https://research.meta.ai/static/muse-wonder-model-card",
+      "https://surgehq.ai/benchmarks/gdp-pdf"
+    ]
+  },
+  {
+    "model": "gpt-6-astra",
+    "benchmark": "biotier-securebio-refuse",
+    "cause": "setup",
+    "reason": "OpenAI reports SecureBio's test of a safeguard configuration before launch, while SecureBio's November 19 run used the public API at max effort.",
+    "evidence": [
+      "https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf",
+      "https://securebio.org/benchmarks/details/"
+    ]
   }
 ]
