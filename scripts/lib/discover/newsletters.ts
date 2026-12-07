@@ -2,7 +2,7 @@
 // Substack's and beehiiv's terms ban scraping, and the feed carries each issue in full.
 import { key } from '../util.ts';
 import { BARE, FROM, names, phraseNames, knownId, launchNames, arxivId, githubRepo, type Reader } from './core.ts';
-import { parseFeed, benchmarkMentions, stripTags } from './text.ts';
+import { parseFeed, benchmarkMentions, storyBenchmarks, stripTags } from './text.ts';
 import { noteAudit } from './audits.ts';
 
 /**
@@ -98,7 +98,7 @@ export function launchSite(html: string, title: string): { name: string; url: st
  * that launches its own benchmarks (`launches`, the org it names) also gets the benchmark a post introduces, and
  * `mentions: false` skips the other names, for a publisher that writes mostly about other things.
  */
-async function newsletter(r: Reader, o: { source: string; feed: string; own: RegExp; evalSection?: RegExp; posts?: RegExp; launches?: string; mentions?: boolean }) {
+async function newsletter(r: Reader, o: { source: string; feed: string; own: RegExp; evalSection?: RegExp; posts?: RegExp; launches?: string; mentions?: boolean; stories?: boolean }) {
   const items = parseFeed(await r.text(o.feed)).filter((it) => it.date >= FROM && (!o.posts || o.posts.test(it.title)));
   r.read(items.length);
   for (const it of items) {
@@ -112,7 +112,11 @@ async function newsletter(r: Reader, o: { source: string; feed: string; own: Reg
       if (site) r.add({ key: key(site.name), name: site.name, title: it.title, url: site.url, org: o.launches, introduced: true, stageA: 6, general: true }, { curated: { source: o.source, url: it.link } });
     }
     if (o.mentions === false) continue;
-    for (const m of benchmarkMentions(it.html, { own: o.own, evalSection: o.evalSection })) {
+    // a newsletter that heads each story with a bold headline also names benchmarks whose names look like any other
+    // word (Higgs-Multilingual, MatScope): storyBenchmarks reads them from the headline, the "Read more" link and the
+    // sentence that says someone built one
+    const told = o.stories ? storyBenchmarks(it.html) : [];
+    for (const m of [...told, ...benchmarkMentions(it.html, { own: o.own, evalSection: o.evalSection })]) {
       const url = m.url ?? it.link;
       const arxiv = arxivId(url);
       r.add(
@@ -129,7 +133,7 @@ export const zvi = (r: Reader) =>
   newsletter(r, { source: "Don't Worry About the Vase", feed: 'https://thezvi.wordpress.com/tag/ai/feed/', own: /thezvi\.(?:wordpress|substack)\.com/, evalSection: /on your marks|benchmark|evals?\b/i });
 
 // Import AI leads many issues with a named benchmark, each story ending in a "Read more" link to the paper.
-export const importAi = (r: Reader) => newsletter(r, { source: 'Import AI', feed: 'https://jack-clark.net/feed/', own: /jack-clark\.net|importai\.substack\.com/ });
+export const importAi = (r: Reader) => newsletter(r, { source: 'Import AI', feed: 'https://jack-clark.net/feed/', own: /jack-clark\.net|importai\.substack\.com/, stories: true });
 
 // The Epoch Brief announces Epoch's own benchmarks and grades others under "Reviewing benchmarks".
 export const epochSubstack = (r: Reader) =>

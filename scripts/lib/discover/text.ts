@@ -1,5 +1,6 @@
 // Reading RSS and Atom feeds, and finding benchmark names in newsletter and blog HTML.
-import { names, phraseNames, isoDate } from './core.ts';
+import { names, phraseNames, isoDate, BARE } from './core.ts';
+import { key } from '../util.ts';
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 export function decode(s: string): string {
@@ -103,4 +104,67 @@ export function benchmarkMentions(html: string, opts: { evalSection?: RegExp; ow
   // a name inside a longer one ("Bench" phrase inside "Foo Bench Pro") is the same find
   const all = [...found.values()];
   return all.filter((m) => !all.some((o) => o !== m && o.name.length > m.name.length && o.name.includes(m.name)));
+}
+
+// A story whose bold headline says it is about a benchmark: Import AI's "New benchmark tests voice cloning in 110
+// languages:". Such a benchmark's name often has no benchmark word in it (Higgs-Multilingual, MatScope, AscendGYM),
+// so `names` misses it. The story gives it: the headline ("KILT: 11 data sets, one big benchmark", "Enter BSuite"),
+// the "Read more" link titled "Name: an open TTS benchmark ...", or a sentence saying someone built "Name, a series
+// of tests".
+const STORY_CUE = /\b(benchmark\w*|evals?|evaluations?|leaderboards?|test suites?|testbeds?)\b/i;
+const KIND = /\b(benchmark\w*|evals?|evaluat\w*|leaderboards?|tests?|test suites?|testbeds?|datasets?|suites?|arenas?|challenges?)\b/i;
+// a version number may carry dots ("Terminal-Bench 2.0"), but a sentence's full stop ends the name
+const NAMED = `([A-Z][\\w'’+-]*(?:\\.\\d+)*(?:[ -][A-Z0-9][\\w'’+-]*(?:\\.\\d+)*){0,3})`;
+// "have built MatScope, a series of tests", "built and released ManiSkill2, a large-scale robotic manipulation benchmark"
+const built = (kinds: string) => new RegExp(`\\b(?:built|released|introduced|developed|created|published|launched|designed|unveiled|made)(?: and \\w+)? ${NAMED},? (?:(?:a|an|the|which is a|which is an)\\s+)?(?:[\\w-]+\\s+){0,5}?(?:${kinds})\\b`);
+const BUILT = built('benchmark\\w*|evals?|evaluations?|tests?|test suite|testbed|dataset|leaderboard|suite|challenge');
+// outside a benchmark story, "built X, a new dataset" is usually training data, so only test words count
+const BUILT_TEST = built('benchmark\\w*|evals?|evaluations?|tests?|test suite|testbed|leaderboard|challenge');
+// "a benchmark for knowledge-intensive language tasks, called KILT", "The benchmark is called BLiMP"
+const CALLED = new RegExp(`\\b(?:benchmark|test|eval|evaluation|dataset|suite|testbed)s?\\b[^.]{0,80}?\\b(?:is |was )?(?:called|named|dubbed) ${NAMED}`);
+const HEAD_NAMES = [
+  new RegExp(`^${NAMED}(?::| [–—-] )`), // "KILT: 11 data sets ...", "Dynabench – the dynamic benchmark"
+  new RegExp(`^${NAMED} (?:gives|offers|tests|measures|checks|is|does)\\b`), // "Eyeballvul gives us a ... benchmark"
+  new RegExp(`\\bEnter (?:the )?${NAMED}`), // "... we need new evaluation methods. Enter BSuite"
+  new RegExp(`[‘“'"]${NAMED}[’”'"]`), // "Testing the frontiers of language modeling with ‘BLiMP’"
+];
+const NOT_NAME = /^(A|An|The|This|That|These|It|Its|They|We|Our|New|Why|How|What|Researchers?|Scientists?|People|AI|LLMs?|Models?)$/;
+// a story's headline: bold text ending in a colon, a line break, then a tagline that opens with an ellipsis
+const HEADLINE = /<(b|strong)\b[^>]*>((?:(?!<\/\1>)[\s\S]){4,300}?):\s*(?:<br\s*\/?>|<\/?span\b[^>]*>|\s)*<\/\1>(?:<br\s*\/?>|<\/?(?:em|i|span)\b[^>]*>|\s)*(?:…|&#8230;|&hellip;|\.\.)/gi;
+
+export function storyBenchmarks(html: string): Mention[] {
+  const out = new Map<string, Mention>();
+  const starts = [...html.matchAll(HEADLINE)].map((m) => ({ at: m.index ?? 0, head: stripTags(m[2]).replace(/^[\s*#]+/, '').replace(/\s+/g, ' ').trim() }));
+  starts.forEach(({ at, head }, i) => {
+    const s = html.slice(at, starts[i + 1]?.at ?? html.length);
+    // a story whose headline isn't about a benchmark can still open by saying someone built one
+    if (!STORY_CUE.test(head)) {
+      const m = stripTags(s).replace(/\s+/g, ' ').slice(0, 800).match(BUILT_TEST);
+      const nm = m?.[1].replace(/[.,’']+$/, '').trim();
+      if (nm && !NOT_NAME.test(nm) && nm.length >= 3 && !BARE.test(nm) && !out.has(key(nm))) out.set(key(nm), { name: nm, url: decode(s.match(/Read more(?:[^<]|<\/?(?:b|strong|span|i|em)\b[^>]*>){0,80}?<a\b[^>]*href="([^"]+)"/i)?.[1] ?? '') || undefined });
+      return;
+    }
+    const more = s.match(/Read more(?:[^<]|<\/?(?:b|strong|span|i|em)\b[^>]*>){0,80}?<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    const url = more ? decode(more[1]) : undefined;
+    const title = more ? stripTags(more[2]).replace(/\s+/g, ' ') : '';
+    const text = stripTags(s).replace(/\s+/g, ' ');
+    const found: string[] = [];
+    for (const re of HEAD_NAMES) {
+      const m = head.match(re);
+      if (m) found.push(m[1]);
+    }
+    // "Higgs-Multilingual: an open TTS benchmark for zero-shot voice cloning in 110 languages (BosonAI blog)"
+    const colon = title.match(/^([^:]{2,60}):\s+(.+)$/);
+    if (colon && KIND.test(colon[2]) && colon[1].split(/\s+/).length <= 5 && /[A-Z0-9]/.test(colon[1])) found.push(colon[1].trim());
+    for (const re of [BUILT, CALLED]) {
+      const m = text.match(re);
+      if (m) found.push(m[1]);
+    }
+    for (const raw of found) {
+      const nm = raw.replace(/[.,’']+$/, '').trim();
+      if (NOT_NAME.test(nm) || nm.length < 3 || BARE.test(nm)) continue;
+      if (!out.has(key(nm))) out.set(key(nm), { name: nm, url });
+    }
+  });
+  return [...out.values()];
 }
