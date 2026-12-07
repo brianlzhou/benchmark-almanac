@@ -40,6 +40,9 @@ const ART = {
   progress:
     base +
     `<path d="M6 28H18V22H30V19H44V12H58" fill="none" stroke="${C1}" stroke-width="1.8"/><path d="M6 33H22V29H36V24H48V20H58" fill="none" stroke="${C2}" stroke-width="1.8"/><circle cx="44" cy="12" r="2.2" fill="${C1}"/><circle cx="48" cy="20" r="2.2" fill="${C2}"/>`,
+  gap:
+    base +
+    `<path d="M6 30H16V24H28V17H40V12H58V12" fill="none" stroke="${C1}" stroke-width="1.8"/><path d="M6 33H20V29H34V25H46V20H58" fill="none" stroke="${C2}" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M46 12H58V20H46Z" fill="${C1}" opacity="0.14"/>`,
   timeMachine:
     `<line x1="6" x2="58" y1="28" y2="28" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` +
     [10, 18, 26, 34, 42, 50].map((x) => `<line x1="${x}" x2="${x}" y1="25" y2="31" stroke="${INK}" stroke-width="1"/>`).join('') +
@@ -140,10 +143,11 @@ const ART = {
 export const PLAYGROUND: NavMenu = {
   href: '/playground/',
   title: 'Tools to explore the data',
-  under: ['/playground/', '/compare/', '/build/', '/progress/', '/time-machine/', '/sql/'],
+  under: ['/playground/', '/compare/', '/build/', '/open-gap/', '/progress/', '/time-machine/', '/sql/'],
   items: [
     { href: '/compare/', name: 'Compare models', line: 'Up to four, side by side', art: ART.compare },
     { href: '/build/', name: 'Build your own index', line: 'Your benchmarks, your weights', art: ART.build },
+    { href: '/open-gap/', name: 'Open vs. closed models', line: 'Pick tests, pick the story', art: ART.gap },
     { href: '/progress/', name: 'Progress over time', line: 'Best scores by release date', art: ART.progress },
     { href: '/time-machine/', name: 'Time machine', line: 'Any day since 2023', art: ART.timeMachine },
     { href: '/sql/', name: 'Query with SQL', line: 'Every score, in your browser', art: ART.sql },

@@ -1,0 +1,625 @@
+---
+// Open and closed models: pick the benchmarks, and see whether open models are catching up. We fit one score per
+// model from the picks and plot the best closed and the best open model by release date. The presets show how much
+// the answer depends on the pick. Data from build-data.ts and gap-data.ts, math and markup from gap-view.ts, so the
+// server render and the page script draw the same thing.
+import ChartDownload from '../components/ChartDownload.astro';
+import Dropdown from '../components/Dropdown.astro';
+import { creditLine, EPOCH_CREDIT, LAB_CARDS } from '../lib/credits.ts';
+import Base from '../layouts/Base.astro';
+import { AS_OF } from '../lib/data.ts';
+import { buildPayload } from '../lib/build-data.ts';
+import { gapExtra } from '../lib/gap-data.ts';
+import { Matrix, compute, verdict, caption, chartSvg, legend, table, chips, csv, howLine, methodNote, SIZES, RANGES, RANGE_LABEL, SOURCE_LABEL, type State } from '../lib/gap-view.ts';
+
+const p = buildPayload();
+const extra = gapExtra();
+const mx = new Matrix(p);
+const first = extra.presets[0];
+const st: State = { b: [...first.b], preset: first.id, src: 'all', range: '2y' };
+const r = compute(mx, extra, st, AS_OF);
+const SHOW = 8;
+const label = 'The best closed and the best open model so far, by release date';
+---
+
+<Base title="Open vs. closed models" description="Are open models catching up? Pick the benchmarks and see how far the best open model trails the best closed one over time.">
+  <div class="page og-root" data-og data-asof={AS_OF} data-show={SHOW}>
+    <script is:inline>
+      // a link with its own picks hides the default chart until the scores load, so the default never flashes first
+      if (/[?&](p|t|src|range)=/.test(location.search)) document.currentScript.parentElement.classList.add('og-wait');
+    </script>
+    <header class="head">
+      <h1>Are open models catching up?</h1>
+      <p class="lede">It depends on which benchmarks you ask. Pick the tests, and we fit one score per model from them and follow the best closed and the best open model over time.</p>
+    </header>
+
+    <section class="og-controls" data-wait>
+      <h2 class="og-label" id="og-start">Start from</h2>
+      <div class="og-presets" role="group" aria-labelledby="og-start">
+        {
+          extra.presets.map((x) => (
+            <button type="button" data-preset={x.id} aria-pressed={x.id === st.preset ? 'true' : 'false'} disabled>
+              {x.name}
+            </button>
+          ))
+        }
+      </div>
+      <p class="og-how" data-how>{howLine(st, extra.presets)}</p>
+      <div class="og-box">
+        <ul class="og-chips" aria-label="Picked benchmarks" data-chips set:html={chips(mx, st, SHOW).replace(/<button type="button" class="og-x"/g, '<button type="button" class="og-x" disabled')} />
+        <button type="button" class="og-more" data-more hidden={st.b.length <= SHOW} disabled>Show all {st.b.length.toLocaleString('en-US')}</button>
+        <input
+          class="og-q"
+          type="search"
+          placeholder="Add a benchmark"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="og-list"
+          aria-autocomplete="list"
+          aria-label="Add a benchmark"
+          data-q
+          disabled
+        />
+        <button type="button" class="og-clear" data-clear disabled>Clear</button>
+        <ul id="og-list" class="og-list" role="listbox" aria-label="Matching benchmarks" hidden data-list></ul>
+      </div>
+      <p class="og-status" aria-live="polite" data-status></p>
+    </section>
+
+    <section class="og-out" data-wait>
+      <div class="sh-row og-head">
+        <div class="sh">
+          <h2 data-verdict>{verdict(r)}</h2>
+          <p data-sub>{caption(mx, r)}</p>
+        </div>
+        <div class="ctl-row og-ctl" data-dl-skip>
+          <Dropdown filterKey="og-range" label="Range" viewOnly value={st.range} options={RANGES.map((x) => ({ value: x, label: RANGE_LABEL[x] }))} />
+          <Dropdown filterKey="og-src" label="Scores from" viewOnly value={st.src} options={(['all', 'ind'] as const).map((x) => ({ value: x, label: SOURCE_LABEL[x] }))} />
+        </div>
+      </div>
+      <ChartDownload
+        credit={creditLine(['official leaderboards', EPOCH_CREDIT, LAB_CARDS])}
+        name="open-vs-closed"
+        titleFrom="[data-verdict]"
+        deckFrom="[data-sub]"
+        xAxis="Model release date"
+        yAxis="Fitted score from the picked benchmarks"
+        counts="Each line steps up when a model released that day beats every earlier model of its kind. Faint dots are every other fitted model."
+        csv
+      >
+        <ul class="og-key" data-key set:html={legend(mx, r)} />
+        <div class="og-chart" data-chart set:html={SIZES.map((z) => chartSvg(mx, r, z, label)).join('')} />
+        <textarea hidden aria-hidden="true" tabindex="-1" data-csv>{csv(mx, r)}</textarea>
+      </ChartDownload>
+      <p class="og-note" data-note>{methodNote(r)}</p>
+
+      <div class="sh og-tsh">
+        <h2>Where is the gap?</h2>
+        <p>We show the best closed and best open score on each test, widest gap first. Gaps are in percentage points.</p>
+      </div>
+      <div class="og-tbl" data-table set:html={table(mx, r)} />
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { Matrix, compute, verdict, caption, chartSvg, legend, table, chips, csv, howLine, methodNote, readState, writeState, esc, SIZES, type Payload, type GapExtra, type State, type Range } from '../lib/gap-view.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-og]')!;
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const asOf = root.dataset.asof!;
+  const SHOW = Number(root.dataset.show ?? 8);
+  const LABEL = 'The best closed and the best open model so far, by release date';
+  const status = (t: string) => ($('[data-status]').textContent = t);
+
+  async function getJson<T>(url: string): Promise<T> {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json() as Promise<T>;
+  }
+
+  async function main() {
+    let p: Payload;
+    let extra: GapExtra;
+    try {
+      [p, extra] = await Promise.all([getJson<Payload>('/build/matrix.json'), getJson<GapExtra>('/open-gap/extra.json')]);
+    } catch {
+      root.classList.remove('og-wait');
+      status('The scores did not load. Reload the page to try again.');
+      return;
+    }
+    const mx = new Matrix(p);
+    const first = extra.presets[0];
+    const fallback: State = { b: [...first.b], preset: first.id, src: 'all', range: '2y' };
+    let st = readState(location.search, fallback, extra.presets, (id) => mx.benchIndex.has(id));
+    let expanded = false;
+    let allRows = false;
+    for (const el of root.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[disabled]')) el.disabled = false;
+
+    // how many open and closed models each benchmark has, for the search list
+    const counts = new Map<string, string>();
+    const countOf = (bi: number) => {
+      const id = p.benches[bi][0];
+      let c = counts.get(id);
+      if (c) return c;
+      let o = 0;
+      let k = 0;
+      for (const m of mx.column(bi, st.src).keys()) {
+        if (extra.open[m] === 'o') o++;
+        else if (extra.open[m] === 'c') k++;
+      }
+      c = `${k} closed, ${o} open`;
+      counts.set(id, c);
+      return c;
+    };
+
+    function render() {
+      for (const b of root.querySelectorAll<HTMLButtonElement>('[data-preset]')) b.setAttribute('aria-pressed', String(b.dataset.preset === st.preset));
+      $('[data-how]').textContent = howLine(st, extra.presets);
+      $('[data-chips]').innerHTML = chips(mx, st, expanded ? Infinity : SHOW);
+      const more = $<HTMLButtonElement>('[data-more]');
+      more.hidden = st.b.length <= SHOW;
+      more.textContent = expanded ? 'Show fewer' : `Show all ${st.b.length.toLocaleString('en-US')}`;
+      $<HTMLButtonElement>('[data-clear]').hidden = !st.b.length;
+      $<HTMLInputElement>('[data-q]').placeholder = st.b.length ? 'Add another benchmark' : 'Add a benchmark';
+      for (const [sel, v] of [['[data-og-range]', st.range], ['[data-og-src]', st.src]] as const) {
+        const el = root.querySelector<HTMLSelectElement>(sel);
+        if (el && el.value !== v) {
+          el.value = v;
+          el.dispatchEvent(new Event('sync'));
+        }
+      }
+      const r = compute(mx, extra, st, asOf);
+      $('[data-verdict]').textContent = verdict(r);
+      $('[data-sub]').textContent = caption(mx, r);
+      $('[data-key]').innerHTML = legend(mx, r);
+      $('[data-chart]').innerHTML = SIZES.map((z) => chartSvg(mx, r, z, LABEL)).join('');
+      $('[data-csv]').textContent = csv(mx, r);
+      $('[data-note]').textContent = r.k ? methodNote(r) : '';
+      $('[data-table]').innerHTML = table(mx, r, allRows ? Infinity : undefined);
+      history.replaceState(history.state, '', `${location.pathname}${writeState(st, fallback)}${location.hash}`);
+    }
+
+    root.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      const pre = t.closest<HTMLElement>('[data-preset]');
+      if (pre) {
+        const x = extra.presets.find((y) => y.id === pre.dataset.preset)!;
+        st = { ...st, b: [...x.b], preset: x.id };
+        expanded = false;
+        allRows = false;
+        status('');
+        render();
+        return;
+      }
+      const rm = t.closest<HTMLElement>('[data-x]');
+      if (rm) {
+        st = { ...st, b: st.b.filter((id) => id !== rm.dataset.x), preset: null };
+        render();
+        $<HTMLInputElement>('[data-q]').focus();
+        return;
+      }
+      if (t.closest('[data-rows]')) {
+        allRows = !allRows;
+        render();
+        return;
+      }
+      if (t.closest('[data-more]')) {
+        expanded = !expanded;
+        render();
+        return;
+      }
+      if (t.closest('[data-clear]')) {
+        st = { ...st, b: [], preset: null };
+        expanded = false;
+        render();
+        $<HTMLInputElement>('[data-q]').focus();
+        return;
+      }
+      const opt = t.closest<HTMLElement>('[data-add]');
+      if (opt) add(opt.dataset.add!);
+    });
+    root.addEventListener('change', (e) => {
+      const t = e.target as HTMLSelectElement;
+      if (t.matches('[data-og-range]')) st = { ...st, range: t.value as Range };
+      else if (t.matches('[data-og-src]')) {
+        st = { ...st, src: t.value === 'ind' ? 'ind' : 'all' };
+        counts.clear();
+      } else return;
+      render();
+    });
+
+    // the search field: names that contain every word typed, most-scored first
+    const q = $<HTMLInputElement>('[data-q]');
+    const list = $<HTMLUListElement>('[data-list]');
+    let hits: number[] = [];
+    let at = -1;
+    const sizes = p.benches.map((_, bi) => mx.column(bi, 'all').size);
+    function find() {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const picked = new Set(st.b);
+      hits = words.length
+        ? p.benches
+            .map((_, bi) => bi)
+            .filter((bi) => !picked.has(p.benches[bi][0]) && words.every((w) => p.benches[bi][1].toLowerCase().includes(w) || p.benches[bi][0].includes(w)))
+            .sort((a, b) => sizes[b] - sizes[a])
+            .slice(0, 12)
+        : [];
+      at = hits.length ? 0 : -1;
+      list.innerHTML = hits.map((bi, i) => `<li role="option" id="og-o${i}" aria-selected="${i === at}" data-add="${esc(p.benches[bi][0])}"><span>${esc(p.benches[bi][1])}</span><span class="muted">${esc(countOf(bi))}</span></li>`).join('');
+      list.hidden = !words.length;
+      if (words.length && !hits.length) list.innerHTML = '<li class="og-none">No benchmark with scores matches that.</li>';
+      q.setAttribute('aria-expanded', String(!list.hidden));
+      q.setAttribute('aria-activedescendant', at >= 0 ? `og-o${at}` : '');
+    }
+    function close() {
+      list.hidden = true;
+      q.setAttribute('aria-expanded', 'false');
+    }
+    function add(id: string) {
+      if (!st.b.includes(id)) st = { ...st, b: [...st.b, id], preset: null };
+      q.value = '';
+      close();
+      render();
+      q.focus();
+    }
+    q.addEventListener('input', find);
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!hits.length) return;
+        e.preventDefault();
+        at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+        list.querySelectorAll('[role=option]').forEach((li, i) => li.setAttribute('aria-selected', String(i === at)));
+        q.setAttribute('aria-activedescendant', `og-o${at}`);
+      } else if (e.key === 'Enter') {
+        if (at >= 0) {
+          e.preventDefault();
+          add(p.benches[hits[at]][0]);
+        }
+      } else if (e.key === 'Escape') close();
+    });
+    q.addEventListener('blur', () => setTimeout(close, 150));
+    root.querySelector('.og-box')!.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) q.focus();
+    });
+
+    render();
+    root.classList.remove('og-wait');
+  }
+  main();
+</script>
+
+<style is:global>
+  .og-root.og-wait [data-wait] {
+    visibility: hidden;
+  }
+  .og-root .og-controls {
+    display: grid;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .og-root .og-label {
+    margin: 0;
+    font: 500 13px/1.3 var(--sans);
+    color: var(--ink-3);
+  }
+  .og-root .og-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .og-root .og-presets button {
+    padding: 7px 13px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink);
+    font: 400 14px/1.2 var(--sans);
+    cursor: pointer;
+  }
+  .og-root .og-presets button:hover {
+    box-shadow: inset 0 0 0 1px var(--ink-4);
+  }
+  .og-root .og-presets button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .og-root .og-how {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+  /* the picks and the search field share one box, the way a token field works */
+  .og-root .og-box {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 6px;
+    border-radius: 12px;
+    background: var(--panel);
+    cursor: text;
+  }
+  .og-root .og-box:focus-within {
+    box-shadow: 0 0 0 2px var(--focus);
+  }
+  .og-root .og-chips {
+    display: contents;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .og-root .og-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 5px 4px 5px 12px;
+    border-radius: 999px;
+    background: var(--bg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 0 0 1px var(--line);
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .og-root .og-chip[hidden] {
+    display: none;
+  }
+  .og-root .og-chip a {
+    min-width: 0;
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .og-root .og-chip a:hover {
+    text-decoration: underline;
+  }
+  .og-root .og-x {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink-3);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .og-root .og-x:hover {
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .og-root .og-more,
+  .og-root .og-clear {
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--ink-2);
+    font: 400 14px/1.25 var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .og-root .og-clear {
+    margin-left: auto;
+    color: var(--ink-3);
+  }
+  .og-root .og-q {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 7px 8px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 400 15px/1.3 var(--sans);
+    outline: none;
+  }
+  .og-root .og-list {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 340px;
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+    list-style: none;
+    border-radius: 12px;
+    background: var(--bg);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.14), 0 0 0 1px var(--line);
+  }
+  .og-root .og-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .og-root .og-list li[aria-selected='true'],
+  .og-root .og-list li:hover {
+    background: var(--panel);
+  }
+  .og-root .og-list .muted {
+    flex: none;
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  .og-root .og-list .og-none {
+    color: var(--ink-3);
+    cursor: default;
+  }
+  .og-root .og-status {
+    min-height: 1em;
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+  .og-root .og-out {
+    margin-top: 32px;
+  }
+  .og-root .og-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  .og-root .og-key li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .og-root .og-key a {
+    color: var(--ink);
+  }
+  .og-root .og-key .muted {
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .og-root .og-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .og-root .og-svg .grid {
+    stroke: var(--grid);
+    stroke-width: 1;
+  }
+  .og-root .og-svg .axis {
+    stroke: var(--ink-4);
+    stroke-width: 1;
+  }
+  .og-root .og-svg .tick {
+    font: 400 var(--f) / 1 var(--mono);
+    fill: var(--ink-3);
+  }
+  .og-root .og-dot {
+    opacity: 0.28;
+  }
+  .og-root .og-dot:hover {
+    opacity: 0.9;
+  }
+  .og-root .og-band {
+    fill: var(--lab-openai);
+    opacity: 0.09;
+  }
+  .og-root .og-line {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+  .og-root .og-open {
+    stroke-dasharray: 7 4;
+  }
+  .og-root .og-pt {
+    outline: none;
+  }
+  .og-root .og-pt .hit {
+    fill: transparent;
+  }
+  .og-root .og-pt:hover .hit,
+  .og-root .og-pt:focus-visible .hit {
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+  .og-root .og-en {
+    font: 600 calc(var(--f) + 2px) / 1 var(--sans);
+  }
+  .og-root .og-el {
+    font: 400 var(--f) / 1 var(--sans);
+    fill: var(--ink-2);
+  }
+  .og-root .only-narrow {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    .og-root .only-wide {
+      display: none;
+    }
+    .og-root .only-narrow {
+      display: block;
+    }
+  }
+  .og-root .og-note {
+    max-width: 72ch;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .og-root .og-tsh {
+    margin-top: 44px;
+  }
+  .og-root .og-tbl {
+    margin-top: 12px;
+    overflow-x: auto;
+  }
+  .og-root .og-rows {
+    margin-top: 10px;
+    padding-left: 0;
+  }
+  .og-root .og-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+  }
+  .og-root .og-c-name {
+    width: 25%;
+  }
+  .og-root .og-c-who {
+    width: 26%;
+  }
+  .og-root .og-c-gap {
+    width: 8%;
+  }
+  .og-root .og-c-n {
+    width: 7.5%;
+  }
+  .og-root .og-table th,
+  .og-root .og-table td {
+    padding: 9px 10px 9px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .og-root .og-table thead th {
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  .og-root .og-table .num {
+    padding-right: 0;
+    padding-left: 8px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .og-root .og-table a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .og-root .og-table a:hover {
+    text-decoration: underline;
+  }
+  .og-root .og-sv {
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+</style>
