@@ -1,0 +1,490 @@
+---
+// Perplexity estimates: OpenAI and Anthropic publish their models' pretraining loss, and Mercor's six multiple-choice
+// tests track it. We show what the labs published, how well the tests' average follows it, and an estimate on each
+// lab's scale for every model Mercor ran, including models whose labs publish nothing. Data in data/perplexity.json,
+// math and markup in src/lib/ppl-view.ts, so the server render and the page script draw the same thing.
+import ChartDownload from '../components/ChartDownload.astro';
+import Dropdown from '../components/Dropdown.astro';
+import Base from '../layouts/Base.astro';
+import { creditLine } from '../lib/credits.ts';
+import raw from '../../data/perplexity.json';
+import { compute, publishedCaption, trackCaption, estimateCaption, methodNote, timelineSvg, scatterSvg, estimateSvg, estimateKey, fitLine, csv, humanDay, PANEL, FIT_LABEL, SCALE_LABEL, SCALES, LAB_NAME, LAB_COLOR, type PplData, type State, type Fit } from '../lib/ppl-view.ts';
+
+const data = raw as PplData;
+const st: State = { on: data.proxy.tests.map(() => true), fit: 'log', scale: 'openai' };
+const r = compute(data, st);
+const [oai, ant] = data.disclosed;
+const px = data.proxy;
+const LAB_CREDIT = creditLine([`${LAB_NAME.openai} and ${LAB_NAME.anthropic}’s posts`, `${px.maker} runs`]);
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<Base title="Perplexity estimates" description="OpenAI and Anthropic publish their models' pretraining loss. Six multiple-choice tests track it closely, so we estimate it for models whose labs publish nothing.">
+  <div class="page pp-root" data-pp>
+    <script type="application/json" data-pp-data set:html={json} />
+    <script is:inline>
+      // a link with its own picks hides the default charts until the script draws them, so the default never flashes first
+      if (/[?&](off|fit|scale)=/.test(location.search)) document.currentScript.parentElement.classList.add('pp-wait');
+    </script>
+    <header class="head">
+      <h1>What would their perplexity be?</h1>
+      <p class="lede">OpenAI and Anthropic now publish the pretraining loss of their models. Other labs don’t. The average of six multiple-choice tests follows the published numbers closely, so we use it to estimate the rest.</p>
+    </header>
+
+    <section class="pp-sec">
+      <div class="sh">
+        <h2>What did the labs publish?</h2>
+        <p>{publishedCaption(data)}</p>
+      </div>
+      <ChartDownload credit={creditLine([`${LAB_NAME.openai} and ${LAB_NAME.anthropic}’s posts`])} name="published-loss" title="What did the labs publish?" yAxis="Pretraining loss on the lab's own code, lower is better" xAxis="Month the lab plots the model at">
+        <ul class="pp-key">
+          <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="var(--ink-2)"></circle></svg><span>Released</span></li>
+          <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="3.6" fill="var(--ink-2)" opacity="0.45"></circle></svg><span>Released, off Anthropic’s main line</span></li>
+          <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="2"></circle></svg><span>Not released</span></li>
+        </ul>
+        <div class="pp-pair">
+          {
+            [oai, ant].map((d) => (
+              <figure class="pp-panel">
+                <figcaption>
+                  <span class="pp-pn" style={`--c:${LAB_COLOR[d.lab]}`}>{LAB_NAME[d.lab]}</span>
+                  <span class="pp-pm">{d.measure}</span>
+                </figcaption>
+                <Fragment set:html={PANEL.map((z) => timelineSvg(d, z)).join('')} />
+              </figure>
+            ))
+          }
+        </div>
+      </ChartDownload>
+    </section>
+
+    <section class="pp-sec" data-wait>
+      <div class="sh">
+        <h2>Does the proxy track it?</h2>
+        <p data-track>{trackCaption(data, r)}</p>
+      </div>
+      <div class="pp-controls">
+        <div class="pp-tests" role="group" aria-label="Tests in the average">
+          {
+            px.tests.map((t, i) => (
+              <button type="button" data-test={i} aria-pressed="true" title={t.note}>
+                {t.name}
+              </button>
+            ))
+          }
+        </div>
+        <div class="ctl-row" data-dl-skip>
+          <Dropdown filterKey="pp-fit" label="Fit" viewOnly value={st.fit} options={(['log', 'line'] as Fit[]).map((x) => ({ value: x, label: FIT_LABEL[x] }))} />
+        </div>
+      </div>
+      <ChartDownload credit={LAB_CREDIT} name="proxy-vs-loss" titleFrom="[data-track-title]" deckFrom="[data-track]" yAxis="Published pretraining loss, lower is better" xAxis="Average accuracy on the picked tests (%)">
+        <span hidden data-track-title>Does the proxy track it?</span>
+        <div class="pp-pair">
+          {
+            (['openai', 'anthropic'] as const).map((lab) => (
+              <figure class="pp-panel">
+                <figcaption>
+                  <span class="pp-pn" style={`--c:${LAB_COLOR[lab]}`}>{LAB_NAME[lab]}</span>
+                  <span class="pp-pm" data-fitline={lab}>
+                    {fitLine(r.scales[lab])}
+                  </span>
+                </figcaption>
+                <div data-scatter={lab} set:html={r.scales[lab] ? PANEL.map((z) => scatterSvg(r.scales[lab]!, z)).join('') : ''} />
+              </figure>
+            ))
+          }
+        </div>
+      </ChartDownload>
+    </section>
+
+    <section class="pp-sec" data-wait>
+      <div class="sh-row">
+        <div class="sh">
+          <h2>Where do the other models land?</h2>
+          <p data-est-cap>{estimateCaption(r)}</p>
+        </div>
+        <div class="ctl-row" data-dl-skip>
+          <Dropdown filterKey="pp-scale" label="Scale" viewOnly value={st.scale} options={SCALES.map((x) => ({ value: x, label: SCALE_LABEL[x] }))} />
+        </div>
+      </div>
+      <ChartDownload
+        credit={LAB_CREDIT}
+        name="estimated-loss"
+        titleFrom="[data-est-title]"
+        deckFrom="[data-est-cap]"
+        xAxis="Pretraining loss on the lab's scale, lower is better"
+        counts="Filled dots are values the lab published. Rings are estimates from the test average, with a bar for the typical miss."
+        csv
+      >
+        <span hidden data-est-title>Where do the other models land?</span>
+        <ul class="pp-key" data-est-key set:html={estimateKey(r)} />
+        <div class="pp-est-wrap" data-est set:html={PANEL.map((z) => estimateSvg(r, z)).join('')} />
+        <textarea hidden aria-hidden="true" tabindex="-1" data-csv>{csv(data, r, st)}</textarea>
+      </ChartDownload>
+      <p class="pp-note" data-note>{methodNote(data, r, st)}</p>
+    </section>
+
+    <section class="pp-sec" data-wait>
+      <div class="sh">
+        <h2>Estimate a model yourself</h2>
+        <p>Type a model’s scores on any of the picked tests, run the way {px.maker} ran them. We refit each lab’s line on the tests you fill in. Only the first four tests are public.</p>
+      </div>
+      <form class="pp-calc" data-calc>
+        {
+          px.tests.map((t, i) => (
+            <label class="pp-in" data-in={i}>
+              <span>{t.name}</span>
+              <input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="%" data-score={i} disabled />
+            </label>
+          ))
+        }
+      </form>
+      <div class="pp-out" aria-live="polite" data-calc-out>Fill in at least one score.</div>
+    </section>
+
+    <section class="pp-sec pp-src">
+      <div class="sh">
+        <h2>Where the numbers come from</h2>
+      </div>
+      <ul>
+        {
+          data.disclosed.map((d) => (
+            <li>
+              <a href={d.url}>{d.title}</a>, {LAB_NAME[d.lab]}, {humanDay(d.published)}. {d.measure}. {d.note}
+            </li>
+          ))
+        }
+        <li>
+          <a href={px.url}>{px.title}</a>, {px.maker}, {humanDay(px.published)} (<a href={px.archived}>archived copy</a>). {px.setting} {px.note} MMLU-Pro is a 2,000-question subset. BrowseComp MCQ and SimpleQA Verified MCQ turn those tests’ questions into multiple choice with nine wrong answers each, and aren’t public.
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { compute, trackCaption, estimateCaption, methodNote, scatterSvg, estimateSvg, estimateKey, fitLine, csv, estimateFor, readState, writeState, esc, f3, PANEL, LAB_NAME, type PplData, type State } from '../lib/ppl-view.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-pp]')!;
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const data = JSON.parse(root.querySelector('[data-pp-data]')!.textContent!) as PplData;
+  const fallback: State = { on: data.proxy.tests.map(() => true), fit: 'log', scale: 'openai' };
+  let st = readState(location.search, fallback);
+
+  function render() {
+    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-test]')) b.setAttribute('aria-pressed', String(st.on[Number(b.dataset.test)]));
+    for (const [sel, v] of [['[data-pp-fit]', st.fit], ['[data-pp-scale]', st.scale]] as const) {
+      const el = root.querySelector<HTMLSelectElement>(sel);
+      if (el && el.value !== v) {
+        el.value = v;
+        el.dispatchEvent(new Event('sync'));
+      }
+    }
+    const r = compute(data, st);
+    $('[data-track]').textContent = trackCaption(data, r);
+    for (const lab of ['openai', 'anthropic'] as const) {
+      const sc = r.scales[lab];
+      $(`[data-fitline="${lab}"]`).textContent = fitLine(sc);
+      $(`[data-scatter="${lab}"]`).innerHTML = sc ? PANEL.map((z) => scatterSvg(sc, z)).join('') : '';
+    }
+    $('[data-est-cap]').textContent = estimateCaption(r);
+    $('[data-est-key]').innerHTML = estimateKey(r);
+    $('[data-est]').innerHTML = PANEL.map((z) => estimateSvg(r, z)).join('');
+    $('[data-csv]').textContent = csv(data, r, st);
+    $('[data-note]').textContent = methodNote(data, r, st);
+    for (const el of root.querySelectorAll<HTMLElement>('[data-in]')) el.hidden = !st.on[Number(el.dataset.in)];
+    calc();
+    history.replaceState(history.state, '', `${location.pathname}${writeState(st, fallback)}${location.hash}`);
+  }
+
+  function calc() {
+    const scores = data.proxy.tests.map((_, i) => {
+      const el = root.querySelector<HTMLInputElement>(`[data-score="${i}"]`)!;
+      const v = el.value.trim() === '' ? null : Number(el.value);
+      return v !== null && Number.isFinite(v) && v >= 0 && v <= 100 ? v : null;
+    });
+    const out = $('[data-calc-out]');
+    const e = estimateFor(data, st, scores);
+    if (!e) {
+      out.textContent = 'Fill in at least one score.';
+      return;
+    }
+    const parts = e.scales.flatMap((x) => {
+      if (!x) return [];
+      const near = x.near ? `, near ${esc(x.near.label)} at ${f3(x.near.loss)}` : '';
+      return [`<li><b>${f3(x.value)}</b> on ${LAB_NAME[x.lab]}’s scale${near}. Typical miss ${f3(x.loo)}${x.beyond ? ', and the score is past the range of its published models' : ''}.</li>`];
+    });
+    out.innerHTML = `<span>From ${/^(8|11|18)(\.|$)|^8\d(\.|$)/.test(e.proxy.toFixed(1)) ? 'an' : 'a'} ${e.proxy.toFixed(1)}% average on ${e.k === 1 ? 'one test' : `${e.k} tests`}:</span><ul>${parts.join('')}</ul>`;
+  }
+
+  root.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-test]');
+    if (!b) return;
+    const i = Number(b.dataset.test);
+    const on = st.on.map((x, j) => (j === i ? !x : x));
+    if (!on.some(Boolean)) return;
+    st = { ...st, on };
+    render();
+  });
+  root.addEventListener('change', (e) => {
+    const t = e.target as HTMLSelectElement;
+    if (t.matches('[data-pp-fit]')) st = { ...st, fit: t.value === 'line' ? 'line' : 'log' };
+    else if (t.matches('[data-pp-scale]')) st = { ...st, scale: t.value === 'anthropic' ? 'anthropic' : 'openai' };
+    else return;
+    render();
+  });
+  root.addEventListener('input', (e) => {
+    if ((e.target as Element).matches('[data-score]')) calc();
+  });
+  $<HTMLFormElement>('[data-calc]').addEventListener('submit', (e) => e.preventDefault());
+  for (const el of root.querySelectorAll<HTMLInputElement>('[data-score]')) el.disabled = false;
+
+  render();
+  root.classList.remove('pp-wait');
+</script>
+
+<style is:global>
+  .pp-root.pp-wait [data-wait] {
+    visibility: hidden;
+  }
+  .pp-root .pp-sec {
+    margin-top: 48px;
+  }
+  .pp-root .head + .pp-sec {
+    margin-top: 24px;
+  }
+  .pp-root .pp-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin: -10px 0 20px;
+  }
+  .pp-root .pp-tests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pp-root .pp-tests button {
+    padding: 7px 13px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink-3);
+    font: 400 14px/1.2 var(--sans);
+    text-decoration: line-through;
+    cursor: pointer;
+  }
+  .pp-root .pp-tests button:hover {
+    box-shadow: inset 0 0 0 1px var(--ink-4);
+  }
+  .pp-root .pp-tests button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+  }
+  .pp-root .pp-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  .pp-root .pp-key li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .pp-root .pp-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+  }
+  @media (max-width: 900px) {
+    .pp-root .pp-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .pp-root .pp-panel {
+    min-width: 0;
+    margin: 0;
+  }
+  .pp-root .pp-panel figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 8px;
+  }
+  .pp-root .pp-pn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+  }
+  .pp-root .pp-pn::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .pp-root .pp-pm {
+    color: var(--ink-3);
+    font-size: 13px;
+  }
+  .pp-root .pp-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .pp-root .pp-svg .grid {
+    stroke: var(--grid);
+    stroke-width: 1;
+  }
+  .pp-root .pp-svg .axis {
+    stroke: var(--ink-4);
+    stroke-width: 1;
+  }
+  .pp-root .pp-svg .tick {
+    font: 400 var(--f) / 1 var(--mono);
+    fill: var(--ink-3);
+  }
+  .pp-root .pp-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .pp-root .pp-fit {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+  .pp-root .pp-lead {
+    fill: none;
+    stroke: var(--ink-4);
+    stroke-width: 0.8;
+    opacity: 0.7;
+  }
+  .pp-root .pp-lv {
+    font: 400 var(--f) / 1 var(--mono);
+    fill: var(--ink);
+  }
+  .pp-root .pp-lab {
+    font: 400 var(--f) / 1 var(--sans);
+    fill: var(--ink-2);
+  }
+  .pp-root .pp-pt,
+  .pp-root .pp-row {
+    outline: none;
+  }
+  .pp-root .pp-pt .hit,
+  .pp-root .pp-row .hit {
+    fill: transparent;
+  }
+  .pp-root .pp-pt:hover .hit,
+  .pp-root .pp-pt:focus-visible .hit {
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+  .pp-root .pp-row:hover .hit,
+  .pp-root .pp-row:focus-visible .hit {
+    fill: var(--panel);
+  }
+  .pp-root .pp-name {
+    font: 400 var(--f) / 1 var(--sans);
+    fill: var(--ink);
+  }
+  .pp-root .pp-row a:hover .pp-name {
+    text-decoration: underline;
+  }
+  .pp-root .pp-val {
+    font: 400 var(--f) / 1 var(--mono);
+    fill: var(--ink);
+  }
+  .pp-root .pp-kind {
+    font-family: var(--sans);
+    fill: var(--ink-3);
+  }
+  .pp-root .pp-band {
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    opacity: 0.3;
+  }
+  .pp-root .only-narrow {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    .pp-root .only-wide {
+      display: none;
+    }
+    .pp-root .only-narrow {
+      display: block;
+    }
+  }
+  .pp-root .pp-note {
+    max-width: 72ch;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .pp-root .pp-calc {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+  }
+  .pp-root .pp-in {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .pp-root .pp-in[hidden] {
+    display: none;
+  }
+  .pp-root .pp-in input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--ink);
+    font: 400 15px/1.3 var(--mono);
+  }
+  .pp-root .pp-in input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--focus);
+  }
+  .pp-root .pp-out {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .pp-root .pp-out ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+  .pp-root .pp-out b {
+    font: 600 16px/1 var(--mono);
+    color: var(--ink);
+  }
+  .pp-root .pp-src ul {
+    display: grid;
+    gap: 12px;
+    max-width: 90ch;
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .pp-root .pp-src a {
+    color: var(--ink);
+  }
+</style>
