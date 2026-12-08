@@ -621,8 +621,10 @@ export function fitLine(sc: Scale | null): string {
 export function csv(data: PplData, r: Result, s: State): string {
   const q = (x: string) => (/[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x);
   const tests = data.proxy.tests.filter((_, i) => s.on[i]).map((t) => t.name);
-  const head = ['model', 'lab', 'released', `${s.src === 'reported' ? 'reported' : 'mercor'}_average_${tests.map((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '_')).join('_and_')}_pct`, `published_loss_${s.scale}`, `estimated_loss_${s.scale}`, 'typical_miss', 'outside_fit_range'];
-  const rows = r.rows.map((x) => [q(x.run.name), q(r.name(x.run.lab)), x.run.released ?? '', f1(x.proxy), x.published === null ? '' : f3(x.published), f3(x.estimate), r.scale ? f3(r.scale.loo) : '', x.beyond ? '1' : ''].join(','));
+  // Mercor's runs carry no release dates, so only the reported scores get that column
+  const rep = s.src === 'reported';
+  const head = ['model', 'lab', ...(rep ? ['released'] : []), `${rep ? 'reported' : 'mercor'}_average_${tests.map((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '_')).join('_and_')}_pct`, `published_loss_${s.scale}`, `estimated_loss_${s.scale}`, 'typical_miss', 'outside_fit_range'];
+  const rows = r.rows.map((x) => [q(x.run.name), q(r.name(x.run.lab)), ...(rep ? [x.run.released ?? ''] : []), f1(x.proxy), x.published === null ? '' : f3(x.published), f3(x.estimate), r.scale ? f3(r.scale.loo) : '', x.beyond ? '1' : ''].join(','));
   return [head.join(','), ...rows].join('\n');
 }
 
