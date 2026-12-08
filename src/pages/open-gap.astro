@@ -22,7 +22,7 @@ const SHOW = 8;
 const label = 'The best closed and the best open model so far, by release date';
 ---
 
-<Base title="Open vs. closed models" description="Are open models catching up? Pick the benchmarks and see how far the best open model trails the best closed one over time.">
+<Base title="Open vs. closed models" description="Are open models catching up? Pick a set of benchmarks and see how far the best open model is behind the best closed model over time.">
   <div class="page og-root" data-og data-asof={AS_OF} data-show={SHOW}>
     <script is:inline>
       // a link with its own picks hides the default chart until the scores load, so the default never flashes first
@@ -30,7 +30,7 @@ const label = 'The best closed and the best open model so far, by release date';
     </script>
     <header class="head">
       <h1>Are open models catching up?</h1>
-      <p class="lede">It depends on which benchmarks you ask. Pick the tests, and we fit one score per model from them and follow the best closed and the best open model over time.</p>
+      <p class="lede">The answer depends on which benchmarks you use. Pick a set of benchmarks. We combine each model’s scores on them into one score. Then we plot the best closed model and the best open model over time.</p>
     </header>
 
     <section class="og-controls" data-wait>
@@ -86,7 +86,7 @@ const label = 'The best closed and the best open model so far, by release date';
         deckFrom="[data-sub]"
         xAxis="Model release date"
         yAxis="Fitted score from the picked benchmarks"
-        counts="Each line steps up when a model released that day beats every earlier model of its kind. Faint dots are every other fitted model."
+        counts="Each line goes up when a newly released model scores higher than every earlier model of its type, open or closed. The faint dots are all other models with a score."
         csv
       >
         <ul class="og-key" data-key set:html={legend(mx, r)} />
@@ -97,7 +97,7 @@ const label = 'The best closed and the best open model so far, by release date';
 
       <div class="sh og-tsh">
         <h2>Where is the gap?</h2>
-        <p>We show the best closed and best open score on each test, widest gap first. Gaps are in percentage points.</p>
+        <p>For each test, we show the best closed score and the best open score. The tests are sorted from the largest gap to the smallest. Gaps are in percentage points.</p>
       </div>
       <div class="og-tbl" data-table set:html={table(mx, r)} />
     </section>
