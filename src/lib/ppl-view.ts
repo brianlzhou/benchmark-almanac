@@ -1,11 +1,15 @@
 // The perplexity page: OpenAI and Anthropic publish their models' pretraining loss, and Mercor's six multiple-choice
 // tests track it. We fit the published loss against the tests' average on each lab's scale, then read an estimate
-// off the fit for every model Mercor ran, including those whose labs publish nothing. data/perplexity.json holds the
-// numbers. This file holds the math and the markup, so the server render and the page script draw the same thing.
+// off the fit for every model Mercor ran, including those whose labs publish nothing. A second source, the scores
+// labs and leaderboards reported on the four public tests, reaches every lab at the cost of a looser fit.
+// data/perplexity.json holds the published numbers and Mercor's runs, and src/lib/ppl-data.ts adds the reported
+// scores. This file holds the math and the markup, so the server render and the page script draw the same thing.
 // Every name is escaped.
 
-export type Lab = 'openai' | 'anthropic' | 'google';
+/** A lab id from data/labs.json. */
+export type Lab = string;
 export type Fit = 'log' | 'line';
+export type Source = 'mercor' | 'reported';
 
 export interface DPoint {
   label: string;
@@ -36,22 +40,38 @@ export interface Run {
   model: string;
   name: string;
   lab: Lab;
-  /** One score per test, in the order of `tests`. */
-  scores: number[];
+  /** YYYY-MM-DD, for the reported scores, which keep each lab's models of the past year. */
+  released?: string;
+  /** One score per test, in the order of `tests`, or null where the model has none. */
+  scores: (number | null)[];
 }
 export interface PplData {
   disclosed: Disclosure[];
   proxy: { maker: string; title: string; url: string; archived: string; published: string; setting: string; note: string; tests: Test[]; runs: Run[] };
+  /** Each model's best reported score on the four public tests, from labs' posts and cards and from leaderboards. */
+  reported?: { asOf: string; runs: Run[] };
+  /** Lab names and colors for the reported scores, beyond the three Mercor ran. */
+  labs?: Record<string, { name: string; color: string }>;
 }
 export interface State {
-  /** Which of the six tests count, as a flag per test. */
+  src: Source;
+  /** Which of the six tests count, as a flag per test. The reported scores use only the first four. */
   on: boolean[];
   fit: Fit;
   scale: 'openai' | 'anthropic';
+  /** Every model with reported scores, rather than each lab's lowest. */
+  all: boolean;
 }
 
-export const LAB_NAME: Record<Lab, string> = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google DeepMind' };
-export const LAB_COLOR: Record<Lab, string> = { openai: 'var(--lab-openai)', anthropic: 'var(--lab-anthropic)', google: 'var(--lab-google)' };
+export const LAB_NAME: Record<string, string> = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google DeepMind' };
+export const LAB_COLOR: Record<string, string> = { openai: 'var(--lab-openai)', anthropic: 'var(--lab-anthropic)', google: 'var(--lab-google)' };
+export const SOURCE_LABEL: Record<Source, string> = { mercor: 'Mercor’s runs', reported: 'Reported scores' };
+/** The tests anyone can run. Mercor's two multiple-choice versions are not public, so nobody reports them. */
+export const PUBLIC_TESTS = 4;
+/** Each source's starting picks: all six of Mercor's, or GPQA Diamond alone, the public test most labs report. */
+export const DEFAULT_ON: Record<Source, boolean[]> = { mercor: [true, true, true, true, true, true], reported: [false, true, false, false, false, false] };
+export const startState = (): State => ({ src: 'mercor', on: [...DEFAULT_ON.mercor], fit: 'log', scale: 'openai', all: false });
+const sameOn = (a: boolean[], b: boolean[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 export const FIT_LABEL: Record<Fit, string> = { log: 'Log of the error rate', line: 'Straight line' };
 export const SCALES = ['openai', 'anthropic'] as const;
 export const SCALE_LABEL: Record<State['scale'], string> = { openai: 'OpenAI’s scale', anthropic: 'Anthropic’s scale' };
@@ -64,30 +84,49 @@ export const f3 = (v: number) => v.toFixed(3);
 const f1 = (v: number) => v.toFixed(1);
 
 // ---- the URL ----------------------------------------------------------------------------------------
-// ?off=4,5 drops tests by position, &fit=line, &scale=anthropic
+// ?off=4,5 drops Mercor's tests by position. ?src=reported&on=0,1 picks the reported tests by position, since that
+// source starts with one test rather than all of them. &fit=line, &scale=anthropic, &all=1
+
+const testsOf = (src: Source) => (src === 'reported' ? PUBLIC_TESTS : 6);
 
 export function readState(search: string, fallback: State): State {
   const q = new URLSearchParams(search);
   const st: State = { ...fallback, on: [...fallback.on] };
+  if (q.get('src') === 'reported') {
+    st.src = 'reported';
+    st.on = [...DEFAULT_ON.reported];
+  }
   const off = q.get('off');
-  if (off) {
+  const pick = q.get('on');
+  if (st.src === 'reported' && pick) {
+    const keep = new Set(pick.split(',').map(Number));
+    const on = st.on.map((_, i) => i < testsOf(st.src) && keep.has(i));
+    if (on.some(Boolean)) st.on = on;
+  } else if (st.src === 'mercor' && off) {
     const drop = new Set(off.split(',').map(Number));
     const on = st.on.map((_, i) => !drop.has(i));
     if (on.some(Boolean)) st.on = on;
   }
   if (q.get('fit') === 'line' || q.get('fit') === 'log') st.fit = q.get('fit') as Fit;
   if (q.get('scale') === 'openai' || q.get('scale') === 'anthropic') st.scale = q.get('scale') as State['scale'];
+  if (q.get('all') === '1') st.all = true;
   return st;
 }
 export function writeState(st: State, fallback: State): string {
   const q = new URLSearchParams();
-  const off = st.on.flatMap((x, i) => (x ? [] : [i]));
-  if (off.length) q.set('off', off.join(','));
+  if (st.src !== fallback.src) q.set('src', st.src);
+  if (!sameOn(st.on, st.src === fallback.src ? fallback.on : DEFAULT_ON[st.src])) {
+    if (st.src === 'reported') q.set('on', st.on.flatMap((x, i) => (x && i < testsOf(st.src) ? [i] : [])).join(','));
+    else q.set('off', st.on.flatMap((x, i) => (x ? [] : [i])).join(','));
+  }
   if (st.fit !== fallback.fit) q.set('fit', st.fit);
   if (st.scale !== fallback.scale) q.set('scale', st.scale);
+  if (st.all && st.src === 'reported') q.set('all', '1');
   const s = q.toString().replace(/%2C/g, ',');
   return s ? `?${s}` : '';
 }
+/** Switching the source starts that source's own picks. */
+export const withSource = (st: State, src: Source): State => (src === st.src ? st : { ...st, src, on: [...DEFAULT_ON[src]] });
 
 // ---- the math ---------------------------------------------------------------------------------------
 
@@ -171,8 +210,11 @@ export interface Scale {
   at: (acc: number) => number;
 }
 
+/** The runs a source gives: Mercor's, or every model with reported scores. */
+export const runsFor = (data: PplData, st: State): Run[] => (st.src === 'reported' ? (data.reported?.runs ?? []) : data.proxy.runs);
+
 export function scaleFor(data: PplData, d: Disclosure, st: State): Scale | null {
-  const byModel = new Map(data.proxy.runs.map((r) => [r.model, r]));
+  const byModel = new Map(runsFor(data, st).map((r) => [r.model, r]));
   const refs: Ref[] = [];
   for (const p of d.points) {
     if (p.kind === 'internal') continue;
@@ -220,30 +262,57 @@ export interface Row {
   beyond: boolean;
 }
 export interface Result {
+  src: Source;
   k: number;
   scales: Record<'openai' | 'anthropic', Scale | null>;
   scale: Scale | null;
   rows: Row[];
+  /** One row per lab, its lowest value: the reported scores' default view. */
+  perLab: boolean;
+  /** How many models have the picked reported scores, for the "Show every model" button. */
+  total: number;
+  name: (lab: Lab) => string;
+  color: (lab: Lab) => string;
 }
+
+const shownOf = (x: Row) => x.published ?? x.estimate;
+const byShown = (p: Row, q: Row) => shownOf(p) - shownOf(q) || q.proxy - p.proxy;
+const yearBefore = (d: string) => `${Number(d.slice(0, 4)) - 1}${d.slice(4)}`;
 
 export function compute(data: PplData, st: State): Result {
   const k = st.on.filter(Boolean).length;
   const scales = { openai: null, anthropic: null } as Result['scales'];
   for (const d of data.disclosed) scales[d.lab] = k ? scaleFor(data, d, st) : null;
   const sc = scales[st.scale];
-  const rows: Row[] = [];
+  let rows: Row[] = [];
   if (sc) {
     const pub = new Map<string, number>();
     for (const p of sc.d.points) for (const m of p.models ?? []) pub.set(m, p.loss);
-    for (const run of data.proxy.runs) {
+    for (const run of runsFor(data, st)) {
       const x = proxyOf(run.scores, st.on);
       if (x === null) continue;
       const own = run.lab === sc.d.lab ? (pub.get(run.model) ?? null) : null;
       rows.push({ run, proxy: x, published: own, estimate: sc.at(x), beyond: x < sc.lo - 0.05 || x > sc.hi + 0.05 });
     }
-    rows.sort((p, q) => (p.published ?? p.estimate) - (q.published ?? q.estimate) || q.proxy - p.proxy);
+    rows.sort(byShown);
   }
-  return { k, scales, scale: sc, rows };
+  const total = rows.length;
+  const perLab = st.src === 'reported' && !st.all;
+  if (perLab) {
+    // each lab's lowest: its lowest published value when it has one, else its lowest estimate, among labs with a
+    // model released in the year before the data's date
+    const cut = yearBefore(data.reported?.asOf ?? '9999-12-31');
+    const best = new Map<string, Row>();
+    for (const x of rows) {
+      const cur = best.get(x.run.lab);
+      if (!cur || (x.published !== null && (cur.published === null || x.published < cur.published)) || (cur.published === null && x.published === null && shownOf(x) < shownOf(cur))) best.set(x.run.lab, x);
+    }
+    const recent = new Set(rows.filter((x) => (x.run.released ?? '') >= cut).map((x) => x.run.lab));
+    rows = [...best.values()].filter((x) => recent.has(x.run.lab)).sort(byShown);
+  }
+  const name = (lab: Lab) => data.labs?.[lab]?.name ?? LAB_NAME[lab] ?? lab;
+  const color = (lab: Lab) => data.labs?.[lab]?.color ?? LAB_COLOR[lab] ?? 'var(--lab-other)';
+  return { src: st.src, k, scales, scale: sc, rows, perLab, total, name, color };
 }
 
 /** An estimate for scores the reader types in: blanks drop out, and each scale is refit on the tests given. */
@@ -298,11 +367,16 @@ export function publishedCaption(data: PplData): string {
 }
 
 /** Under "Does the proxy track it?" */
-export function trackCaption(data: PplData, r: Result): string {
+export function trackCaption(data: PplData, r: Result, s: State): string {
   const o = r.scales.openai;
   const a = r.scales.anthropic;
   if (!r.k) return 'Pick at least one test.';
   if (!o || !a) return 'Too few published models have scores on these tests to fit.';
+  if (r.src === 'reported') {
+    const picked = data.proxy.tests.filter((_, i) => s.on[i]).map((t) => t.name);
+    const on = picked.length === 1 ? `the ${picked[0]} score their labs or leaderboards reported` : `the average of their reported scores on ${count(picked.length, 'test', 'tests')}`;
+    return `Across OpenAI’s ${o.refs.length} models, ${on} and the published loss have a rank correlation of ${signed(o.rho, 2)}. Across Anthropic’s ${a.refs.length}, it’s ${signed(a.rho, 2)}. Labs usually report at their highest reasoning effort, so these scores follow loss more loosely than ${data.proxy.maker}’s runs.`;
+  }
   const on = r.k === 6 ? 'the six-test average' : `the average of ${count(r.k, 'test', 'tests')}`;
   const ad = data.disclosed.find((d) => d.lab === 'anthropic')!;
   const gap = days(data.proxy.published, ad.published);
@@ -313,20 +387,31 @@ export function trackCaption(data: PplData, r: Result): string {
 export function estimateCaption(r: Result): string {
   const sc = r.scale;
   if (!sc || !r.rows.length) return 'Pick at least one test.';
-  const est = r.rows.filter((x) => x.published === null && x.run.lab !== sc.d.lab);
-  const google = est.filter((x) => x.run.lab === 'google');
-  const top = (google.length ? google : est)[0];
+  // models whose labs publish no loss at all
+  const est = r.rows.filter((x) => x.published === null && x.run.lab !== 'openai' && x.run.lab !== 'anthropic');
+  const top = est[0];
   if (!top) return '';
   const near = nearest(sc, top.estimate);
   const nearTxt = near ? `, closest to ${near.label}’s published ${f3(near.loss)}` : '';
-  return `On ${SCALE_LABEL[sc.d.lab]}, ${top.run.name} has the lowest estimate of the models whose labs publish no loss, ${f3(top.estimate)}${nearTxt}. Estimates miss the published values by ${f3(sc.loo)} on a typical model.`;
+  const who = r.src === 'reported' ? `${top.run.name} from ${r.name(top.run.lab)}` : top.run.name;
+  let s = `On ${SCALE_LABEL[sc.d.lab]}, ${who} has the lowest estimate of the models whose labs publish no loss, ${f3(top.estimate)}${nearTxt}.`;
+  if (r.perLab) {
+    const next = est.filter((x) => x.run.lab !== top.run.lab).slice(0, 3);
+    if (next.length) s += ` Next come ${list(next.map((x) => `${r.name(x.run.lab)}’s ${x.run.name} at ${f3(x.estimate)}`))}.`;
+  }
+  return `${s} Estimates miss the published values by ${f3(sc.loo)} on a typical model.`;
 }
+const list = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 /** The method note under the estimates. */
 export function methodNote(data: PplData, r: Result, s: State): string {
   const sc = r.scale;
   const fit = s.fit === 'log' ? 'a straight line through the log of each model’s error rate (100 minus the average)' : 'a straight line through the average itself';
   const r2 = sc ? ` The fit has an R² of ${sc.r2.toFixed(2)} over ${sc.refs.length} models.` : '';
-  return `We average the picked tests for every model ${data.proxy.maker} ran, then fit each lab’s published loss to ${fit}.${r2} An estimate says what loss a model with the same score had on that lab’s line. It is not a measurement of the model’s own loss, and post-training can lift a score without changing the base model.`;
+  const from =
+    s.src === 'reported'
+      ? `We take each model’s best reported score on the picked tests from labs’ launch posts, model cards and leaderboards, average them, and fit each lab’s published loss to ${fit}. Where one published value covers two models, we average the two.${r2}${r.perLab ? ' We show each lab’s lowest value, for labs with a model out in the past year.' : ''}`
+      : `We average the picked tests for every model ${data.proxy.maker} ran, then fit each lab’s published loss to ${fit}.${r2}`;
+  return `${from} An estimate says what loss a model with the same score had on that lab’s line. It is not a measurement of the model’s own loss, and post-training can lift a score without changing the base model.`;
 }
 
 // ---- charts -----------------------------------------------------------------------------------------
@@ -469,7 +554,8 @@ export function scatterSvg(sc: Scale, size: Size): string {
   out.push('</svg>');
   return out.join('');
 }
-const short = (s: string) => s.replace(/^Claude /, '');
+// "Claude 2" keeps its name, since a bare "2" reads as a number
+const short = (s: string) => s.replace(/^Claude (?=\D)/, '');
 
 /** The estimates as a dot plot, lowest loss first. Filled dots are published values, rings are estimates. */
 export function estimateSvg(r: Result, size: Size): string {
@@ -478,7 +564,8 @@ export function estimateSvg(r: Result, size: Size): string {
   const wide = size.key === 'wide';
   const w = wide ? 1120 : 380;
   const row = wide ? 24 : 22;
-  const name = wide ? 220 : 128;
+  // reported scores reach many labs, so their rows name the lab and the colors need no key
+  const name = wide ? (r.src === 'reported' ? 330 : 220) : 128;
   const val = wide ? 120 : 52;
   const pad = { l: name + 12, r: val + 12, t: 8, b: 30 };
   const h = pad.t + r.rows.length * row + pad.b;
@@ -491,11 +578,13 @@ export function estimateSvg(r: Result, size: Size): string {
   for (const v of xt.out) out.push(`<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${pad.t}" y2="${h - pad.b}"/><text class="tick" x="${X(v)}" y="${h - 10}" text-anchor="middle">${v.toFixed(dec)}</text>`);
   r.rows.forEach((x, i) => {
     const cy = pad.t + i * row + row / 2;
-    const color = LAB_COLOR[x.run.lab];
+    const color = r.color(x.run.lab);
     const shown = x.published ?? x.estimate;
-    const what = x.published !== null ? `Published by ${LAB_NAME[x.run.lab]}. The fit gives ${f3(x.estimate)}.` : `Estimated from a ${f1(x.proxy)}% average${x.beyond ? ', past the range of the published models' : ''}. Typical miss ${f3(sc.loo)}.`;
+    const score = r.src === 'reported' ? `a reported ${f1(x.proxy)}%` : `a ${f1(x.proxy)}% average`;
+    const what = x.published !== null ? `Published by ${r.name(x.run.lab)}. The fit gives ${f3(x.estimate)}.` : `${r.name(x.run.lab)}. Estimated from ${score}${x.beyond ? ', past the range of the published models' : ''}. Typical miss ${f3(sc.loo)}.`;
     const tip = `data-tv="${esc(f3(shown))}" data-tn="${esc(x.run.name)}" data-ts="${esc(what)}"`;
-    const label = esc(wide ? x.run.name : x.run.name.replace(/^Claude /, '').replace(/^Gemini /, 'Gem. '));
+    const short = x.run.name.replace(/^Claude /, '').replace(/^Gemini /, 'Gem. ');
+    const label = wide && r.src === 'reported' ? `<tspan class="pp-nl">${esc(r.name(x.run.lab))}</tspan><tspan dx="8">${esc(x.run.name)}</tspan>` : esc(wide ? x.run.name : short);
     out.push(`<g class="pp-row" tabindex="0" ${tip}><rect class="hit" x="0" y="${cy - row / 2}" width="${w}" height="${row}"/>`);
     out.push(`<a href="/models/${esc(x.run.model)}/"><text class="pp-name" x="${name}" y="${cy + 4}" text-anchor="end">${label}</text></a>`);
     if (x.published === null) {
@@ -512,10 +601,11 @@ export function estimateSvg(r: Result, size: Size): string {
 /** The key over the estimates. */
 export function estimateKey(r: Result): string {
   const present = new Set(r.rows.map((x) => x.run.lab));
-  const labs = (['openai', 'anthropic', 'google'] as Lab[]).filter((l) => present.has(l));
+  // Mercor ran three labs, named here. The reported scores reach many, and each row names its own.
+  const labs = r.src === 'reported' ? [] : (['openai', 'anthropic', 'google'] as Lab[]).filter((l) => present.has(l));
   const sw = (c: string, filled: boolean) => `<svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="${filled ? c : 'var(--bg)'}" stroke="${filled ? 'var(--bg)' : c}" stroke-width="${filled ? 1.4 : 2}"/></svg>`;
   return [
-    ...labs.map((l) => `<li>${sw(LAB_COLOR[l], true)}<span>${LAB_NAME[l]}</span></li>`),
+    ...labs.map((l) => `<li>${sw(r.color(l), true)}<span>${esc(r.name(l))}</span></li>`),
     `<li>${sw('var(--ink-2)', true)}<span>Published</span></li>`,
     `<li>${sw('var(--ink-2)', false)}<span>Estimate, with its typical miss</span></li>`,
     ...(r.rows.some((x) => x.beyond && x.published === null) ? [`<li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="2 2"/></svg><span>Past the range the line was fit on</span></li>`] : []),
@@ -531,8 +621,8 @@ export function fitLine(sc: Scale | null): string {
 export function csv(data: PplData, r: Result, s: State): string {
   const q = (x: string) => (/[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x);
   const tests = data.proxy.tests.filter((_, i) => s.on[i]).map((t) => t.name);
-  const head = ['model', 'lab', `average_${tests.map((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '_')).join('_and_')}_pct`, `published_loss_${s.scale}`, `estimated_loss_${s.scale}`, 'typical_miss', 'outside_fit_range'];
-  const rows = r.rows.map((x) => [q(x.run.name), LAB_NAME[x.run.lab], f1(x.proxy), x.published === null ? '' : f3(x.published), f3(x.estimate), r.scale ? f3(r.scale.loo) : '', x.beyond ? '1' : ''].join(','));
+  const head = ['model', 'lab', 'released', `${s.src === 'reported' ? 'reported' : 'mercor'}_average_${tests.map((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '_')).join('_and_')}_pct`, `published_loss_${s.scale}`, `estimated_loss_${s.scale}`, 'typical_miss', 'outside_fit_range'];
+  const rows = r.rows.map((x) => [q(x.run.name), q(r.name(x.run.lab)), x.run.released ?? '', f1(x.proxy), x.published === null ? '' : f3(x.published), f3(x.estimate), r.scale ? f3(r.scale.loo) : '', x.beyond ? '1' : ''].join(','));
   return [head.join(','), ...rows].join('\n');
 }
 
