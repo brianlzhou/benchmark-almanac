@@ -43,6 +43,20 @@ const ART = {
   gap:
     base +
     `<path d="M6 30H16V24H28V17H40V12H58V12" fill="none" stroke="${C1}" stroke-width="1.8"/><path d="M6 33H20V29H34V25H46V20H58" fill="none" stroke="${C2}" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M46 12H58V20H46Z" fill="${C1}" opacity="0.14"/>`,
+  perplexity:
+    base +
+    `<path d="M8 10C20 13 30 18 38 24S50 31 58 32" fill="none" stroke="${INK}" stroke-width="1.2" stroke-dasharray="3 2"/>` +
+    [
+      [12, 11, C1],
+      [20, 14, C2],
+      [27, 17, C1],
+      [33, 21, C2],
+      [40, 25, C1],
+      [47, 28, C2],
+    ]
+      .map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${c}"/>`)
+      .join('') +
+    `<circle cx="53" cy="30" r="2.6" fill="var(--bg)" stroke="${C3}" stroke-width="1.4"/>`,
   timeMachine:
     `<line x1="6" x2="58" y1="28" y2="28" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` +
     [10, 18, 26, 34, 42, 50].map((x) => `<line x1="${x}" x2="${x}" y1="25" y2="31" stroke="${INK}" stroke-width="1"/>`).join('') +
@@ -143,12 +157,13 @@ const ART = {
 export const PLAYGROUND: NavMenu = {
   href: '/playground/',
   title: 'Tools to explore the data',
-  under: ['/playground/', '/compare/', '/build/', '/open-gap/', '/progress/', '/time-machine/', '/sql/'],
+  under: ['/playground/', '/compare/', '/build/', '/open-gap/', '/progress/', '/perplexity/', '/time-machine/', '/sql/'],
   items: [
     { href: '/compare/', name: 'Compare models', line: 'Up to four, side by side', art: ART.compare },
     { href: '/build/', name: 'Build your own index', line: 'Your benchmarks, your weights', art: ART.build },
     { href: '/open-gap/', name: 'Open vs. closed models', line: 'Pick tests, pick the story', art: ART.gap },
     { href: '/progress/', name: 'Progress over time', line: 'Best scores by release date', art: ART.progress },
+    { href: '/perplexity/', name: 'Perplexity estimates', line: 'Loss for labs that don’t publish it', art: ART.perplexity },
     { href: '/time-machine/', name: 'Time machine', line: 'Any day since 2023', art: ART.timeMachine },
     { href: '/sql/', name: 'Query with SQL', line: 'Every score, in your browser', art: ART.sql },
   ],
