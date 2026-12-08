@@ -1,30 +1,34 @@
 ---
 // Perplexity estimates: OpenAI and Anthropic publish their models' pretraining loss, and Mercor's six multiple-choice
 // tests track it. We show what the labs published, how well the tests' average follows it, and an estimate on each
-// lab's scale for every model Mercor ran, including models whose labs publish nothing. Data in data/perplexity.json,
-// math and markup in src/lib/ppl-view.ts, so the server render and the page script draw the same thing.
+// lab's scale for every model Mercor ran, including models whose labs publish nothing. A switch swaps Mercor's runs for
+// the scores labs and leaderboards reported, which reach every lab. Data from src/lib/ppl-data.ts, math and markup in
+// src/lib/ppl-view.ts, so the server render and the page script draw the same thing.
 import ChartDownload from '../components/ChartDownload.astro';
 import Dropdown from '../components/Dropdown.astro';
 import Base from '../layouts/Base.astro';
-import { creditLine } from '../lib/credits.ts';
-import raw from '../../data/perplexity.json';
-import { compute, publishedCaption, trackCaption, estimateCaption, methodNote, timelineSvg, scatterSvg, estimateSvg, estimateKey, fitLine, csv, humanDay, PANEL, FIT_LABEL, SCALE_LABEL, SCALES, LAB_NAME, LAB_COLOR, type PplData, type State, type Fit } from '../lib/ppl-view.ts';
+import { creditLine, SOURCE_CREDIT } from '../lib/credits.ts';
+import { pplData } from '../lib/ppl-data.ts';
+import { compute, publishedCaption, trackCaption, estimateCaption, methodNote, timelineSvg, scatterSvg, estimateSvg, estimateKey, fitLine, csv, humanDay, startState, PANEL, FIT_LABEL, SCALE_LABEL, SCALES, SOURCE_LABEL, PUBLIC_TESTS, LAB_NAME, LAB_COLOR, type State, type Fit, type Source } from '../lib/ppl-view.ts';
 
-const data = raw as PplData;
-const st: State = { on: data.proxy.tests.map(() => true), fit: 'log', scale: 'openai' };
+const data = pplData();
+const st: State = startState();
+const SOURCES = (['mercor', 'reported'] as Source[]).map((x) => ({ value: x, label: SOURCE_LABEL[x] }));
 const r = compute(data, st);
 const [oai, ant] = data.disclosed;
 const px = data.proxy;
 const LAB_CREDIT = creditLine([`${LAB_NAME.openai} and ${LAB_NAME.anthropic}’s posts`, `${px.maker} runs`]);
+// the reported scores come from the same stores as the rest of the site, so the charts credit those instead
+const REPORTED_CREDIT = creditLine([`${LAB_NAME.openai} and ${LAB_NAME.anthropic}’s posts`, SOURCE_CREDIT.card, SOURCE_CREDIT.leaderboard, SOURCE_CREDIT.epoch, SOURCE_CREDIT.collected]);
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
 <Base title="Perplexity estimates" description="OpenAI and Anthropic publish their models' pretraining loss. Six multiple-choice tests track it closely, so we estimate it for models whose labs publish nothing.">
-  <div class="page pp-root" data-pp>
+  <div class="page pp-root" data-pp data-credit-mercor={LAB_CREDIT} data-credit-reported={REPORTED_CREDIT}>
     <script type="application/json" data-pp-data set:html={json} />
     <script is:inline>
       // a link with its own picks hides the default charts until the script draws them, so the default never flashes first
-      if (/[?&](off|fit|scale)=/.test(location.search)) document.currentScript.parentElement.classList.add('pp-wait');
+      if (/[?&](src|on|off|fit|scale|all)=/.test(location.search)) document.currentScript.parentElement.classList.add('pp-wait');
     </script>
     <header class="head">
       <h1>What would their perplexity be?</h1>
@@ -61,19 +65,20 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     <section class="pp-sec" data-wait>
       <div class="sh">
         <h2>Does the proxy track it?</h2>
-        <p data-track>{trackCaption(data, r)}</p>
+        <p data-track>{trackCaption(data, r, st)}</p>
       </div>
       <div class="pp-controls">
         <div class="pp-tests" role="group" aria-label="Tests in the average">
           {
             px.tests.map((t, i) => (
-              <button type="button" data-test={i} aria-pressed="true" title={t.note}>
+              <button type="button" data-test={i} aria-pressed="true" title={t.note} data-private={i >= PUBLIC_TESTS ? '' : undefined}>
                 {t.name}
               </button>
             ))
           }
         </div>
         <div class="ctl-row" data-dl-skip>
+          <Dropdown filterKey="pp-src" label="Scores from" viewOnly value={st.src} options={SOURCES} />
           <Dropdown filterKey="pp-fit" label="Fit" viewOnly value={st.fit} options={(['log', 'line'] as Fit[]).map((x) => ({ value: x, label: FIT_LABEL[x] }))} />
         </div>
       </div>
@@ -104,6 +109,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
           <p data-est-cap>{estimateCaption(r)}</p>
         </div>
         <div class="ctl-row" data-dl-skip>
+          <Dropdown filterKey="pp-src-est" label="Scores from" viewOnly value={st.src} options={SOURCES} />
           <Dropdown filterKey="pp-scale" label="Scale" viewOnly value={st.scale} options={SCALES.map((x) => ({ value: x, label: SCALE_LABEL[x] }))} />
         </div>
       </div>
@@ -121,13 +127,14 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
         <div class="pp-est-wrap" data-est set:html={PANEL.map((z) => estimateSvg(r, z)).join('')} />
         <textarea hidden aria-hidden="true" tabindex="-1" data-csv>{csv(data, r, st)}</textarea>
       </ChartDownload>
+      <button type="button" class="pp-all" data-all hidden>Show every model</button>
       <p class="pp-note" data-note>{methodNote(data, r, st)}</p>
     </section>
 
     <section class="pp-sec" data-wait>
       <div class="sh">
         <h2>Estimate a model yourself</h2>
-        <p>Type a model’s scores on any of the picked tests, run the way {px.maker} ran them. We refit each lab’s line on the tests you fill in. Only the first four tests are public.</p>
+        <p data-calc-lede>Type a model’s scores on any of the picked tests, run the way {px.maker} ran them. We refit each lab’s line on the tests you fill in. Only the first four tests are public.</p>
       </div>
       <form class="pp-calc" data-calc>
         {
@@ -157,31 +164,41 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
         <li>
           <a href={px.url}>{px.title}</a>, {px.maker}, {humanDay(px.published)} (<a href={px.archived}>archived copy</a>). {px.setting} {px.note} MMLU-Pro is a 2,000-question subset. BrowseComp MCQ and SimpleQA Verified MCQ turn those tests’ questions into multiple choice with nine wrong answers each, and aren’t public.
         </li>
+        <li>
+          Reported scores are each model’s best score on {px.tests.slice(0, PUBLIC_TESTS).map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1')} from labs’ launch posts and model cards, leaderboards and Epoch AI’s runs, as of {humanDay(data.reported!.asOf)}. {data.reported!.runs.length.toLocaleString('en-US')} models have at least one. Labs pick their own settings, usually the highest reasoning effort.
+        </li>
       </ul>
     </section>
   </div>
 </Base>
 
 <script>
-  import { compute, trackCaption, estimateCaption, methodNote, scatterSvg, estimateSvg, estimateKey, fitLine, csv, estimateFor, readState, writeState, esc, f3, PANEL, LAB_NAME, type PplData, type State } from '../lib/ppl-view.ts';
+  import { compute, trackCaption, estimateCaption, methodNote, scatterSvg, estimateSvg, estimateKey, fitLine, csv, estimateFor, readState, writeState, withSource, startState, esc, f3, PANEL, PUBLIC_TESTS, type PplData, type State } from '../lib/ppl-view.ts';
 
   const root = document.querySelector<HTMLElement>('[data-pp]')!;
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const data = JSON.parse(root.querySelector('[data-pp-data]')!.textContent!) as PplData;
-  const fallback: State = { on: data.proxy.tests.map(() => true), fit: 'log', scale: 'openai' };
+  const fallback: State = startState();
   let st = readState(location.search, fallback);
 
   function render() {
-    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-test]')) b.setAttribute('aria-pressed', String(st.on[Number(b.dataset.test)]));
-    for (const [sel, v] of [['[data-pp-fit]', st.fit], ['[data-pp-scale]', st.scale]] as const) {
-      const el = root.querySelector<HTMLSelectElement>(sel);
-      if (el && el.value !== v) {
-        el.value = v;
-        el.dispatchEvent(new Event('sync'));
+    const reported = st.src === 'reported';
+    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-test]')) {
+      b.setAttribute('aria-pressed', String(st.on[Number(b.dataset.test)]));
+      // nobody reports Mercor's two multiple-choice versions
+      b.hidden = reported && b.dataset.private !== undefined;
+    }
+    // the source switch sits above both charts, so two selects carry it
+    for (const [sel, v] of [['[data-pp-src], [data-pp-src-est]', st.src], ['[data-pp-fit]', st.fit], ['[data-pp-scale]', st.scale]] as const) {
+      for (const el of root.querySelectorAll<HTMLSelectElement>(sel)) {
+        if (el.value !== v) {
+          el.value = v;
+          el.dispatchEvent(new Event('sync'));
+        }
       }
     }
     const r = compute(data, st);
-    $('[data-track]').textContent = trackCaption(data, r);
+    $('[data-track]').textContent = trackCaption(data, r, st);
     for (const lab of ['openai', 'anthropic'] as const) {
       const sc = r.scales[lab];
       $(`[data-fitline="${lab}"]`).textContent = fitLine(sc);
@@ -192,6 +209,18 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     $('[data-est]').innerHTML = PANEL.map((z) => estimateSvg(r, z)).join('');
     $('[data-csv]').textContent = csv(data, r, st);
     $('[data-note]').textContent = methodNote(data, r, st);
+    const credit = (reported ? root.dataset.creditReported : root.dataset.creditMercor) ?? '';
+    for (const w of root.querySelectorAll<HTMLElement>('[data-chart-dl][data-name="proxy-vs-loss"], [data-chart-dl][data-name="estimated-loss"]')) {
+      w.dataset.credit = credit;
+      const p = w.querySelector(':scope > .cdl-row > .cdl-credit');
+      if (p) p.textContent = credit;
+    }
+    const all = $<HTMLButtonElement>('[data-all]');
+    all.hidden = !reported;
+    all.textContent = st.all ? 'Show each lab’s lowest' : `Show every model (${r.total.toLocaleString('en-US')})`;
+    $('[data-calc-lede]').textContent = reported
+      ? 'Type a model’s scores on any of the picked tests, as its lab or a leaderboard reported them. We refit each lab’s line on the tests you fill in.'
+      : `Type a model’s scores on any of the picked tests, run the way ${data.proxy.maker} ran them. We refit each lab’s line on the tests you fill in. Only the first ${PUBLIC_TESTS} tests are public.`;
     for (const el of root.querySelectorAll<HTMLElement>('[data-in]')) el.hidden = !st.on[Number(el.dataset.in)];
     calc();
     history.replaceState(history.state, '', `${location.pathname}${writeState(st, fallback)}${location.hash}`);
@@ -212,12 +241,17 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     const parts = e.scales.flatMap((x) => {
       if (!x) return [];
       const near = x.near ? `, near ${esc(x.near.label)} at ${f3(x.near.loss)}` : '';
-      return [`<li><b>${f3(x.value)}</b> on ${LAB_NAME[x.lab]}’s scale${near}. Typical miss ${f3(x.loo)}${x.beyond ? ', and the score is past the range of its published models' : ''}.</li>`];
+      return [`<li><b>${f3(x.value)}</b> on ${x.lab === 'openai' ? 'OpenAI' : 'Anthropic'}’s scale${near}. Typical miss ${f3(x.loo)}${x.beyond ? ', and the score is past the range of its published models' : ''}.</li>`];
     });
     out.innerHTML = `<span>From ${/^(8|11|18)(\.|$)|^8\d(\.|$)/.test(e.proxy.toFixed(1)) ? 'an' : 'a'} ${e.proxy.toFixed(1)}% average on ${e.k === 1 ? 'one test' : `${e.k} tests`}:</span><ul>${parts.join('')}</ul>`;
   }
 
   root.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('[data-all]')) {
+      st = { ...st, all: !st.all };
+      render();
+      return;
+    }
     const b = (e.target as Element).closest<HTMLButtonElement>('[data-test]');
     if (!b) return;
     const i = Number(b.dataset.test);
@@ -228,7 +262,8 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
   });
   root.addEventListener('change', (e) => {
     const t = e.target as HTMLSelectElement;
-    if (t.matches('[data-pp-fit]')) st = { ...st, fit: t.value === 'line' ? 'line' : 'log' };
+    if (t.matches('[data-pp-src], [data-pp-src-est]')) st = withSource(st, t.value === 'reported' ? 'reported' : 'mercor');
+    else if (t.matches('[data-pp-fit]')) st = { ...st, fit: t.value === 'line' ? 'line' : 'log' };
     else if (t.matches('[data-pp-scale]')) st = { ...st, scale: t.value === 'anthropic' ? 'anthropic' : 'openai' };
     else return;
     render();
@@ -425,6 +460,23 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     .pp-root .only-narrow {
       display: block;
     }
+  }
+  .pp-root .pp-nl {
+    font-weight: 600;
+  }
+  .pp-root .pp-all {
+    margin-top: 10px;
+    padding: 5px 0;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font: 400 14px/1.25 var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .pp-root .pp-tests button[hidden] {
+    display: none;
   }
   .pp-root .pp-note {
     max-width: 72ch;

@@ -1,14 +1,14 @@
 // The perplexity page's data and math (data/perplexity.json, src/lib/ppl-view.ts): the records the numbers point at,
-// the correlations the page reports, the URL and the reader's own estimate.
+// the correlations the page reports, the URL, the reader's own estimate and the reported-scores view.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { compute, estimateFor, readState, writeState, spearman, proxyOf, scaleFor, type PplData, type State } from '../../src/lib/ppl-view.ts';
+import { compute, estimateFor, readState, writeState, withSource, startState, spearman, proxyOf, scaleFor, DEFAULT_ON, type PplData, type Run, type State } from '../../src/lib/ppl-view.ts';
 
 const data = JSON.parse(readFileSync(new URL('../../data/perplexity.json', import.meta.url), 'utf8')) as PplData;
 const models = new Map((JSON.parse(readFileSync(new URL('../../data/models.json', import.meta.url), 'utf8')) as { id: string; lab?: string }[]).map((m) => [m.id, m]));
 const benches = new Set((JSON.parse(readFileSync(new URL('../../data/benchmarks.json', import.meta.url), 'utf8')) as { id: string }[]).map((b) => b.id));
-const all: State = { on: data.proxy.tests.map(() => true), fit: 'log', scale: 'openai' };
+const all: State = startState();
 
 test('every model and benchmark the data names has a record, from the right lab', () => {
   for (const d of data.disclosed)
@@ -21,7 +21,7 @@ test('every model and benchmark the data names has a record, from the right lab'
     assert.ok(models.has(r.model), `no model ${r.model}`);
     assert.equal(models.get(r.model)!.lab, r.lab, `${r.model} is not ${r.lab}'s`);
     assert.equal(r.scores.length, data.proxy.tests.length, `${r.name} needs a score per test`);
-    for (const v of r.scores) assert.ok(v > 0 && v <= 100, `${r.name}: ${v}`);
+    for (const v of r.scores) assert.ok(v !== null && v > 0 && v <= 100, `${r.name}: ${v}`);
   }
   for (const t of data.proxy.tests) assert.ok(benches.has(t.benchmark), `no benchmark ${t.benchmark}`);
   assert.equal(new Set(data.proxy.runs.map((r) => r.model)).size, data.proxy.runs.length, 'a model runs once');
@@ -81,11 +81,64 @@ test('ties share their rank', () => {
 });
 
 test('the URL keeps the picks, and never turns every test off', () => {
-  const st: State = { on: [true, true, true, true, false, false], fit: 'line', scale: 'anthropic' };
+  const st: State = { ...all, on: [true, true, true, true, false, false], fit: 'line', scale: 'anthropic' };
   const q = writeState(st, all);
   assert.equal(q, '?off=4,5&fit=line&scale=anthropic');
   assert.deepEqual(readState(q, all), st);
   assert.equal(writeState(all, all), '');
   assert.deepEqual(readState('?off=0,1,2,3,4,5', all).on, all.on);
   assert.deepEqual(readState('?fit=cubic&scale=xai', all), all);
+});
+
+// The reported scores come from src/lib/ppl-data.ts, which reads the score stores. Here a stand-in built from Mercor's
+// runs, cut to the four public tests, plus labs Mercor didn't run.
+const asOf = '2026-12-08';
+const fromMercor: Run[] = data.proxy.runs.map((r) => ({ ...r, released: '2026-06-01', scores: [...r.scores.slice(0, 4), null, null] }));
+const extra: Run[] = [
+  { model: 'm-new', name: 'Maker New', lab: 'maker', released: '2026-09-01', scores: [80, 70, 30, 40, null, null] },
+  { model: 'm-weak', name: 'Maker Weak', lab: 'maker', released: '2026-10-01', scores: [60, 50, 20, 30, null, null] },
+  { model: 'o-old', name: 'Old Lab One', lab: 'oldlab', released: '2025-03-01', scores: [90, 85, 40, 50, null, null] },
+  { model: 'g-only', name: 'GPQA Only', lab: 'gpqa', released: '2026-11-01', scores: [null, 75, null, null, null, null] },
+];
+const rep: PplData = { ...data, reported: { asOf, runs: [...fromMercor, ...extra] }, labs: { maker: { name: 'Maker Lab', color: 'var(--lab-other)' } } };
+const reported = withSource(all, 'reported');
+
+test('switching to reported scores starts with GPQA Diamond alone, and the URL keeps the source', () => {
+  assert.deepEqual(reported.on, DEFAULT_ON.reported);
+  assert.equal(withSource(reported, 'reported'), reported);
+  assert.deepEqual(withSource(reported, 'mercor').on, all.on);
+  assert.equal(writeState(reported, all), '?src=reported');
+  assert.deepEqual(readState('?src=reported', all), reported);
+  // every public test on still round-trips, though nothing is off
+  const four: State = { ...reported, on: [true, true, true, true, false, false], all: true };
+  assert.equal(writeState(four, all), '?src=reported&on=0,1,2,3&all=1');
+  assert.deepEqual(readState(writeState(four, all), all), four);
+  // Mercor's private tests can't be picked for reported scores, and "all" means nothing for Mercor's runs
+  assert.deepEqual(readState('?src=reported&on=4,5', all).on, DEFAULT_ON.reported);
+  assert.equal(writeState({ ...all, all: true }, all), '');
+});
+
+test('reported scores show each recent lab’s lowest value, or every model', () => {
+  const r = compute(rep, reported);
+  assert.ok(r.perLab);
+  const labs = r.rows.map((x) => x.run.lab);
+  assert.equal(new Set(labs).size, labs.length, 'one row per lab');
+  // a lab with no model in the past year drops out
+  assert.ok(!labs.includes('oldlab'));
+  assert.ok(labs.includes('gpqa'));
+  // the maker's better model stands for it, under the lab's name
+  assert.equal(r.rows.find((x) => x.run.lab === 'maker')!.run.model, 'm-new');
+  assert.equal(r.name('maker'), 'Maker Lab');
+  assert.equal(r.name('google'), 'Google DeepMind');
+  // OpenAI's row on its own scale is its lowest published value
+  const oai = r.rows.find((x) => x.run.lab === 'openai')!;
+  assert.equal(oai.published, 0.761);
+  // every model with a GPQA Diamond score, when asked
+  const every = compute(rep, { ...reported, all: true });
+  assert.ok(!every.perLab);
+  assert.equal(every.rows.length, rep.reported!.runs.length);
+  assert.equal(r.total, every.rows.length);
+  // picking a second test drops the run that lacks it
+  const two = compute(rep, { ...reported, all: true, on: [true, true, false, false, false, false] });
+  assert.ok(!two.rows.some((x) => x.run.model === 'g-only'));
 });
