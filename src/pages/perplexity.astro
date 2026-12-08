@@ -23,7 +23,7 @@ const REPORTED_CREDIT = creditLine([`${LAB_NAME.openai} and ${LAB_NAME.anthropic
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
-<Base title="Perplexity estimates" description="OpenAI and Anthropic publish their models' pretraining loss. Six multiple-choice tests track it closely, so we estimate it for models whose labs publish nothing.">
+<Base title="Perplexity estimates" description="OpenAI and Anthropic publish the pretraining loss of their models. We use the average score on six multiple-choice tests to estimate this loss for models from other labs.">
   <div class="page pp-root" data-pp data-credit-mercor={LAB_CREDIT} data-credit-reported={REPORTED_CREDIT}>
     <script type="application/json" data-pp-data set:html={json} />
     <script is:inline>
@@ -32,7 +32,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     </script>
     <header class="head">
       <h1>What would their perplexity be?</h1>
-      <p class="lede">OpenAI and Anthropic now publish the pretraining loss of their models. Other labs don’t. The average of six multiple-choice tests follows the published numbers closely, so we use it to estimate the rest.</p>
+      <p class="lede">OpenAI and Anthropic publish the pretraining loss of their models. The loss measures how well the base model predicts a fixed sample of the lab’s own code. Lower is better. OpenAI calls it log-perplexity. Mercor found that the average score on six multiple-choice tests follows the published loss closely. We use that average to estimate the loss for models from other labs.</p>
     </header>
 
     <section class="pp-sec">
@@ -43,7 +43,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
       <ChartDownload credit={creditLine([`${LAB_NAME.openai} and ${LAB_NAME.anthropic}’s posts`])} name="published-loss" title="What did the labs publish?" yAxis="Pretraining loss on the lab's own code, lower is better" xAxis="Month the lab plots the model at">
         <ul class="pp-key">
           <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="var(--ink-2)"></circle></svg><span>Released</span></li>
-          <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="3.6" fill="var(--ink-2)" opacity="0.45"></circle></svg><span>Released, off Anthropic’s main line</span></li>
+          <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="3.6" fill="var(--ink-2)" opacity="0.45"></circle></svg><span>Released, plotted apart from Anthropic’s main line</span></li>
           <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="2"></circle></svg><span>Not released</span></li>
         </ul>
         <div class="pp-pair">
@@ -64,7 +64,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
 
     <section class="pp-sec" data-wait>
       <div class="sh">
-        <h2>Does the proxy track it?</h2>
+        <h2>Do the test scores follow the published loss?</h2>
         <p data-track>{trackCaption(data, r, st)}</p>
       </div>
       <div class="pp-controls">
@@ -83,7 +83,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
         </div>
       </div>
       <ChartDownload credit={LAB_CREDIT} name="proxy-vs-loss" titleFrom="[data-track-title]" deckFrom="[data-track]" yAxis="Published pretraining loss, lower is better" xAxis="Average accuracy on the picked tests (%)">
-        <span hidden data-track-title>Does the proxy track it?</span>
+        <span hidden data-track-title>Do the test scores follow the published loss?</span>
         <div class="pp-pair">
           {
             (['openai', 'anthropic'] as const).map((lab) => (
@@ -105,7 +105,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     <section class="pp-sec" data-wait>
       <div class="sh-row">
         <div class="sh">
-          <h2>Where do the other models land?</h2>
+          <h2>What loss do we estimate for other models?</h2>
           <p data-est-cap>{estimateCaption(r)}</p>
         </div>
         <div class="ctl-row" data-dl-skip>
@@ -119,10 +119,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
         titleFrom="[data-est-title]"
         deckFrom="[data-est-cap]"
         xAxis="Pretraining loss on the lab's scale, lower is better"
-        counts="Filled dots are values the lab published. Rings are estimates from the test average, with a bar for the typical miss."
+        counts="Filled dots are values that the lab published. Rings are estimates from the test scores. The bar around each ring shows the typical miss."
         csv
       >
-        <span hidden data-est-title>Where do the other models land?</span>
+        <span hidden data-est-title>What loss do we estimate for other models?</span>
         <ul class="pp-key" data-est-key set:html={estimateKey(r)} />
         <div class="pp-est-wrap" data-est set:html={PANEL.map((z) => estimateSvg(r, z)).join('')} />
         <textarea hidden aria-hidden="true" tabindex="-1" data-csv>{csv(data, r, st)}</textarea>
@@ -134,7 +134,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     <section class="pp-sec" data-wait>
       <div class="sh">
         <h2>Estimate a model yourself</h2>
-        <p data-calc-lede>Type a model’s scores on any of the picked tests, run the way {px.maker} ran them. We refit each lab’s line on the tests you fill in. Only the first four tests are public.</p>
+        <p data-calc-lede>Enter a model’s scores on any of the picked tests. Use scores from runs at the lowest reasoning effort, which is how {px.maker} ran the tests. We fit each lab’s line again with only the tests you fill in. Only the first four tests are public.</p>
       </div>
       <form class="pp-calc" data-calc>
         {
@@ -162,10 +162,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
           ))
         }
         <li>
-          <a href={px.url}>{px.title}</a>, {px.maker}, {humanDay(px.published)} (<a href={px.archived}>archived copy</a>). {px.setting} {px.note} MMLU-Pro is a 2,000-question subset. BrowseComp MCQ and SimpleQA Verified MCQ turn those tests’ questions into multiple choice with nine wrong answers each, and aren’t public.
+          <a href={px.url}>{px.title}</a>, {px.maker}, {humanDay(px.published)} (<a href={px.archived}>archived copy</a>). {px.setting} {px.note} {px.maker} used a 2,000-question subset of MMLU-Pro. BrowseComp MCQ and SimpleQA Verified MCQ are versions of BrowseComp and SimpleQA Verified with multiple-choice answers. Each question has nine wrong answers. These two versions are not public.
         </li>
         <li>
-          Reported scores are each model’s best score on {px.tests.slice(0, PUBLIC_TESTS).map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1')} from labs’ launch posts and model cards, leaderboards and Epoch AI’s runs, as of {humanDay(data.reported!.asOf)}. {data.reported!.runs.length.toLocaleString('en-US')} models have at least one. Labs pick their own settings, usually the highest reasoning effort.
+          Reported scores are each model’s best score on {px.tests.slice(0, PUBLIC_TESTS).map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' and $1')} from labs’ launch posts and model cards, leaderboards and Epoch AI’s runs, as of {humanDay(data.reported!.asOf)}. {data.reported!.runs.length.toLocaleString('en-US')} models have at least one of these scores. Labs choose their own settings. They usually use the highest reasoning effort.
         </li>
       </ul>
     </section>
@@ -173,7 +173,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
 </Base>
 
 <script>
-  import { compute, trackCaption, estimateCaption, methodNote, scatterSvg, estimateSvg, estimateKey, fitLine, csv, estimateFor, readState, writeState, withSource, startState, esc, f3, PANEL, PUBLIC_TESTS, type PplData, type State } from '../lib/ppl-view.ts';
+  import { compute, trackCaption, estimateCaption, methodNote, scatterSvg, estimateSvg, estimateKey, fitLine, csv, estimateFor, readState, writeState, withSource, startState, esc, f3, PANEL, type PplData, type State } from '../lib/ppl-view.ts';
 
   const root = document.querySelector<HTMLElement>('[data-pp]')!;
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
@@ -217,10 +217,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     }
     const all = $<HTMLButtonElement>('[data-all]');
     all.hidden = !reported;
-    all.textContent = st.all ? 'Show each lab’s lowest' : `Show every model (${r.total.toLocaleString('en-US')})`;
+    all.textContent = st.all ? 'Show only the lowest value for each lab' : `Show every model (${r.total.toLocaleString('en-US')})`;
     $('[data-calc-lede]').textContent = reported
-      ? 'Type a model’s scores on any of the picked tests, as its lab or a leaderboard reported them. We refit each lab’s line on the tests you fill in.'
-      : `Type a model’s scores on any of the picked tests, run the way ${data.proxy.maker} ran them. We refit each lab’s line on the tests you fill in. Only the first ${PUBLIC_TESTS} tests are public.`;
+      ? 'Enter a model’s scores on any of the picked tests, as its lab or a leaderboard reported them. We fit each lab’s line again with only the tests you fill in.'
+      : `Enter a model’s scores on any of the picked tests. Use scores from runs at the lowest reasoning effort, which is how ${data.proxy.maker} ran the tests. We fit each lab’s line again with only the tests you fill in. Only the first four tests are public.`;
     for (const el of root.querySelectorAll<HTMLElement>('[data-in]')) el.hidden = !st.on[Number(el.dataset.in)];
     calc();
     history.replaceState(history.state, '', `${location.pathname}${writeState(st, fallback)}${location.hash}`);
@@ -240,10 +240,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     }
     const parts = e.scales.flatMap((x) => {
       if (!x) return [];
-      const near = x.near ? `, near ${esc(x.near.label)} at ${f3(x.near.loss)}` : '';
-      return [`<li><b>${f3(x.value)}</b> on ${x.lab === 'openai' ? 'OpenAI' : 'Anthropic'}’s scale${near}. Typical miss ${f3(x.loo)}${x.beyond ? ', and the score is past the range of its published models' : ''}.</li>`];
+      const near = x.near ? ` The closest published value is ${f3(x.near.loss)}, for ${esc(x.near.label)}.` : '';
+      return [`<li><b>${f3(x.value)}</b> on ${x.lab === 'openai' ? 'OpenAI' : 'Anthropic'}’s scale.${near} Typical miss ${f3(x.loo)}.${x.beyond ? ' The score is outside the range of scores used for the line.' : ''}</li>`];
     });
-    out.innerHTML = `<span>From ${/^(8|11|18)(\.|$)|^8\d(\.|$)/.test(e.proxy.toFixed(1)) ? 'an' : 'a'} ${e.proxy.toFixed(1)}% average on ${e.k === 1 ? 'one test' : `${e.k} tests`}:</span><ul>${parts.join('')}</ul>`;
+    out.innerHTML = `<span>${e.k === 1 ? `From a score of ${e.proxy.toFixed(1)}% on one test:` : `From an average score of ${e.proxy.toFixed(1)}% on ${e.k} tests:`}</span><ul>${parts.join('')}</ul>`;
   }
 
   root.addEventListener('click', (e) => {

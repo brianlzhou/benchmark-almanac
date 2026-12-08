@@ -359,11 +359,11 @@ export function publishedCaption(data: PplData): string {
     const cut = `${Number(last.month.slice(0, 4)) - 1}${last.month.slice(4)}`;
     const before = [...r].reverse().find((p) => p.month <= cut) ?? r[0];
     const months = (Number(last.month.slice(0, 4)) - Number(before.month.slice(0, 4))) * 12 + Number(last.month.slice(5, 7)) - Number(before.month.slice(5, 7));
-    return { text: `from ${f3(before.loss)} with ${before.label} to ${f3(last.loss)} with ${last.label}`, months };
+    return { text: `from ${f3(before.loss)} for ${before.label} to ${f3(last.loss)} for ${last.label}`, months };
   };
   const yo = year(o);
   const ya = year(a);
-  return `OpenAI published ${o.points.length} values on ${humanDay(o.published)} and Anthropic ${a.points.length} on ${humanDay(a.published)}. OpenAI’s loss fell ${yo.text} in ${yo.months} months, and Anthropic’s ${ya.text} in ${ya.months}. Each lab measures its own code, so one lab’s numbers don’t compare with the other’s.`;
+  return `OpenAI published ${o.points.length} values on ${humanDay(o.published)}. Anthropic published ${a.points.length} values on ${humanDay(a.published)}. OpenAI’s loss fell ${yo.text} in ${yo.months} months. Anthropic’s loss fell ${ya.text} in ${ya.months} months. Each lab measures the loss on its own code, so the numbers of one lab cannot be compared with the numbers of the other.`;
 }
 
 /** Under "Does the proxy track it?" */
@@ -371,17 +371,21 @@ export function trackCaption(data: PplData, r: Result, s: State): string {
   const o = r.scales.openai;
   const a = r.scales.anthropic;
   if (!r.k) return 'Pick at least one test.';
-  if (!o || !a) return 'Too few published models have scores on these tests to fit.';
+  if (!o || !a) return 'Too few models with a published loss have scores on these tests to fit a line.';
   if (r.src === 'reported') {
     const picked = data.proxy.tests.filter((_, i) => s.on[i]).map((t) => t.name);
-    const on = picked.length === 1 ? `the ${picked[0]} score their labs or leaderboards reported` : `the average of their reported scores on ${count(picked.length, 'test', 'tests')}`;
-    return `Across OpenAI’s ${o.refs.length} models, ${on} and the published loss have a rank correlation of ${signed(o.rho, 2)}. Across Anthropic’s ${a.refs.length}, it’s ${signed(a.rho, 2)}. Labs usually report at their highest reasoning effort, so these scores follow loss more loosely than ${data.proxy.maker}’s runs.`;
+    const on = picked.length === 1 ? `the reported ${picked[0]} score` : `the average of the reported scores on ${count(picked.length, 'test', 'tests')}`;
+    return `${corr(on, o, a)} Labs usually report scores at their highest reasoning effort. ${data.proxy.maker} ran every model at its lowest effort. For this reason, reported scores usually match the published loss less closely than ${data.proxy.maker}’s scores do.`;
   }
-  const on = r.k === 6 ? 'the six-test average' : `the average of ${count(r.k, 'test', 'tests')}`;
+  const one = data.proxy.tests.find((_, i) => s.on[i])?.name;
+  const on = r.k === 1 ? `the ${one} score` : `the average score on the ${count(r.k, 'picked test', 'picked tests')}`;
   const ad = data.disclosed.find((d) => d.lab === 'anthropic')!;
   const gap = days(data.proxy.published, ad.published);
-  return `Across OpenAI’s ${o.refs.length} models, ${on} and the published loss have a rank correlation of ${signed(o.rho, 2)}. Across Anthropic’s ${a.refs.length}, it’s ${signed(a.rho, 2)}, and Anthropic published its numbers ${gap} days after ${data.proxy.maker} posted the runs.`;
+  return `${corr(on, o, a)} Anthropic published its numbers ${gap} days after ${data.proxy.maker} published its runs, so ${data.proxy.maker} could not use them to choose the tests.`;
 }
+/** The two labs' rank correlations, and what the number means. */
+const corr = (on: string, o: Scale, a: Scale) =>
+  `For OpenAI’s ${o.refs.length} models, the rank correlation between ${on} and the published loss is ${signed(o.rho, 2)}. For Anthropic’s ${a.refs.length} models, it is ${signed(a.rho, 2)}. A value of ${MINUS}1 would mean that a higher score always goes with a lower loss.`;
 
 /** Under "Where do the other models land?" */
 export function estimateCaption(r: Result): string {
@@ -392,26 +396,26 @@ export function estimateCaption(r: Result): string {
   const top = est[0];
   if (!top) return '';
   const near = nearest(sc, top.estimate);
-  const nearTxt = near ? `, closest to ${near.label}’s published ${f3(near.loss)}` : '';
+  const nearTxt = near ? ` The closest published value is ${f3(near.loss)}, for ${near.label}.` : '';
   const who = r.src === 'reported' ? `${top.run.name} from ${r.name(top.run.lab)}` : top.run.name;
-  let s = `On ${SCALE_LABEL[sc.d.lab]}, ${who} has the lowest estimate of the models whose labs publish no loss, ${f3(top.estimate)}${nearTxt}.`;
+  let s = `On ${SCALE_LABEL[sc.d.lab]}, the lowest estimate for a model from a lab that publishes no loss is ${f3(top.estimate)}, for ${who}.${nearTxt}`;
   if (r.perLab) {
     const next = est.filter((x) => x.run.lab !== top.run.lab).slice(0, 3);
-    if (next.length) s += ` Next come ${list(next.map((x) => `${r.name(x.run.lab)}’s ${x.run.name} at ${f3(x.estimate)}`))}.`;
+    if (next.length) s += ` The next lowest are ${list(next.map((x) => `${f3(x.estimate)} for ${r.name(x.run.lab)}’s ${x.run.name}`))}.`;
   }
-  return `${s} Estimates miss the published values by ${f3(sc.loo)} on a typical model.`;
+  return `${s} The typical miss is ${f3(sc.loo)}. This is how far the estimates are from the published values, for models that have both.`;
 }
 const list = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 /** The method note under the estimates. */
 export function methodNote(data: PplData, r: Result, s: State): string {
   const sc = r.scale;
-  const fit = s.fit === 'log' ? 'a straight line through the log of each model’s error rate (100 minus the average)' : 'a straight line through the average itself';
-  const r2 = sc ? ` The fit has an R² of ${sc.r2.toFixed(2)} over ${sc.refs.length} models.` : '';
+  const fit = s.fit === 'log' ? 'the log of the error rate, where the error rate is 100 minus the average score' : 'the average score';
+  const r2 = sc ? ` R² is ${sc.r2.toFixed(2)} over ${sc.refs.length} models. An R² of 1 would mean that the line passes through every point.` : '';
   const from =
     s.src === 'reported'
-      ? `We take each model’s best reported score on the picked tests from labs’ launch posts, model cards and leaderboards, average them, and fit each lab’s published loss to ${fit}. Where one published value covers two models, we average the two.${r2}${r.perLab ? ' We show each lab’s lowest value, for labs with a model out in the past year.' : ''}`
-      : `We average the picked tests for every model ${data.proxy.maker} ran, then fit each lab’s published loss to ${fit}.${r2}`;
-  return `${from} An estimate says what loss a model with the same score had on that lab’s line. It is not a measurement of the model’s own loss, and post-training can lift a score without changing the base model.`;
+      ? `For each model, we take its best reported score on each picked test. The scores come from labs’ launch posts, model cards and leaderboards. We average the scores. For each lab, we then fit a straight line between the published loss and ${fit}. Where one published value covers two models, we use the average of the two models.${r2}${r.perLab ? ' The chart shows the lowest value for each lab that released a model in the past year.' : ''}`
+      : `We average the picked tests for every model ${data.proxy.maker} ran. For each lab, we then fit a straight line between the published loss and ${fit}.${r2}`;
+  return `${from} An estimate is the loss that the line gives for a model’s score. It is not a measurement of the model. Post-training can raise a model’s test scores without changing its base model, and then the estimate is too low.`;
 }
 
 // ---- charts -----------------------------------------------------------------------------------------
@@ -456,7 +460,7 @@ function spread(ys: number[], gap: number, top: number, bottom: number): number[
   for (const o of [...order].reverse()) out[o.i] = next = Math.min(out[o.i], next - gap, bottom);
   return out;
 }
-const KIND_LINE: Record<DPoint['kind'], string> = { released: 'Released', other: 'Released, off the main line', internal: 'Not released' };
+const KIND_LINE: Record<DPoint['kind'], string> = { released: 'Released', other: 'Released, plotted apart from the main line', internal: 'Not released' };
 
 /** One lab's published loss by month. Released models carry the line, internal ones are rings. */
 export function timelineSvg(d: Disclosure, size: Size): string {
@@ -535,7 +539,7 @@ export function scatterSvg(sc: Scale, size: Size): string {
   if (seg.length > 1) out.push(`<path class="pp-fit" d="${seg.join('')}"/>`);
   const pts = sc.refs.map((r) => ({ r, cx: X(r.x), cy: Y(r.p.loss) }));
   for (const { r, cx, cy } of pts) {
-    const tip = `data-tv="${esc(`${f3(r.p.loss)} loss, ${f1(r.x)}% average`)}" data-tn="${esc(r.p.label)}" data-ts="${esc(`${r.runs.length > 1 ? `The average of ${r.runs.map((x) => x.name).join(' and ')}. ` : ''}The fit gives ${f3(sc.at(r.x))}.`)}"`;
+    const tip = `data-tv="${esc(`${f3(r.p.loss)} loss, ${f1(r.x)}% average`)}" data-tn="${esc(r.p.label)}" data-ts="${esc(`${r.runs.length > 1 ? `The average of ${r.runs.map((x) => x.name).join(' and ')}. ` : ''}The line gives ${f3(sc.at(r.x))}.`)}"`;
     out.push(`<g class="pp-pt" tabindex="0" ${tip}><circle cx="${cx}" cy="${cy}" r="4.4" fill="${color}" stroke="var(--bg)" stroke-width="1.6"/><circle class="hit" cx="${cx}" cy="${cy}" r="10"/></g>`);
   }
   if (wide) {
@@ -580,8 +584,8 @@ export function estimateSvg(r: Result, size: Size): string {
     const cy = pad.t + i * row + row / 2;
     const color = r.color(x.run.lab);
     const shown = x.published ?? x.estimate;
-    const score = r.src === 'reported' ? `a reported ${f1(x.proxy)}%` : `a ${f1(x.proxy)}% average`;
-    const what = x.published !== null ? `Published by ${r.name(x.run.lab)}. The fit gives ${f3(x.estimate)}.` : `${r.name(x.run.lab)}. Estimated from ${score}${x.beyond ? ', past the range of the published models' : ''}. Typical miss ${f3(sc.loo)}.`;
+    const score = r.src === 'reported' ? `a reported score of ${f1(x.proxy)}%` : `an average score of ${f1(x.proxy)}%`;
+    const what = x.published !== null ? `Published by ${r.name(x.run.lab)}. The line gives ${f3(x.estimate)}.` : `${r.name(x.run.lab)}. Estimated from ${score}.${x.beyond ? ' This score is outside the range of scores used for the line.' : ''} Typical miss ${f3(sc.loo)}.`;
     const tip = `data-tv="${esc(f3(shown))}" data-tn="${esc(x.run.name)}" data-ts="${esc(what)}"`;
     const short = x.run.name.replace(/^Claude /, '').replace(/^Gemini /, 'Gem. ');
     const label = wide && r.src === 'reported' ? `<tspan class="pp-nl">${esc(r.name(x.run.lab))}</tspan><tspan dx="8">${esc(x.run.name)}</tspan>` : esc(wide ? x.run.name : short);
@@ -608,13 +612,13 @@ export function estimateKey(r: Result): string {
     ...labs.map((l) => `<li>${sw(r.color(l), true)}<span>${esc(r.name(l))}</span></li>`),
     `<li>${sw('var(--ink-2)', true)}<span>Published</span></li>`,
     `<li>${sw('var(--ink-2)', false)}<span>Estimate, with its typical miss</span></li>`,
-    ...(r.rows.some((x) => x.beyond && x.published === null) ? [`<li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="2 2"/></svg><span>Past the range the line was fit on</span></li>`] : []),
+    ...(r.rows.some((x) => x.beyond && x.published === null) ? [`<li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="2 2"/></svg><span>Outside the range of scores used for the line</span></li>`] : []),
   ].join('');
 }
 
 /** The proxy and the fit for each lab, as a line of numbers under its scatter. */
 export function fitLine(sc: Scale | null): string {
-  if (!sc) return 'Too few models to fit.';
+  if (!sc) return 'Too few models to fit a line.';
   return `Rank correlation ${signed(sc.rho, 2)}, R² ${sc.r2.toFixed(2)}, typical miss ${f3(sc.loo)}`;
 }
 

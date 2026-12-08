@@ -161,9 +161,9 @@ export const PLAYGROUND: NavMenu = {
   items: [
     { href: '/compare/', name: 'Compare models', line: 'Up to four, side by side', art: ART.compare },
     { href: '/build/', name: 'Build your own index', line: 'Your benchmarks, your weights', art: ART.build },
-    { href: '/open-gap/', name: 'Open vs. closed models', line: 'Pick tests, pick the story', art: ART.gap },
+    { href: '/open-gap/', name: 'Open vs. closed models', line: 'Open and closed models over time', art: ART.gap },
     { href: '/progress/', name: 'Progress over time', line: 'Best scores by release date', art: ART.progress },
-    { href: '/perplexity/', name: 'Perplexity estimates', line: 'Loss for labs that don’t publish it', art: ART.perplexity },
+    { href: '/perplexity/', name: 'Perplexity estimates', line: 'Estimated loss for other labs', art: ART.perplexity },
     { href: '/time-machine/', name: 'Time machine', line: 'Any day since 2023', art: ART.timeMachine },
     { href: '/sql/', name: 'Query with SQL', line: 'Every score, in your browser', art: ART.sql },
   ],

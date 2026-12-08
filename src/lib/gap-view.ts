@@ -9,7 +9,7 @@ import { Matrix, type Payload, type Source } from './build-index.ts';
 export type Range = '1y' | '2y' | 'all';
 export const RANGES: Range[] = ['1y', '2y', 'all'];
 export const RANGE_LABEL: Record<Range, string> = { '1y': 'Past year', '2y': 'Past 2 years', all: 'All time' };
-export const SOURCE_LABEL: Record<'all' | 'ind', string> = { all: 'With labs’ own numbers', ind: 'Independent runs only' };
+export const SOURCE_LABEL: Record<'all' | 'ind', string> = { all: 'Including labs’ own scores', ind: 'Independent runs only' };
 /** Closed first and open second: the first two hues of the validated palette, blue and orange. */
 export const CLOSED = 'var(--lab-openai)';
 export const OPEN = 'var(--lab-anthropic)';
@@ -323,23 +323,23 @@ export function verdict(r: Result): string {
   if (r.gapNow <= 0) return 'Open models lead';
   if (r.gapYearAgo === null) return 'Closed models lead';
   const d = r.gapNow - r.gapYearAgo;
-  if (Math.abs(d) < 1) return 'The gap is holding steady';
+  if (Math.abs(d) < 1) return 'The gap is about the same as a year ago';
   return d < 0 ? 'Open models are catching up' : 'Open models are falling behind';
 }
 
 export function caption(mx: Matrix, r: Result): string {
   if (!r.k) return 'Add a benchmark, or start from one of the sets above.';
-  if (!r.closed.now || !r.open.now) return `On ${r.k === 1 ? 'this benchmark' : `these ${r.k} benchmarks`}, we need at least one open and one closed model with ${r.need === 1 ? 'a score' : `scores on ${r.need} of them`}.`;
+  if (!r.closed.now || !r.open.now) return `To compare, at least one open model and one closed model must have ${r.need === 1 ? `a score on ${r.k === 1 ? 'this benchmark' : `one of these ${r.k} benchmarks`}` : `scores on ${r.need} of these ${r.k} benchmarks`}.`;
   const on = r.k === 1 ? `On ${mx.p.benches[mx.benchIndex.get(r.benches[0].id)!][1]}` : `On these ${r.k.toLocaleString('en-US')} benchmarks`;
   const unit = r.scale === 'eci' ? '' : '%';
   const o = `${name(mx, r.open.now.m)} (${f1(r.open.now.v)}${unit})`;
   const c = `${name(mx, r.closed.now.m)} (${f1(r.closed.now.v)}${unit})`;
   const g = r.gapNow!;
-  let s = g > 0 ? `${on}, the best open model, ${o}, trails the best closed model, ${c}, by ${pts(g)}.` : g < 0 ? `${on}, the best open model, ${o}, leads the best closed model, ${c}, by ${pts(g)}.` : `${on}, the best open model, ${o}, ties the best closed model, ${c}.`;
-  if (r.gapYearAgo !== null) s += ` A year ago the gap was ${r.gapYearAgo < 0 ? `${pts(r.gapYearAgo)} the other way` : pts(r.gapYearAgo)}.`;
+  let s = `${on}, the best open model is ${o}. The best closed model is ${c}. ${g > 0 ? `The open model is ${pts(g)} behind.` : g < 0 ? `The open model is ${pts(g)} ahead.` : 'The two scores are the same.'}`;
+  if (r.gapYearAgo !== null) s += r.gapYearAgo < 0 ? ` A year ago, the best open model was ${pts(r.gapYearAgo)} ahead.` : ` A year ago, the best open model was ${pts(r.gapYearAgo)} behind.`;
   if (r.caughtUp) {
     const months = Math.round((dayNum(r.open.now.day) - dayNum(r.caughtUp)) / 30.44);
-    if (months >= 1) s += ` Closed models first reached that level in ${monthYear(r.caughtUp)}, ${months} ${months === 1 ? 'month' : 'months'} before.`;
+    if (months >= 1) s += ` A closed model first reached the score of ${name(mx, r.open.now.m)} in ${monthYear(r.caughtUp)}, ${months} ${months === 1 ? 'month' : 'months'} before ${name(mx, r.open.now.m)} was released.`;
   }
   return s;
 }
@@ -545,17 +545,17 @@ export function csv(mx: Matrix, r: Result): string {
 export function howLine(st: State, presets: GapPreset[]): string {
   const p = presets.find((x) => x.id === st.preset);
   if (p) return p.how;
-  return `Your own pick of ${st.b.length} ${st.b.length === 1 ? 'benchmark' : 'benchmarks'}.`;
+  return `Your own set of ${st.b.length} ${st.b.length === 1 ? 'benchmark' : 'benchmarks'}.`;
 }
 
 /** The method note under the chart. */
 export function methodNote(r: Result): string {
   const scale =
     r.scale === 'eci'
-      ? `We then map the scores onto Epoch AI’s Capabilities Index with a straight line fit on the ${r.nBoth} models that have both, so the gap reads in ECI points. The fit has an R² of ${(r.r2 ?? 0).toFixed(2)}${(r.r2 ?? 0) < 0.6 ? ', so these tests measure something quite different from ECI' : ''}.`
-      : 'Too few of these models have an ECI score to borrow its scale, so the score here is what a model would get on a test of average difficulty among your picks.';
+      ? `We then convert the scores to the ECI scale with a straight line. We fit the line on the ${r.nBoth} models that have both scores, so the gap is in ECI points. R² is ${(r.r2 ?? 0).toFixed(2)}. An R² of 1 would mean that the line passes through every model.${(r.r2 ?? 0) < 0.6 ? ' This R² is low, so these tests rank models differently from ECI.' : ''}`
+      : 'Too few of these models have an ECI score to convert the scores to the ECI scale. The score shown is the score that the method predicts for a model on a test of average difficulty among the picked tests.';
   const need = `A model needs scores on ${r.need} of the ${r.k.toLocaleString('en-US')} ${r.k === 1 ? 'test' : 'tests'}${r.broad ? ', in at least two areas' : ''}.`;
-  return `We fit one score per model from the picked tests, the way Epoch AI’s Capabilities Index does: on the logit scale, each result is the model’s ability minus the test’s difficulty. ${need} ${scale} Models whose weights we haven’t confirmed stay out.`;
+  return `We combine the picked tests into one score per model. We use the same method as Epoch AI’s Capabilities Index (ECI). The method gives each model an ability and each test a difficulty. It predicts a model’s score on a test from the difference between the two. ${need} ${scale} We leave out models when we have not confirmed whether their weights are public.`;
 }
 
 // shared with the page's test, so the URL rules stay in one place
