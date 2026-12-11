@@ -17,6 +17,8 @@ import { readScores } from './lib/scores.ts';
 import { checkMeasureTables } from '../src/lib/measure-tables.ts';
 import { isHeadlineScore, normUnit } from '../src/lib/score-units.ts';
 import { TABLES, VIEWS, EXAMPLES, CREDIT_LINE, HOW_TO_CREDIT, LICENSE_NOTE, DATES_NOTE, SITE_URL, citation } from '../src/lib/db-schema.ts';
+import { buildProductIndex, productForRow } from '../src/lib/product-analytics.ts';
+import type { Product } from '../src/lib/types.ts';
 
 const OUT_DIR = join(ROOT, 'public', 'data');
 const OUT = join(OUT_DIR, 'almanac.db');
@@ -34,6 +36,9 @@ const lb = readScores() as Json;
 const abstracts = readJson<Record<string, Json>>(dataPath('abstracts.json'));
 const github = readJson<Record<string, Json>>(dataPath('github.json'));
 const harnesses = readJson<Json[]>(dataPath('harnesses.json'));
+const products = readJson<Product[]>(dataPath('products.json'));
+const gyms = readJson<Json[]>(dataPath('gyms.json'));
+const productIndex = buildProductIndex(products);
 const hkey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const harnessIdByKey = new Map<string, string>(
   harnesses.flatMap((h) => [h.id, h.name, ...((h.aliases as string[] | undefined) ?? [])].map((n: string) => [hkey(n), h.id as string] as const)),
@@ -125,6 +130,9 @@ for (const b of benchmarks) {
     epoch_name: b.epoch?.epoch_name,
     refreshes: json(b.refreshes),
     changes: json(b.changes),
+    product_scope: b.productScope ?? null,
+    env_id: b.envId ?? null,
+    gym_scope: b.gymScope ?? null,
   });
 }
 
@@ -161,18 +169,20 @@ const counts = { leaderboard: 0, unlisted: 0, epoch: 0, collected: 0, card: 0 };
 // leaderboard rows: benchmark, model, setting, harness, score, date, cost, tokens, metrics
 for (const r of lb.rows as any[][]) {
   const info = boardInfo.get(r[0]);
+  const prod = productForRow(productIndex, { benchmark: r[0], model: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
     benchmark: r[0], model: r[1], entry_kind: 'model', source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
-    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
   counts.leaderboard++;
 }
 for (const r of (lb.others ?? []) as any[][]) {
   const info = boardInfo.get(r[0]);
+  const prod = productForRow(productIndex, { benchmark: r[0], model: '', name: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
     benchmark: r[0], entry_name: r[1], entry_kind: 'unlisted', source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
-    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
   counts.unlisted++;
@@ -248,6 +258,48 @@ for (const [repo, g] of Object.entries(github)) putRepo({ repo, stars: g.stars, 
 const putHarness = insert('harnesses');
 for (const h of harnesses) putHarness({ ...h, aliases: json(h.aliases) });
 
+const putProduct = insert('products');
+for (const p of products) {
+  putProduct({
+    id: p.id,
+    name: p.name,
+    maker: p.maker,
+    kind: p.kind,
+    backing: p.backing,
+    tools: json(p.tools),
+    harness_id: p.harnessId ?? null,
+    url: p.url,
+    launched: p.launched ?? null,
+    aliases: json([...p.aliases, ...(p.harnessAliases ?? [])]),
+  });
+}
+
+const putGym = insert('gyms');
+for (const g of gyms) {
+  putGym({
+    id: g.id,
+    name: g.name,
+    kind: g.kind,
+    domain: g.domain,
+    org: g.org,
+    released: g.released ?? null,
+    reality: g.reality,
+    reward: g.reward,
+    task_mode: g.taskMode,
+    interfaces: json(g.interfaces),
+    scale: g.scale ?? null,
+    has_held_out_eval: g.hasHeldOutEval ? 1 : 0,
+    license: g.license ?? null,
+    benchmark_id: g.benchmarkId ?? null,
+    repo: g.links?.repo ?? null,
+    paper: g.links?.paper ?? null,
+    site: g.links?.site ?? null,
+    dataset: g.links?.dataset ?? null,
+    description: g.description,
+    aliases: json(g.aliases),
+  });
+}
+
 // the day the data stands at: the newest card, Epoch AI read or board read
 const asOf = [epoch.retrieved, lb.retrieved, ...launch.map((d) => d.date)].filter(Boolean).sort().at(-1) as string;
 const built = new Date().toISOString().slice(0, 10);
@@ -269,12 +321,12 @@ for (const [key, value] of [
 db.exec('commit');
 
 for (const [t, cols] of [
-  ['scores', ['benchmark', 'model', 'harness_id']],
+  ['scores', ['benchmark', 'model', 'harness_id', 'product_id']],
   ['card_results', ['benchmark', 'card']],
   ['measure_results', ['benchmark']],
   ['cards', ['model', 'lab']],
   ['models', ['lab']],
-  ['benchmarks', ['family', 'category', 'area']],
+  ['benchmarks', ['family', 'category', 'area', 'env_id']],
   ['facets', ['benchmark', 'facet']],
 ] as const)
   for (const c of cols) db.exec(`create index ${t}_${c} on ${t}(${c})`);

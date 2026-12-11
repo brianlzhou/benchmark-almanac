@@ -95,6 +95,12 @@ export interface Benchmark {
   edi?: number;
   /** When a benchmark specifically evaluates or compares agent harnesses, eval frameworks or meta-leaderboards. */
   harnessScope?: 'agent-harness' | 'eval-framework' | 'meta-leaderboard';
+  /** When a benchmark scores hosted AI products ('product-only') or both hosted products and raw models ('mixed'). */
+  productScope?: 'product-only' | 'mixed';
+  /** Underlying interactive RL gym or environment id in data/gyms.json, when the benchmark runs inside or pairs with one. */
+  envId?: string;
+  /** How this benchmark relates to its gym in data/gyms.json. */
+  gymScope?: 'eval-split' | 'built-on' | 'paired-training-gym';
   epoch?: { epoch_name: string; random?: number; ceiling?: number; runs?: 'epoch' | 'external'; in_eci?: boolean };
 }
 
@@ -211,6 +217,13 @@ export interface Score {
    * models, the agent's name. Such a score shows on its board under that name and never counts as the model's.
    */
   system?: string;
+  /** Canonical product id from data/products.json when this score evaluates a hosted AI product. */
+  product?: string;
+  /**
+   * Observed evaluation date (YYYY-MM-DD) for a hosted product run, when the board publishes one.
+   * Hosted products update silently on the server, so they never inherit a model's release date as their run date.
+   */
+  productRunDate?: string | null;
 }
 
 /** What a leaderboard says about one entry beyond its score. Every field is optional. */
@@ -255,6 +268,75 @@ export interface Harness {
   /** 'reference': a neutral scaffold, so a run in it is the model on its own. 'agent': an agent or product. 'eval-framework': a benchmark runner or evaluation framework. */
   kind: HarnessKind;
   url?: string;
+}
+
+/** What kind of hosted AI product an entry in data/products.json represents. */
+export type ProductKind = 'assistant' | 'deep-research' | 'coding-ide' | 'general-agent' | 'search';
+
+/** How transparently a hosted product exposes its underlying model(s). */
+export type ProductBacking = 'opaque' | 'routed' | 'selectable' | 'fixed-lab';
+
+export type ProductTool = 'web-search' | 'code-exec' | 'browser' | 'files' | 'memory' | 'connectors' | 'ide';
+
+export interface Product {
+  id: string;
+  name: string;
+  aliases: string[];
+  /** Harness-only aliases that match when the string appears in the harness column alongside a model, but not bare unlisted names (e.g. "ChatGPT" in 2023 papers). */
+  harnessAliases?: string[];
+  /** Lab id in data/labs.json when made by a tracked lab, otherwise company name. */
+  maker: string;
+  kind: ProductKind;
+  backing: ProductBacking;
+  tools?: ProductTool[];
+  /** Optional link to an entry in data/harnesses.json when the product also ships an installable CLI/harness. */
+  harnessId?: string;
+  url: string;
+  launched?: string;
+  note?: string;
+}
+
+/** Primary role of an interactive RL gym or environment in data/gyms.json. */
+export type GymKind = 'simulator' | 'agent-sandbox' | 'env-hub';
+
+export type GymDomain =
+  | 'coding-swe'
+  | 'terminal-os'
+  | 'web-browser'
+  | 'deep-research'
+  | 'math-reasoning'
+  | 'robotics-embodied'
+  | 'multi-agent-games'
+  | 'safety-alignment'
+  | 'general-rl';
+
+export type RewardKind = 'verifiable' | 'dense-shaping' | 'model-judged' | 'human-feedback' | 'mixed';
+
+export interface Gym {
+  id: string;
+  name: string;
+  aliases?: string[];
+  kind: GymKind;
+  domain: GymDomain;
+  org: string;
+  released?: string;
+  description: string;
+  reality: 'sim' | 'real' | 'hybrid';
+  reward: RewardKind;
+  taskMode: 'procedural' | 'fixed-pool' | 'both';
+  interfaces?: string[];
+  scale?: string;
+  hasHeldOutEval: boolean;
+  license?: string;
+  links: {
+    repo?: string;
+    paper?: string;
+    site?: string;
+    dataset?: string;
+  };
+  /** Optional companion benchmark id in data/benchmarks.json when the gym ships its own frozen eval suite. */
+  benchmarkId?: string;
+  note?: string;
 }
 
 /** The abstract of a benchmark's own paper, in its authors' words (data/abstracts.json, from scripts/abstracts.ts). */

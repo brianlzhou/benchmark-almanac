@@ -108,6 +108,8 @@ export function searchIndex() {
     ['Arenas', '/arenas/', 'Ranked by people and matches', 'arena elo vote preference head to head lmarena'],
     ['Indexes', '/indexes/', 'Composite benchmark indexes and recipes', 'indexes composite eci latent fit average'],
     ['Harnesses', '/harnesses/', 'Agent harnesses, same-model lifts and harness evaluations', 'harnesses agents scaffolds claude code codex openhands opencode swe agent lift frameworks'],
+    ['Products', '/products/', 'Hosted AI products, product benchmarks and product-vs-API lifts', 'products chatgpt claude ai dots duet cowork gemini app perplexity cursor devin manus deep research harvey'],
+    ['RL gyms', '/gyms/', 'Interactive RL gyms, simulators, agent sandboxes and linked benchmarks', 'rl gyms environments simulators sandboxes browsergym swe gym osworld libero mujoco isaac procthor reasoning gym'],
     ['Models', '/models/', 'Every model with a page', 'models capabilities index eci'],
     ['Labs', '/labs/', 'Every lab with a page', 'labs companies developers'],
     ['Model cards', '/cards/', 'Launch posts and system cards', 'cards launch posts system cards technical reports'],

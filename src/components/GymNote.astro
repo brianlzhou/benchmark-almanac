@@ -1,0 +1,76 @@
+---
+// Compact RL gym / underlying environment callout shown on /benchmarks/[id]/ when a benchmark
+// ships from, builds on, or pairs with an interactive gym in data/gyms.json.
+import { gymForBenchmark } from '../lib/gyms.ts';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const link = gymForBenchmark(id);
+const gym = link?.row.gym;
+const siblings = link ? link.row.linkedBenchmarks.filter((lb) => lb.id !== id).slice(0, 8) : [];
+
+const SCOPE_TEXT: Record<string, string> = {
+  'eval-split': 'This benchmark is the frozen held-out evaluation split shipped with',
+  'built-on': 'This benchmark runs inside the interactive RL environment',
+  'paired-training-gym': 'This benchmark has a companion open RL training environment in',
+};
+const REWARD_TEXT: Record<string, string> = {
+  verifiable: 'programmatically verifiable rewards',
+  'dense-shaping': 'dense shaped rewards',
+  'model-judged': 'model-judged rewards',
+  'human-feedback': 'human-feedback rewards',
+  mixed: 'mixed reward signals',
+};
+---
+
+{
+  link && gym && (
+    <section class="gn-sec" id="rl-gym">
+      <div class="sh">
+        <h2>Underlying RL gym</h2>
+        <p>
+          {SCOPE_TEXT[link.scope]} <a href={`/gyms/#${gym.id}`}>{gym.name}</a> ({gym.org}, {REWARD_TEXT[gym.reward] ?? gym.reward}{gym.scale ? `, ${gym.scale}` : ''}).
+          {gym.links.repo && (
+            <>
+              {' '}Environment code: <a href={gym.links.repo}>{gym.links.repo.replace(/^https?:\/\/(www\.)?/, '')}</a>.
+            </>
+          )}
+        </p>
+      </div>
+      {siblings.length > 0 && (
+        <p class="gn-sibs muted">
+          Other cataloged benchmarks sharing <a href={`/gyms/#shared-${gym.id}`}>{gym.name}</a>:{' '}
+          {siblings.map((s, idx) => (
+            <>
+              {idx > 0 && ', '}
+              <a href={`/benchmarks/${s.id}/`}>{s.name}</a>
+            </>
+          ))}{link.row.linkedCount - 1 > siblings.length ? (
+            <>
+              , and {link.row.linkedCount - 1 - siblings.length} more on <a href={`/gyms/#shared-${gym.id}`}>RL gyms</a>
+            </>
+          ) : null}.
+        </p>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .gn-sec a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+  }
+  .gn-sec a:hover {
+    text-decoration-color: currentColor;
+  }
+  .gn-sibs {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-top: 8px;
+  }
+</style>

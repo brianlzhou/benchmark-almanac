@@ -55,7 +55,11 @@ import { isScoredTable } from '../../lib/measure-tables.ts';
 import { measureTablesFor } from '../../lib/measure-table-data.ts';
 import { suiteScores } from '../../lib/suite-scores.ts';
 import HarnessNote from '../../components/HarnessNote.astro';
+import ProductNote from '../../components/ProductNote.astro';
+import GymNote from '../../components/GymNote.astro';
 import { harnessEvalById } from '../../lib/harnesses.ts';
+import { productEvalById } from '../../lib/products.ts';
+import { gymForBenchmark } from '../../lib/gyms.ts';
 import { launchOf, compact } from '../../lib/traction.ts';
 import { claimsForBenchmark, claimStats } from '../../lib/claims.ts';
 import type { ChangeKind } from '../../lib/types.ts';
@@ -86,6 +90,8 @@ const measureSection = launchRows.some(({ result }) => result.measure && result.
 const launch = launchOf(b.id);
 const epochReview = epochReviewOf(b.id);
 const harnessEval = harnessEvalById(b.id);
+const productEval = productEvalById(b.id);
+const gymLink = gymForBenchmark(b.id);
 const issues = issuesByBenchmark.get(b.id) ?? [];
 // a chart the official leaderboard draws from more than its headline score (scripts/leaderboards/types.ts)
 const boardChart = LEADERBOARDS[b.id]?.chart;
@@ -274,12 +280,15 @@ const shownWhat = (s.unlisted.length || s.systems.length) && s.shownSource === '
 const refNames = [...new Map((s.sameHarness ?? []).flatMap((x) => (x.harness ? [harnessOf(x.harness)?.name ?? x.harness] : [])).map((n) => [n.toLowerCase(), n])).values()];
 const refName = refNames.length && refNames.length <= 3 ? refNames.join(' or ') : 'a standard harness';
 const modelsTip = `One row per model we track, at its best score on its own${LAB_AGENT_IS_MODEL ? ' or in its maker’s own agent, such as Claude Code with a Claude model' : ''}. Agents by other companies, blends and models we don’t track are left out. Leaders and model pages use this score.`;
+const productTip = 'Only hosted AI product runs on this board (such as ChatGPT, Claude.ai, Gemini App, Perplexity, Harvey or coding IDEs). Hosted products update silently on the server and never count toward raw-model leaders.';
+const hasProductsTab = s.productBoard.length > 0 && s.productBoard.length < s.shown.length;
 const entryViews =
   s.shownSource === 'leaderboard' && s.boardSource === 'leaderboard'
     ? [
         { key: 'every', label: 'Every entry', scores: s.shown, what: shownWhat, tip: `Every entry on ${boardName}, best per entry. Agents by other companies show in a pale shade of their model’s lab color, and blends in gray, each under its own name. They don’t count toward leaders.` },
         ...(shownWhat === 'entries' ? [{ key: 'models', label: 'Models', scores: s.board, what: 'models', tip: modelsTip }] : []),
         ...(s.sameHarness ? [{ key: 'same', label: 'Standard harness', scores: s.sameHarness, what: 'models', tip: `Only runs in ${refName}, a harness no model’s maker built, so every model used the same tools. A model that never ran in one drops out.` }] : []),
+        ...(hasProductsTab ? [{ key: 'products', label: 'Products', scores: s.productBoard, what: 'entries', tip: productTip }] : []),
       ]
     : [];
 const views = entryViews.length > 1 ? entryViews : [{ key: 'every', label: '', scores: s.shown, what: shownWhat, tip: '' }];
@@ -306,6 +315,7 @@ const defaultPool = poolOn ? [...(openable.length ? openable : pools)].sort((a, 
 const hasIv = (xs: Score[]) => xs.some((x) => x.info?.low !== undefined && x.info?.high !== undefined);
 const wkPools = [...(views.some((v) => hasIv(v.scores)) ? ['headline'] : []), ...pools.slice(1).filter((v) => hasIv(v.board)).map((v) => v.pool)];
 const sameBest = s.sameHarness?.[0];
+const prodBest = hasProductsTab ? s.productBoard[0] : undefined;
 // every chart of the official board follows the Entries switch: one render per view, shown by CSS
 const effortViews = views.map((v) => {
   const e = v.key === 'every' ? effort : effortView(b.id, v.key as EntryView);
@@ -434,6 +444,13 @@ const cite = {
               <ModelName id={sameBest.model} size={18} />
               <b class="num">{fmt(sameBest.value, unit)}</b>
               <span class="muted">leads in {refName}</span>
+            </span>
+          )}
+          {prodBest && (
+            <span class="mast-lead ent-products">
+              <ModelName id={prodBest.model} name={prodBest.name} system={prodBest.system} models={prodBest.info?.models} size={18} />
+              <b class="num">{fmt(prodBest.value, unit)}</b>
+              <span class="muted">leads hosted products</span>
             </span>
           )}
         </div>
@@ -646,6 +663,22 @@ const cite = {
                 </dd>
               </div>
             )}
+            {productEval && (
+              <div>
+                <dt>Hosted products</dt>
+                <dd>
+                  <a class="mk" href="/products/">{productEval.distinctProducts > 0 ? `${productEval.distinctProducts} ${productEval.distinctProducts === 1 ? 'hosted product' : 'hosted products'} scored` : 'Product evaluation'}</a>{productEval.scope === 'product-only' ? <span class="muted">, product-only board</span> : productEval.maxApiLift !== null ? <span class="muted">, shifts up to {productEval.maxApiLiftUnit === 'elo' ? `${Math.round(Math.abs(productEval.maxApiLift))} Elo` : `${Math.round(Math.abs(productEval.maxApiLift) * 10) / 10} pp`} vs. raw API</span> : null}
+                </dd>
+              </div>
+            )}
+            {gymLink && (
+              <div>
+                <dt>RL gym</dt>
+                <dd>
+                  <a class="mk" href={`/gyms/#${gymLink.row.gym.id}`}>{gymLink.row.gym.name}</a><span class="muted">{gymLink.scope === 'eval-split' ? ', held-out eval split' : gymLink.scope === 'paired-training-gym' ? ', paired training gym' : ', shared simulator'}</span>
+                </dd>
+              </div>
+            )}
           </dl>
           <FacetList id={b.id} arena={arena} />
           {
@@ -794,6 +827,8 @@ const cite = {
 
     <IndexAnatomy id={b.id} />
     <HarnessNote id={b.id} />
+    <ProductNote id={b.id} />
+    <GymNote id={b.id} />
 
     {
       s.shown.length > 0 && (
@@ -805,6 +840,7 @@ const cite = {
                   <span class="ent-every">{otherAhead ? `${entryLabel(otherAhead)} tops the leaderboard with ${fmt(otherAhead.value, unit)}` : leaderLine(s, gap?.last)}</span>
                   {views.length > 1 && <span class="ent-models">{leaderLine(s, gap?.last)}</span>}
                   {sameBest && <span class="ent-same">{`${modelById.get(sameBest.model)?.name ?? sameBest.model} leads with ${fmt(sameBest.value, unit)} in ${refName}`}</span>}
+                  {prodBest && <span class="ent-products">{`${entryLabel(prodBest)} leads hosted products with ${fmt(prodBest.value, unit)}`}</span>}
                 </h2>
                 <p>
                   {s.shownSource === 'leaderboard' ? (
@@ -817,6 +853,7 @@ const cite = {
                       </span>
                       {views.some((v) => v.key === 'models') && <span class="ent-models"> This view shows only models we track, each at its best.</span>}
                       {sameBest && <span class="ent-same">{` This view keeps only runs in ${refName}, a harness no model’s maker built. A maker’s own agent, such as Claude Code with a Claude model, is left out.`}</span>}
+                      {prodBest && <span class="ent-products"> This view shows only hosted AI products on the board, isolated from raw-model leaders.</span>}
                     </>
                   ) : s.boardSource === 'epoch' ? (
                     'Best score per model from Epoch AI’s own runs, drawn dotted as reruns. Where a model ran with several settings or harnesses, we keep its best.'
@@ -1172,6 +1209,7 @@ const cite = {
           </div>
           <div class="ent-not-same"><ScoreChart s={s} /></div>
           {views.some((v) => v.key === 'same') && <div class="ent-same"><ScoreChart s={s} entries="same" /></div>}
+          {views.some((v) => v.key === 'products') && <div class="ent-products"><ScoreChart s={s} /></div>}
         </section>
       )
     }

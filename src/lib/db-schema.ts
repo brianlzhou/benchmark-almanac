@@ -87,6 +87,9 @@ export const TABLES: Table[] = [
       c('epoch_name', 'TEXT', 'The benchmark’s name in Epoch AI’s data.'),
       c('refreshes', 'TEXT', 'Dated question refreshes that kept one record, as JSON.'),
       c('changes', 'TEXT', 'Dated changes that alter what a score means, as JSON.'),
+      c('product_scope', 'TEXT', 'product-only or mixed when the benchmark scores hosted AI products.'),
+      c('env_id', 'TEXT', 'Underlying RL gym or environment id (gyms.id), when linked.'),
+      c('gym_scope', 'TEXT', 'eval-split, built-on or paired-training-gym when linked to a gym.'),
     ],
   },
   {
@@ -140,6 +143,7 @@ export const TABLES: Table[] = [
       c('setting', 'TEXT', 'Effort level, tools or another way of running the whole benchmark.'),
       c('harness', 'TEXT', 'Agent, scaffold or harness, when the source names one.'),
       c('harness_id', 'TEXT', 'Canonical harness id (harnesses.id), when the harness is in data/harnesses.json.'),
+      c('product_id', 'TEXT', 'Canonical hosted product id (products.id), when the row evaluates a hosted AI product.'),
       c('value', 'REAL', 'The score, in the unit column. Percentages run from 0 to 100.'),
       c('unit', 'TEXT', 'The score’s unit.'),
       c('date', 'TEXT', 'For a board row on a model, the model’s release date. For an unlisted entry, the date the board gives. For a lab number, the document’s date.'),
@@ -241,6 +245,48 @@ export const TABLES: Table[] = [
       c('aliases', 'TEXT', 'Other names, as a JSON array.'),
     ],
   },
+  {
+    name: 'products',
+    doc: 'Hosted AI products scored on official leaderboards (data/products.json).',
+    cols: [
+      c('id', 'TEXT', 'Product id.', true),
+      c('name', 'TEXT', 'Canonical product name.'),
+      c('maker', 'TEXT', 'Lab id (labs.id) when a lab makes it, otherwise the company name.'),
+      c('kind', 'TEXT', 'assistant, deep-research, coding-ide, general-agent or search.'),
+      c('backing', 'TEXT', 'opaque, routed, selectable or fixed-lab.'),
+      c('tools', 'TEXT', 'Bundled capabilities, as a JSON array.'),
+      c('harness_id', 'TEXT', 'Companion harness id (harnesses.id) when the product also ships a CLI scaffold.'),
+      c('url', 'TEXT', 'Website.'),
+      c('launched', 'TEXT', 'Launch month, YYYY-MM.'),
+      c('aliases', 'TEXT', 'Other names, as a JSON array.'),
+    ],
+  },
+  {
+    name: 'gyms',
+    doc: 'Interactive RL gyms, simulators, agent sandboxes and environment hubs (data/gyms.json).',
+    cols: [
+      c('id', 'TEXT', 'Gym id.', true),
+      c('name', 'TEXT', 'Gym name.'),
+      c('kind', 'TEXT', 'simulator, agent-sandbox or env-hub.'),
+      c('domain', 'TEXT', 'coding-swe, terminal-os, web-browser, deep-research, math-reasoning, robotics-embodied, multi-agent-games, safety-alignment or general-rl.'),
+      c('org', 'TEXT', 'Who maintains it.'),
+      c('released', 'TEXT', 'Release month, YYYY-MM.'),
+      c('reality', 'TEXT', 'sim, real or hybrid.'),
+      c('reward', 'TEXT', 'verifiable, dense-shaping, model-judged, human-feedback or mixed.'),
+      c('task_mode', 'TEXT', 'procedural, fixed-pool or both.'),
+      c('interfaces', 'TEXT', 'Python or protocol interfaces, as a JSON array.'),
+      c('scale', 'TEXT', 'Approximate number of tasks or environments.'),
+      c('has_held_out_eval', 'INTEGER', '1 when the gym includes an official frozen held-out evaluation split.'),
+      c('license', 'TEXT', 'Open-source license.'),
+      c('benchmark_id', 'TEXT', 'Companion benchmark id (benchmarks.id) when the gym ships its own eval suite.'),
+      c('repo', 'TEXT', 'Code repository.'),
+      c('paper', 'TEXT', 'Paper link.'),
+      c('site', 'TEXT', 'Website.'),
+      c('dataset', 'TEXT', 'Dataset link.'),
+      c('description', 'TEXT', 'What the environment simulates or tests.'),
+      c('aliases', 'TEXT', 'Other names, as a JSON array.'),
+    ],
+  },
 ];
 
 export interface View {
@@ -293,6 +339,43 @@ group by b.id
 having (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) >= 2)
   or count(distinct s.harness_id) >= 2
   or (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) = 1 and sum(case when (s.harness is null or trim(s.harness) = '') and s.model is not null and s.model <> '' then 1 else 0 end) > 0)`,
+  },
+  {
+    name: 'product_scores',
+    doc: 'Official leaderboard scores of canonical hosted AI products, joined with product and benchmark metadata.',
+    sql: `select s.product_id, p.name as product_name, p.maker, p.kind, p.backing,
+  s.benchmark, b.name as benchmark_name, b.area, s.model, s.entry_name, s.setting, s.harness,
+  s.value, s.unit, b.better, s.date, s.cost
+from scores s
+join products p on p.id = s.product_id
+join benchmarks b on b.id = s.benchmark
+where s.source = 'leaderboard' and s.product_id is not null`,
+  },
+  {
+    name: 'product_evals',
+    doc: 'Benchmarks that evaluate at least one canonical hosted AI product, with product and model counts.',
+    sql: `select b.id as benchmark, b.name as benchmark_name, b.area, b.released,
+  coalesce(b.product_scope, case when count(distinct case when s.product_id is null and s.model is not null and s.model <> '' then s.model end) = 0 then 'product-only' else 'mixed' end) as product_scope,
+  count(distinct s.product_id) as products,
+  count(distinct case when s.product_id is null and s.model is not null and s.model <> '' then s.model end) as models,
+  count(*) as rows,
+  bo.paper
+from scores s
+join benchmarks b on b.id = s.benchmark
+join boards bo on bo.benchmark = s.benchmark
+where s.source = 'leaderboard'
+group by b.id
+having count(distinct s.product_id) >= 1`,
+  },
+  {
+    name: 'gym_benchmarks',
+    doc: 'Cataloged benchmarks linked to an underlying interactive RL gym or environment.',
+    sql: `select g.id as gym_id, g.name as gym_name, g.kind as gym_kind, g.domain as gym_domain, g.reward,
+  b.id as benchmark_id, b.name as benchmark_name, coalesce(b.gym_scope, 'built-on') as gym_scope,
+  b.area, b.released, case when bo.benchmark is not null then 1 else 0 end as has_board
+from benchmarks b
+join gyms g on g.id = b.env_id
+left join boards bo on bo.benchmark = b.id`,
   },
 ];
 
@@ -502,5 +585,29 @@ left join scores s on s.benchmark = bo.benchmark and s.source = 'leaderboard'
 where bo.noncommercial = 1
 group by bo.benchmark
 order by scores desc;`,
+  },
+  {
+    id: 'hosted-products',
+    label: 'Most-scored hosted products',
+    sql: `-- Which hosted AI products appear across the most official leaderboards?
+select product_name, maker, kind, backing,
+       count(distinct benchmark) as benchmarks,
+       count(*) as scored_runs
+from product_scores
+group by product_id
+order by benchmarks desc, scored_runs desc
+limit 25;`,
+  },
+  {
+    id: 'shared-rl-gyms',
+    label: 'Benchmarks sharing RL gyms',
+    sql: `-- Which interactive RL gyms underpin the most cataloged benchmarks?
+select gym_name, gym_kind, gym_domain, reward,
+       count(*) as benchmarks,
+       sum(has_board) as with_boards
+from gym_benchmarks
+group by gym_id
+order by benchmarks desc, gym_name
+limit 25;`,
   },
 ];

@@ -1,0 +1,164 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readJson, dataPath } from './util.ts';
+import { readScores } from './scores.ts';
+import {
+  buildProductIndex,
+  computeAllProductEvals,
+  computeProductScorecard,
+  computeProductTrend,
+  computeProductVsApiLifts,
+  isKaggleCompetitionBoard,
+  observedProductDate,
+  productForRow,
+  resolveProduct,
+} from '../../src/lib/product-analytics.ts';
+import type { Benchmark, Lab, Model, Product, Score } from '../../src/lib/types.ts';
+
+const SAMPLE_PRODUCTS: Product[] = [
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    aliases: ['ChatGPT Web App', 'ChatGPT desktop app'],
+    harnessAliases: ['ChatGPT'],
+    maker: 'openai',
+    kind: 'assistant',
+    backing: 'routed',
+    url: 'https://chatgpt.com',
+  },
+  {
+    id: 'claude-ai',
+    name: 'Claude.ai',
+    aliases: ['Claude desktop app', 'Claude Web App'],
+    maker: 'anthropic',
+    kind: 'assistant',
+    backing: 'selectable',
+    url: 'https://claude.ai',
+  },
+  {
+    id: 'devin',
+    name: 'Devin',
+    aliases: ['Devin AI'],
+    maker: 'cognition',
+    kind: 'coding-ide',
+    backing: 'opaque',
+    harnessId: 'devin',
+    url: 'https://cognition.ai',
+  },
+  {
+    id: 'v0',
+    name: 'v0',
+    aliases: ['Vercel v0'],
+    maker: 'Vercel',
+    kind: 'coding-ide',
+    backing: 'routed',
+    url: 'https://v0.dev',
+  },
+];
+
+test('product matcher guards bare ChatGPT, Kaggle competitor handles and versioned v0 models', () => {
+  const idx = buildProductIndex(SAMPLE_PRODUCTS);
+  // Bare unlisted "ChatGPT" from 2023 papers must NOT match hosted ChatGPT product
+  assert.equal(resolveProduct(idx, 'ChatGPT', { fromHarness: false }), undefined);
+  // Explicit harness "ChatGPT" or unlisted "ChatGPT Web App" DOES match
+  assert.equal(resolveProduct(idx, 'ChatGPT', { fromHarness: true })?.id, 'chatgpt');
+  assert.equal(resolveProduct(idx, 'ChatGPT Web App', { fromHarness: false })?.id, 'chatgpt');
+  // Unlisted "v0" matches Vercel v0, while "mistral-7b-v0-1" never matches
+  assert.equal(resolveProduct(idx, 'v0', { fromHarness: false })?.id, 'v0');
+  assert.equal(resolveProduct(idx, 'mistral-7b-v0-1', { fromHarness: false }), undefined);
+  // Kaggle competition user handle "Devin" stays out
+  const kaggleBoard = { url: 'https://www.kaggle.com/competitions/asap-essay-scoring-2/leaderboard' };
+  assert.equal(isKaggleCompetitionBoard(kaggleBoard), true);
+  assert.equal(productForRow(idx, { benchmark: 'asap-essay-scoring-2', model: '', name: 'Devin', harness: null }, kaggleBoard), undefined);
+  // Real non-competition board "Devin" matches
+  assert.equal(productForRow(idx, { benchmark: 'company-agent-bench', model: '', name: 'Devin', harness: null }, { url: 'https://example.com' })?.id, 'devin');
+});
+
+test('observedProductDate prioritizes explicit run dates over board read dates and never inherits model release dates', () => {
+  const board = { retrieved: '2026-12-10' };
+  assert.deepEqual(observedProductDate({ model: 'claude-opus-5-5', date: '2026-09-22', info: { run: '2026-11-30' } }, board), {
+    date: '2026-11-30',
+    approx: false,
+  });
+  // Matched model row without info.run falls back to approx board.retrieved, NOT model.released (date)
+  assert.deepEqual(observedProductDate({ model: 'claude-opus-5-5', date: '2026-09-22' }, board), {
+    date: '2026-12-10',
+    approx: true,
+  });
+  // Unlisted row's own board date is exact
+  assert.deepEqual(observedProductDate({ model: '', date: '2026-12-03' }, board), {
+    date: '2026-12-03',
+    approx: false,
+  });
+});
+
+test('computeProductVsApiLifts, scorecard and evals compute paired lifts and ranks accurately', () => {
+  const benchmarks: Benchmark[] = [
+    { id: 'mixed-b', name: 'Mixed Bench', category: 'work', released: '2026-06', unit: '%', better: 'higher' },
+    { id: 'prod-only', name: 'Product Bench', category: 'agents', released: '2026-11', unit: '%', better: 'higher' },
+  ];
+  const models: Model[] = [{ id: 'claude-opus-5-5', name: 'Claude Opus 5.5', lab: 'anthropic', released: '2026-09-22' }];
+  const labs: Lab[] = [
+    { id: 'anthropic', name: 'Anthropic', aliases: [] },
+    { id: 'openai', name: 'OpenAI', aliases: [] },
+  ];
+  const rows: Score[] = [
+    { benchmark: 'mixed-b', model: 'claude-opus-5-5', value: 40, unit: '%', harness: 'Raw API', source: 'leaderboard' },
+    { benchmark: 'mixed-b', model: 'claude-opus-5-5', value: 62, unit: '%', harness: 'Claude desktop app', source: 'leaderboard' },
+    { benchmark: 'mixed-b', model: 'claude-opus-5-5', value: 55, unit: '%', harness: 'ChatGPT', source: 'leaderboard' },
+    { benchmark: 'prod-only', model: '', name: 'ChatGPT Web App', value: 78, unit: '%', source: 'leaderboard', date: '2026-12-01' },
+    { benchmark: 'prod-only', model: '', name: 'Claude Web App', value: 72, unit: '%', source: 'leaderboard', date: '2026-12-01' },
+  ];
+  const input = {
+    benchmarks,
+    models,
+    labs,
+    products: SAMPLE_PRODUCTS,
+    boards: { 'mixed-b': { harnesses: 'system' as const, retrieved: '2026-12-10' }, 'prod-only': { retrieved: '2026-12-10' } },
+    rows,
+    areaOf: (c?: string) => c ?? 'other',
+  };
+
+  const lifts = computeProductVsApiLifts(input);
+  assert.equal(lifts.length, 2);
+  assert.equal(lifts[0].productId, 'claude-ai');
+  assert.equal(lifts[0].lift, 22);
+  assert.equal(lifts[1].productId, 'chatgpt');
+  assert.equal(lifts[1].lift, 15);
+
+  const evals = computeAllProductEvals(input);
+  assert.equal(evals.length, 2);
+  assert.equal(evals.find((e) => e.id === 'prod-only')?.scope, 'product-only');
+  assert.equal(evals.find((e) => e.id === 'mixed-b')?.scope, 'mixed');
+
+  const sc = computeProductScorecard(input);
+  const claude = sc.find((p) => p.id === 'claude-ai')!;
+  const chatgpt = sc.find((p) => p.id === 'chatgpt')!;
+  assert.equal(claude.wins, 1);
+  assert.equal(chatgpt.wins, 1);
+  assert.equal(claude.avgApiLift, 22);
+
+  const trend = computeProductTrend(benchmarks, evals);
+  assert.equal(trend.annual.find((y) => y.year === '2026')?.productEvals, 2);
+});
+
+test('real data/products.json has zero empty stubs and matches live leaderboards cleanly', () => {
+  const products = readJson<Product[]>(dataPath('products.json'));
+  const benchmarks = readJson<Benchmark[]>(dataPath('benchmarks.json'));
+  const models = readJson<Model[]>(dataPath('models.json'));
+  const labs = readJson<Lab[]>(dataPath('labs.json'));
+  const lb = readScores() as { boards: Record<string, any>; rows: any[][]; others?: any[][] };
+  const rows: Score[] = [
+    ...lb.rows.map((r) => ({ benchmark: r[0], model: r[1], setting: r[2], harness: r[3], value: r[4], date: r[5], info: r[9], source: 'leaderboard' as const, unit: '%' })),
+    ...(lb.others ?? []).map((r) => ({ benchmark: r[0], model: '', name: r[1], setting: r[2], harness: r[3], value: r[4], date: r[5], info: r[9], source: 'leaderboard' as const, unit: '%' })),
+  ];
+  const sc = computeProductScorecard({ benchmarks, models, labs, products, boards: lb.boards, rows, areaOf: (c) => c ?? 'other' });
+  const empty = sc.filter((p) => p.benchmarksCovered === 0);
+  assert.deepEqual(empty.map((p) => p.id), []);
+  // Ensure Kaggle essay competition competitor "Devin" is not credited to Cognition Devin
+  const devin = sc.find((p) => p.id === 'devin')!;
+  assert.equal(devin.sampleBenchmarks.some((b) => b.id === 'asap-essay-scoring-2'), false);
+  // Ensure METR hcast "duet" scaffold is not credited to Claude Duet
+  const duet = sc.find((p) => p.id === 'claude-duet')!;
+  assert.equal(duet.sampleBenchmarks.some((b) => b.id === 'hcast'), false);
+});
