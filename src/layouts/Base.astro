@@ -43,10 +43,11 @@ const {
 const fullTitle = searchTitle || title ? `${searchTitle ?? title} | Benchmark Almanac` : 'Benchmark Almanac: AI benchmarks and who leads them';
 const path = Astro.url.pathname;
 // Three tracks: the tests we track, who does well on them, and what labs say about their own models. Pages about
-// the catalog itself sit in the More menu at the right, beside Submit. A link marked fold moves into More on
-// mid-size screens, so the row never crowds, and the whole row folds into the menu button on small ones. A link
-// marked fold: 'menu' sits in More at every width, because the row has no room for it under the page's width cap.
-const NAV: { id: string; label: string; links: { href: string; label: string; fold?: boolean | 'menu' }[] }[] = [
+// the catalog itself sit in the More menu at the right, beside Submit. A link marked fold: true moves into More on
+// mid-size screens (960 to 1259px), so the row never crowds, and the whole row folds into the menu button on small
+// ones. A link marked fold: 'benchmarks' lives in the Benchmarks preview menu on desktop (never inside More) and
+// sits directly in Track 1 in the mobile menu and footer.
+const NAV: { id: string; label: string; links: { href: string; label: string; fold?: boolean | 'benchmarks' }[] }[] = [
   {
     id: 'track',
     label: 'What we track',
@@ -54,9 +55,9 @@ const NAV: { id: string; label: string; links: { href: string; label: string; fo
       { href: '/benchmarks/', label: 'Benchmarks' },
       { href: '/arenas/', label: 'Arenas' },
       { href: '/indexes/', label: 'Indexes' },
-      { href: '/harnesses/', label: 'Harnesses', fold: 'menu' },
-      { href: '/products/', label: 'Products', fold: 'menu' },
-      { href: '/gyms/', label: 'RL gyms', fold: 'menu' },
+      { href: '/harnesses/', label: 'Harnesses', fold: 'benchmarks' },
+      { href: '/products/', label: 'Products', fold: 'benchmarks' },
+      { href: '/gyms/', label: 'RL gyms', fold: 'benchmarks' },
     ],
   },
   {
@@ -81,13 +82,16 @@ const NAV: { id: string; label: string; links: { href: string; label: string; fo
 const MORE = MORE_MENU.items;
 // the same links in one list, for the footer
 const NAV_LINKS = NAV.flatMap((g) => g.links);
-const FOLDS = NAV_LINKS.filter((n) => n.fold);
-// a tab with a preview menu (src/lib/nav-menus.ts) stays lit on every page under it
+const FOLDS = NAV_LINKS.filter((n) => n.fold === true);
+const benchSubOn = ['/harnesses/', '/products/', '/gyms/'].some((p) => path.startsWith(p));
+// a tab with a preview menu (src/lib/nav-menus.ts) stays lit on every page under it; Benchmarks uses data-sub-on
+// on desktop so Arenas/Indexes keep their own active pill and mobile shows Harnesses/Products/RL gyms directly
 const current = (href: string) =>
-  path.startsWith(href) || (href === '/benchmarks/' && path.startsWith('/categories/')) || !!NAV_MENUS[href]?.under.some((p) => path.startsWith(p));
+  path.startsWith(href) ||
+  (href === '/benchmarks/' && path.startsWith('/categories/')) ||
+  (href !== '/benchmarks/' && !!NAV_MENUS[href]?.under.some((p) => path.startsWith(p)));
 const moreOn = MORE.some((n) => current(n.href));
 const foldOn = FOLDS.some((n) => current(n.href));
-const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
 ---
 
 <!doctype html>
@@ -125,16 +129,32 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
               <div class={`ng ng-${g.id}`} role="group" aria-label={g.label}>
                 {g.links.map((n) =>
                   NAV_MENUS[n.href] ? (
-                    <div class:list={['nd', { fold: n.fold }]}>
-                      <a href={n.href} aria-current={current(n.href) ? 'page' : undefined} aria-haspopup="true">
+                    <div class:list={['nd', { fold: n.fold === true }]}>
+                      <a
+                        href={n.href}
+                        aria-current={current(n.href) ? 'page' : undefined}
+                        aria-haspopup="true"
+                        data-sub-on={n.href === '/benchmarks/' && benchSubOn ? '' : undefined}
+                      >
                         {n.label}
+                        <svg class="nd-caret" width="9" height="5" viewBox="0 0 10 6" aria-hidden="true">
+                          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
                       </a>
                       <div class="nd-p">
                         <p class="nd-h">{NAV_MENUS[n.href].title}</p>
                         <ul>
                           {NAV_MENUS[n.href].items.map((it) => (
                             <li>
-                              <a href={it.href} class="nd-i" aria-current={path.startsWith(it.href) ? 'page' : undefined}>
+                              <a
+                                href={it.href}
+                                class="nd-i"
+                                aria-current={
+                                  path.startsWith(it.href) || (it.href === '/benchmarks/' && path.startsWith('/categories/'))
+                                    ? 'page'
+                                    : undefined
+                                }
+                              >
                                 <svg class="nd-art" width="64" height="40" viewBox="0 0 64 40" aria-hidden="true" set:html={it.art} />
                                 <span class="nd-n">{it.name}</span>
                                 <span class="nd-l">{it.line}</span>
@@ -145,7 +165,11 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
                       </div>
                     </div>
                   ) : (
-                    <a href={n.href} class:list={{ fold: n.fold, 'fold-m': n.fold === 'menu' }} aria-current={current(n.href) ? 'page' : undefined}>
+                    <a
+                      href={n.href}
+                      class:list={{ fold: n.fold === true, 'fold-b': n.fold === 'benchmarks' }}
+                      aria-current={current(n.href) ? 'page' : undefined}
+                    >
                       {n.label}
                     </a>
                   ),
@@ -155,7 +179,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
           }
           <div class="ng ng-work" role="group" aria-label="About the catalog">
             <div class="nd nd-more">
-              <button class="more-b" type="button" aria-haspopup="true" data-on={moreOn || undefined} data-fold-on={foldOn || undefined} data-fold-menu-on={foldMenuOn || undefined}>
+              <button class="more-b" type="button" aria-haspopup="true" data-on={moreOn || undefined} data-fold-on={foldOn || undefined}>
                 More
                 <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
               </button>
@@ -165,7 +189,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
                   {FOLDS.map((n) => {
                     const prev = FOLD_PREVIEWS[n.href];
                     return (
-                      <li class:list={['fold-c', { 'fold-cm': n.fold === 'menu' }]}>
+                      <li class="fold-c">
                         <a href={n.href} class="nd-i" aria-current={current(n.href) ? 'page' : undefined}>
                           {prev && <svg class="nd-art" width="64" height="40" viewBox="0 0 64 40" aria-hidden="true" set:html={prev.art} />}
                           <span class="nd-n">{n.label}</span>
@@ -230,7 +254,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
           <div>
             <h2>Explore</h2>
             <ul>
-              {[...NAV_LINKS.filter((n) => !n.fold), { href: '/harnesses/', label: 'Harnesses' }, { href: '/categories/', label: 'Categories' }, { href: '/makers/', label: 'Makers' }, { href: '/cards/', label: 'Model cards' }, { href: '/insights/', label: 'Insights' }, { href: '/playground/', label: 'Playground' }, { href: '/compare/', label: 'Compare models' }, { href: '/build/', label: 'Build your own index' }, { href: '/progress/', label: 'Progress over time' }, { href: '/time-machine/', label: 'Time machine' }, { href: '/new/', label: 'New this month' }, { href: '/left-out/', label: 'What we left out' }, { href: '/views/', label: 'Views' }, { href: '/audits/', label: 'Audits' }, { href: '/contribute/', label: 'Contribute' }]
+              {[...NAV_LINKS, { href: '/categories/', label: 'Categories' }, { href: '/makers/', label: 'Makers' }, { href: '/compare/', label: 'Compare models' }, { href: '/build/', label: 'Build your own index' }, { href: '/progress/', label: 'Progress over time' }, { href: '/time-machine/', label: 'Time machine' }, { href: '/new/', label: 'New this month' }, { href: '/left-out/', label: 'What we left out' }, { href: '/views/', label: 'Views' }, { href: '/audits/', label: 'Audits' }, { href: '/contribute/', label: 'Contribute' }]
                 .filter((n, i, xs) => xs.findIndex((y) => y.href === n.href) === i)
                 .map((n) => (
                   <li><a href={n.href}>{n.label}</a></li>
@@ -329,7 +353,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     position: relative;
     display: flex;
     align-items: center;
-    gap: 36px;
+    gap: 22px;
     height: var(--bar-h);
   }
   .word {
@@ -368,7 +392,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     font-size: 14px;
     color: var(--ink-3);
     text-decoration: none;
-    padding: 6px 11px;
+    padding: 6px 10px;
     border-radius: 8px;
     white-space: nowrap;
   }
@@ -376,6 +400,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     color: var(--ink);
   }
   .ng-track a[aria-current='page'],
+  .ng-track a[data-sub-on],
   .ng-lead a[aria-current='page'],
   .ng-say a[aria-current='page'] {
     color: var(--ink);
@@ -387,6 +412,20 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
   .nd {
     position: relative;
     display: flex;
+  }
+  .nd > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .nd-caret {
+    flex: none;
+    color: var(--ink-4);
+    transition: rotate 140ms ease;
+  }
+  .nd:hover .nd-caret,
+  .nd:focus-within .nd-caret {
+    rotate: 180deg;
   }
   .nd-p {
     position: absolute;
@@ -402,6 +441,11 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     visibility: hidden;
     transform: translateY(-4px);
     transition: opacity 140ms ease, transform 140ms ease, visibility 0s linear 140ms;
+  }
+  /* Track 1 sits on the left edge, so the Benchmarks preview panel opens rightward instead of clipping left */
+  .ng-track .nd-p {
+    left: -3px;
+    right: auto;
   }
   /* a bridge over the gap, so the panel stays open on the way down to it */
   .nd-p::before {
@@ -516,21 +560,9 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
   .more-p .fold-c {
     display: none;
   }
-  /* Compare lives in the menu at every desktop width, set apart from the pages about the catalog by a space */
-  nav a.fold-m {
+  /* Harnesses, Products and RL gyms live in the Benchmarks preview menu on desktop (never inside More) */
+  nav a.fold-b {
     display: none;
-  }
-  .more-p .fold-cm {
-    display: block;
-  }
-  /* only when a link marked fold: 'menu' sits above it; with none, the menu starts with no gap */
-  .more-p .fold-cm ~ .first {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-  }
-  .more-b[data-fold-menu-on] {
-    color: var(--ink);
   }
   .ng-work a.cta {
     font-size: 13.5px;
@@ -546,13 +578,13 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
   }
   @media (max-width: 1439px) {
     .bar-in {
-      gap: 24px;
+      gap: 16px;
     }
     nav {
-      gap: 8px;
+      gap: 6px;
     }
     nav a {
-      padding: 6px 9px;
+      padding: 6px 8px;
     }
   }
   @media (max-width: 1259px) {
@@ -841,10 +873,18 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
     }
     /* the menu lists every page: the folded links sit back in their groups, and More's pages show as a group */
     nav a.fold,
-    nav a.fold-m,
+    nav a.fold-b,
     nav .nd.fold,
     nav[popover] .ng-say {
       display: flex;
+    }
+    nav[popover] .nd-caret {
+      display: none;
+    }
+    .ng-track a[data-sub-on] {
+      color: var(--ink-3);
+      background: none;
+      box-shadow: none;
     }
     nav[popover] .nd:not(.nd-more) .nd-p {
       display: none;

@@ -111,7 +111,16 @@ export interface ProductTrend {
 export const productKey = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Bare single-word names that often referred to raw API models in 2023 papers: only match in harness column. */
-const HARNESS_ONLY_BARE_KEYS = new Set(['chatgpt', 'grok', 'claude', 'gemini', 'copilot', 'muse']);
+const HARNESS_ONLY_BARE_KEYS = new Set(['chatgpt', 'grok', 'claude', 'gemini', 'copilot', 'muse', 'doubao', 'elevenlabs', 'cursor']);
+
+/** Boards whose unlisted entries are open-submission competitor/user bot handles, never hosted AI products. */
+const USER_SUBMISSION_BOARDS = new Set(['gto-wizard-benchmark', 'glee', 'gaia']);
+
+/** Dedicated personal-agent boards where bare "Muse" unambiguously refers to Meta Muse. */
+const PERSONAL_AGENT_BOARDS = new Set(['personalagenteval', 'personal-agent-bench-micro1', 'company-agent-bench']);
+
+/** Boards where bare harness labels ("Claude", "Gemini", "Grok", "ChatGPT") denote consumer web apps rather than CLI coding agents. */
+const CONSUMER_APP_HARNESS_BOARDS = new Set(['daloopa-financial-retrieval']);
 
 /** Tracked model IDs in data/models.json that actually represent hosted product runs. */
 const PRODUCT_MODEL_IDS: Record<string, string> = {
@@ -153,32 +162,84 @@ export function isKaggleCompetitionBoard(board?: BoardPolicy): boolean {
   return /kaggle\.com\/competitions\//i.test(u);
 }
 
+/** Strip common leaderboard parenthetical annotations describing an unnamed hosted product model. */
+function stripProductSuffix(s: string): string {
+  return s
+    .replace(/\s*\((?:product;\s*model unspecified|code review system,\s*backbone unspecified|document parsing system)\)\s*$/i, '')
+    .trim();
+}
+
+/** Resolve explicit CJK or compound hosted-product strings whose non-ASCII characters are stripped by productKey(). */
+function resolveSpecialProduct(index: ProductIndex, trimmed: string): Product | undefined {
+  if (/^chatgpt官网/i.test(trimmed)) return index.byId.get('chatgpt');
+  if (/^秘塔AI搜索/i.test(trimmed)) return index.byId.get('metaso');
+  if (/^豆包\s*marscode/i.test(trimmed)) return index.byId.get('marscode');
+  if (/^(?:豆包\s*深入研究|doubao\s*\(deep\s*(?:search|research)\))/i.test(trimmed)) return index.byId.get('doubao-deep-research');
+  if (/^(?:豆包AI搜索|豆包工作)/i.test(trimmed)) return index.byId.get('doubao');
+  if (/^阶跃\s*深入研究/i.test(trimmed)) return index.byId.get('stepfun-research');
+  if (/^扣子空间$/i.test(trimmed)) return index.byId.get('coze');
+  if (/^元宝$/i.test(trimmed)) return index.byId.get('yuanbao');
+  if (/^通义灵码$/i.test(trimmed)) return index.byId.get('tongyi-lingma');
+  if (/^(?:天工\s*Agent|天工AI搜索)/i.test(trimmed)) return index.byId.get('skywork');
+  if (/^(?:Qwen\s*深入研究|通义千问（深度搜索）)/i.test(trimmed)) return index.byId.get('qwen-deep-research');
+  return undefined;
+}
+
 /** Resolve a single name or harness string to a canonical Product. */
 export function resolveProduct(
   index: ProductIndex,
   raw: string | null | undefined,
-  opts?: { fromHarness?: boolean },
+  opts?: { fromHarness?: boolean; benchmark?: string },
 ): Product | undefined {
   const trimmed = raw?.trim();
   if (!trimmed) return undefined;
-  // Explicit Chinese official web-product prefix seen on AgentCLUE ("ChatGPT官网(O4-mini-high)")
-  if (/^chatgpt官网/i.test(trimmed)) return index.byId.get('chatgpt');
+
+  const special = resolveSpecialProduct(index, trimmed);
+  if (special) return special;
+
+  const cleaned = stripProductSuffix(trimmed);
   const k = productKey(trimmed);
-  if (!k) return undefined;
+  const ck = cleaned !== trimmed ? productKey(cleaned) : k;
+  if (!k && !ck) return undefined;
+
   if (opts?.fromHarness) {
-    const direct = index.byHarnessKey.get(k);
+    if (opts.benchmark && USER_SUBMISSION_BOARDS.has(opts.benchmark)) return undefined;
+    // On pure STT/audio benchmarks (e.g. mu-bench Scribe-v2), bare "ElevenLabs" is the speech model provider, not ElevenLabs Agents
+    if (k === 'elevenlabs' && opts.benchmark === 'mu-bench') return undefined;
+    // Bare "Claude" / "Gemini" / "Grok" in harness column only mean consumer web apps on explicit consumer-app boards
+    if (k === 'claude' || k === 'gemini' || k === 'grok') {
+      if (opts.benchmark && CONSUMER_APP_HARNESS_BOARDS.has(opts.benchmark)) {
+        return index.byId.get(k === 'claude' ? 'claude-ai' : k === 'gemini' ? 'gemini-app' : 'grok-app');
+      }
+      return undefined;
+    }
+    const direct = index.byHarnessKey.get(k) ?? (ck ? index.byHarnessKey.get(ck) : undefined);
     if (direct) return direct;
-    // Match "Claude.ai (SharePoint ...)" or "Gemini — Gemini Deep Research..." variants in harness column
+    // Match compound product harness labels ("Claude.ai (SharePoint ...)", "Microsoft 365 Copilot ...", etc.)
     if (/^claude\.ai\b/i.test(trimmed)) return index.byId.get('claude-ai');
-    if (/^chatgpt\b/i.test(trimmed) && !/codex/i.test(trimmed)) return index.byId.get('chatgpt');
+    if (/^chatgpt\b/i.test(trimmed) && !/codex|dots|deep\s*research/i.test(trimmed)) return index.byId.get('chatgpt');
     if (/^gemini\s+deep\s+research\b/i.test(trimmed)) return index.byId.get('gemini-deep-research');
-    if (/^perplexity\b/i.test(trimmed) && !/sonar/i.test(trimmed)) return index.byId.get('perplexity');
+    if (/^gemini\s+business\b/i.test(trimmed)) return index.byId.get('gemini-app');
+    if (/^microsoft\s+365\s+copilot\b/i.test(trimmed)) return index.byId.get('microsoft-copilot');
+    if (/^anthropic\s+[—-]\s*managed\s+agents\b/i.test(trimmed)) return index.byId.get('anthropic-managed-agents');
+    if (/^perplexity\s+computer\b/i.test(trimmed)) return index.byId.get('perplexity-computer');
+    if (/^perplexity\b/i.test(trimmed) && !/sonar|decider|computer/i.test(trimmed)) return index.byId.get('perplexity');
+    if (/^parallel\b.*production\s+(?:api|harness)/i.test(trimmed)) return index.byId.get('parallel');
+    if (/^exa\b.*production\s+api/i.test(trimmed)) return index.byId.get('exa');
     return undefined;
   }
-  return index.byNameKey.get(k);
+
+  // Board-scoped bare "Muse" on personal-agent benchmarks (never on image-gen boards like gecko)
+  if (k === 'muse' && opts?.benchmark && PERSONAL_AGENT_BOARDS.has(opts.benchmark)) {
+    return index.byId.get('meta-muse');
+  }
+  // Explicit bare "Cursor" is unambiguous on non-competition boards (swe-qa, swe-rebench, superclue-coder, sol-execbench, qodo-code-review-benchmark)
+  if (k === 'cursor' || ck === 'cursor') return index.byId.get('cursor');
+
+  return index.byNameKey.get(k) ?? (ck ? index.byNameKey.get(ck) : undefined);
 }
 
-/** Resolve a full Score row to its canonical Product, guarding against Kaggle username collisions. */
+/** Resolve a full Score row to its canonical Product, guarding against Kaggle and open user-bot username collisions. */
 export function productForRow(
   index: ProductIndex,
   row: Pick<Score, 'benchmark' | 'model' | 'name' | 'harness' | 'product'>,
@@ -190,7 +251,7 @@ export function productForRow(
   }
   // 1. Check harness column first (highest precision: explicitly names the product wrapper around a model)
   if (row.harness) {
-    const byH = resolveProduct(index, row.harness, { fromHarness: true });
+    const byH = resolveProduct(index, row.harness, { fromHarness: true, benchmark: row.benchmark });
     if (byH) return byH;
   }
   // 2. Check hosted-product pseudo-models (chatgpt-agent, deep-research)
@@ -198,9 +259,13 @@ export function productForRow(
     const byModel = index.byId.get(PRODUCT_MODEL_IDS[row.model]);
     if (byModel) return byModel;
   }
-  // 3. Check unlisted entry name, excluding Kaggle competition user-handle leaderboards
-  if (!row.model && row.name && !isKaggleCompetitionBoard(board)) {
-    const byN = resolveProduct(index, row.name, { fromHarness: false });
+  // 3. Check unlisted entry name, excluding Kaggle competition and open user-submission bot leaderboards
+  if (!row.model && row.name && !isKaggleCompetitionBoard(board) && !USER_SUBMISSION_BOARDS.has(row.benchmark)) {
+    // On FinSearchComp, "DouBao" / "DouBao-Thinking" with harness "Web-based products" is the hosted Doubao app (not API)
+    if (row.harness && /^web[- ]based products$/i.test(row.harness.trim()) && /^doubao/i.test(row.name.trim())) {
+      return index.byId.get('doubao');
+    }
+    const byN = resolveProduct(index, row.name, { fromHarness: false, benchmark: row.benchmark });
     if (byN) return byN;
   }
   return undefined;

@@ -4,6 +4,7 @@
 import type { Score } from '../lib/types.ts';
 import ModelName from './ModelName.astro';
 import { modelById, sourceLabel, isClaim, isRerun, entryLabel, LEADERBOARDS, intervalName } from '../lib/data.ts';
+import { isKaggleCompetitionBoard } from '../lib/product-analytics.ts';
 import { labColor, agentTint } from '../lib/palette.ts';
 import { score as fmt, monthYear } from '../lib/format.ts';
 import { niceMax, ratingFloor } from '../lib/scale.ts';
@@ -54,7 +55,17 @@ const mark = (s: Score) => (s.info?.verified && LEADERBOARDS[s.benchmark]?.verif
       <li {...frontierAttrs(s.model)} class:list={{ hi: !!s.model && s.model === highlight, later: more && i >= limit }}>
         <span class="rk num">{i + 1}</span>
         <span class="who">
-          <ModelName id={s.model} setting={s.setting} name={s.name} system={s.system} models={s.info?.models} verified={mark(s)} />
+          <ModelName
+            id={s.model}
+            setting={s.setting}
+            name={s.name}
+            system={s.system}
+            product={s.product}
+            harness={s.harness}
+            models={s.info?.models}
+            verified={mark(s)}
+            kaggleCompetition={isKaggleCompetitionBoard(LEADERBOARDS[s.benchmark])}
+          />
         </span>
         <span class="track" data-tv={fmt(s.value, unit)} data-tn={`${entryLabel(s)}${s.setting && s.setting !== 'unknown' ? ` (${s.setting})` : ''}`} data-ts={`${src(s)}${s.date ? `, ${monthYear(s.date)}` : ''}${whisker(s) ? `\n\n${whisker(s)!.text}` : ''}`} style={whisker(s) ? `--past:${whisker(s)!.past.toFixed(2)}%` : undefined}>
           <span class:list={['fill', { claim: isClaim(s), rerun: isRerun(s) }]} style={`width:${w(s.value)};background-color:${fill(s)}`} />
@@ -73,7 +84,7 @@ const mark = (s: Score) => (s.info?.verified && LEADERBOARDS[s.benchmark]?.verif
         <li class="hi">
           <span class="rk num">{hi + 1}</span>
           <span class="who">
-            <ModelName id={extra.model} setting={extra.setting} />
+            <ModelName id={extra.model} setting={extra.setting} product={extra.product} />
           </span>
           <span class="track">
             <span class:list={['fill', { claim: isClaim(extra), rerun: isRerun(extra) }]} style={`width:${w(extra.value)};background-color:${labColor(modelById.get(extra.model)?.lab)}`} />

@@ -1,0 +1,100 @@
+---
+// A brand mark for any product, personal agent, harness, agent system, unlisted entry or lab.
+// Resolves custom marks in public/marks/ first, then maker lab marks in public/labs/, then an
+// explicit lab prop, falling back to a circular initial matching LabMark pixel-for-pixel.
+import { resolveSiteEntityMark } from '../lib/entity-marks-runtime.ts';
+import { labColor } from '../lib/palette.ts';
+
+interface Props {
+  product?: string | null;
+  harness?: string | null;
+  system?: string | null;
+  name?: string | null;
+  lab?: string | null;
+  size?: number;
+  class?: string;
+  /** Display label for tooltip and circular initial fallback when no mark matches. */
+  label?: string | null;
+  /** True on Kaggle competition boards so competitor user handles never match brand marks. */
+  kaggleCompetition?: boolean;
+}
+
+const {
+  product,
+  harness,
+  system,
+  name,
+  lab,
+  size = 18,
+  class: cls = '',
+  label,
+  kaggleCompetition = false,
+} = Astro.props;
+
+const resolved = resolveSiteEntityMark({ product, harness, system, name, lab, label, kaggleCompetition });
+// Lab marks carry --lc so table rows tint mono lab marks with their lab color, matching LabMark.
+// Custom mono entity marks omit --lc so they stay crisp theme-following var(--ink).
+const lc = resolved.lab ? `;--lc:${labColor(resolved.lab)}` : '';
+const initial = resolved.title.trim().slice(0, 1);
+---
+
+{
+  resolved.kind === 'color' && resolved.src && (
+    <img
+      class:list={['mark', { rounded: resolved.rounded }, cls]}
+      src={resolved.src}
+      width={size}
+      height={size}
+      alt=""
+      title={resolved.title}
+      decoding="async"
+    />
+  )
+}
+{
+  resolved.kind === 'mono' && resolved.src && (
+    <span
+      class:list={['mark mask', cls]}
+      style={`--s:${size}px;--m:url(${resolved.src})${lc}`}
+      title={resolved.title}
+      aria-hidden="true"
+    />
+  )
+}
+{
+  resolved.kind === 'none' && (
+    <span class:list={['mark initial', cls]} style={`--s:${size}px`} title={resolved.title} aria-hidden="true">
+      {initial}
+    </span>
+  )
+}
+
+<style>
+  .mark {
+    display: inline-block;
+    flex: none;
+  }
+  img.mark {
+    object-fit: contain;
+  }
+  .rounded {
+    border-radius: 3px;
+  }
+  .mask {
+    width: var(--s);
+    height: var(--s);
+    background: var(--ink);
+    -webkit-mask: var(--m) center / contain no-repeat;
+    mask: var(--m) center / contain no-repeat;
+  }
+  .initial {
+    display: inline-grid;
+    place-items: center;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--ink-3);
+    font: 600 calc(var(--s) * 0.55) / 1 var(--sans);
+  }
+</style>

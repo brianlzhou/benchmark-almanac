@@ -271,7 +271,7 @@ export interface Harness {
 }
 
 /** What kind of hosted AI product an entry in data/products.json represents. */
-export type ProductKind = 'assistant' | 'deep-research' | 'coding-ide' | 'general-agent' | 'search';
+export type ProductKind = 'assistant' | 'personal-agent' | 'deep-research' | 'coding-ide' | 'general-agent' | 'search';
 
 /** How transparently a hosted product exposes its underlying model(s). */
 export type ProductBacking = 'opaque' | 'routed' | 'selectable' | 'fixed-lab';

@@ -4,7 +4,8 @@
 //   /search-words.json  the key words of each benchmark's description, one string per row of the first
 //                       file, loaded after it so words like "chess" or "OpenUSD" also find benchmarks
 // Both carry the same version key, so the browser never pairs words with the rows of another build.
-import { benchmarks, labs, labById, featuredModels, cardScores, leaderboardScores, epochScores, collectedScores, cards, systemCards } from './data.ts';
+import { benchmarks, harnesses, labs, labById, featuredModels, products, cardScores, leaderboardScores, epochScores, collectedScores, cards, systemCards } from './data.ts';
+import { HARNESS_KIND_LABEL, PRODUCT_KIND_LABEL, PRODUCT_TOOL_LABEL } from './entity-detail.ts';
 import { AREAS, CATEGORY_NAMES, SUBCATEGORIES, areaOf } from './taxonomy.ts';
 import { monthYear } from './format.ts';
 import { facetWords, VIEWS } from './facets.ts';
@@ -95,6 +96,22 @@ export function searchIndex() {
   }
   for (const l of labs.filter((l) => labPages.has(l.id)))
     rows.push([l.name, `/labs/${l.id}/`, 'l', n(featuredModels.filter((m) => m.lab === l.id).length, 'model', 'models'), (l.aliases ?? []).join(' | '), 9, '']);
+  for (const p of products) {
+    const lab = labById.get(p.maker);
+    const maker = lab?.name ?? p.maker;
+    const kind = PRODUCT_KIND_LABEL[p.kind] ?? 'Product';
+    const alts = [...new Set([...p.aliases, ...(p.harnessAliases ?? [])])].filter((a) => norm(a) !== norm(p.name));
+    const more = words('product hosted', kind, maker, p.note, ...(p.tools ?? []).map((t) => PRODUCT_TOOL_LABEL[t] ?? t), ...(lab?.aliases ?? [])).join(' ');
+    rows.push([p.name, `/products/${p.id}/`, 'p', `${kind}, ${maker}`, alts.join(' | '), 7.5, more]);
+  }
+  for (const h of harnesses) {
+    const lab = labById.get(h.maker);
+    const maker = lab?.name ?? h.maker;
+    const kind = HARNESS_KIND_LABEL[h.kind] ?? 'Harness';
+    const alts = [...new Set(h.aliases)].filter((a) => norm(a) !== norm(h.name));
+    const more = words('harness scaffold agent', kind, maker, ...(lab?.aliases ?? [])).join(' ');
+    rows.push([h.name, `/harnesses/${h.id}/`, 'p', `${kind}, ${maker}`, alts.join(' | '), 7.5, more]);
+  }
   for (const a of AREAS.filter((a) => a.id !== 'other')) rows.push([a.name, `/benchmarks/?area=a:${a.id}`, 'c', 'Area', '', 8, words(a.question).join(' ')]);
   // saved views (data/views.json), named filters over the facets
   for (const v of VIEWS) rows.push([v.name, `/views/${v.id}/`, 'c', 'View', '', 8, words(v.note).join(' ')]);

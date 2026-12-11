@@ -2,7 +2,9 @@
 // values, and short texts follow the house style. Exits 1 on any error.
 //
 // usage: node scripts/check-data.ts
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
 import { checkMeasureTables } from '../src/lib/measure-tables.ts';
@@ -37,7 +39,7 @@ const CHANGE_KINDS = new Set(['regrade', 'grader', 'subset', 'harness', 'scoring
 const HARNESS_SCOPES = new Set(['agent-harness', 'eval-framework', 'meta-leaderboard']);
 const HARNESS_KINDS = new Set(['reference', 'agent', 'eval-framework']);
 const PRODUCT_SCOPES = new Set(['product-only', 'mixed']);
-const PRODUCT_KINDS = new Set(['assistant', 'deep-research', 'coding-ide', 'general-agent', 'search']);
+const PRODUCT_KINDS = new Set(['assistant', 'personal-agent', 'deep-research', 'coding-ide', 'general-agent', 'search']);
 const PRODUCT_BACKINGS = new Set(['opaque', 'routed', 'selectable', 'fixed-lab']);
 const PRODUCT_TOOLS = new Set(['web-search', 'code-exec', 'browser', 'files', 'memory', 'connectors', 'ide']);
 const GYM_KINDS = new Set(['simulator', 'agent-sandbox', 'env-hub']);
@@ -604,6 +606,40 @@ const launchPostIds = new Set<string>();
       if (!date(r.reviewed)) fail(`epoch-reviews.json: ${id} needs the review's date`);
       if (typeof r.summary !== 'string' || r.summary.length < 40) fail(`epoch-reviews.json: ${id} needs Epoch's summary`);
     } else if (r.verdict !== 'not-enough-info') fail(`epoch-reviews.json: ${id} is ${String(r.verdict)} but links no review`);
+  }
+}
+
+// Brand marks (src/lib/marks.ts): every referenced lab and entity SVG exists on disk, and every entity mark
+// is documented in public/marks/LICENSE. Guarded by existsSync so isolated data-only copies (accept.test.ts) pass.
+{
+  const repoRoot = resolve(import.meta.dirname, '..');
+  const marksTs = join(repoRoot, 'src', 'lib', 'marks.ts');
+  const labsDir = join(repoRoot, 'public', 'labs');
+  const marksDir = join(repoRoot, 'public', 'marks');
+  if (existsSync(marksTs) && existsSync(labsDir)) {
+    const { COLOR_MARKS, MONO_MARKS, ENTITY_MARKS } = (await import(pathToFileURL(marksTs).href)) as {
+      COLOR_MARKS: Set<string>;
+      MONO_MARKS: Set<string>;
+      ENTITY_MARKS: readonly { id: string; file: string }[];
+    };
+    for (const id of COLOR_MARKS) {
+      if (!existsSync(join(labsDir, `${id}-color.svg`))) fail(`marks.ts: missing public/labs/${id}-color.svg`);
+    }
+    for (const id of MONO_MARKS) {
+      if (!existsSync(join(labsDir, `${id}.svg`))) fail(`marks.ts: missing public/labs/${id}.svg`);
+    }
+    if (ENTITY_MARKS.length > 0) {
+      const licensePath = join(marksDir, 'LICENSE');
+      const licenseText = existsSync(licensePath) ? readFileSync(licensePath, 'utf8') : '';
+      if (!licenseText) fail('marks.ts: missing public/marks/LICENSE');
+      const seen = new Set<string>();
+      for (const m of ENTITY_MARKS) {
+        if (seen.has(m.id)) fail(`marks.ts: duplicate entity mark id ${m.id}`);
+        seen.add(m.id);
+        if (!existsSync(join(marksDir, m.file))) fail(`marks.ts: missing public/marks/${m.file}`);
+        if (licenseText && !licenseText.includes(m.file)) fail(`public/marks/LICENSE: missing attribution for ${m.file}`);
+      }
+    }
   }
 }
 

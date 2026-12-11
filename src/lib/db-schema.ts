@@ -252,7 +252,7 @@ export const TABLES: Table[] = [
       c('id', 'TEXT', 'Product id.', true),
       c('name', 'TEXT', 'Canonical product name.'),
       c('maker', 'TEXT', 'Lab id (labs.id) when a lab makes it, otherwise the company name.'),
-      c('kind', 'TEXT', 'assistant, deep-research, coding-ide, general-agent or search.'),
+      c('kind', 'TEXT', 'assistant, personal-agent, deep-research, coding-ide, general-agent or search.'),
       c('backing', 'TEXT', 'opaque, routed, selectable or fixed-lab.'),
       c('tools', 'TEXT', 'Bundled capabilities, as a JSON array.'),
       c('harness_id', 'TEXT', 'Companion harness id (harnesses.id) when the product also ships a CLI scaffold.'),

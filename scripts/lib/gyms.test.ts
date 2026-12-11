@@ -86,7 +86,7 @@ test('real data/gyms.json has valid cross-links to data/benchmarks.json and cove
 
   const rows = computeGymRows({ gyms, benchmarks, boards: lb.boards, github: gh, areaOf: (c) => c ?? 'other' });
   const summary = computeGymSummary(rows);
-  assert.ok(summary.totalGyms >= 35, `expected >= 35 gyms, got ${summary.totalGyms}`);
+  assert.ok(summary.totalGyms >= 90, `expected >= 90 gyms, got ${summary.totalGyms}`);
   assert.equal(summary.domainsCovered, 9);
-  assert.ok(summary.linkedBenchmarksTotal >= 100, `expected >= 100 linked benchmarks, got ${summary.linkedBenchmarksTotal}`);
+  assert.ok(summary.linkedBenchmarksTotal >= 250, `expected >= 250 linked benchmarks, got ${summary.linkedBenchmarksTotal}`);
 });

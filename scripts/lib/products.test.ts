@@ -142,7 +142,7 @@ test('computeProductVsApiLifts, scorecard and evals compute paired lifts and ran
   assert.equal(trend.annual.find((y) => y.year === '2026')?.productEvals, 2);
 });
 
-test('real data/products.json has zero empty stubs and matches live leaderboards cleanly', () => {
+test('real data/products.json has zero empty stubs, covers personal-agent kind, and blocks false positives', () => {
   const products = readJson<Product[]>(dataPath('products.json'));
   const benchmarks = readJson<Benchmark[]>(dataPath('benchmarks.json'));
   const models = readJson<Model[]>(dataPath('models.json'));
@@ -152,13 +152,36 @@ test('real data/products.json has zero empty stubs and matches live leaderboards
     ...lb.rows.map((r) => ({ benchmark: r[0], model: r[1], setting: r[2], harness: r[3], value: r[4], date: r[5], info: r[9], source: 'leaderboard' as const, unit: '%' })),
     ...(lb.others ?? []).map((r) => ({ benchmark: r[0], model: '', name: r[1], setting: r[2], harness: r[3], value: r[4], date: r[5], info: r[9], source: 'leaderboard' as const, unit: '%' })),
   ];
+  assert.ok(products.length >= 100, `expected >= 100 products, got ${products.length}`);
+  const personalAgents = products.filter((p) => p.kind === 'personal-agent');
+  assert.ok(personalAgents.length >= 15, `expected >= 15 personal-agent products, got ${personalAgents.length}`);
+  assert.equal(products.find((p) => p.id === 'meta-muse')?.kind, 'personal-agent');
+  assert.equal(products.find((p) => p.id === 'meta-ai')?.kind, 'assistant');
+  assert.equal(products.find((p) => p.id === 'grok-bot')?.kind, 'personal-agent');
+  assert.equal(products.find((p) => p.id === 'grok-app')?.kind, 'assistant');
+  assert.equal(products.find((p) => p.id === 'chatgpt-dots')?.kind, 'personal-agent');
+  assert.equal(products.find((p) => p.id === 'claude-duet')?.kind, 'personal-agent');
+  assert.equal(products.find((p) => p.id === 'gemini-spark')?.kind, 'personal-agent');
+
+  const idx = buildProductIndex(products);
   const sc = computeProductScorecard({ benchmarks, models, labs, products, boards: lb.boards, rows, areaOf: (c) => c ?? 'other' });
   const empty = sc.filter((p) => p.benchmarksCovered === 0);
   assert.deepEqual(empty.map((p) => p.id), []);
+
   // Ensure Kaggle essay competition competitor "Devin" is not credited to Cognition Devin
   const devin = sc.find((p) => p.id === 'devin')!;
   assert.equal(devin.sampleBenchmarks.some((b) => b.id === 'asap-essay-scoring-2'), false);
   // Ensure METR hcast "duet" scaffold is not credited to Claude Duet
   const duet = sc.find((p) => p.id === 'claude-duet')!;
   assert.equal(duet.sampleBenchmarks.some((b) => b.id === 'hcast'), false);
+  // Ensure GTO Wizard poker bot "harvey" is not credited to Harvey Legal AI
+  assert.equal(productForRow(idx, { benchmark: 'gto-wizard-benchmark', model: '', name: 'harvey', harness: null }, lb.boards['gto-wizard-benchmark']), undefined);
+  // Ensure GLEE user negotiation bot "gamma" is not credited to Gamma presentation app
+  assert.equal(productForRow(idx, { benchmark: 'glee', model: '', name: 'gamma', harness: 'gamma' }, lb.boards['glee']), undefined);
+  // Ensure image-generation model "Muse" on gecko is not credited to Meta Muse, while personal-agent-bench-micro1 "Muse" IS
+  assert.equal(productForRow(idx, { benchmark: 'gecko', model: '', name: 'Muse', harness: null }, lb.boards['gecko']), undefined);
+  assert.equal(productForRow(idx, { benchmark: 'personal-agent-bench-micro1', model: '', name: 'Muse', harness: null }, lb.boards['personal-agent-bench-micro1'])?.id, 'meta-muse');
+  // Ensure bare "claude" harness on coding CLI boards is not credited to Claude.ai web app, while Daloopa IS
+  assert.equal(productForRow(idx, { benchmark: 'ts-bench-v1', model: 'glm-4-6', harness: 'claude' }, lb.boards['ts-bench-v1']), undefined);
+  assert.equal(productForRow(idx, { benchmark: 'daloopa-financial-retrieval', model: 'claude-opus-4-1', harness: 'Claude' }, lb.boards['daloopa-financial-retrieval'])?.id, 'claude-ai');
 });
