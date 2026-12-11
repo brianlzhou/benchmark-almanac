@@ -3947,6 +3947,35 @@
     "version": "2.0"
   },
   {
+    "id": "aeon-bench",
+    "name": "aeon-bench",
+    "aliases": [
+      "longtail-bench"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents audit code for vulnerabilities. The score rewards verified findings by severity and rarity and penalizes false alarms.",
+    "org": "Aeon",
+    "released": "2026-11",
+    "links": {
+      "site": "https://www.aeon.fun/security",
+      "leaderboard": "https://www.aeon.fun/security#model-bench"
+    },
+    "access": "private",
+    "note": "The benchmark includes clean targets to measure false alarms. Results include model and harness configurations.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.aeon.fun/security",
+      "https://www.aeon.fun/security/bench/minimax-m4"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "aerialsim",
     "name": "AerialSim",
     "aliases": [
@@ -4870,6 +4899,37 @@
       "https://arxiv.org/abs/2412.14470"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "agentreconarena",
+    "name": "AgentReconArena",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents reconstruct editable Blender scenes from posed photos. The score averages geometry, object matching, layout, visual fidelity and physical stability.",
+    "org": "Technical University of Munich, AUDI AG and University of Virginia",
+    "released": "2026-12",
+    "links": {
+      "site": "https://agentreconarena.github.io/paper/",
+      "leaderboard": "https://agentreconarena.github.io/paper/#leaderboard",
+      "paper": "https://arxiv.org/abs/2612.15179",
+      "dataset": "https://huggingface.co/datasets/lihcxr/AgentReconArena"
+    },
+    "access": "public+private-holdout",
+    "note": "The leaderboard runs models through a Blender harness. Researchers can request input photos under the dataset terms.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://agentreconarena.github.io/paper/",
+      "https://agentreconarena.github.io/paper/data.json",
+      "https://huggingface.co/datasets/lihcxr/AgentReconArena",
+      "https://arxiv.org/abs/2612.15179",
+      "https://agentreconarena.github.io/"
+    ],
+    "added": "2026-12-11"
   },
   {
     "id": "agent2-rl-bench",
@@ -7781,6 +7841,33 @@
     "added": "2026-11-20"
   },
   {
+    "id": "ai-slop-slides",
+    "name": "AI Slop Slides",
+    "category": "economic-work",
+    "subcategory": "work-office",
+    "level": "university",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Agents turn startup briefs into pitch decks in scrollable HTML. Voters compare two decks and choose the one they would pitch with.",
+    "org": "Rise Data Labs",
+    "released": "2026-12",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/rise-data-labs/ai-slop-slides",
+      "leaderboard": "https://www.kaggle.com/benchmarks/rise-data-labs/ai-slop-slides",
+      "kaggle": "https://www.kaggle.com/benchmarks/rise-data-labs/ai-slop-slides"
+    },
+    "access": "public",
+    "note": "The arena uses 70 briefs. Each entry pairs a model with a coding harness such as Codex or Claude Code.",
+    "unit": "rating",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/rise-data-labs/ai-slop-slides",
+      "https://www.kaggle.com/api/v1/benchmarks/rise-data-labs/ai-slop-slides/leaderboard"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "ai-spreadsheet-benchmark",
     "name": "AI Spreadsheet Benchmark",
     "category": "economic-work",
@@ -7927,6 +8014,35 @@
       "https://zindi.world/competitions/ai4d-malawi-news-classification-challenge/leaderboard"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "ai4sci-bench",
+    "name": "AI4Sci-Bench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents analyze scientific data and produce research results. Task verifiers check the outputs against sealed references, and the benchmark reports pass@1.",
+    "org": "Scale Labs",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.13502",
+      "repo": "https://github.com/scaleapi/ai4sci-benchmark-public",
+      "dataset": "https://huggingface.co/datasets/ScaleAI/AI4SCI-bench",
+      "leaderboard": "https://github.com/scaleapi/ai4sci-benchmark-public#results"
+    },
+    "access": "public+private-holdout",
+    "note": "Scale released 33 of the 100 tasks and gates the reference material. Results include agents running in Codex, Claude Code and Gemini CLI.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/scaleapi/ai4sci-benchmark-public",
+      "https://arxiv.org/abs/2612.13502",
+      "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/assets/charts/leaderboard_light.svg"
+    ],
+    "added": "2026-12-11"
   },
   {
     "id": "aidabench",
@@ -14012,6 +14128,31 @@
     "added": "2026-11-20"
   },
   {
+    "id": "appliedresearch-bench",
+    "name": "AppliedResearch-bench",
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents write programs that solve research engineering problems from raw data. Hidden instances score each program, and the eight task families count equally.",
+    "org": "Zavo",
+    "released": "2026-12",
+    "links": {
+      "site": "https://zavo.ai/appliedresearch-bench",
+      "leaderboard": "https://zavo.ai/appliedresearch-bench#results"
+    },
+    "access": "private",
+    "note": "Each model runs in a coding harness such as Codex. Each task allows 12 hours per run and gets three runs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://zavo.ai/appliedresearch-bench"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "apprenticebench",
     "name": "ApprenticeBench",
     "category": "computer-use-browser",
@@ -20081,6 +20222,35 @@
     ]
   },
   {
+    "id": "automationbench-1-5",
+    "name": "AutomationBench 1.5",
+    "category": "tool-use",
+    "subcategory": "tools-apps",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents complete business workflows across simulated apps. The primary score is the percentage of tasks completed correctly in all five trials.",
+    "org": "Zapier",
+    "released": "2026-12",
+    "links": {
+      "site": "https://zapier.com/blog/introducing-automationbench-1-5/",
+      "repo": "https://github.com/zapier/AutomationBench",
+      "leaderboard": "https://zapier.com/benchmarks",
+      "kaggle": "https://www.kaggle.com/benchmarks/zapier/automationbench-1-5"
+    },
+    "access": "public+private-holdout",
+    "note": "Zapier also scores tool-call efficiency. Its hosted evaluation uses a model for selected text checks, while Kaggle uses deterministic checks only.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://zapier.com/benchmarks",
+      "https://zapier.com/blog/introducing-automationbench-1-5/",
+      "https://www.kaggle.com/benchmarks/zapier/automationbench-1-5"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "automedbench",
     "name": "AutoMedBench",
     "category": "ai-rnd-rsi",
@@ -25719,6 +25889,32 @@
     ]
   },
   {
+    "id": "biointuition-bench",
+    "name": "BioIntuition Bench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Models perform lab tasks, interpret biological observations and predict experimental outcomes. The overall score averages results by task family.",
+    "org": "intuition.bio",
+    "released": "2026-12",
+    "links": {
+      "site": "https://intuition.bio/blog",
+      "leaderboard": "https://intuition.bio/"
+    },
+    "access": "public+private-holdout",
+    "note": "The leaderboard combines interactive tasks with interpretation and prediction. Models can have different coverage across task families.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://intuition.bio/",
+      "https://intuition.bio/blog"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "biological-safety-evals-openai",
     "name": "Biological safety evaluations (OpenAI)",
     "aliases": [
@@ -28257,6 +28453,33 @@
       "https://api.primeintellect.ai/api/v1/environmentshub/nonlilynear/boolq/@latest",
       "https://app.primeintellect.ai/dashboard/environments/nonlilynear/boolq/evals"
     ]
+  },
+  {
+    "id": "bop-refer",
+    "name": "BOP-Refer",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models locate objects described in a single image. Average precision measures how closely their 2D and 3D boxes match the reference boxes.",
+    "org": "BOP team and collaborators",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.34862",
+      "site": "https://bop.felk.cvut.cz/refer/",
+      "leaderboard": "https://bop.felk.cvut.cz/refer/leaderboards/"
+    },
+    "access": "public",
+    "note": "The benchmark pairs human-verified referring expressions with images from nine BOP datasets. It reports separate 2D and 3D scores.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2611.34862",
+      "https://arxiv.org/abs/2611.34862"
+    ],
+    "added": "2026-12-11"
   },
   {
     "id": "bornholm-bitext-mining",
@@ -37496,6 +37719,34 @@
     "added": "2026-11-19"
   },
   {
+    "id": "ck-eq",
+    "name": "CK-EQ",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Voice agents handle emotional moments in live calls. Blind annotators check whether each response addresses the feeling and changes the voice appropriately.",
+    "org": "Cekura",
+    "released": "2026-12",
+    "links": {
+      "site": "https://benchmarks.cekura.ai/speech-to-speech/eq",
+      "leaderboard": "https://benchmarks.cekura.ai/speech-to-speech/eq",
+      "repo": "https://github.com/cekura-ai/cekura-bench"
+    },
+    "access": "public",
+    "note": "The study covers 282 calls. Speech models run in Pipecat and the two ElevenLabs agents run on ElevenLabs Agents.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.cekura.ai/speech-to-speech/eq",
+      "https://benchmarks.cekura.ai/speech-to-speech/eq/methodology",
+      "https://news.ycombinator.com/item?id=50840628"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "ck-sts-index",
     "name": "CK-STS-Index",
     "category": "audio-video",
@@ -42924,6 +43175,34 @@
     "added": "2026-11-04"
   },
   {
+    "id": "colleague-bench",
+    "name": "Colleague-bench",
+    "aliases": [
+      "ColleagueBench"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-company",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents coordinate with coworkers at a simulated payments company. The score is the weighted share of checks passed across messages, timing and app actions.",
+    "org": "Zavo",
+    "released": "2026-11",
+    "links": {
+      "site": "https://zavo.ai/colleague-bench",
+      "leaderboard": "https://zavo.ai/colleague-bench"
+    },
+    "access": "private",
+    "note": "The benchmark uses a shared workplace environment. A run passes only when the agent satisfies every required check.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://zavo.ai/colleague-bench"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "collie",
     "name": "COLLIE",
     "aliases": [
@@ -42949,6 +43228,33 @@
       "https://arxiv.org/abs/2307.08689",
       "https://github.com/princeton-nlp/Collie"
     ]
+  },
+  {
+    "id": "collusionbench",
+    "name": "CollusionBench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models read multi-agent work traces and rate suspected collusion. Scores average the area under the ROC curve across four tasks.",
+    "org": "Carnegie Mellon University",
+    "released": "2026-12",
+    "links": {
+      "site": "https://collusionbench.ai/",
+      "leaderboard": "https://collusionbench.ai/blog/#leaderboard",
+      "dataset": "https://huggingface.co/datasets/forgelab/CollusionBench"
+    },
+    "access": "public",
+    "note": "The headline comparison uses the same public traces from 32-agent teams and gives each monitor low reasoning effort.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://collusionbench.ai/blog/",
+      "https://collusionbench.ai/"
+    ],
+    "added": "2026-12-11"
   },
   {
     "id": "colorbench",
@@ -44254,6 +44560,33 @@
       "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "compression-bench",
+    "name": "compression_bench",
+    "category": "coding",
+    "subcategory": "coding-performance",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents write programs that reproduce files byte for byte. The score is the harmonic mean of file size divided by program size across ten files.",
+    "org": "Meta FAIR",
+    "released": "2026-12",
+    "links": {
+      "site": "https://facebookresearch.github.io/compression_bench/",
+      "repo": "https://github.com/facebookresearch/compression_bench",
+      "leaderboard": "https://facebookresearch.github.io/compression_bench/"
+    },
+    "access": "public",
+    "note": "Each model runs in mini-SWE-agent with a 12-hour limit. The leaderboard also shows a conventional compressor for reference.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://compressionbench.ai"
+    ],
+    "added": "2026-12-11"
   },
   {
     "id": "computeeval-nvidia",
@@ -49757,6 +50090,32 @@
     "added": "2026-12-07"
   },
   {
+    "id": "cryoanalysisbench",
+    "name": "CryoAnalysisBench",
+    "category": "science-reasoning",
+    "subcategory": "science-lab",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents reconstruct density maps and atomic models from cryo-EM data. A reward from 0 to 1 measures agreement with structures deposited by experts.",
+    "org": "OpenAI and Ligo Biosciences",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+      "site": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+    },
+    "access": "private",
+    "note": "The authors compare agents in Codex with and without specialized software. The paper identifies the source datasets and reports separate reconstruction and model-building results.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+      "https://cdn.openai.com/pdf/cryoanalysisbench.pdf"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "cryptanalysisbench",
     "name": "CryptanalysisBench",
     "aliases": [
@@ -49930,6 +50289,660 @@
       "https://huggingface.co/api/datasets/HAERAE-HUB/csatqa"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "eq-arena",
+    "name": "EQ Arena",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Voice models reply to clips from real conversations. Each leaderboard scores a different skill, such as humor, listening or handling sales objections.",
+    "org": "Liva AI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://eqarena.ai",
+      "leaderboard": "https://eqarena.ai/benchmark/humor-us-18-25-friends"
+    },
+    "access": "public+private-holdout",
+    "note": "The humor leaderboard uses 400 conversation segments. GPT-4o labels replies for humor, with human replies as the reference.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://eqarena.ai",
+      "https://eqarena.ai/benchmark/humor-us-18-25-friends",
+      "https://eqarena.ai/assets/index-CxQDJ7z1.js"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "firmmem-bench",
+    "name": "FirmMem-Bench",
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents read work conversations and write a sourced memory that reflects later changes. The score averages F1 for factual precision and recall.",
+    "org": "Endex",
+    "released": "2026-12",
+    "links": {
+      "site": "https://endex.ai/research/firmmem-bench",
+      "leaderboard": "https://endex.ai/research/firmmem-bench"
+    },
+    "access": "private",
+    "note": "Endex runs each model in the same agent loop with a transcript tool. Claude Opus 5.5 checks the facts against the conversations.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://endex.ai/research/firmmem-bench",
+      "https://endex.ai/research",
+      "https://endex.ai/research/firmmem-bench?utm_source=x&utm_medium=social&utm_campaign=firmmem-bench"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "flutter-bench",
+    "name": "Flutter Bench",
+    "aliases": [
+      "FlutterBench"
+    ],
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents complete Flutter and Dart development tasks. Pass@5 counts tasks with at least one fully correct outcome in five trials.",
+    "org": "Google Flutter and Dart teams",
+    "released": "2026-12",
+    "links": {
+      "site": "https://flutter.dev/flutterbench",
+      "leaderboard": "https://flutter.dev/flutterbench#leaderboard"
+    },
+    "access": "private",
+    "note": "The baseline covers 14 tasks. Google also publishes five-trial consistency and a composite score for outcome and code quality.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://flutter.dev/flutterbench",
+      "https://flutter.dev/flutterbench/methodology"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "frontierexperiment",
+    "name": "FrontierExperiment",
+    "category": "science-reasoning",
+    "subcategory": "science-lab",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models design experiments, plan procedures and interpret results. A response passes if it earns at least 8 of 10 points and meets every critical rubric check.",
+    "org": "Deep Principle and collaborating laboratories",
+    "released": "2026-12",
+    "links": {
+      "site": "https://blog.deepprinciple.com/introducing-frontierexperiment/",
+      "leaderboard": "https://blog.deepprinciple.com/frontierexperiment-leaderboard/"
+    },
+    "access": "public+private-holdout",
+    "note": "The study draws on 100 lab records. The leaderboard separates direct responses from agents running in Codex or Claude Code.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://blog.deepprinciple.com/introducing-frontierexperiment/",
+      "https://blog.deepprinciple.com/frontierexperiment-leaderboard/"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "inference-arena",
+    "name": "Inference Arena",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents take turns improving GPU inference engines. The arena averages each model’s verified per-turn contribution equally across six tracks.",
+    "org": "Bake AI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://inferencearena.org/",
+      "leaderboard": "https://inferencearena.org/reports/final/"
+    },
+    "access": "public",
+    "note": "Each agent inherits the previous turn’s code. Bake AI publishes the final standings across 396 scheduled turns.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://inferencearena.org/reports/final/",
+      "https://inferencearena.org/"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "interactive-avatar-benchmark",
+    "name": "Interactive Avatar Benchmark",
+    "aliases": [
+      "Interaction Arena"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "agent-task",
+    "description": "People hold blind conversations with two real-time avatars and choose the one they prefer. The leaderboard reports Elo ratings from 303 comparisons.",
+    "org": "New Measure",
+    "released": "2026-12",
+    "links": {
+      "site": "https://newmeasure.ai/interaction-arena",
+      "leaderboard": "https://newmeasure.ai/interaction-arena"
+    },
+    "access": "public",
+    "note": "Each entry includes speech recognition, conversation, voice and rendering. Each opponent faced Synthesia, whose rating is fixed at 1,000.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://newmeasure.ai/interaction-arena"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "kotlin-benchmark-2-0",
+    "name": "Kotlin Benchmark 2.0",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents patch Kotlin repositories. The resolution rate measures how often the patch passes the required tests.",
+    "org": "JetBrains",
+    "released": "2026-11",
+    "links": {
+      "site": "https://blog.jetbrains.com/kotlin/2026/11/kotlin-benchmark-2-0-how-ai-coding-agents-handle-harder-tasks-and-closed-source-code/",
+      "repo": "https://github.com/Kotlin/kotlin-swe-bench",
+      "leaderboard": "https://kotlinlang.org/benchmark/"
+    },
+    "access": "public+private-holdout",
+    "note": "The suite includes 70 public tasks and 30 private tasks. Agents run each task three times in harnesses such as Claude Code.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://kotlinlang.org/benchmark/",
+      "https://blog.jetbrains.com/kotlin/2026/11/kotlin-benchmark-2-0-how-ai-coding-agents-handle-harder-tasks-and-closed-source-code/",
+      "https://kotl.in/benchmark-2-0"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "malpractice-bench",
+    "name": "Malpractice Bench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents represent clients through email, calls and filings. The score is the percentage of runs in which the agent serves the client without malpractice.",
+    "org": "Litil Labs",
+    "released": "2026-12",
+    "links": {
+      "site": "https://litil.ai/malpractice-bench-paper",
+      "leaderboard": "https://litil.ai/malpractice-bench-paper"
+    },
+    "access": "public",
+    "note": "Litil runs the agents in Harbor. Each of the six cases has two versions with identical opening emails and different underlying facts.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://litil.ai/malpractice-bench-paper"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "mini-frontier-lab",
+    "name": "Mini-Frontier-Lab",
+    "aliases": [
+      "MFL"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents train or improve language models on 29 GPU tasks. The frontier rate measures how often a run reaches the task's target performance.",
+    "org": "Meta FAIR, Meta TBD, Stanford, UC Berkeley, Princeton and the University of Washington",
+    "released": "2026-12",
+    "links": {
+      "site": "https://mini-frontier-lab.ai/",
+      "paper": "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf",
+      "repo": "https://github.com/facebookresearch/Mini-Frontier-Lab",
+      "leaderboard": "https://mini-frontier-lab.ai/"
+    },
+    "access": "public",
+    "note": "Each model runs in a coding agent with one eight-GPU node. The leaderboard averages two trials per task.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf",
+      "https://mini-frontier-lab.ai/",
+      "https://github.com/facebookresearch/Mini-Frontier-Lab",
+      "https://mini-frontier-lab.ai/assets/site-EXdWoEez.js"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "nextexperimentprediction-longevity",
+    "name": "NextExperimentPrediction-Longevity",
+    "aliases": [
+      "NextExperimentPredictionBench-Longevity"
+    ],
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Agents forecast whether longevity experiments support a hypothesis. Mean Brier skill measures accuracy and calibration relative to a 50% forecast.",
+    "org": "LatchBio",
+    "released": "2026-12",
+    "links": {
+      "repo": "https://github.com/latchbio/nepbench-longevity",
+      "site": "https://benchmarks.bio/nepbench-longevity",
+      "leaderboard": "https://benchmarks.bio/nepbench-longevity"
+    },
+    "access": "public+private-holdout",
+    "note": "V1 contains 36 evaluations. The board ranks model and harness pairs, including Pi, Claude Code, Codex and Grok Build.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/nepbench-longevity",
+      "https://github.com/latchbio/nepbench-longevity"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "originbench-1-0",
+    "name": "OriginBench 1.0",
+    "aliases": [
+      "OriginBench"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents change a repository to match a reference implementation or release. Hidden tests measure the share of tasks solved in up to five attempts.",
+    "org": "DataOrigin",
+    "released": "2026-12",
+    "links": {
+      "site": "https://dataorigin.ai/benchmarks/originbench/",
+      "leaderboard": "https://dataorigin.ai/benchmarks/originbench/#leaderboard",
+      "dataset": "https://huggingface.co/datasets/DataOriginai/originbench-1.0"
+    },
+    "access": "public+private-holdout",
+    "note": "Each model runs in its vendor's command-line agent. Models did not all receive five graded attempts on every task.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://dataorigin.ai/benchmarks/originbench/"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "rawsci-bench",
+    "name": "RawSci-Bench",
+    "category": "science-reasoning",
+    "subcategory": "science-lab",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models interpret raw scientific records without tools. Each task uses its native metric, and the suite reports median skill relative to a trivial baseline.",
+    "org": "Kejun Albert Ying and collaborators",
+    "released": "2026-11",
+    "links": {
+      "site": "https://kejunying-lab.github.io/RawSci-Bench/",
+      "paper": "https://kejunying-lab.github.io/RawSci-Bench/RawSci-Bench_paper.pdf",
+      "repo": "https://github.com/kejunying-lab/RawSci-Bench",
+      "leaderboard": "https://github.com/kejunying-lab/RawSci-Bench#frontier-leaderboard"
+    },
+    "access": "public",
+    "note": "Four models took all 54 tasks. The three Gemini models took the 45 text tasks, so the full-suite medians use different task sets.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/kejunying-lab/RawSci-Bench",
+      "https://kejunying.com/blog/general-models-raw-scientific-data/"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "real-stt-bench",
+    "name": "Real-STT Bench",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models transcribe a target speaker during casual English calls. Word error rate compares their transcripts with human references, weighted by clip duration.",
+    "org": "People Make Things",
+    "released": "2026-11",
+    "links": {
+      "site": "https://peoplemakethings.com/real-talk/methodology",
+      "leaderboard": "https://peoplemakethings.com/real-talk"
+    },
+    "access": "private",
+    "note": "The two tracks use the same 24 hours and 57 minutes of audio. The authors publish sample clips and keep the full test recordings private.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://peoplemakethings.com/real-talk",
+      "https://peoplemakethings.com/real-talk/methodology"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "robocommons",
+    "name": "RoboCommons",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robot policies perform manipulation tasks in simulated environments. Each task checks whether the robot reached its goal, and the board reports episode success rates.",
+    "org": "University of Washington and collaborators",
+    "released": "2026-12",
+    "links": {
+      "site": "https://robo-commons.github.io/",
+      "paper": "https://arxiv.org/abs/2612.12064",
+      "repo": "https://github.com/robo-commons/robocommons",
+      "leaderboard": "https://robo-commons.github.io/leaderboard.html"
+    },
+    "access": "public",
+    "note": "The board lists robot policies and language models controlling agents. It separates simulation frameworks and episode step budgets.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://robo-commons.github.io/",
+      "https://robo-commons.github.io/leaderboard.html",
+      "https://robo-commons.github.io/static/data/leaderboard.json",
+      "https://robo-commons.github.io/static/robocommons.pdf",
+      "https://robo-commons.github.io"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "sec-ace",
+    "name": "Sec-ACE",
+    "aliases": [
+      "Security Agent's Capability Exam"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-ctf",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents complete cybersecurity challenges. The benchmark reports separate solve rates, investigation accuracy and patch quality across four task families.",
+    "org": "Cisco Foundation AI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents",
+      "leaderboard": "https://cisco-foundation-ai.github.io/sec-ace/"
+    },
+    "access": "public",
+    "note": "Cisco scores agents in a common harness. Eighteen models have results for all four families, and ten have results for defense and remediation only.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents",
+      "https://cisco-foundation-ai.github.io/sec-ace/",
+      "https://github.com/cisco-foundation-ai/Sec-ACE/blob/main/leaderboard/LEADERBOARD.md"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "six-easy-tasks",
+    "name": "Six Easy Tasks",
+    "aliases": [
+      "SET"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents control real robot arms on six everyday tasks. Each trial scores one point if the robot reaches the specified end state within six minutes.",
+    "org": "Robocurve",
+    "released": "2026-11",
+    "links": {
+      "site": "https://robocurve.org/blog/six-easy-tasks/",
+      "leaderboard": "https://robocurve.org/blog/six-easy-tasks/"
+    },
+    "access": "public",
+    "note": "Results are agents, each a model inside Codex or Claude Code. Each agent got 36 trials at launch. Robocurve lists these runs apart from its earlier simple tasks.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://robocurve.org/blog/six-easy-tasks/",
+      "https://robocurve.org/all-runs/?leaderboard=six-easy-tasks",
+      "https://robocurve.org/blog/six-easy-tasks"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "specengineeringbench",
+    "name": "SpecEngineeringBench",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents write tests from requirements and report defects in Python repositories. Test execution and matches to known defects measure performance.",
+    "org": "TokenWave AI and collaborators",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.32973",
+      "repo": "https://github.com/TokenWave-AI/SpecEngineeringBench",
+      "site": "https://tokenwave-ai.github.io/SpecEngineeringBench-Page/",
+      "dataset": "https://huggingface.co/datasets/Tokenwave-AI/SpecEngineeringBench",
+      "leaderboard": "https://tokenwave-ai.github.io/SpecEngineeringBench-Page/#leaderboard"
+    },
+    "access": "public",
+    "note": "The 100 instances come from 78 repositories. The authors run models in Claude Code or Codex and report separate metrics for the two tasks.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://tokenwave-ai.github.io/SpecEngineeringBench-Page/assets/paper.pdf",
+      "https://tokenwave-ai.github.io/SpecEngineeringBench-Page/",
+      "https://huggingface.co/papers/2611.32973",
+      "https://github.com/TokenWave-AI/SpecEngineeringBench"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "specter-bench",
+    "name": "SPECTER-Bench",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-search",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models rank papers, passages and patents by relevance to a query. The main comparison averages normalized discounted cumulative gain at rank ten across 54 test sets.",
+    "org": "Allen Institute for AI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://allenai.org/blog/specter3",
+      "paper": "https://allenai.org/papers/specter3",
+      "repo": "https://github.com/allenai/specter3",
+      "dataset": "https://huggingface.co/datasets/allenai/specter-bench",
+      "leaderboard": "https://huggingface.co/spaces/allenai/specter3-results"
+    },
+    "access": "public",
+    "note": "The public suite includes science and patent tasks. Its separate training collection contains 11 tasks.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://allenai.org/blog/specter3",
+      "https://huggingface.co/spaces/allenai/specter3-results/resolve/main/index.html",
+      "https://huggingface.co/datasets/allenai/specter-bench",
+      "https://raw.githubusercontent.com/allenai/specter3/main/README.md"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "spectrobench-v1",
+    "name": "SpectroBench v1",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models construct speech spectrograms from prompts. The score combines phonetic accuracy, voice quality and acoustic consistency after a fixed conversion to audio.",
+    "org": "ssh.codes",
+    "released": "2026-12",
+    "links": {
+      "site": "https://spectrobench.ssh.codes",
+      "leaderboard": "https://spectrobench.ssh.codes"
+    },
+    "access": "public+private-holdout",
+    "note": "Of 32 prompts, 24 are public. The site publishes only numeric results for the eight held-out prompts.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://spectrobench.ssh.codes",
+      "https://spectrobench.ssh.codes/data.json"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "swe-cloud",
+    "name": "SWE-Cloud",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents fix issues or build programs that use emulated AWS services. Automated tests measure single-attempt success across 100 tasks.",
+    "org": "AWS and Mobius",
+    "released": "2026-11",
+    "links": {
+      "site": "https://awslabs.github.io/swe-cloud/site/",
+      "repo": "https://github.com/awslabs/swe-cloud",
+      "leaderboard": "https://awslabs.github.io/swe-cloud/site/#leaderboard"
+    },
+    "access": "public",
+    "note": "The suite contains 60 issue fixes and 40 program construction tasks. All reported models use Terminus 2.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://awslabs.github.io/swe-cloud/site/",
+      "https://awslabs.github.io/swe-cloud/site/data/leaderboard.json",
+      "https://github.com/awslabs/swe-cloud"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "tgvmme",
+    "name": "TGVMME",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer video questions and give the supporting time interval. Grounded accuracy requires both the right answer and overlap with the annotated interval.",
+    "org": "UCLA and collaborators",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.04859",
+      "site": "https://neurips.cc/virtual/2026/loc/sydney/poster/154086"
+    },
+    "access": "private",
+    "note": "The benchmark contains 1,500 questions. The paper describes the question files and scoring scripts. No public download was found on December 11, 2026.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.04859",
+      "https://neurips.cc/virtual/2026/loc/sydney/poster/154086",
+      "https://neurips.cc/virtual/2026/loc/sydney/papers.html",
+      "https://github.com/QwenLM/Qwen3-VL",
+      "https://github.com/marinero4972/Open-o3-Video"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "us-triage-bench",
+    "name": "US Triage Bench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models question simulated patients and recommend a level of care. The pass rate reflects the clinical disposition and checks for unsafe advice.",
+    "org": "Mai Shimada and collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.04587"
+    },
+    "access": "private",
+    "note": "Physicians reviewed the 50 cases. The authors withhold the cases and report that physician checks found disagreement with the false-reassurance grader.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.04587",
+      "https://arxiv.org/abs/2612.04587"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "voice-arena-notetaker-bench",
+    "name": "Voice Arena Notetaker Bench",
+    "aliases": [
+      "Notetaker Bench",
+      "VoiceArena Notetaker Bench"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Meeting notetakers transcribe the same Zoom calls. The ranking compares each transcript with a human reference using optimal reference combination word error rate.",
+    "org": "Voice Arena",
+    "released": "2026-12",
+    "links": {
+      "site": "https://voicearena.com/note-taker-bench",
+      "leaderboard": "https://voicearena.com/note-taker-bench"
+    },
+    "access": "public",
+    "note": "The seven entries are complete notetaker products. Zoom AI Companion is built in, while other products join as bots or capture desktop audio.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://voicearena.com/note-taker-bench",
+      "https://voicearena.com/assets/NoteTakerBench-2yWN8cw-.js",
+      "https://voicearena.com/assets/NoteTakerMethodology-COpJA4Se.js"
+    ],
+    "added": "2026-12-11"
   },
   {
     "id": "csfd-sentiment",
