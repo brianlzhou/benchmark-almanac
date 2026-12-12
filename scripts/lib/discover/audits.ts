@@ -1,7 +1,8 @@
 // Audit detection: papers and posts that report problems in a benchmark we catalog, such as a broken grader,
 // leaked answers or wrong labels. The discovery job's readers pass what they read (arXiv papers, AINews bullets,
-// Prime Intellect's blog) to noteAudit(), and discover.ts saves the finds to data/discovered-audits.json for review
-// on the New page. A find becomes an audit only after a person reads the source and adds it to data/audits.json.
+// Prime Intellect's blog, new pages on watched makers' sites) to noteAudit(), and discover.ts saves the finds to
+// data/discovered-audits.json for review on the New page. A find becomes an audit only after a person reads the
+// source and adds it to data/audits.json.
 import { existsSync } from 'node:fs';
 import { dataPath, readJson, writeJson, key, daysAgo } from '../util.ts';
 import { TODAY, knownId, names, phraseNames } from './core.ts';
@@ -40,8 +41,9 @@ const HINTS: [string, RegExp][] = [
   ['harness-differences', /\b(harness\w*|scaffold\w* (?:change|affect)|scoring rules?|evaluation (?:settings?|protocols?) (?:change|affect|matter))\b/i],
 ];
 // a title that says the work examines benchmarks rather than introducing one
-const TITLE = /\b(audit\w*|errors? in|flaws?|flawed|pitfalls?|contaminat\w*|leak\w*|mislabel\w*|label (?:errors?|noise)|revisit\w*|re-?evaluat\w*|re-?examin\w*|how reliable|are we done|broken|shortcuts?|validity|careful examination|sanity check\w*|what'?s wrong)\b/i;
-const BODY = /\b(we (?:audit|re-?annotate|re-?examine|manually (?:review|inspect|check)|find that|found that|identify|uncover|discover)|our audit|upon (?:closer )?inspection)\b/i;
+// (a company's write-up may say it in other words: "Rewards the Wrong Model Behavior", "110 reward hacks and grading bugs")
+const TITLE = /\b(audit\w*|errors? in|flaws?|flawed|pitfalls?|contaminat\w*|leak\w*|mislabel\w*|label (?:errors?|noise)|revisit\w*|re-?evaluat\w*|re-?examin\w*|how reliable|are we done|broken|shortcuts?|validity|careful examination|sanity check\w*|what'?s wrong|rewards? the wrong|grad(?:ing|er) (?:bugs?|errors?|flaws?)|benchmark review)\b/i;
+const BODY = /\b(we (?:audit(?:ed)?|re-?annotate|re-?examine|manually (?:review|inspect|check)|find that|found that|identify|uncover|discover|(?:found|find) \d+|ran (?:a|an|the|our)(?: \w+){0,2} audit|red-?teamed|(?:also )?caught)|our audit|our (?:biggest|main|key) finding|upon (?:closer )?inspection)\b/i;
 // an audit of models, not of a benchmark: "A Protocol for Auditing Demographic Bias in ..."
 const MODEL_AUDIT = /\baudit\w*\s+(?:\w+\s+){0,3}(?:bias|fairness|models?|LLMs?|systems?|agents?|privacy|safety|alignment)\b/i;
 // a release that has not happened, or a claim no one has checked
@@ -107,15 +109,18 @@ const covered = (benchmarks: string[], date: string) => benchmarks.every((b) => 
 
 /**
  * Records a source if it reads as an audit of a benchmark we catalog: it names one, and its wording scores 4 or
- * more. `title` is the paper title, the post title, or the bold lead of a newsletter bullet.
+ * more. `title` is the paper title, the post title, or the bold lead of a newsletter bullet. Returns whether the
+ * source reads as one, also when it is already written up or is news about a recent audit. A source a person set
+ * aside does not.
  */
-export function noteAudit(x: { key?: string; title: string; text: string; url: string; source: string; date?: string }) {
+export function noteAudit(x: { key?: string; title: string; text: string; url: string; source: string; date?: string }): boolean {
   const k = x.key ?? x.url.replace(/[#?].*$/, '').replace(/\/$/, '');
-  if (dismissed.has(k) || published.has(k)) return;
+  if (dismissed.has(k)) return false;
   const { score, problems } = auditSignal(x.title, x.text);
-  if (score < 4) return;
+  if (score < 4) return false;
   const benchmarks = benchmarksIn(`${x.title} ${x.text}`);
-  if (!benchmarks.length || covered(benchmarks, x.date ?? TODAY)) return;
+  if (!benchmarks.length) return false;
+  if (published.has(k) || covered(benchmarks, x.date ?? TODAY)) return true;
   const cur = finds.get(k) ?? { key: k, title: x.title, url: x.url, source: x.source, date: x.date, first: TODAY, last: TODAY, benchmarks: [], problems: [], score: 0 };
   cur.last = TODAY;
   cur.benchmarks = [...new Set([...cur.benchmarks, ...benchmarks])].slice(0, 12);
@@ -123,6 +128,7 @@ export function noteAudit(x: { key?: string; title: string; text: string; url: s
   cur.score = Math.max(cur.score, score);
   finds.set(k, cur);
   touched.add(k);
+  return true;
 }
 
 /** Writes the queue: finds leave after 30 days with no new mention, or once dismissed or written up. */

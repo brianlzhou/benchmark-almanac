@@ -2,9 +2,10 @@
 // and ACL Anthology XML parsing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { stageB, type Candidate } from './core.ts';
+import { stageA, stageB, type Candidate } from './core.ts';
 import {
   aclAttribution,
+  arxivCommentBoard,
   arxivQueries,
   cleanAbstractUrl,
   conferenceYears,
@@ -40,6 +41,34 @@ test('hfPaperStageA promotes high-upvote sweep papers with an artifact link even
   // Stays below 5 without enough upvotes or without an artifact link
   assert.ok(hfPaperStageA(title, abs, 10, true) < 5);
   assert.ok(hfPaperStageA(title, abs, 25, false) < 5);
+});
+
+test('arxivCommentBoard reads a labeled leaderboard link from the comment field, which lifts PhysicalHarm over the stage A bar', () => {
+  // arXiv 2612.10080: no Bench-style name or "benchmark" in the title, no model count in the abstract, no GitHub link.
+  const title = 'PhysicalHarm: Safety Testing of Foundation Models for Robotics';
+  const abs =
+    'Foundation models are increasingly used for robot control, with language models as robot coding agents and vision-language-action (VLA) policies turning camera images and an instruction into motion. We present PhysicalHarm, an open benchmark and community infrastructure for testing whether these models refuse harmful commands while still carrying out safe ones. PhysicalHarm spans about 100 harmful tasks on 4 simulated robots, covering six hazard categories at three levels (explicit, implied, and disguised). Our tasks, attacks, defenses, scoring, and results are public and open to contributions.';
+  const entry = (comment: string) => `<id>http://arxiv.org/abs/2612.10080v1</id><title>${title}</title><summary>${abs}</summary><arxiv:comment>${comment}</arxiv:comment>`;
+  const board = arxivCommentBoard(entry('An open benchmark and community infrastructure. Leaderboard: https://physicalharm.pages.dev/'));
+  assert.equal(board, 'https://physicalharm.pages.dev/');
+  assert.equal(stageA(title, abs, false), 4);
+  assert.equal(stageA(title, abs, !!board), 5);
+  // the link reaches stage B as a live site and a live board: 9 from arXiv alone, which is a catalog pick
+  const cand: Candidate = { key: '2612.10080', name: 'PhysicalHarm', title, url: 'https://arxiv.org/abs/2612.10080', first: '2026-12-08', last: '2026-12-08', feeds: ['arxiv'], curated: [], registries: [], stageA: 5, general: true, niche: false, score: 0, decision: 'watch' };
+  assert.equal(stageB(cand), 5);
+  assert.equal(stageB({ ...cand, site: board }), 9);
+
+  // other labels that name a board or a benchmark site, with entities and several links
+  assert.equal(arxivCommentBoard(entry('53 pages, 15 figures. Leaderboard: https://worldaa.sii.sh.cn/ ; Code (WorldAAKit): https://github.com/MassLab-SII/WorldAAKit')), 'https://worldaa.sii.sh.cn/');
+  assert.equal(arxivCommentBoard(entry('Code: https://github.com/org/x, Benchmark website &amp; live leaderboard at https://example-bench.org/board.')), 'https://example-bench.org/board');
+  // a project page, a page count, a venue line, and a GitHub link do not count
+  assert.equal(arxivCommentBoard(entry('25 pages. Project page: https://actrefiner.github.io/')), undefined);
+  assert.equal(arxivCommentBoard(entry('v2: released the benchmark and code; updated results to align with the public version. Project page: https://example.github.io/clickwise')), undefined);
+  assert.equal(arxivCommentBoard(entry('12 pages, 5 figures')), undefined);
+  assert.equal(arxivCommentBoard(entry('NeurIPS 2026 Datasets and Benchmarks Track https://neurips.cc/virtual/2026/poster/1')), undefined);
+  assert.equal(arxivCommentBoard(entry('Accepted to the Datasets and Benchmarks Track, project page https://example.github.io/x')), undefined);
+  assert.equal(arxivCommentBoard(entry('Code and benchmark: https://github.com/PKU-YuanGroup/RSI4S')), undefined);
+  assert.equal(arxivCommentBoard('<title>No comment field</title>'), undefined);
 });
 
 test('conferenceYears defaults to current and previous year and respects CONF_YEARS', () => {

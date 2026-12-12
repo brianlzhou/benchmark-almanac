@@ -1,81 +1,163 @@
 ---
-// Problems that published audits found in a benchmark, from data/audits.json: one entry per finding, with the
-// kind of problem, whether anyone fixed it, the auditor's numbers, and links to the audit and the fix. We
-// summarize and attribute each finding. Scores elsewhere on the page stay as their sources report them.
-import { issuesByBenchmark, PROBLEMS, STATUSES } from '../lib/audits.ts';
+// The audits of a benchmark, on its page: the findings from data/audits.json and Epoch AI's review from
+// data/epoch-reviews.json, in one list, newest first. An entry is set like the list on /audits/: its date in the
+// margin, the audit's own title, then our summary of what it found. The facts sit beside it in the column the page's
+// own facts use: whether anyone fixed it, the kinds of problem, the fixes. We summarize and attribute each finding.
+// Scores elsewhere on the page stay as their sources report them.
+import { pageAudits, PROBLEMS, STATUSES } from '../lib/audits.ts';
+import { VERDICTS, EPOCH_REVIEWS_URL, EPOCH_REVIEWS_DOC } from '../lib/epoch-reviews.ts';
 import { benchById } from '../lib/data.ts';
-import { humanDate } from '../lib/format.ts';
+import { fullDate, humanDate } from '../lib/format.ts';
 
 interface Props {
   id: string;
   name: string;
 }
 const { id, name } = Astro.props;
-const issues = issuesByBenchmark.get(id) ?? [];
+const list = pageAudits(id);
+const found = list.filter((a) => a.issue).length;
+const review = list.find((a) => a.epoch);
+const verdict = review?.epoch ? VERDICTS[review.epoch.verdict] : undefined;
+// Epoch AI's review as an entry of its own, beside the findings of other auditors
+const apart = review && !review.issue ? review.epoch : undefined;
+const rated = (r: NonNullable<typeof apart>) => (r.verdict === 'not-enough-info' ? `Epoch AI found too little public information about ${name} to review it.` : `Epoch AI audited ${name} and rated it ${VERDICTS[r.verdict].name}.`);
+// the caption's first sentence: "2 published audits found problems in X, and Epoch AI rated it Flawed."
+const lead = `${found === 1 ? 'A published audit found a problem' : `${found} published audits found problems`} in ${name}${
+  apart && verdict ? (apart.verdict === 'not-enough-info' ? ', and Epoch AI found too little public information to review it' : `, and Epoch AI rated it ${verdict.name}`) : ''
+}.`;
 ---
 
 {
-  issues.length > 0 && (
+  list.length > 0 && (
     <section class="ki" id="issues" aria-labelledby="ki-h">
       <div class="sh">
-        <h2 id="ki-h">Known issues</h2>
-        <p>
-          {issues.length === 1 ? 'A published audit found a problem' : `${issues.length} published audits found problems`} in {name}. We summarize each finding in our words and link its source.
-          The scores on this page don't include any fixes. <a href="/audits/">See all audits</a>
-        </p>
-      </div>
-      <ol class="ki-list">
-        {issues.map(({ audit, finding: f }) => {
-          const st = STATUSES[f.status];
-          const see = f.see ? benchById.get(f.see) : undefined;
-          return (
-            <li class="ki-item">
-              <div class="ki-top">
-                <span class="ki-kinds">
-                  {f.problems.map((p) => (
-                    <span class="ki-kind hint" tabindex="0" data-tn={PROBLEMS[p].name} data-ts={PROBLEMS[p].what}>
-                      {PROBLEMS[p].name}
-                    </span>
-                  ))}
-                </span>
-                <span class:list={['ki-st', st.tone]}>
-                  <span class="dot" />
-                  {st.name}
-                </span>
-              </div>
-              <p class="ki-sum">{f.summary}</p>
-              {f.numbers && <p class="ki-num">{f.numbers}</p>}
-              {f.quote && (
-                <blockquote class="ki-q" cite={audit.url}>
-                  <p>{f.quote}</p>
-                </blockquote>
-              )}
-              {f.response && (
-                <p class="ki-resp">
-                  <b>Response.</b> {f.response.text} <a href={f.response.url}>Source</a>
-                </p>
-              )}
-              <p class="ki-src">
-                <a href={audit.url}>{audit.title}</a>
-                <span class="muted">
-                  {' '}
-                  by {audit.author}, {humanDate(audit.date)}
-                </span>
+        {found > 0 ? (
+          <>
+            <h2 id="ki-h">Known issues</h2>
+            <p>
+              {lead} We summarize each finding in our words and link its source. The scores on this page don't include any fixes. <a href="/audits/">See all audits</a>
+            </p>
+          </>
+        ) : (
+          apart && (
+            <>
+              <h2 id="ki-h">Epoch AI’s review</h2>
+              <p>
+                {apart.verdict === 'not-enough-info'
+                  ? rated(apart)
+                  : `Epoch AI audited ${name}${apart.reviewed ? ` on ${humanDate(apart.reviewed)}` : ''} and rated it ${verdict!.name}. We quote its summary and link the review.`}{' '}
+                <a href={EPOCH_REVIEWS_DOC}>How Epoch AI reviews benchmarks</a>
               </p>
-              {(see || (f.fixes?.length ?? 0) > 0) && (
-                <ul class="ki-fix">
-                  {see && (
-                    <li>
-                      <a href={`/benchmarks/${see.id}/`}>{see.name}</a> <span class="muted">in the almanac</span>
-                    </li>
-                  )}
-                  {f.fixes?.map((x) => (
-                    <li>
-                      <a href={x.url}>{x.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            </>
+          )
+        )}
+      </div>
+      <ol class="au-list">
+        {list.map(({ date, issue, epoch }) => {
+          const f = issue?.finding;
+          const audit = issue?.audit;
+          const st = f ? STATUSES[f.status] : undefined;
+          const v = epoch ? VERDICTS[epoch.verdict] : undefined;
+          const see = f?.see ? benchById.get(f.see) : undefined;
+          return (
+            <li class="au" id={epoch ? 'epoch-review' : undefined}>
+              <div class="au-when num">{date ? fullDate(date) : ''}</div>
+              <div class="au-body">
+                <h3>{audit ? <a href={audit.url}>{audit.title}</a> : epoch!.url ? <a href={epoch!.url}>{name} benchmark review</a> : <a href={EPOCH_REVIEWS_URL}>Epoch AI’s reviewed benchmarks</a>}</h3>
+                <p class="au-by">{audit ? `${audit.author}, ${audit.source === 'paper' ? 'a paper' : 'a write-up'}${audit.people && audit.people.length <= 3 && !audit.author.includes('et al.') ? `, by ${audit.people.join(', ')}` : ''}` : 'Epoch AI, a write-up'}</p>
+                {/* alone on the page, the review's verdict is already in the caption above */}
+                {f ? <p class="au-sum">{f.summary}</p> : found > 0 && <p class="au-sum">{rated(epoch!)}</p>}
+                {f?.numbers && <p class="au-num">{f.numbers}</p>}
+                {f?.quote && (
+                  <blockquote class="au-q" cite={audit!.url}>
+                    <p>{f.quote}</p>
+                  </blockquote>
+                )}
+                {!f && epoch?.summary && (
+                  <figure class="au-fig">
+                    <blockquote class="au-q" cite={epoch.url}>
+                      <p>{epoch.summary}</p>
+                    </blockquote>
+                    <figcaption>Epoch AI’s summary of the benchmark, CC BY 4.0</figcaption>
+                  </figure>
+                )}
+                {f?.response && (
+                  <div class="au-reply">
+                    <p class="au-label">The makers’ reply</p>
+                    <p>
+                      {f.response.text} <a href={f.response.url}>Source</a>
+                    </p>
+                  </div>
+                )}
+              </div>
+              <dl class="au-facts">
+                {st && (
+                  <div>
+                    <dt>Status</dt>
+                    <dd>
+                      <span class:list={['au-st', st.tone]}>
+                        <span class="dot" />
+                        {st.name}
+                      </span>
+                    </dd>
+                  </div>
+                )}
+                {v && (
+                  <div>
+                    <dt>{f ? 'Epoch AI verdict' : 'Verdict'}</dt>
+                    <dd>
+                      <span class:list={['au-st', 'hint', v.tone]} tabindex="0" data-tn={v.name} data-ts={`Epoch AI: “${v.what}”`}>
+                        <span class="dot" />
+                        {v.name}
+                      </span>
+                    </dd>
+                  </div>
+                )}
+                {f && (
+                  <div>
+                    <dt>{f.problems.length === 1 ? 'Problem' : 'Problems'}</dt>
+                    <dd class="au-kinds">
+                      {f.problems.map((p) => (
+                        <span class="hint" tabindex="0" data-tn={PROBLEMS[p].name} data-ts={PROBLEMS[p].what}>
+                          {PROBLEMS[p].name}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+                {see && (
+                  <div>
+                    <dt>{f!.status === 'new-version' ? 'New version' : 'See also'}</dt>
+                    <dd>
+                      <a href={`/benchmarks/${see.id}/`}>{see.name}</a>
+                    </dd>
+                  </div>
+                )}
+                {(f?.fixes?.length ?? 0) > 0 && (
+                  <div>
+                    <dt>Links</dt>
+                    <dd class="au-links">
+                      {f!.fixes!.map((x) => (
+                        <a href={x.url}>{x.label}</a>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+                {!f && epoch?.creator && (
+                  <div>
+                    <dt>Benchmark by</dt>
+                    <dd>{epoch.creator}</dd>
+                  </div>
+                )}
+                {!f && found > 0 && (
+                  <div>
+                    <dt>Method</dt>
+                    <dd>
+                      <a href={EPOCH_REVIEWS_DOC}>How Epoch AI reviews benchmarks</a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
             </li>
           );
         })}
@@ -88,101 +170,179 @@ const issues = issuesByBenchmark.get(id) ?? [];
   .ki {
     margin-bottom: 64px;
   }
-  .ki-list {
+  .au-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 14px;
-    max-width: 80ch;
+    gap: 52px;
   }
-  .ki-item {
-    padding: 18px 20px;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--status-warn);
-    border-radius: 10px;
-    background: var(--bg);
+  /* date, text, facts: the facts take the column the page's own facts use, so the two line up down the page */
+  .au {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr) minmax(300px, 360px);
+    column-gap: 24px;
+    align-items: baseline;
+    scroll-margin-top: 84px;
+  }
+  .au-when {
+    font: 400 13px/1.4 var(--mono);
+    color: var(--ink-3);
+  }
+  .au-body {
     min-width: 0;
+    max-width: 68ch;
+    padding-right: 24px;
   }
-  .ki-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
+  .au-body h3 {
+    font: 400 23px/1.22 var(--serif);
+    text-wrap: balance;
+    max-width: 34ch;
   }
-  .ki-kinds {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  .au-body h3 a {
+    text-decoration: none;
   }
-  .ki-kind {
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--panel);
+  .au-body h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-4);
+    text-underline-offset: 4px;
+  }
+  .au-by {
+    margin-top: 6px;
+    font-size: 14.5px;
+    color: var(--ink-3);
+  }
+  .au-sum {
+    margin-top: 14px;
+    line-height: 1.6;
     color: var(--ink-2);
-    font-size: 12.5px;
-    font-weight: 500;
   }
-  .ki-st {
+  .au-num {
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-3);
+  }
+  /* the auditor's words: the opening mark hangs in the margin, so the text keeps a straight left edge */
+  .au-q {
+    position: relative;
+    margin: 14px 0 0;
+    font: 400 17px/1.5 var(--serif);
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .au-q::before {
+    content: '“';
+    position: absolute;
+    left: -0.5em;
+    top: 0;
+    color: var(--ink-4);
+  }
+  .au-q p::after {
+    content: '”';
+    color: var(--ink-4);
+  }
+  .au-fig {
+    margin: 0;
+  }
+  .au-fig figcaption,
+  .au-label {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .au-fig figcaption {
+    margin-top: 8px;
+  }
+  .au-reply {
+    margin-top: 16px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .au-label {
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  /* the facts, set like the fact list at the top of the page */
+  .au-facts {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .au-facts > div {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 14px;
+    align-items: baseline;
+  }
+  .au-facts dt {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .au-facts dd {
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .au-st {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
-    color: var(--ink-2);
-    white-space: nowrap;
+    font-weight: 500;
   }
-  .ki-st.good .dot {
+  .au-st .dot {
+    background: var(--ink-4);
+  }
+  .au-st.good .dot {
     background: var(--status-good);
   }
-  .ki-st.warn .dot {
+  .au-st.warn .dot {
     background: var(--status-warn);
   }
-  .ki-st.bad .dot {
+  .au-st.bad .dot {
     background: var(--status-bad);
   }
-  .ki-sum {
-    margin-top: 10px;
-    line-height: 1.55;
+  .au-kinds,
+  .au-links {
+    display: grid;
+    gap: 5px;
+    justify-items: start;
   }
-  .ki-num {
-    margin-top: 6px;
-    color: var(--ink-2);
-    font-size: 14.5px;
-    line-height: 1.5;
+  .au .hint {
+    text-decoration: underline dotted var(--ink-4);
+    text-underline-offset: 4px;
+    cursor: help;
   }
-  .ki-q {
-    margin: 10px 0 0;
-    padding-left: 12px;
-    border-left: 2px solid var(--line);
-    font: italic 400 15px/1.5 var(--serif);
-    color: var(--ink-3);
-    overflow-wrap: anywhere;
+  /* less room: the facts go under the text, in the text's column */
+  @media (max-width: 1040px) {
+    .au {
+      grid-template-columns: 124px minmax(0, 1fr);
+    }
+    .au-body {
+      padding-right: 0;
+    }
+    .au-facts {
+      grid-column: 2;
+      margin-top: 20px;
+      max-width: 68ch;
+    }
   }
-  .ki-resp {
-    margin-top: 8px;
-    font-size: 14px;
-    color: var(--ink-2);
-  }
-  .ki-resp b {
-    font-weight: 600;
-  }
-  .ki-src {
-    margin-top: 12px;
-    font-size: 13.5px;
-    overflow-wrap: anywhere;
-  }
-  .ki-fix {
-    list-style: none;
-    margin: 6px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    font-size: 13.5px;
-  }
-  .ki-fix li::before {
-    content: '→ ';
-    color: var(--ink-4);
+  @media (max-width: 720px) {
+    .au-list {
+      gap: 44px;
+    }
+    .au {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 6px;
+    }
+    .au-facts {
+      grid-column: 1;
+      margin-top: 14px;
+    }
+    .au-body h3 {
+      font-size: 21px;
+    }
   }
 </style>

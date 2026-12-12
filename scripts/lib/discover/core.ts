@@ -20,6 +20,8 @@ export interface Candidate {
   last: string;
   org?: string;
   repo?: string;
+  /** A live leaderboard or benchmark site that the source links beside its own page (an arXiv comment's "Leaderboard:" link). */
+  site?: string;
   arxiv?: string;
   upvotes?: number;
   stars?: number;
@@ -337,8 +339,10 @@ const hasEvalPlatform = (c: Candidate) => EVAL_PLATFORM.test(c.url) || (!!c.repo
 export function stageB(c: Candidate): number {
   let s = 0;
   if (c.stageA >= 5) s += 3;
-  if (c.repo || c.url.includes('huggingface.co/datasets') || hasSite(c.url) || c.curated.length) s += 2;
-  if (!c.registries.length && hasEvalPlatform(c)) s += 2;
+  if (c.repo || c.url.includes('huggingface.co/datasets') || hasSite(c.url) || (!!c.site && hasSite(c.site)) || c.curated.length) s += 2;
+  // a link the authors label as their leaderboard is a live board too: the inclusion bar asks for published scores,
+  // and a paper alone stops at 7 (PhysicalHarm, 2026-12)
+  if (!c.registries.length && (hasEvalPlatform(c) || (!!c.site && hasSite(c.site)))) s += 2;
   if (c.general) s += 2;
   if (c.niche) s -= 3;
   if (KNOWN_ORGS.test(`${c.org ?? ''} ${c.repo ?? ''}`)) s += 2;
@@ -380,6 +384,7 @@ function upsert(c: Find, how: How): { known: string } | { candidate: Candidate }
   if (twin) cur.sameNameAs = twin;
   if (c.org) cur.org = c.org;
   if (c.repo) cur.repo = c.repo;
+  if (c.site) cur.site = c.site;
   if (c.arxiv) cur.arxiv = c.arxiv;
   if (c.upvotes !== undefined) cur.upvotes = c.upvotes;
   if (c.stars !== undefined) cur.stars = c.stars;

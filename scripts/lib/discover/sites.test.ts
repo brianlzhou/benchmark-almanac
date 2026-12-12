@@ -15,6 +15,8 @@ import {
   extractHubLinks,
   selectFreshEntries,
   siteAttribution,
+  readingOrder,
+  openedKey,
 } from './sites.ts';
 import { WIDE_GENERAL } from './papers.ts';
 
@@ -171,6 +173,48 @@ test('siteAttribution promotes pageRank === 2 pages on trusted orgs using rootRe
   assert.deepEqual(siteAttribution(smallOrg, 'https://newlab.ai/benchmarks/foo', false, 2), {
     feed: 'NewLab site',
   });
+});
+
+test('siteAttribution trusts a maker with two records for a named launch on a benchmark page', () => {
+  // Markov had AutoCAD Bench and SolidWorks Bench when it published "Introducing Clash Royale Bench"
+  const markov = { host: 'markovstudios.com', org: 'Markov', records: 2, rootRecords: 2 };
+  const url = 'https://www.markovstudios.com/research/clash-royale-bench';
+  assert.deepEqual(siteAttribution(markov, url, true, 2), { curated: { source: 'Markov site', url } });
+  // a launch in a plain post, or a maker with one record, still waits for a second source
+  assert.deepEqual(siteAttribution(markov, 'https://www.markovstudios.com/blog/new-work', true, 1), { feed: 'Markov site' });
+  assert.deepEqual(siteAttribution({ ...markov, records: 1, rootRecords: 1 }, url, true, 2), { feed: 'Markov site' });
+});
+
+test('a title drops the site name after a single angle quote', () => {
+  const html = '<html><head><meta property="og:title" content="Introducing Enterprise Bench › NeoSigma"></head><body><main><p>Today we are introducing Enterprise Bench, a benchmark of 80 agent tasks.</p></main></body></html>';
+  const f = pageFinds(html, 'https://neosigma.ai/blog/enterprise-bench');
+  assert.equal(f.title, 'Introducing Enterprise Bench');
+  assert.ok(f.names.every((n) => !/NeoSigma/.test(n)));
+});
+
+test('a heading that runs into the next paragraph does not add its first word to the name', () => {
+  const html = '<html><head><title>AutoCAD Bench: a benchmark for CAD agents</title></head><body><main><h1>Introducing AutoCAD Bench</h1><p>A 50-task benchmark for evaluating whether AI models can complete precise AutoCAD work.</p></main></body></html>';
+  assert.deepEqual(pageFinds(html, 'https://www.markovstudios.com/research/autocad-bench').names, ['AutoCAD Bench']);
+});
+
+test('readingOrder keeps makers with three records first and starts the rest at a new place each run', () => {
+  const site = (host: string, rootRecords: number) => ({ host, org: host, records: rootRecords, rootRecords });
+  const list = [site('a', 9), site('b', 3), ...Array.from({ length: 8 }, (_, i) => site(`t${i}`, i < 4 ? 2 : 1))];
+  const hosts = (run: number) => readingOrder(list, run).map((s) => s.host);
+  assert.deepEqual(hosts(0), ['a', 'b', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7']);
+  assert.deepEqual(hosts(1), ['a', 'b', 't2', 't3', 't4', 't5', 't6', 't7', 't0', 't1']);
+  assert.deepEqual(hosts(3), ['a', 'b', 't6', 't7', 't0', 't1', 't2', 't3', 't4', 't5']);
+  assert.deepEqual(hosts(4), hosts(0));
+  // every site is in every order, and each of the rest comes first in the tail on some run
+  for (const run of [0, 1, 2, 3]) assert.equal(new Set(hosts(run)).size, list.length);
+  assert.equal(new Set([0, 1, 2, 3].map((run) => hosts(run)[2])).size, 4);
+});
+
+test('openedKey changes when a page gets a new date', () => {
+  const url = 'https://neosigma.ai/blog/auditing-coworkerbench';
+  assert.equal(openedKey({ url, date: '2026-12-10' }), openedKey({ url, date: '2026-12-10' }));
+  assert.notEqual(openedKey({ url, date: '2026-12-10' }), openedKey({ url, date: '2026-12-11' }));
+  assert.notEqual(openedKey({ url }), openedKey({ url: `${url}/` }));
 });
 
 test('selectFreshEntries filters non-English locales and /docs/ before MAX_PAGES and rejects fake build dates on large sitemaps', () => {

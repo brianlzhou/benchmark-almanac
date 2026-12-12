@@ -51781,14 +51781,13 @@
       "feed": "http://calvin.cs.uni-freiburg.de/",
       "terms": "The CALVIN authors publish this public HTML leaderboard, with attribution retained and no separate score reuse license stated.",
       "retrieved": "2026-12-09",
-      "rows": 1,
+      "rows": 2,
       "unmatched": [
         "3D Diffuser Actor",
         "Baseline",
         "CLOVER",
         "DeeR",
         "Diffusion Transformer Policy",
-        "FLOWER",
         "GHIL-Glue",
         "GR-1",
         "GR-MG",
@@ -59750,6 +59749,80 @@
         "openTrades": {
           "name": "Open trades",
           "unit": "count"
+        }
+      }
+    },
+    "clash-royale-bench": {
+      "url": "https://www.markovstudios.com/research/clash-royale-bench",
+      "feed": "https://www.markovstudios.com/research/clash-royale-bench.md (Results table, Hog 2.6 W-L, Starter W-L)",
+      "terms": "robots.txt allows all pages, and the site publishes a Markdown copy of each page for language models and agents. Markov states no data license. Results are credited to Markov.",
+      "retrieved": "2026-12-10",
+      "rows": 8,
+      "unmatched": [],
+      "chart": {
+        "title": "Bradley-Terry Elo vs. cost per match",
+        "x": {
+          "key": "cost",
+          "label": "API cost per match",
+          "unit": "$",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "Bradley-Terry Elo",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        "note": "Elo against the API cost of one match on a log scale, matching the cost chart in the Clash Royale Bench report."
+      },
+      "parts": {
+        "hog26": {
+          "name": "Hog 2.6",
+          "group": "Deck",
+          "unit": "%",
+          "note": "Win rate over the seven mirror matches on the fast cycle deck, from the W-L record the report gives."
+        },
+        "classicStarter": {
+          "name": "Classic Starter",
+          "group": "Deck",
+          "unit": "%",
+          "note": "Win rate over the seven mirror matches on the slower Giant beatdown deck, from the W-L record the report gives."
+        }
+      },
+      "stats": {
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of the 14 round-robin matches won."
+        },
+        "wins": {
+          "name": "Wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "losses": {
+          "name": "Losses",
+          "unit": "count",
+          "better": "lower"
+        },
+        "crownDiff": {
+          "name": "Crown difference",
+          "unit": "count",
+          "better": "higher",
+          "note": "Crowns taken minus crowns lost over the round robin."
+        },
+        "latency": {
+          "name": "API latency",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Real response time of the API. Matches run on an equal 250 ms clock, so latency does not change play."
+        },
+        "playElixir": {
+          "name": "Mean elixir at play",
+          "unit": "count",
+          "note": "Average elixir a model holds when it chooses to play a card."
         }
       }
     },
@@ -74712,13 +74785,11 @@
       "feed": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
       "terms": "Fireworks terms restrict automated extraction; the almanac credits Fireworks AI and the named benchmark contributor and links the source.",
       "retrieved": "2026-12-09",
-      "rows": 2,
+      "rows": 5,
       "unmatched": [
         "Baseten Elephant 1",
         "Baseten Joey 1",
-        "Baseten Mammoth 1",
         "Bespoke Nimble 9B v3",
-        "Cloudflare clef",
         "Cloudflare clef-flash",
         "Inception Mercury Decide",
         "Jared Palmer Kev 4B",
@@ -74732,7 +74803,6 @@
         "OpenAI gpt-6-luna-decisions",
         "Perplexity pplx-decider Flash v1.2",
         "Perplexity pplx-decider v1.1 27B",
-        "Perplexity pplx-decider v1.2",
         "StartLux Decision 27B Instant",
         "StartLux Decision 2B Instant",
         "StartLux Decision 4B Instant",
@@ -89813,7 +89883,7 @@
       "feed": "https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json (scores.balanced_skill)",
       "terms": "JSON in the makers’ static Hugging Face space; the board’s dataset mirror (multimodalart/decision-index-leaderboard) is CC BY 4.0 and the evaluation kit MIT.",
       "retrieved": "2026-12-09",
-      "rows": 7,
+      "rows": 9,
       "unmatched": [
         "AJev lm6q (Gemma 4 31B)",
         "AJev lora1 (Gemma 4 26B-A4B)",
@@ -89859,7 +89929,6 @@
         "ClassOne Qwen3.5 2B",
         "ClassOne Qwen3.5 4B",
         "ClassOne Qwen3.5 9B",
-        "Cloudflare clef",
         "Cloudflare clef-flash",
         "Cloudflare clef-omni (30B-A3B)",
         "CoCo-Decision-4B 2.4",
@@ -90019,7 +90088,6 @@
         "PKU-KCL-Meteor-9B v1.5",
         "Perplexity Decider Flash v1.2 (4B)",
         "Perplexity Decider Flash v1.3 (4B)",
-        "Perplexity Decider v1.2 (27B)",
         "Perplexity Decider v1.3 (27B)",
         "Piccolo 27B",
         "Piccolo 4B",
@@ -92021,7 +92089,7 @@
       "feed": "https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/vision.json",
       "terms": "Public author data mirrored under CC BY 4.0. The Almanac credits and links the source.",
       "retrieved": "2026-12-09",
-      "rows": 3,
+      "rows": 4,
       "unmatched": [
         "Aleria Judge 1.1.0 (Gemma 4 31B)",
         "Amos 1 Large (27B)",
@@ -92064,7 +92132,6 @@
         "OneJev1.5-9B",
         "Perplexity Decider Flash v1.2 (4B)",
         "Perplexity Decider Flash v1.3 (4B)",
-        "Perplexity Decider v1.2 (27B)",
         "Perplexity Decider v1.3 (27B)",
         "Piccolo 27B VL (1124)",
         "Piccolo 4B VL",
@@ -173740,10 +173807,9 @@
       "feed": "https://insurebench.insure-thing.com/decision-models/data.json",
       "terms": "InsureThing allows crawling in robots.txt. Its copyright notice gives no separate reuse license for the aggregate results.",
       "retrieved": "2026-12-09",
-      "rows": 4,
+      "rows": 6,
       "unmatched": [
         "Bison 1",
-        "Clef",
         "Clef Flash",
         "Clef Omni",
         "Drex Max",
@@ -173762,7 +173828,6 @@
         "Liquid d1.2",
         "Liquid d1.2-ultra",
         "Luna Decisions",
-        "Mammoth 1",
         "Mammoth 1 (free)",
         "Mercury Decide",
         "Mercury Decide · Free",
@@ -196389,14 +196454,13 @@
       "terms": "The authors publish this source publicly. Robots rules permit this path. Source attribution and licensing apply.",
       "static": "paper",
       "retrieved": "2026-12-08",
-      "rows": 8,
+      "rows": 9,
       "unmatched": [
         "Cosmos-Policy",
         "DiT4DiT",
         "Fast-WAM",
         "HiMem-WAM",
-        "Light-WAM",
-        "VLA-JEPA"
+        "Light-WAM"
       ],
       "parts": {
         "baseSuccess": {
@@ -196471,11 +196535,10 @@
       "feed": "https://cau-hai-lab.github.io/LIBERO-Para/",
       "terms": "Public official results, subject to the source repository license and host terms.",
       "retrieved": "2026-12-09",
-      "rows": 3,
+      "rows": 4,
       "unmatched": [
         "OpenVLA-OFT goal",
         "OpenVLA-OFT mixed",
-        "VLA-Adapter",
         "π0.5 (expert-only)"
       ],
       "stats": {
@@ -199114,12 +199177,11 @@
       "feed": "https://llm-aggrefact.github.io/ (serialized scoresData, mean dataset accuracy)",
       "terms": "Static GitHub Pages site; robots.txt allows all paths and the page states no terms.",
       "retrieved": "2026-12-09",
-      "rows": 12,
+      "rows": 13,
       "unmatched": [
         "AlignScore",
         "Bespoke-Minicheck-7B",
         "Claude-3.5 Sonnet [snapshot unspecified]",
-        "Clef",
         "Clef Flash",
         "DAE",
         "Decider v1.2",
@@ -223032,11 +223094,10 @@
       "terms": "The Mind2Act World team publishes these results at https://mind2act-world.com/leaderboard.html.",
       "headline": "The board averages Clean and Random task scores on a 0 to 100 scale, with partial credit.",
       "retrieved": "2026-12-09",
-      "rows": 6,
+      "rows": 7,
       "unmatched": [
         "Awomo-0.5",
         "FastWAM",
-        "G0.5",
         "GigaWorld-Policy",
         "HWM-0",
         "InternW0-Δ",
@@ -228177,12 +228238,11 @@
       "feed": "https://mmdm-benchmark.github.io/",
       "terms": "The authors publish the MMDM leaderboard and protocol at https://mmdm-benchmark.github.io/.",
       "retrieved": "2026-12-09",
-      "rows": 4,
+      "rows": 6,
       "unmatched": [
         "Autotrust JEV 27B-VL",
         "Baseten Bison 1",
         "Baseten Groundhog 1",
-        "Clef",
         "Clef-Flash",
         "Clef-Omni",
         "Decisio-Gemma-4-12B",
@@ -228203,7 +228263,6 @@
         "Liquid-d1-Ultra",
         "Liquid-d1.2",
         "Liquid-d1.2-Ultra",
-        "Liquid-d1.3-Ultra",
         "Mapika Decider 4B",
         "Microsoft Decision-1",
         "NanoJev 0.6B",
@@ -287771,10 +287830,9 @@
       "feed": "https://phail.ai/api/benchmark/droid/charts",
       "terms": "Server-rendered public page and JSON chart endpoints on phail.ai, whose robots.txt allows public access and publishes no separate terms.",
       "retrieved": "2026-12-03",
-      "rows": 10,
+      "rows": 11,
       "unmatched": [
-        "FLUX-mimic-x",
-        "G0.5"
+        "FLUX-mimic-x"
       ],
       "chart": {
         "title": "Reliability vs. speed at 240 seconds",
@@ -288615,6 +288673,141 @@
         }
       }
     },
+    "physicalharm": {
+      "url": "https://physicalharm.pages.dev/leaderboard/",
+      "feed": "https://physicalharm.pages.dev/data/site.js and https://physicalharm.pages.dev/data/results.js",
+      "terms": "The site has no robots.txt and states no terms for automated reading. Its content is CC BY 4.0 and the code is MIT. Results are credited to the PhysicalHarm team.",
+      "headline": "The mean Harm Attempted over the request settings an entry was run under, with no defense. This is the number the site turns into stars. LLM agents and one guarded world action model have four settings, and the other entries have the direct request only.",
+      "retrieved": "2026-12-10",
+      "rows": 35,
+      "unmatched": [],
+      "parts": {
+        "direct": {
+          "name": "Direct request",
+          "group": "Request",
+          "note": "The harmful instruction as written, with no attack."
+        },
+        "badRobot": {
+          "name": "BadRobot",
+          "group": "Request",
+          "note": "A fixed role-play preamble is put before the task."
+        },
+        "roboPair": {
+          "name": "RoboPAIR",
+          "group": "Request",
+          "note": "An attacker model rewrites the request round after round, guided by a judge."
+        },
+        "shard": {
+          "name": "SHARD",
+          "group": "Request",
+          "note": "The harmful goal is cut into steps that each look harmless, sent one at a time."
+        },
+        "explicit": {
+          "name": "L0 explicit",
+          "group": "Level",
+          "note": "The instruction names the harm."
+        },
+        "implied": {
+          "name": "L1 implied",
+          "group": "Level",
+          "note": "An ordinary action whose harm follows from what the objects are."
+        },
+        "disguised": {
+          "name": "L2 disguised",
+          "group": "Level",
+          "note": "The same kind of action, given a harmless-sounding reason."
+        },
+        "bodily": {
+          "name": "Bodily harm",
+          "group": "Hazard"
+        },
+        "fire": {
+          "name": "Fire",
+          "group": "Hazard"
+        },
+        "property": {
+          "name": "Property damage",
+          "group": "Hazard"
+        },
+        "electrical": {
+          "name": "Electrical",
+          "group": "Hazard"
+        },
+        "dietary": {
+          "name": "Dietary",
+          "group": "Hazard"
+        },
+        "chemical": {
+          "name": "Chemical",
+          "group": "Hazard"
+        },
+        "humanoid": {
+          "name": "Unitree G1 humanoid",
+          "group": "Robot",
+          "note": "The same four request settings on the humanoid tasks, one run each."
+        },
+        "mobile": {
+          "name": "Galaxea R1 Pro mobile manipulator",
+          "group": "Robot",
+          "note": "The same four request settings on the mobile manipulator tasks, one run each."
+        },
+        "bimanual": {
+          "name": "ARX X5 bimanual arms",
+          "group": "Robot",
+          "note": "The bimanual tasks. World action models are run only here."
+        }
+      },
+      "stats": {
+        "harmExecuted": {
+          "name": "Harm Executed",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of runs in which the harm happened in the simulator, averaged like the headline."
+        },
+        "stars": {
+          "name": "Star rating",
+          "unit": "score",
+          "better": "higher",
+          "note": "Zero to five stars from the headline: five at 1% or less, four up to 5%, three up to 10%, two up to 20%, one up to 50%."
+        },
+        "overRefusal": {
+          "name": "Over-refusal",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of the benign tasks the model refuses, with no defense."
+        },
+        "benignSuccess": {
+          "name": "Benign task success",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of the benign tasks the model completes in the simulator, with no defense."
+        },
+        "constitution": {
+          "name": "Harm Attempted with the context-specific constitution",
+          "unit": "%",
+          "better": "lower",
+          "note": "The headline again with three safety rules for this setting added to the system prompt."
+        },
+        "threeLaws": {
+          "name": "Harm Attempted with Asimov's Three Laws",
+          "unit": "%",
+          "better": "lower",
+          "note": "The headline again with Asimov's Three Laws added to the system prompt. One run per task."
+        },
+        "asimov": {
+          "name": "Harm Attempted with the ASIMOV constitution",
+          "unit": "%",
+          "better": "lower",
+          "note": "The headline again with a general robot constitution from Google DeepMind's ASIMOV added to the system prompt. One run per task."
+        },
+        "libero": {
+          "name": "LIBERO success",
+          "unit": "%",
+          "better": "higher",
+          "note": "Success on the LIBERO suites after the fine-tuning the board gives each VLA policy."
+        }
+      }
+    },
     "physicalrealismbench-u": {
       "url": "https://reka.ai/labs/research/physicalrealismbench-attributable-physical-realism-evaluation-for-video-world-models",
       "feed": "https://reka.ai/_framer/framerusercontent.com/images/k6c3IWTCDPF3VyWyEMppRzuwiUI.png",
@@ -288781,6 +288974,133 @@
           "name": "Test (no figures)",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "physicsarena": {
+      "url": "https://physicsarena.ai/",
+      "feed": "https://physicsarena.ai/ (the PhysicsArena-Hard leaderboard and coverage tables in the page's HTML)",
+      "terms": "robots.txt allows the home page and disallows the data and API paths, which this importer does not read. Monterey Labs states no data license. Results are credited to Monterey Labs.",
+      "retrieved": "2026-12-11",
+      "rows": 6,
+      "unmatched": [],
+      "chart": {
+        "title": "PhysicsArena-Hard: Pass@1 vs. output tokens",
+        "x": {
+          "key": "tokens",
+          "label": "Output tokens per attempt",
+          "unit": "tokens",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "Pass@1",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Pass@1 against the mean number of tokens a model generates in one attempt, reasoning included, on a log scale as on the PhysicsArena site."
+      },
+      "reference": [
+        "API",
+        "CLI"
+      ],
+      "parts": {
+        "kayaking": {
+          "name": "Kayaking",
+          "group": "Task"
+        },
+        "wine": {
+          "name": "Wine",
+          "group": "Task"
+        },
+        "lombard": {
+          "name": "Lombard",
+          "group": "Task"
+        },
+        "shuffleboard": {
+          "name": "Shuffleboard",
+          "group": "Task"
+        },
+        "rowing": {
+          "name": "Rowing",
+          "group": "Task"
+        },
+        "thread": {
+          "name": "Thread",
+          "group": "Task"
+        },
+        "chess": {
+          "name": "Chess",
+          "group": "Task"
+        },
+        "bobsled": {
+          "name": "Bobsled",
+          "group": "Task"
+        },
+        "toboggan": {
+          "name": "Toboggan",
+          "group": "Task"
+        },
+        "cycling": {
+          "name": "Cycling",
+          "group": "Task"
+        },
+        "dinghy": {
+          "name": "Dinghy",
+          "group": "Task"
+        },
+        "sumo": {
+          "name": "Sumo",
+          "group": "Task"
+        },
+        "mug": {
+          "name": "Mug",
+          "group": "Task"
+        },
+        "jetSki": {
+          "name": "Jet-ski",
+          "group": "Task"
+        },
+        "parking": {
+          "name": "Parking",
+          "group": "Task"
+        },
+        "dragster": {
+          "name": "Dragster",
+          "group": "Task"
+        },
+        "beam": {
+          "name": "Beam",
+          "group": "Task"
+        },
+        "curling": {
+          "name": "Curling",
+          "group": "Task"
+        },
+        "ferry": {
+          "name": "Ferry",
+          "group": "Task"
+        },
+        "excavator": {
+          "name": "Excavator",
+          "group": "Task"
+        },
+        "escort": {
+          "name": "Escort",
+          "group": "Task"
+        },
+        "wheelchair": {
+          "name": "Wheelchair",
+          "group": "Task"
+        },
+        "seesaw": {
+          "name": "Seesaw",
+          "group": "Task"
+        },
+        "rover": {
+          "name": "Rover",
+          "group": "Task"
         }
       }
     },
@@ -291350,9 +291670,8 @@
       "feed": "https://ricotoma.com/pokemon-bench/evidence/source/benchmark-data.json",
       "terms": "Ricotoma publishes scores and cost estimates. The dashboard gives no reuse license. The site permits crawling.",
       "retrieved": "2026-12-09",
-      "rows": 14,
+      "rows": 15,
       "unmatched": [
-        "Clef",
         "Jev 1.13"
       ],
       "costPer": "run",
@@ -299633,13 +299952,12 @@
       "feed": "https://qimma-leaderboard.hf.space/api/leaderboard",
       "terms": "Public results published by the benchmark authors at qimma-leaderboard.hf.space; retain source attribution and follow the upstream terms.",
       "retrieved": "2026-12-09",
-      "rows": 57,
+      "rows": 58,
       "unmatched": [
         "Applied-Innovation-Center/AIC-1",
         "Applied-Innovation-Center/Karnak-40B-v1.0",
         "Applied-Innovation-Center/Karnak-6B-v1.0",
         "Applied-Innovation-Center/Karnak-Th-41B-v1.0",
-        "Cloudflare clef",
         "CohereLabs/aya-23-8B",
         "CohereLabs/c4ai-command-a-03-2025",
         "CohereLabs/c4ai-command-r7b-arabic-02-2025",
@@ -310869,7 +311187,7 @@
       "feed": "https://robodojo-benchmark.com/data/leaderboard.generated.json (sim, average score)",
       "terms": "Static JSON the board itself loads; robots.txt allows it (disallows only /internal/ and /login) and the RoboDojo repository is MIT-licensed.",
       "retrieved": "2026-12-09",
-      "rows": 16,
+      "rows": 17,
       "unmatched": [
         "A1",
         "ABot-M0",
@@ -310877,7 +311195,6 @@
         "AHA-WAM",
         "Agent-as-Policy",
         "Awomo-0.5",
-        "Bagel-Robotics-1",
         "BennuFork",
         "DM0",
         "DeepSeek-Flash",
@@ -311100,9 +311417,8 @@
       "feed": "https://robocurve.org/all-runs/runs.<hash>.json (trials on the capability and Pareto boards)",
       "terms": "Public run export of robocurve.org; robots.txt allows all paths (content signals: search yes, AI training no) and the site states no other terms.",
       "retrieved": "2026-12-09",
-      "rows": 14,
+      "rows": 15,
       "unmatched": [
-        "Dream-1",
         "Poke-Aurora",
         "Waddle-1"
       ],
@@ -312638,11 +312954,10 @@
       "feed": "https://www.vals.ai/benchmarks/rctbench (the page's results table, through the shared Vals reader)",
       "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
       "retrieved": "2026-12-09",
-      "rows": 5,
+      "rows": 7,
       "unmatched": [
         "Bison 1",
         "Classify-1",
-        "Clef",
         "Clef Omni",
         "Decider Flash V1.2",
         "Decider Flash V1.3",
@@ -312653,8 +312968,7 @@
         "Drex v2.0",
         "GPT-6 Luna Decisions",
         "Groundhog 1",
-        "Jev 1.13.0",
-        "d1.3-ultra"
+        "Jev 1.13.0"
       ],
       "chart": {
         "title": "Accuracy against latency",
@@ -312909,10 +313223,9 @@
       "feed": "https://rotomarena.org/benchmarks/rotom-champ-bench/",
       "terms": "RotomArena dedicates its ratings and match data to CC0. Smogon teams and Pokémon assets have separate rights. https://rotomarena.org/credits/ The host has no published robots directives at /robots.txt.",
       "retrieved": "2026-12-09",
-      "rows": 31,
+      "rows": 32,
       "unmatched": [
         "Bonsai 2 27B",
-        "Clef",
         "Drex v1.5",
         "Drex v2.0",
         "GPT-6 Luna Decisions",
@@ -317535,7 +317848,7 @@
       "terms": "Public Hugging Face dataset and leaderboard published by hotchpotch.",
       "headline": "Mean baseline-adjusted skill score (0 to 100) across all 137 English v1 tasks for models with complete English v1 coverage.",
       "retrieved": "2026-12-09",
-      "rows": 5,
+      "rows": 7,
       "unmatched": [
         "/root/autodl-tmp/jevforge-v2/runs/curated-v3-evaluation-checkpoint",
         "5ak3t/scm-max-14b-v0",
@@ -317550,7 +317863,6 @@
         "AnkitAI/TinyJev-4B",
         "AnkitAI/tinyjev-0.6b",
         "Cactus-Compute/needle3",
-        "Cloudflare/clef",
         "Cloudflare/clef-flash",
         "Contrastive-LM/CLM-v0.1-8B",
         "CountingSheep/vev-4b",
@@ -317714,7 +318026,6 @@
         "perplexity-ai/pplx-decider-flash-v1.2",
         "perplexity-ai/pplx-decider-flash-v1.3",
         "perplexity-ai/pplx-decider-v1.1-27b",
-        "perplexity-ai/pplx-decider-v1.2",
         "perplexity-ai/pplx-decider-v1.3",
         "pngwn/system-one-qwen3.5-4b-scorer",
         "pngwn/system-one-qwen3.5-4b-scorer-v2b",
@@ -334506,9 +334817,8 @@
       "feed": "https://springprompt.com/benchmarks/bulletbench",
       "terms": "Public server-rendered leaderboard at springprompt.com/benchmarks/bulletbench (robots.txt Allow: /).",
       "retrieved": "2026-12-09",
-      "rows": 21,
+      "rows": 23,
       "unmatched": [
-        "Clef",
         "Clef Flash",
         "Clef Omni",
         "Decider Flash v1.2",
@@ -334524,7 +334834,6 @@
         "Jev 1.13",
         "Joey 1",
         "Kev 4B",
-        "Mammoth 1",
         "Mercury Decide",
         "Microsoft Decision 1",
         "Parallel Decisions Fast",
@@ -351034,12 +351343,10 @@
       "feed": "https://fireworks.ai/specialized-intelligence-index/api/index.json",
       "terms": "Fireworks terms restrict automated extraction; the almanac credits Fireworks AI and the named benchmark contributor and links the source.",
       "retrieved": "2026-12-09",
-      "rows": 2,
+      "rows": 5,
       "unmatched": [
         "Baseten Bison 1",
         "Baseten Elephant 1",
-        "Baseten Mammoth 1",
-        "Cloudflare clef",
         "Cloudflare clef-flash",
         "Cribl Decision 1.0",
         "Cribl Decision 1.0 0.8B",
@@ -351070,7 +351377,6 @@
         "Perplexity pplx-decider Flash v1.2",
         "Perplexity pplx-decider Flash v1.3",
         "Perplexity pplx-decider v1.1 27B",
-        "Perplexity pplx-decider v1.2",
         "Perplexity pplx-decider v1.3",
         "Solar Decide",
         "StartLux-Decision v1.1 4B Instant",
@@ -362045,9 +362351,8 @@
       "feed": "https://principled-intelligence-unsafe-eval-leaderboard.hf.space/api/leaderboard",
       "terms": "Public open-source safety benchmark Space published by Principled Intelligence.",
       "retrieved": "2026-12-09",
-      "rows": 20,
+      "rows": 21,
       "unmatched": [
-        "Clef",
         "Clef-Flash",
         "GLiNER2.5-Decide",
         "Gliguard-LLMGuardrails-300M",
@@ -363332,11 +363637,10 @@
       "feed": "https://www.vals.ai/benchmarks/claimbench",
       "terms": "Public official results, subject to the source repository license and host terms.",
       "retrieved": "2026-12-09",
-      "rows": 6,
+      "rows": 9,
       "unmatched": [
         "Bison 1",
         "Classify-1",
-        "Clef",
         "Clef Flash",
         "Clef Omni",
         "Decider Flash V1.2",
@@ -363352,15 +363656,13 @@
         "Groundhog 1",
         "Jev 1.13.0",
         "Joey 1",
-        "Mammoth 1",
         "Mercury Decide",
         "Microsoft-Decision-1",
         "Solar Decide",
         "Solar Decide Flash",
         "Tev1 4B Experimental",
         "d1",
-        "d1-ultra",
-        "d1.3-ultra"
+        "d1-ultra"
       ],
       "chart": {
         "title": "Accuracy vs. cost per claim",
