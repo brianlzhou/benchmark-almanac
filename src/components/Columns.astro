@@ -4,9 +4,9 @@
 // baseline. Every model on the board is drawn. A board wider than the page scrolls sideways, with
 // arrows and a count of the ranks in view. Desktop only; phones get BarBoard.
 import type { Score } from '../lib/types.ts';
-import EntityMark from './EntityMark.astro';
+import EntryMarks from './EntryMarks.astro';
 import { LEADERBOARDS, modelById, sourceLabel, isClaim, isRerun, entryLabel, intervalName } from '../lib/data.ts';
-import { isUndisclosedName } from '../lib/entity-marks.ts';
+import { blendLabsOf, productMatchesLab } from '../lib/entity-marks-runtime.ts';
 import { isKaggleCompetitionBoard } from '../lib/product-analytics.ts';
 import { labColor, agentTint } from '../lib/palette.ts';
 import { scoreBare, score as fmt, monthYear } from '../lib/format.ts';
@@ -70,11 +70,12 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
         rows.map((s, i) => {
           // an agent system or blend reads as the board names it ("Arca + GPT-6 Astra"). An agent takes a pale tint
           // of its model's lab and a blend stays gray, since neither counts for the lab.
-          const m = s.system ? undefined : modelById.get(s.model);
+          const tracked = modelById.get(s.model);
+          const m = s.system ? undefined : tracked;
           const sys = s.system && s.system !== 'Several models' ? s.system : undefined;
           const blend = (s.info?.models?.length ?? 0) > 1;
           const isKaggle = isKaggleCompetitionBoard(LEADERBOARDS[s.benchmark]);
-          const color = !s.system ? labColor(m?.lab) : blend ? labColor(undefined) : agentTint(modelById.get(s.model)?.lab);
+          const color = !s.system ? labColor(m?.lab) : blend ? labColor(undefined) : agentTint(tracked?.lab);
           const href = !s.system && featuredIds.has(s.model) ? `/models/${s.model}/` : undefined;
           // an entry not in the model list keeps the board's own name, in gray
           const label = s.system ? entryLabel(s) : (m?.name ?? s.name ?? s.model);
@@ -92,23 +93,21 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
                   <span class:list={['bar', { claim: isClaim(s), rerun: isRerun(s) }]} style={`height:${h(s.value)}px;background-color:${color}`} />
                   {wk && <span class="wk" style={`bottom:${wk.bottom.toFixed(1)}px;height:${wk.height.toFixed(1)}px`} aria-hidden="true" />}
                 </span>
-                {sys ? (
-                  <EntityMark product={s.product} system={sys} harness={sys} size={18} class="lm" label={sys} />
-                ) : blend ? (
-                  <EntityMark size={18} class="lm" label={label} />
-                ) : m ? (
-                  <EntityMark product={s.product} lab={m.lab} size={18} class="lm" label={m.name} />
-                ) : (
-                  <EntityMark
-                    product={s.product}
-                    name={s.name ?? label}
-                    harness={isUndisclosedName(s.name) ? s.harness : undefined}
-                    size={18}
-                    class="lm"
-                    label={label}
-                    kaggleCompetition={isKaggle}
-                  />
-                )}
+                <EntryMarks
+                  product={s.product}
+                  system={sys}
+                  harness={s.harness}
+                  modelLab={tracked?.lab}
+                  modelLabel={tracked?.name}
+                  productMatchesModelLab={productMatchesLab(s.product, tracked?.lab)}
+                  isBlend={blend}
+                  blendLabs={blendLabsOf(s.info?.models)}
+                  name={s.name ?? label}
+                  label={label}
+                  kaggleCompetition={isKaggle}
+                  size={18}
+                  class="lm"
+                />
                 <span class="n">{label}</span>
               </a>
             </li>

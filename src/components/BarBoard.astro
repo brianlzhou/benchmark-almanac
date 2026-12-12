@@ -84,7 +84,7 @@ const mark = (s: Score) => (s.info?.verified && LEADERBOARDS[s.benchmark]?.verif
         <li class="hi">
           <span class="rk num">{hi + 1}</span>
           <span class="who">
-            <ModelName id={extra.model} setting={extra.setting} product={extra.product} />
+            <ModelName id={extra.model} setting={extra.setting} name={extra.name} system={extra.system} product={extra.product} harness={extra.harness} models={extra.info?.models} />
           </span>
           <span class="track">
             <span class:list={['fill', { claim: isClaim(extra), rerun: isRerun(extra) }]} style={`width:${w(extra.value)};background-color:${labColor(modelById.get(extra.model)?.lab)}`} />

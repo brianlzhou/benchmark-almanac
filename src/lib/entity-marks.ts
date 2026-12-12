@@ -326,3 +326,104 @@ export function resolveEntityMark(query: EntityMarkQuery, ctx: EntityMarkContext
     source: 'initial',
   };
 }
+
+export interface EntryMarksQuery {
+  /** Canonical product id when the entry evaluates a hosted product. */
+  product?: string | null;
+  /** Agent/harness system label (excluding the 'Several models' sentinel). */
+  system?: string | null;
+  /** Raw harness label from the leaderboard row. */
+  harness?: string | null;
+  /** Tracked model's lab id when the entry evaluates a single tracked model. */
+  modelLab?: string | null;
+  /** Tracked model's display name (for tooltip / circular initial fallback). */
+  modelLabel?: string | null;
+  /** True when the canonical product's maker matches modelLab (e.g. GitHub Copilot on Copilot Fusion). */
+  productMatchesModelLab?: boolean;
+  /** True when the entry blends multiple models (info.models.length > 1). */
+  isBlend?: boolean;
+  /** Distinct tracked model labs in a multi-model blend, in blend order. */
+  blendLabs?: readonly { lab: string; label: string }[];
+  /** Unlisted board entry name (when not in data/models.json). */
+  name?: string | null;
+  /** Explicit fallback label. */
+  label?: string | null;
+  /** True on Kaggle competition boards so competitor user handles never match brand marks. */
+  kaggleCompetition?: boolean;
+}
+
+/**
+ * Resolve one mark or a paired `[primary, secondary]` mark list for leaderboard entries.
+ *
+ * - Agent/harness systems built around a tracked model (e.g. `Claude Code + Kimi K3.1 Pro`) return
+ *   `[harnessMark, modelLabMark]` unless both resolve to the exact same SVG or both fall back to initials.
+ * - Multi-model blends without a named system return `[lab1Mark, lab2Mark]` when two distinct labs resolve.
+ * - Regular tracked models resolve to their lab mark (or same-maker product mark) without being overridden
+ *   by a cross-maker uniform harness product (such as Cursor on CursorBench).
+ */
+export function resolveEntryMarks(query: EntryMarksQuery, ctx: EntityMarkContext): ResolvedMark[] {
+  const sys = query.system && query.system !== 'Several models' ? query.system.trim() : undefined;
+  const blendLabs = query.blendLabs ?? [];
+  const isBlend = Boolean(query.isBlend || blendLabs.length > 0);
+
+  if (sys) {
+    const primary = resolveEntityMark(
+      { product: query.product, system: sys, harness: sys, label: sys },
+      ctx,
+    );
+    let secondary: ResolvedMark | undefined;
+    if (!isBlend && query.modelLab) {
+      secondary = resolveEntityMark(
+        { lab: query.modelLab, label: query.modelLabel ?? query.modelLab },
+        ctx,
+      );
+    } else if (blendLabs.length === 1) {
+      secondary = resolveEntityMark(
+        { lab: blendLabs[0].lab, label: blendLabs[0].label },
+        ctx,
+      );
+    }
+    if (secondary) {
+      const sameFile = Boolean(primary.src && secondary.src && primary.src === secondary.src);
+      const bothInitials = primary.kind === 'none' && secondary.kind === 'none';
+      if (!sameFile && !bothInitials) return [primary, secondary];
+    }
+    return [primary];
+  }
+
+  if (isBlend) {
+    const resolved = blendLabs
+      .slice(0, 2)
+      .map((item) => resolveEntityMark({ lab: item.lab, label: item.label }, ctx))
+      .filter((r) => r.kind !== 'none');
+    if (resolved.length === 2 && resolved[0].src !== resolved[1].src) return resolved;
+    if (resolved.length >= 1) return [resolved[0]];
+    return [resolveEntityMark({ label: query.label ?? query.name }, ctx)];
+  }
+
+  if (query.modelLab) {
+    return [
+      resolveEntityMark(
+        {
+          product: query.productMatchesModelLab ? query.product : undefined,
+          lab: query.modelLab,
+          label: query.modelLabel ?? query.label,
+        },
+        ctx,
+      ),
+    ];
+  }
+
+  return [
+    resolveEntityMark(
+      {
+        product: query.product,
+        name: query.name,
+        harness: isUndisclosedName(query.name) ? query.harness : undefined,
+        label: query.name ?? query.label,
+        kaggleCompetition: query.kaggleCompetition,
+      },
+      ctx,
+    ),
+  ];
+}

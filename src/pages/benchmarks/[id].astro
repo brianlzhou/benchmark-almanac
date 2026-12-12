@@ -16,6 +16,7 @@ import EffortChart from '../../components/EffortChart.astro';
 import { untested } from '../../lib/coverage.ts';
 import { boardLinkKind, boardLinkText, unreadWhy } from '../../lib/unread.ts';
 import ModelName from '../../components/ModelName.astro';
+import EntityMark from '../../components/EntityMark.astro';
 import LabMark from '../../components/LabMark.astro';
 import AuthorsWords from '../../components/AuthorsWords.astro';
 import abstractsJson from '../../../data/abstracts.json';
@@ -1159,16 +1160,35 @@ const cite = {
                 <tr><th>Model</th><th>Effort</th><th>Harness</th><th class="r">Score</th><th class="r">{effort.costPer === 'run' ? 'Cost of the full run' : 'Cost per task'}</th><th class="r">Output tokens</th></tr>
               </thead>
               <tbody>
-                {effortRuns.map((r) => (
-                  <tr>
-                    <td>{r.counted ? <ModelName id={r.model} /> : <span class="muted">{r.label}</span>}</td>
-                    <td class="muted">{r.setting ?? ''}</td>
-                    <td class="muted">{r.harness ?? ''}</td>
-                    <td class="r">{fmt(r.value, unit)}</td>
-                    <td class="r muted">{r.cost !== null ? usd(r.cost) : ''}</td>
-                    <td class="r muted">{r.tokens !== null ? r.tokens.toLocaleString('en-US') : ''}</td>
-                  </tr>
-                ))}
+                {effortRuns.map((r) => {
+                  const kh = r.harness ? harnessOf(r.harness) : undefined;
+                  return (
+                    <tr>
+                      <td>
+                        <ModelName
+                          id={r.model}
+                          system={r.system}
+                          product={r.product}
+                          harness={r.harness}
+                          models={r.models}
+                          kaggleCompetition={isKaggle}
+                        />
+                      </td>
+                      <td class="muted">{r.setting ?? ''}</td>
+                      <td class="muted">
+                        {r.harness && (
+                          <span class="ef-hwrap">
+                            <EntityMark harness={kh?.id ?? r.harness} name={r.harness} size={14} />
+                            {kh ? <a class="ef-hlink" href={`/harnesses/${kh.id}/`}>{r.harness}</a> : <span>{r.harness}</span>}
+                          </span>
+                        )}
+                      </td>
+                      <td class="r">{fmt(r.value, unit)}</td>
+                      <td class="r muted">{r.cost !== null ? usd(r.cost) : ''}</td>
+                      <td class="r muted">{r.tokens !== null ? r.tokens.toLocaleString('en-US') : ''}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -1884,5 +1904,20 @@ const cite = {
   .changes p {
     margin: 4px 0 0;
     color: var(--ink-2);
+  }
+  .ef-hwrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .ef-hlink {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ef-hlink:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 </style>

@@ -10,6 +10,7 @@ import {
   isUndisclosedName,
   markKey,
   resolveEntityMark,
+  resolveEntryMarks,
 } from '../../src/lib/entity-marks.ts';
 import type { Harness, Lab, Product } from '../../src/lib/types.ts';
 
@@ -311,4 +312,108 @@ test('live ENTITY_MARKS covers 100% of data/products.json and all branded data/h
   // Bare "Muse" on non-personal-agent boards never false-matches Meta AI, while product="meta-muse" does
   assert.equal(resolveEntityMark({ name: 'mUSE' }, ctx).source, 'initial');
   assert.equal(resolveEntityMark({ product: 'meta-muse', name: 'Meta Muse' }, ctx).entityId, 'meta-ai');
+});
+
+test('resolveEntryMarks pairs harness + model marks cleanly and guards edge cases', () => {
+  const ctx = buildEntityMarkContext({ products, harnesses, labs });
+
+  // TB 4.0: Claude Code + Kimi K3.1 Pro -> [Claude Code color, Moonshot mono]
+  const ccKimi = resolveEntryMarks(
+    { system: 'Claude Code', harness: 'Claude Code', modelLab: 'moonshot', modelLabel: 'Kimi K3.1 Pro' },
+    ctx,
+  );
+  assert.equal(ccKimi.length, 2);
+  assert.equal(ccKimi[0].src, '/marks/claude-code-color.svg');
+  assert.equal(ccKimi[1].src, '/labs/moonshot.svg');
+  assert.equal(ccKimi[1].lab, 'moonshot');
+
+  // Harness Bench: OpenClaw + GPT-5.6 Sol -> [OpenClaw color, OpenAI mono]
+  const ocGpt = resolveEntryMarks(
+    { system: 'OpenClaw', harness: 'OpenClaw', modelLab: 'openai', modelLabel: 'GPT-5.6 Sol' },
+    ctx,
+  );
+  assert.equal(ocGpt.length, 2);
+  assert.equal(ocGpt[0].src, '/marks/openclaw-color.svg');
+  assert.equal(ocGpt[1].src, '/labs/openai.svg');
+
+  // Harness Leaderboard: Kimi Code + DeepSeek V4.1 Flash -> [Kimi mono, DeepSeek color]
+  const kimiDs = resolveEntryMarks(
+    { system: 'Kimi Code', harness: 'Kimi Code', modelLab: 'deepseek', modelLabel: 'DeepSeek V4.1 Flash' },
+    ctx,
+  );
+  assert.equal(kimiDs.length, 2);
+  assert.equal(kimiDs[0].src, '/marks/kimi.svg');
+  assert.equal(kimiDs[1].src, '/labs/deepseek-color.svg');
+
+  // TB 2.0: Unbranded agent (initial) + tracked model lab -> [initial N, OpenAI mono]
+  const nexauGpt = resolveEntryMarks(
+    { system: 'NexAU-AHE', harness: 'NexAU-AHE', modelLab: 'openai', modelLabel: 'GPT-5.5' },
+    ctx,
+  );
+  assert.equal(nexauGpt.length, 2);
+  assert.equal(nexauGpt[0].kind, 'none');
+  assert.equal(nexauGpt[0].title, 'NexAU-AHE');
+  assert.equal(nexauGpt[1].src, '/labs/openai.svg');
+
+  // Same-file deduplication: harness resolving to the exact same lab SVG as the model stays single
+  const sameFile = resolveEntryMarks(
+    { system: 'Grok Build', harness: 'Grok Build', modelLab: 'xai', modelLabel: 'Grok 4.7' },
+    ctx,
+  );
+  assert.equal(sameFile.length, 1);
+  assert.equal(sameFile[0].src, '/labs/xai.svg');
+
+  // Both-initial deduplication: unknown harness + unknown lab stays single initial
+  const bothInitials = resolveEntryMarks(
+    { system: 'MysteryAgent', harness: 'MysteryAgent', modelLab: 'unlisted-lab-xyz', modelLabel: 'MysteryModel' },
+    ctx,
+  );
+  assert.equal(bothInitials.length, 1);
+  assert.equal(bothInitials[0].kind, 'none');
+
+  // Pure two-lab blend without system -> [DeepSeek, Anthropic]
+  const blend = resolveEntryMarks(
+    {
+      isBlend: true,
+      blendLabs: [
+        { lab: 'deepseek', label: 'DeepSeek-R1' },
+        { lab: 'anthropic', label: 'Claude 3.5 Sonnet' },
+      ],
+      label: 'DeepSeek-R1 + Claude 3.5 Sonnet',
+    },
+    ctx,
+  );
+  assert.equal(blend.length, 2);
+  assert.equal(blend[0].src, '/labs/deepseek-color.svg');
+  assert.equal(blend[1].src, '/labs/anthropic.svg');
+
+  // System + single-lab blend -> [Aider, OpenAI]
+  const sysSingleBlend = resolveEntryMarks(
+    {
+      system: 'aider, architect edits',
+      harness: 'aider, architect edits',
+      isBlend: true,
+      blendLabs: [{ lab: 'openai', label: 'o3' }],
+    },
+    ctx,
+  );
+  assert.equal(sysSingleBlend.length, 2);
+  assert.equal(sysSingleBlend[0].src, '/marks/aider-color.svg');
+  assert.equal(sysSingleBlend[1].src, '/labs/openai.svg');
+
+  // Regular tracked model on uniform-harness board (CursorBench): cross-maker product never overrides model lab
+  const cursorBenchClaude = resolveEntryMarks(
+    { product: 'cursor', modelLab: 'anthropic', modelLabel: 'Claude Sonnet 5', productMatchesModelLab: false },
+    ctx,
+  );
+  assert.equal(cursorBenchClaude.length, 1);
+  assert.equal(cursorBenchClaude[0].src, '/labs/anthropic.svg');
+
+  // Same-maker product on tracked model (GitHub Copilot on Copilot Fusion): keeps product mark
+  const copilotFusion = resolveEntryMarks(
+    { product: 'github-copilot', modelLab: 'github', modelLabel: 'Copilot Fusion', productMatchesModelLab: true },
+    ctx,
+  );
+  assert.equal(copilotFusion.length, 1);
+  assert.equal(copilotFusion[0].src, '/marks/github-copilot.svg');
 });

@@ -4,9 +4,9 @@
 // product, harness, or maker mark (or initial fallback). An agent system built around a model shows the agent
 // first, as the board does: "Arca + GPT-6 Astra", with the agent's own mark since its score is not the lab's.
 // A blend lists its models.
-import EntityMark from './EntityMark.astro';
+import EntryMarks from './EntryMarks.astro';
 import { modelById } from '../lib/data.ts';
-import { isUndisclosedName } from '../lib/entity-marks.ts';
+import { blendLabsOf, productMatchesLab } from '../lib/entity-marks-runtime.ts';
 import { featuredIds } from '../lib/routes.ts';
 
 interface Props {
@@ -42,24 +42,20 @@ const title = unlisted ? `${name}: not in our model list` : router ? `${m!.name}
 ---
 
 <Tag class:list={['mn', { unlisted, sys: !!(sys || blend) }]} href={href} title={title}>
-  {
-    sys ? (
-      <EntityMark product={product} system={sys} harness={sys} size={size} label={sys} />
-    ) : blend ? (
-      <EntityMark size={size} label={blend} />
-    ) : m ? (
-      <EntityMark product={product} lab={m.lab} size={size} label={m.name} />
-    ) : (
-      <EntityMark
-        product={product}
-        name={name}
-        harness={isUndisclosedName(name) ? harness : undefined}
-        size={size}
-        label={name ?? id}
-        kaggleCompetition={kaggleCompetition}
-      />
-    )
-  }
+  <EntryMarks
+    product={product}
+    system={sys}
+    harness={harness}
+    modelLab={m?.lab}
+    modelLabel={m?.name}
+    productMatchesModelLab={productMatchesLab(product, m?.lab)}
+    isBlend={!!blend}
+    blendLabs={blendLabsOf(models)}
+    name={name}
+    label={blend ?? m?.name ?? name ?? id}
+    kaggleCompetition={kaggleCompetition}
+    size={size}
+  />
   <span class="mn-t">
     {sys && <span class="mn-s">{sys}</span>}
     {sys && <span class="mn-p">{blend ? ' ' : ' + '}</span>}
