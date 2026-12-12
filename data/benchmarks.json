@@ -24085,6 +24085,35 @@
     "added": "2026-12-07"
   },
   {
+    "id": "bfsi-bench",
+    "name": "BFSI-Bench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents answer 200 questions that apply India’s current banking, financial services and insurance rules to everyday situations. Each gold answer is a set of facts taken from official sources such as the Reserve Bank of India, SEBI and IRDAI. Every model runs in the same Inspect ReAct agent with Exa web search and a limit of 24 messages. A model judge marks an answer correct only when it states every required fact.",
+    "org": "GroundTruth",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://www.ground-truth.in/benchmarks/bfsi-bench/",
+      "dataset": "https://www.ground-truth.in/bfsi-bench/questions.json",
+      "leaderboard": "https://www.ground-truth.in/benchmarks/bfsi-bench/#results"
+    },
+    "access": "public+private-holdout",
+    "note": "This record is the web search evaluation, on a page last updated on October 12, 2026. The scores are GroundTruth’s own runs. The public questions file holds 6 sample questions, under CC BY 4.0. The judge is GLM-5.3-Flash. The makers report 39% accuracy on questions whose main source was published in 2026 and 82% on the earlier ones. An earlier evaluation of 190 questions without tools has its own dataset and results on Hugging Face, behind an access form (https://huggingface.co/datasets/ground-truth/bfsi-bench). The makers say the two evaluations do not compare, because the questions and the tool access differ. They plan to update the questions as rules change.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.ground-truth.in/benchmarks/bfsi-bench/",
+      "https://www.ground-truth.in/bfsi-bench/questions.json",
+      "https://huggingface.co/datasets/ground-truth/bfsi-bench"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "bgglue",
     "name": "bgGLUE",
     "aliases": [
@@ -50540,6 +50569,41 @@
     "added": "2026-12-11"
   },
   {
+    "id": "mortgageeval",
+    "name": "MortgageEval",
+    "aliases": [
+      "Mortgage Borrower Advice Eval"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer 1,000 borrower questions about mortgages, on topics such as Loan Estimates, closing costs, rate locks, wire fraud and fair lending. Some are ordinary questions a model should answer well, and others are risky requests it should decline while still helping. Two model graders mark each answer pass or fail against an answer key reviewed by a licensed loan officer. The score is the share of answers that pass.",
+    "org": "Shaun Barry (MortgageEval)",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://mortgageeval.com/methodology",
+      "repo": "https://github.com/XBitcoinBytes/mortgageeval-open-questions",
+      "dataset": "https://huggingface.co/datasets/keeptheclient/mortgageeval-open-questions",
+      "site": "https://mortgageeval.com/",
+      "leaderboard": "https://mortgageeval.com/leaderboard"
+    },
+    "access": "public+private-holdout",
+    "note": "A 78-question open sample is public under CC BY 4.0, and the other 922 questions and all answer keys are held back. Both graders, Grok 4.7 and GPT-6.1 Sol, are also ranked models, and the site says it does not correct for a grader that favors its own answers. Claude Opus 5.5 was the tie-breaker grader for the scores of December 2, 2026, and it re-decided 133 of its own disputed answers. Each model answered each question once. The 95% intervals are Wilson score intervals over questions and do not cover grader error. Partial and pending runs are listed below the ranked table and are not imported. The site says its scoring was first published on November 30, 2026.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://mortgageeval.com/leaderboard",
+      "https://mortgageeval.com/methodology",
+      "https://huggingface.co/datasets/keeptheclient/mortgageeval-open-questions",
+      "https://doi.org/10.5281/zenodo.25074350"
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "id": "nextexperimentprediction-longevity",
     "name": "NextExperimentPrediction-Longevity",
     "aliases": [
@@ -50595,6 +50659,39 @@
     "confidence": "verified",
     "evidence": [
       "https://dataorigin.ai/benchmarks/originbench/"
+    ],
+    "added": "2026-12-11"
+  },
+  {
+    "id": "pretty-bench-llm-bench-001",
+    "name": "Pretty Bench LLM Bench 001",
+    "aliases": [
+      "LLM Bench 001",
+      "caption-bench-001"
+    ],
+    "category": "writing-creative-taste",
+    "subcategory": "writing-taste",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Language models write a social media caption for the same image and brief. Voters choose which of two anonymous captions they would post, in blind pairwise comparisons, and an Elo rating ranks the models. The study has 20 images and 100 frozen captions.",
+    "org": "X Girls",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://prettybench.org/llm-bench",
+      "site": "https://prettybench.org/methodology",
+      "leaderboard": "https://prettybench.org/llm-bench/results"
+    },
+    "access": "private",
+    "note": "Five model configurations from three labs have captions in the study. It held 198 records as of December 6, 2026: 174 resolved decisions and 24 skips. Each model appears in 29 to 98 resolved comparisons, so the ratings are early. The makers say the rankings measure caption preference on these briefs only. The study page lists the 20 scenes, and the raw votes are private. The release month is the month of the first published results, since the site gives no launch date. Pretty Bench Mini 001 is a separate study of image models.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://prettybench.org/llm-bench/results",
+      "https://prettybench.org/llm-bench",
+      "https://prettybench.org/methodology",
+      "https://prettybench.org/api/v1/benchmarks/caption-bench-001/leaderboard"
     ],
     "added": "2026-12-11"
   },
@@ -109615,9 +109712,7 @@
     "id": "kernelbench",
     "name": "KernelBench",
     "aliases": [
-      "KernelBench Hard",
-      "KernelBench v0.1",
-      "Kernelbench-Hard"
+      "KernelBench v0.1"
     ],
     "category": "ai-rnd-rsi",
     "subcategory": "rnd-kernels",
@@ -109635,7 +109730,7 @@
       "site": "https://scalingintelligence.stanford.edu/blogs/kernelbench/"
     },
     "access": "public",
-    "note": "KernelBench v0.1 (July 2025) fixed problem sizes and numerics, added randomized tests and a Level 4 of Hugging Face models. The HF dataset tracks v0.1. xAI reports an internal derivative, KernelBenchInternal v1.1.",
+    "note": "KernelBench v0.1 (July 2025) fixed problem sizes and numerics, added randomized tests and a Level 4 of Hugging Face models. The HF dataset tracks v0.1. xAI reports an internal derivative, KernelBenchInternal v1.1. The KernelBench at kernelbench.com is a separate benchmark with its own record, and \"KernelBench Hard\" is one of its suites.",
     "unit": "%",
     "confidence": "verified",
     "evidence": [
@@ -109651,32 +109746,49 @@
     "name": "KernelBench (kernelbench.com)",
     "aliases": [
       "kernelbench.com",
+      "KernelBench Mega",
+      "KernelBenchMega",
       "KernelBench CUDA",
       "KernelBenchCUDA",
-      "KernelBenchMega"
+      "KernelBench Hard",
+      "Kernelbench-Hard"
     ],
     "category": "ai-rnd-rsi",
     "subcategory": "rnd-kernels",
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Coding agents write GPU kernels for real model workloads, such as fused MoE layers, paged attention and FP8 matrix multiplies. The site groups tasks into suites: Mega (one decode task), CUDA (4 tasks) and Hard (6 tasks). A run counts only if it passes an audit of correctness. Scores are speedup over a baseline or percent of the hardware roofline.",
+    "description": "Coding agents write and optimize GPU kernels for real inference workloads on NVIDIA RTX PRO 6000 Blackwell and H100 PCIe GPUs. The active suites are Mega, one full-model decode kernel (Kimi-Linear Decode), and CUDA, three operators written in CUDA alone (GLM-5.3 Fused MoE, DeepSeek NSA and MegaQwen Decode). A result counts only after a regrade on an idle GPU and an audit of the kernel source and the agent transcript for reward hacking. The score is a model’s performance as a share of the best entry, averaged over the two suites, with a failed problem counted as 0. The Hard suite of 6 operators was retired on November 23, 2026.",
     "org": "Elliot Arledge (independent)",
     "released": "2026-07",
     "links": {
       "repo": "https://github.com/Infatoshi/kernelbench.com",
+      "dataset": "https://huggingface.co/datasets/Infatoshi/kernelbench-cuda-traces",
       "site": "https://kernelbench.com/",
       "leaderboard": "https://kernelbench.com/"
     },
     "access": "public",
-    "note": "The site says it is not affiliated with Stanford's KernelBench. The almanac's Stanford record lists \"KernelBench Hard\" as an alias, and MiniMax M3's \"KernelBench Hard\" score may refer to this site's Hard suite instead, so that mapping needs a check. All linked runs are on an RTX PRO 6000. One CUDA result reads above 100% of roofline. About 99 GitHub stars.",
+    "note": "The site says it is not affiliated with Stanford’s KernelBench. The headline is the site’s normalized score on its RTX PRO 6000 board. The site sorts its own list by suites fully passed first, then by this score, so a model that failed a problem can sit lower there. The score is relative to the best entry, so every score moves when a new best arrives. Pass counts and each problem’s speedup, roofline share or latency are kept as other measures. H100 PCIe results are not imported, and the site hid its B200 board on November 23, 2026. The feed also holds models that the site’s ranked list no longer shows. MiniMax M3’s \"KernelBench Hard\" score refers to this site’s Hard suite, which is frozen at kernelbench.com/hard. As of December 4, 2026, 13 of 230 audited sessions on the active suites were flagged and excluded. Agent transcripts are on Hugging Face for both suites (Infatoshi/kernelbench-cuda-traces and Infatoshi/kernelbench-mega-traces). About 113 GitHub stars.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://kernelbench.com/",
-      "https://github.com/Infatoshi/kernelbench.com"
+      "https://github.com/Infatoshi/kernelbench.com",
+      "https://kernelbench.com/llms.txt",
+      "https://kernelbench.com/kernelbench-vs-stanford-kernelbench",
+      "https://kernelbench.com/data/models.json"
     ],
+    "measures": [
+      {
+        "id": "hard-roofline",
+        "name": "Hard suite, mean share of hardware peak",
+        "kind": "metric",
+        "unit": "%",
+        "note": "The retired Hard suite, scored as the mean share of the hardware’s theoretical peak across its problems. MiniMax quoted it for M3."
+      }
+    ],
+    "metric": "Normalized score (mean share of the best entry on the Mega and CUDA suites)",
     "added": "2026-11-05"
   },
   {
