@@ -18,7 +18,6 @@ import AuthorsWords from '../../components/AuthorsWords.astro';
 import abstractsJson from '../../../data/abstracts.json';
 import type { PaperAbstract, Score } from '../../lib/types.ts';
 import KnownIssues from '../../components/KnownIssues.astro';
-import EpochReview from '../../components/EpochReview.astro';
 import { epochReviewOf, VERDICTS as EPOCH_VERDICTS } from '../../lib/epoch-reviews.ts';
 import BenchAudit from '../../components/BenchAudit.astro';
 import BoardChart from '../../components/BoardChart.astro';
@@ -686,7 +685,6 @@ const cite = {
     </header>
 
     <KnownIssues id={b.id} name={b.name} />
-    <EpochReview id={b.id} name={b.name} />
 
     {
       (s.shown.length > 0 || s.cites.length > 0 || s.docCites.length > 0) && (

@@ -2,6 +2,7 @@
 // write-up or a paper), and each of its findings is about one benchmark. A finding needs a primary source that
 // explains the method. A post or a newsletter line alone is not enough.
 import auditsJson from '../../data/audits.json';
+import { epochReviewOf, type EpochReview } from './epoch-reviews.ts';
 
 export type Problem =
   | 'broken-grader'
@@ -71,3 +72,25 @@ for (const audit of audits)
 
 /** Issues that no one has fixed in the benchmark itself: open, disputed, or fixed only in a copy. */
 export const unresolved = (issues: Issue[]) => issues.filter((i) => i.finding.status === 'open' || i.finding.status === 'disputed' || i.finding.status === 'fixed-in-fork');
+
+/**
+ * One audit as a benchmark's page lists it: a finding from data/audits.json, Epoch AI's review of the benchmark, or
+ * both when the finding is that review (ARC-AGI-3), so the page shows it once.
+ */
+export interface PageAudit {
+  date?: string;
+  issue?: Issue;
+  epoch?: EpochReview;
+}
+const bare = (url?: string) => (url ?? '').replace(/[#?].*$/, '').replace(/\/$/, '');
+/** Every audit of one benchmark, newest first. */
+export function pageAudits(id: string): PageAudit[] {
+  const list: PageAudit[] = (issuesByBenchmark.get(id) ?? []).map((issue) => ({ date: issue.audit.date, issue }));
+  const epoch = epochReviewOf(id);
+  if (epoch) {
+    const same = epoch.url ? list.find((a) => bare(a.issue?.audit.url) === bare(epoch.url)) : undefined;
+    if (same) same.epoch = epoch;
+    else list.push({ date: epoch.reviewed, epoch });
+  }
+  return list.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+}
