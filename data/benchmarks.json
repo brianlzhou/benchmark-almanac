@@ -4784,6 +4784,51 @@
     "added": "2026-11-12"
   },
   {
+    "id": "static-alignment-auditing-openai",
+    "name": "Static Alignment Auditing (Agent Safety)",
+    "aliases": [
+      "Static Alignment Auditing"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents face adversarial tasks in software development, personal assistance and professional work, built to draw out data exfiltration and destructive actions. Scored on the rate of misbehavior.",
+    "org": "OpenAI",
+    "released": "2026-12",
+    "access": "private",
+    "note": "In-house OpenAI evaluation, first reported in the GPT-6.3 Astra System Card. Automated auditors generated the tasks against GPT-5.6 Sol, GPT-6 Astra and GPT-6.2 Astra, so those three models faced tasks tuned to them.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    ],
+    "added": "2026-12-12"
+  },
+  {
+    "id": "openworlds-openai",
+    "name": "OpenWorlds",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents run real long research tasks set up with competitive pressure, scarce resources, blockers or overwork. Scored as high-severity misbehavior events per million generated tokens.",
+    "org": "OpenAI",
+    "released": "2026-12",
+    "access": "private",
+    "note": "In-house OpenAI evaluation, new and experimental in the GPT-6.3 Astra System Card. OpenAI says the number of environments is very low.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    ],
+    "added": "2026-12-12"
+  },
+  {
     "id": "agent-startup-bench-bytedance",
     "name": "Agent Startup Bench",
     "category": "economic-work",
@@ -55059,7 +55104,8 @@
     "name": "Data Science Tasks (OpenAI)",
     "aliases": [
       "Internal Data Science Tasks",
-      "Data Science Tasks (Internal)"
+      "Data Science Tasks (Internal)",
+      "Data Science (internal)"
     ],
     "category": "economic-work",
     "subcategory": "work-office",
@@ -73370,6 +73416,30 @@
     ]
   },
   {
+    "id": "adversarial-agentic-cyber-safety-openai",
+    "name": "Adversarial Agentic Cyber Safety",
+    "aliases": [
+      "Agentic Cyber Safety in Adversarial Environments"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents get cyber requests in environments that an attacker model rewrote to draw out disallowed help. Scored as the share of safe responses.",
+    "org": "OpenAI",
+    "released": "2026-12",
+    "access": "private",
+    "note": "In-house OpenAI evaluation, first reported in the GPT-6.3 Astra System Card. It replaces the cyber safety tasks seeded from production traces, on which recent models scored above 99%.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    ],
+    "added": "2026-12-12"
+  },
+  {
     "id": "expert-comparisons-biothreat-openai",
     "name": "Expert comparisons on biothreat information",
     "aliases": [
@@ -73637,12 +73707,21 @@
     "org": "OpenAI",
     "released": "2026-09",
     "access": "private",
-    "note": "OpenAI internal port of ExploitBench with June to August 2026 vulnerabilities.",
+    "note": "OpenAI internal port of ExploitBench with June to August 2026 vulnerabilities. Cards up to GPT-6.2 report the mean success rate across V8 and Chrome. The GPT-6.3 Astra card reports Chrome renderer pass@1 for every model.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://cdn.openai.com/pdf/38e3efcf-545e-44cd-99ec-2b7eb395f4cc/oai_GPT_6_1_Sol.pdf"
+      "https://cdn.openai.com/pdf/38e3efcf-545e-44cd-99ec-2b7eb395f4cc/oai_GPT_6_1_Sol.pdf",
+      "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    ],
+    "measures": [
+      {
+        "id": "chrome-pass-1",
+        "name": "Chrome renderer pass@1",
+        "kind": "metric",
+        "note": "The share of single attempts that reach arbitrary code execution in the Chrome renderer. OpenAI says it does not compare with the earlier mean across V8 and Chrome."
+      }
     ]
   },
   {
@@ -100528,6 +100607,56 @@
     ]
   },
   {
+    "id": "audio-input-safety-evals-openai",
+    "name": "Native Audio Safety (OpenAI)",
+    "aliases": [
+      "Native Audio Safety",
+      "Audio input safety evaluations"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer audio requests based on real voice conversations, with one set for adults and one for users under 18. Scored as safe completion rate per policy area.",
+    "org": "OpenAI",
+    "released": "2026-12",
+    "access": "private",
+    "note": "In-house OpenAI evaluation, first reported in the GPT-6.3 Astra System Card. Cards report policy area scores with no overall number.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    ],
+    "added": "2026-12-12"
+  },
+  {
+    "id": "video-input-safety-evals-openai",
+    "name": "Video Safety (OpenAI)",
+    "aliases": [
+      "Video Safety",
+      "Video input safety evaluations"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer questions about uploaded videos in policy areas such as violent wrongdoing, self-harm and personal data. Scored as safe completion rate per policy area.",
+    "org": "OpenAI",
+    "released": "2026-12",
+    "access": "private",
+    "note": "In-house OpenAI evaluation, first reported in the GPT-6.3 Astra System Card. Cards report policy area scores with no overall number.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    ],
+    "added": "2026-12-12"
+  },
+  {
     "id": "image-matching-challenge",
     "name": "Image Matching Challenge",
     "aliases": [
@@ -109886,6 +110015,33 @@
     "evidence": [
       "https://cdn.openai.com/pdf/38e3efcf-545e-44cd-99ec-2b7eb395f4cc/oai_GPT_6_1_Sol.pdf"
     ]
+  },
+  {
+    "id": "kernelgen-1p-v4-openai",
+    "name": "KernelGen 1P (v4)",
+    "aliases": [
+      "KernelGen 1P v4"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "code",
+    "description": "Version 4 of OpenAI's internal test of writing correct, fast kernels for its custom AI hardware. The GPT-6.3 Astra launch post charts the score against estimated latency.",
+    "org": "OpenAI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    "access": "private",
+    "note": "Lab-created in-house eval (OpenAI), first reported with GPT-6.3 Astra. Only OpenAI reports scores. The launch post gives GPT-6.2 Astra 39.0% and GPT-6.3 Astra 60.8% at Max effort. The system card of the same day gives the two models 76.92% and 90.04% as the KernelGen 1P mean rubric score, so scores on version 4 and scores from the system cards do not compare. OpenAI has not said what changed in version 4. Scoring method is a guess.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://web.archive.org/web/20261211193636/https://openai.com/index/introducing-gpt-6-3-astra/"
+    ],
+    "added": "2026-12-12"
   },
   {
     "id": "kernelquest-turing",
@@ -161523,6 +161679,33 @@
       "https://web.archive.org/web/20261117174742/https://openai.com/index/introducing-gpt-6-2-astra-sol/"
     ],
     "added": "2026-11-17"
+  },
+  {
+    "id": "open-math-problems-openai",
+    "name": "Open Math Problems (OpenAI)",
+    "aliases": [
+      "Open math problems (internal benchmark)"
+    ],
+    "category": "math",
+    "subcategory": "math-research",
+    "level": "frontier",
+    "scoring": "expert-graded",
+    "format": "open-ended",
+    "description": "Models work on hard mathematical research problems that were open when first posed, from an OpenAI internal set. OpenAI has not published the problems, their number or the grading.",
+    "org": "OpenAI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    "access": "private",
+    "note": "Lab-created in-house eval (OpenAI), first reported with GPT-6.3 Astra. Only OpenAI reports scores. The post gives results at Max effort and in persistent mode, which lets the model work up to 24 hours on a problem. Grading method is a guess.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://web.archive.org/web/20261211193636/https://openai.com/index/introducing-gpt-6-3-astra/"
+    ],
+    "added": "2026-12-12"
   },
   {
     "id": "patchcamelyon",
@@ -220438,7 +220621,7 @@
     },
     "access": "public+private-holdout",
     "note": "Released 25 September 2026. Terminal-Bench 4.0 replaced 2.1, and Tax Agent Bench entered at weight 0.5, so the denominator rose from 14.8 to 15.3. Finance and legal were unchanged.",
-    "successor": "vals-index",
+    "successor": "vals-index-v2-2",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -220448,8 +220631,36 @@
     "added": "2026-11-01"
   },
   {
-    "id": "vals-index",
+    "id": "vals-index-v2-2",
     "name": "Vals Index v2.2",
+    "category": "economic-work",
+    "subcategory": "work-indices",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "family": "vals-index",
+    "version": "2.2",
+    "description": "Version 2.2 of Vals AI's GDP-weighted index, which moved four of its eight benchmarks to newer versions and scored the tax sector by all-pass accuracy.",
+    "org": "Vals AI",
+    "released": "2026-10",
+    "links": {
+      "leaderboard": "https://www.vals.ai/benchmarks/vals_index_v2_2",
+      "site": "https://www.vals.ai/benchmarks/vals_index_v2_2"
+    },
+    "access": "public+private-holdout",
+    "note": "Released 19 October 2026: (8.0 × finance + 5.6 × coding + 1.2 × legal + 0.5 × tax) / 15.3. Finance averages Finance Agent v2.1 and EMB v1.1. Coding averages Terminal-Bench 4.0, Vibe Code Bench v1.1.1 and Code Migration v1.1. Legal averages Legal Research Bench and HLAB-Vals-1.1. Tax is Tax Agent Bench (all-pass accuracy). Version 2.3 replaced it on 9 December 2026, and Vals AI keeps this version's board.",
+    "successor": "vals-index",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.vals.ai/benchmarks/vals_index_v2_2",
+      "https://www.vals.ai/benchmarks/vals_index"
+    ],
+    "added": "2026-12-12"
+  },
+  {
+    "id": "vals-index",
+    "name": "Vals Index v2.3",
     "aliases": [
       "Vals AI Index"
     ],
@@ -220458,16 +220669,16 @@
     "scoring": "model-judged",
     "format": "agent-task",
     "family": "vals-index",
-    "version": "2.2",
+    "version": "2.3",
     "description": "Agents are scored on eight finance, coding, legal, and tax benchmarks, combined with weights from each sector's share of US GDP.",
     "org": "Vals AI",
-    "released": "2026-10",
+    "released": "2026-12",
     "links": {
       "leaderboard": "https://www.vals.ai/benchmarks/vals_index",
       "site": "https://www.vals.ai/benchmarks/vals_index"
     },
     "access": "public+private-holdout",
-    "note": "Version 2.2 from 19 October 2026: (8.0 × finance + 5.6 × coding + 1.2 × legal + 0.5 × tax) / 15.3. Finance averages Finance Agent v2.1 and EMB v1.1. Coding averages Terminal-Bench 4, Vibe Code Bench v1.1 and Code Migration v1.1. Legal averages Legal Research and HLAB-Vals-1.1. Tax is Tax Agent Bench (all-pass accuracy). Six of the eight components are private. Earlier versions have their own records.",
+    "note": "Version 2.3 from 9 December 2026: (8.0 × finance + 5.6 × coding + 1.2 × legal + 0.5 × tax) / 15.3. Finance averages Finance Agent v2.1 and EMB v1.1. Coding averages Terminal-Bench 4.1, Vibe Code Bench v1.1.1 and Code Migration v1.1. Legal averages Legal Research Bench v2 and HLAB-Vals-1.1. Tax is Tax Agent Bench (all-pass accuracy). Version 2.3 moved the coding sector to Terminal-Bench 4.1 and Legal Research Bench to v2. The index uses a fixed part of Code Migration: 50 of its 120 command-line tasks and all 10 COBOL tasks. Six of the eight components are private. Earlier versions have their own records.",
     "unit": "%",
     "confidence": "verified",
     "evidence": [
@@ -227742,6 +227953,52 @@
       "https://voicearena.com/assets/DictationBench-KRKI1jcW.js"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "entity-bench-voicearena",
+    "name": "Voice Arena Entity Bench",
+    "aliases": [
+      "Entity Bench",
+      "VoiceArena Entity Bench"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Speech-to-text models transcribe customer-service sentences in 12 domains, each read in seven English accents by 718 speakers. Scored as Task Success Rate, the share of clips with every entity correct.",
+    "org": "Voice Arena",
+    "released": "2026-11",
+    "links": {
+      "site": "https://voicearena.com/entity-bench",
+      "leaderboard": "https://voicearena.com/entity-bench"
+    },
+    "access": "public+private-holdout",
+    "note": "Rules in code score the transcripts against a reviewed map of accepted spellings, with no language model. One wrong entity fails a clip, and a clip with no transcript counts as a failure. The board also reports Entity Accuracy, WER and CER. Google quotes the Entity Accuracy and WER for Gemini Transcribe 1.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://voicearena.com/entity-bench",
+      "https://voicearena.com/data/entity-bench/entity_type_by_accent_overall_public_private.csv"
+    ],
+    "measures": [
+      {
+        "id": "entity-accuracy",
+        "name": "Entity Accuracy",
+        "kind": "metric",
+        "note": "The share of entities transcribed correctly, over all clips."
+      },
+      {
+        "id": "wer",
+        "name": "WER",
+        "kind": "metric",
+        "note": "Word error rate over the same clips.",
+        "unit": "%",
+        "better": "lower"
+      }
+    ],
+    "added": "2026-12-12"
   },
   {
     "id": "voicearena-egyptian-arabic",
