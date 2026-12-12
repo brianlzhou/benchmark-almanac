@@ -327,7 +327,7 @@ export async function blueskyModels(x: ModelReader) {
  * Each list is a feed, a sitemap or a news index page. Every site's robots.txt allows these paths. Thinking
  * Machines' terms allow automated reading at a human pace, Cognition's say nothing on it, Ricursive publishes none,
  * and Reflection signals use=reference. Google, Google DeepMind, Mistral and Ai2 come from the benchmark scan's
- * feed list (labs.ts).
+ * feed list (labs.ts). OpenAI's post pages refuse scripts, so only its news feed is read.
  */
 interface LabSite {
   lab: string;
@@ -335,6 +335,8 @@ interface LabSite {
   kind: 'feed' | 'sitemap' | 'index';
   /** Which URLs in a sitemap or index are posts. */
   path?: RegExp;
+  /** False when the site's post pages refuse scripts. The reader then uses the feed's own title and summary. */
+  pages?: false;
 }
 export const LAB_SITES: LabSite[] = [
   { lab: 'Thinking Machines', list: 'https://thinkingmachines.ai/news/', kind: 'index', path: /^\/news\/[\w-]+\/$/ },
@@ -342,6 +344,9 @@ export const LAB_SITES: LabSite[] = [
   { lab: 'Cognition', list: 'https://cognition.com/sitemap.xml', kind: 'sitemap', path: /\/blog\/[\w-]+$/ },
   { lab: 'Ricursive Intelligence', list: 'https://www.ricursive.com/sitemap.xml', kind: 'sitemap', path: /ricursive\.com\/(?!careers\b)[\w-]+(?:\/[\w-]+)?$/ },
   { lab: 'Reflection', list: 'https://reflection.ai/sitemap.xml', kind: 'sitemap', path: /\/(?:blog|newsroom)\/[\w-]+$/ },
+  // OpenAI's robots.txt allows the feed, and its post pages refuse scripts. GPT-6.3 Astra (2026-12-11) was missed
+  // for a day because no reader watched OpenAI's own news.
+  { lab: 'OpenAI', list: 'https://openai.com/news/rss.xml', kind: 'feed', pages: false },
   ...BLOGS.map((b) => ({ lab: b.lab, list: b.feed, kind: 'feed' as const })),
 ];
 
@@ -349,10 +354,12 @@ interface LabPost {
   url: string;
   title?: string;
   date?: string;
+  /** The text a feed gives for the post. */
+  summary?: string;
 }
 /** The posts a list names, with a title and a date when it gives them. */
 export function postsOf(site: LabSite, text: string): LabPost[] {
-  if (site.kind === 'feed') return parseFeed(text).map((p) => ({ url: p.link, title: p.title, date: p.date }));
+  if (site.kind === 'feed') return parseFeed(text).map((p) => ({ url: p.link, title: p.title, date: p.date, summary: stripTags(p.html ?? '').trim() || undefined }));
   if (site.kind === 'sitemap')
     return [...text.matchAll(/<url>([\s\S]*?)<\/url>/g)]
       .map((m) => ({ url: m[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/)?.[1] ?? '', date: m[1].match(/<lastmod>(\d{4}-\d\d-\d\d)/)?.[1] }))
@@ -388,6 +395,34 @@ export function launchedModel(title: string, lead: string): string | undefined {
   return name ?? (VERB.test(t) || intro ? modelMentions(lead.slice(0, 2000))[0]?.name : undefined);
 }
 
+/** The titles a post page gives, most specific first: og:title, the h1, the title tag, then the list's own title. */
+export function pageTitles(html: string, listed?: string): string[] {
+  const found = [html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i)?.[1], html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1], html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1], listed];
+  return [...new Set(found.map((t) => plainHyphens(stripTags(t ?? '')).trim()).filter(Boolean))];
+}
+
+// "GPT‑6.3 Astra" in OpenAI's feed uses a non-breaking hyphen, which no model record does
+const plainHyphens = (s: string) => s.replace(/[\u2010\u2011]/g, '-');
+// a post that opens in the first person: "We're launching Gemini Transcribe Live 1 and Gemini Transcribe 1"
+const WE_LAUNCH = /\b(?:we(?:'|’)re|we are|we(?:'|’)ve|we have|today,? we)\s+(?:\w+\s+){0,2}(?:introduc|launch|releas|announc|open[- ]sourc)\w*/i;
+
+/**
+ * The models a launch post names. Each title is tried in turn, since a headline can name no model when the page's
+ * title tag does ("Accurate, robust transcription for real-world audio" against "Gemini Transcribe 1: Higher-accuracy
+ * AI speech-to-text"). When no title names one, a lead that opens by launching a model in the first person gives
+ * it. A joint launch adds the sibling its opening names beside the first ("Gemini Transcribe Live 1").
+ */
+export function launchedModels(titles: string[], lead: string): string[] {
+  const text = plainHyphens(lead);
+  const opening = modelMentions(text.slice(0, 1500)).map((m) => m.name);
+  let first: string | undefined;
+  for (const t of titles) if ((first = launchedModel(plainHyphens(t), text))) break;
+  if (!first && WE_LAUNCH.test(text.slice(0, 1500))) first = opening[0];
+  if (!first) return [];
+  const family = first.split(/[\s-]/)[0];
+  return [first, ...opening.filter((n) => n !== first && n.split(/[\s-]/)[0] === family)].slice(0, 4);
+}
+
 /** New launch posts on labs' own sites. A post counts once its URL is new since the last run. */
 export async function labSites(x: ModelReader) {
   for (const site of LAB_SITES) {
@@ -400,13 +435,18 @@ export async function labSites(x: ModelReader) {
     // the first run takes posts dated inside the window; an undated list starts as a baseline
     const fresh = posts.filter((p) => (prev ? !prev.has(p.url) : !!p.date && p.date >= x.from)).slice(0, 6);
     for (const p of fresh) {
-      await new Promise((r) => setTimeout(r, 1000));
-      const html = await x.r.text(p.url).catch(() => '');
-      if (!html) continue;
-      const title = stripTags(html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i)?.[1] ?? html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? p.title ?? '');
-      const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? html;
-      const name = launchedModel(title || p.title || '', stripTags(main).slice(0, 4000));
-      if (name) x.add({ name, url: p.url, org: site.lab, created: p.date }, { source: `${site.lab} site`, kind: 'lab-post', url: p.url });
+      let found: string[];
+      if (site.pages === false) {
+        // the page refuses scripts, so the feed's own words stand in for it
+        found = launchedModels(pageTitles('', p.title), `${p.title ?? ''}. ${p.summary ?? ''}`);
+      } else {
+        await new Promise((r) => setTimeout(r, 1000));
+        const html = await x.r.text(p.url).catch(() => '');
+        if (!html) continue;
+        const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? html;
+        found = launchedModels(pageTitles(html, p.title), stripTags(main).slice(0, 4000));
+      }
+      for (const name of found) x.add({ name, url: p.url, org: site.lab, created: p.date }, { source: `${site.lab} site`, kind: 'lab-post', url: p.url });
     }
     x.seen[k] = posts.map((p) => p.url);
   }

@@ -39832,7 +39832,7 @@
         "as_written": "AA Index v5.0"
       },
       {
-        "benchmark": "vals-index",
+        "benchmark": "vals-index-v2-2",
         "score": 70.4,
         "unit": "%",
         "as_written": "Vals Index v2.2"
@@ -48202,7 +48202,7 @@
     "notes": "Scores come from the post's comparison table. Thinking Machines ran its own evaluations at effort 0.99 (xhigh), temperature 1.0 and a 1M-token trajectory limit, and quotes some scores from outside evaluators, including Artificial Analysis, Vals and Datacurve. Inkling 2 Small is a mixture-of-experts model with 594B total and 17B active parameters and image input. It ships with closed weights on Tinker, and Thinking Machines plans Apache 2.0 weights the following week.",
     "results": [
       {
-        "benchmark": "vals-index",
+        "benchmark": "vals-index-v2-2",
         "score": 56.1,
         "unit": "%",
         "as_written": "Vals Index (v2.2)"
@@ -48661,7 +48661,7 @@
         "as_written": "AA Index (v5.0)"
       },
       {
-        "benchmark": "vals-index",
+        "benchmark": "vals-index-v2-2",
         "score": 46.5,
         "unit": "%",
         "as_written": "Vals Index (v2.2)"
@@ -53261,6 +53261,90 @@
     ]
   },
   {
+    "id": "openai-gpt-6-3-astra-2026-12-11",
+    "lab": "openai",
+    "model": "gpt-6-3-astra",
+    "date": "2026-12-11",
+    "title": "Introducing GPT-6.3 Astra",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "tier": "flagship",
+    "notes": "openai.com refuses scripts, so the post was read from a Wayback Machine copy taken at 19:36 UTC on launch day. The post's table gives a score and a cost per task for nine benchmarks and names no effort level. The Terminal-Bench 4.1 chart's embedded data puts the table's 67.3% at Max effort, so the table is read as Max effort. The AA Intelligence Index, FrontierCode-AA and Harvey LAB-AA rows are Artificial Analysis runs, and the Vals Index and Code Migration rows are Vals AI benchmarks. LVBench comes from chart data. KernelGen 1P (v4) and the open math problems are recorded at Max effort. Persistent mode, a new mode that lets the model work up to 24 hours on one request, scored higher on both, and those scores are in each line. The post's KernelGen 1P is version 4, and its scores do not compare with the KernelGen 1P score in the system card. Three charts at medium effort (AA Intelligence Index 57.2, Terminal-Bench 4.1 as run by Artificial Analysis 60.6%, FrontierCode-AA 2.0 44.8%) are not recorded as scores. Costs per task are not recorded. Astra for Law is a separate configuration and is not recorded here.",
+    "results": [
+      {
+        "benchmark": "vals-index",
+        "score": 71.7,
+        "unit": "%",
+        "as_written": "Vals Index v2.3 (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "artificial-analysis-intelligence-index",
+        "score": 64.0,
+        "unit": "index",
+        "as_written": "AA Intelligence Index v5.0.2 (GPT-6.3 Astra), an Artificial Analysis run"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 67.3,
+        "unit": "%",
+        "as_written": "Terminal-Bench 4.1 (GPT-6.3 Astra Max)"
+      },
+      {
+        "benchmark": "frontiercode-2-0",
+        "score": 48.4,
+        "unit": "%",
+        "as_written": "FrontierCode-AA 2.0 (GPT-6.3 Astra), an Artificial Analysis run"
+      },
+      {
+        "benchmark": "vals-code-migration-1-1",
+        "score": 89.6,
+        "unit": "%",
+        "as_written": "Vals Code Migration v1.1 (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "terminal-bench-science",
+        "score": 78.9,
+        "unit": "%",
+        "as_written": "Terminal-Bench-Science 0.1 (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "harvey-lab-aa-1-1",
+        "score": 17.5,
+        "unit": "%",
+        "as_written": "Harvey Legal Agent Benchmark-AA v1.1 (GPT-6.3 Astra), an Artificial Analysis run"
+      },
+      {
+        "benchmark": "deepfinance",
+        "score": 64.7,
+        "unit": "%",
+        "as_written": "Julius DeepFinance (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "data-science-tasks-openai",
+        "score": 51.0,
+        "unit": "%",
+        "as_written": "Data Science (internal) (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "lvbench",
+        "score": 90.6,
+        "unit": "%",
+        "as_written": "LVBench accuracy (GPT-6.3 Astra with perception)"
+      },
+      {
+        "benchmark": "kernelgen-1p-v4-openai",
+        "score": 60.8,
+        "unit": "%",
+        "as_written": "KernelGen 1P (v4) (GPT-6.3 Astra at Max, 76.5 in persistent mode with a 24-hour limit)"
+      },
+      {
+        "benchmark": "open-math-problems-openai",
+        "score": 67.3,
+        "unit": "%",
+        "as_written": "Open math problems, internal benchmark (GPT-6.3 Astra at Max, 78.5 in persistent mode with a 24-hour limit)"
+      }
+    ]
+  },
+  {
     "id": "google-gemini-4-neon-2026-11-18",
     "lab": "google",
     "model": "gemini-4-neon",
@@ -53277,7 +53361,7 @@
         "as_written": "AA Index v5.0.1"
       },
       {
-        "benchmark": "vals-index",
+        "benchmark": "vals-index-v2-2",
         "score": 70.9,
         "unit": "%",
         "as_written": "Vals Index v2.2"
@@ -53796,6 +53880,70 @@
         "score": 49.8,
         "unit": "score",
         "as_written": "ProactiveVideoQA PAUC@0.5, WEB and EGO subsets, High"
+      }
+    ]
+  },
+  {
+    "id": "google-gemini-transcribe-1-2026-12-10",
+    "lab": "google",
+    "model": "gemini-transcribe-1",
+    "date": "2026-12-10",
+    "title": "Accurate, robust transcription for real-world audio (Google blog)",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "tier": "mid",
+    "notes": "Gemini Transcribe 1 is the batch model of the pair. The score is the chart label in the evals methodology PDF (deepmind.google/models/evals-methodology/gemini-transcribe-1), and the post quotes the same number from Artificial Analysis. The Voice Arena Entity Bench numbers are the PDF's word error rate and entity accuracy over seven English accents. Google does not quote the board's headline, Task Success Rate. FLEURS is printed per language for 25 languages with no average, so it is not recorded. The model card says both models are adapted from Gemini 3 Pro.",
+    "results": [
+      {
+        "benchmark": "aa-wer",
+        "score": 2.2,
+        "unit": "%",
+        "as_written": "Artificial Analysis batch accuracy, AA-WER, an Artificial Analysis run"
+      },
+      {
+        "benchmark": "entity-bench-voicearena",
+        "measure": "entity-accuracy",
+        "score": 72.7,
+        "unit": "%",
+        "as_written": "Voice Arena accented English, entity accuracy over seven accents"
+      },
+      {
+        "benchmark": "entity-bench-voicearena",
+        "measure": "wer",
+        "score": 6.0,
+        "unit": "%",
+        "as_written": "Voice Arena accented English, word error rate over seven accents"
+      }
+    ]
+  },
+  {
+    "id": "google-gemini-transcribe-live-1-2026-12-10",
+    "lab": "google",
+    "model": "gemini-transcribe-live-1",
+    "date": "2026-12-10",
+    "title": "Accurate, robust transcription for real-world audio (Google blog)",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "tier": "mid",
+    "notes": "Gemini Transcribe Live 1 is the streaming model of the pair. The score is the chart label in the evals methodology PDF (deepmind.google/models/evals-methodology/gemini-transcribe-1), and the post quotes the same number from Artificial Analysis. The Voice Arena Entity Bench numbers are the PDF's streaming word error rate and entity accuracy over seven English accents. Google does not quote the board's headline, Task Success Rate. On Simple Voice Queries (SVQ) in 12 locales the PDF gives a streaming word error rate of 10.34% on clean speech and 11.88% with background speech, and the catalog has no record for that test. FLEURS is printed per language for 25 languages with no average, so it is not recorded. The model card says both models are adapted from Gemini 3 Pro.",
+    "results": [
+      {
+        "benchmark": "aa-wer",
+        "score": 2.6,
+        "unit": "%",
+        "as_written": "Artificial Analysis streaming accuracy, AA-WER, an Artificial Analysis run"
+      },
+      {
+        "benchmark": "entity-bench-voicearena",
+        "measure": "entity-accuracy",
+        "score": 72.7,
+        "unit": "%",
+        "as_written": "Voice Arena accented English, entity accuracy over seven accents, streaming"
+      },
+      {
+        "benchmark": "entity-bench-voicearena",
+        "measure": "wer",
+        "score": 6.1,
+        "unit": "%",
+        "as_written": "Voice Arena accented English, word error rate over seven accents, streaming"
       }
     ]
   },
@@ -61147,6 +61295,2475 @@
         "score": 74.16,
         "unit": "%",
         "as_written": "Terminal-Bench 2.1"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-alpamayo-1-5-10b-2026-03-19",
+    "lab": "nvidia",
+    "model": "alpamayo-1-5-10b",
+    "date": "2026-03-19",
+    "title": "Alpamayo 1.5 (NVIDIA on Hugging Face)",
+    "url": "https://huggingface.co/nvidia/Alpamayo-1.5-10B",
+    "tier": "open-weights",
+    "notes": "NVIDIA reports the Lingo-Judge score. Its two driving evaluations have no matching catalog entries.",
+    "results": [
+      {
+        "benchmark": "lingoqa",
+        "score": 74.2,
+        "unit": "%",
+        "as_written": "LingoQA, Lingo-Judge Score"
+      }
+    ]
+  },
+  {
+    "id": "assemblyai-assemblyai-tts-1-1-2026-12-09",
+    "lab": "assemblyai",
+    "model": "assemblyai-tts-1-1",
+    "date": "2026-12-09",
+    "title": "Introducing AssemblyAI-TTS-1.1: Natural, watermarked TTS in 25 languages (AssemblyAI)",
+    "url": "https://www.assemblyai.com/blog/introducing-assemblyai-tts-1-1",
+    "tier": "mid",
+    "notes": "AssemblyAI transcribed the synthesized clips with its own speech recognition model. The LibriSpeech run also scores synthesis, while the catalog entry covers recognition.",
+    "results": [
+      {
+        "benchmark": "seed-tts-eval",
+        "score": 1.3,
+        "unit": "%",
+        "as_written": "Seed-TTS test set (263 clips), word error rate"
+      }
+    ]
+  },
+  {
+    "id": "cohere-cohere-transcribe-2-2026-12-07",
+    "lab": "cohere",
+    "model": "cohere-transcribe-2",
+    "date": "2026-12-07",
+    "title": "Cohere Transcribe 2 (Cohere on Hugging Face)",
+    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "tier": "open-weights",
+    "notes": "The card reports published leaderboard results and separate Cohere evaluations. The short-form table identifies the component datasets. Only the full model column is included.",
+    "results": [
+      {
+        "benchmark": "open-asr-leaderboard",
+        "score": 4.97,
+        "unit": "%",
+        "as_written": "Open ASR Leaderboard, all 9 sets"
+      },
+      {
+        "benchmark": "ffasr-leaderboard",
+        "score": 8.13,
+        "unit": "%",
+        "as_written": "Far-field ASR Leaderboard"
+      },
+      {
+        "benchmark": "fleurs",
+        "score": 2.99,
+        "unit": "%",
+        "as_written": "FLEURS, 14 languages (CER for zh, ja, ko)"
+      },
+      {
+        "benchmark": "open-universal-arabic-asr-leaderboard",
+        "score": 19.96,
+        "unit": "%",
+        "as_written": "Open Universal Arabic ASR Leaderboard"
+      },
+      {
+        "benchmark": "ami-meeting-corpus",
+        "score": 6.52,
+        "unit": "%",
+        "as_written": "AMI, English short-form WER"
+      },
+      {
+        "benchmark": "earnings-22",
+        "score": 4.27,
+        "unit": "%",
+        "as_written": "E22, English short-form WER"
+      },
+      {
+        "benchmark": "gigaspeech",
+        "score": 7.11,
+        "unit": "%",
+        "as_written": "Giga, English short-form WER"
+      },
+      {
+        "benchmark": "spgispeech",
+        "score": 1.98,
+        "unit": "%",
+        "as_written": "SPGI, English short-form WER"
+      },
+      {
+        "benchmark": "urgent-2024",
+        "score": 6.77,
+        "unit": "%",
+        "as_written": "URG, English short-form WER"
+      },
+      {
+        "benchmark": "monsoon-asr",
+        "score": 2.75,
+        "unit": "%",
+        "as_written": "Mons, English short-form WER"
+      },
+      {
+        "benchmark": "voxpopuli",
+        "score": 1.34,
+        "unit": "%",
+        "as_written": "VoxP, English short-form WER"
+      },
+      {
+        "benchmark": "voicecodebench",
+        "score": 87.79,
+        "unit": "%",
+        "as_written": "VCB-EM, VoiceCodeBench entity match"
+      }
+    ]
+  },
+  {
+    "id": "fish-audio-fish-audio-transcribe-stream-2-2026-12-02",
+    "lab": "fish-audio",
+    "model": "fish-audio-transcribe-stream-2",
+    "date": "2026-12-02",
+    "title": "Transcribe 2 (Fish Audio)",
+    "url": "https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2.md",
+    "tier": "mid",
+    "notes": "Fish Audio quotes Cekura and Speko for the streaming model. Latency and recording model results are omitted.",
+    "results": [
+      {
+        "benchmark": "cekura-stt",
+        "score": 0.19,
+        "unit": "%",
+        "as_written": "Cekura STT benchmark, semantic word error rate"
+      },
+      {
+        "benchmark": "speko-stt-benchmark",
+        "score": 7.2,
+        "unit": "%",
+        "as_written": "Speko STT benchmark, streaming English conversations, word error rate"
+      }
+    ]
+  },
+  {
+    "id": "black-forest-labs-flung-8b-2026-12-04",
+    "lab": "black-forest-labs",
+    "model": "flung-8b",
+    "date": "2026-12-04",
+    "title": "FLUNG 8B (Black Forest Labs on Hugging Face)",
+    "url": "https://huggingface.co/black-forest-labs/flung-8b",
+    "tier": "open-weights",
+    "notes": "The table reports zero-shot results averaged over three seeds. GPT-4.1 judged MT-Bench.",
+    "results": [
+      {
+        "benchmark": "gsm8k",
+        "score": 87.9,
+        "unit": "%",
+        "as_written": "GSM8K, 64 + ES (default)"
+      },
+      {
+        "benchmark": "math",
+        "score": 50.5,
+        "unit": "%",
+        "as_written": "MATH, 64 + ES (default)"
+      },
+      {
+        "benchmark": "humaneval",
+        "score": 70.7,
+        "unit": "%",
+        "as_written": "HE, 64 + ES (default)"
+      },
+      {
+        "benchmark": "humaneval-plus",
+        "score": 65.7,
+        "unit": "%",
+        "as_written": "HE+, 64 + ES (default)"
+      },
+      {
+        "benchmark": "mbpp",
+        "score": 56.5,
+        "unit": "%",
+        "as_written": "MBPP, 64 + ES (default)"
+      },
+      {
+        "benchmark": "mbpp-plus",
+        "score": 60.8,
+        "unit": "%",
+        "as_written": "MBPP+, 64 + ES (default)"
+      },
+      {
+        "benchmark": "ifeval",
+        "score": 76,
+        "unit": "%",
+        "as_written": "IFEval, 64 + ES (default)"
+      },
+      {
+        "benchmark": "mt-bench",
+        "score": 5.68,
+        "unit": "score",
+        "as_written": "MT-Bench, 64 + ES (default)"
+      }
+    ]
+  },
+  {
+    "id": "black-forest-labs-flux-3-1-video-2026-12-09",
+    "lab": "black-forest-labs",
+    "model": "flux-3-1-video",
+    "date": "2026-12-09",
+    "title": "FLUX 3.1 Video: Ranked #1 for reference-to-video (Black Forest Labs)",
+    "url": "https://bfl.ai/blog/flux-3-1-video",
+    "tier": "mid",
+    "notes": "Black Forest Labs quotes Design Arena at the quality setting. The speed comparison uses a separate metric.",
+    "results": [
+      {
+        "benchmark": "designarena-multi-image-to-video",
+        "score": 1338,
+        "unit": "elo",
+        "as_written": "Design Arena Multi-Image to Video, quality"
+      },
+      {
+        "benchmark": "designarena-multimodal-to-video",
+        "score": 1400,
+        "unit": "elo",
+        "as_written": "Design Arena Multimodal to Video, quality"
+      }
+    ]
+  },
+  {
+    "id": "sber-gigaam-v4-rnn-t-2026-11-27",
+    "lab": "sber",
+    "model": "gigaam-v4-rnn-t",
+    "date": "2026-11-27",
+    "title": "GigaAM-v4 (Sber on Hugging Face)",
+    "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+    "tier": "open-weights",
+    "notes": "Sber reports full-context English word error rates. The seven-set public average does not cover the full leaderboard. The Russian results include language subsets and internal tests.",
+    "results": [
+      {
+        "benchmark": "spgispeech",
+        "score": 2,
+        "unit": "%",
+        "as_written": "SPGISpeech, full-context E2E"
+      },
+      {
+        "benchmark": "urgent-2024",
+        "score": 15.57,
+        "unit": "%",
+        "as_written": "URGENT24, full-context E2E"
+      },
+      {
+        "benchmark": "monsoon-asr",
+        "score": 4.88,
+        "unit": "%",
+        "as_written": "Voice Arena Monsoon, full-context E2E"
+      },
+      {
+        "benchmark": "ami-meeting-corpus",
+        "score": 7.47,
+        "unit": "%",
+        "as_written": "AMI-Cleaned, full-context E2E"
+      },
+      {
+        "benchmark": "earnings-22",
+        "score": 7.91,
+        "unit": "%",
+        "as_written": "Earnings22-Cleaned-AA-chunked, full-context E2E"
+      },
+      {
+        "benchmark": "gigaspeech",
+        "score": 8.38,
+        "unit": "%",
+        "as_written": "Gigaspeech-Cleaned, full-context E2E"
+      },
+      {
+        "benchmark": "voxpopuli",
+        "score": 4.79,
+        "unit": "%",
+        "as_written": "Voxpopuli-AA-Cleaned, full-context E2E"
+      }
+    ]
+  },
+  {
+    "id": "sber-gigaam-v4-ctc-2026-11-27",
+    "lab": "sber",
+    "model": "gigaam-v4-ctc",
+    "date": "2026-11-27",
+    "title": "GigaAM-v4 (Sber on Hugging Face)",
+    "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+    "tier": "open-weights",
+    "notes": "Sber reports full-context English word error rates. The seven-set public average does not cover the full leaderboard. The Russian results include language subsets and internal tests.",
+    "results": [
+      {
+        "benchmark": "spgispeech",
+        "score": 2.15,
+        "unit": "%",
+        "as_written": "SPGISpeech, full-context E2E"
+      },
+      {
+        "benchmark": "urgent-2024",
+        "score": 14.84,
+        "unit": "%",
+        "as_written": "URGENT24, full-context E2E"
+      },
+      {
+        "benchmark": "monsoon-asr",
+        "score": 4.44,
+        "unit": "%",
+        "as_written": "Voice Arena Monsoon, full-context E2E"
+      },
+      {
+        "benchmark": "ami-meeting-corpus",
+        "score": 11.34,
+        "unit": "%",
+        "as_written": "AMI-Cleaned, full-context E2E"
+      },
+      {
+        "benchmark": "earnings-22",
+        "score": 7.71,
+        "unit": "%",
+        "as_written": "Earnings22-Cleaned-AA-chunked, full-context E2E"
+      },
+      {
+        "benchmark": "gigaspeech",
+        "score": 9.78,
+        "unit": "%",
+        "as_written": "Gigaspeech-Cleaned, full-context E2E"
+      },
+      {
+        "benchmark": "voxpopuli",
+        "score": 4.55,
+        "unit": "%",
+        "as_written": "Voxpopuli-AA-Cleaned, full-context E2E"
+      }
+    ]
+  },
+  {
+    "id": "ant-group-lemondecider-4b-preview-2026-12-03",
+    "lab": "ant-group",
+    "model": "lemondecider-4b-preview",
+    "date": "2026-12-03",
+    "title": "LemonJev 4B Decision Model (inclusionAI on Hugging Face)",
+    "url": "https://huggingface.co/inclusionAI/LemonDecider-4B-preview",
+    "tier": "open-weights",
+    "notes": "The card identifies the full public suite as version 0.3. It reports the headline index separately from raw and area scores.",
+    "results": [
+      {
+        "benchmark": "decision-index-v0-3",
+        "score": 74.16,
+        "unit": "index",
+        "as_written": "Decision Index (public), Decision Index 0.3, full public suite"
+      }
+    ]
+  },
+  {
+    "id": "google-medgemma-2-26b-2026-12-03",
+    "lab": "google",
+    "model": "medgemma-2-26b",
+    "date": "2026-12-03",
+    "title": "MedGemma 2 (Google for Developers)",
+    "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+    "tier": "open-weights",
+    "notes": "Scores come from the 26B MoE column. EHRQA uses the first listed text setting. The text-only evaluation table and audio evaluations cover the 4B model.",
+    "results": [
+      {
+        "benchmark": "mimic-cxr-classification",
+        "score": 89.8,
+        "unit": "%",
+        "as_written": "MIMIC-CXR, macro F1 (top 5 conditions)"
+      },
+      {
+        "benchmark": "chexpert",
+        "score": 51.2,
+        "unit": "%",
+        "as_written": "CheXpert CXR, macro F1 (top 5 conditions)"
+      },
+      {
+        "benchmark": "pathmcqa-google",
+        "score": 68,
+        "unit": "%",
+        "as_written": "PathMCQA (histopathology), accuracy"
+      },
+      {
+        "benchmark": "dermmcqa-google",
+        "score": 77.2,
+        "unit": "%",
+        "as_written": "US-DermMCQA, accuracy"
+      },
+      {
+        "benchmark": "ms-cxr-t",
+        "score": 65.7,
+        "unit": "%",
+        "as_written": "MS-CXR-T, macro accuracy"
+      },
+      {
+        "benchmark": "chest-imagenome",
+        "score": 54.2,
+        "unit": "%",
+        "as_written": "Chest ImaGenome: Anatomy bounding box detection, intersection over union"
+      },
+      {
+        "benchmark": "medagentbench",
+        "score": 86.3,
+        "unit": "%",
+        "as_written": "MedAgentBench, success rate"
+      },
+      {
+        "benchmark": "medcalc-bench-verified",
+        "score": 72.8,
+        "unit": "%",
+        "as_written": "MedCalc-Bench Verified, accuracy"
+      },
+      {
+        "benchmark": "ehrqa-google",
+        "score": 97.7,
+        "unit": "%",
+        "as_written": "EHRQA (text), accuracy"
+      },
+      {
+        "benchmark": "ehrnoteqa",
+        "score": 95,
+        "unit": "%",
+        "as_written": "EHRNoteQA, accuracy"
+      }
+    ]
+  },
+  {
+    "id": "openbmb-minicpm5-15b-a2-5b-2026-12-03",
+    "lab": "openbmb",
+    "model": "minicpm5-15b-a2-5b",
+    "date": "2026-12-03",
+    "title": "MiniCPM5-15B-A2.5B (OpenBMB on Hugging Face)",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "tier": "open-weights",
+    "notes": "The card prints values in an embedded SVG comparison table. Most are internal thinking-mode evaluations. The card also reports the Artificial Analysis index in its headline.",
+    "results": [
+      {
+        "benchmark": "mmlu-pro",
+        "score": 83.5,
+        "unit": "%",
+        "as_written": "MMLU-Pro"
+      },
+      {
+        "benchmark": "mmlu-redux",
+        "score": 92.5,
+        "unit": "%",
+        "as_written": "MMLU-Redux"
+      },
+      {
+        "benchmark": "hle-diamond",
+        "score": 8,
+        "unit": "%",
+        "as_written": "AA-HLE-Diamond, official Artificial Analysis value quoted by OpenBMB"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 84.4,
+        "unit": "%",
+        "as_written": "GPQA-Diamond"
+      },
+      {
+        "benchmark": "aime-2025",
+        "score": 97.3,
+        "unit": "%",
+        "as_written": "AIME 2025"
+      },
+      {
+        "benchmark": "aime-2026",
+        "score": 95.8,
+        "unit": "%",
+        "as_written": "AIME 2026"
+      },
+      {
+        "benchmark": "hmmt-2026",
+        "score": 90,
+        "unit": "%",
+        "as_written": "HMMT Feb 2026"
+      },
+      {
+        "benchmark": "imo-answerbench",
+        "score": 88.2,
+        "unit": "%",
+        "as_written": "IMO-AnswerBench"
+      },
+      {
+        "benchmark": "imo-proofbench",
+        "score": 64.1,
+        "unit": "%",
+        "as_written": "IMO-ProofBench"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 82.1,
+        "unit": "%",
+        "as_written": "LiveCodeBench v6"
+      },
+      {
+        "benchmark": "scicode",
+        "score": 43.5,
+        "unit": "%",
+        "as_written": "SciCode (wbg)"
+      },
+      {
+        "benchmark": "multi-if",
+        "score": 80.7,
+        "unit": "%",
+        "as_written": "Multi-IF"
+      },
+      {
+        "benchmark": "multichallenge",
+        "score": 53.5,
+        "unit": "%",
+        "as_written": "MultiChallenge"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 64.3,
+        "unit": "%",
+        "as_written": "IFBench, 0830 build"
+      },
+      {
+        "benchmark": "longbench-v2",
+        "score": 51.1,
+        "unit": "%",
+        "as_written": "LongBench v2 128K"
+      },
+      {
+        "benchmark": "aa-lcr-1-1",
+        "score": 76,
+        "unit": "%",
+        "as_written": "AA-LCR v1.1, internal AA-aligned evaluation"
+      },
+      {
+        "benchmark": "graphwalks",
+        "score": 92.3,
+        "unit": "%",
+        "as_written": "GraphWalks 128K"
+      },
+      {
+        "benchmark": "bfcl-v4",
+        "score": 65.1,
+        "unit": "%",
+        "as_written": "BFCL v4"
+      },
+      {
+        "benchmark": "automationbench",
+        "score": 26.2,
+        "unit": "%",
+        "as_written": "AutomationBench (v1.0.6)"
+      },
+      {
+        "benchmark": "tau3-banking",
+        "score": 27.6,
+        "unit": "%",
+        "as_written": "τ³-Bench Banking v1.0.1"
+      },
+      {
+        "benchmark": "nl2repo-bench",
+        "score": 27.3,
+        "unit": "%",
+        "as_written": "NL2Repo, codex-0.142.1"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 68.4,
+        "unit": "%",
+        "as_written": "SWE-Bench Verified, mswe-2.4.6"
+      },
+      {
+        "benchmark": "swe-bench-pro-verified-opencompass",
+        "score": 52.2,
+        "unit": "%",
+        "as_written": "SWE-Bench Pro Verified, mswe-2.4.6"
+      },
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 50.2,
+        "unit": "%",
+        "as_written": "Terminal-Bench v2.1, mswe-2.4.6"
+      },
+      {
+        "benchmark": "qwenclawbench",
+        "score": 52,
+        "unit": "%",
+        "as_written": "QwenClaw"
+      },
+      {
+        "benchmark": "artificial-analysis-intelligence-index",
+        "score": 11,
+        "unit": "index",
+        "as_written": "AA-Index, Artificial Analysis score quoted by OpenBMB"
+      }
+    ]
+  },
+  {
+    "id": "nanbeige-nanbeige4-3-3b-2026-12-08",
+    "lab": "nanbeige",
+    "model": "nanbeige4-3-3b",
+    "date": "2026-12-08",
+    "title": "Nanbeige4.3-3B (Nanbeige on Hugging Face)",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+    "tier": "open-weights",
+    "notes": "The main table uses thinking mode with preserve_thinking enabled. Alternate harnesses and non-thinking results are omitted.",
+    "results": [
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 68.57,
+        "unit": "%",
+        "as_written": "Terminal-Bench 2.1, thinking mode"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 12.15,
+        "unit": "%",
+        "as_written": "Terminal-Bench 4.1, thinking mode"
+      },
+      {
+        "benchmark": "swe-bench-pro",
+        "score": 67.85,
+        "unit": "%",
+        "as_written": "SWE-bench Pro, thinking mode"
+      },
+      {
+        "benchmark": "deepswe",
+        "score": 21.24,
+        "unit": "%",
+        "as_written": "DeepSWE, thinking mode"
+      },
+      {
+        "benchmark": "nl2repo-bench",
+        "score": 39.11,
+        "unit": "%",
+        "as_written": "NL2Repo, thinking mode"
+      },
+      {
+        "benchmark": "skillsbench",
+        "score": 50.68,
+        "unit": "%",
+        "as_written": "SkillsBench, thinking mode"
+      },
+      {
+        "benchmark": "toolathlon-verified",
+        "score": 64.8,
+        "unit": "%",
+        "as_written": "Toolathlon-verified, thinking mode"
+      },
+      {
+        "benchmark": "claw-eval",
+        "score": 71.97,
+        "unit": "%",
+        "as_written": "Claw-Eval, thinking mode"
+      },
+      {
+        "benchmark": "automationbench",
+        "score": 57.17,
+        "unit": "%",
+        "as_written": "AutomationBench, thinking mode"
+      },
+      {
+        "benchmark": "enterpriseops-gym",
+        "score": 43.2,
+        "unit": "%",
+        "as_written": "EnterpriseOps-Gym, thinking mode"
+      },
+      {
+        "benchmark": "agents-last-exam-1-1",
+        "score": 10.3,
+        "unit": "%",
+        "as_written": "ALE-CLI v1.1, thinking mode"
+      },
+      {
+        "benchmark": "deepplanning",
+        "score": 35.8,
+        "unit": "%",
+        "as_written": "DeepPlanning, thinking mode"
+      },
+      {
+        "benchmark": "yc-bench",
+        "score": 107.2,
+        "unit": "usd",
+        "as_written": "YC-Bench, thinking mode"
+      },
+      {
+        "benchmark": "workbuddy-bench-tencent",
+        "score": 52.19,
+        "unit": "%",
+        "as_written": "WorkBuddy-Bench, thinking mode"
+      },
+      {
+        "benchmark": "workspacebench-lite",
+        "score": 58.17,
+        "unit": "%",
+        "as_written": "WorkspaceBench Lite, thinking mode"
+      },
+      {
+        "benchmark": "bankertoolbench",
+        "score": 41.1,
+        "unit": "%",
+        "as_written": "BankerToolBench, thinking mode"
+      },
+      {
+        "benchmark": "officeqa-pro-v2",
+        "score": 25.56,
+        "unit": "%",
+        "as_written": "OfficeQA-Pro v2, thinking mode"
+      },
+      {
+        "benchmark": "spreadsheetbench-2",
+        "score": 19.7,
+        "unit": "%",
+        "as_written": "SpreadsheetBench v2, thinking mode"
+      },
+      {
+        "benchmark": "gdpval",
+        "score": 71.37,
+        "unit": "%",
+        "as_written": "GDPval, thinking mode"
+      },
+      {
+        "benchmark": "jobbench",
+        "score": 16.35,
+        "unit": "%",
+        "as_written": "JobBench, thinking mode"
+      },
+      {
+        "benchmark": "apex-agents-1-1",
+        "score": 20.8,
+        "unit": "%",
+        "as_written": "APEX-Agents v1.1, thinking mode"
+      },
+      {
+        "benchmark": "finfirst",
+        "score": 50.79,
+        "unit": "%",
+        "as_written": "FinFIRST, thinking mode"
+      },
+      {
+        "benchmark": "harvey-lab-legal-agent-benchmark",
+        "score": 10.16,
+        "unit": "%",
+        "as_written": "HarveyLAB, thinking mode"
+      },
+      {
+        "benchmark": "draco",
+        "score": 64.22,
+        "unit": "%",
+        "as_written": "DRACO, thinking mode"
+      },
+      {
+        "benchmark": "browsecomp-zh",
+        "score": 54.76,
+        "unit": "%",
+        "as_written": "BrowseComp-ZH, thinking mode"
+      },
+      {
+        "benchmark": "browsecomp",
+        "score": 48.83,
+        "unit": "%",
+        "as_written": "BrowseComp, thinking mode"
+      },
+      {
+        "benchmark": "xbench-deepsearch-2510",
+        "score": 50.62,
+        "unit": "%",
+        "as_written": "xbench-DeepSearch-2510, thinking mode"
+      },
+      {
+        "benchmark": "humanitys-last-exam",
+        "score": 44.41,
+        "unit": "%",
+        "as_written": "HLE w/ search, thinking mode"
+      },
+      {
+        "benchmark": "deepresearch-bench-ii",
+        "score": 40.48,
+        "unit": "%",
+        "as_written": "DeepResearchBench II, thinking mode"
+      },
+      {
+        "benchmark": "researchrubrics",
+        "score": 55.63,
+        "unit": "%",
+        "as_written": "ResearchRubrics, thinking mode"
+      },
+      {
+        "benchmark": "frontierfinance",
+        "score": 49.4,
+        "unit": "%",
+        "as_written": "FrontierFinance, thinking mode"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 89.4,
+        "unit": "%",
+        "as_written": "GPQA Diamond, thinking mode"
+      },
+      {
+        "benchmark": "aime-2026",
+        "score": 95.08,
+        "unit": "%",
+        "as_written": "AIME 2026, thinking mode"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 80.15,
+        "unit": "%",
+        "as_written": "LiveCodeBench v6, thinking mode"
+      },
+      {
+        "benchmark": "scicode",
+        "score": 42.61,
+        "unit": "%",
+        "as_written": "SciCode, thinking mode"
+      },
+      {
+        "benchmark": "aa-lcr-artificial-analysis-long-context-reasoning",
+        "score": 79.12,
+        "unit": "%",
+        "as_written": "AA-LCR, thinking mode"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-nemotron-3-5-parse-2026-10-17",
+    "lab": "nvidia",
+    "model": "nemotron-3-5-parse",
+    "date": "2026-10-17",
+    "title": "Nemotron 3.5 Parse (NVIDIA on Hugging Face)",
+    "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse",
+    "tier": "open-weights",
+    "notes": "The main ParseBench comparison leads with triple-pass parsing. Throughput and the weaker pass settings are omitted.",
+    "results": [
+      {
+        "benchmark": "parsebench",
+        "score": 75.2,
+        "unit": "%",
+        "as_written": "Nemotron 3.5 Parse (triple-pass), Published ParseBench"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-nemotron-3-5-bolt-e2b-2026-12-04",
+    "lab": "nvidia",
+    "model": "nemotron-3-5-bolt-e2b",
+    "date": "2026-12-04",
+    "title": "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB (NVIDIA on Hugging Face)",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+    "tier": "small",
+    "notes": "Results use the released Q4_K_M column in reasoning mode. EQ-Bench lacks matching Elo and the catalog has no RULER 64K measure.",
+    "results": [
+      {
+        "benchmark": "multichallenge",
+        "score": 33.69,
+        "unit": "%",
+        "as_written": "MultiChallenge, Q4_K_M"
+      },
+      {
+        "benchmark": "rolemrc",
+        "score": 73.12,
+        "unit": "%",
+        "as_written": "RoleMRC, Q4_K_M"
+      },
+      {
+        "benchmark": "brevity-benchmark-nvidia",
+        "score": 78.81,
+        "unit": "%",
+        "as_written": "Brevity Benchmark, Q4_K_M"
+      },
+      {
+        "benchmark": "bfcl-v3",
+        "score": 62.26,
+        "unit": "%",
+        "as_written": "BFCL-v3, Q4_K_M"
+      },
+      {
+        "benchmark": "when2call",
+        "score": 58.27,
+        "unit": "%",
+        "as_written": "When2Call Multi-Turn, Q4_K_M"
+      },
+      {
+        "benchmark": "toolsandbox",
+        "score": 47.22,
+        "unit": "%",
+        "as_written": "ToolSandbox, Q4_K_M"
+      },
+      {
+        "benchmark": "tau2-bench",
+        "score": 32.83,
+        "unit": "%",
+        "as_written": "Tau2-Bench, Q4_K_M"
+      },
+      {
+        "benchmark": "iheval",
+        "score": 72.97,
+        "unit": "%",
+        "as_written": "IHEval, Q4_K_M"
+      },
+      {
+        "benchmark": "agentif",
+        "score": 20.37,
+        "unit": "%",
+        "as_written": "AgentIF, Q4_K_M"
+      },
+      {
+        "benchmark": "structeval",
+        "score": 79.13,
+        "unit": "%",
+        "as_written": "StructEval-T, Q4_K_M"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 49.83,
+        "unit": "%",
+        "as_written": "IFBench, Q4_K_M"
+      },
+      {
+        "benchmark": "inverse-ifeval",
+        "score": 38.31,
+        "unit": "%",
+        "as_written": "InverseIFEval, Q4_K_M"
+      },
+      {
+        "benchmark": "longmemeval",
+        "score": 54.6,
+        "unit": "%",
+        "as_written": "LongMemEval, Q4_K_M"
+      },
+      {
+        "benchmark": "longbench-v2",
+        "score": 37.42,
+        "unit": "%",
+        "as_written": "LongBench v2 (48K), Q4_K_M"
+      },
+      {
+        "benchmark": "sysbench",
+        "score": 65.27,
+        "unit": "%",
+        "as_written": "SysBench, Q4_K_M"
+      },
+      {
+        "benchmark": "garage",
+        "score": 29.49,
+        "unit": "%",
+        "as_written": "GaRAGe, Q4_K_M"
+      },
+      {
+        "benchmark": "ragtruth",
+        "score": 69.88,
+        "unit": "%",
+        "as_written": "RAGTruth, Q4_K_M"
+      },
+      {
+        "benchmark": "relytoolbench",
+        "score": 29.98,
+        "unit": "%",
+        "as_written": "RelyToolBench w/ Native Function-Calling, Q4_K_M"
+      }
+    ]
+  },
+  {
+    "id": "llamaindex-ocria-nano-1-5-2026-12-10",
+    "lab": "llamaindex",
+    "model": "ocria-nano-1-5",
+    "date": "2026-12-10",
+    "title": "OCRia-nano-1.5 (LlamaIndex on Hugging Face)",
+    "url": "https://huggingface.co/llamaindex/OCRia-nano",
+    "tier": "open-weights",
+    "notes": "The model card reports overall CPU results for LiteParse with OCRia-nano-1.5. Its comparison columns cover the previous release and other models.",
+    "results": [
+      {
+        "benchmark": "parsebench-2",
+        "score": 63.14,
+        "unit": "%",
+        "as_written": "ParseBench-2, overall"
+      },
+      {
+        "benchmark": "omniparsebench",
+        "score": 78.31,
+        "unit": "score",
+        "as_written": "OmniParseBench v1.10.11, overall"
+      },
+      {
+        "benchmark": "olmocr-bench",
+        "score": 64,
+        "unit": "%",
+        "as_written": "olmOCR-Bench, overall"
+      }
+    ]
+  },
+  {
+    "id": "ant-group-realtime-venus-omni-2026-09-23",
+    "lab": "ant-group",
+    "model": "realtime-venus-omni",
+    "date": "2026-09-23",
+    "title": "Realtime-Venus (arXiv)",
+    "url": "https://arxiv.org/abs/2609.13814",
+    "tier": "open-weights",
+    "notes": "The technical report gives separate results for the two checkpoints. The full-duplex v3 result measures successful episodes. The memory table has only duration subsets.",
+    "results": [
+      {
+        "benchmark": "mmau",
+        "score": 76.9,
+        "unit": "%",
+        "as_written": "MMAU"
+      },
+      {
+        "benchmark": "mmau-pro",
+        "score": 62,
+        "unit": "%",
+        "as_written": "MMAU-Pro"
+      },
+      {
+        "benchmark": "mmar",
+        "score": 65.2,
+        "unit": "%",
+        "as_written": "MMAR"
+      },
+      {
+        "benchmark": "mmsu",
+        "score": 64.6,
+        "unit": "%",
+        "as_written": "MMSU"
+      },
+      {
+        "benchmark": "full-duplex-bench-3",
+        "score": 43,
+        "unit": "%",
+        "as_written": "Full-Duplex-Bench v3, Pass@1"
+      },
+      {
+        "benchmark": "streamingbench",
+        "score": 70.2,
+        "unit": "%",
+        "as_written": "StreamingBench"
+      },
+      {
+        "benchmark": "ovo-bench",
+        "score": 64.7,
+        "unit": "%",
+        "as_written": "OVO-Bench"
+      },
+      {
+        "benchmark": "worldsense",
+        "score": 54,
+        "unit": "%",
+        "as_written": "WorldSense"
+      },
+      {
+        "benchmark": "daily-omni",
+        "score": 81.3,
+        "unit": "%",
+        "as_written": "Daily-Omni"
+      },
+      {
+        "benchmark": "omnivideobench",
+        "score": 39.2,
+        "unit": "%",
+        "as_written": "OmniVideoBench"
+      },
+      {
+        "benchmark": "lvomnibench",
+        "score": 38.9,
+        "unit": "%",
+        "as_written": "LVOmniBench"
+      },
+      {
+        "benchmark": "proactive-videoqa",
+        "score": 46.2,
+        "unit": "score",
+        "as_written": "ProactiveVideoQA, PAUC on a 0 to 100 scale"
+      }
+    ]
+  },
+  {
+    "id": "ant-group-realtime-venus-audio-2026-09-23",
+    "lab": "ant-group",
+    "model": "realtime-venus-audio",
+    "date": "2026-09-23",
+    "title": "Realtime-Venus (arXiv)",
+    "url": "https://arxiv.org/abs/2609.13814",
+    "tier": "open-weights",
+    "notes": "The technical report gives separate results for the two checkpoints. The full-duplex v3 result measures successful episodes. The memory table has only duration subsets.",
+    "results": [
+      {
+        "benchmark": "mmau",
+        "score": 78,
+        "unit": "%",
+        "as_written": "MMAU"
+      },
+      {
+        "benchmark": "mmau-pro",
+        "score": 63.2,
+        "unit": "%",
+        "as_written": "MMAU-Pro"
+      },
+      {
+        "benchmark": "mmar",
+        "score": 65.6,
+        "unit": "%",
+        "as_written": "MMAR"
+      },
+      {
+        "benchmark": "mmsu",
+        "score": 66,
+        "unit": "%",
+        "as_written": "MMSU"
+      },
+      {
+        "benchmark": "full-duplex-bench-3",
+        "score": 42,
+        "unit": "%",
+        "as_written": "Full-Duplex-Bench v3, Pass@1"
+      }
+    ]
+  },
+  {
+    "id": "shanghai-ai-lab-sage-evolve-35b-2026-12-08",
+    "lab": "shanghai-ai-lab",
+    "model": "sage-evolve-35b",
+    "date": "2026-12-08",
+    "title": "Sage-Evolve-35B (InternLM on Hugging Face)",
+    "url": "https://huggingface.co/internlm/Sage-Evolve-35B",
+    "tier": "open-weights",
+    "notes": "The maker specifies each evaluation protocol. LiveCodeBench Pro uses pass@1 rather than catalog Elo. IFBench averages four metrics, and WritingBench uses a rescaled score.",
+    "results": [
+      {
+        "benchmark": "longbench-v2",
+        "score": 66,
+        "unit": "%",
+        "as_written": "LongBench v2, overall accuracy"
+      },
+      {
+        "benchmark": "ruler",
+        "measure": "128k",
+        "score": 97.78,
+        "unit": "%",
+        "as_written": "RULER 128K, mean over 13 tasks"
+      },
+      {
+        "benchmark": "aa-lcr-artificial-analysis-long-context-reasoning",
+        "score": 78.67,
+        "unit": "%",
+        "as_written": "AA-LCR, mean accuracy over three runs"
+      },
+      {
+        "benchmark": "summhay",
+        "score": 58.32,
+        "unit": "%",
+        "as_written": "SummHay Joint, Full protocol"
+      },
+      {
+        "benchmark": "advancedif",
+        "score": 70.26,
+        "unit": "%",
+        "as_written": "AdvancedIF, prompt-level strict accuracy"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 86.86,
+        "unit": "%",
+        "as_written": "LiveCodeBench v6, pass@1"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-sico-gui-0-8b-2026-12-04",
+    "lab": "microsoft",
+    "model": "sico-gui-0-8b",
+    "date": "2026-12-04",
+    "title": "Sico-GUI-0.8B (Microsoft on Hugging Face)",
+    "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
+    "tier": "open-weights",
+    "notes": "Microsoft evaluated the final checkpoint on 116 AndroidWorld tasks and averaged three runs.",
+    "results": [
+      {
+        "benchmark": "androidworld",
+        "score": 29,
+        "unit": "%",
+        "as_written": "AndroidWorld, task success rate, mean of three evaluation runs"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-sico-gui-2b-2026-12-04",
+    "lab": "microsoft",
+    "model": "sico-gui-2b",
+    "date": "2026-12-04",
+    "title": "Sico-GUI-2B (Microsoft on Hugging Face)",
+    "url": "https://huggingface.co/microsoft/Sico-GUI-2B",
+    "tier": "open-weights",
+    "notes": "Microsoft evaluated the final checkpoint on 116 AndroidWorld tasks and averaged three runs.",
+    "results": [
+      {
+        "benchmark": "androidworld",
+        "score": 41.1,
+        "unit": "%",
+        "as_written": "AndroidWorld, task success rate, mean of three evaluation runs"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-sico-gui-4b-2026-12-04",
+    "lab": "microsoft",
+    "model": "sico-gui-4b",
+    "date": "2026-12-04",
+    "title": "Sico-GUI-4B (Microsoft on Hugging Face)",
+    "url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+    "tier": "open-weights",
+    "notes": "Microsoft evaluated the final checkpoint on 116 AndroidWorld tasks and averaged three runs.",
+    "results": [
+      {
+        "benchmark": "androidworld",
+        "score": 54.3,
+        "unit": "%",
+        "as_written": "AndroidWorld, task success rate, mean of three evaluation runs"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-sico-gui-9b-2026-12-04",
+    "lab": "microsoft",
+    "model": "sico-gui-9b",
+    "date": "2026-12-04",
+    "title": "Sico-GUI-9B (Microsoft on Hugging Face)",
+    "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+    "tier": "open-weights",
+    "notes": "Microsoft evaluated the final checkpoint on 116 AndroidWorld tasks and averaged three runs.",
+    "results": [
+      {
+        "benchmark": "androidworld",
+        "score": 61.5,
+        "unit": "%",
+        "as_written": "AndroidWorld, task success rate, mean of three evaluation runs"
+      }
+    ]
+  },
+  {
+    "id": "tether-ai-research-transcribepsy2-0-6b-2026-12-10",
+    "lab": "tether-ai-research",
+    "model": "transcribepsy2-0-6b",
+    "date": "2026-12-10",
+    "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU (Tether AI Research on Hugging Face)",
+    "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+    "tier": "open-weights",
+    "notes": "Tether reports its own runs under the Open ASR Leaderboard protocol. The cards identify NeMo beam 4 as the reference. The smaller model and larger model have separate rows.",
+    "results": [
+      {
+        "benchmark": "open-asr-leaderboard",
+        "score": 5.46,
+        "unit": "%",
+        "as_written": "Open ASR Leaderboard, English average WER, NeMo, beam 4"
+      }
+    ]
+  },
+  {
+    "id": "tether-ai-research-transcribepsy2-250m-eu-sub-2026-12-10",
+    "lab": "tether-ai-research",
+    "model": "transcribepsy2-250m-eu-sub",
+    "date": "2026-12-10",
+    "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU (Tether AI Research on Hugging Face)",
+    "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+    "tier": "open-weights",
+    "notes": "Tether reports its own runs under the Open ASR Leaderboard protocol. The cards identify NeMo beam 4 as the reference. The smaller model and larger model have separate rows.",
+    "results": [
+      {
+        "benchmark": "open-asr-leaderboard",
+        "score": 7.26,
+        "unit": "%",
+        "as_written": "Open ASR Leaderboard, English average WER, NeMo, beam 4"
+      }
+    ]
+  },
+  {
+    "id": "zyphra-zaya1-5-8b-diffusion-2026-12-10",
+    "lab": "zyphra",
+    "model": "zaya1-5-8b-diffusion",
+    "date": "2026-12-10",
+    "title": "ZAYA1.5-8B-Diffusion: Fast Agentic Diffusion (Zyphra)",
+    "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+    "tier": "open-weights",
+    "notes": "Zyphra reports the model’s own coding, agentic work and reasoning evaluations. The 100-prompt LiveCodeBench and HLE reasoning subsets lack separate catalog entries.",
+    "results": [
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 61.1,
+        "unit": "%",
+        "as_written": "SWE-bench Verified, Hermes"
+      },
+      {
+        "benchmark": "swe-bench-pro-v2",
+        "score": 58.3,
+        "unit": "%",
+        "as_written": "SWE-bench Pro v2, Pi"
+      },
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 27.7,
+        "unit": "%",
+        "as_written": "Terminal-Bench 2.1, Terminus-2"
+      },
+      {
+        "benchmark": "enterpriseops-gym",
+        "score": 26.6,
+        "unit": "%",
+        "as_written": "EnterpriseOpsGym, native harness, strict pass"
+      },
+      {
+        "benchmark": "workspacebench-lite",
+        "score": 33.2,
+        "unit": "%",
+        "as_written": "Workspace-Bench Lite, Hermes, rubric pass rate"
+      },
+      {
+        "benchmark": "workbuddy-bench-office-tencent",
+        "score": 60.4,
+        "unit": "%",
+        "as_written": "WorkBuddy Office, Hermes, rule score"
+      },
+      {
+        "benchmark": "hmmt-2026",
+        "score": 77.5,
+        "unit": "%",
+        "as_written": "HMMT Feb 2026"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 68.5,
+        "unit": "%",
+        "as_written": "IFBench, prompt-level strict"
+      },
+      {
+        "benchmark": "aa-lcr-artificial-analysis-long-context-reasoning",
+        "score": 57.7,
+        "unit": "%",
+        "as_written": "AA-LCR"
+      }
+    ]
+  },
+  {
+    "id": "cohere-cohere-transcribe-2-nano-2026-12-07",
+    "lab": "cohere",
+    "model": "cohere-transcribe-2-nano",
+    "date": "2026-12-07",
+    "title": "Cohere Transcribe 2 Nano (Hugging Face)",
+    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+    "tier": "small",
+    "notes": "Cohere reproduces three published leaderboard results for Nano. Its FLEURS average covers 14 languages. The card does not establish that the CHiME evaluation used Track 2.",
+    "results": [
+      {
+        "benchmark": "open-asr-leaderboard",
+        "score": 5.77,
+        "unit": "%",
+        "as_written": "Open ASR Leaderboard, all 9 sets, published WER"
+      },
+      {
+        "benchmark": "ffasr-leaderboard",
+        "score": 12.95,
+        "unit": "%",
+        "as_written": "Far-field ASR Leaderboard, published WER"
+      },
+      {
+        "benchmark": "open-universal-arabic-asr-leaderboard",
+        "score": 22.29,
+        "unit": "%",
+        "as_written": "Open Universal Arabic ASR Leaderboard, published WER"
+      }
+    ]
+  },
+  {
+    "id": "recursive-superintelligence-flint-1-1-2026-12-02",
+    "lab": "recursive-superintelligence",
+    "model": "flint-1-1",
+    "date": "2026-12-02",
+    "title": "Recursive Flint 1.1 (Hugging Face)",
+    "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+    "tier": "open-weights",
+    "notes": "The card reports five matched evaluations. The filtered MCP-Atlas score covers 407 of 500 tasks.",
+    "results": [
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 64.5,
+        "unit": "%",
+        "as_written": "Terminal-Bench 2.1, Terminus 2, mean pass@1"
+      },
+      {
+        "benchmark": "swe-bench-pro-v2",
+        "score": 91.5,
+        "unit": "%",
+        "as_written": "SWE-bench Pro v2, mini-swe-agent, mean pass@1"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 76.6,
+        "unit": "%",
+        "as_written": "SWE-bench Verified, mini-swe-agent, mean pass@1"
+      },
+      {
+        "benchmark": "widesearch",
+        "score": 66.6,
+        "unit": "%",
+        "as_written": "WideSearch, Item F1"
+      },
+      {
+        "benchmark": "ifeval",
+        "score": 96.2,
+        "unit": "%",
+        "as_written": "IFEval, mean pass@1"
+      }
+    ]
+  },
+  {
+    "id": "google-medgemma-2-e4b-2026-12-03",
+    "lab": "google",
+    "model": "medgemma-2-e4b",
+    "date": "2026-12-03",
+    "title": "MedGemma 2 (Google on Hugging Face)",
+    "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+    "tier": "small",
+    "notes": "Results use the MedGemma 2 4B column and the first listed EHRQA input format. The two DischargeMe tasks lack an overall composite result.",
+    "results": [
+      {
+        "benchmark": "mimic-cxr-classification",
+        "score": 86.3,
+        "unit": "%",
+        "as_written": "MIMIC-CXR, macro F1 (top 5 conditions)"
+      },
+      {
+        "benchmark": "chexpert",
+        "score": 48.8,
+        "unit": "%",
+        "as_written": "CheXpert CXR, macro F1 (top 5 conditions)"
+      },
+      {
+        "benchmark": "pathmcqa-google",
+        "score": 63.3,
+        "unit": "%",
+        "as_written": "PathMCQA (histopathology), accuracy"
+      },
+      {
+        "benchmark": "dermmcqa-google",
+        "score": 68.5,
+        "unit": "%",
+        "as_written": "US-DermMCQA, accuracy"
+      },
+      {
+        "benchmark": "ms-cxr-t",
+        "score": 65.1,
+        "unit": "%",
+        "as_written": "MS-CXR-T, macro accuracy"
+      },
+      {
+        "benchmark": "chest-imagenome",
+        "score": 53.7,
+        "unit": "%",
+        "as_written": "Chest ImaGenome: Anatomy bounding box detection, intersection over union"
+      },
+      {
+        "benchmark": "medqa",
+        "score": 82.3,
+        "unit": "%",
+        "as_written": "MedQA (4-op), accuracy"
+      },
+      {
+        "benchmark": "medmcqa",
+        "score": 63.8,
+        "unit": "%",
+        "as_written": "MedMCQA, accuracy"
+      },
+      {
+        "benchmark": "pubmedqa",
+        "score": 78.6,
+        "unit": "%",
+        "as_written": "PubMedQA, accuracy"
+      },
+      {
+        "benchmark": "mmlu-medical",
+        "score": 81.6,
+        "unit": "%",
+        "as_written": "MMLU Med, macro accuracy"
+      },
+      {
+        "benchmark": "afrimed-qa",
+        "score": 68.3,
+        "unit": "%",
+        "as_written": "AfriMed-QA, accuracy"
+      },
+      {
+        "benchmark": "medagentbench",
+        "score": 53.3,
+        "unit": "%",
+        "as_written": "MedAgentBench, success rate"
+      },
+      {
+        "benchmark": "medcalc-bench-verified",
+        "score": 59.1,
+        "unit": "%",
+        "as_written": "MedCalc-Bench Verified, accuracy"
+      },
+      {
+        "benchmark": "ehrqa-google",
+        "score": 97.4,
+        "unit": "%",
+        "as_written": "EHRQA (text), accuracy"
+      },
+      {
+        "benchmark": "ehrnoteqa",
+        "score": 93.7,
+        "unit": "%",
+        "as_written": "EHRNoteQA, accuracy"
+      },
+      {
+        "benchmark": "medgemma-lab-report-conversion-google",
+        "measure": "ehr-dataset-2",
+        "score": 94.0,
+        "unit": "%",
+        "as_written": "EHR Dataset 2 (raw PDF lab reports to JSON), Macro F1"
+      },
+      {
+        "benchmark": "medgemma-lab-report-conversion-google",
+        "measure": "ehr-dataset-3",
+        "score": 85.0,
+        "unit": "%",
+        "as_written": "EHR Dataset 3 (raw PDF lab reports to JSON), Macro F1"
+      }
+    ]
+  },
+  {
+    "id": "minimax-minimax-m4-2026-12-03",
+    "lab": "minimax",
+    "model": "minimax-m4",
+    "date": "2026-12-03",
+    "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints (MiniMax)",
+    "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+    "tier": "flagship",
+    "notes": "Results come from the M4 column of Table 2. Appendix B identifies the evaluators. FrontierRSI v1.1 and the RSI-Infra preview lack confirmed version matches. The Code Arena rating for MiniMax-M4 comes from Arena AutoEval while the other models have human votes, so it is not recorded.",
+    "results": [
+      {
+        "benchmark": "frontiercode-2-0",
+        "score": 33.0,
+        "unit": "%",
+        "as_written": "FrontierCode-AA 2.0, Artificial Analysis using Stirrup"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 56.6,
+        "unit": "%",
+        "as_written": "Terminal Bench 4.1"
+      },
+      {
+        "benchmark": "swe-marathon-1-2",
+        "score": 44.0,
+        "unit": "%",
+        "as_written": "SWE-Marathon v1.2, Abundant AI"
+      },
+      {
+        "benchmark": "swe-sweep",
+        "score": 3.9,
+        "unit": "%",
+        "as_written": "SWE-SWEEP, bugs resolved"
+      },
+      {
+        "benchmark": "frontierswe",
+        "score": 38.8,
+        "unit": "%",
+        "as_written": "Frontier SWE-v2"
+      },
+      {
+        "benchmark": "programbench",
+        "score": 40.0,
+        "unit": "%",
+        "as_written": "ProgramBench, OpenCode"
+      },
+      {
+        "benchmark": "vals-vibe-code-bench-v1-1-1",
+        "score": 76.4,
+        "unit": "%",
+        "as_written": "Vibe Code Bench v1.1.1, Vals AI"
+      },
+      {
+        "benchmark": "designarena",
+        "score": 1440.0,
+        "unit": "elo",
+        "as_written": "DesignArena (HTML), DesignArena human votes"
+      },
+      {
+        "benchmark": "pmpp-hard",
+        "score": 85.5,
+        "unit": "score",
+        "as_written": "PMPP-Hard, one run per task"
+      },
+      {
+        "benchmark": "terminal-bench-science",
+        "score": 42.9,
+        "unit": "%",
+        "as_written": "Terminal Bench Science"
+      },
+      {
+        "benchmark": "frontiercs-2",
+        "score": 46.6,
+        "unit": "%",
+        "as_written": "FrontierCS 2 (FCI), official protocol"
+      },
+      {
+        "benchmark": "posttrainbench-1-2",
+        "score": 38.2,
+        "unit": "%",
+        "as_written": "Posttrain Bench v1.2"
+      },
+      {
+        "benchmark": "agent-arena-index",
+        "score": 1194.0,
+        "unit": "index",
+        "as_written": "Agent Arena, overall Agent Arena Index from Arena"
+      },
+      {
+        "benchmark": "vals-index-v2-2",
+        "score": 61.7,
+        "unit": "%",
+        "as_written": "Vals Index v2.2, Vals AI"
+      },
+      {
+        "benchmark": "gdpx",
+        "score": 5.3,
+        "unit": "%",
+        "as_written": "GDPx v1.0, SemiAnalysis"
+      },
+      {
+        "benchmark": "osworld-2-1",
+        "score": 80.0,
+        "unit": "%",
+        "as_written": "OSWorld v2.1, full set"
+      },
+      {
+        "benchmark": "razavi-bench",
+        "score": 94.3,
+        "unit": "%",
+        "as_written": "Razavi-Bench"
+      },
+      {
+        "benchmark": "vals-finance-agent-v2",
+        "score": 66.7,
+        "unit": "%",
+        "as_written": "Finance Agent v2, Vals AI"
+      },
+      {
+        "benchmark": "vals-finance-index",
+        "score": 63.7,
+        "unit": "%",
+        "as_written": "Vals Finance Index, Vals AI"
+      },
+      {
+        "benchmark": "frontierfinance",
+        "score": 64.1,
+        "unit": "%",
+        "as_written": "Frontier Finance"
+      },
+      {
+        "benchmark": "bankertoolbench",
+        "score": 75.5,
+        "unit": "%",
+        "as_written": "Banker Tool Bench"
+      },
+      {
+        "benchmark": "vals-excel-modeling-benchmark",
+        "score": 72.8,
+        "unit": "%",
+        "as_written": "EMB, Vals AI"
+      },
+      {
+        "benchmark": "vals-tax-agent-bench",
+        "score": 44.5,
+        "unit": "%",
+        "as_written": "Tax Agent Bench, Vals AI"
+      },
+      {
+        "benchmark": "yc-bench",
+        "score": 2900000.0,
+        "unit": "usd",
+        "as_written": "YC-Bench (Net Worth, USD), 2.9M mean over three seeds"
+      }
+    ]
+  },
+  {
+    "id": "ai2-molmo3-4b-2026-12-03",
+    "lab": "ai2",
+    "model": "molmo3-4b",
+    "date": "2026-12-03",
+    "title": "Molmo3-4B (Ai2 on Hugging Face)",
+    "url": "https://huggingface.co/allenai/Molmo3-4B",
+    "tier": "open-weights",
+    "notes": "Each result uses the named checkpoint column. The summary excludes averages across separate benchmarks and tests with incompatible metrics.",
+    "results": [
+      {
+        "benchmark": "molmo3-depth-eval",
+        "score": 83.6,
+        "unit": "%",
+        "as_written": "Depth-Eval, δ1.25"
+      },
+      {
+        "benchmark": "molmo3-normal-eval",
+        "score": 72.8,
+        "unit": "%",
+        "as_written": "Normal-Eval, < 11.25°"
+      },
+      {
+        "benchmark": "crosspoint-bench",
+        "score": 89.4,
+        "unit": "%",
+        "as_written": "CrossPoint, CPt"
+      },
+      {
+        "benchmark": "molmo3-mvp-eval",
+        "score": 65.7,
+        "unit": "score",
+        "as_written": "3D MVP-Eval, Loc. J_src"
+      },
+      {
+        "benchmark": "refdepth-eval",
+        "score": 79.9,
+        "unit": "%",
+        "as_written": "RefDepth-Eval, F1"
+      },
+      {
+        "benchmark": "refnorm-eval",
+        "score": 82.2,
+        "unit": "%",
+        "as_written": "RefNorm-Eval, < 11.25°"
+      },
+      {
+        "benchmark": "refmvp-eval",
+        "score": 65.5,
+        "unit": "%",
+        "as_written": "RefMVP-Eval, Loc. J_src"
+      },
+      {
+        "benchmark": "omni3d",
+        "score": 32.0,
+        "unit": "%",
+        "as_written": "Omni3D, AP3D"
+      },
+      {
+        "benchmark": "molmo3-refdet3d-eval",
+        "score": 63.6,
+        "unit": "%",
+        "as_written": "RefDet3D-Eval, LET F1"
+      },
+      {
+        "benchmark": "molmo3-distance-eval",
+        "score": 77.3,
+        "unit": "%",
+        "as_written": "Distance-Eval, δ1.25"
+      },
+      {
+        "benchmark": "dopoints-eval",
+        "score": 39.4,
+        "unit": "%",
+        "as_written": "DoPoints-Eval, SUS"
+      },
+      {
+        "benchmark": "spar-bench",
+        "score": 79.4,
+        "unit": "%",
+        "as_written": "SPAR-Bench, acc."
+      },
+      {
+        "benchmark": "3dsrbench",
+        "score": 67.4,
+        "unit": "%",
+        "as_written": "3DSRBench, acc."
+      }
+    ]
+  },
+  {
+    "id": "ai2-molmo3-8b-2026-12-03",
+    "lab": "ai2",
+    "model": "molmo3-8b",
+    "date": "2026-12-03",
+    "title": "Molmo3-8B (Ai2 on Hugging Face)",
+    "url": "https://huggingface.co/allenai/Molmo3-8B",
+    "tier": "open-weights",
+    "notes": "Each result uses the named checkpoint column. The summary excludes averages across separate benchmarks and tests with incompatible metrics.",
+    "results": [
+      {
+        "benchmark": "molmo3-depth-eval",
+        "score": 83.0,
+        "unit": "%",
+        "as_written": "Depth-Eval, δ1.25"
+      },
+      {
+        "benchmark": "molmo3-normal-eval",
+        "score": 74.7,
+        "unit": "%",
+        "as_written": "Normal-Eval, < 11.25°"
+      },
+      {
+        "benchmark": "crosspoint-bench",
+        "score": 87.9,
+        "unit": "%",
+        "as_written": "CrossPoint, CPt"
+      },
+      {
+        "benchmark": "molmo3-mvp-eval",
+        "score": 66.6,
+        "unit": "score",
+        "as_written": "3D MVP-Eval, Loc. J_src"
+      },
+      {
+        "benchmark": "refdepth-eval",
+        "score": 79.4,
+        "unit": "%",
+        "as_written": "RefDepth-Eval, F1"
+      },
+      {
+        "benchmark": "refnorm-eval",
+        "score": 84.5,
+        "unit": "%",
+        "as_written": "RefNorm-Eval, < 11.25°"
+      },
+      {
+        "benchmark": "refmvp-eval",
+        "score": 66.4,
+        "unit": "%",
+        "as_written": "RefMVP-Eval, Loc. J_src"
+      },
+      {
+        "benchmark": "omni3d",
+        "score": 32.1,
+        "unit": "%",
+        "as_written": "Omni3D, AP3D"
+      },
+      {
+        "benchmark": "molmo3-refdet3d-eval",
+        "score": 61.7,
+        "unit": "%",
+        "as_written": "RefDet3D-Eval, LET F1"
+      },
+      {
+        "benchmark": "molmo3-distance-eval",
+        "score": 76.0,
+        "unit": "%",
+        "as_written": "Distance-Eval, δ1.25"
+      },
+      {
+        "benchmark": "dopoints-eval",
+        "score": 39.8,
+        "unit": "%",
+        "as_written": "DoPoints-Eval, SUS"
+      },
+      {
+        "benchmark": "spar-bench",
+        "score": 79.3,
+        "unit": "%",
+        "as_written": "SPAR-Bench, acc."
+      },
+      {
+        "benchmark": "3dsrbench",
+        "score": 69.1,
+        "unit": "%",
+        "as_written": "3DSRBench, acc."
+      }
+    ]
+  },
+  {
+    "id": "meta-muse-ember-1-1-2026-12-08",
+    "lab": "meta",
+    "model": "muse-ember-1-1",
+    "date": "2026-12-08",
+    "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier (Meta)",
+    "url": "https://research.meta.ai/blog/muse-ember-1-1",
+    "tier": "small",
+    "notes": "Figures use max reasoning. The Agents’ Last Exam result excludes five tasks and is omitted.",
+    "results": [
+      {
+        "benchmark": "automationbench",
+        "score": 42.2,
+        "unit": "%",
+        "as_written": "AutomationBench-AA, Artificial Analysis, tasks completed"
+      },
+      {
+        "benchmark": "personal-superintelligence-index-meta",
+        "score": 50.6,
+        "unit": "index",
+        "as_written": "Personal Superintelligence Index, max"
+      },
+      {
+        "benchmark": "agent-arena-index",
+        "score": 1125,
+        "unit": "index",
+        "as_written": "Agent Arena Index, Arena, max"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 54.0,
+        "unit": "%",
+        "as_written": "Terminal-Bench 4.1-AA, Artificial Analysis"
+      },
+      {
+        "benchmark": "aa-coding-agent-index-v2-1",
+        "score": 46,
+        "unit": "index",
+        "as_written": "Coding Agent Index-AA v2.1, Artificial Analysis"
+      },
+      {
+        "benchmark": "frontiercode-2-0",
+        "score": 29.7,
+        "unit": "%",
+        "as_written": "FrontierCode 2.0.1-AA, Artificial Analysis"
+      },
+      {
+        "benchmark": "arena-3d",
+        "score": 1690,
+        "unit": "elo",
+        "as_written": "Arena-3D (Elo), Arena"
+      },
+      {
+        "benchmark": "gdp-pdf",
+        "score": 27.4,
+        "unit": "%",
+        "as_written": "GDP.pdf-AA, Artificial Analysis all-pass"
+      },
+      {
+        "benchmark": "osworld-2-1",
+        "score": 75.7,
+        "unit": "%",
+        "as_written": "OSWorld 2.1, partial, all 108 tasks"
+      },
+      {
+        "benchmark": "artificial-analysis-intelligence-index",
+        "score": 40.8,
+        "unit": "index",
+        "as_written": "Artificial Analysis Intelligence Index v5.0.2, max, Artificial Analysis"
+      },
+      {
+        "benchmark": "vals-index-v2-2",
+        "score": 61.7,
+        "unit": "%",
+        "as_written": "Vals Index v2.2, Vals AI"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-nemotron-cascade-8b-2025-12-08",
+    "lab": "nvidia",
+    "model": "nemotron-cascade-8b",
+    "date": "2025-12-08",
+    "title": "Nemotron-Cascade-8B (NVIDIA on Hugging Face)",
+    "url": "https://huggingface.co/nvidia/Nemotron-Cascade-8B",
+    "tier": "open-weights",
+    "notes": "The card reports pass@1 for this checkpoint. LiveCodeBench Pro gives difficulty-specific pass rates, while the catalog uses Elo.",
+    "results": [
+      {
+        "benchmark": "mmlu",
+        "score": 83.7,
+        "unit": "%",
+        "as_written": "MMLU, pass@1"
+      },
+      {
+        "benchmark": "mmlu-pro",
+        "score": 75.7,
+        "unit": "%",
+        "as_written": "MMLU Pro, pass@1"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 66.5,
+        "unit": "%",
+        "as_written": "GPQA-Diamond, pass@1"
+      },
+      {
+        "benchmark": "arena-hard-auto",
+        "score": 87.9,
+        "unit": "%",
+        "as_written": "ArenaHard, pass@1"
+      },
+      {
+        "benchmark": "ifeval",
+        "score": 90.2,
+        "unit": "%",
+        "as_written": "IFEval (Strict Prompt), pass@1"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 40.8,
+        "unit": "%",
+        "as_written": "IFBench, pass@1"
+      },
+      {
+        "benchmark": "aime-2024",
+        "score": 89.5,
+        "unit": "%",
+        "as_written": "AIME 2024, pass@1"
+      },
+      {
+        "benchmark": "aime-2025",
+        "score": 80.1,
+        "unit": "%",
+        "as_written": "AIME 2025, pass@1"
+      },
+      {
+        "benchmark": "livecodebench-v5",
+        "score": 74.3,
+        "unit": "%",
+        "as_written": "LCB v5 (08/24-02/25), pass@1"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 71.1,
+        "unit": "%",
+        "as_written": "LCB v6 (08/24-05/25), pass@1"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 37.2,
+        "unit": "%",
+        "as_written": "SWE Verified (Agentless), pass@1"
+      },
+      {
+        "benchmark": "bfcl-v3",
+        "score": 64.4,
+        "unit": "%",
+        "as_written": "BFCL V3, pass@1"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-nemotron-cascade-8b-thinking-2025-12-08",
+    "lab": "nvidia",
+    "model": "nemotron-cascade-8b-thinking",
+    "date": "2025-12-08",
+    "title": "Nemotron-Cascade-8B-Thinking (NVIDIA on Hugging Face)",
+    "url": "https://huggingface.co/nvidia/Nemotron-Cascade-8B-Thinking",
+    "tier": "open-weights",
+    "notes": "The card reports pass@1 for this checkpoint. LiveCodeBench Pro gives difficulty-specific pass rates, while the catalog uses Elo.",
+    "results": [
+      {
+        "benchmark": "mmlu",
+        "score": 84.0,
+        "unit": "%",
+        "as_written": "MMLU, pass@1"
+      },
+      {
+        "benchmark": "mmlu-pro",
+        "score": 75.5,
+        "unit": "%",
+        "as_written": "MMLU Pro, pass@1"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 66.7,
+        "unit": "%",
+        "as_written": "GPQA-Diamond, pass@1"
+      },
+      {
+        "benchmark": "arena-hard-auto",
+        "score": 85.8,
+        "unit": "%",
+        "as_written": "ArenaHard, pass@1"
+      },
+      {
+        "benchmark": "ifeval",
+        "score": 83.7,
+        "unit": "%",
+        "as_written": "IFEval (Strict Prompt), pass@1"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 41.4,
+        "unit": "%",
+        "as_written": "IFBench, pass@1"
+      },
+      {
+        "benchmark": "aime-2024",
+        "score": 88.8,
+        "unit": "%",
+        "as_written": "AIME 2024, pass@1"
+      },
+      {
+        "benchmark": "aime-2025",
+        "score": 81.4,
+        "unit": "%",
+        "as_written": "AIME 2025, pass@1"
+      },
+      {
+        "benchmark": "livecodebench-v5",
+        "score": 74.5,
+        "unit": "%",
+        "as_written": "LCB v5 (08/24-02/25), pass@1"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 71.4,
+        "unit": "%",
+        "as_written": "LCB v6 (08/24-05/25), pass@1"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 38.5,
+        "unit": "%",
+        "as_written": "SWE Verified (Agentless), pass@1"
+      },
+      {
+        "benchmark": "bfcl-v3",
+        "score": 67.0,
+        "unit": "%",
+        "as_written": "BFCL V3, pass@1"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-nemotron-cascade-14b-thinking-2025-12-08",
+    "lab": "nvidia",
+    "model": "nemotron-cascade-14b-thinking",
+    "date": "2025-12-08",
+    "title": "Nemotron-Cascade-14B-Thinking (NVIDIA on Hugging Face)",
+    "url": "https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking",
+    "tier": "open-weights",
+    "notes": "The card reports pass@1 for this checkpoint. LiveCodeBench Pro gives difficulty-specific pass rates, while the catalog uses Elo.",
+    "results": [
+      {
+        "benchmark": "mmlu",
+        "score": 85.1,
+        "unit": "%",
+        "as_written": "MMLU, pass@1"
+      },
+      {
+        "benchmark": "mmlu-pro",
+        "score": 77.0,
+        "unit": "%",
+        "as_written": "MMLU Pro, pass@1"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 69.6,
+        "unit": "%",
+        "as_written": "GPQA-Diamond, pass@1"
+      },
+      {
+        "benchmark": "arena-hard-auto",
+        "score": 89.5,
+        "unit": "%",
+        "as_written": "ArenaHard, pass@1"
+      },
+      {
+        "benchmark": "ifeval",
+        "score": 81.9,
+        "unit": "%",
+        "as_written": "IFEval (Strict Prompt), pass@1"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 41.7,
+        "unit": "%",
+        "as_written": "IFBench, pass@1"
+      },
+      {
+        "benchmark": "aime-2024",
+        "score": 89.7,
+        "unit": "%",
+        "as_written": "AIME 2024, pass@1"
+      },
+      {
+        "benchmark": "aime-2025",
+        "score": 83.3,
+        "unit": "%",
+        "as_written": "AIME 2025, pass@1"
+      },
+      {
+        "benchmark": "livecodebench-v5",
+        "score": 77.5,
+        "unit": "%",
+        "as_written": "LCB v5 (08/24-02/25), pass@1"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 74.6,
+        "unit": "%",
+        "as_written": "LCB v6 (08/24-05/25), pass@1"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 43.1,
+        "unit": "%",
+        "as_written": "SWE Verified (Agentless), pass@1"
+      },
+      {
+        "benchmark": "bfcl-v3",
+        "score": 67.5,
+        "unit": "%",
+        "as_written": "BFCL V3, pass@1"
+      }
+    ]
+  },
+  {
+    "id": "qwen-qwen4-35b-a3b-2026-12-04",
+    "lab": "qwen",
+    "model": "qwen4-35b-a3b",
+    "date": "2026-12-04",
+    "title": "Qwen4-35B-A3B (Qwen on Hugging Face)",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "tier": "open-weights",
+    "notes": "The card reports 12 labeled chart values. Its notes credit Artificial Analysis and Mercor where applicable.",
+    "results": [
+      {
+        "benchmark": "deepswe-v1-1",
+        "score": 61.8,
+        "unit": "%",
+        "as_written": "DeepSWE v1.1"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 21.2,
+        "unit": "%",
+        "as_written": "Terminal Bench 4.1, Artificial Analysis"
+      },
+      {
+        "benchmark": "frontiercode-2-0",
+        "score": 16.1,
+        "unit": "%",
+        "as_written": "FrontierCode-AA 2.0, Artificial Analysis"
+      },
+      {
+        "benchmark": "nl2repo-bench",
+        "score": 51.7,
+        "unit": "%",
+        "as_written": "NL2Repo"
+      },
+      {
+        "benchmark": "work360",
+        "score": 42.9,
+        "unit": "score",
+        "as_written": "Work360"
+      },
+      {
+        "benchmark": "apex-agents-1-1",
+        "score": 59.0,
+        "unit": "%",
+        "as_written": "APEX Agents v1.1, Mercor leaderboard"
+      },
+      {
+        "benchmark": "aa-briefcase-1-1",
+        "score": 1486,
+        "unit": "elo",
+        "as_written": "AA-Briefcase v1.1 (Elo), Artificial Analysis"
+      },
+      {
+        "benchmark": "automationbench",
+        "score": 57.9,
+        "unit": "%",
+        "as_written": "AutomationBench-AA, Artificial Analysis"
+      },
+      {
+        "benchmark": "healthbench-professional",
+        "score": 47.4,
+        "unit": "%",
+        "as_written": "HealthBench Professional"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 86.9,
+        "unit": "%",
+        "as_written": "GPQA"
+      },
+      {
+        "benchmark": "chartography",
+        "score": 27.8,
+        "unit": "%",
+        "as_written": "Chartography, min_pixels 4096 × 32 × 32"
+      },
+      {
+        "benchmark": "video-index",
+        "score": 52.9,
+        "unit": "%",
+        "as_written": "VideoIndex"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-sana-video-2-5-2026-12-07",
+    "lab": "nvidia",
+    "model": "sana-video-2-5",
+    "date": "2026-12-07",
+    "title": "SANA-Video 2.5 (NVIDIA on Hugging Face)",
+    "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+    "tier": "open-weights",
+    "notes": "The VBench overall score uses 946 prompts and five seeds. The card lists separate base and distilled checkpoints.",
+    "results": [
+      {
+        "benchmark": "vbench",
+        "score": 85.5,
+        "unit": "%",
+        "as_written": "VBench, 40 steps"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-sana-video-2-5-fewstep-2026-12-07",
+    "lab": "nvidia",
+    "model": "sana-video-2-5-fewstep",
+    "date": "2026-12-07",
+    "title": "SANA-Video 2.5 (NVIDIA on Hugging Face)",
+    "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+    "tier": "open-weights",
+    "notes": "The VBench overall score uses 946 prompts and five seeds. The card lists separate base and distilled checkpoints.",
+    "results": [
+      {
+        "benchmark": "vbench",
+        "score": 85.39,
+        "unit": "%",
+        "as_written": "VBench, 8 steps"
+      }
+    ]
+  },
+  {
+    "id": "upstage-solar-mini-4-5-2026-12-03",
+    "lab": "upstage",
+    "model": "solar-mini-4-5",
+    "date": "2026-12-03",
+    "title": "Introducing Solar Mini 4.5 (Upstage)",
+    "url": "https://www.upstage.ai/blog/en/solar-mini-4-5",
+    "tier": "small",
+    "notes": "Scores come from the production model in the launch text and Figure 1. The preview Intelligence Index rank is excluded.",
+    "results": [
+      {
+        "benchmark": "deepswe-v1-1",
+        "score": 59.7,
+        "unit": "%",
+        "as_written": "DeepSWE v1.1"
+      },
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 82.4,
+        "unit": "%",
+        "as_written": "Terminal-Bench 2.1"
+      },
+      {
+        "benchmark": "swe-bench-pro-v2-hard",
+        "score": 80.4,
+        "unit": "%",
+        "as_written": "SWE-bench Pro v2 Hard"
+      },
+      {
+        "benchmark": "nl2repo-bench",
+        "score": 51.9,
+        "unit": "%",
+        "as_written": "NL2Repo"
+      },
+      {
+        "benchmark": "officeqa-pro",
+        "score": 69.9,
+        "unit": "%",
+        "as_written": "OfficeQA Pro"
+      },
+      {
+        "benchmark": "jobbench",
+        "score": 54.4,
+        "unit": "%",
+        "as_written": "JobBench"
+      },
+      {
+        "benchmark": "spreadsheetbench-2",
+        "score": 22.1,
+        "unit": "%",
+        "as_written": "SpreadsheetBench v2"
+      },
+      {
+        "benchmark": "ko-gdpval-upstage",
+        "score": 93.97,
+        "unit": "%",
+        "as_written": "Ko-GDPval"
+      },
+      {
+        "benchmark": "kbl",
+        "score": 78.54,
+        "unit": "%",
+        "as_written": "KBL"
+      }
+    ]
+  },
+  {
+    "id": "tencent-wemm-embedding-omni-0-9b-2026-12-08",
+    "lab": "tencent",
+    "model": "wemm-embedding-omni-0-9b",
+    "date": "2026-12-08",
+    "title": "WeMM-Embedding (Tencent on GitHub)",
+    "url": "https://github.com/Tencent/WeMM-Embedding",
+    "tier": "open-weights",
+    "notes": "The overall MMEB-v3 score uses the BF16 checkpoint at its full embedding dimension. The video-with-audio benchmark has no matching catalog row.",
+    "results": [
+      {
+        "benchmark": "mmeb-v3",
+        "score": 58.1,
+        "unit": "%",
+        "as_written": "MMEB-v3, Overall, BF16 0.9B"
+      }
+    ]
+  },
+  {
+    "id": "tencent-wemm-embedding-omni-3b-2026-12-08",
+    "lab": "tencent",
+    "model": "wemm-embedding-omni-3b",
+    "date": "2026-12-08",
+    "title": "WeMM-Embedding (Tencent on GitHub)",
+    "url": "https://github.com/Tencent/WeMM-Embedding",
+    "tier": "open-weights",
+    "notes": "The overall MMEB-v3 score uses the BF16 checkpoint at its full embedding dimension. The video-with-audio benchmark has no matching catalog row.",
+    "results": [
+      {
+        "benchmark": "mmeb-v3",
+        "score": 61.8,
+        "unit": "%",
+        "as_written": "MMEB-v3, Overall, BF16 3B"
+      }
+    ]
+  },
+  {
+    "id": "tencent-wemm-embedding-omni-5b-2026-12-08",
+    "lab": "tencent",
+    "model": "wemm-embedding-omni-5b",
+    "date": "2026-12-08",
+    "title": "WeMM-Embedding (Tencent on GitHub)",
+    "url": "https://github.com/Tencent/WeMM-Embedding",
+    "tier": "open-weights",
+    "notes": "The overall MMEB-v3 score uses the BF16 checkpoint at its full embedding dimension. The video-with-audio benchmark has no matching catalog row.",
+    "results": [
+      {
+        "benchmark": "mmeb-v3",
+        "score": 63.8,
+        "unit": "%",
+        "as_written": "MMEB-v3, Overall, BF16 5B"
+      }
+    ]
+  },
+  {
+    "id": "tencent-wemm-embedding-omni-9b-2026-12-08",
+    "lab": "tencent",
+    "model": "wemm-embedding-omni-9b",
+    "date": "2026-12-08",
+    "title": "WeMM-Embedding (Tencent on GitHub)",
+    "url": "https://github.com/Tencent/WeMM-Embedding",
+    "tier": "open-weights",
+    "notes": "The overall MMEB-v3 score uses the BF16 checkpoint at its full embedding dimension. The video-with-audio benchmark has no matching catalog row.",
+    "results": [
+      {
+        "benchmark": "mmeb-v3",
+        "score": 64.7,
+        "unit": "%",
+        "as_written": "MMEB-v3, Overall, BF16 9B"
+      }
+    ]
+  },
+  {
+    "id": "tencent-wemm-embedding-omni-35b-a3b-2026-12-08",
+    "lab": "tencent",
+    "model": "wemm-embedding-omni-35b-a3b",
+    "date": "2026-12-08",
+    "title": "WeMM-Embedding (Tencent on GitHub)",
+    "url": "https://github.com/Tencent/WeMM-Embedding",
+    "tier": "open-weights",
+    "notes": "The overall MMEB-v3 score uses the BF16 checkpoint at its full embedding dimension. The video-with-audio benchmark has no matching catalog row.",
+    "results": [
+      {
+        "benchmark": "mmeb-v3",
+        "score": 65.4,
+        "unit": "%",
+        "as_written": "MMEB-v3, Overall, BF16 35B-A3B"
       }
     ]
   }

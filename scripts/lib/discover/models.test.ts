@@ -1,7 +1,7 @@
 // Tests for the model discovery helpers: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { modelMentions, modelNames, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, postsOf, type ModelFind } from './models.ts';
+import { modelMentions, modelNames, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, pageTitles, postsOf, type ModelFind } from './models.ts';
 
 test("a lab's launch post names its model", () => {
   const lead = 'Today we are introducing our second model generation with Inkling 2 Small. It is a Mixture-of-Experts model with 594B total parameters.';
@@ -64,4 +64,31 @@ test('a lab release with a second source outranks a trending repo', () => {
   const trending = f({ params: 35, sources: [{ source: 'Hugging Face trending (#143)', kind: 'hf-trending', url: '' }] });
   assert.equal(modelScore(lab), 13);
   assert.equal(modelScore(trending), 3);
+});
+
+test('a launch post is read from every title it gives, and a joint launch names both models', () => {
+  // Google's Gemini Transcribe post (2026-12-10): the headline names no model, the title tag does
+  const html = '<html><head><title>Gemini Transcribe 1: Higher-accuracy AI speech-to-text</title><meta property="og:title" content="Accurate, robust transcription for real-world audio"></head><body><h1>Accurate, robust transcription for real-world audio</h1></body></html>';
+  const titles = pageTitles(html, 'Accurate, robust transcription for real-world audio');
+  assert.deepEqual(titles, ['Accurate, robust transcription for real-world audio', 'Gemini Transcribe 1: Higher-accuracy AI speech-to-text']);
+  const lead =
+    "Accurate, robust transcription for real-world audio Dec 10, 2026 Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents. We're launching Gemini Transcribe Live 1 and Gemini Transcribe 1, our latest speech-to-text models built for real-time streaming and long-form batch audio.";
+  assert.deepEqual(launchedModels(titles, lead), ['Gemini Transcribe 1', 'Gemini Transcribe Live 1']);
+  // with the headline alone, the first-person opening still gives both
+  assert.deepEqual(launchedModels(['Accurate, robust transcription for real-world audio'], lead), ['Gemini Transcribe Live 1', 'Gemini Transcribe 1']);
+  // a post that launches nothing stays out, even when it names a model
+  assert.deepEqual(launchedModels(['How Mazda and OpenAI are rethinking automotive design with Astra'], 'Mazda designers used the GPT-6.2 Astra model to explore body shapes.'), []);
+  assert.deepEqual(launchedModels(['Investing in San Francisco'], "We're announcing loans of up to $100 million to the Housing Accelerator Fund."), []);
+});
+
+test("a feed's own words stand in for a page that refuses scripts", () => {
+  // OpenAI's feed item for GPT-6.3 Astra (2026-12-11), with its non-breaking hyphen
+  const feed =
+    '<rss><channel><item><title><![CDATA[Introducing GPT\u2011' +
+    '6.3 Astra]]></title><description><![CDATA[We’re introducing GPT\u2011' +
+    '6.3 Astra, our new flagship model for your hardest work.]]></description><link>https://openai.com/index/introducing-gpt-6-3-astra</link><pubDate>Fri, 11 Dec 2026 19:00:00 GMT</pubDate></item></channel></rss>';
+  const [post] = postsOf({ lab: 'OpenAI', list: 'https://openai.com/news/rss.xml', kind: 'feed', pages: false }, feed);
+  assert.equal(post.url, 'https://openai.com/index/introducing-gpt-6-3-astra');
+  assert.equal(post.date, '2026-12-11');
+  assert.deepEqual(launchedModels(pageTitles('', post.title), `${post.title}. ${post.summary}`), ['GPT-6.3 Astra']);
 });
