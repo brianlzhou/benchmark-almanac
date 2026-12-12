@@ -86,6 +86,7 @@ const dry = process.argv.includes('--dry');
 
 const clean = (s: string | undefined) => s?.replace(/\s+/g, ' ').trim() || undefined;
 /** A board's "2023-5-11" as "2023-05-11", so dates compare as text and pass the data checks. */
+const FULL_DATE = /^\d{4}-\d\d-\d\d$/;
 const day = (d: string | null | undefined) => d?.trim().replace(/^(\d{4})-(\d{1,2})-(\d{1,2})$/, (_, y, m, dd) => `${y}-${m.padStart(2, '0')}-${dd.padStart(2, '0')}`) ?? d;
 const finite = (v: unknown, digits = 5) => (typeof v === 'number' && Number.isFinite(v) ? Number(v.toPrecision(digits)) : undefined);
 /**
@@ -99,7 +100,8 @@ function infoOf(r: LeaderboardRow, resolve: ReturnType<typeof makeResolver>, run
   if (typeof r.verified === 'boolean') i.verified = r.verified;
   const names = [...new Set((r.models ?? []).map(clean).filter((n): n is string => !!n))];
   if (names.length > 1) i.models = names.map((n) => resolve(n, r.date)?.id ?? `~${n}`);
-  if (runDiffers && r.date) i.run = r.date;
+  // a board can print a run date without a day ("2026-10"). info.run holds full dates only, so such a date is left out
+  if (runDiffers && r.date && FULL_DATE.test(r.date)) i.run = r.date;
   if (r.link && /^https?:\/\/\S+$/.test(r.link.trim())) i.link = r.link.trim();
   if ((finite(r.trials) ?? 0) > 0) i.trials = Math.round(r.trials!);
   // an interval holds the score and has some width: a board's 0 to 0 beside a score of 130, or a low equal to its
@@ -190,7 +192,7 @@ function rematchBoard(board: Leaderboard) {
       continue;
     }
     const [, , setting, harness, score, date, cost, tokens, metrics, info] = o;
-    const i: Info = { ...(info ?? {}), ...(date ? { run: date } : {}) };
+    const i: Info = { ...(info ?? {}), ...(date && FULL_DATE.test(date) ? { run: date } : {}) };
     const extra = Object.keys(i).length ? [metrics ?? null, i] : metrics ? [metrics] : [];
     moved.push([board.benchmark, hit.id, settingOf(setting, hit), harness, score, released.get(hit.id) ?? date ?? null, cost ?? null, tokens ?? null, ...extra] as Row);
   }
