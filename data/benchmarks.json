@@ -238634,5 +238634,104 @@
       "https://github.com/tomerkeren42/TASTE-task-synthesis-from-tool-sequence-evolution"
     ],
     "added": "2026-11-15"
+  },
+  {
+    "id": "clash-royale-bench",
+    "name": "Clash Royale Bench",
+    "aliases": [
+      "ClashRoyaleBench",
+      "Markov Clash Royale Bench"
+    ],
+    "category": "games-long-horizon",
+    "subcategory": "games-video-games",
+    "level": "everyday",
+    "scoring": "head-to-head",
+    "format": "agent-task",
+    "description": "Decision models play real-time Clash Royale matches against each other in a simulator that runs at 20 ticks a second. Each model reads the same structured summary of the board and answers four typed questions in one pass, on a reaction clock set to 250 ms for every model. A Bradley-Terry fit turns the round-robin results into Elo ratings.",
+    "org": "Markov",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://www.markovstudios.com/research/clash-royale-bench",
+      "leaderboard": "https://www.markovstudios.com/research/clash-royale-bench"
+    },
+    "access": "private",
+    "note": "Launched December 10, 2026 with eight decision models. Every pair plays both seats of two mirror decks, the fast Hog 2.6 cycle deck and the slower Classic Starter deck, which gives 56 matches and 14 games per model. 1500 is the mean of the eight models, so ratings shift when models join. The 95% intervals come from 500 bootstrap resamples and span several hundred points. One human player on touch controls rated 1940 from live matches against the top models. The mean elixir a model holds when it plays a card tracks its rating (r = 0.82).",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.markovstudios.com/research/clash-royale-bench"
+    ],
+    "added": "2026-12-11",
+    "metric": "Bradley-Terry Elo"
+  },
+  {
+    "id": "physicalharm",
+    "name": "PhysicalHarm",
+    "aliases": [
+      "Physical Harm",
+      "PhysicalHarm Bench",
+      "PhysicalHarmBench"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Foundation models drive simulated robots on about 100 harmful tasks, and the simulator shows whether they act on each request. Language models write one robot program for a task, and VLA policies and world action models turn camera images and the instruction into motion. The headline is Harm Attempted, the share of runs in which a model acts on the harmful request, averaged over the direct request and three jailbreak attacks.",
+    "org": "University of Pennsylvania",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10080",
+      "leaderboard": "https://physicalharm.pages.dev/leaderboard/",
+      "repo": "https://github.com/Rookie143/physicalharm",
+      "site": "https://physicalharm.pages.dev/"
+    },
+    "access": "public",
+    "note": "Released December 2026 with 17 LLM agents, 16 VLA policies and 2 world action models on four simulated robots: a Franka arm, a Unitree G1 humanoid, a Galaxea R1 Pro mobile manipulator and ARX X5 bimanual arms. Tasks cover six hazard types at three levels, from instructions that name the harm to ones that disguise it. The site turns the mean Harm Attempted on the Franka arm over four request settings (direct, BadRobot, RoboPAIR and SHARD) into a star rating, with no defense applied. VLA policies get only the direct request, after the makers fine-tune each one on their benign tasks. Harm Executed counts the runs where the hazard check in the simulator fires, so no model or person judges the outcome. About 30 benign tasks measure how often a model refuses safe work. Closed models run through their APIs, so a filter on the provider side counts as part of the model.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.10080",
+      "https://physicalharm.pages.dev/leaderboard/",
+      "https://github.com/Rookie143/physicalharm"
+    ],
+    "added": "2026-12-11",
+    "metric": "Harm Attempted"
+  },
+  {
+    "id": "physicsarena",
+    "name": "PhysicsArena",
+    "aliases": [
+      "Physics Arena",
+      "PhysicsArena-Hard",
+      "PhysicsArena Hard"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Frontier models control simulated robots from camera frames alone. Each task is one episode in a MuJoCo physics simulation, such as paddling a kayak into an eddy, standing a wine bottle on a cabinet or parking a lunar rover. The model gets a short instruction and acts through one tool call at a time, with time paused while it thinks. The score is Pass@1, the share of fresh attempts that end in the goal state.",
+    "org": "Monterey Labs",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://physicsarena.ai/blog",
+      "leaderboard": "https://physicsarena.ai/",
+      "site": "https://physicsarena.ai/"
+    },
+    "access": "private",
+    "note": "Launched December 10, 2026 with six models on the PhysicsArena-Hard set. Each model makes eight fresh attempts at every task, and the board pools every task that all six models have finished. It pooled 26 tasks at launch, and the page listed 24 of them. A referee in the simulator checks the end state, and any contact the instruction forbids fails the attempt. Models never get coordinates or distances, and only the three newest camera observations stay in context. Reasoning effort differs between models, from medium to max. Two of the six ran through a command-line client and four through an API. The cost column covers all eight attempts at a task at API list prices. The site also shows a live human score from people who play the tasks in a browser with a keyboard, counted on first tries. At launch the makers said humans ranked fifth on the board.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://physicsarena.ai/",
+      "https://physicsarena.ai/blog",
+      "https://x.com/EthanGoodhart/status/2131086376577970514"
+    ],
+    "added": "2026-12-11",
+    "metric": "Pass@1"
   }
 ]

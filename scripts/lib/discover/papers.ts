@@ -76,6 +76,27 @@ export function arxivQueries(from = FROM, today = TODAY): { q: string; max: numb
   ];
 }
 
+/**
+ * The leaderboard or benchmark site that an arXiv entry's comment field links, when the comment labels the link that
+ * way ("Leaderboard: https://physicalharm.pages.dev/"). Authors put these links in the comment and leave them out of
+ * the abstract. A link labeled only as a project page does not count, since method papers carry those. GitHub links
+ * are left to the reader's own GitHub rule. Added 2026-12-11 after PhysicalHarm scored 4 at stage A with a live board.
+ */
+export function arxivCommentBoard(entry: string): string | undefined {
+  const comment = decode(((entry.match(/<arxiv:comment[^>]*>([\s\S]*?)<\/arxiv:comment>/) ?? [])[1] ?? '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ');
+  let from = 0;
+  for (const m of comment.matchAll(/https?:\/\/[^\s<>"']+/g)) {
+    // the label is the clause that leads up to the link: "53 pages. Leaderboard: <link> ; Code: <link>"
+    const label = comment.slice(from, m.index).split(/[.;,|]\s/).pop() ?? '';
+    from = m.index + m[0].length;
+    const url = cleanAbstractUrl(m[0]);
+    if (!/\b(?:leaderboards?|benchmarks?(?!\s+track))\b/i.test(label)) continue;
+    if (NON_PROJECT_SITE.test(url) || !/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i.test(url)) continue;
+    return url;
+  }
+  return undefined;
+}
+
 export async function arxiv(r: Reader) {
   // the arXiv API terms ask for no more than one request every three seconds, and slices of at most 2,000 results.
   // A three-day window holds about 400 papers. A long window pages on, up to 8,000.
@@ -106,12 +127,14 @@ export async function arxiv(r: Reader) {
     const paperCats = [...e.matchAll(/<category[^>]*\bterm="([^"]+)"/g)].map((c) => c[1]);
     if (!paperCats.some((c) => ARXIV_CORE.includes(c)) && !WIDE_GENERAL.test(`${title} ${abs}`)) continue;
     noteAudit({ key: `https://arxiv.org/abs/${id}`, title, text: abs, url: `https://arxiv.org/abs/${id}`, source: 'arXiv', date: (e.match(/<published>(\d{4}-\d\d-\d\d)/) ?? [])[1] });
-    const a = stageA(title, abs, /github\.com|huggingface\.co\/datasets/.test(e));
+    // a leaderboard link in the comment field is a public artifact, like a GitHub or Hugging Face dataset link
+    const board = arxivCommentBoard(e);
+    const a = stageA(title, abs, /github\.com|huggingface\.co\/datasets/.test(e) || !!board);
     if (a < 5) continue;
     const repo = githubRepo((abs.match(/https?:\/\/github\.com\/[\w.-]+\/[\w.-]+/) ?? [])[0]?.replace(/[.)]+$/, '') ?? '');
     const name = paperName(title, abs);
     r.add(
-      { key: id, name, introduced: name !== title, title, url: `https://arxiv.org/abs/${id}`, arxiv: id, repo, stageA: a, general: WIDE_GENERAL.test(`${title} ${abs}`), niche: NICHE.test(`${title} ${abs}`) },
+      { key: id, name, introduced: name !== title, title, url: `https://arxiv.org/abs/${id}`, arxiv: id, repo, site: board, stageA: a, general: WIDE_GENERAL.test(`${title} ${abs}`), niche: NICHE.test(`${title} ${abs}`) },
       { feed: 'arxiv' },
     );
   }

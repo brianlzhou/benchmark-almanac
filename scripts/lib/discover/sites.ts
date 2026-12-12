@@ -12,6 +12,14 @@
 // date, is compared with the pages it listed in the last run instead (kept as short hashes in the queue's `seen`
 // lists), so its first run only records a baseline. Pages whose address or title looks like a benchmark, a leaderboard
 // or a post are opened, at most PAGES_PER_SITE per site, one at a time, and a launch the page names becomes a find.
+// A page that reports problems in a cataloged benchmark goes to the audit queue (audits.ts), since evaluation
+// companies publish audits as blog posts: NeoSigma's review of CoworkerBench, Preference Model's and Tokenless's
+// reviews of Terminal-Bench 4.
+//
+// One run cannot read every site or open every new page. Sites with three or more records are read first, in order,
+// and the rest start from a point that moves each run, so no site waits behind the same ones every time. A page
+// opened in one run is not opened again while it stays in the window, so the next run's page budget goes to pages
+// no run has opened yet.
 //
 // Left out: code, paper, dataset and social hosts (other readers cover them), news sites and giant docs sites (their
 // sitemaps list hundreds of thousands of pages), and sites whose terms forbid automated reading: OpenAI, Anthropic,
@@ -20,7 +28,8 @@ import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { readJson, dataPath, key } from '../util.ts';
-import { FROM, TODAY, GENERAL, NICHE, KNOWN_ORGS, seen, names, phraseNames, launchNames, stageA, paperName, githubRepo, type Reader } from './core.ts';
+import { FROM, TODAY, GENERAL, NICHE, KNOWN_ORGS, seen, names, phraseNames, launchNames, stageA, paperName, githubRepo, knownId, type Reader } from './core.ts';
+import { noteAudit } from './audits.ts';
 import { decode, parseFeed, stripTags } from './text.ts';
 
 export const SKIP_HOSTS =
@@ -63,6 +72,8 @@ const benchWord = /\b(?:bench(?:mark)?|eval|arena|gym|exam|index|leaderboard)\b|
 /** Words a post title puts before a name: "Why Agents' Last Exam", "Introducing FrontierBreach". */
 const LEAD_WORDS = /^(?:why|how|what|when|where|who|before|after|inside|introducing|announcing|meet|launching|releasing)\s+/i;
 const UA_TOKEN = 'benchmark-almanac';
+/** How much of a page's opening the audit check reads: a whole long page names every kind of problem somewhere. */
+const AUDIT_CHARS = 3000;
 
 /** Curated allowlist of high-signal eval vendors, safety orgs, and labs to watch even before 2+ catalog links exist. */
 export const SEED_SITES: readonly { host: string; org: string }[] = [
@@ -82,6 +93,9 @@ export const SEED_SITES: readonly { host: string; org: string }[] = [
   { host: 'valenlabs.com', org: 'Valen Labs' },
   { host: 'decagon.ai', org: 'Decagon' },
   { host: 'snorkel.ai', org: 'Snorkel AI' },
+  // companies that publish audits of other makers' benchmarks
+  { host: 'preferencemodel.com', org: 'Preference Model' },
+  { host: 'usetokenless.com', org: 'Tokenless' },
 ];
 
 export interface Site {
@@ -312,8 +326,9 @@ export function pageFinds(html: string, url: string): { names: string[]; introdu
   const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? html.replace(/<(script|style|nav|footer|header)\b[\s\S]*?<\/\1>/gi, '');
   const text = stripTags(main).replace(/\s+/g, ' ').slice(0, 12_000);
   // the post's own title, without the site name after a bar or dash, and without a lead word: "Why Agents' Last Exam"
-  const head = title.split(/\s+[|·–—-]\s+/)[0].trim();
-  const clean = (n: string) => n.replace(LEAD_WORDS, '').replace(PAGE_SUFFIX, '').trim();
+  const head = title.split(/\s+[|·•›»–—-]\s+/)[0].trim();
+  // (a heading runs into the paragraph under it once tags are gone: "Introducing AutoCAD Bench A 50-task benchmark")
+  const clean = (n: string) => n.replace(LEAD_WORDS, '').replace(PAGE_SUFFIX, '').replace(/\s+(?:A|An|The)$/, '').trim();
   // an explainer or a guide is not a launch, and a whole sentence is not a name
   if (EXPLAINER.test(head)) return { names: [], introduced: false, title: head, text };
   const slug = key(pathOf(url).split('/').filter(Boolean).pop() ?? '');
@@ -397,16 +412,52 @@ export function selectFreshEntries(
   return { entries, fresh, mode: isBaseline ? 'list, first baseline' : 'list', ids, isBaseline };
 }
 
-/** How a find on a watched site is attributed: curated on trusted orgs for launches or dedicated /benchmarks/ pages. */
+/**
+ * How a find on a watched site is attributed: curated on trusted orgs for launches or dedicated /benchmarks/ pages.
+ * A maker with two cataloged benchmarks is trusted for a page that does both: it launches the benchmark by name and
+ * its address is a benchmark's own page (Markov's third benchmark, Clash Royale Bench, sat one point under the bar).
+ */
 export function siteAttribution(site: Site, entryUrl: string, introduced: boolean, rank: number): { curated: { source: string; url: string } } | { feed: string } {
-  return (introduced || rank === 2) && (site.rootRecords ?? site.records) >= 3
+  const records = site.rootRecords ?? site.records;
+  return ((introduced || rank === 2) && records >= 3) || (introduced && rank === 2 && records >= 2)
     ? { curated: { source: `${site.org} site`, url: entryUrl } }
     : { feed: `${site.org} site` };
 }
 
+/** Sites with this many records are read first, every run. */
+const HEAD_RECORDS = 3;
+/** Runs in one turn of the rotation: the job runs four times a day. */
+const ROTATION_RUNS = 4;
+/**
+ * The order one run reads the sites in. Sites with HEAD_RECORDS or more records keep their place at the front. The
+ * rest start a quarter of the way further along each run, because a run's time ends before the list does: in a
+ * fixed order the last 170 to 230 sites (makers with one record, and the seeds) were read rarely or never.
+ */
+export function readingOrder(list: Site[], run: number): Site[] {
+  const head = list.filter((s) => (s.rootRecords ?? s.records) >= HEAD_RECORDS);
+  const tail = list.filter((s) => (s.rootRecords ?? s.records) < HEAD_RECORDS);
+  if (!tail.length) return head;
+  const start = (Math.ceil(tail.length / ROTATION_RUNS) * (((run % ROTATION_RUNS) + ROTATION_RUNS) % ROTATION_RUNS)) % tail.length;
+  return [...head, ...tail.slice(start), ...tail.slice(0, start)];
+}
+
+/** The key of one opened page in the `opened` list: the address with its date, so a page that changes is opened again. */
+export const openedKey = (e: { url: string; date?: string }) => short(`${e.url}|${e.date ?? ''}`);
+const OPENED = 'opened:catalog-sites';
+/** Opened pages the list keeps: more than the runs of one window can open. */
+const OPENED_MAX = 2400;
+
 // ---- the reader ------------------------------------------------------------------------------------
 export async function sites(r: Reader) {
-  const list = catalogSites();
+  // SITES_ONLY=host,host reads only those sites, for checking whether a page would be found
+  const only = new Set((process.env.SITES_ONLY ?? '').split(',').map((h) => h.trim().toLowerCase().replace(/^www\./, '')).filter(Boolean));
+  const run = Number(process.env.SITES_RUN ?? Math.floor(Date.now() / (6 * 3600 * 1000)));
+  const list = readingOrder(catalogSites(), run).filter((s) => !only.size || only.has(s.host));
+  // pages earlier runs opened, as "day:key", kept while their day is in the window
+  const openedBefore = (seen[OPENED] ?? []).filter((x) => x.slice(0, 10) >= FROM);
+  const wasOpened = new Set(openedBefore.map((x) => x.slice(11)));
+  const openedNow: string[] = [];
+  let skippedOpened = 0;
   const started = Date.now();
   // leave time to open pages and close the reader inside its limit
   const budget = Number(process.env.SITES_BUDGET_MS ?? 200_000);
@@ -505,7 +556,10 @@ export async function sites(r: Reader) {
     let n = 0;
     for (const entry of sel.fresh) {
       const rank = pageRank(entry.url);
-      if (rank) (pending.push({ site, entry, rank, robots }), n++);
+      if (!rank) continue;
+      n++;
+      if (wasOpened.has(openedKey(entry))) skippedOpened++;
+      else pending.push({ site, entry, rank, robots });
     }
     stats.push(`${site.host}\t${how}\t${sel.entries.length} pages\t${sel.mode}\t${n} new\t${Date.now() - t0} ms`);
     if (process.env.SITES_DEBUG) listed.push(...sel.entries.map((e) => `${site.host}\t${sel.mode}\t${e.url}`));
@@ -543,7 +597,10 @@ export async function sites(r: Reader) {
           if (pagesOpened >= PAGES_TOTAL || Date.now() - started >= budget) break;
           pagesOpened++;
           const html = await r.text(p.entry.url, { timeout: 20_000, tries: 1 }).catch(() => '');
-          if (html) found(p.site, p.entry, html, p.rank);
+          if (html) {
+            openedNow.push(`${TODAY}:${openedKey(p.entry)}`);
+            found(p.site, p.entry, html, p.rank);
+          }
           await new Promise((res) => setTimeout(res, Math.min(10, Math.max(1, p.robots.delay)) * 1000));
         }
       }
@@ -552,6 +609,12 @@ export async function sites(r: Reader) {
 
   function found(site: Site, entry: Entry, html: string, rank: number) {
     const f = pageFinds(html, entry.url);
+    // a post about problems in a benchmark we catalog, judged on its title, its summary line and its opening
+    const about = decode((html.match(/<meta[^>]+(?:name="description"|property="og:description")[^>]+content="([^"]+)"/i) ?? [])[1] ?? '');
+    const audit = noteAudit({ title: f.title, text: `${about} ${f.text.slice(0, AUDIT_CHARS)}`, url: entry.url, source: `${site.org} site`, date: entry.date?.slice(0, 10) });
+    // an audit says who released the benchmark it examines ("Mercor recently released CoworkerBench"), which reads
+    // like a launch by the auditor: a second benchmark of that name from another maker
+    if (audit) f.names = f.names.filter((n) => !knownId(n));
     if (!f.names.length) return;
     const all = `${f.title} ${f.text}`;
     const repo = [...html.matchAll(/href="(https:\/\/github\.com\/[^"]+)"/g)].map((m) => githubRepo(m[1])).find((x) => !!x && !/\/(?:sponsors|orgs|topics|features|about|login)\b/.test(x));
@@ -581,7 +644,8 @@ export async function sites(r: Reader) {
     writeFileSync(process.env.SITES_DEBUG, stats.join('\n') + '\n');
     writeFileSync(`${process.env.SITES_DEBUG}.pages`, listed.join('\n') + '\n');
   }
-  r.note(`${list.length} sites, ${stats.length} read, ${pending.length} new pages, ${pagesOpened} opened`);
+  if (openedNow.length || openedBefore.length) r.remember(OPENED, [...openedBefore, ...openedNow].slice(-OPENED_MAX));
+  r.note(`${list.length} sites, ${stats.length} read, ${pending.length} new pages, ${pagesOpened} opened${skippedOpened ? `, ${skippedOpened} opened by earlier runs` : ''}`);
   if (baselines) r.note(`${baselines} undated sites recorded a first baseline`);
   if (noSitemap) r.note(`${noSitemap} sites have no sitemap or feed`);
   if (unreadable) r.note(`${unreadable} sites unreadable`);
