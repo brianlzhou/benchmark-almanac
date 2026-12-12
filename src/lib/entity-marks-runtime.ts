@@ -2,8 +2,10 @@
 import { harnesses, labs, modelById, productById, products } from './data.ts';
 import {
   buildEntityMarkContext,
+  resolveEntityHref,
   resolveEntityMark,
   resolveEntryMarks,
+  type EntityLinkQuery,
   type EntityMarkContext,
   type EntityMarkQuery,
   type EntryMarksQuery,
@@ -25,6 +27,10 @@ export function resolveSiteEntityMark(query: EntityMarkQuery): ResolvedMark {
 
 export function resolveSiteEntryMarks(query: EntryMarksQuery): ResolvedMark[] {
   return resolveEntryMarks(query, getEntityMarkContext());
+}
+
+export function resolveSiteEntityHref(query: EntityLinkQuery): string | undefined {
+  return resolveEntityHref(query, getEntityMarkContext());
 }
 
 /** Extract distinct tracked model labs (in order) from a blend's `info.models` array. */

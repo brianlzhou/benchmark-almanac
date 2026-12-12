@@ -427,3 +427,68 @@ export function resolveEntryMarks(query: EntryMarksQuery, ctx: EntityMarkContext
     ),
   ];
 }
+
+export interface EntityLinkQuery {
+  /** Canonical product id when the row evaluates a hosted product. */
+  product?: string | null;
+  /** Agent/harness system label (excluding the 'Several models' sentinel). */
+  system?: string | null;
+  /** Raw harness label from the leaderboard row. */
+  harness?: string | null;
+  /** Unlisted board entry name (when not in data/models.json). */
+  name?: string | null;
+  /** True on Kaggle competition boards so competitor handles never link to products/harnesses. */
+  kaggleCompetition?: boolean;
+}
+
+/**
+ * Resolve the detail page URL (`/products/<id>/` or `/harnesses/<id>/`) for a product, agent harness,
+ * or unlisted leaderboard entry.
+ */
+export function resolveEntityHref(query: EntityLinkQuery, ctx: EntityMarkContext): string | undefined {
+  const sys = query.system && query.system !== 'Several models' ? query.system.trim() : undefined;
+
+  if (sys) {
+    if (query.product?.trim()) {
+      const prod = ctx.productIndex.byId.get(query.product.trim());
+      if (prod && !prod.harnessId) return `/products/${prod.id}/`;
+    }
+    const h = resolveHarness(sys, ctx.harnessIndex);
+    if (h) return `/harnesses/${h.id}/`;
+    if (query.product?.trim()) {
+      const prod = ctx.productIndex.byId.get(query.product.trim());
+      if (prod) return `/products/${prod.id}/`;
+    }
+    const prodBySys = resolveProduct(ctx.productIndex, sys, { fromHarness: true });
+    if (prodBySys) return `/products/${prodBySys.id}/`;
+    return undefined;
+  }
+
+  if (query.product?.trim()) {
+    const prod = ctx.productIndex.byId.get(query.product.trim());
+    if (prod) return `/products/${prod.id}/`;
+  }
+
+  if (!query.kaggleCompetition && query.name?.trim()) {
+    const raw = query.name.trim();
+    const prod = resolveProduct(ctx.productIndex, raw, { fromHarness: false });
+    if (prod) return `/products/${prod.id}/`;
+    const h = resolveHarness(raw, ctx.harnessIndex);
+    if (h) return `/harnesses/${h.id}/`;
+    if (isUndisclosedName(raw) && query.harness?.trim()) {
+      const uh = resolveHarness(query.harness.trim(), ctx.harnessIndex);
+      if (uh) return `/harnesses/${uh.id}/`;
+    }
+    return undefined;
+  }
+
+  if (!query.name?.trim() && query.harness?.trim()) {
+    const rawH = query.harness.trim();
+    const h = resolveHarness(rawH, ctx.harnessIndex);
+    if (h) return `/harnesses/${h.id}/`;
+    const prod = resolveProduct(ctx.productIndex, rawH, { fromHarness: true });
+    if (prod) return `/products/${prod.id}/`;
+  }
+
+  return undefined;
+}

@@ -9,6 +9,7 @@ import {
   inferLabFromPrefix,
   isUndisclosedName,
   markKey,
+  resolveEntityHref,
   resolveEntityMark,
   resolveEntryMarks,
 } from '../../src/lib/entity-marks.ts';
@@ -416,4 +417,35 @@ test('resolveEntryMarks pairs harness + model marks cleanly and guards edge case
   );
   assert.equal(copilotFusion.length, 1);
   assert.equal(copilotFusion[0].src, '/marks/github-copilot.svg');
+});
+
+test('resolveEntityHref routes products, harnesses, systems and Setting harnesses accurately', () => {
+  const ctx = buildEntityMarkContext({ products, harnesses, labs });
+
+  // System harnesses -> /harnesses/<id>/
+  assert.equal(resolveEntityHref({ system: 'Hermes Agent', harness: 'Hermes Agent' }, ctx), '/harnesses/hermes-agent/');
+  assert.equal(resolveEntityHref({ system: 'Claude Code', harness: 'Claude Code' }, ctx), '/harnesses/claude-code/');
+  assert.equal(resolveEntityHref({ system: 'OpenClaw', harness: 'OpenClaw' }, ctx), '/harnesses/openclaw/');
+  assert.equal(resolveEntityHref({ system: 'OpenHands SDK', harness: 'OpenHands SDK' }, ctx), '/harnesses/openhands/');
+
+  // Pure hosted products (no harnessId) on system rows -> /products/<id>/
+  assert.equal(resolveEntityHref({ product: 'vertesia', system: 'Vertesia Agent System' }, ctx), '/products/vertesia/');
+  assert.equal(resolveEntityHref({ product: 'claude-ai', system: 'Claude.ai' }, ctx), '/products/claude-ai/');
+
+  // Unlisted product rows on product boards (PersonalAgentEval, etc.) -> /products/<id>/
+  assert.equal(resolveEntityHref({ product: 'chatgpt-dots', name: 'ChatGPT Dots' }, ctx), '/products/chatgpt-dots/');
+  assert.equal(resolveEntityHref({ name: 'Claude Duet' }, ctx), '/products/claude-duet/');
+  assert.equal(resolveEntityHref({ name: 'Instinct' }, ctx), '/products/instinct/');
+
+  // Undisclosed harness row -> /harnesses/<id>/
+  assert.equal(resolveEntityHref({ name: 'Undisclosed', harness: 'OpenHands' }, ctx), '/harnesses/openhands/');
+
+  // Setting-cell harness lookup -> /harnesses/<id>/
+  assert.equal(resolveEntityHref({ harness: 'Codex' }, ctx), '/harnesses/codex/');
+  assert.equal(resolveEntityHref({ harness: 'Antigravity CLI' }, ctx), '/harnesses/antigravity/');
+  assert.equal(resolveEntityHref({ harness: 'Terminus 2' }, ctx), '/harnesses/terminus-2/');
+
+  // Unbranded scaffold and Kaggle competitor guard -> undefined
+  assert.equal(resolveEntityHref({ system: 'NexAU-AHE', harness: 'NexAU-AHE' }, ctx), undefined);
+  assert.equal(resolveEntityHref({ name: 'Devin', kaggleCompetition: true }, ctx), undefined);
 });

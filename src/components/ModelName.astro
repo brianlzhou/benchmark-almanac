@@ -1,12 +1,12 @@
 ---
 // A model as people write it: the lab's mark, the name, and the snapshot or setting in quieter type. An entry
 // that is not in the model list (`name` with no known id) shows its board name in gray, with its resolved
-// product, harness, or maker mark (or initial fallback). An agent system built around a model shows the agent
-// first, as the board does: "Arca + GPT-6 Astra", with the agent's own mark since its score is not the lab's.
-// A blend lists its models.
+// product, harness, or maker mark (or initial fallback) and links to its /products/ or /harnesses/ page when
+// canonical. An agent system built around a model shows the agent first ("Hermes Agent + DeepSeek V4.1 Flash")
+// with paired [agent] + [model] marks and independent links for both sides. A blend lists its models.
 import EntryMarks from './EntryMarks.astro';
 import { modelById } from '../lib/data.ts';
-import { blendLabsOf, productMatchesLab } from '../lib/entity-marks-runtime.ts';
+import { blendLabsOf, productMatchesLab, resolveSiteEntityHref } from '../lib/entity-marks-runtime.ts';
 import { featuredIds } from '../lib/routes.ts';
 
 interface Props {
@@ -32,16 +32,57 @@ interface Props {
 const { id, setting, link = true, size = 16, name, system, product, harness, models, verified, kaggleCompetition = false } = Astro.props;
 const m = modelById.get(id);
 const unlisted = !m && !!name;
-const blend = models && models.length > 1 ? models.map((x) => (x.startsWith('~') ? x.slice(1) : (modelById.get(x)?.name ?? x))).join(' + ') : undefined;
+const blendItems =
+  models && models.length > 1
+    ? models.map((x) => {
+        const raw = x.startsWith('~');
+        return {
+          label: raw ? x.slice(1) : (modelById.get(x)?.name ?? x),
+          href: link && !raw && featuredIds.has(x) ? `/models/${x}/` : undefined,
+        };
+      })
+    : undefined;
+const blend = blendItems ? blendItems.map((x) => x.label).join(' + ') : undefined;
 const sys = system && system !== 'Several models' ? system : undefined;
-const href = link && !blend && featuredIds.has(id) ? `/models/${id}/` : undefined;
+const sysHref = link && sys ? resolveSiteEntityHref({ product, system: sys, harness }) : undefined;
+const modelHref = link && !blend && featuredIds.has(id) ? `/models/${id}/` : undefined;
+const unlistedHref = link && !sys && !blend && !m ? resolveSiteEntityHref({ product, name, harness, kaggleCompetition }) : undefined;
+const composite = !!(sys || blend);
+const wholeHref = composite ? undefined : (modelHref ?? unlistedHref);
 const extra = [m?.version, setting && setting !== 'unknown' ? setting : null].filter(Boolean).join(', ');
-const Tag = href ? 'a' : 'span';
+const Tag = wholeHref ? 'a' : 'span';
 const router = !!m?.router;
-const title = unlisted ? `${name}: not in our model list` : router ? `${m!.name} routes each request among other models. It is a system, not one trained model.` : sys ? `${sys}, an agent built around ${blend ?? m?.name ?? id}. Its score is not the model's own.` : blend ? `Uses several models: ${blend}` : undefined;
+const title = unlisted
+  ? unlistedHref
+    ? `${name}: view ${unlistedHref.startsWith('/products/') ? 'hosted product' : 'harness'} page`
+    : `${name}: not in our model list`
+  : router
+    ? `${m!.name} routes each request among other models. It is a system, not one trained model.`
+    : sys
+      ? `${sys}, an agent built around ${blend ?? m?.name ?? id}. Its score is not the model's own.`
+      : blend
+        ? `Uses several models: ${blend}`
+        : undefined;
+const blendLabs = blendLabsOf(models);
+// In composite entries (no outer <a>), pair mark clicks match their respective harness/product and model links.
+const blendMarkHrefs = (() => {
+  if (!blend || !models || !link) return [] as (string | undefined)[];
+  const seen = new Set<string>();
+  const out: (string | undefined)[] = [];
+  for (const mid of models) {
+    if (mid.startsWith('~')) continue;
+    const bm = modelById.get(mid);
+    if (!bm?.lab || seen.has(bm.lab)) continue;
+    seen.add(bm.lab);
+    out.push(featuredIds.has(mid) ? `/models/${mid}/` : undefined);
+  }
+  return out;
+})();
+const markPrimaryHref = composite ? (sys ? sysHref : blendMarkHrefs[0]) : undefined;
+const markSecondaryHref = composite ? (sys ? (blend ? blendMarkHrefs[0] : modelHref) : blendMarkHrefs[1]) : undefined;
 ---
 
-<Tag class:list={['mn', { unlisted, sys: !!(sys || blend) }]} href={href} title={title}>
+<Tag class:list={['mn', { unlisted, sys: composite }]} href={wholeHref} title={title}>
   <EntryMarks
     product={product}
     system={sys}
@@ -50,16 +91,26 @@ const title = unlisted ? `${name}: not in our model list` : router ? `${m!.name}
     modelLabel={m?.name}
     productMatchesModelLab={productMatchesLab(product, m?.lab)}
     isBlend={!!blend}
-    blendLabs={blendLabsOf(models)}
+    blendLabs={blendLabs}
     name={name}
     label={blend ?? m?.name ?? name ?? id}
     kaggleCompetition={kaggleCompetition}
     size={size}
+    primaryHref={markPrimaryHref}
+    secondaryHref={markSecondaryHref}
   />
   <span class="mn-t">
-    {sys && <span class="mn-s">{sys}</span>}
+    {sys && (sysHref ? <a class="mn-s mn-a" href={sysHref}>{sys}</a> : <span class="mn-s">{sys}</span>)}
     {sys && <span class="mn-p">{blend ? ' ' : ' + '}</span>}
-    <span class="mn-n">{blend ? (sys ? `(${blend})` : blend) : (m?.name ?? name ?? id)}</span>{extra && <span class="mn-x"> {extra}</span>}{router && <span class="mn-x mn-router"> router</span>}
+    {
+      blendItems ? (
+        <>{sys && <span class="mn-p">(</span>}{blendItems.map((it, idx) => (<>{idx > 0 && <span class="mn-p"> + </span>}{it.href ? <a class="mn-n mn-a" href={it.href}>{it.label}</a> : <span class="mn-n">{it.label}</span>}</>))}{sys && <span class="mn-p">)</span>}</>
+      ) : composite && modelHref ? (
+        <a class="mn-n mn-a" href={modelHref}>{m?.name ?? name ?? id}</a>
+      ) : (
+        <span class="mn-n">{m?.name ?? name ?? id}</span>
+      )
+    }{extra && <span class="mn-x"> {extra}</span>}{router && <span class="mn-x mn-router"> router</span>}
     {verified && <span class="mn-v" title={verified} aria-label={verified}>✓</span>}
   </span>
 </Tag>
@@ -74,6 +125,17 @@ const title = unlisted ? `${name}: not in our model list` : router ? `${m!.name}
     color: inherit;
   }
   a.mn:hover .mn-n {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-4);
+  }
+  a.mn.unlisted:hover .mn-n {
+    color: var(--ink);
+  }
+  .mn-a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .mn-a:hover {
     text-decoration: underline;
     text-decoration-color: var(--ink-4);
   }
