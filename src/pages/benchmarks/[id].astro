@@ -857,11 +857,6 @@ const cite = {
       )
     }
 
-    <IndexAnatomy id={b.id} />
-    <HarnessNote id={b.id} />
-    <ProductNote id={b.id} />
-    <GymNote id={b.id} />
-
     {
       s.shown.length > 0 && (
         <section class="views">
@@ -1122,6 +1117,11 @@ const cite = {
         </section>
       )
     }
+
+    <HarnessNote id={b.id} />
+    <ProductNote id={b.id} />
+    <GymNote id={b.id} />
+    <IndexAnatomy id={b.id} />
 
     {catViews.length > 0 && <ArenaCategories views={catViews} overall={s.leaderboardBoard.length ? s.leaderboardBoard : s.board} unit={unit} arena={catOwner} />}
     {partViews.length > 0 && <ArenaCategories kind="parts" views={partViews} overall={s.leaderboardBoard.length ? s.leaderboardBoard : s.board} unit={unit} arena={boardIs} />}
