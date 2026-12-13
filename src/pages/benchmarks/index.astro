@@ -12,11 +12,21 @@ import { monthYear, humanDate } from '../../lib/format.ts';
 import { epochReviews, VERDICTS as EPOCH_VERDICTS, type EpochVerdict } from '../../lib/epoch-reviews.ts';
 import reviewedJson from '../../../data/reviewed.json';
 import { familySize, benchmarkCount } from '../../lib/counts.ts';
+import { evalScopeTokens } from '../../lib/eval-kind.ts';
 import { FIRST_ROWS, rows, all, byId, earlier, METHOD_GROUP, STATUS, runBy } from '../../lib/benchmark-table.ts';
 
 // a row stands for its whole family, and every version counts (src/lib/counts.ts)
 const inRows = (f: (s: (typeof rows)[number]) => boolean) => rows.filter(f).reduce((n, s) => n + familySize(s.b), 0);
 const methodCount = (g: string) => inRows((s) => METHOD_GROUP[s.b.scoring ?? ''] === g);
+const scopeCount = (tok: string) => inRows((s) => evalScopeTokens(s.b).split(' ').includes(tok));
+const scopeOptions: Option[] = [
+  { value: '', label: 'Evaluates: all' },
+  { value: 'model', label: 'Foundation models', count: scopeCount('model') },
+  { value: 'product', label: 'Hosted products (product-only)', count: scopeCount('product') },
+  { value: 'with-products', label: 'Includes hosted products', count: scopeCount('with-products') },
+  { value: 'harness', label: 'Agent harnesses (dedicated)', count: scopeCount('harness') },
+  { value: 'with-harnesses', label: 'Compares multiple harnesses', count: scopeCount('with-harnesses') },
+];
 const areaCounts = AREAS.map((a) => ({
   a,
   n: inRows((s) => s.area === a.id),
@@ -107,6 +117,8 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
         <button type="button" class="fact" data-fact="status=in-use" aria-pressed="false"><b>{inRows((s) => s.status === 'in use')}</b> in use</button>
         <button type="button" class="fact" data-fact="status=fading" aria-pressed="false"><b>{inRows((s) => s.status === 'fading')}</b> fading</button>
         <button type="button" class="fact" data-fact="status=dropped" aria-pressed="false"><b>{inRows((s) => s.status === 'dropped')}</b> dropped</button>
+        <button type="button" class="fact" data-fact="scope=product" aria-pressed="false"><b>{scopeCount('product')}</b> product evals</button>
+        <button type="button" class="fact" data-fact="scope=harness" aria-pressed="false"><b>{scopeCount('harness')}</b> harness evals</button>
         <button type="button" class="fact" data-fact="code=yes" aria-pressed="false"><b>{inRows((s) => !!s.b.links?.repo).toLocaleString('en-US')}</b> with public code</button>
         <span>Scores refreshed <b>{humanDate(AS_OF)}</b></span>
       </div>
@@ -155,6 +167,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
           Filters<span class="fn" data-fn></span>
         </button>
         <div class="fpanel" id="fpanel">
+          <Dropdown filterKey="scope" label="Evaluates" options={scopeOptions} wide />
           <Dropdown filterKey="area" label="Area" options={areaOptions} search wide />
           <Dropdown filterKey="level" label="Level" options={levelOptions} />
           <Dropdown filterKey="status" label="Status" options={statusOptions} />
@@ -475,6 +488,33 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
     color: var(--ink-3);
     font: 500 11.5px/1 var(--mono);
     vertical-align: 1px;
+  }
+  .bx .etag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink-2);
+    font: 500 11px/1.15 var(--sans);
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+  .bx .edot {
+    width: 5.5px;
+    height: 5.5px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .bx .etag-product .edot {
+    background: var(--area-work);
+  }
+  .bx .etag-harness .edot {
+    background: var(--area-code);
+  }
+  .bx .best-prod .bm {
+    color: var(--ink-2);
   }
   /* the disclosure for a family's earlier versions */
   .bx .vt {

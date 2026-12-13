@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readJson, dataPath } from './util.ts';
 import { readScores } from './scores.ts';
+import { DEDICATED_HARNESS_BENCHMARKS } from '../../src/lib/harness-analytics.ts';
 import {
   buildProductIndex,
   computeAllProductEvals,
@@ -184,4 +185,14 @@ test('real data/products.json has zero empty stubs, covers personal-agent kind, 
   // Ensure bare "claude" harness on coding CLI boards is not credited to Claude.ai web app, while Daloopa IS
   assert.equal(productForRow(idx, { benchmark: 'ts-bench-v1', model: 'glm-4-6', harness: 'claude' }, lb.boards['ts-bench-v1']), undefined);
   assert.equal(productForRow(idx, { benchmark: 'daloopa-financial-retrieval', model: 'claude-opus-4-1', harness: 'Claude' }, lb.boards['daloopa-financial-retrieval'])?.id, 'claude-ai');
+
+  // Product-only benchmarks and dedicated harness benchmarks must stay cleanly disjoint
+  const prodOnlyIds = new Set(benchmarks.filter((b) => b.productScope === 'product-only').map((b) => b.id));
+  const dedicatedHarnessIds = new Set(
+    benchmarks.filter((b) => !!b.harnessScope || DEDICATED_HARNESS_BENCHMARKS.has(b.id)).map((b) => b.id),
+  );
+  const overlap = [...prodOnlyIds].filter((id) => dedicatedHarnessIds.has(id));
+  assert.deepEqual(overlap, [], `product-only and dedicated-harness sets overlapped on: ${overlap.join(', ')}`);
+  assert.ok(prodOnlyIds.size >= 50, `expected >= 50 product-only benchmarks, got ${prodOnlyIds.size}`);
+  assert.ok(dedicatedHarnessIds.size >= 40, `expected >= 40 dedicated harness benchmarks, got ${dedicatedHarnessIds.size}`);
 });

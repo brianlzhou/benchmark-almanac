@@ -211,14 +211,20 @@ export const LAB_AGENT_IS_MODEL = true;
  * - `blend`: an entry that uses several models.
  */
 export type EntryKind = 'model' | 'lab' | 'agent' | 'product' | 'blend';
+/** Hosted consumer, personal-agent, deep-research and search apps stay isolated from raw-model ranks even if they also have a harnessId. */
+const HOSTED_APP_KINDS = new Set<Product['kind']>(['assistant', 'personal-agent', 'deep-research', 'search']);
+
 export function entryKind(benchmark: string, model: string, harness: string | null | undefined, info?: ScoreInfo): EntryKind {
   const h = harness?.trim();
   if ((info?.models?.length ?? 0) > 1) return 'blend';
+  // Product-only benchmarks evaluate hosted applications only — never raw models.
+  if (benchById.get(benchmark)?.productScope === 'product-only') return 'product';
   const board = lb.boards[benchmark];
-  // Pure hosted consumer/enterprise web & desktop products stay isolated from raw model bestPerModel regardless of LAB_AGENT_IS_MODEL.
+  // Pure hosted consumer/enterprise web & desktop products (plus hosted apps like Claude Cowork and Deep Research)
+  // stay isolated from raw model bestPerModel regardless of LAB_AGENT_IS_MODEL.
   if (h) {
     const prod = resolveProduct(productIndex, h, { fromHarness: true });
-    if (prod && !prod.harnessId) return 'product';
+    if (prod && (!prod.harnessId || HOSTED_APP_KINDS.has(prod.kind) || prod.id === 'claude-cowork')) return 'product';
   }
   if (!h || board?.harnesses !== 'system') return 'model';
   if (board.reference?.some((r) => hkey(r) === hkey(h))) return 'model';
@@ -231,6 +237,12 @@ export function entryKind(benchmark: string, model: string, harness: string | nu
   return maker && maker === m?.lab ? 'lab' : 'agent';
 }
 
+/** True when a matched row must stay out of raw-model ranks, model pages, lab credit and leadership reigns. */
+export function isIsolatedEntry(benchmark: string, model: string, harness: string | null | undefined, info?: ScoreInfo): boolean {
+  const kind = entryKind(benchmark, model, harness, info);
+  return !(kind === 'model' || (kind === 'lab' && LAB_AGENT_IS_MODEL));
+}
+
 /**
  * The views of a board that has agent or product entries: every entry, the models alone, only runs in a standard
  * harness, or only hosted products. The benchmark page's Entries switch picks one for every chart of the official board.
@@ -240,18 +252,28 @@ export type EntryView = 'every' | 'models' | 'same' | 'products';
 export function inEntryView(s: Pick<Score, 'benchmark' | 'model' | 'harness' | 'info' | 'system' | 'product'>, view: EntryView): boolean {
   if (view === 'every') return true;
   if (view === 'products') return Boolean(s.product);
-  if (!s.model || s.system) return false;
+  if (!s.model || s.system || isIsolatedEntry(s.benchmark, s.model, s.harness, s.info)) return false;
   return view === 'models' || entryKind(s.benchmark, s.model, s.harness, s.info) === 'model';
 }
 
 /**
- * The agent a board entry runs in, when the entry doesn't count as the model's own score: "Arca" for Arca + GPT-6
- * Astra. Undefined for the model's own score, which by LAB_AGENT_IS_MODEL includes its maker's own agent.
+ * The agent or hosted product a board entry runs in, when the entry doesn't count as the model's own score:
+ * "Arca" for Arca + GPT-6 Astra, or "Claude Cowork" for Claude Cowork + Claude Fable 5. Returns undefined
+ * for raw-model rows and for product-only rows whose model id already names the product (such as OpenAI
+ * deep research) so we don't duplicate its name.
  */
 function systemOf(benchmark: string, model: string, harness: string | null | undefined, info?: ScoreInfo): string | undefined {
   const kind = entryKind(benchmark, model, harness, info);
   if (kind === 'model' || (kind === 'lab' && LAB_AGENT_IS_MODEL)) return undefined;
-  return harness?.trim() || 'Several models';
+  const h = harness?.trim();
+  if (kind === 'blend') return h || 'Several models';
+  if (kind === 'product') {
+    if (!h) return undefined;
+    const m = modelById.get(model);
+    if (m && [m.name, m.id, ...(m.aliases ?? [])].some((n) => hkey(n) === hkey(h))) return undefined;
+    return h;
+  }
+  return h || 'Several models';
 }
 
 /**
@@ -293,13 +315,13 @@ const boardRuns: Score[] = lb.rows.map(([benchmark, model, setting, harness, val
 });
 
 /** Official leaderboard scores of models on their own: these count toward leaders, reigns and lab credit. */
-export const leaderboardScores: Score[] = boardRuns.filter((s) => !s.system);
+export const leaderboardScores: Score[] = boardRuns.filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness, s.info));
 
 /**
- * Entries that are an agent or product built around a model we track ("Arca + GPT-6 Astra"), or that use several
- * models. Pages show them on their benchmark's board under the agent's name. They never count as the model's score.
+ * Entries that are an agent or hosted product built around a model we track ("Arca + GPT-6 Astra"), product-only
+ * board rows, or blends. Pages show them on their benchmark's board, and they never count as the model's score.
  */
-export const systemScores: Score[] = boardRuns.filter((s) => !!s.system);
+export const systemScores: Score[] = boardRuns.filter((s) => isIsolatedEntry(s.benchmark, s.model, s.harness, s.info));
 
 const nameOf = (id: string) => (id.startsWith('~') ? id.slice(1) : (modelById.get(id)?.name ?? id));
 /** How a board entry reads: "Arca + GPT-6 Astra", "LemonHarness (Gemini 3.1 Pro + GPT-5.3 Codex)", or the model. */

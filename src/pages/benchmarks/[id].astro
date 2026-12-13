@@ -62,6 +62,7 @@ import { harnessEvalById } from '../../lib/harnesses.ts';
 import { productEvalById } from '../../lib/products.ts';
 import { isKaggleCompetitionBoard } from '../../lib/product-analytics.ts';
 import { resolveSiteEntityHref } from '../../lib/entity-marks-runtime.ts';
+import { isDedicatedHarnessEval, isProductOnlyEval } from '../../lib/eval-kind.ts';
 import { gymForBenchmark } from '../../lib/gyms.ts';
 import { launchOf, compact } from '../../lib/traction.ts';
 import { claimsForBenchmark, claimStats } from '../../lib/claims.ts';
@@ -286,12 +287,14 @@ const refName = refNames.length && refNames.length <= 3 ? refNames.join(' or ') 
 const refHref = refNames.length === 1 ? resolveSiteEntityHref({ harness: refNames[0] }) : undefined;
 const modelsTip = `One row per model we track, at its best score on its own${LAB_AGENT_IS_MODEL ? ' or in its maker’s own agent, such as Claude Code with a Claude model' : ''}. Agents by other companies, blends and models we don’t track are left out. Leaders and model pages use this score.`;
 const productTip = 'Only hosted AI product runs on this board (such as ChatGPT, Claude.ai, Gemini App, Perplexity, Harvey or coding IDEs). Hosted products update silently on the server and never count toward raw-model leaders.';
-const hasProductsTab = s.productBoard.length > 0 && s.productBoard.length < s.shown.length;
+const productOnly = isProductOnlyEval(b);
+const dedicatedHarness = !productOnly && isDedicatedHarnessEval(b);
+const hasProductsTab = !productOnly && s.productBoard.length > 0 && s.productBoard.length < s.shown.length;
 const entryViews =
   s.shownSource === 'leaderboard' && s.boardSource === 'leaderboard'
     ? [
         { key: 'every', label: 'Every entry', scores: s.shown, what: shownWhat, tip: `Every entry on ${boardName}, best per entry. Agents by other companies show in a pale shade of their model’s lab color, and blends in gray, each under its own name. They don’t count toward leaders.` },
-        ...(shownWhat === 'entries' ? [{ key: 'models', label: 'Models', scores: s.board, what: 'models', tip: modelsTip }] : []),
+        ...(shownWhat === 'entries' && s.board.length > 0 ? [{ key: 'models', label: 'Models', scores: s.board, what: 'models', tip: modelsTip }] : []),
         ...(s.sameHarness ? [{ key: 'same', label: 'Standard harness', scores: s.sameHarness, what: 'models', tip: `Only runs in ${refName}, a harness no model’s maker built, so every model used the same tools. A model that never ran in one drops out.` }] : []),
         ...(hasProductsTab ? [{ key: 'products', label: 'Products', scores: s.productBoard, what: 'entries', tip: productTip }] : []),
       ]
@@ -476,6 +479,24 @@ const cite = {
           <span class="dot" />
           <span class="sl">{STATUS[s.status]}</span>
         </span>
+        {productOnly && (
+          <a class="tag eval-tag eval-product" href="/products/" title="Evaluates hosted AI products only — isolated from raw-model leaders and reigns">
+            <span class="dot" />
+            <span class="sl">Product eval</span>
+          </a>
+        )}
+        {dedicatedHarness && (
+          <a class="tag eval-tag eval-harness" href="/harnesses/" title="Dedicated agent harness or evaluation-framework benchmark">
+            <span class="dot" />
+            <span class="sl">Harness eval</span>
+          </a>
+        )}
+        {!productOnly && hasProductsTab && (
+          <a class="tag eval-tag eval-mixed" href="/products/" title="Scores hosted AI products alongside raw models; hosted products stay isolated from raw-model leaders">
+            <span class="dot" />
+            <span class="sl">Includes hosted products</span>
+          </a>
+        )}
         {issues.length > 0 && (
           <a class="tag ki-flag" href="#issues">
             <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 1.5l5.2 9.5H1.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><path d="M6.5 5.2v2.6M6.5 9.4v.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>
@@ -767,7 +788,13 @@ const cite = {
           {s.shown.length > 0 && (
             <div class="stat">
               <div class="v">{s.shown.length.toLocaleString('en-US')}</div>
-              <div class="l">{shownWhat === 'entries' ? `Entries ${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}, ${count(s.board.length, 'model')} we track` : `${s.shown.length === 1 ? 'Model scored' : 'Models scored'} ${SRC[s.shownSource ?? 'card']}`}</div>
+              <div class="l">
+                {productOnly
+                  ? `Hosted ${s.shown.length === 1 ? 'product' : 'products'} ${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}`
+                  : shownWhat === 'entries'
+                    ? `Entries ${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}${s.board.length > 0 ? `, ${count(s.board.length, 'model')} we track` : ''}`
+                    : `${s.shown.length === 1 ? 'Model scored' : 'Models scored'} ${SRC[s.shownSource ?? 'card']}`}
+              </div>
             </div>
           )}
           {s.cites.length > 0 && (
@@ -852,9 +879,15 @@ const cite = {
                     <>
                       Best score per {shownWhat === 'entries' ? 'entry' : 'model'} from {boardHost ? <a href={official?.url}>{boardHost}’s leaderboard</a> : paperBoard ? <>the benchmark's <a href={official?.url}>paper</a></> : <>the benchmark's <a href={official?.url}>own leaderboard</a></>}{alsoRuns.length > 0 && <>{' '}and the runs of the same open test on {alsoRuns.map((o, i) => <>{i ? ' and ' : ''}<a href={o.url}>{o.name}</a></>)}</>}{updates?.kind === 'stopped' ? `, last read on ${humanDate(official?.retrieved)}. ${updates.failing ? 'We can’t read it now' : 'We haven’t read it since'}, so newer models may be missing. ` : <>, read on <span data-volatile>{humanDate(official?.retrieved)}</span>. </>}{paperBoard && !alsoRuns.length && 'A paper’s table doesn’t add newer models. '}{alsoRuns.length > 0 && 'Point at a bar to see which source ran it. '}{official?.headline && `${official.headline} `}{s.systems.length ? 'Where a model ran on its own with several settings, we keep its best.' : 'Where a model ran with several settings or harnesses, we keep its best.'}{effort && ' Every run is in the next chart.'}
                       <span class="ent-every">
-                        {shownWhat === 'entries' && (s.systems.length ? ` Agents other companies built around a model get a pale shade of that model's lab color. Gray marks blends and entries not in our model list, such as fine-tunes and older models. None of these count toward leaders.` : ` Names in gray aren't in our model list: fine-tunes, agent systems, products and older models. They don't count toward leaders.`)}
-                        {otherAhead && s.best && ` The best ${otherAhead.system ? 'model on its own' : 'model we track'} is ${modelById.get(s.best.model)?.name ?? s.best.model}, at ${fmt(s.best.value, unit)}.`}
-                        {s.systems.length > 0 && ` Agents built around a model, such as ${entryLabel(s.systems[0])}, are their own entries. We don't count them as the model's score.`}
+                        {productOnly
+                          ? ' This benchmark evaluates hosted AI products only. Entries never count toward raw-model leaders or lab reigns.'
+                          : (
+                              <>
+                                {shownWhat === 'entries' && (s.systems.length ? ` Agents other companies built around a model get a pale shade of that model's lab color. Gray marks blends and entries not in our model list, such as fine-tunes and older models. None of these count toward leaders.` : ` Names in gray aren't in our model list: fine-tunes, agent systems, products and older models. They don't count toward leaders.`)}
+                                {otherAhead && s.best && ` The best ${otherAhead.system ? 'model on its own' : 'model we track'} is ${modelById.get(s.best.model)?.name ?? s.best.model}, at ${fmt(s.best.value, unit)}.`}
+                                {s.systems.length > 0 && ` Agents built around a model, such as ${entryLabel(s.systems[0])}, are their own entries. We don't count them as the model's score.`}
+                              </>
+                            )}
                       </span>
                       {views.some((v) => v.key === 'models') && <span class="ent-models"> This view shows only models we track, each at its best.</span>}
                       {sameBest && <span class="ent-same">{` This view keeps only runs in ${refName}, a harness no model’s maker built. A maker’s own agent, such as Claude Code with a Claude model, is left out.`}</span>}
@@ -1921,6 +1954,26 @@ const cite = {
   .ki-flag:hover .sl {
     text-decoration: underline;
     text-decoration-color: var(--ink-4);
+  }
+  .eval-tag {
+    text-decoration: none;
+    align-items: center;
+  }
+  .eval-tag .sl {
+    color: var(--ink-2);
+  }
+  .eval-tag:hover .sl {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-4);
+  }
+  .eval-product .dot {
+    background: var(--area-work);
+  }
+  .eval-harness .dot {
+    background: var(--area-code);
+  }
+  .eval-mixed .dot {
+    background: var(--area-knowledge);
   }
   .changes {
     list-style: none;

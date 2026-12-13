@@ -2,7 +2,7 @@
 // (low, medium, high, xhigh, max), and some report the cost of each run. The main board keeps each
 // model's best run; this module keeps every run, grouped into one series per model and harness.
 import type { Score } from './types.ts';
-import { leaderboardScores, systemScores, benchById, modelById, LEADERBOARDS, entryKind, entryLabel, inEntryView, type EntryKind, type EntryView } from './data.ts';
+import { leaderboardScores, systemScores, benchById, modelById, LEADERBOARDS, entryKind, entryLabel, inEntryView, isIsolatedEntry, type EntryKind, type EntryView } from './data.ts';
 
 export interface Run {
   model: string;
@@ -80,7 +80,7 @@ export function effortView(benchmark: string, entries: EntryView = 'every'): Eff
       model: s.model,
       label: entryLabel(s),
       kind: entryKind(s.benchmark, s.model, s.harness, s.info),
-      counted: !s.system,
+      counted: !isIsolatedEntry(s.benchmark, s.model, s.harness, s.info),
       ...(s.system ? { system: s.system } : {}),
       ...(s.product ? { product: s.product } : {}),
       ...(s.info?.models ? { models: s.info.models } : {}),
