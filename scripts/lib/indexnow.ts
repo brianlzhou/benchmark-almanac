@@ -3,8 +3,9 @@
 //
 // A production build gives each page in the sitemap a fingerprint: a hash of its title, its description and the text
 // of its <main>, which is what a search engine indexes. The header, the footer, scripts and markup stay out, so a new
-// asset name or a new footer count doesn't count as a change. The sitemap's lastmod can't do this job: about 2,800
-// pages take the data's date, which moves with every sync whether the page changed or not.
+// asset name or a new footer count doesn't count as a change. The sitemap's lastmod can't do this job: it is the
+// newest date in a page's data, so it misses a change to the words, and the pages built from the whole dataset take
+// the data's date, which moves with every sync.
 //
 // The build writes the fingerprints to /indexnow/pages.txt, reads the live site's copy, and lists the pages that are
 // new or changed in /indexnow/changed.txt (the indexnow integration in astro.config.mjs). Once the deploy is live,
@@ -53,7 +54,8 @@ export function pageDigest(html: string): string {
 
 /** The paths the built sitemap lists, such as "/benchmarks/gpqa-diamond/". */
 export function sitemapPaths(dist: string): string[] {
-  const files = readdirSync(dist).filter((f) => /^sitemap-\d+\.xml$/.test(f));
+  // sitemap-0.xml, or one file for each kind of page: sitemap-benchmarks-0.xml (astro.config.mjs). Not sitemap-index.xml.
+  const files = readdirSync(dist).filter((f) => /^sitemap-(?:[a-z-]+-)?\d+\.xml$/.test(f));
   if (!files.length) throw new Error('IndexNow: the build has no sitemap files');
   return files.flatMap((f) => [...readFileSync(join(dist, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname));
 }

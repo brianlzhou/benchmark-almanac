@@ -2,6 +2,7 @@
 // The data audit for the whole catalog: how many benchmarks pass, warn or fail each check in src/lib/bench-audit.ts,
 // the problems that come up most, and every benchmark with its counts, linking to the audit on its page. Built
 // from the data at each build, so it follows every sync. The same audit is at /audits/data.json.
+import { qlink } from '../../lib/qlink.ts';
 import Base from '../../layouts/Base.astro';
 import Dropdown, { type Option } from '../../components/Dropdown.astro';
 import SortHead from '../../components/SortHead.astro';
@@ -100,7 +101,7 @@ const topWarn = byWarn[0];
             <li>
               <div class="fix-h">
                 <span class="fix-st"><AuditMark st="fail" />{STATUS_WORD.fail}</span>
-                <a class="fix-n" href={`?flag=${t.key}#every`}>{t.label}</a>
+                <a class="fix-n" {...qlink(`/audits/data/?flag=${t.key}#every`)}>{t.label}</a>
                 <span class="fix-k num">{count(t.fail, 'benchmark')}</span>
               </div>
               <p class="fix-r">{t.rule}</p>
@@ -143,7 +144,7 @@ const topWarn = byWarn[0];
                 {ts.map((t) => (
                   <tr>
                     <td>
-                      <a class="hint-l" href={t.warn + t.fail ? `?flag=${t.key}#every` : '#rules'} data-tn={t.label} data-ts={t.rule}>{t.label}</a>
+                      <a class="hint-l" {...qlink(t.warn + t.fail ? `/audits/data/?flag=${t.key}#every` : '#rules')} data-tn={t.label} data-ts={t.rule}>{t.label}</a>
                     </td>
                     <td class="bar">
                       <span class="sb" role="img" aria-label={`${t.label}: ${fmtN(t.pass)} pass, ${fmtN(t.warn)} warnings, ${fmtN(t.fail)} problems, ${fmtN(t.info)} notes`}>

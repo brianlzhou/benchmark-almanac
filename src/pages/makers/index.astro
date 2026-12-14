@@ -1,0 +1,76 @@
+---
+// Every maker with a page: an organization that made two or more of the records we track. The maker pages sit
+// under /makers/, so this is the page above them, and it puts them one step from any page's footer.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import LabMark from '../../components/LabMark.astro';
+import { makers } from '../../lib/makers.ts';
+
+const rows = [...makers.values()].sort((a, b) => b.ids.length - a.ids.length || a.name.localeCompare(b.name));
+const trail = [{ href: '/benchmarks/', label: 'Benchmarks' }];
+---
+
+<Base title="Makers" searchTitle="Who makes AI benchmarks" description={`The ${rows.length.toLocaleString('en-US')} organizations that each made two or more of the AI benchmarks and arenas we track, with what each one made.`} crumbs={trail}>
+  <div class="page">
+    <header class="head">
+      <Crumbs items={trail} />
+      <h1>Makers</h1>
+      <p class="lede">{rows.length.toLocaleString('en-US')} organizations each made two or more of the benchmarks and arenas we track. Each has a page that lists what it made and which model leads each one.</p>
+    </header>
+    <ul class="mk">
+      {
+        rows.map((m) => (
+          <li>
+            <a href={`/makers/${m.id}/`}>
+              <span class="mn">
+                {m.lab && <LabMark lab={m.lab} size={16} />}
+                {m.name}
+              </span>
+              <span class="mc num">{m.ids.length}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .mk {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0 28px;
+  }
+  /* the line sits on the item, which is as tall as its row, so a name on two lines keeps the lines level */
+  .mk li {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+  }
+  .mk a {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    color: inherit;
+    text-decoration: none;
+    font-size: 14.5px;
+  }
+  .mn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .mk a:hover .mn {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .mc {
+    color: var(--ink-3);
+  }
+</style>

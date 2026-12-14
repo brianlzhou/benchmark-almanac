@@ -1,4 +1,5 @@
 ---
+import { qlink } from '../lib/qlink.ts';
 import { ECI_DECK, ECI_AXIS, SRI_DECK, RELEASE_AXIS, POOL_NOTES, CLOCK_NOTE } from '../lib/figure-text.ts';
 import ChartDownload from '../components/ChartDownload.astro';
 import { creditLine, sourcesCredit, LAUNCH_POSTS } from '../lib/credits.ts';
@@ -153,7 +154,7 @@ const catalog = {
         <nav class="chips" aria-label="Benchmarks by area">
           {
             areaCounts.map((a) => (
-              <a class="chip" href={`/benchmarks/?area=a:${a.id}`} data-area={a.id}>
+              <a class="chip" {...qlink(`/benchmarks/?area=a:${a.id}`)} data-area={a.id}>
                 <AreaMark area={a.id} size={10} />
                 {a.name}
                 <span class="n num">{a.n}</span>
@@ -226,7 +227,7 @@ const catalog = {
           <h2>Leaderboards to watch</h2>
           <p>Here are the {WORDS[watch.length] ?? watch.length} most popular benchmarks that haven't yet saturated (score &gt;{SATURATED}%).</p>
         </div>
-        <a class="more" href="/benchmarks/?status=in-use">All benchmarks in use</a>
+        <a class="more" {...qlink('/benchmarks/?status=in-use')}>All benchmarks in use</a>
       </div>
       <div class="grid3 boards">
         {watch.map((s) => <MiniBoard s={s} />)}

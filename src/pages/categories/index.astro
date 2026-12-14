@@ -1,0 +1,107 @@
+---
+// Every category, grouped by area, each with a link to its page. The category pages sit under /categories/, so
+// this is the page above them, and it puts them one step from any page's footer.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import AreaMark from '../../components/AreaMark.astro';
+import { allSummaries } from '../../lib/data.ts';
+import { AREAS, CATEGORY_NAMES } from '../../lib/taxonomy.ts';
+
+const byCat = new Map<string, ReturnType<typeof allSummaries>>();
+for (const s of allSummaries()) {
+  const cat = s.b.category ?? 'other';
+  byCat.set(cat, [...(byCat.get(cat) ?? []), s]);
+}
+// a category names its most reported benchmarks, in the order its own page lists them
+const reported = (s: ReturnType<typeof allSummaries>[number]) => s.cites.length + s.docCites.length;
+const groups = AREAS.map((area) => ({
+  area,
+  cats: area.categories
+    .map((id) => {
+      const all = [...(byCat.get(id) ?? [])].sort((a, b) => reported(b) - reported(a) || b.nScores - a.nScores || a.b.name.localeCompare(b.b.name));
+      return { id, name: CATEGORY_NAMES[id] ?? id, n: all.length, top: all.slice(0, 4).map((s) => s.b.name) };
+    })
+    .filter((c) => c.n > 0),
+})).filter((g) => g.cats.length > 0);
+const total = groups.reduce((n, g) => n + g.cats.length, 0);
+const trail = [{ href: '/benchmarks/', label: 'Benchmarks' }];
+---
+
+<Base title="Categories" searchTitle="AI benchmark categories" description={`The ${total} categories we sort AI benchmarks into, from coding and math to safety and robotics, with the benchmarks in each.`} crumbs={trail}>
+  <div class="page">
+    <header class="head">
+      <Crumbs items={trail} />
+      <h1>Categories</h1>
+      <p class="lede">We sort every benchmark into one of {total} categories, in {groups.length} areas. Each category has a page that lists its benchmarks.</p>
+    </header>
+    {
+      groups.map(({ area, cats }) => (
+        <section>
+          <div class="sh">
+            <h2 class="ah">
+              <AreaMark area={area.id} size={16} />
+              {area.name}
+            </h2>
+            {area.question && <p>{area.question}</p>}
+          </div>
+          <ul class="cats">
+            {cats.map((c) => (
+              <li>
+                <a href={`/categories/${c.id}/`}>
+                  <span class="cn">{c.name}</span>
+                  <span class="cc num">{c.n.toLocaleString('en-US')}</span>
+                </a>
+                <p>{c.top.join(', ')}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .ah {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .cats li {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .cats a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .cn {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .cats a:hover .cn {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .cc {
+    color: var(--ink-3);
+  }
+  .cats p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-3);
+  }
+</style>

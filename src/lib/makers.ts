@@ -1,80 +1,27 @@
 // Benchmark makers, split into the organizations they name, with a lab page where one of them is a lab we
 // track. "Princeton NLP + OpenAI" is two makers, "Qwen Team, Alibaba Group" and "xAI (SpaceXAI)" are one lab.
+// The rules for splitting a maker field and naming its page are in maker-slug.ts, which the sitemap shares.
 import { benchmarks, labs } from './data.ts';
+import { buildLabLookup, labOfWith, makerIdWith, makerPartsWith, type MakerPart } from './maker-slug.ts';
 
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/\(.*?\)/g, ' ')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
+export type { MakerPart };
 
-const LAB_BY_NAME = new Map<string, string>();
-for (const l of labs) for (const n of [l.name, ...(l.aliases ?? [])]) if (norm(n)) LAB_BY_NAME.set(norm(n), l.id);
+const LAB_BY_NAME = buildLabLookup(labs);
 
 /** The lab an organization name belongs to: an exact name or alias, or a name that starts with one ("Google Research"). */
-export function labOf(org: string): string | undefined {
-  const n = norm(org);
-  if (!n) return undefined;
-  if (LAB_BY_NAME.has(n)) return LAB_BY_NAME.get(n);
-  const words = n.split(' ');
-  for (let k = words.length - 1; k >= 1; k--) {
-    const id = LAB_BY_NAME.get(words.slice(0, k).join(' '));
-    if (id) return id;
-  }
-  return undefined;
-}
-
-export interface MakerPart {
-  text: string;
-  sep: string;
-  lab?: string;
-}
+export const labOf = (org: string): string | undefined => labOfWith(org, LAB_BY_NAME);
 
 /** The maker field as parts, each with its lab when it has one, and the separator that came before it. */
-export function makerParts(org: string): MakerPart[] {
-  const re = /(\s\+\s|,\s|\sand\s|\s&\s|\s\/\s)/;
-  // "University of Science and Technology of China" is one name: its "and" is held out of the split
-  const held = org.replace(KEEP_AND, `$1${HOLD}and${HOLD}$2`);
-  const back = (s: string) => s.replaceAll(HOLD, ' ');
-  // the separators inside "(…)" belong to the note, so only the text outside it is split
-  const bare = held.replace(/\(.*?\)/g, '');
-  if (!re.test(bare)) return [{ text: org, sep: '', lab: labOf(org) }];
-  const out: MakerPart[] = [];
-  const bits = held.split(re).map(back);
-  for (let i = 0; i < bits.length; i += 2) out.push({ text: bits[i], sep: i ? bits[i - 1] : '', lab: labOf(bits[i]) });
-  return out;
-}
-const HOLD = '⁣';
-const KEEP_AND = /\b(Science|Sciences|Finance|Arts|Engineering|Research|Information) and (Technology|Economics|Engineering|Sciences?|Design|Development)\b/g;
+export const makerParts = (org: string): MakerPart[] => makerPartsWith(org, LAB_BY_NAME);
 
 // One page per organization that made two or more records. The id comes from the organization's name without its
 // note in parentheses, so "MathArena (ETH Zurich SRI Lab)" and "MathArena (ETH Zurich SRI Lab and INSAIT)" share
-// one, and a lab takes its lab id. "X with Y" counts toward X, the lead maker. SAME joins renames by hand.
-const SAME: Record<string, string> = {
-  // LMSYS ran Chatbot Arena, which became LMArena and then Arena
-  lmsys: 'arena',
-  lmarena: 'arena',
-  // Arcada Labs runs Design Arena
-  'arcada labs': 'designarena',
-  'shanghai ai laboratory': 'shanghai-ai-lab',
-};
+// one, and a lab takes its lab id. "X with Y" counts toward X, the lead maker.
 // names the catalog writes with a note that a page title shouldn't drop or keep
 const TITLE: Record<string, string> = { arena: 'Arena (formerly LMArena)', designarena: 'Design Arena' };
-// words that name no organization: "OpenAI and collaborators", "Hendrycks et al."
-const GENERIC = /^(?:collaborators|others|coauthors|co authors|contributors|partners|community)$|\bet al\b/;
 
 /** The maker page id an organization name belongs to, or none for a name that isn't an organization. */
-export function makerId(text: string): string | undefined {
-  const lab = labOf(text);
-  if (lab) return lab;
-  // "A, B, and C" splits into "A", "B" and "and C"; an accent folds to its letter, so "Håvard" is "havard"
-  const n = norm(text.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''))
-    .replace(/^and /, '')
-    .replace(/ with .*$/, '');
-  if (!n || GENERIC.test(n)) return undefined;
-  return (SAME[n] ?? n).replace(/ /g, '-');
-}
+export const makerId = (text: string): string | undefined => makerIdWith(text, LAB_BY_NAME);
 
 export interface Maker {
   id: string;

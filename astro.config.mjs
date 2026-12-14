@@ -1,11 +1,12 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { closeSync, existsSync, openSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readFileSync, statSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeIndexNowFiles } from './scripts/lib/indexnow.ts';
+import { buildSitemapMeta, SITEMAP_CHUNKS } from './scripts/lib/sitemap-meta.ts';
 
 /** Under `astro dev` only, the pages scripts/og-film.ts films the link-preview videos from. */
 const ogFilm = {
@@ -96,45 +97,16 @@ const indexNow = {
 };
 
 /**
- * The sitemap's lastmod: when a page's content last changed, read from the data. A benchmark page changes when a
- * score or a model card for it is added, a model page when one of its scores or cards is, a lab page when one of
- * its cards is. Every other page is rebuilt from the whole dataset, so it takes the data's date (AS_OF in
- * src/lib/data.ts). Search engines trust lastmod only when it tracks real changes, so no page gets today's date
- * for nothing.
+ * What the sitemap says about each page: the date its content last changed and the sitemap file it goes in
+ * (scripts/lib/sitemap-meta.ts). The data is read once, on the first page.
  */
-/** @type {{ m: Map<string, string>, asOf: string } | undefined} */
-let lastmods;
-/** @param {string} url */
-function lastmodOf(url) {
-  if (!lastmods) {
-    const read = (/** @type {string} */ f) => JSON.parse(readFileSync(new URL(`./data/${f}`, import.meta.url), 'utf8'));
-    const lb = read('scores/leaderboards.json');
-    // each board's rows live in data/scores/rows/<first character of the board id>.json (scripts/lib/scores.ts)
-    if (!lb.rows) lb.rows = readdirSync(new URL('./data/scores/rows/', import.meta.url)).filter((f) => f.endsWith('.json')).sort().flatMap((f) => read(`scores/rows/${f}`).rows);
-    const epoch = read('scores/epoch.json');
-    const docs = [...read('cards.json'), ...read('system-cards.json')];
-    const asOf = [epoch.retrieved, lb.retrieved, ...docs.map((d) => d.date)].filter(Boolean).sort().at(-1);
-    /** @type {Map<string, string>} */
-    const m = new Map();
-    const bump = (/** @type {string} */ path, /** @type {string | undefined} */ d) => {
-      if (d && d <= asOf && !((m.get(path) ?? '') >= d)) m.set(path, d.length === 7 ? `${d}-01` : d);
-    };
-    for (const src of [lb, epoch]) {
-      const [bi, mi, di] = ['benchmark', 'model', 'date'].map((c) => src.columns.indexOf(c));
-      for (const r of src.rows) {
-        bump(`/benchmarks/${r[bi]}/`, r[di]);
-        bump(`/models/${r[mi]}/`, r[di]);
-      }
-    }
-    for (const d of docs) {
-      bump(`/models/${d.model}/`, d.date);
-      bump(`/labs/${d.lab}/`, d.date);
-      for (const r of d.results ?? []) bump(`/benchmarks/${r.benchmark}/`, d.date);
-    }
-    lastmods = { m, asOf };
-  }
-  return lastmods.m.get(new URL(url).pathname) ?? lastmods.asOf;
-}
+/** @type {ReturnType<typeof buildSitemapMeta> | undefined} */
+let sitemapMeta;
+const sitemapFacts = () => (sitemapMeta ??= buildSitemapMeta(fileURLToPath(new URL('./data', import.meta.url))));
+/** One sitemap file for each kind of page. The sitemap integration puts every page that fits none in "pages". */
+const sitemapChunks = Object.fromEntries(
+  SITEMAP_CHUNKS.filter((chunk) => chunk !== 'pages').map((chunk) => [chunk, (/** @type {{ url: string }} */ item) => (sitemapFacts().chunkOf(item.url) === chunk ? item : undefined)]),
+);
 
 export default defineConfig({
   // Canonical URLs, the sitemap and link previews need absolute URLs. SITE_URL overrides the production host.
@@ -144,7 +116,19 @@ export default defineConfig({
   // Reporting moved under Insights on 2026-11-17. Vercel sends the same redirect with the query kept (vercel.json).
   redirects: { '/benchmarks/factscore-precision/': '/benchmarks/factscore/', '/benchmarks/programbench-almost/': '/benchmarks/programbench/', '/benchmarks/programbench-tests-passed/': '/benchmarks/programbench/', '/benchmarks/kradleverse/': '/benchmarks/kradlebench/', '/reporting': '/insights/reporting/' },
   build: { inlineStylesheets: 'auto' },
-  integrations: [sitemap({ serialize: (item) => ({ ...item, lastmod: lastmodOf(item.url) }) }), ogFilm, localJobs, indexNow],
+  integrations: [
+    sitemap({
+      // a page about one record with no date in its data has no lastmod
+      serialize: (item) => {
+        const lastmod = sitemapFacts().lastmodOf(item.url);
+        return lastmod ? { ...item, lastmod } : item;
+      },
+      chunks: sitemapChunks,
+    }),
+    ogFilm,
+    localJobs,
+    indexNow,
+  ],
   fonts: [
     {
       provider: fontProviders.google(),
