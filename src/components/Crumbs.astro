@@ -1,5 +1,6 @@
 ---
 // The trail above a page title: where this page sits, each step a link up.
+import { qlink } from '../lib/qlink.ts';
 interface Props {
   items: { href: string; label: string }[];
 }
@@ -11,7 +12,7 @@ const { items } = Astro.props;
     {
       items.map((it) => (
         <li>
-          <a href={it.href}>{it.label}</a>
+          <a {...qlink(it.href)}>{it.label}</a>
         </li>
       ))
     }

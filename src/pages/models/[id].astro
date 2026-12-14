@@ -1,4 +1,5 @@
 ---
+import { qlink } from '../../lib/qlink.ts';
 import { evalAttrs } from '../../lib/eval-kind.ts';
 import { ECI_DECK, ECI_AXIS, SRI_DECK, RELEASE_AXIS, POOL_NOTES, CLOCK_NOTE } from '../../lib/figure-text.ts';
 import ChartDownload from '../../components/ChartDownload.astro';
@@ -106,7 +107,7 @@ const metaDescription = `${finding === m.name ? `${m.name}${ms.lab ? ` from ${ms
           {m.released && <span>Released <b>{humanDate(m.released)}</b></span>}
           {m.family && <span>Family <b>{m.family}</b></span>}
           {m.card && <a href={m.card}>The lab's model card</a>}
-          {rival && <a rel="nofollow" href={`/compare/?m=${m.id},${rival}`}>Compare with others</a>}
+          {rival && <a {...qlink(`/compare/?m=${m.id},${rival}`)}>Compare with others</a>}
         </div>
         <div class="stats mini">
           <div class="stat">
@@ -150,7 +151,7 @@ const metaDescription = `${finding === m.name ? `${m.name}${ms.lab ? ` from ${ms
                       const unit = r.benchmark.unit ?? '%';
                       return (
                         <tr {...evalAttrs(r.benchmark)}>
-                          <td><a href={`/benchmarks/${r.benchmark.id}/${isClaim(r.score) ? '?pool=all' : ''}`}>{r.benchmark.name}</a></td>
+                          <td><a {...qlink(`/benchmarks/${r.benchmark.id}/${isClaim(r.score) ? '?pool=all' : ''}`)}>{r.benchmark.name}</a></td>
                           <td class="r">{fmt(r.score.value, unit)}</td>
                           <td class="bar-c">
                             {unit === '%' && <span class="mini-bar"><span style={`width:${Math.max(1, r.score.value)}%;background:${color}`} /></span>}
@@ -221,7 +222,7 @@ const metaDescription = `${finding === m.name ? `${m.name}${ms.lab ? ` from ${ms
           <ul class="chips">
             {sr.scores.map((x) => (
               <li>
-                <a href={`/benchmarks/${x.benchmark}/?pool=all`}>{benchById.get(x.benchmark)?.name ?? x.benchmark}</a>
+                <a {...qlink(`/benchmarks/${x.benchmark}/?pool=all`)}>{benchById.get(x.benchmark)?.name ?? x.benchmark}</a>
                 <span class="sc">{shortNum(x.value)}</span>
               </li>
             ))}
@@ -274,7 +275,7 @@ const metaDescription = `${finding === m.name ? `${m.name}${ms.lab ? ` from ${ms
               <ul class="chips">
                 {c.results.map((r) => (
                   <li>
-                    <a href={`/benchmarks/${r.benchmark}/?pool=all`}>{r.as_written ?? r.benchmark}</a>
+                    <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{r.as_written ?? r.benchmark}</a>
                     {r.score !== null && <span class="sc">{shortNum(r.score)}</span>}
                   </li>
                 ))}
@@ -307,7 +308,7 @@ const metaDescription = `${finding === m.name ? `${m.name}${ms.lab ? ` from ${ms
                   <ul class="chips">
                     {rs.map((r) => (
                       <li>
-                        <a href={`/benchmarks/${r.benchmark}/?pool=all`}>{benchById.get(r.benchmark)?.name ?? r.benchmark}</a>
+                        <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{benchById.get(r.benchmark)?.name ?? r.benchmark}</a>
                         {r.score !== null && <span class="sc">{shortNum(r.score)}</span>}
                       </li>
                     ))}

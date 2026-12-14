@@ -2,6 +2,7 @@
 // A benchmark's facets (src/lib/facets.ts) as rows of the facts column on its page. Each value links to the list of
 // benchmarks that share it, and the saved views the benchmark belongs to come last. Nothing renders while the
 // benchmark is not tagged yet.
+import { qlink } from '../lib/qlink.ts';
 import { benchById } from '../lib/data.ts';
 import { facetsOf, shown, valueName, valueNote, factName, envType, FILTER_KEYS, VIEWS, inView, isShownFacet, type FacetKey } from '../lib/facets.ts';
 
@@ -58,7 +59,7 @@ const views = f ? VIEWS.filter((v) => inView(v, id)) : [];
         <div>
           <dt>{r.label}</dt>
           {/* separators sit on the same line as the values, since a line break would render as a space before the comma */}
-          <dd>{r.items.map((it, i) => <>{i > 0 && it.text !== '→' && r.items[i - 1].text !== '→' ? ', ' : ''}{it.text === '→' ? <span class="arr"> → </span> : it.href ? <a href={it.href} title={it.note}>{it.text}</a> : it.text}</>)}</dd>
+          <dd>{r.items.map((it, i) => <>{i > 0 && it.text !== '→' && r.items[i - 1].text !== '→' ? ', ' : ''}{it.text === '→' ? <span class="arr"> → </span> : it.href ? <a {...qlink(it.href)} title={it.note}>{it.text}</a> : it.text}</>)}</dd>
         </div>
       ))}
       {views.length > 0 && (

@@ -1,4 +1,5 @@
 ---
+import { qlink } from '../../lib/qlink.ts';
 import { evalAttrs } from '../../lib/eval-kind.ts';
 import { ECI_DECK, ECI_AXIS, SRI_DECK, RELEASE_AXIS, POOL_NOTES, CLOCK_NOTE } from '../../lib/figure-text.ts';
 import ChartDownload from '../../components/ChartDownload.astro';
@@ -79,13 +80,13 @@ const trail = [{ href: '/benchmarks/', label: 'Benchmarks' }, { href: `/benchmar
       <Crumbs items={trail} />
       <h1 class="with-amark">{name.split(' ').slice(0, -1).join(' ')} <span class="tail">{name.split(' ').at(-1)}<AreaMark area={area.id} size={20} /></span></h1>
       <p class="lede">
-        We track <a href={`/benchmarks/?area=c:${cat}`}>{all.length} {all.length === 1 ? 'benchmark' : 'benchmarks'}</a> in {lowerLabel(name)}.
+        We track <a {...qlink(`/benchmarks/?area=c:${cat}`)}>{all.length} {all.length === 1 ? 'benchmark' : 'benchmarks'}</a> in {lowerLabel(name)}.
         {levels.length > 1 && ` They run from ${lowerLabel(levels[0].l.name)} level to ${lowerLabel(levels.at(-1)!.l.name)} level.`}
       </p>
       <div class="facts">
-        <a href={`/benchmarks/?area=c:${cat}&status=in-use`}><b>{asRows((s) => s.status === 'in use')}</b> in use</a>
+        <a {...qlink(`/benchmarks/?area=c:${cat}&status=in-use`)}><b>{asRows((s) => s.status === 'in use')}</b> in use</a>
         <span><b>{all.filter((s) => (s.best?.value ?? 0) >= 85 && (s.b.unit ?? '%') === '%').length}</b> past 85%</span>
-        <a href={`/benchmarks/?area=c:${cat}&code=yes`}><b>{asRows((s) => !!s.b.links?.repo)}</b> with public code</a>
+        <a {...qlink(`/benchmarks/?area=c:${cat}&code=yes`)}><b>{asRows((s) => !!s.b.links?.repo)}</b> with public code</a>
       </div>
     </header>
 

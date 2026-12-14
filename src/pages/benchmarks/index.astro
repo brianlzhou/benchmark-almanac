@@ -1,4 +1,5 @@
 ---
+import { qlink } from '../../lib/qlink.ts';
 import FacetFilters from '../../components/FacetFilters.astro';
 import BenchmarkRows from '../../components/BenchmarkRows.astro';
 import SortHead from '../../components/SortHead.astro';
@@ -116,7 +117,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
         {
           areaCounts.map(({ a, n }) => (
             <li style={`--a:var(--area-${a.id});--w:${(n / maxArea).toFixed(3)}`}>
-              <a href={`?area=a:${a.id}`} data-area-link={`a:${a.id}`}>
+              <a {...qlink(`/benchmarks/?area=a:${a.id}`)} data-area-link={`a:${a.id}`}>
                 <AreaMark area={a.id} size={11} />
                 <span class="an">{a.name}</span>
                 <span class="ac num">{n.toLocaleString('en-US')}</span>

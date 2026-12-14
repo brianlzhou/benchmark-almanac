@@ -1,4 +1,5 @@
 ---
+import { qlink } from '../../lib/qlink.ts';
 import Base from '../../layouts/Base.astro';
 import ScoreChart from '../../components/ScoreChart.astro';
 import BarBoard from '../../components/BarBoard.astro';
@@ -552,7 +553,7 @@ const cite = {
                 <dd>
                   {/* separator and name on one line: a line break between them renders as a space before the comma */}
                   {makerParts(b.org).map((p) => (
-                    <>{p.sep}{makers.has(makerId(p.text) ?? '') ? <a class="mk" href={`/makers/${makerId(p.text)}/`} title={`Everything ${makers.get(makerId(p.text)!)!.name} made`}>{p.text}</a> : p.lab && labPages.has(p.lab) ? <a class="mk" href={`/labs/${p.lab}/`}>{p.text}</a> : <a class="mk" href={`${arena ? '/arenas/' : '/benchmarks/'}?q=${encodeURIComponent(p.text.toLowerCase())}`} title={`${arena ? 'Arenas' : 'Benchmarks'} made by ${p.text}`}>{p.text}</a>}</>
+                    <>{p.sep}{makers.has(makerId(p.text) ?? '') ? <a class="mk" href={`/makers/${makerId(p.text)}/`} title={`Everything ${makers.get(makerId(p.text)!)!.name} made`}>{p.text}</a> : p.lab && labPages.has(p.lab) ? <a class="mk" href={`/labs/${p.lab}/`}>{p.text}</a> : <a class="mk" {...qlink(`${arena ? '/arenas/' : '/benchmarks/'}?q=${encodeURIComponent(p.text.toLowerCase())}`)} title={`${arena ? 'Arenas' : 'Benchmarks'} made by ${p.text}`}>{p.text}</a>}</>
                   ))}
                 </dd>
               </div>
@@ -1107,7 +1108,7 @@ const cite = {
               <h2>{past85 ? `${past85.who[0].toUpperCase()}${past85.who.slice(1)} passed 85% in ${longMonthYear(past85.date)}` : 'Scores over time'}</h2>
               <p>{satPace && `${satPace} `}All the scores we have, one dot each, so a model tested at several settings appears more than once.</p>
             </div>
-            {hasProgress && <a class="more" href={`/progress/?b=${b.id}`}>Plot with other benchmarks</a>}
+            {hasProgress && <a class="more" {...qlink(`/progress/?b=${b.id}`)}>Plot with other benchmarks</a>}
           </div>
           <div class="ent-not-same"><ScoreChart s={s} /></div>
           {views.some((v) => v.key === 'same') && <div class="ent-same"><ScoreChart s={s} entries="same" /></div>}

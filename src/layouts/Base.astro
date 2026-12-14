@@ -7,6 +7,7 @@ import { benchmarkCount, arenaCount } from '../lib/counts.ts';
 import { AREAS } from '../lib/taxonomy.ts';
 import FootRidge from '../components/FootRidge.astro';
 import AreaMark from '../components/AreaMark.astro';
+import { qlink } from '../lib/qlink.ts';
 import SearchBox from '../components/SearchBox.astro';
 import CiteButton, { type CiteInfo } from '../components/CiteButton.astro';
 import SeoHead, { type Film } from '../components/SeoHead.astro';
@@ -226,7 +227,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
           <div>
             <h2>Explore</h2>
             <ul>
-              {[...NAV_LINKS.filter((n) => !n.fold), { href: '/cards/', label: 'Model cards' }, { href: '/insights/', label: 'Insights' }, { href: '/playground/', label: 'Playground' }, { href: '/compare/', label: 'Compare models' }, { href: '/build/', label: 'Build your own index' }, { href: '/progress/', label: 'Progress over time' }, { href: '/time-machine/', label: 'Time machine' }, { href: '/new/', label: 'New this month' }, { href: '/left-out/', label: 'What we left out' }, { href: '/views/', label: 'Views' }, { href: '/audits/', label: 'Audits' }, { href: '/contribute/', label: 'Contribute' }]
+              {[...NAV_LINKS.filter((n) => !n.fold), { href: '/categories/', label: 'Categories' }, { href: '/makers/', label: 'Makers' }, { href: '/cards/', label: 'Model cards' }, { href: '/insights/', label: 'Insights' }, { href: '/playground/', label: 'Playground' }, { href: '/compare/', label: 'Compare models' }, { href: '/build/', label: 'Build your own index' }, { href: '/progress/', label: 'Progress over time' }, { href: '/time-machine/', label: 'Time machine' }, { href: '/new/', label: 'New this month' }, { href: '/left-out/', label: 'What we left out' }, { href: '/views/', label: 'Views' }, { href: '/audits/', label: 'Audits' }, { href: '/contribute/', label: 'Contribute' }]
                 .filter((n, i, xs) => xs.findIndex((y) => y.href === n.href) === i)
                 .map((n) => (
                   <li><a href={n.href}>{n.label}</a></li>
@@ -237,7 +238,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
             <h2>Areas</h2>
             <ul>
               {AREAS.filter((a) => a.id !== 'other').map((a) => (
-                <li><a href={`/benchmarks/?area=a:${a.id}`}><AreaMark area={a.id} size={9} />{a.name}</a></li>
+                <li><a {...qlink(`/benchmarks/?area=a:${a.id}`)}><AreaMark area={a.id} size={9} />{a.name}</a></li>
               ))}
             </ul>
           </div>
@@ -282,6 +283,18 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
         },
         true,
       );
+      // A link that sets options on its target keeps them in data-q, so a crawler reads one address for the page
+      // (src/lib/qlink.ts). They go back into the address when the reader points at the link, focuses it or touches
+      // it, which comes before a click, a new tab or "Copy link".
+      const fillOptions = (e: Event) => {
+        const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-q]') : null;
+        if (!a) return;
+        // written into the attribute, before any "#part", so the address stays as short as the page wrote it
+        const [page, part] = a.getAttribute('href')!.split('#');
+        a.setAttribute('href', `${page}?${a.dataset.q}${part === undefined ? '' : `#${part}`}`);
+        a.removeAttribute('data-q');
+      };
+      for (const type of ['pointerover', 'pointerdown', 'focusin', 'touchstart']) document.addEventListener(type, fillOptions, { capture: true, passive: true });
       // Escape closes an open header preview menu when opened via keyboard or click
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;

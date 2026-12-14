@@ -52,10 +52,12 @@ const video = videoFile ? abs(`/og/${videoFile}`) : '';
 const ogTitle = searchTitle ?? title ?? SITE_NAME;
 
 const graph: Json[] = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
-if (crumbs?.length)
+// a step that opens a filtered table ("/benchmarks/?area=a:code") isn't a page of its own, so the list leaves it out
+const steps = (crumbs ?? []).filter((c) => !c.href.includes('?'));
+if (steps.length)
   graph.push({
     '@type': 'BreadcrumbList',
-    itemListElement: [...crumbs, { href: path, label: title ?? SITE_NAME }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: abs(c.href) })),
+    itemListElement: [...steps, { href: path, label: title ?? SITE_NAME }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: abs(c.href) })),
   });
 // keeps "</script>" inside a string from closing the tag
 const ld = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') : '';
