@@ -285,7 +285,8 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
       );
       // A link that sets options on its target keeps them in data-q, so a crawler reads one address for the page
       // (src/lib/qlink.ts). They go back into the address when the reader points at the link, focuses it or touches
-      // it, which comes before a click, a new tab or "Copy link".
+      // it, which comes before a click, a new tab or "Copy link". A click counts too: a screen reader can press a
+      // link with none of the others, and the browser reads the address after this runs.
       const fillOptions = (e: Event) => {
         const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-q]') : null;
         if (!a) return;
@@ -294,7 +295,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
         a.setAttribute('href', `${page}?${a.dataset.q}${part === undefined ? '' : `#${part}`}`);
         a.removeAttribute('data-q');
       };
-      for (const type of ['pointerover', 'pointerdown', 'focusin', 'touchstart']) document.addEventListener(type, fillOptions, { capture: true, passive: true });
+      for (const type of ['pointerover', 'pointerdown', 'focusin', 'touchstart', 'click']) document.addEventListener(type, fillOptions, { capture: true, passive: true });
       // Escape closes an open header preview menu when opened via keyboard or click
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
