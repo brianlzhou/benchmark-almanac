@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
 import { PRODUCT_KINDS } from '../src/lib/types.ts';
-import { checkMeasureTables } from '../src/lib/measure-tables.ts';
+import { checkHarnessComparison, checkMeasureTables } from '../src/lib/measure-tables.ts';
 import type { Product } from '../src/lib/types.ts';
 
 type Rec = Record<string, unknown> & { id: string; name: string };
@@ -19,6 +19,7 @@ const cards = readJson<(Rec & { lab: string; model: string; date: string; result
 const systemCards = readJson<{ id: string; lab: string; model: string; date: string; doc: string; release?: string | null; results: { benchmark: string; section: string }[] }[]>(dataPath('system-cards.json'));
 const epoch = readJson<{ rows: [string, string, ...unknown[]][]; eci: { model: string }[] }>(dataPath('scores', 'epoch.json'));
 const boards = readScores();
+const seenHarnessIds = new Set<string>();
 const sources = readJson<Rec[]>(dataPath('sources.json'));
 
 const taxonomy = readJson<{ levels: { id: string }[]; scoring: { id: string }[]; formats: { id: string }[]; subcategories: Record<string, { id: string }[]> }>(dataPath('taxonomy.json'));
@@ -334,7 +335,6 @@ for (const r of boards.rows) {
   // data/harnesses.json: names the site uses to tell an agent built around a model from the model on its own
   const harnesses = readJson<{ id: string; name: string; aliases: string[]; maker: string; kind: string; url?: string }[]>(dataPath('harnesses.json'));
   const seenNames = new Map<string, string>();
-  const seenHarnessIds = new Set<string>();
   for (const h of harnesses) {
     if (!h.id || !/^[a-z0-9][a-z0-9-]*$/.test(h.id)) fail(`harness ${h.id}: bad id`);
     if (seenHarnessIds.has(h.id)) fail(`harness ${h.id}: duplicate id`);
@@ -584,7 +584,9 @@ if (existsSync(arenaPath)) {
 
 // Scores whose source reports individual tasks without a comparable overall ranking.
 try {
-  checkMeasureTables(readJson<unknown>(dataPath('measure-tables.json')), benchIds, modelIds);
+  const tables = readJson<unknown>(dataPath('measure-tables.json'));
+  checkMeasureTables(tables, benchIds, modelIds);
+  for (const b of benchmarks) checkHarnessComparison(b, tables, seenHarnessIds, !!boards.boards[b.id]);
 } catch (err) {
   fail('measure-tables.json: ' + (err instanceof Error ? err.message : String(err)));
 }

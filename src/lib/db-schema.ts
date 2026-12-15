@@ -190,6 +190,14 @@ export const TABLES: Table[] = [
     ],
   },
   {
+    name: 'harness_comparisons',
+    doc: 'One participant in a descriptive harness comparison. Join measure_results by benchmark for the published comparisons. No participant receives an individual score.',
+    cols: [
+      c('benchmark', 'TEXT', 'Benchmark id (benchmarks.id).'),
+      c('harness_id', 'TEXT', 'Participating harness (harnesses.id).'),
+    ],
+  },
+  {
     name: 'measure_results',
     doc: 'One reported value per task, system and setting. Compare the same benchmark, table_id and measure under like conditions. These values do not enter scores.',
     cols: [
@@ -330,18 +338,20 @@ where rn = 1`,
     doc: 'Every benchmark in the Harnesses directory: all dedicated harness evaluations (benchmarks.eval_subject = harness, including those without a leaderboard yet) plus official leaderboards that compare multiple harnesses or an agent against a standalone model.',
     sql: `select b.id as benchmark, b.name as benchmark_name, b.area, b.released,
   case
+    when hc.participants is not null then 'comparison'
     when b.eval_subject = 'harness' then 'dedicated'
     when bo.harnesses = 'system' then 'system'
     else 'multi-harness'
   end as board_policy,
   bo.paper,
-  count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) as harnesses,
-  count(distinct s.harness_id) as canonical_harnesses,
+  coalesce(hc.participants, count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end)) as harnesses,
+  coalesce(hc.participants, count(distinct s.harness_id)) as canonical_harnesses,
   count(distinct case when s.model is not null and s.model <> '' then s.model end) as models,
   count(s.id) as rows
 from benchmarks b
 left join boards bo on bo.benchmark = b.id
 left join scores s on s.benchmark = b.id and s.source = 'leaderboard'
+left join (select benchmark, count(distinct harness_id) as participants from harness_comparisons group by benchmark) hc on hc.benchmark = b.id
 where b.eval_subject = 'harness' or bo.benchmark is not null
 group by b.id
 having b.eval_subject = 'harness'

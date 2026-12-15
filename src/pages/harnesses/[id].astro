@@ -7,7 +7,7 @@ import AreaMark from '../../components/AreaMark.astro';
 import EntityMark from '../../components/EntityMark.astro';
 import LabMark from '../../components/LabMark.astro';
 import ModelName from '../../components/ModelName.astro';
-import { harnesses, LEADERBOARDS } from '../../lib/data.ts';
+import { benchmarks, harnesses, LEADERBOARDS } from '../../lib/data.ts';
 import {
   HARNESS_KIND_LABEL,
   HARNESS_KIND_PLURAL,
@@ -23,6 +23,7 @@ const { id } = Astro.params;
 const detail = harnessDetail(id!)!;
 const { harness: h, scorecard: sc, makerHasLabPage, linkedProducts, lifts, benchmarks: benchRows, peers } = detail;
 
+const reports = benchmarks.filter((b) => b.descriptiveHarnesses?.includes(h.id));
 const kindLabel = HARNESS_KIND_LABEL[h.kind] ?? h.kind;
 const kindPlural = HARNESS_KIND_PLURAL[h.kind] ?? 'harnesses';
 
@@ -59,6 +60,7 @@ const fmtSigned = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(
 
 const lede = (() => {
   if (sc.benchmarksCovered === 0) {
+    if (reports.length) return `${sc.makerName} makes ${h.name}. ${reports.length === 1 ? 'One report includes' : reports.length + ' reports include'} this harness in a comparison.`;
     return `${h.name} is a canonical ${kindLabel.toLowerCase()} from ${sc.makerName} in the Benchmark Almanac harness registry.`;
   }
   const bits = [
@@ -91,7 +93,7 @@ const benchCaption = (() => {
 })();
 
 const trail = [{ href: '/harnesses/', label: 'Harnesses' }];
-const metaDescription = `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): evaluated across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} (${sc.entries.toLocaleString('en-US')} entries)${sc.avgLiftVsOther !== null ? `, averaging ${fmtSigned(sc.avgLiftVsOther)} same-model lift` : ''}.`;
+const metaDescription = reports.length && !sc.benchmarksCovered ? lede : `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): evaluated across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} (${sc.entries.toLocaleString('en-US')} entries)${sc.avgLiftVsOther !== null ? `, averaging ${fmtSigned(sc.avgLiftVsOther)} same-model lift` : ''}.`;
 ---
 
 <Base
@@ -128,8 +130,13 @@ const metaDescription = `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName
           )
         }
         <span>Kind <b>{kindLabel}</b></span>
-        <span><b>{sc.benchmarksCovered}</b> {sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} covered</span>
-        <span><b>{sc.entries.toLocaleString('en-US')}</b> scored {sc.entries === 1 ? 'entry' : 'entries'}</span>
+        {reports.length > 0 && <a href="#comparisons"><b>{reports.length}</b> {reports.length === 1 ? 'descriptive comparison' : 'descriptive comparisons'}</a>}
+        {(sc.entries > 0 || !reports.length) && (
+          <>
+            <span><b>{sc.benchmarksCovered}</b> {sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} {reports.length ? 'with scores' : 'covered'}</span>
+            <span><b>{sc.entries.toLocaleString('en-US')}</b> scored {sc.entries === 1 ? 'entry' : 'entries'}</span>
+          </>
+        )}
         {sc.trackedModels > 0 && (
           <span><b>{sc.trackedModels}</b> tracked {sc.trackedModels === 1 ? 'model' : 'models'}</span>
         )}
@@ -251,9 +258,27 @@ const metaDescription = `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName
       )
     }
 
+    {reports.length > 0 && (
+      <section id="comparisons">
+        <div class="sh">
+          <h2>Descriptive comparisons</h2>
+          <p>These reports compare harnesses without assigning each one an overall score.</p>
+        </div>
+        <ul>
+          {reports.map((b) => (
+            <li>
+              <a href={`/benchmarks/${b.id}/#measure-tables`}>{b.name}</a>
+              {b.description && <p>{b.description}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {(benchRows.length > 0 || !reports.length) && (
     <section id="benchmarks">
       <div class="sh">
-        <h2>Every benchmark evaluated with {h.name}</h2>
+        <h2>{reports.length ? 'Benchmarks with scores for' : 'Every benchmark evaluated with'} {h.name}</h2>
         <p>{benchCaption}</p>
       </div>
       {
@@ -316,6 +341,7 @@ const metaDescription = `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName
         )
       }
     </section>
+    )}
 
     {
       peers.length > 0 && (
