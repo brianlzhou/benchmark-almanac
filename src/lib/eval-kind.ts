@@ -3,7 +3,7 @@
 import { labs, LEADERBOARDS, onlyOnePaper } from './data.ts';
 import { areaOf } from './taxonomy.ts';
 import { facetsOf, shown } from './facets.ts';
-import { DEDICATED_HARNESS_BENCHMARKS } from './harness-analytics.ts';
+import { benchmarkEvalSubject, isDedicatedHarnessBenchmark, isProductOnlyBenchmark, type EvalSubject } from './entry-kind.ts';
 import { harnessEvalById } from './harnesses.ts';
 import { productEvalById } from './products.ts';
 import type { Benchmark } from './types.ts';
@@ -41,7 +41,7 @@ export function isCapabilityEval(b: Pick<Benchmark, 'id' | 'category' | 'product
 
 /** A benchmark dedicated to evaluating hosted AI products only (never raw-model rankings or reigns). */
 export function isProductOnlyEval(b: Pick<Benchmark, 'id' | 'productScope'>): boolean {
-  return b.productScope === 'product-only';
+  return isProductOnlyBenchmark(b);
 }
 
 /** Any benchmark that scores hosted AI products (either product-only or mixed alongside raw models). */
@@ -51,7 +51,7 @@ export function isProductEval(b: Pick<Benchmark, 'id' | 'productScope'>): boolea
 
 /** A benchmark dedicated to comparing agent harnesses, scaffolds, or evaluation frameworks. */
 export function isDedicatedHarnessEval(b: Pick<Benchmark, 'id' | 'harnessScope'>): boolean {
-  return !!b.harnessScope || DEDICATED_HARNESS_BENCHMARKS.has(b.id);
+  return isDedicatedHarnessBenchmark(b);
 }
 
 /**
@@ -62,13 +62,11 @@ export function isHarnessEval(b: Pick<Benchmark, 'id' | 'harnessScope'>): boolea
   return isDedicatedHarnessEval(b) || !!harnessEvalById(b.id);
 }
 
-export type EvalSubject = 'model' | 'product' | 'harness';
+export type { EvalSubject };
 
 /** What a benchmark primarily evaluates: hosted AI products, agent harnesses, or foundation models. */
 export function evalSubject(b: Pick<Benchmark, 'id' | 'productScope' | 'harnessScope'>): EvalSubject {
-  if (isProductOnlyEval(b)) return 'product';
-  if (isDedicatedHarnessEval(b)) return 'harness';
-  return 'model';
+  return benchmarkEvalSubject(b);
 }
 
 /**

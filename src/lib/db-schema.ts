@@ -87,7 +87,9 @@ export const TABLES: Table[] = [
       c('epoch_name', 'TEXT', 'The benchmark’s name in Epoch AI’s data.'),
       c('refreshes', 'TEXT', 'Dated question refreshes that kept one record, as JSON.'),
       c('changes', 'TEXT', 'Dated changes that alter what a score means, as JSON.'),
+      c('harness_scope', 'TEXT', 'agent-harness, eval-framework or meta-leaderboard when the benchmark is dedicated to evaluating harnesses.'),
       c('product_scope', 'TEXT', 'product-only or mixed when the benchmark scores hosted AI products.'),
+      c('eval_subject', 'TEXT', 'What the benchmark primarily evaluates: model, product or harness.'),
       c('env_id', 'TEXT', 'Underlying RL gym or environment id (gyms.id), when linked.'),
       c('gym_scope', 'TEXT', 'eval-split, built-on or paired-training-gym when linked to a gym.'),
     ],
@@ -133,7 +135,7 @@ export const TABLES: Table[] = [
       c('benchmark', 'TEXT', 'Benchmark id.'),
       c('model', 'TEXT', 'Model id, or empty for an unlisted entry.'),
       c('entry_name', 'TEXT', 'The board’s own name for an unlisted entry (a fine-tune, agent or product we don’t track).'),
-      c('entry_kind', 'TEXT', 'model, or unlisted. Unlisted entries never count toward leaders on the site.'),
+      c('entry_kind', 'TEXT', 'model, lab (maker’s own agent on its own model), agent (third-party agent or scaffold), product (hosted AI product or product-only benchmark row), blend (multi-model entry) or unlisted. Only model and lab rows count toward model rankings on the site; the rest never do.'),
       c('source', 'TEXT', 'leaderboard, epoch (Epoch AI’s own run), collected (a score Epoch AI collected elsewhere) or card (a lab’s own document).'),
       c('via', 'TEXT', 'For a collected score: board, lab, paper or unknown.'),
       c('from_source', 'TEXT', 'For a collected score: the source Epoch AI names.'),
@@ -298,14 +300,14 @@ export interface View {
 export const VIEWS: View[] = [
   {
     name: 'model_scores',
-    doc: 'Scores on tracked models with benchmark, model and lab names, leaving out the copies the site hides.',
+    doc: 'Model-rankable scores on tracked models (model and maker-lab-agent runs on benchmarks whose primary subject is models), leaving out product-only and dedicated harness benchmarks, third-party agents, hosted products, blends and site-hidden copies.',
     sql: `select s.benchmark, b.name as benchmark_name, b.area, s.model, m.name as model_name, m.lab, l.name as lab_name,
   m.released, s.source, s.independent, s.claim, s.value, s.unit, b.better, s.setting, s.harness, s.date, s.cost, s.tokens, s.card
 from scores s
 join benchmarks b on b.id = s.benchmark
 join models m on m.id = s.model
 left join labs l on l.id = m.lab
-where s.entry_kind = 'model' and s.site_hidden = 0`,
+where s.entry_kind in ('model', 'lab') and s.site_hidden = 0 and b.eval_subject = 'model'`,
   },
   {
     name: 'best_independent',
@@ -436,7 +438,7 @@ limit 25`,
 -- headroom_closed_pct is the share of the gap to 100% that the new model closed.
 with best as (
   select model, benchmark, max(value) as score
-  from scores
+  from model_scores
   where source = 'card'
   group by model, benchmark
 )
@@ -484,14 +486,13 @@ limit 20;`,
     id: 'most-scored',
     label: 'Benchmarks by number of models',
     sql: `-- Which benchmarks have scores for the most models, and how often do labs cite them?
-select b.name as benchmark, b.area, substr(b.released, 1, 4) as released,
-       count(distinct s.model) as models,
-       count(distinct s.source) as sources,
+select ms.benchmark_name as benchmark, ms.area, substr(b.released, 1, 4) as released,
+       count(distinct ms.model) as models,
+       count(distinct ms.source) as sources,
        (select count(distinct r.card) from card_results r
         where r.benchmark = b.id) as lab_documents
-from scores s join benchmarks b on b.id = s.benchmark
-where s.entry_kind = 'model' and s.site_hidden = 0
-group by s.benchmark
+from model_scores ms join benchmarks b on b.id = ms.benchmark
+group by ms.benchmark
 order by models desc
 limit 25;`,
   },
@@ -534,11 +535,11 @@ limit 25;`,
     label: 'Lab numbers against boards',
     sql: `-- Where does a lab's own number differ most from the official board?
 with lab as (
-  select benchmark, model, max(value) as v from scores
+  select benchmark, model, max(value) as v from model_scores
   where source = 'card' group by benchmark, model
 ), board as (
-  select benchmark, model, max(value) as v from scores
-  where source = 'leaderboard' and entry_kind = 'model' group by benchmark, model
+  select benchmark, model, max(value) as v from model_scores
+  where source = 'leaderboard' group by benchmark, model
 )
 select b.name as benchmark, m.name as model, l.name as lab,
        round(lab.v, 1) as lab_says, round(board.v, 1) as board_says,

@@ -18,7 +18,16 @@ import { checkMeasureTables } from '../src/lib/measure-tables.ts';
 import { isHeadlineScore, normUnit } from '../src/lib/score-units.ts';
 import { TABLES, VIEWS, EXAMPLES, CREDIT_LINE, HOW_TO_CREDIT, LICENSE_NOTE, DATES_NOTE, SITE_URL, citation } from '../src/lib/db-schema.ts';
 import { buildProductIndex, productForRow } from '../src/lib/product-analytics.ts';
-import type { Product } from '../src/lib/types.ts';
+import {
+  benchmarkEvalSubject,
+  buildHarnessIndex,
+  buildLabIndex,
+  classifyEntryKind,
+  hkey,
+  isDedicatedHarnessBenchmark,
+  isProductOnlyBenchmark,
+} from '../src/lib/entry-kind.ts';
+import type { Benchmark, Harness, Lab, Model, Product } from '../src/lib/types.ts';
 
 const OUT_DIR = join(ROOT, 'public', 'data');
 const OUT = join(OUT_DIR, 'almanac.db');
@@ -35,15 +44,13 @@ const epoch = readJson<Json>(dataPath('scores', 'epoch.json'));
 const lb = readScores() as Json;
 const abstracts = readJson<Record<string, Json>>(dataPath('abstracts.json'));
 const github = readJson<Record<string, Json>>(dataPath('github.json'));
-const harnesses = readJson<Json[]>(dataPath('harnesses.json'));
+const harnesses = readJson<Harness[]>(dataPath('harnesses.json'));
 const products = readJson<Product[]>(dataPath('products.json'));
 const gyms = readJson<Json[]>(dataPath('gyms.json'));
 const productIndex = buildProductIndex(products);
-const hkey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-const harnessIdByKey = new Map<string, string>(
-  harnesses.flatMap((h) => [h.id, h.name, ...((h.aliases as string[] | undefined) ?? [])].map((n: string) => [hkey(n), h.id as string] as const)),
-);
-const harnessIdOf = (raw: string | null | undefined) => (raw && raw.trim() ? (harnessIdByKey.get(hkey(raw.trim())) ?? null) : null);
+const harnessByKey = buildHarnessIndex(harnesses);
+const labByKey = buildLabIndex(labs as Lab[]);
+const harnessIdOf = (raw: string | null | undefined) => (raw && raw.trim() ? (harnessByKey.get(hkey(raw.trim()))?.id ?? null) : null);
 
 // ---- the taxonomy's names, read from the site's module, which Node cannot import (it imports JSON bare) ----
 const taxSrc = readFileSync(join(ROOT, 'src', 'lib', 'taxonomy.ts'), 'utf8');
@@ -55,6 +62,15 @@ const areaOf = (category?: string) => (category && AREA_OF.get(category)) || 'ot
 
 // ---- the rules the site uses (src/lib/data.ts), repeated here for a plain Node script ----------------------
 const benchById = new Map(benchmarks.map((b) => [b.id, b]));
+const modelById = new Map((models as Model[]).map((m) => [m.id, m]));
+const entryKindCtx = {
+  benchById: benchById as unknown as ReadonlyMap<string, Benchmark>,
+  modelById,
+  boards: lb.boards,
+  productIndex,
+  harnessByKey,
+  labByKey,
+};
 const released = new Map(models.map((m) => [m.id, m.released ?? null]));
 const EFFORT = /\b(none|minimal|low|medium|high|x-?high|max(?:imum)?)\s+(?:reasoning\s+)?(?:effort|reasoning|thinking)\b|\b(?:effort|reasoning|thinking)(?:\s+level)?[:=]?\s*\(?(none|minimal|low|medium|high|x-?high|max(?:imum)?)\b/i;
 const effortOf = (text?: string) => {
@@ -130,7 +146,9 @@ for (const b of benchmarks) {
     epoch_name: b.epoch?.epoch_name,
     refreshes: json(b.refreshes),
     changes: json(b.changes),
+    harness_scope: b.harnessScope ?? null,
     product_scope: b.productScope ?? null,
+    eval_subject: benchmarkEvalSubject(b as Benchmark),
     env_id: b.envId ?? null,
     gym_scope: b.gymScope ?? null,
   });
@@ -166,12 +184,12 @@ for (const [id, x] of Object.entries<Json>(lb.boards)) {
 const putScore = insert('scores');
 const unitOf = (b: string) => benchById.get(b)?.unit ?? '%';
 const counts = { leaderboard: 0, unlisted: 0, epoch: 0, collected: 0, card: 0 };
-// leaderboard rows: benchmark, model, setting, harness, score, date, cost, tokens, metrics
+// leaderboard rows: benchmark, model, setting, harness, score, date, cost, tokens, metrics, info
 for (const r of lb.rows as any[][]) {
   const info = boardInfo.get(r[0]);
   const prod = productForRow(productIndex, { benchmark: r[0], model: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
-    benchmark: r[0], model: r[1], entry_kind: 'model', source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
+    benchmark: r[0], model: r[1], entry_kind: classifyEntryKind(entryKindCtx, r[0], r[1], r[3], r[9]), source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
     setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
@@ -192,10 +210,11 @@ for (const r of epoch.rows as any[][]) {
   const via = viaOf(r);
   const own = via === 'epoch';
   const hidden = via === 'board' && readHosts.has(r[0]) && (!hostOf(r[8]) || readHosts.get(r[0])!.has(hostOf(r[8])));
+  const prod = productForRow(productIndex, { benchmark: r[0], model: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
-    benchmark: r[0], model: r[1], entry_kind: 'model', source: own ? 'epoch' : 'collected', via: own ? null : via, from_source: own ? null : (r[8] ?? null),
+    benchmark: r[0], model: r[1], entry_kind: classifyEntryKind(entryKindCtx, r[0], r[1], r[3]), source: own ? 'epoch' : 'collected', via: own ? null : via, from_source: own ? null : (r[8] ?? null),
     independent: own || via === 'board' ? 1 : 0, claim: own || via === 'board' ? 0 : 1, site_hidden: hidden ? 1 : 0,
-    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
     metrics: json(r[6]), license: epoch.license, noncommercial: 0,
   });
   counts[own ? 'epoch' : 'collected']++;
@@ -211,9 +230,10 @@ for (const [kind, list] of [['launch', launch], ['system-card', docs]] as const)
       const b = benchById.get(r.benchmark);
       if (!b || !isHeadlineScore(r.score, r.unit, r.measure, b.unit)) continue;
       const u = normUnit(r.unit);
+      const prod = productForRow(productIndex, { benchmark: r.benchmark, model: d.model, harness: null }, lb.boards[r.benchmark]);
       putScore({
-        benchmark: r.benchmark, model: d.model, entry_kind: 'model', source: 'card', independent: 0, claim: 1, site_hidden: 0,
-        setting: effortOf(r.as_written), value: r.score, unit: u, date: d.date, card: d.id, noncommercial: 0,
+        benchmark: r.benchmark, model: d.model, entry_kind: classifyEntryKind(entryKindCtx, r.benchmark, d.model, null), source: 'card', independent: 0, claim: 1, site_hidden: 0,
+        setting: effortOf(r.as_written), product_id: prod?.id ?? null, value: r.score, unit: u, date: d.date, card: d.id, noncommercial: 0,
       });
       counts.card++;
     }
@@ -321,12 +341,12 @@ for (const [key, value] of [
 db.exec('commit');
 
 for (const [t, cols] of [
-  ['scores', ['benchmark', 'model', 'harness_id', 'product_id']],
+  ['scores', ['benchmark', 'model', 'entry_kind', 'harness_id', 'product_id']],
   ['card_results', ['benchmark', 'card']],
   ['measure_results', ['benchmark']],
   ['cards', ['model', 'lab']],
   ['models', ['lab']],
-  ['benchmarks', ['family', 'category', 'area', 'env_id']],
+  ['benchmarks', ['family', 'category', 'area', 'eval_subject', 'env_id']],
   ['facets', ['benchmark', 'facet']],
 ] as const)
   for (const c of cols) db.exec(`create index ${t}_${c} on ${t}(${c})`);
@@ -341,6 +361,40 @@ if (process.argv.includes('--check')) {
     console.log(`  ${ex.id}: ${rows.length} rows, ${(performance.now() - t0).toFixed(0)} ms`);
     if (!rows.length) throw new Error(`build-db: example ${ex.id} returned no rows`);
   }
+  const countOf = (sql: string) => Number((db.prepare(sql).get() as { n: number }).n);
+  const expectedScores = counts.leaderboard + counts.unlisted + counts.epoch + counts.collected + counts.card;
+  const expectedHarnessScope = benchmarks.filter((b) => !!b.harnessScope).length;
+  const expectedProductOnly = benchmarks.filter((b) => isProductOnlyBenchmark(b as Benchmark)).length;
+  const expectedDedicatedHarness = benchmarks.filter((b) => !isProductOnlyBenchmark(b as Benchmark) && isDedicatedHarnessBenchmark(b as Benchmark)).length;
+  const checks: [string, number, number][] = [
+    ['scores total preserved', countOf('select count(*) as n from scores'), expectedScores],
+    ['unknown scores.entry_kind', countOf("select count(*) as n from scores where entry_kind not in ('model','lab','agent','product','blend','unlisted')"), 0],
+    ['product-only rows in model_scores', countOf("select count(*) as n from model_scores ms join benchmarks b on b.id = ms.benchmark where b.product_scope = 'product-only'"), 0],
+    ['product-only rows in best_independent', countOf("select count(*) as n from best_independent bi join benchmarks b on b.id = bi.benchmark where b.product_scope = 'product-only'"), 0],
+    ['product-only rows tagged model/lab in scores', countOf("select count(*) as n from scores s join benchmarks b on b.id = s.benchmark where b.product_scope = 'product-only' and s.entry_kind in ('model','lab')"), 0],
+    ['dedicated-harness rows in model_scores', countOf("select count(*) as n from model_scores ms join benchmarks b on b.id = ms.benchmark where b.eval_subject = 'harness' or b.harness_scope is not null"), 0],
+    ['dedicated-harness rows in best_independent', countOf("select count(*) as n from best_independent bi join benchmarks b on b.id = bi.benchmark where b.eval_subject = 'harness' or b.harness_scope is not null"), 0],
+    [
+      'model_scores matches model/lab on eval_subject=model',
+      countOf('select count(*) as n from model_scores'),
+      countOf("select count(*) as n from scores s join benchmarks b on b.id = s.benchmark where s.entry_kind in ('model','lab') and s.site_hidden = 0 and b.eval_subject = 'model'"),
+    ],
+    [
+      'best_independent stays inside model_scores independent rows',
+      countOf('select count(*) as n from best_independent'),
+      countOf('select count(*) as n from (select distinct benchmark, model from model_scores where independent = 1)'),
+    ],
+    ['benchmarks.harness_scope count', countOf('select count(*) as n from benchmarks where harness_scope is not null'), expectedHarnessScope],
+    ['benchmarks.eval_subject=product count', countOf("select count(*) as n from benchmarks where eval_subject = 'product'"), expectedProductOnly],
+    ['benchmarks.eval_subject=harness count', countOf("select count(*) as n from benchmarks where eval_subject = 'harness'"), expectedDedicatedHarness],
+  ];
+  for (const [label, got, want] of checks) {
+    if (got !== want) throw new Error(`build-db: invariant failed (${label}): got ${got}, expected ${want}`);
+  }
+  for (const view of ['product_scores', 'product_evals', 'harness_evals'] as const) {
+    if (countOf(`select count(*) as n from ${view}`) === 0) throw new Error(`build-db: view ${view} is empty`);
+  }
+  console.log(`  invariants: ${checks.length + 3}/${checks.length + 3} passed (harness_scope=${expectedHarnessScope}, product=${expectedProductOnly}, harness=${expectedDedicatedHarness})`);
 }
 db.close();
 renameSync(tmp, OUT);

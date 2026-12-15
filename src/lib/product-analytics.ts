@@ -123,7 +123,7 @@ const PERSONAL_AGENT_BOARDS = new Set(['personalagenteval', 'personal-agent-benc
 const CONSUMER_APP_HARNESS_BOARDS = new Set(['daloopa-financial-retrieval']);
 
 /** Tracked model IDs in data/models.json that actually represent hosted product runs. */
-const PRODUCT_MODEL_IDS: Record<string, string> = {
+export const PRODUCT_MODEL_IDS: Readonly<Record<string, string>> = {
   'chatgpt-agent': 'chatgpt',
   'deep-research': 'openai-deep-research',
   'o4-mini-deep-research': 'openai-deep-research',
