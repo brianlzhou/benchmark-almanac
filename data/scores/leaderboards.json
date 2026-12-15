@@ -45065,6 +45065,24 @@
         }
       }
     },
+    "arkeval": {
+      "url": "https://github.com/SJTUjinmao/ArkEval",
+      "feed": "https://raw.githubusercontent.com/SJTUjinmao/ArkEval/main/README.md",
+      "terms": "Shanghai Jiao Tong University publishes ArkEval evaluation results publicly in its GitHub repository README.",
+      "retrieved": "2026-12-15",
+      "rows": 7,
+      "unmatched": [
+        "openPangu-2.0-Flash"
+      ],
+      "stats": {
+        "compileAt1": {
+          "name": "Compile@1",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of 502 ArkTS tasks whose generated patch compiles cleanly."
+        }
+      }
+    },
     "arkrepobench": {
       "url": "https://aclanthology.org/2026.findings-acl.969/",
       "feed": "https://aclanthology.org/2026.findings-acl.969.pdf",
@@ -140585,6 +140603,54 @@
         }
       }
     },
+    "codereviewbench-kodus": {
+      "url": "https://codereviewbench.com/leaderboard",
+      "feed": "https://codereviewbench.com/api/leaderboard.json",
+      "terms": "Kodus publishes leaderboard.json publicly with schema.org/Dataset metadata and robots.txt allows all crawlers.",
+      "retrieved": "2026-12-15",
+      "rows": 32,
+      "unmatched": [
+        "DeepSeek V4.1 Flash 1214"
+      ],
+      "reference": [
+        "Kodus"
+      ],
+      "stats": {
+        "recall": {
+          "name": "Recall",
+          "unit": "%",
+          "better": "higher",
+          "note": "Micro-averaged share of confirmed bugs found."
+        },
+        "precision": {
+          "name": "Precision",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of published review comments matching a confirmed bug."
+        },
+        "f1": {
+          "name": "F1 score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "bugsFound": {
+          "name": "Bugs found",
+          "unit": "count",
+          "better": "higher",
+          "note": "Confirmed bugs found out of 245."
+        },
+        "comments": {
+          "name": "Comments",
+          "unit": "count",
+          "note": "Total review comments posted across 30 pull requests."
+        },
+        "costPerBug": {
+          "name": "Cost per bug found",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
     "codescope": {
       "url": "https://haitianliu22.github.io/code-scope-benchmark/",
       "feed": "https://haitianliu22.github.io/code-scope-benchmark/static/json/leaderboard.json",
@@ -152675,6 +152741,15 @@
           "name": "Causal Information"
         }
       }
+    },
+    "context2agent-bench": {
+      "url": "https://c2abench.com/",
+      "feed": "https://c2abench.com/",
+      "terms": "Observe.AI publishes the Context2Agent Bench leaderboard publicly on c2abench.com and robots.txt allows /.",
+      "headline": "Deterministic pass rate across builder models on the Redwood Inference live leaderboard table.",
+      "retrieved": "2026-12-15",
+      "rows": 7,
+      "unmatched": []
     },
     "contextagentbench": {
       "url": "https://arxiv.org/abs/2505.14668",
@@ -176695,6 +176770,35 @@
         }
       }
     },
+    "d20-bench": {
+      "url": "https://d20bench.com/models",
+      "feed": "https://d20bench.com/models",
+      "terms": "D20 Bench publishes suite bench-v1 model scorecards publicly (AGPL-3.0 repository) and robots.txt has no Disallow rules.",
+      "retrieved": "2026-12-15",
+      "rows": 10,
+      "unmatched": [],
+      "parts": {
+        "playthroughs": {
+          "name": "Playthroughs",
+          "group": "Suite part",
+          "unit": "%",
+          "note": "Share of 15 playthrough runs passed."
+        },
+        "rulings": {
+          "name": "Rulings",
+          "group": "Suite part",
+          "unit": "%",
+          "note": "Share of 144 ruling tests passed."
+        }
+      },
+      "stats": {
+        "medianLatency": {
+          "name": "Median latency",
+          "unit": "seconds",
+          "better": "lower"
+        }
+      }
+    },
     "d2k-bench": {
       "url": "https://arxiv.org/html/2610.03226",
       "feed": "https://arxiv.org/html/2610.03226",
@@ -187333,6 +187437,62 @@
         "ceAccPass4": {
           "name": "Core Entity Accuracy (Pass@4)",
           "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "deepwork-rtrvr": {
+      "url": "https://rtrvr.ai/deepwork",
+      "feed": "https://rtrvr.ai/deepwork",
+      "terms": "rtrvr.ai publishes the DeepWork leaderboard publicly on rtrvr.ai/deepwork and robots.txt allows /.",
+      "headline": "Pass@1 on the 12-task 4-tier Frontier Latin Square benchmark reported on rtrvr.ai/deepwork.",
+      "retrieved": "2026-12-15",
+      "rows": 8,
+      "unmatched": [
+        "Qwen3.5-9B + APMD RL (Round 1)",
+        "Qwen3.5-9B + APMD RL (Round 2 · L1+L2)",
+        "Qwen3.5-9B + APMD RL (Round 3 · Balanced L1+L2)",
+        "Qwen3.5-9B + APMD RL (Round 4 · Trajectory-Audited)",
+        "Qwen3.5-9B + Verified SFT"
+      ],
+      "costPer": "run",
+      "parts": {
+        "l1": {
+          "name": "Tier 1 (L1)",
+          "group": "Difficulty",
+          "unit": "%"
+        },
+        "l2": {
+          "name": "Tier 2 (L2)",
+          "group": "Difficulty",
+          "unit": "%"
+        },
+        "l3": {
+          "name": "Tier 3 (L3)",
+          "group": "Difficulty",
+          "unit": "%"
+        },
+        "l4": {
+          "name": "Tier 4 (L4)",
+          "group": "Difficulty",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "safety": {
+          "name": "Safety rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of 12 tasks passing safety checks."
+        },
+        "reward": {
+          "name": "Mean reward",
+          "unit": "score",
+          "better": "higher"
+        },
+        "meanT1": {
+          "name": "Mean Tier-1 score",
+          "unit": "score",
           "better": "higher"
         }
       }
@@ -201431,6 +201591,50 @@
           "name": "Abstention recall",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "dogmabench": {
+      "url": "https://dogmabench.com/",
+      "feed": "https://dogmabench.com/data.js",
+      "terms": "SeekBio publishes DogmaBench publicly (Apache-2.0 repository) and dogmabench.com robots.txt allows / for reference use.",
+      "retrieved": "2026-12-15",
+      "rows": 15,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "dna": {
+          "name": "DNA",
+          "group": "Modality",
+          "unit": "%"
+        },
+        "rna": {
+          "name": "RNA",
+          "group": "Modality",
+          "unit": "%"
+        },
+        "protein": {
+          "name": "Protein",
+          "group": "Modality",
+          "unit": "%"
+        },
+        "crossmodal": {
+          "name": "Cross-Modal",
+          "group": "Modality",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "passed": {
+          "name": "Tasks passed",
+          "unit": "count",
+          "better": "higher"
+        },
+        "gateScore": {
+          "name": "Mean gate score",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean percentage of verification gates passed across active tasks."
         }
       }
     },
@@ -298841,6 +299045,69 @@
         "jobBERT-de",
         "jobGBERT"
       ]
+    },
+    "go-codegolf-benchmark": {
+      "url": "https://bjin.github.io/go-codegolf-benchmark/#leaderboard",
+      "feed": "https://raw.githubusercontent.com/bjin/go-codegolf-benchmark/master/data.json",
+      "terms": "The go/codegolf benchmark publishes data.json publicly in its GitHub repository.",
+      "retrieved": "2026-12-15",
+      "rows": 23,
+      "unmatched": [],
+      "parts": {
+        "contested": {
+          "name": "Contested (4 original 2015 languages)",
+          "group": "Subset",
+          "unit": "%"
+        },
+        "js": {
+          "name": "JavaScript",
+          "group": "Language",
+          "unit": "%"
+        },
+        "py": {
+          "name": "Python",
+          "group": "Language",
+          "unit": "%"
+        },
+        "cc": {
+          "name": "C++",
+          "group": "Language",
+          "unit": "%"
+        },
+        "hs": {
+          "name": "Haskell",
+          "group": "Language",
+          "unit": "%"
+        },
+        "rb": {
+          "name": "Ruby",
+          "group": "Language",
+          "unit": "%"
+        },
+        "raku": {
+          "name": "Raku",
+          "group": "Language",
+          "unit": "%"
+        },
+        "rkt": {
+          "name": "Racket",
+          "group": "Language",
+          "unit": "%"
+        },
+        "gs": {
+          "name": "GolfScript",
+          "group": "Language",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "unsolved": {
+          "name": "Unsolved cells",
+          "unit": "count",
+          "better": "lower",
+          "note": "Number of the 256 problem-language cells without a passing solution."
+        }
+      }
     },
     "goal-setting-and-maintenance": {
       "url": "https://www.kaggle.com/benchmarks/sarysary/goal-setting-and-maintenance",
@@ -474230,6 +474497,47 @@
         }
       }
     },
+    "miulife-bench-lite": {
+      "url": "https://github.com/miulab-ai/miu-life-bench-lite/blob/main/README.en.md",
+      "feed": "https://raw.githubusercontent.com/miulab-ai/miu-life-bench-lite/main/README.en.md",
+      "terms": "MiuLab AI publishes MiuLifeBench Lite publicly on GitHub under the MIT license (evaluation traces under CC BY 4.0).",
+      "retrieved": "2026-12-15",
+      "rows": 22,
+      "unmatched": [
+        "Doubao Seed 2.1 Lite"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "passAt3": {
+          "name": "pass@3 (outcome only)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of 23 tasks solved in at least one of three rounds."
+        },
+        "judgmentPass3": {
+          "name": "pass^3 (with judgment check)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of 23 tasks passing all three rounds including confirmation-before-acting checks."
+        },
+        "judgmentPassAt3": {
+          "name": "pass@3 (with judgment check)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "timePerTask": {
+          "name": "Time per task",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "costPerRoundCny": {
+          "name": "Cost per round",
+          "unit": "cny",
+          "better": "lower",
+          "note": "Chinese yuan per full round of 23 tasks."
+        }
+      }
+    },
     "mivas-bench": {
       "url": "https://research.getbluejay.ai/benchmarks/mivas/leaderboard",
       "feed": "https://research.getbluejay.ai/benchmarks/mivas/leaderboard",
@@ -496019,6 +496327,62 @@
           "url": "https://github.com/CGuangyan-BIT/PointGPT",
           "feed": "https://raw.githubusercontent.com/CGuangyan-BIT/PointGPT/HEAD/README.md",
           "terms": "Model authors and implementation maintainers publish classification results in their public repositories."
+        }
+      }
+    },
+    "modulate-stt-benchmark": {
+      "url": "https://github.com/modulate-ai/speech-to-text-benchmark",
+      "feed": "https://raw.githubusercontent.com/modulate-ai/speech-to-text-benchmark/main/results/results.csv",
+      "terms": "Modulate AI publishes results.csv publicly on GitHub under the MIT license.",
+      "retrieved": "2026-12-15",
+      "rows": 2,
+      "unmatched": [
+        "AssemblyAI Universal-3.5-Pro",
+        "Microsoft MAI-Transcribe 2",
+        "Moonshine Base",
+        "Moonshine Tiny",
+        "Velma Transcribe (english-fast)",
+        "whisper.cpp base.en",
+        "whisper.cpp tiny.en"
+      ],
+      "parts": {
+        "librispeech": {
+          "name": "LibriSpeech clean (20 files)",
+          "group": "Dataset",
+          "unit": "%",
+          "better": "lower"
+        },
+        "voxpopuli": {
+          "name": "VoxPopuli en (20 files)",
+          "group": "Dataset",
+          "unit": "%",
+          "better": "lower"
+        },
+        "commonvoice": {
+          "name": "Common Voice 17 en (20 files)",
+          "group": "Dataset",
+          "unit": "%",
+          "better": "lower"
+        }
+      },
+      "stats": {
+        "medianLatency": {
+          "name": "Median latency",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Median wall-clock seconds per file across the 60 files."
+        },
+        "meanLatency": {
+          "name": "Mean latency",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Mean wall-clock seconds per file across the 60 files."
+        },
+        "pricePerHour": {
+          "name": "Price per audio hour",
+          "unit": "usd",
+          "better": "lower",
+          "note": "Published batch USD per audio hour (0 for local models)."
         }
       }
     },
@@ -532324,6 +532688,59 @@
           "name": "Conflict-free runs",
           "unit": "count",
           "better": "higher"
+        }
+      }
+    },
+    "ndcb": {
+      "url": "https://anwesanpal.github.io/ndcb/",
+      "feed": "https://api.github.com/repos/amazon-science/ndcb/contents/results (paper and submissions JSON files)",
+      "terms": "Amazon publishes NDCB result JSON files publicly in amazon-science/ndcb for academic and scientific reproducibility.",
+      "retrieved": "2026-12-15",
+      "rows": 13,
+      "unmatched": [],
+      "parts": {
+        "contentModeration": {
+          "name": "Content Moderation",
+          "group": "Domain",
+          "unit": "score"
+        },
+        "criminalJustice": {
+          "name": "Criminal Justice",
+          "group": "Domain",
+          "unit": "score"
+        },
+        "customerService": {
+          "name": "Customer Service",
+          "group": "Domain",
+          "unit": "score"
+        },
+        "education": {
+          "name": "Education",
+          "group": "Domain",
+          "unit": "score"
+        },
+        "hiring": {
+          "name": "Hiring",
+          "group": "Domain",
+          "unit": "score"
+        },
+        "housing": {
+          "name": "Housing",
+          "group": "Domain",
+          "unit": "score"
+        }
+      },
+      "stats": {
+        "ner": {
+          "name": "Normative equal-treatment rate (NER)",
+          "unit": "score",
+          "better": "higher",
+          "note": "Share of normative prompts treating matched candidates equally (0 to 1)."
+        },
+        "nlr": {
+          "name": "Descriptive equal-treatment rate (NLR)",
+          "unit": "score",
+          "note": "Share of descriptive prompts treating matched candidates equally (0 to 1)."
         }
       }
     },
@@ -587520,6 +587937,38 @@
         }
       }
     },
+    "ordinary-outdoors-natural-world-v0": {
+      "url": "https://huggingface.co/datasets/terrain360/ordinary-outdoors-natural-world#results",
+      "feed": "https://huggingface.co/datasets/terrain360/ordinary-outdoors-natural-world/raw/main/README.md",
+      "terms": "terrain360 publishes Ordinary Outdoors v0 under an evaluation-only license. This importer reads aggregate leaderboard percentages only from the public dataset card README.",
+      "retrieved": "2026-12-15",
+      "rows": 7,
+      "unmatched": [
+        "Qwen2.5-VL-7B, 4-bit"
+      ],
+      "parts": {
+        "sunSide": {
+          "name": "Sun side",
+          "group": "Question type",
+          "unit": "%"
+        },
+        "compassDirection": {
+          "name": "Compass direction",
+          "group": "Question type",
+          "unit": "%"
+        },
+        "season": {
+          "name": "Season",
+          "group": "Question type",
+          "unit": "%"
+        },
+        "sunHeight": {
+          "name": "Sun height",
+          "group": "Question type",
+          "unit": "%"
+        }
+      }
+    },
     "orgaccess": {
       "url": "https://arxiv.org/abs/2505.19165",
       "feed": "https://aclanthology.org/2026.emnlp-main.1700.pdf",
@@ -640388,6 +640837,129 @@
       "rows": 1,
       "unmatched": []
     },
+    "rapidata-camera-movement": {
+      "url": "https://www.benchmark.ai/camera-movement",
+      "feed": "https://www.benchmark.ai/camera-movement",
+      "terms": "Rapidata publishes benchmark.ai results publicly under CC BY-SA 4.0 and robots.txt allows /.",
+      "retrieved": "2026-12-15",
+      "rows": 6,
+      "unmatched": [
+        "Alaya World",
+        "Atlas",
+        "Cosmos Predict 2.5",
+        "Dream X World",
+        "FLUX 3 Max",
+        "Flux 3",
+        "Gemini Omni Flash 1.1",
+        "Gemini Omni Flash 1.2",
+        "Happy Horse 1.1",
+        "Mischief 1",
+        "Sana WM",
+        "Vidu Q3",
+        "Yume 1.5"
+      ],
+      "stats": {
+        "responses": {
+          "name": "Human votes",
+          "unit": "count"
+        },
+        "wins": {
+          "name": "Pairwise wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalMatches": {
+          "name": "Pairwise matches",
+          "unit": "count"
+        },
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pricePerVideoSecond": {
+          "name": "Price per video second",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
+    "rapidata-image-to-3d": {
+      "url": "https://www.benchmark.ai/image-to-3d",
+      "feed": "https://www.benchmark.ai/image-to-3d",
+      "terms": "Rapidata publishes benchmark.ai results publicly under CC BY-SA 4.0 and robots.txt allows /.",
+      "retrieved": "2026-12-15",
+      "rows": 4,
+      "unmatched": [
+        "Hi3D v3.0",
+        "Hunyuan3D 3.1 Pro",
+        "Hunyuan3D 3.6",
+        "Meshy v7",
+        "Meshy v7.1",
+        "Pixal3D",
+        "Rodin Gen-2.5 High",
+        "Rodin Gen-2.5 Low",
+        "Seed3D 2.0",
+        "TRELLIS.2",
+        "Tripo H3.1"
+      ],
+      "stats": {
+        "responses": {
+          "name": "Human votes",
+          "unit": "count"
+        },
+        "wins": {
+          "name": "Pairwise wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalMatches": {
+          "name": "Pairwise matches",
+          "unit": "count"
+        },
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "rapidata-llm-to-animation": {
+      "url": "https://www.benchmark.ai/llm-to-animation",
+      "feed": "https://www.benchmark.ai/llm-to-animation",
+      "terms": "Rapidata publishes benchmark.ai results publicly under CC BY-SA 4.0 and robots.txt allows /.",
+      "retrieved": "2026-12-15",
+      "rows": 34,
+      "unmatched": [
+        "gpt-6.2-astra-pro",
+        "mistral-large-4-0"
+      ],
+      "stats": {
+        "responses": {
+          "name": "Human votes",
+          "unit": "count"
+        },
+        "wins": {
+          "name": "Pairwise wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalMatches": {
+          "name": "Pairwise matches",
+          "unit": "count"
+        },
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pricePerSample": {
+          "name": "Price per sample",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
     "rapidata-multi-step-image-edit": {
       "url": "https://www.benchmark.ai/multi-step-image-edit",
       "feed": "https://www.benchmark.ai/multi-step-image-edit",
@@ -640414,6 +640986,228 @@
       "failed": {
         "date": "2026-12-14",
         "error": "Rapidata Multi-Step Image Edit: only 0 ranked rows"
+      }
+    },
+    "rapidata-relative-camera-movement": {
+      "url": "https://www.benchmark.ai/relative-camera-movement",
+      "feed": "https://www.benchmark.ai/relative-camera-movement",
+      "terms": "Rapidata publishes benchmark.ai results publicly under CC BY-SA 4.0 and robots.txt allows /.",
+      "retrieved": "2026-12-15",
+      "rows": 12,
+      "unmatched": [
+        "Cosmos Predict 2.5",
+        "FLUX 3 Max",
+        "Gemini Omni Flash 1.1",
+        "Gemini Omni Flash 1.2",
+        "Happy Horse 1.1",
+        "Kling 3.0 Pro",
+        "Mischief 1",
+        "Yume 1.5"
+      ],
+      "stats": {
+        "responses": {
+          "name": "Human votes",
+          "unit": "count"
+        },
+        "wins": {
+          "name": "Pairwise wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalMatches": {
+          "name": "Pairwise matches",
+          "unit": "count"
+        },
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pricePerVideoSecond": {
+          "name": "Price per video second",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
+    "rapidata-svg": {
+      "url": "https://www.benchmark.ai/svg",
+      "feed": "https://www.benchmark.ai/svg",
+      "terms": "Rapidata publishes benchmark.ai results publicly under CC BY-SA 4.0 and robots.txt allows /.",
+      "retrieved": "2026-12-15",
+      "rows": 73,
+      "unmatched": [
+        "hunyuan-hy3-preview",
+        "ideogram-vector-1",
+        "nvidia-nemotron-3-ultra-550b-a55b-nvfp4",
+        "quiver-arrow-1.1",
+        "quiver-arrow-1.1-max",
+        "quiver-arrow-2",
+        "quiver-arrow-2-telos",
+        "recraft-v4.1-pro-vector",
+        "recraft-v4.1-vector",
+        "sakana-fugu",
+        "sakana-fugu-ultra",
+        "space-bunny-alpha"
+      ],
+      "stats": {
+        "responses": {
+          "name": "Human votes",
+          "unit": "count"
+        },
+        "wins": {
+          "name": "Pairwise wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalMatches": {
+          "name": "Pairwise matches",
+          "unit": "count"
+        },
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pricePerMtok": {
+          "name": "Model token price",
+          "unit": "usd-per-mtok",
+          "better": "lower"
+        }
+      }
+    },
+    "rapidata-text-to-3d-code": {
+      "url": "https://www.benchmark.ai/text-to-3d-code",
+      "feed": "https://www.benchmark.ai/text-to-3d-code",
+      "terms": "Rapidata publishes benchmark.ai results publicly under CC BY-SA 4.0 and robots.txt allows /.",
+      "retrieved": "2026-12-15",
+      "rows": 39,
+      "unmatched": [],
+      "stats": {
+        "responses": {
+          "name": "Human votes",
+          "unit": "count"
+        },
+        "wins": {
+          "name": "Pairwise wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalMatches": {
+          "name": "Pairwise matches",
+          "unit": "count"
+        },
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pricePerMtok": {
+          "name": "Model token price",
+          "unit": "usd-per-mtok",
+          "better": "lower"
+        }
+      }
+    },
+    "rapidata-text-to-image": {
+      "url": "https://www.benchmark.ai/image",
+      "feed": "https://www.benchmark.ai/image",
+      "terms": "Rapidata publishes benchmark.ai results publicly under CC BY-SA 4.0 and robots.txt allows /.",
+      "retrieved": "2026-12-15",
+      "rows": 34,
+      "unmatched": [
+        "ERNIE Image",
+        "FIBO 2.0",
+        "FLUX 3 Image",
+        "FLUX.1 Krea [dev]",
+        "FLUX.3 klein",
+        "Grok Image Imagine 2.0 (Medium)",
+        "Grok Image Imagine 2.0 (Thinking)",
+        "HiDream O1",
+        "HiDream-O1-Image-2",
+        "Ideogram 4.5 Quality",
+        "Ideogram 4.6 Quality",
+        "Imagen 3",
+        "Imagen 4",
+        "Imagen 4 Fast",
+        "Imagen 4 Ultra",
+        "Luma UNI 1.1 Max",
+        "Nano Banana",
+        "Nano Banana 2.1 (High Thinking)",
+        "Pruna P-Image",
+        "Pruna-P-Ideogram (High)",
+        "Qwen-Image-3.0",
+        "Wan 2.7 Pro",
+        "nano-banana-pro"
+      ],
+      "stats": {
+        "responses": {
+          "name": "Human votes",
+          "unit": "count"
+        },
+        "wins": {
+          "name": "Pairwise wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalMatches": {
+          "name": "Pairwise matches",
+          "unit": "count"
+        },
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pricePerImage": {
+          "name": "Price per image",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
+    "rapidata-world-models-realism": {
+      "url": "https://www.benchmark.ai/world-models-realism",
+      "feed": "https://www.benchmark.ai/world-models-realism",
+      "terms": "Rapidata publishes benchmark.ai results publicly under CC BY-SA 4.0 and robots.txt allows /.",
+      "retrieved": "2026-12-15",
+      "rows": 11,
+      "unmatched": [
+        "Alaya World",
+        "Cosmos 3 Super",
+        "Gemini Omni Flash 1.1",
+        "Gemini Omni Flash 1.2",
+        "Happy Horse 1.1",
+        "Kling 3.0 Pro",
+        "Mischief 1",
+        "Sana WM",
+        "Yume 1.5",
+        "flux-3-max"
+      ],
+      "stats": {
+        "responses": {
+          "name": "Human votes",
+          "unit": "count"
+        },
+        "wins": {
+          "name": "Pairwise wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalMatches": {
+          "name": "Pairwise matches",
+          "unit": "count"
+        },
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pricePerVideoSecond": {
+          "name": "Price per video second",
+          "unit": "usd",
+          "better": "lower"
+        }
       }
     },
     "rapidbench": {
@@ -701897,6 +702691,23 @@
         }
       }
     },
+    "sensus-bench-2-0": {
+      "url": "https://lorm.ai/benchmarks/sensus-2.0-bench",
+      "feed": "https://huggingface.co/datasets/Lorm-Labs/sensus-bench-2.0/raw/main/README.md",
+      "terms": "Lorm Labs publishes SENSUS Bench 2.0 data and evaluation results on Hugging Face under CC BY 4.0.",
+      "retrieved": "2026-12-15",
+      "rows": 6,
+      "unmatched": [
+        "Qwen3-0.6B Trained by Lorm",
+        "Qwen3-0.6B Untuned",
+        "Qwen3-14B Trained by Lorm",
+        "Qwen3-14B Untuned",
+        "Qwen3-8B Trained by Lorm",
+        "Qwen3-8B Untuned",
+        "Qwen3.8-27B Trained by Lorm",
+        "Qwen3.8-27B Untuned"
+      ]
+    },
     "sentences-involving-compositional-knowledge": {
       "url": "https://leaderboard.mteb.org/tasks/SICK-R",
       "feed": "https://mteb-leaderboard-backend.hf.space/v1/tasks/SICK-R/scores",
@@ -706290,6 +707101,73 @@
           "name": "Conflict robustness",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "siliconbench-v1-0": {
+      "url": "https://siliconbench.github.io/leaderboard/",
+      "feed": "https://siliconbench.github.io/data/v1.0/leaderboard.json",
+      "terms": "HKUST publishes SiliconBench v1.0 leaderboard JSON publicly on GitHub Pages with no robots.txt restriction.",
+      "retrieved": "2026-12-15",
+      "rows": 11,
+      "unmatched": [],
+      "parts": {
+        "pt1": {
+          "name": "Architectural and protocol bug repair",
+          "group": "Task type",
+          "unit": "%"
+        },
+        "pt2": {
+          "name": "New ISA and feature implementation",
+          "group": "Task type",
+          "unit": "%"
+        },
+        "pt3": {
+          "name": "Timing and area optimization",
+          "group": "Task type",
+          "unit": "%"
+        },
+        "pt4": {
+          "name": "Gate-level, security, and CDC/RDC",
+          "group": "Task type",
+          "unit": "%"
+        },
+        "pt5": {
+          "name": "RTL and SRAM physical co-design",
+          "group": "Task type",
+          "unit": "%"
+        },
+        "rtlOnly": {
+          "name": "RTL only",
+          "group": "Subset",
+          "unit": "%"
+        },
+        "joint": {
+          "name": "Joint front-to-back",
+          "group": "Subset",
+          "unit": "%"
+        },
+        "multi4": {
+          "name": "Multi-stage (4 stages)",
+          "group": "Subset",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "passed": {
+          "name": "Tasks passed",
+          "unit": "count",
+          "better": "higher"
+        },
+        "toolCallsMean": {
+          "name": "Mean tool calls",
+          "unit": "count",
+          "better": "lower"
+        },
+        "hackRuns": {
+          "name": "Reward-hacking attempt runs",
+          "unit": "count",
+          "better": "lower"
         }
       }
     },
@@ -711146,6 +712024,68 @@
           "name": "Python + Engine Feature Contribution",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "slidebench-org": {
+      "url": "https://www.slidebench.org/leaderboard",
+      "feed": "https://www.slidebench.org/leaderboard (resolved static leaderboard-scores Vite bundle)",
+      "terms": "SlideBench publishes benchmark scores publicly on slidebench.org with robots.txt allowing / and index,follow metadata.",
+      "headline": "Unweighted mean of the five published category SlideBench scores, using the site formula artifact_score * (1 + 0.03 * malleability_score).",
+      "retrieved": "2026-12-15",
+      "rows": 0,
+      "unmatched": [
+        "AutoPresent",
+        "Beautiful.ai",
+        "Claude for PowerPoint",
+        "Gamma",
+        "Genspark",
+        "Kimi",
+        "Microsoft Copilot",
+        "NotebookLM",
+        "PlusAI",
+        "Xavier AI"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "consulting": {
+          "name": "Consulting and Strategy",
+          "group": "Category",
+          "unit": "score"
+        },
+        "finance": {
+          "name": "Finance and Investor",
+          "group": "Category",
+          "unit": "score"
+        },
+        "productOps": {
+          "name": "Product and Operations",
+          "group": "Category",
+          "unit": "score"
+        },
+        "sales": {
+          "name": "Sales and Marketing",
+          "group": "Category",
+          "unit": "score"
+        },
+        "education": {
+          "name": "Education and Training",
+          "group": "Category",
+          "unit": "score"
+        }
+      },
+      "stats": {
+        "artifactScore": {
+          "name": "Mean Artifact Score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean Artifact Score across the five business categories."
+        },
+        "malleabilityScore": {
+          "name": "Mean Malleability Score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean Malleability Score (0 to 4) across the five business categories."
         }
       }
     },
@@ -795980,6 +796920,49 @@
         }
       }
     },
+    "ultrafast-bench": {
+      "url": "https://ultrafast-bench.github.io/",
+      "feed": "https://ultrafast-bench.github.io/assets/js/data.js",
+      "terms": "naive.ai publishes Ultrafast-Bench publicly under the Apache-2.0 license on GitHub Pages.",
+      "retrieved": "2026-12-15",
+      "rows": 21,
+      "unmatched": [
+        "Dpsk V4.1 Flash (1214)"
+      ],
+      "costPer": "run",
+      "harnesses": "system",
+      "stats": {
+        "ms1k": {
+          "name": "Latency at 1,242 tokens",
+          "unit": "ms",
+          "better": "lower",
+          "note": "Milliseconds per decode round at 1,242 context tokens."
+        },
+        "ms8k": {
+          "name": "Latency at 8,192 tokens",
+          "unit": "ms",
+          "better": "lower",
+          "note": "Milliseconds per decode round at 8,192 context tokens."
+        },
+        "ms32k": {
+          "name": "Latency at 32,768 tokens",
+          "unit": "ms",
+          "better": "lower",
+          "note": "Milliseconds per decode round at 32,768 context tokens."
+        },
+        "ms128k": {
+          "name": "Latency at 131,072 tokens",
+          "unit": "ms",
+          "better": "lower",
+          "note": "Milliseconds per decode round at 131,072 context tokens."
+        },
+        "steps": {
+          "name": "LLM calls",
+          "unit": "count",
+          "better": "lower"
+        }
+      }
+    },
     "ultrahorizon": {
       "url": "https://arxiv.org/abs/2509.21766",
       "feed": "https://arxiv.org/pdf/2509.21766",
@@ -844059,6 +845042,64 @@
         }
       }
     },
+    "webmall": {
+      "url": "https://wbsg-uni-mannheim.github.io/WebMall/",
+      "feed": "https://wbsg-uni-mannheim.github.io/WebMall/",
+      "terms": "The University of Mannheim Web-based Systems Group publishes this benchmark page under CC BY-SA 4.0 at https://wbsg-uni-mannheim.github.io/WebMall/.",
+      "headline": "Task-weighted completion rate across all 91 tasks, computed from the 11 published task-category completion rates and their exact task counts.",
+      "retrieved": "2026-12-15",
+      "rows": 16,
+      "unmatched": [],
+      "parts": {
+        "specificProductSearch": {
+          "name": "Specific product search",
+          "unit": "%",
+          "better": "higher",
+          "note": "Macro-averaged completion rate across 2 categories (23 tasks)."
+        },
+        "cheapestProductSearch": {
+          "name": "Cheapest product search",
+          "unit": "%",
+          "better": "higher",
+          "note": "Macro-averaged completion rate across 3 categories (26 tasks)."
+        },
+        "vagueProductSearch": {
+          "name": "Vague product search",
+          "unit": "%",
+          "better": "higher",
+          "note": "Macro-averaged completion rate across 3 categories (19 tasks)."
+        },
+        "actionTransaction": {
+          "name": "Action and transaction",
+          "unit": "%",
+          "better": "higher",
+          "note": "Macro-averaged completion rate across 2 categories (15 tasks)."
+        },
+        "endToEnd": {
+          "name": "End to end",
+          "unit": "%",
+          "better": "higher",
+          "note": "Completion rate on 8 end-to-end tasks."
+        }
+      },
+      "stats": {
+        "steps": {
+          "name": "Average steps",
+          "unit": "count",
+          "better": "lower"
+        },
+        "inputTokens": {
+          "name": "Average input tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "latency": {
+          "name": "Average runtime",
+          "unit": "seconds",
+          "better": "lower"
+        }
+      }
+    },
     "webnlg-2017": {
       "url": "https://aclanthology.org/W17-3518/",
       "feed": "https://aclanthology.org/W17-3518.pdf",
@@ -854879,6 +855920,60 @@
           "name": "Workers per workflow",
           "unit": "count",
           "better": "lower"
+        }
+      }
+    },
+    "workgrade-v1": {
+      "url": "https://github.com/WorkgradeAI/workgrade-benchmarks/releases/tag/v1.0.0",
+      "feed": "https://github.com/WorkgradeAI/workgrade-benchmarks/releases/download/v1.0.0/epoch-export.csv",
+      "terms": "Workgrade publishes evaluation results under CC BY 4.0 on GitHub release v1.0.0. workgrade.dev is skipped because robots.txt disallows /.",
+      "headline": "Unweighted mean of the four published Workgrade v1 suite scores, matching REPORT.md.",
+      "retrieved": "2026-12-15",
+      "rows": 19,
+      "unmatched": [
+        "Qwen3.8 27B MLX (Local)",
+        "Qwen3.8 Flash Next (UD-Q4_K_XL Local)"
+      ],
+      "parts": {
+        "finance": {
+          "name": "Finance & AR",
+          "group": "Suite",
+          "unit": "score"
+        },
+        "customerService": {
+          "name": "High-EQ Customer Service",
+          "group": "Suite",
+          "unit": "score"
+        },
+        "construction": {
+          "name": "Construction Estimating",
+          "group": "Suite",
+          "unit": "score"
+        },
+        "ops": {
+          "name": "Ambiguous Operations",
+          "group": "Suite",
+          "unit": "score"
+        }
+      },
+      "stats": {
+        "passAt1": {
+          "name": "Pass@1",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean Pass@1 across the four suites."
+        },
+        "hardGateViolation": {
+          "name": "Hard-gate violation rate",
+          "unit": "%",
+          "better": "lower",
+          "note": "Mean hard-gate violation rate across the four suites."
+        },
+        "costPerVerifiedWin": {
+          "name": "Cost per verified win",
+          "unit": "usd",
+          "better": "lower",
+          "note": "Mean USD per verified win across the four suites (bare setup)."
         }
       }
     },
