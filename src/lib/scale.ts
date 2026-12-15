@@ -71,3 +71,13 @@ export const round = (v: number, p = 1) => Math.round(v * 10 ** p) / 10 ** p;
 export function yearLines(positions: string[], color = 'var(--grid)'): string {
   return positions.map((p) => `linear-gradient(${color}, ${color}) ${p} 0 / 1px 100% no-repeat`).join(', ');
 }
+
+/**
+ * A shared strip hands over at the release of the next version on that strip. The catalog can also
+ * contain variants without a row in this view. Their release dates must not cut a leader short.
+ * A late first score leaves a real gap after release. Use it as the boundary only for undated versions.
+ */
+export function versionWindows(versions: readonly { released?: string; firstScore: string }[]) {
+  const dates = versions.map(({ released, firstScore }) => (released ? `${released.slice(0, 7)}-01` : firstScore));
+  return dates.map((release, i) => ({ release, until: dates[i + 1] ?? '9999-12-31' }));
+}
