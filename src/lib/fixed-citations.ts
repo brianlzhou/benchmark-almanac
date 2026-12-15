@@ -366,6 +366,7 @@ export const reportSources = new Map<string, string>([
   ['vlair-vals', 'https://www.vals.ai/industry-reports/vlair-2-27-25'],
   ['voice-agent-llm-benchmark-hamming', 'https://hamming.ai/blog/voice-agent-llm-benchmark'],
   ['votingfacts', 'https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models'],
+  ['webgames-150', 'https://github.com/convergence-ai/webgames/blob/309866f64642b864414ca2c7ff956e59e01d3317/README.md#results'],
   ['webvision-challenge-2017', 'https://data.vision.ee.ethz.ch/cvl/webvision/2017/challenge_results.html'],
   ['where-did-my-data-go', 'https://dev.to/olgabraginskaya/where-did-my-data-go-benchmarking-llms-as-data-pipeline-detectives-21kd'],
   ['wildchat', 'https://cdn.openai.com/o1-system-card.pdf'],
