@@ -1,4 +1,5 @@
 // Helpers shared by the data scripts. No dependencies: Node 22.23.4 or later runs these files directly.
+import { pausedURL } from '../../src/lib/source-pauses.ts';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -107,6 +108,7 @@ function blockedBy(res: Response): string {
 }
 
 async function fetchBody<T>(url: string, init: RequestInit, tries: number, timeoutMs: number, read: (res: Response) => Promise<T>): Promise<T> {
+  if (pausedURL(url)) throw new Error('Automated reads paused pending permission');
   let last: unknown;
   for (let i = 0; i < tries; i++) {
     try {

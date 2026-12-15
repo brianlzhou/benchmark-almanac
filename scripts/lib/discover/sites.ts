@@ -24,6 +24,7 @@
 // Left out: code, paper, dataset and social hosts (other readers cover them), news sites and giant docs sites (their
 // sitemaps list hundreds of thousands of pages), and sites whose terms forbid automated reading: OpenAI, Anthropic,
 // Meta, DeepSeek, Moonshot, Artificial Analysis, Scale and Kaggle.
+import { pausedHost } from '../../../src/lib/source-pauses.ts';
 import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -174,7 +175,7 @@ export function buildCatalogSites(
             if (!author || !b.org) continue;
             authors.add(author);
           }
-          if (!SKIP_HOSTS.test(h)) hosts.add(h);
+          if (!SKIP_HOSTS.test(h) && !pausedHost(h)) hosts.add(h);
         } catch {
           // a malformed link names no site
         }
@@ -230,7 +231,7 @@ export function buildCatalogSites(
   // Merge curated allowlist, keeping higher record counts when already cataloged.
   for (const seed of seeds) {
     const host = seed.host.toLowerCase().replace(/^www\./, '');
-    if (SKIP_HOSTS.test(host)) continue;
+    if (SKIP_HOSTS.test(host) || pausedHost(host)) continue;
     const root = rootDomain(host);
     const rootRecords = rootCount.get(root) ?? 0;
     const existing = byHost.get(host);

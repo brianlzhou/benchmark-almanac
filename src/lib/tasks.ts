@@ -5,6 +5,7 @@
 // This file imports no data, so the page (through src/lib/data.ts) and a plain Node script (reading the JSON
 // files) can both call `openTasks` with the same records.
 
+import { pausedBoard, pausedURL } from './source-pauses.ts';
 import { REPO } from './criteria.ts';
 import type { Benchmark, Model } from './types.ts';
 
@@ -70,6 +71,8 @@ export interface AuditFind {
 }
 
 export interface TaskBoard {
+  url?: string;
+  feed?: string;
   retrieved?: string | null;
   static?: 'paper';
   sources?: Record<string, unknown>;
@@ -154,7 +157,7 @@ export function brokenBoards(
 ): Map<string, BrokenBoard> {
   const count = new Map<string, number>();
   for (const b of Object.values(boards)) {
-    if (b.retrieved && !b.local && !isStaticPaper(b)) {
+    if (b.retrieved && !b.local && !isStaticPaper(b) && !pausedBoard(b)) {
       count.set(b.retrieved, (count.get(b.retrieved) ?? 0) + 1);
     }
   }
@@ -163,6 +166,7 @@ export function brokenBoards(
   const asOf = boardsRetrieved && (!full || boardsRetrieved > full) ? boardsRetrieved : full;
   const out = new Map<string, BrokenBoard>();
   for (const [id, b] of Object.entries(boards)) {
+    if (pausedBoard(b)) continue;
     if (b.failed) {
       out.set(id, { date: b.failed.date, error: b.failed.error, ...(b.local ? { local: true as const } : {}) });
     } else if (b.local) {
@@ -305,7 +309,7 @@ export function openTasks(input: TaskInput): TaskGroup[] {
 
   // 8. official leaderboards we link but don't read yet
   const importer = benchmarks
-    .filter((b) => b.links?.leaderboard && !NO_IMPORT.test(b.links.leaderboard) && !read(b.id) && !input.unread?.[b.id])
+    .filter((b) => b.links?.leaderboard && !pausedURL(b.links.leaderboard) && !NO_IMPORT.test(b.links.leaderboard) && !read(b.id) && !input.unread?.[b.id])
     .map((b) => ({
       ...bench('importer', b, nLabs(b.id) ? `${nLabs(b.id)} ${nLabs(b.id) === 1 ? 'lab reports' : 'labs report'} it. We link its leaderboard but don't read it.` : 'We link its leaderboard but don\'t read it.', GUIDE, undefined, { label: 'Leaderboard', url: b.links!.leaderboard! }),
       file: `scripts/leaderboards/${b.id}.ts`,
