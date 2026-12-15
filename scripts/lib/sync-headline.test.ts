@@ -1,4 +1,4 @@
-import { test } from 'node:test';
+import { test, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { ROOT } from './util.ts';
 
-test('a scoring rule from a feed changes only with its rows', (t) => {
+function fixture(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'almanac-headline-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const dir of ['data/scores', 'scripts/lib', 'scripts/leaderboards', 'src/lib']) mkdirSync(join(root, dir), { recursive: true });
@@ -21,6 +21,11 @@ test('a scoring rule from a feed changes only with its rows', (t) => {
   const read = (file: string) => JSON.parse(readFileSync(join(root, 'data/scores', file + '.json'), 'utf8'));
   put('data/benchmarks.json', '[{"id":"dynamic"},{"id":"fixed"}]');
   put('data/models.json', '[{"id":"example","name":"Example"}]');
+  return { root, put, read };
+}
+
+test('a scoring rule from a feed changes only with its rows', (t) => {
+  const { root, put, read } = fixture(t);
   put('scripts/leaderboards/dynamic.ts', `export default {
     benchmark: 'dynamic', headlineFromFeed: true,
     async fetch() {
@@ -67,5 +72,44 @@ test('a scoring rule from a feed changes only with its rows', (t) => {
     if (args[0] === '--only') assert.deepEqual(after, stored);
     assert.deepEqual(after.boards.dynamic, stored.boards.dynamic);
     assert.deepEqual(read('rows/d'), shard);
+  }
+});
+
+test('only an exact replay of both row sets clears a pinned capture failure', (t) => {
+  const { root, put, read } = fixture(t);
+  const url = 'https://example.org/archive/2025-01-01';
+  put('scripts/leaderboards/fixed.ts', `const url = ${JSON.stringify(url)};
+    const mode = process.env.TEST_REPLAY;
+    const archived = { url: mode === 'different' ? url + '/other' : url, date: '2025-01-01' };
+    export default {
+      benchmark: 'fixed', url, feed: archived.url, static: 'paper',
+      archived: mode === 'fallback' ? undefined : archived,
+      async fetch() {
+        if (mode === 'offline') throw new Error('unavailable');
+        if (mode === 'fallback') this.archived = archived;
+        return [
+          {model: 'Example', score: mode === 'matched' ? 2 : 1},
+          {model: 'Unlisted example', score: mode === 'unlisted' ? 4 : 3},
+        ];
+      }
+    };`);
+  function replay(mode: string, status: number) {
+    const result = spawnSync(process.execPath, ['scripts/sync-leaderboards.ts', '--only', 'fixed'], {
+      cwd: root, env: { ...process.env, TEST_REPLAY: mode }, encoding: 'utf8',
+    });
+    assert.equal(result.status, status, result.stdout + result.stderr);
+    return read('leaderboards').boards.fixed;
+  }
+  const board = replay('initial', 0);
+  assert.equal(board.feed, url);
+  assert.equal(board.retrieved, '2025-01-01');
+  const shard = read('rows/f');
+  assert.equal(shard.rows.length, 1);
+  assert.equal(shard.others.length, 1);
+  for (const mode of ['offline', 'matched', 'unlisted', 'different', 'fallback']) {
+    assert.ok(replay(mode, 1).failed, mode);
+    assert.deepEqual(read('rows/f'), shard);
+    assert.deepEqual(replay('restored', 0), board);
+    assert.deepEqual(read('rows/f'), shard);
   }
 });

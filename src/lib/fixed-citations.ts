@@ -134,6 +134,7 @@ export const reportSources = new Map<string, string>([
   ['healthbench-hard-hallucinations', 'https://cdn.openai.com/gpt-5-system-card.pdf'],
   ['hle-verified', 'https://deepmind.google/models/model-cards/gemini-3-8-flash/'],
   ['holstep', 'https://github.com/pfnet-research/chainer-formulanet#results'],
+  ['honeybench-v0-2-2', 'https://web.archive.org/web/20261212081418id_/https://goodhartlabs.com/honeybench'],
   ['honor-of-kings-bug-ai-root-cause-tencent', 'https://hunyuan.tencent.com/research/hy4'],
   ['honor-of-kings-game-configuration-tencent', 'https://hunyuan.tencent.com/research/hy4'],
   ['human-eval-llm-leaderboard', 'https://huggingface.co/spaces/HuggingFaceH4/human_eval_llm_leaderboard'],
