@@ -555247,10 +555247,11 @@
       }
     },
     "omi-medical-speech-benchmark": {
-      "url": "https://omi.health/research/stt-benchmark",
-      "feed": "https://omi.health/research/stt-benchmark",
-      "terms": "Public maker results. The source robots.txt permits this public path or is absent. No additional restriction on reading these results is stated.",
-      "retrieved": "2026-12-09",
+      "url": "https://omi.health/benchmark/2026-10/",
+      "feed": "https://omi.health/benchmark/2026-10/",
+      "terms": "Omi Health publishes its October 2026 results in the benchmark archive.",
+      "headline": "Medical word error rate covers 2,872 reference words. The archive omits the retired Flash model, whose batch result comes from the November update.",
+      "retrieved": "2026-12-15",
       "rows": 10,
       "unmatched": [
         "Amazon Transcribe Medical",
@@ -555276,7 +555277,7 @@
       ],
       "stats": {
         "latency": {
-          "name": "Latency",
+          "name": "Median latency",
           "unit": "seconds",
           "better": "lower"
         },
@@ -555285,9 +555286,18 @@
           "unit": "seconds",
           "better": "lower"
         },
+        "timingSamples": {
+          "name": "Clips with timing results",
+          "unit": "count"
+        },
         "wer": {
           "name": "Word error rate",
           "unit": "%",
+          "better": "lower"
+        },
+        "medicalWordErrors": {
+          "name": "Medical word errors",
+          "unit": "count",
           "better": "lower"
         },
         "drugErrors": {
@@ -555295,15 +555305,192 @@
           "unit": "%",
           "better": "lower"
         },
+        "drugErrorCount": {
+          "name": "Drug errors in 442 mentions",
+          "unit": "count",
+          "better": "lower"
+        },
+        "doseMatchRate": {
+          "name": "Dose and unit match rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "doseMatches": {
+          "name": "Matches in 94 doses",
+          "unit": "count",
+          "better": "higher"
+        },
+        "doseErrorRate": {
+          "name": "Dose and unit error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "doseErrors": {
+          "name": "Errors in 94 doses",
+          "unit": "count",
+          "better": "lower"
+        },
+        "dosePrecision": {
+          "name": "Dose precision",
+          "unit": "%",
+          "better": "higher"
+        },
         "doseF1": {
           "name": "Dose F1",
           "unit": "%",
           "better": "higher"
         }
+      }
+    },
+    "omi-medical-speech-benchmark-2026-12": {
+      "url": "https://omi.health/benchmark",
+      "feed": "https://omi.health/js/bench-data.js?v=2026-12-10a",
+      "terms": "Omi Health publishes the December 2026 benchmark and its data file on the public benchmark page.",
+      "headline": "The board opens on overall word error rate. Omi pools word counts across 10.8 hours of recordings. Batch and realtime results use different timing rules.",
+      "retrieved": "2026-12-15",
+      "rows": 3,
+      "unmatched": [
+        "AssemblyAI 3.7",
+        "Deepgram Nova-3 Medical",
+        "ElevenLabs Scribe v3",
+        "Microsoft MAI-Transcribe 2",
+        "Microsoft MAI-Transcribe 2.5",
+        "Mistral Voxtral Realtime",
+        "Mistral Voxtral Small",
+        "Omi Medical 2",
+        "OpenAI GPT Transcribe (realtime model unspecified)",
+        "Reson8 Rumble-2",
+        "Soniox v6",
+        "Speechmatics Medical"
+      ],
+      "parts": {
+        "conversations_wer": {
+          "name": "Conversations (word error rate)",
+          "group": "Word error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "dictation_wer": {
+          "name": "Dictation (word error rate)",
+          "group": "Word error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "speech_wer": {
+          "name": "Clinical speech (word error rate)",
+          "group": "Word error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "conversations_mwer": {
+          "name": "Conversations (medical term error rate)",
+          "group": "Medical term error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "dictation_mwer": {
+          "name": "Dictation (medical term error rate)",
+          "group": "Medical term error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "speech_mwer": {
+          "name": "Clinical speech (medical term error rate)",
+          "group": "Medical term error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "conversations_drug": {
+          "name": "Conversations (drug-name error rate)",
+          "group": "Drug-name error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "dictation_drug": {
+          "name": "Dictation (drug-name error rate)",
+          "group": "Drug-name error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "speech_drug": {
+          "name": "Clinical speech (drug-name error rate)",
+          "group": "Drug-name error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "conversations_numunit": {
+          "name": "Conversations (missed numbers with units)",
+          "group": "Missed numbers with units",
+          "unit": "%",
+          "better": "lower"
+        },
+        "dictation_numunit": {
+          "name": "Dictation (missed numbers with units)",
+          "group": "Missed numbers with units",
+          "unit": "%",
+          "better": "lower"
+        },
+        "speech_numunit": {
+          "name": "Clinical speech (missed numbers with units)",
+          "group": "Missed numbers with units",
+          "unit": "%",
+          "better": "lower"
+        },
+        "conversations_dose": {
+          "name": "Conversations (dose error rate)",
+          "group": "Dose error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "dictation_dose": {
+          "name": "Dictation (dose error rate)",
+          "group": "Dose error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "speech_dose": {
+          "name": "Clinical speech (dose error rate)",
+          "group": "Dose error rate",
+          "unit": "%",
+          "better": "lower"
+        }
       },
-      "failed": {
-        "date": "2026-12-14",
-        "error": "Paper table changed: only 0 rows"
+      "stats": {
+        "latency": {
+          "name": "Median latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "latencyP95": {
+          "name": "95th percentile latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "throughput": {
+          "name": "Batch speed relative to real time",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "mwer": {
+          "name": "Medical term error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "drug": {
+          "name": "Drug-name error rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "numunit": {
+          "name": "Missed numbers with units",
+          "unit": "%",
+          "better": "lower"
+        },
+        "dose": {
+          "name": "Dose error rate",
+          "unit": "%",
+          "better": "lower"
+        }
       }
     },
     "omi-soap-note-safety": {

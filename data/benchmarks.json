@@ -207860,8 +207860,39 @@
     "added": "2026-11-19"
   },
   {
+    "id": "omi-medical-speech-benchmark-2026-12",
+    "name": "Medical Speech-to-Text Benchmark (December 2026)",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Speech models transcribe 10.8 hours of clinical audio. Omi pools word errors across conversations, dictation and clinical speech. The board separates batch and realtime transcription.",
+    "org": "Omi Health",
+    "released": "2026-12-10",
+    "links": {
+      "site": "https://omi.health/benchmark",
+      "leaderboard": "https://omi.health/benchmark"
+    },
+    "access": "private",
+    "note": "The December edition changes the audio set and ranks models by overall word error rate. October used medical word error rate. Omi publishes error rates for each use case and speed for a subset of models. Omi sells a model on the board.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Word error rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://omi.health/benchmark",
+      "https://omi.health/feed.xml",
+      "https://omi.health/js/bench-data.js?v=2026-12-10a",
+      "https://omi.health/medical-2/"
+    ],
+    "added": "2026-12-15",
+    "family": "omi-medical-speech-benchmark",
+    "version": "2026-12"
+  },
+  {
     "id": "omi-medical-speech-benchmark",
-    "name": "Medical Speech-to-Text Benchmark",
+    "name": "Medical Speech-to-Text Benchmark (October 2026)",
     "aliases": [
       "Omi Medical STT Benchmark"
     ],
@@ -207874,18 +207905,24 @@
     "org": "Omi Health",
     "released": "2026-09",
     "links": {
-      "site": "https://omi.health/research/stt-benchmark",
-      "leaderboard": "https://omi.health/research/stt-benchmark"
+      "site": "https://omi.health/benchmark/2026-10/",
+      "leaderboard": "https://omi.health/benchmark/2026-10/"
     },
     "access": "private",
-    "note": "The October edition extends the September 2026 benchmark. Accuracy uses 7.2 hours of audio, while timing uses 200 short clips. Failed timing attempts are excluded. The maker also sells a model on the board, and these scores do not establish clinical safety.",
+    "note": "The October edition extends the September 2026 benchmark. Omi timed up to 200 clips per model and excluded failed attempts. The November update also reported batch accuracy for the retired Omi Medical-1 Flash model. Omi sells a model on the board. These results do not establish clinical safety.",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
-      "https://omi.health/research/stt-benchmark"
+      "https://omi.health/benchmark/2026-10/",
+      "https://omi.health/feed.xml",
+      "https://omi.health/research/omi-medical-1-flash"
     ],
-    "added": "2026-11-15"
+    "added": "2026-11-15",
+    "family": "omi-medical-speech-benchmark",
+    "version": "2026-10-18.1",
+    "successor": "omi-medical-speech-benchmark-2026-12",
+    "metric": "Medical word error rate"
   },
   {
     "id": "medical-eval-sphere",
