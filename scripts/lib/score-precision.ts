@@ -14,6 +14,6 @@ export function scoreValues(row: LeaderboardRow, fixed: boolean, exactMetrics: r
       .filter(([, value]) => Number.isFinite(value))
       .map(([key, value]) => [key, Number(value.toPrecision(fixed || exactMetrics.includes(key) ? 15 : 5))]),
   );
-  const cost = typeof row.cost === 'number' && row.cost > 0 ? Number(row.cost.toPrecision(fixed ? 15 : 4)) : null;
+  const cost = typeof row.cost === 'number' && row.cost > 0 ? Number(row.cost.toPrecision(fixed || row.preserveCostPrecision ? 15 : 4)) : null;
   return { score, metrics, cost };
 }

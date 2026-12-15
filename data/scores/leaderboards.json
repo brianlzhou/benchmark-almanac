@@ -675546,6 +675546,413 @@
         }
       }
     },
+    "rsi-infra-bench-preview": {
+      "url": "https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/leaderboard/index.html",
+      "feed": "https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/leaderboard/index.html",
+      "terms": "The ResearchBoost-Agent team publishes the leaderboard and linked API costs on its public Preview site.",
+      "headline": "The authors fit an index to eight normalized log speedups. New models can change every score. Opus 5.5 anchors 40 and Kimi K3.1 Pro anchors 10.",
+      "retrieved": "2026-12-15",
+      "rows": 19,
+      "unmatched": [],
+      "chart": {
+        "title": "Relative score and API cost",
+        "x": {
+          "key": "cost",
+          "label": "API cost for eight tasks",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Relative score",
+          "unit": "index",
+          "better": "higher"
+        },
+        "note": "The authors estimate the totals for GLM-5.4 and MiniMax M4. The chart excludes extra runs."
+      },
+      "costPer": "run",
+      "harnesses": "system",
+      "parts": {
+        "llava": {
+          "name": "LLaVA",
+          "group": "Judged speedup",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "yoco": {
+          "name": "YOCO",
+          "group": "Judged speedup",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "nanochat": {
+          "name": "NanoChat",
+          "group": "Judged speedup",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "bagel_sft": {
+          "name": "BAGEL SFT",
+          "group": "Judged speedup",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "r3": {
+          "name": "R3",
+          "group": "Judged speedup",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "3dgs": {
+          "name": "3DGS",
+          "group": "Judged speedup",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "slime_grpo": {
+          "name": "Slime GRPO",
+          "group": "Judged speedup",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "slime_opd": {
+          "name": "Slime OPD",
+          "group": "Judged speedup",
+          "unit": "speedup",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "cost": {
+          "name": "API cost for eight tasks",
+          "unit": "usd",
+          "better": "lower",
+          "note": "The authors estimate costs for GLM-5.4 and MiniMax M4. They use list prices for Qwen4-Max."
+        },
+        "meanTaskCost": {
+          "name": "Mean API cost per task",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "allRunsCost": {
+          "name": "API cost of all runs",
+          "unit": "usd",
+          "note": "This includes runs outside the eight scored results."
+        },
+        "allRuns": {
+          "name": "All runs",
+          "unit": "count"
+        },
+        "priceThreshold": {
+          "name": "Long prompt price threshold",
+          "unit": "tokens"
+        },
+        "priceIn": {
+          "name": "Input price",
+          "unit": "usd-per-mtok",
+          "note": "The benchmark team reports this rate for the evaluation."
+        },
+        "priceInLongPrompt": {
+          "name": "Input price for long prompts",
+          "unit": "usd-per-mtok",
+          "note": "This rate applies above the listed prompt threshold."
+        },
+        "priceOut": {
+          "name": "Output price",
+          "unit": "usd-per-mtok",
+          "note": "The benchmark team reports this rate for the evaluation."
+        },
+        "priceOutLongPrompt": {
+          "name": "Output price for long prompts",
+          "unit": "usd-per-mtok",
+          "note": "This rate applies above the listed prompt threshold."
+        },
+        "priceCacheHit": {
+          "name": "Cache hit price",
+          "unit": "usd-per-mtok",
+          "note": "The benchmark team reports this rate for the evaluation."
+        },
+        "priceCacheHitLongPrompt": {
+          "name": "Cache hit price for long prompts",
+          "unit": "usd-per-mtok",
+          "note": "This rate applies above the listed prompt threshold."
+        },
+        "priceWriteShort": {
+          "name": "Short cache write price",
+          "unit": "usd-per-mtok",
+          "note": "The benchmark team reports this rate for the evaluation."
+        },
+        "priceWriteShortLongPrompt": {
+          "name": "Short cache write price for long prompts",
+          "unit": "usd-per-mtok",
+          "note": "This rate applies above the listed prompt threshold."
+        },
+        "priceWriteLong": {
+          "name": "Long cache write price",
+          "unit": "usd-per-mtok",
+          "note": "The benchmark team reports this rate for the evaluation."
+        },
+        "priceWriteLongLongPrompt": {
+          "name": "Long cache write price for long prompts",
+          "unit": "usd-per-mtok",
+          "note": "This rate applies above the listed prompt threshold."
+        },
+        "rank": {
+          "name": "Overall rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "bestOn": {
+          "name": "Tasks won",
+          "unit": "count",
+          "better": "higher"
+        },
+        "inputTokens": {
+          "name": "Input tokens across eight tasks",
+          "unit": "tokens"
+        },
+        "outputTokens": {
+          "name": "Output tokens across eight tasks",
+          "unit": "tokens"
+        },
+        "cacheHit": {
+          "name": "Input cache hit rate",
+          "unit": "%"
+        },
+        "llavaCost": {
+          "name": "LLaVA API cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "llavaRank": {
+          "name": "LLaVA rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "llavaTier": {
+          "name": "LLaVA numerical tier",
+          "unit": "score",
+          "note": "N0 (0) means bitwise identity. N1 (1) means statistical equivalence. Both pass."
+        },
+        "llavaSelfBest": {
+          "name": "LLaVA best self-test",
+          "unit": "speedup",
+          "better": "higher",
+          "note": "The agent reports this speedup during its run. The judge measures the final submission separately."
+        },
+        "llavaRounds": {
+          "name": "LLaVA rounds",
+          "unit": "count"
+        },
+        "llavaHours": {
+          "name": "LLaVA hours",
+          "unit": "hours"
+        },
+        "yocoCost": {
+          "name": "YOCO API cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "yocoRank": {
+          "name": "YOCO rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "yocoTier": {
+          "name": "YOCO numerical tier",
+          "unit": "score",
+          "note": "N0 (0) means bitwise identity. N1 (1) means statistical equivalence. Both pass."
+        },
+        "yocoSelfBest": {
+          "name": "YOCO best self-test",
+          "unit": "speedup",
+          "better": "higher",
+          "note": "The agent reports this speedup during its run. The judge measures the final submission separately."
+        },
+        "yocoRounds": {
+          "name": "YOCO rounds",
+          "unit": "count"
+        },
+        "yocoHours": {
+          "name": "YOCO hours",
+          "unit": "hours"
+        },
+        "nanochatCost": {
+          "name": "NanoChat API cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "nanochatRank": {
+          "name": "NanoChat rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "nanochatTier": {
+          "name": "NanoChat numerical tier",
+          "unit": "score",
+          "note": "N0 (0) means bitwise identity. N1 (1) means statistical equivalence. Both pass."
+        },
+        "nanochatSelfBest": {
+          "name": "NanoChat best self-test",
+          "unit": "speedup",
+          "better": "higher",
+          "note": "The agent reports this speedup during its run. The judge measures the final submission separately."
+        },
+        "nanochatRounds": {
+          "name": "NanoChat rounds",
+          "unit": "count"
+        },
+        "nanochatHours": {
+          "name": "NanoChat hours",
+          "unit": "hours"
+        },
+        "bagel_sftCost": {
+          "name": "BAGEL SFT API cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "bagel_sftRank": {
+          "name": "BAGEL SFT rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "bagel_sftTier": {
+          "name": "BAGEL SFT numerical tier",
+          "unit": "score",
+          "note": "N0 (0) means bitwise identity. N1 (1) means statistical equivalence. Both pass."
+        },
+        "bagel_sftSelfBest": {
+          "name": "BAGEL SFT best self-test",
+          "unit": "speedup",
+          "better": "higher",
+          "note": "The agent reports this speedup during its run. The judge measures the final submission separately."
+        },
+        "bagel_sftRounds": {
+          "name": "BAGEL SFT rounds",
+          "unit": "count"
+        },
+        "bagel_sftHours": {
+          "name": "BAGEL SFT hours",
+          "unit": "hours"
+        },
+        "r3Cost": {
+          "name": "R3 API cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "r3Rank": {
+          "name": "R3 rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "r3Tier": {
+          "name": "R3 numerical tier",
+          "unit": "score",
+          "note": "N0 (0) means bitwise identity. N1 (1) means statistical equivalence. Both pass."
+        },
+        "r3SelfBest": {
+          "name": "R3 best self-test",
+          "unit": "speedup",
+          "better": "higher",
+          "note": "The agent reports this speedup during its run. The judge measures the final submission separately."
+        },
+        "r3Rounds": {
+          "name": "R3 rounds",
+          "unit": "count"
+        },
+        "r3Hours": {
+          "name": "R3 hours",
+          "unit": "hours"
+        },
+        "3dgsCost": {
+          "name": "3DGS API cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "3dgsRank": {
+          "name": "3DGS rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "3dgsTier": {
+          "name": "3DGS numerical tier",
+          "unit": "score",
+          "note": "N0 (0) means bitwise identity. N1 (1) means statistical equivalence. Both pass."
+        },
+        "3dgsSelfBest": {
+          "name": "3DGS best self-test",
+          "unit": "speedup",
+          "better": "higher",
+          "note": "The agent reports this speedup during its run. The judge measures the final submission separately."
+        },
+        "3dgsRounds": {
+          "name": "3DGS rounds",
+          "unit": "count"
+        },
+        "3dgsHours": {
+          "name": "3DGS hours",
+          "unit": "hours"
+        },
+        "slime_grpoCost": {
+          "name": "Slime GRPO API cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "slime_grpoRank": {
+          "name": "Slime GRPO rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "slime_grpoTier": {
+          "name": "Slime GRPO numerical tier",
+          "unit": "score",
+          "note": "N0 (0) means bitwise identity. N1 (1) means statistical equivalence. Both pass."
+        },
+        "slime_grpoSelfBest": {
+          "name": "Slime GRPO best self-test",
+          "unit": "speedup",
+          "better": "higher",
+          "note": "The agent reports this speedup during its run. The judge measures the final submission separately."
+        },
+        "slime_grpoRounds": {
+          "name": "Slime GRPO rounds",
+          "unit": "count"
+        },
+        "slime_grpoHours": {
+          "name": "Slime GRPO hours",
+          "unit": "hours"
+        },
+        "slime_opdCost": {
+          "name": "Slime OPD API cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "slime_opdRank": {
+          "name": "Slime OPD rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "slime_opdTier": {
+          "name": "Slime OPD numerical tier",
+          "unit": "score",
+          "note": "N0 (0) means bitwise identity. N1 (1) means statistical equivalence. Both pass."
+        },
+        "slime_opdSelfBest": {
+          "name": "Slime OPD best self-test",
+          "unit": "speedup",
+          "better": "higher",
+          "note": "The agent reports this speedup during its run. The judge measures the final submission separately."
+        },
+        "slime_opdRounds": {
+          "name": "Slime OPD rounds",
+          "unit": "count"
+        },
+        "slime_opdHours": {
+          "name": "Slime OPD hours",
+          "unit": "hours"
+        }
+      }
+    },
     "rsi4s-bench": {
       "url": "https://arxiv.org/abs/2612.10785",
       "feed": "https://arxiv.org/html/2612.10785",
