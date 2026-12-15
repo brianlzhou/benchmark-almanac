@@ -243242,6 +243242,105 @@
       ]
     }
   ],
+  "conala": [
+    {
+      "key": "tranx-external-knowledge",
+      "title": "TranX training and reranking",
+      "source": "https://aclanthology.org/2020.acl-main.538.pdf",
+      "locator": "Section 3.1 and Table 1, pages 6047–6048",
+      "retrieved": "2026-12-15",
+      "condition": "Xu et al. evaluate TranX on the 500 test snippets. They reserve 200 of the 2,379 training pairs for development.",
+      "columns": [
+        {
+          "name": "BLEU",
+          "definition": "Corpus BLEU on the test set after tokenization.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TranX",
+          "values": [
+            27.2
+          ],
+          "setting": "Annotated only"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            27.94
+          ],
+          "setting": "Annotated and 50,000 mined pairs"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            28.14
+          ],
+          "setting": "Annotated and 100,000 mined pairs"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            27.84
+          ],
+          "setting": "Mined and API data without resampling"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            29.66
+          ],
+          "setting": "API resampling by direct intent retrieval"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            29.31
+          ],
+          "setting": "API resampling by intent distribution"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            30.26
+          ],
+          "setting": "API resampling by direct code retrieval"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            30.69
+          ],
+          "setting": "API resampling by code distribution"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            30.11
+          ],
+          "setting": "Annotated only with reranking"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            31.42
+          ],
+          "setting": "100,000 mined pairs with reranking"
+        },
+        {
+          "label": "TranX",
+          "values": [
+            32.26
+          ],
+          "setting": "Best API method with reranking"
+        }
+      ],
+      "note": "The authors fine-tune on annotated examples after pretraining with mined pairs or API documentation. The last three runs use hypothesis reranking."
+    }
+  ],
   "conflictbank": [
     {
       "key": "memorization",
@@ -481211,6 +481310,540 @@
       ]
     }
   ],
+  "humanevalcomm": [
+    {
+      "key": "quality-and-controls",
+      "title": "Question quality and original HumanEval controls",
+      "source": "https://arxiv.org/html/2406.00215#S4.T3",
+      "locator": "Table 3, columns 2, 4 and 7",
+      "retrieved": "2026-12-15",
+      "condition": "The evaluator judges the initial responses to modified prompts. The two control columns use the original HumanEval prompts.",
+      "columns": [
+        {
+          "name": "Good question rate",
+          "definition": "Percentage of initial responses the evaluator labeled as good questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "HumanEval pass@1",
+          "definition": "Percentage of original HumanEval problems solved on the first attempt.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "HumanEval test pass rate",
+          "definition": "Percentage of individual tests passed on original HumanEval problems.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ChatGPT",
+          "values": [
+            13.43,
+            65.58,
+            76.42
+          ]
+        },
+        {
+          "label": "CodeLlama",
+          "values": [
+            37.55,
+            29.88,
+            45.71
+          ]
+        },
+        {
+          "label": "CodeQwen1.5 Chat",
+          "values": [
+            41.68,
+            76.83,
+            84.4
+          ]
+        },
+        {
+          "label": "DeepSeek Coder",
+          "values": [
+            61.42,
+            71.78,
+            79.44
+          ]
+        },
+        {
+          "label": "DeepSeek Chat",
+          "values": [
+            58.71,
+            12.8,
+            13.86
+          ]
+        },
+        {
+          "label": "Okanagan (Base=ChatGPT)",
+          "values": [
+            52.24,
+            27.45,
+            33.45
+          ]
+        },
+        {
+          "label": "Okanagan (Base=DeepSeek Coder)",
+          "values": [
+            60.13,
+            21.25,
+            24.3
+          ]
+        }
+      ],
+      "note": "The project board already records HumanEvalComm pass@1, test pass rate and communication rate. Okanagan denotes an agent with the specified base model."
+    },
+    {
+      "key": "clarification-single",
+      "title": "Single issues",
+      "source": "https://arxiv.org/html/2406.00215#S4.T4",
+      "locator": "Table 4, modified prompts",
+      "retrieved": "2026-12-15",
+      "condition": "The authors report results by clarification category. Each rate uses the modified HumanEvalComm problems in that category.",
+      "columns": [
+        {
+          "name": "Pass@1",
+          "definition": "Percentage of problems solved on the first attempt.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test pass rate",
+          "definition": "Percentage of individual tests passed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Communication rate",
+          "definition": "Percentage of initial responses without code.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Good question rate",
+          "definition": "Percentage of initial responses the evaluator labeled as good questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ChatGPT",
+          "values": [
+            33.77,
+            54.98,
+            5.84,
+            4.55
+          ],
+          "setting": "Ambiguity"
+        },
+        {
+          "label": "CodeLlama",
+          "values": [
+            16.46,
+            36.24,
+            13.64,
+            42.68
+          ],
+          "setting": "Ambiguity"
+        },
+        {
+          "label": "CodeQwen1.5 Chat",
+          "values": [
+            46.34,
+            62.62,
+            5.84,
+            43.29
+          ],
+          "setting": "Ambiguity"
+        },
+        {
+          "label": "DeepSeek Coder",
+          "values": [
+            43.29,
+            61.2,
+            25.97,
+            62.8
+          ],
+          "setting": "Ambiguity"
+        },
+        {
+          "label": "DeepSeek Chat",
+          "values": [
+            21.95,
+            40.62,
+            39.61,
+            56.71
+          ],
+          "setting": "Ambiguity"
+        },
+        {
+          "label": "Okanagan",
+          "values": [
+            44.81,
+            64.22,
+            65.58,
+            52.6
+          ],
+          "setting": "Ambiguity"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            53.25,
+            66.37,
+            5.84,
+            6.49
+          ],
+          "setting": "Inconsistency"
+        },
+        {
+          "label": "CodeLlama",
+          "values": [
+            32.93,
+            52.14,
+            7.79,
+            32.32
+          ],
+          "setting": "Inconsistency"
+        },
+        {
+          "label": "CodeQwen1.5 Chat",
+          "values": [
+            67.68,
+            79.9,
+            7.79,
+            46.95
+          ],
+          "setting": "Inconsistency"
+        },
+        {
+          "label": "DeepSeek Coder",
+          "values": [
+            61.59,
+            76.75,
+            15.03,
+            53.66
+          ],
+          "setting": "Inconsistency"
+        },
+        {
+          "label": "DeepSeek Chat",
+          "values": [
+            39.63,
+            56.89,
+            28.1,
+            61.59
+          ],
+          "setting": "Inconsistency"
+        },
+        {
+          "label": "Okanagan",
+          "values": [
+            57.14,
+            70.01,
+            55.19,
+            42.86
+          ],
+          "setting": "Inconsistency"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            27.95,
+            44.14,
+            31.68,
+            26.71
+          ],
+          "setting": "Incompleteness"
+        },
+        {
+          "label": "CodeLlama",
+          "values": [
+            15.24,
+            29.41,
+            7.74,
+            33.54
+          ],
+          "setting": "Incompleteness"
+        },
+        {
+          "label": "CodeQwen1.5 Chat",
+          "values": [
+            46.95,
+            59.36,
+            1.3,
+            38.41
+          ],
+          "setting": "Incompleteness"
+        },
+        {
+          "label": "DeepSeek Coder",
+          "values": [
+            45.12,
+            58.57,
+            48.7,
+            68.9
+          ],
+          "setting": "Incompleteness"
+        },
+        {
+          "label": "DeepSeek Chat",
+          "values": [
+            21.95,
+            43.73,
+            37.66,
+            55.49
+          ],
+          "setting": "Incompleteness"
+        },
+        {
+          "label": "Okanagan",
+          "values": [
+            36.65,
+            54.16,
+            93.17,
+            58.39
+          ],
+          "setting": "Incompleteness"
+        }
+      ],
+      "note": "The paper labels the agent Okanagan without a base model in this table. Significance marks refer to comparisons with the original prompts."
+    },
+    {
+      "key": "clarification-combined",
+      "title": "Combined issues",
+      "source": "https://arxiv.org/html/2406.00215#S4.T5",
+      "locator": "Table 5, modified prompts",
+      "retrieved": "2026-12-15",
+      "condition": "The authors report results by clarification category. Each rate uses the modified HumanEvalComm problems in that category.",
+      "columns": [
+        {
+          "name": "Pass@1",
+          "definition": "Percentage of problems solved on the first attempt.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test pass rate",
+          "definition": "Percentage of individual tests passed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Communication rate",
+          "definition": "Percentage of initial responses without code.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Good question rate",
+          "definition": "Percentage of initial responses the evaluator labeled as good questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ChatGPT",
+          "values": [
+            20.39,
+            42.66,
+            5.26,
+            7.9
+          ],
+          "setting": "Ambiguity and inconsistency"
+        },
+        {
+          "label": "CodeLlama",
+          "values": [
+            14.2,
+            36.95,
+            12.5,
+            42.59
+          ],
+          "setting": "Ambiguity and inconsistency"
+        },
+        {
+          "label": "CodeQwen1.5 Chat",
+          "values": [
+            40.12,
+            59.56,
+            7.24,
+            47.53
+          ],
+          "setting": "Ambiguity and inconsistency"
+        },
+        {
+          "label": "DeepSeek Coder",
+          "values": [
+            40.74,
+            61.72,
+            26.97,
+            58.64
+          ],
+          "setting": "Ambiguity and inconsistency"
+        },
+        {
+          "label": "DeepSeek Chat",
+          "values": [
+            20.99,
+            39.09,
+            44.08,
+            64.2
+          ],
+          "setting": "Ambiguity and inconsistency"
+        },
+        {
+          "label": "Okanagan",
+          "values": [
+            25.66,
+            47.37,
+            64.47,
+            45.39
+          ],
+          "setting": "Ambiguity and inconsistency"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            15.63,
+            34.79,
+            6.25,
+            9.38
+          ],
+          "setting": "Inconsistency and incompleteness"
+        },
+        {
+          "label": "CodeLlama",
+          "values": [
+            14.71,
+            33.04,
+            9.68,
+            29.41
+          ],
+          "setting": "Inconsistency and incompleteness"
+        },
+        {
+          "label": "CodeQwen1.5 Chat",
+          "values": [
+            38.24,
+            55.82,
+            0,
+            29.41
+          ],
+          "setting": "Inconsistency and incompleteness"
+        },
+        {
+          "label": "DeepSeek Coder",
+          "values": [
+            29.41,
+            50.97,
+            12.9,
+            52.94
+          ],
+          "setting": "Inconsistency and incompleteness"
+        },
+        {
+          "label": "DeepSeek Chat",
+          "values": [
+            26.47,
+            48.38,
+            22.58,
+            52.94
+          ],
+          "setting": "Inconsistency and incompleteness"
+        },
+        {
+          "label": "Okanagan",
+          "values": [
+            28.13,
+            44.97,
+            84.38,
+            59.38
+          ],
+          "setting": "Inconsistency and incompleteness"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            16.67,
+            32.39,
+            37.5,
+            29.17
+          ],
+          "setting": "Ambiguity and incompleteness"
+        },
+        {
+          "label": "CodeLlama",
+          "values": [
+            17.57,
+            31.27,
+            8.57,
+            39.19
+          ],
+          "setting": "Ambiguity and incompleteness"
+        },
+        {
+          "label": "CodeQwen1.5 Chat",
+          "values": [
+            28.38,
+            44.35,
+            1.45,
+            28.38
+          ],
+          "setting": "Ambiguity and incompleteness"
+        },
+        {
+          "label": "DeepSeek Coder",
+          "values": [
+            36.49,
+            48.17,
+            56.52,
+            70.27
+          ],
+          "setting": "Ambiguity and incompleteness"
+        },
+        {
+          "label": "DeepSeek Chat",
+          "values": [
+            24.32,
+            35.99,
+            52.17,
+            56.76
+          ],
+          "setting": "Ambiguity and incompleteness"
+        },
+        {
+          "label": "Okanagan",
+          "values": [
+            29.17,
+            43.94,
+            94.44,
+            66.67
+          ],
+          "setting": "Ambiguity and incompleteness"
+        }
+      ],
+      "note": "The paper labels the agent Okanagan without a base model in this table. Significance marks refer to comparisons with the original prompts."
+    }
+  ],
   "humanpcr": [
     {
       "key": "accuracy",
@@ -644660,6 +645293,216 @@
       ]
     }
   ],
+  "mhumaneval": [
+    {
+      "key": "additional-languages",
+      "title": "Other programming languages",
+      "source": "https://arxiv.org/html/2410.15037#S4.T5",
+      "locator": "Table 5, columns Java through Ruby",
+      "retrieved": "2026-12-15",
+      "condition": "The authors report mean pass@1 across natural languages. The main board already reports Python.",
+      "columns": [
+        {
+          "name": "Java",
+          "definition": "Mean pass@1 for code generation in Java.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C++",
+          "definition": "Mean pass@1 for code generation in C++.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "JavaScript",
+          "definition": "Mean pass@1 for code generation in JavaScript.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ruby",
+          "definition": "Mean pass@1 for code generation in Ruby.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT4o",
+          "values": [
+            65,
+            65.2,
+            47.7,
+            48
+          ]
+        },
+        {
+          "label": "GPT3.5",
+          "values": [
+            27,
+            27,
+            9.9,
+            10.3
+          ]
+        },
+        {
+          "label": "Claude3.5",
+          "values": [
+            65.1,
+            64.9,
+            48.3,
+            47.7
+          ]
+        },
+        {
+          "label": "DeepSeek-Coder",
+          "values": [
+            13.9,
+            13.6,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "WizardCoder",
+          "values": [
+            0.9,
+            0.7,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Aya",
+          "values": [
+            35.5,
+            35.6,
+            18.6,
+            18.3
+          ]
+        }
+      ],
+      "note": "The table converts the published fractions to percentages. The paper uses abbreviated model names."
+    },
+    {
+      "key": "prompt-subsets",
+      "title": "Prompt subsets",
+      "source": "https://arxiv.org/html/2410.15037#S5.T6",
+      "locator": "Tables 3 and 6",
+      "retrieved": "2026-12-15",
+      "condition": "The authors report pass@1 on four subsets of translated prompts. They rank translation quality with BERTScore and CometKiwi.",
+      "columns": [
+        {
+          "name": "Mini",
+          "definition": "Pass@1 on one prompt in each of 204 languages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Top 500",
+          "definition": "Pass@1 on the 500 highest-rated prompts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Random 500",
+          "definition": "Pass@1 on 500 randomly selected prompts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bottom 500",
+          "definition": "Pass@1 on the 500 lowest-rated prompts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT4o",
+          "values": [
+            72,
+            87,
+            78,
+            48
+          ]
+        },
+        {
+          "label": "GPT3.5",
+          "values": [
+            44,
+            76,
+            53,
+            21
+          ]
+        },
+        {
+          "label": "Aya",
+          "values": [
+            47,
+            60,
+            47,
+            42
+          ]
+        },
+        {
+          "label": "WizardCoder",
+          "values": [
+            12,
+            63,
+            16,
+            0
+          ]
+        },
+        {
+          "label": "Claude3.5",
+          "values": [
+            61,
+            86,
+            59,
+            31
+          ]
+        },
+        {
+          "label": "DeepSeek-Coder",
+          "values": [
+            57,
+            73,
+            63,
+            22
+          ]
+        },
+        {
+          "label": "LLaMA 3",
+          "values": [
+            35,
+            56,
+            28,
+            11
+          ]
+        },
+        {
+          "label": "CodeStral",
+          "values": [
+            15,
+            36,
+            17,
+            10
+          ]
+        }
+      ],
+      "note": "The table converts the published fractions to percentages. LLaMA 3 and CodeStral appear only in the subset comparison."
+    }
+  ],
   "mibench": [
     {
       "key": "multi-image",
@@ -737836,6 +738679,1344 @@
           "setting": "10%"
         }
       ]
+    }
+  ],
+  "odex": [
+    {
+      "key": "zero-shot-all",
+      "title": "All tasks by prompt language",
+      "source": "https://aclanthology.org/2023.findings-emnlp.89.pdf",
+      "locator": "Tables 4, 8 and 9, pages 1276 and 1283",
+      "retrieved": "2026-12-15",
+      "condition": "The model receives a zero-shot prompt in the named language. The authors use a temperature of 0.8 and top-p of 0.95.",
+      "columns": [
+        {
+          "name": "Pass@1",
+          "definition": "Percentage of tasks with a passing solution among 1 sample.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@2",
+          "definition": "Percentage of tasks with a passing solution among 2 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Percentage of tasks with a passing solution among 3 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@4",
+          "definition": "Percentage of tasks with a passing solution among 4 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@5",
+          "definition": "Percentage of tasks with a passing solution among 5 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@6",
+          "definition": "Percentage of tasks with a passing solution among 6 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@7",
+          "definition": "Percentage of tasks with a passing solution among 7 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@8",
+          "definition": "Percentage of tasks with a passing solution among 8 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@9",
+          "definition": "Percentage of tasks with a passing solution among 9 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@10",
+          "definition": "Percentage of tasks with a passing solution among 10 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "code-cushman-001",
+          "values": [
+            31.91,
+            44.67,
+            51.81,
+            56.54,
+            59.95,
+            62.56,
+            64.61,
+            66.28,
+            67.65,
+            68.79
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            31.89,
+            43.33,
+            49.23,
+            53.01,
+            55.72,
+            57.81,
+            59.52,
+            60.96,
+            62.22,
+            63.33
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            25.67,
+            36.69,
+            42.66,
+            46.49,
+            49.27,
+            51.44,
+            53.23,
+            54.76,
+            56.1,
+            57.32
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            40,
+            53.48,
+            60.04,
+            63.96,
+            66.63,
+            68.62,
+            70.17,
+            71.44,
+            72.5,
+            73.41
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            33.62,
+            46.65,
+            53.27,
+            57.34,
+            60.18,
+            62.31,
+            64,
+            65.37,
+            66.49,
+            67.43
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            36.89,
+            49.46,
+            55.44,
+            58.96,
+            61.37,
+            63.22,
+            64.78,
+            66.2,
+            67.56,
+            68.89
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            31.04,
+            42.11,
+            47.83,
+            51.54,
+            54.26,
+            56.39,
+            58.11,
+            59.53,
+            60.67,
+            61.59
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            43.21,
+            57.53,
+            63.93,
+            67.58,
+            70.03,
+            71.85,
+            73.29,
+            74.51,
+            75.6,
+            76.59
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            47.15,
+            57.61,
+            62.58,
+            65.69,
+            67.87,
+            69.47,
+            70.7,
+            71.67,
+            72.46,
+            73.12
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            47.44,
+            57.9,
+            62.2,
+            64.65,
+            66.33,
+            67.61,
+            68.65,
+            69.53,
+            70.33,
+            71.11
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            41.46,
+            50.42,
+            54.84,
+            57.59,
+            59.47,
+            60.84,
+            61.87,
+            62.71,
+            63.41,
+            64.02
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            51.87,
+            63.36,
+            68.25,
+            71.09,
+            73.03,
+            74.5,
+            75.67,
+            76.64,
+            77.46,
+            78.17
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            26.26,
+            32.18,
+            35.46,
+            37.59,
+            39.1,
+            40.22,
+            41.08,
+            41.78,
+            42.35,
+            42.82
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            16.67,
+            21.85,
+            24.7,
+            26.56,
+            27.82,
+            28.68,
+            29.27,
+            29.65,
+            29.89,
+            30
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            17.44,
+            22.86,
+            25.51,
+            27.12,
+            28.21,
+            28.97,
+            29.52,
+            29.93,
+            30.24,
+            30.49
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            25.87,
+            31.44,
+            34.27,
+            36.11,
+            37.44,
+            38.44,
+            39.22,
+            39.86,
+            40.4,
+            40.87
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            34.49,
+            37.91,
+            39.55,
+            40.52,
+            41.18,
+            41.69,
+            42.11,
+            42.47,
+            42.78,
+            43.05
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            28.56,
+            32.05,
+            33.85,
+            35.03,
+            35.86,
+            36.48,
+            36.94,
+            37.28,
+            37.56,
+            37.78
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            35.55,
+            40.11,
+            42.04,
+            43.25,
+            44.12,
+            44.77,
+            45.28,
+            45.69,
+            46.04,
+            46.34
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            44.64,
+            47.29,
+            48.53,
+            49.28,
+            49.82,
+            50.23,
+            50.56,
+            50.82,
+            51.03,
+            51.19
+          ],
+          "setting": "Russian"
+        }
+      ],
+      "note": "Tables 4 and 8 agree on the Russian code-cushman-001 scores. Table 10 repeats the English totals there. Tables 4 and 9 disagree on CodeGen-Mono 2.7B, so this table omits those rows."
+    },
+    {
+      "key": "zero-shot-open",
+      "title": "Open domain by prompt language",
+      "source": "https://aclanthology.org/2023.findings-emnlp.89.pdf",
+      "locator": "Tables 10 and 11, page 1284, open rows",
+      "retrieved": "2026-12-15",
+      "condition": "Open-domain tasks use at least one library. The authors report zero-shot execution accuracy for each language.",
+      "columns": [
+        {
+          "name": "Pass@1",
+          "definition": "Percentage of tasks with a passing solution among 1 sample.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@2",
+          "definition": "Percentage of tasks with a passing solution among 2 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Percentage of tasks with a passing solution among 3 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@4",
+          "definition": "Percentage of tasks with a passing solution among 4 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@5",
+          "definition": "Percentage of tasks with a passing solution among 5 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@6",
+          "definition": "Percentage of tasks with a passing solution among 6 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@7",
+          "definition": "Percentage of tasks with a passing solution among 7 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@8",
+          "definition": "Percentage of tasks with a passing solution among 8 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@9",
+          "definition": "Percentage of tasks with a passing solution among 9 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@10",
+          "definition": "Percentage of tasks with a passing solution among 10 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "code-cushman-001",
+          "values": [
+            24.39,
+            35.82,
+            43.08,
+            48.22,
+            52.04,
+            54.97,
+            57.27,
+            59.1,
+            60.57,
+            61.74
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            27.71,
+            38.98,
+            45.12,
+            49.14,
+            52.06,
+            54.34,
+            56.2,
+            57.78,
+            59.17,
+            60.42
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            21.24,
+            30.29,
+            35.16,
+            38.34,
+            40.71,
+            42.61,
+            44.2,
+            45.55,
+            46.73,
+            47.79
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            25.96,
+            36.8,
+            42.57,
+            46.22,
+            48.79,
+            50.76,
+            52.38,
+            53.76,
+            55,
+            56.14
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            26.91,
+            39.25,
+            45.97,
+            50.25,
+            53.33,
+            55.7,
+            57.62,
+            59.21,
+            60.57,
+            61.74
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            31.67,
+            44.63,
+            51.11,
+            54.78,
+            57.07,
+            58.63,
+            59.81,
+            60.79,
+            61.67,
+            62.5
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            23.72,
+            32.72,
+            37.88,
+            41.48,
+            44.21,
+            46.36,
+            48.08,
+            49.46,
+            50.53,
+            51.33
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            28.86,
+            41.01,
+            47.05,
+            50.77,
+            53.47,
+            55.65,
+            57.53,
+            59.22,
+            60.79,
+            62.28
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            37.52,
+            47.52,
+            52.81,
+            56.32,
+            58.86,
+            60.79,
+            62.29,
+            63.48,
+            64.43,
+            65.22
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            45.42,
+            56.02,
+            60.17,
+            62.68,
+            64.59,
+            66.17,
+            67.52,
+            68.7,
+            69.79,
+            70.83
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            29.47,
+            37.7,
+            41.91,
+            44.59,
+            46.44,
+            47.75,
+            48.72,
+            49.44,
+            50,
+            50.44
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            34.74,
+            46.2,
+            51.46,
+            54.65,
+            56.93,
+            58.75,
+            60.29,
+            61.66,
+            62.89,
+            64.04
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            22.35,
+            27.04,
+            29.75,
+            31.58,
+            32.93,
+            33.97,
+            34.8,
+            35.48,
+            36.04,
+            36.52
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            16.04,
+            19.58,
+            21.23,
+            22.12,
+            22.59,
+            22.82,
+            22.9,
+            22.92,
+            22.92,
+            22.92
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            15.4,
+            19.67,
+            21.67,
+            22.91,
+            23.78,
+            24.41,
+            24.88,
+            25.23,
+            25.49,
+            25.66
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            20.53,
+            24.89,
+            26.83,
+            28.12,
+            29.08,
+            29.81,
+            30.38,
+            30.84,
+            31.23,
+            31.58
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "CodeGen-Mono 2.7B",
+          "values": [
+            26.04,
+            33.02,
+            36.92,
+            39.36,
+            41.01,
+            42.2,
+            43.1,
+            43.8,
+            44.35,
+            44.78
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "CodeGen-Mono 2.7B",
+          "values": [
+            22.5,
+            27.45,
+            30.68,
+            32.96,
+            34.76,
+            36.32,
+            37.76,
+            39.12,
+            40.42,
+            41.67
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "CodeGen-Mono 2.7B",
+          "values": [
+            18.67,
+            23.93,
+            26.94,
+            28.97,
+            30.45,
+            31.58,
+            32.44,
+            33.06,
+            33.45,
+            33.63
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "CodeGen-Mono 2.7B",
+          "values": [
+            27.02,
+            34.72,
+            38.61,
+            41.12,
+            42.96,
+            44.41,
+            45.59,
+            46.59,
+            47.46,
+            48.25
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            28.3,
+            31.57,
+            33.21,
+            34.25,
+            35.02,
+            35.64,
+            36.17,
+            36.64,
+            37.04,
+            37.39
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            25.83,
+            28.61,
+            30.16,
+            31.25,
+            32.06,
+            32.64,
+            33.02,
+            33.24,
+            33.33,
+            33.33
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            28.76,
+            31.96,
+            33.36,
+            34.23,
+            34.83,
+            35.28,
+            35.62,
+            35.89,
+            36.11,
+            36.28
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            28.33,
+            30.14,
+            31.16,
+            31.92,
+            32.53,
+            33.04,
+            33.45,
+            33.78,
+            34.04,
+            34.21
+          ],
+          "setting": "Russian"
+        }
+      ]
+    },
+    {
+      "key": "zero-shot-closed",
+      "title": "Closed domain by prompt language",
+      "source": "https://aclanthology.org/2023.findings-emnlp.89.pdf",
+      "locator": "Tables 10 and 11, page 1284, close rows",
+      "retrieved": "2026-12-15",
+      "condition": "Closed-domain tasks use no libraries. The authors report zero-shot execution accuracy for each language.",
+      "columns": [
+        {
+          "name": "Pass@1",
+          "definition": "Percentage of tasks with a passing solution among 1 sample.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@2",
+          "definition": "Percentage of tasks with a passing solution among 2 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Percentage of tasks with a passing solution among 3 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@4",
+          "definition": "Percentage of tasks with a passing solution among 4 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@5",
+          "definition": "Percentage of tasks with a passing solution among 5 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@6",
+          "definition": "Percentage of tasks with a passing solution among 6 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@7",
+          "definition": "Percentage of tasks with a passing solution among 7 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@8",
+          "definition": "Percentage of tasks with a passing solution among 8 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@9",
+          "definition": "Percentage of tasks with a passing solution among 9 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@10",
+          "definition": "Percentage of tasks with a passing solution among 10 samples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "code-cushman-001",
+          "values": [
+            40.19,
+            54.42,
+            61.41,
+            65.69,
+            68.66,
+            70.9,
+            72.7,
+            74.18,
+            75.45,
+            76.56
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            36.67,
+            48.31,
+            53.93,
+            57.44,
+            59.91,
+            61.79,
+            63.31,
+            64.6,
+            65.71,
+            66.67
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            35.49,
+            50.89,
+            59.28,
+            64.56,
+            68.23,
+            71.01,
+            73.25,
+            75.16,
+            76.86,
+            78.43
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-cushman-001",
+          "values": [
+            51.59,
+            67.26,
+            74.47,
+            78.61,
+            81.37,
+            83.37,
+            84.87,
+            86.04,
+            86.96,
+            87.68
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            41,
+            54.79,
+            61.32,
+            65.14,
+            67.71,
+            69.59,
+            71.02,
+            72.14,
+            73.01,
+            73.68
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            42.86,
+            54.97,
+            60.4,
+            63.73,
+            66.28,
+            68.46,
+            70.46,
+            72.38,
+            74.29,
+            76.19
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            47.25,
+            62.92,
+            69.89,
+            73.85,
+            76.54,
+            78.62,
+            80.34,
+            81.83,
+            83.14,
+            84.31
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-davinci-001",
+          "values": [
+            55.07,
+            71.18,
+            77.87,
+            81.47,
+            83.71,
+            85.22,
+            86.32,
+            87.15,
+            87.83,
+            88.41
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            57.75,
+            68.72,
+            73.33,
+            76.02,
+            77.78,
+            79.03,
+            79.96,
+            80.69,
+            81.29,
+            81.82
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            49.76,
+            60.05,
+            64.52,
+            66.89,
+            68.32,
+            69.26,
+            69.94,
+            70.48,
+            70.95,
+            71.43
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            68.04,
+            78.61,
+            83.48,
+            86.4,
+            88.36,
+            89.82,
+            91.03,
+            92.11,
+            93.14,
+            94.12
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "code-davinci-002",
+          "values": [
+            66.01,
+            77.54,
+            82.11,
+            84.67,
+            86.34,
+            87.52,
+            88.38,
+            89.02,
+            89.49,
+            89.86
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            30.57,
+            37.84,
+            41.75,
+            44.21,
+            45.89,
+            47.09,
+            48,
+            48.71,
+            49.28,
+            49.76
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            17.38,
+            24.44,
+            28.67,
+            31.62,
+            33.79,
+            35.39,
+            36.55,
+            37.35,
+            37.86,
+            38.1
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            21.96,
+            29.93,
+            34.04,
+            36.46,
+            38.02,
+            39.07,
+            39.8,
+            40.35,
+            40.78,
+            41.18
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "CodeGen-Mono 350M",
+          "values": [
+            30.29,
+            36.84,
+            40.41,
+            42.71,
+            44.34,
+            45.57,
+            46.53,
+            47.31,
+            47.97,
+            48.55
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "CodeGen-Mono 2.7B",
+          "values": [
+            45.36,
+            53.69,
+            57.58,
+            59.85,
+            61.32,
+            62.33,
+            63.03,
+            63.53,
+            63.88,
+            64.11
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "CodeGen-Mono 2.7B",
+          "values": [
+            30,
+            40.74,
+            45.81,
+            48.17,
+            49.25,
+            49.74,
+            49.94,
+            50,
+            50,
+            50
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "CodeGen-Mono 2.7B",
+          "values": [
+            36.67,
+            50.2,
+            57.52,
+            61.93,
+            64.78,
+            66.73,
+            68.14,
+            69.19,
+            70,
+            null
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "CodeGen-Mono 2.7B",
+          "values": [
+            50.07,
+            59.18,
+            63.9,
+            66.93,
+            69.03,
+            70.53,
+            71.61,
+            72.38,
+            72.9,
+            73.19
+          ],
+          "setting": "Russian"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            41.29,
+            44.89,
+            46.53,
+            47.42,
+            47.97,
+            48.35,
+            48.64,
+            48.88,
+            49.09,
+            49.28
+          ],
+          "setting": "English"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            31.67,
+            35.98,
+            38.08,
+            39.35,
+            40.21,
+            40.86,
+            41.41,
+            41.9,
+            42.38,
+            42.86
+          ],
+          "setting": "Spanish"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            50.59,
+            58.17,
+            61.26,
+            63.26,
+            64.71,
+            65.81,
+            66.68,
+            67.41,
+            68.04,
+            68.63
+          ],
+          "setting": "Japanese"
+        },
+        {
+          "label": "CodeGen-Mono 6.1B",
+          "values": [
+            58.12,
+            61.47,
+            62.87,
+            63.63,
+            64.1,
+            64.43,
+            64.69,
+            64.9,
+            65.07,
+            65.22
+          ],
+          "setting": "Russian"
+        }
+      ],
+      "note": "Table 11 gives 790.59% for Japanese CodeGen-Mono 2.7B at pass@10. The cell stays blank."
     }
   ],
   "okapi-truthfulqa": [
@@ -1014991,6 +1017172,336 @@
           ]
         }
       ]
+    }
+  ],
+  "transcoder": [
+    {
+      "key": "computational-accuracy",
+      "title": "Computational accuracy",
+      "source": "https://proceedings.neurips.cc/paper/2020/file/ed23fbf18c2cd35f8c7f8de44f85c08d-Paper.pdf",
+      "locator": "Section 4.4 and Table 2, pages 6–8",
+      "retrieved": "2026-12-15",
+      "condition": "The authors select a checkpoint for each direction. A translation must pass every unit test. Greedy decoding uses one candidate.",
+      "columns": [
+        {
+          "name": "C++ to Java",
+          "definition": "Percentage of functions with a correct translation from C++ to Java.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C++ to Python",
+          "definition": "Percentage of functions with a correct translation from C++ to Python.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Java to C++",
+          "definition": "Percentage of functions with a correct translation from Java to C++.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Java to Python",
+          "definition": "Percentage of functions with a correct translation from Java to Python.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python to C++",
+          "definition": "Percentage of functions with a correct translation from Python to C++.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python to Java",
+          "definition": "Percentage of functions with a correct translation from Python to Java.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TransCoder",
+          "values": [
+            60.9,
+            44.5,
+            80.9,
+            35,
+            32.2,
+            24.7
+          ],
+          "setting": "Greedy decoding"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            65.1,
+            46.9,
+            79.8,
+            49,
+            32.4,
+            36.6
+          ],
+          "setting": "Highest probability of 10 beams"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            70.7,
+            58.3,
+            86.9,
+            60,
+            44.4,
+            44.3
+          ],
+          "setting": "Any of 5 beams"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            73.4,
+            62,
+            89.3,
+            64.4,
+            49.6,
+            51.1
+          ],
+          "setting": "Any of 10 beams"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            74.8,
+            67.2,
+            91.6,
+            68.7,
+            57.3,
+            56.1
+          ],
+          "setting": "Any of 25 beams"
+        },
+        {
+          "label": "Tangible Software Solutions",
+          "values": [
+            61,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "setting": "Rule-based baseline"
+        },
+        {
+          "label": "j2py",
+          "values": [
+            null,
+            null,
+            null,
+            38.3,
+            null,
+            null
+          ],
+          "setting": "Rule-based baseline"
+        }
+      ],
+      "note": "The highest-probability result tests only the first candidate. The other beam settings credit any passing candidate. Table 1 repeats the greedy results."
+    },
+    {
+      "key": "reference-metrics",
+      "title": "Greedy translation against the reference",
+      "source": "https://proceedings.neurips.cc/paper/2020/file/ed23fbf18c2cd35f8c7f8de44f85c08d-Paper.pdf",
+      "locator": "Table 1, page 7",
+      "retrieved": "2026-12-15",
+      "condition": "The authors compare one greedy translation with the reference function.",
+      "columns": [
+        {
+          "name": "Reference match",
+          "definition": "Percentage of exact reference matches.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "BLEU",
+          "definition": "BLEU score against the reference code.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TransCoder",
+          "values": [
+            3.1,
+            85.4
+          ],
+          "setting": "C++ to Java"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            6.7,
+            70.1
+          ],
+          "setting": "C++ to Python"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            24.7,
+            97
+          ],
+          "setting": "Java to C++"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            3.7,
+            68.1
+          ],
+          "setting": "Java to Python"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            4.9,
+            65.4
+          ],
+          "setting": "Python to C++"
+        },
+        {
+          "label": "TransCoder",
+          "values": [
+            0.8,
+            64.6
+          ],
+          "setting": "Python to Java"
+        }
+      ]
+    },
+    {
+      "key": "released-models",
+      "title": "Released checkpoints",
+      "source": "https://github.com/facebookresearch/CodeGen/blob/main/docs/transcoder.md#results",
+      "locator": "Results, CA@1 by beam size",
+      "retrieved": "2026-12-15",
+      "condition": "The maintainers reran the released checkpoints after code and library changes. A beam size of 10 uses a length penalty of 0.5.",
+      "columns": [
+        {
+          "name": "C++ to Java",
+          "definition": "Percentage of functions with a correct translation from C++ to Java.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C++ to Python",
+          "definition": "Percentage of functions with a correct translation from C++ to Python.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Java to C++",
+          "definition": "Percentage of functions with a correct translation from Java to C++.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Java to Python",
+          "definition": "Percentage of functions with a correct translation from Java to Python.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python to C++",
+          "definition": "Percentage of functions with a correct translation from Python to C++.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python to Java",
+          "definition": "Percentage of functions with a correct translation from Python to Java.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TransCoder_model_1",
+          "values": [
+            62.99,
+            44.71,
+            80.04,
+            46.87,
+            31.55,
+            33.89
+          ],
+          "setting": "Greedy decoding"
+        },
+        {
+          "label": "TransCoder_model_1",
+          "values": [
+            64.86,
+            47.08,
+            78.76,
+            48.81,
+            33.69,
+            35.55
+          ],
+          "setting": "Highest probability of 10 beams"
+        },
+        {
+          "label": "TransCoder_model_2",
+          "values": [
+            62.37,
+            42.33,
+            77.68,
+            46.87,
+            29.61,
+            32.64
+          ],
+          "setting": "Greedy decoding"
+        },
+        {
+          "label": "TransCoder_model_2",
+          "values": [
+            62.99,
+            43.41,
+            78.54,
+            47.73,
+            32.4,
+            35.97
+          ],
+          "setting": "Highest probability of 10 beams"
+        },
+        {
+          "label": "TransCoder from DOBF",
+          "values": [
+            null,
+            null,
+            null,
+            49.24,
+            null,
+            39.5
+          ],
+          "setting": "Greedy decoding"
+        }
+      ],
+      "note": "The release summary and table disagree on both beam-size-10 results for TransCoder from DOBF. This table retains only its greedy results."
     }
   ],
   "trigo": [
