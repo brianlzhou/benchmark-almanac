@@ -125,7 +125,7 @@ const topBenches = srBenchmarks.slice(0, 16);
       </p>
       <h3>How it's fit</h3>
       <p>
-        We use the same kind of model as the ECI, from item response theory. Each model has a capability, and each benchmark a difficulty and a slope. The expected score is a logistic curve in the gap between the two. Scores count from chance, so 25% on a four-choice test is zero, using Epoch AI's chance levels where it lists them. We fit every capability, difficulty and slope at once by least squares, with a light penalty that fixes the scale. The fit has no randomness, so the same data gives the same index.
+        We use the same kind of model as the ECI, from item response theory. Each model has a capability, and each benchmark a difficulty and a slope. The expected score is a logistic curve in the gap between the two. Scores count from chance, so 25% on a four-choice test is zero, using Epoch AI's chance levels where it lists them. We fit every capability, difficulty and slope at once by least squares, with a light penalty that fixes the scale. We start from the same values each time. We reduce the step size linearly so small rounding differences across computers have less effect on the rankings.
       </p>
       <p>
         Then we stretch and shift the result to the ECI's scale, matching the average and spread of the {SR_FIT.overlap} models that have both. A model at 150 on one sits near 150 on the other.
