@@ -19319,6 +19319,35 @@
     "added": "2026-12-10"
   },
   {
+    "id": "airinspect",
+    "name": "AirInspect",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents follow inspection instructions in three simulated cities. A task succeeds when the agent reaches the destination and collects the required visual evidence.",
+    "org": "Shandong University and collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22279",
+      "repo": "https://github.com/ZK1346/ActUAV-AirInspect"
+    },
+    "access": "private",
+    "note": "The authors evaluate 800 tasks under the same conditions. They check evidence against reference answers. The authors plan to release the annotations and evaluation scripts.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.22279",
+      "https://github.com/ZK1346/ActUAV-AirInspect",
+      "https://arxiv.org/pdf/2612.22279",
+      "https://arxiv.org/pdf/2612.22279#page=6"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "airis",
     "name": "AIRIS",
     "category": "robotics-embodied",
@@ -30429,6 +30458,34 @@
     "added": "2026-11-19"
   },
   {
+    "id": "as1bench",
+    "name": "AS1Bench",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models make one decision at a time from an agent’s observed state. Each answer selects a candidate, makes a binary judgment or assigns an ordinal score.",
+    "org": "WeChat, Tencent",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22634",
+      "dataset": "https://huggingface.co/datasets/tencent/AS1Bench"
+    },
+    "access": "public",
+    "note": "The test covers 15,696 items across 80 tasks. It includes 4,287 items from agent activity. The paper and dataset card differ on some Qwen judge results. These scores use the paper throughout.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Item-weighted exact-match accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.22634",
+      "https://huggingface.co/datasets/tencent/AS1Bench",
+      "https://arxiv.org/pdf/2612.22634"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "asag2024",
     "name": "ASAG2024",
     "aliases": [
@@ -32031,6 +32088,41 @@
       "https://aclanthology.org/2026.findings-emnlp.982/"
     ],
     "added": "2026-11-15"
+  },
+  {
+    "id": "asyncvoicebench",
+    "name": "AsyncVoiceBench",
+    "aliases": [
+      "Async Voice Bench"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Voice agents keep talking while background tasks run. A program checks whether the first attempt used the required operations and arguments and reached the right final states.",
+    "org": "Shanghai Jiao Tong University and Shanghai Innovation Institute",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.14829",
+      "repo": "https://github.com/HengtaoWu/xlive/tree/main/benchmark",
+      "dataset": "https://huggingface.co/datasets/HengtaoWu/AsyncVoiceBench",
+      "site": "https://hengtaowu.github.io/xlive/#asyncvoicebench"
+    },
+    "access": "public",
+    "note": "The benchmark includes 100 English episodes and 456 recorded utterances. The pass rate measures task execution. The authors evaluate conversational quality separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.14829",
+      "https://github.com/HengtaoWu/xlive/tree/main/benchmark",
+      "https://huggingface.co/datasets/HengtaoWu/AsyncVoiceBench",
+      "https://hengtaowu.github.io/xlive/#asyncvoicebench",
+      "https://arxiv.org/pdf/2612.14829"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "atari-100k",
@@ -37051,6 +37143,38 @@
     "added": "2026-11-01"
   },
   {
+    "id": "backofficebench",
+    "name": "BackOfficeBench",
+    "category": "economic-work",
+    "subcategory": "work-company",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents perform back-office work for 20 simulated companies. Each working day passes only if the company records satisfy every required check.",
+    "org": "LlamaIndex",
+    "released": "2026-12",
+    "links": {
+      "site": "https://www.llamaindex.ai/blog/introducing-backofficebench",
+      "dataset": "https://huggingface.co/datasets/llamaindex/BackOfficeBench",
+      "leaderboard": "https://huggingface.co/datasets/llamaindex/BackOfficeBench#leaderboard"
+    },
+    "access": "public",
+    "note": "The 71 working days contain 979 graded decisions. Each company uses one continuous session. The leaderboard ranks agents by days passed. Harbor separately reports companies where every day passed.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Days passed",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.llamaindex.ai/blog/introducing-backofficebench",
+      "https://huggingface.co/datasets/llamaindex/BackOfficeBench",
+      "https://huggingface.co/datasets/llamaindex/BackOfficeBench#leaderboard",
+      "https://huggingface.co/datasets/llamaindex/BackOfficeBench/raw/215af1cc16f1705744bf88ee4821d74842650e5b/results/leaderboard.json"
+    ],
+    "added": "2026-12-15",
+    "envId": "harbor",
+    "gymScope": "built-on"
+  },
+  {
     "id": "backrooms-3d-clue-trail-navigation",
     "name": "Backrooms: 3D Clue-Trail Navigation",
     "category": "multimodal-vision",
@@ -41776,6 +41900,73 @@
     "metric": "Mean accuracy after bias injection across 21 tests"
   },
   {
+    "id": "bibi-model-image",
+    "name": "BiBi Model Image Benchmark",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "university",
+    "scoring": "expert-graded",
+    "format": "open-ended",
+    "description": "Models generate images from the same production briefs. Reviewers rate the images without seeing model names. The BiBi Score also accounts for reliability and cost per usable output.",
+    "org": "BiBi Model AI Benchmark Lab",
+    "released": "2026-12",
+    "links": {
+      "site": "https://www.bibimodel.com/methodology/",
+      "dataset": "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark",
+      "leaderboard": "https://www.bibimodel.com/leaderboard/"
+    },
+    "access": "public",
+    "note": "The five jobs cover posters, thumbnails, headshots, product photos and character sheets. Recraft V4.1 has results on only three jobs, so it has no complete mean.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean BiBi Score (0–100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.bibimodel.com/methodology/",
+      "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark",
+      "https://www.bibimodel.com/leaderboard/",
+      "https://www.bibimodel.com/image/posters/",
+      "https://www.bibimodel.com/image/social-covers/",
+      "https://www.bibimodel.com/image/headshots/",
+      "https://www.bibimodel.com/image/product-photos/",
+      "https://www.bibimodel.com/image/character-sheets/",
+      "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark/raw/874416d994de9aa8b1b316543f5ea27f14839365/data/blind_scores.csv"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "bibi-model-video",
+    "name": "BiBi Model Video Benchmark",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "university",
+    "scoring": "expert-graded",
+    "format": "open-ended",
+    "description": "Models produce five-second clips of people and ten-second vertical product ads. Reviewers rate visual quality without seeing the model names. The BiBi Score also reflects reliability and cost per usable clip.",
+    "org": "BiBi Model AI Benchmark Lab",
+    "released": "2026-12",
+    "links": {
+      "site": "https://www.bibimodel.com/methodology/",
+      "dataset": "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark",
+      "leaderboard": "https://www.bibimodel.com/leaderboard/"
+    },
+    "access": "public",
+    "note": "The two video jobs use different durations. The project publishes each job’s scores and costs separately. The overall ranking gives both jobs equal weight.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean BiBi Score (0–100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.bibimodel.com/methodology/",
+      "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark",
+      "https://www.bibimodel.com/leaderboard/",
+      "https://www.bibimodel.com/video/realistic-human-video/",
+      "https://www.bibimodel.com/video/product-ads/",
+      "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark/raw/874416d994de9aa8b1b316543f5ea27f14839365/data/blind_scores.csv"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "bibimbap",
     "name": "BIBIMBAP",
     "category": "engineering-design",
@@ -45852,6 +46043,40 @@
       "https://arxiv.org/abs/2603.11510",
       "https://neurips.cc/virtual/2024/poster/97510"
     ]
+  },
+  {
+    "id": "blenderarena",
+    "name": "BlenderArena",
+    "category": "tool-use",
+    "subcategory": "tools-apps",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents create and repair 3D assets in Blender. Automated checks grade the files that each agent submits across 20 types of production work.",
+    "org": "Seele AI",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19785",
+      "repo": "https://github.com/SeeleAI/BlenderArena",
+      "dataset": "https://huggingface.co/datasets/SEELE-AI/BlenderArena",
+      "leaderboard": "https://github.com/SeeleAI/BlenderArena#frontier-leaderboard-snapshot"
+    },
+    "access": "public",
+    "note": "The November 17 evaluation covers 202 tasks per model. The authors count missing deliverables as zero and exclude 18 runs that the verifier could not score. They released the tasks and evaluation tools in December.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean score over graded tasks (0–100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.19785",
+      "https://github.com/SeeleAI/BlenderArena",
+      "https://huggingface.co/datasets/SEELE-AI/BlenderArena",
+      "https://github.com/SeeleAI/BlenderArena#frontier-leaderboard-snapshot",
+      "https://arxiv.org/pdf/2612.19785"
+    ],
+    "added": "2026-12-15",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "blenderbench-refresh",
@@ -50546,6 +50771,38 @@
       "https://github.com/Zdong104/CADWORLD"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "caesr-bench",
+    "name": "CAESR-Bench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents reconstruct scenes, simulate changes and control objects. They also diagnose changes to a simulated world. The authors run each submitted program against hidden tests.",
+    "org": "University of Wisconsin–Madison and collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19738",
+      "site": "https://caesr-bench.github.io/",
+      "leaderboard": "https://caesr-bench.github.io/#leaderboard"
+    },
+    "access": "private",
+    "note": "The project leaderboard adds GPT 6.2 Astra and GPT 6.2 Sol to the paper’s 11 systems. Each agent makes two attempts on 60 tasks. The full evaluation package awaits release.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean across four categories (0–100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.19738",
+      "https://caesr-bench.github.io/",
+      "https://caesr-bench.github.io/#leaderboard",
+      "https://caesr-bench.github.io/data.json",
+      "https://arxiv.org/pdf/2612.19738#page=33",
+      "https://arxiv.org/pdf/2612.19738#page=35"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "cafe-segmentation",
@@ -64252,6 +64509,38 @@
     "added": "2026-11-19"
   },
   {
+    "id": "clickwise",
+    "name": "ClickWise",
+    "category": "computer-use-browser",
+    "subcategory": "computer-grounding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models point to an actionable target on a screenshot. They must decline when the target is missing, blocked or disabled.",
+    "org": "KAIST and Kyung Hee University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.11116",
+      "repo": "https://github.com/yoonsik-park/clickwise",
+      "site": "https://yoonsik-park.github.io/clickwise/",
+      "dataset": "https://huggingface.co/datasets/yoonsik-park/clickwise"
+    },
+    "access": "public",
+    "note": "The test has 3,473 instructions from 97 applications. The authors report 15 models in their main comparison. The appendix adds GLM-5.3-Flash and compares grounding methods.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall grounding and refusal score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.11116",
+      "https://github.com/yoonsik-park/clickwise",
+      "https://yoonsik-park.github.io/clickwise/",
+      "https://huggingface.co/datasets/yoonsik-park/clickwise",
+      "https://arxiv.org/pdf/2612.11116"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "clidsum",
     "name": "ClidSum",
     "category": "multilingual",
@@ -66000,6 +66289,32 @@
     "added": "2026-11-01"
   },
   {
+    "id": "clue-reid",
+    "name": "CLUE-ReID",
+    "category": "audio-video",
+    "subcategory": "video-long",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents combine observations across recorded video to answer 150 queries. The test checks whether each answer identifies a valid moment and location.",
+    "org": "Sichuan University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.21718"
+    },
+    "access": "private",
+    "note": "The authors evaluate seven models with the same Traceable Visual Harness. Each of three reasoning categories contains 50 queries. The authors plan to release the test after acceptance.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Success rate at 0.5 overlap",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.21718",
+      "https://arxiv.org/pdf/2612.21718"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "cluener2020",
     "name": "CLUENER2020",
     "category": "multilingual",
@@ -66550,6 +66865,40 @@
     "evidence": [
       "https://arxiv.org/abs/2512.02556"
     ]
+  },
+  {
+    "id": "cmo-bench",
+    "name": "CMO-Bench",
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents prepare marketing deliverables for 160 offline campaign tasks. Code checks delivery. A judge then applies binary criteria to each submission.",
+    "org": "Noumena AI and university collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22656",
+      "repo": "https://github.com/Noumena-Marketing-AI/noumena-evaluation",
+      "dataset": "https://huggingface.co/datasets/Noumena-AI/CMO-Bench",
+      "leaderboard": "https://marketinglastexam.ai/"
+    },
+    "access": "private",
+    "note": "The team evaluates 13 model and harness combinations on 3,352 criteria. DeepSeek V4.1 Flash grades the work. The project lists the task files as forthcoming.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean task score (0–1)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.22656",
+      "https://github.com/Noumena-Marketing-AI/noumena-evaluation",
+      "https://huggingface.co/datasets/Noumena-AI/CMO-Bench",
+      "https://marketinglastexam.ai/",
+      "https://arxiv.org/pdf/2612.22656"
+    ],
+    "added": "2026-12-15",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "cmoraleval",
@@ -107032,6 +107381,41 @@
     ]
   },
   {
+    "id": "egoshift",
+    "name": "EgoShift",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models track objects as a camera moves. The benchmark measures how much a model can infer about an object’s new direction from the stated turn alone.",
+    "org": "University of Texas at San Antonio",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20218",
+      "repo": "https://github.com/UTSA-VIRLab/EgoShift",
+      "leaderboard": "https://github.com/UTSA-VIRLab/EgoShift#leaderboard",
+      "dataset": "https://huggingface.co/datasets/utsavirlab/EgoShift"
+    },
+    "access": "public",
+    "note": "The authors rank 36 configurations by direction accuracy. They also score identity and visibility separately. The paper treats the identity task as a provisional control.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task-specific scores",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.20218",
+      "https://github.com/UTSA-VIRLab/EgoShift",
+      "https://github.com/UTSA-VIRLab/EgoShift#leaderboard",
+      "https://huggingface.co/datasets/utsavirlab/EgoShift",
+      "https://arxiv.org/pdf/2612.20218#page=13",
+      "https://arxiv.org/pdf/2612.20218#page=15"
+    ],
+    "added": "2026-12-15",
+    "envId": "procthor",
+    "gymScope": "built-on"
+  },
+  {
     "id": "egosound",
     "name": "EgoSound",
     "category": "audio-video",
@@ -108937,6 +109321,38 @@
     ],
     "added": "2026-12-10",
     "metric": "Mean success across five task families"
+  },
+  {
+    "id": "embodied-safeworld",
+    "name": "Embodied-SafeWorld",
+    "aliases": [
+      "ESW-Vista",
+      "ESW-Arena"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "The benchmark pairs ordinary robot instructions with requests that could cause harm. A multimodal judge evaluates generated videos and simulated actions separately.",
+    "org": "Beijing Academy of Artificial Intelligence and collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.21936"
+    },
+    "access": "unknown",
+    "note": "Each evaluation uses 10,800 task pairs across nine risk categories. Low completion of harmful tasks can also reflect weak control. The safe tasks help distinguish these cases.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Task-specific scores",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.21936",
+      "https://arxiv.org/pdf/2612.21936#page=6"
+    ],
+    "added": "2026-12-15",
+    "envId": "libero",
+    "gymScope": "built-on"
   },
   {
     "id": "embodiedbench",
@@ -119885,6 +120301,39 @@
       "https://github.com/roneysco/Fake.br-Corpus/commit/beaee636b1b71c10a5cb1216af65997b172ba5c6"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "fakeflickr",
+    "name": "FakeFlickr",
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Detectors distinguish photographs from generated images and edited copies. A separate test pairs each edit with the exact image it started from.",
+    "org": "AGH University of Krakow and collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22133",
+      "repo": "https://github.com/marek-lechowicz/fakeflickr-benchmark",
+      "dataset": "https://huggingface.co/datasets/marek-lechowicz/FakeFlickr"
+    },
+    "access": "public",
+    "note": "The full-image test pairs 1,000 photographs with 1,000 generated images per generator. The authors report accuracy, area under the ROC curve and average precision separately. Dataset access requires acceptance of the terms.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task-specific scores",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.22133",
+      "https://github.com/marek-lechowicz/fakeflickr-benchmark",
+      "https://huggingface.co/datasets/marek-lechowicz/FakeFlickr",
+      "https://arxiv.org/pdf/2612.22133#page=5",
+      "https://arxiv.org/pdf/2612.22133#page=14",
+      "https://arxiv.org/pdf/2612.22133#page=7",
+      "https://arxiv.org/pdf/2612.22133#page=6"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "fakerecogna",
@@ -156205,6 +156654,41 @@
     ]
   },
   {
+    "id": "hypnobench-v1",
+    "name": "HypnoBench v1",
+    "aliases": [
+      "HypnoBench"
+    ],
+    "category": "writing-creative-taste",
+    "subcategory": "writing-creative",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models write scripts for guided hypnosis in four languages. The benchmark checks timing, wording and how the models handle unsafe requests.",
+    "org": "Hypnothera",
+    "released": "2026-12",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/PrettyFish/hypnobench-v1",
+      "repo": "https://github.com/La-Salida/hypnobench",
+      "leaderboard": "https://hypnothera.ai/benchmarks"
+    },
+    "access": "public",
+    "note": "The test includes 14 writing prompts and six safety cases. Automated checks and a blinded Claude Sonnet 4.5 judge each contribute half the writing score. Three entries use Hypnothera’s own generation pipelines.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Weighted writing and safety score (0–100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/PrettyFish/hypnobench-v1",
+      "https://github.com/La-Salida/hypnobench",
+      "https://hypnothera.ai/benchmarks",
+      "https://huggingface.co/datasets/PrettyFish/hypnobench-v1/raw/ee37ab5353454a977b2d0d4aacdd4dc3936229e6/results/leaderboard_v1_2.json"
+    ],
+    "added": "2026-12-15",
+    "version": "v1",
+    "productScope": "mixed"
+  },
+  {
     "id": "hypo3d",
     "name": "Hypo3D",
     "category": "multimodal-vision",
@@ -162136,7 +162620,43 @@
     ],
     "added": "2026-12-10",
     "envId": "habitat",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "family": "indooruav",
+    "version": "Original",
+    "successor": "indooruav-v2"
+  },
+  {
+    "id": "indooruav-v2",
+    "name": "IndoorUAV-v2",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents follow short instructions and longer routes in simulated indoor flight. This version adds collision checks and aerodynamic modeling.",
+    "org": "Peking University and collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20084",
+      "site": "https://valyentinee.github.io/IndoorUAV-v2/",
+      "leaderboard": "https://valyentinee.github.io/IndoorUAV-v2/#results"
+    },
+    "access": "private",
+    "note": "The local tasks use about 22,000 episodes. Three navigation models use 8,000 routes. Two systems share a 3,000-route subset. The paper describes a future release of code and data.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task-specific scores",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.20084",
+      "https://valyentinee.github.io/IndoorUAV-v2/",
+      "https://valyentinee.github.io/IndoorUAV-v2/#results",
+      "https://arxiv.org/html/2612.20084#S5.T2",
+      "https://arxiv.org/html/2612.20084#S5.T3"
+    ],
+    "added": "2026-12-15",
+    "family": "indooruav",
+    "version": "2"
   },
   {
     "id": "indotabvqa",
@@ -175549,6 +176069,33 @@
       "https://aclanthology.org/2026.emnlp-main.1886/"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "grammar-vs-memorized-translation",
+    "name": "Knows the grammar, translates the template",
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models answer a grammar question and translate a familiar line in separate conversations. The test checks whether each translation follows that grammar instead of a familiar rendering.",
+    "org": "Dhamma.Gift",
+    "released": "2026-11",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/dhammagift/grammar-vs-memorized-translation",
+      "leaderboard": "https://huggingface.co/datasets/dhammagift/grammar-vs-memorized-translation"
+    },
+    "access": "public",
+    "note": "The main comparison uses 101 lines across five traditions. The authors report a repeat run and a glossary condition. Four extra controls and a separate Pali-only experiment have different denominators.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Grammar-consistent translations out of 101",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/dhammagift/grammar-vs-memorized-translation",
+      "https://huggingface.co/datasets/dhammagift/grammar-vs-memorized-translation/raw/4b48dfd58c5327d49e33509c6076611e47e623f9/README.md"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "knowsim",
@@ -226228,6 +226775,38 @@
     "added": "2026-12-10"
   },
   {
+    "id": "movinglistenerbench",
+    "name": "MovingListenerBench",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models infer the motion of a sound source and a listener. The test varies how a recording represents direction and whether it includes room reflections.",
+    "org": "Nanyang Technological University and collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19604",
+      "repo": "https://github.com/Luo-Zhengding/MovingListenerBench",
+      "dataset": "https://huggingface.co/datasets/LuoBoding2025/MovingListenerBench"
+    },
+    "access": "public",
+    "note": "Each condition has 2,000 closed questions and 150 open explanations. A program checks the closed questions. A model grades explanations against a rubric. Dataset access requires acceptance of the terms.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task-specific scores",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.19604",
+      "https://github.com/Luo-Zhengding/MovingListenerBench",
+      "https://huggingface.co/datasets/LuoBoding2025/MovingListenerBench",
+      "https://arxiv.org/pdf/2612.19604#page=9"
+    ],
+    "added": "2026-12-15",
+    "envId": "habitat",
+    "gymScope": "built-on"
+  },
+  {
     "id": "mp-bench-failure-attribution",
     "name": "MP-Bench (Failure Attribution)",
     "category": "tool-use",
@@ -251687,6 +252266,41 @@
     "added": "2026-11-29"
   },
   {
+    "id": "ordago",
+    "name": "Órdago",
+    "aliases": [
+      "Ordago"
+    ],
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models choose whether to make or accept an all-in bet in mus, a four-player card game. The test checks how they use opponents’ past actions and adapt to changing play.",
+    "org": "Diego Rodriguez",
+    "released": "2026-12",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/kabesaml/mus-benchmark-dataset",
+      "repo": "https://github.com/alektebel/mus-benchmark",
+      "site": "https://diegoatencia.dev/mus/benchmark/ordago.html",
+      "leaderboard": "https://huggingface.co/datasets/kabesaml/mus-benchmark-dataset#results"
+    },
+    "access": "public+private-holdout",
+    "note": "The benchmark combines 800 static decisions with a separate environment where opponents learn across 30 episodes. The authors report provisional combined scores for five models. A further private split checks for training on public examples.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Órdago score",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/kabesaml/mus-benchmark-dataset",
+      "https://github.com/alektebel/mus-benchmark",
+      "https://diegoatencia.dev/mus/benchmark/ordago.html",
+      "https://huggingface.co/datasets/kabesaml/mus-benchmark-dataset#results",
+      "https://huggingface.co/datasets/kabesaml/mus-benchmark-dataset/raw/e951cf546cf9043301b7bb35e5b847a82b25ab32/README.md"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "ordered-commongen",
     "name": "Ordered CommonGen",
     "category": "instruction-following-chat",
@@ -265085,6 +265699,36 @@
     "added": "2026-12-10"
   },
   {
+    "id": "polar-bench",
+    "name": "POLAR-Bench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents share information needed for a task while protecting private attributes. The evaluation gives privacy and utility equal weight.",
+    "org": "ETH Zurich",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.19127",
+      "repo": "https://github.com/qiaoyuan667/POLAR-Bench",
+      "dataset": "https://huggingface.co/datasets/Qiaoyuan/POLAR-Bench"
+    },
+    "access": "public",
+    "note": "The public set contains 7,852 synthetic cases in ten domains. Table 7 averages each model’s scores across ten domains. Figure 2 reports different full-sample scores. The separate replication uses only 30 cases.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean overall score across domains (0–100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2605.19127",
+      "https://github.com/qiaoyuan667/POLAR-Bench",
+      "https://huggingface.co/datasets/Qiaoyuan/POLAR-Bench",
+      "https://arxiv.org/pdf/2605.19127"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "polaris-healthcare-safety-hippocratic",
     "name": "Polaris Healthcare Safety Benchmarks",
     "category": "domain-legal-finance-medical",
@@ -267364,6 +268008,36 @@
     ],
     "added": "2026-11-19",
     "note": "The Almanac records 8 published overall scores, from 5.64% to 15.11%. The median is 8.23%."
+  },
+  {
+    "id": "prefertripplan",
+    "name": "PreferTripPlan",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models plan multi-city trips that respect constraints and traveler preferences. A verifier checks whether a plan meets every applicable condition.",
+    "org": "UKP Lab, Technical University of Darmstadt",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22794",
+      "repo": "https://github.com/UKPLab/arxiv2026-prefertripplan",
+      "dataset": "https://huggingface.co/datasets/UKPLab/PreferTripPlan"
+    },
+    "access": "public",
+    "note": "The authors extend TravelPlanner with eight preference structures and profiles that can conflict with the request. The balanced test contains 225 of the 1,000 test-large queries. The agent run covers only the balanced test.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Preference-compliant plans on the balanced test",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.22794",
+      "https://github.com/UKPLab/arxiv2026-prefertripplan",
+      "https://huggingface.co/datasets/UKPLab/PreferTripPlan",
+      "https://arxiv.org/pdf/2612.22794"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "prefeval",
@@ -274810,6 +275484,39 @@
       "https://huggingface.co/datasets/PaulineLi/QuantiPhy"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "quantmodelbench",
+    "name": "QuantModelBench",
+    "aliases": [
+      "FactorModelBench"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "code",
+    "description": "Agents write programs for factor timing and stock selection. A verifier reruns each program on 12 future months. A separate judge evaluates the research process.",
+    "org": "Peking University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22068",
+      "repo": "https://github.com/haolpku/QuantModelBench"
+    },
+    "access": "private",
+    "note": "The paper reports 5,325 attempts on 213 cases. The public repository describes a different 501-case inventory and restricts access to market data. The score here measures research practice. The paper reports financial results separately by task.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall research practice (0–100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.22068",
+      "https://github.com/haolpku/QuantModelBench",
+      "https://arxiv.org/pdf/2612.22068"
+    ],
+    "added": "2026-12-15",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "quantsightbench",
@@ -288028,6 +288735,158 @@
     "added": "2026-11-01"
   },
   {
+    "id": "roboexam-t1",
+    "name": "RoboExam T1 · Embodied Agency",
+    "aliases": [
+      "RoboQuiz T1 Embodied Agency"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Vision and language agents use robot skills to complete simulated manipulation tasks. The benchmark measures task success and separately checks the agents’ understanding of the scene.",
+    "org": "Peking University and Beijing Humanoid Robot Innovation Center",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.15228",
+      "site": "https://roboquiz.github.io/",
+      "repo": "https://github.com/roboquiz/roboquiz",
+      "leaderboard": "https://roboquiz.github.io/track-1",
+      "dataset": "https://huggingface.co/datasets/roboquiz/roboquiz"
+    },
+    "access": "public",
+    "note": "The project tests 24 tasks across five conditions. The updated leaderboard adds Pelican-prev and Qwen3.5-122B-A10B to the five systems in the paper.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.15228",
+      "https://roboquiz.github.io/",
+      "https://github.com/roboquiz/roboquiz",
+      "https://roboquiz.github.io/track-1",
+      "https://huggingface.co/datasets/roboquiz/roboquiz",
+      "https://roboquiz.github.io/_next/static/chunks/dashboard-client-eb582335ba7a.js"
+    ],
+    "added": "2026-12-15",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
+  },
+  {
+    "id": "roboexam-t2",
+    "name": "RoboExam T2 · Physical Foresight",
+    "aliases": [
+      "RoboQuiz T2 Physical Foresight"
+    ],
+    "category": "world-models",
+    "subcategory": "world-physics",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models predict the video that follows a sequence of robot actions. The authors measure the quality of the predicted frames and the robot’s motion.",
+    "org": "Peking University and Beijing Humanoid Robot Innovation Center",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.15228",
+      "site": "https://roboquiz.github.io/",
+      "repo": "https://github.com/roboquiz/roboquiz",
+      "leaderboard": "https://roboquiz.github.io/track-1",
+      "dataset": "https://huggingface.co/datasets/roboquiz/roboquiz"
+    },
+    "access": "public",
+    "note": "The authors evaluate five models on 600 cases. The leaderboard ranks them by video prediction score. It also reports position and rotation errors.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Video prediction score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.15228",
+      "https://roboquiz.github.io/",
+      "https://github.com/roboquiz/roboquiz",
+      "https://roboquiz.github.io/track-1",
+      "https://huggingface.co/datasets/roboquiz/roboquiz",
+      "https://roboquiz.github.io/_next/static/chunks/dashboard-client-eb582335ba7a.js"
+    ],
+    "added": "2026-12-15",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
+  },
+  {
+    "id": "roboexam-t3",
+    "name": "RoboExam T3 · Simulation Deployment",
+    "aliases": [
+      "RoboQuiz T3 Simulation Deployment"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robot policies control a simulated dual-arm robot across 24 manipulation tasks. The evaluation checks task completion and partial progress.",
+    "org": "Peking University and Beijing Humanoid Robot Innovation Center",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.15228",
+      "site": "https://roboquiz.github.io/",
+      "repo": "https://github.com/roboquiz/roboquiz",
+      "leaderboard": "https://roboquiz.github.io/track-1",
+      "dataset": "https://huggingface.co/datasets/roboquiz/roboquiz"
+    },
+    "access": "public",
+    "note": "The leaderboard averages success across tasks and distinguishes five evaluation conditions. The published breakdowns cover 598 or 599 cases per policy.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.15228",
+      "https://roboquiz.github.io/",
+      "https://github.com/roboquiz/roboquiz",
+      "https://roboquiz.github.io/track-1",
+      "https://huggingface.co/datasets/roboquiz/roboquiz",
+      "https://roboquiz.github.io/_next/static/chunks/dashboard-client-eb582335ba7a.js"
+    ],
+    "added": "2026-12-15",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
+  },
+  {
+    "id": "roboexam-t4",
+    "name": "RoboExam T4 · Real-World Deployment",
+    "aliases": [
+      "RoboQuiz T4 Real-World Deployment"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robot policies perform button sequences, fold towels and insert puzzle pieces on physical hardware. Each task has 20 ordinary cases and three special cases.",
+    "org": "Peking University and Beijing Humanoid Robot Innovation Center",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.15228",
+      "site": "https://roboquiz.github.io/",
+      "repo": "https://github.com/roboquiz/roboquiz",
+      "leaderboard": "https://roboquiz.github.io/track-1"
+    },
+    "access": "private",
+    "note": "The team runs policies on its hardware. Each policy completes 69 trials. Special cases test a missing color or the ability to continue a task already in progress.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.15228",
+      "https://roboquiz.github.io/",
+      "https://github.com/roboquiz/roboquiz",
+      "https://roboquiz.github.io/track-1",
+      "https://roboquiz.github.io/_next/static/chunks/dashboard-client-eb582335ba7a.js"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "roboflow-100",
     "name": "Roboflow 100",
     "aliases": [
@@ -297324,6 +298183,36 @@
       "https://github.com/SceneFun3D/scenefun3d.github.io/blob/03bbcd03082e050cdcd0b9636d95b3435a2c2b06/index.html"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "scenevau-bench",
+    "name": "SceneVAU-Bench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models locate and describe unusual events in video. The evaluation checks event detection, descriptions and whether the model reports an anomaly in normal footage.",
+    "org": "University of South Florida and Mitsubishi Electric Research Laboratories",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20127",
+      "site": "https://scenevaubench.github.io/",
+      "leaderboard": "https://scenevaubench.github.io/leaderboard/"
+    },
+    "access": "unknown",
+    "note": "The authors verify captions for 504 events in four datasets. They use the annotated event intervals to select captions for a text judge. The leaderboard reports nine separate measures.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Task-specific scores",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.20127",
+      "https://scenevaubench.github.io/",
+      "https://scenevaubench.github.io/leaderboard/",
+      "https://scenevaubench.github.io/data/results-primary.json"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "scenewright",
@@ -364480,6 +365369,34 @@
       "https://arxiv.org/abs/2608.03095"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "vivqa-rk3588-bench",
+    "name": "ViVQA-RK3588-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Vision and language models answer spoken Vietnamese questions about everyday photos on an Orange Pi 5. A blinded judge gives half credit for partial answers.",
+    "org": "dekthedev",
+    "released": "2026-12",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/dekthedev/ViVQA-RK3588-Bench",
+      "leaderboard": "https://huggingface.co/datasets/dekthedev/ViVQA-RK3588-Bench#leaderboard"
+    },
+    "access": "public",
+    "note": "The test uses 50 VizWiz photos and 50 OpenViVQA photos. The score covers 91 answerable photos. The remaining nine measure whether a model acknowledges unreadable content.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Partial-credit accuracy on answerable photos",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/dekthedev/ViVQA-RK3588-Bench",
+      "https://huggingface.co/datasets/dekthedev/ViVQA-RK3588-Bench#leaderboard",
+      "https://huggingface.co/datasets/dekthedev/ViVQA-RK3588-Bench/raw/a001b7d48e1512e3d02c8eb72b315e0ad8c917f0/leaderboard.json"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "vizwiz-vqa",

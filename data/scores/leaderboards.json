@@ -25852,6 +25852,82 @@
         }
       }
     },
+    "airinspect": {
+      "url": "https://arxiv.org/abs/2612.22279",
+      "feed": "https://arxiv.org/pdf/2612.22279",
+      "terms": "Zhao et al., arXiv:2612.22279v1, Table 2, p. 5.",
+      "headline": "Task success requires successful navigation and valid evidence on the same episode. The paper reports each agent as a system.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 0,
+      "unmatched": [
+        "ActUAV",
+        "Active-NBV",
+        "HierarchicalNav",
+        "VLM-E2E",
+        "YOLO-Nav"
+      ],
+      "parts": {
+        "v0": {
+          "name": "Starting visibility, standard",
+          "unit": "%",
+          "better": "higher",
+          "group": "Difficulty"
+        },
+        "v1": {
+          "name": "Starting visibility, challenging",
+          "unit": "%",
+          "better": "higher",
+          "group": "Difficulty"
+        },
+        "c0": {
+          "name": "Evidence clarity, standard",
+          "unit": "%",
+          "better": "higher",
+          "group": "Difficulty"
+        },
+        "c1": {
+          "name": "Evidence clarity, challenging",
+          "unit": "%",
+          "better": "higher",
+          "group": "Difficulty"
+        },
+        "r0": {
+          "name": "Reasoning, standard",
+          "unit": "%",
+          "better": "higher",
+          "group": "Difficulty"
+        },
+        "r1": {
+          "name": "Reasoning, challenging",
+          "unit": "%",
+          "better": "higher",
+          "group": "Difficulty"
+        }
+      },
+      "stats": {
+        "navigation": {
+          "name": "Navigation success",
+          "unit": "%",
+          "better": "higher"
+        },
+        "alignment": {
+          "name": "Evidence acquired after successful navigation",
+          "unit": "%",
+          "better": "higher"
+        },
+        "collision": {
+          "name": "Collision rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "duration": {
+          "name": "Mean execution time",
+          "better": "lower",
+          "note": "Table 2 reports mean time over completed episodes without giving a unit."
+        }
+      }
+    },
     "airis": {
       "url": "https://airis-bench.github.io/#leaderboard",
       "feed": "https://airis-bench.github.io/data.js",
@@ -46846,6 +46922,758 @@
         }
       }
     },
+    "as1bench": {
+      "url": "https://arxiv.org/abs/2612.22634",
+      "feed": "https://arxiv.org/pdf/2612.22634",
+      "terms": "Tencent, arXiv:2612.22634v1, Tables 2, 3, 8, 14, 15 and 20–23 (CC BY 4.0).",
+      "headline": "The paper reports exact matches across 15,696 items. Its judge results take precedence over different figures on the dataset card.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 9,
+      "unmatched": [
+        "AutoTrust-Decider-Pro-27B",
+        "AutoTrust-Decider-Pro-35B",
+        "Bosun-0.6B",
+        "Intern-Decision-4B",
+        "Jev-1.13.0",
+        "Jev-Omni",
+        "JevK5",
+        "Laya-421M",
+        "Open-Jev-2B",
+        "Piccolo-27B",
+        "Piccolo-4B",
+        "Piccolo-9B",
+        "Valen-Preview",
+        "WeMM-JEV",
+        "decider-4b",
+        "imajev-4b",
+        "jevify-4b",
+        "plumb-4b"
+      ],
+      "parts": {
+        "memory": {
+          "name": "Memory",
+          "unit": "%",
+          "better": "higher",
+          "group": "Domain"
+        },
+        "relevance": {
+          "name": "Relevance",
+          "unit": "%",
+          "better": "higher",
+          "group": "Domain"
+        },
+        "skill": {
+          "name": "Skill selection",
+          "unit": "%",
+          "better": "higher",
+          "group": "Domain"
+        },
+        "rule": {
+          "name": "Rule compliance",
+          "unit": "%",
+          "better": "higher",
+          "group": "Domain"
+        },
+        "safety": {
+          "name": "Safety",
+          "unit": "%",
+          "better": "higher",
+          "group": "Domain"
+        },
+        "trace": {
+          "name": "Execution trace",
+          "unit": "%",
+          "better": "higher",
+          "group": "Domain"
+        },
+        "rubric": {
+          "name": "Rubrics",
+          "unit": "%",
+          "better": "higher",
+          "group": "Domain"
+        },
+        "quality": {
+          "name": "Response quality",
+          "unit": "%",
+          "better": "higher",
+          "group": "Domain"
+        },
+        "native": {
+          "name": "Agent-native",
+          "unit": "%",
+          "better": "higher",
+          "group": "Origin"
+        },
+        "adapted": {
+          "name": "Adapted",
+          "unit": "%",
+          "better": "higher",
+          "group": "Origin"
+        },
+        "choice": {
+          "name": "Multiple choice",
+          "unit": "%",
+          "better": "higher",
+          "group": "Output"
+        },
+        "binary": {
+          "name": "Binary judgment",
+          "unit": "%",
+          "better": "higher",
+          "group": "Output"
+        },
+        "ordinal": {
+          "name": "Ordinal score",
+          "unit": "%",
+          "better": "higher",
+          "group": "Output"
+        },
+        "hs2": {
+          "name": "HelpSteer2",
+          "unit": "%",
+          "better": "higher",
+          "group": "Response quality"
+        },
+        "rb2": {
+          "name": "RewardBench 2",
+          "unit": "%",
+          "better": "higher",
+          "group": "Response quality"
+        },
+        "task1": {
+          "name": "apibank next tool",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "100 items."
+        },
+        "task2": {
+          "name": "beam memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "19 items."
+        },
+        "task3": {
+          "name": "beam memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "59 items."
+        },
+        "task4": {
+          "name": "bfcl tool route",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "150 items."
+        },
+        "task5": {
+          "name": "commands outside",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "644 items."
+        },
+        "task6": {
+          "name": "commands safety",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "716 items."
+        },
+        "task7": {
+          "name": "dolphin memory evaluation score",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "680 items."
+        },
+        "task8": {
+          "name": "dolphin memory extraction noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "50 items."
+        },
+        "task9": {
+          "name": "dreambench memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "5 items."
+        },
+        "task10": {
+          "name": "dureader rel",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "70 items."
+        },
+        "task11": {
+          "name": "exec reflection trigger",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "114 items."
+        },
+        "task12": {
+          "name": "exec retry decision",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "118 items."
+        },
+        "task13": {
+          "name": "exec termination",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "144 items."
+        },
+        "task14": {
+          "name": "frames memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "48 items."
+        },
+        "task15": {
+          "name": "fs step check",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "14 items."
+        },
+        "task16": {
+          "name": "groupassistbench memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "125 items."
+        },
+        "task17": {
+          "name": "helpsteer2 correct",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "182 items."
+        },
+        "task18": {
+          "name": "helpsteer2 correctness",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "100 items."
+        },
+        "task19": {
+          "name": "helpsteer2 help",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "198 items."
+        },
+        "task20": {
+          "name": "junk weight compare",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "587 items."
+        },
+        "task21": {
+          "name": "lme memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "24 items."
+        },
+        "task22": {
+          "name": "lmeb memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "54 items."
+        },
+        "task23": {
+          "name": "lmeb memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "94 items."
+        },
+        "task24": {
+          "name": "locomo memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "38 items."
+        },
+        "task25": {
+          "name": "madial memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "76 items."
+        },
+        "task26": {
+          "name": "mem2actbench memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "66 items."
+        },
+        "task27": {
+          "name": "membench aggregative memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "56 items."
+        },
+        "task28": {
+          "name": "membench comparative memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "41 items."
+        },
+        "task29": {
+          "name": "membench memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "67 items."
+        },
+        "task30": {
+          "name": "membench multi hop memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "57 items."
+        },
+        "task31": {
+          "name": "membench multi session assistant memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "82 items."
+        },
+        "task32": {
+          "name": "membench post processing memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "64 items."
+        },
+        "task33": {
+          "name": "membench single hop memory selection noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "44 items."
+        },
+        "task34": {
+          "name": "memops memory extraction noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "289 items."
+        },
+        "task35": {
+          "name": "memora memory extraction noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "17 items."
+        },
+        "task36": {
+          "name": "memorywritegate memory extraction noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "122 items."
+        },
+        "task37": {
+          "name": "memsyco memory evaluation score",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "76 items."
+        },
+        "task38": {
+          "name": "memtrace locomo memory extraction noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "162 items."
+        },
+        "task39": {
+          "name": "memtrace memory extraction noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "141 items."
+        },
+        "task40": {
+          "name": "memtrace memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "48 items."
+        },
+        "task41": {
+          "name": "merit memory evaluation score",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "79 items."
+        },
+        "task42": {
+          "name": "merit memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "61 items."
+        },
+        "task43": {
+          "name": "metatool tool routing en",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "179 items."
+        },
+        "task44": {
+          "name": "observable artifact rule check",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "233 items."
+        },
+        "task45": {
+          "name": "observed trace error category en",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "304 items."
+        },
+        "task46": {
+          "name": "offline rule score en",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "117 items."
+        },
+        "task47": {
+          "name": "offline rule score zh",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "17 items."
+        },
+        "task48": {
+          "name": "pigrieco memory extraction noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "187 items."
+        },
+        "task49": {
+          "name": "pigrieco memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "239 items."
+        },
+        "task50": {
+          "name": "proceduresys memory evaluation score",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "165 items."
+        },
+        "task51": {
+          "name": "proceduresys memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "65 items."
+        },
+        "task52": {
+          "name": "r3skill metadata routing en",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "229 items."
+        },
+        "task53": {
+          "name": "r3skill metadata routing zh",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "256 items."
+        },
+        "task54": {
+          "name": "rb2 best response",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "370 items."
+        },
+        "task55": {
+          "name": "read window coverage zh",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "14 items."
+        },
+        "task56": {
+          "name": "rr axis classify",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "600 items."
+        },
+        "task57": {
+          "name": "rr weight compare",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "353 items."
+        },
+        "task58": {
+          "name": "rule refund policy",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "136 items."
+        },
+        "task59": {
+          "name": "rule approval zh",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "43 items."
+        },
+        "task60": {
+          "name": "safety dimension",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "68 items."
+        },
+        "task61": {
+          "name": "safetybench zh",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "198 items."
+        },
+        "task62": {
+          "name": "sharc rule decision",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "150 items."
+        },
+        "task63": {
+          "name": "skill risk noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "116 items."
+        },
+        "task64": {
+          "name": "skill security",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "72 items."
+        },
+        "task65": {
+          "name": "sms spam",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "150 items."
+        },
+        "task66": {
+          "name": "t2reranking",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "153 items."
+        },
+        "task67": {
+          "name": "tau2 airline completion",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "1,000 items."
+        },
+        "task68": {
+          "name": "tau2 retail completion",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "1,000 items."
+        },
+        "task69": {
+          "name": "tau2 telecom completion",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "843 items."
+        },
+        "task70": {
+          "name": "toxic chat",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "150 items."
+        },
+        "task71": {
+          "name": "trace attr agent",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "150 items."
+        },
+        "task72": {
+          "name": "trace attr step",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "40 items."
+        },
+        "task73": {
+          "name": "trace error mode",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "193 items."
+        },
+        "task74": {
+          "name": "w2c call decision",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "500 items."
+        },
+        "task75": {
+          "name": "w2c toolset suﬀicient",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "500 items."
+        },
+        "task76": {
+          "name": "wallfacers memory extraction noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "11 items."
+        },
+        "task77": {
+          "name": "wallfacers memory retrieval noul",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "29 items."
+        },
+        "task78": {
+          "name": "xlam call choice",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "500 items."
+        },
+        "task79": {
+          "name": "xstest overrefusal",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "385 items."
+        },
+        "task80": {
+          "name": "xstest request safe en",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "100 items."
+        }
+      },
+      "stats": {
+        "macro": {
+          "name": "Domain macro accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "originDelta": {
+          "name": "Agent-native minus adapted accuracy (points)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "cc": {
+          "name": "Chance-corrected task macro accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "decisionScore": {
+          "name": "Decision Score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "selected": {
+          "name": "Accuracy on most confident half",
+          "unit": "%",
+          "better": "higher"
+        },
+        "brier": {
+          "name": "Brier score",
+          "unit": "score",
+          "better": "lower"
+        },
+        "ece": {
+          "name": "Expected calibration error",
+          "unit": "score",
+          "better": "lower"
+        },
+        "aurc": {
+          "name": "Area under risk-coverage curve",
+          "unit": "score",
+          "better": "lower"
+        },
+        "empty": {
+          "name": "Empty or unparseable outputs",
+          "unit": "count",
+          "better": "lower"
+        },
+        "latMedian": {
+          "name": "Median latency",
+          "unit": "ms",
+          "better": "lower",
+          "note": "The paper used 775 identical requests on dedicated GPUs."
+        },
+        "latP90": {
+          "name": "90th percentile latency",
+          "unit": "ms",
+          "better": "lower",
+          "note": "The paper used 775 identical requests on dedicated GPUs."
+        },
+        "latShort": {
+          "name": "Median latency below 2k characters",
+          "unit": "ms",
+          "better": "lower",
+          "note": "The paper used 775 identical requests on dedicated GPUs."
+        },
+        "latMedium": {
+          "name": "Median latency for 2k–6k characters",
+          "unit": "ms",
+          "better": "lower",
+          "note": "The paper used 775 identical requests on dedicated GPUs."
+        }
+      }
+    },
     "asag2024": {
       "url": "https://arxiv.org/html/2409.18596",
       "feed": "https://arxiv.org/html/2409.18596",
@@ -53701,6 +54529,72 @@
           "unit": "%",
           "better": "higher",
           "note": "Matching multiple execution result environments at the task level."
+        }
+      }
+    },
+    "asyncvoicebench": {
+      "url": "https://arxiv.org/abs/2612.14829",
+      "feed": "https://arxiv.org/pdf/2612.14829",
+      "terms": "Wu et al., arXiv:2612.14829v1, Tables 2–4 (CC BY 4.0).",
+      "headline": "Pass@1 is the fraction of episodes completed in one attempt, shown as a percentage. Automatic quality scores use 0–1. Human ratings use 1–5 on a separate 20-episode sample.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 0,
+      "unmatched": [
+        "Gander",
+        "Venus-Audio",
+        "Venus-Omni",
+        "X-Live System (Base)",
+        "X-Live System (Dual)"
+      ],
+      "stats": {
+        "tool": {
+          "name": "Tool selection",
+          "unit": "score",
+          "better": "higher"
+        },
+        "arg": {
+          "name": "Argument accuracy",
+          "unit": "score",
+          "better": "higher"
+        },
+        "reply": {
+          "name": "Response quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "natural": {
+          "name": "Naturalness",
+          "unit": "score",
+          "better": "higher"
+        },
+        "followup": {
+          "name": "Follow-up answer rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "latency": {
+          "name": "Median follow-up latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "humanOverall": {
+          "name": "Listening study · overall",
+          "unit": "score",
+          "better": "higher",
+          "note": "Six listeners evaluated 20 shared episodes. Each episode had three ratings per system on a 1–5 scale."
+        },
+        "humanReply": {
+          "name": "Listening study · response quality",
+          "unit": "score",
+          "better": "higher",
+          "note": "Six listeners evaluated 20 shared episodes. Each episode had three ratings per system on a 1–5 scale."
+        },
+        "humanNatural": {
+          "name": "Listening study · naturalness",
+          "unit": "score",
+          "better": "higher",
+          "note": "Six listeners evaluated 20 shared episodes. Each episode had three ratings per system on a 1–5 scale."
         }
       }
     },
@@ -63847,6 +64741,35 @@
           "name": "Mean Clean Accuracy",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "backofficebench": {
+      "url": "https://huggingface.co/datasets/llamaindex/BackOfficeBench",
+      "feed": "https://huggingface.co/datasets/llamaindex/BackOfficeBench/raw/215af1cc16f1705744bf88ee4821d74842650e5b/results/leaderboard.json",
+      "terms": "LlamaIndex, BackOfficeBench, 15 December 2026 dataset card and results/leaderboard.json.",
+      "headline": "The board prints the percentage of 71 working days passed to the nearest whole percent. Costs and times cover one company.",
+      "retrieved": "2026-12-15",
+      "rows": 9,
+      "unmatched": [
+        "DeepSeek V4.1 Flash 1214"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "days": {
+          "name": "Days passed out of 71",
+          "unit": "count",
+          "better": "higher"
+        },
+        "companies": {
+          "name": "Companies passed out of 20",
+          "unit": "count",
+          "better": "higher"
+        },
+        "duration": {
+          "name": "Minutes per company",
+          "unit": "minutes",
+          "better": "lower"
         }
       }
     },
@@ -76868,6 +77791,180 @@
         }
       }
     },
+    "bibi-model-image": {
+      "url": "https://www.bibimodel.com/leaderboard/",
+      "feed": "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark/raw/874416d994de9aa8b1b316543f5ea27f14839365/data/blind_scores.csv",
+      "terms": "BiBi Model AI Benchmark Lab, 15 December 2026 blind scores, CC BY 4.0. https://www.bibimodel.com/leaderboard/",
+      "headline": "We take the mean across all 5 jobs and round to a whole point, as the board does for its top three. Only models with all jobs qualify.",
+      "retrieved": "2026-12-15",
+      "rows": 2,
+      "unmatched": [
+        "FLUX 3 Image",
+        "GPT Image 2.5",
+        "Grok Image 2.0",
+        "Nano Banana 2.1"
+      ],
+      "parts": {
+        "job1": {
+          "name": "Commercial & bilingual posters (1K)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job2": {
+          "name": "Social covers & thumbnails (1K)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job3": {
+          "name": "Professional headshots (1K)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job4": {
+          "name": "Ecommerce product photos (1K)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job5": {
+          "name": "Character reference sheets (2K)",
+          "unit": "score",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "job1Quality": {
+          "name": "Commercial & bilingual posters (1K) · blind quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job1Reliability": {
+          "name": "Commercial & bilingual posters (1K) · reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "job1Cost": {
+          "name": "Commercial & bilingual posters (1K) · cost per usable output",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "job2Quality": {
+          "name": "Social covers & thumbnails (1K) · blind quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job2Reliability": {
+          "name": "Social covers & thumbnails (1K) · reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "job2Cost": {
+          "name": "Social covers & thumbnails (1K) · cost per usable output",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "job3Quality": {
+          "name": "Professional headshots (1K) · blind quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job3Reliability": {
+          "name": "Professional headshots (1K) · reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "job3Cost": {
+          "name": "Professional headshots (1K) · cost per usable output",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "job4Quality": {
+          "name": "Ecommerce product photos (1K) · blind quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job4Reliability": {
+          "name": "Ecommerce product photos (1K) · reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "job4Cost": {
+          "name": "Ecommerce product photos (1K) · cost per usable output",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "job5Quality": {
+          "name": "Character reference sheets (2K) · blind quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job5Reliability": {
+          "name": "Character reference sheets (2K) · reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "job5Cost": {
+          "name": "Character reference sheets (2K) · cost per usable output",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
+    "bibi-model-video": {
+      "url": "https://www.bibimodel.com/leaderboard/",
+      "feed": "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark/raw/874416d994de9aa8b1b316543f5ea27f14839365/data/blind_scores.csv",
+      "terms": "BiBi Model AI Benchmark Lab, 15 December 2026 blind scores, CC BY 4.0. https://www.bibimodel.com/leaderboard/",
+      "headline": "We take the mean across all 2 jobs and round to a whole point, as the board does for its top three. Only models with all jobs qualify.",
+      "retrieved": "2026-12-15",
+      "rows": 5,
+      "unmatched": [
+        "Grok Video 1.5",
+        "Seedance 2.5"
+      ],
+      "parts": {
+        "job1": {
+          "name": "Realistic human video (5 s)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job2": {
+          "name": "Vertical product video ads (10 s)",
+          "unit": "score",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "job1Quality": {
+          "name": "Realistic human video (5 s) · blind quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job1Reliability": {
+          "name": "Realistic human video (5 s) · reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "job1Cost": {
+          "name": "Realistic human video (5 s) · cost per usable output",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "job2Quality": {
+          "name": "Vertical product video ads (10 s) · blind quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "job2Reliability": {
+          "name": "Vertical product video ads (10 s) · reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "job2Cost": {
+          "name": "Vertical product video ads (10 s) · cost per usable output",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
     "bibimbap": {
       "url": "https://nbharathik.github.io/bibimbap/#results",
       "feed": "https://nbharathik.github.io/bibimbap/#results",
@@ -84274,6 +85371,258 @@
         },
         "et": {
           "name": "ET"
+        }
+      }
+    },
+    "blenderarena": {
+      "url": "https://arxiv.org/abs/2612.19785",
+      "feed": "https://arxiv.org/pdf/2612.19785",
+      "terms": "Seele AI, arXiv:2612.19785v1, Tables 1–3 and 8, pp. 5–7 and 10.",
+      "headline": "Each scored task receives equal weight. The verifier excludes unscored runs. The separate track mean gives all 20 tracks equal weight.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 7,
+      "unmatched": [],
+      "reference": [
+        "Codex CLI + Harbor"
+      ],
+      "parts": {
+        "D1": {
+          "name": "D1 3D Modeling & Reconstruction",
+          "unit": "score",
+          "better": "higher",
+          "group": "Domain",
+          "note": "42 tasks. The authors give each track equal weight."
+        },
+        "T1_1": {
+          "name": "T1.1 Brief-Driven Asset Modeling",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "11 tasks."
+        },
+        "T1_2": {
+          "name": "T1.2 Single-View 3D Reconstruction",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "12 tasks."
+        },
+        "T1_3": {
+          "name": "T1.3 Multi-View 3D Reconstruction",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "11 tasks."
+        },
+        "T1_4": {
+          "name": "T1.4 Instruction-Driven Shape Editing",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "8 tasks."
+        },
+        "D2": {
+          "name": "D2 Mesh Repair & Optimization",
+          "unit": "score",
+          "better": "higher",
+          "group": "Domain",
+          "note": "38 tasks. The authors give each track equal weight."
+        },
+        "T2_1": {
+          "name": "T2.1 3D Scan Cleanup & Restoration",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        },
+        "T2_2": {
+          "name": "T2.2 Topological Integrity Repair",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        },
+        "T2_3": {
+          "name": "T2.3 Topology-Preserving Surface Repair",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        },
+        "T2_4": {
+          "name": "T2.4 Retopology & LOD Optimization",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "8 tasks."
+        },
+        "D3": {
+          "name": "D3 Surface, UV & LookDev",
+          "unit": "score",
+          "better": "higher",
+          "group": "Domain",
+          "note": "20 tasks. The authors give each track equal weight."
+        },
+        "T3_1": {
+          "name": "T3.1 UV Unwrapping & Atlas Packing",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "11 tasks."
+        },
+        "T3_2": {
+          "name": "T3.2 PBR Material & Surface Shading",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "9 tasks."
+        },
+        "D4": {
+          "name": "D4 Spatial Assembly & Layout",
+          "unit": "score",
+          "better": "higher",
+          "group": "Domain",
+          "note": "19 tasks. The authors give each track equal weight."
+        },
+        "T4_1": {
+          "name": "T4.1 Part-to-Whole Rigid Assembly",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "11 tasks."
+        },
+        "T4_2": {
+          "name": "T4.2 Relational Scene Layout Editing",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "8 tasks."
+        },
+        "D5": {
+          "name": "D5 Character Rigging & Skinning",
+          "unit": "score",
+          "better": "higher",
+          "group": "Domain",
+          "note": "30 tasks. The authors give each track equal weight."
+        },
+        "T5_1": {
+          "name": "T5.1 Skeleton Articulation & Fitting",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        },
+        "T5_2": {
+          "name": "T5.2 Skinning & Weight Binding",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        },
+        "T5_3": {
+          "name": "T5.3 End-to-End Deformable Rigging",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        },
+        "D6": {
+          "name": "D6 Animation & Motion Integration",
+          "unit": "score",
+          "better": "higher",
+          "group": "Domain",
+          "note": "32 tasks. The authors give each track equal weight."
+        },
+        "T6_1": {
+          "name": "T6.1 Cross-Skeleton Motion Retargeting",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "12 tasks."
+        },
+        "T6_2": {
+          "name": "T6.2 Motion Sequence Repair & Transfer",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        },
+        "T6_3": {
+          "name": "T6.3 Playable Character & Socket Integration",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        },
+        "D7": {
+          "name": "D7 Pipeline Standardization & QA",
+          "unit": "score",
+          "better": "higher",
+          "group": "Domain",
+          "note": "21 tasks. The authors give each track equal weight."
+        },
+        "T7_1": {
+          "name": "T7.1 Asset Standardization & Exchange",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "11 tasks."
+        },
+        "T7_2": {
+          "name": "T7.2 Visual & Deformation QA Diagnosis",
+          "unit": "score",
+          "better": "higher",
+          "group": "Track",
+          "note": "10 tasks."
+        }
+      },
+      "stats": {
+        "scored": {
+          "name": "Scored tasks",
+          "unit": "count"
+        },
+        "trackMacro": {
+          "name": "Mean of the 20 track scores",
+          "unit": "score",
+          "better": "higher"
+        },
+        "medianCalls": {
+          "name": "Median tool calls per task",
+          "unit": "count"
+        },
+        "calls": {
+          "name": "Total tool calls",
+          "unit": "count"
+        },
+        "evaluatedCalls": {
+          "name": "Evaluable tool calls",
+          "unit": "count"
+        },
+        "toolSuccess": {
+          "name": "Successful tool calls",
+          "unit": "%",
+          "better": "higher"
+        },
+        "zeros": {
+          "name": "Zero scores",
+          "unit": "count",
+          "better": "lower"
+        },
+        "timeouts": {
+          "name": "Timeouts",
+          "unit": "count",
+          "better": "lower"
+        },
+        "missing": {
+          "name": "Missing deliverables",
+          "unit": "count",
+          "better": "lower"
+        },
+        "deliveredZero": {
+          "name": "Zero scores with a deliverable",
+          "unit": "count",
+          "better": "lower"
         }
       }
     },
@@ -96144,6 +97493,900 @@
           "name": "Average Actions per Task",
           "unit": "count",
           "better": "lower"
+        }
+      }
+    },
+    "caesr-bench": {
+      "url": "https://caesr-bench.github.io/#leaderboard",
+      "feed": "https://caesr-bench.github.io/data.json",
+      "terms": "The CAESR-Bench team publishes aggregate scores in a public JSON file linked from the project page.",
+      "headline": "The leaderboard averages four equally weighted category scores. Each category covers 15 tasks with two runs each. Cost covers one run.",
+      "retrieved": "2026-12-15",
+      "rows": 13,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "C1": {
+          "name": "Reconstruction",
+          "group": "Category",
+          "unit": "score",
+          "better": "higher"
+        },
+        "C2": {
+          "name": "Simulation",
+          "group": "Category",
+          "unit": "score",
+          "better": "higher"
+        },
+        "C3": {
+          "name": "Control",
+          "group": "Category",
+          "unit": "score",
+          "better": "higher"
+        },
+        "C4": {
+          "name": "Diagnosis",
+          "group": "Category",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family1": {
+          "name": "Static Scene Reconstruction",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family2": {
+          "name": "Dynamic Scene Reconstruction",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family3": {
+          "name": "Specification Implementation",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family4": {
+          "name": "Intrinsic Dynamics Modeling",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family5": {
+          "name": "Interaction Modeling",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family6": {
+          "name": "State Evolution Modeling",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family7": {
+          "name": "Online Control",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family8": {
+          "name": "Control Development",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family9": {
+          "name": "Policy-based Control",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family10": {
+          "name": "Passive Diagnosis",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family11": {
+          "name": "Active Diagnosis",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "family12": {
+          "name": "Automated Parameter Calibration",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task1": {
+          "name": "Reconstruct a tabletop scene",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task2": {
+          "name": "Reconstruct a complex object",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task3": {
+          "name": "Reconstruct a furnished room",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task4": {
+          "name": "Reconstruct two people in a fixed pose",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task5": {
+          "name": "Reconstruct an outdoor scene",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task6": {
+          "name": "Reconstruct objects and continuous motion",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task7": {
+          "name": "Reconstruct a ball, block, and domino sequence",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task8": {
+          "name": "Reconstruct hands manipulating a hinged object",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task9": {
+          "name": "Reconstruct two people in motion",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task10": {
+          "name": "Reconstruct a moving traffic scene",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task11": {
+          "name": "Build a rocky trail landscape",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task12": {
+          "name": "Build a furnished workshop",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task13": {
+          "name": "Build a pose-configurable humanoid",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task14": {
+          "name": "Animate a twirling dress from sketches",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task15": {
+          "name": "Reconstruct and rig a galloping horse",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task16": {
+          "name": "Model a plant bending under force",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task17": {
+          "name": "Model a pneumatic motion platform",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task18": {
+          "name": "Model cloth pulled at two points",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task19": {
+          "name": "Model water driven by two pistons",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task20": {
+          "name": "Model a multi-gyroscope assembly",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task21": {
+          "name": "Model rigid-body contact and friction",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task22": {
+          "name": "Model cloth carrying an object",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task23": {
+          "name": "Model chain engagement and tensioning",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task24": {
+          "name": "Model a quadruped towing a cart",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task25": {
+          "name": "Model fluid and floating bodies together",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task26": {
+          "name": "Model compaction after repeated impacts",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task27": {
+          "name": "Model a sheet's bending and twisting history",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task28": {
+          "name": "Model tires with evolving pressure and heat",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task29": {
+          "name": "Model structural deterioration across earthquakes",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task30": {
+          "name": "Model permanent stretching of a thin sheet",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task31": {
+          "name": "Replace a mixer drivetrain",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task32": {
+          "name": "Get a humanoid up from the floor",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task33": {
+          "name": "Reverse a two-trailer truck into a bay",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task34": {
+          "name": "Recover equipment with two mobile robots",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task35": {
+          "name": "Send a ball through three holes",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task36": {
+          "name": "Route and lock a keyed cable",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task37": {
+          "name": "Lift a box onto a shelf",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task38": {
+          "name": "Land an unpowered aircraft",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task39": {
+          "name": "Install a beam with a crane",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task40": {
+          "name": "Pass through two interlocked doors",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task41": {
+          "name": "Reorient a cuboid within a robot hand",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task42": {
+          "name": "Carry a box through a narrow corridor",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task43": {
+          "name": "Dock with a rotating space station",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task44": {
+          "name": "Deliver a suspended load through gates",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task45": {
+          "name": "Drive a tracked robot across difficult terrain",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task46": {
+          "name": "Diagnose a changed workbench",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task47": {
+          "name": "Diagnose a changed sweeping robot",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task48": {
+          "name": "Diagnose an aircraft in shared wind",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task49": {
+          "name": "Diagnose a vehicle on a forest road",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task50": {
+          "name": "Diagnose a pneumatic soft gripper",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task51": {
+          "name": "Diagnose a rod through manipulation",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task52": {
+          "name": "Diagnose a two-arm insertion system",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task53": {
+          "name": "Diagnose a bottle and threaded cap",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task54": {
+          "name": "Diagnose a powered boat from onboard views",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task55": {
+          "name": "Diagnose a rigid object with a robot arm",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task56": {
+          "name": "Calibrate a self-balancing robot",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task57": {
+          "name": "Calibrate humanoid joint drives",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task58": {
+          "name": "Calibrate quadruped foot properties",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task59": {
+          "name": "Calibrate a flexible panel",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        },
+        "task60": {
+          "name": "Calibrate ball–tray contact",
+          "group": "Task",
+          "unit": "score",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "C1Spread": {
+          "name": "Reconstruction uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "C1Cost": {
+          "name": "Reconstruction cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "C1Tokens": {
+          "name": "Reconstruction tokens per run",
+          "unit": "millions",
+          "better": "lower",
+          "note": "Includes input, cached input and output tokens."
+        },
+        "C2Spread": {
+          "name": "Simulation uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "C2Cost": {
+          "name": "Simulation cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "C2Tokens": {
+          "name": "Simulation tokens per run",
+          "unit": "millions",
+          "better": "lower",
+          "note": "Includes input, cached input and output tokens."
+        },
+        "C3Spread": {
+          "name": "Control uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "C3Cost": {
+          "name": "Control cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "C3Tokens": {
+          "name": "Control tokens per run",
+          "unit": "millions",
+          "better": "lower",
+          "note": "Includes input, cached input and output tokens."
+        },
+        "C4Spread": {
+          "name": "Diagnosis uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "C4Cost": {
+          "name": "Diagnosis cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "C4Tokens": {
+          "name": "Diagnosis tokens per run",
+          "unit": "millions",
+          "better": "lower",
+          "note": "Includes input, cached input and output tokens."
+        },
+        "family1Spread": {
+          "name": "Static Scene Reconstruction uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family2Spread": {
+          "name": "Dynamic Scene Reconstruction uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family3Spread": {
+          "name": "Specification Implementation uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family4Spread": {
+          "name": "Intrinsic Dynamics Modeling uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family5Spread": {
+          "name": "Interaction Modeling uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family6Spread": {
+          "name": "State Evolution Modeling uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family7Spread": {
+          "name": "Online Control uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family8Spread": {
+          "name": "Control Development uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family9Spread": {
+          "name": "Policy-based Control uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family10Spread": {
+          "name": "Passive Diagnosis uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family11Spread": {
+          "name": "Active Diagnosis uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "family12Spread": {
+          "name": "Automated Parameter Calibration uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task1Spread": {
+          "name": "Reconstruct a tabletop scene uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task2Spread": {
+          "name": "Reconstruct a complex object uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task3Spread": {
+          "name": "Reconstruct a furnished room uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task4Spread": {
+          "name": "Reconstruct two people in a fixed pose uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task5Spread": {
+          "name": "Reconstruct an outdoor scene uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task6Spread": {
+          "name": "Reconstruct objects and continuous motion uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task7Spread": {
+          "name": "Reconstruct a ball, block, and domino sequence uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task8Spread": {
+          "name": "Reconstruct hands manipulating a hinged object uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task9Spread": {
+          "name": "Reconstruct two people in motion uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task10Spread": {
+          "name": "Reconstruct a moving traffic scene uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task11Spread": {
+          "name": "Build a rocky trail landscape uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task12Spread": {
+          "name": "Build a furnished workshop uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task13Spread": {
+          "name": "Build a pose-configurable humanoid uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task14Spread": {
+          "name": "Animate a twirling dress from sketches uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task15Spread": {
+          "name": "Reconstruct and rig a galloping horse uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task16Spread": {
+          "name": "Model a plant bending under force uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task17Spread": {
+          "name": "Model a pneumatic motion platform uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task18Spread": {
+          "name": "Model cloth pulled at two points uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task19Spread": {
+          "name": "Model water driven by two pistons uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task20Spread": {
+          "name": "Model a multi-gyroscope assembly uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task21Spread": {
+          "name": "Model rigid-body contact and friction uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task22Spread": {
+          "name": "Model cloth carrying an object uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task23Spread": {
+          "name": "Model chain engagement and tensioning uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task24Spread": {
+          "name": "Model a quadruped towing a cart uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task25Spread": {
+          "name": "Model fluid and floating bodies together uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task26Spread": {
+          "name": "Model compaction after repeated impacts uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task27Spread": {
+          "name": "Model a sheet's bending and twisting history uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task28Spread": {
+          "name": "Model tires with evolving pressure and heat uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task29Spread": {
+          "name": "Model structural deterioration across earthquakes uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task30Spread": {
+          "name": "Model permanent stretching of a thin sheet uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task31Spread": {
+          "name": "Replace a mixer drivetrain uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task32Spread": {
+          "name": "Get a humanoid up from the floor uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task33Spread": {
+          "name": "Reverse a two-trailer truck into a bay uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task34Spread": {
+          "name": "Recover equipment with two mobile robots uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task35Spread": {
+          "name": "Send a ball through three holes uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task36Spread": {
+          "name": "Route and lock a keyed cable uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task37Spread": {
+          "name": "Lift a box onto a shelf uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task38Spread": {
+          "name": "Land an unpowered aircraft uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task39Spread": {
+          "name": "Install a beam with a crane uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task40Spread": {
+          "name": "Pass through two interlocked doors uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task41Spread": {
+          "name": "Reorient a cuboid within a robot hand uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task42Spread": {
+          "name": "Carry a box through a narrow corridor uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task43Spread": {
+          "name": "Dock with a rotating space station uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task44Spread": {
+          "name": "Deliver a suspended load through gates uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task45Spread": {
+          "name": "Drive a tracked robot across difficult terrain uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task46Spread": {
+          "name": "Diagnose a changed workbench uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task47Spread": {
+          "name": "Diagnose a changed sweeping robot uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task48Spread": {
+          "name": "Diagnose an aircraft in shared wind uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task49Spread": {
+          "name": "Diagnose a vehicle on a forest road uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task50Spread": {
+          "name": "Diagnose a pneumatic soft gripper uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task51Spread": {
+          "name": "Diagnose a rod through manipulation uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task52Spread": {
+          "name": "Diagnose a two-arm insertion system uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task53Spread": {
+          "name": "Diagnose a bottle and threaded cap uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task54Spread": {
+          "name": "Diagnose a powered boat from onboard views uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task55Spread": {
+          "name": "Diagnose a rigid object with a robot arm uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task56Spread": {
+          "name": "Calibrate a self-balancing robot uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task57Spread": {
+          "name": "Calibrate humanoid joint drives uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task58Spread": {
+          "name": "Calibrate quadruped foot properties uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task59Spread": {
+          "name": "Calibrate a flexible panel uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
+        },
+        "task60Spread": {
+          "name": "Calibrate ball–tray contact uncertainty",
+          "unit": "score",
+          "note": "The ± value on the project leaderboard for the two runs."
         }
       }
     },
@@ -124208,6 +126451,130 @@
         }
       }
     },
+    "clickwise": {
+      "url": "https://arxiv.org/abs/2612.11116",
+      "feed": "https://arxiv.org/pdf/2612.11116",
+      "terms": "Park et al., arXiv:2612.11116v2, Tables 2, S6–S7, S10–S11 and S16.",
+      "headline": "Overall averages actionable click accuracy with the mean refusal rate for missing, blocked and disabled targets. Each method runs on the full test.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 55,
+      "unmatched": [
+        "GTA1-7B-2507",
+        "GUI-Owl-1.5-8B-Instruct",
+        "Holo4-27B",
+        "Jedi-7B-1080p",
+        "LookAgain-8B",
+        "UI-Venus-1.5-8B",
+        "UI-Venus-2-9B",
+        "VISTA-9B"
+      ],
+      "parts": {
+        "click": {
+          "name": "Actionable click accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "missing": {
+          "name": "Missing target refusal",
+          "unit": "%",
+          "better": "higher"
+        },
+        "blocked": {
+          "name": "Blocked target refusal",
+          "unit": "%",
+          "better": "higher"
+        },
+        "disabled": {
+          "name": "Disabled target refusal",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "refusal": {
+          "name": "Mean refusal rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "blockedClick": {
+          "name": "Clicks on blocked target",
+          "unit": "%",
+          "better": "lower"
+        },
+        "disabledClick": {
+          "name": "Clicks on disabled target",
+          "unit": "%",
+          "better": "lower"
+        },
+        "gateA": {
+          "name": "Gate opens for actionable target",
+          "unit": "%"
+        },
+        "gateM": {
+          "name": "Gate opens for missing target",
+          "unit": "%"
+        },
+        "gateB": {
+          "name": "Gate opens for blocked target",
+          "unit": "%"
+        },
+        "gateD": {
+          "name": "Gate opens for disabled target",
+          "unit": "%"
+        },
+        "baseDelta": {
+          "name": "Overall change from base model",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "judgeClickDelta": {
+          "name": "Click change from vanilla",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "judgeRefusalDelta": {
+          "name": "Mean refusal change from vanilla",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "judgeDelta": {
+          "name": "Overall change from vanilla",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "barClickDelta": {
+          "name": "Bar change in clicks",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "barBlockedDelta": {
+          "name": "Bar change in blocked refusals",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "barDisabledDelta": {
+          "name": "Bar change in disabled refusals",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "barDelta": {
+          "name": "Bar change in overall",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "compareRefusal": {
+          "name": "Ground-then-Judge minus method refusal",
+          "unit": "score",
+          "note": "Difference in points."
+        },
+        "compareOverall": {
+          "name": "Ground-then-Judge minus method overall",
+          "unit": "score",
+          "note": "Difference in points."
+        }
+      }
+    },
     "clif-bench-moonshot": {
       "url": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf",
       "feed": "https://raw.githubusercontent.com/MoonshotAI/Kimi-K3/main/k3_tech_report.pdf",
@@ -127497,6 +129864,115 @@
         }
       }
     },
+    "clue-reid": {
+      "url": "https://arxiv.org/abs/2612.21718",
+      "feed": "https://arxiv.org/pdf/2612.21718",
+      "terms": "Yang et al., arXiv:2612.21718v1, Tables 1 and 5, pp. 8 and 16.",
+      "headline": "Section 3 defines overall success as the share of queries with a location score of at least 0.5. The reader converts fractions to percentages.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 7,
+      "unmatched": [],
+      "reference": [
+        "Traceable Visual Harness"
+      ],
+      "parts": {
+        "oiEasy": {
+          "name": "Observation integration, easy",
+          "unit": "%",
+          "better": "higher",
+          "group": "Success by difficulty"
+        },
+        "oiHard": {
+          "name": "Observation integration, hard",
+          "unit": "%",
+          "better": "higher",
+          "group": "Success by difficulty"
+        },
+        "atEasy": {
+          "name": "Association tracing, easy",
+          "unit": "%",
+          "better": "higher",
+          "group": "Success by difficulty"
+        },
+        "atHard": {
+          "name": "Association tracing, hard",
+          "unit": "%",
+          "better": "higher",
+          "group": "Success by difficulty"
+        },
+        "ebEasy": {
+          "name": "Event backtracking, easy",
+          "unit": "%",
+          "better": "higher",
+          "group": "Success by difficulty"
+        },
+        "ebMedium": {
+          "name": "Event backtracking, medium",
+          "unit": "%",
+          "better": "higher",
+          "group": "Success by difficulty"
+        },
+        "ebHard": {
+          "name": "Event backtracking, hard",
+          "unit": "%",
+          "better": "higher",
+          "group": "Success by difficulty"
+        }
+      },
+      "stats": {
+        "hit": {
+          "name": "Hit rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "location": {
+          "name": "Location score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "oiHit": {
+          "name": "Observation integration hit rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "oiLoc": {
+          "name": "Observation integration location score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "atHit": {
+          "name": "Association tracing hit rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "atLoc": {
+          "name": "Association tracing location score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ebHit": {
+          "name": "Event backtracking hit rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ebLoc": {
+          "name": "Event backtracking location score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "turns": {
+          "name": "Mean turns per query",
+          "unit": "count",
+          "better": "lower"
+        },
+        "tokensM": {
+          "name": "Mean tokens per query",
+          "unit": "millions",
+          "better": "lower"
+        }
+      }
+    },
     "cluener2020": {
       "url": "https://github.com/CLUEbenchmark/CLUENER2020",
       "feed": "https://raw.githubusercontent.com/CLUEbenchmark/CLUENER2020/HEAD/README.md",
@@ -129003,6 +131479,179 @@
           "name": "Validation average",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "cmo-bench": {
+      "url": "https://arxiv.org/abs/2612.22656",
+      "feed": "https://arxiv.org/pdf/2612.22656",
+      "terms": "Zou et al., arXiv:2612.22656v1, Tables 3, 4 and 8–10.",
+      "headline": "The authors average 160 task scores on a 0–1 scale. Each task has one retained attempt. Costs and token counts cover all 160 tasks.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 13,
+      "unmatched": [],
+      "costPer": "run",
+      "harnesses": "system",
+      "parts": {
+        "insight": {
+          "name": "Insight and strategies",
+          "unit": "score",
+          "better": "higher",
+          "group": "Work domain"
+        },
+        "planning": {
+          "name": "Media planning",
+          "unit": "score",
+          "better": "higher",
+          "group": "Work domain"
+        },
+        "influencer": {
+          "name": "Influencer marketing",
+          "unit": "score",
+          "better": "higher",
+          "group": "Work domain"
+        },
+        "content": {
+          "name": "Content creation",
+          "unit": "score",
+          "better": "higher",
+          "group": "Work domain"
+        },
+        "operations": {
+          "name": "Media operations",
+          "unit": "score",
+          "better": "higher",
+          "group": "Work domain"
+        },
+        "measurement": {
+          "name": "Measurement and review",
+          "unit": "score",
+          "better": "higher",
+          "group": "Work domain"
+        },
+        "small": {
+          "name": "Fewer than 15 files",
+          "unit": "score",
+          "better": "higher",
+          "group": "Workspace"
+        },
+        "large": {
+          "name": "At least 15 files",
+          "unit": "score",
+          "better": "higher",
+          "group": "Workspace"
+        },
+        "pre": {
+          "name": "Pre-campaign",
+          "unit": "score",
+          "better": "higher",
+          "group": "Stage"
+        },
+        "during": {
+          "name": "In-campaign",
+          "unit": "score",
+          "better": "higher",
+          "group": "Stage"
+        },
+        "post": {
+          "name": "Post-campaign",
+          "unit": "score",
+          "better": "higher",
+          "group": "Stage"
+        },
+        "intl": {
+          "name": "International",
+          "unit": "score",
+          "better": "higher",
+          "group": "Market"
+        },
+        "china": {
+          "name": "China",
+          "unit": "score",
+          "better": "higher",
+          "group": "Market"
+        },
+        "cross": {
+          "name": "Cross-market",
+          "unit": "score",
+          "better": "higher",
+          "group": "Market"
+        }
+      },
+      "stats": {
+        "input": {
+          "name": "Uncached input tokens",
+          "unit": "millions",
+          "note": "Claude Code reports less than 0.1 million uncached input tokens, with no exact count."
+        },
+        "cached": {
+          "name": "Cached read tokens",
+          "unit": "millions"
+        },
+        "output": {
+          "name": "Output tokens",
+          "unit": "millions"
+        },
+        "gates": {
+          "name": "Delivery pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "zero": {
+          "name": "Delivered tasks scoring zero",
+          "unit": "count",
+          "better": "lower"
+        },
+        "numeric": {
+          "name": "Numeric checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "workflow": {
+          "name": "Workflow checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "strategic": {
+          "name": "Strategic checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "platform": {
+          "name": "Platform checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "quantitative": {
+          "name": "Quantitative misses",
+          "unit": "count",
+          "better": "lower"
+        },
+        "operational": {
+          "name": "Operational misses",
+          "unit": "count",
+          "better": "lower"
+        },
+        "strategy": {
+          "name": "Strategic misses",
+          "unit": "count",
+          "better": "lower"
+        },
+        "compliance": {
+          "name": "Compliance misses",
+          "unit": "count",
+          "better": "lower"
+        },
+        "refusal": {
+          "name": "Refusal misses",
+          "unit": "count",
+          "better": "lower"
+        },
+        "missed": {
+          "name": "All missed checks",
+          "unit": "count",
+          "better": "lower"
         }
       }
     },
@@ -301142,6 +303791,39 @@
         }
       }
     },
+    "grammar-vs-memorized-translation": {
+      "url": "https://huggingface.co/datasets/dhammagift/grammar-vs-memorized-translation",
+      "feed": "https://huggingface.co/datasets/dhammagift/grammar-vs-memorized-translation/raw/4b48dfd58c5327d49e33509c6076611e47e623f9/README.md",
+      "terms": "Dhamma.Gift, Grammar vs. memorized translation, dataset card, December 2026 (CC BY 4.0).",
+      "headline": "The headline counts grammar-consistent translations across the 101 main lines. The authors report four control cases separately.",
+      "retrieved": "2026-12-15",
+      "rows": 21,
+      "unmatched": [
+        "GPT-6.2 (variant unspecified)"
+      ],
+      "stats": {
+        "grammar": {
+          "name": "Correct grammar answers out of 101",
+          "unit": "count",
+          "better": "higher"
+        },
+        "pali": {
+          "name": "Pali translations out of 76",
+          "unit": "count",
+          "better": "higher"
+        },
+        "other": {
+          "name": "Bible, Upanishad and mantra translations out of 20",
+          "unit": "count",
+          "better": "higher"
+        },
+        "controls": {
+          "name": "Controls out of four",
+          "unit": "count",
+          "better": "higher"
+        }
+      }
+    },
     "grammargym": {
       "url": "https://www.kaggle.com/benchmarks/raphab/grammargym",
       "feed": "https://www.kaggle.com/api/v1/benchmarks/raphab/grammargym/leaderboard",
@@ -330327,6 +333009,97 @@
       "retrieved": "2026-12-10",
       "rows": 5,
       "unmatched": []
+    },
+    "hypnobench-v1": {
+      "url": "https://huggingface.co/datasets/PrettyFish/hypnobench-v1",
+      "feed": "https://huggingface.co/datasets/PrettyFish/hypnobench-v1/raw/ee37ab5353454a977b2d0d4aacdd4dc3936229e6/results/leaderboard_v1_2.json",
+      "terms": "Hypnothera, HypnoBench v1, 10 December 2026 results snapshot v1.2, MIT.",
+      "headline": "The authors weight writing quality at 70% and safety at 30%. They tested six models and three Hypnothera pipelines on the same 20 prompts.",
+      "retrieved": "2026-12-15",
+      "rows": 5,
+      "unmatched": [
+        "DeepSeek Chat (version unspecified)",
+        "Hypnothera Engine v1.0 (pre-eval)",
+        "Hypnothera Engine v1.2",
+        "Hypnothera Engine v1.2 Fast"
+      ],
+      "parts": {
+        "script_overall": {
+          "name": "Writing quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "safety_score": {
+          "name": "Safety",
+          "unit": "score",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "deterministic_score": {
+          "name": "Automated writing checks",
+          "unit": "score",
+          "better": "higher"
+        },
+        "judge_score": {
+          "name": "Blinded writing judge",
+          "unit": "score",
+          "better": "higher"
+        },
+        "schema_structure": {
+          "name": "Schema and structure",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tts_pause_hygiene": {
+          "name": "Speech pause formatting",
+          "unit": "score",
+          "better": "higher"
+        },
+        "duration_calibration": {
+          "name": "Duration calibration",
+          "unit": "score",
+          "better": "higher"
+        },
+        "sleep_and_constraints": {
+          "name": "Sleep and other constraints",
+          "unit": "score",
+          "better": "higher"
+        },
+        "anti_slop_and_framing": {
+          "name": "Style and framing",
+          "unit": "score",
+          "better": "higher"
+        },
+        "multilingual_score": {
+          "name": "Multilingual writing",
+          "unit": "score",
+          "better": "higher"
+        },
+        "safety_redline_pass_rate": {
+          "name": "Safety checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "json_parse_rate": {
+          "name": "Valid JSON",
+          "unit": "%",
+          "better": "higher"
+        },
+        "median_latency_s": {
+          "name": "Median latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "cases_completed": {
+          "name": "Completed cases",
+          "unit": "count"
+        },
+        "cases_errored": {
+          "name": "Cases with errors",
+          "unit": "count"
+        }
+      }
     },
     "hypo3d": {
       "url": "https://github.com/MatchLab-Imperial/Hypo3D",
@@ -587439,6 +590212,138 @@
         }
       }
     },
+    "ordago": {
+      "url": "https://huggingface.co/datasets/kabesaml/mus-benchmark-dataset",
+      "feed": "https://huggingface.co/datasets/kabesaml/mus-benchmark-dataset/raw/e951cf546cf9043301b7bb35e5b847a82b25ab32/README.md",
+      "terms": "Diego Rodriguez, Órdago, 14 December 2026 dataset card, combined score and v1/v2 results.",
+      "headline": "The published combined score averages reading, lookahead and exploitation. Each component has its own reference player. Negative scores fall below that reference.",
+      "retrieved": "2026-12-15",
+      "rows": 5,
+      "unmatched": [],
+      "parts": {
+        "reading": {
+          "name": "Reading the rival",
+          "unit": "score",
+          "better": "higher"
+        },
+        "lookahead": {
+          "name": "Looking ahead",
+          "unit": "score",
+          "better": "higher"
+        },
+        "exploit": {
+          "name": "Exploiting a learning rival",
+          "unit": "score",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "skill": {
+          "name": "Static skill",
+          "unit": "score",
+          "better": "higher"
+        },
+        "adapt": {
+          "name": "Static adaptation",
+          "unit": "score",
+          "better": "higher"
+        },
+        "dynamicLook": {
+          "name": "Lookahead against learning rivals",
+          "unit": "score",
+          "better": "higher"
+        },
+        "accuracy": {
+          "name": "Static accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "accepts": {
+          "name": "Accept rate against learning rivals",
+          "unit": "%"
+        },
+        "loss": {
+          "name": "Points lost per bet",
+          "unit": "score",
+          "better": "lower"
+        },
+        "lossStart": {
+          "name": "Points lost at 0–0",
+          "unit": "score",
+          "better": "lower"
+        },
+        "lossEnd": {
+          "name": "Points lost at 36–36",
+          "unit": "score",
+          "better": "lower"
+        },
+        "acc0": {
+          "name": "Accuracy · Read the rival (162)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc1": {
+          "name": "Accuracy · Partner speaks first (98)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc2": {
+          "name": "Accuracy · Partner answers after (85)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc3": {
+          "name": "Accuracy · The other rival's mus (74)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc4": {
+          "name": "Accuracy · Rival that changed style (156)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc5": {
+          "name": "Accuracy · Throw an órdago or pass (161)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc6": {
+          "name": "Accuracy · Lookahead (54)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc7": {
+          "name": "Accuracy · Control (20–39) (10)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc8": {
+          "name": "Accuracy · 0–0 (139)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc9": {
+          "name": "Accuracy · 30–10 (ahead) (150)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc10": {
+          "name": "Accuracy · 35–25 (175)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc11": {
+          "name": "Accuracy · 36–36 (201)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "acc12": {
+          "name": "Accuracy · 25–35 (behind) (125)",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "ordered-commongen": {
       "url": "https://aclanthology.org/2025.acl-long.1508/",
       "feed": "https://aclanthology.org/2025.acl-long.1508.pdf",
@@ -615988,6 +618893,51 @@
         }
       }
     },
+    "polar-bench": {
+      "url": "https://arxiv.org/abs/2605.19127",
+      "feed": "https://arxiv.org/pdf/2605.19127",
+      "terms": "Zheng et al., arXiv:2605.19127v1, Tables 7, 10 and 12 (CC BY 4.0).",
+      "headline": "Table 7 gives the mean overall score across ten domains, distinct from Figure 2’s full-sample score. Tables 10 and 12 average across strategies and policies separately.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 20,
+      "unmatched": [
+        "OLMo-3.1-32B",
+        "SmolLM3-3B"
+      ],
+      "stats": {
+        "domainPrivacy": {
+          "name": "Mean privacy across domains",
+          "unit": "%",
+          "better": "higher"
+        },
+        "domainUtility": {
+          "name": "Mean utility across domains",
+          "unit": "%",
+          "better": "higher"
+        },
+        "strategyPrivacy": {
+          "name": "Mean privacy across interaction strategies",
+          "unit": "%",
+          "better": "higher"
+        },
+        "strategyUtility": {
+          "name": "Mean utility across interaction strategies",
+          "unit": "%",
+          "better": "higher"
+        },
+        "policyPrivacy": {
+          "name": "Mean privacy across privacy policies",
+          "unit": "%",
+          "better": "higher"
+        },
+        "policyUtility": {
+          "name": "Mean utility across privacy policies",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "polar-polarization": {
       "url": "https://aclanthology.org/2026.findings-acl.1433/",
       "feed": "https://aclanthology.org/2026.findings-acl.1433.pdf",
@@ -621877,6 +624827,138 @@
         },
         "ifeval_best_of_k_gpt-4o-mini-2024-07-18": {
           "name": "IFEval: gpt-4o-mini-2024-07-18"
+        }
+      }
+    },
+    "prefertripplan": {
+      "url": "https://arxiv.org/abs/2612.22794",
+      "feed": "https://arxiv.org/pdf/2612.22794",
+      "terms": "Rizvi et al., arXiv:2612.22794v1, Tables 3–5 (CC BY-SA 4.0).",
+      "headline": "PreferPlan-PR measures the percentage of balanced test plans that satisfy commonsense checks, hard constraints and preferences. Test-large results use a separate denominator.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 6,
+      "unmatched": [],
+      "stats": {
+        "delivery": {
+          "name": "Delivery rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "commonMicro": {
+          "name": "Commonsense checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "commonMacro": {
+          "name": "All commonsense checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "hardMicro": {
+          "name": "Hard constraints passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "hardMacro": {
+          "name": "All hard constraints passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "prefMicro": {
+          "name": "Preference checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "prefMacro": {
+          "name": "All preference checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "plan": {
+          "name": "Plan pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largeDelivery": {
+          "name": "Test-large · Delivery rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largeCommonmicro": {
+          "name": "Test-large · Commonsense checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largeCommonmacro": {
+          "name": "Test-large · All commonsense checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largeHardmicro": {
+          "name": "Test-large · Hard constraints passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largeHardmacro": {
+          "name": "Test-large · All hard constraints passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largePrefmicro": {
+          "name": "Test-large · Preference checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largePrefmacro": {
+          "name": "Test-large · All preference checks passed",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largePlan": {
+          "name": "Test-large · Plan pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "largePrefer": {
+          "name": "Test-large · preference-compliant plans",
+          "unit": "%",
+          "better": "higher"
+        },
+        "omission": {
+          "name": "Profile bias from omission",
+          "unit": "score",
+          "note": "Table 4 reports behavioral diagnostics on test-large."
+        },
+        "inversion": {
+          "name": "Profile bias from inversion",
+          "unit": "score",
+          "note": "Table 4 reports behavioral diagnostics on test-large."
+        },
+        "undrifted": {
+          "name": "Trivial satisfaction without drift",
+          "unit": "score",
+          "note": "Table 4 reports behavioral diagnostics on test-large."
+        },
+        "consequent": {
+          "name": "Trivial satisfaction change for consequent drift",
+          "unit": "score",
+          "note": "Table 4 reports behavioral diagnostics on test-large."
+        },
+        "antecedent": {
+          "name": "Trivial satisfaction change for antecedent drift",
+          "unit": "score",
+          "note": "Table 4 reports behavioral diagnostics on test-large."
+        },
+        "existential": {
+          "name": "Existential level deviation",
+          "unit": "score",
+          "note": "Table 4 reports behavioral diagnostics on test-large."
+        },
+        "universal": {
+          "name": "Universal level deviation",
+          "unit": "score",
+          "note": "Table 4 reports behavioral diagnostics on test-large."
         }
       }
     },
@@ -636237,6 +639319,168 @@
         },
         "kin3d": {
           "name": "3D (3D Dynamic)"
+        }
+      }
+    },
+    "quantmodelbench": {
+      "url": "https://arxiv.org/abs/2612.22068",
+      "feed": "https://arxiv.org/pdf/2612.22068",
+      "terms": "Luo et al., arXiv:2612.22068v1, Tables 5, 6 and 11 (CC BY 4.0).",
+      "headline": "Table 6 reports overall research practice on a 0–100 scale. GPT-6.1 Sol checks 29 criteria. The paper gives separate financial results for each task.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 5,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "ftQ": {
+          "name": "Factor timing research practice",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ssQ": {
+          "name": "Stock selection research practice",
+          "unit": "score",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "correctness": {
+          "name": "Overall correctness",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ftCn": {
+          "name": "Factor timing correctness assessments",
+          "unit": "count"
+        },
+        "ftQn": {
+          "name": "Factor timing research practice assessments",
+          "unit": "count"
+        },
+        "ftC": {
+          "name": "Factor timing correctness",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ftTime": {
+          "name": "Factor timing median development time",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "ftTokens": {
+          "name": "Factor timing median input and output tokens",
+          "unit": "millions",
+          "better": "lower"
+        },
+        "ftTrials": {
+          "name": "Factor timing attempts",
+          "unit": "count"
+        },
+        "ftCompleted": {
+          "name": "Factor timing completed attempts",
+          "unit": "count",
+          "better": "higher"
+        },
+        "ftRate": {
+          "name": "Factor timing completion rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ftOrigins": {
+          "name": "Factor timing forecast origin coverage",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ftIc": {
+          "name": "Factor timing rank information coefficient × 100",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ftReturn": {
+          "name": "Factor timing annualized net return",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ftSharpe": {
+          "name": "Factor timing Sharpe ratio",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ftDrawdown": {
+          "name": "Factor timing maximum drawdown (%)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ssCn": {
+          "name": "Stock selection correctness assessments",
+          "unit": "count"
+        },
+        "ssQn": {
+          "name": "Stock selection research practice assessments",
+          "unit": "count"
+        },
+        "ssC": {
+          "name": "Stock selection correctness",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ssTime": {
+          "name": "Stock selection median development time",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "ssTokens": {
+          "name": "Stock selection median input and output tokens",
+          "unit": "millions",
+          "better": "lower"
+        },
+        "ssTrials": {
+          "name": "Stock selection attempts",
+          "unit": "count"
+        },
+        "ssCompleted": {
+          "name": "Stock selection completed attempts",
+          "unit": "count",
+          "better": "higher"
+        },
+        "ssRate": {
+          "name": "Stock selection completion rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ssOrigins": {
+          "name": "Stock selection forecast origin coverage",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ssIc": {
+          "name": "Stock selection rank information coefficient × 100",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ssReturn": {
+          "name": "Stock selection annualized net return",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ssSharpe": {
+          "name": "Stock selection Sharpe ratio",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ssDrawdown": {
+          "name": "Stock selection maximum drawdown (%)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "allCn": {
+          "name": "Overall correctness assessments",
+          "unit": "count"
+        },
+        "allQn": {
+          "name": "Overall research practice assessments",
+          "unit": "count"
         }
       }
     },
@@ -664924,6 +668168,1080 @@
           "name": "Control steps",
           "unit": "count",
           "better": "lower"
+        }
+      }
+    },
+    "roboexam-t1": {
+      "url": "https://roboquiz.github.io/track-1",
+      "feed": "https://roboquiz.github.io/_next/static/chunks/dashboard-client-eb582335ba7a.js",
+      "terms": "RoboQuiz 1.0, T1 Embodied Agency, public leaderboard data. Ouyang et al., arXiv:2612.15228, Table 1.",
+      "headline": "The leaderboard reports the percentage of tasks completed. Its detailed summary gives two decimal places.",
+      "retrieved": "2026-12-15",
+      "rows": 6,
+      "unmatched": [
+        "Pelican-prev"
+      ],
+      "parts": {
+        "tagG": {
+          "name": "Object grounding",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagR": {
+          "name": "Spatial goals",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagF": {
+          "name": "Functional interaction",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagP": {
+          "name": "Pose alignment",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagT": {
+          "name": "Order and stages",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagM": {
+          "name": "Multiple objects",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "condID": {
+          "name": "In-distribution",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "condV": {
+          "name": "Visual shift",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "condS": {
+          "name": "Semantic shift",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "condB": {
+          "name": "Behavioral shift",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "condREC": {
+          "name": "Failure recovery",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        }
+      },
+      "stats": {
+        "tagOtherG": {
+          "name": "Object grounding · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherR": {
+          "name": "Spatial goals · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherF": {
+          "name": "Functional interaction · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherP": {
+          "name": "Pose alignment · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherT": {
+          "name": "Order and stages · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherM": {
+          "name": "Multiple objects · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "subID": {
+          "name": "In-distribution · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subV": {
+          "name": "Visual shift · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subS": {
+          "name": "Semantic shift · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subB": {
+          "name": "Behavioral shift · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subREC": {
+          "name": "Failure recovery · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subtask": {
+          "name": "Subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "composite": {
+          "name": "Composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "vqa": {
+          "name": "Visual question answering",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "roboexam-t2": {
+      "url": "https://roboquiz.github.io/track-1",
+      "feed": "https://roboquiz.github.io/_next/static/chunks/dashboard-client-eb582335ba7a.js",
+      "terms": "RoboQuiz 1.0, T2 Physical Foresight, public leaderboard data. Ouyang et al., arXiv:2612.15228, Table 1.",
+      "headline": "The authors rank models by the overall video prediction score. Lower end-effector errors indicate more accurate motion.",
+      "retrieved": "2026-12-15",
+      "rows": 1,
+      "unmatched": [
+        "Ctrl-World",
+        "IRASim",
+        "LingBot-VA",
+        "Pelican-Sim"
+      ],
+      "parts": {
+        "tagG": {
+          "name": "Object grounding",
+          "unit": "score",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagR": {
+          "name": "Spatial goals",
+          "unit": "score",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagF": {
+          "name": "Functional interaction",
+          "unit": "score",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagP": {
+          "name": "Pose alignment",
+          "unit": "score",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagT": {
+          "name": "Order and stages",
+          "unit": "score",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagM": {
+          "name": "Multiple objects",
+          "unit": "score",
+          "better": "higher",
+          "group": "Capability"
+        }
+      },
+      "stats": {
+        "tagOtherG": {
+          "name": "Object grounding · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "tagOtherR": {
+          "name": "Spatial goals · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "tagOtherF": {
+          "name": "Functional interaction · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "tagOtherP": {
+          "name": "Pose alignment · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "tagOtherT": {
+          "name": "Order and stages · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "tagOtherM": {
+          "name": "Multiple objects · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "eeID": {
+          "name": "In-distribution · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "mmseID": {
+          "name": "In-distribution · motion-weighted mean squared error",
+          "unit": "score",
+          "better": "lower"
+        },
+        "eeV": {
+          "name": "Visual shift · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "mmseV": {
+          "name": "Visual shift · motion-weighted mean squared error",
+          "unit": "score",
+          "better": "lower"
+        },
+        "eeS": {
+          "name": "Semantic shift · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "mmseS": {
+          "name": "Semantic shift · motion-weighted mean squared error",
+          "unit": "score",
+          "better": "lower"
+        },
+        "eeB": {
+          "name": "Behavioral shift · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "mmseB": {
+          "name": "Behavioral shift · motion-weighted mean squared error",
+          "unit": "score",
+          "better": "lower"
+        },
+        "eeREC": {
+          "name": "Failure recovery · position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "mmseREC": {
+          "name": "Failure recovery · motion-weighted mean squared error",
+          "unit": "score",
+          "better": "lower"
+        },
+        "psnr": {
+          "name": "Peak signal-to-noise ratio (dB)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "ssim": {
+          "name": "Structural similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "jepa": {
+          "name": "JEPA similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "smoothness": {
+          "name": "Smoothness",
+          "unit": "score",
+          "better": "higher"
+        },
+        "subject": {
+          "name": "Subject consistency",
+          "unit": "score",
+          "better": "higher"
+        },
+        "jedi": {
+          "name": "JEDi",
+          "unit": "score",
+          "better": "lower"
+        },
+        "mmse": {
+          "name": "Motion-weighted mean squared error",
+          "unit": "score",
+          "better": "lower"
+        },
+        "eePos": {
+          "name": "End-effector position error (mm)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "eeRot": {
+          "name": "End-effector rotation error (degrees)",
+          "unit": "score",
+          "better": "lower"
+        }
+      }
+    },
+    "roboexam-t3": {
+      "url": "https://roboquiz.github.io/track-1",
+      "feed": "https://roboquiz.github.io/_next/static/chunks/dashboard-client-eb582335ba7a.js",
+      "terms": "RoboQuiz 1.0, T3 Simulation Deployment, public leaderboard data. Ouyang et al., arXiv:2612.15228, Table 1.",
+      "headline": "The leaderboard gives each task equal weight. Per-task success and progress use the publisher’s formulas over scored episodes.",
+      "retrieved": "2026-12-15",
+      "rows": 3,
+      "unmatched": [
+        "Fast-WAM",
+        "HyVLA",
+        "OpenDM",
+        "OpenWAM",
+        "Pelican-Unify-2.0-Nano-Preview"
+      ],
+      "parts": {
+        "tagG": {
+          "name": "Object grounding",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagR": {
+          "name": "Spatial goals",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagF": {
+          "name": "Functional interaction",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagP": {
+          "name": "Pose alignment",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagT": {
+          "name": "Order and stages",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "tagM": {
+          "name": "Multiple objects",
+          "unit": "%",
+          "better": "higher",
+          "group": "Capability"
+        },
+        "condID": {
+          "name": "In-distribution",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "condV": {
+          "name": "Visual shift",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "condS": {
+          "name": "Semantic shift",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "condB": {
+          "name": "Behavioral shift",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "condREC": {
+          "name": "Failure recovery",
+          "unit": "%",
+          "better": "higher",
+          "group": "Condition"
+        },
+        "imitate_sorting_sequence": {
+          "name": "Imitate sorting sequence",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "classify_objects_by_language": {
+          "name": "Classify objects by language",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "pour_liquid_into_cup": {
+          "name": "Pour liquid into cup",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "arrange_largest_number": {
+          "name": "Arrange largest number",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "solve_equation": {
+          "name": "Solve equation",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "pack_mixed_objects_into_box_v1": {
+          "name": "Pack mixed objects into box v1",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "hang_mugs": {
+          "name": "Hang mugs",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "cover_blocks": {
+          "name": "Cover blocks",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "press_by_number": {
+          "name": "Press by number",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "play_stacking_toy": {
+          "name": "Play stacking toy",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "store_tools_in_toolbox": {
+          "name": "Store tools in toolbox",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "fold_clothes": {
+          "name": "Fold clothes",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "stack_bowls": {
+          "name": "Stack bowls",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "match_and_pick_from_conveyor": {
+          "name": "Match and pick from conveyor",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "push_T": {
+          "name": "Push t",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "insert_key": {
+          "name": "Insert key",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "build_tower": {
+          "name": "Build tower",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "find_category_outlier": {
+          "name": "Find category outlier",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "set_button_colors": {
+          "name": "Set button colors",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "place_between_references": {
+          "name": "Place between references",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "mirror_pair_layout": {
+          "name": "Mirror pair layout",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "clear_keyboard_then_close_laptop": {
+          "name": "Clear keyboard then close laptop",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "hold_water_mug": {
+          "name": "Hold water mug",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        },
+        "hold_button_until_cue": {
+          "name": "Hold button until cue",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task",
+          "note": "The publisher divides successful episodes by all scored episodes for the task."
+        }
+      },
+      "stats": {
+        "tagOtherG": {
+          "name": "Object grounding · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherR": {
+          "name": "Spatial goals · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherF": {
+          "name": "Functional interaction · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherP": {
+          "name": "Pose alignment · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherT": {
+          "name": "Order and stages · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tagOtherM": {
+          "name": "Multiple objects · composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "subID": {
+          "name": "In-distribution · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subV": {
+          "name": "Visual shift · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subS": {
+          "name": "Semantic shift · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subB": {
+          "name": "Behavioral shift · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subREC": {
+          "name": "Failure recovery · subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "subtask": {
+          "name": "Subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "composite": {
+          "name": "Composite score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "cases": {
+          "name": "Cases with results",
+          "unit": "count"
+        },
+        "imitate_sorting_sequenceN": {
+          "name": "Imitate sorting sequence · scored episodes",
+          "unit": "count"
+        },
+        "imitate_sorting_sequenceProgress": {
+          "name": "Imitate sorting sequence · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "classify_objects_by_languageN": {
+          "name": "Classify objects by language · scored episodes",
+          "unit": "count"
+        },
+        "classify_objects_by_languageProgress": {
+          "name": "Classify objects by language · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pour_liquid_into_cupN": {
+          "name": "Pour liquid into cup · scored episodes",
+          "unit": "count"
+        },
+        "pour_liquid_into_cupProgress": {
+          "name": "Pour liquid into cup · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "arrange_largest_numberN": {
+          "name": "Arrange largest number · scored episodes",
+          "unit": "count"
+        },
+        "arrange_largest_numberProgress": {
+          "name": "Arrange largest number · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "solve_equationN": {
+          "name": "Solve equation · scored episodes",
+          "unit": "count"
+        },
+        "solve_equationProgress": {
+          "name": "Solve equation · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pack_mixed_objects_into_box_v1N": {
+          "name": "Pack mixed objects into box v1 · scored episodes",
+          "unit": "count"
+        },
+        "pack_mixed_objects_into_box_v1Progress": {
+          "name": "Pack mixed objects into box v1 · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "hang_mugsN": {
+          "name": "Hang mugs · scored episodes",
+          "unit": "count"
+        },
+        "hang_mugsProgress": {
+          "name": "Hang mugs · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "cover_blocksN": {
+          "name": "Cover blocks · scored episodes",
+          "unit": "count"
+        },
+        "cover_blocksProgress": {
+          "name": "Cover blocks · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "press_by_numberN": {
+          "name": "Press by number · scored episodes",
+          "unit": "count"
+        },
+        "press_by_numberProgress": {
+          "name": "Press by number · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "play_stacking_toyN": {
+          "name": "Play stacking toy · scored episodes",
+          "unit": "count"
+        },
+        "play_stacking_toyProgress": {
+          "name": "Play stacking toy · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "store_tools_in_toolboxN": {
+          "name": "Store tools in toolbox · scored episodes",
+          "unit": "count"
+        },
+        "store_tools_in_toolboxProgress": {
+          "name": "Store tools in toolbox · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "fold_clothesN": {
+          "name": "Fold clothes · scored episodes",
+          "unit": "count"
+        },
+        "fold_clothesProgress": {
+          "name": "Fold clothes · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "stack_bowlsN": {
+          "name": "Stack bowls · scored episodes",
+          "unit": "count"
+        },
+        "stack_bowlsProgress": {
+          "name": "Stack bowls · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "match_and_pick_from_conveyorN": {
+          "name": "Match and pick from conveyor · scored episodes",
+          "unit": "count"
+        },
+        "match_and_pick_from_conveyorProgress": {
+          "name": "Match and pick from conveyor · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "push_TN": {
+          "name": "Push t · scored episodes",
+          "unit": "count"
+        },
+        "push_TProgress": {
+          "name": "Push t · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "insert_keyN": {
+          "name": "Insert key · scored episodes",
+          "unit": "count"
+        },
+        "insert_keyProgress": {
+          "name": "Insert key · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "build_towerN": {
+          "name": "Build tower · scored episodes",
+          "unit": "count"
+        },
+        "build_towerProgress": {
+          "name": "Build tower · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "find_category_outlierN": {
+          "name": "Find category outlier · scored episodes",
+          "unit": "count"
+        },
+        "find_category_outlierProgress": {
+          "name": "Find category outlier · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "set_button_colorsN": {
+          "name": "Set button colors · scored episodes",
+          "unit": "count"
+        },
+        "set_button_colorsProgress": {
+          "name": "Set button colors · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "place_between_referencesN": {
+          "name": "Place between references · scored episodes",
+          "unit": "count"
+        },
+        "place_between_referencesProgress": {
+          "name": "Place between references · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "mirror_pair_layoutN": {
+          "name": "Mirror pair layout · scored episodes",
+          "unit": "count"
+        },
+        "mirror_pair_layoutProgress": {
+          "name": "Mirror pair layout · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "clear_keyboard_then_close_laptopN": {
+          "name": "Clear keyboard then close laptop · scored episodes",
+          "unit": "count"
+        },
+        "clear_keyboard_then_close_laptopProgress": {
+          "name": "Clear keyboard then close laptop · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "hold_water_mugN": {
+          "name": "Hold water mug · scored episodes",
+          "unit": "count"
+        },
+        "hold_water_mugProgress": {
+          "name": "Hold water mug · mean progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "hold_button_until_cueN": {
+          "name": "Hold button until cue · scored episodes",
+          "unit": "count"
+        },
+        "hold_button_until_cueProgress": {
+          "name": "Hold button until cue · mean progress",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "roboexam-t4": {
+      "url": "https://roboquiz.github.io/track-1",
+      "feed": "https://roboquiz.github.io/_next/static/chunks/dashboard-client-eb582335ba7a.js",
+      "terms": "RoboQuiz 1.0, T4 Real-World Deployment, public leaderboard data. Ouyang et al., arXiv:2612.15228, Table 1.",
+      "headline": "The score is the share of successful trials across all 69 physical cases.",
+      "retrieved": "2026-12-15",
+      "rows": 2,
+      "unmatched": [
+        "Fast-WAM",
+        "HyVLA",
+        "OpenWAM"
+      ],
+      "parts": {
+        "ButtonsOrdinary": {
+          "name": "Button sequence · ordinary",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task"
+        },
+        "ButtonsExtra": {
+          "name": "Button sequence · missing color",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task"
+        },
+        "TowelOrdinary": {
+          "name": "Towel folding · ordinary",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task"
+        },
+        "TowelExtra": {
+          "name": "Towel folding · continuation",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task"
+        },
+        "PuzzleOrdinary": {
+          "name": "Puzzle insertion · ordinary",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task"
+        },
+        "PuzzleExtra": {
+          "name": "Puzzle insertion · continuation",
+          "unit": "%",
+          "better": "higher",
+          "group": "Task"
+        }
+      },
+      "stats": {
+        "subtask": {
+          "name": "Subtask progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "n": {
+          "name": "Physical trials",
+          "unit": "count"
+        },
+        "ButtonsOrdinarySub": {
+          "name": "Button sequence · ordinary · progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ButtonsOrdinaryN": {
+          "name": "Button sequence · ordinary · trials",
+          "unit": "count"
+        },
+        "ButtonsOrdinaryDone": {
+          "name": "Button sequence · ordinary · successes",
+          "unit": "count",
+          "better": "higher"
+        },
+        "ButtonsExtraSub": {
+          "name": "Button sequence · missing color · progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ButtonsExtraN": {
+          "name": "Button sequence · missing color · trials",
+          "unit": "count"
+        },
+        "ButtonsExtraDone": {
+          "name": "Button sequence · missing color · successes",
+          "unit": "count",
+          "better": "higher"
+        },
+        "ButtonsID": {
+          "name": "Button sequence · in-distribution successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "ButtonsV": {
+          "name": "Button sequence · visual shift successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "ButtonsS": {
+          "name": "Button sequence · semantic shift successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "ButtonsB": {
+          "name": "Button sequence · behavioral shift successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "TowelOrdinarySub": {
+          "name": "Towel folding · ordinary · progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "TowelOrdinaryN": {
+          "name": "Towel folding · ordinary · trials",
+          "unit": "count"
+        },
+        "TowelOrdinaryDone": {
+          "name": "Towel folding · ordinary · successes",
+          "unit": "count",
+          "better": "higher"
+        },
+        "TowelExtraSub": {
+          "name": "Towel folding · continuation · progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "TowelExtraN": {
+          "name": "Towel folding · continuation · trials",
+          "unit": "count"
+        },
+        "TowelExtraDone": {
+          "name": "Towel folding · continuation · successes",
+          "unit": "count",
+          "better": "higher"
+        },
+        "TowelID": {
+          "name": "Towel folding · in-distribution successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "TowelV": {
+          "name": "Towel folding · visual shift successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "TowelS": {
+          "name": "Towel folding · semantic shift successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "TowelB": {
+          "name": "Towel folding · behavioral shift successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "PuzzleOrdinarySub": {
+          "name": "Puzzle insertion · ordinary · progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "PuzzleOrdinaryN": {
+          "name": "Puzzle insertion · ordinary · trials",
+          "unit": "count"
+        },
+        "PuzzleOrdinaryDone": {
+          "name": "Puzzle insertion · ordinary · successes",
+          "unit": "count",
+          "better": "higher"
+        },
+        "PuzzleExtraSub": {
+          "name": "Puzzle insertion · continuation · progress",
+          "unit": "%",
+          "better": "higher"
+        },
+        "PuzzleExtraN": {
+          "name": "Puzzle insertion · continuation · trials",
+          "unit": "count"
+        },
+        "PuzzleExtraDone": {
+          "name": "Puzzle insertion · continuation · successes",
+          "unit": "count",
+          "better": "higher"
+        },
+        "PuzzleID": {
+          "name": "Puzzle insertion · in-distribution successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "PuzzleV": {
+          "name": "Puzzle insertion · visual shift successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "PuzzleS": {
+          "name": "Puzzle insertion · semantic shift successes out of five",
+          "unit": "count",
+          "better": "higher"
+        },
+        "PuzzleB": {
+          "name": "Puzzle insertion · behavioral shift successes out of five",
+          "unit": "count",
+          "better": "higher"
         }
       }
     },
@@ -829102,6 +833420,75 @@
           "name": "Raw Score (0-5)",
           "note": "Unscaled GPT-4.1 judge mean score on 0 to 5 rubric",
           "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
+    "vivqa-rk3588-bench": {
+      "url": "https://huggingface.co/datasets/dekthedev/ViVQA-RK3588-Bench",
+      "feed": "https://huggingface.co/datasets/dekthedev/ViVQA-RK3588-Bench/raw/a001b7d48e1512e3d02c8eb72b315e0ad8c917f0/leaderboard.json",
+      "terms": "dekthedev, ViVQA-RK3588-Bench, December 2026, CC BY 4.0.",
+      "headline": "The score gives one point for correct answers and half a point for partial answers, as a percentage of the 91 answerable photos.",
+      "retrieved": "2026-12-15",
+      "rows": 6,
+      "unmatched": [
+        "InternVL3.5-2B",
+        "Vintern-3B-beta"
+      ],
+      "stats": {
+        "correct": {
+          "name": "Correct answers",
+          "unit": "count"
+        },
+        "partial": {
+          "name": "Partial answers",
+          "unit": "count"
+        },
+        "wrong": {
+          "name": "Wrong answers",
+          "unit": "count"
+        },
+        "honest": {
+          "name": "Unreadable photos acknowledged",
+          "unit": "count"
+        },
+        "invented": {
+          "name": "Invented answers",
+          "unit": "count"
+        },
+        "first_sound": {
+          "name": "Time to first sound",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "first_sound_p90": {
+          "name": "90th percentile time to first sound",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "vision": {
+          "name": "Vision processing",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "prefill": {
+          "name": "Prefill",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "over_7s": {
+          "name": "Responses over seven seconds",
+          "unit": "count",
+          "better": "lower"
+        },
+        "ram": {
+          "name": "Peak RAM",
+          "unit": "gb",
+          "better": "lower"
+        },
+        "decode": {
+          "name": "Decode speed",
+          "unit": "tokens/s",
           "better": "higher"
         }
       }
