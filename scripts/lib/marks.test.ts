@@ -456,3 +456,25 @@ test('resolveEntityHref routes products, harnesses, systems and Setting harnesse
   assert.equal(resolveEntityHref({ system: 'NexAU-AHE', harness: 'NexAU-AHE' }, ctx), undefined);
   assert.equal(resolveEntityHref({ name: 'Devin', kaggleCompetition: true }, ctx), undefined);
 });
+
+test('a board-specific product mark needs a resolved product, even if its ID matches the entry', () => {
+  const ctx = buildEntityMarkContext({ products, harnesses, labs });
+  for (const p of products.filter(p => p.boardOnly)) {
+    const resolved = resolveEntityMark({ product: p.id, name: p.name }, ctx);
+    assert.notEqual(resolved.source, 'initial', p.id);
+    for (const raw of [p.name, p.id]) {
+      for (const field of ['name', 'harness', 'system'] as const) {
+        const query = { [field]: raw, benchmark: 'unrelated' };
+        assert.notEqual(resolveEntityMark(query, ctx).entityId, p.id, p.id);
+        assert.notEqual(resolveEntityHref(query, ctx), '/products/' + p.id + '/', p.id);
+      }
+    }
+  }
+  const name = 'AutoPresent';
+  const other = { name, harness: name, benchmark: 'slidesgen-bench' };
+  assert.notEqual(resolveEntityMark(other, ctx).entityId, 'autopresent-powerpoint');
+  assert.notEqual(resolveEntityHref(other, ctx), '/products/autopresent-powerpoint/');
+  const slide = { name, harness: name, benchmark: 'slidebench-org', product: 'autopresent-powerpoint' };
+  assert.equal(resolveEntityMark(slide, ctx).entityId, slide.product);
+  assert.equal(resolveEntityHref(slide, ctx), '/products/autopresent-powerpoint/');
+});

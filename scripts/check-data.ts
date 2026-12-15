@@ -9,6 +9,7 @@ import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
 import { PRODUCT_KINDS } from '../src/lib/types.ts';
 import { checkMeasureTables } from '../src/lib/measure-tables.ts';
+import type { Product } from '../src/lib/types.ts';
 
 type Rec = Record<string, unknown> & { id: string; name: string };
 const labs = readJson<Rec[]>(dataPath('labs.json'));
@@ -350,13 +351,28 @@ for (const r of boards.rows) {
 
   // data/products.json: hosted AI products tracked separately from raw model snapshots
   if (existsSync(dataPath('products.json'))) {
-    const products = readJson<{ id: string; name: string; aliases: string[]; harnessAliases?: string[]; maker: string; kind: string; backing: string; tools?: string[]; harnessId?: string; url: string; launched?: string; note?: string }[]>(dataPath('products.json'));
+    const products = readJson<Product[]>(dataPath('products.json'));
+    const seenBoardRows = new Set<string>();
     const seenProductIds = new Set<string>();
     const seenProdNames = new Map<string, string>();
     for (const p of products) {
       if (!p.id || !/^[a-z0-9][a-z0-9-]*$/.test(p.id)) fail(`product ${p.id}: bad id`);
       if (seenProductIds.has(p.id)) fail(`product ${p.id}: duplicate id`);
       seenProductIds.add(p.id);
+      if (p.boardOnly !== undefined && typeof p.boardOnly !== 'boolean') fail(`product ${p.id}: invalid boardOnly`);
+      if (p.boardOnly && (!p.boardAliases?.length || p.aliases?.length || p.harnessAliases?.length))
+        fail(`product ${p.id}: boardOnly requires board aliases without global aliases`);
+      if (p.boardAliases !== undefined && !Array.isArray(p.boardAliases)) fail(`product ${p.id}: invalid boardAliases`);
+      for (const alias of Array.isArray(p.boardAliases) ? p.boardAliases : []) {
+        if (!alias || !benchIds.has(alias.benchmark) || typeof alias.name !== 'string' || !alias.name.trim() ||
+          (alias.harness !== undefined && (typeof alias.harness !== 'string' || !alias.harness.trim()))) {
+          fail(`product ${p.id}: invalid board alias`);
+          continue;
+        }
+        const key = JSON.stringify([alias.benchmark, alias.name, alias.harness ?? null]);
+        if (seenBoardRows.has(key)) fail(`product ${p.id}: duplicate board alias ${key}`);
+        seenBoardRows.add(key);
+      }
       if (!p.name || !Array.isArray(p.aliases) || !p.maker) fail(`product ${p.id}: needs name, aliases and maker`);
       if (!Object.hasOwn(PRODUCT_KINDS, p.kind)) fail(`product ${p.id}: unknown kind ${p.kind}`);
       if (!PRODUCT_BACKINGS.has(p.backing)) fail(`product ${p.id}: unknown backing ${p.backing}`);

@@ -121377,7 +121377,7 @@
     "level": "expert",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "Systems extract every schema value from long-tail synthetic documents with charts, drawn relations, house rules and jargon. Scored by value F1 and by grounded F1, which also needs the source location.",
+    "description": "Systems extract values from synthetic documents with charts, diagrams, house rules and jargon. The ranking counts documents with perfect value F1 within 30 minutes.",
     "org": "LlamaIndex",
     "released": "2026-10",
     "links": {
@@ -121387,7 +121387,7 @@
       "repo": "https://github.com/run-llama/ExtractBench"
     },
     "access": "public",
-    "note": "100 documents, 2,622 pages and 86 document types, with 144,141 expected values fixed before rendering. A harder companion to ExtractBench, not a new version of it.",
+    "note": "The six challenges cover 100 documents, 2,622 pages and 86 document types. The authors fixed 144,141 expected values before rendering. They annotated source locations in 81 documents. The three-hour results use a separate deadline.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -185511,9 +185511,11 @@
   },
   {
     "id": "legal-research-bench",
-    "name": "Legal Research Bench",
+    "name": "Legal Research Bench v1",
+    "version": "v1",
     "aliases": [
-      "Vals Legal Research Bench"
+      "Vals Legal Research Bench",
+      "Legal Research Bench"
     ],
     "category": "domain-legal-finance-medical",
     "subcategory": "domain-law",
@@ -185524,18 +185526,49 @@
     "org": "Vals AI",
     "released": "2026-06",
     "links": {
-      "leaderboard": "https://www.vals.ai/benchmarks/legal_research",
+      "leaderboard": "https://www.vals.ai/benchmarks/legal_research_v1",
       "paper": "https://arxiv.org/abs/2610.00609"
     },
     "access": "private",
-    "note": "Proprietary questions written by practicing lawyers. Vals runs every model. The board uses all-pass scoring. OpenAI's Astra for Law claim used 200 private validation questions run by OpenAI, not Vals.",
+    "note": "Proprietary questions written by practicing lawyers. Vals runs every model. Vals reports All-Pass scores for v1. The v2 dataset differs, so the scores are not comparable. OpenAI's Astra for Law claim used 200 private validation questions run by OpenAI, not Vals.",
+    "metric": "All-Pass",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www.vals.ai/updates",
-      "https://www.vals.ai/benchmarks/legal_research"
-    ]
+      "https://www.vals.ai/benchmarks/legal_research_v1"
+    ],
+    "family": "legal-research-bench"
+  },
+  {
+    "id": "legal-research-bench-v2",
+    "name": "Legal Research Bench v2",
+    "version": "v2",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "description": "Agents answer 208 private US legal research questions. GPT-5.4 checks each answer against a rubric written by lawyers. Every required element must pass.",
+    "org": "Vals AI",
+    "links": {
+      "leaderboard": "https://www.vals.ai/benchmarks/legal_research"
+    },
+    "access": "private",
+    "note": "For v2, Vals revised some questions and rubrics. The agent harness also gained PDF text extraction. These changes limit comparisons with v1.",
+    "metric": "All-Pass",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.vals.ai/benchmarks/legal_research",
+      "https://www.vals.ai/benchmarks/legal_research_v1",
+      "https://www.vals.ai/news/updates"
+    ],
+    "released": "2026-12",
+    "added": "2026-12-15",
+    "scoring": "model-judged",
+    "level": "expert",
+    "format": "open-ended",
+    "family": "legal-research-bench"
   },
   {
     "id": "legal-world-sample",
@@ -215935,14 +215968,14 @@
     "level": "expert",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Models are scored on the equal-weight average of micro1 medical benchmarks, currently RealmPathology, PharmaBench and WellnessBench.",
+    "description": "The index averages scores across micro1 medical benchmarks. The November 29 results cover RealmPathology and PharmaBench.",
     "org": "micro1",
     "released": "2026-10",
     "links": {
       "leaderboard": "https://www.micro1.ai/benchmark/medical-index"
     },
     "access": "unknown",
-    "note": "A live scoreboard that adds each new micro1 medical benchmark.",
+    "note": "The mix of tests changes over time. The earlier three-test index included WellnessBench.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
@@ -282173,7 +282206,7 @@
       "leaderboard": "https://www.benchmark.ai/multi-step-image-edit"
     },
     "access": "public",
-    "note": "The benchmark ranks 23 models with Bradley-Terry ratings from 413,667 human responses across 76,714 matches. Rapidata publishes the prompt chains, model outputs, and evaluation results under CC BY-SA 4.0, and Ideogram's 4.6 page reports the November 17 leaderboard snapshot.",
+    "note": "The December 15 ranking covers 27 models. Rapidata fit Bradley–Terry ratings to 532,367 human responses across 106,473 matches. It publishes the prompt chains, model outputs and results under CC BY-SA 4.0. Ideogram’s 4.6 page reports the November 17 ranking.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
