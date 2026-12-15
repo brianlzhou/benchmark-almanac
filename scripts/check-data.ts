@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
+import { PRODUCT_KINDS } from '../src/lib/types.ts';
 import { checkMeasureTables } from '../src/lib/measure-tables.ts';
 
 type Rec = Record<string, unknown> & { id: string; name: string };
@@ -39,7 +40,6 @@ const CHANGE_KINDS = new Set(['regrade', 'grader', 'subset', 'harness', 'scoring
 const HARNESS_SCOPES = new Set(['agent-harness', 'eval-framework', 'meta-leaderboard']);
 const HARNESS_KINDS = new Set(['reference', 'agent', 'eval-framework']);
 const PRODUCT_SCOPES = new Set(['product-only', 'mixed']);
-const PRODUCT_KINDS = new Set(['assistant', 'personal-agent', 'deep-research', 'coding-ide', 'general-agent', 'search']);
 const PRODUCT_BACKINGS = new Set(['opaque', 'routed', 'selectable', 'fixed-lab']);
 const PRODUCT_TOOLS = new Set(['web-search', 'code-exec', 'browser', 'files', 'memory', 'connectors', 'ide']);
 const GYM_KINDS = new Set(['simulator', 'agent-sandbox', 'env-hub']);
@@ -358,7 +358,7 @@ for (const r of boards.rows) {
       if (seenProductIds.has(p.id)) fail(`product ${p.id}: duplicate id`);
       seenProductIds.add(p.id);
       if (!p.name || !Array.isArray(p.aliases) || !p.maker) fail(`product ${p.id}: needs name, aliases and maker`);
-      if (!PRODUCT_KINDS.has(p.kind)) fail(`product ${p.id}: unknown kind ${p.kind}`);
+      if (!Object.hasOwn(PRODUCT_KINDS, p.kind)) fail(`product ${p.id}: unknown kind ${p.kind}`);
       if (!PRODUCT_BACKINGS.has(p.backing)) fail(`product ${p.id}: unknown backing ${p.backing}`);
       if (p.tools && (!Array.isArray(p.tools) || p.tools.some((t) => !PRODUCT_TOOLS.has(t)))) fail(`product ${p.id}: unknown tool in tools`);
       if (p.harnessId && !seenHarnessIds.has(p.harnessId)) fail(`product ${p.id}: unknown harnessId ${p.harnessId}`);

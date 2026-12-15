@@ -31,24 +31,6 @@ import {
 import { harnessScorecard } from './harnesses.ts';
 import type { Harness, Product, Score } from './types.ts';
 
-export const PRODUCT_KIND_LABEL: Record<string, string> = {
-  assistant: 'Assistant',
-  'personal-agent': 'Personal agent',
-  'deep-research': 'Deep research',
-  'coding-ide': 'Coding / builder',
-  'general-agent': 'General agent',
-  search: 'Search',
-};
-
-export const PRODUCT_KIND_PLURAL: Record<string, string> = {
-  assistant: 'assistants',
-  'personal-agent': 'personal agents',
-  'deep-research': 'deep research products',
-  'coding-ide': 'coding and builder products',
-  'general-agent': 'general agents',
-  search: 'search products',
-};
-
 export const PRODUCT_BACKING_LABEL: Record<string, string> = {
   routed: 'Routed',
   selectable: 'Selectable',

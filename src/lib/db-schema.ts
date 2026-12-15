@@ -2,6 +2,8 @@
 // travels with it. scripts/build-db.ts creates the tables from these definitions, and the /sql/ page documents
 // them from the same list. This file imports no data, so a plain Node script can load it.
 
+import { PRODUCT_KINDS } from './types.ts';
+
 export const SITE_URL = 'https://www.benchmarkalmanac.com';
 export const DB_PATH = '/data/almanac.db';
 export const DB_GZ_PATH = '/data/almanac.db.gz';
@@ -254,7 +256,7 @@ export const TABLES: Table[] = [
       c('id', 'TEXT', 'Product id.', true),
       c('name', 'TEXT', 'Canonical product name.'),
       c('maker', 'TEXT', 'Lab id (labs.id) when a lab makes it, otherwise the company name.'),
-      c('kind', 'TEXT', 'assistant, personal-agent, deep-research, coding-ide, general-agent or search.'),
+      c('kind', 'TEXT', Object.keys(PRODUCT_KINDS).join(', ') + '.'),
       c('backing', 'TEXT', 'opaque, routed, selectable or fixed-lab.'),
       c('tools', 'TEXT', 'Bundled capabilities, as a JSON array.'),
       c('harness_id', 'TEXT', 'Companion harness id (harnesses.id) when the product also ships a CLI scaffold.'),

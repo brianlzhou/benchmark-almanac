@@ -201530,6 +201530,134 @@
         }
       }
     },
+    "diffio-speech-enhancement": {
+      "url": "https://diffio.ai/speech-enhancer-benchmark/",
+      "feed": "https://huggingface.co/datasets/nathan-diffio/speech-enhancement-scores-59/raw/main/summary_overall.csv",
+      "terms": "Diffio AI publishes the results and summaries under CC BY 4.0. The recordings have separate terms.",
+      "headline": "Mean gain in predicted speech quality over 59 unprocessed inputs. The archive gives more precision than the web table.",
+      "retrieved": "2026-12-15",
+      "rows": 0,
+      "unmatched": [
+        "Adobe Podcast Enhance Speech v2",
+        "Auphonic (Speech Isolation)",
+        "Cleanvoice",
+        "Descript Studio Sound",
+        "Diffio 4.7 Flash",
+        "Diffio 4.7 Pro",
+        "ElevenLabs Voice Isolator"
+      ],
+      "chart": {
+        "title": "What does that quality cost?",
+        "x": {
+          "key": "hourlyRate",
+          "label": "Paid plan cost per audio hour",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "SCOREQ gain",
+          "unit": "points",
+          "better": "higher"
+        },
+        "note": "Diffio compares paid plans at five audio hours per month. Actual API charges can differ."
+      },
+      "parts": {
+        "archived-sermon": {
+          "name": "Archived sermons",
+          "group": "Recording type",
+          "note": "Mean SCOREQ gain on 29 clips."
+        },
+        "echo-room": {
+          "name": "Echoey rooms",
+          "group": "Recording type",
+          "note": "Mean SCOREQ gain on 5 clips."
+        },
+        "phone-and-remote-call": {
+          "name": "Phone and remote calls",
+          "group": "Recording type",
+          "note": "Mean SCOREQ gain on 3 clips."
+        },
+        "outdoor-wind-and-traffic": {
+          "name": "Wind and traffic",
+          "group": "Recording type",
+          "note": "Mean SCOREQ gain on 7 clips."
+        },
+        "crowd-and-chatter": {
+          "name": "Crowds and chatter",
+          "group": "Recording type",
+          "note": "Mean SCOREQ gain on 5 clips."
+        },
+        "hum-machines-distortion": {
+          "name": "Hum, machines and distortion",
+          "group": "Recording type",
+          "note": "Mean SCOREQ gain on 4 clips."
+        },
+        "music-bed": {
+          "name": "Narration over music",
+          "group": "Recording type",
+          "note": "Mean SCOREQ gain on 1 clip."
+        },
+        "archival-recording": {
+          "name": "Historic recordings",
+          "group": "Recording type",
+          "note": "Mean SCOREQ gain on 5 clips."
+        }
+      },
+      "stats": {
+        "scoreq": {
+          "name": "Predicted speech quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "wordErrorRate": {
+          "name": "Word error rate",
+          "unit": "%",
+          "better": "lower",
+          "note": "The recognizer used faster-whisper small.en."
+        },
+        "voiceMatch": {
+          "name": "Estimated speaker similarity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "hourlyRate": {
+          "name": "Paid plan cost per audio hour",
+          "unit": "usd",
+          "better": "lower",
+          "note": "Assumes five hours of audio each month."
+        },
+        "werWins": {
+          "name": "Fewer word errors than Pro",
+          "unit": "count",
+          "better": "higher"
+        },
+        "werLosses": {
+          "name": "More word errors than Pro",
+          "unit": "count",
+          "better": "lower"
+        },
+        "werTies": {
+          "name": "Same word error rate as Pro",
+          "unit": "count"
+        },
+        "qualityWins": {
+          "name": "Higher predicted quality than Pro",
+          "unit": "count",
+          "better": "higher",
+          "note": "Diffio reports 37 Flash wins. Rounded clip scores show 36 wins and one tie."
+        },
+        "qualityLosses": {
+          "name": "Lower predicted quality than Pro",
+          "unit": "count",
+          "better": "lower"
+        },
+        "qualityTies": {
+          "name": "Same predicted quality as Pro",
+          "unit": "count"
+        }
+      }
+    },
     "dig-bench": {
       "url": "https://digbench.ai/",
       "feed": "https://digbench.ai/ (Next.js totalGames:70 results array)",
