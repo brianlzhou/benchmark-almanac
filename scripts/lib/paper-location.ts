@@ -1,4 +1,4 @@
-import { openPreprints } from './abstract-reviews.ts';
+import { openPreprints, reviewedDois } from './abstract-reviews.ts';
 
 export type PaperLocation = { source: 'arxiv' | 'acl' | 'crossref' | 'openreview'; key: string; ref: string; url: string } | { skip: string };
 
@@ -28,6 +28,11 @@ function locate(url: string): PaperLocation {
 
 // Keep the catalog's proceedings URL. The reviewed preprint applies only while that exact paper is linked.
 export function paperLocation(id: string, paper: string): { manuscript: string; at: PaperLocation } {
+  const doi = reviewedDois[id];
+  if (doi && doi[0] === paper) {
+    const manuscript = 'https://doi.org/' + doi[1];
+    return { manuscript, at: locate(manuscript) };
+  }
   const at = locate(paper);
   const preprint = openPreprints[id];
   if (preprint && preprint[0] === ('ref' in at ? at.ref : paper)) {
