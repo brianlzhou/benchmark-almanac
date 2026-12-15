@@ -2,6 +2,7 @@
 // Scores are Bradley-Terry fits rescaled to Elo with 95% confidence intervals.
 import type { BoardStat, Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
 import { fetchText } from '../util.ts';
+import { nextFlight } from '../html.ts';
 import { checked } from './arxiv-span-tables.ts';
 
 export const RAPIDATA_TERMS =
@@ -71,15 +72,22 @@ export interface RapidataBoardOptions {
 }
 
 export function decodeRsc(html: string): string {
-  const parts: string[] = [];
-  for (const m of html.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)) {
-    try {
-      parts.push(JSON.parse(`"${m[1]}"`) as string);
-    } catch {
-      // Skip non-string payload fragments.
-    }
-  }
-  return parts.join('');
+  return nextFlight(html);
+}
+
+const FILTER_ARRAY_KEYS = [
+  'tags',
+  'participants',
+  'leaderboards',
+  'countries',
+  'languages',
+  'genders',
+  'ageBuckets',
+  'occupations',
+] as const;
+
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
 function scanBalanced(text: string, start: number, open: string, close: string): number {
@@ -104,62 +112,148 @@ function scanBalanced(text: string, start: number, open: string, close: string):
   return -1;
 }
 
+function parseJsonRoots(rsc: string): unknown[] {
+  const roots: unknown[] = [];
+  for (const rawLine of rsc.split('\n')) {
+    if (!rawLine.includes('benchmark-standings-query')) continue;
+    const prefix = rawLine.match(/^[0-9a-fA-F]+:/);
+    let i = prefix ? prefix[0].length : 0;
+    while (i < rawLine.length) {
+      const ch = rawLine[i];
+      if (ch === '{' || ch === '[') {
+        const end = scanBalanced(rawLine, i, ch, ch === '{' ? '}' : ']');
+        if (end > i) {
+          try {
+            roots.push(JSON.parse(rawLine.slice(i, end)) as unknown);
+            i = end;
+            continue;
+          } catch {
+            // Not a standalone JSON value at this offset; keep scanning.
+          }
+        }
+      }
+      i++;
+    }
+  }
+  return roots;
+}
+
+function isUnfilteredDefault(params: Record<string, unknown>): boolean {
+  if (params.weighted === true) return false;
+  for (const key of FILTER_ARRAY_KEYS) {
+    const val = params[key];
+    if (Array.isArray(val) && val.length > 0) return false;
+  }
+  return true;
+}
+
+interface RawStandings {
+  rawItems: unknown[];
+  total?: number;
+}
+
+function readQueryStandings(query: Record<string, unknown>): RawStandings | undefined {
+  let payload: unknown;
+  if (isPlainObject(query.state)) {
+    if (query.state.status !== undefined && query.state.status !== 'success') return undefined;
+    payload = query.state.data;
+  } else if ('data' in query) {
+    payload = query.data;
+  } else {
+    return undefined;
+  }
+  if (Array.isArray(payload)) return { rawItems: payload };
+  if (isPlainObject(payload) && Array.isArray(payload.items)) {
+    const total = typeof payload.total === 'number' && Number.isFinite(payload.total) ? payload.total : undefined;
+    return { rawItems: payload.items, total };
+  }
+  return undefined;
+}
+
+function canonicalSignature(items: RapidataParticipant[]): string {
+  const sorted = [...items].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return JSON.stringify(sorted);
+}
+
 /**
  * Extract the default active-only standings list (`includeDeprecated: false`) from a benchmark.ai RSC payload.
- * Pages dehydrate two TanStack Query payloads when deprecated models exist: the default fit and a second
- * `includeDeprecated: true` fit whose scores are refit on the larger pool.
+ * Pages dehydrate two TanStack Query objects (`includeDeprecated: false` and `true`) whose Elo scores are refit
+ * on different pools. Each `queryKey` and its `includeDeprecated` flag are read strictly from the same parsed
+ * enclosing query object as its participant array, and we fail closed if the `false` fit is missing or ambiguous.
  */
 export function extractParticipants(rsc: string, benchmarkId: string): RapidataParticipant[] {
-  const lists: { items: RapidataParticipant[]; tail: string }[] = [];
-  const arrayNeedle = '[{"id":"par_';
-  let pos = 0;
-  while ((pos = rsc.indexOf(arrayNeedle, pos)) !== -1) {
-    const end = scanBalanced(rsc, pos, '[', ']');
-    if (end < 0) break;
-    try {
-      const parsed = JSON.parse(rsc.slice(pos, end)) as unknown;
-      if (Array.isArray(parsed)) {
-        const items = parsed.filter(
-          (x): x is RapidataParticipant =>
-            typeof x === 'object' && x !== null && (x as RapidataParticipant).benchmarkId === benchmarkId,
-        );
-        if (items.length) lists.push({ items, tail: rsc.slice(end, end + 600) });
-      }
-    } catch {
-      // Ignore malformed array fragments.
-    }
-    pos = end;
-  }
+  const fits = new Map<string, RapidataParticipant[]>();
+  let sawDeprecatedTrue = false;
+  let sawMissingFlag = false;
 
-  if (lists.length) {
-    const exact = lists.find(
-      ({ tail }) =>
-        tail.includes('"benchmark-standings-query"') &&
-        tail.includes(`"${benchmarkId}"`) &&
-        tail.includes('"includeDeprecated":false'),
+  const visit = (node: unknown): void => {
+    if (Array.isArray(node)) {
+      for (const el of node) visit(el);
+      return;
+    }
+    if (!isPlainObject(node)) return;
+
+    const qk = node.queryKey;
+    if (
+      Array.isArray(qk) &&
+      qk[0] === 'benchmark-standings-query' &&
+      qk[1] === benchmarkId &&
+      isPlainObject(qk[2]) &&
+      isUnfilteredDefault(qk[2])
+    ) {
+      const standings = readQueryStandings(node);
+      if (standings) {
+        const flag = qk[2].includeDeprecated;
+        if (flag === true) {
+          sawDeprecatedTrue = true;
+        } else if (flag !== false) {
+          sawMissingFlag = true;
+        } else {
+          if (standings.total !== undefined && standings.rawItems.length < standings.total) {
+            throw new Error(
+              `Rapidata ${benchmarkId}: truncated standings query (${standings.rawItems.length} of ${standings.total} items)`,
+            );
+          }
+          const items: RapidataParticipant[] = [];
+          for (const el of standings.rawItems) {
+            if (!isPlainObject(el)) continue;
+            if (typeof el.benchmarkId === 'string' && el.benchmarkId !== benchmarkId) {
+              throw new Error(
+                `Rapidata ${benchmarkId}: unexpected participant benchmarkId ${el.benchmarkId} inside matching query`,
+              );
+            }
+            if (typeof el.id === 'string' && el.benchmarkId === benchmarkId) {
+              items.push(el as unknown as RapidataParticipant);
+            }
+          }
+          if (items.length > 0) {
+            fits.set(canonicalSignature(items), items);
+          }
+        }
+        return;
+      }
+    }
+
+    for (const val of Object.values(node)) visit(val);
+  };
+
+  for (const root of parseJsonRoots(rsc)) visit(root);
+
+  if (fits.size === 1) return [...fits.values()][0];
+  if (fits.size > 1) {
+    throw new Error(
+      `Rapidata ${benchmarkId}: ambiguous standings (${fits.size} distinct includeDeprecated=false queries)`,
     );
-    const activeOnly = lists.find(({ items }) => items.every((p) => !p.isDeprecated));
-    return (exact ?? activeOnly ?? lists[0]).items;
   }
-
-  // Fallback: scan standalone participant objects and keep the first occurrence per id.
-  const byId = new Map<string, RapidataParticipant>();
-  const objNeedle = '{"id":"par_';
-  pos = 0;
-  while ((pos = rsc.indexOf(objNeedle, pos)) !== -1) {
-    const end = scanBalanced(rsc, pos, '{', '}');
-    if (end < 0) break;
-    try {
-      const obj = JSON.parse(rsc.slice(pos, end)) as RapidataParticipant;
-      if (obj.benchmarkId === benchmarkId && obj.id && !byId.has(obj.id)) {
-        byId.set(obj.id, obj);
-      }
-    } catch {
-      // Ignore malformed fragments.
-    }
-    pos = end;
+  if (sawDeprecatedTrue) {
+    throw new Error(
+      `Rapidata ${benchmarkId}: only includeDeprecated=true standings query found (missing includeDeprecated=false fit)`,
+    );
   }
-  return [...byId.values()];
+  if (sawMissingFlag) {
+    throw new Error(`Rapidata ${benchmarkId}: standings query missing explicit includeDeprecated=false flag`);
+  }
+  throw new Error(`Rapidata ${benchmarkId}: no matching benchmark-standings-query found in RSC payload`);
 }
 
 export function rapidataBoard(options: RapidataBoardOptions): Leaderboard {
