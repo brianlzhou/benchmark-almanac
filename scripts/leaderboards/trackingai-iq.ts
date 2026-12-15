@@ -98,7 +98,10 @@ const board: Leaderboard = {
     const info = parseCsv(infoText);
     const infoByAi = new Map<string, Record<string, string>>();
     for (const r of info) {
-      if (r.ai_name?.trim()) infoByAi.set(r.ai_name.trim(), r);
+      const name = r.ai_name?.trim();
+      if (!name) continue;
+      if (infoByAi.has(name)) throw new Error('TrackingAI: duplicate model metadata for ' + name);
+      infoByAi.set(name, r);
     }
 
     const parsed: { ai: string; source: 'Mensa Norway' | 'Offline Test'; item: RunItem }[] = [];
@@ -151,6 +154,8 @@ const board: Leaderboard = {
     for (const [ai, bucket] of byAi) {
       if (!bucket.mensa.length) continue;
       const meta = infoByAi.get(ai);
+      // Preserve the publisher's label, including 'Closed Source'. A license name alone cannot establish weight availability.
+      const license = meta?.license?.trim();
       const isVision = /(?:^|[^a-z0-9])vision(?:[^a-z0-9]|$)/i.test(ai) || /with vision/i.test(meta?.model_used ?? '');
       const { model, setting } = cleanModelAndSetting(ai, meta?.model_used, isVision);
       const mensaIq = meanOf(bucket.mensa.map((x) => x.iq))!;
@@ -173,6 +178,7 @@ const board: Leaderboard = {
         score: mensaIq,
         setting,
         trials: bucket.mensa.length,
+        ...(license && !/^(?:unknown|n\/?a|none|null|[-–—]+)$/i.test(license) ? { license } : {}),
         ...(latestDay ? { date: latestDay } : {}),
         ...(cost !== undefined ? { cost } : {}),
         ...(tokens !== undefined ? { tokens } : {}),
