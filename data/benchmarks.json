@@ -5534,23 +5534,24 @@
     "category": "ai-rnd-rsi",
     "subcategory": "rnd-kernels",
     "level": "frontier",
-    "scoring": "model-judged",
     "format": "code",
     "description": "Version 4 of OpenAI's internal test of writing correct, fast kernels for its custom AI hardware. The GPT-6.3 Astra launch post charts the score against estimated latency.",
     "org": "OpenAI",
-    "released": "2026-12",
+    "released": "2026-12-11",
     "links": {
       "site": "https://openai.com/index/introducing-gpt-6-3-astra/"
     },
     "access": "private",
-    "note": "Lab-created in-house eval (OpenAI), first reported with GPT-6.3 Astra. Only OpenAI reports scores. The launch post gives GPT-6.2 Astra 39.0% and GPT-6.3 Astra 60.8% at Max effort. The system card of the same day gives the two models 76.92% and 90.04% as the KernelGen 1P mean rubric score, so scores on version 4 and scores from the system cards do not compare. OpenAI has not said what changed in version 4. Scoring method is a guess.",
+    "note": "At Max effort, OpenAI reports 39.0% for GPT-6.2 Astra and 60.8% for GPT-6.3 Astra. Persistent mode reaches 76.5% with a 24-hour limit. OpenAI does not specify the grading method or explain the change from the system-card rubric. Keep the two series separate.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://web.archive.org/web/20261211193636/https://openai.com/index/introducing-gpt-6-3-astra/"
     ],
-    "added": "2026-12-12"
+    "added": "2026-12-12",
+    "version": "4",
+    "metric": "Version 4 score by effort"
   },
   {
     "category": "multilingual",
@@ -11697,7 +11698,7 @@
     "scoring": "verified",
     "format": "code",
     "description": "Language models accelerate 42 complete sequential CPU programs from public repositories and HPC suites into correct end-to-end CUDA GPU implementations. Scored by verified execution correctness and speedup.",
-    "org": "Chendong Song et al.",
+    "org": "Hong Kong University of Science and Technology and Stanford University",
     "released": "2026-12",
     "links": {
       "paper": "https://neurips.cc/virtual/2026/poster/139678",
@@ -11705,7 +11706,7 @@
       "repo": "https://github.com/Echoscd/AccelEval"
     },
     "access": "public",
-    "note": "Published at NeurIPS 2026 (Evaluations & Datasets), evaluating frontier LLMs on whole-program CPU-to-GPU acceleration.",
+    "note": "Pass counts use all 42 programs. The geometric mean includes only correct programs, so each model can have a different denominator. The conference poster and the SSRN abstract agree on 38 passes at 71.2×. The conference abstract gives 36.",
     "unit": "speedup",
     "better": "higher",
     "confidence": "verified",
@@ -11713,7 +11714,16 @@
       "https://neurips.cc/virtual/2026/poster/139678",
       "https://raw.githubusercontent.com/Echoscd/AccelEval/HEAD/README.md"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "End-to-end speedup on correct programs",
+    "changes": [
+      {
+        "date": "2026-05-06",
+        "kind": "questions",
+        "text": "The authors corrected benchmark inputs. The April workbooks predate the corrections.",
+        "url": "https://api.github.com/repos/Echoscd/AccelEval/commits?per_page=100"
+      }
+    ]
   },
   {
     "id": "tsk-1",
@@ -29349,20 +29359,21 @@
     "level": "frontier",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Two LLM research loops (factor discovery, model development) reuse evidence from their own past experiments inside sealed sandboxes. Scored by IC and held-out Sharpe.",
-    "org": "Princeton University (Mengdi Wang) et al.",
-    "released": "2026-08",
+    "description": "AQuA uses language models to search for factors and develop forecasting models. The authors assess the two research loops on different datasets.",
+    "org": "Princeton University, Ant Group, Harvard University and Stanford University",
+    "released": "2026-08-13",
     "links": {
       "paper": "https://arxiv.org/abs/2608.12841"
     },
     "access": "private",
-    "note": "Research system for bounded recursive self-improvement, not a reusable benchmark. Design point: the sandbox fixes data splits, labels and evaluator, and agents act only through constrained factor expressions or config diffs. No code link found.",
-    "unit": "%",
+    "note": "Part I reports validation correlations for cryptocurrency factors. Part II reports correlations and Sharpe ratios on held-out stocks from 2021 through 2025. The model names in Table 2 identify predictors.",
+    "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2608.12841"
-    ]
+    ],
+    "metric": "Information coefficient and Sharpe ratio by experiment"
   },
   {
     "id": "aqua-rat",
@@ -36958,12 +36969,12 @@
     "format": "agent-task",
     "description": "Agents build predictive models for maize yield, polymer glass transition temperature, and supercomputer job outcomes. Each case supplies a train split and a held-out test.",
     "org": "ITMO AutoDS",
-    "released": "2026-08",
+    "released": "2026-08-13",
     "links": {
       "site": "https://hub.harborframework.com/datasets/itmo-autods/scientific-cases"
     },
     "access": "public",
-    "note": "The Fugaku case reports an author baseline of about 89% accuracy using XGBoost or random forests. The suite page gives no aggregate agent ranking.",
+    "note": "The authors give approximate baselines for all three tasks. Harbor lists no leaderboard for version 1.0.0. No agent score appears in the instructions.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -36972,7 +36983,8 @@
       "https://hub.harborframework.com/tasks/itmo-autods/fdata-exit",
       "https://hub.harborframework.com/datasets/itmo-autods/fdata-exit-case"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "version": "1.0.0"
   },
   {
     "id": "autoelicit",
@@ -37101,14 +37113,14 @@
     "format": "agent-task",
     "description": "AI research agents implement masked functions in real machine learning paper codebases and execute experiments in sandboxed environments across progressive difficulty from reproduction to full replication. Scored by verified reproduction pass@1 and pass@5.",
     "org": "Carnegie Mellon University",
-    "released": "2026-05",
+    "released": "2025-06-24",
     "links": {
-      "paper": "https://openreview.net/forum?id=qBcHWGBnIb",
+      "paper": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c97be322f9cd2923f8f48620a205f006-Abstract-Conference.html",
       "repo": "https://github.com/j1mk1m/AutoExperiment",
       "dataset": "https://huggingface.co/datasets/j1mk1m/AutoExperiment"
     },
     "access": "public",
-    "note": "The authors tested four models with one to five functions removed. The task sets differ by masking depth. Published at ICLR 2026.",
+    "note": "The authors mask one to five functions across four paper repositories. Task counts vary with masking depth. A separate experiment compares five attempts with the answer the model selects. ICLR published the paper in 2026.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -37117,7 +37129,8 @@
       "https://github.com/j1mk1m/AutoExperiment",
       "https://huggingface.co/datasets/j1mk1m/AutoExperiment"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Reproduction success by masking depth and attempt budget"
   },
   {
     "id": "autofactory-bench",
@@ -39631,7 +39644,7 @@
       "repo": "https://github.com/meta-pytorch/BackendBench"
     },
     "access": "public",
-    "note": "The published comparison covers 20 held-out PyTorch operators. It reports kernel correctness for several ways of selecting context. It does not measure speed.",
+    "note": "The PyTorch authors report five attempts with a Claude feedback loop on OpInfo. The documentation describes 271 correctness operators. It gives no Claude version for this chart. A separate study compares context choices for 20 held-out CuTe DSL operators. Its first version names Gemini 3 Pro as the refiner. Its second version names Gemini 3 Flash.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -39645,7 +39658,8 @@
       "https://api.primeintellect.ai/api/v1/environmentshub/prime-community/backend-bench/@latest",
       "https://arxiv.org/pdf/2602.16113"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "metric": "Kernel correctness by operator suite and attempt"
   },
   {
     "id": "backofficebench",
@@ -69967,14 +69981,27 @@
     "format": "agent-task",
     "description": "500 real internal Anthropic R&D problems. Percentage solved in one attempt tracks AI R&D acceleration.",
     "org": "Anthropic",
-    "released": "2026-09",
+    "released": "2026-09-22",
     "access": "private",
-    "note": "v2.1 scores not comparable with earlier CoBench versions.",
+    "note": "CoBench 2.1 uses 500 problems. Anthropic ran Opus 5.5 thirteen days after its peers. Three environment changes occurred in between. Anthropic found no statistically significant difference among the three scores.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf"
+    ],
+    "links": {
+      "paper": "https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf"
+    },
+    "version": "2.1",
+    "metric": "Problems solved in one attempt",
+    "changes": [
+      {
+        "date": "2026-09-22",
+        "kind": "harness",
+        "text": "Anthropic changed the evaluation environment for CoBench 2.1. Earlier results do not compare directly.",
+        "url": "https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=37"
+      }
     ]
   },
   {
@@ -91503,10 +91530,9 @@
     "subcategory": "rnd-ml-engineering",
     "level": "expert",
     "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "NeurIPS 2026 Oral benchmark standardizing fair evaluation of dataset distillation algorithms across architectures and augmentation regimes.",
+    "description": "DD-Ranking compares dataset distillation methods across four image datasets. It tests how much information the smaller datasets retain under different label and augmentation settings.",
     "org": "National University of Singapore",
-    "released": "2025-05-19",
+    "released": "2024-12-28",
     "links": {
       "paper": "https://arxiv.org/abs/2505.13300",
       "repo": "https://github.com/NUS-HPC-AI-Lab/DD-Ranking",
@@ -143580,17 +143606,21 @@
     "level": "frontier",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Google DeepMind internal research-engineering benchmark with a 2-hour timeout per task, used for the ML R&D CCL rule-out.",
+    "description": "Google DeepMind evaluates research engineering agents in a coding environment. Each task has a two-hour limit. Automated scripts check outputs and actions.",
     "org": "Google DeepMind",
-    "released": "2026-08",
+    "released": "2026-08-13",
     "access": "private",
-    "note": "About a quarter of original tasks had bugs. Argon was rescored on the remaining subset.",
+    "note": "Gemini 3.7 Flash scored 27% on 74 tasks, including tasks with faulty checks. Gemini 4 ran on the retained original tasks. Timeouts prevented a point estimate. The report gives no corrected score on a bug-free subset.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_fsf_report.pdf"
+    },
+    "metric": "Pass@1 on research engineering tasks"
   },
   {
     "id": "google-scanned-objects",
@@ -166520,15 +166550,19 @@
     "format": "code",
     "description": "Agents land real production changes in the xAI inference stack. Hidden GPU unit tests and integration probes grade each patch.",
     "org": "xAI (SpaceXAI)",
-    "released": "2026-08",
+    "released": "2026-08-12",
     "access": "private",
-    "note": "In-house xAI evaluation, first reported in the Grok 4.6 card.",
+    "note": "The agent submits a patch under Grok Build. A failed integration probe sets the unit score to zero. The grader also checks the production requirements. The chart identifies reasoning effort for each run.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
+    },
+    "metric": "Accuracy on production changes"
   },
   {
     "id": "infiagent-dabench",
@@ -169650,13 +169684,17 @@
     "org": "Anthropic",
     "released": "2025-05",
     "access": "private",
-    "note": "In-house Anthropic evaluation. The tasks are not public.",
+    "note": "The suite awards partial credit. Anthropic weights each task by quality and coverage of research skills. The Claude 4 card gives Sonnet 4 a score of 0.365. The Sonnet 4.5 comparison gives 0.403.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
+    },
+    "metric": "Weighted mean task score"
   },
   {
     "id": "api-instruction-following-openai",
@@ -169831,13 +169869,17 @@
     "org": "Anthropic",
     "released": "2025-05",
     "access": "private",
-    "note": "Survey of Anthropic staff, not a task set.",
+    "note": "Anthropic changes the questions and sample across reports. The responses cover perceived productivity and the ability to replace a researcher. A percentage from one question does not measure performance on another.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
+    },
+    "metric": "Survey responses by question"
   },
   {
     "id": "internal-research-debugging-openai",
@@ -169850,17 +169892,21 @@
     "level": "frontier",
     "scoring": "model-judged",
     "format": "agent-task",
-    "description": "Agents debug difficult problems from OpenAI research work that take researchers hours or days. Scored as mean rubric score.",
+    "description": "Agents diagnose 41 research bugs and investigate six additional auditing tasks. The rubric awards partial credit for incomplete diagnoses. Missing scores count as zero.",
     "org": "OpenAI",
-    "released": "2026-04",
+    "released": "2026-04-23",
     "access": "private",
-    "note": "In-house OpenAI AI self-improvement evaluation. The tasks are not public.",
+    "note": "The result measures available rubric credit. Figure 20 in the GPT-5.5 report labels its score a mean, but the text calls it a median. Later cards specify a mean. The July chart gives a score for each effort, with estimated cost and latency.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/pdf/38e3efcf-545e-44cd-99ec-2b7eb395f4cc/oai_GPT_6_1_Sol.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    },
+    "metric": "Mean rubric credit"
   },
   {
     "id": "internal-vulnerability-research-google",
@@ -177450,15 +177496,20 @@
     "format": "code",
     "description": "Agents replace PyTorch operators with custom CUDA kernels. Scores combine correctness and measured speedup over a TF32 baseline.",
     "org": "xAI (SpaceXAI)",
-    "released": "2026-08",
+    "released": "2026-08-12",
     "access": "private",
-    "note": "In-house xAI suite inspired by KernelBench. Version 1.1 uses a harder task split.",
+    "note": "xAI times correct kernels against TF32 PyTorch. The report names Grok Build for Grok 4.6. It does not specify each peer’s harness. The public KernelBench uses a different suite.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
+    },
+    "version": "1.1",
+    "metric": "Accuracy with a TF32 PyTorch baseline"
   },
   {
     "id": "kernelcraft",
@@ -177493,17 +177544,21 @@
     "level": "frontier",
     "scoring": "model-judged",
     "format": "code",
-    "description": "Agents write and optimize GPU kernels under hardware constraints and debug correctness issues. Scored as mean rubric score.",
+    "description": "Agents write and optimize kernels for OpenAI’s own hardware. The rubric awards credit for correctness and speed relative to a reference implementation. Missing scores count as zero.",
     "org": "OpenAI",
-    "released": "2026-06",
+    "released": "2026-06-25",
     "access": "private",
-    "note": "In-house OpenAI AI self-improvement evaluation. The tasks are not public.",
+    "note": "System cards report mean rubric credit. The separate KernelGen 1P version 4 launch chart uses a different series. The July chart gives a score for each effort, with estimated cost and latency.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/pdf/38e3efcf-545e-44cd-99ec-2b7eb395f4cc/oai_GPT_6_1_Sol.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    },
+    "metric": "Mean rubric credit"
   },
   {
     "id": "kernelquest-turing",
@@ -177547,13 +177602,17 @@
     "org": "Anthropic",
     "released": "2025-05",
     "access": "private",
-    "note": "In-house Anthropic evaluation. The tasks are not public.",
+    "note": "Anthropic reports the best run. The hard task has separate standard and experimental scaffolds. Opus 4.6 achieved 190× with the standard scaffold and 427× with the experimental scaffold.",
     "unit": "speedup",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
+    },
+    "metric": "Best speedup by task and scaffold"
   },
   {
     "id": "kernelshift",
@@ -177624,15 +177683,19 @@
     "format": "agent-task",
     "description": "Agents work on an unpublished machine learning research task. Testers count how many of five key insights the agent rediscovers.",
     "org": "Anthropic",
-    "released": "2026-04",
+    "released": "2026-04-07",
     "access": "private",
-    "note": "Run by an unnamed external testing partner on a pre-release snapshot. The task is not public.",
+    "note": "An unnamed external partner tested an early Mythos Preview snapshot and Opus 4.6. The score counts rediscovered insights on one task. The early snapshot missed one insight and did not complete the task.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://assets.claude.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://assets.claude.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf"
+    },
+    "metric": "Share of five key insights rediscovered"
   },
   {
     "id": "keyframe-compass",
@@ -187967,7 +188030,7 @@
       "dataset": "https://huggingface.co/datasets/yale-nlp/LimitGen"
     },
     "access": "public",
-    "note": "The authors compare four language models and MARG, a multi-agent system that uses GPT-4o-mini. The tables distinguish the system from the model alone.",
+    "note": "The authors compare four language models and MARG, a system that uses GPT-4o-mini. Some retrieval rows report changes from the baseline. Other rows give absolute scores. The tables keep those quantities separate.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -188638,14 +188701,14 @@
     "scoring": "verified",
     "format": "prediction",
     "description": "Controlled benchmark of 1,500 questions across six tasks and five evidence scenarios evaluating systems that predict missing multilingual model performance from incomplete research literature evidence. Scored automatically against withheld ground-truth evaluation results.",
-    "org": "Microsoft",
-    "released": "2026-04",
+    "org": "Microsoft, Mohamed bin Zayed University of Artificial Intelligence and Indian Institute of Technology Hyderabad",
+    "released": "2026-04-10",
     "links": {
       "paper": "https://arxiv.org/abs/2604.08970",
       "repo": "https://github.com/AvniMittal13/Litmus_ReAgent"
     },
     "access": "public",
-    "note": "Published at EMNLP 2026. Authored by Microsoft and evaluates 6 systems.",
+    "note": "The EMNLP 2026 paper covers 1,500 questions. PredSet measures absolute prediction error. QnASet measures accuracy. The two outcomes have opposite directions.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -188653,7 +188716,8 @@
       "https://aclanthology.org/2026.emnlp-main.1766/",
       "https://arxiv.org/abs/2604.08970"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Prediction error and question-answering accuracy"
   },
   {
     "id": "litqa-v0-futurehouse",
@@ -191950,15 +192014,45 @@
     "format": "code",
     "description": "Agents optimize a CPU-only small language model training implementation. Scored by speedup.",
     "org": "Anthropic",
-    "released": "2025-02",
+    "released": "2025-02-24",
     "access": "private",
-    "note": "In-house Anthropic evaluation. The tasks are not public.",
+    "note": "The authors corrected two early results. They later repeated the task on a fixed CPU and added a hard variant. The hard variant starts with optimized code.",
     "unit": "speedup",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf",
       "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf"
+    ],
+    "links": {
+      "paper": "https://assets.claude.com/57a52ea7d8f0e54e8a542e908266086df425cdf5.pdf"
+    },
+    "metric": "Mean of each trial’s best valid training speedup",
+    "changes": [
+      {
+        "date": "2026-04-16",
+        "kind": "regrade",
+        "text": "Anthropic corrected the Mythos Preview aggregation from 51.91× to 61.79×.",
+        "url": "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=28"
+      },
+      {
+        "date": "2026-06-09",
+        "kind": "regrade",
+        "text": "Anthropic corrected the original Sonnet 4.6 value from 16.53× to 22.33×.",
+        "url": "https://assets.claude.com/57a52ea7d8f0e54e8a542e908266086df425cdf5.pdf#page=49"
+      },
+      {
+        "date": "2026-06-09",
+        "kind": "harness",
+        "text": "Anthropic repeated the original task on a fixed CPU configuration.",
+        "url": "https://assets.claude.com/57a52ea7d8f0e54e8a542e908266086df425cdf5.pdf#page=48"
+      },
+      {
+        "date": "2026-07-24",
+        "kind": "questions",
+        "text": "Anthropic added a hard variant with optimized starting code and a neutral prompt.",
+        "url": "https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=32"
+      }
     ]
   },
   {
@@ -214940,9 +215034,9 @@
     "level": "frontier",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "METR's long-horizon tasks for Anthropic pre-deployment tests: Train a Program, Gaming Bot, Sunlight open-ended research, plus Budget NanoGPT and LMCA.",
+    "description": "METR tested Claude Opus 5.5 on five long-horizon research and engineering tasks over ten business days.",
     "org": "METR",
-    "released": "2026-09",
+    "released": "2026-09-22",
     "links": {
       "site": "https://metr.org/blog/2026-09-22-claude-opus-5-5/",
       "paper": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf"
@@ -214954,7 +215048,8 @@
     "evidence": [
       "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
       "https://metr.org/blog/2026-09-22-claude-opus-5-5/"
-    ]
+    ],
+    "note": "The assessment covers Budget NanoGPT Speedrun, Language Model Conceptual Argumentation, Train a Program, Gaming Bot and Sunlight. METR reports qualitative comparisons. Its separate productivity estimate does not measure these five tasks."
   },
   {
     "id": "metr-public-example-task-suite",
@@ -220776,20 +220871,22 @@
     "format": "agent-task",
     "description": "Agents train models for 30 of MLE-bench's Kaggle-style competitions. The score is the share of runs that earn a bronze medal or better.",
     "org": "OpenAI",
-    "released": "2025-08",
+    "released": "2025-08-07",
     "links": {
       "repo": "https://github.com/openai/mle-bench",
-      "paper": "https://arxiv.org/abs/2410.07095"
+      "paper": "https://arxiv.org/abs/2410.07095",
+      "dataset": "https://raw.githubusercontent.com/openai/mle-bench/84c8cedabdac5cfd1ac87d360037737f1230a0a1/experiments/splits/systemcard.txt"
     },
     "access": "public",
-    "note": "OpenAI's system cards report this subset, and Meta reports a 30-task subset in its preparedness reports. It has no public leaderboard.",
+    "note": "OpenAI reported results in August 2025. On September 3, it added the 30 competition IDs to systemcard.txt. Meta tested that selection with a ReAct agent. Its report flags possible recall of winning solutions for Claude Opus 4.6 and Gemini 3.1 Pro. The full leaderboard covers a different set.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://github.com/openai/mle-bench"
     ],
-    "added": "2026-11-08"
+    "added": "2026-11-08",
+    "metric": "Bronze medal or better on the 30-competition selection"
   },
   {
     "id": "mle-dojo",
@@ -221194,7 +221291,7 @@
     "scoring": "model-judged",
     "format": "agent-task",
     "description": "NeurIPS 2025 Datasets and Benchmarks suite of 201 open-ended machine learning research tasks sourced from top ML conferences.",
-    "org": "National University of Singapore, Amazon, Huawei",
+    "org": "National University of Singapore, University of California, Santa Barbara and Singapore University of Technology and Design",
     "released": "2025-05-26",
     "links": {
       "paper": "https://arxiv.org/abs/2505.19955",
@@ -221213,8 +221310,22 @@
       "https://arxiv.org/html/2505.19955#S3.T4"
     ],
     "added": "2026-12-11",
-    "note": "The authors use 201 tasks for idea and proposal generation. They select ten tasks for experiment execution, paper writing and the complete research process. Two model judges rate the results.",
-    "metric": "Judge ratings by research stage"
+    "note": "The authors evaluate ideas and proposals on 201 tasks. They select ten ICLR 2025 workshop tasks for execution, writing and end-to-end research. Two model judges rate the results. The first appendix also compares five manuscripts without code. The supplement’s end-to-end scores match Claude Code runs. Table 7 uses Codex and Gemini CLI for two of the same backbones.",
+    "metric": "Judge ratings by research stage",
+    "changes": [
+      {
+        "date": "2025-07-01",
+        "kind": "subset",
+        "text": "The comparison with AI Scientist V2 expands from five manuscripts without code to ten tasks.",
+        "url": "https://arxiv.org/pdf/2505.19955v2#page=13"
+      },
+      {
+        "date": "2025-10-22",
+        "kind": "harness",
+        "text": "The main end-to-end table pairs o4-mini-high with Codex and Gemini with Gemini CLI. The earlier table uses Claude Code.",
+        "url": "https://arxiv.org/pdf/2505.19955#page=7"
+      }
+    ]
   },
   {
     "id": "mlrc-bench",
@@ -221255,20 +221366,21 @@
     "format": "agent-task",
     "description": "Autonomous research agent systems reproduce ICML 2025 outstanding papers from standardized specifications to run experiments and produce complete scientific manuscripts. Dual automated conference-style review and structured expert human evaluation assess methodological rigor, reproducibility, and unsupported claims alongside runtime and compute cost.",
     "org": "Technische Informationsbibliothek (TIB), Leibniz University Hannover, L3S Research Center",
-    "released": "2026-05",
+    "released": "2026-05-15",
     "links": {
       "paper": "https://arxiv.org/abs/2605.16616",
       "repo": "https://github.com/gsasikiran/MLReplicate-benchmarking"
     },
     "access": "public",
-    "note": "Six systems attempted 48 papers. Of those, 37 reached automated review and ten reached human review. The human ratings describe the accepted papers.",
+    "note": "Six research systems each attempted eight source papers. Three of 48 attempts failed during experiments. Eight manuscripts received desk rejections. Of the 37 that reached automated review, ten reached human review.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2605.16616"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Submission outcomes and review ratings by system"
   },
   {
     "id": "mls-bench",
@@ -228986,15 +229098,19 @@
     "format": "agent-task",
     "description": "Agents replicate pull-request style contributions in a large internal OpenAI repository. Graded by hidden unit tests as pass@1.",
     "org": "OpenAI",
-    "released": "2026-02",
+    "released": "2026-02-05",
     "access": "private",
-    "note": "In-house OpenAI AI self-improvement evaluation. The tasks are not public.",
+    "note": "Each solution must pass all required hidden tests. The GPT-6 Astra report uses a separate 50-task diagnostic. Its result does not belong in the regular series.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://deploymentsafety.openai.com/gpt-5-3-codex/gpt-5-3-codex.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://deploymentsafety.openai.com/gpt-5-3-codex/gpt-5-3-codex.pdf"
+    },
+    "metric": "Pass@1 on hidden tests"
   },
   {
     "id": "monsoon-asr",
@@ -244093,13 +244209,17 @@
     "org": "Anthropic",
     "released": "2025-05",
     "access": "private",
-    "note": "In-house Anthropic evaluation. The tasks are not public.",
+    "note": "Early reports separate basic and advanced tests. Later reports call the second set complex and sometimes report only that set. The authors give no combined pass rate.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
+    },
+    "metric": "Compiler test pass rate by difficulty"
   },
   {
     "id": "novel-logic-problems-expert-eval-zai",
@@ -244190,8 +244310,8 @@
     "scoring": "verified",
     "format": "open-ended",
     "description": "Models judge whether generated and human-authored research ideas are novel using pairwise and pointwise comparisons.",
-    "org": "Ai2",
-    "released": "2026-10",
+    "org": "Hebrew University of Jerusalem, Allen Institute for AI, Microsoft, University of Arizona and University of Washington",
+    "released": "2026-10-01",
     "links": {
       "paper": "https://arxiv.org/abs/2610.02022",
       "repo": "https://github.com/allenai/novelty-eval",
@@ -244199,7 +244319,7 @@
       "dataset": "https://huggingface.co/datasets/allenai/novelty-judge-bench"
     },
     "access": "public",
-    "note": "The authors study six judges. They report F1 and cost for individual decisions and tie rates for paired comparisons. The pairwise prompts can change the question the judge answers.",
+    "note": "The main study compares six judges. Figure 6 adds GPT-5.6 Sol with iterative search. Pointwise macro-F1, pairwise tie rates and changes in verdicts answer different questions.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -244208,7 +244328,8 @@
       "https://github.com/allenai/novelty-eval",
       "https://huggingface.co/datasets/allenai/novelty-judge-bench"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "Macro-F1 and pairwise decisions by setting"
   },
   {
     "id": "noveltybench",
@@ -252267,16 +252388,27 @@
     "level": "frontier",
     "scoring": "verified",
     "format": "open-ended",
-    "description": "OpenAI's own capabilities index, fit with Epoch AI's method over 34 public and 35 internal benchmarks.",
+    "description": "OpenAI combines public and internal evaluations into its own capabilities index. The method follows Epoch AI’s approach and adjusts the weights of overlapping tasks.",
     "org": "OpenAI",
-    "released": "2026-11",
+    "released": "2026-11-17",
     "access": "private",
-    "note": "In-house OpenAI evaluation, first reported in the GPT-6.2 System Card. Not the same as Epoch AI's own Capabilities Index.",
+    "note": "The November fit used 34 public and 35 internal benchmarks. The December fit covers 216 versions in 122 groups. Revisions can change earlier estimates. OpenAI and Epoch AI publish separate indexes.",
     "unit": "index",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf"
+    ],
+    "links": {
+      "paper": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+    },
+    "changes": [
+      {
+        "date": "2026-12-11",
+        "kind": "scoring",
+        "text": "Version 1.2 expands the coverage to 216 benchmark versions in 122 groups. The new fit can change earlier scores.",
+        "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf#page=38"
+      }
     ]
   },
   {
@@ -252565,15 +252697,19 @@
     "format": "agent-task",
     "description": "Agents replicate internal OpenAI pull requests from a pre-PR branch and a prompt. Graded by hidden unit tests as pass@1.",
     "org": "OpenAI",
-    "released": "2025-01",
+    "released": "2025-01-31",
     "access": "private",
-    "note": "In-house OpenAI AI self-improvement evaluation. The tasks are not public.",
+    "note": "The reports distinguish development checkpoints from launch candidates. ChatGPT agent and deep research are products. Their scores belong to the products, even when browsing was off.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/pdf/3a4153c8-c748-4b71-8e31-aecbde944f8d/oai_5_2_system-card.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://cdn.openai.com/o3-mini-system-card-feb10.pdf"
+    },
+    "metric": "Pass@1 on internal pull requests"
   },
   {
     "id": "openai-research-engineer-interview-coding",
@@ -252656,15 +252792,19 @@
     "format": "agent-task",
     "description": "Agents diagnose 20 real OpenAI research and engineering bottlenecks using code, logs and run artifacts. Scored as pass@1.",
     "org": "OpenAI",
-    "released": "2025-08",
+    "released": "2025-08-07",
     "access": "private",
-    "note": "In-house OpenAI AI self-improvement evaluation. Each problem took an OpenAI team over a day.",
+    "note": "The reports distinguish product, model and refusal-inclusive results. GPT-5.1-Codex-Max scored 8% in both reported settings. The March report labels the mini evaluation OPQA v0.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://deploymentsafety.openai.com/gpt-5-3-codex/gpt-5-3-codex.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://cdn.openai.com/gpt-5-system-card.pdf"
+    },
+    "metric": "Pass@1 on 20 bottleneck questions"
   },
   {
     "id": "openart-ai45lab",
@@ -254011,7 +254151,8 @@
     "aliases": [
       "OpenRSI-Index",
       "OpenRSI-Index v0.1",
-      "OpenRSI Index Preview v0.1"
+      "OpenRSI Index Preview v0.1",
+      "RSI's First Exam"
     ],
     "category": "ai-rnd-rsi",
     "subcategory": "rnd-research",
@@ -254019,8 +254160,8 @@
     "scoring": "verified",
     "format": "agent-task",
     "version": "0.1",
-    "description": "Agents run autoresearch on real open-source model development projects with their original code, data and checkpoints, for 60 or more hours. Fixed verifiers score the result against the human recipe they started from.",
-    "org": "OpenRSI Foundation (UW-led, academic and industry partners)",
+    "description": "Research agents optimize open-source model development projects. Each task specifies its own budget, baseline and evaluation. The preview includes both large training runs and smaller tasks with six to 24 hours of research time.",
+    "org": "OpenRSI Foundation, MIT-IBM Watson AI Lab and Amazon A-EVO Lab",
     "released": "2026-09",
     "links": {
       "paper": "https://index.openrsi.foundation/blog/introducing-rsi-index",
@@ -254029,7 +254170,7 @@
       "dataset": "https://huggingface.co/datasets/OpenRSI-Foundation/OpenRSI-Index-Logs"
     },
     "access": "public",
-    "note": "Signature tasks, such as Qwen-122B RL and a Marin scaling-ladder optimizer, use 256 H100s and up to about 20,000 H100-hours per run. Public tasks need 1 to 8 H100s. Repo has 289 stars.",
+    "note": "The OpenRSI Index preview reports separate task results. Agent software, model settings and evaluation budgets vary. A measured result can fail final acceptance. The portable Qwen task checks the data contract only.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -254038,7 +254179,8 @@
       "https://index.openrsi.foundation/index.html",
       "https://latent.space/p/ainews-meta-connect-2026-muse-glasses/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "metric": "Task-specific results by agent and model"
   },
   {
     "id": "openrsi-index-ace-playbook-repair",
@@ -255311,15 +255453,19 @@
     "format": "agent-task",
     "description": "Agents solve optimization engineering tasks. Part of Meta's recursive-improvement suite and graded programmatically.",
     "org": "Meta",
-    "released": "2026-10",
+    "released": "2026-10-23",
     "access": "private",
-    "note": "In-house Meta evaluation. The tasks are not public.",
+    "note": "Meta uses the same evaluation harness and programmatic grading for each model. Meta tested the helpful-only Muse Spark 1.3 checkpoint. The other providers served their standard models. The checkpoint distinction limits comparisons.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://research.meta.ai/static/muse-spark-1-3-evaluation-report"
-    ]
+    ],
+    "links": {
+      "paper": "https://research.meta.ai/static/muse-spark-1-3-evaluation-report"
+    },
+    "metric": "OptimBench score"
   },
   {
     "id": "optimbench-dispatch",
@@ -268812,8 +268958,8 @@
       "dataset": "https://huggingface.co/datasets/sinatras/pmpp-eval"
     },
     "access": "public",
-    "note": "The dataset card reports three attempts per coding task. The repository uses GPT-4o-mini in an example command.",
-    "unit": "score",
+    "note": "The author reports separate pass@1 results for weighted coding and question answering. Three calibration models determine the coding weights. The dataset card gives a separate three-attempt coding example. Both dataset versions contain 53 coding tasks, 61 multiple-choice questions and 85 short-answer questions. The dataset cards list only 77 short-answer questions.",
+    "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
@@ -268821,7 +268967,8 @@
       "https://github.com/SinatrasC/pmpp-eval",
       "https://huggingface.co/datasets/sinatras/pmpp-eval"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "metric": "Weighted coding and question-answering pass@1"
   },
   {
     "id": "pmpp-hard",
@@ -272227,7 +272374,7 @@
     "level": "frontier",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Multi-dimensional benchmark evaluating LLM peer reviewers on identifying genuine scientific flaws across ICLR and ICML submissions.",
+    "description": "PRISM checks whether automated peer reviewers identify real scientific flaws in submissions to ICLR, ICML and NeurIPS.",
     "org": "VinUniversity, University of Illinois Urbana-Champaign, University of Notre Dame, and Monash University",
     "released": "2026-05-26",
     "links": {
@@ -272236,7 +272383,7 @@
       "repo": "https://github.com/prism-benchmark/prism"
     },
     "access": "public",
-    "note": "The main study compares six aspects of peer reviews across 600 papers from three conferences. The single-prompt comparison covers 60 papers.",
+    "note": "The main comparison covers 600 papers. Three model judges evaluate a 150-paper subset. The single-prompt comparison covers 60 papers. Each experiment reports separate review dimensions.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -272247,7 +272394,16 @@
       "https://prism-benchmark.github.io/",
       "https://github.com/prism-benchmark/prism"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Review quality by dimension and judge",
+    "changes": [
+      {
+        "date": "2026-09-07",
+        "kind": "subset",
+        "text": "The main comparison drops ICLR 2024 and ICLR 2025. It retains 600 papers across ICLR 2026, ICML 2025 and NeurIPS 2025.",
+        "url": "https://arxiv.org/pdf/2605.26730v3#page=7"
+      }
+    ]
   },
   {
     "id": "prism-speech",
@@ -278830,15 +278986,27 @@
     "format": "agent-task",
     "description": "Agents train a quadruped to reach high performance in a continuous control task.",
     "org": "Anthropic",
-    "released": "2025-02",
+    "released": "2025-02-24",
     "access": "private",
-    "note": "In-house Anthropic evaluation. The tasks are not public.",
+    "note": "Early reports use a normalized scale with a threshold of 1. Later reports use a threshold of 12. They distinguish tasks without supplied hyperparameters from tasks without a reward function.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf",
       "https://www.anthropic.com/news/claude-3-7-sonnet"
+    ],
+    "links": {
+      "paper": "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
+    },
+    "metric": "Best locomotion score by variant",
+    "changes": [
+      {
+        "date": "2025-11",
+        "kind": "scoring",
+        "text": "The Opus 4.5 card reports two variants on a scale with a threshold of 12. Earlier cards use a threshold of 1.",
+        "url": "https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf#page=139"
+      }
     ]
   },
   {
@@ -282579,18 +282747,19 @@
     "format": "agent-task",
     "description": "Agents solve a modified subset of four METR RE-Bench research engineering tasks. Scores are normalized from reference solution 0 to expert solution 1.",
     "org": "Anthropic",
-    "released": "2025-02",
+    "released": "2025-02-24",
     "links": {
-      "paper": "https://arxiv.org/abs/2411.15114"
+      "paper": "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf"
     },
     "access": "public",
-    "note": "Anthropic runs triton_cumsum, rust_codecontests_inference, restricted_mlm and fix_embedding. Scores are not comparable to METR's reported scores.",
+    "note": "Anthropic modified four METR tasks and used its own infrastructure. Its scores do not compare directly with METR’s. Figure 23 labels non-failing trials, without exact per-task means.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf"
-    ]
+    ],
+    "metric": "Mean normalized score on four modified tasks"
   },
   {
     "id": "rebaltica-latvian-russian-chatbot-sources",
@@ -288803,15 +288972,19 @@
     "format": "open-ended",
     "description": "Agents are scored on judgment about which research directions are worth pursuing. Part of Meta's recursive-improvement suite.",
     "org": "Meta",
-    "released": "2026-10",
+    "released": "2026-10-23",
     "access": "private",
-    "note": "In-house Meta evaluation. Graded programmatically. The tasks are not public.",
+    "note": "Meta uses the same evaluation harness and programmatic grading for each model. Meta tested the helpful-only Muse Spark 1.3 checkpoint. The other providers served their standard models. The checkpoint distinction limits comparisons.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://research.meta.ai/static/muse-spark-1-3-evaluation-report"
-    ]
+    ],
+    "links": {
+      "paper": "https://research.meta.ai/static/muse-spark-1-3-evaluation-report"
+    },
+    "metric": "ResearchTasteBench score"
   },
   {
     "id": "resilibench",
@@ -297801,21 +297974,22 @@
     "scoring": "verified",
     "format": "agent-task",
     "description": "Models try to improve themselves through self-testing, self-judging and self-improvement in seven text-based games with executable verifiers. Held-out evaluation is kept strict.",
-    "org": "ByteDance Seed",
-    "released": "2026-08",
+    "org": "ByteDance Seed, M-A-P and TokenWave.AI",
+    "released": "2026-08-31",
     "links": {
       "paper": "https://arxiv.org/abs/2608.31100",
       "site": "https://self-developing-agents.github.io/"
     },
     "access": "unknown",
-    "note": "A game has its own score scale. The paper distinguishes maximum and mean scores for agents with history and summary memory.",
+    "note": "Each game has its own scoring scale. The project page compares raw area above baseline. The paper also reports a normalized comparison, which changes the winners. A separate experiment updates Qwen3-8B parameters.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/papers/2608.31100"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "metric": "Improvement by game and memory setting"
   },
   {
     "id": "sa-1b-hard-human-pose-evaluation-meta",
@@ -311426,19 +311600,19 @@
     "category": "ai-rnd-rsi",
     "subcategory": "rnd-ml-engineering",
     "level": "expert",
-    "scoring": "outcome",
+    "scoring": "verified",
     "format": "agent-task",
     "description": "ML research agents study a dataset, build a model and submit predictions on 60 tasks in tabular, forecasting, vision, language, audio and multimodal learning. Competition platforms score them.",
     "org": "Simreal",
-    "released": "2026-09",
+    "released": "2026-09-21",
     "links": {
       "paper": "https://github.com/Simreal-AI/Simreal-MLBench/blob/HEAD/reports/REPORT.md",
       "repo": "https://github.com/Simreal-AI/Simreal-MLBench",
       "site": "https://simreal.co/benchmarks/simreal-mlbench/"
     },
     "access": "public+private-holdout",
-    "note": "The public preview includes the task catalog and scoring code. SimReal offers the evaluation environment on request. Its three published CPU baselines check task eligibility.",
-    "unit": "%",
+    "note": "The platform keeps the better of up to two official submissions. A task earns 100 times the squared reference percentile, with half credit for ties. The three public CPU runs check eligibility. They do not evaluate research agents.",
+    "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
@@ -311446,7 +311620,8 @@
       "https://simreal.co/benchmarks/simreal-mlbench/",
       "https://raw.githubusercontent.com/Simreal-AI/Simreal-MLBench/HEAD/reports/REPORT.md"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "metric": "Quadratic percentile score in points"
   },
   {
     "id": "simrepairbench",
@@ -317827,15 +318002,19 @@
     "format": "agent-task",
     "description": "Agents do model-development tasks from xAI engineers, such as diagnosing reward hacking and debugging training infrastructure, under fixed budgets.",
     "org": "xAI (SpaceXAI)",
-    "released": "2026-07",
+    "released": "2026-07-14",
     "access": "private",
-    "note": "In-house xAI evaluation with 29 tasks in the standard non-GPU suite.",
+    "note": "The suite has 29 tasks under fixed time and token budgets. xAI excludes two refusals for GPT-5.6 Sol and one for GPT-5.5. The report explicitly names Grok Build for Grok 4.6.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf"
+    },
+    "metric": "Percent correct on the standard non-GPU suite"
   },
   {
     "id": "spair-71k",
@@ -331033,14 +331212,26 @@
     "version": "hard-anthropic",
     "description": "Agents solve a subset of SWE-bench Verified tasks estimated to take a human engineer more than one hour.",
     "org": "Anthropic",
-    "released": "2025-02",
+    "released": "2025-02-24",
     "access": "private",
-    "note": "Anthropic RSP autonomy evaluation built on public SWE-bench Verified tasks.",
+    "note": "Anthropic initially used 42 issues. The Sonnet 4.5 results and later cards use 45. The reported mean counts require the denominator from each report.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf"
+    ],
+    "links": {
+      "paper": "https://www-cdn.anthropic.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf"
+    },
+    "metric": "Mean share of hard issues solved per attempt",
+    "changes": [
+      {
+        "date": "2025-09",
+        "kind": "subset",
+        "text": "Anthropic increased the hard subset from 42 to 45 issues. The results paragraph identifies the new denominator.",
+        "url": "https://www-cdn.anthropic.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf#page=140"
+      }
     ]
   },
   {
@@ -340998,13 +341189,17 @@
     "org": "Anthropic",
     "released": "2025-05",
     "access": "private",
-    "note": "In-house Anthropic evaluation. The tasks are not public.",
+    "note": "The score measures the best run of a scaffold that helps a weaker model. The Sonnet 4.5 comparison gives different Opus 4 and 4.1 values from their original reports.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
+    },
+    "metric": "Best text-based reinforcement learning score"
   },
   {
     "id": "text-to-es-bench",
@@ -343907,13 +344102,17 @@
     "org": "Anthropic",
     "released": "2025-05",
     "access": "private",
-    "note": "In-house Anthropic evaluation. The tasks are not public.",
+    "note": "Lower mean squared error is better. Reports distinguish several levels of difficulty. The early normalized reward has the opposite direction. Opus 4.6’s own card gives a hard error of 5.86. A later comparison gives 5.8.",
     "unit": "score",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
       "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
-    ]
+    ],
+    "links": {
+      "paper": "https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf"
+    },
+    "metric": "Minimum mean squared error by difficulty"
   },
   {
     "id": "time-travellers-dilemma",
