@@ -119707,7 +119707,8 @@
     "name": "EvoCode-Bench v2",
     "aliases": [
       "EvoCodeBench v2",
-      "EvoCode-Bench (2026-06-20 re-release)"
+      "EvoCode-Bench (2026-06-20 re-release)",
+      "EvoDev-Bench"
     ],
     "category": "coding",
     "subcategory": "coding-projects",
@@ -119735,7 +119736,9 @@
       "https://raw.githubusercontent.com/UniPat-AI/EvoCodeBench/main/CHANGELOG.md",
       "https://github.com/UniPat-AI/EvoCodeBench"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "evocodebench-neurips",
@@ -151180,7 +151183,8 @@
       "https://labs.scale.com/papers/harnessopt-bench",
       "https://github.com/scaleapi/vero"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "harnesstax",
@@ -293974,7 +293978,9 @@
     "confidence": "verified",
     "evidence": [
       "https://github.com/RoboTwin-Platform/RoboTwin"
-    ]
+    ],
+    "envId": "robotwin",
+    "gymScope": "eval-split"
   },
   {
     "id": "robotworld",
@@ -363439,7 +363445,8 @@
       "https://labs.scale.com/papers/vero",
       "https://proceedings.mlr.press/v306/ursekar26a.html"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "verse-bench",
@@ -387517,5 +387524,108 @@
     "access": "unknown",
     "confidence": "verified",
     "added": "2026-12-14"
+  },
+  {
+    "id": "agentdecisionbench",
+    "name": "AgentDecisionBench",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Decision models choose tools and arguments in isolated questions, on recorded agent runs and inside a running agent.",
+    "org": "University of Illinois Urbana-Champaign, Princeton University and Google",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.21412",
+      "repo": "https://github.com/JevAgentHarness/JevAgentHarness",
+      "dataset": "https://huggingface.co/datasets/JevAgentHarness/AgentDecisionBench",
+      "site": "https://jevagentharness.github.io/",
+      "leaderboard": "https://jevagentharness.github.io/"
+    },
+    "access": "public",
+    "note": "DecisionGym supplies 5,314 state observations from 200 tasks, covering 3,939 distinct questions. Some live tasks use other environments. Each level has its own results.",
+    "confidence": "verified",
+    "envId": "decisiongym",
+    "gymScope": "built-on",
+    "aliases": [
+      "JevAgentBench"
+    ],
+    "released": "2026-10-15",
+    "evidence": [
+      "https://arxiv.org/abs/2610.21412",
+      "https://arxiv.org/html/2610.21412",
+      "https://huggingface.co/datasets/JevAgentHarness/AgentDecisionBench/raw/main/README.md",
+      "https://jevagentharness.github.io/",
+      "https://jevagentharness.github.io/data/leaderboard.json"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "clawgym-bench",
+    "name": "ClawGym-Bench",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents complete 200 tasks in workspaces with mock files and tools. The authors compare OpenClaw, Claude Code and a custom agent loop.",
+    "org": "Renmin University of China, IQuest Research and Beihang University",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.26904v3",
+      "repo": "https://github.com/ClawGym/ClawGym-Bench",
+      "dataset": "https://huggingface.co/datasets/RUC-AIBOX/ClawGym-Bench"
+    },
+    "access": "public",
+    "note": "Code checks decide 156 tasks. On the other 44, code checks contribute 70% and GPT-5.4 rubric judgments contribute 30%. The authors released the tasks on May 15, 2026.",
+    "confidence": "verified",
+    "envId": "clawgym",
+    "gymScope": "paired-training-gym",
+    "released": "2026-04-29",
+    "unit": "%",
+    "metric": "Average task score (Pass@1)",
+    "better": "higher",
+    "evidence": [
+      "https://arxiv.org/abs/2604.26904v3",
+      "https://arxiv.org/html/2604.26904v3",
+      "https://raw.githubusercontent.com/ClawGym/ClawGym-Bench/HEAD/README.md",
+      "https://github.com/ClawGym",
+      "https://huggingface.co/datasets/RUC-AIBOX/ClawGym-Bench/raw/main/README.md",
+      "https://huggingface.co/datasets/RUC-AIBOX/ClawGym-Bench",
+      "https://arxiv.org/html/2608.16798v1"
+    ],
+    "added": "2026-12-15",
+    "harnessScope": "agent-harness"
+  },
+  {
+    "id": "paracook",
+    "name": "ParaCook",
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A central language model schedules one to three simulated cooks. The simulator checks every ordered dish and measures completion time.",
+    "org": "Shanghai Jiao Tong University and University of California, Merced",
+    "links": {
+      "paper": "https://aclanthology.org/2026.findings-acl.1378/",
+      "repo": "https://github.com/zsq259/ParaCook"
+    },
+    "access": "public",
+    "note": "The authors generate 360 orders and kitchen layouts from six recipe categories. They compare direct prompting and chain-of-thought prompting across three difficulty levels.",
+    "confidence": "verified",
+    "envId": "paracook",
+    "gymScope": "eval-split",
+    "released": "2025-10-13",
+    "unit": "%",
+    "metric": "Success rate",
+    "better": "higher",
+    "evidence": [
+      "https://arxiv.org/abs/2510.11608",
+      "https://aclanthology.org/2026.findings-acl.1378/",
+      "https://aclanthology.org/2026.findings-acl.1378.pdf",
+      "https://arxiv.org/html/2510.11608v2",
+      "https://raw.githubusercontent.com/zsq259/ParaCook/HEAD/README.md"
+    ],
+    "added": "2026-12-15"
   }
 ]

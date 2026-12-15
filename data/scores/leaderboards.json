@@ -124243,6 +124243,59 @@
       ],
       "harnesses": "system"
     },
+    "clawgym-bench": {
+      "url": "https://arxiv.org/html/2604.26904v3#S6.T6",
+      "feed": "https://arxiv.org/html/2604.26904v3",
+      "terms": "The ClawGym authors publish their aggregate results in Table 6 of arXiv 2604.26904v3.",
+      "headline": "Pass@1 averages 200 task scores. On 44 tasks, code checks contribute 70% and GPT-5.4 contributes 30%. Each entry pairs a model with its harness.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 15,
+      "unmatched": [
+        "ClawGym-30A3B",
+        "ClawGym-4B",
+        "ClawGym-8B",
+        "ClawII-CC-30A3B",
+        "ClawII-CC-8B",
+        "ClawII-Cold-30A3B",
+        "ClawII-Cold-8B",
+        "ClawII-OC-30A3B",
+        "ClawII-OC-8B",
+        "Qwen3-235A23B",
+        "Qwen3-30A3B",
+        "WhiteBox-30A3B"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "productivity": {
+          "name": "Product. & Collab."
+        },
+        "systems": {
+          "name": "Systems & Auto."
+        },
+        "analysis": {
+          "name": "Analysis & Reason."
+        },
+        "content": {
+          "name": "Content & Domain"
+        },
+        "planning": {
+          "name": "Planning & Knowl."
+        },
+        "software": {
+          "name": "Software Dev."
+        }
+      },
+      "sources": {
+        "clawgym2": {
+          "name": "ClawGym II",
+          "url": "https://arxiv.org/html/2608.16798v1#S4.T1",
+          "feed": "https://arxiv.org/html/2608.16798v1",
+          "published": "2026-08-17",
+          "terms": "The ClawGym II authors publish additional ClawGym-Bench evaluations in Tables 1 and 2 of arXiv 2608.16798v1."
+        }
+      }
+    },
     "clawmark": {
       "url": "https://arxiv.org/abs/2604.23781",
       "feed": "https://arxiv.org/html/2604.23781",
@@ -601549,6 +601602,165 @@
         "outputAlign": {
           "name": "Output Alignment",
           "group": "Dimension"
+        }
+      }
+    },
+    "paracook": {
+      "url": "https://arxiv.org/html/2510.11608v2#S7.T3",
+      "feed": "https://arxiv.org/html/2510.11608v2",
+      "terms": "The ParaCook authors publish the centralized comparison in Tables 2, 3 and 5 of arXiv 2510.11608v2.",
+      "headline": "Table 3 gives average success across three difficulty levels for two prompting methods. Success requires every ordered dish to be correct.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 8,
+      "unmatched": [
+        "Gemini-2.5-Pro (snapshot unspecified)"
+      ],
+      "parts": {
+        "easy": {
+          "name": "Easy"
+        },
+        "medium": {
+          "name": "Medium"
+        },
+        "hard": {
+          "name": "Hard"
+        }
+      },
+      "stats": {
+        "pOCT": {
+          "name": "Penalized order completion time",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Figure 1 labels simulated time in seconds. Failures incur the maximum time. This column requires times at all three difficulties."
+        },
+        "nOCT": {
+          "name": "Normalized order completion time",
+          "unit": "score",
+          "better": "lower",
+          "note": "The authors report this measure for successful runs on their original scale."
+        },
+        "partialTime": {
+          "name": "Penalized time · Easy and Medium only",
+          "unit": "seconds",
+          "note": "Table 3 reports this average for Claude Opus 4.1. Table 2 omits it. There is no Hard time."
+        },
+        "easyCI": {
+          "name": "Easy success · 95% CI half-width",
+          "unit": "score",
+          "note": "Percentage points after ± in Table 2 or 3."
+        },
+        "pOCTEasy": {
+          "name": "Easy · Penalized order completion time",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Failures incur the maximum simulated time."
+        },
+        "pOCTEasyCI": {
+          "name": "Easy pOCT · 95% CI half-width",
+          "unit": "seconds",
+          "note": "The number after ± in Table 2 or 3."
+        },
+        "nOCTEasy": {
+          "name": "Easy · Normalized order completion time",
+          "unit": "score",
+          "better": "lower",
+          "note": "The authors report this measure for successful runs on their original scale."
+        },
+        "nOCTEasyCI": {
+          "name": "Easy nOCT · 95% CI half-width",
+          "unit": "score",
+          "note": "The number after ± in Table 2 or 3."
+        },
+        "pMDEasy": {
+          "name": "Easy · Penalized movement distance (tiles)",
+          "unit": "count",
+          "better": "lower",
+          "note": "The simulator applies a distance penalty to failures."
+        },
+        "AUEasy": {
+          "name": "Easy · Agent utilization",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean share of active working time."
+        },
+        "mediumCI": {
+          "name": "Medium success · 95% CI half-width",
+          "unit": "score",
+          "note": "Percentage points after ± in Table 2 or 3."
+        },
+        "pOCTMedium": {
+          "name": "Medium · Penalized order completion time",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Failures incur the maximum simulated time."
+        },
+        "pOCTMediumCI": {
+          "name": "Medium pOCT · 95% CI half-width",
+          "unit": "seconds",
+          "note": "The number after ± in Table 2 or 3."
+        },
+        "nOCTMedium": {
+          "name": "Medium · Normalized order completion time",
+          "unit": "score",
+          "better": "lower",
+          "note": "The authors report this measure for successful runs on their original scale."
+        },
+        "nOCTMediumCI": {
+          "name": "Medium nOCT · 95% CI half-width",
+          "unit": "score",
+          "note": "The number after ± in Table 2 or 3."
+        },
+        "pMDMedium": {
+          "name": "Medium · Penalized movement distance (tiles)",
+          "unit": "count",
+          "better": "lower",
+          "note": "The simulator applies a distance penalty to failures."
+        },
+        "AUMedium": {
+          "name": "Medium · Agent utilization",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean share of active working time."
+        },
+        "hardCI": {
+          "name": "Hard success · 95% CI half-width",
+          "unit": "score",
+          "note": "Percentage points after ± in Table 2 or 3."
+        },
+        "pOCTHard": {
+          "name": "Hard · Penalized order completion time",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Failures incur the maximum simulated time."
+        },
+        "pOCTHardCI": {
+          "name": "Hard pOCT · 95% CI half-width",
+          "unit": "seconds",
+          "note": "The number after ± in Table 2 or 3."
+        },
+        "nOCTHard": {
+          "name": "Hard · Normalized order completion time",
+          "unit": "score",
+          "better": "lower",
+          "note": "The authors report this measure for successful runs on their original scale."
+        },
+        "nOCTHardCI": {
+          "name": "Hard nOCT · 95% CI half-width",
+          "unit": "score",
+          "note": "The number after ± in Table 2 or 3."
+        },
+        "pMDHard": {
+          "name": "Hard · Penalized movement distance (tiles)",
+          "unit": "count",
+          "better": "lower",
+          "note": "The simulator applies a distance penalty to failures."
+        },
+        "AUHard": {
+          "name": "Hard · Agent utilization",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean share of active working time."
         }
       }
     },
