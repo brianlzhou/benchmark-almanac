@@ -32,8 +32,8 @@ export type ScoreEntryKind = EntryKind | 'unlisted';
 /** What a benchmark primarily evaluates: hosted AI products, agent harnesses, or foundation models. */
 export type EvalSubject = 'model' | 'product' | 'harness';
 
-/** Hosted consumer, personal-agent, deep-research and search apps stay isolated from raw-model ranks even if they also have a harnessId. */
-export const HOSTED_APP_KINDS: ReadonlySet<Product['kind']> = new Set(['assistant', 'personal-agent', 'deep-research', 'search']);
+/** Hosted apps in these categories stay isolated from raw-model ranks even if they also have a harnessId. */
+export const HOSTED_APP_KINDS: ReadonlySet<Product['kind']> = new Set(['assistant', 'personal-agent', 'deep-research', 'search', 'audio']);
 
 /** Build a normalized lookup map from lab id, name or alias to canonical lab id. */
 export function buildLabIndex(labs: readonly Pick<Lab, 'id' | 'name' | 'aliases'>[]): Map<string, string> {
@@ -81,6 +81,18 @@ export interface EntryKindContext {
   productIndex: ProductIndex;
   harnessByKey: ReadonlyMap<string, Pick<Harness, 'id' | 'kind' | 'maker'>>;
   labByKey: ReadonlyMap<string, string>;
+}
+
+/**
+ * A board can name an app without identifying its underlying model. Only an explicit
+ * product-only scope establishes the subject for every named entry on the board.
+ */
+export function classifyNamedEntryKind(
+  benchmark: Pick<Benchmark, 'productScope'> | undefined,
+  info?: Pick<ScoreInfo, 'models'>,
+): 'product' | 'blend' | 'unlisted' {
+  if (!isProductOnlyBenchmark(benchmark)) return 'unlisted';
+  return (info?.models?.length ?? 0) > 1 ? 'blend' : 'product';
 }
 
 /** Classify a tracked-model score row into its canonical `EntryKind`. */

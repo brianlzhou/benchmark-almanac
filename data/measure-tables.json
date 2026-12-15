@@ -1173375,5 +1173375,1751 @@
         }
       ]
     }
+  ],
+  "diffio-speech-enhancement": [
+    {
+      "key": "overall",
+      "title": "All recordings (59 clips)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_overall.csv, all settings",
+      "retrieved": "2026-12-15",
+      "condition": "Diffio ran Pro and Flash on November 3, 2026. The other five settings use October 22 runs. Each input has equal weight.",
+      "note": "Diffio reports 95% confidence intervals from resampling recordings. Its archive retains more decimal places than the web page.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain, lower bound",
+          "definition": "The lower bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SCOREQ gain, upper bound",
+          "definition": "The upper bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate, lower bound",
+          "definition": "The lower bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate, upper bound",
+          "definition": "The upper bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity, lower bound",
+          "definition": "The lower bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity, upper bound",
+          "definition": "The upper bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            2.306,
+            0,
+            0,
+            0,
+            13.2,
+            9.6,
+            17.3,
+            0.924,
+            0.922,
+            0.927
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "setting": "Diffio 4.7 Pro. restored speech only, no background mixed back in. MP3 192 kb/s.",
+          "values": [
+            4.623,
+            2.317,
+            2.145,
+            2.489,
+            4.1,
+            3.1,
+            5.3,
+            0.651,
+            0.616,
+            0.686
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "setting": "Diffio 4.7 Flash. restored speech only, no background mixed back in. MP3 192 kb/s.",
+          "values": [
+            4.648,
+            2.343,
+            2.171,
+            2.511,
+            3.9,
+            3,
+            5,
+            0.646,
+            0.612,
+            0.681
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "setting": "Web app (Premium), Enhance Speech v2, speech stem at 100% enhancement.",
+          "values": [
+            4.18,
+            1.874,
+            1.74,
+            2.004,
+            18.2,
+            13.6,
+            23.3,
+            0.615,
+            0.59,
+            0.641
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "setting": "API, noise removal and Studio Sound on, all cutting and normalization off. Returns WAV.",
+          "values": [
+            4.195,
+            1.889,
+            1.726,
+            2.048,
+            16.4,
+            11.8,
+            21.3,
+            0.59,
+            0.561,
+            0.62
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "setting": "API, Speech Isolation denoiser at default amounts. leveler, loudness, filtering and cutting off. Returns WAV.",
+          "values": [
+            3.127,
+            0.821,
+            0.654,
+            0.999,
+            13.3,
+            10,
+            16.8,
+            0.835,
+            0.813,
+            0.856
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "setting": "API audio isolation (no settings exist). Returns MP3 320 kb/s.",
+          "values": [
+            3.091,
+            0.785,
+            0.599,
+            0.984,
+            18.1,
+            13,
+            23.6,
+            0.825,
+            0.801,
+            0.845
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "setting": "API, Studio Sound at default intensity applied by an Underlord edit, nothing else changed. Returns AAC 160 kb/s.",
+          "values": [
+            2.763,
+            0.457,
+            0.388,
+            0.529,
+            22.6,
+            16.6,
+            28.9,
+            0.771,
+            0.739,
+            0.802
+          ]
+        }
+      ]
+    },
+    {
+      "key": "archived-sermon",
+      "title": "Archived sermons (29 clips)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_by_group.csv, archived-sermon",
+      "retrieved": "2026-12-15",
+      "condition": "Decades-old church recordings with tape hiss, hum and room sound.",
+      "note": "Diffio reports 95% confidence intervals from resampling recordings. Its archive retains more decimal places than the web page.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain, lower bound",
+          "definition": "The lower bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SCOREQ gain, upper bound",
+          "definition": "The upper bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate, lower bound",
+          "definition": "The lower bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate, upper bound",
+          "definition": "The upper bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity, lower bound",
+          "definition": "The lower bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity, upper bound",
+          "definition": "The upper bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            2.29,
+            0,
+            0,
+            0,
+            16.4,
+            10.6,
+            23.3,
+            0.924,
+            0.922,
+            0.926
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "values": [
+            4.647,
+            2.357,
+            2.142,
+            2.582,
+            3.2,
+            2.2,
+            4.2,
+            0.577,
+            0.533,
+            0.615
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "values": [
+            4.696,
+            2.407,
+            2.209,
+            2.616,
+            3.3,
+            2.3,
+            4.4,
+            0.571,
+            0.528,
+            0.61
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "values": [
+            3.964,
+            1.675,
+            1.531,
+            1.817,
+            25,
+            17.3,
+            33.4,
+            0.577,
+            0.544,
+            0.607
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "values": [
+            4.026,
+            1.736,
+            1.534,
+            1.942,
+            18.5,
+            12.8,
+            25,
+            0.58,
+            0.545,
+            0.613
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "values": [
+            2.652,
+            0.362,
+            0.245,
+            0.476,
+            16.2,
+            11,
+            21.9,
+            0.856,
+            0.829,
+            0.879
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "values": [
+            2.607,
+            0.317,
+            0.176,
+            0.485,
+            20.9,
+            14.5,
+            28.1,
+            0.823,
+            0.793,
+            0.85
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "values": [
+            2.823,
+            0.534,
+            0.434,
+            0.633,
+            32,
+            21.6,
+            42.8,
+            0.674,
+            0.649,
+            0.698
+          ]
+        }
+      ]
+    },
+    {
+      "key": "echo-room",
+      "title": "Echoey rooms (5 clips)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_by_group.csv, echo-room",
+      "retrieved": "2026-12-15",
+      "condition": "Lectures, sermons and talks recorded in halls, chapels and galleries.",
+      "note": "Diffio reports 95% confidence intervals from resampling recordings. Its archive retains more decimal places than the web page.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain, lower bound",
+          "definition": "The lower bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SCOREQ gain, upper bound",
+          "definition": "The upper bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate, lower bound",
+          "definition": "The lower bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate, upper bound",
+          "definition": "The upper bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity, lower bound",
+          "definition": "The lower bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity, upper bound",
+          "definition": "The upper bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            2.411,
+            0,
+            0,
+            0,
+            4.8,
+            1.8,
+            9.7,
+            0.923,
+            0.92,
+            0.927
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "values": [
+            4.683,
+            2.272,
+            1.926,
+            2.667,
+            5.8,
+            2.2,
+            12.3,
+            0.724,
+            0.679,
+            0.769
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "values": [
+            4.675,
+            2.265,
+            1.912,
+            2.669,
+            2.8,
+            2.1,
+            3.5,
+            0.718,
+            0.669,
+            0.767
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "values": [
+            4.572,
+            2.161,
+            1.964,
+            2.362,
+            8.2,
+            4.3,
+            12.1,
+            0.654,
+            0.613,
+            0.698
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "values": [
+            4.419,
+            2.009,
+            1.825,
+            2.203,
+            3.9,
+            2.1,
+            5.6,
+            0.535,
+            0.467,
+            0.606
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "values": [
+            3.437,
+            1.026,
+            0.526,
+            1.553,
+            4.2,
+            2.2,
+            6.8,
+            0.763,
+            0.71,
+            0.823
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "values": [
+            4.073,
+            1.662,
+            1.273,
+            1.95,
+            5.9,
+            3.1,
+            9.4,
+            0.78,
+            0.732,
+            0.828
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "values": [
+            2.672,
+            0.262,
+            0.05,
+            0.474,
+            7.2,
+            2.7,
+            12.2,
+            0.857,
+            0.747,
+            0.924
+          ]
+        }
+      ]
+    },
+    {
+      "key": "phone-and-remote-call",
+      "title": "Phone and remote calls (3 clips)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_by_group.csv, phone-and-remote-call",
+      "retrieved": "2026-12-15",
+      "condition": "A phone-in podcast guest, a Zoom lecture and a Skype interview.",
+      "note": "Diffio reports 95% confidence intervals from resampling recordings. Its archive retains more decimal places than the web page.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain, lower bound",
+          "definition": "The lower bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SCOREQ gain, upper bound",
+          "definition": "The upper bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate, lower bound",
+          "definition": "The lower bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate, upper bound",
+          "definition": "The upper bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity, lower bound",
+          "definition": "The lower bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity, upper bound",
+          "definition": "The upper bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            2.969,
+            0,
+            0,
+            0,
+            3.8,
+            2.4,
+            6,
+            0.928,
+            0.927,
+            0.928
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "values": [
+            4.579,
+            1.61,
+            1.362,
+            1.944,
+            5,
+            2.4,
+            8.4,
+            0.722,
+            0.649,
+            0.842
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "values": [
+            4.604,
+            1.635,
+            1.377,
+            2.012,
+            4.3,
+            2,
+            8.4,
+            0.708,
+            0.634,
+            0.842
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "values": [
+            4.431,
+            1.461,
+            1.267,
+            1.605,
+            5.3,
+            4,
+            7.2,
+            0.703,
+            0.599,
+            0.785
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "values": [
+            4.484,
+            1.515,
+            1.347,
+            1.633,
+            3.5,
+            2,
+            6,
+            0.657,
+            0.607,
+            0.745
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "values": [
+            3.521,
+            0.552,
+            0.38,
+            0.756,
+            4.2,
+            2.4,
+            7.2,
+            0.889,
+            0.84,
+            0.925
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "values": [
+            3.13,
+            0.161,
+            0.033,
+            0.415,
+            4.2,
+            2.4,
+            7.2,
+            0.91,
+            0.873,
+            0.93
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "values": [
+            3.205,
+            0.236,
+            0.128,
+            0.336,
+            5.3,
+            4.8,
+            6,
+            0.831,
+            0.714,
+            0.894
+          ]
+        }
+      ]
+    },
+    {
+      "key": "outdoor-wind-and-traffic",
+      "title": "Wind and traffic (7 clips)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_by_group.csv, outdoor-wind-and-traffic",
+      "retrieved": "2026-12-15",
+      "condition": "Interviews and narration outdoors: wind, surf, streets and aircraft.",
+      "note": "Diffio reports 95% confidence intervals from resampling recordings. Its archive retains more decimal places than the web page.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain, lower bound",
+          "definition": "The lower bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SCOREQ gain, upper bound",
+          "definition": "The upper bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate, lower bound",
+          "definition": "The lower bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate, upper bound",
+          "definition": "The upper bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity, lower bound",
+          "definition": "The lower bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity, upper bound",
+          "definition": "The upper bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            2.429,
+            0,
+            0,
+            0,
+            13.6,
+            4.8,
+            27.1,
+            0.926,
+            0.918,
+            0.935
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "values": [
+            4.543,
+            2.114,
+            1.573,
+            2.641,
+            4.9,
+            2.4,
+            7.5,
+            0.755,
+            0.641,
+            0.84
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "values": [
+            4.562,
+            2.134,
+            1.587,
+            2.677,
+            6,
+            2.7,
+            9.7,
+            0.747,
+            0.636,
+            0.83
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "values": [
+            4.385,
+            1.957,
+            1.504,
+            2.385,
+            12.6,
+            5.5,
+            23,
+            0.658,
+            0.547,
+            0.761
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "values": [
+            4.269,
+            1.84,
+            1.268,
+            2.365,
+            17.4,
+            5,
+            38.4,
+            0.633,
+            0.51,
+            0.74
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "values": [
+            4.031,
+            1.602,
+            1.292,
+            1.875,
+            9.2,
+            4.8,
+            13.9,
+            0.819,
+            0.707,
+            0.9
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "values": [
+            3.982,
+            1.553,
+            1.049,
+            2.068,
+            22.7,
+            5.3,
+            52.2,
+            0.811,
+            0.682,
+            0.896
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "values": [
+            2.888,
+            0.46,
+            0.325,
+            0.639,
+            11.7,
+            5.4,
+            20.7,
+            0.917,
+            0.899,
+            0.933
+          ]
+        }
+      ]
+    },
+    {
+      "key": "crowd-and-chatter",
+      "title": "Crowds and chatter (5 clips)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_by_group.csv, crowd-and-chatter",
+      "retrieved": "2026-12-15",
+      "condition": "A diner, a media scrum, a stadium speech, a fair and a zoo tour.",
+      "note": "Diffio reports 95% confidence intervals from resampling recordings. Its archive retains more decimal places than the web page.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain, lower bound",
+          "definition": "The lower bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SCOREQ gain, upper bound",
+          "definition": "The upper bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate, lower bound",
+          "definition": "The lower bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate, upper bound",
+          "definition": "The upper bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity, lower bound",
+          "definition": "The lower bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity, upper bound",
+          "definition": "The upper bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            1.929,
+            0,
+            0,
+            0,
+            17.8,
+            10.1,
+            24.5,
+            0.929,
+            0.919,
+            0.937
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "values": [
+            4.598,
+            2.668,
+            2.369,
+            3.074,
+            8.7,
+            4.3,
+            15.9,
+            0.723,
+            0.691,
+            0.755
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "values": [
+            4.592,
+            2.662,
+            2.359,
+            3.064,
+            7,
+            1.5,
+            15.2,
+            0.725,
+            0.694,
+            0.755
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "values": [
+            4.276,
+            2.347,
+            1.958,
+            2.775,
+            20.3,
+            10.2,
+            29.9,
+            0.612,
+            0.583,
+            0.641
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "values": [
+            4.227,
+            2.297,
+            1.718,
+            2.794,
+            34.2,
+            14.5,
+            56.5,
+            0.539,
+            0.46,
+            0.621
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "values": [
+            3.171,
+            1.241,
+            0.473,
+            1.869,
+            23.1,
+            13.9,
+            32.4,
+            0.819,
+            0.785,
+            0.846
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "values": [
+            3.395,
+            1.466,
+            0.887,
+            2.064,
+            33.2,
+            12.4,
+            54.6,
+            0.816,
+            0.784,
+            0.845
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "values": [
+            2.383,
+            0.453,
+            0.203,
+            0.711,
+            28.3,
+            14.8,
+            40.2,
+            0.865,
+            0.791,
+            0.929
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hum-machines-distortion",
+      "title": "Hum, machines and distortion (4 clips)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_by_group.csv, hum-machines-distortion",
+      "retrieved": "2026-12-15",
+      "condition": "Mains hum, fans, machinery and an overloaded recorder.",
+      "note": "Diffio reports 95% confidence intervals from resampling recordings. Its archive retains more decimal places than the web page.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain, lower bound",
+          "definition": "The lower bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SCOREQ gain, upper bound",
+          "definition": "The upper bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate, lower bound",
+          "definition": "The lower bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate, upper bound",
+          "definition": "The upper bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity, lower bound",
+          "definition": "The lower bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity, upper bound",
+          "definition": "The upper bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            2.668,
+            0,
+            0,
+            0,
+            5.6,
+            3.7,
+            7.6,
+            0.915,
+            0.902,
+            0.922
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "values": [
+            4.654,
+            1.987,
+            1.093,
+            3.03,
+            4.7,
+            3.1,
+            7.2,
+            0.823,
+            0.758,
+            0.877
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "values": [
+            4.625,
+            1.958,
+            1.029,
+            3.011,
+            4.3,
+            2.2,
+            7.1,
+            0.816,
+            0.747,
+            0.876
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "values": [
+            4.627,
+            1.96,
+            1.295,
+            2.868,
+            7,
+            5.2,
+            8.3,
+            0.707,
+            0.609,
+            0.759
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "values": [
+            4.546,
+            1.879,
+            1.125,
+            2.775,
+            7.8,
+            6.4,
+            9.2,
+            0.705,
+            0.608,
+            0.779
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "values": [
+            4.382,
+            1.714,
+            1.002,
+            2.427,
+            7,
+            5.6,
+            8.5,
+            0.842,
+            0.784,
+            0.899
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "values": [
+            3.983,
+            1.316,
+            0.536,
+            2.095,
+            7.9,
+            3.5,
+            12.3,
+            0.863,
+            0.819,
+            0.897
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "values": [
+            3.147,
+            0.48,
+            0.311,
+            0.64,
+            6.2,
+            4.8,
+            7.8,
+            0.913,
+            0.902,
+            0.922
+          ]
+        }
+      ]
+    },
+    {
+      "key": "music-bed",
+      "title": "Narration over music (1 clip)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_by_group.csv, music-bed",
+      "retrieved": "2026-12-15",
+      "condition": "An explainer voice-over with a music bed underneath.",
+      "note": "One clip cannot establish performance across recordings. The authors give no group confidence interval.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            2.995,
+            0,
+            1.3,
+            0.911
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "values": [
+            4.68,
+            1.685,
+            6.3,
+            0.862
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "values": [
+            4.67,
+            1.675,
+            6.3,
+            0.862
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "values": [
+            4.734,
+            1.739,
+            7.5,
+            0.805
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "values": [
+            4.465,
+            1.47,
+            3.7,
+            0.802
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "values": [
+            4.593,
+            1.598,
+            3.7,
+            0.911
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "values": [
+            4.442,
+            1.448,
+            1.3,
+            0.888
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "values": [
+            3.03,
+            0.035,
+            5,
+            0.899
+          ]
+        }
+      ]
+    },
+    {
+      "key": "archival-recording",
+      "title": "Historic recordings (5 clips)",
+      "source": "https://doi.org/10.5281/zenodo.25215743",
+      "locator": "summary_by_group.csv, archival-recording",
+      "retrieved": "2026-12-15",
+      "condition": "Earhart, Apollo 9, a gramophone disc, a cylinder and an oral history.",
+      "note": "Diffio reports 95% confidence intervals from resampling recordings. Its archive retains more decimal places than the web page.",
+      "columns": [
+        {
+          "name": "SCOREQ",
+          "definition": "Predicted quality of the recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain",
+          "definition": "Change in predicted quality from the unprocessed input.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCOREQ gain, lower bound",
+          "definition": "The lower bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SCOREQ gain, upper bound",
+          "definition": "The upper bound of the 95% interval for SCOREQ gain.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate",
+          "definition": "Word errors relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error rate, lower bound",
+          "definition": "The lower bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Word error rate, upper bound",
+          "definition": "The upper bound of the 95% interval for Word error rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "Estimated similarity to the speaker in a clean recording.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity, lower bound",
+          "definition": "The lower bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speaker similarity, upper bound",
+          "definition": "The upper bound of the 95% interval for Speaker similarity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unprocessed input",
+          "values": [
+            1.673,
+            0,
+            0,
+            0,
+            12.3,
+            4.5,
+            21.7,
+            0.929,
+            0.918,
+            0.942
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Pro",
+          "values": [
+            4.555,
+            2.883,
+            2.472,
+            3.231,
+            1.1,
+            0,
+            2.4,
+            0.566,
+            0.484,
+            0.679
+          ]
+        },
+        {
+          "label": "Diffio 4.7 Flash",
+          "values": [
+            4.562,
+            2.889,
+            2.504,
+            3.228,
+            1.8,
+            0,
+            4.4,
+            0.573,
+            0.503,
+            0.678
+          ]
+        },
+        {
+          "label": "Adobe Podcast Enhance Speech v2",
+          "values": [
+            4.033,
+            2.36,
+            1.988,
+            2.732,
+            13.4,
+            3.7,
+            27.2,
+            0.576,
+            0.503,
+            0.649
+          ]
+        },
+        {
+          "label": "Cleanvoice",
+          "values": [
+            4.306,
+            2.634,
+            2.372,
+            2.88,
+            14.5,
+            6,
+            28.2,
+            0.525,
+            0.461,
+            0.588
+          ]
+        },
+        {
+          "label": "Auphonic (Speech Isolation)",
+          "values": [
+            2.727,
+            1.055,
+            0.774,
+            1.319,
+            13.3,
+            5.4,
+            25.5,
+            0.772,
+            0.71,
+            0.834
+          ]
+        },
+        {
+          "label": "ElevenLabs Voice Isolator",
+          "values": [
+            2.354,
+            0.681,
+            0.405,
+            0.953,
+            12.7,
+            5.7,
+            19.7,
+            0.812,
+            0.773,
+            0.85
+          ]
+        },
+        {
+          "label": "Descript Studio Sound",
+          "values": [
+            2.086,
+            0.413,
+            0.232,
+            0.608,
+            20.7,
+            14.1,
+            29.7,
+            0.768,
+            0.673,
+            0.863
+          ]
+        }
+      ]
+    }
   ]
 }

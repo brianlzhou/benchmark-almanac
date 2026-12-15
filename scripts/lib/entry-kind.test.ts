@@ -9,6 +9,7 @@ import {
   buildHarnessIndex,
   buildLabIndex,
   classifyEntryKind,
+  classifyNamedEntryKind,
   isDedicatedHarnessBenchmark,
   isIsolatedEntry,
   isIsolatedEntryKind,
@@ -233,7 +234,11 @@ test('real SQLite schema and views exclude product-only, dedicated-harness, syst
   addTracked('plain-bench', 'deep-research', 'leaderboard', null, 85); // PRODUCT_MODEL_IDS
   addTracked('plain-bench', 'deep-research', 'card', null, 86); // PRODUCT_MODEL_IDS card
   addTracked('daloopa-financial-retrieval', 'claude-opus-4-1', 'leaderboard', 'Claude', 40); // consumer-app board
-  insScore.run('sys-bench', null, 'ChatGPT Web App', 'unlisted', 'leaderboard', null, 1, 0, 0, null, null, 'chatgpt', 84, '%', '2026-02-01', null);
+  const addNamed = (b: string, name: string, productId: string | null) => {
+    const kind = classifyNamedEntryKind(CTX.benchById.get(b));
+    insScore.run(b, null, name, kind, 'leaderboard', null, 1, 0, 0, null, null, productId, 84, '%', '2026-02-01', null);
+  };
+  addNamed('sys-bench', 'ChatGPT Web App', 'chatgpt');
 
   // System-only benchmark (only agent + product rows)
   addTracked('sys-only-bench', 'gpt-5', 'leaderboard', 'Arca', 77);
@@ -244,6 +249,9 @@ test('real SQLite schema and views exclude product-only, dedicated-harness, syst
   addTracked('prod-only-bench', 'gpt-5', 'epoch', null, 81);
   addTracked('prod-only-bench', 'gpt-5', 'collected', null, 82, { via: 'board' });
   addTracked('prod-only-bench', 'gpt-5', 'card', null, 83);
+  addNamed('prod-only-bench', 'ChatGPT Web App', 'chatgpt');
+  addNamed('prod-only-bench', 'Other App', null);
+  assert.equal(classifyNamedEntryKind(CTX.benchById.get('prod-only-bench'), { models: ['gpt-5', 'claude-opus-4-1'] }), 'blend');
 
   // Dedicated harness benchmarks (both explicit harnessScope and DEDICATED_HARNESS_BENCHMARKS)
   addTracked('scoped-harness-bench', 'gpt-5', 'leaderboard', 'Terminus 2', 75);
@@ -251,7 +259,9 @@ test('real SQLite schema and views exclude product-only, dedicated-harness, syst
 
   const count = (sql: string, ...params: (string | number)[]) => Number((db.prepare(sql).get(...params) as { n: number }).n);
   // Every underlying score row is preserved
-  assert.equal(count('select count(*) as n from scores'), 23);
+  assert.equal(count('select count(*) as n from scores'), 25);
+  assert.equal(count("select count(*) as n from scores where model is null and entry_kind = 'product' and entry_name is not null"), 2);
+  assert.equal(count("select count(*) as n from scores where entry_kind = 'unlisted' and product_id = 'chatgpt' and benchmark = 'sys-bench'"), 1);
   // Only the 5 visible, rankable model/lab rows enter model_scores
   assert.equal(count('select count(*) as n from model_scores'), 5);
   // best_independent picks best independent row per (benchmark, model): (sys-bench, gpt-5)=60, (sys-bench, claude-opus-4-1)=72, (plain-bench, gpt-5)=55

@@ -5,11 +5,13 @@
 //                       file, loaded after it so words like "chess" or "OpenUSD" also find benchmarks
 // Both carry the same version key, so the browser never pairs words with the rows of another build.
 import { benchmarks, harnesses, labs, labById, featuredModels, products, cardScores, leaderboardScores, epochScores, collectedScores, cards, systemCards } from './data.ts';
-import { HARNESS_KIND_LABEL, PRODUCT_KIND_LABEL, PRODUCT_TOOL_LABEL } from './entity-detail.ts';
+import { PRODUCT_KINDS } from './types.ts';
+import { HARNESS_KIND_LABEL, PRODUCT_TOOL_LABEL } from './entity-detail.ts';
 import { AREAS, CATEGORY_NAMES, SUBCATEGORIES, areaOf } from './taxonomy.ts';
 import { monthYear } from './format.ts';
 import { facetWords, VIEWS } from './facets.ts';
 import { isArena } from './counts.ts';
+import { gyms } from './gyms.ts';
 
 /** [name, url, kind, detail, other spellings, weight, more words to match]
  * kind: b benchmark, a arena (listed on /arenas/), m model, l lab, c category, p page
@@ -99,7 +101,7 @@ export function searchIndex() {
   for (const p of products) {
     const lab = labById.get(p.maker);
     const maker = lab?.name ?? p.maker;
-    const kind = PRODUCT_KIND_LABEL[p.kind] ?? 'Product';
+    const kind = PRODUCT_KINDS[p.kind].label;
     const alts = [...new Set([...p.aliases, ...(p.harnessAliases ?? [])])].filter((a) => norm(a) !== norm(p.name));
     const more = words('product hosted', kind, maker, p.note, ...(p.tools ?? []).map((t) => PRODUCT_TOOL_LABEL[t] ?? t), ...(lab?.aliases ?? [])).join(' ');
     rows.push([p.name, `/products/${p.id}/`, 'p', `${kind}, ${maker}`, alts.join(' | '), 7.5, more]);
@@ -111,6 +113,12 @@ export function searchIndex() {
     const alts = [...new Set(h.aliases)].filter((a) => norm(a) !== norm(h.name));
     const more = words('harness scaffold agent', kind, maker, ...(lab?.aliases ?? [])).join(' ');
     rows.push([h.name, `/harnesses/${h.id}/`, 'p', `${kind}, ${maker}`, alts.join(' | '), 7.5, more]);
+  }
+  // Many gyms share a name with a benchmark. Keep an exact benchmark match first.
+  for (const g of gyms) {
+    const alts = [...new Set([g.id, ...(g.aliases ?? [])])].filter((a) => norm(a) !== norm(g.name));
+    const more = words(g.kind, g.domain, ...(g.interfaces ?? [])).join(' ');
+    rows.push([g.name, `/gyms/#${g.id}`, 'p', `RL gym, ${g.org}`, alts.join(' | '), 0, more]);
   }
   for (const a of AREAS.filter((a) => a.id !== 'other')) rows.push([a.name, `/benchmarks/?area=a:${a.id}`, 'c', 'Area', '', 8, words(a.question).join(' ')]);
   // saved views (data/views.json), named filters over the facets

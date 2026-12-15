@@ -6,11 +6,10 @@ import AreaMark from '../../components/AreaMark.astro';
 import EntityMark from '../../components/EntityMark.astro';
 import LabMark from '../../components/LabMark.astro';
 import ModelName from '../../components/ModelName.astro';
+import { PRODUCT_KINDS } from '../../lib/types.ts';
 import { products } from '../../lib/data.ts';
 import {
   PRODUCT_BACKING_LABEL,
-  PRODUCT_KIND_LABEL,
-  PRODUCT_KIND_PLURAL,
   PRODUCT_TOOL_LABEL,
   productDetail,
 } from '../../lib/entity-detail.ts';
@@ -24,8 +23,7 @@ const { id } = Astro.params;
 const detail = productDetail(id!)!;
 const { product: p, scorecard: sc, makerHasLabPage, linkedHarness, lifts, benchmarks: benchRows, peers } = detail;
 
-const kindLabel = PRODUCT_KIND_LABEL[p.kind] ?? p.kind;
-const kindPlural = PRODUCT_KIND_PLURAL[p.kind] ?? 'products';
+const { label: kindLabel, plural: kindPlural } = PRODUCT_KINDS[p.kind];
 const backingLabel = PRODUCT_BACKING_LABEL[p.backing] ?? p.backing;
 const toolsText = sc.tools.map((t) => PRODUCT_TOOL_LABEL[t] ?? t).join(', ');
 

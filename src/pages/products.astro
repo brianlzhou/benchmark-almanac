@@ -13,12 +13,15 @@ import {
   productTrendByYear,
   productVsApiLifts,
 } from '../lib/products.ts';
+import { PRODUCT_KINDS } from '../lib/types.ts';
+import { PRODUCT_BACKING_LABEL } from '../lib/entity-detail.ts';
 import { AS_OF } from '../lib/data.ts';
 import { AREAS, AREA_BY_ID } from '../lib/taxonomy.ts';
 import { humanDate, monthYear, score as fmt } from '../lib/format.ts';
 
 const evals = allProductEvals();
 const scorecard = productScorecard();
+const makerByProduct = new Map(scorecard.map((p) => [p.id, p.makerName]));
 const activeProducts = scorecard.filter((p) => p.benchmarksCovered > 0);
 const lifts = productVsApiLifts();
 const trend = productTrendByYear();
@@ -56,28 +59,9 @@ const yCount = (v: number) => PAD.t + PLOT_H * (1 - v / countCeil);
 const yShare = (v: number) => PAD.t + PLOT_H * (1 - v / shareCeil);
 const sharePath = years.map((y, i) => `${i === 0 ? 'M' : 'L'}${xBand(i).toFixed(1)} ${yShare(y.sharePct).toFixed(1)}`).join(' ');
 
-const KIND_LABEL: Record<string, string> = {
-  assistant: 'Assistant',
-  'personal-agent': 'Personal agent',
-  'deep-research': 'Deep research',
-  'coding-ide': 'Coding / builder',
-  'general-agent': 'General agent',
-  search: 'Search',
-};
-const BACKING_LABEL: Record<string, string> = {
-  routed: 'Routed',
-  selectable: 'Selectable',
-  'fixed-lab': 'Fixed lab',
-  opaque: 'Opaque',
-};
-const countByKind = {
-  assistant: activeProducts.filter((p) => p.kind === 'assistant').length,
-  'personal-agent': activeProducts.filter((p) => p.kind === 'personal-agent').length,
-  'deep-research': activeProducts.filter((p) => p.kind === 'deep-research').length,
-  'coding-ide': activeProducts.filter((p) => p.kind === 'coding-ide').length,
-  'general-agent': activeProducts.filter((p) => p.kind === 'general-agent').length,
-  search: activeProducts.filter((p) => p.kind === 'search').length,
-};
+const kindFilters = Object.entries(PRODUCT_KINDS).map(([kind, { filter }]) => ({
+  kind, filter, count: activeProducts.filter(p => p.kind === kind).length,
+}));
 
 const SCORECARD_INITIAL = 24;
 const LIFT_INITIAL = 18;
@@ -270,12 +254,9 @@ const shortDate = (iso: string | null) => {
         </div>
         <div class="seg" role="radiogroup" aria-label="Product kind" data-sc-kind>
           <label><input type="radio" name="sc-kind" value="" checked />All ({activeProducts.length})</label>
-          <label><input type="radio" name="sc-kind" value="assistant" />Assistants ({countByKind.assistant})</label>
-          <label><input type="radio" name="sc-kind" value="personal-agent" />Personal agents ({countByKind['personal-agent']})</label>
-          <label><input type="radio" name="sc-kind" value="deep-research" />Deep research ({countByKind['deep-research']})</label>
-          <label><input type="radio" name="sc-kind" value="coding-ide" />Coding ({countByKind['coding-ide']})</label>
-          <label><input type="radio" name="sc-kind" value="general-agent" />Agents ({countByKind['general-agent']})</label>
-          <label><input type="radio" name="sc-kind" value="search" />Search ({countByKind.search})</label>
+          {kindFilters.map(({ kind, filter, count }) => (
+            <label><input type="radio" name="sc-kind" value={kind} />{filter} ({count})</label>
+          ))}
         </div>
       </div>
       <div class="table-wrap">
@@ -314,8 +295,8 @@ const shortDate = (iso: string | null) => {
                     <span class="muted">{p.makerName}</span>
                   )}
                 </td>
-                <td class="muted nowrap">{KIND_LABEL[p.kind] ?? p.kind}</td>
-                <td class="muted nowrap">{BACKING_LABEL[p.backing] ?? p.backing}</td>
+                <td class="muted nowrap">{PRODUCT_KINDS[p.kind].label}</td>
+                <td class="muted nowrap">{PRODUCT_BACKING_LABEL[p.backing] ?? p.backing}</td>
                 <td class="r num" data-v={p.benchmarksCovered} title={p.sampleBenchmarks.map((x) => x.name).join(', ')}>
                   {p.benchmarksCovered}
                 </td>
@@ -477,7 +458,8 @@ const shortDate = (iso: string | null) => {
             {evals.map((e) => {
               const areaName = AREA_BY_ID.get(e.area)?.name ?? e.area;
               const preview = e.productNames.slice(0, 3).join(', ');
-              const searchWords = [e.org, areaName, ...e.productNames].join(' ').toLowerCase();
+              const makers = new Set(e.productIds.map((id) => makerByProduct.get(id)));
+              const searchWords = [e.org, areaName, ...e.productNames, ...makers].join(' ').toLowerCase();
               const scopeKey = scopeKeyOf(e);
               return (
                 <tr

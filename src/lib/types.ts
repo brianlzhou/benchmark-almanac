@@ -271,7 +271,16 @@ export interface Harness {
 }
 
 /** What kind of hosted AI product an entry in data/products.json represents. */
-export type ProductKind = 'assistant' | 'personal-agent' | 'deep-research' | 'coding-ide' | 'general-agent' | 'search';
+export const PRODUCT_KINDS = {
+  assistant: { label: 'Assistant', plural: 'assistants', filter: 'Assistants' },
+  'personal-agent': { label: 'Personal agent', plural: 'personal agents', filter: 'Personal agents' },
+  'deep-research': { label: 'Deep research', plural: 'deep research products', filter: 'Deep research' },
+  'coding-ide': { label: 'Coding / builder', plural: 'coding and builder products', filter: 'Coding' },
+  'general-agent': { label: 'General agent', plural: 'general agents', filter: 'Agents' },
+  search: { label: 'Search', plural: 'search products', filter: 'Search' },
+  audio: { label: 'Audio', plural: 'audio products', filter: 'Audio' },
+} as const;
+export type ProductKind = keyof typeof PRODUCT_KINDS;
 
 /** How transparently a hosted product exposes its underlying model(s). */
 export type ProductBacking = 'opaque' | 'routed' | 'selectable' | 'fixed-lab';

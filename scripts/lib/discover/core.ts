@@ -1,5 +1,6 @@
 // Shared parts of the discovery job: the run window, the names already cataloged, Stage A and Stage B,
 // the review store, and the reader handle that each source runs with.
+import { pausedURL } from '../../../src/lib/source-pauses.ts';
 import { existsSync } from 'node:fs';
 import { paperLocation } from '../paper-location.ts';
 import { dataPath, readJson, key, today, daysAgo } from '../util.ts';
@@ -466,6 +467,7 @@ export function makeReader(id: string, signal: AbortSignal) {
   let open = true;
 
   async function request(url: string, o: FetchOptions = {}): Promise<Response> {
+    if (pausedURL(url)) throw new Error('Automated reads paused pending permission');
     let last: unknown;
     for (let i = 0; i < (o.tries ?? 2); i++) {
       if (signal.aborted) break;
