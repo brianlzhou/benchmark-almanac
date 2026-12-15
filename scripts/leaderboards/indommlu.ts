@@ -29,7 +29,10 @@ const board: Leaderboard = {
     const all = markdownTables(source);
     const rows: LeaderboardRow[] = [];
     const table=all.find(t=>t[0].includes("Local L. Culture"));if(!table)throw new Error("Missing IndoMMLU table");
-    for(const r of table.slice(1)){const score=num(r[6]);if(score===undefined||r[0]==="Random")continue;rows.push({model:r[0],score,setting:"zero-shot",metrics:Object.fromEntries(table[0].slice(1,6).flatMap((h,j)=>{const n=num(r[j+1]);return n===undefined?[]:[[h,n]];}))});}
+    for(const r of table.slice(1)){const score=num(r[6]);if(score===undefined||r[0]==="Random")continue;
+      const size = r[0].match(/\((\d+(?:\.\d+)?)([BM])\)$/);
+      const params = size ? Number(size[1]) / (size[2] === 'M' ? 1000 : 1) : undefined;
+      rows.push({model:r[0],params,score,setting:"zero-shot",metrics:Object.fromEntries(table[0].slice(1,6).flatMap((h,j)=>{const n=num(r[j+1]);return n===undefined?[]:[[h,n]];}))});}
     if (!rows.length) throw new Error("No indommlu score rows");
     return rows;
   },

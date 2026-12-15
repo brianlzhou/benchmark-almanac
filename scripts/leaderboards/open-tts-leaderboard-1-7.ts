@@ -87,7 +87,7 @@ const board: Leaderboard = {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          data: [VERSION, '', 35.3, 46, LANGUAGES, DATASETS, clone, []],
+          data: [VERSION, '', 35.3, 45, LANGUAGES, DATASETS, clone, [], 0, 'all'],
         }),
         signal: AbortSignal.timeout(60000),
       });
@@ -146,7 +146,7 @@ const board: Leaderboard = {
         }
 
         const modelHtml = String(rawModel);
-        const model = text(modelHtml).replace(/\s+NEW(?=\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]*$)/, '').trim();
+        const model = text(modelHtml).replace(/(?:\s+(?:NEW|PARETO))+(?=\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]*$)/g, '').replace(/\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]+$/, '').trim();
         if (!model) continue;
 
         const href = modelHtml.match(/href="([^"]+)"/)?.[1];

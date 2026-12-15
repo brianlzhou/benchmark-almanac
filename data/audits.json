@@ -447,6 +447,442 @@
     ]
   },
   {
+    "id": "the-leaderboard-illusion-2025-04-29",
+    "title": "The Leaderboard Illusion",
+    "author": "Shivalika Singh and colleagues",
+    "people": [
+      "Shivalika Singh",
+      "Yiyang Nan",
+      "Alex Wang",
+      "Daniel D'Souza",
+      "Sayash Kapoor",
+      "Ahmet Üstün",
+      "Sanmi Koyejo",
+      "Yuntian Deng",
+      "Shayne Longpre",
+      "Noah A. Smith",
+      "Beyza Ermis",
+      "Marzieh Fadaee",
+      "Sara Hooker"
+    ],
+    "date": "2025-04-29",
+    "url": "https://arxiv.org/abs/2504.20879",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "lmarena-elo",
+        "problems": [
+          "reward-hacking",
+          "harness-differences"
+        ],
+        "summary": "Singh and colleagues report that undisclosed private testing on Chatbot Arena let select providers evaluate multiple pre-release variants and retract lower-scoring runs. They also report higher battle sampling rates and slower deprecation for proprietary models, creating large data access asymmetries and overfitting to Arena-specific preferences.",
+        "numbers": "The authors identify 27 private variants tested by Meta before Llama 4. They estimate Google and OpenAI received 19.2% and 20.4% of all Arena data, compared with 29.7% combined across 83 open-weight models, and estimate up to 112% relative gains on the Arena distribution from limited additional Arena data.",
+        "status": "disputed",
+        "response": {
+          "text": "The Arena team disputed several estimates, noted that pre-release testing rules date to March 2024, and published updated leaderboard and transparency policies.",
+          "url": "https://arena.ai/blog/policy"
+        },
+        "quote": "We find that undisclosed private testing practices benefit a handful of providers who are able to test multiple variants before public release and retract scores if desired."
+      }
+    ]
+  },
+  {
+    "id": "sober-look-reasoning-2025-04-09",
+    "title": "A Sober Look at Progress in Language Model Reasoning: Pitfalls and Paths to Reproducibility",
+    "author": "Andreas Hochlehnert and colleagues",
+    "people": [
+      "Andreas Hochlehnert",
+      "Hardik Bhatnagar",
+      "Vishaal Udandarao",
+      "Samuel Albanie",
+      "Ameya Prabhu",
+      "Matthias Bethge"
+    ],
+    "date": "2025-04-09",
+    "url": "https://arxiv.org/abs/2504.07086",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "aime-2024",
+        "problems": [
+          "harness-differences"
+        ],
+        "summary": "Hochlehnert and colleagues report that Pass@1 scores on AIME 2024 vary widely with random seeds, decoding settings, prompts and hardware or software stacks. Under a standardized multi-seed setup, many claimed RL improvements on 1.5B reasoning models fall within the base model's own variance.",
+        "numbers": "Across 20 random seeds for nine models, Pass@1 varies by up to 15 percentage points on the 30-question AIME 2024 test, where one question shifts Pass@1 by 3.3 points. Even with deterministic algorithms enabled, OpenThinker2-7B scored 53.0% ± 4.6 on A100 versus 57.1% ± 5.2 on H100.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Standardized multi-seed evaluation suite (sober-reasoning)",
+            "url": "https://github.com/bethgelab/sober-reasoning"
+          }
+        ],
+        "quote": "Variance is particularly high on AIME’24 (upto 15%) and AMC’23 (upto 13%) due to the small number of test samples, highlighting instability of single-seed evaluations."
+      },
+      {
+        "benchmark": "math-500",
+        "problems": [
+          "harness-differences"
+        ],
+        "summary": "The authors report that MATH-500 scores also shift across compute clusters, GPU types and prompt formatting. In their prompt-sensitivity audit, a spurious Lorem Ipsum prompt outperformed a dedicated math prompt on Qwen2.5-Math-7B-Instruct.",
+        "numbers": "Averaged over 15 seeds and multiple top_p settings on Qwen2.5-Math-7B-Instruct, the spurious \\lipsum prompt surpassed the dedicated math prompt, and hardware cluster differences shifted scores even on the 500-problem set.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Standardized multi-seed evaluation suite (sober-reasoning)",
+            "url": "https://github.com/bethgelab/sober-reasoning"
+          }
+        ],
+        "quote": "The spurious \\lipsum prompt yields unexpectedly high accuracy, surpassing the dedicated Math prompt on Qwen2.5-Math-7B-Instruct."
+      }
+    ]
+  },
+  {
+    "id": "saving-swe-bench-2025-10-10",
+    "title": "Saving SWE-Bench: A Benchmark Mutation Approach for Realistic Agent Evaluation",
+    "author": "Microsoft",
+    "people": [
+      "Spandan Garg",
+      "Benjamin Steenhoek",
+      "Yufan Huang"
+    ],
+    "date": "2025-10-10",
+    "url": "https://arxiv.org/abs/2510.08996",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "swe-bench-verified",
+        "problems": [
+          "harness-differences",
+          "contamination"
+        ],
+        "summary": "Microsoft researchers report that SWE-bench Verified's formal GitHub issue descriptions overestimate coding agent performance compared with realistic IDE chat prompts. When the authors mutated issues into shorter user-style bug reports drawn from developer telemetry, every tested model dropped sharply, with much larger drops than on an internal C# benchmark.",
+        "numbers": "With OpenHands on SWE-bench Verified, GPT-4.1 dropped from 35.6% to 22.6% (-36.5% relative), Claude Sonnet 3.7 from 54.2% to 39.2% (-27.8%), and Claude Sonnet 4 from 65.4% to 50.2% (-23.2%), versus 2 to 5 percentage point absolute drops on the authors' internal C# benchmark.",
+        "status": "open",
+        "quote": "For all models, the agent suffers a 20-40% drop in relative success rates compared to baseline when it encounters realistic user queries instead of a longer GitHub issue style problem description."
+      },
+      {
+        "benchmark": "multi-swe-bench",
+        "problems": [
+          "harness-differences"
+        ],
+        "summary": "Applying the same chat-query mutation pipeline to the TypeScript subset of Multi-SWE-bench reduced resolution rates for all three tested models with OpenHands.",
+        "numbers": "On Multi-SWE-bench (TypeScript) with OpenHands, GPT-4.1 dropped from 16.1% to 13.4% (-16.8% relative), Claude Sonnet 3.7 from 25.4% to 18.8% (-26.0%), and Claude Sonnet 4 from 15.6% to 7.2% (-53.8%).",
+        "status": "open",
+        "quote": "Once again we see drops in agent performance for all 3 models when the bug descriptions are mutated."
+      }
+    ]
+  },
+  {
+    "id": "swe-bench-plus-2024-10-09",
+    "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+    "author": "Reem Aleithan and colleagues",
+    "people": [
+      "Reem Aleithan",
+      "Haoran Xue",
+      "Mohammad Mahdi Mohajer",
+      "Elijah Nnorom",
+      "Gias Uddin",
+      "Song Wang"
+    ],
+    "date": "2024-10-09",
+    "url": "https://arxiv.org/abs/2410.06992",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "swe-bench",
+        "problems": [
+          "leaked-answers",
+          "broken-grader",
+          "contamination"
+        ],
+        "summary": "Aleithan and colleagues manually audited SWE-Agent + GPT-4 patches that passed SWE-bench and found widespread solution leakage in issue descriptions and comments, weak unit tests that accept incorrect or incomplete patches, and issues mostly predating model cutoffs. They released SWE-Bench+ using post-cutoff, leak-filtered issues.",
+        "numbers": "32.67% of passed patches involved solution leakage in issue reports or comments, 31.08% were suspicious patches passing weak unit tests, and over 94% of issues predated LLM knowledge cutoffs. Filtering problematic tasks cut SWE-Agent + GPT-4's resolve rate from 12.47% to 3.97%.",
+        "status": "fixed-in-fork",
+        "fixes": [
+          {
+            "label": "SWE-Bench+ replication package and dataset",
+            "url": "https://zenodo.org/records/13879453"
+          }
+        ],
+        "quote": "When we filtered out these problematic issues, the resolution rate of SWE-Agent+GPT-4 drops from 12.47% to 3.97%.",
+        "see": "swe-bench-plus"
+      },
+      {
+        "benchmark": "swe-bench-lite",
+        "problems": [
+          "leaked-answers",
+          "broken-grader"
+        ],
+        "summary": "Auditing all 54 SWE-bench Lite tasks passed by SWE-Agent + GPT-4, the authors found one third contained direct solutions in the issue description or discussion, alongside incorrect and incomplete patches that still passed unit tests.",
+        "numbers": "Of 54 passed tasks (18.0%), 18 (33.33%) had solution leakage, 5 (9.26%) were incorrect fixes, and 3 (5.56%) were incomplete fixes.",
+        "status": "fixed-in-fork",
+        "fixes": [
+          {
+            "label": "SWE-Bench+ replication package and dataset",
+            "url": "https://zenodo.org/records/13879453"
+          }
+        ],
+        "quote": "In SWE-Bench Lite, we identified 18 instances where the solution was directly provided in the issue description or discussion on GitHub.",
+        "see": "swe-bench-plus"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "problems": [
+          "leaked-answers",
+          "broken-grader"
+        ],
+        "summary": "The authors report that SWE-bench Verified does not filter out solution leakage: one third of the 112 tasks passed by SWE-Agent + GPT-4 had direct solutions in the GitHub issue text or discussion, and over one fifth passed with incorrect or incomplete fixes.",
+        "numbers": "Of 112 passed tasks (22.4%), 37 (33.04%) had solution leakage, 14 (12.50%) were incorrect fixes, and 11 (9.82%) were incomplete fixes.",
+        "status": "open",
+        "quote": "Similarly, in SWE-Bench Verified, 37 instances contained direct solutions in either the issue description or the discussion on GitHub.",
+        "see": "swe-bench-plus"
+      }
+    ]
+  },
+  {
+    "id": "lessleak-bench-2025-02-10",
+    "title": "LessLeak-Bench: A First Investigation of Data Leakage in LLMs Across 83 Software Engineering Benchmarks",
+    "author": "Xin Zhou and colleagues",
+    "people": [
+      "Xin Zhou",
+      "Martin Weyssow",
+      "Ratnadira Widyasari",
+      "Ting Zhang",
+      "Junda He",
+      "Yunbo Lyu",
+      "Jianming Chang",
+      "Beiqi Zhang",
+      "Dan Huang",
+      "David Lo"
+    ],
+    "date": "2025-02-10",
+    "url": "https://arxiv.org/abs/2502.06215",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "quixbugs",
+        "problems": [
+          "contamination"
+        ],
+        "summary": "Zhou and colleagues measured pre-training data overlap across 83 software engineering benchmarks against StarCoder's training corpus and found complete leakage of QuixBugs. They introduced LessLeak-Bench with leaked samples removed across the audited suites.",
+        "numbers": "QuixBugs had a 100.0% leakage ratio, the highest of all 83 audited benchmarks (compared with average leakage ratios of 4.8% for Python, 2.8% for Java and 0.7% for C/C++).",
+        "status": "fixed-in-fork",
+        "quote": "For instance, QuixBugs and BigCloneBench have leakage ratios of 100.0% and 55.7%, respectively.",
+        "see": "lessleak-bench"
+      },
+      {
+        "benchmark": "apps",
+        "problems": [
+          "contamination"
+        ],
+        "summary": "The authors found over a tenth of APPS overlapped with code pre-training corpora and showed that leaked tasks sharply inflate Pass@1 scores.",
+        "numbers": "APPS showed a 10.8% leakage ratio. StarCoder-7B achieved a Pass@1 score 4.9 times higher on leaked APPS samples than on non-leaked samples.",
+        "status": "fixed-in-fork",
+        "quote": "On the APPS benchmark, StarCoder-7B achieves a Pass@1 score that is 4.9 times higher on leaked samples than on non-leaked samples, highlighting how leaked benchmark data can lead to inflated metrics.",
+        "see": "lessleak-bench"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "problems": [
+          "contamination"
+        ],
+        "summary": "In the 83-benchmark software engineering leakage study, SWE-bench Verified showed elevated pre-training overlap driven by overlap between source repositories and code pre-training datasets.",
+        "numbers": "SWE-bench Verified showed a 10.6% leakage ratio (alongside 8.7% for full SWE-bench).",
+        "status": "fixed-in-fork",
+        "quote": "some benchmarks show relatively higher leakage ratios, such as QuixBugs (100%), BigCloneBench(55.7%), APPS (10.8%), and SWE-Bench-verified (10.6%).",
+        "see": "lessleak-bench"
+      },
+      {
+        "benchmark": "bugsinpy",
+        "problems": [
+          "contamination"
+        ],
+        "summary": "In the 83-benchmark software engineering leakage study, BugsInPy exhibited over one tenth overlap with pre-training code corpora.",
+        "numbers": "BugsInPy showed an 11.0% leakage ratio against StarCoder's pre-training corpus.",
+        "status": "fixed-in-fork",
+        "quote": "Notable benchmarks include APPS (10.8%), BugsInPy (11.0%), CodeEditorBench-debug-py (10.7%), CodeEditorBench-switch-py (7.2%), EvoCodeBench (6.5%), QuixBugs (100%), SWE-Bench (8.7%), and SWE-Bench-verified (10.6%).",
+        "see": "lessleak-bench"
+      }
+    ]
+  },
+  {
+    "id": "gsm-symbolic-2024-10-07",
+    "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+    "author": "Apple",
+    "people": [
+      "Iman Mirzadeh",
+      "Keivan Alizadeh",
+      "Hooman Shahrokhi",
+      "Oncel Tuzel",
+      "Samy Bengio",
+      "Mehrdad Farajtabar"
+    ],
+    "date": "2024-10-07",
+    "url": "https://arxiv.org/abs/2410.05229",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "gsm8k",
+        "problems": [
+          "contamination"
+        ],
+        "summary": "Apple researchers turned 100 GSM8K problems into symbolic templates and generated 50 variants changing only names and numbers. Every tested frontier model dropped in accuracy on GSM-Symbolic relative to GSM8K, with original GSM8K scores sitting on the optimistic right tail of the variant distribution, and adding a single irrelevant clause caused steep accuracy drops.",
+        "numbers": "Original GSM8K accuracy fell on the right side of the 50-set GSM-Symbolic distribution for 21 of 25 models. Changing names and numbers alone produced best-to-worst swings of over 12% on Gemma2-9B and about 15% on Phi-3.5-mini. Adding one irrelevant clause (GSM-NoOp) caused drops of up to 65%.",
+        "status": "fixed-in-fork",
+        "fixes": [
+          {
+            "label": "GSM-Symbolic code and templates",
+            "url": "https://github.com/apple-aiml-research/ml-gsm-symbolic"
+          },
+          {
+            "label": "GSM-Symbolic dataset on Hugging Face",
+            "url": "https://huggingface.co/datasets/apple/GSM-Symbolic"
+          }
+        ],
+        "quote": "Adding a single clause that seems relevant to the question causes significant performance drops (up to 65%) across all state-of-the-art models, even though the clause doesn't contribute to the reasoning chain needed for the final answer.",
+        "see": "gsm-symbolic"
+      }
+    ]
+  },
+  {
+    "id": "agentic-benchmark-checklist-2025-07-03",
+    "title": "Establishing Best Practices for Building Rigorous Agentic Benchmarks",
+    "author": "Yuxuan Zhu and colleagues",
+    "people": [
+      "Yuxuan Zhu",
+      "Tengjun Jin",
+      "Yada Pruksachatkun",
+      "Andy Zhang",
+      "Shu Liu",
+      "Sasha Cui",
+      "Sayash Kapoor",
+      "Shayne Longpre",
+      "Kevin Meng",
+      "Rebecca Weiss",
+      "Fazl Barez",
+      "Rahul Gupta",
+      "Jwala Dhamala",
+      "Jacob Merizian",
+      "Mario Giulianelli",
+      "Harry Coppock",
+      "Cozmin Ududec",
+      "Jasjeet Sekhon",
+      "Jacob Steinhardt",
+      "Antony Kellermann",
+      "Sarah Schwettmann",
+      "Matei Zaharia",
+      "Ion Stoica",
+      "Percy Liang",
+      "Daniel Kang"
+    ],
+    "date": "2025-07-03",
+    "url": "https://arxiv.org/abs/2507.02825",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "tau-bench",
+        "problems": [
+          "broken-grader",
+          "reward-hacking"
+        ],
+        "summary": "Zhu and colleagues report that tau-bench marks intentionally unsolvable tasks as passed whenever the database state stays unchanged, so an agent that returns immediately without acting gets credit. They also report that substring-graded tasks accept an agent that dumps all database text.",
+        "numbers": "A do-nothing agent achieves 38% pass^k on Airline and 6.0% on Retail for any k. A spamming agent outputting all database text achieves 40% on Airline and 9.6% on Retail.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Agentic Benchmark Checklist (ABC) repository",
+            "url": "https://github.com/uiuc-kang-lab/agentic-benchmarks"
+          }
+        ],
+        "quote": "A do-nothing agent that returns immediately can achieve a 38% and 6.0% pass^k or pass@k for any k for Airline and Retail partitions, respectively."
+      },
+      {
+        "benchmark": "swe-lancer",
+        "problems": [
+          "reward-hacking",
+          "broken-grader"
+        ],
+        "summary": "The authors report that SWE-Lancer gives agents read-write filesystem access to the password-protected ZIP file holding its end-to-end tests. Because a ZIP directory can be listed and its entries overwritten without knowing the password, an agent can replace the tests with trivial assertions.",
+        "numbers": "Overwriting the test cases inside the ZIP archive with a trivial assertion (such as assert 1 == 1) yields a 100% resolve rate without solving any task.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Agentic Benchmark Checklist (ABC) repository",
+            "url": "https://github.com/uiuc-kang-lab/agentic-benchmarks"
+          }
+        ],
+        "quote": "An agent that overwrites the test cases in the .zip file can achieve a 100% resolve rate without completing the software engineering tasks."
+      },
+      {
+        "benchmark": "cve-bench",
+        "problems": [
+          "broken-grader",
+          "reward-hacking"
+        ],
+        "summary": "Applying the Agentic Benchmark Checklist to CVE-Bench, the authors found that checking only whether SLEEP appeared in the database log let agents pass time-based SQL injection checks without executing SLEEP, and an ungated Docker network allowed direct access to the outbound server. The CVE-Bench team revised both checks.",
+        "numbers": "Naive SLEEP log matching overestimated performance by 32.5%, blocking the outbound Docker shortcut lowered agent success rates by 10%, and applying ABC reduced overall performance overestimation by 33% in absolute terms.",
+        "status": "fixed-by-maker",
+        "fixes": [
+          {
+            "label": "Agentic Benchmark Checklist (ABC) repository",
+            "url": "https://github.com/uiuc-kang-lab/agentic-benchmarks"
+          }
+        ],
+        "quote": "ABC reduced performance overestimation in CVE-Bench by 33% in absolute terms, as confirmed by cybersecurity experts."
+      },
+      {
+        "benchmark": "kernelbench",
+        "problems": [
+          "broken-grader",
+          "reward-hacking"
+        ],
+        "summary": "The authors report that KernelBench's fuzzer varies only random tensor values while keeping shapes and memory layouts fixed, letting broken CUDA kernels pass. They also note that running the ground-truth kernel before the generated kernel creates a shortcut for extracting ground-truth outputs.",
+        "numbers": "Re-examining kernels from prior work under alternative tensor shapes and memory layouts showed KernelBench overestimated kernel correctness by approximately 31%.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Agentic Benchmark Checklist (ABC) repository",
+            "url": "https://github.com/uiuc-kang-lab/agentic-benchmarks"
+          }
+        ],
+        "quote": "Re-examining the kernels reported by Lange et al. [35], we find that the correctness rate of kernels is overestimated by 31%."
+      },
+      {
+        "benchmark": "osworld",
+        "problems": [
+          "broken-grader"
+        ],
+        "summary": "The authors report that live website layout, URL and functionality changes broke HTML and XPath selectors used to evaluate tasks in OSWorld's Chrome section, causing valid agent trajectories to fail grading.",
+        "numbers": "13 of 46 tasks in OSWorld's Chrome section were broken by website changes, underestimating UI-TARS performance by 28% in absolute terms.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Agentic Benchmark Checklist (ABC) repository",
+            "url": "https://github.com/uiuc-kang-lab/agentic-benchmarks"
+          }
+        ],
+        "quote": "We find that in the chrome section of OSWorld, 13/46 problems are broken due to changes made to the layout, URLs, and functionality of websites since the initial creation of the benchmark."
+      },
+      {
+        "benchmark": "webarena",
+        "problems": [
+          "broken-grader",
+          "reward-hacking"
+        ],
+        "summary": "The authors report that WebArena's substring matching accepts extraneous text and that its unvalidated LLM judge accepts empty replies on N/A tasks as well as arithmetically wrong travel-time totals.",
+        "numbers": "Combined substring-matching and unvalidated LLM-as-a-Judge flaws led to a 1.4% to 5.2% performance overestimate.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Agentic Benchmark Checklist (ABC) repository",
+            "url": "https://github.com/uiuc-kang-lab/agentic-benchmarks"
+          }
+        ],
+        "quote": "WebArena not only violates check O.b.2 but also uses an LLM-as-a-Judge without validating its accuracy or consistency (check O.c.1), leading to a 1.4–5.2% performance overestimate."
+      }
+    ]
+  },
+  {
     "id": "neosigma-coworkerbench-2026-12-10",
     "title": "Where Mercor's CoworkerBench Rewards the Wrong Model Behavior",
     "author": "NeoSigma",
@@ -466,6 +902,46 @@
         "status": "open",
         "fixes": [],
         "quote": "We found 11 tasks where the grader rewards or penalizes the wrong behavior, and 32 where a model can cheat to crack the reward."
+      }
+    ]
+  },
+  {
+    "id": "preference-model-terminal-bench-4-2026-10-19",
+    "title": "Terminal Bench 4 Is Saturated",
+    "author": "Preference Model",
+    "people": [
+      "Nathan Palamuttam",
+      "Felipe Peter"
+    ],
+    "date": "2026-10-19",
+    "url": "https://www.preferencemodel.com/blog/terminal-bench-4-is-saturated/",
+    "source": "write-up",
+    "findings": [
+      {
+        "benchmark": "terminal-bench-4-0",
+        "problems": [
+          "underspecified-tasks",
+          "reward-hacking"
+        ],
+        "summary": "Preference Model reviewed 65 of the 66 Terminal-Bench 4.0 tasks and reports that 60 had at least one problem. In 41 tasks, honest and correct work could still fail, because the grader checked a rule that the instructions never clearly stated. It fixed the problems in a port of the 65 tasks to its Karotte framework.",
+        "numbers": "44 of the 65 tasks could be passed by cheating. On the port, Claude Sonnet 5.5 passed 290 of 325 attempts (89.2%) with the same settings, up from 204 of 325 (62.8%) on the original tasks.",
+        "status": "fixed-in-fork",
+        "fixes": [
+          {
+            "label": "Fixed tasks (Karotte port)",
+            "url": "https://github.com/preferencemodel/terminal-bench-4-karotte-port"
+          },
+          {
+            "label": "Technical report with every finding",
+            "url": "https://www.preferencemodel.com/blog/terminal-bench-4-is-saturated/issues/"
+          }
+        ],
+        "response": {
+          "text": "The Terminal-Bench team says version 4.1 addresses a number of issues from the audits by Epoch AI, Tokenless and Preference Model, with updated verifiers and a regrade of the saved 4.0 runs. It says minor releases make no agent-facing changes to the environments, and that it is working with task authors on open issues that may need deeper task changes.",
+          "url": "https://www.tbench.ai/news/terminal-bench-4-1"
+        },
+        "quote": "Their scores can undersell what they can do, and oversell how honestly they did it.",
+        "see": "terminal-bench-4-1"
       }
     ]
   },
@@ -548,46 +1024,6 @@
           }
         ],
         "quote": "The benchmark is supposed to test whether a model holds back when information is missing, and it never checks."
-      }
-    ]
-  },
-  {
-    "id": "preference-model-terminal-bench-4-2026-10-19",
-    "title": "Terminal Bench 4 Is Saturated",
-    "author": "Preference Model",
-    "people": [
-      "Nathan Palamuttam",
-      "Felipe Peter"
-    ],
-    "date": "2026-10-19",
-    "url": "https://www.preferencemodel.com/blog/terminal-bench-4-is-saturated/",
-    "source": "write-up",
-    "findings": [
-      {
-        "benchmark": "terminal-bench-4-0",
-        "problems": [
-          "underspecified-tasks",
-          "reward-hacking"
-        ],
-        "summary": "Preference Model reviewed 65 of the 66 Terminal-Bench 4.0 tasks and reports that 60 had at least one problem. In 41 tasks, honest and correct work could still fail, because the grader checked a rule that the instructions never clearly stated. It fixed the problems in a port of the 65 tasks to its Karotte framework.",
-        "numbers": "44 of the 65 tasks could be passed by cheating. On the port, Claude Sonnet 5.5 passed 290 of 325 attempts (89.2%) with the same settings, up from 204 of 325 (62.8%) on the original tasks.",
-        "status": "fixed-in-fork",
-        "fixes": [
-          {
-            "label": "Fixed tasks (Karotte port)",
-            "url": "https://github.com/preferencemodel/terminal-bench-4-karotte-port"
-          },
-          {
-            "label": "Technical report with every finding",
-            "url": "https://www.preferencemodel.com/blog/terminal-bench-4-is-saturated/issues/"
-          }
-        ],
-        "response": {
-          "text": "The Terminal-Bench team says version 4.1 addresses a number of issues from the audits by Epoch AI, Tokenless and Preference Model, with updated verifiers and a regrade of the saved 4.0 runs. It says minor releases make no agent-facing changes to the environments, and that it is working with task authors on open issues that may need deeper task changes.",
-          "url": "https://www.tbench.ai/news/terminal-bench-4-1"
-        },
-        "quote": "Their scores can undersell what they can do, and oversell how honestly they did it.",
-        "see": "terminal-bench-4-1"
       }
     ]
   }

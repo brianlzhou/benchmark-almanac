@@ -8,6 +8,17 @@ const board: Leaderboard = {
   url: 'https://www.kaggle.com/benchmarks/abeeralodhi/reasoning-dial',
   feed: kaggleFeed('abeeralodhi', 'reasoning-dial'),
   terms: KAGGLE_TERMS,
-  fetch: () => kaggleRowsWithBounds('abeeralodhi', 'reasoning-dial', "(Overall)", 100),
+  parts: {
+    "dialNoneEffort": "None reasoning effort",
+    "dialLowEffort": "Low reasoning effort",
+    "dialMediumEffort": "Medium reasoning effort",
+    "dialHighEffort": "High reasoning effort",
+  },
+  fetch: () => kaggleRowsWithBounds('abeeralodhi', 'reasoning-dial', "(Overall)", 100, {
+    "dialNoneEffort": { task: "dial-none", scale: 100 },
+    "dialLowEffort": { task: "dial-low", scale: 100 },
+    "dialMediumEffort": { task: "dial-medium", scale: 100 },
+    "dialHighEffort": { task: "dial-high", scale: 100 },
+  }),
 };
 export default board;

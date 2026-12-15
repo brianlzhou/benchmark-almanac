@@ -1,0 +1,126 @@
+// The PDF supplies these printed values. Check the source hash before every replay.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+const rows: LeaderboardRow[] = [
+  {
+    model: 'CLIP ViT-B/16 with MEWL Transformer',
+    score: 19.1,
+    setting: 'Frozen CLIP, token embeddings',
+    metrics: {
+      shape: 16.2,
+      color: 18,
+      material: 19.3,
+      object: 17,
+      composite: 22.2,
+      relation: 20.8,
+      bootstrap: 18.7,
+      number: 19.2,
+      pragmatic: 20.2,
+    },
+  },
+  {
+    model: 'CLIP ViT-B/16 with MEWL Transformer',
+    score: 19.8,
+    setting: 'Frozen CLIP, text encoder',
+    metrics: {
+      shape: 22,
+      color: 18.8,
+      material: 21,
+      object: 21.2,
+      composite: 15,
+      relation: 17.8,
+      bootstrap: 21,
+      number: 19.5,
+      pragmatic: 21.5,
+    },
+  },
+  {
+    model: 'Aloe',
+    score: 26.8,
+    setting: 'MONet object features, MEWL training',
+    metrics: {
+      shape: 34.2,
+      color: 33.2,
+      material: 31,
+      object: 19.5,
+      composite: 30.5,
+      relation: 21.5,
+      bootstrap: 27.5,
+      number: 23.3,
+      pragmatic: 20.8,
+    },
+  },
+  {
+    model: 'Flamingo-1.1B (open implementation)',
+    score: 41,
+    setting: 'OPT-350M and CLIP ViT-L/14, MEWL training',
+    metrics: {
+      shape: 49.3,
+      color: 35.3,
+      material: 48.5,
+      object: 19.2,
+      composite: 38.2,
+      relation: 18.8,
+      bootstrap: 57.3,
+      number: 84.2,
+      pragmatic: 18,
+    },
+    params: 1.1,
+  },
+  {
+    model: 'BERT-base',
+    score: 68.3,
+    setting: 'Oracle captions, MEWL fine-tuning',
+    metrics: {
+      shape: 94.8,
+      color: 98.8,
+      material: 97.5,
+      object: 19.5,
+      composite: 97.8,
+      relation: 22.2,
+      bootstrap: 62.2,
+      number: 21.8,
+      pragmatic: 99.8,
+    },
+  },
+  {
+    model: 'text-davinci-003',
+    score: 63.1,
+    setting: 'Oracle captions, no MEWL fine-tuning, temperature 0',
+    metrics: {
+      shape: 96.8,
+      color: 82.3,
+      material: 87,
+      object: 98.2,
+      composite: 88.3,
+      relation: 20,
+      bootstrap: 45.8,
+      number: 22.7,
+      pragmatic: 26.7,
+    },
+  },
+];
+const board: Leaderboard = {
+  headline:
+    'The score is the printed average accuracy over nine MEWL test tasks. The two language-only systems receive oracle captions. The authors use text-davinci-003 for the row labeled GPT-3.5. Flamingo is the open implementation described in Appendix C.1.',
+  parts: {
+    shape: { name: 'Shape', unit: '%', better: 'higher' },
+    color: { name: 'Color', unit: '%', better: 'higher' },
+    material: { name: 'Material', unit: '%', better: 'higher' },
+    object: { name: 'Object', unit: '%', better: 'higher' },
+    composite: { name: 'Composite', unit: '%', better: 'higher' },
+    relation: { name: 'Relation', unit: '%', better: 'higher' },
+    bootstrap: { name: 'Bootstrap', unit: '%', better: 'higher' },
+    number: { name: 'Number', unit: '%', better: 'higher' },
+    pragmatic: { name: 'Pragmatic', unit: '%', better: 'higher' },
+  },
+  benchmark: 'mewl',
+  terms: 'Results from Table 2 on page 7, Section 5.1 on page 6 and Appendix C.1 on pages 16–17 of arXiv:2306.00503.',
+  url: 'https://arxiv.org/abs/2306.00503',
+  feed: 'https://arxiv.org/pdf/2306.00503',
+  static: 'paper',
+  async fetch() {
+    return paperChartRows(board.feed, '547199caa03570955a2826836c573234c3026a26c5474bc6a0e08765d66434b7', rows);
+  },
+};
+export default board;

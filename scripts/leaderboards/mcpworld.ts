@@ -1,0 +1,66 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'mcpworld',
+  paper: '2506.07672',
+  terms: 'Results from Table 4, Table 6, Table 5 of arXiv:2506.07672. The paper lists CC BY 4.0.',
+  headline:
+    'Claude Computer Use attempts each of the 201 tasks three times per configuration. Table 4 reports task success and key step completion. Failure percentages use failed attempts as the denominator.',
+  harnesses: 'system',
+  parts: { shortGui: { name: '0–5 GUI steps' }, mediumGui: { name: '5–10 GUI steps' }, longGui: { name: '10+ GUI steps' } },
+  stats: {
+    steps: { name: 'Key step completion', unit: '%', better: 'higher' },
+    failureDueToImpreciseCursorPositioning: { name: 'Failure due to imprecise cursor positioning', unit: '%' },
+    failureDueToUiElementNotFound: { name: 'Failure due to ui element not found', unit: '%' },
+    failureDueToLimitedReasoningCapability: { name: 'Failure due to limited reasoning capability', unit: '%' },
+    failureDueToMcpApiIncompatibility: { name: 'Failure due to mcp api incompatibility', unit: '%' },
+    failureDueToInsufficientMcpCoverage: { name: 'Failure due to insufficient mcp coverage', unit: '%' },
+    failureDueToInsufficientMcpToolDescription: { name: 'Failure due to insufficient mcp tool description', unit: '%' },
+    failureDueToTimeLimitExceeded: { name: 'Failure due to time limit exceeded', unit: '%' },
+    failureDueToOthers: { name: 'Failure due to others', unit: '%' },
+  },
+  blocks: [
+    {
+      anchor: 'S4.T4',
+      digest: '8d17ddb765368a0107b1',
+      rows: [1, 2, 3],
+      model: 0,
+      score: 1,
+      figureDigest: 'dc6e863eb14fc2e5843d',
+      names: { '1': 'claude-3-7-sonnet-20250219', '2': 'claude-3-7-sonnet-20250219', '3': 'claude-3-7-sonnet-20250219' },
+      settings: { '1': 'GUI-Only', '2': 'MCP-Only', '3': 'Hybrid' },
+      harnessNames: { '1': 'Claude Computer Use', '2': 'Claude Computer Use', '3': 'Claude Computer Use' },
+      trialCount: 3,
+      metrics: { steps: 2 },
+      supplements: [
+        {
+          anchor: 'S4.T6',
+          digest: '3946161cfb5ac4410bff',
+          rows: [1, 2, 3],
+          model: 0,
+          metrics: { shortGui: 1, mediumGui: 2, longGui: 3 },
+          transpose: true,
+          figureDigest: '390cbb12d4e1f35800a9',
+        },
+        {
+          anchor: 'S4.T5',
+          digest: '581a10a77c7aebcbba44',
+          rows: [1, 2, 3],
+          model: 0,
+          metrics: {
+            failureDueToImpreciseCursorPositioning: 1,
+            failureDueToUiElementNotFound: 2,
+            failureDueToLimitedReasoningCapability: 3,
+            failureDueToMcpApiIncompatibility: 4,
+            failureDueToInsufficientMcpCoverage: 5,
+            failureDueToInsufficientMcpToolDescription: 6,
+            failureDueToTimeLimitExceeded: 7,
+            failureDueToOthers: 8,
+          },
+          transpose: true,
+          figureDigest: '4c99438a71af1c599c3d',
+        },
+      ],
+    },
+  ],
+});

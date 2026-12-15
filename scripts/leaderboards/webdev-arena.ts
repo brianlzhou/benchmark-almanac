@@ -24,16 +24,17 @@ const board: Leaderboard = {
   },
   stats: {
     votes: { name: 'Votes', unit: 'count' },
+    rankUB: { name: 'Rank (UB)', unit: 'count', better: 'lower', note: 'Arena reports this rank separately from the score and allows ties.' },
   },
   async fetch() {
     const html = await fetchText(FEED);
     const table = tables(html).find((t) => t[0]?.some((c) => /Arena Score/i.test(c.text)));
-    if (!table || table.length < 50) throw new Error(`Missing WebDev Arena table: ${table?.length ?? 0} rows`);
+    if (!table || table.length !== 54 || table[0].map(c => c.text).join('|') !== 'Rank (UB)|Model|Arena Score|95% CI|Votes|Organization|License') throw new Error(`Missing WebDev Arena table: ${table?.length ?? 0} rows`);
     const rows: LeaderboardRow[] = [];
     for (const cells of table.slice(1)) {
       const texts = cells.map((c) => c.text.trim());
-      if (texts.length < 7) continue;
-      const [, rawCell, rawScore, rawCi, rawVotes, , rawLicense] = texts;
+      if (texts.length !== 7) throw new Error('WebDev Arena column count changed');
+      const [rank, rawCell, rawScore, rawCi, rawVotes, , rawLicense] = texts;
       const rawModel = rawCell.replace(/^Grok\s+(?=grok-)/i, '');
       const score = Number(rawScore.replace(/,/g, ''));
       if (!rawModel || !Number.isFinite(score)) continue;
@@ -41,7 +42,8 @@ const board: Leaderboard = {
       const low = ci ? Number((score - Number(ci[2])).toFixed(2)) : undefined;
       const high = ci ? Number((score + Number(ci[1])).toFixed(2)) : undefined;
       const votes = Number(rawVotes.replace(/,/g, ''));
-      const metrics: Record<string, number> = {};
+      if (!/^[1-9][0-9]*$/.test(rank) || Number(rank) > table.length - 1) throw new Error('WebDev Arena rank missing or out of range');
+      const metrics: Record<string, number> = { rankUB: Number(rank) };
       if (low !== undefined && high !== undefined) Object.assign(metrics, { ciLow: low, ciHigh: high });
       if (Number.isFinite(votes) && votes > 0) metrics.votes = votes;
       const split = splitName(rawModel, '2025-11-10');
@@ -59,7 +61,7 @@ const board: Leaderboard = {
         ...(Object.keys(metrics).length ? { metrics } : {}),
       });
     }
-    if (rows.length < 50) throw new Error(`Parsed only ${rows.length} WebDev Arena rows`);
+    if (rows.length !== 53) throw new Error(`Parsed only ${rows.length} WebDev Arena rows`);
     return rows;
   },
 };

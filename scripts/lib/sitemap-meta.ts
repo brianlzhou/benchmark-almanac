@@ -13,6 +13,8 @@
 // treats them differently.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { isHeadlineScore, normUnit } from '../../src/lib/score-units.ts';
+import { isScoredTable, type MeasureTables } from '../../src/lib/measure-tables.ts';
 import { buildLabLookup, makerIdWith, makerPartsWith } from '../../src/lib/maker-slug.ts';
 
 /** The sitemap files, by name: sitemap-<name>-0.xml. Pages that fit none of the first four go in "pages". */
@@ -45,12 +47,23 @@ interface Doc {
   model?: string;
   lab?: string;
   date?: string;
-  results?: { benchmark: string }[];
+  results?: { benchmark: string; score?: number | null; unit?: string; measure?: string }[];
+}
+
+interface Benchmark {
+  id: string;
+  org?: string;
+  category?: string;
+  added?: string;
+  unit?: string;
+  measures?: { id: string; unit?: string }[];
 }
 
 export function buildSitemapMeta(dataDir: string): SitemapMeta {
   const read = (f: string) => JSON.parse(readFileSync(join(dataDir, f), 'utf8'));
-  const benchmarks: { id: string; org?: string; category?: string; added?: string }[] = read('benchmarks.json');
+  const benchmarks: Benchmark[] = read('benchmarks.json');
+  const byId = new Map(benchmarks.map((b) => [b.id, b]));
+  const taskTables: MeasureTables = read('measure-tables.json');
   const models: { id: string; lab?: string }[] = read('models.json');
   const labs: { id: string; name: string; aliases?: string[] }[] = read('labs.json');
   const reviewed: { added?: { id: string; date: string }[] } = read('reviewed.json');
@@ -66,7 +79,7 @@ export function buildSitemapMeta(dataDir: string): SitemapMeta {
   const boardRows = [...(lb.rows ?? []), ...files.flatMap((f) => f.rows ?? [])];
   const boardOthers = [...(lb.others ?? []), ...files.flatMap((f) => f.others ?? [])];
 
-  const asOf = [epoch.retrieved, lb.retrieved, ...docs.map((d) => d.date)].filter((d): d is string => !!d).sort().at(-1)!;
+  const asOf = [epoch.retrieved, lb.retrieved, ...docs.map((d) => d.date), ...Object.values(taskTables).flat().map((t) => t.retrieved)].filter((d): d is string => !!d).sort().at(-1)!;
   const newest = new Map<string, string>();
   const bump = (path: string, raw: string | null | undefined) => {
     const d = isoDate(raw);
@@ -76,10 +89,10 @@ export function buildSitemapMeta(dataDir: string): SitemapMeta {
   const scored = new Set<string>();
   // rows name a model we track, "others" an entry we don't: both are scores on the benchmark's page
   const readRows = (columns: string[], rows: unknown[][], named: boolean) => {
-    const [bi, mi, di] = ['benchmark', 'model', 'date'].map((c) => columns.indexOf(c));
+    const [bi, mi, di, si] = ['benchmark', 'model', 'date', 'score'].map((c) => columns.indexOf(c));
     for (const r of rows) {
       const b = r[bi] as string;
-      scored.add(b);
+      if (Number.isFinite(r[si])) scored.add(b);
       bump(`/benchmarks/${b}/`, r[di] as string | null);
       if (named) bump(`/models/${r[mi]}/`, r[di] as string | null);
     }
@@ -92,9 +105,21 @@ export function buildSitemapMeta(dataDir: string): SitemapMeta {
     if (d.model) bump(`/models/${d.model}/`, d.date);
     if (d.lab) bump(`/labs/${d.lab}/`, d.date);
     for (const r of d.results ?? []) {
-      scored.add(r.benchmark);
+      // A citation can mention a benchmark without giving a numeric result.
+      const b = byId.get(r.benchmark);
+      const m = r.measure && b?.measures?.find((x) => x.id === r.measure);
+      if (isHeadlineScore(r.score, r.unit, r.measure, b?.unit) ||
+          (m && Number.isFinite(r.score) && normUnit(r.unit) === (m.unit ?? b?.unit ?? '%'))) {
+        scored.add(r.benchmark);
+      }
       bump(`/benchmarks/${r.benchmark}/`, d.date);
     }
+  }
+
+  // A result for one task counts on the benchmark page. Descriptive statistics alone do not.
+  for (const [id, tables] of Object.entries(taskTables)) {
+    if (tables.some(isScoredTable)) scored.add(id);
+    for (const table of tables) bump(`/benchmarks/${id}/`, table.retrieved);
   }
 
   const labByName = buildLabLookup(labs);

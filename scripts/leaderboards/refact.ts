@@ -1,0 +1,77 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'refact',
+  paper: '2509.25868',
+  terms: 'Results from Table 2, Table 4 of arXiv:2509.25868. The paper lists CC BY 4.0.',
+  headline:
+    'Table 2 averages the five task accuracies on the 0–1 scale. F1 and intersection over union do not enter the average. Table 4 breaks down the two judgment tasks.',
+  parts: {
+    independentJudgment: { name: 'Independent judgment', unit: 'score', better: 'higher' },
+    comparativeJudgment: { name: 'Comparative judgment', unit: 'score', better: 'higher' },
+    negationLocalization: { name: 'Negation localization', unit: 'score', better: 'higher' },
+    entityLocalization: { name: 'Entity localization', unit: 'score', better: 'higher' },
+    entityCorrection: { name: 'Entity correction', unit: 'score', better: 'higher' },
+  },
+  stats: {
+    indF1: { name: 'Independent judgment F1, confabulated', unit: 'score', better: 'higher' },
+    compF1: { name: 'Comparative judgment F1, confabulated', unit: 'score', better: 'higher' },
+    negIoU: { name: 'Negation localization IoU', unit: 'score', better: 'higher' },
+    entIoU: { name: 'Entity localization IoU', unit: 'score', better: 'higher' },
+    independentPrecision: { name: 'Independent precision', unit: 'score', better: 'higher' },
+    independentRecall: { name: 'Independent recall', unit: 'score', better: 'higher' },
+    comparativePrecision: { name: 'Comparative precision', unit: 'score', better: 'higher' },
+    comparativeRecall: { name: 'Comparative recall', unit: 'score', better: 'higher' },
+    indOriginal: { name: 'Independent judgment F1, original', unit: 'score', better: 'higher' },
+    compOriginal: { name: 'Comparative judgment F1, original', unit: 'score', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'S4.T2',
+      digest: '6b66a2913729c13e5b5d',
+      rows: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      model: 0,
+      score: 6,
+      figureDigest: 'dc688461c38ba3e15a9a',
+      names: {
+        '1': 'Gemma-3-1B-it',
+        '2': 'Gemma-3-4B-it',
+        '3': 'Gemma-3-12B-it',
+        '4': 'Gemma-3-27B-it',
+        '5': 'Llama-3.2-1B-Instruct',
+        '6': 'Llama-3.2-3B-Instruct',
+        '7': 'Llama-3.3-70B-Instruct',
+      },
+      setting: 'Zero-shot',
+      parameterCounts: { '1': 1, '2': 4, '3': 12, '4': 27, '5': 1, '6': 3, '7': 70 },
+      metrics: {
+        independentJudgment: [1, 1, 'first'],
+        comparativeJudgment: [2, 1, 'first'],
+        negationLocalization: [3, 1, 'first'],
+        entityLocalization: [4, 1, 'first'],
+        entityCorrection: 5,
+        indF1: [1, 1, 'second'],
+        compF1: [2, 1, 'second'],
+        negIoU: [3, 1, 'second'],
+        entIoU: [4, 1, 'second'],
+      },
+      supplements: [
+        {
+          anchor: 'A0.T4',
+          digest: 'ce012b9b4a5cafcda660',
+          rows: [2, 3, 4, 5, 6, 7, 8, 9, 10],
+          model: 0,
+          metrics: {
+            independentPrecision: 2,
+            independentRecall: 3,
+            comparativePrecision: 7,
+            comparativeRecall: 8,
+            indOriginal: [4, 1, 'second'],
+            compOriginal: [9, 1, 'second'],
+          },
+          figureDigest: '034025a570ca5b0081f5',
+        },
+      ],
+    },
+  ],
+});

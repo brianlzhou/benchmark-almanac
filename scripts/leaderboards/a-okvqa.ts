@@ -8,6 +8,8 @@ const feed = 'https://arxiv.org/html/2206.01718';
 export default {
   benchmark: 'a-okvqa', url: feed, feed, static: 'paper',
   terms: 'The authors link the license at https://arxiv.org/abs/2206.01718',
+  // Footnote 4: "We use the second largest available GPT-3 model, Curie" (OpenAI GPT-3 6.7B).
+  aliases: { 'GPT-3 Curie': 'gpt-3-6-7b' },
   parts: {
     mc: 'Multiple Choice',
     da: 'Direct Answer',

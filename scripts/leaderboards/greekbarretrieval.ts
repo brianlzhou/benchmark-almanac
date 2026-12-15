@@ -9,6 +9,9 @@ const board: Leaderboard = {
   benchmark: 'greekbarretrieval', static: 'paper', url: feed, feed,
   terms: 'The authors publish the paper under the terms at https://arxiv.org/abs/2608.18752.',
   stats:{
+    bm25K1: { name: 'BM25 k1', unit: 'score', note: 'Default term saturation parameter for the main experiments, from Table 15 and Appendix D.' },
+    bm25B: { name: 'BM25 b', unit: 'score', note: 'Default document length normalization parameter for the main experiments.' },
+    embeddingDimensions: { name: 'Embedding dimensions', unit: 'count', note: 'Table 16 specifies the output dimensionality for Gemini-001.' },
     ndcg100:{name:'nDCG@100',unit:'score',better:'higher'}, recall10:{name:'Recall@10',unit:'score',better:'higher'}, recall100:{name:'Recall@100',unit:'score',better:'higher'}, map100:{name:'MAP@100',unit:'score',better:'higher'},
     callsPerQuery:{name:'Calls per query',unit:'count'}, secondsPerQuery:{name:'Time per query',unit:'seconds',better:'lower'}, totalTokens:{name:'Total tokens',unit:'tokens'}, retrievalPoolCost:{name:'Retrieval pool cost',unit:'usd',better:'lower'},
   },
@@ -18,9 +21,21 @@ const board: Leaderboard = {
     const t = tables.find(t => t[0].join('|') === 'Model|N@10|N@100|R@10|R@100|MAP');
     const costs = tables.find(t => t[0].join('|') === 'System|Calls/q|Time/q|Embed tok/q|LLM tok/q|USD/q|retrieval pool cost');
     if (!t || !costs) throw new Error('Missing main results or cost table');
+    const sparse = tables.find(t => t[0].join('|') === 'BM25 variant|Resource ID|Implementation details|Resource');
+    const dense = tables.find(t => t[0].join('|') === 'Retriever|Interface|Implementation details|Resource');
+    const bm25 = sparse?.find(r => r[0] === 'BM25 base' && r[1] === 'rank_bm25')?.[2]
+      .match(/BM25Okapi with k_\{1\}=(\d+\.\d+) and b=(\d+\.\d+)\./);
+    const dims = dense?.find(r => r[0] === 'Gemini-001')?.[2].match(/output dimensionality is set to (\d+)\./);
+    if (!bm25 || !dims) throw new Error('GreekBarRetrieval implementation details changed');
     return checked(t.slice(1).filter(r => r[0] !== r[1]).map(([name, ndcg, ndcg100, recall10, recall100, map100]) => {
       const metrics: Record<string, number> = { ndcg100: numberCell(ndcg100), recall10: numberCell(recall10),
         recall100: numberCell(recall100), map100: numberCell(map100) };
+      // Appendix D explicitly applies the defaults to every main BM25 system.
+      if (['BM25', 'Reform- BM25', 'ReAct-BM25'].includes(name)) {
+        metrics.bm25K1 = Number(bm25[1]);
+        metrics.bm25B = Number(bm25[2]);
+      }
+      if (name === 'Gemini-001') metrics.embeddingDimensions = Number(dims[1]);
       const costName = name.replace(/\bBM25$/, 'BM25-GreekStemmer');
       const c = costs.find(r => r[0] === (name === 'ReAct-BM25' ? 'ReAct-BM25 (10 rounds)' : costName));
       let cost: number | undefined;

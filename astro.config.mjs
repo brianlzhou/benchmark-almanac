@@ -114,7 +114,7 @@ export default defineConfig({
   compressHTML: true,
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   // Reporting moved under Insights on 2026-11-17. Vercel sends the same redirect with the query kept (vercel.json).
-  redirects: { '/benchmarks/factscore-precision/': '/benchmarks/factscore/', '/benchmarks/programbench-almost/': '/benchmarks/programbench/', '/benchmarks/programbench-tests-passed/': '/benchmarks/programbench/', '/benchmarks/kradleverse/': '/benchmarks/kradlebench/', '/reporting': '/insights/reporting/' },
+  redirects: { '/benchmarks/factscore-precision/': '/benchmarks/factscore/', '/benchmarks/programbench-almost/': '/benchmarks/programbench/', '/benchmarks/programbench-tests-passed/': '/benchmarks/programbench/', '/benchmarks/kradleverse/': '/benchmarks/kradlebench/', '/benchmarks/tumtraffic-videoqa/': '/benchmarks/tumtraf-videoqa/', '/reporting': '/insights/reporting/' },
   build: { inlineStylesheets: 'auto' },
   integrations: [
     sitemap({

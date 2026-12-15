@@ -133,7 +133,7 @@ function parseCsv(text: string): CsvRow[] {
     const line = lines[i];
     if (!line) continue;
     const c = line.split(',');
-    const wer = parseNum(c[idx.wer]);
+    const wer = parseNum(c[idx.wer ?? idx.oiwer]);
     if (wer === undefined) continue;
     out.push({
       test_set: c[idx.test_set],
@@ -144,7 +144,7 @@ function parseCsv(text: string): CsvRow[] {
       creator: c[idx.creator],
       model: c[idx.model],
       wer,
-      cer: parseNum(c[idx.cer]),
+      cer: parseNum(c[idx.cer ?? idx.oicer]),
       sub: parseNum(c[idx.sub]),
       del: parseNum(c[idx.del]),
       ins: parseNum(c[idx.ins]),

@@ -1,7 +1,7 @@
 // Tests for reading registries and hubs: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resultsModels, parseHfSpaces } from './registries.ts';
+import { resultsModels, parseHfSpaces, parseEuroEvalConfig, parseHfCollections, parseAwesomeBenchmarkLinks } from './registries.ts';
 
 test('a dataset card whose results table names current models from two labs', () => {
   // ShadowBench's card, 2026-11-05
@@ -32,4 +32,35 @@ test('parseHfSpaces filters aggregators and low-like spaces, keeps known orgs, a
       ['allenai/new-eval-leaderboard', 'new-eval'],
     ],
   );
+});
+
+test('parseEuroEvalConfig extracts dataset id, pretty name, and HF dataset id', () => {
+  const py = `
+SCALA_DA_CONFIG = DatasetConfig(
+    name="scala-da",
+    pretty_name="ScaLA-da",
+    huggingface_id="EuroEval/scala-da",
+)
+`;
+  assert.deepEqual(parseEuroEvalConfig(py), [{ id: 'scala-da', name: 'ScaLA-da', hfId: 'EuroEval/scala-da' }]);
+});
+
+test('parseHfCollections keeps dataset and space entries while skipping aggregators', () => {
+  const parsed = parseHfCollections([
+    {
+      title: 'Top Benchmarks',
+      items: [
+        { id: 'allenai/WildBench', type: 'dataset', likes: 90 },
+        { id: 'ArtificialAnalysis/index', type: 'space', likes: 500 },
+        { id: 'openai/gpt-oss', type: 'model', likes: 1000 },
+      ],
+    },
+  ]);
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].name, 'WildBench');
+});
+
+test('parseAwesomeBenchmarkLinks extracts benchmark links and skips badges and AA', () => {
+  const md = '- [AgentBench](https://github.com/THUDM/AgentBench) ([Paper](https://arxiv.org/abs/2308.03688)) - [AA](https://artificialanalysis.ai/evaluations)';
+  assert.deepEqual(parseAwesomeBenchmarkLinks(md), [{ name: 'AgentBench', url: 'https://github.com/THUDM/AgentBench' }]);
 });

@@ -1,11 +1,13 @@
-// DevBench evaluates software development. The makers' two README tables report pass rates,
-// code coverage and pairwise design wins. The headline is the first measure, environment setup.
+// The live README supplies the two main tables. Paper Tables 3–5 vary
+// prompting on a subset. None of their values can replace the headline.
 import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { tables } from '../lib/html.ts';
-import { grid, checked } from '../lib/boards/arxiv-span-tables.ts';
+import { flatPaperTables, grid } from '../lib/boards/arxiv-span-tables.ts';
+import { paperHtml, PAPER_TERMS } from '../lib/boards/arxiv-throttled.ts';
+import { aliases, coverage, percent, readDevBench, terms, url } from '../lib/boards/devbench.ts';
 
 const feed = 'https://raw.githubusercontent.com/open-compass/DevEval/HEAD/README.md';
+const paper = 'https://arxiv.org/html/2403.08604';
 const parts = {
   setup: 'Environment Setup: Pass@ Example Usage', implementationAcceptance: 'Implementation: Pass@ Acceptance Test',
   implementationUnit: 'Implementation: Pass@ Unit Test', acceptance: 'Acceptance Testing: Oracle Test',
@@ -13,27 +15,61 @@ const parts = {
   generalTie: 'General Principles with ties', faithfulTie: 'Faithfulness with ties',
   general: 'General Principles without ties', faithful: 'Faithfulness without ties',
 };
-const board: Leaderboard = {
-  benchmark: 'devbench', url: 'https://github.com/open-compass/DevEval', feed, parts,
-  terms: 'The authors license the data under CC BY 4.0. https://github.com/open-compass/DevEval#-license',
-  headline: 'The authors report several different measures, so the headline is the first, the environment setup pass rate.',
-  aliases: { 'GPT-4-Turbo-1106': 'gpt-4-turbo-nov-2023', 'GPT-4-Turbo-0125': 'gpt-4-turbo-jan-2024' },
-  async fetch() {
-    const html = (await fetchText(feed)).replace(/(<\/td>)\s*(<tr>)/gi, '$1</tr>$2');
-    const [coding, design] = tables(html).map(grid);
-    if (coding?.[1].join('|') !== 'Model|Pass@ Example Usage§|Pass@ Accept. Test¶|Pass@ Unit Test¶|Oracle Test§|Oracle Test§|Coverage$'
-      || design?.[1].join('|') !== 'Model|General Principles†|Faithfulness‡|General Principles|Faithfulness') throw Error('Missing DevBench columns');
-    const rows = coding.slice(2).map(([model, ...cells]) => {
-      const cover = cells.at(-1)?.match(/^([\d.]+)\(([\d.]+)\)$/);
-      if (!cover || cells.length !== 6) throw Error('Invalid coding results for ' + model);
-      const values = [...cells.slice(0,5).map(x => x.replace('♡','')), cover[1], cover[2]];
-      const designRow = design.find(r => r[0] === model);
-      if (designRow) values.push(...designRow.slice(1));
-      if (values.some(v => !v || !Number.isFinite(Number(v)))) throw Error('Invalid metric for ' + model);
-      const metrics = Object.fromEntries(values.map((v,i) => [Object.keys(parts)[i], Number(v)]));
-      return { model, score: metrics.setup, metrics };
-    });
-    return checked(rows, 9);
+const experiments = [
+  {
+    id: 'S4.T3', name: 'Implementation', header: 'Pass@ Accept. Test ¶|Pass@ Unit Test ¶',
+    modes: ['No-Review', 'Normal-Review', 'Execution-Feedback'],
+    measures: { implementationAcceptance: 'Acceptance pass', implementationUnit: 'Unit pass' },
   },
-};
-export default board;
+  {
+    id: 'S4.T4', name: 'Unit Testing', header: 'Oracle Test §|Coverage $',
+    modes: ['No-Review w/ Src Code', 'Normal-Review w/ Src Code'],
+    measures: { oracle: 'Oracle test', coverage: 'Coverage', validCoverage: 'Coverage on valid repositories' },
+  },
+  {
+    id: 'S4.T5', name: 'Accept. Testing', header: 'Oracle Test §',
+    modes: ['No-Review', 'Normal-Review', 'Normal-Review w/ Src Code'],
+    measures: { acceptanceOracle: 'Oracle test' },
+  },
+] as const;
+const stats: NonNullable<Leaderboard['stats']> = {};
+for (const exp of experiments) {
+  for (const [i, mode] of exp.modes.entries()) {
+    for (const [k, label] of Object.entries(exp.measures)) {
+      stats[k + 'Subset' + i] = { name: exp.name + ' subset, ' + mode + ', ' + label, unit: '%', better: 'higher' };
+    }
+  }
+}
+
+export function devBenchRows(md: string, html: string) {
+  const rows = readDevBench(md);
+  if (!html.includes('gpt-3.5-turbo-1106') || !html.includes('gpt-4-0125-preview')) throw new Error('DevBench model versions changed');
+  for (const exp of experiments) {
+    const [, section, duplicate] = html.split('id="' + exp.id + '"');
+    if (!section || duplicate !== undefined) throw new Error('Missing or duplicate DevBench study');
+    const [table, extra] = flatPaperTables(section.split('</figure>')[0]).map(grid);
+    if (extra || table?.[0]?.[0] !== 'Task' || table[0].slice(1).some(n => n !== exp.name) ||
+        table[1]?.join('|') !== 'Evaluation Metric (%)|' + exp.header ||
+        table.length !== 2 + 3 * (exp.modes.length + 1)) throw new Error('DevBench study schema changed');
+    let index = 2;
+    for (const label of ['GPT-4-Turbo', 'CodeLlama-34B-Instruct', 'DeepSeek-Coder-33B-Instruct']) {
+      const [heading, ...rest] = table[index++];
+      const name = label === 'GPT-4-Turbo' ? 'GPT-4-Turbo-0125' : label;
+      const row = rows.find(r => r.model === name);
+      if (!row || heading !== label || rest.some(Boolean)) throw new Error('DevBench study model changed');
+      for (const [i, mode] of exp.modes.entries()) {
+        const [prompt, ...cells] = table[index++];
+        if (prompt !== mode || cells.length !== table[1].length - 1) throw new Error('DevBench review method changed');
+        const numbers = exp.id === 'S4.T4' ? [percent(cells[0]), ...coverage(cells[1])] : cells.map(percent);
+        for (const [j, k] of Object.keys(exp.measures).entries()) row.metrics![k + 'Subset' + i] = numbers[j];
+      }
+    }
+  }
+  return rows;
+}
+
+export default {
+  benchmark: 'devbench', url, feed, parts, stats, aliases, terms: terms + ' ' + PAPER_TERMS,
+  headline: 'The authors report different measures for each task. The headline shows the environment setup pass rate.',
+  async fetch() { return devBenchRows(await fetchText(feed), await paperHtml(paper)); },
+} satisfies Leaderboard;

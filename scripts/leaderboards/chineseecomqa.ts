@@ -1,0 +1,71 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'chineseecomqa',
+  paper: '2502.20196',
+  terms: 'Results from Table 1, Table 2 of arXiv:2502.20196. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 1 gives average accuracy across ten e-commerce question types and reports each type separately. Table 2 gives the distribution of reasoning behaviors for four models.',
+  aliases: { 'DeepSeek-V3': 'deepseek-v3', 'DeepSeek-R1': 'deepseek-r1' },
+  parts: {
+    iC: { name: 'IC', unit: '%', better: 'higher' },
+    iDC: { name: 'IDC', unit: '%', better: 'higher' },
+    cC: { name: 'CC', unit: '%', better: 'higher' },
+    bC: { name: 'BC', unit: '%', better: 'higher' },
+    aC: { name: 'AC', unit: '%', better: 'higher' },
+    sC: { name: 'SC', unit: '%', better: 'higher' },
+    iTC: { name: 'ITC', unit: '%', better: 'higher' },
+    rVC: { name: 'RVC', unit: '%', better: 'higher' },
+    rLC: { name: 'RLC', unit: '%', better: 'higher' },
+    pC: { name: 'PC', unit: '%', better: 'higher' },
+  },
+  stats: {
+    behaviorA: { name: 'Behavior A', unit: '%' },
+    behaviorB: { name: 'Behavior B', unit: '%' },
+    behaviorC: { name: 'Behavior C', unit: '%' },
+    behaviorD: { name: 'Behavior D', unit: '%' },
+  },
+  blocks: [
+    {
+      anchor: 'S3.T1',
+      digest: '2fef922f88996dc0c874',
+      rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+      model: 0,
+      score: 1,
+      figureDigest: '4ab8b70b8fa8d8c5de05',
+      openWeights: false,
+      metrics: { iC: 2, iDC: 3, cC: 4, bC: 5, aC: 6, sC: 7, iTC: 8, rVC: 9, rLC: 10, pC: 11 },
+    },
+    {
+      anchor: 'S3.T1',
+      digest: '2fef922f88996dc0c874',
+      rows: [16, 17, 18, 19, 23, 24, 25, 26, 27, 28, 29, 30],
+      model: 0,
+      score: 1,
+      figureDigest: '4ab8b70b8fa8d8c5de05',
+      openWeights: true,
+      metrics: { iC: 2, iDC: 3, cC: 4, bC: 5, aC: 6, sC: 7, iTC: 8, rVC: 9, rLC: 10, pC: 11 },
+    },
+    {
+      anchor: 'S3.T1',
+      digest: '2fef922f88996dc0c874',
+      rows: [15, 20, 21, 22],
+      model: 0,
+      score: 1,
+      figureDigest: '4ab8b70b8fa8d8c5de05',
+      openWeights: true,
+      metrics: { iC: 2, iDC: 3, cC: 4, bC: 5, aC: 6, sC: 7, iTC: 8, rVC: 9, rLC: 10, pC: 11 },
+      supplements: [
+        {
+          anchor: 'S3.T2',
+          digest: 'eb3deeb235ee55b351e1',
+          rows: [4, 3, 2, 1],
+          model: 0,
+          metrics: { behaviorA: 1, behaviorB: 2, behaviorC: 3, behaviorD: 4 },
+          labels: { 'DeepSeek-R1': 'Deepseek-R1' },
+          figureDigest: '7a80ce9880c074ee8e59',
+        },
+      ],
+    },
+  ],
+});

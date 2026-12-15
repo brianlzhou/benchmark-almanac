@@ -1,0 +1,63 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'xifbench',
+  paper: '2503.07539',
+  terms: 'Results from Table 2 of arXiv:2503.07539. The paper lists CC BY 4.0.',
+  headline:
+    'Table 2 reports the mean instruction following rate across six languages. An instruction succeeds only if all its requirements are satisfied. Requirement following rates count each condition separately.',
+  parts: {
+    english: { name: 'English', unit: '%', better: 'higher' },
+    chinese: { name: 'Chinese', unit: '%', better: 'higher' },
+    russian: { name: 'Russian', unit: '%', better: 'higher' },
+    arabic: { name: 'Arabic', unit: '%', better: 'higher' },
+    hindi: { name: 'Hindi', unit: '%', better: 'higher' },
+    swahili: { name: 'Swahili', unit: '%', better: 'higher' },
+  },
+  stats: {
+    requirementsEnglish: { name: 'Requirements · English', unit: '%', better: 'higher' },
+    requirementsChinese: { name: 'Requirements · Chinese', unit: '%', better: 'higher' },
+    requirementsRussian: { name: 'Requirements · Russian', unit: '%', better: 'higher' },
+    requirementsArabic: { name: 'Requirements · Arabic', unit: '%', better: 'higher' },
+    requirementsHindi: { name: 'Requirements · Hindi', unit: '%', better: 'higher' },
+    requirementsSwahili: { name: 'Requirements · Swahili', unit: '%', better: 'higher' },
+    requirementsAverage: { name: 'Requirements · Average', unit: '%', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'S4.T2',
+      digest: '316121fcf822d11e5a31',
+      rows: [3, 4, 5, 8, 9, 10, 11, 12, 13],
+      model: 0,
+      score: 14,
+      figureDigest: '9aeb7d334b56e98b650b',
+      names: { '8': 'Llama-3.1-70B' },
+      weightRows: {
+        '3': false,
+        '4': false,
+        '5': false,
+        '8': true,
+        '9': true,
+        '10': true,
+        '11': true,
+        '12': true,
+        '13': true,
+      },
+      metrics: {
+        english: 8,
+        chinese: 9,
+        russian: 10,
+        arabic: 11,
+        hindi: 12,
+        swahili: 13,
+        requirementsEnglish: 1,
+        requirementsChinese: 2,
+        requirementsRussian: 3,
+        requirementsArabic: 4,
+        requirementsHindi: 5,
+        requirementsSwahili: 6,
+        requirementsAverage: 7,
+      },
+    },
+  ],
+});

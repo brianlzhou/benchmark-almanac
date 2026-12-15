@@ -22,8 +22,9 @@ const board: Leaderboard = {
     return checked(table.slice(3).map(([name, ...cells]) => {
       if (cells.length !== 8) throw new Error('Incomplete LitSearch row');
       const [inlineBroad, inlineSpecific5, inlineSpecific20, authorBroad, authorSpecific5, authorSpecific20, broad, specific] = cells.map(numberCell);
+      // Footnote 5 states: We use gpt-4o-2024-05-13 in our experiments.
       const system = name.match(/^(GPT-4o) (.+)$/);
-      return { model: system?.[1] ?? name, harness: system?.[2], score: (broad + specific) / 2,
+      return { model: system ? 'gpt-4o-2024-05-13' : name, harness: system?.[2], score: (broad + specific) / 2,
         metrics: { broad, specific, inlineBroad, inlineSpecific5, inlineSpecific20, authorBroad, authorSpecific5, authorSpecific20 } };
     }), 9);
   },

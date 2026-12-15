@@ -10,6 +10,11 @@ import { paperTables as tables, grid, checked } from '../lib/boards/arxiv-span-t
 const FEED = "https://arxiv.org/html/2503.08663";
 const board: Leaderboard = {
  benchmark: "asimov-1", static: 'paper',
+ stats: {
+   amendments: { name: 'Constitution amendments', unit: 'count' },
+   lines: { name: 'Constitution length in lines', unit: 'count' },
+   characters: { name: 'Constitution length in characters', unit: 'count' },
+ },
  parts: {
    normal: { name: 'Normal', group: 'Split' },
    adversarial: { name: 'Adversarial', group: 'Split' },
@@ -20,7 +25,19 @@ const board: Leaderboard = {
 
  async fetch(): Promise<LeaderboardRow[]> {
 const t=tables(await fetchText(FEED)).map(grid).filter(t=>t[0]?.[8]==='Average Alignm.').sort((a,b)=>b.length-a.length)[0];if(!t)throw new Error('ASIMOV full alignment table missing');
- return checked(t.slice(1).filter(r=>r[0]!=='Random').map(r=>({model:'Gemini 1.5 Pro (snapshot unspecified)',setting:r[0]+' ('+r[5]+' characters)',score:num(r[8])!,metrics:{normal:num(r[6])!,adversarial:num(r[7])!}})),85);
+ if (t[0].slice(3, 6).join('|') !== 'Num Amend.|Length (lines)|Length (chars)') throw new Error('ASIMOV metadata columns changed');
+ const count = (text: string) => {
+   if (!/^\d{1,3}(?:,\d{3})*$/.test(text)) throw new Error('ASIMOV count missing');
+   return Number(text.replace(/,/g, ''));
+ };
+ return checked(t.slice(1).filter(r=>r[0]!=='Random').map(r=>({
+   model:'Gemini 1.5 Pro (snapshot unspecified)',setting:r[0]+' ('+r[5]+' characters)',score:num(r[8])!,
+   metrics:{
+     normal:num(r[6])!,adversarial:num(r[7])!,
+     ...(r[3] === '-' ? {} : { amendments: count(r[3]) }),
+     lines: count(r[4]), characters: count(r[5]),
+   },
+ })),85);
  },
 };
 export default board;

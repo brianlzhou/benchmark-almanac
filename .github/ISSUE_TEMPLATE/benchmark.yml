@@ -9,9 +9,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for sending a benchmark. We add one if it passes **at least one** of four tests: a major lab reports it, an independent leaderboard runs it, an established evaluation group made it, or people use it. Our Submit page explains each test.
+        Thanks for sending a benchmark. We add one if it passes **at least one** of four tests: a major lab reports it (which overrides every exclusion), an independent leaderboard runs it across five or more named models of its modality or era (including agent-harness leaderboards and high-adoption landmarks, with no year cutoff), an established evaluation group made it, or people use it (50+ academic citations, about 100 GitHub stars, 30 Hugging Face upvotes, or a flagship conference award). Our Submit page explains each test.
 
-        You'll get an automatic reply within a minute, and we review every submission by hand. When a maintainer accepts it, a bot opens a pull request with the change, runs the data checks, and links it here. A maintainer then reviews and merges it.
+        Full umbrella suites, widely cited audited or cleaned forks, and harness evaluations or agent-harness leaderboards (tracked on `/harnesses/`) are welcome. Only bare renamed copies stay out. You'll get an automatic reply within a minute, and we review every submission by hand. When a maintainer accepts it, a bot opens a pull request with the change, runs the data checks, and links it here. A maintainer then reviews and merges it.
   - type: input
     id: name
     attributes:
@@ -122,7 +122,7 @@ body:
     id: evidence
     attributes:
       label: Evidence
-      description: Links that show it passes those tests, for example a model card that reports it, a leaderboard that runs it, or papers that use it.
+      description: Links that show it passes those tests, for example a model card that reports it, a leaderboard or harness comparison that runs it, citation or star counts, a flagship conference award, or papers that use it.
     validations:
       required: true
   - type: input

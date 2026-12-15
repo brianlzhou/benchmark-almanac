@@ -1,0 +1,119 @@
+---
+// Per-benchmark harness comparison summary shown on /benchmarks/[id]/ when a benchmark evaluates
+// the exact same model across two or more harnesses under comparable settings.
+import ModelName from './ModelName.astro';
+import { harnessEvalById, liftsForBenchmark } from '../lib/harnesses.ts';
+import { score as fmt } from '../lib/format.ts';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const rec = harnessEvalById(id);
+const canonLifts = rec ? liftsForBenchmark(id, true).filter((l) => l.spread >= 1) : [];
+const allLifts = rec && !canonLifts.length ? liftsForBenchmark(id, false).filter((l) => l.spread >= 1) : canonLifts;
+const shown = allLifts.slice(0, 6);
+const lower = rec?.better === 'lower';
+const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const leadCount = (n: number) => (n >= 1 && n <= 10 ? WORDS[n] : n.toLocaleString('en-US'));
+---
+
+{
+  rec && shown.length > 0 && (
+    <section class="hn-sec" id="harness-spread">
+      <div class="sh-row">
+        <div class="sh">
+          <h2>Same-model harness spread</h2>
+          <p>
+            {leadCount(rec.distinctHarnesses)} harnesses appear on this board, and {rec.multiHarnessModelCount} {rec.multiHarnessModelCount === 1 ? 'model has' : 'models have'} paired runs under two or more harnesses in the same setting{lower ? ' (lower scores are better here)' : ''}. Swapping only the harness shifts the score by up to {Math.round(shown[0].spread * 10) / 10} percentage points. See all harness evaluations on <a href="/harnesses/">Harnesses</a>.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="t hn-t" data-sort>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>{lower ? 'Higher-risk harness' : 'Lower-scoring harness'}</th>
+              <th>{lower ? 'Lower-risk harness' : 'Higher-scoring harness'}</th>
+              <th class="hn-viz-h">Score range</th>
+              <th class="r">Spread</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((l) => {
+              const x1 = Math.max(0, Math.min(100, l.worseScore));
+              const x2 = Math.max(0, Math.min(100, l.betterScore));
+              const tip = `${l.modelName}: ${l.worseHarness} (${fmt(l.worseScore, l.unit)}) to ${l.betterHarness} (${fmt(l.betterScore, l.unit)})`;
+              return (
+                <tr>
+                  <td>
+                    <ModelName id={l.model} size={15} />
+                    {l.setting && <span class="muted hn-set"> {l.setting}</span>}
+                  </td>
+                  <td class="muted">
+                    <span>{l.worseHarness}</span>{' '}
+                    <span class="num nowrap">{fmt(l.worseScore, l.unit)}</span>
+                  </td>
+                  <td>
+                    <span class="hn-hi">{l.betterHarness}</span>{' '}
+                    <span class="num nowrap">{fmt(l.betterScore, l.unit)}</span>
+                  </td>
+                  <td class="hn-viz">
+                    <svg
+                      width="112"
+                      height="16"
+                      viewBox="0 0 112 16"
+                      role="img"
+                      aria-label={tip}
+                      tabindex="0"
+                      data-tv={`${Math.round(l.spread * 10) / 10} pp`}
+                      data-tn={l.modelName}
+                      data-ts={`${l.worseHarness} ${fmt(l.worseScore, l.unit)} to ${l.betterHarness} ${fmt(l.betterScore, l.unit)}`}
+                    >
+                      <line x1="6" x2="106" y1="8" y2="8" stroke="var(--grid)" stroke-width="1.5" />
+                      <line x1={6 + x1} x2={6 + x2} y1="8" y2="8" stroke="var(--lab-openai)" stroke-width="2" />
+                      <circle cx={6 + x1} cy="8" r="3" fill="var(--bg)" stroke="var(--ink-3)" stroke-width="1.4" />
+                      <circle cx={6 + x2} cy="8" r="3.4" fill="var(--lab-openai)" />
+                    </svg>
+                  </td>
+                  <td class="r num nowrap hn-sp" data-v={l.spread}>
+                    +{Math.round(l.spread * 10) / 10} pp
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .hn-set {
+    font-size: 12.5px;
+    margin-left: 4px;
+  }
+  .hn-hi {
+    font-weight: 500;
+  }
+  .hn-viz-h,
+  .hn-viz {
+    width: 124px;
+  }
+  .hn-viz svg {
+    display: block;
+    overflow: visible;
+  }
+  .hn-sp {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  @media (max-width: 640px) {
+    .hn-viz-h,
+    .hn-viz {
+      display: none;
+    }
+  }
+</style>

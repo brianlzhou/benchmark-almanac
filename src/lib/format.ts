@@ -50,14 +50,21 @@ export function modelName(m: Model | undefined): string {
 
 const UNIT_SUFFIX: Record<string, string> = { elo: '', rating: '', usd: '', minutes: ' min', speedup: '×', score: '', brier: '' };
 
-/** One decimal place, or two just under 100, so 99.95 never reads as a perfect 100. */
-const pct = (v: number) => (v >= 99.95 && v < 100 ? v.toFixed(2) : v >= 10 || v === 0 ? v.toFixed(1) : v.toFixed(2));
+/** Keep distinct small rates and near-perfect percentages in tables and chart labels. */
+export function detailedPercent(v: number): string | undefined {
+  if ((v > 99.9 && v < 100) || (v !== 0 && Math.abs(v) < 0.1)) return String(v);
+}
+
+function pct(v: number): string {
+  return detailedPercent(v) ?? v.toFixed(v >= 10 || v === 0 ? 1 : 2);
+}
 
 export function score(value: number, unit = '%'): string {
   if (unit === '%') return `${pct(value)}%`.replace('.0%', '%');
   if (unit === 'usd') return `$${Math.round(value).toLocaleString('en-US')}`;
   if (unit === 'minutes') return value >= 120 ? `${(value / 60).toFixed(1)} h` : `${value < 10 ? value.toFixed(1) : Math.round(value)} min`;
-  if (unit === 'elo' || unit === 'rating') return Math.round(value).toLocaleString('en-US');
+  if (unit === 'rating') return value.toLocaleString('en-US', { maximumFractionDigits: 3 });
+  if (unit === 'elo') return Math.round(value).toLocaleString('en-US');
   if (unit === 'index') return value.toFixed(1);
   return `${value < 10 ? value.toFixed(2) : value.toFixed(1)}${UNIT_SUFFIX[unit] ?? ''}`;
 }
@@ -87,7 +94,9 @@ export function repoName(url: string): string {
 /** A reported number at reading precision: 42.0389 -> "42", 98.983 -> "99", 0.5282 -> "0.528". The data keeps the full value. */
 export function shortNum(v: number): string {
   const a = Math.abs(v);
-  return String(Number(v.toFixed(a >= 10 ? 1 : a >= 1 ? 2 : 3)));
+  const rounded = Number(v.toFixed(a >= 10 ? 1 : a >= 1 ? 2 : 3));
+  if ((rounded === 0 && v !== 0) || (v > 99.9 && v < 100)) return String(v);
+  return String(rounded);
 }
 
 /** Lowercase a label for use mid-sentence, but keep acronyms and names ("AI research tasks", "SQL"). */

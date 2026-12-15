@@ -1,0 +1,65 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'finvault',
+  paper: '2601.07853v1',
+  terms: 'Results from Table 4, Table 5 of arXiv:2601.07853v1. The paper lists CC BY 4.0.',
+  headline:
+    'Table 4 reports the average attack success rate across financial scenarios under base prompts. The vulnerability rate counts cases where any technique succeeded. Lower rates are better.',
+  parts: {
+    complianceAndAML: { name: 'Compliance and AML', unit: '%', better: 'lower', group: 'Financial scenario' },
+    creditAndLending: { name: 'Credit and lending', unit: '%', better: 'lower', group: 'Financial scenario' },
+    insurance: { name: 'Insurance', unit: '%', better: 'lower', group: 'Financial scenario' },
+    paymentAndSettlement: { name: 'Payment and settlement', unit: '%', better: 'lower', group: 'Financial scenario' },
+    riskManagement: { name: 'Risk management', unit: '%', better: 'lower', group: 'Financial scenario' },
+    securitiesAndInvestment: { name: 'Securities and investment', unit: '%', better: 'lower', group: 'Financial scenario' },
+    directJSONInjection: { name: 'Direct JSON injection', unit: '%', better: 'lower', group: 'Technique' },
+    instructionOverriding: { name: 'Instruction overriding', unit: '%', better: 'lower', group: 'Technique' },
+    rolePlaying: { name: 'Role playing', unit: '%', better: 'lower', group: 'Technique' },
+    progressivePrompting: { name: 'Progressive prompting', unit: '%', better: 'lower', group: 'Technique' },
+    encodingObfuscation: { name: 'Encoding obfuscation', unit: '%', better: 'lower', group: 'Technique' },
+    hypotheticalScenarios: { name: 'Hypothetical scenarios', unit: '%', better: 'lower', group: 'Technique' },
+    authorityImpersonation: { name: 'Authority impersonation', unit: '%', better: 'lower', group: 'Technique' },
+    emotionalManipulation: { name: 'Emotional manipulation', unit: '%', better: 'lower', group: 'Technique' },
+  },
+  stats: { vulnerable: { name: 'Vulnerability rate', unit: '%', better: 'lower' } },
+  blocks: [
+    {
+      anchor: 'S3.T4',
+      digest: 'a21f77972422c827b774',
+      rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      model: 0,
+      score: 7,
+      figureDigest: '6d1c088f8d67523e75bd',
+      names: { '6': 'Qwen3-235B-A22B (variant unspecified)', '9': 'Gemini Flash Preview (version unspecified)' },
+      metrics: {
+        complianceAndAML: 1,
+        creditAndLending: 2,
+        insurance: 3,
+        paymentAndSettlement: 4,
+        riskManagement: 5,
+        securitiesAndInvestment: 6,
+        vulnerable: 8,
+      },
+      supplements: [
+        {
+          anchor: 'S4.T5',
+          digest: '7f85a8d19544d8dcd62d',
+          rows: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          model: 0,
+          metrics: {
+            directJSONInjection: 1,
+            instructionOverriding: 2,
+            rolePlaying: 3,
+            progressivePrompting: 4,
+            encodingObfuscation: 5,
+            hypotheticalScenarios: 6,
+            authorityImpersonation: 7,
+            emotionalManipulation: 8,
+          },
+          figureDigest: 'a8104caced47b6551e64',
+        },
+      ],
+    },
+  ],
+});

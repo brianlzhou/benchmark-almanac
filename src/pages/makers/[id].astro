@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import LabMark from '../../components/LabMark.astro';
 import MiniBoard from '../../components/MiniBoard.astro';
-import { benchSummary, modelById } from '../../lib/data.ts';
+import { benchSummary, labPages, modelById } from '../../lib/data.ts';
 import { makers } from '../../lib/makers.ts';
 import { isArena } from '../../lib/counts.ts';
 import { CATEGORY_NAMES, SUB_BY_ID } from '../../lib/taxonomy.ts';
@@ -40,7 +40,7 @@ const trail = arenas.length > tests.length ? [{ href: '/arenas/', label: 'Arenas
       <Crumbs items={trail} />
       <h1 class:list={[{ 'with-mark': m.lab }]}>{m.lab && <LabMark lab={m.lab} size={44} />}{m.name}</h1>
       <p class="lede">
-        We track {counts} that {m.name} made or helped make.{m.lab && <> Its models are on <a href={`/labs/${m.lab}/`}>its lab page</a>.</>}
+        We track {counts} that {m.name} made or helped make.{m.lab && labPages.has(m.lab) && <> Its models are on <a href={`/labs/${m.lab}/`}>its lab page</a>.</>}
       </p>
       <div class="facts">
         <span><b>{all.filter((s) => s.status === 'in use').length}</b> in use</span>

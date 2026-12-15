@@ -14,6 +14,8 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT, dataPath, readJson } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
+import { checkMeasureTables } from '../src/lib/measure-tables.ts';
+import { isHeadlineScore, normUnit } from '../src/lib/score-units.ts';
 import { TABLES, VIEWS, EXAMPLES, CREDIT_LINE, HOW_TO_CREDIT, LICENSE_NOTE, DATES_NOTE, SITE_URL, citation } from '../src/lib/db-schema.ts';
 
 const OUT_DIR = join(ROOT, 'public', 'data');
@@ -23,12 +25,20 @@ type Json = Record<string, any>;
 const labs = readJson<Json[]>(dataPath('labs.json'));
 const models = readJson<Json[]>(dataPath('models.json'));
 const benchmarks = readJson<Json[]>(dataPath('benchmarks.json'));
+const measureTables = readJson<unknown>(dataPath('measure-tables.json'));
+checkMeasureTables(measureTables, new Set(benchmarks.map((b) => b.id)), new Set(models.map((m) => m.id)));
 const launch = readJson<Json[]>(dataPath('cards.json'));
 const docs = readJson<Json[]>(dataPath('system-cards.json'));
 const epoch = readJson<Json>(dataPath('scores', 'epoch.json'));
 const lb = readScores() as Json;
 const abstracts = readJson<Record<string, Json>>(dataPath('abstracts.json'));
 const github = readJson<Record<string, Json>>(dataPath('github.json'));
+const harnesses = readJson<Json[]>(dataPath('harnesses.json'));
+const hkey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const harnessIdByKey = new Map<string, string>(
+  harnesses.flatMap((h) => [h.id, h.name, ...((h.aliases as string[] | undefined) ?? [])].map((n: string) => [hkey(n), h.id as string] as const)),
+);
+const harnessIdOf = (raw: string | null | undefined) => (raw && raw.trim() ? (harnessIdByKey.get(hkey(raw.trim())) ?? null) : null);
 
 // ---- the taxonomy's names, read from the site's module, which Node cannot import (it imports JSON bare) ----
 const taxSrc = readFileSync(join(ROOT, 'src', 'lib', 'taxonomy.ts'), 'utf8');
@@ -41,15 +51,6 @@ const areaOf = (category?: string) => (category && AREA_OF.get(category)) || 'ot
 // ---- the rules the site uses (src/lib/data.ts), repeated here for a plain Node script ----------------------
 const benchById = new Map(benchmarks.map((b) => [b.id, b]));
 const released = new Map(models.map((m) => [m.id, m.released ?? null]));
-const PCT_UNIT = /^\s*(%|f1|anls ?%|anls x100|% win|accuracy|pass@1|percent|)\s*$/i;
-const normUnit = (u: string | null | undefined) => {
-  if (PCT_UNIT.test(u ?? '')) return '%';
-  const s = (u ?? '').toLowerCase();
-  if (s.includes('elo')) return 'elo';
-  if (s === 'usd' || s === '$') return 'usd';
-  if (s === 'index') return 'index';
-  return 'score';
-};
 const EFFORT = /\b(none|minimal|low|medium|high|x-?high|max(?:imum)?)\s+(?:reasoning\s+)?(?:effort|reasoning|thinking)\b|\b(?:effort|reasoning|thinking)(?:\s+level)?[:=]?\s*\(?(none|minimal|low|medium|high|x-?high|max(?:imum)?)\b/i;
 const effortOf = (text?: string) => {
   const m = text?.match(EFFORT);
@@ -146,6 +147,8 @@ for (const [id, x] of Object.entries<Json>(lb.boards)) {
     rows: x.rows,
     unmatched: x.unmatched?.length ?? 0,
     cost_per: x.costPer,
+    harnesses: x.harnesses ?? null,
+    reference: json(x.reference),
     chart: json(x.chart),
     parts: json(x.parts),
     last_failed: x.failed?.date,
@@ -160,7 +163,7 @@ for (const r of lb.rows as any[][]) {
   const info = boardInfo.get(r[0]);
   putScore({
     benchmark: r[0], model: r[1], entry_kind: 'model', source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
-    setting: r[2], harness: r[3], value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
   counts.leaderboard++;
@@ -169,7 +172,7 @@ for (const r of (lb.others ?? []) as any[][]) {
   const info = boardInfo.get(r[0]);
   putScore({
     benchmark: r[0], entry_name: r[1], entry_kind: 'unlisted', source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
-    setting: r[2], harness: r[3], value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
   counts.unlisted++;
@@ -182,7 +185,7 @@ for (const r of epoch.rows as any[][]) {
   putScore({
     benchmark: r[0], model: r[1], entry_kind: 'model', source: own ? 'epoch' : 'collected', via: own ? null : via, from_source: own ? null : (r[8] ?? null),
     independent: own || via === 'board' ? 1 : 0, claim: own || via === 'board' ? 0 : 1, site_hidden: hidden ? 1 : 0,
-    setting: r[2], harness: r[3], value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
     metrics: json(r[6]), license: epoch.license, noncommercial: 0,
   });
   counts[own ? 'epoch' : 'collected']++;
@@ -196,10 +199,8 @@ for (const [kind, list] of [['launch', launch], ['system-card', docs]] as const)
     for (const r of d.results as Json[]) {
       putResult({ card: d.id, ...r });
       const b = benchById.get(r.benchmark);
-      if (r.score === null || r.score === undefined || !b) continue;
+      if (!b || !isHeadlineScore(r.score, r.unit, r.measure, b.unit)) continue;
       const u = normUnit(r.unit);
-      if (u !== (b.unit ?? '%')) continue;
-      if (u === '%' && (r.score < 0 || r.score > 100)) continue;
       putScore({
         benchmark: r.benchmark, model: d.model, entry_kind: 'model', source: 'card', independent: 0, claim: 1, site_hidden: 0,
         setting: effortOf(r.as_written), value: r.score, unit: u, date: d.date, card: d.id, noncommercial: 0,
@@ -216,6 +217,25 @@ for (const [benchmark, f] of Object.entries(facetFile.benchmarks)) {
   for (const [facet, v] of Object.entries(f)) for (const value of Array.isArray(v) ? v : v == null ? [] : [v]) putFacet({ benchmark, facet, value: String(value) });
 }
 
+// The source reports each task separately. Never promote one of these columns to an overall score.
+const putMeasure = insert('measure_results');
+for (const [benchmark, tables] of Object.entries(measureTables)) {
+  for (const t of tables) {
+    for (const r of t.rows) {
+      for (const [i, value] of r.values.entries()) {
+        if (value === null) continue;
+        const c = t.columns[i];
+        putMeasure({
+          benchmark, table_id: t.key, title: t.title, conditions: t.condition, note: t.note,
+          label: r.label, model: r.model, setting: r.setting,
+          measure: c.name, definition: c.definition, kind: c.kind, unit: c.unit, better: c.better, target: c.target, value,
+          source: t.source, locator: t.locator, retrieved: t.retrieved,
+        });
+      }
+    }
+  }
+}
+
 const putEci = insert('eci');
 for (const e of epoch.eci as Json[]) putEci(e);
 
@@ -224,6 +244,9 @@ for (const [id, a] of Object.entries(abstracts)) if (benchById.has(id)) putAbstr
 
 const putRepo = insert('repos');
 for (const [repo, g] of Object.entries(github)) putRepo({ repo, stars: g.stars, license: g.license, pushed: g.pushed, archived: g.archived ? 1 : 0 });
+
+const putHarness = insert('harnesses');
+for (const h of harnesses) putHarness({ ...h, aliases: json(h.aliases) });
 
 // the day the data stands at: the newest card, Epoch AI read or board read
 const asOf = [epoch.retrieved, lb.retrieved, ...launch.map((d) => d.date)].filter(Boolean).sort().at(-1) as string;
@@ -246,8 +269,9 @@ for (const [key, value] of [
 db.exec('commit');
 
 for (const [t, cols] of [
-  ['scores', ['benchmark', 'model']],
+  ['scores', ['benchmark', 'model', 'harness_id']],
   ['card_results', ['benchmark', 'card']],
+  ['measure_results', ['benchmark']],
   ['cards', ['model', 'lab']],
   ['models', ['lab']],
   ['benchmarks', ['family', 'category', 'area']],

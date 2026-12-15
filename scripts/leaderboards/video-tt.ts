@@ -1,0 +1,58 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'video-tt',
+  paper: '2507.15028',
+  terms: 'Results from Table 1 of arXiv:2507.15028. The paper lists CC BY 4.0.',
+  headline:
+    'Table 1 reports the authors’ average correctness over five question types. Robustness measures success on all five questions among videos with a correct primary answer. The language-only baseline omits the video frames.',
+  parts: {
+    primary: { name: 'Primary', unit: '%', better: 'higher', group: 'Question type' },
+    rephrased: { name: 'Rephrased', unit: '%', better: 'higher', group: 'Question type' },
+    correctlyLed: { name: 'Correctly led', unit: '%', better: 'higher', group: 'Question type' },
+    wronglyLed: { name: 'Wrongly led', unit: '%', better: 'higher', group: 'Question type' },
+    multipleChoice: { name: 'Multiple choice', unit: '%', better: 'higher', group: 'Question type' },
+  },
+  stats: { robustness: { name: 'Adversarial robustness', unit: '%', better: 'higher' } },
+  blocks: [
+    {
+      anchor: 'S4.T1',
+      digest: '393eb00f97a72288545e',
+      rows: [2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16],
+      model: 0,
+      score: 6,
+      figureDigest: '73f447b6daebf0fc8ec6',
+      names: { '2': 'Gemini 1.5 Pro (snapshot unspecified)', '15': 'Gemini 1.5 Pro (snapshot unspecified)' },
+      settings: {
+        '2': 'Zero-shot, language only',
+        '3': 'Zero-shot, language only',
+        '6': 'Zero-shot, 80 frames',
+        '7': 'Zero-shot, 80 frames',
+        '8': 'Zero-shot, 80 frames',
+        '9': 'Zero-shot, 80 frames',
+        '10': 'Zero-shot, 80 frames',
+        '11': 'Zero-shot, 80 frames',
+        '12': 'Zero-shot, 80 frames',
+        '13': 'Zero-shot, 80 frames',
+        '15': 'Zero-shot, 80 frames',
+        '16': 'Zero-shot, 80 frames',
+      },
+      weightRows: {
+        '2': false,
+        '3': false,
+        '6': true,
+        '7': true,
+        '8': true,
+        '9': true,
+        '10': true,
+        '11': true,
+        '12': true,
+        '13': true,
+        '15': false,
+        '16': false,
+      },
+      parameterCounts: { '6': 7, '7': 7, '8': 7, '9': 8, '10': 7, '11': 38, '12': 72, '13': 72 },
+      metrics: { primary: 1, rephrased: 2, correctlyLed: 3, wronglyLed: 4, multipleChoice: 5, robustness: 7 },
+    },
+  ],
+});

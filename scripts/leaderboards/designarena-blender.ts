@@ -7,7 +7,7 @@ const BOARD: DaBoard = { arenaType: 'agents', category: 'agon_blender' };
 
 const board: Leaderboard = {
   benchmark: 'designarena-blender',
-  url: 'https://www.designarena.ai/leaderboard/agents',
+  url: 'https://intelligence.ai/leaderboard/code/blender',
   feed: daFeed(BOARD),
   terms: DA_TERMS,
   aliases: DA_ALIASES,

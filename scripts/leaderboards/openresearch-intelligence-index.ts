@@ -173,8 +173,8 @@ const board: Leaderboard = {
     if (!bpMatch) throw new Error('BlogPost chunk link not found on alphaXiv page');
     const bpJs = await fetchText(`${BASE}${bpMatch[0]}`);
     const slug = 'introducing-openresearch-intelligence-index/components/';
-    const rtMatch = bpJs.match(new RegExp(`${slug}ResultsTable\\.tsx":\\(\\)=>g\\(\\(\\)=>import\\(\`\\./([^\\\`]+)\`\\)`));
-    const ccMatch = bpJs.match(new RegExp(`${slug}CostScoreChart\\.tsx":\\(\\)=>g\\(\\(\\)=>import\\(\`\\./([^\\\`]+)\`\\)`));
+    const rtMatch = bpJs.match(new RegExp(`${slug}ResultsTable\\.tsx":\\(\\)=>[A-Za-z_$][\\w$]*\\(\\(\\)=>import\\(\`\\./([^\\\`]+)\`\\)`));
+    const ccMatch = bpJs.match(new RegExp(`${slug}CostScoreChart\\.tsx":\\(\\)=>[A-Za-z_$][\\w$]*\\(\\(\\)=>import\\(\`\\./([^\\\`]+)\`\\)`));
     if (!rtMatch || !ccMatch) throw new Error('OpenResearch blog component chunks not found');
     const [rtJs, ccJs] = await Promise.all([
       fetchText(`${BASE}/assets/${rtMatch[1]}`),

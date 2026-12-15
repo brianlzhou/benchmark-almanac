@@ -7,6 +7,10 @@ import { checked } from '../lib/boards/arxiv-span-tables.ts';
 const feed = 'https://openaccess.thecvf.com/content/ICCV2023/papers/Mensink_Encyclopedic_VQA_Visual_Questions_About_Detailed_Properties_of_Fine-Grained_Categories_ICCV_2023_paper.pdf';
 const board: Leaderboard = {
   benchmark: 'encyclopedic-vqa', feed, url: feed, static: 'paper', harnesses: 'system',
+  aliases: {
+    'PaLM 2 (text-bison@001)': 'text-bison-001',
+    'GPT-3 (text-davinci-003)': 'davinci-003',
+  },
   terms: 'CVF publishes the ICCV paper under the conditions at https://openaccess.thecvf.com/.',
   parts: { single: 'Single-hop single-answer', multi: 'Multi-answer', twoHop: 'Two-hop' },
   headline: 'The headline averages accuracy on single-hop single-answer, multi-answer and two-hop questions.',

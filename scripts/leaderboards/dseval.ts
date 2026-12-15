@@ -1,5 +1,5 @@
 // DSEval benchmarks data science agents across Kaggle, Exercise, LeetCode, and Stack Overflow problem sets.
-// Table 17 of arXiv:2402.17168 reports pass rates (%) across all four DSEval splits at greedy temperature 0.0.
+// Table 5 of arXiv:2402.17168 reports pass rates (%) across all four DSEval splits at greedy temperature 0.0.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { paperHtml, numberCell } from '../lib/boards/arxiv-throttled.ts';
 import { paperTables, grid, checked } from '../lib/boards/arxiv-span-tables.ts';
@@ -12,7 +12,7 @@ const board: Leaderboard = {
   static: 'paper',
   url: 'https://arxiv.org/abs/2402.17168',
   feed,
-  terms: 'The authors publish Table 17 on arXiv. https://arxiv.org/abs/2402.17168',
+  terms: 'The authors publish Table 5 on arXiv. https://arxiv.org/abs/2402.17168',
   aliases: {
     'CodeLlama-34B': 'codellama-34b-instruct',
     'Gemini-Pro': 'gemini-1-0-pro',
@@ -27,21 +27,31 @@ const board: Leaderboard = {
     leetcode: { name: 'DSEval-LeetCode', group: 'Split' },
     so: { name: 'DSEval-SO', group: 'Split' },
   },
+  stats: {
+    repeatIndex: { name: 'Reported repeat index', unit: 'index',
+      note: 'This is the zero-based run identifier for the headline result at temperature 0.0.' },
+    ...Object.fromEntries([1, 2].flatMap(index =>
+      ['Kaggle', 'Exercise', 'LeetCode', 'SO'].map(split => [
+        'repeat' + index + split, { name: 'DSEval-' + split + ' at temperature 0.0, repeat ' + index, unit: '%', better: 'higher' },
+      ]))),
+  },
   async fetch() {
     const html = await paperHtml(feed);
     const tables = paperTables(html).map(grid);
-    const t17 = tables.find((t) =>
+    const table = tables.find((t) =>
       t[0]?.includes('Model') &&
       t[0]?.includes('Kaggle') &&
       t[0]?.includes('Exercise') &&
       t[0]?.includes('LeetCode') &&
       t[0]?.includes('SO'),
     );
-    if (!t17) throw new Error('Missing DSEval Table 17');
+    if (!table || table[0].join('|') !== 'Model|Temp|Repeat|Kaggle|Exercise|LeetCode|SO') {
+      throw new Error('Missing DSEval Table 5');
+    }
 
     const rows: LeaderboardRow[] = [];
     const seen = new Set<string>();
-    for (const cells of t17.slice(1)) {
+    for (const cells of table.slice(1)) {
       const model = (cells[0] ?? '').replace(/\s+/g, ' ').trim();
       const temp = (cells[1] ?? '').trim();
       const repeat = (cells[2] ?? '').trim();
@@ -53,10 +63,22 @@ const board: Leaderboard = {
       const so = numberCell(cells[6] ?? '');
       if (![kaggle, exercise, leetcode, so].every(Number.isFinite)) continue;
       seen.add(model);
+      const metrics: Record<string, number> = { kaggle, exercise, leetcode, so };
+      if (repeat === '0') {
+        metrics.repeatIndex = Number(repeat);
+        for (const other of table.slice(1)) {
+          if (other[0] !== model || other[1] !== temp || !/^[12]$/.test(other[2])) continue;
+          for (const col of [3, 4, 5, 6]) {
+            const key = 'repeat' + other[2] + table[0][col];
+            if (key in metrics) throw new Error('Duplicate DSEval repeat for ' + model);
+            metrics[key] = numberCell(other[col]);
+          }
+        }
+      }
       rows.push({
         model,
         score: round2((kaggle + exercise + leetcode + so) / 4),
-        metrics: { kaggle, exercise, leetcode, so },
+        metrics,
       });
     }
     return checked(rows, 5);

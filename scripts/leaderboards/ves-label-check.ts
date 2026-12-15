@@ -8,6 +8,15 @@ const board: Leaderboard = {
   url: 'https://www.kaggle.com/benchmarks/danielnwaneri/ves-label-check',
   feed: kaggleFeed('danielnwaneri', 'ves-label-check'),
   terms: KAGGLE_TERMS,
-  fetch: () => kaggleRowsWithBounds('danielnwaneri', 'ves-label-check', "(Overall)", 100),
+  parts: {
+    "real": "Real",
+    "heldout": "Held out",
+    "syntheticB": "Synthetic B",
+  },
+  fetch: () => kaggleRowsWithBounds('danielnwaneri', 'ves-label-check', "(Overall)", 100, {
+    "real": { task: "ves-label-real", scale: 100 },
+    "heldout": { task: "ves-label-heldout", scale: 100 },
+    "syntheticB": { task: "ves-label-synthetic-b", scale: 100 },
+  }),
 };
 export default board;

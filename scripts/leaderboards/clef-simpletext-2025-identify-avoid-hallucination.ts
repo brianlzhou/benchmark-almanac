@@ -19,6 +19,8 @@ const board: Leaderboard = {
   headline: 'The headline is F1 for posthoc detection, which the organizers identify as the main task.',
   benchmark: 'clef-simpletext-2025-identify-avoid-hallucination',
   url: feed, feed, terms: 'CC BY 4.0. https://creativecommons.org/licenses/by/4.0/',
+  // Groq model ID llama-3.3-70b-versatile serves Meta Llama-3.3-70B-Instruct.
+  aliases: { 'llama-3.3-70b-versatile': 'llama-3-3-70b-instruct' },
   stats: {
     posthocCount: { name: 'Posthoc examples', unit: 'count' },
     posthocAccuracy: { name: 'Posthoc accuracy', unit: 'score', better: 'higher', note: 'Reported from 0 to 1.' },

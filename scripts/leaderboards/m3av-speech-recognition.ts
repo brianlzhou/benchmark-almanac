@@ -8,6 +8,8 @@ const feed = 'https://aclanthology.org/2024.acl-long.489.pdf';
 const board: Leaderboard = {
   benchmark: 'm3av-speech-recognition', url: 'https://aclanthology.org/2024.acl-long.489/', feed, static: 'paper',
   terms: 'ACL Anthology terms apply. https://aclanthology.org/faq/copyright/',
+  // Table 5 evaluates Whisper-v3 1.5B, OpenAI's Whisper large-v3 (1.55B parameters).
+  aliases: { 'Whisper-v3 1.5B': 'whisper-large-v3' },
   stats: { cer: { name: 'Character error rate', unit: '%', better: 'lower' }, bwer: { name: 'Biasing word error rate', unit: '%', better: 'lower', note: 'Rare word errors divided by total rare words, including rare-word insertions.' } },
   async fetch() {
     const p = await pdfText(feed);

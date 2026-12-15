@@ -121,6 +121,8 @@ export interface Leaderboard {
    * computes one (the plain mean of the parts, or one part standing in for the whole). Shows on the benchmark page.
    */
   headline?: string;
+  /** Keep the last successful headline until fetch() reads the next scoring rule. */
+  headlineFromFeed?: true;
   /**
    * 'paper' when the source is a fixed table that gains no models, such as the results table in the benchmark's
    * paper or a chart transcribed from it. A full sync then reads it about once a month instead of every run, and the
@@ -170,6 +172,8 @@ export interface Leaderboard {
    * plot it ("Everything the board measures").
    */
   stats?: Record<string, BoardStat>;
+  /** Preserve the published digits for these metrics when a live board also reports exact counts or fixed results. */
+  exactMetrics?: readonly string[];
   /**
    * Columns that hold another of the benchmark's measures (Benchmark.measures in data/benchmarks.json): metric key
    * -> measure id, such as { partial: 'score' } for a board whose "Score" column is the partial credit labs quote

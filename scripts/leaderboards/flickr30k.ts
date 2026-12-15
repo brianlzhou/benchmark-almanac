@@ -1,0 +1,195 @@
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { chartRows as paperChartRows } from '../lib/boards/transcribed-chart.ts';
+
+// Yang et al., Findings of EMNLP 2023, §5.1 p. 11849 and Tables 1, 3–5 and 7, pp. 11850–11852 and 11856.
+const rows: LeaderboardRow[] = [
+  { model: 'VL-T5', setting: 'Zero-shot', score: 2.0, metrics: { cider: 2.6, trainable: 0.224 }, params: 0.224 },
+  {
+    model: 'Unified VLP',
+    setting: 'Zero-shot',
+    score: 7.2,
+    metrics: { cider: 24.9, trainable: 0.122 },
+    params: 0.122,
+  },
+  {
+    model: 'Flamingo Base (Re-ViLM reimplementation)',
+    setting: 'Zero-shot',
+    score: 7.9,
+    metrics: { cider: 42.2, trainable: 0.102 },
+    params: 0.364,
+  },
+  {
+    model: 'Flamingo Medium (Re-ViLM reimplementation)',
+    setting: 'Zero-shot',
+    score: 8.8,
+    metrics: { cider: 43.2, trainable: 0.233 },
+    params: 0.894,
+  },
+  {
+    model: 'Flamingo Large (Re-ViLM reimplementation)',
+    setting: 'Zero-shot',
+    score: 9.4,
+    metrics: { cider: 46.4, trainable: 0.489 },
+    params: 2.1,
+  },
+  {
+    model: 'Re-ViLM Base',
+    setting: 'Zero-shot · CCS and COYO',
+    score: 9.2,
+    metrics: { cider: 45.2, trainable: 0.158 },
+    params: 0.42,
+  },
+  {
+    model: 'Re-ViLM Medium',
+    setting: 'Zero-shot · CCS and COYO',
+    score: 9.8,
+    metrics: { cider: 52.0, trainable: 0.347 },
+    params: 1.0,
+  },
+  {
+    model: 'Re-ViLM Large',
+    setting: 'Zero-shot · CCS and COYO',
+    score: 10.0,
+    metrics: { cider: 52.1, trainable: 0.806 },
+    params: 2.4,
+  },
+  {
+    model: 'Unified VLP',
+    setting: 'Fine-tuned on Flickr30k',
+    score: 17.0,
+    metrics: { bleu4: 30.1 },
+    params: 0.122,
+  },
+  {
+    model: 'Bottom-Up and Top-Down Attention',
+    setting: 'Fine-tuned on Flickr30k',
+    score: 16.0,
+    metrics: { bleu4: 27.3 },
+  },
+  { model: 'Neural Baby Talk', setting: 'Fine-tuned on Flickr30k', score: 15.6, metrics: { bleu4: 27.1 } },
+  {
+    model: 'Flamingo Base (Re-ViLM reimplementation)',
+    setting: 'Fine-tuned on Flickr30k',
+    score: 16.5,
+    metrics: { bleu4: 30.4 },
+    params: 0.364,
+  },
+  {
+    model: 'Flamingo Medium (Re-ViLM reimplementation)',
+    setting: 'Fine-tuned on Flickr30k',
+    score: 17.2,
+    metrics: { bleu4: 30.7 },
+    params: 0.894,
+  },
+  {
+    model: 'Flamingo Large (Re-ViLM reimplementation)',
+    setting: 'Fine-tuned on Flickr30k',
+    score: 17.4,
+    metrics: { bleu4: 31.2 },
+    params: 2.1,
+  },
+  {
+    model: 'Re-ViLM Base',
+    setting: 'Fine-tuned on Flickr30k',
+    score: 17.3,
+    metrics: { bleu4: 30.6 },
+    params: 0.42,
+  },
+  {
+    model: 'Re-ViLM Medium',
+    setting: 'Fine-tuned on Flickr30k',
+    score: 17.5,
+    metrics: { bleu4: 31.0 },
+    params: 1.0,
+  },
+  {
+    model: 'Re-ViLM Large',
+    setting: 'Fine-tuned on Flickr30k',
+    score: 18.0,
+    metrics: { bleu4: 31.6 },
+    params: 2.4,
+  },
+  {
+    model: 'Re-ViLM Base',
+    setting: 'Zero-shot · CCS only',
+    score: 9.2,
+    metrics: { cider: 45.0, trainable: 0.158 },
+    params: 0.42,
+  },
+  {
+    model: 'Re-ViLM Medium',
+    setting: 'Zero-shot · CCS only',
+    score: 9.5,
+    metrics: { cider: 50.8, trainable: 0.347 },
+    params: 1.0,
+  },
+  {
+    model: 'Re-ViLM Large',
+    setting: 'Zero-shot · CCS only',
+    score: 9.7,
+    metrics: { cider: 51.5, trainable: 0.806 },
+    params: 2.4,
+  },
+  {
+    model: 'Re-ViLM Base',
+    setting: 'Zero-shot · CCS · No filtering',
+    score: 8.1,
+    metrics: { cider: 41.4, trainable: 0.158 },
+    params: 0.42,
+  },
+  {
+    model: 'Re-ViLM Base',
+    setting: 'Zero-shot · CCS · Query-dropout',
+    score: 9.1,
+    metrics: { cider: 43.4, trainable: 0.158 },
+    params: 0.42,
+  },
+  {
+    model: 'Re-ViLM Medium',
+    setting: 'Zero-shot · CCS · No filtering',
+    score: 8.1,
+    metrics: { cider: 41.4, trainable: 0.347 },
+    params: 1.0,
+  },
+  {
+    model: 'Re-ViLM Medium',
+    setting: 'Zero-shot · CCS · Query-dropout',
+    score: 9.6,
+    metrics: { cider: 50.5, trainable: 0.347 },
+    params: 1.0,
+  },
+  {
+    model: 'Flamingo Base (Re-ViLM reimplementation)',
+    setting: 'Zero-shot · CCS · Prepend',
+    score: 8.2,
+    metrics: { cider: 43.5, trainable: 0.102 },
+    params: 0.364,
+  },
+  {
+    model: 'Flamingo Medium (Re-ViLM reimplementation)',
+    setting: 'Zero-shot · CCS · Prepend',
+    score: 9.2,
+    metrics: { cider: 46.6, trainable: 0.233 },
+    params: 0.894,
+  },
+];
+
+const board: Leaderboard = {
+  host: 'Re-ViLM',
+  benchmark: 'flickr30k',
+  url: 'https://aclanthology.org/2023.findings-emnlp.793/',
+  feed: 'https://aclanthology.org/2023.findings-emnlp.793.pdf',
+  terms: 'The authors publish these results in the ACL Anthology.',
+  static: 'paper',
+  headline:
+    'SPICE measures caption quality on the 1,000-image Flickr30k Karpathy test split. The settings distinguish zero-shot captioning from fine-tuning on Flickr30k.',
+  stats: {
+    cider: { name: 'CIDEr', unit: 'score', better: 'higher' },
+    bleu4: { name: 'BLEU-4', unit: 'score', better: 'higher' },
+    trainable: { name: 'Trainable parameters', unit: 'billions' },
+  },
+  async fetch() {
+    return paperChartRows(board.feed, 'f7a4813bc195e797f8f08b6851ca4552aaee8a596da1609fce3fa021e80d6438', rows);
+  },
+};
+export default board;

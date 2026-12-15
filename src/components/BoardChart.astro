@@ -7,6 +7,7 @@
 import type { BoardChart, ChartAxis } from '../lib/data.ts';
 import { leaderboardScores, systemScores, unlistedScores, modelById, entryLabel, inEntryView, type EntryView } from '../lib/data.ts';
 import { labColor, agentTint } from '../lib/palette.ts';
+import { detailedPercent } from '../lib/format.ts';
 import { linear, niceTicks, niceMax } from '../lib/scale.ts';
 import type { Score } from '../lib/types.ts';
 
@@ -73,7 +74,7 @@ const fmtAxis = (v: number, a: ChartAxis) => {
             : abs >= 0.01
               ? String(+v.toFixed(2))
               : String(+v.toPrecision(1));
-  return a.unit === '%' ? `${n}%` : a.unit === '$' || a.unit === 'usd' ? `$${n}` : a.unit ? `${n} ${a.unit}` : n;
+  return a.unit === '%' ? `${detailedPercent(v) ?? n}%` : a.unit === '$' || a.unit === 'usd' ? `$${n}` : a.unit ? `${n} ${a.unit}` : n;
 };
 const axisTitle = (a: ChartAxis) => `${a.unit && a.unit !== '%' ? `${a.label} (${a.unit === 'usd' ? '$' : a.unit})` : a.label}${a.log ? ', log scale' : ''}`;
 const runName = (p: Pt) => `${p.name}${p.setting ? ` (${p.setting})` : ''}`;

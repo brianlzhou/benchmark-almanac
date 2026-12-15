@@ -11,10 +11,12 @@ const board: Leaderboard = {
   parts: {
     diplomatic: 'Diplomatic transcription',
     lowEffort: 'Diplomatic transcription (low reasoning)',
+    "mediumEffort": "Diplomatic transcription (medium reasoning)",
   },
   fetch: () => kaggleRowsWithBounds('mariofilho', 'tombo-full-transcript', "(Overall)", 1, {
     diplomatic: { task: 'tombo-transcricao-diplomatica' },
     lowEffort: { task: 'tombo-transcricao-diplomatica-low' },
+    "mediumEffort": { task: "tombo-transcricao-diplomatica-medium", scale: 1 },
   }),
 };
 export default board;

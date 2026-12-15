@@ -6,15 +6,16 @@ import { fetchText } from '../lib/util.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 
 const url = 'https://hub.harborframework.com/datasets/doe/sample-pack';
+const feed = `${url}?tab=readme`;
 const parts = ['Consent sweep', 'Closing checklist', 'Covenant', 'Waterfall', 'Month-end close'];
 const board: Leaderboard = {
-  benchmark: 'doe-sample-pack', url, feed: url,
+  benchmark: 'doe-sample-pack', url, feed,
   terms: 'DOE publishes this results table on Harbor Hub. https://hub.harborframework.com/terms',
   parts: Object.fromEntries(parts.map(name => [name, name])),
   stats: { strictPasses: { name: 'Strict passes', unit: 'count' }, valid: { name: 'Valid attempts', unit: 'count' } },
   async fetch() {
     const header = ['Model', ...parts, 'All tasks'].join('|');
-    const table = tables(await fetchText(url)).find(t => t[0].map(c => c.text).join('|') === header);
+    const table = tables(await fetchText(feed)).find(t => t[0].map(c => c.text).join('|') === header);
     if (!table) throw new Error('Missing DOE all-tasks table');
     const rows = table.slice(1).filter(r => !r[0].text.startsWith('Frontier (')).map(row => {
       const cells = row.slice(1).map(c => {

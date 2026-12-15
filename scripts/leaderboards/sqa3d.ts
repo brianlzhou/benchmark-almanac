@@ -12,6 +12,8 @@ const board: Leaderboard = {
   url: 'https://arxiv.org/abs/2210.07474',
   feed: FEED,
   terms: PAPER_TERMS,
+  // Paper explicitly states: For GPT-3, we use the text-davinci-002 variant.
+  aliases: { 'GPT-3': 'davinci-002' },
   notModels: /^Human\b/i,
   headline: 'Overall test-set accuracy (%) across six situated 3D question types in SQA3D (Table 3).',
   parts: {

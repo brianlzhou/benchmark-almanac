@@ -1,0 +1,62 @@
+import type { Leaderboard } from './types.ts';
+import { readEqArena } from '../lib/boards/eq-arena.ts';
+
+const board: Leaderboard & { exactMetrics: string[] } = {
+  benchmark: 'eq-arena-voice-delivery-bench',
+  url: 'https://eqarena.ai/category/voice-delivery',
+  feed: 'https://eqarena.ai',
+  terms:
+    'EQ Arena serves the published tables in its public application bundle. The reader requests score data only and never follows audio links.',
+  headline: 'The delivery score compares four dimensions of speech with human replies on 130 clips.',
+  stats: {
+    extra1: { name: 'Timing', unit: '%', better: 'higher' },
+    extra2: { name: 'Fillers & Laughter', unit: '%', better: 'higher' },
+    extra3: { name: 'Pitch', unit: '%', better: 'higher' },
+    extra4: { name: 'Energy', unit: '%', better: 'higher' },
+    measure1: { name: 'Reply gap', unit: 'seconds' },
+    measure2: { name: 'Speaking pace (words per second)', unit: 'score' },
+    measure3: { name: 'Time spent pausing', unit: '%' },
+    measure4: { name: 'Pause length variation', unit: 'seconds' },
+    measure5: { name: 'Reply gap variation', unit: 'seconds' },
+    measure6: { name: 'Mid-sentence fillers', unit: '%' },
+    measure7: { name: 'Cut-off words', unit: '%' },
+    measure8: { name: 'Laughter', unit: '%' },
+    measure9: { name: 'Pitch range (semitones)', unit: 'score' },
+    measure10: { name: 'Pitch movement within replies (semitones)', unit: 'score' },
+    measure11: { name: 'Pitch variation across replies (semitones)', unit: 'score' },
+    measure12: { name: 'Falling endings', unit: '%' },
+    measure13: { name: 'Vocal energy', unit: '%' },
+    measure14: { name: 'Assertiveness', unit: '%' },
+    measure15: { name: 'Opening pitch jump (semitones)', unit: 'score' },
+    measure16: { name: 'Loudness emphasis (decibels)', unit: 'score' },
+    measure17: { name: 'Adapting energy to context', unit: 'score' },
+  },
+  harnesses: 'system',
+  exactMetrics: [
+    'extra1',
+    'extra2',
+    'extra3',
+    'extra4',
+    'measure1',
+    'measure2',
+    'measure3',
+    'measure4',
+    'measure5',
+    'measure6',
+    'measure7',
+    'measure8',
+    'measure9',
+    'measure10',
+    'measure11',
+    'measure12',
+    'measure13',
+    'measure14',
+    'measure15',
+    'measure16',
+    'measure17',
+  ],
+  async fetch() {
+    return readEqArena(board.feed, 'voice-delivery-bench');
+  },
+};
+export default board;

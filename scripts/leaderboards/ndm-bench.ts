@@ -25,6 +25,11 @@ const board: Leaderboard = {
       if (cells[0] === 'All models') continue;
       const model = models.slice(1).find(r => r[0].startsWith(cells[0]))?.[0];
       if (!model) throw Error('Unknown model family: ' + cells[0]);
+      const matched = models.slice(1).filter(r => r[0] === model);
+      const weights = matched[0]?.[3];
+      if (models[0][3] !== 'Weights' || matched.length !== 1 || !['Open', 'Closed'].includes(weights)) {
+        throw Error('Missing weight status for ' + model);
+      }
       const metrics: Record<string,number> = {};
       let sum = 0;
       for (const [i, domain] of domains.entries()) {
@@ -34,7 +39,7 @@ const board: Leaderboard = {
         metrics[keys[i] + 'Alpha'] = numberCell(cells[col-1]);
         sum += metrics[keys[i]];
       }
-      rows.push({ model, score: sum / domains.length, trials: 5, metrics });
+      rows.push({ model, score: sum / domains.length, trials: 5, open: weights === 'Open', metrics });
     }
     return checked(rows, 8);
   },

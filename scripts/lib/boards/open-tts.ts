@@ -91,7 +91,7 @@ export async function fetchOpenTtsDataset(datasetLabel: string): Promise<Leaderb
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        data: ['latest', '', 35.3, 46, languages, [datasetLabel], clone, []],
+        data: ['latest', '', 35.3, 45, languages, [datasetLabel], clone, [], 0, 'all'],
       }),
       signal: AbortSignal.timeout(60000),
     });
@@ -147,7 +147,7 @@ export async function fetchOpenTtsDataset(datasetLabel: string): Promise<Leaderb
       }
 
       const modelHtml = String(rawModel);
-      const model = text(modelHtml).replace(/\s+NEW(?=\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]*$)/, '').trim();
+      const model = text(modelHtml).replace(/(?:\s+(?:NEW|PARETO))+(?=\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]*$)/g, '').replace(/\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]+$/, '').trim();
       if (!model) continue;
 
       const href = modelHtml.match(/href="([^"]+)"/)?.[1];

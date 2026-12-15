@@ -34,6 +34,6 @@ const board: Leaderboard = {
   },
   stats: VALS_STATS,
   chart: VALS_LATENCY_CHART,
-  fetch: () => valsRows(SLUG, { tasks: TASKS }),
+  fetch: () => valsRows(SLUG, { tasks: TASKS, indexBoard: board, indexVersion: '2.2' }),
 };
 export default board;

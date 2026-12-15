@@ -15,13 +15,13 @@
 //   --only runs one or more readers, even for sources not yet marked automated. --dry writes nothing and lists the finds.
 import { readJson, writeJson, dataPath, daysAgo, githubHeaders } from './lib/util.ts';
 import { FROM, TODAY, knownFind, byKey, touched, seen, storePath, stageB, makeReader, papersForCatalog, type Candidate, type Reader, type Store, type Tally } from './lib/discover/core.ts';
-import { hfDailyPapers, arxiv, openreview, neuripsVirtual, icmlVirtual, iclrVirtual, cvprVirtual, aclAnthology } from './lib/discover/papers.ts';
-import { ainews, zvi, importAi, epochSubstack, interconnects, semianalysis, dwarkesh, primeBlog } from './lib/discover/newsletters.ts';
+import { hfDailyPapers, arxiv, openreview, neuripsVirtual, icmlVirtual, iclrVirtual, cvprVirtual, aclAnthology, alphaxiv } from './lib/discover/papers.ts';
+import { ainews, zvi, importAi, epochSubstack, interconnects, semianalysis, dwarkesh, primeBlog, aheadOfAi, lastWeekInAi, alphasignal, simonWillison, metrBlog, mlcommons, redwoodResearch, palisadeResearch, lesswrongEvals } from './lib/discover/newsletters.ts';
 import { saveAudits } from './lib/discover/audits.ts';
 import { bluesky } from './lib/discover/social.ts';
 import { xGrok, X_SECONDS } from './lib/discover/x.ts';
-import { epochHub, inspectEvals, evalscope, opencompass, hfOfficial, harbor, harborRegistry, primeHub, everyEvalEver, vlmevalkit, awesomeAiLeaderboard, awesomeCua, benchmarkList, hfBenchmarkResults, hfSpaces } from './lib/discover/registries.ts';
-import { vals, arena, kaggle, fireworksSii, benchmarksBio, snorkelWp } from './lib/discover/leaderboards.ts';
+import { epochHub, inspectEvals, evalscope, opencompass, hfOfficial, harbor, harborRegistry, primeHub, everyEvalEver, vlmevalkit, awesomeAiLeaderboard, awesomeCua, benchmarkList, hfBenchmarkResults, hfSpaces, lmEvalHarness, lmmsEval, lighteval, stanfordHelm, olmes, openbench, euroeval, hfCollections, awesomeAiBenchmarks } from './lib/discover/registries.ts';
+import { vals, arena, kaggle, fireworksSii, benchmarksBio, snorkelWp, polarisBio, evalAi, codabench } from './lib/discover/leaderboards.ts';
 import { labs } from './lib/discover/labs.ts';
 import { sites } from './lib/discover/sites.ts';
 
@@ -34,10 +34,20 @@ const READERS: Record<string, { run: (r: Reader) => Promise<void>; seconds?: num
   interconnects: { run: interconnects },
   semianalysis: { run: semianalysis },
   dwarkesh: { run: dwarkesh },
+  'ahead-of-ai': { run: aheadOfAi },
+  'last-week-in-ai': { run: lastWeekInAi },
+  alphasignal: { run: alphasignal },
+  'simon-willison': { run: simonWillison },
+  'lesswrong-evals': { run: lesswrongEvals },
+  'metr-blog': { run: metrBlog },
+  mlcommons: { run: mlcommons },
+  'redwood-research': { run: redwoodResearch },
+  'palisade-research': { run: palisadeResearch },
   'prime-intellect-blog': { run: primeBlog },
   bluesky: { run: bluesky, seconds: 120 },
   x: { run: xGrok, seconds: X_SECONDS },
   'hf-daily-papers': { run: hfDailyPapers },
+  alphaxiv: { run: alphaxiv },
   arxiv: { run: arxiv, seconds: 240 },
   'neurips-virtual': { run: neuripsVirtual, seconds: 180 },
   'icml-virtual': { run: icmlVirtual, seconds: 120 },
@@ -47,6 +57,15 @@ const READERS: Record<string, { run: (r: Reader) => Promise<void>; seconds?: num
   'openreview-eval-track': { run: openreview, seconds: 120 },
   'epoch-hub': { run: epochHub, seconds: 150 },
   'inspect-evals': { run: inspectEvals },
+  'lm-evaluation-harness': { run: lmEvalHarness },
+  'lmms-eval': { run: lmmsEval },
+  lighteval: { run: lighteval },
+  'stanford-helm': { run: stanfordHelm },
+  olmes: { run: olmes },
+  openbench: { run: openbench },
+  euroeval: { run: euroeval },
+  'hf-collections': { run: hfCollections },
+  'awesome-ai-benchmarks': { run: awesomeAiBenchmarks },
   evalscope: { run: evalscope },
   opencompass: { run: opencompass },
   'harbor-hub': { run: harbor },
@@ -61,6 +80,9 @@ const READERS: Record<string, { run: (r: Reader) => Promise<void>; seconds?: num
   'fireworks-sii': { run: fireworksSii },
   'benchmarks-bio': { run: benchmarksBio },
   'snorkel-wp': { run: snorkelWp },
+  'polaris-bio': { run: polarisBio },
+  evalai: { run: evalAi },
+  codabench: { run: codabench },
   lmarena: { run: arena },
   'kaggle-benchmarks': { run: kaggle, seconds: 120 },
   'lab-cards': { run: labs, seconds: 150 },

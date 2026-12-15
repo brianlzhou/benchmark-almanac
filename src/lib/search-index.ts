@@ -106,6 +106,8 @@ export function searchIndex() {
     ['All benchmarks', '/benchmarks/', 'The full table, with filters', 'benchmarks table catalog list'],
     ['Leaders', '/leaders/', 'Who held number one', 'number one top spot reign leaderboard'],
     ['Arenas', '/arenas/', 'Ranked by people and matches', 'arena elo vote preference head to head lmarena'],
+    ['Indexes', '/indexes/', 'Composite benchmark indexes and recipes', 'indexes composite eci latent fit average'],
+    ['Harnesses', '/harnesses/', 'Agent harnesses, same-model lifts and harness evaluations', 'harnesses agents scaffolds claude code codex openhands opencode swe agent lift frameworks'],
     ['Models', '/models/', 'Every model with a page', 'models capabilities index eci'],
     ['Labs', '/labs/', 'Every lab with a page', 'labs companies developers'],
     ['Model cards', '/cards/', 'Launch posts and system cards', 'cards launch posts system cards technical reports'],

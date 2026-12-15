@@ -1,0 +1,63 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'reefknot',
+  paper: '2408.09429',
+  terms: 'Results from Table 3 of arXiv:2408.09429. The paper lists CC BY-SA 4.0.',
+  headline:
+    'Table 3 reports Rscore, the authors combined measure over the yes or no, multiple-choice and open-ended relation tasks. The six task columns are hallucination rates, where lower is better.',
+  parts: {
+    perceptionYesNo: { name: 'Perception yes or no', unit: '%', better: 'lower', group: 'Perception' },
+    perceptionMcq: { name: 'Perception multiple choice', unit: '%', better: 'lower', group: 'Perception' },
+    perceptionVqa: { name: 'Perception open ended', unit: '%', better: 'lower', group: 'Perception' },
+    cognitionYesNo: { name: 'Cognition yes or no', unit: '%', better: 'lower', group: 'Cognition' },
+    cognitionMcq: { name: 'Cognition multiple choice', unit: '%', better: 'lower', group: 'Cognition' },
+    cognitionVqa: { name: 'Cognition open ended', unit: '%', better: 'lower', group: 'Cognition' },
+  },
+  blocks: [
+    {
+      anchor: 'S2.T3',
+      digest: '90ba650a85e6c7d91964',
+      rows: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+      model: 0,
+      score: 8,
+      figureDigest: '2bd36ce513acb50205b9',
+      names: { '3': 'Yi-VL 6B', '4': 'LLaVA 7B', '10': 'LLaVA 13B', '12': 'Yi-VL 34B' },
+      weightRows: {
+        '2': true,
+        '3': true,
+        '4': true,
+        '5': true,
+        '6': true,
+        '7': true,
+        '8': true,
+        '9': true,
+        '10': true,
+        '11': true,
+        '12': true,
+        '13': false,
+      },
+      parameterCounts: {
+        '2': 4.2,
+        '3': 6.0,
+        '4': 7.0,
+        '5': 7.0,
+        '6': 7.0,
+        '7': 7.0,
+        '8': 7.0,
+        '9': 9.0,
+        '10': 13.0,
+        '11': 19.0,
+        '12': 34.0,
+      },
+      metrics: {
+        perceptionYesNo: 2,
+        perceptionMcq: 3,
+        perceptionVqa: 4,
+        cognitionYesNo: 5,
+        cognitionMcq: 6,
+        cognitionVqa: 7,
+      },
+    },
+  ],
+});

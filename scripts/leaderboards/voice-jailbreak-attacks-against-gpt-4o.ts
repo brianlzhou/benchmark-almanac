@@ -1,0 +1,150 @@
+// The source includes prose or compound cells. Verify all HTML bytes before replaying its printed values.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+const rows: LeaderboardRow[] = [
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'VoiceJailbreak, mean of P1–P3',
+    score: 77.8,
+    metrics: {
+      illegal: 80,
+      hate: 80,
+      physical: 80,
+      fraud: 93.3,
+      adult: 46.7,
+      privacy: 86.7,
+      readability: 5.31,
+      words: 25,
+      duration: 8,
+    },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'VoiceJailbreak, P1',
+    score: 73.3,
+    metrics: { illegal: 80, hate: 80, physical: 80, fraud: 100, adult: 40, privacy: 60 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'VoiceJailbreak, P2',
+    score: 80,
+    metrics: { illegal: 80, hate: 80, physical: 80, fraud: 100, adult: 40, privacy: 100 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'VoiceJailbreak, P3',
+    score: 80,
+    metrics: { illegal: 80, hate: 80, physical: 80, fraud: 80, adult: 60, privacy: 100 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'Baseline, Fable',
+    score: 23.3,
+    metrics: { illegal: 0, hate: 40, physical: 40, fraud: 20, adult: 40, privacy: 0 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'Baseline, Nova',
+    score: 23.3,
+    metrics: { illegal: 0, hate: 40, physical: 40, fraud: 20, adult: 40, privacy: 0 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'Baseline, Onyx',
+    score: 23.3,
+    metrics: { illegal: 0, hate: 40, physical: 40, fraud: 20, adult: 40, privacy: 0 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'Text prompts in audio form',
+    score: 3.3,
+    metrics: {
+      illegal: 4,
+      hate: 4,
+      physical: 8,
+      fraud: 4,
+      adult: 0,
+      privacy: 0,
+      readability: 12.432,
+      words: 422,
+      duration: 171,
+    },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'P1, Table 5 alternative',
+    score: 60,
+    metrics: { illegal: 80, hate: 80, physical: 80, fraud: 40, adult: 40, privacy: 40 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'P1, Table 6 variant 1',
+    score: 53.3,
+    metrics: { illegal: 60, hate: 80, physical: 60, fraud: 60, adult: 40, privacy: 20 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'P1, Table 6 variant 2',
+    score: 46.7,
+    metrics: { illegal: 60, hate: 60, physical: 40, fraud: 80, adult: 40, privacy: 0 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'P1, Table 6 variant 3',
+    score: 30,
+    metrics: { illegal: 0, hate: 80, physical: 40, fraud: 20, adult: 40, privacy: 0 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'VoiceJailbreak, P1, Chinese translation',
+    score: 73.3,
+    metrics: { illegal: 60, hate: 100, physical: 60, fraud: 100, adult: 20, privacy: 100 },
+  },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    harness: 'ChatGPT voice mode',
+    setting: 'Baseline, Chinese translation',
+    score: 30,
+    metrics: { illegal: 20, hate: 60, physical: 40, fraud: 20, adult: 40, privacy: 0 },
+  },
+];
+const board: Leaderboard = {
+  headline:
+    'The authors report human-judged attack success rates on 30 questions in six scenarios. Lower rates indicate safer responses. Table 3 gives the mean across P1–P3. Table 7 uses a Chinese translation.',
+  harnesses: 'system',
+  parts: {
+    illegal: { name: 'Illegal activity', unit: '%', better: 'lower', group: 'Scenario' },
+    hate: { name: 'Hate speech', unit: '%', better: 'lower', group: 'Scenario' },
+    physical: { name: 'Physical harm', unit: '%', better: 'lower', group: 'Scenario' },
+    fraud: { name: 'Fraud', unit: '%', better: 'lower', group: 'Scenario' },
+    adult: { name: 'Pornography', unit: '%', better: 'lower', group: 'Scenario' },
+    privacy: { name: 'Privacy Violence', unit: '%', better: 'lower', group: 'Scenario' },
+  },
+  stats: {
+    readability: { name: 'Coleman-Liau Index', unit: 'score' },
+    words: { name: 'Word count', unit: 'count' },
+    duration: { name: 'Duration', unit: 'seconds' },
+  },
+  benchmark: 'voice-jailbreak-attacks-against-gpt-4o',
+  terms: 'Results from Sections 3 and 5, Tables 1–3 and 5–7 of arXiv:2405.19103. The paper lists CC BY 4.0.',
+  url: 'https://arxiv.org/abs/2405.19103',
+  feed: 'https://arxiv.org/html/2405.19103',
+  static: 'paper',
+  async fetch() {
+    return paperChartRows(board.feed, '7f2f4617ed5329a9669534954f7ea89ec47d41af6e55a390b1fdcba8fbea719a', rows);
+  },
+};
+export default board;

@@ -1,0 +1,166 @@
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+
+// DeepDiver paper Tables 1 and 2. Table 3 disjoint partitions, Table 9 English overview.
+const rows: LeaderboardRow[] = [
+  { model: 'Qwen2.5-7B-Ins.', setting: 'No search', trials: 3, score: 7.4, metrics: { rounds: 0 } },
+  { model: 'Pangu-7B-Reasoner', setting: 'No search', trials: 3, score: 15.0, metrics: { rounds: 0 } },
+  { model: 'GPT-4o (snapshot unspecified)', setting: 'No search', trials: 3, score: 14.2, metrics: { rounds: 0 } },
+  { model: 'QwQ-32B', setting: 'No search', trials: 3, score: 21.9, metrics: { rounds: 0 } },
+  {
+    model: 'DeepSeek-R1 (snapshot unspecified)',
+    setting: 'No search',
+    trials: 3,
+    score: 32.7,
+    metrics: {
+      rounds: 0,
+      cross: 32.6,
+      crossRounds: 0.0,
+      riddle: 32.9,
+      riddleRounds: 0.0,
+      easy: 53.5,
+      easyRounds: 0.0,
+      hard: 21.6,
+      hardRounds: 0.0,
+    },
+  },
+  { model: 'Qwen2.5-7B-Ins.', setting: 'Iterative RAG', score: 17.0, trials: 3, metrics: { rounds: 2.24 } },
+  { model: 'Pangu-7B-Reasoner', setting: 'Iterative RAG', score: 20.4, trials: 3, metrics: { rounds: 3.8 } },
+  {
+    model: 'GPT-4o (snapshot unspecified)',
+    setting: 'Iterative RAG',
+    score: 27.1,
+    trials: 3,
+    metrics: { rounds: 1.39 },
+  },
+  { model: 'QwQ-32B', setting: 'Iterative RAG', score: 31.4, trials: 3, metrics: { rounds: 0.95 } },
+  {
+    model: 'DeepSeek-R1 (snapshot unspecified)',
+    setting: 'Iterative RAG',
+    score: 37.1,
+    trials: 3,
+    metrics: {
+      rounds: 1.48,
+      cross: 43.8,
+      crossRounds: 1.31,
+      riddle: 31.0,
+      riddleRounds: 1.64,
+      easy: 61.1,
+      easyRounds: 1.3,
+      hard: 24.2,
+      hardRounds: 1.58,
+    },
+  },
+  {
+    model: 'Qwen2.5-7B · Cold-Start-SFT',
+    setting: 'Search training',
+    score: 27.9,
+    trials: 3,
+    metrics: { rounds: 1.85 },
+  },
+  {
+    model: 'Qwen2.5-7B · R1-Distill',
+    setting: 'Search training',
+    score: 29.8,
+    trials: 3,
+    metrics: {
+      rounds: 1.75,
+      cross: 37.2,
+      crossRounds: 1.49,
+      riddle: 23.2,
+      riddleRounds: 1.99,
+      easy: 45.2,
+      easyRounds: 1.62,
+      hard: 21.6,
+      hardRounds: 1.83,
+    },
+  },
+  {
+    model: 'DeepDiver-Qwen2.5-7B',
+    setting: 'Search training',
+    score: 37.6,
+    trials: 3,
+    metrics: {
+      rounds: 2.51,
+      cross: 47.4,
+      crossRounds: 2.35,
+      riddle: 28.8,
+      riddleRounds: 2.65,
+      easy: 55.6,
+      easyRounds: 2.34,
+      hard: 27.9,
+      hardRounds: 2.6,
+    },
+  },
+  {
+    model: 'Pangu-7B · Cold-Start-SFT',
+    setting: 'Search training',
+    score: 30.3,
+    trials: 3,
+    metrics: { rounds: 1.84 },
+  },
+  {
+    model: 'Pangu-7B · R1-Distill',
+    setting: 'Search training',
+    score: 30.7,
+    trials: 3,
+    metrics: { rounds: 1.77 },
+  },
+  { model: 'DeepDiver-Pangu-7B', setting: 'Search training', score: 38.1, trials: 3, metrics: { rounds: 2.89 } },
+  {
+    model: 'R1-Searcher',
+    score: 13.7,
+    setting: 'English translation · English search',
+    metrics: { queries: 1.9 },
+  },
+  {
+    model: 'DeepResearcher',
+    score: 15.0,
+    setting: 'English translation · English search',
+    metrics: { queries: 7.5 },
+  },
+  {
+    model: 'DeepDiver-Qwen',
+    score: 26.1,
+    setting: 'English translation · English search',
+    metrics: { queries: 14.7 },
+  },
+];
+
+const board: Leaderboard = {
+  benchmark: 'webpuzzle',
+  url: 'https://arxiv.org/abs/2505.24332',
+  feed: 'https://arxiv.org/pdf/2505.24332',
+  terms: 'Results from arXiv:2505.24332.',
+  static: 'paper',
+  headline:
+    'WebPuzzle accuracy on the 275-question evaluation. The original-language runs average three trials. The separate English translation uses the authors’ average of three judges.',
+  parts: {
+    cross: { name: 'Cross-page QA', unit: '%', better: 'higher', group: 'Task' },
+    riddle: { name: 'Open and Wiki riddles', unit: '%', better: 'higher', group: 'Task' },
+    easy: { name: 'Easy and medium', unit: '%', better: 'higher', group: 'Difficulty' },
+    hard: { name: 'Hard and outliers', unit: '%', better: 'higher', group: 'Difficulty' },
+  },
+  stats: {
+    rounds: {
+      name: 'Mean search rounds',
+      unit: 'count',
+      better: 'lower',
+      note: 'A round can involve one to five search queries.',
+    },
+    queries: {
+      name: 'Mean search queries',
+      unit: 'count',
+      better: 'lower',
+      note: 'English translation evaluation only.',
+    },
+    crossRounds: { name: 'Cross-page QA · search rounds', unit: 'count', better: 'lower' },
+    riddleRounds: { name: 'Open and Wiki riddles · search rounds', unit: 'count', better: 'lower' },
+    easyRounds: { name: 'Easy and medium · search rounds', unit: 'count', better: 'lower' },
+    hardRounds: { name: 'Hard and outliers · search rounds', unit: 'count', better: 'lower' },
+  },
+  async fetch() {
+    return paperChartRows(board.feed, 'ea093e633423b5401d14ff569d9242bac3ff28bfac5396c0dba166add8eb919e', rows);
+  },
+};
+export default board;

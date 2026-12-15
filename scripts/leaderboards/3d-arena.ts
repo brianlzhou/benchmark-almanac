@@ -16,6 +16,7 @@ const board:Leaderboard={
   topologyRating: { name: 'Topology', group: 'Dimension' },
 },url:'https://huggingface.co/spaces/3d-arena/3d-arena',feed:API+'?vote_type=all',
   terms:'Public 3D Arena API. The Space repository is MIT-licensed. The almanac credits and links the source.',
+  aliases: { 'SAM-3D-Objects-3DGS': 'sam-3d-objects' },
   async fetch():Promise<LeaderboardRow[]>{
     const all=await readSlice('all');
     const slices:Record<string,Map<string,Entry>>={};

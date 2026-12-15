@@ -1,0 +1,88 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'libero-mor',
+  paper: '2611.28867',
+  terms: 'Results from Table 7, Table 8 of arXiv:2611.28867. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 7 reports success across all 13,200 perturbed episodes per model. Table 6 identifies the LIBERO checkpoints. Retention divides perturbed success by clean success.',
+  parts: {
+    vision: { name: 'Vision' },
+    language: { name: 'Language' },
+    proprioception: { name: 'Proprioception' },
+    action: { name: 'Action' },
+    environment: { name: 'Environment' },
+  },
+  stats: {
+    clean: { name: 'Clean success', unit: '%', better: 'higher' },
+    change: { name: 'Change from clean (percentage points)', unit: 'score', better: 'higher' },
+    retention: { name: 'Retention ratio', unit: '%', better: 'higher' },
+    visionRetention: { name: 'Vision retention ratio', unit: '%', better: 'higher' },
+    languageRetention: { name: 'Language retention ratio', unit: '%', better: 'higher' },
+    proprioceptionRetention: { name: 'Proprioception retention ratio', unit: '%', better: 'higher' },
+    actionRetention: { name: 'Action retention ratio', unit: '%', better: 'higher' },
+    environmentRetention: { name: 'Environment retention ratio', unit: '%', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'A1.T7',
+      digest: '9d4737bc8a096d078967',
+      rows: [1, 2, 3, 4, 5, 6, 7],
+      model: 0,
+      score: 2,
+      figureDigest: '12112dece683e7550409',
+      names: {
+        '1': 'openvla-7b-oft-finetuned-libero-spatial-object-goal-10',
+        '2': 'pi05_libero_pytorch_retry2',
+        '3': 'univla-7b-224-sft-libero',
+        '4': 'GR00T-N1.7-LIBERO',
+        '5': 'avavla-libero-4in1',
+        '6': 'tbdvla_libero',
+        '7': 'CogACT-Libero',
+      },
+      metrics: { clean: 1, change: 3, retention: 4 },
+      supplements: [
+        {
+          anchor: 'A1.T8',
+          digest: '856d32994a3c088c959c',
+          rows: [1, 6, 11, 16, 21, 26, 31],
+          model: 0,
+          metrics: { vision: 2, visionRetention: 3 },
+          figureDigest: '89ba4804460dd6077da8',
+        },
+        {
+          anchor: 'A1.T8',
+          digest: '856d32994a3c088c959c',
+          rows: [2, 7, 12, 17, 22, 27, 32],
+          model: 0,
+          metrics: { language: 2, languageRetention: 3 },
+          figureDigest: '89ba4804460dd6077da8',
+        },
+        {
+          anchor: 'A1.T8',
+          digest: '856d32994a3c088c959c',
+          rows: [3, 8, 13, 18, 23, 28, 33],
+          model: 0,
+          metrics: { proprioception: 2, proprioceptionRetention: 3 },
+          figureDigest: '89ba4804460dd6077da8',
+        },
+        {
+          anchor: 'A1.T8',
+          digest: '856d32994a3c088c959c',
+          rows: [4, 9, 14, 19, 24, 29, 34],
+          model: 0,
+          metrics: { action: 2, actionRetention: 3 },
+          figureDigest: '89ba4804460dd6077da8',
+        },
+        {
+          anchor: 'A1.T8',
+          digest: '856d32994a3c088c959c',
+          rows: [5, 10, 15, 20, 25, 30, 35],
+          model: 0,
+          metrics: { environment: 2, environmentRetention: 3 },
+          figureDigest: '89ba4804460dd6077da8',
+        },
+      ],
+    },
+  ],
+});

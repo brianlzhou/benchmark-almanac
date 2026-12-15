@@ -1,0 +1,50 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'kristeva',
+  paper: '2505.09825',
+  terms: 'Results from Table 2 of arXiv:2505.09825. The paper lists CC BY 4.0.',
+  headline:
+    'Table 2 reports direct-match accuracy in the zero-shot setting. The question types cover literary features, context and reasoning. The comparison excludes the random and human baselines.',
+  parts: {
+    q1FeatureType: { name: 'Q1 Feature Type', unit: '%', better: 'higher' },
+    q2FeatureLocation: { name: 'Q2 Feature Location', unit: '%', better: 'higher' },
+    q3FeatureElements: { name: 'Q3 Feature Elements', unit: '%', better: 'higher' },
+    q7RelevantContextRetrieval: { name: 'Q7 Relevant Context Retrieval', unit: '%', better: 'higher' },
+    nonReasoningMean: { name: 'Non-reasoning mean', unit: '%', better: 'higher' },
+    q4FeaturePurpose: { name: 'Q4 Feature Purpose', unit: '%', better: 'higher' },
+    q5FeatureSignificanceRanking: { name: 'Q5 Feature Significance Ranking', unit: '%', better: 'higher' },
+    q6FeatureSignificanceInference: { name: 'Q6 Feature Significance Inference', unit: '%', better: 'higher' },
+    q8ContextSignificanceRanking: { name: 'Q8 Context Significance Ranking', unit: '%', better: 'higher' },
+    q9ContextSignificanceInference: { name: 'Q9 Context Significance Inference', unit: '%', better: 'higher' },
+    q10FeatureContextMatching: { name: 'Q10 Feature-Context Matching', unit: '%', better: 'higher' },
+    q11FeatureContextReasoning: { name: 'Q11 Feature-Context Reasoning', unit: '%', better: 'higher' },
+    reasoningMean: { name: 'Reasoning mean', unit: '%', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'S3.T2',
+      digest: 'abbec65efe71b2e0a6dd',
+      rows: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+      model: 0,
+      score: 14,
+      figureDigest: '78ebae6c37e843be2ba2',
+      setting: 'Zero-shot',
+      metrics: {
+        q1FeatureType: 1,
+        q2FeatureLocation: 2,
+        q3FeatureElements: 3,
+        q7RelevantContextRetrieval: 4,
+        nonReasoningMean: 5,
+        q4FeaturePurpose: 6,
+        q5FeatureSignificanceRanking: 7,
+        q6FeatureSignificanceInference: 8,
+        q8ContextSignificanceRanking: 9,
+        q9ContextSignificanceInference: 10,
+        q10FeatureContextMatching: 11,
+        q11FeatureContextReasoning: 12,
+        reasoningMean: 13,
+      },
+    },
+  ],
+});

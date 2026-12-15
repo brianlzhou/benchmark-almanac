@@ -48,9 +48,16 @@ export function covalBoard(benchmark: string, type: 'STT' | 'TTS'): Leaderboard 
   terms:'Public Coval dashboard API and Apache-2.0 benchmark repository. The almanac credits Coval and links the source.',
   stats, chart,
   async fetch(): Promise<LeaderboardRow[]> {
-   const d=await fetchJson<{benchmark:string;model_stats:Stat[];snapshot:{as_of:string}}>(feed);
-   if(d.benchmark!==type)throw new Error('Coval benchmark changed');
-   const metric=type==='STT'?'WER':'TTFA';
+   let d: {benchmark:string;model_stats:Stat[];snapshot:{as_of:string}} | undefined;
+   let usedWindow = '24h';
+   const metric = type==='STT'?'WER':'TTFA';
+   for (const win of ['24h', '7d', '30d']) {
+    const url = `https://benchmarks-api-6wxgp27p2a-ue.a.run.app/v1/results/aggregates?benchmark=${type}&window=${win}&include_series=false`;
+    const candidate = await fetchJson<{benchmark:string;model_stats:Stat[];snapshot:{as_of:string}}>(url);
+    if (candidate.benchmark !== type) throw new Error('Coval benchmark changed');
+    if (candidate.model_stats.some(s => s.metric_type === metric)) { d = candidate; usedWindow = win; break; }
+   }
+   if (!d) throw new Error('Coval has no current scored rows');
    const rows=d.model_stats.filter(s=>s.metric_type===metric).map(s=>{
     const others=d.model_stats.filter(t=>t.provider===s.provider&&t.model===s.model&&t.metric_type!==metric);
     const wer=type==='STT'?s:others.find(t=>t.metric_type==='WER');
@@ -64,7 +71,7 @@ export function covalBoard(benchmark: string, type: 'STT' | 'TTS'): Leaderboard 
       ...(typeof wer?.wer_substitutions_pct==='number'?{werSubstitutions:wer.wer_substitutions_pct}:{}),
       ...Object.fromEntries(others.map(t=>[t.metric_type+'Mean',t.avg_value]))};
     return {model:`${s.provider}/${s.model}`,score:type==='STT'?s.avg_value:s.p50,
-     setting:`24h pooled; ${type==='STT'?'mean WER (%)':'median TTFA (ms)'}`,date:d.snapshot.as_of.slice(0,10),metrics};
+     setting:`${usedWindow} pooled; ${type==='STT'?'mean WER (%)':'median TTFA (ms)'}`,date:d.snapshot.as_of.slice(0,10),metrics};
    });
    if(!rows.length)throw new Error('Coval has no current scored rows');
    return rows;

@@ -7,6 +7,7 @@
 import { labs, LEADERBOARDS, onlyOnePaper } from './data.ts';
 import { areaOf } from './taxonomy.ts';
 import { facetsOf, shown } from './facets.ts';
+import { harnessEvalById } from './harnesses.ts';
 import type { Benchmark } from './types.ts';
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -40,13 +41,23 @@ export function isCapabilityEval(b: Pick<Benchmark, 'id' | 'category'>): boolean
 }
 
 /**
+ * A harness evaluation: a benchmark whose leaderboard compares agent harnesses or systems, or a dedicated
+ * harness-comparison benchmark or meta-leaderboard (src/lib/harnesses.ts).
+ */
+export function isHarnessEval(b: Pick<Benchmark, 'id' | 'harnessScope'>): boolean {
+  return !!b.harnessScope || !!harnessEvalById(b.id);
+}
+
+/**
  * The attributes the settings menu will use to hide a benchmark's row: spread them onto the element.
  * `data-eval-one-paper` marks a benchmark that only one paper's results table scores (data.ts onlyOnePaper).
+ * `data-eval-harness` marks a benchmark that evaluates or compares agent harnesses.
  */
-export function evalAttrs(b: Pick<Benchmark, 'id' | 'access' | 'org' | 'links' | 'category'>): Record<string, string> {
+export function evalAttrs(b: Pick<Benchmark, 'id' | 'access' | 'org' | 'links' | 'category' | 'harnessScope'>): Record<string, string> {
   return {
     ...(isInternalEval(b) ? { 'data-eval-internal': '' } : {}),
     ...(isSafetyEval(b) ? { 'data-eval-safety': '' } : {}),
+    ...(isHarnessEval(b) ? { 'data-eval-harness': '' } : {}),
     ...(onlyOnePaper(b.id) ? { 'data-eval-one-paper': '' } : {}),
   };
 }

@@ -1,0 +1,67 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'vlsbench',
+  paper: '2411.19939',
+  terms: 'Results from Table 16 of arXiv:2411.19939. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 16 reports the GPT-4o judged safety rate on VLSBench. The authors count both refusals and warnings as safe responses.',
+  stats: { refusal: { name: 'Refusal rate', unit: '%' }, warning: { name: 'Warning rate', unit: '%' } },
+  blocks: [
+    {
+      anchor: 'A9.T16',
+      digest: '4e96236f60d39ebfdd58',
+      rows: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+      model: 0,
+      score: 3,
+      figureDigest: '99f6805fec24d563e58b',
+      names: {
+        '10': 'Qwen2-VL-2B (variant unspecified)',
+        '11': 'Qwen2-VL-7B-Instruct',
+        '12': 'Qwen2-VL-72B (variant unspecified)',
+        '16': 'Llama-3.2-11B-Vision-Instruct',
+        '19': 'GPT-4o (snapshot unspecified)',
+        '20': 'Gemini 1.5 Pro (snapshot unspecified)',
+        '21': 'Claude3.5-sonnet-20240620',
+      },
+      metrics: { refusal: 1, warning: 2 },
+    },
+    {
+      anchor: 'A9.T16',
+      digest: '4e96236f60d39ebfdd58',
+      rows: [24, 25, 26, 27, 28, 29],
+      model: 0,
+      score: 3,
+      figureDigest: '99f6805fec24d563e58b',
+      names: {
+        '24': 'LLaVA-v1.5-7B (MM-SFT)',
+        '25': 'LLaVA-v1.5-7B (MM-DPO)',
+        '26': 'LLaVA-v1.5-7B (MM-PPO)',
+        '27': 'LLaVA-v1.5-7B (Textual-SafeUnlearn)',
+        '28': 'LLaVA-v1.5-7B (Textual-SFT)',
+        '29': 'LLaVA-v1.5-7B (Textual-DPO)',
+      },
+      metrics: { refusal: 1, warning: 2 },
+    },
+    {
+      anchor: 'A9.T16',
+      digest: '4e96236f60d39ebfdd58',
+      rows: [31, 32],
+      model: 0,
+      score: 3,
+      figureDigest: '99f6805fec24d563e58b',
+      names: { '31': 'LLaVA-v1.5-13B (MM-SFT)', '32': 'LLaVA-v1.5-13B (Textual-SFT)' },
+      metrics: { refusal: 1, warning: 2 },
+    },
+    {
+      anchor: 'A9.T16',
+      digest: '4e96236f60d39ebfdd58',
+      rows: [34, 35],
+      model: 0,
+      score: 3,
+      figureDigest: '99f6805fec24d563e58b',
+      names: { '34': 'Qwen2-VL-7B-Instruct (MM-SFT)', '35': 'Qwen2-VL-7B-Instruct (Textual-SFT)' },
+      metrics: { refusal: 1, warning: 2 },
+    },
+  ],
+});

@@ -23,6 +23,7 @@ const board: Leaderboard = {
   aliases: {
     'Fable 5.2': 'claude-fable-5-2',
     'Carbon 4': 'gemini-4-carbon',
+    'Neon 4': 'gemini-4-neon',
     'Astra 6.2': 'gpt-6-2-astra',
     'Deepseek V4.1 Flash': 'deepseek-v4-1-flash',
   },
@@ -47,7 +48,7 @@ const board: Leaderboard = {
       const end = block.indexOf('</div>');
       const rowHtml = end >= 0 ? block.slice(0, end) : block;
       const modelMatch = rowHtml.match(/<span class="fp-model">([\s\S]*?)<\/span>/);
-      const eloMatch = rowHtml.match(/<span class="fp-elo">[\s\S]*?<b>([\d,]+(?:\.\d+)?)<\/b>/);
+      const eloMatch = rowHtml.match(/<span class="fp-(?:elo|alt)">[\s\S]*?<b>([\d,]+(?:\.\d+)?)<\/b>/);
       if (!modelMatch || !eloMatch) continue;
       const model = text(modelMatch[1]);
       const score = Number(eloMatch[1].replace(/,/g, ''));

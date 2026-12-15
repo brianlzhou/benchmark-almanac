@@ -11,6 +11,7 @@ const board: Leaderboard = {
   benchmark: 'finmaster', url, feed,
   terms: "The leaderboard page gives no separate reuse license. https://jianginsight.github.io/Finmaster_leaderboard/" ,
   aliases: { 'DeepSeek-V3-2503': 'deepseek-v3-mar-2025' },
+  stats: { rank: { name: 'Publisher rank', better: 'lower' } },
   parts: { literacy: 'Financial Literacy', accounting: 'Accounting', auditing: 'Auditing', consulting: 'Consulting' },
   async fetch() {
     const table = tables(await fetchText(feed)).find(t => t[0]?.[0]?.text.includes('Model'));
@@ -24,7 +25,7 @@ const board: Leaderboard = {
       if (c.length !== labels.length || !c[0].text) throw new Error('Invalid FinMaster row');
       return { model: c[0].text, score: pct(2), setting: c[9].text, open: c[8].text === 'open-source',
         link: c[10].html.match(/href="([^"]+)"/)?.[1],
-        metrics: { literacy: pct(4), accounting: pct(5), auditing: pct(6), consulting: pct(7) } };
+        metrics: { rank: Number(c[1].text), literacy: pct(4), accounting: pct(5), auditing: pct(6), consulting: pct(7) } };
     });
   },
 };

@@ -18,7 +18,7 @@ const board: Leaderboard = {
   },
   async fetch() {
     const html = await fetchText(feed);
-    const chart = html.match(/<section id="atlas"[\s\S]*?<\/section>/)?.[0];
+    const chart = html.match(/<section\b[^>]*\bid="atlas"[\s\S]*?<\/section>/)?.[0];
     if (!chart) throw new Error('Missing Exa ATLAS section');
     const chunks = [...html.matchAll(/<script[^>]+src="(\/_next\/static\/chunks\/\d+-[^"]+\.js)"/g)].map(m => m[1]);
     chunks.sort((a,b) => Number(b.includes('/4741-')) - Number(a.includes('/4741-')));

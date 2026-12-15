@@ -1,0 +1,191 @@
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { chartRows as paperChartRows } from '../lib/boards/transcribed-chart.ts';
+
+// TACL 2024 PDF p. 6 (p. 1316), §3.1 Table 3 MWR. Table 1 p. 3 and Table 2 p. 5.
+const rows: LeaderboardRow[] = [
+  {
+    model: 'gpt-4 — edition unspecified',
+    score: 100,
+    setting: 'Greedy decoding · reference group',
+    open: false,
+    metrics: { spider: 79.2, wikiTQ: 56.7, gsm8k: 88.5, svamp: 92.8, mbpp: 74.2, humanEval: 80.5, ds1000: 24.0 },
+  },
+  {
+    model: 'text-davinci-003',
+    score: 95,
+    setting: 'Greedy decoding · reference group',
+    open: false,
+    metrics: { spider: 68.3, wikiTQ: 45.4, gsm8k: 64.1, svamp: 80.7, mbpp: 63.6, humanEval: 52.4, ds1000: 15.3 },
+  },
+  {
+    model: 'gpt-3.5-turbo — edition unspecified',
+    score: 92,
+    setting: 'Greedy decoding · reference group',
+    open: false,
+    metrics: { spider: 72.7, wikiTQ: 38.4, gsm8k: 74.7, svamp: 80.7, mbpp: 66.6, humanEval: 39.0, ds1000: 11.0 },
+  },
+  {
+    model: 'CodeLLaMA-base (34B)',
+    score: 90,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 61.7, wikiTQ: 32.3, gsm8k: 43.6, svamp: 70.7, mbpp: 45.6, humanEval: 44.5, ds1000: 22.4 },
+    params: 34.0,
+  },
+  {
+    model: 'Lemur (70B) base',
+    score: 88,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 68.0, wikiTQ: 44.9, gsm8k: 57.5, svamp: 47.9, mbpp: 51.4, humanEval: 41.5, ds1000: 20.7 },
+    params: 70.0,
+  },
+  {
+    model: 'LLaMA-2 (70B) base',
+    score: 84,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 58.5, wikiTQ: 37.3, gsm8k: 56.0, svamp: 73.9, mbpp: 36.8, humanEval: 28.7, ds1000: 16.9 },
+    params: 70.0,
+  },
+  {
+    model: 'CodeLLaMA (13B) base',
+    score: 86,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 58.5, wikiTQ: 35.6, gsm8k: 30.7, svamp: 64.9, mbpp: 44.0, humanEval: 34.2, ds1000: 18.8 },
+    params: 13.0,
+  },
+  {
+    model: 'StarCoder (15.5B) base',
+    score: 78,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 52.1, wikiTQ: 27.4, gsm8k: 22.1, svamp: 48.8, mbpp: 46.6, humanEval: 34.2, ds1000: 19.8 },
+    params: 15.5,
+  },
+  {
+    model: 'LLaMA-2 (13B) base',
+    score: 59,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 35.7, wikiTQ: 24.6, gsm8k: 26.1, svamp: 58.9, mbpp: 27.0, humanEval: 17.7, ds1000: 9.1 },
+    params: 13.0,
+  },
+  {
+    model: 'Mistral-v0.1 (7B) base',
+    score: 79,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 53.3, wikiTQ: 31.4, gsm8k: 38.4, svamp: 69.4, mbpp: 37.8, humanEval: 25.0, ds1000: 14.1 },
+    params: 7.0,
+  },
+  {
+    model: 'CodeLLaMA-base (7B)',
+    score: 76,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 54.3, wikiTQ: 29.5, gsm8k: 25.5, svamp: 52.8, mbpp: 40.0, humanEval: 31.1, ds1000: 16.0 },
+    params: 7.0,
+  },
+  {
+    model: 'CodeGen2.5-multi (7B) base',
+    score: 71,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 53.8, wikiTQ: 29.6, gsm8k: 14.9, svamp: 43.1, mbpp: 38.2, humanEval: 31.1, ds1000: 16.9 },
+    params: 7.0,
+  },
+  {
+    model: 'SantaCoder (1.3B) base',
+    score: 24,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 19.0, wikiTQ: 11.4, gsm8k: 2.8, svamp: 0.0, mbpp: 26.2, humanEval: 17.7, ds1000: 1.1 },
+  },
+  {
+    model: 'InCoder (1.1B) base',
+    score: 11,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 13.4, wikiTQ: 6.2, gsm8k: 1.0, svamp: 3.5, mbpp: 13.8, humanEval: 8.5, ds1000: 2.9 },
+  },
+  {
+    model: 'Pythia (1.4B) base',
+    score: 6,
+    setting: 'Greedy decoding · base model',
+    open: true,
+    metrics: { spider: 5.7, wikiTQ: 4.4, gsm8k: 1.5, svamp: 9.3, mbpp: 5.8, humanEval: 3.7, ds1000: 1.8 },
+    params: 1.4,
+  },
+];
+
+const board: Leaderboard = {
+  benchmark: 'l2ceval',
+  url: 'https://aclanthology.org/2024.tacl-1.72.pdf',
+  feed: 'https://aclanthology.org/2024.tacl-1.72.pdf',
+  terms: 'The authors publish the seven-task comparison in Table 3 of their 2024 TACL article.',
+  static: 'paper',
+  headline:
+    'The paper reports mean win rate across seven tasks with greedy decoding. Each task compares execution accuracy against the paper’s model pool, counting ties as wins.',
+  aliases: {
+    'LLaMA-2 (13B) base': 'llama-2-13b',
+    'LLaMA-2 (70B) base': 'llama-2-70b',
+    'Mistral-v0.1 (7B) base': 'mistral-7b-v0-1',
+  },
+  parts: {
+    spider: {
+      name: 'Spider (2-shot)',
+      unit: '%',
+      better: 'higher',
+      group: 'Execution accuracy',
+      note: 'The paper compares this percentage across models to calculate mean win rate.',
+    },
+    wikiTQ: {
+      name: 'WikiTQ (2-shot)',
+      unit: '%',
+      better: 'higher',
+      group: 'Execution accuracy',
+      note: 'The paper compares this percentage across models to calculate mean win rate.',
+    },
+    gsm8k: {
+      name: 'GSM8k (8-shot)',
+      unit: '%',
+      better: 'higher',
+      group: 'Execution accuracy',
+      note: 'The paper compares this percentage across models to calculate mean win rate.',
+    },
+    svamp: {
+      name: 'SVAMP (4-shot)',
+      unit: '%',
+      better: 'higher',
+      group: 'Execution accuracy',
+      note: 'The paper compares this percentage across models to calculate mean win rate.',
+    },
+    mbpp: {
+      name: 'MBPP (3-shot)',
+      unit: '%',
+      better: 'higher',
+      group: 'Execution accuracy',
+      note: 'The paper compares this percentage across models to calculate mean win rate.',
+    },
+    humanEval: {
+      name: 'HumanEval (0-shot)',
+      unit: '%',
+      better: 'higher',
+      group: 'Execution accuracy',
+      note: 'The paper compares this percentage across models to calculate mean win rate.',
+    },
+    ds1000: {
+      name: 'DS-1000 (0-shot)',
+      unit: '%',
+      better: 'higher',
+      group: 'Execution accuracy',
+      note: 'The paper compares this percentage across models to calculate mean win rate.',
+    },
+  },
+  async fetch() {
+    return paperChartRows(board.feed, '8e9f59485a6e11e59d84d032a7b6a9842566ff6ad16a629728796f4ee89933b6', rows);
+  },
+};
+export default board;

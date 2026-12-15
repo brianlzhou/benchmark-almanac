@@ -26,7 +26,8 @@ const board: Leaderboard = {
       if (!model || /^(?:baseline random|infoGain oracle)$/i.test(model)) continue;
       const values = row.slice(2, 6).map((cell) => Number(cell.split('±')[0].trim()));
       if (values.length !== 4 || values.some((value) => !Number.isFinite(value))) throw new Error(`Invalid Blicket row: ${row.join('|')}`);
-      const key = model.toLowerCase() === 'gpt-4o' ? 'GPT-4o (snapshot unspecified)' : model.toLowerCase() === 'gpt-4o-mini' ? 'GPT-4o-mini (snapshot unspecified)' : model;
+      // The paper explicitly specifies gpt-4o-2024-08-06 and gpt-4o-mini-2024-07-18 for OpenAI runs.
+      const key = model.toLowerCase() === 'gpt-4o' ? 'gpt-4o-2024-08-06' : model.toLowerCase() === 'gpt-4o-mini' ? 'gpt-4o-mini-2024-07-18' : model;
       const parts = metrics.get(key) ?? {};
       ['disjunctive', 'conjunctive', 'normalizedDisjunctive', 'normalizedConjunctive'].forEach((name, index) => { parts[`${objects}Objects${name[0].toUpperCase()}${name.slice(1)}`] = values[index]; });
       metrics.set(key, parts);

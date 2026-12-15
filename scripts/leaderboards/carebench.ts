@@ -8,7 +8,11 @@ const board: Leaderboard = {
   feed: "https://joinhandshake.com/research/benchmarks/carebench/",
   terms: "Handshake blocks named crawlers in robots.txt. Its website terms apply. The authors license the dataset under CC BY 4.0.",
   async fetch() {
-    const data = jsonAfter<{ defaultMetric: string, models: { label: string, results: { metricKey: string, value: number, lowerBound: number, upperBound: number }[] }[] }>(await fetchText(this.url), '"benchmarkLeaderboard":');
+    const html = await fetchText(this.url);
+    const data = jsonAfter<{ defaultMetric: string, models: { label: string, results: { metricKey: string, value: number, lowerBound: number, upperBound: number }[] }[] }>(
+      html,
+      html.includes('"benchmarkResults":{"benchmarkLeaderboard":') ? '"benchmarkResults":{"benchmarkLeaderboard":' : '"benchmarkLeaderboard":',
+    );
     if (data.defaultMetric !== 'failure' || data.models.length < 5) throw new Error('CAREBench leaderboard changed');
     return data.models.map(({ label, results }) => {
       const result = results.find(r => r.metricKey === 'failure');

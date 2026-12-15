@@ -18,6 +18,9 @@ const board: Leaderboard = {
   feed: FEED,
   terms: "The Space lists mit for its repository. https://huggingface.co/spaces/red-hat-emerging-technologies/coding-agent-leaderboard/blob/main/README.md",
   stats: {
+    maxContextTokens: { name: 'Configured context limit', unit: 'tokens' },
+    completedTrials: { name: 'Completed trials in the run', unit: 'count' },
+    totalTrials: { name: 'Total trials in the run', unit: 'count' },
     n_tasks: { name: 'Tasks', unit: 'count' },
     n_errors: { name: 'Errors', unit: 'count', better: 'lower' },
     score: { name: 'Solved fraction', unit: 'score', better: 'higher', note: 'Fraction of tasks solved, stored from 0 to 1.' },
@@ -47,7 +50,7 @@ const board: Leaderboard = {
     "Qwen3.6-27B-FP8": "qwen3-6-27b"
   },
   async fetch() {
-    const data = parseCsv(await fetchText(FEED)).filter(r => r['benchmark.name'] === 'RH SWE-Bench');
+    const data = parseCsv(await fetchText(FEED)).filter(r => r['benchmark.name'] === 'RH SWE-Bench' && (!r['benchmark.version'] || r['benchmark.version'] === 'v1.0'));
     if (data.length < 11) throw new Error('Expected at least eleven RH SWE-Bench v1 runs');
     return data.map((r): LeaderboardRow => {
       const model = r['model.name'];
@@ -56,9 +59,18 @@ const board: Leaderboard = {
       for (const [k,raw] of Object.entries(r)) {
         if (k.startsWith('metrics.') && raw.trim() && Number.isFinite(Number(raw))) metrics[tokenKeys[k.slice(8)] ?? k.slice(8)] = Number(raw);
       }
-      if (!model || !harness || !Number.isFinite(metrics.score) || !('mean_cost_usd_per_task' in metrics) || !('outputTokens' in metrics)) throw new Error('Missing RH SWE-Bench result for '+model);
-      const setting = [r['configuration.configuration_label'],r['configuration.reasoning_effort'],r['model.precision'],r['harness.skills'] !== '[]' ? r['harness.skills'] : ''].filter(Boolean).join(', ');
-      return {model, harness, setting, score: metrics.score*100, cost: metrics.mean_cost_usd_per_task, tokens: metrics.outputTokens, metrics, open: r['model.is_oss'] === 'True'};
+      // Run totals are not repetitions of each task. Empty CSV cells are unknown.
+      for (const [column, key] of [
+        ['configuration.max_context_tokens', 'maxContextTokens'],
+        ['run.n_completed_trials', 'completedTrials'],
+        ['run.n_total_trials', 'totalTrials'],
+      ]) {
+        const raw = r[column]?.trim();
+        if (raw && /^\d+(?:\.0+)?$/.test(raw) && Number.isSafeInteger(Number(raw))) metrics[key] = Number(raw);
+      }
+      if (!model || !harness || !Number.isFinite(metrics.score)) throw new Error('Missing RH SWE-Bench result for '+model);
+      const setting = [r['configuration.configuration_label'],r['configuration.reasoning_effort'],r['model.precision'],r['harness.skills'] && r['harness.skills'] !== '[]' ? r['harness.skills'] : ''].filter(Boolean).join(', ') || undefined;
+      return {model, harness, setting, score: metrics.score*100, ...(metrics.mean_cost_usd_per_task !== undefined ? { cost: metrics.mean_cost_usd_per_task } : {}), ...(metrics.outputTokens !== undefined ? { tokens: metrics.outputTokens } : {}), metrics, open: r['model.is_oss'] === 'True'};
     });
   },
 };

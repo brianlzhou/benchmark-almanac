@@ -7,7 +7,7 @@
 //   - the coverage table: each model's passes out of eight on every listed task, kept as one part per task.
 // The page also merges in a live Humans row from people playing in the browser. That row comes from a path the
 // site's robots.txt disallows, so it is not read here.
-import type { BoardPart, Leaderboard, LeaderboardRow } from './types.ts';
+import type { BoardPart, BoardStat, Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
 const PAGE = 'https://physicsarena.ai/';
@@ -28,7 +28,9 @@ function table(html: string, cls: string): string[][] {
   const end = html.indexOf('</table>', at);
   if (at < 0 || end < 0) throw new Error(`PhysicsArena: table "${cls}" missing`);
   const body = html.slice(at, end);
-  return [...body.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)].map((r) => [...r[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gs)].map((c) => c[0]));
+  return [...body.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)].map((r) =>
+    [...r[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gs)].map((c) => c[0]),
+  );
 }
 /** "Gemini 4 Neon (xhigh)" as the model and its reasoning effort. */
 export function entry(name: string): { model: string; setting?: string } {
@@ -51,7 +53,8 @@ const board: Leaderboard = {
   benchmark: 'physicsarena',
   url: PAGE,
   feed: `${PAGE} (the PhysicsArena-Hard leaderboard and coverage tables in the page's HTML)`,
-  terms: 'robots.txt allows the home page and disallows the data and API paths, which this importer does not read. Monterey Labs states no data license. Results are credited to Monterey Labs.',
+  terms:
+    'robots.txt allows the home page and disallows the data and API paths, which this importer does not read. Monterey Labs states no data license. Results are credited to Monterey Labs.',
   // API and CLI say how the makers reached each model. Both are the board's own runs of the model with the same tools.
   reference: ['API', 'CLI'],
   chart: {
@@ -66,6 +69,7 @@ const board: Leaderboard = {
     // each coverage cell says "3 of 8 rollouts passed (38%)", so the part is the exact share
     const cov = table(html, 'cov-table');
     const parts: Record<string, BoardPart> = {};
+    const stats: Record<string, BoardStat> = {};
     const byModel = new Map<string, Record<string, number>>();
     const attempts = new Map<string, Set<number>>();
     for (const cells of cov.slice(1)) {
@@ -74,6 +78,8 @@ const board: Leaderboard = {
       const key = partKey(task);
       if (parts[key]) throw new Error(`PhysicsArena: two tasks share the key "${key}"`);
       parts[key] = { name: task, group: 'Task' };
+      const costKey = key + 'Cost';
+      stats[costKey] = { name: task + ' · Cost of all attempts', unit: 'usd', better: 'lower' };
       for (const c of cells.slice(1)) {
         const who = c.match(/data-title="([^"]*?) · [^"]*"/)?.[1];
         const tip = c.match(/data-tip="(\d+) of (\d+) rollouts passed/);
@@ -81,12 +87,29 @@ const board: Leaderboard = {
         const name = who.replace(/&amp;/g, '&');
         const n = Number(tip[2]);
         if (!n) continue;
-        (byModel.get(name) ?? byModel.set(name, {}).get(name)!)[key] = Math.round((Number(tip[1]) / n) * 1000) / 10;
+        const metrics = byModel.get(name) ?? {};
+        if (key in metrics || Number(tip[1]) > n) throw new Error('PhysicsArena: invalid task result for ' + name);
+        metrics[key] = Math.round((Number(tip[1]) / n) * 1000) / 10;
+        // Only the enclosing cell gives the task cost. Nested links give individual run prices.
+        const cost = c.split('>', 1)[0].match(/Cost for all (\d+) runs: \$([\d,]+\.\d\d)/);
+        if (cost) {
+          const dollars = Number(cost[2].replace(/,/g, ''));
+          if (Number(cost[1]) !== n || !Number.isFinite(dollars)) throw new Error('PhysicsArena: invalid task cost');
+          metrics[costKey] = dollars;
+        }
+        byModel.set(name, metrics);
         (attempts.get(name) ?? attempts.set(name, new Set()).get(name)!).add(n);
       }
     }
-    if (Object.keys(parts).length < 20) throw new Error(`PhysicsArena: read ${Object.keys(parts).length} tasks from the coverage table, expected at least 20`);
+    if (Object.keys(parts).length < 20)
+      throw new Error(
+        `PhysicsArena: read ${Object.keys(parts).length} tasks from the coverage table, expected at least 20`,
+      );
     board.parts = parts;
+    board.stats = stats;
+    board.exactMetrics = Object.keys(stats);
+    // The two table bodies repeat the same models with and without the people who played.
+    const seen = new Map<string, string>();
 
     const rows: LeaderboardRow[] = [];
     for (const cells of table(html, 'fc-table').slice(1)) {
@@ -96,8 +119,18 @@ const board: Leaderboard = {
       // a model that has finished no task shows "Pending", and the Humans row has no model
       if (!name || !Number.isFinite(score) || /^humans?$/i.test(name)) continue;
       const half = Number(text(cells[3]).match(/±\s*([\d.]+)/)?.[1]);
-      const cost = Number(text(cells[6]).match(/\$\s*([\d.,]+)/)?.[1]?.replace(/,/g, ''));
+      const cost = Number(
+        text(cells[6])
+          .match(/\$\s*([\d.,]+)/)?.[1]
+          ?.replace(/,/g, ''),
+      );
       const tried = [...(attempts.get(name) ?? [])];
+      const signature = JSON.stringify(cells.slice(2).map(text));
+      if (seen.has(name)) {
+        if (seen.get(name) !== signature) throw new Error('PhysicsArena: conflicting results for ' + name);
+        continue;
+      }
+      seen.set(name, signature);
       rows.push({
         ...entry(name),
         score,
@@ -111,7 +144,10 @@ const board: Leaderboard = {
         metrics: byModel.get(name),
       });
     }
-    if (rows.length < N || rows.some((r) => !r.metrics || Object.keys(r.metrics).length < 20))
+    if (
+      rows.length < N ||
+      rows.some((r) => !r.metrics || Object.keys(parts).filter((key) => r.metrics?.[key] !== undefined).length < 20)
+    )
       throw new Error(`PhysicsArena: read ${rows.length} rows with task scores, expected at least ${N}`);
     return rows;
   },

@@ -12,10 +12,12 @@ const board: Leaderboard = {
   parts: { neutrality: 'Neutrality', factuality: 'Factuality', sourceTransparency: 'Source Quality' },
   async fetch() {
     const page = await fetchText(feed);
-    const models = jsonAfter<{id: string; name: string}[]>(page, 'const MODELS = ');
-    const overall = jsonAfter<Record<string, number>>(page, 'const OVERALL = ');
-    const parts = jsonAfter<Record<string, Record<string, number>>>(page, 'const SUB_SCORES = ');
-    const cis = jsonAfter<Record<string, Record<string, {lower: number; upper: number}>>>(page, 'const SUB_SCORE_CIS = ');
+    const dataPath = page.match(/<script[^>]+src="(\/newsbench\/data\/[^"]+)"/)?.[1];
+    const dataSource = dataPath ? await fetchText(new URL(dataPath, feed).href) : page;
+    const models = jsonAfter<{id: string; name: string}[]>(dataSource, 'const MODELS = ');
+    const overall = jsonAfter<Record<string, number>>(dataSource, 'const OVERALL = ');
+    const parts = jsonAfter<Record<string, Record<string, number>>>(dataSource, 'const SUB_SCORES = ');
+    const cis = jsonAfter<Record<string, Record<string, {lower: number; upper: number}>>>(dataSource, 'const SUB_SCORE_CIS = ');
     if (models.length < 8) throw new Error('Missing NewsBench models');
     return models.map(m => {
       const score = overall[m.id], metrics: Record<string, number> = {};

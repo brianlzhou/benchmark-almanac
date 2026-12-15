@@ -1,0 +1,60 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'rabench-rewardanything',
+  paper: '2506.03637',
+  terms: 'Results from Table 3 of arXiv:2506.03637. The paper lists CC BY 4.0.',
+  headline:
+    'Table 3 reports pairwise ranking accuracy for RABench. Domain and principle scores use the same units. Kendall’s τ and NDCG retain the scales shown in the paper.',
+  parts: {
+    chat: { name: 'Chat', unit: '%', better: 'higher', group: 'Domain' },
+    code: { name: 'Code', unit: '%', better: 'higher', group: 'Domain' },
+    safety: { name: 'Safety', unit: '%', better: 'higher', group: 'Domain' },
+    math: { name: 'Math', unit: '%', better: 'higher', group: 'Domain' },
+    content: { name: 'Content', unit: '%', better: 'higher', group: 'Principle category' },
+    logic: { name: 'Logic', unit: '%', better: 'higher', group: 'Principle category' },
+    tone: { name: 'Tone', unit: '%', better: 'higher', group: 'Principle category' },
+    style: { name: 'Style', unit: '%', better: 'higher', group: 'Principle category' },
+    structure: { name: 'Structure', unit: '%', better: 'higher', group: 'Principle category' },
+  },
+  stats: {
+    kendall: { name: 'Kendall’s τ', unit: 'score', better: 'higher' },
+    ndcg: { name: 'NDCG', unit: 'score', better: 'higher' },
+    variance: { name: 'Score variance', unit: 'score' },
+  },
+  blocks: [
+    {
+      anchor: 'S6.T3',
+      digest: '806514f503dd0ddc7ffb',
+      rows: [3, 4, 5, 7, 8, 9, 10, 11, 12],
+      model: 0,
+      score: 10,
+      figureDigest: '9d24e96f7a260c3c8d66',
+      settings: {
+        '3': 'Pointwise scoring',
+        '4': 'Pointwise scoring',
+        '5': 'Pointwise scoring',
+        '7': 'Listwise ranking',
+        '8': 'Listwise ranking',
+        '9': 'Listwise ranking',
+        '10': 'Listwise ranking',
+        '11': 'Listwise ranking',
+        '12': 'Listwise ranking',
+      },
+      metrics: {
+        chat: 1,
+        code: 2,
+        safety: 3,
+        math: 4,
+        content: 5,
+        logic: 6,
+        tone: 7,
+        style: 8,
+        structure: 9,
+        kendall: 11,
+        ndcg: 12,
+        variance: 13,
+      },
+    },
+  ],
+});

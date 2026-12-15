@@ -14,6 +14,7 @@ const board: Leaderboard = {
     "antsenseAttentionShiftProbe": "Antsense attention shift probe",
     "antsenseAttentionFilterProbe": "Antsense attention filter probe",
     "antsenseAttentionAlertProbe": "Antsense attention alert probe",
+    "antsenseAttentionMulticalcProbe": "Antsense attention multicalc probe",
   },
   fetch: () =>
     kaggleRows(OWNER, SLUG, "(Overall)", 100, {
@@ -21,6 +22,7 @@ const board: Leaderboard = {
       "antsenseAttentionShiftProbe": { task: "antsense_attention_shift_probe", scale: 100 },
       "antsenseAttentionFilterProbe": { task: "antsense_attention_filter_probe", scale: 100 },
       "antsenseAttentionAlertProbe": { task: "antsense_attention_alert_probe", scale: 100 },
+      "antsenseAttentionMulticalcProbe": { task: "antsense_attention_multicalc_probe", scale: 100 },
     }),
 };
 export default board;

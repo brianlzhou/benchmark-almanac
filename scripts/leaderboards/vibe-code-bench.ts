@@ -5,7 +5,7 @@ import { VALS_ALIASES, VALS_LATENCY_CHART, VALS_TERMS, valsPage } from './vals-i
 
 import { VALS_DETAILS_STATS, valsDetails } from '../lib/boards/vals-details.ts';
 
-const SLUG = 'vibe-code';
+const SLUG = 'vibe-code-v1-1';
 
 const board: Leaderboard = {
   benchmark: 'vibe-code-bench',

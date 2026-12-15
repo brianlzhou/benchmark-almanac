@@ -1,0 +1,81 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'uda-benchmark',
+  paper: '2406.15187',
+  terms:
+    'Results from Table 11, Table 17 of arXiv:2406.15187. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 11 reports the average end-to-end score across six datasets. The paper defines its evaluation set as 2,503 pairs from 1,201 PDFs. Table 17 uses an LLM to grade four datasets again.',
+  parts: {
+    finHybrid: { name: 'FinHybrid', unit: 'score', better: 'higher', group: 'Dataset' },
+    tatHybrid: { name: 'TatHybrid', unit: 'score', better: 'higher', group: 'Dataset' },
+    paperTab: { name: 'PaperTab', unit: 'score', better: 'higher', group: 'Dataset' },
+    paperText: { name: 'PaperText', unit: 'score', better: 'higher', group: 'Dataset' },
+    fetaTab: { name: 'FetaTab', unit: 'score', better: 'higher', group: 'Dataset' },
+    nqText: { name: 'NqText', unit: 'score', better: 'higher', group: 'Dataset' },
+    paperTabWithLLMGrader: { name: 'PaperTab with LLM grader', unit: 'score', better: 'higher', group: 'Alternate grading' },
+    paperTextWithLLMGrader: {
+      name: 'PaperText with LLM grader',
+      unit: 'score',
+      better: 'higher',
+      group: 'Alternate grading',
+    },
+    fetaTabWithLLMGrader: { name: 'FetaTab with LLM grader', unit: 'score', better: 'higher', group: 'Alternate grading' },
+    nqTextWithLLMGrader: { name: 'NqText with LLM grader', unit: 'score', better: 'higher', group: 'Alternate grading' },
+  },
+  stats: { altAvg: { name: 'Average with LLM grader', unit: 'score', better: 'higher' } },
+  blocks: [
+    {
+      anchor: 'S4.T11',
+      digest: '37cc37fb6f3b1e8c89e6',
+      rows: [1, 2, 3, 4, 5, 6, 7, 8],
+      model: 0,
+      score: 1,
+      figureDigest: 'b4fba0d445a2e9858ded',
+      names: {
+        '1': 'gpt-4-1106-preview',
+        '2': 'Llama-3-70B-Instruct',
+        '3': 'GPT-3.5 (snapshot unspecified)',
+        '4': 'Qwen1.5-32B-Chat',
+        '5': 'Llama-3-8B-Instruct',
+        '6': 'Mixtral-8x7B-Instruct-v0.1',
+        '7': 'Qwen1.5-7B-Chat',
+        '8': 'Mistral-7B-Instruct-v0.2',
+      },
+      setting: 'RAG, text-embedding-3-large, paper evaluation set (2,503 pairs)',
+      weightRows: { '1': false, '2': true, '3': false, '4': true, '5': true, '6': true, '7': true, '8': true },
+      parameterCounts: { '2': 70, '4': 32, '5': 8, '7': 7, '8': 7 },
+      metrics: { finHybrid: 2, tatHybrid: 3, paperTab: 4, paperText: 5, fetaTab: 6, nqText: 7 },
+      supplements: [
+        {
+          anchor: 'A2.T17',
+          digest: '1488cd9c58e1dd1577a0',
+          rows: [1, 3, 2, 6, 5, 4, 8, 7],
+          model: 0,
+          metrics: {
+            paperTabWithLLMGrader: 4,
+            paperTextWithLLMGrader: 5,
+            fetaTabWithLLMGrader: 6,
+            nqTextWithLLMGrader: 7,
+            altAvg: 1,
+          },
+          figureDigest: '2d903ae61d2b371e8b25',
+        },
+      ],
+    },
+    {
+      anchor: 'S4.T11',
+      digest: '37cc37fb6f3b1e8c89e6',
+      rows: [9, 10],
+      model: 0,
+      score: 1,
+      figureDigest: 'b4fba0d445a2e9858ded',
+      names: { '9': 'Llama-3-8B-Instruct', '10': 'gpt-4-1106-preview' },
+      setting: 'No RAG, paper evaluation set (2,503 pairs)',
+      weightRows: { '9': true, '10': false },
+      parameterCounts: { '9': 8 },
+      metrics: { finHybrid: 2, tatHybrid: 3, paperTab: 4, paperText: 5, fetaTab: 6, nqText: 7 },
+    },
+  ],
+});

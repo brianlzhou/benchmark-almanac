@@ -37,7 +37,7 @@ const id = `dd-${filterKey}`;
 ---
 
 <div class:list={['dd', { wide }]} data-dd data-view-only={viewOnly ? '' : undefined}>
-  <select class="dd-native" aria-hidden="true" tabindex="-1" multiple={multiple} {...{ [`data-${filterKey}`]: '' }}>
+  <select class="dd-native" aria-hidden="true" tabindex="-1" multiple={multiple ? true : undefined} {...{ [`data-${filterKey}`]: '' }}>
     {pickable.map((o) => <option value={o.value} selected={!multiple && o === first}>{o.label}</option>)}
   </select>
   <button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false" aria-controls={`${id}-list`} aria-label={label}>

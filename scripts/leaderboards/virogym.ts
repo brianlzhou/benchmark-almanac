@@ -30,6 +30,9 @@ const board: Leaderboard = {
       (g) => g.length >= 25 && g[0]?.some((c) => /DMS/.test(c)) && g[0]?.some((c) => /GISAID/.test(c)) && g[1]?.[0] === 'Model Name',
     );
     if (!tbl) throw new Error('ViroGym full 25-model summary table not found');
+    if (tbl[1].join('|') !== 'Model Name|Recall|Std.|Spearman|Std.|Spearman|Std.|Recall|Spearman') {
+      throw new Error('Unexpected ViroGym spread columns');
+    }
 
     const rows: LeaderboardRow[] = [];
     for (const r of tbl.slice(2)) {
@@ -40,11 +43,19 @@ const board: Leaderboard = {
       const gisaidRecall = numberCell(r[7] ?? '');
       const gisaidSpearman = numberCell(r[8] ?? '');
       if (!model || !Number.isFinite(dmsSpearman) || !Number.isFinite(neutSpearman) || !Number.isFinite(gisaidSpearman)) continue;
+      // Standard deviations are reported for three individual metrics only.
+      const [dmsRecallStd, dmsSpearmanStd, neutralizationSpearmanStd] = [2, 4, 6].map(i => {
+        if (!/^\d+(?:\.\d+)?$/.test(r[i] ?? '')) throw new Error('Invalid ViroGym standard deviation');
+        return Number(r[i]);
+      });
 
       rows.push({
         model,
         score: r4((dmsSpearman + neutSpearman + gisaidSpearman) / 3),
         metrics: {
+          dmsRecallStd,
+          dmsSpearmanStd,
+          neutralizationSpearmanStd,
           dmsSpearman,
           ...(Number.isFinite(dmsRecall) ? { dmsRecall } : {}),
           neutralizationSpearman: neutSpearman,

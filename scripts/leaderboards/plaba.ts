@@ -23,7 +23,10 @@ const board: Leaderboard = {
       if (at < 0) continue;
       const values = cells.slice(at + 1, at + 7).map(x => x.split('/').map(Number).reduce((a, b) => a + b, 0) / x.split('/').length);
       if (values.length !== 6 || values.some(n => !Number.isFinite(n))) continue;
-      rows.push({ model, trials: cells[at + 1].includes('/') ? 3 : undefined, score: values[5], metrics: { rouge1: values[0], rouge2: values[1], rougeL: values[2], bleu4: values[3], bertScoreF1: values[4] } });
+      // Methods explicitly specify: In our experiments, we use the T5-Base model.
+      const mapped = model === 'T5' || model === 'T5-No-Fine-Tune' ? 'T5-Base' : model;
+      const setting = model === 'T5' ? 'fine-tuned' : model === 'T5-No-Fine-Tune' ? 'no fine-tune' : undefined;
+      rows.push({ model: mapped, setting, trials: cells[at + 1].includes('/') ? 3 : undefined, score: values[5], metrics: { rouge1: values[0], rouge2: values[1], rougeL: values[2], bleu4: values[3], bertScoreF1: values[4] } });
     }
     if (rows.length !== 6) throw new Error(`Expected six PLABA rows, got ${rows.length}`);
     return rows;

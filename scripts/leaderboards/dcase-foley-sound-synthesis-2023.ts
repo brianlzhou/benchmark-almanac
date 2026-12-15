@@ -10,7 +10,15 @@ const board: Leaderboard = {
   terms: "The organizers publish the scores. The results page names no license for score reuse. https://dcase.community/challenge2023/task-foley-sound-synthesis-results DCASE robots.txt permits the results path.",
   stats: { audioQuality: { name: 'Audio quality', unit: 'score', better: 'higher' }, categoryFit: { name: 'Category fit', unit: 'score', better: 'higher' }, diversity: { name: 'Diversity', unit: 'score', better: 'higher' }, fad: { name: 'Fréchet Audio Distance', unit: 'score', better: 'lower' } },
   async fetch() {
-    const all = tables(await fetchText(this.url));
+    const html = await fetchText(this.url);
+    const reports = new Map<string, string>();
+    // The table carries a report key. The panel with that heading ID holds the PDF.
+    for (const panel of html.split(/(?=<div\b[^>]*\bid="heading-)/i)) {
+      const key = panel.match(/^<div\b[^>]*\bid="heading-([^"]+)"/i)?.[1];
+      const pdf = panel.match(/href="(\.\.\/documents\/challenge2023\/technical_reports\/[^"]+\.pdf)"/i)?.[1];
+      if (key && pdf) reports.set(key, new URL(pdf, this.url).href);
+    }
+    const all = tables(html);
     const judged = all.filter(t => t[0]?.some(c => c.text.startsWith('Weighted Average Score')));
     const screened = all.filter(t => t[1]?.some(c => c.text === 'Average FAD'));
     if (judged.length !== 2 || screened.length !== 2) throw new Error('DCASE tracks changed');
@@ -27,7 +35,7 @@ const board: Leaderboard = {
         const fad = screened[i].find(row => row[1]?.text === r[1].text);
         if (fad?.[6]?.text) metrics.fad = Number(fad[6].text);
         if (!r[4].text || !Object.values(metrics).every(Number.isFinite) || !Number.isFinite(Number(r[4].text))) throw new Error('Invalid listener rating');
-        return {model:r[1].text,setting:i === 0 ? 'Track A' : 'Track B',score:Number(r[4].text),verified:Boolean(r[3]?.text.trim()),metrics};
+        return {model:r[1].text,link:reports.get(r[2].text),setting:i === 0 ? 'Track A' : 'Track B',score:Number(r[4].text),verified:Boolean(r[3]?.text.trim()),metrics};
       });
     });
   },

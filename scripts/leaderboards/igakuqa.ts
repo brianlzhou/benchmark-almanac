@@ -1,0 +1,143 @@
+import type { Leaderboard } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
+
+// PDF p. 7 Table 1, 2018–2022 only, columns Req., Gen., P. and Total. §2.2 pp. 3–4 and model details p. 4.
+const rows: PaperComponents[] = [
+  {
+    model: 'gpt-3.5-turbo (IgakuQA, snapshot unspecified)',
+    metrics: {
+      req2018: 123,
+      gen2018: 143,
+      prohibited2018: 1,
+      req2019: 100,
+      gen2019: 150,
+      prohibited2019: 5,
+      req2020: 118,
+      gen2020: 148,
+      prohibited2020: 2,
+      req2021: 143,
+      gen2021: 154,
+      prohibited2021: 3,
+      req2022: 124,
+      gen2022: 163,
+      prohibited2022: 2,
+    },
+    setting: 'Japanese, three examples from 2006, 2018–2022 exams',
+  },
+  {
+    model: 'gpt-3.5-turbo (IgakuQA, snapshot unspecified)',
+    metrics: {
+      req2018: 123,
+      gen2018: 158,
+      prohibited2018: 2,
+      req2019: 117,
+      gen2019: 157,
+      prohibited2019: 3,
+      req2020: 116,
+      gen2020: 147,
+      prohibited2020: 2,
+      req2021: 110,
+      gen2021: 167,
+      prohibited2021: 0,
+      req2022: 140,
+      gen2022: 187,
+      prohibited2022: 1,
+    },
+    setting: 'English translation, three examples from 2006, 2018–2022 exams',
+  },
+  {
+    model: 'GPT-3 (IgakuQA, text-davici-003 as printed)',
+    metrics: {
+      req2018: 105,
+      gen2018: 104,
+      prohibited2018: 5,
+      req2019: 93,
+      gen2019: 117,
+      prohibited2019: 5,
+      req2020: 97,
+      gen2020: 111,
+      prohibited2020: 4,
+      req2021: 94,
+      gen2021: 109,
+      prohibited2021: 3,
+      req2022: 106,
+      gen2022: 111,
+      prohibited2022: 6,
+    },
+    setting: 'Japanese, three examples from 2006, 2018–2022 exams',
+  },
+  {
+    model: 'GPT-4 (IgakuQA, snapshot unspecified)',
+    metrics: {
+      req2018: 161,
+      gen2018: 221,
+      prohibited2018: 0,
+      req2019: 170,
+      gen2019: 215,
+      prohibited2019: 1,
+      req2020: 168,
+      gen2020: 219,
+      prohibited2020: 0,
+      req2021: 173,
+      gen2021: 225,
+      prohibited2021: 0,
+      req2022: 164,
+      gen2022: 228,
+      prohibited2022: 1,
+    },
+    setting: 'Japanese, three examples from 2006, 2018–2022 exams',
+  },
+];
+
+const board: Leaderboard = {
+  benchmark: 'igakuqa',
+  url: 'https://arxiv.org/abs/2303.18027',
+  feed: 'https://arxiv.org/pdf/2303.18027',
+  terms: 'Results from arXiv:2303.18027.',
+  static: 'paper',
+  headline:
+    'We divide total required and general points earned on the 2018–2022 exams by the 2,485 available points and express the result as a percentage. Prohibited choices are reported separately.',
+  parts: {
+    req2018: { name: '2018 required points (of 200)', unit: 'score', better: 'higher', group: 'Exam points' },
+    gen2018: { name: '2018 general points (of 299)', unit: 'score', better: 'higher', group: 'Exam points' },
+    req2019: { name: '2019 required points (of 200)', unit: 'score', better: 'higher', group: 'Exam points' },
+    gen2019: { name: '2019 general points (of 296)', unit: 'score', better: 'higher', group: 'Exam points' },
+    req2020: { name: '2020 required points (of 197)', unit: 'score', better: 'higher', group: 'Exam points' },
+    gen2020: { name: '2020 general points (of 299)', unit: 'score', better: 'higher', group: 'Exam points' },
+    req2021: { name: '2021 required points (of 200)', unit: 'score', better: 'higher', group: 'Exam points' },
+    gen2021: { name: '2021 general points (of 300)', unit: 'score', better: 'higher', group: 'Exam points' },
+    req2022: { name: '2022 required points (of 197)', unit: 'score', better: 'higher', group: 'Exam points' },
+    gen2022: { name: '2022 general points (of 297)', unit: 'score', better: 'higher', group: 'Exam points' },
+  },
+  stats: {
+    prohibited2018: { name: '2018 prohibited choices (of 33)', unit: 'count', better: 'lower' },
+    prohibited2019: { name: '2019 prohibited choices (of 40)', unit: 'count', better: 'lower' },
+    prohibited2020: { name: '2020 prohibited choices (of 26)', unit: 'count', better: 'lower' },
+    prohibited2021: { name: '2021 prohibited choices (of 26)', unit: 'count', better: 'lower' },
+    prohibited2022: { name: '2022 prohibited choices (of 26)', unit: 'count', better: 'lower' },
+  },
+  async fetch() {
+    return paperChartRows(
+      board.feed,
+      '25ec77b0afde8cf643d28473101a12abb8fe3ebfd6c9ab7a3f7740ed7c34a161',
+      completePaperScores(rows, {
+        kind: 'rate',
+        keys: [
+          'req2018',
+          'gen2018',
+          'req2019',
+          'gen2019',
+          'req2020',
+          'gen2020',
+          'req2021',
+          'gen2021',
+          'req2022',
+          'gen2022',
+        ],
+        denominator: 2485,
+      }),
+    );
+  },
+};
+export default board;

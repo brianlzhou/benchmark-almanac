@@ -36,13 +36,17 @@ const board: Leaderboard = {
     const rows: LeaderboardRow[] = [];
     {
       const t = data[0];
-      if (!t || !new RegExp("Mean", "i").test(t.slice(0, 1).flat().join(" | "))) throw new Error("Results table changed");
+      if (t?.[0]?.[0] !== "Model" || t[0].length !== 14 || t[0][13] !== "Mean") throw new Error("Total table changed");
       for (const r of t.slice(1)) {
         const value = numeric(r[13]);
         let model = clean(r[0] ?? "");
+        if (/^internvl2-8b-mpo(?:-cot)?$/i.test(model) && (r.length !== 14 || value === undefined)) {
+          throw new Error("Incomplete InternVL2 total row");
+        }
         if (!model || value === undefined || /^(?:human(?: performance)?|random(?: chance)?|majority|oracle)$/i.test(model)) continue;
         const row: LeaderboardRow = { model: identity(model), score: value * 1 };
-        row.setting = "Total: Image + Video";
+        // The base and CoT names resolve to one registry ID. Preserve this table's printed variant.
+        row.setting = /^internvl2-8b-mpo-cot$/i.test(model) ? "Total: Image + Video / CoT" : "Total: Image + Video";
         row.metrics = {};
         { const n = numeric(r[1]); if (n !== undefined) row.metrics["boundary"] = n; }
         { const n = numeric(r[2]); if (n !== undefined) row.metrics["continuity"] = n; }

@@ -1,5 +1,5 @@
 // LongBench-Cite evaluates fine-grained sentence-level citation quality in long-context question answering.
-// Table 4 of arXiv:2409.02897 (LongCite) reports average Citation F1 (%), citation length, and five dataset F1 splits.
+// Table 2 of arXiv:2409.02897 (LongCite) reports average Citation F1 (%), citation length, and five dataset F1 splits.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
 import { paperTables, grid, checked } from '../lib/boards/arxiv-span-tables.ts';
@@ -17,7 +17,7 @@ const board: Leaderboard = {
   static: 'paper',
   url: 'https://github.com/THUDM/LongCite',
   feed,
-  terms: 'The authors publish Table 4 on arXiv. https://arxiv.org/abs/2409.02897',
+  terms: 'The authors publish Table 2 on arXiv. https://arxiv.org/abs/2409.02897',
   aliases: {
     'GPT-4o': 'gpt-4o-may-2024',
     'Claude-3-sonnet': 'claude-3-sonnet',
@@ -40,18 +40,23 @@ const board: Leaderboard = {
   async fetch() {
     const html = await paperHtml(feed);
     const tables = paperTables(html).map(grid);
-    const t4 = tables.find((t) =>
+    const t2 = tables.find((t) =>
       t[0]?.some((c) => /Longbench-Chat/i.test(c)) &&
       t[0]?.some((c) => /GovReport/i.test(c)) &&
       t[1]?.includes('CL') &&
       t[1]?.includes('F1'),
     );
-    if (!t4) throw new Error('Missing LongBench-Cite Table 4');
+    if (!t2) throw new Error('Missing LongBench-Cite Table 2');
 
     const rows: LeaderboardRow[] = [];
-    for (const cells of t4.slice(2)) {
+    let open: boolean | undefined;
+    for (const cells of t2.slice(2)) {
       const model = (cells[0] ?? '').replace(/\s+/g, ' ').trim();
-      if (!model || model === (cells[1] ?? '').trim()) continue;
+      if (model && model === (cells[1] ?? '').trim()) {
+        open = model === 'Open-source models' ? true : undefined;
+        continue;
+      }
+      if (!model) continue;
       if (cells.length < 18) continue;
       const score = compactNum(cells[1] ?? '');
       if (!Number.isFinite(score)) continue;
@@ -69,7 +74,7 @@ const board: Leaderboard = {
         const n = compactNum(v);
         if (Number.isFinite(n)) metrics[k] = n;
       }
-      rows.push({ model, score, metrics });
+      rows.push({ model, score, ...(open !== undefined ? { open } : {}), metrics });
     }
     return checked(rows, 9);
   },

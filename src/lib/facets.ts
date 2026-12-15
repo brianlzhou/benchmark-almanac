@@ -3,7 +3,7 @@
 // used standard where one exists. Pages read them through this file: names for values, the row attributes the
 // filter script matches, the words the search box matches, and the saved views (data/views.json).
 import codebook from '../../data/facets-codebook.json';
-import facetsJson from '../../data/facets.json';
+import facetsText from '../../data/facets.json?raw';
 import viewsJson from '../../data/views.json';
 
 export type FacetKey = 'construct' | 'risk' | 'propensity' | 'subject' | 'language' | 'input' | 'output' | 'interaction' | 'environment' | 'source' | 'refresh' | 'runner' | 'basis';
@@ -56,12 +56,17 @@ const BY_KEY = new Map(FACETS.map((f) => [f.key, f]));
 const VALUE = new Map(FACETS.flatMap((f) => (f.values ?? []).map((v) => [`${f.key}:${v.id}`, v] as const)));
 const FACT_VALUE = new Map(FACTS.flatMap((f) => f.values.map((v) => [`${f.key}:${v.id}`, v] as const)));
 
-const TAGGED = (facetsJson as { benchmarks: Record<string, BenchFacets> }).benchmarks;
+// Parse the validated data once without building a TypeScript type for every benchmark ID.
+const facets: {
+  benchmarks: Record<string, BenchFacets>;
+  agreement?: { n: number; facets: Record<string, { alpha: number; exact: number; n: number }> };
+} = JSON.parse(facetsText);
+const TAGGED = facets.benchmarks;
 /** A benchmark's facet values, or undefined while it is not tagged yet. */
 export const facetsOf = (id: string): BenchFacets | undefined => TAGGED[id];
 export const taggedCount = Object.keys(TAGGED).length;
 /** Agreement between Codex and a blind second tagger on a random sample, per facet (Krippendorff's alpha). */
-export const AGREEMENT = (facetsJson as { agreement?: { n: number; facets: Record<string, { alpha: number; exact: number; n: number }> } }).agreement;
+export const AGREEMENT = facets.agreement;
 /**
  * Whether readers see a facet: its agreement in the blind check reached 0.667 (the usual floor for tentative use),
  * or the check had too few benchmarks to judge it. A facet below that stays in the data but out of filters and pages.

@@ -1,0 +1,92 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'indimathbench',
+  paper: '2512.00997',
+  terms: 'Results from Table 7, Table 5, Table 6 of arXiv:2512.00997. The paper lists CC BY 4.0.',
+  headline:
+    'Table 7 reports theorem proving pass@1 as Lean-verified proofs out of 312 problems. The displayed percentage uses this fraction. Tables 5 and 6 report autoformalization separately for the same model labels.',
+  stats: {
+    verified: { name: 'Lean-verified proofs', unit: 'count', better: 'higher' },
+    problems: { name: 'Problems evaluated', unit: 'count' },
+    beqIntern: { name: 'Autoformalization BEq, InternLM2-7B at 16', unit: 'count', better: 'higher' },
+    beqClaude: { name: 'Autoformalization BEq, Claude Sonnet 4 at 1', unit: 'count', better: 'higher' },
+    gtedMean: { name: 'Autoformalization mean GTED', unit: 'score', better: 'higher' },
+    gtedOver: { name: 'Autoformalizations above 0.9 GTED', unit: 'count', better: 'higher' },
+    compiled: { name: 'Autoformalizations that compiled', unit: 'count', better: 'higher' },
+    zeroShotCompilation: { name: 'Zero-shot compilation', unit: '%', better: 'higher' },
+    documentationAndSixFeedbackLoopsCompilation: {
+      name: 'Documentation and six feedback loops, compilation',
+      unit: '%',
+      better: 'higher',
+    },
+  },
+  blocks: [
+    {
+      anchor: 'A5.T7',
+      digest: 'dc9565e0a6b1cda4ef02',
+      rows: [3, 5, 6, 7],
+      model: 0,
+      score: [1, 0.32051282051282054, 'first'],
+      figureDigest: '74015c76afd6b470e03c',
+      setting: 'Single turn',
+      metrics: { verified: [1, 1, 'first'], problems: [1, 1, 'second'] },
+      supplements: [
+        {
+          anchor: 'A2.T5',
+          digest: '57cb2d0aa56df27f82e6',
+          rows: [9, 4, 6, 7],
+          model: 0,
+          metrics: { beqIntern: 1, beqClaude: 2, gtedMean: 3, gtedOver: 4, compiled: 5 },
+          figureDigest: 'a38b791c3dbd30956ad7',
+        },
+        {
+          anchor: 'A4.T6',
+          digest: '6920ce57aae157af9f48',
+          rows: [11, 5, 10, 4],
+          model: 0,
+          metrics: { zeroShotCompilation: 1, documentationAndSixFeedbackLoopsCompilation: 2 },
+          figureDigest: 'b54f1d793a35b65093de',
+        },
+      ],
+    },
+    {
+      anchor: 'A5.T7',
+      digest: 'dc9565e0a6b1cda4ef02',
+      rows: [4],
+      model: 0,
+      score: [1, 0.32051282051282054, 'first'],
+      figureDigest: '74015c76afd6b470e03c',
+      setting: 'Single turn, medium reasoning',
+      metrics: { verified: [1, 1, 'first'], problems: [1, 1, 'second'] },
+    },
+    {
+      anchor: 'A5.T7',
+      digest: 'dc9565e0a6b1cda4ef02',
+      rows: [5, 6, 7],
+      model: 0,
+      score: [2, 0.32051282051282054, 'first'],
+      figureDigest: '74015c76afd6b470e03c',
+      setting: '10 turns with Lean feedback',
+      metrics: { verified: [2, 1, 'first'], problems: [2, 1, 'second'] },
+      supplements: [
+        {
+          anchor: 'A2.T5',
+          digest: '57cb2d0aa56df27f82e6',
+          rows: [4, 6, 7],
+          model: 0,
+          metrics: { beqIntern: 1, beqClaude: 2, gtedMean: 3, gtedOver: 4, compiled: 5 },
+          figureDigest: 'a38b791c3dbd30956ad7',
+        },
+        {
+          anchor: 'A4.T6',
+          digest: '6920ce57aae157af9f48',
+          rows: [5, 10, 4],
+          model: 0,
+          metrics: { zeroShotCompilation: 1, documentationAndSixFeedbackLoopsCompilation: 2 },
+          figureDigest: 'b54f1d793a35b65093de',
+        },
+      ],
+    },
+  ],
+});

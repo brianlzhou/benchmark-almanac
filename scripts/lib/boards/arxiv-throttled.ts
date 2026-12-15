@@ -1,17 +1,27 @@
 // Readers for arXiv paper tables. Serialize these arXiv requests and honor its 15-second crawl delay.
+import type { LeaderboardRow } from '../../leaderboards/types.ts';
+import { chartRows } from './transcribed-chart.ts';
 import { fetchText } from '../util.ts';
 import { tables } from '../html.ts';
 
 let pending: Promise<unknown> = Promise.resolve();
 let last = 0;
-export function paperHtml(url: string) {
+function queued<T>(read: () => Promise<T>): Promise<T> {
   const request = pending.catch(() => {}).then(async () => {
     await new Promise(resolve => setTimeout(resolve, Math.max(0, 15_100 - (Date.now() - last))));
     last = Date.now();
-    return fetchText(url, {}, 1);
+    return read();
   });
   pending = request;
   return request;
+}
+
+export function paperHtml(url: string) {
+  return queued(() => fetchText(url, {}, 1));
+}
+
+export function paperChartRows(url: string, digest: string, rows: LeaderboardRow[]) {
+  return queued(() => chartRows(url, digest, rows));
 }
 
 export async function paperTables(url: string) {

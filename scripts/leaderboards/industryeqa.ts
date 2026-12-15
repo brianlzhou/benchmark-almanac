@@ -1,0 +1,233 @@
+import type { Leaderboard } from './types.ts';
+import { chartRows as paperChartRows } from '../lib/boards/transcribed-chart.ts';
+import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
+
+// Table 2 p. 8, §4.1 p. 6, §3 dataset statistics and the author website’s Benchmark and Leaderboard tables
+const rows: PaperComponents[] = [
+  {
+    model: 'GPT-4o-2024-11-20',
+    metrics: {
+      human: 38.1,
+      noHuman: 41.68,
+      small: 40.06,
+      large: 36.53,
+      reasonHuman: 28.67,
+      reasonNoHuman: 32.18,
+      reasonSmall: 30.54,
+      reasonLarge: 29.52,
+    },
+    setting: 'Blind · zero-shot',
+  },
+  {
+    model: 'Gemini-2.0-Flash (snapshot unspecified)',
+    metrics: {
+      human: 35.99,
+      noHuman: 40.88,
+      small: 38.67,
+      large: 33.38,
+      reasonHuman: 28.67,
+      reasonNoHuman: 33.06,
+      reasonSmall: 31.01,
+      reasonLarge: 28.21,
+    },
+    setting: 'Blind · zero-shot',
+  },
+  {
+    model: 'DeepSeek-R1 (snapshot unspecified)',
+    metrics: {
+      human: 37.81,
+      noHuman: 40.51,
+      small: 39.29,
+      large: 33.91,
+      reasonHuman: 27.08,
+      reasonNoHuman: 30.87,
+      reasonSmall: 29.1,
+      reasonLarge: 27.91,
+    },
+    setting: 'Blind · zero-shot',
+  },
+  {
+    model: 'DeepSeek-V3-0324',
+    metrics: {
+      human: 36.1,
+      noHuman: 43.98,
+      small: 40.42,
+      large: 33.18,
+      reasonHuman: 27.83,
+      reasonNoHuman: 32.84,
+      reasonSmall: 30.5,
+      reasonLarge: 27.51,
+    },
+    setting: 'Blind · zero-shot',
+  },
+  {
+    model: 'LLaMA-4-Scout',
+    metrics: {
+      human: 51.25,
+      noHuman: 50.99,
+      small: 51.11,
+      large: 52.8,
+      reasonHuman: 46.25,
+      reasonNoHuman: 40.18,
+      reasonSmall: 43.02,
+      reasonLarge: 42.01,
+    },
+    setting: 'Multi-frame · zero-shot',
+  },
+  {
+    model: 'Qwen2.5-VL-72B',
+    metrics: {
+      human: 52.62,
+      noHuman: 55.31,
+      small: 54.09,
+      large: 53.42,
+      reasonHuman: 44.0,
+      reasonNoHuman: 47.29,
+      reasonSmall: 45.75,
+      reasonLarge: 40.06,
+    },
+    setting: 'Multi-frame · zero-shot',
+  },
+  {
+    model: 'InternVL2.5-78B',
+    metrics: {
+      human: 60.71,
+      noHuman: 59.73,
+      small: 60.17,
+      large: 58.58,
+      reasonHuman: 55.0,
+      reasonNoHuman: 50.44,
+      reasonSmall: 52.57,
+      reasonLarge: 49.6,
+    },
+    setting: 'Multi-frame · zero-shot',
+  },
+  {
+    model: 'Claude-3.5-Haiku',
+    metrics: {
+      human: 54.1,
+      noHuman: 55.31,
+      small: 54.76,
+      large: 53.22,
+      reasonHuman: 47.08,
+      reasonNoHuman: 50.15,
+      reasonSmall: 48.71,
+      reasonLarge: 44.18,
+    },
+    setting: 'Multi-frame · zero-shot',
+  },
+  {
+    model: 'GPT-4o-2024-11-20',
+    metrics: {
+      human: 57.23,
+      noHuman: 57.52,
+      small: 57.39,
+      large: 61.39,
+      reasonHuman: 51.5,
+      reasonNoHuman: 49.49,
+      reasonSmall: 50.43,
+      reasonLarge: 46.39,
+    },
+    setting: 'Multi-frame · zero-shot',
+  },
+  {
+    model: 'GPT-4.1-2025-04-14',
+    metrics: {
+      human: 63.95,
+      noHuman: 63.53,
+      small: 63.72,
+      large: 66.42,
+      reasonHuman: 60.33,
+      reasonNoHuman: 52.49,
+      reasonSmall: 56.16,
+      reasonLarge: 55.22,
+    },
+    setting: 'Multi-frame · zero-shot',
+  },
+  {
+    model: 'o4-mini-2025-04-16',
+    metrics: {
+      human: 70.22,
+      noHuman: 69.22,
+      small: 69.67,
+      large: 69.03,
+      reasonHuman: 67.58,
+      reasonNoHuman: 67.82,
+      reasonSmall: 67.71,
+      reasonLarge: 63.25,
+    },
+    setting: 'Multi-frame · zero-shot',
+  },
+  {
+    model: 'Gemini-2.0-Flash (snapshot unspecified)',
+    metrics: {
+      human: 56.95,
+      noHuman: 59.87,
+      small: 58.55,
+      large: 65.82,
+      reasonHuman: 38.0,
+      reasonNoHuman: 38.64,
+      reasonSmall: 38.34,
+      reasonLarge: 54.72,
+    },
+    setting: 'Video · zero-shot',
+  },
+  {
+    model: 'Gemini-2.5-Flash (snapshot unspecified)',
+    metrics: {
+      human: 65.21,
+      noHuman: 68.05,
+      small: 66.76,
+      large: 70.24,
+      reasonHuman: 60.67,
+      reasonNoHuman: 59.68,
+      reasonSmall: 60.14,
+      reasonLarge: 61.45,
+    },
+    setting: 'Video · zero-shot',
+  },
+  {
+    model: 'Gemini-2.5-Pro (snapshot unspecified)',
+    metrics: {
+      human: 72.34,
+      noHuman: 79.67,
+      small: 77.31,
+      large: 75.71,
+      reasonHuman: 67.37,
+      reasonNoHuman: 76.74,
+      reasonSmall: 71.33,
+      reasonLarge: 66.3,
+    },
+    setting: 'Video · zero-shot',
+  },
+];
+
+const board: Leaderboard = {
+  benchmark: 'industryeqa',
+  url: 'https://papers.neurips.cc/paper_files/paper/2025/file/941de7aa5976f372117725abd87c639a-Paper-Datasets_and_Benchmarks_Track.pdf',
+  feed: 'https://papers.neurips.cc/paper_files/paper/2025/file/941de7aa5976f372117725abd87c639a-Paper-Datasets_and_Benchmarks_Track.pdf',
+  terms: 'The authors publish these benchmark results in their project repository.',
+  static: 'paper',
+  headline:
+    'We average direct-answer accuracy equally across small and large warehouses, excluding the reasoning test that covers only a subset of questions.',
+  parts: {
+    human: { name: 'Human present', unit: '%', group: 'Human presence', better: 'higher' },
+    noHuman: { name: 'Human absent', unit: '%', group: 'Human presence', better: 'higher' },
+    small: { name: 'Small warehouse', unit: '%', group: 'Warehouse size', better: 'higher' },
+    large: { name: 'Large warehouse', unit: '%', group: 'Warehouse size', better: 'higher' },
+  },
+  stats: {
+    reasonHuman: { name: 'Reasoning · Human present', unit: '%', better: 'higher' },
+    reasonNoHuman: { name: 'Reasoning · Human absent', unit: '%', better: 'higher' },
+    reasonSmall: { name: 'Reasoning · Small warehouse', unit: '%', better: 'higher' },
+    reasonLarge: { name: 'Reasoning · Large warehouse', unit: '%', better: 'higher' },
+  },
+  async fetch() {
+    return paperChartRows(
+      board.feed,
+      '113e1d0607fa55f00debd6a28754064db957b38904c71e0955a38e48fa48c65e',
+      completePaperScores(rows, { kind: 'mean', keys: ['small', 'large'] }),
+    );
+  },
+};
+export default board;

@@ -14,9 +14,14 @@ const board: Leaderboard = {
     objectiveAccuracy: { name: 'Objective accuracy', group: 'Project' },
   },
   async fetch() {
-    const rankMonth = `${new Date().getUTCFullYear()}/${String(new Date().getUTCMonth() + 1).padStart(2, '0')}`;
-    const body = await fetchJson<any>(FEED, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ modality: 'MULTIMODAL_MODEL', modelType: 'TEXT_TO_VIDEO', rankType: 'PRIVATE', rankMonth, limit: 100 }) });
-    const list = body?.data?.modelRankList;
+    let list: any[] | undefined;
+    const now = new Date();
+    for (let back = 0; back < 4; back++) {
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - back, 1));
+      const rankMonth = `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+      const body = await fetchJson<any>(FEED, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ modality: 'MULTIMODAL_MODEL', modelType: 'TEXT_TO_VIDEO', rankType: 'PRIVATE', rankMonth, limit: 100 }) });
+      if (Array.isArray(body?.data?.modelRankList) && body.data.modelRankList.length > 0) { list = body.data.modelRankList; break; }
+    }
     if (!Array.isArray(list) || list.length < 30) throw new Error(`AGI-Eval text to video: expected 30 models, got ${list?.length ?? 0}`);
     return list.map((entry: any) => {
       const projects = entry.projectList ?? [];

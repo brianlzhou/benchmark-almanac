@@ -1,14 +1,16 @@
 // Handshake's current table explicitly identifies ATLAS-Finance v1.1.0.
 // The table labels the three-attempt success rate pass@3.
-// Read unrounded token counts from Sanity's table in __NEXT_DATA__, not the formatted HTML.
+// Read unrounded token counts from uploadedResults.results in __NEXT_DATA__, not the formatted HTML.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 const URL = 'https://joinhandshake.com/research/benchmarks/atlas-finance/';
-type Block = { children?: { text?: string }[] };
-type Cell = { content?: Block[] };
-const blocks = (cell: Cell) => (cell.content ?? []).map(b => (b.children ?? []).map(c => c.text ?? '').join(''));
+interface UploadedRow {
+  model?: string;
+  reasoningEffort?: string;
+  metrics?: Record<string, number>;
+}
 const board: Leaderboard = {
-  benchmark: 'atlas-finance-1-1', url: URL, feed: `${URL} (__NEXT_DATA__ benchmarkResultsContent)`,
+  benchmark: 'atlas-finance-1-1', url: URL, feed: `${URL} (__NEXT_DATA__ uploadedResults.results)`,
   terms: 'Handshake terms restrict automated extraction, and the almanac credits Handshake AI Research and links the source.',
   stats: {
     ciMargin: { name: '95% confidence interval margin', unit: 'score' }, passAt3: { name: 'pass@3', unit: '%', better: 'higher' },
@@ -19,18 +21,36 @@ const board: Leaderboard = {
     const html = await fetchText(URL);
     const payload = html.match(/<script\b[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
     if (!payload) throw new Error('Handshake Next payload missing');
-    const post = JSON.parse(payload).props.pageProps.post;
-    if (!post.featuredImage.alt.includes('v1.1.0')) throw new Error('ATLAS-Finance version changed');
-    const table = post.benchmarkResultsContent[0].tableContent[0];
-    const headers = table.columnHeaders.map((h: { title: string }) => h.title);
-    if (headers.join('|') !== 'Model|Pass Rate|95% CI Width (pp)|Pass @ 3|Rubric Score|Cost (USD) per Task|Time per Task|Input Tokens per Task|Output Tokens per Attempt') throw new Error('ATLAS-Finance columns changed');
-    const rows = table.rows.map((r: { cells: Cell[] }) => {
-      const labels = blocks(r.cells[0]);
-      const values = r.cells.slice(1).map(c => Number(blocks(c)[0]));
-      if (values.some(v => !Number.isFinite(v))) throw new Error('Invalid ATLAS-Finance numeric cell');
-      const [score, ciMargin, passAt3, rubricScore, cost, minutes, inputTokens, tokens] = values;
-      return { model: labels[0], setting: labels[1]?.split('·')[1]?.trim().toLowerCase(), harness: 'OpenCode', score, cost, tokens, low: score - ciMargin, high: score + ciMargin,
-        metrics: { ciMargin, passAt3, rubricScore, latency: minutes * 60, inputTokens } };
+    const pageProps = JSON.parse(payload).props.pageProps;
+    const results = pageProps?.uploadedResults?.results as { version?: string; rows?: UploadedRow[] } | undefined;
+    if (results?.version !== 'v1.1.0' || !Array.isArray(results.rows) || !results.rows.length) {
+      throw new Error('ATLAS-Finance v1.1.0 results missing');
+    }
+    const rows: LeaderboardRow[] = results.rows.map((r) => {
+      const m = r.metrics ?? {};
+      const model = r.model?.trim() ?? '';
+      const score = m.pass_percent ?? m.pass_rate_percent;
+      const ciMargin = m.pass_95_ci;
+      const passAt3 = m.pass_at_3_percent ?? m.pass_rate_at_3_percent;
+      const rubricScore = m.rubric_score_percent;
+      const cost = m.cost_usd_per_task;
+      const minutes = m.avg_rollout_time_minutes;
+      const inputTokens = m.input_tokens_per_task;
+      const tokens = m.output_tokens_per_task ?? m.output_tokens_per_attempt;
+      if (!model || ![score, ciMargin, passAt3, rubricScore, cost, minutes, inputTokens, tokens].every((v) => typeof v === 'number' && Number.isFinite(v))) {
+        throw new Error(`Invalid ATLAS-Finance v1.1.0 row for ${model}`);
+      }
+      return {
+        model,
+        setting: r.reasoningEffort?.trim().toLowerCase() || undefined,
+        harness: 'OpenCode',
+        score,
+        cost,
+        tokens,
+        low: Number(Math.max(0, score - ciMargin).toFixed(2)),
+        high: Number((score + ciMargin).toFixed(2)),
+        metrics: { ciMargin, passAt3, rubricScore, latency: minutes * 60, inputTokens },
+      };
     });
     if (!rows.length) throw new Error('ATLAS-Finance rows missing');
     return rows;

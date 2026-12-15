@@ -1,0 +1,8 @@
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+
+// Table 3, Overall CER, plus the two language group columns. Tables 1 and 2 describe sources and splits. Section 3.3 documents segmentation.
+const rows: LeaderboardRow[] = [{"model":"Whisper (version unspecified)","score":0.11,"metrics":{"nonCjkWer":0.186,"cjkCer":0.385},"setting":"Specialized speech recognition reference"},{"model":"Kimi-audio (version unspecified)","score":0.501,"metrics":{"nonCjkWer":0.542,"cjkCer":0.905}},{"model":"AudioFlamingo3","score":1.595,"metrics":{"nonCjkWer":1.378,"cjkCer":1.501}},{"model":"Voxtral (version unspecified)","score":0.188,"metrics":{"nonCjkWer":0.228,"cjkCer":0.849}},{"model":"DashengLM","score":0.311,"metrics":{"nonCjkWer":0.389,"cjkCer":0.759},"setting":"Segmented speech"},{"model":"Qwen2-Audio (version unspecified)","score":0.253,"metrics":{"nonCjkWer":0.298,"cjkCer":0.709}}];
+
+const board: Leaderboard = {"benchmark":"longspeech-recognition","url":"https://arxiv.org/abs/2601.13539","feed":"https://arxiv.org/html/2601.13539","terms":"Yang et al. report these aggregate results in their public paper on arXiv. The reader uses only the attributed table.","static":"paper","headline":"The headline is the reported overall character error ratio. Lower values indicate fewer errors. Insertions can push the ratio above one.","parts":{"nonCjkWer":{"name":"Non-CJK word error rate","group":"Language group","unit":"score","better":"lower"},"cjkCer":{"name":"CJK character error rate","group":"Language group","unit":"score","better":"lower"}},async fetch(){return paperChartRows(board.feed, "64ae47127b5f8cc6a5245d6de01df7624f255ecc18721495295bd35919210542", rows);}};
+export default board;

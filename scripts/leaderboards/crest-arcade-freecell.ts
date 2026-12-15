@@ -50,6 +50,22 @@ export function crestStats(fields: Fields): NonNullable<Leaderboard['stats']> {
       : Object.keys(stats);
   return Object.fromEntries(keys.filter((key) => stats[key]).map((key) => [key, stats[key]]));
 }
+const outcomes = new Map([
+  ['won', 'Won'], ['no legal moves', 'No legal moves'], ['resigned', 'Resigned'],
+  ['stalled', 'Stalled'], ['unreadable', 'Unreadable response'], ['turn limit', 'Turn limit'],
+]);
+export function freeCellOutcomes(value: unknown, games: unknown, solved: unknown) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Missing FreeCell outcomes');
+  const counts: Record<string, number> = {};
+  let total = 0;
+  for (const [reason, n] of Object.entries(value)) {
+    if (!outcomes.has(reason) || !Number.isSafeInteger(n) || n < 0) throw new Error('Invalid FreeCell outcome');
+    counts['outcome:' + reason] = n;
+    total += n;
+  }
+  if (total !== games || (counts['outcome:won'] ?? 0) !== solved) throw new Error('FreeCell outcomes disagree with game counts');
+  return counts;
+}
 export async function crestGame(board: Leaderboard, fields: Fields): Promise<LeaderboardRow[]> {
   const data = await fetchJson<{ contestants: Contestant[]; tiers?: { key: string; name: string }[] }>(board.feed);
   const tokenKeys: Record<string, string> = {};
@@ -70,6 +86,7 @@ export async function crestGame(board: Leaderboard, fields: Fields): Promise<Lea
       const mapped = tokenKeys[key] ?? key;
       if ((board.stats && mapped in board.stats) || /_(?:low|high)$/.test(mapped)) metrics[mapped] = value;
     }
+    if (board.benchmark === 'crest-arcade-freecell') Object.assign(metrics, freeCellOutcomes(p.outcomes, p.games, p.solved));
     if (fields.tierMetric) {
       if (!p.tiers || !labels.size) throw new Error('Missing arcade tiers');
       for (const [key, tier] of Object.entries(p.tiers)) {
@@ -96,7 +113,12 @@ const board: Leaderboard = {
   feed: FEED,
   terms: "Glimmer Index permits use with credit. https://glimmerindex.com/bench#freecell-method Glimmer Index allows all paths in robots.txt.",
   parts: { easy: 'Easy', four: 'Four cells', three: 'Three cells', two: 'Two cells', beyond: 'Beyond' },
-  stats: crestStats({ minimum: 18, count: 'games', cost: 'cost_per_game', tokens: 'tokens_out_per_game', latency: 'seconds_per_game', date: 'last_game' }),
+  stats: {
+    ...crestStats({ minimum: 18, count: 'games', cost: 'cost_per_game', tokens: 'tokens_out_per_game', latency: 'seconds_per_game', date: 'last_game' }),
+    ...Object.fromEntries([...outcomes].map(([key, label]) => ['outcome:' + key, {
+      name: 'Game outcome, ' + label, unit: 'count',
+    }])),
+  },
   async fetch() {
     return crestGame(board, { minimum: 18, count: 'games', cost: 'cost_per_game', tokens: 'tokens_out_per_game',
       latency: 'seconds_per_game', date: 'last_game', tierMetric: 'rate', tierScale: 100 });

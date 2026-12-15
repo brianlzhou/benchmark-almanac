@@ -59,7 +59,24 @@ const tasks = {
   "xlsum_ja_rouge2_scaling": "XL-Sum JA ROUGE2 Scaling",
   "xlsum_ja_rougeLsum": "XL-Sum ROUGE-Lsum (0 shots only)"
 };
-interface Result {model:string;AVG:number;num_few_shot:number;revision:string;precision:string;llm_jp_eval_version:string;vllm_version:string;license:string;params:number;[key:string]:unknown}
+interface Result {
+  model: string;
+  AVG: number;
+  num_few_shot: number;
+  add_special_tokens: string;
+  revision: string;
+  precision: string;
+  llm_jp_eval_version: string;
+  vllm_version: string;
+  license: string;
+  params: number;
+  [key: string]: unknown;
+}
+interface Page {
+  partial: boolean;
+  num_rows_total: number;
+  rows: { row: Result; row_idx: number; truncated_cells: unknown[] }[];
+}
 
 const board: Leaderboard = {
   benchmark: "open-japanese-llm-leaderboard",
@@ -68,27 +85,49 @@ const board: Leaderboard = {
   terms: "See the publisher’s Space and each upstream dataset license at https://huggingface.co/spaces/llm-jp/open-japanese-llm-leaderboard Hugging Face allows crawling.",
   parts:tasks,
   async fetch() {
-    const rows:LeaderboardRow[]=[];
-    let total=0;
+    const rows: LeaderboardRow[] = [];
+    let total: number | undefined;
+    let offset = 0;
     do {
-      const offset=rows.length;
-      if(offset) await new Promise(resolve=>setTimeout(resolve,1000));
-      const page=await fetchJson<{num_rows_total:number;rows:{row:Result;row_idx:number}[]}>(feed+'&offset='+offset+'&length=100');
-      total=page.num_rows_total;
-      if(!page.rows.length || total<862 || page.rows[0].row_idx!==offset) throw new Error('Incomplete dataset page');
-      for(const {row:r} of page.rows){
-        if(!r.model || !Number.isFinite(r.AVG)) throw new Error('Missing model or AVG');
-        const metrics:Record<string,number>={};
-        for(const [key,label] of Object.entries(tasks)){
-          const v=r[key];
-          if(typeof v!=='number') throw new Error('Missing '+label);
-          metrics[key]=/bleu_|xlsum_ja_rouge(1|2|Lsum)$/.test(key)?v/100:v;
-        }
-        rows.push({model:r.model,score:r.AVG,metrics,params:r.params,license:r.license,link:'https://huggingface.co/'+r.model,
-          harness:'llm-jp-eval '+r.llm_jp_eval_version,setting:[r.num_few_shot+'-shot',r.precision,r.revision,'vLLM '+r.vllm_version].join(' / ')});
+      if (offset) await new Promise((resolve) => setTimeout(resolve, 1000));
+      const page = await fetchJson<Page>(feed + '&offset=' + offset + '&length=100');
+      const count = page.num_rows_total;
+      if (page.partial !== false || !Number.isSafeInteger(count) || count < 862 ||
+          (total !== undefined && total !== count) || page.rows.length !== Math.min(100, count - offset)) {
+        throw new Error('Incomplete or inconsistent dataset page');
       }
-    } while(rows.length<total);
-    if(rows.length!==total) throw new Error('Dataset row count changed');
+      total = count;
+      for (const [index, item] of page.rows.entries()) {
+        if (item.row_idx !== offset + index || !Array.isArray(item.truncated_cells) || item.truncated_cells.length) {
+          throw new Error('Missing, reordered or truncated dataset row');
+        }
+        const r = item.row;
+        if (typeof r.model !== 'string' || !r.model.trim() || !Number.isFinite(r.AVG)) {
+          throw new Error('Missing model or AVG');
+        }
+        // The same model, revision and shot count can have identical scores with different tokenization.
+        // The publisher supplies strings. The string "False" must not become a truthy boolean.
+        if (!['True', 'False'].includes(r.add_special_tokens) || !Number.isSafeInteger(r.num_few_shot) ||
+            r.num_few_shot < 0 || [r.precision, r.revision, r.vllm_version, r.llm_jp_eval_version]
+              .some((v) => typeof v !== 'string' || !v.trim())) {
+          throw new Error('Invalid LLM-jp run configuration');
+        }
+        const metrics: Record<string, number> = {};
+        for (const [key, label] of Object.entries(tasks)) {
+          const v = r[key];
+          if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error('Missing ' + label);
+          metrics[key] = /bleu_|xlsum_ja_rouge(1|2|Lsum)$/.test(key) ? v / 100 : v;
+        }
+        rows.push({
+          model: r.model, score: r.AVG, metrics, params: r.params, license: r.license,
+          link: 'https://huggingface.co/' + r.model, harness: 'llm-jp-eval ' + r.llm_jp_eval_version,
+          setting: [r.num_few_shot + '-shot', r.precision, r.revision, 'vLLM ' + r.vllm_version,
+            r.add_special_tokens === 'True' ? 'special tokens' : 'no special tokens'].join(' / '),
+        });
+      }
+      offset += page.rows.length;
+    } while (offset < total);
+    if (rows.length !== total) throw new Error('Dataset row count changed');
     return rows;
   },
 };

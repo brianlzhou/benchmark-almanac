@@ -1,0 +1,73 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'dumb500',
+  paper: '2504.13367',
+  terms: 'Results from Table 4, Table 3 of arXiv:2504.13367. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 4 reports accuracy under three answer extraction settings and tokens consumed. Table 3 compares three decoding methods for the 1.5B reasoning model and reports pass@5 and pass@10.',
+  stats: {
+    headOnly: { name: 'Head only', unit: '%', better: 'higher' },
+    tailOnly: { name: 'Tail only', unit: '%', better: 'higher' },
+    pass5: { name: 'Pass@5', unit: '%', better: 'higher' },
+    pass10: { name: 'Pass@10', unit: '%', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'A1.T4',
+      digest: '0d3a0ef9ad79cfcfa5c0',
+      rows: [2, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+      model: 0,
+      score: [3, 100],
+      figureDigest: '803a40adc3b0c61ea652',
+      setting: 'Head and tail extraction',
+      tokens: 4,
+      metrics: { headOnly: [1, 100], tailOnly: [2, 100] },
+    },
+    {
+      anchor: 'A1.T4',
+      digest: '0d3a0ef9ad79cfcfa5c0',
+      rows: [13],
+      model: 0,
+      score: [3, 100],
+      figureDigest: '803a40adc3b0c61ea652',
+      setting: 'Head and tail extraction',
+      tokens: 4,
+      metrics: { headOnly: [1, 100], tailOnly: [2, 100] },
+      supplements: [
+        {
+          anchor: 'A1.T3',
+          digest: '2aaeba341e6ec2e4a184',
+          rows: [14],
+          model: 0,
+          metrics: { pass5: [2, 100], pass10: [3, 100] },
+          labels: { 'DeepSeek-R1-Distill-Qwen-1.5B': 'Base' },
+          figureDigest: '8355ae7435fdcd411289',
+        },
+      ],
+    },
+    {
+      anchor: 'A1.T4',
+      digest: '0d3a0ef9ad79cfcfa5c0',
+      rows: [14, 15],
+      model: 0,
+      score: [3, 100],
+      figureDigest: '803a40adc3b0c61ea652',
+      setting: 'Head and tail extraction',
+      tokens: 4,
+      metrics: { headOnly: [1, 100], tailOnly: [2, 100] },
+    },
+    {
+      anchor: 'A1.T3',
+      digest: '2aaeba341e6ec2e4a184',
+      rows: [15, 16],
+      model: 0,
+      score: [1, 100],
+      figureDigest: '8355ae7435fdcd411289',
+      names: { '15': 'DeepSeek-R1-Distill-Qwen-1.5B', '16': 'DeepSeek-R1-Distill-Qwen-1.5B' },
+      setting: 0,
+      tokens: 4,
+      metrics: { pass5: [2, 100], pass10: [3, 100] },
+    },
+  ],
+});

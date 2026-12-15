@@ -4,7 +4,7 @@
 // Abstracts come only from hosts whose terms allow reuse, and every entry records its license:
 //   arXiv          Descriptive metadata, abstracts included, is CC0 (info.arxiv.org/help/api/tou.html).
 //                  The API asks for one request every three seconds, on one connection.
-//   ACL Anthology  Papers from 2016 on are CC BY 4.0. Older ones are CC BY-NC-SA 3.0 and are left out.
+//   ACL Anthology  ACL publications since 2016 are CC BY 4.0. Check other publishers individually.
 //   DOIs           Read from Crossref, and kept only when the publisher's license is CC0 or CC BY.
 //   OpenReview     Metadata is CC0 under its terms, but the API needs an account, so these papers are read
 //                  only when OPENREVIEW_USERNAME and OPENREVIEW_PASSWORD are set.
@@ -19,6 +19,8 @@
 import { existsSync } from 'node:fs';
 import { dataPath, readJson, writeJson, fetchText, fetchJson, today } from './lib/util.ts';
 import { text as htmlText } from './lib/html.ts';
+import { aclAbstract, permitsAclReuse } from './lib/acl-abstract.ts';
+import { reviewedPapers, excludedPapers, openPreprints } from './lib/abstract-reviews.ts';
 
 interface Abstract {
   text: string;
@@ -111,7 +113,8 @@ async function readArxiv(ids: string[]): Promise<Map<string, Paper>> {
   const read = (xml: string) => {
     for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
       const e = m[1];
-      const id = e.match(/<id>https?:\/\/arxiv\.org\/abs\/(.+?)(?:v\d+)?<\/id>/)?.[1];
+      const version = e.match(/<id>https?:\/\/arxiv\.org\/abs\/(.+?)<\/id>/)?.[1];
+      const id = version && ids.includes(version) ? version : version?.replace(/v\d+$/, '');
       const title = e.match(/<title>([\s\S]*?)<\/title>/)?.[1];
       const summary = e.match(/<summary>([\s\S]*?)<\/summary>/)?.[1];
       if (id && title && summary && title.trim() !== 'Error') out.set(id, { title: clean(plain(title)), abstract: clean(plain(summary)), license: 'CC0 1.0' });
@@ -127,10 +130,10 @@ async function readArxiv(ids: string[]): Promise<Map<string, Paper>> {
 async function readAcl(id: string): Promise<Paper | string> {
   await sleep(1000);
   const html = await fetchText(`https://aclanthology.org/${id}/`);
-  const title = html.match(/<meta content="([^"]*)" name=["']?citation_title["']?>/)?.[1] ?? html.match(/<meta name=["']?citation_title["']? content="([^"]*)"/)?.[1];
-  const abstract = html.match(/acl-abstract["']?>[\s\S]*?<span>([\s\S]*?)<\/span>\s*<\/div>/)?.[1];
-  if (!title || !abstract) return 'no abstract at the source';
-  return { title: clean(plain(title)), abstract: clean(plain(abstract)), license: 'CC BY 4.0' };
+  if (!permitsAclReuse(id, html)) return 'no verified reuse license from this publisher';
+  const paper = aclAbstract(html);
+  if (!paper) return 'no abstract at the source';
+  return { title: clean(plain(paper.title)), abstract: clean(plain(paper.abstract)), license: 'CC BY 4.0' };
 }
 
 /** A Creative Commons license that allows any reuse with credit: CC0 or CC BY, by URL. */
@@ -310,9 +313,24 @@ for (const b of benchmarks) {
     if (current[b.id]) out[b.id] = current[b.id];
     continue;
   }
-  const at = locate(paper);
+  let manuscript = paper;
+  let at = locate(manuscript);
+  const preprint = openPreprints[b.id];
+  if (preprint && preprint[0] === ('ref' in at ? at.ref : paper)) {
+    manuscript = 'https://arxiv.org/abs/' + preprint[1];
+    at = locate(manuscript);
+  }
   if ('skip' in at) {
     leftOut(b.id, at.skip);
+    continue;
+  }
+  // A later revision can remove the benchmark entirely, as happened with ReasonZoo.
+  const version = manuscript.match(/arxiv\.org\/(?:abs|html|pdf)\/(\d{4}\.\d{4,5}v\d+)(?:\.pdf)?$/)?.[1];
+  if (version && at.source === 'arxiv' && reviewedPapers[b.id] === 'arXiv:' + version) {
+    at = { source: 'arxiv', key: version, ref: 'arXiv:' + version, url: 'https://arxiv.org/abs/' + version };
+  }
+  if (excludedPapers[b.id] === at.ref) {
+    leftOut(b.id, 'review found a different task or an incomplete abstract');
     continue;
   }
   const have = current[b.id];
@@ -342,7 +360,7 @@ for (const { b, at } of todo) {
     continue;
   }
   if (!p.abstract) leftOut(b.id, 'no abstract at the source');
-  else if (!own(b, p)) leftOut(b.id, 'the paper is about a model or a wider study, not this benchmark');
+  else if (reviewedPapers[b.id] !== at.ref && !own(b, p)) leftOut(b.id, 'the paper is about a model or a wider study, not this benchmark');
   else {
     if (current[b.id]?.ref !== at.ref) added++;
     out[b.id] = { text: p.abstract, title: p.title, url: at.url, source: at.source, ref: at.ref, license: p.license, fetched: today() };

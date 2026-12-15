@@ -37,7 +37,12 @@ const board: Leaderboard = {
     refusalRate: { name: 'Refusal rate', unit: '%', better: 'lower' },
   },
   async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchText(URL);
+    // Goodhart replaced the content at this address on December 10. A failed read keeps the December 9 rows.
+    const html = (await fetchText(URL)).replace(/<(?:script|style|template)\b[^>]*>[\s\S]*?<\/(?:script|style|template)\s*>/gi, '');
+    const titles = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+    if (titles.length !== 1 || !/^HoneyBench v0\.2(?:-alpha)?$/.test(text(titles[0][1]))) {
+      throw Error('HoneyBench edition changed. Retain the December 9 results and read v0.2.2 separately.');
+    }
 
     const overall = new Map<string, { score: number; low?: number; high?: number; infra?: number; withRefusals?: number; refusal?: number }>();
     for (const m of html.matchAll(/aria-label="([^"]*overall hack rate[^"]*)"/gi)) {
@@ -103,6 +108,8 @@ const board: Leaderboard = {
         ...(Object.keys(metrics).length ? { metrics } : {}),
       });
     }
+    // The publisher's earlier v0.2 archive only lists 22 models.
+    if (rows.length < 24) throw Error('HoneyBench snapshot predates the stored December 9 results');
     return rows;
   },
 };

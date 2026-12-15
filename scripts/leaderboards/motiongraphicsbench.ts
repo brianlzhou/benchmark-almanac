@@ -3,6 +3,7 @@
 // from the official arXiv HTML paper (arXiv:2611.10592).
 // Source verbatim CI column header: "Pass@1 [95% CI]" (paired 95% confidence intervals wired to row.low / row.high).
 import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import { grid, paperTables } from '../lib/boards/arxiv-span-tables.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 
 const PAGE = 'https://arxiv.org/abs/2611.10592';
@@ -51,6 +52,9 @@ const board: Leaderboard = {
   terms: 'Public arXiv HTML paper (arXiv:2611.10592) published by Figma and Stanford University.',
   static: 'paper',
   stats: {
+    tokenCap: { name: 'Token cap', unit: 'tokens', note: 'Table 12 specifies each cap by model and effort. See the separate 1,024-token units for limits that require six significant digits.' },
+    tokenCapKi: { name: 'Token cap (units of 1,024 tokens)', unit: 'count', note: '128 means exactly 131,072 tokens. This avoids rounding to 131,070 in the five-significant-digit store.' },
+    generations: { name: 'Intended generations per instance', unit: 'count', note: 'The first attempt supplies pass@1. Only the 32-generation configurations also report pass@32.' },
     passAt32: {
       name: 'pass@32',
       unit: '%',
@@ -66,10 +70,34 @@ const board: Leaderboard = {
     const pass32Table = tables.find((t) => /Configuration[\s\S]{0,200}Pass@32\s*\[95%\s*CI\]/i.test(cleanText(t)));
     if (!pass1Table) throw new Error('MotionGraphicsBench: Pass@1 [95% CI] table not found');
 
-    const p32Map = new Map<string, number>();
+    // Appendix D inventories all 47 configurations. Use its exact version labels
+    // and the corresponding shorter Table 14 labels only within this paper.
+    const inventory = paperTables(html).map(grid).find((t) =>
+      t[0]?.join('|') === 'Model / version|Provider|Effort|n|Token cap');
+    if (!inventory) throw new Error('MotionGraphicsBench: missing Table 12');
+    const short: Record<string, string> = {
+      'Gemini 3 Flash Preview': 'Gemini 3 Flash',
+      'Gemini 3.1 Pro Preview': 'Gemini 3.1 Pro',
+      'DeepSeek V4 Flash 0731': 'DeepSeek V4 Flash',
+      'DeepSeek V4 Pro 0813': 'DeepSeek V4 Pro',
+      'Inkling NVFP4': 'Inkling',
+      'Nemotron 3 Ultra NVFP4': 'Nemotron 3 Ultra',
+    };
+    const configs = new Map<string, { tokenCap: number; generations: number; open: boolean }>();
+    for (const [version, , markedEffort, count, cap] of inventory.slice(1)) {
+      const bare = version.replace(/ †$/, '');
+      const effort = markedEffort.replace(/ (?:∗(?:,[CT])?|[CT])$/, '');
+      const key = (short[bare] ?? bare) + ' (' + effort + ')';
+      if (configs.has(key) || !/^(?:1|32)$/.test(count) || !/^\d{2,3},\d{3}$/.test(cap))
+        throw new Error('MotionGraphicsBench: invalid Table 12 configuration ' + key);
+      configs.set(key, { tokenCap: Number(cap.replace(',', '')), generations: Number(count), open: version.endsWith(' †') });
+    }
+
+    const p32Map = new Map<string, ReturnType<typeof parseTwoColTable>[number]>();
     if (pass32Table) {
       for (const e of parseTwoColTable(pass32Table)) {
-        p32Map.set(e.config, e.score);
+        if (p32Map.has(e.config)) throw new Error('MotionGraphicsBench: duplicate Table 15 entry');
+        p32Map.set(e.config, e);
       }
     }
 
@@ -86,11 +114,27 @@ const board: Leaderboard = {
         row.high = e.high;
       }
       const p32 = p32Map.get(e.config);
-      if (typeof p32 === 'number') {
-        row.metrics = { passAt32: p32 };
+      const config = configs.get(e.config);
+      if (!config || (config.generations === 32) !== Boolean(p32))
+        throw new Error('MotionGraphicsBench: check configuration ' + e.config);
+      configs.delete(e.config);
+      row.open = config.open;
+      row.metrics = { generations: config.generations };
+      // Retain source precision through sync without storing a rounded token limit.
+      if (Number(config.tokenCap.toPrecision(5)) === config.tokenCap) row.metrics.tokenCap = config.tokenCap;
+      else if (config.tokenCap === 131072) row.metrics.tokenCapKi = config.tokenCap / 1024;
+      else throw new Error('MotionGraphicsBench: token cap cannot round-trip for ' + e.config);
+      if (p32) {
+        if (p32.low === undefined || p32.high === undefined || p32.low > p32.score || p32.high < p32.score)
+          throw new Error('MotionGraphicsBench: check pass@32 interval ' + e.config);
+        row.metrics.passAt32 = p32.score;
+        row.metrics.passAt32Low = p32.low;
+        row.metrics.passAt32High = p32.high;
+        p32Map.delete(e.config);
       }
       rows.push(row);
     }
+    if (configs.size || p32Map.size) throw new Error('MotionGraphicsBench: unmatched configurations');
     if (rows.length === 0) throw new Error('MotionGraphicsBench: parsed zero rows');
     return rows;
   },

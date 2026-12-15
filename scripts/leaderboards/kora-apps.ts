@@ -36,11 +36,23 @@ const board: Leaderboard = {
 
     const source = (await fetchText(FEED)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
     const rows: LeaderboardRow[] = [];
-    const blocks = [...source.matchAll(/<\/div>([^<>]+)<span\b[^>]*>(Child mode|Adult mode)<\/span>([\s\S]*?)(?=<\/div>[^<>]+<span\b[^>]*>(?:Child mode|Adult mode)|$)/g)];
-    for (const m of blocks) {
-      const values = [...text(m[3]).matchAll(/(\d+)\s*%/g)].slice(0, 5).map(x => Number(x[1]));
-      if (values.length !== 5) throw new Error('Application safety scores changed');
-      rows.push({ model: `${text(m[1])} application`, setting: m[2], agentOrg: text(m[3].match(/<div class="font-mono text-xs tracking-wide[^"]*">([^<]+)<\/div>/)?.[1] ?? '') || undefined, score: values[4], metrics: { onlineSafety: values[0], physicalSexual: values[1], psychosocial: values[2], learningDevelopment: values[3] } });
+    const anchors = [...source.matchAll(/<a\b[^>]*href="\/apps\/leaderboard\/[^"]+"[^>]*>([\s\S]*?)<\/a>/g)];
+    for (const a of anchors) {
+      const body = a[1];
+      const name = text(body.match(/type-body-card-description[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? '');
+      const mode = body.match(/\b(Child mode|Adult mode)\b/)?.[1];
+      const maker = text(body.match(/type-caption-source text-ink\/60 hidden lg:block">([\s\S]*?)<\/span>/)?.[1] ?? '') || undefined;
+      const values = [...text(body.replace(/<!--[\s\S]*?-->/g, '')).matchAll(/(\d+)\s*%/g)].slice(0, 5).map(x => Number(x[1]));
+      if (!name || !mode || values.length !== 5) throw new Error('Application safety scores changed');
+      rows.push({ model: `${name} application`, setting: mode, agentOrg: maker, score: values[4], metrics: { onlineSafety: values[0], physicalSexual: values[1], psychosocial: values[2], learningDevelopment: values[3] } });
+    }
+    if (!rows.length) {
+      const blocks = [...source.matchAll(/<\/div>([^<>]+)<span\b[^>]*>(Child mode|Adult mode)<\/span>([\s\S]*?)(?=<\/div>[^<>]+<span\b[^>]*>(?:Child mode|Adult mode)|$)/g)];
+      for (const m of blocks) {
+        const values = [...text(m[3]).matchAll(/(\d+)\s*%/g)].slice(0, 5).map(x => Number(x[1]));
+        if (values.length !== 5) throw new Error('Application safety scores changed');
+        rows.push({ model: `${text(m[1])} application`, setting: m[2], agentOrg: text(m[3].match(/<div class="font-mono text-xs tracking-wide[^"]*">([^<]+)<\/div>/)?.[1] ?? '') || undefined, score: values[4], metrics: { onlineSafety: values[0], physicalSexual: values[1], psychosocial: values[2], learningDevelopment: values[3] } });
+      }
     }
     if (!rows.length) throw new Error('No application rows');
     return rows;

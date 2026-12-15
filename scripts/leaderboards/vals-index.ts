@@ -19,6 +19,7 @@
 // axis, which VALS_LATENCY_CHART redraws.
 import type { BoardChart, Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson, fetchText } from '../lib/util.ts';
+import { indexDetails } from '../lib/boards/vals-index-details.ts';
 import { num, tables } from '../lib/html.ts';
 
 export const valsPage = (slug: string) => `https://www.vals.ai/benchmarks/${slug}`;
@@ -53,7 +54,7 @@ interface ValsRun {
   harness?: string | null;
 }
 interface ValsView {
-  metadata?: { mode?: string; token_tasks_measured?: number | null; show_latency?: boolean; show_stderr?: boolean };
+  metadata?: { version?: string; benchmark_id?: string; tasks?: Record<string, string>; mode?: string; token_tasks_measured?: number | null; show_latency?: boolean; show_stderr?: boolean };
   tasks?: Record<string, Record<string, ValsRun>>;
 }
 
@@ -85,6 +86,9 @@ export async function valsView(html: string): Promise<ValsView | null> {
 }
 
 export interface ValsColumns {
+  /** The main index URL rolls over. Keep each edition with its own component labels. */
+  indexVersion?: '2.2' | '2.3';
+  indexBoard?: Leaderboard;
   /** The headline column, "Accuracy" unless given. */
   score?: string;
   /** A per-task cost column, "Cost / Test" unless given; null for none. */
@@ -109,6 +113,15 @@ export async function valsRows(slug: string, columns: ValsColumns = {}): Promise
   if (model < 0 || accuracy < 0 || (columns.harness && harness < 0)) throw new Error(`unexpected Vals header on ${slug}: ${head?.join(' | ')}`);
   // the chart's runs, to add tokens, latency, standard error and turns; the table alone still makes the rows
   const view = await valsView(html).catch(() => null);
+  if (columns.indexVersion) {
+    const md = view?.metadata;
+    const newer = columns.indexVersion === '2.3';
+    if (md?.version !== columns.indexVersion || md.benchmark_id !== slug ||
+        md.tasks?.terminal_bench_4 !== (newer ? 'Terminal-Bench 4.1' : 'Terminal-Bench 4.0') ||
+        md.tasks?.legal_research !== (newer ? 'Legal Research v2' : 'Legal Research') ||
+        !view?.tasks?.overall || Object.values(columns.tasks ?? {}).some(key => !view.tasks?.[key]))
+      throw new Error('Vals Index: missing chart or changed edition for ' + slug);
+  }
   const runs = Object.entries(view?.tasks?.overall ?? {});
   const used = new Set<string>();
   const near = (a: number | null | undefined, b: number | undefined) => a != null && b !== undefined && Math.abs(a - b) < 0.006;
@@ -199,6 +212,8 @@ export async function valsRows(slug: string, columns: ValsColumns = {}): Promise
     });
   }
   if (!rows.length) throw new Error(`no rows on the Vals ${slug} page`);
+  if (columns.indexVersion && columns.indexBoard)
+    await indexDetails(html, columns.indexBoard, slug, columns.indexVersion, rows);
   return rows;
 }
 
@@ -275,6 +290,6 @@ const board: Leaderboard = {
   },
   stats: VALS_STATS,
   chart: VALS_LATENCY_CHART,
-  fetch: () => valsRows('vals_index', { tasks: VALS_INDEX_TASKS }),
+  fetch: () => valsRows('vals_index', { tasks: VALS_INDEX_TASKS, indexBoard: board, indexVersion: '2.3' }),
 };
 export default board;

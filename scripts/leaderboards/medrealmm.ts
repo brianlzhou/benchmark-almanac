@@ -1,0 +1,145 @@
+// The PDF supplies these printed values. Check the source hash before every replay.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+const rows: LeaderboardRow[] = [
+  {
+    model: 'Claude-Opus-4.7',
+    open: false,
+    score: 52.2,
+    setting: 'Text and image · Thinking high',
+    metrics: { positive: 3.3, negative: 0.38 },
+  },
+  { model: 'Claude-Opus-4.7', open: false, score: 35.1, setting: 'Text only · Thinking high' },
+  {
+    model: 'Claude-Opus-4.6',
+    open: false,
+    score: 49.6,
+    setting: 'Text and image · Thinking high',
+    metrics: { positive: 3.2, negative: 0.59 },
+  },
+  { model: 'Claude-Opus-4.6', open: false, score: 34.6, setting: 'Text only · Thinking high' },
+  {
+    model: 'Gemini-3.5-Flash',
+    open: false,
+    score: 47.1,
+    setting: 'Text and image · Thinking medium',
+    metrics: { positive: 2.8, negative: 0.17 },
+  },
+  { model: 'Gemini-3.5-Flash', open: false, score: 27.2, setting: 'Text only · Thinking medium' },
+  {
+    model: 'Gemini-3.1-Pro-Preview',
+    open: false,
+    score: 46.7,
+    setting: 'Text and image · Thinking high',
+    metrics: { positive: 2.9, negative: 0.2 },
+  },
+  { model: 'Gemini-3.1-Pro-Preview', open: false, score: 29.0, setting: 'Text only · Thinking high' },
+  {
+    model: 'Kimi-K2.5',
+    open: true,
+    score: 44.0,
+    setting: 'Text and image · Thinking on',
+    metrics: { positive: 2.7, negative: 0.23 },
+  },
+  { model: 'Kimi-K2.5', open: true, score: 26.1, setting: 'Text only · Thinking on' },
+  {
+    model: 'Qwen3.6-27B',
+    open: true,
+    score: 43.5,
+    setting: 'Text and image · Thinking on',
+    metrics: { positive: 2.7, negative: 0.24 },
+  },
+  { model: 'Qwen3.6-27B', open: true, score: 23.5, setting: 'Text only · Thinking on' },
+  {
+    model: 'Qwen3.6-35B-A3B',
+    open: true,
+    score: 42.5,
+    setting: 'Text and image · Thinking on',
+    metrics: { positive: 2.7, negative: 0.31 },
+  },
+  { model: 'Qwen3.6-35B-A3B', open: true, score: 24.8, setting: 'Text only · Thinking on' },
+  {
+    model: 'Kimi-K2.6',
+    open: false,
+    score: 41.8,
+    setting: 'Text and image · Thinking on',
+    metrics: { positive: 2.6, negative: 0.18 },
+  },
+  { model: 'Kimi-K2.6', open: false, score: 23.2, setting: 'Text only · Thinking on' },
+  {
+    model: 'GPT-5.5',
+    open: false,
+    score: 40.5,
+    setting: 'Text and image · Thinking medium',
+    metrics: { positive: 2.5, negative: 0.15 },
+  },
+  { model: 'GPT-5.5', open: false, score: 26.1, setting: 'Text only · Thinking medium' },
+  {
+    model: 'GPT-5.4',
+    open: false,
+    score: 38.4,
+    setting: 'Text and image · Thinking medium',
+    metrics: { positive: 2.4, negative: 0.16 },
+  },
+  { model: 'GPT-5.4', open: false, score: 26.9, setting: 'Text only · Thinking medium' },
+  {
+    model: 'GLM-5.1',
+    open: true,
+    score: 24.8,
+    setting: 'Text only · Thinking max',
+    metrics: { positive: 1.7, negative: 0.32 },
+  },
+  {
+    model: 'DeepSeek-V4-Pro (snapshot unspecified)',
+    open: true,
+    score: 21.2,
+    setting: 'Text only · Thinking high',
+    metrics: { positive: 1.4, negative: 0.34 },
+  },
+  {
+    model: 'HuatuoGPT-3-32B',
+    open: true,
+    score: 21.0,
+    setting: 'Text only · Thinking on',
+    metrics: { positive: 2.0, negative: 0.73 },
+  },
+  { model: 'Lingshu-32B', open: true, score: 16.5, setting: 'Text and image', metrics: { positive: 1.4, negative: 0.69 } },
+  { model: 'Lingshu-32B', open: true, score: 11.2, setting: 'Text only' },
+  { model: 'MedGemma-27B', open: true, score: 11.8, setting: 'Text and image', metrics: { positive: 1.1, negative: 0.81 } },
+  { model: 'MedGemma-27B', open: true, score: 11.7, setting: 'Text only' },
+  { model: 'Lingshu-7B', open: true, score: 9.8, setting: 'Text and image', metrics: { positive: 1.0, negative: 0.82 } },
+  { model: 'Lingshu-7B', open: true, score: 7.2, setting: 'Text only' },
+  {
+    model: 'Baichuan-M3-235B',
+    open: true,
+    score: 7.1,
+    setting: 'Text only · Thinking on',
+    metrics: { positive: 0.6, negative: 0.44 },
+  },
+  {
+    model: 'Baichuan-M2-32B',
+    open: true,
+    score: 6.9,
+    setting: 'Text only · Thinking on',
+    metrics: { positive: 0.6, negative: 0.45 },
+  },
+  { model: 'AntAngelMed-100B', open: true, score: 4.9, setting: 'Text only', metrics: { positive: 0.5, negative: 0.49 } },
+];
+const board: Leaderboard = {
+  headline:
+    'Figure 4 reports full-set rubric scores using each model’s best available modality. It gives the mean counts of positive and negative criteria met per case. Figure 5 gives the same multimodal models text alone.',
+  stats: {
+    positive: { name: 'Positive criteria met per case', unit: 'count', better: 'higher' },
+    negative: { name: 'Negative criteria met per case', unit: 'count', better: 'lower' },
+  },
+  benchmark: 'medrealmm',
+  terms:
+    'Results from Figures 4 and 5 and Table 4 of arXiv:2607.09142. The authors list arXiv.org perpetual non-exclusive license.',
+  url: 'https://arxiv.org/abs/2607.09142',
+  feed: 'https://arxiv.org/pdf/2607.09142',
+  static: 'paper',
+  async fetch() {
+    return paperChartRows(board.feed, '4aaca32156afb2bede2b637e5a6a379bf40ce2c38e865a49d9baf755b109d2e7', rows);
+  },
+};
+export default board;

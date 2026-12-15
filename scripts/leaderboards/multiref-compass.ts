@@ -7,6 +7,8 @@ import { checked, flatPaperTables, grid } from '../lib/boards/arxiv-span-tables.
 const feed = 'https://arxiv.org/html/2607.14189';
 const board: Leaderboard = {
   benchmark: 'multiref-compass', static: 'paper', feed, url: feed, terms: PAPER_TERMS + ' https://arxiv.org/licenses/',
+  // Reference [23] cites ByteDance Seedance 2.0 (arXiv:2604.14148).
+  aliases: { 'Seedance 2.0': 'dreamina-seedance-2-0' },
   headline: 'The paper reports separate metrics on different scales. The headline is visual technical quality (VTQ), the first metric in Table 2.',
   parts: {
     VTQ: { name: 'Visual technical quality', group: 'Basic Quality', unit: 'score' },

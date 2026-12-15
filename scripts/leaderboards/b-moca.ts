@@ -10,5 +10,6 @@ const board:Leaderboard={benchmark:'b-moca',static:'paper',url:URL,feed:URL,term
  const row=t.find(r=>r[0]?.text==='Average'); if(!row)throw new Error('B-MoCA Average row missing');
  const zero=Number(row[1]?.text.match(/\d+/)?.[0]), few=Number(row[2]?.text.match(/\d+/)?.[0]);
  if(!Number.isFinite(zero)||!Number.isFinite(few))throw new Error('B-MoCA average scores missing');
- return checked([{model:'GPT-4o',setting:'zero-shot',score:zero},{model:'GPT-4o',setting:'few-shot',score:few}],2);
+ // The paper explicitly states GPT-4o (gpt-4o-2024-05-13).
+ return checked([{model:'gpt-4o-2024-05-13',setting:'zero-shot',score:zero},{model:'gpt-4o-2024-05-13',setting:'few-shot',score:few}],2);
 }};export default board;

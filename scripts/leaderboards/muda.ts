@@ -1,0 +1,118 @@
+// MuDA. Sections 4 and 5, Appendix G and Tables 10 to 12.
+// The score is the mean word F1 across all 56 applicable combinations of discourse tag and target language. Each combination has equal weight. The small Transformer uses a separate model per language.
+// The source digest guards the reviewed values. Recheck the table if it changes.
+import { createHash } from 'node:crypto';
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { fetchBytes } from '../lib/util.ts';
+import { checked } from '../lib/boards/arxiv-span-tables.ts';
+
+const feed = 'https://aclanthology.org/2023.acl-long.36.pdf';
+const digest = '9d733394687ba5ebcf1f561be4fac0e67eb24eaef3f8313b80a500699355558d';
+const board: Leaderboard = {
+  benchmark: 'muda',
+  static: 'paper',
+  url: 'https://aclanthology.org/2023.acl-long.36/',
+  feed,
+  terms: "The ACL Anthology hosts the paper. See https://aclanthology.org/faq/copyright/ for rights and attribution.",
+  headline: "The score is the mean word F1 across all 56 applicable combinations of discourse tag and target language. Each combination has equal weight. The small Transformer uses a separate model per language.",
+  parts: {
+    "ar0": {"name": "Arabic", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "de0": {"name": "German", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "es0": {"name": "Spanish", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "fr0": {"name": "French", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "he0": {"name": "Hebrew", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "it0": {"name": "Italian", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "ja0": {"name": "Japanese", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "ko0": {"name": "Korean", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "nl0": {"name": "Dutch", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "pt0": {"name": "Portuguese", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "ro0": {"name": "Romanian", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "ru0": {"name": "Russian", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "tr0": {"name": "Turkish", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "zh0": {"name": "Chinese", "unit": "score", "better": "higher", "group": "BLEU, entire corpus"},
+    "ar1": {"name": "Arabic", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "de1": {"name": "German", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "es1": {"name": "Spanish", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "fr1": {"name": "French", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "he1": {"name": "Hebrew", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "it1": {"name": "Italian", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "ja1": {"name": "Japanese", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "ko1": {"name": "Korean", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "nl1": {"name": "Dutch", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "pt1": {"name": "Portuguese", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "ro1": {"name": "Romanian", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "ru1": {"name": "Russian", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "tr1": {"name": "Turkish", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "zh1": {"name": "Chinese", "unit": "score", "better": "higher", "group": "COMET, entire corpus"},
+    "ar2": {"name": "Arabic", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "de2": {"name": "German", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "es2": {"name": "Spanish", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "fr2": {"name": "French", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "he2": {"name": "Hebrew", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "it2": {"name": "Italian", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "ja2": {"name": "Japanese", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "ko2": {"name": "Korean", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "nl2": {"name": "Dutch", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "pt2": {"name": "Portuguese", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "ro2": {"name": "Romanian", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "ru2": {"name": "Russian", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "tr2": {"name": "Turkish", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "zh2": {"name": "Chinese", "unit": "score", "better": "higher", "group": "Ellipsis word F1"},
+    "de3": {"name": "German", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "es3": {"name": "Spanish", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "fr3": {"name": "French", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "it3": {"name": "Italian", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "ja3": {"name": "Japanese", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "ko3": {"name": "Korean", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "nl3": {"name": "Dutch", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "pt3": {"name": "Portuguese", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "ro3": {"name": "Romanian", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "ru3": {"name": "Russian", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "tr3": {"name": "Turkish", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "zh3": {"name": "Chinese", "unit": "score", "better": "higher", "group": "Formality word F1"},
+    "ar4": {"name": "Arabic", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "de4": {"name": "German", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "es4": {"name": "Spanish", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "fr4": {"name": "French", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "he4": {"name": "Hebrew", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "it4": {"name": "Italian", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "ja4": {"name": "Japanese", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "ko4": {"name": "Korean", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "nl4": {"name": "Dutch", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "pt4": {"name": "Portuguese", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "ro4": {"name": "Romanian", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "ru4": {"name": "Russian", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "tr4": {"name": "Turkish", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "zh4": {"name": "Chinese", "unit": "score", "better": "higher", "group": "Lexical cohesion word F1"},
+    "ar5": {"name": "Arabic", "unit": "score", "better": "higher", "group": "Pronouns word F1"},
+    "de5": {"name": "German", "unit": "score", "better": "higher", "group": "Pronouns word F1"},
+    "es5": {"name": "Spanish", "unit": "score", "better": "higher", "group": "Pronouns word F1"},
+    "fr5": {"name": "French", "unit": "score", "better": "higher", "group": "Pronouns word F1"},
+    "it5": {"name": "Italian", "unit": "score", "better": "higher", "group": "Pronouns word F1"},
+    "ja5": {"name": "Japanese", "unit": "score", "better": "higher", "group": "Pronouns word F1"},
+    "pt5": {"name": "Portuguese", "unit": "score", "better": "higher", "group": "Pronouns word F1"},
+    "ro5": {"name": "Romanian", "unit": "score", "better": "higher", "group": "Pronouns word F1"},
+    "es6": {"name": "Spanish", "unit": "score", "better": "higher", "group": "Verb tense word F1"},
+    "fr6": {"name": "French", "unit": "score", "better": "higher", "group": "Verb tense word F1"},
+    "he6": {"name": "Hebrew", "unit": "score", "better": "higher", "group": "Verb tense word F1"},
+    "it6": {"name": "Italian", "unit": "score", "better": "higher", "group": "Verb tense word F1"},
+    "nl6": {"name": "Dutch", "unit": "score", "better": "higher", "group": "Verb tense word F1"},
+    "ro6": {"name": "Romanian", "unit": "score", "better": "higher", "group": "Verb tense word F1"},
+    "ru6": {"name": "Russian", "unit": "score", "better": "higher", "group": "Verb tense word F1"},
+    "tr6": {"name": "Turkish", "unit": "score", "better": "higher", "group": "Verb tense word F1"},
+  },
+  async fetch() {
+    const source = await fetchBytes(feed);
+    if (createHash('sha256').update(new Uint8Array(source)).digest('hex') !== digest) {
+      throw new Error('The source changed. Review the cited table before updating the scores.');
+    }
+    const rows: LeaderboardRow[] = [
+      {"model": "MuDA Transformer-small", "score": 0.478643, "setting": "No context", "metrics": {"ar0": 17.25, "de0": 28.02, "es0": 35.72, "fr0": 37.74, "he0": 32.7, "it0": 32.3, "ja0": 7.1, "ko0": 6.8, "nl0": 32.22, "pt0": 39.03, "ro0": 25.36, "ru0": 17, "tr0": 12.32, "zh0": 15.96, "ar1": 0.0002, "de1": 0.1841, "es1": 0.3809, "fr1": 0.3087, "he1": 0.0948, "it1": 0.2608, "ja1": -0.5366, "ko1": -0.0275, "nl1": 0.3105, "pt1": 0.4562, "ro1": 0.3826, "ru1": 0.0033, "tr1": 0.2113, "zh1": -0.1419, "ar2": 0.374, "de2": 0.387, "es2": 0.21, "fr2": 0.4, "he2": 0.439, "it2": 0.259, "ja2": 0.123, "ko2": 0.169, "nl2": 0.4, "pt2": 0.342, "ro2": 0.333, "ru2": 0.255, "tr2": 0.165, "zh2": 0.145, "de3": 0.607, "es3": 0.37, "fr3": 0.792, "it3": 0.429, "ja3": 0.443, "ko3": 0.399, "nl3": 0.682, "pt3": 0.599, "ro3": 0.434, "ru3": 0.464, "tr3": 0.097, "zh3": 0.691, "ar4": 0.639, "de4": 0.762, "es4": 0.819, "fr4": 0.826, "he4": 0.723, "it4": 0.766, "ja4": 0.615, "ko4": 0.574, "nl4": 0.821, "pt4": 0.853, "ro4": 0.661, "ru4": 0.624, "tr4": 0.671, "zh4": 0.645, "ar5": 0.66, "de5": 0.613, "es5": 0.576, "fr5": 0.774, "it5": 0.548, "ja5": 0.473, "pt5": 0.452, "ro5": 0.356, "es6": 0.263, "fr6": 0.435, "he6": 0.227, "it6": 0.308, "nl6": 0.477, "ro6": 0.292, "ru6": 0.215, "tr6": 0.128}},
+      {"model": "MuDA Transformer-small", "score": 0.477, "setting": "Predicted context, 3 sentences", "metrics": {"ar0": 16.92, "de0": 28.24, "es0": 36, "fr0": 37.23, "he0": 32.92, "it0": 32.11, "ja0": 4.48, "ko0": 3.77, "nl0": 32.67, "pt0": 39.1, "ro0": 25.37, "ru0": 17.14, "tr0": 11.97, "zh0": 15.01, "ar1": -0.0066, "de1": 0.1846, "es1": 0.3875, "fr1": 0.2811, "he1": 0.0887, "it1": 0.2496, "ja1": -0.7728, "ko1": -0.3339, "nl1": 0.3238, "pt1": 0.4444, "ro1": 0.3747, "ru1": -0.019, "tr1": 0.1831, "zh1": -0.1917, "ar2": 0.325, "de2": 0.323, "es2": 0.333, "fr2": 0.406, "he2": 0.389, "it2": 0.4, "ja2": 0.021, "ko2": 0.033, "nl2": 0.471, "pt2": 0.45, "ro2": 0.27, "ru2": 0.292, "tr2": 0.24, "zh2": 0.135, "de3": 0.639, "es3": 0.351, "fr3": 0.791, "it3": 0.462, "ja3": 0.414, "ko3": 0.397, "nl3": 0.694, "pt3": 0.6, "ro3": 0.405, "ru3": 0.469, "tr3": 0.083, "zh3": 0.695, "ar4": 0.63, "de4": 0.736, "es4": 0.833, "fr4": 0.83, "he4": 0.722, "it4": 0.772, "ja4": 0.572, "ko4": 0.524, "nl4": 0.825, "pt4": 0.851, "ro4": 0.689, "ru4": 0.624, "tr4": 0.647, "zh4": 0.644, "ar5": 0.691, "de5": 0.614, "es5": 0.538, "fr5": 0.771, "it5": 0.549, "ja5": 0.377, "pt5": 0.451, "ro5": 0.414, "es6": 0.287, "fr6": 0.442, "he6": 0.229, "it6": 0.282, "nl6": 0.479, "ro6": 0.292, "ru6": 0.215, "tr6": 0.094}},
+      {"model": "MuDA Transformer-small", "score": 0.492393, "setting": "Reference context, 3 sentences", "metrics": {"ar0": 18.61, "de0": 28.6, "es0": 36.27, "fr0": 37.96, "he0": 33.41, "it0": 32.37, "ja0": 5.96, "ko0": 6.92, "nl0": 32.73, "pt0": 39.55, "ro0": 28.49, "ru0": 17.7, "tr0": 12.49, "zh0": 16.05, "ar1": 0.0025, "de1": 0.1886, "es1": 0.3879, "fr1": 0.2821, "he1": 0.0922, "it1": 0.2467, "ja1": -0.6827, "ko1": -0.1, "nl1": 0.3218, "pt1": 0.4506, "ro1": 0.3805, "ru1": -0.0173, "tr1": 0.1871, "zh1": -0.1274, "ar2": 0.388, "de2": 0.296, "es2": 0.3, "fr2": 0.435, "he2": 0.371, "it2": 0.381, "ja2": 0.025, "ko2": 0.15, "nl2": 0.444, "pt2": 0.45, "ro2": 0.306, "ru2": 0.226, "tr2": 0.187, "zh2": 0.154, "de3": 0.661, "es3": 0.443, "fr3": 0.803, "it3": 0.464, "ja3": 0.431, "ko3": 0.425, "nl3": 0.697, "pt3": 0.622, "ro3": 0.44, "ru3": 0.492, "tr3": 0.182, "zh3": 0.741, "ar4": 0.675, "de4": 0.737, "es4": 0.832, "fr4": 0.832, "he4": 0.727, "it4": 0.773, "ja4": 0.614, "ko4": 0.593, "nl4": 0.828, "pt4": 0.857, "ro4": 0.713, "ru4": 0.625, "tr4": 0.647, "zh4": 0.676, "ar5": 0.7, "de5": 0.624, "es5": 0.55, "fr5": 0.788, "it5": 0.53, "ja5": 0.428, "pt5": 0.485, "ro5": 0.432, "es6": 0.272, "fr6": 0.435, "he6": 0.229, "it6": 0.285, "nl6": 0.487, "ro6": 0.328, "ru6": 0.238, "tr6": 0.12}},
+      {"model": "Google Cloud Translation v2", "score": 0.530357, "setting": "Sentence level, April 2021", "metrics": {"ar0": 11.73, "de0": 34.76, "es0": 43.47, "fr0": 30.77, "he0": 10.77, "it0": 31.34, "ja0": 12.98, "ko0": 8.77, "nl0": 38.51, "pt0": 38.49, "ro0": 28.54, "ru0": 24.79, "tr0": 18.22, "zh0": 28.92, "ar1": 0.3862, "de1": 0.548, "es1": 0.7694, "fr1": 0.6655, "he1": 0.3666, "it1": 0.6707, "ja1": 0.2116, "ko1": 0.4721, "nl1": 0.6401, "pt1": 0.7925, "ro1": 0.7437, "ru1": 0.5121, "tr1": 0.7254, "zh1": 0.3697, "ar2": 0.343, "de2": 0.667, "es2": 0.5, "fr2": 0.306, "he2": 0.359, "it2": 0.468, "ja2": 0.279, "ko2": 0.352, "nl2": 0.389, "pt2": 0.632, "ro2": 0.405, "ru2": 0.367, "tr2": 0.236, "zh2": 0.323, "de3": 0.621, "es3": 0.404, "fr3": 0.738, "it3": 0.458, "ja3": 0.489, "ko3": 0.3, "nl3": 0.638, "pt3": 0.633, "ro3": 0.479, "ru3": 0.512, "tr3": 0.367, "zh3": 0.599, "ar4": 0.665, "de4": 0.786, "es4": 0.854, "fr4": 0.827, "he4": 0.697, "it4": 0.794, "ja4": 0.602, "ko4": 0.611, "nl4": 0.825, "pt4": 0.86, "ro4": 0.7, "ru4": 0.635, "tr4": 0.677, "zh4": 0.693, "ar5": 0.67, "de5": 0.648, "es5": 0.626, "fr5": 0.757, "it5": 0.511, "ja5": 0.486, "pt5": 0.488, "ro5": 0.326, "es6": 0.415, "fr6": 0.529, "he6": 0.311, "it6": 0.45, "nl6": 0.554, "ro6": 0.358, "ru6": 0.314, "tr6": 0.167}},
+    ];
+    return checked(rows, 4);
+  },
+};
+export default board;

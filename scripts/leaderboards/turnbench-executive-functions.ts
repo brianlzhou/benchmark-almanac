@@ -8,6 +8,25 @@ const board: Leaderboard = {
   url: 'https://www.kaggle.com/benchmarks/zxsimon2/turnbench',
   feed: kaggleFeed('zxsimon2', 'turnbench'),
   terms: KAGGLE_TERMS,
-  fetch: () => kaggleRows('zxsimon2', 'turnbench', "(Overall)", 1),
+  parts: {
+    "creatureBattleStandardMode": "Creature Battle: Standard Mode",
+    "creatureBattleResistanceMode": "Creature Battle: Resistance Mode",
+    "farmGameSuperMode": "Farm Game: Super Mode",
+    "creatureBattleReversalMode": "Creature Battle: Reversal Mode",
+    "farmGameFarmsMode": "Farm Game: Farms Mode",
+    "farmGameUrgentMode": "Farm Game: Urgent Mode",
+    "farmGameSilentMode": "Farm Game: Silent Mode",
+    "creatureBattleCyclingMode": "Creature Battle: Cycling Mode",
+  },
+  fetch: () => kaggleRows('zxsimon2', 'turnbench', "(Overall)", 1, {
+    "creatureBattleStandardMode": { task: "Creature Battle: Standard Mode", scale: 1, interval: true },
+    "creatureBattleResistanceMode": { task: "Creature Battle: Resistance Mode", scale: 1, interval: true },
+    "farmGameSuperMode": { task: "Farm Game: Super Mode", scale: 1, interval: true },
+    "creatureBattleReversalMode": { task: "Creature Battle: Reversal Mode", scale: 1, interval: true },
+    "farmGameFarmsMode": { task: "Farm Game: Farms Mode", scale: 1, interval: true },
+    "farmGameUrgentMode": { task: "Farm Game: Urgent Mode", scale: 1, interval: true },
+    "farmGameSilentMode": { task: "Farm Game: Silent Mode", scale: 1, interval: true },
+    "creatureBattleCyclingMode": { task: "Creature Battle: Cycling Mode", scale: 1, interval: true },
+  }),
 };
 export default board;

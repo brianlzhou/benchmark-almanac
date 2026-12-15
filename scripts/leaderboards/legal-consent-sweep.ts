@@ -4,7 +4,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { tables } from '../lib/html.ts';
 
-const feed = "https://hub.harborframework.com/datasets/doe/legal-consent-sweep";
+const feed = "https://hub.harborframework.com/datasets/doe/legal-consent-sweep?tab=readme";
 const board: Leaderboard = {
   benchmark: "legal-consent-sweep", url: "https://hub.harborframework.com/datasets/doe/legal-consent-sweep?tab=leaderboard", feed,
   terms: "Public results published by the task author on Harbor Hub.",

@@ -277,3 +277,125 @@ export async function snorkelWp(r: Reader) {
   }
   r.remember('snorkelWp', ids);
 }
+
+// Polaris Hub (polarishub.io): public API listing drug discovery, chemistry, and biology benchmarks.
+// Filtered to featured/certified benchmarks so single narrow assays do not flood the daily queue.
+export interface PolarisBenchmark {
+  id: string;
+  name?: string;
+  slug?: string;
+  description?: string | null;
+  isFeatured?: boolean;
+  isCertified?: boolean;
+  owner?: { slug?: string } | null;
+}
+export function parsePolarisBenchmarks(data: { data?: PolarisBenchmark[] }): { id: string; name: string; org: string; url: string; desc: string }[] {
+  const out: { id: string; name: string; org: string; url: string; desc: string }[] = [];
+  for (const b of data.data ?? []) {
+    if (!b.id || !b.name?.trim() || (!b.isFeatured && !b.isCertified)) continue;
+    const owner = b.owner?.slug?.trim() || 'polaris';
+    const slug = b.slug?.trim() || b.name.trim();
+    out.push({ id: b.id, name: b.name.trim(), org: owner, url: `https://polarishub.io/benchmarks/${owner}/${slug}`, desc: (b.description ?? '').trim() });
+  }
+  return out;
+}
+export async function polarisBio(r: Reader) {
+  const raw = await r.json<{ data?: PolarisBenchmark[] }>('https://polarishub.io/api/v1/benchmark?limit=100', { timeout: 30_000 });
+  const list = parsePolarisBenchmarks(raw);
+  r.read(raw.data?.length ?? 0);
+  const byId = new Map(list.map((b) => [b.id, b]));
+  const ids = [...byId.keys()];
+  for (const id of await r.fresh('polarisBio', ids)) {
+    const b = byId.get(id)!;
+    r.add(
+      { key: key(b.name), name: b.name, title: b.desc.slice(0, 160) || b.name, url: b.url, org: b.org, stageA: 5, general: GENERAL.test(`${b.name} ${b.desc}`), niche: NICHE.test(b.desc) },
+      { feed: 'Polaris Hub' },
+    );
+  }
+  r.remember('polarisBio', ids);
+}
+
+// EvalAI public challenge directory: filtered strictly to general AI/LLM/VLM/agent benchmarks.
+export interface EvalAiChallenge {
+  id: number | string;
+  title?: string;
+  short_description?: string | null;
+  start_date?: string | null;
+  creator?: { team_name?: string } | null;
+}
+export function parseEvalAi(data: { results?: EvalAiChallenge[] }): { id: string; name: string; org?: string; url: string; desc: string; date: string }[] {
+  const out: { id: string; name: string; org?: string; url: string; desc: string; date: string }[] = [];
+  for (const c of data.results ?? []) {
+    const title = (c.title ?? '').trim();
+    const desc = stripTags(c.short_description ?? '').trim();
+    const text = `${title} ${desc}`;
+    if (!c.id || !title || !GENERAL.test(text) || NICHE.test(text)) continue;
+    out.push({
+      id: String(c.id),
+      name: title,
+      org: c.creator?.team_name?.trim() || undefined,
+      url: `https://eval.ai/web/challenges/challenge-page/${c.id}/overview`,
+      desc,
+      date: (c.start_date ?? '').slice(0, 10),
+    });
+  }
+  return out;
+}
+export async function evalAi(r: Reader) {
+  const raw = await r.json<{ results?: EvalAiChallenge[] }>('https://eval.ai/api/challenges/challenge/all/approved/all?page_size=100', { timeout: 30_000 });
+  const list = parseEvalAi(raw);
+  r.read(raw.results?.length ?? 0);
+  const byId = new Map(list.map((c) => [c.id, c]));
+  const ids = [...byId.keys()];
+  for (const id of await r.fresh('evalAi', ids)) {
+    const c = byId.get(id)!;
+    r.add(
+      { key: key(c.name), name: c.name, title: c.desc.slice(0, 160) || c.name, url: c.url, org: c.org, stageA: 5, general: true, niche: false },
+      { feed: 'EvalAI' },
+    );
+  }
+  r.remember('evalAi', ids);
+}
+
+// Codabench public benchmark competitions API: filtered to published general-AI benchmarks with active participation.
+export interface CodabenchComp {
+  id: number | string;
+  title?: string;
+  description?: string | null;
+  owner_display_name?: string | null;
+  participants_count?: number;
+  published?: boolean;
+}
+export function parseCodabench(data: { results?: CodabenchComp[] }, minParticipants = 15): { id: string; name: string; org?: string; url: string; desc: string }[] {
+  const out: { id: string; name: string; org?: string; url: string; desc: string }[] = [];
+  for (const c of data.results ?? []) {
+    const title = (c.title ?? '').trim();
+    const desc = stripTags(c.description ?? '').trim();
+    const text = `${title} ${desc}`;
+    if (!c.id || !title || c.published === false || (c.participants_count ?? 0) < minParticipants) continue;
+    if (!GENERAL.test(text) || NICHE.test(text)) continue;
+    out.push({
+      id: String(c.id),
+      name: title,
+      org: c.owner_display_name?.trim() || undefined,
+      url: `https://www.codabench.org/competitions/${c.id}/`,
+      desc,
+    });
+  }
+  return out;
+}
+export async function codabench(r: Reader) {
+  const raw = await r.json<{ results?: CodabenchComp[] }>('https://www.codabench.org/api/competitions/public/?page_size=100', { timeout: 30_000 });
+  const list = parseCodabench(raw);
+  r.read(raw.results?.length ?? 0);
+  const byId = new Map(list.map((c) => [c.id, c]));
+  const ids = [...byId.keys()];
+  for (const id of await r.fresh('codabench', ids)) {
+    const c = byId.get(id)!;
+    r.add(
+      { key: key(c.name), name: c.name, title: c.desc.slice(0, 160) || c.name, url: c.url, org: c.org, stageA: 5, general: true, niche: false },
+      { feed: 'Codabench' },
+    );
+  }
+  r.remember('codabench', ids);
+}

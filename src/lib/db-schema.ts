@@ -69,6 +69,8 @@ export const TABLES: Table[] = [
       c('released', 'TEXT', 'Release month, YYYY-MM.'),
       c('added', 'TEXT', 'The day it joined the almanac, for records added since November 2026.'),
       c('unit', 'TEXT', 'The unit of its scores: %, elo, score, index or usd.'),
+      c('metric', 'TEXT', 'The name of the overall measure, when specified.'),
+      c('measures', 'TEXT', 'Other measures as a JSON array. Each id identifies a separate metric or part of the benchmark.'),
       c('better', 'TEXT', 'higher or lower.'),
       c('access', 'TEXT', 'public, private or both.'),
       c('confidence', 'TEXT', 'How sure we are of the record: verified, likely or unverified.'),
@@ -113,6 +115,8 @@ export const TABLES: Table[] = [
       c('rows', 'INTEGER', 'Rows it returned.'),
       c('unmatched', 'INTEGER', 'Board names we could not match to a model.'),
       c('cost_per', 'TEXT', 'What a cost covers: task, or run for the whole test set.'),
+      c('harnesses', 'TEXT', 'system when non-reference harness names on the board are agents built around the model.'),
+      c('reference', 'TEXT', 'Reference harness names for the board, as a JSON array.'),
       c('chart', 'TEXT', 'The board’s own chart, as JSON.'),
       c('parts', 'TEXT', 'The parts of the benchmark the board scores on their own, as JSON: metric key to name, group and unit. Each row keeps its part scores in scores.metrics under these keys.'),
       c('last_failed', 'TEXT', 'The day reading it last failed, if it did.'),
@@ -120,7 +124,7 @@ export const TABLES: Table[] = [
   },
   {
     name: 'scores',
-    doc: 'Every score from every source, one row per run. A model can have several rows on one benchmark.',
+    doc: 'One row per run. Lab documents contribute only scores in the benchmark’s headline measure and unit. All their results appear in card_results. A model can have several rows on one benchmark.',
     cols: [
       c('id', 'INTEGER', 'Row number.', true),
       c('benchmark', 'TEXT', 'Benchmark id.'),
@@ -135,6 +139,7 @@ export const TABLES: Table[] = [
       c('site_hidden', 'INTEGER', '1 for an Epoch AI copy of a board we read directly. The site leaves these out.'),
       c('setting', 'TEXT', 'Effort level, tools or another way of running the whole benchmark.'),
       c('harness', 'TEXT', 'Agent, scaffold or harness, when the source names one.'),
+      c('harness_id', 'TEXT', 'Canonical harness id (harnesses.id), when the harness is in data/harnesses.json.'),
       c('value', 'REAL', 'The score, in the unit column. Percentages run from 0 to 100.'),
       c('unit', 'TEXT', 'The score’s unit.'),
       c('date', 'TEXT', 'For a board row on a model, the model’s release date. For an unlisted entry, the date the board gives. For a lab number, the document’s date.'),
@@ -171,8 +176,33 @@ export const TABLES: Table[] = [
       c('benchmark', 'TEXT', 'Benchmark id.'),
       c('score', 'REAL', 'The number, or empty when the document shows no number.'),
       c('unit', 'TEXT', 'The unit as written.'),
+      c('measure', 'TEXT', 'Id in benchmarks.measures. Compare only results for the same benchmark and measure. An empty value denotes the headline or an unclassified mention.'),
       c('as_written', 'TEXT', 'The row label or text the number came from.'),
       c('section', 'TEXT', 'For a longer document: capabilities, safety, bio-chem, cyber and so on.'),
+    ],
+  },
+  {
+    name: 'measure_results',
+    doc: 'One reported value per task, system and setting. Compare the same benchmark, table_id and measure under like conditions. These values do not enter scores.',
+    cols: [
+      c('benchmark', 'TEXT', 'Benchmark id.'),
+      c('table_id', 'TEXT', 'Table key within the benchmark.'),
+      c('title', 'TEXT', 'Task or experimental comparison.'),
+      c('conditions', 'TEXT', 'Scope of the evaluation.'),
+      c('note', 'TEXT', 'Source qualifications.'),
+      c('label', 'TEXT', 'The system name used by the source.'),
+      c('model', 'TEXT', 'Model id if the system maps to a specific release.'),
+      c('setting', 'TEXT', 'Configuration or checkpoint within this comparison.'),
+      c('measure', 'TEXT', 'Column name within the table.'),
+      c('definition', 'TEXT', 'What the column measures.'),
+      c('kind', 'TEXT', 'score for task performance or stat for supporting information.'),
+      c('unit', 'TEXT', 'Unit of the value.'),
+      c('better', 'TEXT', 'higher or lower, empty for descriptive values and scores with a target.'),
+      c('value', 'REAL', 'The number from the source, including explicit zeros. Missing cells have no row.'),
+      c('source', 'TEXT', 'URL of the source table or figure.'),
+      c('locator', 'TEXT', 'Table, figure or section.'),
+      c('retrieved', 'TEXT', 'Day we read the source, YYYY-MM-DD.'),
+      c('target', 'REAL', 'Published reference value for scores where closer to a target is better.'),
     ],
   },
   {
@@ -198,6 +228,18 @@ export const TABLES: Table[] = [
     name: 'repos',
     doc: 'Facts about each benchmark’s GitHub repository.',
     cols: [c('repo', 'TEXT', 'owner/name.', true), c('stars', 'INTEGER', 'Stars.'), c('license', 'TEXT', 'The repository’s license.'), c('pushed', 'TEXT', 'Last push.'), c('archived', 'INTEGER', '1 when archived.')],
+  },
+  {
+    name: 'harnesses',
+    doc: 'Canonical agent harnesses, reference scaffolds and evaluation frameworks (data/harnesses.json).',
+    cols: [
+      c('id', 'TEXT', 'Harness id.', true),
+      c('name', 'TEXT', 'Canonical harness name.'),
+      c('maker', 'TEXT', 'Lab id (labs.id) when a lab makes it, otherwise the maker’s name.'),
+      c('kind', 'TEXT', 'reference, agent or eval-framework.'),
+      c('url', 'TEXT', 'Website or repository.'),
+      c('aliases', 'TEXT', 'Other names, as a JSON array.'),
+    ],
   },
 ];
 
@@ -232,6 +274,25 @@ from (
   where ms.independent = 1
 )
 where rn = 1`,
+  },
+  {
+    name: 'harness_evals',
+    doc: 'Benchmarks whose official leaderboard evaluates or compares harnesses and agent systems.',
+    sql: `select b.id as benchmark, b.name as benchmark_name, b.area, b.released,
+  case when bo.harnesses = 'system' then 'system' else 'multi-harness' end as board_policy,
+  bo.paper,
+  count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) as harnesses,
+  count(distinct s.harness_id) as canonical_harnesses,
+  count(distinct case when s.model is not null and s.model <> '' then s.model end) as models,
+  count(*) as rows
+from scores s
+join benchmarks b on b.id = s.benchmark
+join boards bo on bo.benchmark = s.benchmark
+where s.source = 'leaderboard'
+group by b.id
+having (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) >= 2)
+  or count(distinct s.harness_id) >= 2
+  or (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) = 1 and sum(case when (s.harness is null or trim(s.harness) = '') and s.model is not null and s.model <> '' then 1 else 0 end) > 0)`,
   },
 ];
 
@@ -291,10 +352,10 @@ limit 25`,
     sql: `-- Where did Claude Fable 5.2 gain most over Claude Opus 5.5, by Anthropic's own numbers?
 -- headroom_closed_pct is the share of the gap to 100% that the new model closed.
 with best as (
-  select c.model, r.benchmark, max(r.score) as score
-  from card_results r join cards c on c.id = r.card
-  where r.score is not null
-  group by c.model, r.benchmark
+  select model, benchmark, max(value) as score
+  from scores
+  where source = 'card'
+  group by model, benchmark
 )
 select b.name as benchmark, b.area,
        o.score as opus_5_5, f.score as fable_5_2,
@@ -406,6 +467,16 @@ left join labs l on l.id = m.lab
 where b.unit = '%'
 order by abs(lab.v - board.v) desc
 limit 25;`,
+  },
+  {
+    id: 'task-scores',
+    label: 'One task under one setting',
+    sql: `-- Compare models on one AesBench task, keeping its other abilities separate.
+select label, setting, measure, value, unit, locator, source
+from measure_results
+where benchmark = 'aesbench' and table_id = 'aesthetic-perception'
+  and measure = 'Technical quality' and kind = 'score'
+order by value desc, label`,
   },
   {
     id: 'eci',

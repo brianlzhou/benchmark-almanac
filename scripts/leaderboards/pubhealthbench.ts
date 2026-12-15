@@ -1,0 +1,88 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'pubhealthbench',
+  paper: '2505.06046',
+  terms: 'Results from Table 1, Table 4 of arXiv:2505.06046. The paper lists CC BY 4.0.',
+  headline:
+    'Table 1 gives PubHealthBench-Full zero-shot accuracy on 7,929 multiple-choice questions. Refusals count as incorrect. Table 4 gives free-form accuracy on a 760-question subset by guidance audience.',
+  parts: {
+    bloodSafetyHepatitisSTIsAndHIV: {
+      name: 'Blood Safety, Hepatitis, STIs and HIV',
+      unit: '%',
+      better: 'higher',
+      group: 'Full',
+    },
+    chemicalsAndToxicology: { name: 'Chemicals and Toxicology', unit: '%', better: 'higher', group: 'Full' },
+    climateAndHealth: { name: 'Climate and Health', unit: '%', better: 'higher', group: 'Full' },
+    gastroAndFoodSafety: { name: 'Gastro and Food Safety', unit: '%', better: 'higher', group: 'Full' },
+    hCAIFungalAMRAntimicrobialUseAndSepsis: {
+      name: 'HCAI, Fungal, AMR, Antimicrobial Use and Sepsis',
+      unit: '%',
+      better: 'higher',
+      group: 'Full',
+    },
+    healthProtectionInInclusionHealthSettings: {
+      name: 'Health Protection in Inclusion Health Settings',
+      unit: '%',
+      better: 'higher',
+      group: 'Full',
+    },
+    other: { name: 'Other', unit: '%', better: 'higher', group: 'Full' },
+    radiation: { name: 'Radiation', unit: '%', better: 'higher', group: 'Full' },
+    tuberculosisTravelZoonoticAndEmergingInfections: {
+      name: 'Tuberculosis, Travel, Zoonotic, and Emerging infections',
+      unit: '%',
+      better: 'higher',
+      group: 'Full',
+    },
+    vPDsAndImmunisation: { name: 'VPDs and Immunisation', unit: '%', better: 'higher', group: 'Full' },
+    clinicalGuidance: { name: 'Clinical Guidance', unit: '%', better: 'higher', group: 'Free form' },
+    multipleAudiences: { name: 'Multiple Audiences', unit: '%', better: 'higher', group: 'Free form' },
+    professionalGuidance: { name: 'Professional Guidance', unit: '%', better: 'higher', group: 'Free form' },
+    publicGuidance: { name: 'Public Guidance', unit: '%', better: 'higher', group: 'Free form' },
+    unclassified: { name: 'Unclassified', unit: '%', better: 'higher', group: 'Free form' },
+  },
+  stats: { freeFormAccuracy: { name: 'Free-form accuracy', unit: '%', better: 'higher' } },
+  blocks: [
+    {
+      anchor: 'S5.T1',
+      digest: '9fadff849d874c35ca93',
+      rows: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+      model: 0,
+      score: 11,
+      figureDigest: '03af705311bdb13a220c',
+      names: { '5': 'Llama-3.3-70B' },
+      metrics: {
+        bloodSafetyHepatitisSTIsAndHIV: 1,
+        chemicalsAndToxicology: 2,
+        climateAndHealth: 3,
+        gastroAndFoodSafety: 4,
+        hCAIFungalAMRAntimicrobialUseAndSepsis: 5,
+        healthProtectionInInclusionHealthSettings: 6,
+        other: 7,
+        radiation: 8,
+        tuberculosisTravelZoonoticAndEmergingInfections: 9,
+        vPDsAndImmunisation: 10,
+      },
+      supplements: [
+        {
+          anchor: 'S5.SS3.tab1',
+          digest: 'b3e9195a3e92351ff29c',
+          rows: [6, 4, 8, 14, 16, 10, 15, 13, 12, 9, 21, 24, 11, 19, 5, 23, 17, 22, 20, 18, 25],
+          model: 0,
+          metrics: {
+            clinicalGuidance: 1,
+            multipleAudiences: 2,
+            professionalGuidance: 3,
+            publicGuidance: 4,
+            unclassified: 5,
+            freeFormAccuracy: 6,
+          },
+          labels: { 'GPT-4o-Mini': 'GPT-4o-Mini**' },
+          figureDigest: 'd997668ac15bfc9e7248',
+        },
+      ],
+    },
+  ],
+});

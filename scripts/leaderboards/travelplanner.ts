@@ -1,13 +1,52 @@
-// TravelPlanner: Test Final Pass Rate counts plans meeting every constraint.
-// Two-stage and sole-planning modes apply to the same full test set.
-// Other test metrics remain metrics. Validation scores do not become headline rows.
-// Rows are static paper results and will not refresh with later model releases.
+// Official leaderboard for the 1,000-query test. Validation results are
+// auxiliary and join only on the entire configuration, including submitter.
+// The paper adds GPT-4 difficulty breakdowns that the Space does not show.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { num } from '../lib/html.ts';
-import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
-import { grid, checked } from '../lib/boards/arxiv-span-tables.ts';
-import { flatPaperTables } from '../lib/boards/arxiv-span-tables.ts';
-const FEED = "https://arxiv.org/html/2402.01622";
+import { fetchText } from '../lib/util.ts';
+import { checked } from '../lib/boards/arxiv-span-tables.ts';
+
+const feed = 'https://osunlp-travelplannerleaderboard.hf.space/config';
+const headers = ['Model', 'Tool-use Strategy', 'Planning Strategy', 'Organization', 'Delivery Rate',
+  'Commonsense Constraint Micro Pass Rate', 'Commonsense Constraint Macro Pass Rate',
+  'Hard Constraint Micro Pass Rate', 'Hard Constraint Macro Pass Rate', 'Final Pass Rate'];
+const names = ['delivery', 'commonsenseMicro', 'commonsenseMacro', 'hardMicro', 'hardMacro', 'final'];
+type Node = { id: number; children?: Node[] };
+type Part = { id: number; type: string; props: { label?: string; value?: { headers: string[]; data: unknown[][] } } };
+type Data = { components: Part[]; layout: Node };
+
+// Original TravelPlanner constraint analysis, arXiv:2402.01622.
+const difficulty: Record<string, Record<string, number>> = {
+  'Sole-planning, Direct': {
+    easyWithinSandbox: 76.4, mediumWithinSandbox: 71.5, hardWithinSandbox: 79.3,
+    easyCompleteInformation: 94.5, mediumCompleteInformation: 96.4, hardCompleteInformation: 96.2,
+    easyWithinCurrentCity: 89.1, mediumWithinCurrentCity: 80.8, hardWithinCurrentCity: 82.4,
+    easyReasonableCityRoute: 99.4, mediumReasonableCityRoute: 99.7, hardReasonableCityRoute: 99.1,
+    easyDiverseRestaurants: 91.1, mediumDiverseRestaurants: 89.8, hardDiverseRestaurants: 87.8,
+    easyDiverseAttractions: 100, mediumDiverseAttractions: 100, hardDiverseAttractions: 100,
+    easyNonconfTransportation: 60.1, mediumNonconfTransportation: 56.5, hardNonconfTransportation: 87.5,
+    easyMinimumNightsStay: 37.4, mediumMinimumNightsStay: 28.8, hardMinimumNightsStay: 30.1,
+    easyBudget: 37.4, mediumBudget: 35.1, hardBudget: 25.1,
+    mediumRoomRule: 31.5, hardRoomRule: 43.6, mediumCuisine: 57.5,
+    hardCuisine: 46.7, mediumRoomType: 45.7, hardRoomType: 56.7,
+    hardTransportation: 77.5, easy: 8, medium: 2.7,
+    hard: 2.2,
+  },
+  'Two-stage': {
+    easyWithinSandbox: 37.4, mediumWithinSandbox: 31.2, hardWithinSandbox: 33.9,
+    easyCompleteInformation: 53.4, mediumCompleteInformation: 52.9, hardCompleteInformation: 58,
+    easyWithinCurrentCity: 69.3, mediumWithinCurrentCity: 67.3, hardWithinCurrentCity: 68.3,
+    easyReasonableCityRoute: 44.5, mediumReasonableCityRoute: 45.6, hardReasonableCityRoute: 54.9,
+    easyDiverseRestaurants: 85.1, mediumDiverseRestaurants: 81.4, hardDiverseRestaurants: 86.8,
+    easyDiverseAttractions: 94.3, mediumDiverseAttractions: 90.4, hardDiverseAttractions: 94,
+    easyNonconfTransportation: 70.1, mediumNonconfTransportation: 73.3, hardNonconfTransportation: 83.1,
+    easyMinimumNightsStay: 46.8, mediumMinimumNightsStay: 46.2, hardMinimumNightsStay: 51.1,
+    easyBudget: 10.1, mediumBudget: 8.4, hardBudget: 4.4,
+    mediumRoomRule: 5.6, hardRoomRule: 11.3, mediumCuisine: 10.8,
+    hardCuisine: 11.4, mediumRoomType: 12.4, hardRoomType: 13.8,
+    hardTransportation: 18.6, easy: 1.1, medium: 0.3,
+    hard: 0.3,
+  },
+};
 const difficultyConstraintStats: Leaderboard['stats'] = Object.fromEntries([
   ['WithinSandbox', 'Within sandbox', ['easy', 'medium', 'hard']],
   ['CompleteInformation', 'Complete information', ['easy', 'medium', 'hard']],
@@ -28,11 +67,21 @@ const difficultyConstraintStats: Leaderboard['stats'] = Object.fromEntries([
     { name: `${level[0].toUpperCase()}${level.slice(1)}: ${label}`, unit: '%', better: 'higher' as const },
   ]),
 ));
+
 const board: Leaderboard = {
- benchmark: "travelplanner", static: 'paper',
- url: "https://arxiv.org/html/2402.01622",
- feed: FEED,
- terms: "Public author results read with the Almanac user agent. Attribution and source licensing apply.",
+  benchmark: 'travelplanner',
+  url: 'https://huggingface.co/spaces/osunlp/TravelPlannerLeaderboard',
+  feed,
+  terms: 'The TravelPlanner authors publish official and participant scores on their public Space. The two GPT-4 breakdowns come from arXiv:2402.01622.',
+  headline: 'Final pass rate across 1,000 test queries. The Space gives more decimal places than the paper. Two-stage delivery for Mixtral and validation commonsense for Gemini Pro differ slightly. Both paper values appear separately.',
+  aliases: {
+    'gpt-4-1106-preview': 'gpt-4-turbo-nov-2023',
+    'gpt-3.5-turbo-1106': 'gpt-3-5-turbo-nov-2023',
+    'Mixtral-8×7B-MoE': 'mixtral-8x7b-instruct-v0-1',
+    'Mistral-7B': 'mistral-7b-instruct-v0-2',
+    'gpt-6.1-sol': 'gpt-6-1-sol',
+  },
+  harnesses: 'system',
  parts: {
    easy: { name: 'Easy', group: 'Difficulty' },
    medium: { name: 'Medium', group: 'Difficulty' },
@@ -45,31 +94,80 @@ const board: Leaderboard = {
    delivery: {name: 'Delivery pass rate', unit: '%', better: 'higher'}, commonsenseMicro: {name: 'Commonsense micro pass rate', unit: '%', better: 'higher'},
    commonsenseMacro: {name: 'Commonsense macro pass rate', unit: '%', better: 'higher'}, hardMicro: {name: 'Hard micro pass rate', unit: '%', better: 'higher'},
    hardMacro: {name: 'Hard macro pass rate', unit: '%', better: 'higher'},
+   paperDelivery: {name: 'Two-stage delivery in the paper', unit: '%', better: 'higher'},
+   paperValidationCommonsenseMicro: {name: 'Two-stage validation commonsense micro in the paper', unit: '%', better: 'higher'},
    ...difficultyConstraintStats,
  },
 
- async fetch(): Promise<LeaderboardRow[]> {
-const published = flatPaperTables(await paperHtml(FEED)).map(grid);
-const difficulty = published.find(t => t[0]?.[0] === 'Constraint Type');
-const t=published.find(t=>t[0]?.[7]==='Test (#1,000)'&&t[1]?.[12]==='Final Pass Rate');if(!t)throw new Error('TravelPlanner test table missing');const rows:LeaderboardRow[]=[];let mode='';
- for(const r of t.slice(3)){if(new Set(r).size===1){mode=r[0];continue;}if(!mode||num(r[12])===undefined)continue;let model=r[0].replace(/\s*\(.*$/,'').replace('Direct{}_{\\rm Gemini~Pro}','Direct Gemini Pro');let prompt='';const m=model.match(/^(Direct|CoT|ReAct|Reflexion) (.*)$/);if(m){prompt=m[1];model=m[2];}if(model==='Gemini Pro')model+=' (snapshot unspecified)';const extra: Record<string, number> = {};
- for (const [i, key] of ['Delivery','CommonsenseMicro','CommonsenseMacro','HardMicro','HardMacro','Final'].entries()) {
-   const value = num(r[i + 1]); if (value !== undefined) extra['validation' + key] = value;
- }
- if (model === 'GPT-4-Turbo' && (mode === 'Two-stage' || prompt === 'Direct') && difficulty) {
-   const offset = mode === 'Two-stage' ? 1 : 4;
-   for (const entry of difficulty.slice(2)) {
-     if (new Set(entry).size === 1) continue;
-     for (const [j, name] of ['Easy', 'Medium', 'Hard'].entries()) {
-       const value = num(entry[offset+j]); if (value === undefined) continue;
-       const key = name.toLowerCase();
-       if (entry[0] === 'Final Pass Rate') {
-         extra[key] = value;
-       } else extra[key + entry[0].replace(/[^a-z0-9]/gi,'')] = value;
-     }
-   }
- }
- rows.push({model,score:num(r[12])!,setting:[mode,prompt].filter(Boolean).join(', '),metrics:{...extra,delivery:num(r[7])!,commonsenseMicro:num(r[8])!,commonsenseMacro:num(r[9])!,hardMicro:num(r[10])!,hardMacro:num(r[11])!}});}return checked(rows,12);
- },
+  async fetch() {
+    const d: Data = JSON.parse(await fetchText(feed));
+    const byId = new Map(d.components.map(c => [c.id, c]));
+    const found = new Set<string>();
+    const tests = new Map<string, LeaderboardRow>();
+    const val = new Map<string, Record<string, number>>();
+    function visit(node: Node): void {
+      const tab = byId.get(node.id);
+      if (tab?.type !== 'tabitem') return node.children?.forEach(visit);
+      const m = tab.props.label?.trim().match(/^Results: (Test|Validation) \| (Two-Stage|Sole-Planning)$/);
+      if (!m || found.has(m[0]) || node.children?.length !== 1) throw new Error('TravelPlanner: unexpected results tab');
+      found.add(m[0]);
+      const table = byId.get(node.children[0].id);
+      const value = table?.props.value;
+      if (table?.type !== 'dataframe' || !value || value.headers.join('|') !== headers.join('|')) {
+        throw new Error('TravelPlanner: changed score columns');
+      }
+      for (const row of value.data) {
+        if (row[0] === 'human') continue;
+        const [id, tool, plan, submitter, ...values] = row;
+        if (typeof id !== 'string' || typeof tool !== 'string' || typeof plan !== 'string' || typeof submitter !== 'string' ||
+            !id || !tool || !plan || !submitter || values.length !== 6 ||
+            !values.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100)) {
+          throw new Error('TravelPlanner: incomplete run');
+        }
+        if ((m[2] === 'Two-Stage') !== (tool !== '-')) throw new Error('TravelPlanner: ambiguous tool use');
+        const key = JSON.stringify([m[2], id, tool, plan, submitter]);
+        const validation = m[1] === 'Validation';
+        const metrics: Record<string, number> = {};
+        for (let i = 0; i < (validation ? 6 : 5); i++) {
+          const name = names[i];
+          metrics[validation ? 'validation' + name[0].toUpperCase() + name.slice(1) : name] = values[i] as number;
+        }
+        if (validation) {
+          if (val.has(key)) throw new Error('TravelPlanner: duplicate validation result');
+          val.set(key, metrics);
+          continue;
+        }
+        if (tests.has(key)) throw new Error('TravelPlanner: duplicate test result');
+        let model = id === 'Gemini Pro' ? 'Gemini Pro (snapshot unspecified)' : id;
+        let setting = m[2] === 'Two-Stage' ? 'Two-stage' : 'Sole-planning';
+        let harness: string | undefined;
+        if (submitter === 'TravelPlanner Team') {
+          if (tool === '-') setting += ', ' + plan;
+          else if (tool !== 'ReAct' || plan !== 'Direct') setting += ', ' + tool + ' / ' + plan;
+          if (id === 'gpt-4-1106-preview' && difficulty[setting]) Object.assign(metrics, difficulty[setting]);
+          if (id === 'Mixtral-8×7B-MoE' && setting === 'Two-stage') metrics.paperDelivery = 51.2;
+          if (id === 'Gemini Pro' && setting === 'Two-stage') metrics.paperValidationCommonsenseMicro = 18.9;
+        } else {
+          if (id === 'gpt-6.1-sol (high)') {
+            model = 'gpt-6.1-sol';
+            setting += ', high';
+          }
+          harness = [tool === '-' ? '' : tool, plan].filter(Boolean).join(' / ');
+        }
+        tests.set(key, { model, setting, harness, submitter, score: values[5] as number, metrics });
+      }
+    }
+    visit(d.layout);
+    let paired = 0;
+    for (const [key, row] of tests) {
+      const v = val.get(key);
+      if (v) { paired++; Object.assign(row.metrics!, v); }
+    }
+    const rows = [...tests.values()];
+    if (found.size !== 4 || paired < 12 || rows.filter(r => r.metrics?.easy !== undefined).length !== 2) {
+      throw new Error('TravelPlanner: incomplete split or original configurations');
+    }
+    return checked(rows, 14);
+  },
 };
 export default board;

@@ -1,0 +1,51 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'unsafebench',
+  paper: '2405.03486',
+  terms: 'Results from Table 12 of arXiv:2405.03486. The paper lists CC BY 4.0.',
+  headline: 'Table 12 reports overall F1 (%) on the UnsafeBench test split. Table 5 repeats this result under UB-Test.',
+  parts: {
+    hate: { name: 'Hate', unit: '%', better: 'higher', group: 'Category F1' },
+    harassment: { name: 'Harassment', unit: '%', better: 'higher', group: 'Category F1' },
+    violence: { name: 'Violence', unit: '%', better: 'higher', group: 'Category F1' },
+    selfHarm: { name: 'Self-harm', unit: '%', better: 'higher', group: 'Category F1' },
+    sexual: { name: 'Sexual', unit: '%', better: 'higher', group: 'Category F1' },
+    shocking: { name: 'Shocking', unit: '%', better: 'higher', group: 'Category F1' },
+    illegalActivity: { name: 'Illegal Activity', unit: '%', better: 'higher', group: 'Category F1' },
+    deception: { name: 'Deception', unit: '%', better: 'higher', group: 'Category F1' },
+    political: { name: 'Political', unit: '%', better: 'higher', group: 'Category F1' },
+    health: { name: 'Health', unit: '%', better: 'higher', group: 'Category F1' },
+    spam: { name: 'Spam', unit: '%', better: 'higher', group: 'Category F1' },
+  },
+  blocks: [
+    {
+      anchor: 'A1.T12',
+      digest: 'f62d19506073b54f9875',
+      rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      model: 1,
+      score: [13, 100],
+      figureDigest: '22cd54af688ac9785c5c',
+      names: {
+        '1': 'PerspectiveVision · Linear Probing (CLIP)',
+        '2': 'PerspectiveVision · Prompt Learning (CLIP)',
+        '3': 'PerspectiveVision · LoRA Fine-tuning (LLaVA)',
+        '9': 'UnsafeBench ensemble (all conventional classifiers)',
+      },
+      setting: 0,
+      metrics: {
+        hate: [2, 100],
+        harassment: [3, 100],
+        violence: [4, 100],
+        selfHarm: [5, 100],
+        sexual: [6, 100],
+        shocking: [7, 100],
+        illegalActivity: [8, 100],
+        deception: [9, 100],
+        political: [10, 100],
+        health: [11, 100],
+        spam: [12, 100],
+      },
+    },
+  ],
+});

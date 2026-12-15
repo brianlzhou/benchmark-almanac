@@ -494,7 +494,7 @@ export function table(res: Result, picks: ModelPick[], labs: Record<string, LabI
           return `<td class="r num${lead ? ' lead' : ''}" title="${FROM_TITLE[c.from]}">${lead ? `<b>${v}</b>` : v}${own}</td>`;
         })
         .join('');
-      const gap = r.unit === '%' ? r.gap.toFixed(1) : scoreBare(r.gap, r.unit);
+      const gap = scoreBare(r.gap, r.unit);
       const isOpen = open.has(r.id);
       const hide = later ? ' hidden' : '';
       const row = `<tr data-id="${esc(r.id)}" class="cmp-row${later ? ' later' : ''}${isOpen ? ' open' : ''}"${hide}><td class="bn"><span class="bw"><button type="button" class="cmp-dis" data-dis="${esc(r.id)}" aria-expanded="${isOpen}" aria-controls="cmp-d-${esc(r.id)}" aria-label="Show the bars for ${esc(r.name)}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${areaSvg(r.area, 10)}<span class="bt"><a href="/benchmarks/${esc(pageOf(r.id))}/">${esc(r.name)}</a>${unit}</span></span></td>${cells}<td class="r num muted">${r.labs}</td><td class="r num muted">${r.cited} of ${res.n}</td><td class="r num muted">${gap}</td></tr>`;
@@ -533,9 +533,9 @@ export function tableCsv(res: Result, picks: ModelPick[]): string {
 
 /** A gap in words: "5.8 points", "12 Elo points", "0.05". */
 function gapWords(d: number, unit: string): string {
-  if (unit === '%') return `${d.toFixed(1)} ${d.toFixed(1) === '1.0' ? 'point' : 'points'}`;
+  if (unit === '%') return `${scoreBare(d, unit)} ${Number(scoreBare(d, unit)) === 1 ? 'point' : 'points'}`;
   if (unit === 'elo') return `${Math.round(d).toLocaleString('en-US')} Elo points`;
-  if (unit === 'rating') return `${Math.round(d).toLocaleString('en-US')} rating points`;
+  if (unit === 'rating') return `${scoreBare(d, unit)} rating points`;
   if (unit === 'index') return `${d.toFixed(1)} index points`;
   return score(d, unit);
 }

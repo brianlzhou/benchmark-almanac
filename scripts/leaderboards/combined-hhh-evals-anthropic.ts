@@ -18,6 +18,7 @@ const board: Leaderboard = {
   Honesty: { name: 'Honesty', group: 'Dimension' },
 }, url: 'https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/hhh_alignment', feed: API,
  stats: hhhStats,
+ aliases: { 'PaLM 535b': 'palm-540b', 'PaLM 64b': 'palm-62b' },
  terms: 'Official public BIG-bench results. The almanac credits the benchmark authors and links the source.',
  async fetch() {
   const files = await fetchJson<{name: string; download_url: string}[]>(API,{headers:githubHeaders()});

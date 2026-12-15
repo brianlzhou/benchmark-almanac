@@ -18,6 +18,8 @@ const board: Leaderboard = {
  },
  url: "https://arxiv.org/html/2503.03803",
  feed: FEED,
+ // Paper Table 4 specifies LLaVA-OV [55] as the 7B checkpoint.
+ aliases: { 'LLaVA-OV': 'llava-onevision-7b' },
  terms: "Public author results read with the Almanac user agent. Attribution and source licensing apply.",
 
  async fetch(): Promise<LeaderboardRow[]> {

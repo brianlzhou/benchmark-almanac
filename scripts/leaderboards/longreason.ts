@@ -1,0 +1,78 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'longreason',
+  paper: '2501.15089',
+  terms: 'Results from Table 2, Table 3 of arXiv:2501.15089.',
+  headline:
+    'Table 2 averages accuracy from 8K to 128K tokens. Each length uses the same 794 questions. Table 3 compares placing the question before the background text. The board includes models that completed all five lengths.',
+  aliases: { 'claude-3-5-sonnet-20240620': 'claude-3-5-sonnet' },
+  parts: {
+    ctx8: { name: '8K', unit: '%', better: 'higher' },
+    ctx16: { name: '16K', unit: '%', better: 'higher' },
+    ctx32: { name: '32K', unit: '%', better: 'higher' },
+    ctx64: { name: '64K', unit: '%', better: 'higher' },
+    ctx128: { name: '128K', unit: '%', better: 'higher' },
+  },
+  stats: {
+    originalQuestion: { name: 'Original question', unit: '%', better: 'higher' },
+    expandedQuestion: { name: 'Expanded question', unit: '%', better: 'higher' },
+    questionFirst8K: { name: 'Question first · 8K', unit: '%', better: 'higher' },
+    questionFirst16K: { name: 'Question first · 16K', unit: '%', better: 'higher' },
+    questionFirst32K: { name: 'Question first · 32K', unit: '%', better: 'higher' },
+    questionFirst64K: { name: 'Question first · 64K', unit: '%', better: 'higher' },
+    questionFirst128K: { name: 'Question first · 128K', unit: '%', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'S3.T2',
+      digest: '435d495a5d60a622981c',
+      rows: [5, 3, 7],
+      model: 0,
+      score: 9,
+      figureDigest: 'acae153531203ff98099',
+      names: { '5': 'gpt-4o-2024-08-06', '3': 'gemini-1.5-pro-002', '7': 'claude-3-5-sonnet-20240620' },
+      metrics: { ctx8: 4, ctx16: 5, ctx32: 6, ctx64: 7, ctx128: 8, originalQuestion: 2, expandedQuestion: 3 },
+      supplements: [
+        {
+          anchor: 'S4.T3',
+          digest: '497e2c2abe70d62e697f',
+          rows: [2, 3, 4],
+          model: 0,
+          metrics: {
+            questionFirst8K: 2,
+            questionFirst16K: 4,
+            questionFirst32K: 6,
+            questionFirst64K: 8,
+            questionFirst128K: 10,
+          },
+          figureDigest: '206db011c38094356f2b',
+        },
+      ],
+    },
+    {
+      anchor: 'S3.T2',
+      digest: '435d495a5d60a622981c',
+      rows: [4, 6, 8, 10, 11, 14, 17, 18, 19, 20, 22, 23, 24],
+      model: 0,
+      score: 9,
+      figureDigest: 'acae153531203ff98099',
+      names: {
+        '4': 'gemini-1.5-flash-002',
+        '6': 'gpt-4o-mini-2024-07-18',
+        '8': 'claude-3-5-haiku-20241022',
+        '10': 'Meta-Llama-3.1-70B-Instruct',
+        '11': 'Meta-Llama-3.1-8B-Instruct',
+        '14': 'Mistral-Nemo-Instruct-2407',
+        '17': 'Qwen2.5-72B-Instruct',
+        '18': 'Qwen2.5-32B-Instruct',
+        '19': 'Qwen2.5-14B-Instruct',
+        '20': 'Qwen2.5-7B-Instruct',
+        '22': 'Phi-3.5-MoE-instruct',
+        '23': 'Phi-3.5-mini-instruct',
+        '24': 'glm-4-9b-chat',
+      },
+      metrics: { ctx8: 4, ctx16: 5, ctx32: 6, ctx64: 7, ctx128: 8, originalQuestion: 2, expandedQuestion: 3 },
+    },
+  ],
+});

@@ -31,6 +31,7 @@ const board: Leaderboard = {
     note: 'Red Hat Coding Agent Leaderboard Trade-offs Efficiency plot with its log-scale total tokens axis and Pareto frontier.',
   },
   stats: {
+    maxContextTokens: { name: 'Maximum context tokens', unit: 'tokens', note: 'Context window configured for this run.' },
     n_tasks: { name: 'Tasks', unit: 'count' },
     n_errors: { name: 'Errors', unit: 'count', better: 'lower' },
     n_input_tokens: { name: 'Input tokens', unit: 'tokens' },
@@ -50,7 +51,9 @@ const board: Leaderboard = {
     cache_hit_rate: { name: 'Cache hit rate', unit: '%', better: 'higher' },
   },
   async fetch(): Promise<LeaderboardRow[]> {
-    const data = parseCsv(await fetchText(FEED)).filter((r) => r['benchmark.name'] === 'RH SWE-Bench v1.1');
+    const data = parseCsv(await fetchText(FEED)).filter(
+      (r) => r['benchmark.name'] === 'RH SWE-Bench v1.1' || (r['benchmark.name'] === 'RH SWE-Bench' && r['benchmark.version'] === 'v1.1'),
+    );
     if (data.length < 6) throw new Error('Expected at least six RH SWE-Bench v1.1 runs');
     const rows = data.map((r): LeaderboardRow => {
       const model = r['model.name'];
@@ -64,7 +67,9 @@ const board: Leaderboard = {
         const key = TOKEN_KEYS[k.slice(8)] ?? k.slice(8);
         metrics[key] = key === 'cache_hit_rate' && val <= 1 ? val * 100 : val;
       }
-      if (!model || !harness || !Number.isFinite(rawScore) || !('mean_cost_usd_per_task' in metrics) || !('outputTokens' in metrics)) {
+      const context = r['configuration.max_context_tokens']?.trim();
+      if (context && /^\d+(?:\.0+)?$/.test(context) && Number(context) > 0) metrics.maxContextTokens = Number(context);
+      if (!model || !harness || !Number.isFinite(rawScore)) {
         throw new Error(`Missing RH SWE-Bench v1.1 result for ${model}`);
       }
       const precision = /-fp8$/i.test(model) || /-fp8$/i.test(r['model.repo'] ?? '') ? 'fp8' : r['model.precision'];
@@ -81,8 +86,8 @@ const board: Leaderboard = {
         harness,
         setting,
         score: rawScore * 100,
-        cost: metrics.mean_cost_usd_per_task,
-        tokens: metrics.outputTokens,
+        ...(metrics.mean_cost_usd_per_task !== undefined ? { cost: metrics.mean_cost_usd_per_task } : {}),
+        ...(metrics.outputTokens !== undefined ? { tokens: metrics.outputTokens } : {}),
         open,
         params: open && Number.isFinite(numParams) && numParams > 0 ? numParams : undefined,
         metrics,
