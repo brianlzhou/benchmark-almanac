@@ -693,7 +693,7 @@ const cite = {
               <div>
                 <dt>Hosted products</dt>
                 <dd>
-                  <a class="mk" href="/products/">{productEval.distinctProducts > 0 ? `${productEval.distinctProducts} ${productEval.distinctProducts === 1 ? 'hosted product' : 'hosted products'} scored` : 'Product evaluation'}</a>{productEval.scope === 'product-only' ? <span class="muted">, product-only board</span> : productEval.maxApiLift !== null ? <span class="muted">, shifts up to {productEval.maxApiLiftUnit === 'elo' ? `${Math.round(Math.abs(productEval.maxApiLift))} Elo` : `${Math.round(Math.abs(productEval.maxApiLift) * 10) / 10} pp`} vs. raw API</span> : null}
+                  <a class="mk" href="/products/">{productEval.distinctProducts > 0 ? `${productEval.distinctProducts} ${productEval.distinctProducts === 1 ? 'hosted product' : 'hosted products'} scored` : 'Product evaluation'}</a>{productEval.scope === 'product-only' ? <span class="muted">{productEval.scopeSource === 'explicit' ? ', product-only eval' : ', all scored rows map to products'}</span> : productEval.maxApiLift !== null ? <span class="muted">, shifts up to {productEval.maxApiLiftUnit === 'elo' ? `${Math.round(Math.abs(productEval.maxApiLift))} Elo` : `${Math.round(Math.abs(productEval.maxApiLift) * 10) / 10} pp`} vs. raw API</span> : null}
                 </dd>
               </div>
             )}
@@ -1041,9 +1041,7 @@ const cite = {
                               const hHref = hVal ? resolveSiteEntityHref({ harness: hVal }) : undefined;
                               return (
                                 <>
-                                  {setVal}
-                                  {setVal && hVal && ', '}
-                                  {hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
+                                  {setVal}{setVal && hVal && ', '}{hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
                                 </>
                               );
                             })()}
@@ -1080,9 +1078,7 @@ const cite = {
                             const hHref = hVal ? resolveSiteEntityHref({ harness: hVal }) : undefined;
                             return (
                               <>
-                                {setVal}
-                                {setVal && hVal && ', '}
-                                {hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
+                                {setVal}{setVal && hVal && ', '}{hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
                               </>
                             );
                           })()}
@@ -1166,9 +1162,7 @@ const cite = {
                         const hHref = hVal ? resolveSiteEntityHref({ harness: hVal }) : undefined;
                         return (
                           <>
-                            {setVal}
-                            {setVal && hVal && ', '}
-                            {hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
+                            {setVal}{setVal && hVal && ', '}{hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
                           </>
                         );
                       })()}

@@ -33,6 +33,7 @@ import {
   hkey,
   isIsolatedEntryKind,
   isModelRankableBenchmark,
+  resolveHarness,
   type EntryKind,
   type EntryKindContext,
 } from './entry-kind.ts';
@@ -202,7 +203,7 @@ const productIndex = buildProductIndex(products);
 export const productById = productIndex.byId;
 export const productOf = (name: string | null | undefined, opts?: { fromHarness?: boolean; benchmark?: string }) => resolveProduct(productIndex, name, opts);
 const harnessByKey = buildHarnessIndex(harnesses);
-export const harnessOf = (name: string | null | undefined) => (name ? harnessByKey.get(hkey(name)) : undefined);
+export const harnessOf = (name: string | null | undefined) => resolveHarness(name, harnessByKey);
 const labByKey = buildLabIndex(labs);
 const entryKindCtx: EntryKindContext = { benchById, modelById, boards: lb.boards, productIndex, harnessByKey, labByKey };
 
@@ -462,7 +463,7 @@ export const measureScores: Score[] = [
       if (!m || r.score === null || normUnit(r.unit) !== unit) return [];
       return [{ benchmark: r.benchmark, model: c.model, value: r.score, unit, setting: effortOf(r.as_written), harness: null, date: c.date, source: 'card', card: c.id, measure: m.id }];
     }),
-  ),
+  ).filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness)),
   ...leaderboardScores.flatMap((s): Score[] => {
     const cols = lb.boards[s.benchmark]?.measures;
     if (!cols || !s.metrics) return [];

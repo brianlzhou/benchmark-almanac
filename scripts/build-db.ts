@@ -23,9 +23,9 @@ import {
   buildHarnessIndex,
   buildLabIndex,
   classifyEntryKind,
-  hkey,
   isDedicatedHarnessBenchmark,
   isProductOnlyBenchmark,
+  resolveHarness,
 } from '../src/lib/entry-kind.ts';
 import type { Benchmark, Harness, Lab, Model, Product } from '../src/lib/types.ts';
 
@@ -50,7 +50,7 @@ const gyms = readJson<Json[]>(dataPath('gyms.json'));
 const productIndex = buildProductIndex(products);
 const harnessByKey = buildHarnessIndex(harnesses);
 const labByKey = buildLabIndex(labs as Lab[]);
-const harnessIdOf = (raw: string | null | undefined) => (raw && raw.trim() ? (harnessByKey.get(hkey(raw.trim()))?.id ?? null) : null);
+const harnessIdOf = (raw: string | null | undefined) => resolveHarness(raw, harnessByKey)?.id ?? null;
 
 // ---- the taxonomy's names, read from the site's module, which Node cannot import (it imports JSON bare) ----
 const taxSrc = readFileSync(join(ROOT, 'src', 'lib', 'taxonomy.ts'), 'utf8');
@@ -387,6 +387,9 @@ if (process.argv.includes('--check')) {
     ['benchmarks.harness_scope count', countOf('select count(*) as n from benchmarks where harness_scope is not null'), expectedHarnessScope],
     ['benchmarks.eval_subject=product count', countOf("select count(*) as n from benchmarks where eval_subject = 'product'"), expectedProductOnly],
     ['benchmarks.eval_subject=harness count', countOf("select count(*) as n from benchmarks where eval_subject = 'harness'"), expectedDedicatedHarness],
+    ['omitted eval_subject=harness in harness_evals', countOf("select count(*) as n from benchmarks b where b.eval_subject = 'harness' and not exists (select 1 from harness_evals he where he.benchmark = b.id)"), 0],
+    ['omitted product_scope=product-only in product_evals', countOf("select count(*) as n from benchmarks b where b.product_scope = 'product-only' and not exists (select 1 from product_evals pe where pe.benchmark = b.id)"), 0],
+    ['inferred product-only label in product_evals', countOf("select count(*) as n from product_evals where product_scope = 'product-only' and scope_source <> 'explicit'"), 0],
   ];
   for (const [label, got, want] of checks) {
     if (got !== want) throw new Error(`build-db: invariant failed (${label}): got ${got}, expected ${want}`);

@@ -84,10 +84,23 @@ export function buildHarnessIndex(list: readonly Harness[]): Map<string, Harness
   return index;
 }
 
-export const resolveHarness = (raw: string | null | undefined, index: ReadonlyMap<string, Harness>): Harness | undefined => {
+/** Strip a single trailing semver/calver suffix (` 2.1.306`, ` (v2.1.309)`, `@1.0.98`, `-rc.5`, `+build`) without touching qualifiers like `(routing)` or `(mock)`. */
+export function stripTrailingSemver(raw: string): string {
+  return raw
+    .trim()
+    .replace(/\s*\(v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?\)$|@v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$|\s+v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/i, '')
+    .trim();
+}
+
+export function resolveHarness<T>(raw: string | null | undefined, index: ReadonlyMap<string, T>): T | undefined {
   const trimmed = raw?.trim();
-  return trimmed ? index.get(harnessKey(trimmed)) : undefined;
-};
+  if (!trimmed) return undefined;
+  const exact = index.get(harnessKey(trimmed));
+  if (exact) return exact;
+  const stripped = stripTrailingSemver(trimmed);
+  if (!stripped || stripped === trimmed) return undefined;
+  return index.get(harnessKey(stripped));
+}
 
 /**
  * Normalizes a row's setting so same-model harness comparisons stay apples to apples.

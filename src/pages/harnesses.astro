@@ -20,6 +20,7 @@ import { humanDate, monthYear, score as fmt, hostname } from '../lib/format.ts';
 
 const evals = allHarnessEvals();
 const scorecard = harnessScorecard();
+const totalHarnesses = scorecard.length;
 const activeHarnesses = scorecard.filter((h) => h.benchmarksCovered > 0);
 const catalogOnlyHarnesses = scorecard.filter((h) => h.benchmarksCovered === 0);
 const allLifts = sameModelHarnessLifts({ canonicalOnly: false });
@@ -124,7 +125,7 @@ const FIRST_DIR_ROWS = 150;
 <Base
   title="Harnesses"
   searchTitle="AI agent harnesses, harness evaluations and same-model lifts"
-  description={`${evals.length.toLocaleString('en-US')} benchmarks that evaluate or compare agent harnesses, ${activeHarnesses.length} tracked harnesses and ${canonLifts.length.toLocaleString('en-US')} paired same-model harness comparisons.`}
+  description={`${evals.length.toLocaleString('en-US')} benchmarks that evaluate or compare agent harnesses, ${activeHarnesses.length} scored of ${totalHarnesses} registered canonical harnesses and ${canonLifts.length.toLocaleString('en-US')} paired same-model harness comparisons.`}
 >
   <div class="page hx">
     <header class="head">
@@ -134,7 +135,7 @@ const FIRST_DIR_ROWS = 150;
       </p>
       <div class="facts">
         <span><b>{evals.length.toLocaleString('en-US')}</b> harness evaluations</span>
-        <span><b>{activeHarnesses.length}</b> tracked canonical harnesses</span>
+        <span title="Canonical harnesses with at least one matched official leaderboard row, out of all entries registered in data/harnesses.json"><b>{activeHarnesses.length}</b> scored of <b>{totalHarnesses}</b> registered harnesses</span>
         <span><b>{canonLifts.length.toLocaleString('en-US')}</b> paired same-model comparisons</span>
         <span><b>{frameworks.length}</b> eval frameworks and meta-leaderboards</span>
         <span>Scores refreshed <b>{humanDate(AS_OF)}</b></span>
@@ -297,12 +298,12 @@ const FIRST_DIR_ROWS = 150;
       </div>
       {activeHarnesses.length > SCORECARD_INITIAL && (
         <button type="button" class="more-rows" data-sc-more>
-          Show all {activeHarnesses.length} tracked harnesses
+          Show all {activeHarnesses.length} scored harnesses
         </button>
       )}
       {catalogOnlyHarnesses.length > 0 && (
         <p class="hx-foot muted">
-          Also in our canonical registry without matched leaderboard rows yet: {catalogOnlyHarnesses.map((h) => h.name).join(', ')}.
+          Also registered in the catalog without matched leaderboard rows yet ({catalogOnlyHarnesses.length}): {catalogOnlyHarnesses.map((h) => h.name).join(', ')}.
         </p>
       )}
     </section>

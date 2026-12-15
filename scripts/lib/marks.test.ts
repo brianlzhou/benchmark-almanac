@@ -435,7 +435,9 @@ test('resolveEntityHref routes products, harnesses, systems and Setting harnesse
   // Unlisted product rows on product boards (PersonalAgentEval, etc.) -> /products/<id>/
   assert.equal(resolveEntityHref({ product: 'chatgpt-dots', name: 'ChatGPT Dots' }, ctx), '/products/chatgpt-dots/');
   assert.equal(resolveEntityHref({ name: 'Claude Duet' }, ctx), '/products/claude-duet/');
-  assert.equal(resolveEntityHref({ name: 'Instinct' }, ctx), '/products/instinct/');
+  assert.equal(resolveEntityHref({ product: 'instinct', name: 'Instinct' }, ctx), '/products/instinct/');
+  // Bare "Instinct" without a resolved product id does not link (guards Continue.dev's next-edit model on instinct-next-edit)
+  assert.equal(resolveEntityHref({ name: 'Instinct' }, ctx), undefined);
 
   // Undisclosed harness row -> /harnesses/<id>/
   assert.equal(resolveEntityHref({ name: 'Undisclosed', harness: 'OpenHands' }, ctx), '/harnesses/openhands/');

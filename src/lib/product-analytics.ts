@@ -24,6 +24,7 @@ export interface ProductEvalInput {
 }
 
 export type ProductEvalScope = 'product-only' | 'mixed';
+export type ProductEvalScopeSource = 'explicit' | 'inferred';
 
 export interface ProductEvalRecord {
   id: string;
@@ -36,6 +37,8 @@ export interface ProductEvalRecord {
   better: 'higher' | 'lower';
   boardKind: 'live' | 'paper' | 'none';
   scope: ProductEvalScope;
+  /** 'explicit' when tagged via benchmark.productScope in data/benchmarks.json; 'inferred' when derived from observed rows. */
+  scopeSource: ProductEvalScopeSource;
   distinctProducts: number;
   productIds: string[];
   productNames: string[];
@@ -98,7 +101,12 @@ export interface ProductAnnualPoint {
   year: string;
   totalBenchmarks: number;
   productEvals: number;
+  /** Total non-mixed (explicit product-only plus inferred all-product boards). */
   productOnly: number;
+  /** Benchmarks explicitly tagged productScope: 'product-only' in the catalog. */
+  explicitProductOnly: number;
+  /** Untagged boards where every observed scored row mapped to a canonical product (including fixed hybrid scaffolds). */
+  inferredProductOnly: number;
   mixed: number;
   sharePct: number;
 }
@@ -110,17 +118,17 @@ export interface ProductTrend {
 /** Normalized alphanumeric lookup key matching src/lib/data.ts hkey(). */
 export const productKey = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-/** Bare single-word names that often referred to raw API models in 2023 papers: only match in harness column. */
-const HARNESS_ONLY_BARE_KEYS = new Set(['chatgpt', 'grok', 'claude', 'gemini', 'copilot', 'muse', 'doubao', 'elevenlabs', 'cursor']);
+/** Bare single-word names that often referred to raw API models or unrelated tools: only match in harness column (or scoped boards). */
+const HARNESS_ONLY_BARE_KEYS = new Set(['chatgpt', 'grok', 'claude', 'gemini', 'copilot', 'muse', 'instinct', 'doubao', 'elevenlabs', 'cursor']);
 
 /** Boards whose unlisted entries are open-submission competitor/user bot handles, never hosted AI products. */
 const USER_SUBMISSION_BOARDS = new Set(['gto-wizard-benchmark', 'glee', 'gaia']);
 
-/** Dedicated personal-agent boards where bare "Muse" unambiguously refers to Meta Muse. */
+/** Dedicated personal-agent boards where bare "Muse" / "Instinct" unambiguously refer to the hosted personal agents. */
 const PERSONAL_AGENT_BOARDS = new Set(['personalagenteval', 'personal-agent-bench-micro1', 'company-agent-bench']);
 
 /** Boards where bare harness labels ("Claude", "Gemini", "Grok", "ChatGPT") denote consumer web apps rather than CLI coding agents. */
-const CONSUMER_APP_HARNESS_BOARDS = new Set(['daloopa-financial-retrieval']);
+const CONSUMER_APP_HARNESS_BOARDS = new Set(['daloopa-financial-retrieval', 'dri-german-federal-election-chatbot-audit-2025']);
 
 /** Tracked model IDs in data/models.json that actually represent hosted product runs. */
 export const PRODUCT_MODEL_IDS: Readonly<Record<string, string>> = {
@@ -213,6 +221,10 @@ export function resolveProduct(
       }
       return undefined;
     }
+    // On the DRI German election chatbot audit, bare "Copilot" is Microsoft Copilot (consumer chatbot)
+    if (k === 'copilot' && opts.benchmark === 'dri-german-federal-election-chatbot-audit-2025') {
+      return index.byId.get('microsoft-copilot');
+    }
     const direct = index.byHarnessKey.get(k) ?? (ck ? index.byHarnessKey.get(ck) : undefined);
     if (direct) return direct;
     // Match compound product harness labels ("Claude.ai (SharePoint ...)", "Microsoft 365 Copilot ...", etc.)
@@ -229,9 +241,10 @@ export function resolveProduct(
     return undefined;
   }
 
-  // Board-scoped bare "Muse" on personal-agent benchmarks (never on image-gen boards like gecko)
-  if (k === 'muse' && opts?.benchmark && PERSONAL_AGENT_BOARDS.has(opts.benchmark)) {
-    return index.byId.get('meta-muse');
+  // Board-scoped bare "Muse" and "Instinct" on personal-agent benchmarks (never on image-gen or Continue.dev's Instinct next-edit model)
+  if (opts?.benchmark && PERSONAL_AGENT_BOARDS.has(opts.benchmark)) {
+    if (k === 'muse') return index.byId.get('meta-muse');
+    if (k === 'instinct') return index.byId.get('instinct');
   }
   // Explicit bare "Cursor" is unambiguous on non-competition boards (swe-qa, swe-rebench, superclue-coder, sol-execbench, qodo-code-review-benchmark)
   if (k === 'cursor' || ck === 'cursor') return index.byId.get('cursor');
@@ -444,6 +457,7 @@ export function computeAllProductEvals(input: ProductEvalInput): ProductEvalReco
     const boardKind: 'live' | 'paper' | 'none' = !board ? 'none' : board.static === 'paper' ? 'paper' : 'live';
     const modelCount = a?.models.size ?? 0;
     const scope: ProductEvalScope = b.productScope ?? (modelCount === 0 ? 'product-only' : 'mixed');
+    const scopeSource: ProductEvalScopeSource = b.productScope ? 'explicit' : 'inferred';
     const latestRunDate = a?.bestExplicitDate ?? a?.bestApproxDate ?? null;
     const latestRunDateApprox = !a?.bestExplicitDate && !!a?.bestApproxDate;
     const ml = maxLiftByBench.get(b.id);
@@ -459,6 +473,7 @@ export function computeAllProductEvals(input: ProductEvalInput): ProductEvalReco
       better: b.better === 'lower' ? 'lower' : 'higher',
       boardKind,
       scope,
+      scopeSource,
       distinctProducts: a?.products.size ?? 0,
       productIds: [...(a?.products.keys() ?? [])].sort(),
       productNames: [...(a?.products.values() ?? [])].sort((x, y) => x.localeCompare(y)),
@@ -601,7 +616,7 @@ export function computeProductScorecard(input: ProductEvalInput): ProductScoreca
 export function computeProductTrend(benchmarks: Benchmark[], evals: ProductEvalRecord[]): ProductTrend {
   const byId = new Map(evals.map((e) => [e.id, e]));
   const totalByYear = new Map<string, number>();
-  const prodByYear = new Map<string, { all: number; only: number; mixed: number }>();
+  const prodByYear = new Map<string, { all: number; explicitOnly: number; inferredOnly: number; mixed: number }>();
 
   for (const b of benchmarks) {
     const y = (b.released ?? '').slice(0, 4);
@@ -609,10 +624,12 @@ export function computeProductTrend(benchmarks: Benchmark[], evals: ProductEvalR
     totalByYear.set(y, (totalByYear.get(y) ?? 0) + 1);
     const ev = byId.get(b.id);
     if (ev) {
-      const cur = prodByYear.get(y) ?? { all: 0, only: 0, mixed: 0 };
+      const cur = prodByYear.get(y) ?? { all: 0, explicitOnly: 0, inferredOnly: 0, mixed: 0 };
       cur.all++;
-      if (ev.scope === 'product-only') cur.only++;
-      else cur.mixed++;
+      if (ev.scope === 'product-only') {
+        if (ev.scopeSource === 'explicit') cur.explicitOnly++;
+        else cur.inferredOnly++;
+      } else cur.mixed++;
       prodByYear.set(y, cur);
     }
   }
@@ -621,12 +638,14 @@ export function computeProductTrend(benchmarks: Benchmark[], evals: ProductEvalR
   return {
     annual: years.map((year) => {
       const total = totalByYear.get(year) ?? 0;
-      const p = prodByYear.get(year) ?? { all: 0, only: 0, mixed: 0 };
+      const p = prodByYear.get(year) ?? { all: 0, explicitOnly: 0, inferredOnly: 0, mixed: 0 };
       return {
         year,
         totalBenchmarks: total,
         productEvals: p.all,
-        productOnly: p.only,
+        productOnly: p.explicitOnly + p.inferredOnly,
+        explicitProductOnly: p.explicitOnly,
+        inferredProductOnly: p.inferredOnly,
         mixed: p.mixed,
         sharePct: total ? Math.round((p.all / total) * 10000) / 100 : 0,
       };

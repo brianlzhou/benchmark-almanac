@@ -5,6 +5,7 @@
 // these, so each lookup across the whole catalog is built once per build (memo) and a page reads only its slice.
 
 import { benchmarks, benchById, benchSummary, models, modelById, labById, eciByModel, leaderboardScores, epochScores, viaBoardScores, cardScores, collectedClaims, LEADERBOARDS, AS_OF, type BenchSummary } from './data.ts';
+import { isModelRankableBenchmark } from './entry-kind.ts';
 import { reignRow, clockStop, contestedDays, type Reign, type ReignRow, type StopReason } from './reigns.ts';
 import { leaderRows } from './leaders.ts';
 import { makerParts } from './makers.ts';
@@ -72,7 +73,7 @@ export interface HeldRow {
 const heldIndex = memo(() => {
   const by = new Map<string, HeldRow[]>();
   for (const b of benchmarks) {
-    if ((b.unit ?? '%') !== '%' || RANKED_BY_PEOPLE_OR_MATCHES.has(b.scoring ?? '')) continue;
+    if (!isModelRankableBenchmark(b) || (b.unit ?? '%') !== '%' || RANKED_BY_PEOPLE_OR_MATCHES.has(b.scoring ?? '')) continue;
     const s = benchSummary(b.id);
     if (s.board.length < 5 || !s.boardSource || !contested(s)) continue;
     // a board of labs' own numbers crowns no one: a lab's claim never makes its model number one
@@ -118,7 +119,7 @@ const mainBoards = memo(() => {
   const vals = new Map<string, Map<string, number>>();
   const benchesOf = new Map<string, string[]>();
   for (const b of benchmarks) {
-    if ((b.unit ?? '%') === 'usd') continue;
+    if (!isModelRankableBenchmark(b) || (b.unit ?? '%') === 'usd') continue;
     const s = benchSummary(b.id);
     if (s.board.length < 2) continue;
     const m = new Map(s.board.filter((x) => x.model).map((x) => [x.model, x.value]));

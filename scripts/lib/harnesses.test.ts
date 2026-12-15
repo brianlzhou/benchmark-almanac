@@ -312,5 +312,6 @@ test('db-schema exposes harnesses table, harness_evals view and harness columns'
 
   const harnessEvalsView = VIEWS.find((v) => v.name === 'harness_evals');
   assert.ok(harnessEvalsView, 'missing harness_evals view in db-schema');
-  assert.ok(harnessEvalsView.sql.includes('from scores'));
+  assert.ok(harnessEvalsView.sql.includes('from benchmarks'));
+  assert.ok(harnessEvalsView.sql.includes('left join scores'));
 });

@@ -20,12 +20,13 @@ import {
   computeProductVsApiLifts,
   type ProductEvalInput,
   type ProductEvalRecord,
+  type ProductEvalScopeSource,
   type ProductScorecardRow,
   type ProductTrend,
   type ProductVsApiLift,
 } from './product-analytics.ts';
 
-export type { ProductEvalRecord, ProductScorecardRow, ProductTrend, ProductVsApiLift };
+export type { ProductEvalRecord, ProductEvalScopeSource, ProductScorecardRow, ProductTrend, ProductVsApiLift };
 export { buildProductIndex, productForRow, productKey, resolveProduct } from './product-analytics.ts';
 
 let cachedInput: ProductEvalInput | undefined;
