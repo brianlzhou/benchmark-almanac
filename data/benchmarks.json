@@ -422,14 +422,15 @@
       "leaderboard": "https://zavo.ai/appliedresearch-bench#results"
     },
     "access": "private",
-    "note": "Each model runs in a coding harness such as Codex. Each task allows 12 hours per run and gets three runs.",
+    "note": "Each model runs with a coding harness. The 34 tasks each allow three high-effort runs of up to 12 hours. Each family has equal weight.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://zavo.ai/appliedresearch-bench"
     ],
-    "added": "2026-12-11"
+    "added": "2026-12-11",
+    "metric": "Mean score across eight task families"
   },
   {
     "id": "arkeval",
@@ -6830,14 +6831,17 @@
       "dataset": "https://huggingface.co/datasets/DataOriginai/originbench-1.0"
     },
     "access": "public+private-holdout",
-    "note": "Each model runs in its vendor's command-line agent. Models did not all receive five graded attempts on every task.",
+    "note": "DataOrigin names four command-line agents. It lists Grok 4.7 and GPT-6.1 Sol under Codex CLI. Only 431 of 784 model-task pairs received five graded attempts. The ten-task sample requires registration.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://dataorigin.ai/benchmarks/originbench/"
+      "https://dataorigin.ai/benchmarks/originbench/",
+      "https://huggingface.co/datasets/DataOriginai/originbench-1.0",
+      "https://dataorigin.ai/benchmarks/originbench-data.js"
     ],
-    "added": "2026-12-11"
+    "added": "2026-12-11",
+    "metric": "Tasks solved at least once"
   },
   {
     "id": "pascal-voc-2007-object-discovery",
@@ -32219,8 +32223,10 @@
     "confidence": "verified",
     "evidence": [
       "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
-      "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
-    ]
+      "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "https://research.meta.ai/static/muse-ember-evaluation-report"
+    ],
+    "successor": "aa-coding-agent-index-v2-1"
   },
   {
     "id": "aa-coding-agent-index-v2-1",
@@ -32243,14 +32249,15 @@
       "site": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
     },
     "access": "public+private-holdout",
-    "note": "Version 2.1 from November 2026 updates the FrontierCode and Terminal-Bench scoring. Earlier versions have their own records. Scores do not compare across versions. Link only: the almanac imports only Artificial Analysis’s Intelligence Index and Capability Index numbers.",
+    "note": "Version 2.1 combines Terminal-Bench 4.1, SWE-Atlas-QnA and FrontierCode 2.0.1. Each coding agent pairs a model with a harness. Compare scores only within an edition. The almanac links to this index without importing its results.",
     "unit": "index",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
       "https://www.latent.space/p/ainews-the-no-ai-slop-manifesto",
-      "https://theaggregate.ai/benchmark?slug=aa-coding-agent-index-v2-1"
+      "https://theaggregate.ai/benchmark?slug=aa-coding-agent-index-v2-1",
+      "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology"
     ],
     "added": "2026-12-07"
   },
@@ -38908,7 +38915,7 @@
       "repo": "https://github.com/aws-bench/aws-bench"
     },
     "access": "public",
-    "note": "Scenarios are real infrastructure defined as CDK stacks. About 140 GitHub stars and 24 forks.",
+    "note": "The project describes live evaluations in disposable accounts. Its roadmap lists a report and a public leaderboard.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -65877,22 +65884,29 @@
     "level": "expert",
     "scoring": "outcome",
     "format": "agent-task",
-    "description": "Autonomous agents and runtimes execute 1,000 multi-step workflow tasks spanning 43 domains augmented with domain skills and noisy, fragmented environments. Scored by task completion rate across harnesses.",
+    "description": "Agents work through 1,000 tasks in 43 professional domains. The evaluation compares four harnesses on tasks with multiple steps and workspace checks.",
     "org": "Yufei Liu et al.",
     "released": "2026-12",
     "links": {
       "paper": "https://neurips.cc/virtual/2026/poster/139365",
-      "repo": "https://github.com/Herrieson/nanoclaw/tree/HEAD/data/ClawBenchPro"
+      "repo": "https://github.com/Herrieson/nanoclaw/tree/HEAD/data/ClawBenchPro",
+      "dataset": "https://huggingface.co/datasets/ErenJaegerYeager/ClawBenchPro"
     },
     "access": "public",
-    "note": "Published at NeurIPS 2026 (Evaluations & Datasets), evaluating agent harnesses and frontier LLMs.",
+    "note": "The published figure shows five models per harness. The authors report completion of all checks separately. They do not publish complete run logs.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139365"
+      "https://neurips.cc/virtual/2026/poster/139365",
+      "https://raw.githubusercontent.com/Herrieson/nanoclaw/29960b64dd26ea64247e823a90d7b32da0a67c01/docs/figures/harness-comparison.png",
+      "https://raw.githubusercontent.com/Herrieson/nanoclaw/HEAD/README.md",
+      "https://raw.githubusercontent.com/Herrieson/nanoclaw/HEAD/docs/research-notes.md",
+      "https://openreview.net/forum?id=Ua3glrk6yU"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Average task score",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "clawmark",
@@ -71557,7 +71571,7 @@
       "repo": "https://github.com/zhu-zhu-ding/CodeIF-Bench"
     },
     "access": "public",
-    "note": "The study compares six language models. It distinguishes instruction accuracy from conversation accuracy and separates the two difficulty levels.",
+    "note": "The first paper reports pass@1 for nine models on a collection of 122 tasks. Version 3 compares seven models on a collection of 124 tasks. Version 4 compares six models and changes how feedback turns count.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -71579,7 +71593,8 @@
     "org": "CodeInsights contributors",
     "released": "2025-07",
     "links": {
-      "dataset": "https://huggingface.co/datasets/Kazchoko/my_dataset"
+      "dataset": "https://huggingface.co/datasets/Kazchoko/my_dataset",
+      "paper": "https://arxiv.org/pdf/2609.00940"
     },
     "access": "public",
     "unit": "score",
@@ -71695,7 +71710,7 @@
       "repo": "https://github.com/xdshen-ai/Benchmark-of-Code-Migration"
     },
     "access": "public",
-    "note": "The authors compare seven models on questions about code changes. They report migration results separately for each direction.",
+    "note": "The authors compare six models on questions about code changes. They report migration results for nine models in each direction.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -71717,10 +71732,11 @@
     "org": "Purdue University West Lafayette",
     "released": "2025-05",
     "links": {
-      "paper": "https://arxiv.org/abs/2506.11059"
+      "paper": "https://arxiv.org/abs/2506.11059",
+      "dataset": "https://huggingface.co/datasets/HanxiGuo/CodeMirage"
     },
     "access": "public",
-    "note": "Passes C2: evaluates 10 representative code detectors on outputs from 10 production LLMs.",
+    "note": "The study compares ten detectors on original and paraphrased code from ten language models. The authors report results by language and test condition.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -90461,13 +90477,17 @@
       "site": "https://hub.harborframework.com/datasets/snowflake-labs/data-eng-bench"
     },
     "access": "public",
-    "note": "Snowflake tested six combinations of models and harnesses on 103 tasks. Exmergo ran a separate single trial. The 30-task subset has a different scope.",
+    "note": "Snowflake ran six model and harness pairs on 103 tasks with three trials per task. Exmergo ran one trial per task on DuckDB. The 30-task subset has a different scope.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://raw.githubusercontent.com/Snowflake-Labs/data-eng-bench/HEAD/README.md",
-      "https://hub.harborframework.com/datasets/snowflake-labs/data-eng-bench"
+      "https://hub.harborframework.com/datasets/snowflake-labs/data-eng-bench",
+      "https://web.archive.org/web/20261201124740id_/https://www.snowflake.com/en/blog/engineering/data-eng-bench-data-engineering-agent-benchmark/",
+      "https://raw.githubusercontent.com/exmergo/dex/main/benchmarks/data-eng-bench/README.md",
+      "https://raw.githubusercontent.com/exmergo/dex/main/benchmarks/data-eng-bench/experiments/2026-08-10__22-19-47__dex_claude_sonnet_5/run_metadata.json",
+      "https://raw.githubusercontent.com/exmergo/dex/main/benchmarks/data-eng-bench/experiments/2026-08-10__22-19-47__dex_claude_sonnet_5/results.tsv"
     ],
     "added": "2026-11-19"
   },
@@ -94254,7 +94274,7 @@
     "org": "DeepSeek",
     "released": "2026-04",
     "access": "private",
-    "note": "In-house DeepSeek evaluation. The tasks come from internal repositories and are not public.",
+    "note": "DeepSeek reports results for 30 internal tasks. The report separates reasoning settings and does not name the coding harness for this test.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -94264,7 +94284,8 @@
     ],
     "links": {
       "paper": "https://arxiv.org/abs/2606.19348"
-    }
+    },
+    "metric": "Pass rate"
   },
   {
     "id": "deepseek-search-qa-eval",
@@ -96899,7 +96920,7 @@
       "dataset": "https://huggingface.co/datasets/whale99/DesignBench"
     },
     "access": "public",
-    "note": "Passes C2 and C4: 95 citations and 62 GitHub stars. Distinct from Moonshot Design Bench.",
+    "note": "The authors evaluate generation, editing and repair separately. The study also measures fixes for compilation errors. Moonshot Design Bench is a different benchmark.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -99532,7 +99553,7 @@
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Coding agents synthesize system-level test inputs exercising specific target code branches across 8,267 tasks mined from 37 real-world software repositories. Scored by branch-target pass@1.",
+    "description": "The full collection has 8,267 tasks from 37 entry programs. A task succeeds when a test reaches its target branch.",
     "org": "Siwei Wei et al.",
     "released": "2026-12",
     "links": {
@@ -99540,7 +99561,7 @@
       "dataset": "https://huggingface.co/datasets/meddyrat/dis-bench"
     },
     "access": "public",
-    "note": "Published at NeurIPS 2026 (Evaluations & Datasets), evaluating 9 mainstream LLMs across coding agent harnesses.",
+    "note": "The authors use DIS-Bench-Lite for their experiments. It contains 555 tasks, with 15 per entry program.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -104347,17 +104368,35 @@
     "format": "code",
     "description": "DeepSeek internal coding-agent test sets: full-stack development tasks and hard agentic coding problems. Pass-rate scoring.",
     "org": "DeepSeek",
-    "released": "2026-08",
+    "released": "2026-07",
     "access": "private",
-    "note": "Lab-created in-house eval (DeepSeek). Unrelated to the 2024 public DSBench data-science benchmark.",
+    "note": "DeepSeek reports FullStack and Hard separately. The 2024 public data science benchmark called DSBench uses different tasks.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
       "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
-      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
-    ]
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/raw/9e165c30e2704aec5d9d593cce3eebd58bbef1cb/README.md"
+    ],
+    "measures": [
+      {
+        "id": "fullstack",
+        "name": "DSBench-FullStack",
+        "kind": "part",
+        "note": "Pass rate on internal full-stack development tasks."
+      },
+      {
+        "id": "hard",
+        "name": "DSBench-Hard",
+        "kind": "part",
+        "note": "Pass rate on the separate internal set of difficult coding-agent tasks."
+      }
+    ],
+    "links": {
+      "site": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+    }
   },
   {
     "id": "dscodebench",
@@ -116878,7 +116917,7 @@
     "level": "expert",
     "scoring": "verified",
     "format": "code",
-    "description": "Language models write, trace, and reason over programs in five out-of-distribution esoteric programming languages absent from standard coding corpora. Scored by execution pass rate.",
+    "description": "Models generate programs in five esoteric languages. Each language has the same 80 problems. A program must pass six tests to solve a problem.",
     "org": "Aman Sharma et al.",
     "released": "2026-12",
     "links": {
@@ -116888,7 +116927,7 @@
       "site": "https://esolang-bench.vercel.app/"
     },
     "access": "public",
-    "note": "The NeurIPS poster describes the same evaluation as EsoLang-Bench (2026). The Almanac lists the scores under that name.",
+    "note": "The original paper tests Codex and Claude Code on two languages. The May revision changes three model names but repeats their prompting scores. The Almanac lists the main results under EsoLang-Bench (2026).",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -124463,7 +124502,7 @@
       "dataset": "https://huggingface.co/datasets/FDAbench2026/FDAbench-Full"
     },
     "access": "public",
-    "note": "The authors tested data agents on choice questions and report writing. They measured answer quality, tool use and resource consumption separately.",
+    "note": "The September 2025 paper measures report overlap and tool recall. The 2026 paper uses a report rubric and tool F1. The project site also compares agents on separate task types.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -135040,7 +135079,7 @@
       "dataset": "https://huggingface.co/datasets/Mikivis/FullFront"
     },
     "access": "public",
-    "note": "The study measures design, perception and code generation separately. Gemini 2.5 Flash grades visual quality on a ten-point scale. Human ratings cover a separate comparison.",
+    "note": "The authors report design, perception and code generation separately. FullFront-mini has 60 code generation tasks in the original paper and 200 in the revision. Gemini 2.5 Flash grades visual quality. Human scores use separate comparisons.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -153050,7 +153089,8 @@
     "org": "Concordia University",
     "released": "2026-05",
     "links": {
-      "paper": "https://arxiv.org/abs/2605.02215"
+      "paper": "https://arxiv.org/abs/2605.02215",
+      "repo": "https://github.com/frabbisw/hej-robust"
     },
     "access": "public",
     "note": "Paper evaluates 5 models. Published at ACM International Conference on AI-Powered Software (AIware).",
@@ -159442,7 +159482,10 @@
       "https://huggingface.co/tencent/Hy3-preview",
       "https://huggingface.co/tencent/Hy3"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "links": {
+      "site": "https://huggingface.co/tencent/Hy3-preview"
+    }
   },
   {
     "id": "hy-backend-2-tencent",
@@ -159458,11 +159501,11 @@
     "format": "code",
     "family": "hy-backend-tencent",
     "version": "2.0",
-    "description": "Coding agents complete Tencent in-house backend development tasks in the Claude Code scaffold. Task and scoring details are not published.",
+    "description": "Coding agents complete Tencent’s second internal backend evaluation. Tencent publishes model comparisons without releasing the tasks.",
     "org": "Tencent Hy team",
     "released": "2026-07",
     "access": "private",
-    "note": "Tencent runs it with Claude Code for all models except GPT models, which use Codex.",
+    "note": "The Hy3 report uses Claude Code except for GPT-5.5 in Codex. The Hy4 preview report does not name the harness for this row.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -159470,7 +159513,10 @@
       "https://huggingface.co/tencent/Hy3",
       "https://huggingface.co/tencent/Hy4-preview"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "links": {
+      "site": "https://huggingface.co/tencent/Hy3"
+    }
   },
   {
     "id": "hy-browsecomp-pro2-tencent",
@@ -159522,13 +159568,17 @@
       "https://huggingface.co/tencent/Hy3",
       "https://huggingface.co/tencent/Hy4-preview"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "links": {
+      "site": "https://huggingface.co/tencent/Hy3"
+    }
   },
   {
     "id": "hy-companybench-2-tencent",
     "name": "Hy-CompanyBench V2",
     "aliases": [
-      "Hy-CompanyBench V2 (Internal)"
+      "Hy-CompanyBench V2 (Internal)",
+      "Hy-CompanyBench 2.0"
     ],
     "category": "coding",
     "subcategory": "coding-projects",
@@ -159545,9 +159595,14 @@
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://huggingface.co/tencent/Hy4-preview"
+      "https://huggingface.co/tencent/Hy4-preview",
+      "https://huggingface.co/tencent/Hy4"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "links": {
+      "site": "https://huggingface.co/tencent/Hy4"
+    },
+    "note": "Tencent calls this test V2 in the Hy4 preview comparison and 2.0 in the Hy4 release. Only the latter specifies harness versions for this test."
   },
   {
     "id": "hy-euler-pro-tencent",
@@ -159763,11 +159818,11 @@
     "level": "expert",
     "scoring": "verified",
     "format": "code",
-    "description": "Coding agents solve 300 Tencent in-house software tasks in Claude Code with a 200-turn budget and no web access. Hidden verifier tests grade each task.",
+    "description": "Coding agents complete Tencent’s internal software engineering tasks. Tencent also reports this test under the name Hy-SWE Max Verified.",
     "org": "Tencent Hy team",
     "released": "2026-04",
     "access": "private",
-    "note": "The Hy4 preview card renames it Hy-SWE Max Verified and gives the same Hy3 score (49.0), so it stays one record. Results average 3 runs.",
+    "note": "The Hy4 preview report specifies 300 tasks, Claude Code and a 200-turn limit without web access. It averages three runs. Verified 2.0 is separate.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -159776,7 +159831,10 @@
       "https://huggingface.co/tencent/Hy3",
       "https://huggingface.co/tencent/Hy4-preview"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "links": {
+      "site": "https://huggingface.co/tencent/Hy4-preview"
+    }
   },
   {
     "id": "hy-vibe-tencent",
@@ -159801,7 +159859,10 @@
     "evidence": [
       "https://huggingface.co/tencent/Hy3-preview"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "links": {
+      "site": "https://huggingface.co/tencent/Hy3-preview"
+    }
   },
   {
     "id": "hy3d-bench",
@@ -161362,17 +161423,27 @@
     "level": "competition",
     "scoring": "verified",
     "format": "code",
-    "description": "Models solve the 12 problems of the 2025 ICPC World Finals under contest time and attempt limits. Scored by problems solved.",
+    "description": "Systems solve the 12 problems from the 2025 ICPC World Finals in Baku. Studies report counts of problems solved or success rates under different rules.",
     "org": "ICPC Foundation",
     "released": "2025-09",
     "access": "public",
-    "note": "A one-time contest. Labs run their own judging and submission limits, so results are not strictly comparable.",
+    "note": "ICPC ran a separate Local Judge experiment with OpenAI. Other studies use different time limits, sampling budgets and feedback. Compare results only within a study.",
     "unit": "score",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
-      "https://arxiv.org/abs/2512.02556"
-    ]
+      "https://arxiv.org/abs/2512.02556",
+      "https://worldfinals.icpc.global/problems/2025/finals/",
+      "https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/",
+      "https://huggingface.co/inclusionAI/Ring-1T/raw/main/README.md",
+      "https://arxiv.org/html/2603.19220",
+      "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf",
+      "https://worldfinals.icpc.global/2025/openai.html",
+      "https://arxiv.org/pdf/2609.02849v2"
+    ],
+    "links": {
+      "site": "https://worldfinals.icpc.global/problems/2025/finals/"
+    }
   },
   {
     "id": "icpc-eval",
@@ -183648,16 +183719,22 @@
     "org": "Lamina",
     "released": "2026-07",
     "links": {
-      "repo": "https://github.com/aryaniyaps/lamina"
+      "repo": "https://github.com/aryaniyaps/lamina",
+      "site": "https://hub.harborframework.com/orgs/aryaniyaps/datasets/lamina-bench/2/readme"
     },
     "access": "public",
-    "note": "The listing summary says 25 tasks, while the package README specifies 20. The publisher gives no model aggregate for this exact package.",
+    "note": "Harbor revision 1 has 25 briefs and 50 tasks. Revision 2 has 10 briefs and 20 tasks. Harbor labels revision 2 as v1 and stores version 2.0.0. Neither revision lists a leaderboard.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://raw.githubusercontent.com/aryaniyaps/lamina/HEAD/benchmarks/README.md",
-      "https://hub.harborframework.com/datasets/aryaniyaps/lamina-bench"
+      "https://hub.harborframework.com/datasets/aryaniyaps/lamina-bench",
+      "https://hub.harborframework.com/orgs/aryaniyaps/datasets/lamina-bench/latest/versions",
+      "https://hub.harborframework.com/orgs/aryaniyaps/datasets/lamina-bench/1/readme",
+      "https://hub.harborframework.com/orgs/aryaniyaps/datasets/lamina-bench/2/readme",
+      "https://hub.harborframework.com/orgs/aryaniyaps/datasets/lamina-bench/1/leaderboard",
+      "https://hub.harborframework.com/orgs/aryaniyaps/datasets/lamina-bench/2/leaderboard"
     ],
     "added": "2026-11-19"
   },
@@ -242498,7 +242575,7 @@
       "site": "https://hub.harborframework.com/datasets/josancamon19/nim"
     },
     "access": "public",
-    "note": "The November 2026 release records DeepSeek V4.1 Flash attempts and identifies 15 failures for the hard subset. The README gives no full-set score.",
+    "note": "Harbor revision 7 is version 5.1.0. An earlier selection identified 15 failures for Nim Hard. The selection does not give a full-set score.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -242522,7 +242599,7 @@
       "site": "https://hub.harborframework.com/datasets/josancamon19/nim-hard"
     },
     "access": "public",
-    "note": "The first three revisions selected 9, 5 and 15 tasks that DeepSeek V4.1 Flash failed. The revisions overlap. A later release changed the verifier.",
+    "note": "The first three selections contain 9, 5 and 15 overlapping failures by DeepSeek V4.1 Flash in mini-SWE-agent 2.4.6. Revision 4 changes the verification cases.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -271741,14 +271818,16 @@
     "level": "expert",
     "scoring": "verified",
     "format": "code",
-    "description": "Coding models localize faults and apply minimal targeted fixes to buggy programs without regenerating unrelated code. Scored by precision-aware debugging pass rate.",
+    "description": "Models repair faulty programs with minimal changes. The authors measure edit precision, bug recall and unit-test success on separate sets of single-line and multi-line bugs.",
     "org": "Miaosen Chai et al.",
     "released": "2026-12",
     "links": {
-      "paper": "https://neurips.cc/virtual/2026/poster/139017"
+      "paper": "https://neurips.cc/virtual/2026/poster/139017",
+      "site": "https://precise-debugging-benchmark.github.io/",
+      "leaderboard": "https://precise-debugging-benchmark.github.io/leaderboard.html"
     },
     "access": "public",
-    "note": "The NeurIPS poster describes the same evaluation as Precise Debugging Benchmark (2026). The Almanac lists the scores under that name.",
+    "note": "The original PDB-Multi set has 256 examples. PDB-Wild adds 228 repository examples. The Almanac lists the main PDB-Single and PDB-Wild results under Precise Debugging Benchmark (2026).",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -272649,19 +272728,20 @@
     "org": "Qiran Zhang et al.",
     "released": "2026-12",
     "links": {
-      "paper": "https://neurips.cc/virtual/2026/poster/139319",
+      "paper": "https://arxiv.org/abs/2605.19382",
       "dataset": "https://huggingface.co/datasets/posprivacy/PRISM",
       "repo": "https://github.com/positionprivacy/PRISM"
     },
     "access": "public",
-    "note": "Published at NeurIPS 2026 (Evaluations & Datasets), evaluating 7 mainstream LLMs.",
+    "note": "The authors report seven models separately in English and Chinese. They separate failure measures from task scores.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://neurips.cc/virtual/2026/poster/139319",
       "https://huggingface.co/datasets/posprivacy/PRISM",
-      "https://raw.githubusercontent.com/positionprivacy/PRISM/HEAD/README.md"
+      "https://raw.githubusercontent.com/positionprivacy/PRISM/HEAD/README.md",
+      "https://arxiv.org/abs/2605.19382"
     ],
     "added": "2026-12-10"
   },
@@ -330360,13 +330440,17 @@
     "org": "MiniMax",
     "released": "2026-06",
     "access": "private",
-    "note": "Lab-created in-house eval (MiniMax).",
+    "note": "MiniMax uses Claude Code for all models. A vision-language model evaluates the output. The authors average three runs.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://www.minimax.io/blog/minimax-m3"
-    ]
+      "https://www.minimax.io/blog/minimax-m3",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+    ],
+    "links": {
+      "site": "https://www.minimax.io/blog/minimax-m3"
+    }
   },
   {
     "id": "svg-bench-starvector",
@@ -330443,7 +330527,7 @@
       "dataset": "https://huggingface.co/datasets/xiaoooobai/SVGenius"
     },
     "access": "public",
-    "note": "The ACM MM 2025 paper reports SVG understanding, editing and generation separately. Editing and generation scores vary by difficulty.",
+    "note": "The authors report SVG understanding, editing and generation separately. They also measure image conversion by difficulty and compare styles against DeepSeek-R1.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -340613,13 +340697,18 @@
       "site": "https://www.tbench.ai/news/terminal-bench-challenges"
     },
     "access": "public",
-    "note": "Three challenges at launch: Rust compiler speedup, inference engine codegolf and WASM WebGL renderer. Submissions must share the artifact and full agent logs.",
+    "note": "The three launch challenges measure compiler speed, inference code size and WebGL rendering. Their separate leaderboards had no entries on July 16, 2026. Submissions require the artifact and agent logs.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www.tbench.ai/news/terminal-bench-challenges",
-      "https://www.tbench.ai/benchmarks"
+      "https://www.tbench.ai/benchmarks",
+      "https://web.archive.org/web/20260716102800id_/https://www.tbench.ai/leaderboard/terminal-bench-challenges",
+      "https://web.archive.org/web/20260731105326id_/https://www.tbench.ai/leaderboard/terminal-bench-challenges",
+      "https://web.archive.org/web/20260716111844id_/https://www.tbench.ai/leaderboard/inference-engine-codegolf/1.0",
+      "https://web.archive.org/web/20260716104738id_/https://www.tbench.ai/leaderboard/rust-compiler-speedup/1.0",
+      "https://web.archive.org/web/20260716113229id_/https://www.tbench.ai/leaderboard/wasm-render/1.0"
     ],
     "added": "2026-11-01"
   },
@@ -340671,14 +340760,18 @@
       "site": "https://artificialanalysis.ai/evaluations/terminalbench-hard"
     },
     "access": "public",
-    "note": "Artificial Analysis retired it in June 2026 in favor of Terminal-Bench 2.1.",
+    "note": "Artificial Analysis retired this test in June 2026 in favor of Terminal-Bench 2.1. Cohere documents the 44-task setup. Some reports use the same Hard label for 47 or 48 tasks. A separate 100-task test draws from TMax-15K.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://artificialanalysis.ai/evaluations/terminalbench-hard",
       "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
-      "https://hub.harborframework.com/datasets/cohere/terminal_bench_aai"
+      "https://hub.harborframework.com/datasets/cohere/terminal_bench_aai",
+      "https://hub.harborframework.com/orgs/cohere/datasets/terminal_bench_aai/latest/readme",
+      "https://arxiv.org/pdf/2601.03286",
+      "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+      "https://arxiv.org/pdf/2608.05466"
     ]
   },
   {
@@ -347883,7 +347976,7 @@
     "org": "ByteDance Seed",
     "released": "2026-06",
     "access": "private",
-    "note": "In-house ByteDance Seed evaluation. The model card reports it as separate rows per task type with no overall score.",
+    "note": "Table 5 gives nine separate task scores for each of five models. The report gives no combined result or complete list of model and harness pairs.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -347955,7 +348048,10 @@
         "unit": "%",
         "better": "higher"
       }
-    ]
+    ],
+    "links": {
+      "paper": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2.1/Seed2_1_Model_Card.pdf"
+    }
   },
   {
     "id": "trafficimag",
@@ -352354,14 +352450,15 @@
       "paper": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf"
     },
     "access": "private",
-    "note": "In-house Seed benchmark with four task families. It is a different test from Tencent ArtifactsBench.",
+    "note": "The Seed1.8 report lists four task families. A GUI agent evaluates each artifact. Tencent ArtifactsBench uses different tasks.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "metric": "Pass@1"
   },
   {
     "id": "u-math",
@@ -361606,7 +361703,7 @@
       "repo": "https://github.com/HIPREL-Group/VCoT-Bench"
     },
     "access": "public",
-    "note": "Published at ICML 2026.",
+    "note": "The ICML 2026 paper names Gemini 3.1 Pro. The first report names Gemini 3 Pro for the same 18 results. The paper does not establish two independent runs.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -371286,14 +371383,15 @@
       "repo": "https://github.com/VmaxAI/tasks"
     },
     "access": "public",
-    "note": "The publisher lists the tasks without a model results table as of November 19, 2026.",
+    "note": "The publisher lists tasks without a model results table. A separate memory study reports pooled results on 30 tasks from version 1.0. It gives no full-suite score.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/VmaxAI/tasks",
       "https://api.github.com/repos/VmaxAI/tasks",
-      "https://github.com/laude-institute/harbor/blob/main/registry.json"
+      "https://github.com/laude-institute/harbor/blob/main/registry.json",
+      "https://arxiv.org/pdf/2611.10439"
     ],
     "added": "2026-11-19"
   },
