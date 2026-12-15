@@ -1,6 +1,7 @@
 ---
 // Hosted AI product evaluations, cross-benchmark product scorecards and product-vs-raw-API lifts.
 // Computes every metric live from data/ via src/lib/products.ts.
+import { boardLabel } from '../lib/fixed-sources.ts';
 import Base from '../layouts/Base.astro';
 import AreaMark from '../components/AreaMark.astro';
 import EntityMark from '../components/EntityMark.astro';
@@ -15,7 +16,7 @@ import {
 } from '../lib/products.ts';
 import { PRODUCT_KINDS } from '../lib/types.ts';
 import { PRODUCT_BACKING_LABEL } from '../lib/entity-detail.ts';
-import { AS_OF } from '../lib/data.ts';
+import { AS_OF, LEADERBOARDS } from '../lib/data.ts';
 import { AREAS, AREA_BY_ID } from '../lib/taxonomy.ts';
 import { humanDate, monthYear, score as fmt } from '../lib/format.ts';
 
@@ -87,7 +88,7 @@ const noBoardCount = evals.filter((e) => e.boardKind === 'none').length;
 const boardOptions: Option[] = [
   { value: '', label: 'Any board' },
   { value: 'live', label: 'Live leaderboard', count: evals.filter((e) => e.boardKind === 'live').length },
-  { value: 'paper', label: 'Paper table', count: evals.filter((e) => e.boardKind === 'paper').length },
+  { value: 'paper', label: 'Fixed table', count: evals.filter((e) => e.boardKind === 'paper').length },
   ...(noBoardCount > 0 ? [{ value: 'none', label: 'No board yet', count: noBoardCount }] : []),
 ];
 const pcountOptions: Option[] = [
@@ -105,11 +106,6 @@ const SCOPE_TITLE: Record<string, string> = {
   'product-only': 'Explicitly tagged product-only in the benchmark catalog and isolated from raw-model rankings',
   'all-product': 'Untagged benchmark where every observed scored row mapped to a canonical product (includes fixed hybrid scaffolds)',
   mixed: 'Scores hosted AI products alongside raw-model rows',
-};
-const BOARD_LABEL: Record<string, string> = {
-  live: 'Live',
-  paper: 'Paper',
-  none: 'No board',
 };
 
 const pcountTokens = (n: number) => [n >= 2 ? '2' : '', n >= 5 ? '5' : ''].filter(Boolean).join(' ');
@@ -482,7 +478,7 @@ const shortDate = (iso: string | null) => {
                   </td>
                   <td class="muted nowrap">{areaName}</td>
                   <td class="muted nowrap" title={SCOPE_TITLE[scopeKey]}>{SCOPE_LABEL[scopeKey]}</td>
-                  <td class="muted nowrap">{BOARD_LABEL[e.boardKind]}</td>
+                  <td class="muted nowrap">{boardLabel(e.id, e.boardKind, LEADERBOARDS[e.id])}</td>
                   <td class="r num" data-v={e.distinctProducts}>{e.distinctProducts || ''}</td>
                   <td class="r num muted" data-v={e.modelCount}>{e.modelCount || ''}</td>
                   <td class="r num muted nowrap" data-v={e.latestRunDate ?? ''}>

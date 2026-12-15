@@ -1,6 +1,7 @@
 ---
 // Harness evaluations, canonical agent harnesses, same-model harness lifts and eval frameworks.
 // Computes every metric live from data/ via src/lib/harnesses.ts.
+import { boardLabel, citationLabel } from '../lib/fixed-sources.ts';
 import Base from '../layouts/Base.astro';
 import AreaMark from '../components/AreaMark.astro';
 import EntityMark from '../components/EntityMark.astro';
@@ -14,7 +15,7 @@ import {
   harnessTrendByYear,
   sameModelHarnessLifts,
 } from '../lib/harnesses.ts';
-import { AS_OF } from '../lib/data.ts';
+import { AS_OF, LEADERBOARDS } from '../lib/data.ts';
 import { AREAS, AREA_BY_ID } from '../lib/taxonomy.ts';
 import { humanDate, monthYear, score as fmt, hostname } from '../lib/format.ts';
 
@@ -85,7 +86,7 @@ const areaOptions: Option[] = [
 const boardOptions: Option[] = [
   { value: '', label: 'Any board' },
   { value: 'live', label: 'Live leaderboard', count: evals.filter((e) => e.boardKind === 'live').length },
-  { value: 'paper', label: 'Paper table', count: evals.filter((e) => e.boardKind === 'paper').length },
+  { value: 'paper', label: 'Fixed table', count: evals.filter((e) => e.boardKind === 'paper').length },
   { value: 'none', label: 'No board yet', count: evals.filter((e) => e.boardKind === 'none').length },
 ];
 const scopeOptions: Option[] = [
@@ -105,11 +106,6 @@ const SCOPE_LABEL: Record<string, string> = {
   'harness-bench': 'Dedicated harness',
   'multi-harness': 'Multi-harness',
   'agent-vs-model': 'Agent vs. model',
-};
-const BOARD_LABEL: Record<string, string> = {
-  live: 'Live',
-  paper: 'Paper',
-  none: 'No board',
 };
 const FW_KIND_LABEL: Record<string, string> = {
   'harness-benchmark': 'Harness benchmark',
@@ -473,7 +469,7 @@ const FIRST_DIR_ROWS = 150;
                   </td>
                   <td class="muted nowrap">{areaName}</td>
                   <td class="muted nowrap">{SCOPE_LABEL[e.scope]}</td>
-                  <td class="muted nowrap">{BOARD_LABEL[e.boardKind]}</td>
+                  <td class="muted nowrap">{boardLabel(e.id, e.boardKind, LEADERBOARDS[e.id])}</td>
                   <td class="r num" data-v={e.distinctHarnesses}>{e.distinctHarnesses || ''}</td>
                   <td class="r num muted" data-v={e.modelCount}>{e.modelCount || ''}</td>
                   <td class="r num nowrap" data-v={spread ?? -1}>
@@ -525,7 +521,7 @@ const FIRST_DIR_ROWS = 150;
                   {f.catalogHref && <a href={f.catalogHref}>Almanac</a>}
                   {f.repoUrl && <a href={f.repoUrl}>Code</a>}
                   {f.boardUrl && <a href={f.boardUrl}>{hostname(f.boardUrl)}</a>}
-                  {!f.repoUrl && !f.boardUrl && f.paperUrl && <a href={f.paperUrl}>Paper</a>}
+                  {!f.repoUrl && !f.boardUrl && f.paperUrl && <a href={f.paperUrl}>{citationLabel(f.id, f.paperUrl)}</a>}
                 </td>
               </tr>
             ))}

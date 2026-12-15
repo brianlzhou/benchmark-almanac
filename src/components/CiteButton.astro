@@ -9,8 +9,8 @@ export interface CiteInfo {
   title?: string;
   /** The work the page describes, as its makers name it: "GPQA Diamond". */
   subject?: string;
-  /** The makers' own paper, so a reader cites the benchmark itself there and not here. */
-  source?: { label: string; url: string; bibtex?: string };
+  /** The makers' own source, so a reader cites the benchmark itself there and not here. */
+  source?: { label: string; url: string; bibtex?: string; kind?: string };
 }
 interface Props {
   /** The page's own title, as Base gets it. The home page has none. */
@@ -40,7 +40,7 @@ const accessed = new Date(`${AS_OF}T12:00:00Z`).toLocaleDateString('en-US', { mo
     {
       source && (
         <p class="cite-src">
-          To cite {cite?.subject ?? 'the benchmark'} itself, cite its paper, <a href={source.url}>{source.label}</a>{source.bibtex ? <> (<a href={source.bibtex}>BibTeX</a>)</> : ''}.
+          To cite {cite?.subject ?? 'the benchmark'} itself, cite its {source.kind ?? 'paper'}, <a href={source.url}>{source.label}</a>{source.bibtex ? <> (<a href={source.bibtex}>BibTeX</a>)</> : ''}.
         </p>
       )
     }

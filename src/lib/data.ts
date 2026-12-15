@@ -2,6 +2,7 @@
 // A broken reference (a card naming a model that is not in models.json) fails the build.
 
 import { pausedBoard } from './source-pauses.ts';
+import { fixedSource } from './fixed-sources.ts';
 import { citationsByBenchmark, type CardCitation } from './card-citations.ts';
 import { measureTablesFor } from './measure-table-data.ts';
 import { matchesCatalogPaper, taskScoreSource } from './measure-tables.ts';
@@ -98,7 +99,7 @@ type Board = {
   host?: string;
   /** How the importer made the headline score when the source gives no overall score. */
   headline?: string;
-  /** 'paper' when the scores come from a fixed table in the benchmark's paper. */
+  /** 'paper' marks a fixed table. See fixedSource for the reviewed citation type. */
   static?: 'paper';
   retrieved: string;
   rows: number;
@@ -413,7 +414,8 @@ export function sourceLabel(x: Pick<Score, 'source' | 'via' | 'from'> & Partial<
     const other = x.info?.source ? board?.sources?.[x.info.source] : undefined;
     if (other) return `${other.name} run`;
     if (board?.host) return `${board.host} leaderboard`;
-    if (board?.static === 'paper') return 'Benchmark paper';
+    const fixed = fixedSource(x.benchmark ?? '', board);
+    if (fixed) return `Benchmark ${fixed}`;
     return 'Official leaderboard';
   }
   if (x.source === 'epoch') return 'Epoch AI run';
@@ -510,7 +512,7 @@ const productByBench = groupBy(productScores, (s) => s.benchmark);
 const cardScoresByBench = groupBy(cardScores, (s) => s.benchmark);
 
 /**
- * Whether a board's scores still update on their own. The daily sync reads every live board, and a paper's fixed
+ * Whether a board's scores still update on their own. The daily sync reads every live board, and a fixed
  * table about once a month. A board whose reads have failed for STOPPED_AFTER days or more has stopped updating: its
  * source moved, closed or blocks our reader, and the page keeps the scores from the last read that worked. So has a
  * board only a maintainer's computer can read (`local`) when that computer hasn't read it for STOPPED_AFTER days.
@@ -531,7 +533,7 @@ export function boardUpdates(id: string): BoardUpdates | undefined {
   const days = lb.retrieved ? Math.max(0, Math.round((Date.parse(lb.retrieved) - Date.parse(board.retrieved)) / 86_400_000)) : 0;
   if (pausedBoard(board)) return { kind: 'stopped', last: board.retrieved, days };
   if ((board.failed || board.local) && days >= STOPPED_AFTER) return { kind: 'stopped', last: board.retrieved, days, failing: !!board.failed };
-  // a paper's table beside a live source still gains models from that source
+  // a fixed table beside a live source still gains models from that source
   return { kind: board.static === 'paper' && !board.sources ? 'paper' : 'daily', last: board.retrieved, days };
 }
 
@@ -541,7 +543,7 @@ export function boardUpdates(id: string): BoardUpdates | undefined {
  */
 export function onlyOnePaper(id: string): { makers: boolean } | undefined {
   const board = LEADERBOARDS[id];
-  if (board && (board.static !== 'paper' || board.sources)) return undefined;
+  if (board && (fixedSource(id, board) !== 'paper' || board.sources)) return undefined;
   const task = taskScoreSource(measureTablesFor(id), board);
   if (task === 'other') return undefined;
   const overall = lbByBench.get(id)?.length || sysByBench.get(id)?.length || unlistedByBench.get(id)?.length;
