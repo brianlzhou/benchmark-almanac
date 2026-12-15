@@ -3,16 +3,25 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { tables, num } from '../lib/html.ts';
 import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
-import { rrcPage } from '../lib/boards/rrc.ts';
+import { requireRrcAccess, rrcPage } from '../lib/boards/rrc.ts';
 
 const FEED = "https://arxiv.org/html/2007.00398";
 const RRC = 'https://rrc.cvc.uab.es/?ch=17&com=evaluation&task=1';
 const board: Leaderboard = {
-  benchmark: "docvqa", static: 'paper',
+  benchmark: "docvqa",
 
   url: RRC,
-  feed: `${RRC} + ${FEED}`,
-  terms: "The public source permits automated reading under robots.txt, subject to its license and attribution requirements.",
+  feed: RRC,
+  sources: {
+    paper: {
+      name: 'DocVQA paper',
+      url: 'https://arxiv.org/abs/2007.00398v3',
+      feed: FEED,
+      published: '2021-01-05',
+      terms: 'arXiv permits HTML reads with a 15-second delay. Mathew et al. retain rights under the arXiv distribution license.',
+    },
+  },
+  terms: 'RRC robots.txt disallows automated reads for this reader. The last imported results remain credited to the competition and the paper.',
   parts: {
     'Figure/Diagram': { name: 'Figure/Diagram', group: 'Question type' },
     Form: { name: 'Form', group: 'Question type' },
@@ -30,6 +39,7 @@ const board: Leaderboard = {
     valAccuracy: { name: 'Validation accuracy', unit: '%', better: 'higher' },
   },
   async fetch(): Promise<LeaderboardRow[]> {
+    requireRrcAccess(RRC);
     const rows: LeaderboardRow[] = await (async (): Promise<LeaderboardRow[]> => {
       const ts=tables(await paperHtml(FEED));
       const out: LeaderboardRow[]=[];
@@ -37,13 +47,14 @@ const board: Leaderboard = {
       if(!t) throw new Error('DocVQA model table missing');
       let previous='';
       for(const raw of t.slice(2)) { const r=raw.length===7?[{text:previous},...raw]:raw; if(r[0]?.text) previous=r[0].text; else r[0]={...r[0],text:previous}; if(r.length!==8 || num(r[6].text)===undefined) continue;
-        out.push({model:r[0].text.replace(/\s*\[\d+\]/g,''),setting:`objects ${r[1].text}, fixed vocab ${r[2].text}, dynamic vocab ${r[3].text}`,score:num(r[6].text)!*100,metrics:{accuracy:num(r[7].text)!,valAnls:num(r[4].text)!*100,valAccuracy:num(r[5].text)!}});
+        out.push({source: 'paper', model:r[0].text.replace(/\s*\[\d+\]/g,''),setting:`objects ${r[1].text}, fixed vocab ${r[2].text}, dynamic vocab ${r[3].text}`,score:num(r[6].text)!*100,metrics:{accuracy:num(r[7].text)!,valAnls:num(r[4].text)!*100,valAccuracy:num(r[5].text)!}});
       }
       const b=ts.find(t=>t[1]?.[0]?.text==='Pretrained model');
       if(!b) throw new Error('DocVQA BERT table missing');
-      for(const r of b.slice(2)) if(r.length===6 && num(r[4].text)!==undefined)out.push({model:r[0].text,setting:`DocVQA finetune ${r[1].text}`,score:num(r[4].text)!*100,metrics:{accuracy:num(r[5].text)!,valAnls:num(r[2].text)!*100,valAccuracy:num(r[3].text)!}});
+      for(const r of b.slice(2)) if(r.length===6 && num(r[4].text)!==undefined)out.push({source: 'paper', model:r[0].text,setting:`DocVQA finetune ${r[1].text}`,score:num(r[4].text)!*100,metrics:{accuracy:num(r[5].text)!,valAnls:num(r[2].text)!*100,valAccuracy:num(r[3].text)!}});
       return out;
     })();
+    if (rows.length !== 15) throw new Error('DocVQA paper results changed');
     const t = tables(await rrcPage(RRC)).find(t => t[0]?.some(c => c.text === 'Method') && t[0]?.some(c => c.text === 'Score'));
     if (!t) throw new Error('DocVQA live ranking table missing');
     const head = t[0].map(c => c.text);

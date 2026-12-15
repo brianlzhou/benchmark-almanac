@@ -11,7 +11,7 @@ type Rating = { track: string, robotId: string, policyId: string, revision: stri
   wins: number, losses: number, ties: number, successes?: number, successRate?: number | null };
 type Fine = { robotId: string, policyId: string, successes: number, trials: number, progress: number };
 const board: Leaderboard = {
-  benchmark: 'robocolosseum', url: url + '#leaderboard', feed, terms: 'Public results from the RoboColosseum leaderboard, https://robocolosseum.ai/.',
+  benchmark: 'robocolosseum', url: url + '#leaderboard', feed, terms: 'RoboColosseum excludes /api/ from automated reads in robots.txt. We retain the last standings from https://robocolosseum.ai/.',
   headline: 'The board ranks policies separately for each robot. The headline is the Franka Open track rating, which the board shows first.',
   aliases: {
     'gpt-6-astra-droid': 'gpt-6-astra',

@@ -11,6 +11,7 @@ import { request } from 'node:https';
 import type { LookupFunction } from 'node:net';
 import { rootCertificates } from 'node:tls';
 import { promisify } from 'node:util';
+import { pausedURL } from '../../../src/lib/source-pauses.ts';
 import { bodyHooks, fetchText } from '../util.ts';
 const exec = promisify(execFile);
 const UA = 'benchmark-almanac (+https://github.com/brianlzhou/benchmark-almanac)';
@@ -91,8 +92,14 @@ function withIntermediate(url: string): Promise<string> {
   });
 }
 
+export function requireRrcAccess(url: string): void {
+  if (pausedURL(url)) throw new Error('Automated RRC reads paused pending permission');
+}
+
 export async function rrcPage(url: string): Promise<string> {
   if (new URL(url).hostname !== 'rrc.cvc.uab.es') throw new Error('Unexpected RRC host');
+  // Reject before the transport fallbacks. They do not call fetchText.
+  requireRrcAccess(url);
   try { return await fetchText(url, {}, 1, 40_000); }
   catch (error) {
     try {

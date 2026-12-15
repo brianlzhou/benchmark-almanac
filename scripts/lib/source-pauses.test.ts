@@ -2,6 +2,12 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { pausedBoard, pausedURL } from '../../src/lib/source-pauses.ts';
 import { fetchBytes, fetchJson, fetchText } from './util.ts';
+import docvqa from '../leaderboards/docvqa.ts';
+import robocolosseum from '../leaderboards/robocolosseum.ts';
+import dude from '../leaderboards/dude.ts';
+import archive from '../leaderboards/icdar-maptext-2024.ts';
+import maptext from '../leaderboards/icdar-maptext-2025.ts';
+import { rrcPage } from './boards/rrc.ts';
 import { makeReader } from './discover/core.ts';
 
 test('a pause follows the exact host and its subdomains, including a separate feed', () => {
@@ -21,5 +27,42 @@ test('the shared readers stop before a request to a paused source', async (t) =>
   for (const read of [fetchText, fetchJson, fetchBytes, reader.text, reader.json, reader.bytes, reader.request]) {
     await assert.rejects(read(url), /paused/);
   }
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('RRC readers pause before any transport or accompanying paper read', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  assert.ok(pausedURL('https://RRC.CVC.UAB.ES.:443/'));
+  assert.ok(!pausedURL('https://rrc.cvc.uab.es.example.org/'));
+  for (const board of [docvqa, dude, maptext]) {
+    assert.ok(pausedBoard(board));
+    await assert.rejects(board.fetch(), /RRC reads paused/);
+    await assert.rejects(rrcPage(board.url), /RRC reads paused/);
+  }
+  assert.ok(pausedURL(archive.url));
+  assert.ok(!pausedURL(archive.feed));
+  assert.ok(!pausedBoard(archive));
+  assert.ok(pausedBoard({ ...archive, feed: maptext.feed }));
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('the two mixed RRC boards credit their historical paper tables separately', () => {
+  for (const [board, day] of [[docvqa, '2021-01-05'], [dude, '2023-09-11']] as const) {
+    assert.equal(board.static, undefined);
+    assert.equal(board.feed, board.url);
+    assert.equal(board.sources?.paper.published, day);
+    assert.ok(board.sources?.paper.url.endsWith('v3'));
+    assert.ok(pausedBoard(board));
+  }
+});
+
+test('RoboColosseum pauses both API tracks and keeps the public landing page', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  assert.ok(!pausedURL(robocolosseum.url));
+  assert.ok(pausedBoard(robocolosseum));
+  assert.ok(pausedURL('https://robocolosseum.ai/api/leaderboard?track=fine-tuning'));
+  assert.ok(!pausedURL('https://robocolosseum.ai/api-docs/'));
+  assert.ok(!pausedURL('https://robocolosseum.ai.example.org/api/'));
+  await assert.rejects(robocolosseum.fetch(), /paused/);
   assert.equal(net.mock.callCount(), 0);
 });

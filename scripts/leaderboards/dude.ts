@@ -2,17 +2,26 @@
 // Calibration error and selective-risk area remain secondary metrics.
 // Live challenge submissions are added without losing the static paper baselines.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
 import { tables, num, text } from '../lib/html.ts';
 
-import { rrcPage } from '../lib/boards/rrc.ts';
+import { requireRrcAccess, rrcPage } from '../lib/boards/rrc.ts';
 const RRC = 'https://rrc.cvc.uab.es/?ch=23&com=evaluation&task=1';
 const FEED = "https://arxiv.org/html/2305.08455";
 const board: Leaderboard = {
-  benchmark: "dude", static: 'paper',
+  benchmark: "dude",
   url: RRC,
-  feed: `${RRC} + ${FEED}`,
-  terms: "Public maker-published results. Robots rules checked on 2026-11-08. Scores remain credited to the source.",
+  feed: RRC,
+  sources: {
+    paper: {
+      name: 'DUDE paper',
+      url: 'https://arxiv.org/abs/2305.08455v3',
+      feed: FEED,
+      published: '2023-09-11',
+      terms: 'arXiv permits HTML reads with a 15-second delay. Van Landeghem et al. publish this paper under CC BY 4.0.',
+    },
+  },
+  terms: 'RRC robots.txt disallows automated reads for this reader. The last imported results remain credited to the competition and the paper.',
   parts: {
     Extractive: { name: 'Extractive', group: 'Question type', unit: 'score', better: 'higher', note: 'RRC Task 1 ANLS on extractive questions on a 0 to 1 scale.' },
     Abstractive: { name: 'Abstractive', group: 'Question type', unit: 'score', better: 'higher', note: 'RRC Task 1 ANLS on abstractive questions on a 0 to 1 scale.' },
@@ -28,9 +37,11 @@ const board: Leaderboard = {
   },
   
   async fetch() {
-    const t=tables(await fetchText(FEED)).find(t=>t[0]?.[0]?.text==='Model' && t[0]?.some(c=>/^ANLS/.test(c.text)) && t[0]?.some(c=>/^ECE/.test(c.text)));
+    requireRrcAccess(RRC);
+    const t=tables(await paperHtml(FEED)).find(t=>t[0]?.[0]?.text==='Model' && t[0]?.some(c=>/^ANLS/.test(c.text)) && t[0]?.some(c=>/^ECE/.test(c.text)));
     if(!t)throw new Error('DUDE result table missing');
-    const rows: LeaderboardRow[] = t.slice(1).filter(r=>r.length===4 && num(r[1].text)!==undefined && !/human/i.test(r[0].text)).map(r=>({model:r[0].text,score:num(r[1].text)!,metrics:{ece:num(r[2].text)!,aurc:num(r[3].text)!}}));
+    const rows: LeaderboardRow[] = t.slice(1).filter(r=>r.length===4 && num(r[1].text)!==undefined && !/human/i.test(r[0].text)).map(r=>({source: 'paper', model:r[0].text,score:num(r[1].text)!,metrics:{ece:num(r[2].text)!,aurc:num(r[3].text)!}}));
+    if (rows.length !== 12) throw new Error('DUDE paper results changed');
     const live = tables(await rrcPage(RRC)).find(t => t.some(r => r.some(c => c.text === 'Method') && r.some(c => c.text === 'ANLS')));
     if (!live) throw new Error('DUDE live challenge table missing');
     const index = live.findIndex(r => r.some(c => c.text === 'Method'));
