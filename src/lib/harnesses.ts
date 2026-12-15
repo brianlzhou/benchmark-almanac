@@ -3,6 +3,7 @@
 import {
   AS_OF,
   LEADERBOARDS,
+  LEADERBOARDS_RETRIEVED,
   benchmarks,
   harnesses,
   labs,
@@ -51,7 +52,7 @@ function getInput(): HarnessEvalInput {
       boards: LEADERBOARDS,
       rows: [...leaderboardScores, ...systemScores, ...unlistedScores],
       areaOf,
-      asOf: AS_OF,
+      asOf: LEADERBOARDS_RETRIEVED ?? undefined,
     };
   }
   return cachedInput;

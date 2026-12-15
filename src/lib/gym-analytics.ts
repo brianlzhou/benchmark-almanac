@@ -1,5 +1,6 @@
 // Pure analytics for interactive RL gyms, simulators, agent sandboxes and linked benchmarks.
 // Imports no JSON directly so plain Node unit tests and scripts can import and test every helper.
+import { boardKindOf, type BoardKind, type BoardRead } from './board-updates.ts';
 import type { Benchmark, Gym, GymDomain, GymKind, RewardKind } from './types.ts';
 
 export interface GymRepoMeta {
@@ -12,7 +13,8 @@ export interface GymRepoMeta {
 export interface GymAnalyticsInput {
   gyms: Gym[];
   benchmarks: Benchmark[];
-  boards: Record<string, { static?: 'paper' }>;
+  boards: Record<string, BoardRead>;
+  asOf?: string;
   github: Record<string, GymRepoMeta>;
   areaOf: (category?: string) => string;
 }
@@ -24,7 +26,7 @@ export interface LinkedBenchmark {
   released: string;
   gymScope: 'eval-split' | 'built-on' | 'paired-training-gym';
   hasBoard: boolean;
-  boardKind: 'live' | 'paper' | 'none';
+  boardKind: BoardKind;
 }
 
 export interface GymRow {
@@ -92,7 +94,7 @@ export function computeGymRows(input: GymAnalyticsInput): GymRow[] {
       released: b.released ?? '',
       gymScope: scope,
       hasBoard: !!board,
-      boardKind: !board ? 'none' : board.static === 'paper' ? 'paper' : 'live',
+      boardKind: boardKindOf(board, input.asOf),
     });
   };
 

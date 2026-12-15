@@ -1,15 +1,14 @@
 // Pure analytics for harness evaluations, canonical agent harnesses and same-model harness lifts.
 // Keeps zero Vite or JSON imports so Node tests (scripts/lib/harnesses.test.ts) and CLI exports can import it
 // directly alongside Astro pages (via src/lib/harnesses.ts).
+import { boardKindOf, type BoardKind, type BoardRead } from './board-updates.ts';
 import type { Benchmark, Harness, HarnessKind, Lab, Model, Resource, ScoreInfo } from './types.ts';
 
 export type HarnessEvalScope = 'harness-bench' | 'multi-harness' | 'agent-vs-model';
-export type BoardKind = 'live' | 'paper' | 'none';
+export type { BoardKind } from './board-updates.ts';
 
 /** Minimal board metadata needed by harness analytics (matches data.ts Board and leaderboards.json). */
-export interface HarnessBoardMeta {
-  url?: string;
-  static?: 'paper';
+export interface HarnessBoardMeta extends BoardRead {
   harnesses?: 'system';
   reference?: string[];
   rows?: number;
@@ -436,7 +435,7 @@ export function computeAllHarnessEvals(input: HarnessEvalInput): HarnessEvalReco
 
     const bAllLifts = liftsByBench.get(b.id) ?? [];
     const bCanonLifts = canonLiftsByBench.get(b.id) ?? [];
-    const boardKind = b.descriptiveHarnesses?.length ? 'comparison' : !board ? 'none' : board.static === 'paper' ? 'paper' : 'live';
+    const boardKind = b.descriptiveHarnesses?.length ? 'comparison' : boardKindOf(board, input.asOf);
     const topLift = bCanonLifts.find((l) => l.spread > 0) ?? bAllLifts.find((l) => l.spread > 0) ?? null;
 
     out.push({

@@ -51,7 +51,7 @@ test('computeGymRows links eval-split, built-on and paired-training-gym benchmar
   const rows = computeGymRows({
     gyms,
     benchmarks,
-    boards: { webarena: {}, 'swe-bench-verified': {} },
+    boards: { webarena: { feed: 'https://robocolosseum.ai/api/test' }, 'swe-bench-verified': {} },
     github: { 'ServiceNow/BrowserGym': { stars: 950 } },
     areaOf: (c) => c ?? 'other',
   });
@@ -59,6 +59,8 @@ test('computeGymRows links eval-split, built-on and paired-training-gym benchmar
   assert.equal(rows[0].stars, 950);
   assert.equal(rows[0].linkedCount, 2);
   assert.equal(rows[0].builtOnCount, 2);
+  assert.equal(rows[0].linkedBenchmarks.find((b) => b.id === 'webarena')?.boardKind, 'paused');
+  assert.equal(rows[0].linkedBenchmarks.find((b) => b.id === 'workarena')?.boardKind, 'none');
   assert.equal(rows[1].gym.id, 'swe-gym');
   assert.equal(rows[1].pairedCount, 1);
 

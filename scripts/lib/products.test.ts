@@ -131,6 +131,11 @@ test('computeProductVsApiLifts, scorecard and evals compute paired lifts and ran
   assert.equal(evals.length, 2);
   assert.equal(evals.find((e) => e.id === 'prod-only')?.scope, 'product-only');
   assert.equal(evals.find((e) => e.id === 'mixed-b')?.scope, 'mixed');
+  const paused = computeAllProductEvals({ ...input, boards: {
+    ...input.boards, 'prod-only': { ...input.boards['prod-only'], url: 'https://voicearena.com/example' },
+  } });
+  assert.deepEqual(paused.find((e) => e.id === 'prod-only'),
+    { ...evals.find((e) => e.id === 'prod-only'), boardKind: 'paused' });
 
   const sc = computeProductScorecard(input);
   const claude = sc.find((p) => p.id === 'claude-ai')!;

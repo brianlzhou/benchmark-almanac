@@ -341,3 +341,13 @@ test('a descriptive comparison identifies both harnesses without inventing resul
   assert.deepEqual(computeHarnessScorecard(compared), before);
   assert.deepEqual(computeSameModelHarnessLifts(compared, { canonicalOnly: true }), paired);
 });
+
+test('a harness evaluation keeps its entries when leaderboard updates stop', () => {
+  const input = synthInput();
+  const board = { retrieved: '2026-12-01', local: true };
+  const boards = { ...input.boards, 'bench-explicit': board };
+  const recent = computeAllHarnessEvals({ ...input, boards, asOf: '2026-12-04' }).find(e => e.id === 'bench-explicit')!;
+  const stale = computeAllHarnessEvals({ ...input, boards, asOf: '2026-12-08' }).find(e => e.id === 'bench-explicit')!;
+  assert.equal(recent.boardKind, 'live');
+  assert.deepEqual(stale, { ...recent, boardKind: 'stopped' });
+});

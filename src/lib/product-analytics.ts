@@ -1,14 +1,11 @@
 // Pure analytics for hosted AI product evaluations, product scorecards and product-vs-raw-API lifts.
 // Imports no JSON directly so plain Node unit tests and scripts can import and test every helper.
+import { boardKindOf, type BoardKind, type BoardRead } from './board-updates.ts';
 import type { Benchmark, Lab, Model, Product, ProductBacking, ProductKind, Score } from './types.ts';
 
-export type BoardPolicy = {
-  static?: 'paper';
+export type BoardPolicy = BoardRead & {
   harnesses?: 'system';
   reference?: string[];
-  retrieved?: string;
-  url?: string;
-  feed?: string;
   host?: string;
 };
 
@@ -35,7 +32,7 @@ export interface ProductEvalRecord {
   org: string;
   unit: string;
   better: 'higher' | 'lower';
-  boardKind: 'live' | 'paper' | 'none';
+  boardKind: BoardKind;
   scope: ProductEvalScope;
   /** 'explicit' when tagged via benchmark.productScope in data/benchmarks.json; 'inferred' when derived from observed rows. */
   scopeSource: ProductEvalScopeSource;
@@ -465,7 +462,7 @@ export function computeAllProductEvals(input: ProductEvalInput): ProductEvalReco
     const hasProducts = (a?.products.size ?? 0) > 0;
     if (!hasProducts && !b.productScope) continue;
     const board = input.boards[b.id];
-    const boardKind: 'live' | 'paper' | 'none' = !board ? 'none' : board.static === 'paper' ? 'paper' : 'live';
+    const boardKind = boardKindOf(board, input.asOf);
     const modelCount = a?.models.size ?? 0;
     const scope: ProductEvalScope = b.productScope ?? (modelCount === 0 ? 'product-only' : 'mixed');
     const scopeSource: ProductEvalScopeSource = b.productScope ? 'explicit' : 'inferred';
