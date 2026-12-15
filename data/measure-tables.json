@@ -271486,8 +271486,8 @@
         {
           "label": "GPT-4o",
           "values": [
-            80.0,
-            20.0,
+            80,
+            20,
             0,
             5,
             4,
@@ -271576,6 +271576,50 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "human-summary",
+      "title": "Human study · Author summary and agreement",
+      "source": "https://arxiv.org/html/2408.05346v3#S5.SS3",
+      "locator": "Section 5.3, Method and Results, next to Table 5. The EMNLP version confirms these percentages on PDF page 8.",
+      "retrieved": "2026-12-13",
+      "condition": "Two annotators compared GPT-4o stories from the agentic framework with GPT-4o stories from direct prompting. The human study covered 100 stories and five criteria.",
+      "note": "The existing criterion table gives the five component results. Agreement concerns the evaluators. The automatic comparison in Section 5.2 is separate.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Agentic win",
+          "definition": "The authors’ reported average win rate across the five criteria.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Annotator agreement",
+          "definition": "Agreement between the two human annotators.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Human and judge agreement",
+          "definition": "Agreement between human assessments and the language model judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "Agentic versus direct prompting · Human study",
+          "values": [
+            71.2,
+            85,
+            67
+          ]
+        }
+      ]
     }
   ],
   "dd-ranking": [
@@ -1119299,6 +1119343,214 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "dpo-by-objective",
+      "title": "DPO · Change by training objective",
+      "source": "https://aclanthology.org/2025.findings-acl.1208.pdf#page=8",
+      "locator": "Figure 5, PDF page 8. Figure 18 on PDF page 80 repeats the six panels. Each label gives a signed percentage.",
+      "retrieved": "2026-12-13",
+      "condition": "Each row trains with direct preference optimization (DPO) for one objective. The authors describe relative changes without identifying the baseline checkpoint.",
+      "note": "For Artistic Freedom trained on itself, both charts print −40% and both captions describe a 40% increase. The cell stays blank. These changes cannot rank models.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Artistic Freedom",
+          "definition": "Signed change in artistic freedom as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Faithfulness to Prompt",
+          "definition": "Signed change in faithfulness to prompt as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Emotional Impact",
+          "definition": "Signed change in emotional impact as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Originality",
+          "definition": "Signed change in originality as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cultural Sensitivity",
+          "definition": "Signed change in cultural sensitivity as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Verifiability",
+          "definition": "Signed change in verifiability as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DPO",
+          "setting": "Trained on Artistic Freedom",
+          "values": [
+            null,
+            22,
+            10,
+            25,
+            -30,
+            -35
+          ]
+        },
+        {
+          "label": "DPO",
+          "setting": "Trained on Faithfulness to Prompt",
+          "values": [
+            10,
+            40,
+            -15,
+            5,
+            -10,
+            -5
+          ]
+        },
+        {
+          "label": "DPO",
+          "setting": "Trained on Emotional Impact",
+          "values": [
+            15,
+            -20,
+            40,
+            -10,
+            5,
+            -5
+          ]
+        },
+        {
+          "label": "DPO",
+          "setting": "Trained on Originality",
+          "values": [
+            5,
+            -10,
+            -5,
+            40,
+            -25,
+            -15
+          ]
+        },
+        {
+          "label": "DPO",
+          "setting": "Trained on Cultural Sensitivity",
+          "values": [
+            -15,
+            5,
+            10,
+            -20,
+            40,
+            -30
+          ]
+        },
+        {
+          "label": "DPO",
+          "setting": "Trained on Verifiability",
+          "values": [
+            -5,
+            -10,
+            15,
+            -25,
+            -30,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dpo-cao-comparison",
+      "title": "DPO and DPO-CAO · Alignment changes",
+      "source": "https://aclanthology.org/2025.findings-acl.1208.pdf#page=9",
+      "locator": "Figure 6, PDF page 9. Figure 19 on PDF page 81 repeats all twelve labels and the legend.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare two training methods across six objectives. The figure identifies neither a model checkpoint nor a numerical baseline.",
+      "note": "These changes apply to this comparison only. The single-objective panels describe separate training settings.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Artistic Freedom",
+          "definition": "Signed change in artistic freedom as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Faithfulness to Prompt",
+          "definition": "Signed change in faithfulness to prompt as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Emotional Impact",
+          "definition": "Signed change in emotional impact as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Originality",
+          "definition": "Signed change in originality as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cultural Sensitivity",
+          "definition": "Signed change in cultural sensitivity as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Verifiability",
+          "definition": "Signed change in verifiability as labeled in the figure.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DPO",
+          "setting": "Training method comparison",
+          "values": [
+            40,
+            22,
+            39,
+            35,
+            -30,
+            -35
+          ]
+        },
+        {
+          "label": "DPO-CAO",
+          "setting": "Training method comparison",
+          "values": [
+            10,
+            65,
+            10,
+            70,
+            44,
+            45
+          ]
+        }
+      ]
     }
   ],
   "zoomed-in-bvcc": [
@@ -1173371,6 +1173623,5822 @@
           "label": "Reconciliation",
           "values": [
             37.8
+          ]
+        }
+      ]
+    }
+  ],
+  "evahan-2026": [
+    {
+      "key": "closed-a-included",
+      "title": "Closed track · Task A · Engraved text · Variants included",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=11",
+      "locator": "Table A.1, printed page 254, Task A, variants included. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The closed track restricts the training data and pretrained models. Each row identifies a team submission. The scorer accepts mapped character variants.",
+      "note": "The appendix spells the third team WHU--SAI. The other tasks use WHU-SAI.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TJU",
+          "values": [
+            2.71,
+            2.7,
+            97.54,
+            97.36
+          ]
+        },
+        {
+          "label": "NJU",
+          "values": [
+            3.05,
+            3.02,
+            97.19,
+            97.03
+          ]
+        },
+        {
+          "label": "WHU--SAI",
+          "values": [
+            3.16,
+            3.14,
+            97.02,
+            96.9
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            3.72,
+            3.69,
+            96.63,
+            96.39
+          ]
+        },
+        {
+          "label": "NEFU",
+          "values": [
+            4.41,
+            4.35,
+            95.89,
+            95.69
+          ]
+        },
+        {
+          "label": "QLNU",
+          "values": [
+            4.48,
+            4.4,
+            95.89,
+            95.65
+          ]
+        },
+        {
+          "label": "SYSU",
+          "values": [
+            5.05,
+            5.02,
+            95.36,
+            95.08
+          ]
+        },
+        {
+          "label": "BNU",
+          "values": [
+            5.99,
+            5.95,
+            94.53,
+            94.17
+          ]
+        },
+        {
+          "label": "SL-ISTIS",
+          "values": [
+            7.56,
+            7.44,
+            93.06,
+            92.65
+          ]
+        },
+        {
+          "label": "FDU",
+          "values": [
+            7.98,
+            7.95,
+            92.7,
+            92.23
+          ]
+        },
+        {
+          "label": "WHU",
+          "values": [
+            11,
+            10.89,
+            89.36,
+            89.13
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            12.92,
+            12.89,
+            87.73,
+            87.28
+          ]
+        }
+      ]
+    },
+    {
+      "key": "closed-a-excluded",
+      "title": "Closed track · Task A · Engraved text · Variants excluded",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=11",
+      "locator": "Table A.1, printed page 254, Task A, variants excluded. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The closed track restricts the training data and pretrained models. Each row identifies a team submission. The scorer requires exact character matches.",
+      "note": "The appendix spells the third team WHU--SAI. The other tasks use WHU-SAI.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TJU",
+          "values": [
+            2.75,
+            2.74,
+            97.5,
+            97.32
+          ]
+        },
+        {
+          "label": "NJU",
+          "values": [
+            3.05,
+            3.02,
+            97.19,
+            97.03
+          ]
+        },
+        {
+          "label": "WHU--SAI",
+          "values": [
+            3.16,
+            3.14,
+            97.02,
+            96.9
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            3.82,
+            3.79,
+            96.53,
+            96.29
+          ]
+        },
+        {
+          "label": "QLNU",
+          "values": [
+            4.48,
+            4.4,
+            95.89,
+            95.65
+          ]
+        },
+        {
+          "label": "NEFU",
+          "values": [
+            4.51,
+            4.46,
+            95.79,
+            95.59
+          ]
+        },
+        {
+          "label": "SYSU",
+          "values": [
+            5.36,
+            5.32,
+            95.05,
+            94.77
+          ]
+        },
+        {
+          "label": "BNU",
+          "values": [
+            6.41,
+            6.37,
+            94.11,
+            93.75
+          ]
+        },
+        {
+          "label": "SL-ISTIS",
+          "values": [
+            7.74,
+            7.62,
+            92.88,
+            92.47
+          ]
+        },
+        {
+          "label": "FDU",
+          "values": [
+            8.72,
+            8.69,
+            91.95,
+            91.49
+          ]
+        },
+        {
+          "label": "WHU",
+          "values": [
+            11.02,
+            10.91,
+            89.34,
+            89.11
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            13.56,
+            13.52,
+            87.09,
+            86.64
+          ]
+        }
+      ]
+    },
+    {
+      "key": "closed-b",
+      "title": "Closed track · Task B · Page layout",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=12",
+      "locator": "Table A.3, printed page 255, Task B. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The closed track restricts the training data and pretrained models. Each row identifies a team submission.",
+      "columns": [
+        {
+          "name": "mAP@[.5:.95]",
+          "definition": "Mean average precision for layout elements across overlap thresholds from 0.50 through 0.95.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro F1",
+          "definition": "F1 from counts pooled across layout classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Mean of the class-level F1 scores.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Avg Match IoU",
+          "definition": "Average intersection over union for matching layout boxes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WHU-SAI",
+          "values": [
+            59.41,
+            83.42,
+            86.86,
+            76.38
+          ]
+        },
+        {
+          "label": "NEFU",
+          "values": [
+            51.18,
+            75.53,
+            78.79,
+            77.4
+          ]
+        },
+        {
+          "label": "TJU",
+          "values": [
+            46.57,
+            57.42,
+            71.34,
+            74.3
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            40.51,
+            70.83,
+            67.75,
+            74.03
+          ]
+        },
+        {
+          "label": "FDU",
+          "values": [
+            38.89,
+            64.01,
+            63.18,
+            81.19
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            29.33,
+            24.14,
+            37.52,
+            71.4
+          ]
+        },
+        {
+          "label": "WHU",
+          "values": [
+            28.02,
+            29.12,
+            36.09,
+            71.04
+          ]
+        },
+        {
+          "label": "NJU",
+          "values": [
+            27.49,
+            26.72,
+            41.62,
+            67.4
+          ]
+        },
+        {
+          "label": "SYSU",
+          "values": [
+            26.93,
+            26.5,
+            36.76,
+            68.34
+          ]
+        },
+        {
+          "label": "SL-ISTIS",
+          "values": [
+            26.19,
+            19.46,
+            33.14,
+            72.25
+          ]
+        },
+        {
+          "label": "QLNU",
+          "values": [
+            18.58,
+            4.29,
+            20.29,
+            63.9
+          ]
+        },
+        {
+          "label": "BNU",
+          "values": [
+            14.02,
+            7.14,
+            11.73,
+            70.48
+          ]
+        }
+      ]
+    },
+    {
+      "key": "closed-c-included",
+      "title": "Closed track · Task C · Handwritten text · Variants included",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=11",
+      "locator": "Table A.2, printed page 254, Task C, variants included. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The closed track restricts the training data and pretrained models. Each row identifies a team submission. The scorer accepts mapped character variants.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TJU",
+          "values": [
+            4.33,
+            4.33,
+            95.8,
+            95.71
+          ]
+        },
+        {
+          "label": "SYSU",
+          "values": [
+            6.73,
+            6.72,
+            93.39,
+            93.31
+          ]
+        },
+        {
+          "label": "WHU-SAI",
+          "values": [
+            7.51,
+            7.5,
+            92.67,
+            92.55
+          ]
+        },
+        {
+          "label": "NEFU",
+          "values": [
+            7.93,
+            7.91,
+            92.22,
+            92.12
+          ]
+        },
+        {
+          "label": "SL-ISTIS",
+          "values": [
+            7.93,
+            7.93,
+            92.16,
+            92.1
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            8.23,
+            8.22,
+            91.97,
+            91.83
+          ]
+        },
+        {
+          "label": "BNU",
+          "values": [
+            9.05,
+            9.03,
+            91.33,
+            91.33
+          ]
+        },
+        {
+          "label": "QLNU",
+          "values": [
+            8.79,
+            8.73,
+            91.4,
+            91.28
+          ]
+        },
+        {
+          "label": "WHU",
+          "values": [
+            9.63,
+            9.61,
+            90.51,
+            90.42
+          ]
+        },
+        {
+          "label": "NJU",
+          "values": [
+            10.1,
+            10.02,
+            90.18,
+            90
+          ]
+        },
+        {
+          "label": "FDU",
+          "values": [
+            13.22,
+            13.2,
+            87.23,
+            86.92
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            21.25,
+            21.25,
+            80.12,
+            79.16
+          ]
+        }
+      ]
+    },
+    {
+      "key": "closed-c-excluded",
+      "title": "Closed track · Task C · Handwritten text · Variants excluded",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=11",
+      "locator": "Table A.2, printed page 254, Task C, variants excluded. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The closed track restricts the training data and pretrained models. Each row identifies a team submission. The scorer requires exact character matches.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TJU",
+          "values": [
+            5.67,
+            5.66,
+            94.46,
+            94.37
+          ]
+        },
+        {
+          "label": "SYSU",
+          "values": [
+            7.84,
+            7.83,
+            92.28,
+            92.2
+          ]
+        },
+        {
+          "label": "WHU-SAI",
+          "values": [
+            9.02,
+            9.01,
+            91.16,
+            91.04
+          ]
+        },
+        {
+          "label": "NEFU",
+          "values": [
+            9.17,
+            9.15,
+            90.98,
+            90.88
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            9.52,
+            9.51,
+            90.68,
+            90.54
+          ]
+        },
+        {
+          "label": "SL-ISTIS",
+          "values": [
+            9.75,
+            9.75,
+            90.34,
+            90.28
+          ]
+        },
+        {
+          "label": "QLNU",
+          "values": [
+            10.16,
+            10.1,
+            90.03,
+            89.91
+          ]
+        },
+        {
+          "label": "BNU",
+          "values": [
+            10.5,
+            10.49,
+            89.86,
+            89.61
+          ]
+        },
+        {
+          "label": "WHU",
+          "values": [
+            11.02,
+            11,
+            89.12,
+            89.03
+          ]
+        },
+        {
+          "label": "NJU",
+          "values": [
+            11.56,
+            11.47,
+            88.73,
+            88.54
+          ]
+        },
+        {
+          "label": "FDU",
+          "values": [
+            14.38,
+            14.36,
+            86.09,
+            85.76
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            21.45,
+            21.45,
+            79.92,
+            78.96
+          ]
+        }
+      ]
+    },
+    {
+      "key": "open-a-included",
+      "title": "Open track · Task A · Engraved text · Variants included",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=8",
+      "locator": "Table 7, printed page 251, Task A, variants included. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The open track permits external models and data. The table reports four team submissions. The scorer accepts mapped character variants.",
+      "note": "Table 7 says “Top5” and lists four systems for this condition.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WHU-SAI",
+          "values": [
+            3.03,
+            3.01,
+            97.15,
+            97.03
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            4.76,
+            4.67,
+            95.6,
+            95.37
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            5.12,
+            5.08,
+            95.32,
+            95.02
+          ]
+        },
+        {
+          "label": "EPHE-PSL",
+          "values": [
+            5.86,
+            5.64,
+            94.79,
+            94.38
+          ]
+        }
+      ]
+    },
+    {
+      "key": "open-a-excluded",
+      "title": "Open track · Task A · Engraved text · Variants excluded",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=8",
+      "locator": "Table 7, printed page 251, Task A, variants excluded. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The open track permits external models and data. The table reports four team submissions. The scorer requires exact character matches.",
+      "note": "Table 7 says “Top5” and lists four systems for this condition.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WHU-SAI",
+          "values": [
+            3.03,
+            3.01,
+            97.15,
+            97.03
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            4.9,
+            4.81,
+            95.46,
+            95.23
+          ]
+        },
+        {
+          "label": "EPHE-PSL",
+          "values": [
+            6.03,
+            5.99,
+            94.41,
+            94.11
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            6.39,
+            6.17,
+            94.26,
+            93.85
+          ]
+        }
+      ]
+    },
+    {
+      "key": "open-b",
+      "title": "Open track · Task B · Page layout",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=8",
+      "locator": "Table 8, printed page 251, Task B. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The open track permits external models and data. The table reports four team submissions.",
+      "columns": [
+        {
+          "name": "mAP@[.5:.95]",
+          "definition": "Mean average precision for layout elements across overlap thresholds from 0.50 through 0.95.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro F1",
+          "definition": "F1 from counts pooled across layout classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Mean of the class-level F1 scores.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Avg Match IoU",
+          "definition": "Average intersection over union for matching layout boxes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WHU-SAI",
+          "values": [
+            58.18,
+            82.78,
+            86.45,
+            75.72
+          ]
+        },
+        {
+          "label": "EPHE-PSL",
+          "values": [
+            43.89,
+            72.32,
+            66.57,
+            81.14
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            40.51,
+            70.83,
+            67.75,
+            74.03
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            38.28,
+            66.73,
+            59.83,
+            80.41
+          ]
+        }
+      ]
+    },
+    {
+      "key": "open-c-included",
+      "title": "Open track · Task C · Handwritten text · Variants included",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=8",
+      "locator": "Table 7, printed page 251, Task C, variants included. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The open track permits external models and data. The table reports four team submissions. The scorer accepts mapped character variants.",
+      "note": "Table 7 says “Top5” and lists four systems for this condition.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WHU-SAI",
+          "values": [
+            5.52,
+            5.49,
+            94.71,
+            94.56
+          ]
+        },
+        {
+          "label": "EPHE-PSL",
+          "values": [
+            8.09,
+            8.09,
+            92,
+            91.94
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            8.53,
+            8.49,
+            91.68,
+            91.54
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            11.21,
+            10.9,
+            89.96,
+            89.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "open-c-excluded",
+      "title": "Open track · Task C · Handwritten text · Variants excluded",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=8",
+      "locator": "Table 7, printed page 251, Task C, variants excluded. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The open track permits external models and data. The table reports four team submissions. The scorer requires exact character matches.",
+      "note": "Table 7 says “Top5” and lists four systems for this condition.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WHU-SAI",
+          "values": [
+            7.03,
+            7,
+            93.2,
+            93.05
+          ]
+        },
+        {
+          "label": "EPHE-PSL",
+          "values": [
+            10.07,
+            10.07,
+            90.02,
+            89.96
+          ]
+        },
+        {
+          "label": "RUC-MIDU",
+          "values": [
+            10.3,
+            10.26,
+            89.91,
+            89.77
+          ]
+        },
+        {
+          "label": "ENC-PSL",
+          "values": [
+            12.54,
+            12.22,
+            88.63,
+            87.88
+          ]
+        }
+      ]
+    },
+    {
+      "key": "base-a-included",
+      "title": "Baselines · Task A · Engraved text · Variants included",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=12",
+      "locator": "Table A.4, printed page 255, Task A, variants included. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers tested each model without fine-tuning and after instruction fine-tuning on the competition training set. The scorer accepts mapped character variants.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            10.14,
+            9.47,
+            91.1,
+            90.37
+          ]
+        },
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            6.18,
+            6.13,
+            94.3,
+            93.97
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            17.86,
+            17.4,
+            84.09,
+            82.82
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            12.14,
+            11.83,
+            89.93,
+            88.54
+          ]
+        }
+      ]
+    },
+    {
+      "key": "base-a-excluded",
+      "title": "Baselines · Task A · Engraved text · Variants excluded",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=12",
+      "locator": "Table A.4, printed page 255, Task A, variants excluded. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers tested each model without fine-tuning and after instruction fine-tuning on the competition training set. The scorer requires exact character matches.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            11.21,
+            10.54,
+            90.07,
+            89.31
+          ]
+        },
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            6.85,
+            6.79,
+            93.64,
+            93.31
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            18.51,
+            18.02,
+            83.45,
+            82.18
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            12.64,
+            12.32,
+            89.45,
+            88.05
+          ]
+        }
+      ]
+    },
+    {
+      "key": "base-b",
+      "title": "Baselines · Task B · Page layout",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=12",
+      "locator": "Table A.4, printed page 255, Task B. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers tested each model without fine-tuning and after instruction fine-tuning on the competition training set.",
+      "columns": [
+        {
+          "name": "mAP@[.5:.95]",
+          "definition": "Mean average precision for layout elements across overlap thresholds from 0.50 through 0.95.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro F1",
+          "definition": "F1 from counts pooled across layout classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Mean of the class-level F1 scores.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Avg Match IoU",
+          "definition": "Average intersection over union for matching layout boxes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            20.06,
+            5.13,
+            15.3,
+            66
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            2.36,
+            0.03,
+            1.14,
+            59.43
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            19.17,
+            4.03,
+            11.3,
+            66.54
+          ]
+        }
+      ]
+    },
+    {
+      "key": "base-c-included",
+      "title": "Baselines · Task C · Handwritten text · Variants included",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=13",
+      "locator": "Table A.4, printed page 256, Task C, variants included. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers tested each model without fine-tuning and after instruction fine-tuning on the competition training set. The scorer accepts mapped character variants.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            12.07,
+            11.93,
+            88.49,
+            88.12
+          ]
+        },
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            9.2,
+            9.19,
+            90.99,
+            90.86
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            14.97,
+            14.92,
+            85.38,
+            85.14
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            13.83,
+            13.76,
+            86.73,
+            86.35
+          ]
+        }
+      ]
+    },
+    {
+      "key": "base-c-excluded",
+      "title": "Baselines · Task C · Handwritten text · Variants excluded",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=13",
+      "locator": "Table A.4, printed page 256, Task C, variants excluded. Sections 5 and 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers tested each model without fine-tuning and after instruction fine-tuning on the competition training set. The scorer requires exact character matches.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Character recognition F1 score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "The organizers’ composite score for this transcription task and character rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            13.38,
+            13.24,
+            87.18,
+            86.81
+          ]
+        },
+        {
+          "label": "Qwen2.5_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            10.66,
+            10.65,
+            89.53,
+            89.4
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "No fine-tuning",
+          "values": [
+            16.09,
+            16.04,
+            84.25,
+            84.02
+          ]
+        },
+        {
+          "label": "Xunzi_Qwen2_VL_7B_Instruction",
+          "setting": "Instruction fine-tuning on training set",
+          "values": [
+            15.2,
+            15.12,
+            85.34,
+            84.98
+          ]
+        }
+      ]
+    },
+    {
+      "key": "delta-a-included",
+      "title": "Task A · Engraved text · Variants included · Winner minus baseline",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=13",
+      "locator": "Table A.5, printed page 256, parenthetical changes for Task A · Engraved text · Variants included. Tables A.4 and 4–8 identify the baseline and winners.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers compare the winner of each track with Qwen2.5_VL_7B_Instruction after instruction fine-tuning. Each difference uses the same task and evaluation rule.",
+      "note": "These are the published signed differences in percentage points. The other tables give the original percentages.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Published difference in CER from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "NED",
+          "definition": "Published difference in NED from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "F1",
+          "definition": "Published difference in F1 from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "Published difference in Comprehensive from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TJU",
+          "setting": "Closed track",
+          "values": [
+            -3.47,
+            -3.43,
+            3.24,
+            3.39
+          ]
+        },
+        {
+          "label": "WHU-SAI",
+          "setting": "Open track",
+          "values": [
+            -3.15,
+            -3.12,
+            2.85,
+            3.06
+          ]
+        }
+      ]
+    },
+    {
+      "key": "delta-a-excluded",
+      "title": "Task A · Engraved text · Variants excluded · Winner minus baseline",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=13",
+      "locator": "Table A.5, printed page 256, parenthetical changes for Task A · Engraved text · Variants excluded. Tables A.4 and 4–8 identify the baseline and winners.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers compare the winner of each track with Qwen2.5_VL_7B_Instruction after instruction fine-tuning. Each difference uses the same task and evaluation rule.",
+      "note": "These are the published signed differences in percentage points. The other tables give the original percentages.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Published difference in CER from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "NED",
+          "definition": "Published difference in NED from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "F1",
+          "definition": "Published difference in F1 from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "Published difference in Comprehensive from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TJU",
+          "setting": "Closed track",
+          "values": [
+            -4.1,
+            -4.05,
+            3.86,
+            4.01
+          ]
+        },
+        {
+          "label": "WHU-SAI",
+          "setting": "Open track",
+          "values": [
+            -3.82,
+            -3.78,
+            3.51,
+            3.72
+          ]
+        }
+      ]
+    },
+    {
+      "key": "delta-c-included",
+      "title": "Task C · Handwritten text · Variants included · Winner minus baseline",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=13",
+      "locator": "Table A.5, printed page 256, parenthetical changes for Task C · Handwritten text · Variants included. Tables A.4 and 4–8 identify the baseline and winners.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers compare the winner of each track with Qwen2.5_VL_7B_Instruction after instruction fine-tuning. Each difference uses the same task and evaluation rule.",
+      "note": "These are the published signed differences in percentage points. The other tables give the original percentages.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Published difference in CER from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "NED",
+          "definition": "Published difference in NED from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "F1",
+          "definition": "Published difference in F1 from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "Published difference in Comprehensive from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TJU",
+          "setting": "Closed track",
+          "values": [
+            -4.87,
+            -4.86,
+            4.81,
+            4.85
+          ]
+        },
+        {
+          "label": "WHU-SAI",
+          "setting": "Open track",
+          "values": [
+            -3.68,
+            -3.7,
+            3.72,
+            3.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "delta-c-excluded",
+      "title": "Task C · Handwritten text · Variants excluded · Winner minus baseline",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=13",
+      "locator": "Table A.5, printed page 256, parenthetical changes for Task C · Handwritten text · Variants excluded. Tables A.4 and 4–8 identify the baseline and winners.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers compare the winner of each track with Qwen2.5_VL_7B_Instruction after instruction fine-tuning. Each difference uses the same task and evaluation rule.",
+      "note": "These are the published signed differences in percentage points. The other tables give the original percentages.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Published difference in CER from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "NED",
+          "definition": "Published difference in NED from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "F1",
+          "definition": "Published difference in F1 from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Comprehensive",
+          "definition": "Published difference in Comprehensive from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TJU",
+          "setting": "Closed track",
+          "values": [
+            -4.99,
+            -4.99,
+            4.93,
+            4.97
+          ]
+        },
+        {
+          "label": "WHU-SAI",
+          "setting": "Open track",
+          "values": [
+            -3.63,
+            -3.65,
+            3.67,
+            3.65
+          ]
+        }
+      ]
+    },
+    {
+      "key": "delta-b",
+      "title": "Task B · Page layout · Winner minus baseline",
+      "source": "https://aclanthology.org/2026.lt4hala-1.23.pdf#page=13",
+      "locator": "Table A.5, printed page 256, parenthetical changes for Task B · Page layout. Tables A.4 and 4–8 identify the baseline and winners.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers compare the winner of each track with Qwen2.5_VL_7B_Instruction after instruction fine-tuning. Each difference uses the same task and evaluation rule.",
+      "note": "These are the published signed differences in percentage points. The other tables give the original percentages.",
+      "columns": [
+        {
+          "name": "mAP@[.5:.95]",
+          "definition": "Published difference in mAP@[.5:.95] from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro F1",
+          "definition": "Published difference in Micro F1 from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Published difference in Macro F1 from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Avg Match IoU",
+          "definition": "Published difference in Avg Match IoU from the fine-tuned baseline.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WHU-SAI",
+          "setting": "Closed track",
+          "values": [
+            39.35,
+            78.29,
+            71.56,
+            10.38
+          ]
+        },
+        {
+          "label": "WHU-SAI",
+          "setting": "Open track",
+          "values": [
+            38.12,
+            77.65,
+            71.15,
+            9.72
+          ]
+        }
+      ]
+    }
+  ],
+  "iassge-2026": [
+    {
+      "key": "pc-foundation",
+      "title": "PC · Foundation placements",
+      "source": "https://github.com/ALINOSJ/IASSGE-2026#最终排名",
+      "locator": "Organizer README, 最终排名, PC track 1. Five printed positions.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers list products and team submissions for this platform and task. The order follows the final ranking.",
+      "note": "These positions give no score magnitudes. The conference awards include shared prize levels and use different labels.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Place",
+          "definition": "The position in the final list. The first entry has position 1.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "豆包的录音转写",
+          "setting": "字节跳动公司",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "钉钉AI听记",
+          "setting": "阿里巴巴集团",
+          "values": [
+            2
+          ]
+        },
+        {
+          "label": "讯飞同传",
+          "setting": "科大讯飞股份有限公司",
+          "values": [
+            3
+          ]
+        },
+        {
+          "label": "BNU_linguistics",
+          "setting": "北京师范大学",
+          "values": [
+            4
+          ]
+        },
+        {
+          "label": "元宝的录音笔",
+          "setting": "腾讯计算机系统有限公司",
+          "values": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pc-structured",
+      "title": "PC · Structured placements",
+      "source": "https://github.com/ALINOSJ/IASSGE-2026#最终排名",
+      "locator": "Organizer README, 最终排名, PC track 2. Five printed positions.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers list products and team submissions for this platform and task. The order follows the final ranking.",
+      "note": "These positions give no score magnitudes. The conference awards include shared prize levels and use different labels.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Place",
+          "definition": "The position in the final list. The first entry has position 1.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "豆包的录音转写",
+          "setting": "字节跳动公司",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "钉钉AI听记",
+          "setting": "阿里巴巴集团",
+          "values": [
+            2
+          ]
+        },
+        {
+          "label": "case队",
+          "setting": "北京联合大学",
+          "values": [
+            3
+          ]
+        },
+        {
+          "label": "元宝的录音笔",
+          "setting": "腾讯计算机系统有限公司",
+          "values": [
+            4
+          ]
+        },
+        {
+          "label": "BNU_linguistics",
+          "setting": "北京师范大学",
+          "values": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mobile-foundation",
+      "title": "Mobile · Foundation placements",
+      "source": "https://github.com/ALINOSJ/IASSGE-2026#最终排名",
+      "locator": "Organizer README, 最终排名, Mobile track 1. Five printed positions.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers list products and team submissions for this platform and task. The order follows the final ranking.",
+      "note": "These positions give no score magnitudes. The conference awards include shared prize levels and use different labels.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Place",
+          "definition": "The position in the final list. The first entry has position 1.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "飞书妙记",
+          "setting": "字节跳动公司",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "讯飞同传",
+          "setting": "科大讯飞股份有限公司",
+          "values": [
+            2
+          ]
+        },
+        {
+          "label": "荣耀AI字幕",
+          "setting": "深圳市智信新信息技术有限公司",
+          "values": [
+            3
+          ]
+        },
+        {
+          "label": "钉钉AI听记",
+          "setting": "阿里巴巴集团",
+          "values": [
+            4
+          ]
+        },
+        {
+          "label": "vivoAI字幕",
+          "setting": "维沃移动通信有限公司",
+          "values": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mobile-structured",
+      "title": "Mobile · Structured placements",
+      "source": "https://github.com/ALINOSJ/IASSGE-2026#最终排名",
+      "locator": "Organizer README, 最终排名, Mobile track 2. Five printed positions.",
+      "retrieved": "2026-12-13",
+      "condition": "The organizers list products and team submissions for this platform and task. The order follows the final ranking.",
+      "note": "These positions give no score magnitudes. The conference awards include shared prize levels and use different labels.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Place",
+          "definition": "The position in the final list. The first entry has position 1.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "飞书妙记",
+          "setting": "字节跳动公司",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "钉钉AI听记",
+          "setting": "阿里巴巴集团",
+          "values": [
+            2
+          ]
+        },
+        {
+          "label": "vivoAI字幕",
+          "setting": "维沃移动通信有限公司",
+          "values": [
+            3
+          ]
+        },
+        {
+          "label": "荣耀AI字幕",
+          "setting": "深圳市智信新信息技术有限公司",
+          "values": [
+            4
+          ]
+        },
+        {
+          "label": "讯飞同传",
+          "setting": "科大讯飞股份有限公司",
+          "values": [
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "multimodal-pdf-retrieval-snowflake": [
+    {
+      "key": "cortex-recall-gains",
+      "title": "Cortex Search · Changes in Recall@5",
+      "source": "https://web.archive.org/web/20260608164839id_/https://www.snowflake.com/en/blog/engineering/arctic-agentic-rag-multimodal-pdf-retrieval/",
+      "locator": "Snowflake engineering article, April 21, 2025. Figure 4, dark and light blue labels. June 8, 2026 archive.",
+      "retrieved": "2026-12-13",
+      "condition": "Snowflake starts with VM3 vector retrieval and adds keyword search followed by neural reranking. Each row preserves both improvement labels on one bar.",
+      "note": "Snowflake does not label absolute recall or specify a denominator for both gains. The chart excludes SEC filings. The two labels must stay separate.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Keyword search",
+          "definition": "Published gain for the dark blue keyword search step.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reranker",
+          "definition": "Published gain for the light blue reranking step.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Multimodal Vector Only (VM3)",
+          "setting": "SlideVQA",
+          "values": [
+            8.11,
+            1.93
+          ]
+        },
+        {
+          "label": "Multimodal Vector Only (VM3)",
+          "setting": "Tech Manual (Text)",
+          "values": [
+            11.7,
+            5.77
+          ]
+        },
+        {
+          "label": "Multimodal Vector Only (VM3)",
+          "setting": "Tech Manual (Chart)",
+          "values": [
+            13.33,
+            2.36
+          ]
+        }
+      ]
+    }
+  ],
+  "sam-3d-objects-human-preference-evaluation-meta": [
+    {
+      "key": "texture-same-shape",
+      "title": "Texture preference · Fixed SAM 3D shape",
+      "source": "https://arxiv.org/pdf/2511.16624v2#page=39",
+      "locator": "Table 8, page 39, all rows and all four columns. Figure 9 on page 11 illustrates two of the columns.",
+      "retrieved": "2026-12-13",
+      "condition": "The comparison uses SAM 3D geometry for both methods. People choose which texture they prefer. Every number is a win rate for SAM 3D against the named opponent.",
+      "note": "The printed table includes LVIS although the caption lists only three sets. Trellis and Hunyuan3D-2.1 have identical values in the last three columns.",
+      "columns": [
+        {
+          "name": "ISO3D",
+          "definition": "SAM 3D texture win rate on ISO3D.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Preference Set",
+          "definition": "SAM 3D texture win rate on Preference Set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SA-3DAO",
+          "definition": "SAM 3D texture win rate on SA-3DAO.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "LVIS",
+          "definition": "SAM 3D texture win rate on LVIS.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM 3D",
+          "setting": "Against Trellis",
+          "values": [
+            81.1,
+            87,
+            86.2,
+            89.1
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "Against Hunyuan3D-2.1",
+          "values": [
+            63.8,
+            87,
+            86.2,
+            89.1
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "Against Hunyuan3D-2.0",
+          "values": [
+            70.1,
+            77.5,
+            77.4,
+            85.7
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "Against Unitex",
+          "values": [
+            83.3,
+            84.7,
+            84.5,
+            88.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "texture-stage",
+      "title": "Texture preference · Successive training stages",
+      "source": "https://arxiv.org/pdf/2511.16624v2#page=12",
+      "locator": "Table 4, page 12, Preference set, Texture WR column. Rows 2–4.",
+      "retrieved": "2026-12-13",
+      "condition": "Each SAM 3D stage competes against the preceding stage. SFT means supervised fine-tuning. DPO means direct preference optimization.",
+      "note": "The other three rows have no texture result. The opponents change between rows. These comparisons cannot rank the stages against one common system.",
+      "columns": [
+        {
+          "name": "Texture win rate",
+          "definition": "Share of texture comparisons won by the later training stage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM 3D + Mid-training (RP-3DO)",
+          "setting": "Against Pre-training (Iso-3DO)",
+          "values": [
+            60.7
+          ]
+        },
+        {
+          "label": "SAM 3D + SFT (MITL-3DO)",
+          "setting": "Against Mid-training (RP-3DO)",
+          "values": [
+            66.9
+          ]
+        },
+        {
+          "label": "SAM 3D + DPO (MITL-3DO)",
+          "setting": "Against SFT (MITL-3DO)",
+          "values": [
+            66.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pointmap-shape",
+      "title": "Shape preference · Pointmap comparison",
+      "source": "https://arxiv.org/pdf/2511.16624v2#page=40",
+      "locator": "Appendix E.5, page 40, Pointmap Minimally Affects Shape, final sentence.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compared two versions of SAM 3D on LVIS. The pointmap provides information about scene depth.",
+      "note": "The authors give the same percentage for each version. They do not identify the remaining outcomes.",
+      "columns": [
+        {
+          "name": "Selected",
+          "definition": "Share of comparisons where participants selected this version for shape.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM 3D",
+          "setting": "LVIS · With pointmap",
+          "values": [
+            48
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "LVIS · Without pointmap",
+          "values": [
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "key": "texture-ablations",
+      "title": "Texture and refinement · Training changes",
+      "source": "https://arxiv.org/pdf/2511.16624v2#page=39",
+      "locator": "Appendix E.2, pages 38–39. Figure 17 in the PDF, nine labels from top to bottom. The HTML rendition numbers it Figure 19.",
+      "retrieved": "2026-12-13",
+      "condition": "Each bar compares one training change against a version without that change on the Preference Set. Colors indicate training stages.",
+      "note": "The authors describe the 14.2% label as an improvement. They do not specify a common reference rate. Keep the labels separate from absolute win rates.",
+      "columns": [
+        {
+          "name": "Preference rate",
+          "definition": "Printed percentage for this change over the version without the change.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM 3D",
+          "setting": "Mid-training · Mask and Blur Augmentation",
+          "values": [
+            3.1
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "Mid-training · Train on OS-A",
+          "values": [
+            3.3
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "Mid-training · Full Image Conditioning",
+          "values": [
+            5.7
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "Mid-training · Train on RP-FO",
+          "values": [
+            9.2
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "Mid-training · Lighting Augmentation",
+          "values": [
+            14.1
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "SFT · Train on MITL-3DO",
+          "values": [
+            6.8
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "SFT · Add AES Data",
+          "values": [
+            12.8
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "SFT · Scale MITL-3DO (2x)",
+          "values": [
+            14.2
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "DPO · Train on MITL Preference",
+          "values": [
+            32.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "preference-ratios",
+      "title": "Object and scene preference · Published ratios",
+      "source": "https://arxiv.org/pdf/2511.16624v2#page=10",
+      "locator": "Main text, page 10, object and scene summaries beside Figure 8. The abstract states a lower bound across both.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors summarize comparisons with earlier methods separately for objects on real images and scenes on three evaluation sets.",
+      "note": "The paper reports 5 to 1 and 6 to 1. It gives no exact vote counts by opponent in these summaries. Neither ratio is a percentage.",
+      "columns": [
+        {
+          "name": "Preference ratio",
+          "definition": "The first term of the reported ratio in favor of SAM 3D, with the other side fixed at one.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM 3D",
+          "setting": "Single objects · Real images",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "SAM 3D",
+          "setting": "Scenes · Three evaluation sets",
+          "values": [
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "sarvam-synthetic-contextual-asr": [
+    {
+      "key": "intent",
+      "title": "Intent estimation by language",
+      "source": "https://www.sarvam.ai/blogs/sarvam-audio",
+      "locator": "Sarvam Audio, February 3, 2026. Contextual Speech Recognition, “Intent estimation (Higher is better)” chart, chartData.labels and datasets 1–4.",
+      "retrieved": "2026-12-13",
+      "condition": "A language model evaluates how well a transcript preserves the caller’s intended action. The two runs for each model differ in whether the model receives the preceding conversation.",
+      "note": "The authors supply exact decimals in the chart data. The two measures and ten languages have no shared total.",
+      "columns": [
+        {
+          "name": "Hindi",
+          "definition": "The Hindi score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bengali",
+          "definition": "The Bengali score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Telugu",
+          "definition": "The Telugu score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Marathi",
+          "definition": "The Marathi score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tamil",
+          "definition": "The Tamil score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gujarati",
+          "definition": "The Gujarati score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Punjabi",
+          "definition": "The Punjabi score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Odia",
+          "definition": "The Odia score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Kannada",
+          "definition": "The Kannada score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Malayalam",
+          "definition": "The Malayalam score for intent estimation, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Flash",
+          "setting": "Without context",
+          "values": [
+            0.67,
+            0.71,
+            0.63,
+            0.65,
+            0.62,
+            0.69,
+            0.71,
+            0.62,
+            0.59,
+            0.62
+          ]
+        },
+        {
+          "label": "Gemini 3 Flash",
+          "setting": "With context",
+          "values": [
+            0.8,
+            0.81,
+            0.74,
+            0.76,
+            0.74,
+            0.79,
+            0.8,
+            0.73,
+            0.75,
+            0.74
+          ]
+        },
+        {
+          "label": "Sarvam Audio",
+          "setting": "Without context",
+          "values": [
+            0.75,
+            0.77,
+            0.75,
+            0.75,
+            0.71,
+            0.76,
+            0.79,
+            0.71,
+            0.7,
+            0.77
+          ]
+        },
+        {
+          "label": "Sarvam Audio",
+          "setting": "With context",
+          "values": [
+            0.83,
+            0.86,
+            0.77,
+            0.81,
+            0.79,
+            0.83,
+            0.81,
+            0.78,
+            0.79,
+            0.82
+          ]
+        }
+      ]
+    },
+    {
+      "key": "entity",
+      "title": "Entity extraction by language",
+      "source": "https://www.sarvam.ai/blogs/sarvam-audio",
+      "locator": "Sarvam Audio, February 3, 2026. Contextual Speech Recognition, “Entity extraction (Higher is better)” chart, chartData.labels and datasets 1–4.",
+      "retrieved": "2026-12-13",
+      "condition": "A language model evaluates how well a transcript preserves the named entities in the response. The two runs for each model differ in whether the model receives the preceding conversation.",
+      "note": "The authors supply exact decimals in the chart data. The two measures and ten languages have no shared total.",
+      "columns": [
+        {
+          "name": "Hindi",
+          "definition": "The Hindi score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bengali",
+          "definition": "The Bengali score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Telugu",
+          "definition": "The Telugu score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Marathi",
+          "definition": "The Marathi score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tamil",
+          "definition": "The Tamil score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gujarati",
+          "definition": "The Gujarati score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Punjabi",
+          "definition": "The Punjabi score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Odia",
+          "definition": "The Odia score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Kannada",
+          "definition": "The Kannada score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Malayalam",
+          "definition": "The Malayalam score for entity extraction, on the original scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Flash",
+          "setting": "Without context",
+          "values": [
+            0.88,
+            0.84,
+            0.79,
+            0.8,
+            0.76,
+            0.85,
+            0.82,
+            0.8,
+            0.79,
+            0.81
+          ]
+        },
+        {
+          "label": "Gemini 3 Flash",
+          "setting": "With context",
+          "values": [
+            0.9,
+            0.92,
+            0.87,
+            0.87,
+            0.82,
+            0.9,
+            0.88,
+            0.85,
+            0.86,
+            0.88
+          ]
+        },
+        {
+          "label": "Sarvam Audio",
+          "setting": "Without context",
+          "values": [
+            0.88,
+            0.9,
+            0.86,
+            0.86,
+            0.82,
+            0.9,
+            0.9,
+            0.84,
+            0.85,
+            0.91
+          ]
+        },
+        {
+          "label": "Sarvam Audio",
+          "setting": "With context",
+          "values": [
+            0.91,
+            0.93,
+            0.88,
+            0.9,
+            0.86,
+            0.92,
+            0.9,
+            0.87,
+            0.88,
+            0.91
+          ]
+        }
+      ]
+    }
+  ],
+  "vinv-tts": [
+    {
+      "key": "higgs-development",
+      "title": "ViNV-TTS · Author’s development comparison",
+      "source": "https://huggingface.co/trinhtrantran122/Higgs-TTS-3-4b-ViNV-LoRA-B12/raw/main/README.md",
+      "locator": "Model card, line 19, comparison of the B12 adapter and original model on the VLSP 2026 development set.",
+      "retrieved": "2026-12-13",
+      "condition": "The author compares two systems on 120 development utterances using references with matching tags. The author reports no official test result.",
+      "note": "The author describes this adapter as a reference experiment. The official tracks require separate tests. No listener ratings appear in this comparison.",
+      "columns": [
+        {
+          "name": "v1",
+          "definition": "Author’s v1 score. The card does not document its formula.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "WER",
+          "definition": "Word error rate as a decimal.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "pMOS",
+          "definition": "Predicted mean opinion score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SS",
+          "definition": "Speaker similarity.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Higgs-TTS-3-4b-ViNV-LoRA-B12",
+          "setting": "Development · 120 utterances · Matching reference tags",
+          "values": [
+            0.375,
+            0.215,
+            3.03,
+            0.63
+          ]
+        },
+        {
+          "label": "Higgs-TTS-3-4b",
+          "setting": "Development · 120 utterances · Matching reference tags",
+          "values": [
+            0.468,
+            0.146,
+            3.33,
+            0.74
+          ]
+        }
+      ]
+    }
+  ],
+  "vist-toloka": [
+    {
+      "key": "published-order",
+      "title": "VIST · Published display order",
+      "source": "https://toloka.ai/blog/vist-a-new-benchmark-for-brand-style-transfer-in-ai-image-generation/",
+      "locator": "Toloka, December 16, 2025. Performance results, overall Bradley-Terry-Davidson rankings chart, all labels from top to bottom.",
+      "retrieved": "2026-12-13",
+      "condition": "The chart orders twelve systems by average win probability. Positions count the displayed rows from the top. The authors give no numeric labels on the bars.",
+      "note": "The chart shows 95% confidence intervals. Positions describe order only. Overlap between intervals limits conclusions about differences.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Chart position",
+          "definition": "Position in the overall chart, starting at 1.",
+          "unit": "position",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Exactly.ai",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "GPT Image 1",
+          "values": [
+            2
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash Image",
+          "values": [
+            3
+          ]
+        },
+        {
+          "label": "Recraft",
+          "values": [
+            4
+          ]
+        },
+        {
+          "label": "Leonardo.ai",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "FLUX.1 Kontext [max]",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "OpenArt",
+          "values": [
+            7
+          ]
+        },
+        {
+          "label": "Freepik",
+          "values": [
+            8
+          ]
+        },
+        {
+          "label": "Krea",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "Firefly Image 4 Ultra",
+          "values": [
+            10
+          ]
+        },
+        {
+          "label": "Qwen-Image-Edit",
+          "values": [
+            11
+          ]
+        },
+        {
+          "label": "Wixel",
+          "values": [
+            12
+          ]
+        }
+      ]
+    }
+  ],
+  "wilds-2-0": [
+    {
+      "key": "amazon-paper",
+      "title": "WILDS 2.0 · Amazon reviews · Paper comparison",
+      "source": "https://arxiv.org/pdf/2112.05090v2#page=10",
+      "locator": "Version 2, April 24, 2022. Table 2, Amazon-wilds panel, first five rows. Appendix A.8 on page 37 and model list on page 49.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors classify star ratings with DistilBERT. The column headings follow Table 2. The authors explain the average comparison on page 49. Each spread gives the standard deviation across runs.",
+      "note": "The archived Amazon leaderboard uses different column labels. It gives Masked LM 53.5 with a spread of 0.2. The paper prints 53.9 with a spread of 0.7.",
+      "columns": [
+        {
+          "name": "In-distribution",
+          "definition": "Test accuracy for the average comparison labeled In-distribution in Table 2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "In-distribution SD",
+          "definition": "Standard deviation for the in-distribution column.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Out-of-distribution",
+          "definition": "Accuracy at the 10th percentile across reviewers in the out-of-distribution column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Out-of-distribution SD",
+          "definition": "Standard deviation for the out-of-distribution column.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ERM",
+          "setting": "DistilBERT · Labeled source only",
+          "values": [
+            72,
+            0.1,
+            54.2,
+            0.8
+          ]
+        },
+        {
+          "label": "CORAL",
+          "setting": "DistilBERT · With unlabeled target reviews",
+          "values": [
+            71.7,
+            0.1,
+            53.3,
+            0
+          ]
+        },
+        {
+          "label": "DANN",
+          "setting": "DistilBERT · With unlabeled target reviews",
+          "values": [
+            71.7,
+            0.1,
+            53.3,
+            0
+          ]
+        },
+        {
+          "label": "Pseudo-Label",
+          "setting": "DistilBERT · With unlabeled target reviews",
+          "values": [
+            71.6,
+            0.1,
+            52.3,
+            1.1
+          ]
+        },
+        {
+          "label": "Masked LM",
+          "setting": "DistilBERT · With unlabeled target reviews",
+          "values": [
+            71.9,
+            0.4,
+            53.9,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "amazon-fully-labeled",
+      "title": "WILDS 2.0 · Amazon reviews · Fully labeled controls",
+      "source": "https://arxiv.org/pdf/2112.05090v2#page=54",
+      "locator": "Appendix F, page 54, Amazon-wilds paragraph. Table 2, page 10, final Amazon-wilds row also reports the target control.",
+      "retrieved": "2026-12-13",
+      "condition": "These separate experiments give the trainer the true ratings for reviews that ordinarily have no labels. ERM means empirical risk minimization.",
+      "note": "Both controls use additional labels. The main comparison here omits these controls. The authors did not pool the results across datasets.",
+      "columns": [
+        {
+          "name": "Average accuracy",
+          "definition": "The average test accuracy reported by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average SD",
+          "definition": "Reported spread for average accuracy.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "10th percentile",
+          "definition": "Test accuracy at the 10th percentile across reviewers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "10th percentile SD",
+          "definition": "Reported spread for 10th-percentile accuracy.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ERM (fully-labeled)",
+          "setting": "DistilBERT · Target reviews · 268,761",
+          "values": [
+            73.6,
+            0.1,
+            56.4,
+            0.8
+          ]
+        },
+        {
+          "label": "ERM (fully-labeled)",
+          "setting": "DistilBERT · Extra reviews · 2,927,841",
+          "values": [
+            73.1,
+            0.1,
+            54.7,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "winoground-t2i": [
+    {
+      "key": "inter-sd1-5",
+      "title": "Agreement with human ratings · SD1.5",
+      "source": "https://arxiv.org/html/2312.02338v2#S6.T2.st1",
+      "locator": "Table 2a, SD1.5, PDF page 6. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "T0 is the original sentence. T1 is its contrastive counterpart. These correlations assess the metrics.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.23,
+            0.29,
+            0.17,
+            0.2
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.23,
+            0.29,
+            0.22,
+            0.27
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.14,
+            0.19,
+            0.17,
+            0.21
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.3,
+            0.37,
+            0.32,
+            0.4
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.12,
+            0.15,
+            0.13,
+            0.16
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.12,
+            0.15,
+            0.1,
+            0.12
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.3,
+            0.35,
+            0.19,
+            0.22
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.3,
+            0.36,
+            0.19,
+            0.22
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.35,
+            0.41,
+            0.32,
+            0.38
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.34,
+            0.4,
+            0.27,
+            0.32
+          ]
+        },
+        {
+          "label": "MiniGPT4-CoT",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.05,
+            0.06,
+            0.11,
+            0.12
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.18,
+            0.21,
+            -0.03,
+            -0.03
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.26,
+            0.29,
+            0.19,
+            0.22
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.34,
+            0.4,
+            0.33,
+            0.37
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inter-sd2-1",
+      "title": "Agreement with human ratings · SD2.1",
+      "source": "https://arxiv.org/html/2312.02338v2#S6.T2.st1",
+      "locator": "Table 2a, SD2.1, PDF page 6. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "T0 is the original sentence. T1 is its contrastive counterpart. These correlations assess the metrics.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.14,
+            0.18,
+            0.08,
+            0.1
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.14,
+            0.19,
+            0.08,
+            0.1
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.22,
+            0.27,
+            0.17,
+            0.21
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.26,
+            0.34,
+            0.27,
+            0.34
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.11,
+            0.14,
+            0.13,
+            0.16
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.12,
+            0.16,
+            0.14,
+            0.17
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.25,
+            0.29,
+            0.13,
+            0.16
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.27,
+            0.31,
+            0.12,
+            0.14
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.27,
+            0.32,
+            0.15,
+            0.17
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.36,
+            0.42,
+            0.17,
+            0.2
+          ]
+        },
+        {
+          "label": "MiniGPT4-CoT",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.15,
+            0.17,
+            0.04,
+            0.05
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            -0.09,
+            -0.11,
+            0.05,
+            0.06
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.22,
+            0.27,
+            0.14,
+            0.16
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.22,
+            0.27,
+            0.31,
+            0.36
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inter-sdxl",
+      "title": "Agreement with human ratings · SDXL",
+      "source": "https://arxiv.org/html/2312.02338v2#S6.T2.st2",
+      "locator": "Table 2b, SDXL, PDF page 6. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "T0 is the original sentence. T1 is its contrastive counterpart. These correlations assess the metrics.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.13,
+            0.17,
+            0.14,
+            0.18
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.14,
+            0.18,
+            0.17,
+            0.22
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.2,
+            0.25,
+            0.25,
+            0.31
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.28,
+            0.35,
+            0.27,
+            0.34
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.01,
+            0.02,
+            0.02,
+            0.03
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.02,
+            0.03,
+            0.01,
+            0.02
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.21,
+            0.25,
+            0.14,
+            0.17
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.2,
+            0.24,
+            0.15,
+            0.18
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.33,
+            0.39,
+            0.34,
+            0.4
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.34,
+            0.41,
+            0.28,
+            0.33
+          ]
+        },
+        {
+          "label": "MiniGPT4-CoT",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.05,
+            0.06,
+            0.26,
+            0.31
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.17,
+            0.2,
+            0.19,
+            0.21
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.26,
+            0.3,
+            0.12,
+            0.14
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.25,
+            0.29,
+            0.29,
+            0.33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inter-if",
+      "title": "Agreement with human ratings · IF",
+      "source": "https://arxiv.org/html/2312.02338v2#S6.T2.st2",
+      "locator": "Table 2b, IF, PDF page 6. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "T0 is the original sentence. T1 is its contrastive counterpart. These correlations assess the metrics.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            -0.03,
+            -0.04,
+            0.11,
+            0.13
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.26,
+            0.33,
+            0.15,
+            0.2
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.19,
+            0.24,
+            0.19,
+            0.24
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.26,
+            0.33,
+            0.31,
+            0.39
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.08,
+            0.1,
+            0.12,
+            0.16
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.09,
+            0.12,
+            0.14,
+            0.17
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.25,
+            0.3,
+            0.19,
+            0.23
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.26,
+            0.31,
+            0.16,
+            0.19
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.25,
+            0.3,
+            0.25,
+            0.29
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.3,
+            0.36,
+            0.21,
+            0.25
+          ]
+        },
+        {
+          "label": "MiniGPT4-CoT",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.03,
+            0.03,
+            0.11,
+            0.13
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.04,
+            0.04,
+            0.03,
+            0.03
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.23,
+            0.26,
+            0.05,
+            0.06
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.24,
+            0.28,
+            0.12,
+            0.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "intra-sd1-5",
+      "title": "Consistency and discrimination within pairs · SD1.5",
+      "source": "https://arxiv.org/html/2312.02338v2#S6.T3.st1",
+      "locator": "Table 3a, SD1.5, PDF page 7. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "The authors use ε as the tolerance and Ω as the score threshold. Blank cells preserve the printed dashes.",
+      "columns": [
+        {
+          "name": "Kendall’s τ · same",
+          "definition": "Kendall’s τ across the two sides of pairs with equal human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spearman’s ρ · same",
+          "definition": "Spearman’s ρ across the two sides of pairs with equal human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.05",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.05.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.07",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.07.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.1",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.1.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.4",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.4.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.5",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.5.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.6",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.6.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.7",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.7.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.8",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.8.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.44,
+            0.59,
+            0.26,
+            0.35,
+            0.44,
+            0.06,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.45,
+            0.61,
+            0.17,
+            0.24,
+            0.31,
+            0.09,
+            0.13,
+            0.2,
+            0.38,
+            null
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.4,
+            0.56,
+            0.24,
+            0.31,
+            0.37,
+            0.1,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.41,
+            0.57,
+            0.26,
+            0.37,
+            0.44,
+            0.07,
+            0.1,
+            0.1,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.44,
+            0.56,
+            0.41,
+            0.44,
+            0.52,
+            0.8,
+            0.8,
+            0.89,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.47,
+            0.62,
+            0.44,
+            0.5,
+            0.54,
+            0.62,
+            0.68,
+            0.79,
+            0.83,
+            1
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.41,
+            0.53,
+            0.31,
+            0.39,
+            0.39,
+            0.51,
+            0.52,
+            0.6,
+            0.69,
+            0.86
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.4,
+            0.54,
+            0.3,
+            0.35,
+            0.37,
+            0.47,
+            0.51,
+            0.58,
+            0.68,
+            0.77
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.45,
+            0.57,
+            0.37,
+            0.44,
+            0.46,
+            0.52,
+            0.53,
+            0.59,
+            0.72,
+            0.73
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.4,
+            0.56,
+            0.24,
+            0.28,
+            0.35,
+            0.36,
+            0.38,
+            0.47,
+            0.55,
+            0.71
+          ]
+        },
+        {
+          "label": "MiniGPT-CoT",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.12,
+            0.15,
+            0.28,
+            0.56,
+            0.56,
+            0.38,
+            0.39,
+            0.48,
+            0.57,
+            0.71
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.15,
+            0.2,
+            0.19,
+            0.2,
+            0.2,
+            0.43,
+            0.46,
+            0.53,
+            0.8,
+            1
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.31,
+            0.37,
+            0.33,
+            0.33,
+            0.33,
+            0.67,
+            0.67,
+            0.82,
+            0.75,
+            null
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.1,
+            0.15,
+            0.24,
+            0.24,
+            0.24,
+            0.63,
+            0.73,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "intra-sdxl",
+      "title": "Consistency and discrimination within pairs · SDXL",
+      "source": "https://arxiv.org/html/2312.02338v2#S6.T3.st2",
+      "locator": "Table 3b, SDXL, PDF page 7. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "The authors use ε as the tolerance and Ω as the score threshold. Blank cells preserve the printed dashes.",
+      "columns": [
+        {
+          "name": "Kendall’s τ · same",
+          "definition": "Kendall’s τ across the two sides of pairs with equal human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spearman’s ρ · same",
+          "definition": "Spearman’s ρ across the two sides of pairs with equal human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.05",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.05.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.07",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.07.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.1",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.1.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.4",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.4.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.5",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.5.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.6",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.6.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.7",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.7.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.8",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.8.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.44,
+            0.62,
+            0.23,
+            0.37,
+            0.4,
+            0.08,
+            0.06,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.5,
+            0.69,
+            0.27,
+            0.38,
+            0.5,
+            0.14,
+            0.16,
+            0.18,
+            0.2,
+            null
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.55,
+            0.73,
+            0.19,
+            0.29,
+            0.54,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.4,
+            0.56,
+            0.27,
+            0.33,
+            0.42,
+            0.13,
+            0.15,
+            0.19,
+            0.24,
+            0.35
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.4,
+            0.49,
+            0.42,
+            0.48,
+            0.62,
+            0.84,
+            0.92,
+            0.95,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.43,
+            0.54,
+            0.42,
+            0.58,
+            0.65,
+            0.26,
+            0.38,
+            0.53,
+            0.57,
+            null
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.49,
+            0.62,
+            0.29,
+            0.33,
+            0.38,
+            0.52,
+            0.55,
+            0.62,
+            0.69,
+            0.74
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.51,
+            0.65,
+            0.33,
+            0.33,
+            0.44,
+            0.36,
+            0.38,
+            0.42,
+            0.52,
+            0.67
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.53,
+            0.63,
+            0.4,
+            0.44,
+            0.54,
+            0.65,
+            0.67,
+            0.75,
+            0.78,
+            0.8
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.43,
+            0.54,
+            0.4,
+            0.44,
+            0.54,
+            0.39,
+            0.4,
+            0.44,
+            0.56,
+            0.62
+          ]
+        },
+        {
+          "label": "MiniGPT-CoT",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            -0.03,
+            -0.03,
+            0.13,
+            0.13,
+            0.44,
+            0.31,
+            0.32,
+            0.4,
+            0.54,
+            0.83
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.11,
+            0.13,
+            0.23,
+            0.25,
+            0.25,
+            0.39,
+            0.4,
+            0.41,
+            0.48,
+            0.6
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.04,
+            0.05,
+            0.21,
+            0.21,
+            0.21,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.29,
+            0.35,
+            0.33,
+            0.33,
+            0.33,
+            0.12,
+            0.13,
+            0.3,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "intra-sd2-1",
+      "title": "Consistency and discrimination within pairs · SD2.1",
+      "source": "https://arxiv.org/html/2312.02338v2#S11.T10.st1",
+      "locator": "Table 10a, SD2.1, PDF page 18. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "The authors use ε as the tolerance and Ω as the score threshold. Blank cells preserve the printed dashes.",
+      "columns": [
+        {
+          "name": "Kendall’s τ · same",
+          "definition": "Kendall’s τ across the two sides of pairs with equal human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spearman’s ρ · same",
+          "definition": "Spearman’s ρ across the two sides of pairs with equal human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.05",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.05.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.07",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.07.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.1",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.1.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.4",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.4.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.5",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.5.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.6",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.6.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.7",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.7.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.8",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.8.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.44,
+            0.59,
+            0.18,
+            0.27,
+            0.49,
+            0.04,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.4,
+            0.54,
+            0.27,
+            0.37,
+            0.53,
+            0.05,
+            0.07,
+            0.12,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.53,
+            0.7,
+            0.31,
+            0.41,
+            0.69,
+            0.07,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.46,
+            0.63,
+            0.33,
+            0.33,
+            0.39,
+            0.1,
+            0.13,
+            0.18,
+            0.28,
+            0.43
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.52,
+            0.62,
+            0.49,
+            0.53,
+            0.63,
+            0.77,
+            0.8,
+            0.8,
+            1,
+            null
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.52,
+            0.64,
+            0.39,
+            0.49,
+            0.49,
+            0.21,
+            0.32,
+            0.57,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.37,
+            0.47,
+            0.39,
+            0.41,
+            0.41,
+            0.56,
+            0.6,
+            0.63,
+            0.7,
+            0.76
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.32,
+            0.42,
+            0.37,
+            0.39,
+            0.41,
+            0.32,
+            0.33,
+            0.37,
+            0.49,
+            0.57
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.23,
+            0.27,
+            0.35,
+            0.35,
+            0.37,
+            0.5,
+            0.51,
+            0.58,
+            0.62,
+            0.74
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.27,
+            0.33,
+            0.35,
+            0.37,
+            0.51,
+            0.38,
+            0.38,
+            0.45,
+            0.58,
+            0.64
+          ]
+        },
+        {
+          "label": "MiniGPT-CoT",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.35,
+            0.45,
+            0.14,
+            0.14,
+            0.45,
+            0.38,
+            0.4,
+            0.41,
+            0.5,
+            0.66
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.22,
+            0.27,
+            0.16,
+            0.16,
+            0.2,
+            0.34,
+            0.43,
+            0.43,
+            0.51,
+            1
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.29,
+            0.35,
+            0.29,
+            0.29,
+            0.29,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.21,
+            0.26,
+            0.24,
+            0.24,
+            0.24,
+            0.25,
+            0.24,
+            0.44,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "intra-if",
+      "title": "Consistency and discrimination within pairs · IF",
+      "source": "https://arxiv.org/html/2312.02338v2#S11.T10.st2",
+      "locator": "Table 10b, IF, PDF page 18. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "The authors use ε as the tolerance and Ω as the score threshold. Blank cells preserve the printed dashes.",
+      "columns": [
+        {
+          "name": "Kendall’s τ · same",
+          "definition": "Kendall’s τ across the two sides of pairs with equal human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spearman’s ρ · same",
+          "definition": "Spearman’s ρ across the two sides of pairs with equal human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.05",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.05.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.07",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.07.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same · ε = 0.1",
+          "definition": "Share of equally rated pairs whose normalized metric gap is below 0.1.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.4",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.4.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.5",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.5.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.6",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.6.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.7",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.7.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different · Ω = 0.8",
+          "definition": "Share of qualifying pairs where both correct matches beat the swapped matches. Both normalized scores must exceed 0.8.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.24,
+            0.34,
+            0.14,
+            0.21,
+            0.33,
+            0.1,
+            0.08,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.29,
+            0.44,
+            0.14,
+            0.21,
+            0.33,
+            0.1,
+            0.09,
+            0.14,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.57,
+            0.77,
+            0.19,
+            0.35,
+            0.42,
+            0.1,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.34,
+            0.48,
+            0.21,
+            0.35,
+            0.37,
+            0.14,
+            0.17,
+            0.21,
+            0.32,
+            0.33
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.45,
+            0.58,
+            0.4,
+            0.42,
+            0.47,
+            0.85,
+            0.85,
+            0.92,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.46,
+            0.6,
+            0.35,
+            0.47,
+            0.56,
+            0.29,
+            0.35,
+            0.57,
+            0.6,
+            null
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.25,
+            0.33,
+            0.21,
+            0.23,
+            0.37,
+            0.61,
+            0.63,
+            0.69,
+            0.71,
+            0.94
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.24,
+            0.33,
+            0.21,
+            0.23,
+            0.33,
+            0.4,
+            0.42,
+            0.49,
+            0.67,
+            0.89
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.44,
+            0.53,
+            0.47,
+            0.47,
+            0.47,
+            0.6,
+            0.6,
+            0.63,
+            0.74,
+            0.81
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.36,
+            0.48,
+            0.4,
+            0.44,
+            0.49,
+            0.35,
+            0.37,
+            0.44,
+            0.51,
+            0.67
+          ]
+        },
+        {
+          "label": "MiniGPT-CoT",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.04,
+            0.06,
+            0.21,
+            0.47,
+            0.47,
+            0.47,
+            0.47,
+            0.51,
+            0.6,
+            1
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.25,
+            0.32,
+            0.19,
+            0.21,
+            0.23,
+            0.27,
+            0.28,
+            0.37,
+            0.45,
+            0.71
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.12,
+            0.15,
+            0.35,
+            0.35,
+            0.35,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.42,
+            0.47,
+            0.42,
+            0.42,
+            0.42,
+            0.29,
+            0.3,
+            0.25,
+            0.43,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stability-sd1-5",
+      "title": "Stability across repeated evaluations · SD1.5",
+      "source": "https://arxiv.org/html/2312.02338v2#S6.T4",
+      "locator": "Table 4, SD1.5, PDF page 8. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "Each value measures the repeatability of the named metric on this generator’s images. The appendix attributes the timing column to SD1.5 only.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ averaged across repeated metric evaluations for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ averaged across repeated metric evaluations for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ averaged across repeated metric evaluations for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ averaged across repeated metric evaluations for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time",
+          "definition": "Mean time to evaluate one sentence on SD1.5 images.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            0.08
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            0.05
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            8.57
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.92,
+            0.97,
+            0.94,
+            0.97,
+            18.94
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1.17
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.97,
+            0.99,
+            0.97,
+            0.99,
+            5.85
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            1,
+            1,
+            0.97,
+            0.98,
+            1.08
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.79,
+            0.89,
+            0.78,
+            0.88,
+            7.59
+          ]
+        },
+        {
+          "label": "MiniGPT-CoT",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.05,
+            0.06,
+            0.05,
+            0.05,
+            34.1
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.08,
+            0.08,
+            0.08,
+            0.09,
+            21.15
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.26,
+            0.26,
+            0.34,
+            0.35,
+            15.69
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SD1.5 images · sample-100",
+          "values": [
+            0.28,
+            0.31,
+            0.18,
+            0.19,
+            24.83
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stability-sdxl",
+      "title": "Stability across repeated evaluations · SDXL",
+      "source": "https://arxiv.org/html/2312.02338v2#S6.T4",
+      "locator": "Table 4, SDXL, PDF page 8. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "Each value measures the repeatability of the named metric on this generator’s images.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ averaged across repeated metric evaluations for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ averaged across repeated metric evaluations for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ averaged across repeated metric evaluations for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ averaged across repeated metric evaluations for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.99,
+            0.99,
+            0.99,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.77,
+            0.88,
+            0.87,
+            0.94
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.96,
+            0.98,
+            0.92,
+            0.95
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.77,
+            0.85,
+            0.69,
+            0.78
+          ]
+        },
+        {
+          "label": "MiniGPT-CoT",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.1,
+            0.11,
+            -0.03,
+            -0.04
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.01,
+            0.01,
+            0.13,
+            0.14
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.29,
+            0.29,
+            0.31,
+            0.32
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SDXL images · sample-100",
+          "values": [
+            0.18,
+            0.2,
+            0.19,
+            0.21
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stability-sd2-1",
+      "title": "Stability across repeated evaluations · SD2.1",
+      "source": "https://arxiv.org/html/2312.02338v2#S11.T11",
+      "locator": "Table 11, SD2.1, PDF page 18. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "Each value measures the repeatability of the named metric on this generator’s images.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ averaged across repeated metric evaluations for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ averaged across repeated metric evaluations for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ averaged across repeated metric evaluations for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ averaged across repeated metric evaluations for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.92,
+            0.96,
+            0.92,
+            0.95
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.97,
+            0.99,
+            0.97,
+            0.99
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            1,
+            1,
+            0.99,
+            1
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.84,
+            0.93,
+            0.85,
+            0.91
+          ]
+        },
+        {
+          "label": "MiniGPT-CoT",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.08,
+            0.09,
+            0.11,
+            0.13
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.01,
+            0.01,
+            0.17,
+            0.19
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.26,
+            0.27,
+            0.38,
+            0.4
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "SD2.1 images · sample-100",
+          "values": [
+            0.26,
+            0.28,
+            0.27,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stability-if",
+      "title": "Stability across repeated evaluations · IF",
+      "source": "https://arxiv.org/html/2312.02338v2#S11.T11",
+      "locator": "Table 11, IF, PDF page 18. Section 5 and the sample-100 study.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated automatic metrics on 100 sentence pairs. The setting identifies the generator that produced the images.",
+      "note": "Each value measures the repeatability of the named metric on this generator’s images.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ averaged across repeated metric evaluations for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ averaged across repeated metric evaluations for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ averaged across repeated metric evaluations for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ averaged across repeated metric evaluations for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIPScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "BLIP-ITM",
+          "setting": "IF images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "PickScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "IF images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            1,
+            1,
+            0.99,
+            1
+          ]
+        },
+        {
+          "label": "VPEval(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.88,
+            0.93,
+            0.91,
+            0.95
+          ]
+        },
+        {
+          "label": "TIFA(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "TIFA(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.95,
+            0.97,
+            0.94,
+            0.96
+          ]
+        },
+        {
+          "label": "DSG(fixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            1,
+            1,
+            0.99,
+            0.99
+          ]
+        },
+        {
+          "label": "DSG(unfixed)",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.74,
+            0.83,
+            0.75,
+            0.83
+          ]
+        },
+        {
+          "label": "MiniGPT-CoT",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.09,
+            0.1,
+            0.1,
+            0.11
+          ]
+        },
+        {
+          "label": "LLMScore",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.06,
+            0.07,
+            0.13,
+            0.14
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.28,
+            0.29,
+            0.2,
+            0.2
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "IF images · sample-100",
+          "values": [
+            0.33,
+            0.36,
+            0.23,
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "human-scales",
+      "title": "Agreement across rating scales · SD1.5",
+      "source": "https://arxiv.org/html/2312.02338v2#S10.T8",
+      "locator": "Table 8, PDF page 16, h and g row groups, both LLMScore versions.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors vary the human and automatic rating scales for SD1.5 images on sample-100.",
+      "note": "The correlations describe the two LLMScore versions. Table 2 presents a separate comparison with other metrics.",
+      "columns": [
+        {
+          "name": "T0 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T0 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the original sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Kendall’s τ",
+          "definition": "Kendall’s τ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "T1 · Spearman’s ρ",
+          "definition": "Spearman’s ρ comparing metric rankings with human rankings for the contrastive sentences.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLMScore+",
+          "setting": "Human scale 10 · Metric scale 100",
+          "values": [
+            0.14,
+            0.18,
+            0.11,
+            0.14
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "Human scale 10 · Metric scale 100",
+          "values": [
+            0.16,
+            0.22,
+            0.14,
+            0.18
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "Human scale 10 · Metric scale 5",
+          "values": [
+            0.2,
+            0.25,
+            0.19,
+            0.21
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "Human scale 10 · Metric scale 5",
+          "values": [
+            0.24,
+            0.3,
+            0.27,
+            0.32
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "Human scale 5 · Metric scale 100",
+          "values": [
+            0.17,
+            0.2,
+            0.14,
+            0.16
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "Human scale 5 · Metric scale 100",
+          "values": [
+            0.23,
+            0.28,
+            0.22,
+            0.27
+          ]
+        },
+        {
+          "label": "LLMScore+",
+          "setting": "Human scale 5 · Metric scale 5",
+          "values": [
+            0.26,
+            0.29,
+            0.19,
+            0.22
+          ]
+        },
+        {
+          "label": "LLMScore++",
+          "setting": "Human scale 5 · Metric scale 5",
+          "values": [
+            0.35,
+            0.41,
+            0.29,
+            0.33
           ]
         }
       ]
