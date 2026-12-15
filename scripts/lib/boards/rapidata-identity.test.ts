@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { identityRows, previousEditors } from './rapidata-identity.ts';
+
+function fixture() {
+  const benchmarkId = 'bmk_1ZqZJsP7VXHeeH';
+  const items = Array.from({ length: 27 }, (_, i) => ({
+    id: String(previousEditors[i]?.[0] ?? 'p' + i), name: String(previousEditors[i]?.[1] ?? 'Editor ' + i),
+    lab: 'Studio', benchmarkId, status: 'Idle',
+    isPublic: true, isDeprecated: false, isCandidate: false, isEvaluating: false, isPartiallyEvaluated: false,
+    score: 10.4 - i, wins: 2, totalMatches: 4, responseCount: 20,
+    confidenceInterval: { lowerOffset: 1.8, upperOffset: 1.8 }, cost: { unit: 'UsdPerImage', amountUsd: 0.03 },
+  }));
+  const filters = { tags: [] as string[], participants: [], leaderboards: [], countries: [], languages: [],
+    genders: [], ageBuckets: [], occupations: [], weighted: false, includeDeprecated: false };
+  const state = { status: 'success', isInvalidated: false, error: null, data: {
+    total: 27, page: 1, pageSize: 27, totalPages: 1, totalResponses: 270, items,
+  } };
+  const current = { queryKey: ['benchmark-standings-query', benchmarkId, filters], state };
+  const dimension = { id: 'rlb_1Zqch9KooTHLgd', name: 'Identity drift at step 5', isInversed: false, minResponses: 5,
+    weight: 1, scoreShift: 0, scoreScale: 1, isHidden: false, isExcludedFromOverall: false, includedTags: [], excludedTags: [] };
+  const queries = [
+    { queryKey: ['benchmark-standings-query', benchmarkId, { ...filters, includeDeprecated: true }], state: { status: 'error' } },
+    current,
+    { queryKey: ['leaderboards', 1, benchmarkId], state: { status: 'success', error: null, isInvalidated: false, data: { total: 1, items: [dimension] } } },
+  ];
+  const page = 'Results correspond to Multi-Step Image Editing (Identity Drift) v1. Data & export ' +
+    '199 photographs of real people. 270 responses collected across 54 matches. All models ' +
+    items.map((r, i) => r.name + ' #' + (i + 1)).join(' ') + ' Categories Organization Score 95% CI Interval Responses ' +
+    items.slice(0, 12).map((r, i) => [i + 1, r.name, 'Studio', 10 - i, '±2 —'].join(' ')).join(' ') + ' Show all 27 models';
+  return { queries, page, current, filters, items, state, dimension };
+}
+
+test('Rapidata returns the complete active fit including negative Elo, without combining vote units', () => {
+  const { queries, page } = fixture();
+  const rows = identityRows(queries, page);
+  assert.equal(rows.length, 27);
+  assert.deepEqual(rows.at(-1), { model: 'Editor 26', submitter: 'Studio', score: -16, low: -18, high: -14,
+    metrics: { responses: 4, winRate: 50, responseCount: 20, pricePerImage: 0.03 } });
+});
+
+test('Rapidata rejects wrong editions, mixed fits, incomplete results and display disagreement', () => {
+  const edits: ((f: ReturnType<typeof fixture>) => void)[] = [
+    f => { f.page = f.page.replace('v1.', 'v2.'); },
+    f => { f.dimension.isInversed = true; },
+    f => { Object.assign(f.queries[2].state, { isInvalidated: true }); },
+    f => { f.state.isInvalidated = true; },
+    f => { f.dimension.scoreShift = 100; },
+    f => { f.items[0].id = 'new'; },
+    f => { f.queries.push(f.current); },
+    f => { f.filters.includeDeprecated = true; },
+    f => { f.filters.weighted = true; },
+    f => { f.filters.tags.push('subset'); },
+    f => { f.state.data.totalPages++; },
+    f => { f.state.data.totalResponses++; },
+    f => { f.items.pop(); },
+    f => { f.items[2].isCandidate = true; },
+    f => { f.items[2].score = NaN; },
+    f => { f.items[2].responseCount++; },
+    f => { f.items[2].confidenceInterval.upperOffset++; },
+    f => { f.items[2].id = f.items[0].id; },
+    f => { f.page = f.page.replace('Studio 10', 'Studio 11'); },
+  ];
+  for (const edit of edits) {
+    const f = fixture();
+    edit(f);
+    assert.throws(() => identityRows(f.queries, f.page), /Rapidata/);
+  }
+});

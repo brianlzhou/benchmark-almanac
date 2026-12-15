@@ -29,6 +29,43 @@ export interface Resolved {
   variant?: true;
 }
 
+export type CatalogModel = Partial<Model> & { id: string; card?: string };
+
+function modelNames(m: CatalogModel) {
+  const names = [m.name ?? m.id, m.id, ...(m.aliases ?? []), ...(m.epoch ? [m.epoch] : [])];
+  if (m.version && m.name) names.push(m.name + ' (' + m.version + ')');
+  return names;
+}
+
+/** For first-seen dates the catalog of that revision must identify one model.
+ * Keep decimals, versions and vendor paths. Never pick the nearest snapshot. */
+export function exactModelResolver(models: CatalogModel[]) {
+  const label = (s: string) => s.includes('/') ? s : s.toLowerCase().replace(/\s+/g, '-');
+  const ids = new Map<string, string | null>();
+  for (const m of models) {
+    const names = modelNames(m).flatMap(n => DROPPABLE.test(n) ? [n, n.replace(DROPPABLE, '')] : [n]);
+    const repo = m.card?.match(/^https:\/\/huggingface\.co\/([^/?#]+\/[^/?#]+)\/?$/)?.[1];
+    if (repo) names.push(repo);
+    for (const name of names) {
+      const k = label(name);
+      if (/[a-z]/i.test(k)) ids.set(k, ids.has(k) && ids.get(k) !== m.id ? null : m.id);
+    }
+    // A named variant needs its own setting, not the base model's.
+    for (const name of Object.keys(m.settingAliases ?? {})) ids.set(label(name), null);
+  }
+  // A missing name can be added in a later catalog. An ambiguous one cannot prove continuity.
+  return (name: string): Resolved | null | undefined => {
+    const match = name.match(/^(.+)\s+\(([^()]+)\)$/);
+    if (match && EFFORT.includes(match[2].toLowerCase())) {
+      const id = ids.get(label(match[1]));
+      if (ids.has(label(name)) || id === null) return null;
+      return id ? { id, setting: match[2].toLowerCase() } : undefined;
+    }
+    const id = ids.get(label(name));
+    return id == null ? id : { id };
+  };
+}
+
 export function makeResolver(extra: Record<string, string> = {}) {
   const models = readJson<Model[]>(dataPath('models.json'));
   const byKey = new Map<string, Model[]>();
@@ -40,9 +77,7 @@ export function makeResolver(extra: Record<string, string> = {}) {
     byKey.set(k, list);
   };
   for (const m of models) {
-    const names = [m.name, m.id, ...(m.aliases ?? []), ...(m.epoch ? [m.epoch] : [])];
-    if (m.version) names.push(`${m.name} (${m.version})`);
-    for (const n of names) {
+    for (const n of modelNames(m)) {
       add(n, m);
       if (DROPPABLE.test(n)) add(n.replace(DROPPABLE, ''), m);
     }
