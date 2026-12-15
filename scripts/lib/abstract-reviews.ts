@@ -245,8 +245,21 @@ export const excludedPapers: Readonly<Record<string, string>> = {
   'robustchart360': 'ACL 2026.emnlp-industry.165',
 };
 
+// The publisher page and DOI must describe the same paper. The Crossref reader still checks the license.
+export const reviewedDois: Readonly<Record<string, readonly [string, string]>> = {
+  'sports-qa-video': ['https://link.springer.com/article/10.1007/s11263-026-02734-1', '10.1007/s11263-026-02734-1'],
+};
+
 // Same paper, open arXiv metadata. Keep the proceedings link in the catalog.
 export const openPreprints: Readonly<Record<string, readonly [string, string]>> = {
+  'bis-reasoning': ['ACL 2026.lrec-1.173', '2506.06955'],
+  'irish-blimp': ['ACL 2026.lrec-1.359', '2510.20957'],
+  'mimeqa': ['https://proceedings.neurips.cc/paper_files/paper/2025/hash/cf768b0baf577081e337020d650dd727-Abstract-Datasets_and_Benchmarks_Track.html', '2502.16671'],
+  'multiwikiqa': ['ACL 2026.lrec-1.499', '2509.04111'],
+  'mustreason': ['ACL 2026.lrec-1.769', '2510.23727'],
+  'persianmedqa': ['ACL 2026.lrec-1.342', '2506.00250'],
+  'tumtraf-videoqa': ['https://proceedings.mlr.press/v267/zhou25g.html', '2502.02449'],
+  'winogavil': ['https://neurips.cc/virtual/2022/poster/55689', '2207.12576'],
   'climatecheck-2026': ['ACL 2026.nslp-1.6', '2603.26449'],
   'eicat-impact-classification': ['ACL 2025.nlp4ecology-1.20', '2502.06551'],
   'jarvis-bench-personal': ['https://neurips.cc/virtual/2026/poster/138895', '2611.40844'],
