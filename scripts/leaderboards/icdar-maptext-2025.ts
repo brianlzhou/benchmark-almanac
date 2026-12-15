@@ -73,7 +73,7 @@ const board: Leaderboard = {
   benchmark: 'icdar-maptext-2025',
   url: FEED,
   feed: FEED,
-  terms: 'Public competition leaderboard on the Robust Reading Competition portal at rrc.cvc.uab.es.',
+  terms: 'RRC robots.txt disallows automated reads for this reader. We retain the last competition standings.',
   headline: 'The RRC portal ranks each task separately, so this is Task 1 word detection H-mean on the default Rumsey collection, with other collections and tasks in parts.',
   parts: {
     t1_ign: { name: 'Task 1 Detection: IGN (French)', group: 'Collection' },

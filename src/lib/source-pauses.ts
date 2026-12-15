@@ -2,14 +2,23 @@
 // The site’s AI citation policy does not clearly cover this catalog’s scheduled imports.
 export function pausedHost(host: string): boolean {
   const h = host.toLowerCase().replace(/\.+$/, '');
+  // RRC /robots.txt disallows / for our reader (checked 2026-12-15).
+  if (h === 'rrc.cvc.uab.es') return true;
   // The TTS readers resolve this one Supabase project from the site’s assets.
   return h === 'voicearena.com' || h.endsWith('.voicearena.com') || h === 'jguiopqbizuxlsehhjlc.supabase.co';
 }
 
 export function pausedURL(url?: string): boolean {
-  return !!url && URL.canParse(url) && pausedHost(new URL(url).hostname);
+  if (!url || !URL.canParse(url)) return false;
+  const { hostname, pathname } = new URL(url);
+  // RoboColosseum allows the website but excludes /api/ in robots.txt (checked 2026-12-15).
+  if (hostname.replace(/\.+$/, '') === 'robocolosseum.ai' && pathname.startsWith('/api/')) return true;
+  return pausedHost(hostname);
 }
 
 export function pausedBoard(board?: { url?: string; feed?: string }): boolean {
+  // MapText 2024 cites the competition page. Its reader only downloads the Zenodo archive.
+  if (board?.url === 'https://rrc.cvc.uab.es/?ch=28&com=evaluation' &&
+      board.feed === 'https://zenodo.org/records/11549943/files/evaluations.tar.bz2?download=1') return false;
   return pausedURL(board?.url) || pausedURL(board?.feed);
 }
