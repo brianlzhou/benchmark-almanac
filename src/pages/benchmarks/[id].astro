@@ -99,6 +99,7 @@ const gymLink = gymForBenchmark(b.id);
 const issues = issuesByBenchmark.get(b.id) ?? [];
 // a chart the official leaderboard draws from more than its headline score (scripts/leaderboards/types.ts)
 const boardChart = LEADERBOARDS[b.id]?.chart;
+const frontierNote = boardChart?.frontier === false ? '' : 'The line joins the runs that no other run beats on both measures.';
 const boardRunsFor = (view: EntryView) =>
   boardChart
   ? [...leaderboardScores, ...systemScores, ...unlistedScores]
@@ -1147,7 +1148,7 @@ const cite = {
               <h2>{boardChart.title}</h2>
               <p>
                 {boardChart.note && `${boardChart.note} `}
-                The line joins the runs that no other run beats on both measures. We redrew this chart from the numbers on {boardHost ? <a href={LEADERBOARDS[b.id].url}>{boardHost}’s leaderboard</a> : paperBoard ? <>the benchmark’s <a href={LEADERBOARDS[b.id].url}>paper</a></> : <>the <a href={LEADERBOARDS[b.id].url}>official leaderboard</a></>}.
+                {frontierNote && frontierNote + ' '}We redrew this chart from the numbers on {boardHost ? <a href={LEADERBOARDS[b.id].url}>{boardHost}’s leaderboard</a> : paperBoard ? <>the benchmark’s <a href={LEADERBOARDS[b.id].url}>paper</a></> : <>the <a href={LEADERBOARDS[b.id].url}>official leaderboard</a></>}.
               </p>
             </div>
             <div class="seg" role="radiogroup" aria-label="View">
@@ -1156,7 +1157,7 @@ const cite = {
             </div>
           </div>
           <div class="view-graph">
-            <ChartDownload subject={b.name} credit={creditLine([SRC_CREDIT.leaderboard])} quiet deck={`${figDeck} ${boardChart.x.unit === '$' || boardChart.x.key === 'cost' ? costNote(official?.costPer === 'run' ? 'run' : 'task') : ''}`} counts="The runs on the board that report both measures. The line joins the runs that no other run beats on both." leaves="Runs that report only one of the two measures.">
+            <ChartDownload subject={b.name} credit={creditLine([SRC_CREDIT.leaderboard])} quiet deck={`${figDeck} ${boardChart.x.unit === '$' || boardChart.x.key === 'cost' ? costNote(official?.costPer === 'run' ? 'run' : 'task') : ''}`} counts={('The runs on the board that report both measures. ' + frontierNote).trim()} leaves="Runs that report only one of the two measures.">
               <BoardChart benchmark={b.id} chart={boardChart} label={`${b.name}: ${boardChart.title}`} entries={key as EntryView} />
             </ChartDownload>
           </div>

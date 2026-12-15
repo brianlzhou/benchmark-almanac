@@ -87,6 +87,8 @@ export interface BoardChart {
   title: string;
   x: ChartAxis;
   y: ChartAxis;
+  /** Set to false when the chart compares two measures without a preferred direction on both axes. */
+  frontier?: boolean;
   note?: string;
 }
 type Board = {
