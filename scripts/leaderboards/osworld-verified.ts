@@ -84,6 +84,7 @@ const parts = {
 
 const board: Leaderboard = {
   benchmark: 'osworld-verified',
+  harnesses: 'system',
   parts,
   stats: {
     tasks: { name: 'Tasks evaluated', unit: 'count' },
@@ -116,6 +117,11 @@ const board: Leaderboard = {
     const rows: LeaderboardRow[] = [];
     for (const { row, rates, runs, date } of groups.values()) {
       let { model, harness } = splitAgent(row.Model.trim());
+      // Both released EvoCUA sizes carry 20260105. Only this dated 50-step entry is the 32B run.
+      if (model === 'EvoCUA-20260105' && !harness && date === '2026-01-06' && row['Max steps'] === '50' &&
+          row['Approach type'] === 'General model' &&
+          row.Institution === 'Meituan LongCat Team' && row.PaperLink === 'https://arxiv.org/abs/2601.15876' &&
+          runs.length === 1 && rates[0].toFixed(1) === '56.7') model = 'EvoCUA-32B-20260105';
       // "claude-fable-5[1m]": the 1M-token context variant
       const ctx = model.match(/\[(\d+[km])\]$/i);
       if (ctx) model = model.slice(0, ctx.index);

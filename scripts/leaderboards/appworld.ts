@@ -2,6 +2,7 @@
 // AppWorld grades agents on app-based tasks. Its leaderboard ranks by scenario goal completion on Test-Challenge.
 // Each split also reports task goal completion and average interactions, overall and at three difficulty levels.
 import type { Leaderboard } from './types.ts';
+import { appworldFineTune } from '../lib/boards/appworld.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 import { fetchJson } from '../lib/util.ts';
 
@@ -48,7 +49,8 @@ const board: Leaderboard = {
         }
       }
       if (!Object.values(metrics).every(Number.isFinite)) throw new Error('Invalid AppWorld split score');
-      const model = /^gpt-4(?:o|-turbo)-\d{4}-\d{2}-\d{2}$/.test(r.llm.tooltip) ? r.llm.tooltip : r.llm.name;
+      const model = appworldFineTune(r) ??
+        (/^gpt-4(?:o|-turbo)-\d{4}-\d{2}-\d{2}$/.test(r.llm.tooltip) ? r.llm.tooltip : r.llm.name);
       return { model, harness: r.method.name, date: r.date, link: r.url, score: (metrics.test_normal + metrics.test_challenge) / 2, metrics };
     });
     return checked(rows, 26);

@@ -103,6 +103,16 @@ export function resolveHarness<T>(
   const trimmed = raw?.trim();
   if (!trimmed) return undefined;
   const k = harnessKey(trimmed);
+  // Three source spellings share a key. The AndroidWorld sheet links two different projects.
+  // Never use the normalized key as a fallback when the board or exact source spelling is missing.
+  if (k === 'mobileuse') {
+    if (opts?.benchmark === 'androidworld' && trimmed === 'mobile-use') return index.get('minitapmobileuse');
+    if ((opts?.benchmark === 'androidworld' && trimmed === 'MobileUse') ||
+        (opts?.benchmark === 'android-agent-arena-100' && trimmed === 'Mobile-Use')) {
+      return index.get('madeagentsmobileuse');
+    }
+    return undefined;
+  }
   if (k === 'genericagent' && opts?.benchmark && AGENTLAB_GENERICAGENT_BOARDS.has(opts.benchmark)) {
     const agentlab = index.get('agentlabgenericagent');
     if (agentlab) return agentlab;
@@ -111,7 +121,7 @@ export function resolveHarness<T>(
   if (exact) return exact;
   const stripped = stripTrailingSemver(trimmed);
   if (!stripped || stripped === trimmed) return undefined;
-  return index.get(harnessKey(stripped));
+  return harnessKey(stripped) === 'mobileuse' ? undefined : index.get(harnessKey(stripped));
 }
 
 /**
