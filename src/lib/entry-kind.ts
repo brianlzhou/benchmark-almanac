@@ -83,6 +83,18 @@ export interface EntryKindContext {
   labByKey: ReadonlyMap<string, string>;
 }
 
+/**
+ * A board can name an app without identifying its underlying model. Only an explicit
+ * product-only scope establishes the subject for every named entry on the board.
+ */
+export function classifyNamedEntryKind(
+  benchmark: Pick<Benchmark, 'productScope'> | undefined,
+  info?: Pick<ScoreInfo, 'models'>,
+): 'product' | 'blend' | 'unlisted' {
+  if (!isProductOnlyBenchmark(benchmark)) return 'unlisted';
+  return (info?.models?.length ?? 0) > 1 ? 'blend' : 'product';
+}
+
 /** Classify a tracked-model score row into its canonical `EntryKind`. */
 export function classifyEntryKind(
   ctx: EntryKindContext,

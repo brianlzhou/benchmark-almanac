@@ -23,6 +23,7 @@ import {
   buildHarnessIndex,
   buildLabIndex,
   classifyEntryKind,
+  classifyNamedEntryKind,
   isDedicatedHarnessBenchmark,
   isProductOnlyBenchmark,
   resolveHarness,
@@ -200,7 +201,7 @@ for (const r of (lb.others ?? []) as any[][]) {
   const info = boardInfo.get(r[0]);
   const prod = productForRow(productIndex, { benchmark: r[0], model: '', name: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
-    benchmark: r[0], entry_name: r[1], entry_kind: 'unlisted', source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
+    benchmark: r[0], entry_name: r[1], entry_kind: classifyNamedEntryKind(benchById.get(r[0]), r[9]), source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
     setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
@@ -372,7 +373,7 @@ if (process.argv.includes('--check')) {
     ['unknown scores.entry_kind', countOf("select count(*) as n from scores where entry_kind not in ('model','lab','agent','product','blend','unlisted')"), 0],
     ['product-only rows in model_scores', countOf("select count(*) as n from model_scores ms join benchmarks b on b.id = ms.benchmark where b.product_scope = 'product-only'"), 0],
     ['product-only rows in best_independent', countOf("select count(*) as n from best_independent bi join benchmarks b on b.id = bi.benchmark where b.product_scope = 'product-only'"), 0],
-    ['product-only rows tagged model/lab in scores', countOf("select count(*) as n from scores s join benchmarks b on b.id = s.benchmark where b.product_scope = 'product-only' and s.entry_kind in ('model','lab')"), 0],
+    ['incorrect entry kind on product-only boards', countOf("select count(*) as n from scores s join benchmarks b on b.id = s.benchmark where b.product_scope = 'product-only' and s.entry_kind not in ('product','blend')"), 0],
     ['dedicated-harness rows in model_scores', countOf("select count(*) as n from model_scores ms join benchmarks b on b.id = ms.benchmark where b.eval_subject = 'harness' or b.harness_scope is not null"), 0],
     ['dedicated-harness rows in best_independent', countOf("select count(*) as n from best_independent bi join benchmarks b on b.id = bi.benchmark where b.eval_subject = 'harness' or b.harness_scope is not null"), 0],
     [
