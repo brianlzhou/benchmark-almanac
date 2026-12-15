@@ -20,6 +20,7 @@ import { humanDate, monthYear, score as fmt, hostname } from '../lib/format.ts';
 
 const evals = allHarnessEvals();
 const scorecard = harnessScorecard();
+const makerByHarness = new Map(scorecard.map((h) => [h.id, h.makerName]));
 const totalHarnesses = scorecard.length;
 const activeHarnesses = scorecard.filter((h) => h.benchmarksCovered > 0);
 const catalogOnlyHarnesses = scorecard.filter((h) => h.benchmarksCovered === 0);
@@ -303,7 +304,10 @@ const FIRST_DIR_ROWS = 150;
       )}
       {catalogOnlyHarnesses.length > 0 && (
         <p class="hx-foot muted">
-          Also registered in the catalog without matched leaderboard rows yet ({catalogOnlyHarnesses.length}): {catalogOnlyHarnesses.map((h) => h.name).join(', ')}.
+          Also registered in the catalog without matched leaderboard rows yet ({catalogOnlyHarnesses.length}):{' '}
+          {catalogOnlyHarnesses.map((h, i) => (
+            <>{i > 0 && ', '}<a href={`/harnesses/${h.id}/`}>{h.name}</a></>
+          ))}.
         </p>
       )}
     </section>
@@ -445,7 +449,8 @@ const FIRST_DIR_ROWS = 150;
               const areaName = AREA_BY_ID.get(e.area)?.name ?? e.area;
               const spread = e.maxCanonicalSpread ?? e.maxSameModelSpread;
               const preview = e.canonicalHarnesses.slice(0, 3).map((h) => h.name).join(', ');
-              const searchWords = [e.org, areaName, ...e.canonicalHarnesses.map((h) => h.name)].join(' ').toLowerCase();
+              const makers = new Set(e.canonicalHarnesses.map((h) => makerByHarness.get(h.id)));
+              const searchWords = [e.org, areaName, ...e.canonicalHarnesses.map((h) => h.name), ...makers].join(' ').toLowerCase();
               return (
                 <tr
                   data-later={i >= FIRST_DIR_ROWS ? '' : undefined}

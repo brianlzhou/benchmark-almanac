@@ -81,9 +81,17 @@ const domainOptions: Option[] = [
   { value: '', label: 'All domains' },
   ...domainBars.map((d) => ({ value: d.id, label: d.label, count: d.n })),
 ];
+const realityOptions: Option[] = [
+  { value: '', label: 'Simulation: any' },
+  ...(['sim', 'real', 'hybrid'] as const).map((value) => ({
+    value,
+    label: REALITY_LABEL[value],
+    count: rows.filter((r) => r.gym.reality === value).length,
+  })),
+];
 const rewardOptions: Option[] = [
   { value: '', label: 'Any reward' },
-  ...(['verifiable', 'dense-shaping', 'model-judged', 'mixed'] as const)
+  ...(['verifiable', 'dense-shaping', 'model-judged', 'human-feedback', 'mixed'] as const)
     .map((k) => ({ value: k, label: REWARD_LABEL[k], count: summary.byReward[k] ?? 0 }))
     .filter((o) => (o.count ?? 0) > 0),
 ];
@@ -199,13 +207,14 @@ const evalOptions: Option[] = [
       <div class="sh">
         <h2>Interactive RL gym directory</h2>
         <p>
-          Filter by environment kind, domain, reward signal, task generation mode and whether the gym ships a frozen held-out evaluation split. GitHub stars join live from our repository metadata.
+          Filter by environment kind, domain, simulation, reward signal, task generation mode and whether the gym ships a frozen held-out evaluation split. GitHub stars join live from our repository metadata.
         </p>
       </div>
       <div class="filters" data-filter="gyms">
         <input class="field grow" type="search" placeholder="Search gyms, interfaces, orgs or linked benchmarks" aria-label="Search RL gyms" data-q />
         <Dropdown filterKey="kind" label="Kind" options={kindOptions} />
         <Dropdown filterKey="domain" label="Domain" options={domainOptions} />
+        <Dropdown filterKey="reality" label="Simulation" options={realityOptions} />
         <Dropdown filterKey="reward" label="Reward" options={rewardOptions} />
         <Dropdown filterKey="task" label="Tasks" options={taskOptions} />
         <Dropdown filterKey="eval" label="Eval split" options={evalOptions} />
@@ -244,6 +253,7 @@ const evalOptions: Option[] = [
                   id={g.id}
                   data-kind={g.kind}
                   data-domain={g.domain}
+                  data-reality={g.reality}
                   data-reward={g.reward}
                   data-task={g.taskMode}
                   data-eval={g.hasHeldOutEval ? 'yes' : 'no'}
@@ -313,7 +323,7 @@ const evalOptions: Option[] = [
             {sharedRows.map((r) => (
               <tr id={`shared-${r.gym.id}`}>
                 <td class="gx-snm">
-                  <a href={`#${r.gym.id}`}>{r.gym.name}</a>
+                  <a href={`/gyms/#${r.gym.id}`}>{r.gym.name}</a>
                   <div class="gx-sub muted">{KIND_LABEL[r.gym.kind]}</div>
                 </td>
                 <td class="muted nowrap">{DOMAIN_LABEL[r.gym.domain]}</td>

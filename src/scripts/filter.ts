@@ -114,14 +114,7 @@ export function wireFilter(name: string) {
   // keys whose filter also matches the version rows folded under a parent (the table's data-kid-keys): while one is
   // on, a version that matches it shows under its parent, so a verdict on an earlier version isn't hidden
   const kidKeys = new Set((table.dataset.kidKeys ?? '').split(' ').filter(Boolean));
-  const kidMatch = (k: HTMLElement) =>
-    selects.some((s) => {
-      const key = keyOf(s);
-      const vs = valuesOf(s);
-      if (!kidKeys.has(key) || !vs.length) return false;
-      const have = (k.dataset[key] ?? '').split(' ');
-      return vs.some((v) => have.includes(v));
-    });
+  let matchingKids: Set<HTMLTableRowElement> | undefined;
 
   const setHidden = (r: HTMLElement, h: boolean) => {
     if (r.hidden !== h) r.hidden = h;
@@ -135,53 +128,55 @@ export function wireFilter(name: string) {
     for (const k of kids) {
       const p = parentOf.get(k);
       const open = toggles.get(k.dataset.parent!)?.getAttribute('aria-expanded') === 'true';
-      setHidden(k, !p || !!p.hidden || !(open || (!!text && haystack.get(k)!.includes(text)) || kidMatch(k)));
+      const matchedVersion = matchingKids?.has(k) ?? (!!text && haystack.get(k)!.includes(text));
+      setHidden(k, !p || !!p.hidden || !(open || matchedVersion));
     }
     const left = matched.length - Math.min(limit, matched.length);
     more.hidden = left <= 0;
     if (left > 0) more.textContent = `Show ${Math.min(PAGE, left).toLocaleString('en-US')} more of ${left.toLocaleString('en-US')}`;
   }
 
-  // while a filter that also matches folded versions is on (the review verdict), the count is the records that match
-  // it themselves, so a Flawed family counts its Flawed versions, not every version it holds. A family row keeps its
-  // own value for such a key in data-<key>-own.
-  const ownMatch = (r: HTMLElement) =>
-    selects.every((s) => {
-      const key = keyOf(s);
-      const vs = valuesOf(s);
-      if (!vs.length || !kidKeys.has(key)) return true;
-      const have = (r.dataset[`${key}Own`] ?? r.dataset[key] ?? '').split(' ');
-      return vs.some((v) => have.includes(v));
-    });
-
   function apply() {
     const text = (q?.value ?? '').trim().toLowerCase();
-    const kidOn = selects.some((s) => kidKeys.has(keyOf(s)) && valuesOf(s).length > 0);
+    const filters = selects.map((s) => ({ key: keyOf(s), values: valuesOf(s) })).filter((f) => f.values.length);
+    const versionFilters = filters.filter((f) => kidKeys.has(f.key));
+    const familyFilters = filters.filter((f) => !kidKeys.has(f.key));
+    // The same edition must match every active version filter. A family can have a reviewed
+    // edition and a product comparison without any reviewed edition comparing products.
+    const matchesVersion = (r: HTMLTableRowElement) =>
+      versionFilters.every(({ key, values }) => {
+        const have = (r.dataset[`${key}Own`] ?? r.dataset[key] ?? '').split(' ');
+        return values.some((v) => have.includes(v));
+      });
+    const kidCount = new Map<HTMLTableRowElement, number>();
+    matchingKids = versionFilters.length ? new Set() : undefined;
+    if (matchingKids) {
+      for (const k of kids) {
+        const p = parentOf.get(k);
+        if (!p || !matchesVersion(k)) continue;
+        matchingKids.add(k);
+        kidCount.set(p, (kidCount.get(p) ?? 0) + 1);
+      }
+    }
     let shown = 0;
     matched = [];
     for (const r of rows) {
       const ok =
         (!text || haystack.get(r)!.includes(text)) &&
-        selects.every((s) => {
-          const vs = valuesOf(s);
-          if (!vs.length) return true;
-          const have = (r.dataset[keyOf(s)] ?? '').split(' ');
-          return vs.some((v) => have.includes(v));
+        familyFilters.every(({ key, values }) => {
+          const have = (r.dataset[key] ?? '').split(' ');
+          return values.some((v) => have.includes(v));
         }) &&
         radioKeys.every((k) => {
           const v = radioValue(k);
           return !v || (r.dataset[k] ?? '').split(' ').includes(v);
         });
       if (ok) {
-        // a row that folds a family counts each of its versions (data-n)
-        if (!kidOn) shown += Number(r.dataset.n ?? 1);
-        else if (ownMatch(r)) shown += 1;
+        const n = versionFilters.length ? Number(matchesVersion(r)) + (kidCount.get(r) ?? 0) : Number(r.dataset.n ?? 1);
+        if (!n) continue;
+        shown += n;
         matched.push(r);
       }
-    }
-    if (kidOn) {
-      const on = new Set(matched);
-      for (const k of kids) if (on.has(parentOf.get(k)!) && kidMatch(k)) shown += 1;
     }
     limit = PAGE;
     reveal();
@@ -194,7 +189,7 @@ export function wireFilter(name: string) {
     const cur = new URLSearchParams(location.search);
     for (const k of ['sort', 'dir', ...(table!.dataset.keep ?? '').split(' ').filter(Boolean)]) if (cur.has(k)) p.set(k, cur.get(k)!);
     const qs = p.toString();
-    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
   }
   for (const b of toggles.values())
     b.addEventListener('click', () => {

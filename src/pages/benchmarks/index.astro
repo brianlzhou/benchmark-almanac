@@ -18,7 +18,8 @@ import { FIRST_ROWS, rows, all, byId, earlier, METHOD_GROUP, STATUS, runBy } fro
 // a row stands for its whole family, and every version counts (src/lib/counts.ts)
 const inRows = (f: (s: (typeof rows)[number]) => boolean) => rows.filter(f).reduce((n, s) => n + familySize(s.b), 0);
 const methodCount = (g: string) => inRows((s) => METHOD_GROUP[s.b.scoring ?? ''] === g);
-const scopeCount = (tok: string) => inRows((s) => evalScopeTokens(s.b).split(' ').includes(tok));
+// Editions can compare different entries, even in the same benchmark family.
+const scopeCount = (tok: string) => all.filter((s) => evalScopeTokens(s.b).split(' ').includes(tok)).length;
 const scopeOptions: Option[] = [
   { value: '', label: 'Evaluates: all' },
   { value: 'model', label: 'Foundation models', count: scopeCount('model') },
@@ -182,7 +183,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
       </div>
 
     <div class="table-wrap wide">
-      <table class="t bt" data-rows data-sort data-keep="counted" data-kid-keys="review" data-more="/benchmarks/rows.json">
+      <table class="t bt" data-rows data-sort data-keep="counted" data-kid-keys="review scope" data-more="/benchmarks/rows.json">
         <thead>
           <tr>
             <SortHead>Benchmark</SortHead>
@@ -282,7 +283,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
           if (w) p.set('counted', v);
           else p.delete('counted');
           const qs = p.toString();
-          history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+          history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
         }
         counted.dispatchEvent(new Event('sort:refresh'));
       };
@@ -322,6 +323,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
     });
   }
   sel?.addEventListener('change', showArea);
+  sel?.addEventListener('sync', showArea);
   showArea();
 
   // phones: the filters fold behind one button that counts the ones in use
@@ -333,7 +335,10 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
     const n = selects.filter((x) => x.value).length;
     if (fn) fn.textContent = n ? ` (${n})` : '';
   };
-  for (const x of selects) x.addEventListener('change', countOn);
+  for (const x of selects) {
+    x.addEventListener('change', countOn);
+    x.addEventListener('sync', countOn);
+  }
   countOn();
   fbtn?.addEventListener('click', () => {
     const open = fbtn.getAttribute('aria-expanded') !== 'true';

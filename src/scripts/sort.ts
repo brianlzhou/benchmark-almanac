@@ -97,7 +97,7 @@ export function wireSort(table: HTMLTableElement, onSort?: () => void) {
       p.delete('dir');
     }
     const qs = p.toString();
-    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
     onSort?.();
   }
 
