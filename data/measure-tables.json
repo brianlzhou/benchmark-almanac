@@ -68705,6 +68705,83 @@
       "note": "Solo Queue and LEC-UNIFOR entered the similarity task only, so they have no row here. Blue Man Group submitted a single entailment run. The published European majority-class accuracy is printed with a full stop, \"69.30%\", where the rest of the table uses a comma."
     }
   ],
+  "assistantbench": [
+    {
+      "key": "browsergym-assistant",
+      "title": "BrowserGym · Common completed tasks",
+      "condition": "The submitters restrict the scores to tasks all six agents finished. They give no count for this intersection.",
+      "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/tree/main/results",
+      "retrieved": "2026-12-15",
+      "locator": "Agent folders, assistantbench.json, score and std_err.",
+      "note": "SE is the reported standard error in percentage points.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Score on tasks completed by all agents.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SE",
+          "definition": "Standard error in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AgentLab GenericAgent · Claude-3.5-Sonnet",
+          "setting": "Original · 2024-11-28",
+          "values": [
+            5.2,
+            1.5
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-4o-mini",
+          "setting": "Original · 2024-11-28",
+          "values": [
+            2.1,
+            1
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-4o",
+          "setting": "Original · 2024-11-28",
+          "values": [
+            4.8,
+            2.4
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-o1-mini",
+          "setting": "Original · 2024-11-28",
+          "values": [
+            6.9,
+            2.2
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · Llama-3.1-405b",
+          "setting": "Original · 2024-11-28",
+          "values": [
+            3.9,
+            1
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · Llama-3.1-70b",
+          "setting": "Original · 2024-11-28",
+          "values": [
+            2.8,
+            1.1
+          ]
+        }
+      ]
+    }
+  ],
   "atg-theorem-gen": [
     {
       "key": "wb",
@@ -416620,6 +416697,432 @@
             -11.3
           ],
           "setting": "Market index reference"
+        }
+      ]
+    }
+  ],
+  "flashrag": [
+    {
+      "key": "main",
+      "title": "Retrieval and generation methods",
+      "source": "https://github.com/RUC-NLPIR/FlashRAG/blob/main/README.md",
+      "retrieved": "2026-12-15",
+      "locator": "README, first table under Supporting Methods.",
+      "condition": "The authors score the first 1,000 examples of each dataset. They use the development splits for HotpotQA and 2WikiMultihopQA.",
+      "note": "The other four datasets use test splits. The README gives Standard RAG 58.9 on TriviaQA. Paper Table 3 gives 58.8. The README lists a LongLLMLingua compression ratio of 0.5. The method notes give 0.55.",
+      "columns": [
+        {
+          "name": "Natural Questions (EM)",
+          "definition": "Exact match on Natural Questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TriviaQA (EM)",
+          "definition": "Exact match on TriviaQA.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "HotpotQA (F1)",
+          "definition": "F1 on HotpotQA.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2WikiMultihopQA (F1)",
+          "definition": "F1 on 2WikiMultihopQA.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PopQA (F1)",
+          "definition": "F1 on PopQA.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "WebQuestions (EM)",
+          "definition": "Exact match on WebQuestions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Naive Generation",
+          "setting": "Sequential · Llama 3 8B Instruct",
+          "values": [
+            22.6,
+            55.7,
+            28.4,
+            33.9,
+            21.7,
+            18.8
+          ]
+        },
+        {
+          "label": "Standard RAG",
+          "setting": "Sequential · Llama 3 8B Instruct",
+          "values": [
+            35.1,
+            58.9,
+            35.3,
+            21,
+            36.7,
+            15.7
+          ]
+        },
+        {
+          "label": "AAR-contriever-kilt",
+          "setting": "Sequential · Llama 3 8B Instruct",
+          "values": [
+            30.1,
+            56.8,
+            33.4,
+            19.8,
+            36.1,
+            16.1
+          ]
+        },
+        {
+          "label": "LongLLMLingua",
+          "setting": "Sequential · Llama 3 8B Instruct · Compress Ratio=0.5",
+          "values": [
+            32.2,
+            59.2,
+            37.5,
+            25,
+            38.7,
+            17.5
+          ]
+        },
+        {
+          "label": "RECOMP-abstractive",
+          "setting": "Sequential · Llama 3 8B Instruct",
+          "values": [
+            33.1,
+            56.4,
+            37.5,
+            32.4,
+            39.9,
+            20.2
+          ]
+        },
+        {
+          "label": "Selective-Context",
+          "setting": "Sequential · Llama 3 8B Instruct · Compress Ratio=0.5",
+          "values": [
+            30.5,
+            55.6,
+            34.4,
+            18.5,
+            33.5,
+            17.3
+          ]
+        },
+        {
+          "label": "Trace",
+          "setting": "Sequential · Llama 3 8B Instruct",
+          "values": [
+            30.7,
+            50.2,
+            34,
+            15.5,
+            37.4,
+            19.9
+          ]
+        },
+        {
+          "label": "Spring",
+          "setting": "Sequential · Llama 2 7B Chat with trained embeddings",
+          "values": [
+            37.9,
+            64.6,
+            42.6,
+            37.3,
+            54.8,
+            27.7
+          ]
+        },
+        {
+          "label": "SuRe",
+          "setting": "Branching · Llama 3 8B Instruct · Use provided prompt",
+          "values": [
+            37.1,
+            53.2,
+            33.4,
+            20.6,
+            48.1,
+            24.2
+          ]
+        },
+        {
+          "label": "REPLUG",
+          "setting": "Branching · Llama 3 8B Instruct",
+          "values": [
+            28.9,
+            57.7,
+            31.2,
+            21.1,
+            27.8,
+            20.2
+          ]
+        },
+        {
+          "label": "SKR",
+          "setting": "Conditional · Llama 3 8B Instruct · Inference-time training data",
+          "values": [
+            33.2,
+            56,
+            32.4,
+            23.4,
+            31.7,
+            17
+          ]
+        },
+        {
+          "label": "Adaptive-RAG",
+          "setting": "Conditional · Llama 3 8B Instruct",
+          "values": [
+            35.1,
+            56.6,
+            39.1,
+            28.4,
+            40.4,
+            16
+          ]
+        },
+        {
+          "label": "Ret-Robust",
+          "setting": "Loop · Llama 2 13B with trained LoRA adapters",
+          "values": [
+            42.9,
+            68.2,
+            35.8,
+            43.4,
+            57.2,
+            33.7
+          ]
+        },
+        {
+          "label": "Self-RAG",
+          "setting": "Loop · selfrag-llama2-7B",
+          "values": [
+            36.4,
+            38.2,
+            29.6,
+            25.1,
+            32.7,
+            21.9
+          ]
+        },
+        {
+          "label": "FLARE",
+          "setting": "Loop · Llama 3 8B Instruct",
+          "values": [
+            22.5,
+            55.8,
+            28,
+            33.9,
+            20.7,
+            20.2
+          ]
+        },
+        {
+          "label": "Iter-Retgen, ITRG",
+          "setting": "Loop · Llama 3 8B Instruct",
+          "values": [
+            36.8,
+            60.1,
+            38.3,
+            21.6,
+            37.9,
+            18.2
+          ]
+        },
+        {
+          "label": "IRCoT",
+          "setting": "Loop · Llama 3 8B Instruct",
+          "values": [
+            33.3,
+            56.9,
+            41.5,
+            32.4,
+            45.6,
+            20.7
+          ]
+        },
+        {
+          "label": "RQRAG",
+          "setting": "Loop · rqrag-llama2-7B",
+          "values": [
+            32.6,
+            52.5,
+            33.5,
+            35.8,
+            46.4,
+            26.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reasoning",
+      "title": "Reasoning methods",
+      "source": "https://github.com/RUC-NLPIR/FlashRAG/blob/main/README.md",
+      "retrieved": "2026-12-15",
+      "locator": "README, Reasoning-based Methods table.",
+      "condition": "The authors use a separate trained model for each method. PopQA uses exact match in this table.",
+      "note": "The authors retain the listed checkpoints and report seven datasets. They give no overall score.",
+      "columns": [
+        {
+          "name": "Natural Questions (EM)",
+          "definition": "Exact match on Natural Questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TriviaQA (EM)",
+          "definition": "Exact match on TriviaQA.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PopQA (EM)",
+          "definition": "Exact match on PopQA.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "HotpotQA (F1)",
+          "definition": "F1 on HotpotQA.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2WikiMultihopQA (F1)",
+          "definition": "F1 on 2WikiMultihopQA.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MuSiQue (F1)",
+          "definition": "F1 on MuSiQue.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bamboogle (F1)",
+          "definition": "F1 on Bamboogle.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Search-R1",
+          "setting": "SearchR1-nq_hotpotqa_train-qwen2.5-7b-em-ppo",
+          "values": [
+            45.2,
+            62.2,
+            49.2,
+            54.5,
+            42.6,
+            29.2,
+            59.9
+          ]
+        },
+        {
+          "label": "R1-Searcher",
+          "setting": "Qwen-2.5-7B-base-RAG-RL",
+          "values": [
+            36.9,
+            61.6,
+            42,
+            49,
+            49.1,
+            24.7,
+            57.7
+          ]
+        },
+        {
+          "label": "O2-Searcher",
+          "setting": "O2-Searcher-Qwen2.5-3B-GRPO",
+          "values": [
+            41.4,
+            51.4,
+            46.8,
+            43.4,
+            48.6,
+            19,
+            47.6
+          ]
+        },
+        {
+          "label": "AutoRefine",
+          "setting": "AutoRefine-Qwen2.5-3B-Base",
+          "values": [
+            43.8,
+            59.8,
+            32.4,
+            54,
+            50.3,
+            23.6,
+            46.6
+          ]
+        },
+        {
+          "label": "ReaRAG",
+          "setting": "ReaRAG-9B",
+          "values": [
+            26.3,
+            51.8,
+            24.6,
+            42.9,
+            41.6,
+            21.2,
+            41.9
+          ]
+        },
+        {
+          "label": "CoRAG",
+          "setting": "CoRAG-Llama3.1-8B-MultihopQA",
+          "values": [
+            40.9,
+            63.1,
+            36,
+            56.6,
+            60.7,
+            31.9,
+            54.1
+          ]
+        },
+        {
+          "label": "SimpleDeepSearcher",
+          "setting": "Qwen-7B-SimpleDeepSearcher",
+          "values": [
+            36.1,
+            61.6,
+            42,
+            49,
+            49.1,
+            24.7,
+            57.7
+          ]
         }
       ]
     }
@@ -1071334,6 +1071837,690 @@
             0.26,
             0.57,
             0.76
+          ]
+        }
+      ]
+    }
+  ],
+  "workarena-plus-plus": [
+    {
+      "key": "paper-l2",
+      "title": "WorkArena L2 · Agent curriculum",
+      "source": "https://arxiv.org/html/2407.05291",
+      "locator": "Table 2, full agent curriculum, WorkArena L2 (235) and five categories.",
+      "retrieved": "2026-12-15",
+      "condition": "Each agent completes the 235-instance curriculum for L2. The human curriculum uses a separate subset.",
+      "note": "SE is the standard error in percentage points. The authors report separate success rates for each level.",
+      "columns": [
+        {
+          "name": "L2 success",
+          "definition": "Success rate for L2 success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L2 success SE",
+          "definition": "Standard error for L2 success in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Contextual Understanding (32)",
+          "definition": "Success rate for Contextual Understanding (32).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Contextual Understanding (32) SE",
+          "definition": "Standard error for Contextual Understanding (32) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Data-driven Decision-Making (55)",
+          "definition": "Success rate for Data-driven Decision-Making (55).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Data-driven Decision-Making (55) SE",
+          "definition": "Standard error for Data-driven Decision-Making (55) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Planning and Problem Solving (44)",
+          "definition": "Success rate for Planning and Problem Solving (44).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Planning and Problem Solving (44) SE",
+          "definition": "Standard error for Planning and Problem Solving (44) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Information Retrieval (56)",
+          "definition": "Success rate for Information Retrieval (56).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Information Retrieval (56) SE",
+          "definition": "Standard error for Information Retrieval (56) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sophisticated Memorization (48)",
+          "definition": "Success rate for Sophisticated Memorization (48).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sophisticated Memorization (48) SE",
+          "definition": "Standard error for Sophisticated Memorization (48) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3.5 Turbo (November 2023)",
+          "model": "gpt-3-5-turbo-nov-2023",
+          "setting": "Text only",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-4o (May 2024)",
+          "model": "gpt-4o-may-2024",
+          "setting": "Text only",
+          "values": [
+            3,
+            1.1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14.6,
+            5.1
+          ]
+        },
+        {
+          "label": "GPT-4o (May 2024)",
+          "model": "gpt-4o-may-2024",
+          "setting": "With screenshots",
+          "values": [
+            3.8,
+            1.3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3.6,
+            2.5,
+            14.6,
+            5.1
+          ]
+        },
+        {
+          "label": "Llama 3 70B Instruct",
+          "model": "llama-3-70b",
+          "setting": "Text only",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Mixtral 8x22B",
+          "model": "mixtral-8x22b",
+          "setting": "Text only",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paper-l3",
+      "title": "WorkArena L3 · Agent curriculum",
+      "source": "https://arxiv.org/html/2407.05291",
+      "locator": "Table 2, full agent curriculum, WorkArena L3 (235) and five categories.",
+      "retrieved": "2026-12-15",
+      "condition": "Each agent completes the 235-instance curriculum for L3. The human curriculum uses a separate subset.",
+      "note": "SE is the standard error in percentage points. The authors report separate success rates for each level.",
+      "columns": [
+        {
+          "name": "L3 success",
+          "definition": "Success rate for L3 success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L3 success SE",
+          "definition": "Standard error for L3 success in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Contextual Understanding (32)",
+          "definition": "Success rate for Contextual Understanding (32).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Contextual Understanding (32) SE",
+          "definition": "Standard error for Contextual Understanding (32) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Data-driven Decision-Making (55)",
+          "definition": "Success rate for Data-driven Decision-Making (55).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Data-driven Decision-Making (55) SE",
+          "definition": "Standard error for Data-driven Decision-Making (55) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Planning and Problem Solving (44)",
+          "definition": "Success rate for Planning and Problem Solving (44).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Planning and Problem Solving (44) SE",
+          "definition": "Standard error for Planning and Problem Solving (44) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Information Retrieval (56)",
+          "definition": "Success rate for Information Retrieval (56).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Information Retrieval (56) SE",
+          "definition": "Standard error for Information Retrieval (56) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sophisticated Memorization (48)",
+          "definition": "Success rate for Sophisticated Memorization (48).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sophisticated Memorization (48) SE",
+          "definition": "Standard error for Sophisticated Memorization (48) in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3.5 Turbo (November 2023)",
+          "model": "gpt-3-5-turbo-nov-2023",
+          "setting": "Text only",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-4o (May 2024)",
+          "model": "gpt-4o-may-2024",
+          "setting": "Text only",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-4o (May 2024)",
+          "model": "gpt-4o-may-2024",
+          "setting": "With screenshots",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Llama 3 70B Instruct",
+          "model": "llama-3-70b",
+          "setting": "Text only",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Mixtral 8x22B",
+          "model": "mixtral-8x22b",
+          "setting": "Text only",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "browsergym-l2-curriculum",
+      "title": "BrowserGym · L2 agent curriculum",
+      "condition": "The 2024 BrowserGym study reports 235 episodes per model.",
+      "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/tree/main/results",
+      "retrieved": "2026-12-15",
+      "locator": "Agent folders, workarena-l2.json, score and std_err.",
+      "note": "SE is the reported standard error in percentage points.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Success rate for Success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success SE",
+          "definition": "Standard error for Success in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AgentLab GenericAgent · Claude-3.5-Sonnet",
+          "setting": "Original · 2024-10-23",
+          "values": [
+            39.1,
+            3.2
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-4o-mini",
+          "setting": "Original · 2024-10-23",
+          "values": [
+            1.3,
+            0.7
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-4o",
+          "setting": "Original · 2024-10-23",
+          "values": [
+            8.5,
+            1.8
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-o1-mini",
+          "setting": "Original · 2024-10-24",
+          "values": [
+            14.9,
+            2.3
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · Llama-3.1-405b",
+          "setting": "Original · 2024-11-29",
+          "values": [
+            7.2,
+            1.7
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · Llama-3.1-70b",
+          "setting": "Original · 2024-10-24",
+          "values": [
+            2.1,
+            0.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "browsergym-l2-unspecified",
+      "title": "BrowserGym · L2 with an unspecified task count",
+      "condition": "These entries give no task count. Compare them only where the evaluation settings match.",
+      "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/tree/main/results",
+      "retrieved": "2026-12-15",
+      "locator": "Agent folders, workarena-l2.json, score and std_err.",
+      "note": "SE is the reported standard error in percentage points.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Success rate for Success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success SE",
+          "definition": "Standard error for Success in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AgentLab GenericAgent · AgentTrek-1.0-32b",
+          "setting": "Original · 2025-01-12",
+          "values": [
+            2.98,
+            1.1
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · Claude-4-Sonnet",
+          "setting": "Original · 2025-08-07",
+          "values": [
+            40.4,
+            3.2
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-5-mini",
+          "setting": "Original · 2025-08-07",
+          "values": [
+            47.7,
+            3.3
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-5-nano",
+          "setting": "Original · 2025-08-07",
+          "values": [
+            3.4,
+            1.2
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-5",
+          "setting": "Original · 2025-08-07",
+          "values": [
+            69.4,
+            3
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-oss-120b",
+          "setting": "Original · 2025-08-07",
+          "values": [
+            11.5,
+            2.1
+          ]
+        },
+        {
+          "label": "AgentLab GenericAgent · GPT-oss-20b",
+          "setting": "Original · 2025-08-07",
+          "values": [
+            2.6,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "browsergym-l2-full",
+      "title": "BrowserGym · L2 with 341 tasks",
+      "condition": "The authors report 341 tasks for A3-Qwen3.5-9B.",
+      "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/tree/main/results",
+      "retrieved": "2026-12-15",
+      "locator": "Agent folders, workarena-l2.json, score and std_err.",
+      "note": "SE is the reported standard error in percentage points.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Success rate for Success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success SE",
+          "definition": "Standard error for Success in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AgentLab GenericAgent · A3-Qwen3.5-9B",
+          "setting": "Original · 2026-04-06",
+          "values": [
+            10.6,
+            1.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "browsergym-l3-curriculum",
+      "title": "BrowserGym · L3 agent curriculum",
+      "condition": "The 2024 BrowserGym study ran Claude on 235 episodes. Table 2 marks five other entries as skipped.",
+      "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/tree/main/results",
+      "retrieved": "2026-12-15",
+      "locator": "Agent folders, workarena-l3.json, score and std_err.",
+      "note": "SE is the reported standard error in percentage points.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Success rate for Success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success SE",
+          "definition": "Standard error for Success in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AgentLab GenericAgent · Claude-3.5-Sonnet",
+          "setting": "Original · 2024-10-24",
+          "values": [
+            0.4,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "browsergym-l3-unspecified",
+      "title": "BrowserGym · L3 with an unspecified task count",
+      "condition": "The AgentTrek entry gives no task count.",
+      "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/tree/main/results",
+      "retrieved": "2026-12-15",
+      "locator": "Agent folders, workarena-l3.json, score and std_err.",
+      "note": "SE is the reported standard error in percentage points.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Success rate for Success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success SE",
+          "definition": "Standard error for Success in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AgentLab GenericAgent · AgentTrek-1.0-32b",
+          "setting": "Original · 2025-01-13",
+          "values": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "browsergym-l3-extended",
+      "title": "BrowserGym · L3 with 100 steps",
+      "condition": "The GPT-5 submitter increased the step limit from 50 to 100.",
+      "source": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/tree/main/results",
+      "retrieved": "2026-12-15",
+      "locator": "Agent folders, workarena-l3.json, score and std_err.",
+      "note": "SE is the reported standard error in percentage points.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Success rate for Success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success SE",
+          "definition": "Standard error for Success in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AgentLab GenericAgent · GPT-5",
+          "setting": "Original · 2025-08-07",
+          "values": [
+            11.5,
+            2.1
           ]
         }
       ]

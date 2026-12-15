@@ -52694,11 +52694,24 @@
     "assistantbench": {
       "url": "https://assistantbench.github.io",
       "feed": "https://assistantbench.github.io",
-      "terms": "The public source permits automated reading under robots.txt, subject to its license and attribution requirements.",
-      "retrieved": "2026-12-14",
-      "rows": 0,
+      "terms": "The authors publish AssistantBench test results on their project page and in Tables 1 and 7 on arXiv. Source terms apply.",
+      "retrieved": "2026-12-15",
+      "rows": 10,
       "unmatched": [
-        "GPT-4 Turbo (snapshot unspecified)"
+        "Closed-book LM (0-shot) + Claude 3.5 Sonnet (snapshot unspecified)",
+        "Closed-book LM (1-shot) + Claude 3.5 Sonnet (snapshot unspecified)",
+        "Retrieval-augmented LM (0-shot) + Claude 3.5 Sonnet (snapshot unspecified)",
+        "Retrieval-augmented LM (0-shot) → CB + Claude 3.5 Sonnet (snapshot unspecified)",
+        "Retrieval-augmented LM (1-shot) + Claude 3.5 Sonnet (snapshot unspecified)",
+        "Retrieval-augmented LM (1-shot) → CB + Claude 3.5 Sonnet (snapshot unspecified)",
+        "SPA (ours) + Claude 3.5 Sonnet (snapshot unspecified)",
+        "SPA (ours) → Closed-book + Claude 3.5 Sonnet (snapshot unspecified)",
+        "SeeAct + Claude 3.5 Sonnet (snapshot unspecified)",
+        "SeeAct → Closed-book + Claude 3.5 Sonnet (snapshot unspecified)"
+      ],
+      "reference": [
+        "Closed-book LM (0-shot)",
+        "Closed-book LM (1-shot)"
       ],
       "harnesses": "system",
       "stats": {
@@ -471052,19 +471065,17 @@
     "miniwob-plus-plus": {
       "url": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
       "feed": "https://huggingface.co/api/spaces/ServiceNow/browsergym-leaderboard/tree/main/results?recursive=true",
-      "terms": "The BrowserGym leaderboard uses MIT. https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/blob/main/README.md",
+      "terms": "ServiceNow publishes the BrowserGym leaderboard under MIT. https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/blob/main/README.md",
       "host": "BrowserGym",
-      "retrieved": "2026-12-14",
-      "rows": 10,
+      "retrieved": "2026-12-15",
+      "rows": 13,
       "unmatched": [
         "A3-Qwen3.5-9B",
         "ActIO-72b",
-        "AgentTrek-1.0-32b",
-        "Claude-3.5-Sonnet (snapshot unspecified)",
-        "GPT-4o (snapshot unspecified)",
-        "GPT-4o-mini (snapshot unspecified)"
+        "AgentTrek-1.0-32b"
       ],
-      "harnesses": "system"
+      "harnesses": "system",
+      "verified": "The BrowserGym submitter reports following the evaluation protocol."
     },
     "minorbench": {
       "url": "https://arxiv.org/abs/2503.10242",
@@ -828548,17 +828559,42 @@
     },
     "visualwebarena": {
       "url": "https://jykoh.com/vwa",
-      "feed": "https://jykoh.com/vwa",
-      "terms": "Public results published by the benchmark authors at jykoh.com; retain source attribution and follow the upstream terms.",
-      "retrieved": "2026-12-14",
-      "rows": 15,
+      "feed": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/htmlview/sheet?headers=true&gid=2044883967",
+      "terms": "The authors publish the project results and linked submission sheet. Their source terms and attribution requirements apply.",
+      "retrieved": "2026-12-15",
+      "rows": 21,
       "unmatched": [
+        "A3-Qwen3.5-9B",
+        "ExACT + GPT-4o (snapshot unspecified)",
+        "GLM-4-32B",
         "GPT-3.5 (snapshot unspecified)",
+        "GPT-3.5 (snapshot unspecified) + BLIP-2-T5XL",
+        "GPT-3.5 (snapshot unspecified) + LLaVA-7B",
         "GPT-4 (snapshot unspecified)",
+        "GPT-4 (snapshot unspecified) + BLIP-2-T5XL",
         "GPT-4o (snapshot unspecified)",
         "Gemini-Flash-1.5",
-        "Gemini-Pro-1.5"
-      ]
+        "Gemini-Pro-1.5",
+        "ICAL + GPT-4o (snapshot unspecified)",
+        "Qwen-VL-7B",
+        "Qwen2-VL",
+        "Qwen2-VL + ICAL",
+        "SGV + Gemini 2.5 Flash (snapshot unspecified)",
+        "Tree Search for LM Agents + GPT-4o (snapshot unspecified)",
+        "ViGoRL-3B",
+        "ViGoRL-7B",
+        "WebDreamer + GPT-4o (snapshot unspecified)"
+      ],
+      "harnesses": "system",
+      "verified": "The BrowserGym submitter reports following the evaluation protocol.",
+      "sources": {
+        "browsergym": {
+          "name": "BrowserGym leaderboard",
+          "url": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "feed": "https://huggingface.co/api/spaces/ServiceNow/browsergym-leaderboard/tree/main/results?recursive=true",
+          "terms": "ServiceNow publishes the BrowserGym leaderboard under MIT. https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/blob/main/README.md"
+        }
+      }
     },
     "visualwebbench": {
       "url": "https://arxiv.org/html/2404.05955",
@@ -843006,11 +843042,12 @@
     "webarena": {
       "url": "https://webarena.dev/og/",
       "feed": "https://docs.google.com/spreadsheets/d/1M801lEpBbKSNwP-vDBkC_pF7LdyGU1f_ufZb_NWNBZQ/htmlview/sheet?headers=true&gid=0",
-      "terms": "Public source published by the benchmark authors; source licensing and attribution requirements apply.",
-      "retrieved": "2026-12-14",
-      "rows": 6,
+      "terms": "The WebArena authors publish the public submission sheet. Their source terms and attribution requirements apply.",
+      "retrieved": "2026-12-15",
+      "rows": 15,
       "unmatched": [
         "A3-Qwen3.5-9B",
+        "ActIO-72b",
         "Agent Flan",
         "Agent Workflow Memory",
         "AgentLM-13b",
@@ -843028,7 +843065,7 @@
         "ColorBrowserAgent",
         "DeepSky Agent",
         "FireAct",
-        "GLM-4-32B + Qwen2.5-VL-7B",
+        "GLM-4-32B",
         "GPT-4 + Auto Eval",
         "GPT-4o + Tree Search",
         "GUI-API Hybrid Agent",
@@ -843052,18 +843089,46 @@
         "WebOperator + GPT-4o",
         "WebPilot",
         "gpt-3.5-turbo-16k-0613"
-      ]
+      ],
+      "reference": [
+        "GPT",
+        "Qwen",
+        "Llama2",
+        "Llama3",
+        "CodeLLama",
+        "Lemur",
+        "Mixtral",
+        "Gemini Pro"
+      ],
+      "harnesses": "system",
+      "verified": "The BrowserGym submitter reports following the evaluation protocol.",
+      "stats": {
+        "openSystem": {
+          "name": "Open system",
+          "unit": "score",
+          "note": "The submission sheet marks an open system as 1 and a closed system as 0."
+        }
+      },
+      "sources": {
+        "browsergym": {
+          "name": "BrowserGym leaderboard",
+          "url": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "feed": "https://huggingface.co/api/spaces/ServiceNow/browsergym-leaderboard/tree/main/results?recursive=true",
+          "terms": "ServiceNow publishes the BrowserGym leaderboard under MIT. https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/blob/main/README.md"
+        }
+      }
     },
     "webarena-pro": {
       "url": "https://webarena-pro.github.io/#results",
       "feed": "https://webarena-pro.github.io/script.js",
       "terms": "Public leaderboard data published on webarena-pro.github.io by the WebArena-Pro authors.",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "rows": 26,
       "unmatched": [],
       "reference": [
-        "GenericAgent"
+        "AgentLab GenericAgent"
       ],
+      "harnesses": "system",
       "parts": {
         "productivity": {
           "name": "Productivity"
@@ -844058,6 +844123,18 @@
           "better": "higher"
         }
       }
+    },
+    "weblinx-browsergym": {
+      "url": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+      "feed": "https://huggingface.co/api/spaces/ServiceNow/browsergym-leaderboard/tree/main/results?recursive=true",
+      "terms": "ServiceNow publishes the BrowserGym leaderboard under MIT. https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/blob/main/README.md",
+      "host": "BrowserGym",
+      "headline": "BrowserGym reports the mean partial credit for predicting one action per episode on the WebLINX 1.1 test split.",
+      "retrieved": "2026-12-15",
+      "rows": 6,
+      "unmatched": [],
+      "harnesses": "system",
+      "verified": "The BrowserGym submitter reports following the evaluation protocol."
     },
     "webnlg-2017": {
       "url": "https://aclanthology.org/W17-3518/",
@@ -853798,11 +853875,19 @@
     "workarena": {
       "url": "https://arxiv.org/html/2403.07718",
       "feed": "https://arxiv.org/html/2403.07718",
-      "terms": "Public author results read with the Almanac user agent. Attribution and source licensing apply.",
-      "static": "paper",
-      "retrieved": "2026-12-10",
-      "rows": 4,
-      "unmatched": [],
+      "terms": "The authors publish WorkArena Table 2 on arXiv. Source terms and attribution requirements apply.",
+      "retrieved": "2026-12-15",
+      "rows": 18,
+      "unmatched": [
+        "A3-Qwen3.5-9B",
+        "AgentTrek-1.0-32b",
+        "o3-mini (agent README names o1-mini)"
+      ],
+      "reference": [
+        "BrowserGym baseline agent"
+      ],
+      "harnesses": "system",
+      "verified": "The BrowserGym submitter reports following the evaluation protocol.",
       "parts": {
         "Dashboard (4)": {
           "name": "Dashboard",
@@ -853832,83 +853917,13 @@
           "name": "Service catalog",
           "group": "Task type"
         }
-      }
-    },
-    "workarena-plus-plus": {
-      "url": "https://arxiv.org/html/2407.05291",
-      "feed": "https://arxiv.org/html/2407.05291",
-      "terms": "The authors publish the results on arXiv. https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
-      "headline": "The paper reports no overall WorkArena++ success rate, so this is the plain mean of L2 and L3.",
-      "static": "paper",
-      "retrieved": "2026-12-12",
-      "rows": 5,
-      "unmatched": [],
-      "parts": {
-        "L2": {
-          "name": "WorkArena L2"
-        },
-        "L3": {
-          "name": "WorkArena L3"
-        },
-        "L2ContextualUnderstanding": {
-          "name": "Contextual understanding",
-          "group": "WorkArena L2",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L2DatadrivenDecisionMaking": {
-          "name": "Data-driven decision making",
-          "group": "WorkArena L2",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L2PlanningandProblemSolving": {
-          "name": "Planning and problem solving",
-          "group": "WorkArena L2",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L2InformationRetrieval": {
-          "name": "Information retrieval",
-          "group": "WorkArena L2",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L2SophisticatedMemorization": {
-          "name": "Sophisticated memorization",
-          "group": "WorkArena L2",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L3ContextualUnderstanding": {
-          "name": "Contextual understanding",
-          "group": "WorkArena L3",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L3DatadrivenDecisionMaking": {
-          "name": "Data-driven decision making",
-          "group": "WorkArena L3",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L3PlanningandProblemSolving": {
-          "name": "Planning and problem solving",
-          "group": "WorkArena L3",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L3InformationRetrieval": {
-          "name": "Information retrieval",
-          "group": "WorkArena L3",
-          "unit": "%",
-          "better": "higher"
-        },
-        "L3SophisticatedMemorization": {
-          "name": "Sophisticated memorization",
-          "group": "WorkArena L3",
-          "unit": "%",
-          "better": "higher"
+      },
+      "sources": {
+        "browsergym": {
+          "name": "BrowserGym leaderboard",
+          "url": "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard",
+          "feed": "https://huggingface.co/api/spaces/ServiceNow/browsergym-leaderboard/tree/main/results?recursive=true",
+          "terms": "ServiceNow publishes the BrowserGym leaderboard under MIT. https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard/blob/main/README.md"
         }
       }
     },
