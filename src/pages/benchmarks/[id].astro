@@ -1,4 +1,5 @@
 ---
+import { citationLabel, fixedSource, fixedTitle } from '../../lib/fixed-sources.ts';
 import { qlink } from '../../lib/qlink.ts';
 import Base from '../../layouts/Base.astro';
 import ScoreChart from '../../components/ScoreChart.astro';
@@ -182,15 +183,17 @@ const isKaggle = isKaggleCompetitionBoard(official);
 // other sources whose runs of the same open test the board adds, such as Kaggle Benchmarks (scripts/lib/boards/kaggle.ts)
 const alsoRuns = Object.values(official?.sources ?? {});
 const alsoText = alsoRuns.length ? ` (with ${alsoRuns.map((o) => o.name).join(' and ')} runs)` : '';
-// whether the board still updates on its own: read daily, a paper's fixed table, or stopped when reads keep failing
+// whether the board still updates on its own: read daily, a fixed table, or stopped when reads keep failing
 const updates = boardUpdates(b.id);
 const onePaper = onlyOnePaper(b.id);
 // a board a third party runs, such as Vals AI's MATH-500 board, goes by its runner's name, not as the benchmark's own
 const boardHost = official?.host;
-// a fixed table from the benchmark's paper, read like a board but never gaining newer models
-const paperBoard = !boardHost && official?.static === 'paper';
-const boardIs = `${boardHost ? `${boardHost}’s leaderboard` : paperBoard ? 'the benchmark’s paper' : 'the benchmark’s own leaderboard'}${alsoText}`;
-const SRC: Record<string, string> = { leaderboard: `${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}${alsoText}`, epoch: 'in Epoch AI’s runs', collected: 'on a board Epoch AI copied', card: 'in lab cards', claim: 'in claims Epoch AI collected' };
+const fixed = fixedSource(b.id, official);
+// Keep a separately linked live leaderboard, even when the scores come from a report.
+const reportLink = fixed === 'report' && b.links?.leaderboard === official?.url;
+const resultsLinkText = reportLink ? 'See the benchmark’s report' : boardLinkText(b.links?.leaderboard);
+const boardIs = `${boardHost ? `${boardHost}’s leaderboard` : fixed ? `the benchmark’s ${fixed}` : 'the benchmark’s own leaderboard'}${alsoText}`;
+const SRC: Record<string, string> = { leaderboard: `${boardHost ? `on ${boardHost}’s leaderboard` : fixed ? `in its ${fixed}` : 'on its own leaderboard'}${alsoText}`, epoch: 'in Epoch AI’s runs', collected: 'on a board Epoch AI copied', card: 'in lab cards', claim: 'in claims Epoch AI collected' };
 const family = b.family ? benchmarks.filter((x) => x.family === b.family).sort((x, y) => (x.released ?? '').localeCompare(y.released ?? '')) : [];
 const SHOW = 4;
 // every run on the official board, by effort level and cost
@@ -206,7 +209,7 @@ const reignRows = (['leaderboard', 'epoch', 'collected', 'card'] as const)
   .filter((r): r is NonNullable<typeof r> => r !== null && r.reigns.some((g) => g.end > reignFrom));
 // lowercase for use inside a sentence. A credit line capitalizes its first item itself, and the row label below does too.
 const viaName = s.viaBoard[0] ? fromName(s.viaBoard[0]) : 'another board';
-const ROW_NAME: Record<string, string> = { leaderboard: boardHost ? `${boardHost} leaderboard` : paperBoard ? 'Benchmark paper' : 'Own leaderboard', epoch: 'Epoch AI runs', collected: `${s.viaBoard[0] ? viaName : 'Another board'}, via Epoch AI`, card: 'Lab claims' };
+const ROW_NAME: Record<string, string> = { leaderboard: boardHost ? `${boardHost} leaderboard` : fixed ? `Benchmark ${fixed}` : 'Own leaderboard', epoch: 'Epoch AI runs', collected: `${s.viaBoard[0] ? viaName : 'Another board'}, via Epoch AI`, card: 'Lab claims' };
 const ROW_TEXT: Record<string, string> = {
   leaderboard: boardIs,
   epoch: 'Epoch AI’s runs',
@@ -238,13 +241,13 @@ const carryLine = !carry
     : ` ${carry.labs[0].name} and ${carry.labs[1].name} account for ${carry.labs[0].n + carry.labs[1].n} of the ${carry.releases} releases that named it since 2024.`;
 // where each pool's count of leaders comes from, for the chart's title
 const POOL_WHERE: Record<string, string> = {
-  headline: { leaderboard: boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in the benchmark’s paper' : 'on the official leaderboard', epoch: 'in Epoch AI’s runs', collected: `on ${viaName}`, card: 'in labs’ own numbers', claim: 'in collected claims' }[s.boardSource ?? 'card'] ?? '',
+  headline: { leaderboard: boardHost ? `on ${boardHost}’s leaderboard` : fixed ? `in the benchmark’s ${fixed}` : 'on the official leaderboard', epoch: 'in Epoch AI’s runs', collected: `on ${viaName}`, card: 'in labs’ own numbers', claim: 'in collected claims' }[s.boardSource ?? 'card'] ?? '',
   independent: 'across all independent runs',
   all: 'with claims included',
 };
 // who each source's numbers come from, for the credit under each chart and in its downloaded file
 const SRC_CREDIT: Record<string, string> = {
-  leaderboard: boardHost ? `${boardHost}’s leaderboard` : paperBoard ? `the ${b.name} paper` : `official ${b.name} leaderboard`,
+  leaderboard: boardHost ? `${boardHost}’s leaderboard` : fixed ? fixedTitle(b.name, fixed) : `official ${b.name} leaderboard`,
   epoch: EPOCH_RUNS,
   collected: `${viaName}, via ${EPOCH_CREDIT}`,
   card: LAB_CARDS,
@@ -253,7 +256,7 @@ const SRC_CREDIT: Record<string, string> = {
 // what a downloaded chart says about itself: the benchmark, its makers, what it tests and what the score is
 const figDeck = benchDeck(b);
 const figAxis = benchAxis(b);
-const boardName = `${boardHost ? `${boardHost}’s leaderboard` : paperBoard ? `the ${b.name} paper` : `the official ${b.name} leaderboard`}${alsoText}`;
+const boardName = `${boardHost ? `${boardHost}’s leaderboard` : fixed ? fixedTitle(b.name, fixed) : `the official ${b.name} leaderboard`}${alsoText}`;
 const costNote = (per: 'task' | 'run') => `Cost is US dollars ${per === 'run' ? 'for the full run' : 'per task'}, as ${boardName} prices runs, so it compares only within this board.`;
 const reignCounts = (rows: { source: string }[]) =>
   `One row for each source: ${listText(rows.map((r) => ROW_TEXT[r.source] ?? r.source))}. Each stretch is the model that held the best score at that time, colored by its lab. Lab claims count from the day the card came out, independent runs from the model’s release.`;
@@ -316,7 +319,7 @@ const newer = pools.some((v) => v.pool === 'all') ? newerClaims(b.id) : { models
 const newerNote = (() => {
   const xs = newer.models;
   if (!xs.length || !newer.last) return '';
-  const who = s.boardSource === 'epoch' ? 'Epoch AI' : boardHost ? `${boardHost}’s leaderboard` : paperBoard ? 'The benchmark’s paper' : 'The official leaderboard';
+  const who = s.boardSource === 'epoch' ? 'Epoch AI' : boardHost ? `${boardHost}’s leaderboard` : fixed ? `The benchmark’s ${fixed}` : 'The official leaderboard';
   const lastM = modelById.get(newer.last.model);
   const lastDate = lastM?.released ? longMonthYear(lastM.released) : '';
   const top = xs[0];
@@ -353,13 +356,13 @@ const links = [
     // the star count moves every day, so the IndexNow fingerprint skips it (scripts/lib/indexnow.ts)
     volatile: gh?.stars !== undefined,
   },
-  b.links?.paper && { kind: 'paper', href: b.links.paper, label: 'Paper', note: hostname(b.links.paper) },
+  b.links?.paper && { kind: 'paper', href: b.links.paper, label: citationLabel(b.id, b.links.paper), note: hostname(b.links.paper) },
   b.links?.dataset && { kind: 'dataset', href: b.links.dataset, label: 'Dataset', note: hostname(b.links.dataset) },
   b.links?.leaderboard && {
     kind: 'leaderboard',
     href: b.links.leaderboard,
     // a README or a paper's table doesn't update like a live board, so it isn't called one
-    label: boardLinkKind(b.links.leaderboard) === 'live' ? 'Leaderboard' : 'Results table',
+    label: reportLink ? 'Report' : boardLinkKind(b.links.leaderboard) === 'live' ? 'Leaderboard' : 'Results table',
     note: hostname(b.links.leaderboard),
   },
   b.links?.kaggle && b.links.kaggle !== b.links.leaderboard && { kind: 'leaderboard', href: b.links.kaggle, label: 'Kaggle leaderboard', note: 'kaggle.com' },
@@ -432,7 +435,7 @@ const arxivId = b.links?.paper?.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})
 const cite = {
   title: descriptiveOnly ? `${b.name} descriptive results` : `${b.name} scores`,
   subject: b.name,
-  source: b.links?.paper ? { label: abstract?.title ?? 'linked here', url: b.links.paper, bibtex: arxivId ? `https://arxiv.org/bibtex/${arxivId}` : undefined } : undefined,
+  source: b.links?.paper ? { kind: citationLabel(b.id, b.links.paper).toLowerCase(), label: abstract?.title ?? 'linked here', url: b.links.paper, bibtex: arxivId ? `https://arxiv.org/bibtex/${arxivId}` : undefined } : undefined,
 };
 ---
 
@@ -747,7 +750,7 @@ const cite = {
                   <div>
                     <dt>Updated automatically</dt>
                     <dd>
-                      {updates.kind === 'daily' ? 'Yes, daily' : updates.kind === 'paper' ? 'No, from its paper' : `Not since ${humanDate(updates.last)}`}{updates.kind === 'stopped' && updates.failing && <span class="muted">, when reading its {boardHost ? 'board' : 'leaderboard'} began failing</span>}
+                      {updates.kind === 'daily' ? 'Yes, daily' : updates.kind === 'paper' ? `No, from its ${fixed}` : `Not since ${humanDate(updates.last)}`}{updates.kind === 'stopped' && updates.failing && <span class="muted">, when reading its {boardHost ? 'board' : 'leaderboard'} began failing</span>}
                     </dd>
                   </div>
                 )}
@@ -800,9 +803,9 @@ const cite = {
               <div class="v">{s.shown.length.toLocaleString('en-US')}</div>
               <div class="l">
                 {productOnly
-                  ? `Hosted ${s.shown.length === 1 ? 'product' : 'products'} ${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}`
+                  ? `Hosted ${s.shown.length === 1 ? 'product' : 'products'} ${boardHost ? `on ${boardHost}’s leaderboard` : fixed ? `in its ${fixed}` : 'on its own leaderboard'}`
                   : shownWhat === 'entries'
-                    ? `Entries ${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}${s.board.length > 0 ? `, ${count(s.board.length, 'model')} we track` : ''}`
+                    ? `Entries ${boardHost ? `on ${boardHost}’s leaderboard` : fixed ? `in its ${fixed}` : 'on its own leaderboard'}${s.board.length > 0 ? `, ${count(s.board.length, 'model')} we track` : ''}`
                     : `${s.shown.length === 1 ? 'Model scored' : 'Models scored'} ${SRC[s.shownSource ?? 'card']}`}
               </div>
             </div>
@@ -838,7 +841,7 @@ const cite = {
             ))}
           </ul>
           {b.links?.leaderboard && !s.shown.length && !taskTables.length && (
-            <a class="live" href={b.links.leaderboard}>{boardLinkText(b.links.leaderboard)}</a>
+            <a class="live" href={b.links.leaderboard}>{resultsLinkText}</a>
           )}
         </section>
       )
@@ -859,7 +862,7 @@ const cite = {
           </div>
           {b.links?.leaderboard && (
             <a class="live" href={b.links.leaderboard}>
-              {boardLinkText(b.links.leaderboard)}
+              {resultsLinkText}
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
           )}
@@ -882,7 +885,7 @@ const cite = {
                 <p>
                   {s.shownSource === 'leaderboard' ? (
                     <>
-                      Best score per {shownWhat === 'entries' ? 'entry' : 'model'} from {boardHost ? <a href={official?.url}>{boardHost}’s leaderboard</a> : paperBoard ? <>the benchmark's <a href={official?.url}>paper</a></> : <>the benchmark's <a href={official?.url}>own leaderboard</a></>}{alsoRuns.length > 0 && <>{' '}and the runs of the same open test on {alsoRuns.map((o, i) => <>{i ? ' and ' : ''}<a href={o.url}>{o.name}</a></>)}</>}{updates?.kind === 'stopped' ? `, last read on ${humanDate(official?.retrieved)}. ${updates.failing ? 'We can’t read it now' : 'We haven’t read it since'}, so newer models may be missing. ` : <>, read on <span data-volatile>{humanDate(official?.retrieved)}</span>. </>}{paperBoard && !alsoRuns.length && 'A paper’s table doesn’t add newer models. '}{alsoRuns.length > 0 && 'Point at a bar to see which source ran it. '}{official?.headline && `${official.headline} `}{dedicatedHarness ? 'Where a harness-and-model pair ran with several settings, we keep its best.' : s.systems.length ? 'Where a model ran on its own with several settings, we keep its best.' : 'Where a model ran with several settings or harnesses, we keep its best.'}{effort && ' Every run is in the next chart.'}
+                      Best score per {shownWhat === 'entries' ? 'entry' : 'model'} from {boardHost ? <a href={official?.url}>{boardHost}’s leaderboard</a> : fixed ? <>the benchmark's <a href={official?.url}>{fixed}</a></> : <>the benchmark's <a href={official?.url}>own leaderboard</a></>}{alsoRuns.length > 0 && <>{' '}and the runs of the same open test on {alsoRuns.map((o, i) => <>{i ? ' and ' : ''}<a href={o.url}>{o.name}</a></>)}</>}{updates?.kind === 'stopped' ? `, last read on ${humanDate(official?.retrieved)}. ${updates.failing ? 'We can’t read it now' : 'We haven’t read it since'}, so newer models may be missing. ` : <>, read on <span data-volatile>{humanDate(official?.retrieved)}</span>. </>}{!boardHost && fixed && !alsoRuns.length && (fixed === 'report' ? 'This report doesn’t add newer models. ' : 'A paper’s table doesn’t add newer models. ')}{alsoRuns.length > 0 && 'Point at a bar to see which source ran it. '}{official?.headline && `${official.headline} `}{dedicatedHarness ? 'Where a harness-and-model pair ran with several settings, we keep its best.' : s.systems.length ? 'Where a model ran on its own with several settings, we keep its best.' : 'Where a model ran with several settings or harnesses, we keep its best.'}{effort && ' Every run is in the next chart.'}
                       <span class="ent-every">
                         {productOnly
                           ? ' This benchmark evaluates hosted AI products only. Entries never count toward raw-model leaders, lab reigns or model pages.'
@@ -918,7 +921,7 @@ const cite = {
                         <>
                           {' '}A rating ranks a model only against others rated in the same arena at the same time, so these don’t show who leads.{' '}
                           {unreadWhy(b.links?.leaderboard) ?? ''}{' '}
-                          {b.links?.leaderboard && <a href={b.links.leaderboard}>{boardLinkText(b.links.leaderboard)}</a>}
+                          {b.links?.leaderboard && <a href={b.links.leaderboard}>{resultsLinkText}</a>}
                         </>
                       )}
                     </>
@@ -930,7 +933,7 @@ const cite = {
                   <h2>{v.best ? `${modelById.get(v.best.model)?.name ?? v.best.model} leads with ${fmt(v.best.value, unit)}${v.pool === 'all' ? ', claims included' : ' across all independent runs'}` : 'No scores yet'}</h2>
                   <p>
                     {v.pool === 'independent'
-                      ? `Best score per model across ${boardHost ? `${boardHost}’s leaderboard` : paperBoard ? 'the benchmark’s paper' : 'the official leaderboard'}${alsoText}, Epoch AI’s own runs and any board Epoch AI copied. Dotted bars are reruns by Epoch AI or another board, and each row names its source.`
+                      ? `Best score per model across ${boardHost ? `${boardHost}’s leaderboard` : fixed ? `the benchmark’s ${fixed}` : 'the official leaderboard'}${alsoText}, Epoch AI’s own runs and any board Epoch AI copied. Dotted bars are reruns by Epoch AI or another board, and each row names its source.`
                       : 'Best score per model from every source, including labs’ own numbers and claims Epoch AI collected from reports and papers. Labs pick their own settings, so a claim can beat an independent run of the same model. Striped bars are claims, and dotted bars are reruns by Epoch AI or another board.'}
                   </p>
                 </div>
@@ -1114,7 +1117,7 @@ const cite = {
               <p class="also">
                 {[
                   s.shownSource !== 'leaderboard' && s.leaderboardBoard.length + s.unlisted.length
-                    ? `${boardHost ? `${boardHost}’s leaderboard` : paperBoard ? "The benchmark's paper" : "The benchmark's own leaderboard"} has ${s.unlisted.length ? `${count(s.leaderboardBoard.length + s.unlisted.length, 'entry', 'entries')}, ${s.leaderboardBoard.length} of them models we track` : count(s.leaderboardBoard.length, 'model')}.`
+                    ? `${boardHost ? `${boardHost}’s leaderboard` : fixed ? `The benchmark’s ${fixed}` : "The benchmark's own leaderboard"} has ${s.unlisted.length ? `${count(s.leaderboardBoard.length + s.unlisted.length, 'entry', 'entries')}, ${s.leaderboardBoard.length} of them models we track` : count(s.leaderboardBoard.length, 'model')}.`
                     : '',
                   s.boardSource !== 'epoch' && s.epochBoard.length ? `Epoch AI has run ${count(s.epochBoard.length, 'model')}.` : '',
                   s.boardSource !== 'collected' && s.viaBoard.length ? `Epoch AI copied scores for ${count(s.viaBoard.length, 'model')} from ${viaName}.` : '',
@@ -1148,7 +1151,7 @@ const cite = {
               <h2>{boardChart.title}</h2>
               <p>
                 {boardChart.note && `${boardChart.note} `}
-                {frontierNote && frontierNote + ' '}We redrew this chart from the numbers on {boardHost ? <a href={LEADERBOARDS[b.id].url}>{boardHost}’s leaderboard</a> : paperBoard ? <>the benchmark’s <a href={LEADERBOARDS[b.id].url}>paper</a></> : <>the <a href={LEADERBOARDS[b.id].url}>official leaderboard</a></>}.
+                {frontierNote && frontierNote + ' '}We redrew this chart from the numbers {boardHost ? <>on <a href={LEADERBOARDS[b.id].url}>{boardHost}’s leaderboard</a></> : fixed ? <>in the benchmark’s <a href={LEADERBOARDS[b.id].url}>{fixed}</a></> : <>on the <a href={LEADERBOARDS[b.id].url}>official leaderboard</a></>}.
               </p>
             </div>
             <div class="seg" role="radiogroup" aria-label="View">

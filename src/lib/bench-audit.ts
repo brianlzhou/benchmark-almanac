@@ -7,6 +7,7 @@
 // auditOf() runs once per benchmark page, so everything shared is computed once on first use, and each call only
 // reads the benchmark's own summary (memoized in data.ts) and a few small maps.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { citationLabel, fixedSource } from './fixed-sources.ts';
 import { reportedCount } from './card-citations.ts';
 import { isScoredTable } from './measure-tables.ts';
 import { measureTablesFor } from './measure-table-data.ts';
@@ -345,7 +346,7 @@ export function auditOf(id: string): BenchAudit {
   add(
     'record.paper',
     links.paper || links.site ? 'pass' : inHouse ? 'info' : 'warn',
-    links.paper ? `Paper on ${hostname(links.paper)}.` : links.site ? `Site at ${hostname(links.site)}.` : inHouse ? 'An in-house eval that lab documents describe.' : 'No paper or site linked.',
+    links.paper ? `${citationLabel(id, links.paper)} on ${hostname(links.paper)}.` : links.site ? `Site at ${hostname(links.site)}.` : inHouse ? 'An in-house eval that lab documents describe.' : 'No paper or site linked.',
   );
   add(
     'record.code',
@@ -380,8 +381,9 @@ export function auditOf(id: string): BenchAudit {
   const measures = measureTablesFor(id);
   const taskTables = measures.filter(isScoredTable).length;
   const descriptiveOnly = measures.length > 0 && !taskTables;
+  const fixed = fixedSource(id, board);
   const sources = [
-    official && `${board?.static === 'paper' ? 'the benchmark’s paper' : 'the official leaderboard'} (${count(official, 'entry', 'entries')})`,
+    official && `${fixed ? `the benchmark’s ${fixed}` : 'the official leaderboard'} (${count(official, 'entry', 'entries')})`,
     s.epochBoard.length && `Epoch AI’s runs (${count(s.epochBoard.length, 'model')})`,
     s.viaBoard.length && `boards Epoch AI copied (${count(s.viaBoard.length, 'model')})`,
     taskTables && count(taskTables, 'task table'),

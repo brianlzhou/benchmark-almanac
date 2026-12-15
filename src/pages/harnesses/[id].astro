@@ -1,12 +1,13 @@
 ---
 // Individual detail page for every canonical agent harness, scaffold or framework in data/harnesses.json.
+import { boardLabel } from '../../lib/fixed-sources.ts';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import AreaMark from '../../components/AreaMark.astro';
 import EntityMark from '../../components/EntityMark.astro';
 import LabMark from '../../components/LabMark.astro';
 import ModelName from '../../components/ModelName.astro';
-import { harnesses } from '../../lib/data.ts';
+import { harnesses, LEADERBOARDS } from '../../lib/data.ts';
 import {
   HARNESS_KIND_LABEL,
   HARNESS_KIND_PLURAL,
@@ -53,11 +54,6 @@ const aheadCount = displayLifts.filter((l) => l.lift > 0).length;
 const behindCount = displayLifts.filter((l) => l.lift < 0).length;
 const showLiftFilter = aheadCount > 0 && behindCount > 0;
 
-const BOARD_LABEL: Record<string, string> = {
-  live: 'Live',
-  paper: 'Paper',
-  none: 'No board',
-};
 
 const fmtSigned = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)} pp`;
 
@@ -90,8 +86,8 @@ const liftCaption = (() => {
 const benchCaption = (() => {
   if (!benchRows.length) return `No official leaderboard rows are matched to ${h.name} yet.`;
   const liveCount = benchRows.filter((r) => r.boardKind === 'live').length;
-  const paperCount = benchRows.filter((r) => r.boardKind === 'paper').length;
-  return `${benchRows.length} ${benchRows.length === 1 ? 'benchmark' : 'benchmarks'} with verified runs in ${h.name} (${liveCount} live, ${paperCount} paper), showing the best model scored in this harness on each board.`;
+  const fixedCount = benchRows.filter((r) => r.boardKind === 'paper').length;
+  return `${benchRows.length} ${benchRows.length === 1 ? 'benchmark' : 'benchmarks'} with verified runs in ${h.name} (${liveCount} live, ${fixedCount} fixed), showing the best model scored in this harness on each board.`;
 })();
 
 const trail = [{ href: '/harnesses/', label: 'Harnesses' }];
@@ -307,7 +303,7 @@ const metaDescription = `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName
                     <td class="r num muted" data-v={r.entryCount}>
                       {r.entryCount.toLocaleString('en-US')}
                     </td>
-                    <td class="muted nowrap">{BOARD_LABEL[r.boardKind] ?? r.boardKind}</td>
+                    <td class="muted nowrap">{boardLabel(r.benchmarkId, r.boardKind, LEADERBOARDS[r.benchmarkId])}</td>
                   </tr>
                 ))}
               </tbody>

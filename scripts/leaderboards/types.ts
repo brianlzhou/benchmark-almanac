@@ -130,9 +130,8 @@ export interface Leaderboard {
   /** Keep the last successful headline until fetch() reads the next scoring rule. */
   headlineFromFeed?: true;
   /**
-   * 'paper' when the source is a fixed table that gains no models, such as the results table in the benchmark's
-   * paper or a chart transcribed from it. A full sync then reads it about once a month instead of every run, and the
-   * benchmark page says the scores come from the paper, not a leaderboard.
+   * 'paper' marks fixed results that gain no models. A full sync reads these about once a month.
+   * For a report, also register the exact citation in src/lib/fixed-sources.ts.
    */
   static?: 'paper';
   /** Names on this board that the shared resolver cannot place: board name -> model id. */

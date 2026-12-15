@@ -1,6 +1,8 @@
 ---
 // Interactive RL gyms, simulators, agent sandboxes and linked catalog benchmarks.
 // Computes every metric live from data/gyms.json, data/benchmarks.json and data/github.json via src/lib/gyms.ts.
+import { boardLabel } from '../lib/fixed-sources.ts';
+import { LEADERBOARDS } from '../lib/data.ts';
 import Base from '../layouts/Base.astro';
 import AreaMark from '../components/AreaMark.astro';
 import Dropdown, { type Option } from '../components/Dropdown.astro';
@@ -330,7 +332,7 @@ const evalOptions: Option[] = [
                 <td class="r num" data-v={r.linkedCount}>{r.linkedCount}</td>
                 <td class="gx-blist">
                   {r.linkedBenchmarks.map((lb) => (
-                    <a class="gx-blink" href={`/benchmarks/${lb.id}/`} title={`${SCOPE_LABEL[lb.gymScope]}${lb.hasBoard ? `, ${lb.boardKind} board` : ''}`}>
+                    <a class="gx-blink" href={`/benchmarks/${lb.id}/`} title={`${SCOPE_LABEL[lb.gymScope]}${lb.hasBoard ? `, ${boardLabel(lb.id, lb.boardKind, LEADERBOARDS[lb.id]).toLowerCase()} board` : ''}`}>
                       <AreaMark area={lb.area} size={8} />
                       <span>{lb.name}</span>
                       {lb.gymScope === 'paired-training-gym' && <span class="gx-tag muted">paired</span>}
