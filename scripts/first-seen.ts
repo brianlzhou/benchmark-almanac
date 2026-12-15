@@ -10,6 +10,7 @@
 //   - the rows of a model on the day it joined data/models.json: the board may have listed it long before
 //   - a board whose entries mostly changed keys at once (a renamed harness, a parser change): the board's
 //     rows didn't change, our reading of them did
+// When an unlisted entry resolves to a catalog model, carry its first day over to the new key if we know it.
 // A listed row keeps its first day if it leaves a board and comes back. A row we had on `since` that leaves and
 // comes back counts as new on its return.
 //
@@ -21,13 +22,18 @@
 //   --backfill rebuilds the ledger from the git history of the scores file, then adds the working copy's new rows
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today } from './lib/util.ts';
+import { exactModelResolver, type CatalogModel } from './lib/models.ts';
 import { ROWS_DIR, STORE_FILE, readScores, readScoresAt } from './lib/scores.ts';
 
 type BoardRow = [string, string, string | null, string | null, ...unknown[]];
+interface Source { url?: string; feed?: string; published?: string }
+type BoardAliases = Record<string, Record<string, string>>;
+interface Info { open?: boolean; source?: string; link?: string; submitter?: string; agentOrg?: string; models?: string[]; run?: string }
 interface Scores {
-  boards: Record<string, { sources?: Record<string, { published?: string }> }>;
+  boards: Record<string, Source & { sources?: Record<string, Source> }>;
   rows: BoardRow[];
   others?: BoardRow[];
 }
@@ -56,38 +62,166 @@ const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encodi
 
 /** Every row's key and each board's row count in one version of the scores file. */
 function keysOf(s: Scores) {
-  const keys = new Set<string>();
+  const entries = new Map<string, Info | null>();
+  const annotated = new Map<string, BoardRow>();
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
   // post count, including when --backfill replays the import from git.
   function collect(r: BoardRow, entry: string) {
-    const source = (r[9] as { source?: string } | undefined)?.source;
-    if (source && s.boards[r[0]]?.sources?.[source]?.published) return;
-    keys.add(rowKey(r[0], entry, r[2], r[3]));
+    const info = (r[9] as Info | undefined) ?? {};
+    if (info.source && s.boards[r[0]]?.sources?.[info.source]?.published) return;
+    const k = rowKey(r[0], entry, r[2], r[3]);
+    // Duplicate keys have no unique predecessor. The unlisted row stores the run date in its date column.
+    const facts = entry.startsWith('~') ? { ...info, run: r[5] as string | undefined } : info;
+    if (r[0] === 'anpi-v3' || r[0] === 'robomme') annotated.set(k, r);
+    entries.set(k, entries.has(k) ? null : facts);
   }
   for (const r of s.rows) collect(r, r[1]);
   for (const r of s.others ?? []) collect(r, `~${r[1]}`);
-  for (const k of keys) {
+  for (const k of entries.keys()) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { keys, perBoard, boards: new Set(Object.keys(s.boards)), models: new Set(s.rows.map((r) => r[1])) };
+  return { entries, annotated, perBoard, boards: s.boards };
 }
-type Snapshot = ReturnType<typeof keysOf> & { catalog: Set<string> };
 
-export const snapshot = (scores: Scores, models: { id: string }[]): Snapshot => ({ ...keysOf(scores), catalog: new Set(models.map((m) => m.id)) });
+export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
+  const catalog = new Set(models.map(m => m.id));
+  const exact = exactModelResolver(models);
+  function resolve(board: string, name: string) {
+    const id = aliases[board]?.[name];
+    return id && catalog.has(id) ? { id } : exact(name);
+  }
+  return { ...keysOf(scores), catalog, resolve };
+}
+type Snapshot = ReturnType<typeof snapshot>;
+
+function sameSource(a?: Source, b?: Source) {
+  return a?.url && a.feed && a.url === b?.url && a.feed === b.feed;
+}
+
+// ANPI adds the current number of completed documents to the setting. The
+// provider, effort and template flags are still part of the actual setting.
+const anpi = 'https://anpaure.github.io/pretraining-index/v3.html';
+const robo = 'https://robomme.github.io/leaderboard.html';
+
+function progress(r: BoardRow) {
+  const m = r[8] as Record<string, number> | undefined;
+  if (!m || !r[2]) return;
+  const { documents: n, hardDocuments: h, blanks } = m;
+  if (![n, h, blanks].every(Number.isSafeInteger) || n < 1 || n > 582 || h < 1 || h > 82 ||
+      n < h || n - h > 500 || blanks < 1 || blanks > 5514) return;
+  const terms = r[2].split(' · ');
+  if (terms.some(t => !t) || terms[0].includes('cloze documents')) return;
+  if (n !== 582 && terms.splice(1, 1)[0] !== n + '/582 cloze documents') return;
+  const flags = terms.slice(1);
+  if (!['', 'floor estimate', 'without chat template', 'floor estimate · without chat template'].includes(flags.join(' · '))) return;
+  return { n, h, blanks, setting: terms.join(' · ') };
+}
+
+// These exact source labels lost an author credit on RoboMME. Parentheses
+// elsewhere can denote a different version, setting or participant.
+const credits = new Map([
+  ['Code-as-Memory', 'Ryu et al.'], ['Astra-Guide', 'Chen et al.'], ['MEMI-Astra-Act', 'Ryu et al.'],
+  ['Embodied-Astra', 'Jedlicki et al.'], ['ZoeInside-MemVLA', 'Sun et al.'], ['GR-SAC', 'Zoellent'],
+  ['LTM-π', 'Sun et al.'], ['3-tier Astra', 'Chen et al.'], ['PonderPounce-WM', 'Jung et al.'],
+  ['PonderPounce', 'Choi et al.'], ['T²Mem', 'Liu et al.'], ['MemER', 'Sridhar et al.'],
+  ['SAM2Act', 'Fang et al.'], ['DP-Unet', 'Chi et al.'],
+]);
+
+function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  // Reject competing labels even if one stays or the two measurements differ.
+  function unique(s: Snapshot) {
+    const byName = new Map<string, string | null>();
+    for (const [k, r] of s.annotated) {
+      const [board, entry] = k.split('\t');
+      let name = r[1];
+      if (board === 'robomme') name = name.replace(/ \([^()]+\)$/, '');
+      else if (entry.startsWith('~')) name = cur.resolve(board, name)?.id ?? entry;
+      const id = board === 'robomme' ? board + '\t' + name :
+        rowKey(board, name, r[2]?.replace(/ · [0-9]+\/582 cloze documents(?= · |$)/, ''), r[3]);
+      byName.set(id, byName.has(id) ? null : k);
+    }
+    return byName;
+  }
+  const used = new Set(moved.values());
+  const next = unique(cur);
+  for (const [id, old] of unique(prev)) {
+    const key = next.get(id);
+    if (!old || !key || cur.entries.has(old) || prev.entries.has(key) || candidates.has(key) || used.has(old)) continue;
+    const before = prev.entries.get(old), after = cur.entries.get(key);
+    if (!before || !after || before.source || after.source) continue;
+    const a = prev.annotated.get(old)!, b = cur.annotated.get(key)!;
+    const board = a[0], page = board === 'robomme' ? robo : anpi;
+    if (![prev, cur].every(s => s.boards[board]?.url === page && s.boards[board]?.feed === page)) continue;
+    const source = old.split('\t')[1], target = key.split('\t')[1];
+    if (board === 'robomme') {
+      const credit = credits.get(b[1]);
+      const metrics = Object.values(a[8] ?? {});
+      if (!credit || !target.startsWith('~') || source !== target + ' (' + credit + ')' ||
+          !isDeepStrictEqual(a.slice(2), b.slice(2)) || metrics.length !== 20 ||
+          !metrics.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100)) continue;
+    } else {
+      if (target.startsWith('~') || !cur.catalog.has(target) || a[3] !== b[3]) continue;
+      if (source.startsWith('~')) {
+        const prior = prev.resolve(board, a[1]), hit = cur.resolve(board, a[1]);
+        if (prior === null || (prior && prior.id !== target) || prior?.setting || hit?.id !== target || hit.setting || a[5] != null) continue;
+      } else if (source !== target || a[5] !== b[5]) continue;
+      // ANPI publishes no per-run dates or submission IDs. Reject new identity fields.
+      const simple = (r: BoardRow) => Object.keys(r[9] ?? {}).every(k => ['low', 'high', 'open'].includes(k));
+      if (!simple(a) || !simple(b) || typeof before.open !== 'boolean' || before.open !== after.open) continue;
+      const x = progress(a), y = progress(b);
+      if (!x || !y || x.setting !== y.setting || y.n <= x.n ||
+          y.h - x.h !== y.n - x.n || y.blanks - x.blanks !== 10 * (y.n - x.n)) continue;
+    }
+    moved.set(key, old);
+  }
+}
+
+/** A score can change on a rolling leaderboard. Use the source, run and model identity, never the score. */
+function rematches(prev: Snapshot, cur: Snapshot) {
+  const moved = new Map<string, string>();
+  const candidates = new Set<string>();
+  for (const [old, before] of prev.entries) {
+    if (cur.entries.has(old)) continue;
+    const [board, entry, setting, harness] = old.split('\t');
+    if (!entry.startsWith('~')) continue;
+    const name = entry.slice(1);
+    const hit = cur.resolve(board, name);
+    const prior = prev.resolve(board, name);
+    if (prior === null || (prior && prior.id !== hit?.id)) continue;
+    if (!hit || (hit.setting && setting && hit.setting !== setting)) continue;
+    const key = rowKey(board, hit.id, setting || hit.setting, harness);
+    const after = cur.entries.get(key);
+    if (!after || prev.entries.has(key)) continue;
+    if (candidates.has(key)) {
+      moved.delete(key); // two old names could both account for this row
+      continue;
+    }
+    candidates.add(key);
+    const a = prev.boards[board], b = cur.boards[board];
+    if (!before || !sameSource(a, b) || before.source !== after.source) continue;
+    if (before.source && !sameSource(a.sources?.[before.source], b.sources?.[before.source])) continue;
+    if ((before.run ?? null) !== (after.run ?? null) || before.link !== after.link ||
+        before.submitter !== after.submitter || before.agentOrg !== after.agentOrg ||
+        JSON.stringify(before.models) !== JSON.stringify(after.models)) continue;
+    moved.set(key, old);
+  }
+  annotationMoves(prev, cur, moved, candidates);
+  return moved;
+}
 
 /**
  * The rows new in `cur` against `prev`, as posts we can date: on a board we already read, for a model already in the
  * catalog, and not part of a board-wide change of keys. Also returns the boards read for the first time.
  */
-export function newPosts(prev: Snapshot, cur: Snapshot, known: Set<string>) {
-  const boards = [...cur.boards].filter((b) => !prev.boards.has(b));
+export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>, 'has'>, moved = rematches(prev, cur)) {
+  const boards = Object.keys(cur.boards).filter((b) => !Object.hasOwn(prev.boards, b));
   const byBoard = new Map<string, string[]>();
-  for (const k of cur.keys) {
-    if (prev.keys.has(k) || known.has(k)) continue;
+  for (const k of cur.entries.keys()) {
+    if (prev.entries.has(k) || known.has(k) || moved.has(k)) continue;
     const [b, entry] = k.split('\t');
-    if (!prev.boards.has(b)) continue;
+    if (!Object.hasOwn(prev.boards, b)) continue;
     if (!entry.startsWith('~') && !prev.catalog.has(entry)) continue;
     (byBoard.get(b) ?? byBoard.set(b, []).get(b)!).push(k);
   }
@@ -111,44 +245,74 @@ function write(ledger: Ledger) {
   );
 }
 
-function add(ledger: Ledger, found: ReturnType<typeof newPosts>, day: string) {
-  for (const b of found.boards) ledger.boards[b] ??= day;
-  for (const k of found.rows) {
-    const [b, entry, setting, harness] = k.split('\t');
-    ledger.rows.push([b, entry, setting || null, harness || null, day]);
+/** Live sync and --backfill use the same before/after comparison. Keep the old key for returning entries. */
+export function updateLedger(ledger: Ledger, prev: Snapshot, cur: Snapshot, day: string, parentRows?: Snapshot['annotated']) {
+  const known = new Map(ledger.rows.map(r => [rowKey(r[0], r[1], r[2], r[3]), r]));
+  const moved = rematches(prev, cur);
+  // Git log can interleave another branch between a commit and its child.
+  // Never stamp a reversed annotation if the child's rows equal its actual parent's.
+  const unchanged = new Set<string>();
+  if (parentRows?.size && isDeepStrictEqual(parentRows, cur.annotated)) {
+    const reverse = new Map<string, string>();
+    annotationMoves(cur, prev, reverse, new Set());
+    for (const original of reverse.values()) unchanged.add(original);
   }
+  const found = newPosts(prev, cur, { has: k => known.has(k) || unchanged.has(k) }, moved);
+  if (day <= ledger.since) return found;
+  const add = (k: string, first: string) => {
+    const [b, entry, setting, harness] = k.split('\t');
+    ledger.rows.push([b, entry, setting || null, harness || null, first]);
+  };
+  for (const [key, old] of moved) {
+    const first = known.get(old)?.[4];
+    const dest = known.get(key);
+    if (!first || (dest && dest[4] <= first)) continue;
+    if (dest) dest[4] = first;
+    else add(key, first);
+    ledger.updated = day;
+  }
+  for (const b of found.boards) ledger.boards[b] ??= day;
+  for (const k of found.rows) add(k, day);
+  if (found.rows.length || found.boards.length) ledger.updated = day;
+  return found;
 }
 
 const readCommitted = (rev: string, path: string) => JSON.parse(git('show', `${rev}:${path}`));
-const committedScores = (rev: string) => readScoresAt(rev, git) as unknown as Scores;
+const aliasesFile = 'data/board-aliases.json';
+function committedSnapshot(rev: string) {
+  // The earliest score revisions predate the board aliases.
+  const aliases = git('ls-tree', '--name-only', rev, '--', aliasesFile).trim() ? readCommitted(rev, aliasesFile).boards : {};
+  return snapshot(readScoresAt(rev, git) as unknown as Scores, readCommitted(rev, 'data/models.json'), aliases);
+}
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dry = process.argv.includes('--dry');
-  const working = snapshot(readScores() as unknown as Scores, readJson(dataPath('models.json')));
+  const aliases = dataPath('board-aliases.json');
+  const working = snapshot(readScores() as unknown as Scores, readJson(dataPath('models.json')),
+    existsSync(aliases) ? readJson<{ boards: BoardAliases }>(aliases).boards : {});
   let ledger: Ledger;
   let head: Snapshot | null = null;
   try {
-    head = snapshot(committedScores('HEAD'), readCommitted('HEAD', 'data/models.json'));
+    head = committedSnapshot('HEAD');
   } catch {
     console.log('No committed scores file to compare with: nothing to stamp.');
   }
 
   if (process.argv.includes('--backfill') || !existsSync(OUT)) {
     // oldest first: each version against the one before it, dated by its commit
-    const commits = git('log', '--reverse', '--format=%H %cd', '--date=short', '--', STORE_FILE, ROWS_DIR)
+    const commits = git('log', '--reverse', '--format=%H %cd %P', '--date=short', '--', STORE_FILE, ROWS_DIR)
       .trim()
       .split('\n')
       .filter(Boolean)
-      .map((l) => ({ sha: l.split(' ')[0], date: l.split(' ')[1] }));
+      .map((l) => ({ sha: l.split(' ')[0], date: l.split(' ')[1], parent: l.split(' ')[2] }));
     if (!commits.length) throw new Error(`${STORE_FILE} has no git history`);
     ledger = { about: ABOUT, since: commits[0].date, updated: commits[0].date, boards: {}, columns: ['benchmark', 'entry', 'setting', 'harness', 'first'], rows: [] };
-    let prev = snapshot(committedScores(commits[0].sha), readCommitted(commits[0].sha, 'data/models.json'));
-    for (const c of commits.slice(1)) {
-      const cur = snapshot(committedScores(c.sha), readCommitted(c.sha, 'data/models.json'));
-      const known = new Set(ledger.rows.map((r) => rowKey(r[0], r[1], r[2], r[3])));
-      const found = newPosts(prev, cur, known);
-      // the first day counts as `since`: everything seen that day may be older
-      if (c.date > ledger.since) add(ledger, found, c.date);
+    let prev = committedSnapshot(commits[0].sha);
+    let earlier: Snapshot['annotated'] | undefined;
+    for (const [i, c] of commits.slice(1).entries()) {
+      const cur = committedSnapshot(c.sha);
+      const found = updateLedger(ledger, prev, cur, c.date, c.parent === commits[i - 1]?.sha ? earlier : undefined);
+      earlier = prev.annotated;
       console.log(`  ${c.date} ${c.sha.slice(0, 7)}: ${found.rows.length} new posts, ${found.boards.length} new boards${found.mass.length ? `, skipped board-wide changes: ${found.mass.slice(0, 6).join(', ')}${found.mass.length > 6 ? ' ...' : ''}` : ''}`);
       ledger.updated = c.date;
       prev = cur;
@@ -159,12 +323,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 
   // the working copy against the last commit: what today's sync added
   if (head) {
-    const known = new Set(ledger.rows.map((r) => rowKey(r[0], r[1], r[2], r[3])));
-    const found = newPosts(head, working, known);
     const day = today();
-    if (day > ledger.since) add(ledger, found, day);
+    const found = updateLedger(ledger, head, working, day);
     console.log(`  ${day} working copy: ${found.rows.length} new posts, ${found.boards.length} new boards${found.mass.length ? `, skipped board-wide changes: ${found.mass.join(', ')}` : ''}`);
-    if (found.rows.length || found.boards.length) ledger.updated = day;
   }
   if (dry) console.log(`Would write ${ledger.rows.length} rows and ${Object.keys(ledger.boards).length} boards.`);
   else {

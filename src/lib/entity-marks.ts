@@ -199,8 +199,10 @@ function resolveMakerLab(maker: string | null | undefined, ctx: EntityMarkContex
   return undefined;
 }
 
-function lookupProduct(raw: string, fromHarness: boolean, ctx: EntityMarkContext): Product | undefined {
-  return ctx.productIndex.byId.get(raw) ?? resolveProduct(ctx.productIndex, raw, { fromHarness });
+function lookupProduct(cand: Candidate, ctx: EntityMarkContext): Product | undefined {
+  const direct = ctx.productIndex.byId.get(cand.raw);
+  if (direct && (cand.role === 'product' || !direct.boardOnly)) return direct;
+  return resolveProduct(ctx.productIndex, cand.raw, { fromHarness: cand.role !== 'name' });
 }
 
 interface Candidate {
@@ -211,15 +213,19 @@ interface Candidate {
 function matchEntityMark(cand: Candidate, ctx: EntityMarkContext, benchmark?: string): EntityMarkSpec | undefined {
   const k = markKey(cand.raw);
   if (!k) return undefined;
-  const allowSpec = (spec: EntityMarkSpec | undefined) => (spec && (!spec.harnessOnly || cand.role !== 'name') ? spec : undefined);
+  const allowSpec = (spec: EntityMarkSpec | undefined) => {
+    if (!spec || (spec.harnessOnly && cand.role === 'name')) return undefined;
+    // Only the score resolver can identify a product restricted to specific board entries.
+    if (ctx.productIndex.byId.get(spec.id)?.boardOnly && cand.role !== 'product') return undefined;
+    return spec;
+  };
 
   // 1a. Exact entity id or normalized alias match
   const direct = allowSpec(ctx.entityById.get(cand.raw) ?? ctx.entityByKey.get(k));
   if (direct) return direct;
 
   // 1b. Canonical product lookup -> entity mark by product.id or product.harnessId
-  const fromHarness = cand.role !== 'name';
-  const prod = lookupProduct(cand.raw, fromHarness, ctx);
+  const prod = lookupProduct(cand, ctx);
   if (prod) {
     const byProd = allowSpec(
       ctx.entityById.get(prod.id) ??
@@ -251,8 +257,7 @@ function matchEntityMark(cand: Candidate, ctx: EntityMarkContext, benchmark?: st
 }
 
 function matchMakerLab(cand: Candidate, ctx: EntityMarkContext, benchmark?: string): string | undefined {
-  const fromHarness = cand.role !== 'name';
-  const prod = lookupProduct(cand.raw, fromHarness, ctx);
+  const prod = lookupProduct(cand, ctx);
   if (prod) {
     const lab = resolveMakerLab(prod.maker, ctx);
     if (lab) return lab;

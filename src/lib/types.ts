@@ -284,6 +284,10 @@ export interface Product {
   aliases: string[];
   /** Harness-only aliases that match when the string appears in the harness column alongside a model, but not bare unlisted names (e.g. "ChatGPT" in 2023 papers). */
   harnessAliases?: string[];
+  /** Exact unlisted names on specific boards. An absent harness matches only a row without a harness. */
+  boardAliases?: { benchmark: string; name: string; harness?: string }[];
+  /** Skip global name matching when the product name can also mean a model, method or unrelated service. */
+  boardOnly?: boolean;
   /** Lab id in data/labs.json when made by a tracked lab, otherwise company name. */
   maker: string;
   kind: ProductKind;

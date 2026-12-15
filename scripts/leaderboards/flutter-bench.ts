@@ -4,7 +4,12 @@ import type { BoardPart, BoardStat, Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { jsonAfter, tables, text } from '../lib/html.ts';
 import { checkedRows, guardFrontierSnapshot } from '../lib/boards/lb-w4-webb-snapshot.ts';
+import { checkFlutterBaseline, flutterSpread } from '../lib/boards/flutter-release.ts';
 
+const suite = 'flutterbench-baseline; adaptive-material-cupertino v1, add-genkit-cloud-run-endpoint v1, add-local-storage v1, add-localization v1, ' +
+  'add-routing-and-deep-links v1, add-unit-widget-integration-tests v1, add-web-support v1, app-with-rest-api v1, ' +
+  'firebase-authentication v1, firebase-storage v1, greenfield-fitness-app v1, ' +
+  'manage-state-with-provider v1, overflow-bug v1/v2, secure-token-storage v1';
 const feed = 'https://flutter.dev/flutterbench';
 const method = feed + '/methodology';
 const stats: Record<string, BoardStat> = {
@@ -13,6 +18,7 @@ const stats: Record<string, BoardStat> = {
   pass5Count: { name: 'Tasks passed five times', unit: 'count', better: 'higher' },
   avgScore: { name: 'Average result score', unit: '%', better: 'higher', note: '65% outcome and 35% quality.' },
   scoreSd: { name: 'Result score standard deviation', unit: '%' },
+  scoreCi95: { name: 'Result score 95% confidence interval half-width', unit: '%' },
   avgOutcome: { name: 'Average outcome', unit: '%', better: 'higher' },
   avgQuality: { name: 'Average quality', unit: '%', better: 'higher' },
   avgTokens: { name: 'Input and output tokens per task', unit: 'tokens', better: 'lower' },
@@ -31,7 +37,7 @@ type Run = {
   agent: string; model: string; reasoningEffort: string; variant: string; completedAt: string;
   metrics: {
     totalTasks: number; passedTaskCount: number; passAtKTaskCount: number; passRate: number; passAtKRate: number;
-    avgScore: number; scoreSd: number; avgOutcome: number; avgQuality: number; avgTokens: number; avgCost: number;
+    avgScore: number; scoreSd: number; scoreCi95?: number; avgOutcome: number; avgQuality: number; avgTokens: number; avgCost: number;
   };
   tasks: Task[];
 };
@@ -39,6 +45,7 @@ type Results = {
   schemaVersion: string;
   snapshot: {
     id: string; status: string; trialsPerTask: number;
+    environment: { flutterVersion: string; dartVersion: string; suiteVersion: string };
     scoring: { outcomeWeight: number; qualityWeight: number; passThreshold: number };
   };
   runs: Run[];
@@ -55,12 +62,16 @@ const board: Leaderboard = {
   async fetch() {
     const html = await fetchText(feed);
     const marker = '<!--@flutterbench_interactive data<{"rawResultsJson":';
+    if (html.split(marker).length !== 2) throw new Error('Ambiguous Flutter Bench snapshot');
     const { schemaVersion, snapshot, runs } = jsonAfter<Results>(html, marker);
     const { scoring, trialsPerTask } = snapshot;
     const [ranking, duplicate] = tables(html).filter(t => t[0]?.[1]?.text.startsWith('Pass@K (%)'));
     if (!ranking || duplicate || !ranking[0][2].text.startsWith('Pass^K (%)') ||
         !ranking[0][4].text.startsWith('Avg Total Tokens') || !ranking[0][5].text.startsWith('Avg Total Cost') ||
-        ranking.length !== runs.length + 1 || schemaVersion !== '1' || snapshot.id !== 'flutterbench-baseline-2026-12-08' ||
+        ranking.length !== runs.length + 1 || runs.length !== 22 || schemaVersion !== '1' ||
+        snapshot.id !== 'flutterbench-baseline-2026-12-11' ||
+        snapshot.environment?.suiteVersion !== suite || snapshot.environment.flutterVersion !== '3.50.0-0.1.pre' ||
+        snapshot.environment.dartVersion !== '3.14.0-315.1.beta' ||
         snapshot.status !== 'complete' || trialsPerTask !== 5 || scoring.passThreshold !== 1 ||
         scoring.outcomeWeight !== 0.65 || scoring.qualityWeight !== 0.35)
       throw new Error('Check Flutter Bench release and ranking');
@@ -80,12 +91,13 @@ const board: Leaderboard = {
       if (!r || extra || !effort || !name || !agent || r.variant !== 'baseline' ||
           !/^\d{4}-\d\d-\d\dT/.test(r.completedAt)) throw new Error('Unrecognized Flutter Bench run');
       const m = r.metrics;
+      const spread = flutterSpread(snapshot.id, ranking[0][3].text, m);
       const score = pct(m.passAtKRate);
       const full = pct(m.passRate);
       const totalTokens = Number(cells[4].text.replaceAll(',', ''));
       const totalCost = Number(cells[5].text.replace(/^\$/, ''));
       const displayed = cells.slice(1, 4).flatMap(c => [...c.text.matchAll(/(\d+(?:\.\d+)?)%/g)].map(x => +x[1]));
-      if (displayed.length !== 4 || [score, full, pct(m.avgScore), pct(m.scoreSd)].some((v, j) => Math.abs(v - displayed[j]) > 0.050001) ||
+      if (!Number.isFinite(totalCost) || !Number.isFinite(totalTokens) || displayed.length !== 4 || [score, full, pct(m.avgScore), pct(spread)].some((v, j) => Math.abs(v - displayed[j]) > 0.050001) ||
           Math.abs(totalCost - m.avgCost * 14) > 0.006 || Math.abs(totalTokens - m.avgTokens * 14) > 7 ||
           !Number.isFinite(m.avgCost) || m.avgCost < 0) throw new Error('Flutter Bench aggregate mismatch');
       const metrics: Record<string, number> = {
@@ -93,6 +105,7 @@ const board: Leaderboard = {
         avgScore: pct(m.avgScore), scoreSd: pct(m.scoreSd), avgOutcome: pct(m.avgOutcome), avgQuality: pct(m.avgQuality),
         avgTokens: m.avgTokens, totalTokens, totalCost,
       };
+      if (m.scoreCi95 !== undefined) metrics.scoreCi95 = pct(m.scoreCi95);
       const tasks = new Set(r.tasks.map(t => t.id));
       if (m.totalTasks !== 14 || r.tasks.length !== 14 || tasks.size !== 14 ||
           r.tasks.filter(t => t.metrics.passedAnyTrial).length !== m.passAtKTaskCount ||
@@ -100,9 +113,9 @@ const board: Leaderboard = {
           Math.abs(score - 100 * m.passAtKTaskCount / 14) > 0.005 ||
           Math.abs(full - 100 * m.passedTaskCount / 14) > 0.005) throw new Error('Incomplete Flutter Bench suite');
       for (const { id, category, version, metrics: t } of r.tasks) {
-        if (!baseline.has(id) || !/^[a-z][a-z0-9-]+$/.test(id) ||
+        if (!baseline.has(id) || category !== (id === 'greenfield-fitness-app' ? 'long_horizon' : 'short_horizon') || !/^[a-z][a-z0-9-]+$/.test(id) ||
             !(version === 'v1' || (version === 'v2' && id === 'overflow-bug')) ||
-            !['long_horizon', 'short_horizon'].includes(category) || t.trialCount !== trialsPerTask ||
+            !Number.isInteger(t.keptTrialCount) || t.trialCount !== trialsPerTask ||
             !(t.keptTrialCount > 0 && t.keptTrialCount <= trialsPerTask) || t.excludedFromTaskAverage !== false ||
             !Number.isInteger(t.passedTrialCount) || t.passedTrialCount > t.keptTrialCount ||
             t.passedAnyTrial !== (t.passedTrialCount > 0) || t.passedAllTrials !== (t.passedTrialCount === trialsPerTask))
@@ -129,6 +142,7 @@ const board: Leaderboard = {
       return { model: guardFrontierSnapshot(name), harness: agent, setting: effort, trials: trialsPerTask,
         date: r.completedAt.slice(0, 10), score, cost: m.avgCost, metrics };
     });
+    checkFlutterBaseline(snapshot.id, rows);
     board.parts = parts;
     board.stats = labels;
     return checkedRows(rows, 22, 'Flutter Bench');

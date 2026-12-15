@@ -141,6 +141,7 @@ export interface ProductIndex {
   byId: Map<string, Product>;
   byNameKey: Map<string, Product>;
   byHarnessKey: Map<string, Product>;
+  byBoardRow: Map<string, Product>;
 }
 
 /** Build normalized lookup maps for both unlisted entry names and harness column labels. */
@@ -148,8 +149,15 @@ export function buildProductIndex(products: Product[]): ProductIndex {
   const byId = new Map<string, Product>();
   const byNameKey = new Map<string, Product>();
   const byHarnessKey = new Map<string, Product>();
+  const byBoardRow = new Map<string, Product>();
   for (const p of products) {
     byId.set(p.id, p);
+    for (const alias of p.boardAliases ?? []) {
+      const key = JSON.stringify([alias.benchmark, alias.name, alias.harness ?? null]);
+      if (byBoardRow.has(key)) throw new Error('Duplicate board product alias ' + key);
+      byBoardRow.set(key, p);
+    }
+    if (p.boardOnly) continue;
     for (const raw of [p.id, p.name, ...p.aliases]) {
       const k = productKey(raw);
       if (!k) continue;
@@ -161,7 +169,7 @@ export function buildProductIndex(products: Product[]): ProductIndex {
       if (k && !byHarnessKey.has(k)) byHarnessKey.set(k, p);
     }
   }
-  return { byId, byNameKey, byHarnessKey };
+  return { byId, byNameKey, byHarnessKey, byBoardRow };
 }
 
 /** True when a board is a Kaggle competition leaderboard whose unlisted rows are competitor usernames. */
@@ -278,6 +286,9 @@ export function productForRow(
     if (row.harness && /^web[- ]based products$/i.test(row.harness.trim()) && /^doubao/i.test(row.name.trim())) {
       return index.byId.get('doubao');
     }
+    // Names such as AutoPresent can refer to a hosted product on one board and a research project elsewhere.
+    const exact = index.byBoardRow.get(JSON.stringify([row.benchmark, row.name, row.harness ?? null]));
+    if (exact) return exact;
     const byN = resolveProduct(index, row.name, { fromHarness: false, benchmark: row.benchmark });
     if (byN) return byN;
   }
