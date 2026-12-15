@@ -31,12 +31,14 @@ import {
   buildLabIndex,
   classifyEntryKind,
   hkey,
+  isDedicatedHarnessBenchmark,
   isIsolatedEntryKind,
   isModelRankableBenchmark,
   resolveHarness,
   type EntryKind,
   type EntryKindContext,
 } from './entry-kind.ts';
+import { dedicatedHarnessSystem, entryDedupKey, formatEntryLabel } from './board-entries.ts';
 
 export const labs = labsJson as Lab[];
 export const models = modelsJson as Model[];
@@ -227,7 +229,8 @@ export type EntryView = 'every' | 'models' | 'same' | 'products';
 export function inEntryView(s: Pick<Score, 'benchmark' | 'model' | 'harness' | 'info' | 'system' | 'product'>, view: EntryView): boolean {
   if (view === 'every') return true;
   if (view === 'products') return Boolean(s.product);
-  if (!s.model || s.system || isIsolatedEntry(s.benchmark, s.model, s.harness, s.info)) return false;
+  const dedicated = isDedicatedHarnessBenchmark(benchById.get(s.benchmark));
+  if (!s.model || (!dedicated && s.system) || isIsolatedEntry(s.benchmark, s.model, s.harness, s.info)) return false;
   return view === 'models' || entryKind(s.benchmark, s.model, s.harness, s.info) === 'model';
 }
 
@@ -238,13 +241,19 @@ export function inEntryView(s: Pick<Score, 'benchmark' | 'model' | 'harness' | '
  * deep research) so we don't duplicate its name.
  */
 function systemOf(benchmark: string, model: string, harness: string | null | undefined, info?: ScoreInfo): string | undefined {
+  const m = modelById.get(model);
+  const dedSys = dedicatedHarnessSystem(
+    benchById.get(benchmark),
+    harness,
+    m ? [m.name, m.id, ...(m.aliases ?? []), m.epoch] : [model],
+  );
+  if (dedSys) return dedSys;
   const kind = entryKind(benchmark, model, harness, info);
   if (kind === 'model' || (kind === 'lab' && LAB_AGENT_IS_MODEL)) return undefined;
   const h = harness?.trim();
   if (kind === 'blend') return h || 'Several models';
   if (kind === 'product') {
     if (!h) return undefined;
-    const m = modelById.get(model);
     if (m && [m.name, m.id, ...(m.aliases ?? [])].some((n) => hkey(n) === hkey(h))) return undefined;
     return h;
   }
@@ -299,12 +308,9 @@ export const leaderboardScores: Score[] = boardRuns.filter((s) => !isIsolatedEnt
 export const systemScores: Score[] = boardRuns.filter((s) => isIsolatedEntry(s.benchmark, s.model, s.harness, s.info));
 
 const nameOf = (id: string) => (id.startsWith('~') ? id.slice(1) : (modelById.get(id)?.name ?? id));
-/** How a board entry reads: "Arca + GPT-6 Astra", "LemonHarness (Gemini 3.1 Pro + GPT-5.3 Codex)", or the model. */
+/** How a board entry reads: "Arca + GPT-6 Astra", "ZCode (Five-model average)", or the model. */
 export function entryLabel(s: Pick<Score, 'model' | 'name' | 'system' | 'info'>): string {
-  const own = s.model ? nameOf(s.model) : (s.name ?? '');
-  const blend = s.info?.models && s.info.models.length > 1 ? s.info.models.map(nameOf).join(' + ') : undefined;
-  if (blend) return s.system && s.system !== 'Several models' ? `${s.system} (${blend})` : blend;
-  return s.system ? `${s.system} + ${own}` : own;
+  return formatEntryLabel(s, nameOf);
 }
 
 /**
@@ -314,6 +320,7 @@ export function entryLabel(s: Pick<Score, 'model' | 'name' | 'system' | 'info'>)
 export const unlistedScores: Score[] = (lb.others ?? []).map(([benchmark, name, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
   const info = withInterval(value, metrics, rowInfo);
   const board = lb.boards[benchmark];
+  const system = dedicatedHarnessSystem(benchById.get(benchmark), harness, [name]);
   const prod = productForRow(productIndex, { benchmark, model: '', name, harness }, board);
   const prodObs = prod ? observedProductDate({ model: '', date, info }, board) : undefined;
   return {
@@ -329,6 +336,7 @@ export const unlistedScores: Score[] = (lb.others ?? []).map(([benchmark, name, 
     tokens: tokens ?? null,
     ...(metrics ? { metrics } : {}),
     ...(info ? { info } : {}),
+    ...(system ? { system } : {}),
     ...(prod ? { product: prod.id, productRunDate: prodObs?.approx ? null : (prodObs?.date ?? null) } : {}),
     source: 'leaderboard' as const,
   };
@@ -553,12 +561,11 @@ const better = (b: Benchmark) => (b.better === 'lower' ? -1 : 1);
  * Best score per model, best first. Settings and harnesses of one model compete; the best one stays. A system entry
  * (an agent built around the model, or a blend) is its own entry, so it never takes the model's place.
  */
-export function bestPerModel(scores: Score[], b: Benchmark): Score[] {
+export function bestPerModel(scores: Score[], b: Benchmark, opts?: { byModel?: boolean }): Score[] {
   const top = new Map<string, Score>();
   const sign = better(b);
   for (const s of scores) {
-    // an unlisted entry has no model id, so its board name keys it
-    const k = (s.model || `~${s.name}`) + (s.system ? `|${s.system}|${(s.info?.models ?? []).join('+')}` : '');
+    const k = entryDedupKey(s, b, opts);
     const cur = top.get(k);
     if (!cur || sign * s.value > sign * cur.value) top.set(k, s);
   }
@@ -661,7 +668,8 @@ export function benchSummary(id: string): BenchSummary {
   const first = cites[0]?.card.date;
   const last = cites.at(-1)?.card.date;
 
-  const leaderboardBoard = bestPerModel(lbByBench.get(id) ?? [], b);
+  const dedicated = isDedicatedHarnessBenchmark(b);
+  const leaderboardBoard = bestPerModel(lbByBench.get(id) ?? [], b, dedicated ? { byModel: true } : undefined);
   const epochBoard = bestPerModel(epochByBench.get(id) ?? [], b);
   const viaBoard = bestPerModel(viaByBench.get(id) ?? [], b);
   const cardBoard = bestPerModel(cardScoresByBench.get(id) ?? [], b);
@@ -701,10 +709,13 @@ export function benchSummary(id: string): BenchSummary {
   const unlisted = bestPerModel(unlistedByBench.get(id) ?? [], b);
   const productBoard = bestPerModel(productByBench.get(id) ?? [], b);
   const own = (x: Score) => entryKind(x.benchmark, x.model, x.harness, x.info) === 'model';
-  const sameBoard = boardSource === 'leaderboard' && board.some((x) => !own(x)) ? bestPerModel((lbByBench.get(id) ?? []).filter(own), b) : [];
+  const sameBoard = boardSource === 'leaderboard' && board.some((x) => !own(x)) ? bestPerModel((lbByBench.get(id) ?? []).filter(own), b, dedicated ? { byModel: true } : undefined) : [];
   const sameHarness = sameBoard.length ? sameBoard : undefined;
   const shownSource = boardSource ?? (unlisted.length || systems.length ? 'leaderboard' : null);
-  const shown = shownSource === 'leaderboard' && (unlisted.length || systems.length) ? bestPerModel([...board, ...systems, ...unlisted], b) : board;
+  const shown =
+    shownSource === 'leaderboard' && (dedicated || unlisted.length || systems.length)
+      ? bestPerModel([...(dedicated ? (lbByBench.get(id) ?? []) : board), ...systems, ...unlisted], b)
+      : board;
 
   // frontier: only for percent scores, where card and Epoch numbers share a scale
   const pct = (b.unit ?? '%') === '%';

@@ -101,7 +101,7 @@ export const ENTITY_MARKS: readonly EntityMarkSpec[] = [
   {"id":"hermes-agent","name":"Hermes Agent","kind":"mono","file":"hermes-agent.svg","aliases":[]},
   {"id":"hey-momo","name":"Hey Momo","kind":"color","file":"hey-momo-color.svg","aliases":[],"rounded":true},
   {"id":"inspect-ai","name":"Inspect AI","kind":"mono","file":"inspect-ai.svg","aliases":["Inspect","Inspect Evals","Inspect ReAct","AISI Inspect","UK AISI Inspect"]},
-  {"id":"instinct","name":"Instinct","kind":"mono","file":"instinct.svg","aliases":[]},
+  {"id":"instinct","name":"Instinct","kind":"mono","file":"instinct.svg","aliases":[],"harnessOnly":true},
   {"id":"joycode","name":"JoyCode","kind":"color","file":"joycode-color.svg","aliases":[],"rounded":true},
   {"id":"julius","name":"Julius","kind":"color","file":"julius-color.svg","aliases":[],"rounded":true},
   {"id":"junie","name":"Junie","kind":"color","file":"junie-color.svg","aliases":["Junie CLI","Junie CLI* 1512.1","JetBrains Junie"]},

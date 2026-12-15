@@ -305,10 +305,12 @@ test('live ENTITY_MARKS covers 100% of data/products.json and all branded data/h
   assert.equal(resolveEntityMark({ harness: 'metr-react', name: 'METR ReAct' }, ctx).entityId, 'metr');
   assert.equal(resolveEntityMark({ harness: 'deepagents', name: 'DeepAgents' }, ctx).entityId, 'langchain');
 
-  // harnessOnly guard: Pi resolves as harness/system, never as bare unlisted model name
+  // harnessOnly guard: Pi and Instinct never match bare unlisted model names (guards instinct-next-edit)
   assert.equal(resolveEntityMark({ harness: 'pi', name: 'Pi' }, ctx).entityId, 'pi');
   assert.equal(resolveEntityMark({ system: 'Pi' }, ctx).entityId, 'pi');
   assert.equal(resolveEntityMark({ name: 'Pi' }, ctx).source, 'initial');
+  assert.equal(resolveEntityMark({ product: 'instinct', name: 'Instinct' }, ctx).entityId, 'instinct');
+  assert.equal(resolveEntityMark({ name: 'Instinct' }, ctx).source, 'initial');
 
   // Bare "Muse" on non-personal-agent boards never false-matches Meta AI, while product="meta-muse" does
   assert.equal(resolveEntityMark({ name: 'mUSE' }, ctx).source, 'initial');
