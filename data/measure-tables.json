@@ -1173375,5 +1173375,6284 @@
         }
       ]
     }
+  ],
+  "carla-env-sinatras": [
+    {
+      "key": "maze",
+      "title": "Maze navigation · Distance toward the goal",
+      "source": "https://publish-01.obsidian.md/access/3505afb7a78ee854f375fde4d237dd9f/CarlaEnv-assets/carla-env-maze-results.png",
+      "locator": "CARLA Maze Navigation, six labeled callouts in the enlarged view of the first 70 meters.",
+      "retrieved": "2026-12-15",
+      "condition": "The publisher reports distance gained toward the goal on a 153-meter maze. The six labels identify the models without a dated checkpoint.",
+      "note": "The maze is one of the 19 environment tasks. The chart gives neither a course completion score nor an overall environment score.",
+      "columns": [
+        {
+          "name": "Distance gained",
+          "definition": "Meters gained toward the goal on the maze task.",
+          "unit": "m",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1-mini",
+          "setting": "Maze navigation",
+          "model": "gpt-4-1-mini",
+          "values": [
+            4.1
+          ]
+        },
+        {
+          "label": "GPT-5-mini",
+          "setting": "Maze navigation",
+          "model": "gpt-5-mini",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.5",
+          "setting": "Maze navigation",
+          "model": "claude-sonnet-4-5",
+          "values": [
+            33
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "setting": "Maze navigation",
+          "model": "claude-opus-4-5",
+          "values": [
+            43.2
+          ]
+        },
+        {
+          "label": "Qwen3-max",
+          "setting": "Maze navigation",
+          "model": "qwen3-max",
+          "values": [
+            57.6
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "setting": "Maze navigation",
+          "model": "gpt-5-2",
+          "values": [
+            62.7
+          ]
+        }
+      ]
+    }
+  ],
+  "dialfred": [
+    {
+      "key": "baselines",
+      "title": "Baselines · Seen and unseen validation",
+      "source": "https://arxiv.org/pdf/2202.13330v2#page=6",
+      "locator": "Page 6, Table I and Section V.",
+      "retrieved": "2026-12-13",
+      "condition": "The performer is an Episodic Transformer. The authors fine-tune the reinforcement learning questioner on the seen validation split. They report both validation splits separately.",
+      "note": "MC denotes model confusion. Questions measure interaction cost.",
+      "columns": [
+        {
+          "name": "Seen SR",
+          "definition": "Success rate for seen validation environments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR",
+          "definition": "Success rate for unseen validation environments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen PWSR",
+          "definition": "Path-weighted success rate for seen validation environments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen PWSR",
+          "definition": "Path-weighted success rate for unseen validation environments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Questions",
+          "definition": "Reported number of questions asked by the questioner.",
+          "unit": "questions",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Episodic Transformer",
+          "setting": "Instruction only",
+          "values": [
+            25.4,
+            18.3,
+            18.4,
+            11.4,
+            0
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "All QAs",
+          "values": [
+            43.4,
+            32,
+            31.2,
+            19.9,
+            3.24
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "Random QA",
+          "values": [
+            39.9,
+            27.9,
+            28.4,
+            17.3,
+            0.81
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "Random MC",
+          "values": [
+            46.6,
+            29.5,
+            35.5,
+            18.7,
+            0.52
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL begin",
+          "values": [
+            47.3,
+            32.7,
+            33.5,
+            20.1,
+            0.37
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL anytime",
+          "values": [
+            47.8,
+            33.6,
+            34.2,
+            20.4,
+            0.71
+          ]
+        }
+      ]
+    },
+    {
+      "key": "timing",
+      "title": "Question timing · Seen and unseen validation",
+      "source": "https://arxiv.org/pdf/2202.13330v2#page=6",
+      "locator": "Page 6, Table III and Section V.",
+      "retrieved": "2026-12-13",
+      "condition": "The performer is an Episodic Transformer. The authors fine-tune the reinforcement learning questioner on the seen validation split. They report both validation splits separately.",
+      "note": "Fixed 5 repeats RL anytime in Table I. Fixed 1 also changes the reward setting. MC denotes model confusion.",
+      "columns": [
+        {
+          "name": "Seen SR",
+          "definition": "Success rate for seen validation environments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR",
+          "definition": "Success rate for unseen validation environments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen PWSR",
+          "definition": "Path-weighted success rate for seen validation environments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen PWSR",
+          "definition": "Path-weighted success rate for unseen validation environments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Questions",
+          "definition": "Reported number of questions asked by the questioner.",
+          "unit": "questions",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL anytime (Fixed 1)",
+          "values": [
+            51.9,
+            34.7,
+            36.3,
+            21.2,
+            21.39
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL anytime (Fixed 5)",
+          "values": [
+            47.8,
+            33.6,
+            34.2,
+            20.4,
+            0.71
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL anytime (Fixed 10)",
+          "values": [
+            46.3,
+            32.4,
+            32.7,
+            19.9,
+            0.36
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL anytime (MC)",
+          "values": [
+            47.1,
+            33,
+            33.3,
+            20.4,
+            0.31
+          ]
+        }
+      ]
+    },
+    {
+      "key": "oracle",
+      "title": "Unseen validation · Oracle response ablation",
+      "source": "https://arxiv.org/pdf/2202.13330v2#page=6",
+      "locator": "Page 6, Table II. The last three columns use the printed 0–1 scale.",
+      "retrieved": "2026-12-13",
+      "condition": "For each perturbation, the authors withhold half of the answers for one question type. The unperturbed rows follow Table II directly.",
+      "note": "The Random row reports 28.4 and 17.3. Table I gives Random QA 27.9 and 17.3 for the unseen split. The two tables remain separate.",
+      "columns": [
+        {
+          "name": "Unseen SR",
+          "definition": "Task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen PWSR",
+          "definition": "Path-weighted success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Questions",
+          "definition": "Number of questions asked.",
+          "unit": "questions",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Location",
+          "definition": "Share of questions about location.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Appearance",
+          "definition": "Share of questions about appearance.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Direction",
+          "definition": "Share of questions about direction.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL anytime",
+          "values": [
+            33.6,
+            20.4,
+            0.71,
+            0.65,
+            0.14,
+            0.21
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL Loc perturb",
+          "values": [
+            32.2,
+            19.8,
+            0.66,
+            0.47,
+            0.15,
+            0.38
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL App perturb",
+          "values": [
+            32.4,
+            19.9,
+            0.4,
+            0.92,
+            0.04,
+            0.04
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "RL Dir perturb",
+          "values": [
+            33,
+            20.4,
+            0.61,
+            0.51,
+            0.45,
+            0.04
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "Random",
+          "values": [
+            28.4,
+            17.3,
+            0.81,
+            0.36,
+            0.31,
+            0.33
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "Random Loc perturb",
+          "values": [
+            26,
+            16,
+            0.81,
+            0.36,
+            0.31,
+            0.33
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "Random App perturb",
+          "values": [
+            26.1,
+            16.1,
+            0.81,
+            0.36,
+            0.31,
+            0.33
+          ]
+        },
+        {
+          "label": "Episodic Transformer",
+          "setting": "Random Dir perturb",
+          "values": [
+            26.2,
+            15.8,
+            0.81,
+            0.36,
+            0.31,
+            0.33
+          ]
+        }
+      ]
+    }
+  ],
+  "gemini-robotics-generalization-google": [
+    {
+      "key": "instruction-progress",
+      "title": "Instruction generalization · progress",
+      "source": "https://arxiv.org/pdf/2503.20020v1#page=19",
+      "locator": "Page 19, Figure 21, instruction panel. The legend gives the top-to-bottom order.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluate generalization on the 85-task suite. The printed bars give partial progress for each condition on a 0–1 scale.",
+      "note": "The first two values are the authors’ panel averages. The instruction and visual panels share their in-distribution baseline. The authors reimplemented π0 on their own training mixture.",
+      "columns": [
+        {
+          "name": "In-distribution avg.",
+          "definition": "Progress for in-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Out-of-distribution avg.",
+          "definition": "Progress for out-of-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rephrasing",
+          "definition": "Progress for rephrasing examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Typo",
+          "definition": "Progress for typo examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New language",
+          "definition": "Progress for new language examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Descriptive",
+          "definition": "Progress for descriptive examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Robotics",
+          "model": "gemini-robotics",
+          "values": [
+            0.88,
+            0.65,
+            0.79,
+            0.54,
+            0.68,
+            0.61
+          ]
+        },
+        {
+          "label": "π0 re-implement",
+          "values": [
+            0.33,
+            0.32,
+            0.5,
+            0.44,
+            0.04,
+            0.25
+          ]
+        },
+        {
+          "label": "Multi-task diffusion",
+          "values": [
+            0.55,
+            0.34,
+            0.61,
+            0.36,
+            0.12,
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "visual-progress",
+      "title": "Visual generalization · progress",
+      "source": "https://arxiv.org/pdf/2503.20020v1#page=19",
+      "locator": "Page 19, Figure 21, visual panel. The legend gives the top-to-bottom order.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluate generalization on the 85-task suite. The printed bars give partial progress for each condition on a 0–1 scale.",
+      "note": "The first two values are the authors’ panel averages. The instruction and visual panels share their in-distribution baseline. The authors reimplemented π0 on their own training mixture.",
+      "columns": [
+        {
+          "name": "In-distribution avg.",
+          "definition": "Progress for in-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Out-of-distribution avg.",
+          "definition": "Progress for out-of-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Distractors",
+          "definition": "Progress for distractors examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New background",
+          "definition": "Progress for new background examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lighting",
+          "definition": "Progress for lighting examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Robotics",
+          "model": "gemini-robotics",
+          "values": [
+            0.88,
+            0.75,
+            0.77,
+            0.75,
+            0.71
+          ]
+        },
+        {
+          "label": "π0 re-implement",
+          "values": [
+            0.33,
+            0.36,
+            0.5,
+            0.32,
+            0.14
+          ]
+        },
+        {
+          "label": "Multi-task diffusion",
+          "values": [
+            0.55,
+            0.34,
+            0.29,
+            0.29,
+            0.46
+          ]
+        }
+      ]
+    },
+    {
+      "key": "action-progress",
+      "title": "Action generalization · progress",
+      "source": "https://arxiv.org/pdf/2503.20020v1#page=19",
+      "locator": "Page 19, Figure 21, action panel. The legend gives the top-to-bottom order.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluate generalization on the 85-task suite. The printed bars give partial progress for each condition on a 0–1 scale.",
+      "note": "The first two values are the authors’ panel averages. The instruction and visual panels share their in-distribution baseline. The authors reimplemented π0 on their own training mixture.",
+      "columns": [
+        {
+          "name": "In-distribution avg.",
+          "definition": "Progress for in-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Out-of-distribution avg.",
+          "definition": "Progress for out-of-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New object instance",
+          "definition": "Progress for new object instance examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different position",
+          "definition": "Progress for different position examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Robotics",
+          "model": "gemini-robotics",
+          "values": [
+            0.69,
+            0.6,
+            0.39,
+            0.88
+          ]
+        },
+        {
+          "label": "π0 re-implement",
+          "values": [
+            0.31,
+            0.11,
+            0.04,
+            0.22
+          ]
+        },
+        {
+          "label": "Multi-task diffusion",
+          "values": [
+            0.32,
+            0.26,
+            0.21,
+            0.33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "instruction-success",
+      "title": "Instruction generalization · success",
+      "source": "https://arxiv.org/pdf/2503.20020v1#page=53",
+      "locator": "Page 53, Figure 40, instruction panel. The legend gives the top-to-bottom order.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluate generalization on the 85-task suite. The printed bars give task success rates for each condition on a 0–1 scale.",
+      "note": "The first two values are the authors’ panel averages. The instruction and visual panels share their in-distribution baseline. The authors reimplemented π0 on their own training mixture.",
+      "columns": [
+        {
+          "name": "In-distribution avg.",
+          "definition": "Success for in-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Out-of-distribution avg.",
+          "definition": "Success for out-of-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rephrasing",
+          "definition": "Success for rephrasing examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Typo",
+          "definition": "Success for typo examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New language",
+          "definition": "Success for new language examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Descriptive",
+          "definition": "Success for descriptive examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Robotics",
+          "model": "gemini-robotics",
+          "values": [
+            0.79,
+            0.39,
+            0.57,
+            0.14,
+            0.43,
+            0.43
+          ]
+        },
+        {
+          "label": "π0 re-implement",
+          "values": [
+            0.08,
+            0.11,
+            0.14,
+            0.12,
+            0,
+            0.14
+          ]
+        },
+        {
+          "label": "Multi-task diffusion",
+          "values": [
+            0.5,
+            0.19,
+            0.43,
+            0.14,
+            0,
+            0.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "visual-success",
+      "title": "Visual generalization · success",
+      "source": "https://arxiv.org/pdf/2503.20020v1#page=53",
+      "locator": "Page 53, Figure 40, visual panel. The legend gives the top-to-bottom order.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluate generalization on the 85-task suite. The printed bars give task success rates for each condition on a 0–1 scale.",
+      "note": "The first two values are the authors’ panel averages. The instruction and visual panels share their in-distribution baseline. The authors reimplemented π0 on their own training mixture.",
+      "columns": [
+        {
+          "name": "In-distribution avg.",
+          "definition": "Success for in-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Out-of-distribution avg.",
+          "definition": "Success for out-of-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Distractors",
+          "definition": "Success for distractors examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New background",
+          "definition": "Success for new background examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lighting",
+          "definition": "Success for lighting examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Robotics",
+          "model": "gemini-robotics",
+          "values": [
+            0.79,
+            0.5,
+            0.42,
+            0.57,
+            0.57
+          ]
+        },
+        {
+          "label": "π0 re-implement",
+          "values": [
+            0.08,
+            0.08,
+            0.08,
+            0.14,
+            0
+          ]
+        },
+        {
+          "label": "Multi-task diffusion",
+          "values": [
+            0.5,
+            0.23,
+            0.25,
+            0.14,
+            0.29
+          ]
+        }
+      ]
+    },
+    {
+      "key": "action-success",
+      "title": "Action generalization · success",
+      "source": "https://arxiv.org/pdf/2503.20020v1#page=53",
+      "locator": "Page 53, Figure 40, action panel. The legend gives the top-to-bottom order.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluate generalization on the 85-task suite. The printed bars give task success rates for each condition on a 0–1 scale.",
+      "note": "The first two values are the authors’ panel averages. The instruction and visual panels share their in-distribution baseline. The authors reimplemented π0 on their own training mixture.",
+      "columns": [
+        {
+          "name": "In-distribution avg.",
+          "definition": "Success for in-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Out-of-distribution avg.",
+          "definition": "Success for out-of-distribution examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New object instance",
+          "definition": "Success for new object instance examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different position",
+          "definition": "Success for different position examples.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Robotics",
+          "model": "gemini-robotics",
+          "values": [
+            0.67,
+            0.53,
+            0.29,
+            0.87
+          ]
+        },
+        {
+          "label": "π0 re-implement",
+          "values": [
+            0.22,
+            0.06,
+            0,
+            0.13
+          ]
+        },
+        {
+          "label": "Multi-task diffusion",
+          "values": [
+            0.3,
+            0.17,
+            0.14,
+            0.2
+          ]
+        }
+      ]
+    }
+  ],
+  "jacquard": [
+    {
+      "key": "jacquard-sgt",
+      "title": "Jacquard · Simulated grasp trials and rectangle accuracy",
+      "source": "https://arxiv.org/html/1803.11469v2#S5.T2",
+      "locator": "Table II, Jacquard columns. Sections V-A, V-B and V-C.",
+      "retrieved": "2026-12-14",
+      "condition": "The authors train an RGB-D variant of AlexNet on Cornell or Jacquard. They report results across five variants. The Jacquard training experiment uses five-fold cross-validation.",
+      "note": "Section V-B describes a 3,000-object subset and also calls the cross-dataset test the whole dataset. Section V-C ties the Jacquard baseline to the subset. The authors do not define the ± terms.",
+      "columns": [
+        {
+          "name": "Simulated trial",
+          "definition": "Fraction of predicted grasps that pass the simulated grasp trial, as a percentage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Simulated trial ±",
+          "definition": "Reported spread for Simulated trial.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rectangle",
+          "definition": "Prediction accuracy under the rectangle criterion on Jacquard.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rectangle ±",
+          "definition": "Reported spread for Rectangle.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AlexNet",
+          "setting": "Trained on Cornell",
+          "values": [
+            42.76,
+            0.91,
+            54.28,
+            1.22
+          ]
+        },
+        {
+          "label": "AlexNet",
+          "setting": "Trained on Jacquard",
+          "values": [
+            72.42,
+            0.8,
+            74.21,
+            0.71
+          ]
+        }
+      ]
+    }
+  ],
+  "kinebench": [
+    {
+      "key": "closed-loop",
+      "title": "Closed-loop success by evaluation suite",
+      "source": "https://arxiv.org/html/2607.19876v1#S4.T1",
+      "locator": "Table 1, both column groups. Sections 3.3 and 4.3–4.4.",
+      "retrieved": "2026-12-10",
+      "condition": "The authors evaluate video models with ManiSkill3. They vary the training data and optimization budget for Wan2.1 1.3B in Suite 3.",
+      "note": "The source repeats the Wan2.1 1.3B baseline in Suites 0 and 3. Blank cells indicate configurations the authors did not evaluate.",
+      "columns": [
+        {
+          "name": "Suite 0",
+          "definition": "Closed-loop success rate for the base task distribution.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Suite 1",
+          "definition": "Closed-loop success rate for transfer to other tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Suite 2 (Seen)",
+          "definition": "Closed-loop success rate for training visual assets.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Suite 2 (Unseen)",
+          "definition": "Closed-loop success rate for validation visual assets.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Suite 3",
+          "definition": "Closed-loop success rate for the scaling experiment.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Wan2.2 5B",
+          "setting": "7.5k",
+          "values": [
+            56.32,
+            11.9,
+            58,
+            55.5,
+            null
+          ]
+        },
+        {
+          "label": "CogVideoX 2B",
+          "setting": "7.5k",
+          "values": [
+            46.17,
+            57.78,
+            56.11,
+            51.67,
+            null
+          ]
+        },
+        {
+          "label": "Wan2.1 1.3B",
+          "setting": "7.5k",
+          "values": [
+            43.96,
+            20,
+            57.19,
+            52.83,
+            43.96
+          ]
+        },
+        {
+          "label": "Wan2.2 5B",
+          "setting": "LoRA 7.5k",
+          "values": [
+            19,
+            16.67,
+            25.33,
+            26.33,
+            null
+          ]
+        },
+        {
+          "label": "CogVideoX 5B",
+          "setting": "LoRA 7.5k",
+          "values": [
+            18.33,
+            3.81,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Wan2.6",
+          "setting": "API",
+          "values": [
+            14.08,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Hailuo-V2",
+          "setting": "API",
+          "values": [
+            6.56,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Wan2.1 1.3B",
+          "setting": "1.5k steps",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            44.83
+          ]
+        },
+        {
+          "label": "Wan2.1 1.3B",
+          "setting": "4.5k steps",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            47.88
+          ]
+        },
+        {
+          "label": "Wan2.1 1.3B",
+          "setting": "15k steps",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            73.33
+          ]
+        },
+        {
+          "label": "Wan2.1 1.3B",
+          "setting": "Scale 10 7.5k",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            53.67
+          ]
+        },
+        {
+          "label": "Wan2.1 1.3B",
+          "setting": "Scale 25 7.5k",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            52
+          ]
+        },
+        {
+          "label": "Wan2.1 1.3B",
+          "setting": "Scale 50 7.5k",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            51.17
+          ]
+        }
+      ]
+    }
+  ],
+  "lota-bench": [
+    {
+      "key": "planner-comparison",
+      "title": "Planning · ALFRED and WAH-NL",
+      "source": "https://arxiv.org/html/2402.08178v1#A4.T4",
+      "locator": "Appendix D, Table 4. Section 5.1 defines both metrics.",
+      "retrieved": "2026-12-13",
+      "condition": "ALFRED measures entire task completion. WAH-NL measures the mean share of subgoals completed per task. The authors score the two simulators separately.",
+      "note": "Table 4 specifies the text-davinci-003 version of GPT-3. It gives no dated revision for GPT-4 or GPT-3.5-Turbo.",
+      "columns": [
+        {
+          "name": "ALFRED",
+          "definition": "Task success rate on ALFRED.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "WAH-NL",
+          "definition": "Average subgoal success rate on WAH-NL.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3 (text-davinci-003)",
+          "values": [
+            21.36,
+            40.82
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            40.38,
+            34.17
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "values": [
+            10.58,
+            28.82
+          ]
+        }
+      ]
+    },
+    {
+      "key": "replanning",
+      "title": "ALFRED · Replanning",
+      "source": "https://arxiv.org/html/2402.08178v1#S6.T2",
+      "locator": "Table 2 and the ALFRED setup in Section 5.1.",
+      "retrieved": "2026-12-13",
+      "condition": "Both settings use the same 208-task sample from the seen validation split.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of tasks completed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Successful plans",
+          "definition": "Number of successful plans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Tasks",
+          "definition": "Number of tasks evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA 2 13B",
+          "setting": "Baseline",
+          "values": [
+            21.15,
+            44,
+            208
+          ]
+        },
+        {
+          "label": "LLaMA 2 13B",
+          "setting": "Replanning",
+          "values": [
+            17.79,
+            37,
+            208
+          ]
+        },
+        {
+          "label": "LLaMA 2 70B",
+          "setting": "Baseline",
+          "values": [
+            21.63,
+            45,
+            208
+          ]
+        },
+        {
+          "label": "LLaMA 2 70B",
+          "setting": "Replanning",
+          "values": [
+            24.04,
+            50,
+            208
+          ]
+        }
+      ]
+    },
+    {
+      "key": "alfred-transfer",
+      "title": "Planners fine-tuned on ALFRED",
+      "source": "https://arxiv.org/html/2402.08178v1#A7.T6",
+      "locator": "Appendix G, Table 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare LLaMA 1 planners after fine-tuning on ALFRED. Each change is relative to the corresponding baseline.",
+      "note": "The change columns retain the percentage-point differences printed in this table. No baseline was reconstructed from a difference.",
+      "columns": [
+        {
+          "name": "ALFRED seen",
+          "definition": "Task success rate on the ALFRED seen validation split.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ALFRED seen change",
+          "definition": "Change after fine-tuning, as printed.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ALFRED unseen",
+          "definition": "Task success rate on the ALFRED unseen validation split.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ALFRED unseen change",
+          "definition": "Change after fine-tuning, as printed.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "WAH-NL",
+          "definition": "Mean subgoal success rate on WAH-NL.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "WAH-NL change",
+          "definition": "Change after fine-tuning, as printed.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA 1 7B",
+          "setting": "Fine-tuned on ALFRED",
+          "values": [
+            32.21,
+            26.44,
+            37.39,
+            31.62,
+            3.7,
+            -24.95
+          ]
+        },
+        {
+          "label": "LLaMA 1 13B",
+          "setting": "Fine-tuned on ALFRED",
+          "values": [
+            42.79,
+            30.29,
+            45.05,
+            32.55,
+            2.28,
+            -21.42
+          ]
+        },
+        {
+          "label": "LLaMA 1 30B",
+          "setting": "Fine-tuned on ALFRED",
+          "values": [
+            57.69,
+            44.03,
+            60.08,
+            46.42,
+            10.38,
+            -21.84
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wah-nl-transfer",
+      "title": "Planners fine-tuned on WAH-NL",
+      "source": "https://arxiv.org/html/2402.08178v1#A7.T8",
+      "locator": "Appendix G, Table 8.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare LLaMA 1 planners after fine-tuning on WAH-NL. Each change is relative to the corresponding baseline.",
+      "note": "The change columns retain the percentage-point differences printed in this table. No baseline was reconstructed from a difference.",
+      "columns": [
+        {
+          "name": "WAH-NL",
+          "definition": "Mean subgoal success rate on WAH-NL.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "WAH-NL change",
+          "definition": "Change after fine-tuning, as printed.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA 1 7B",
+          "setting": "Fine-tuned on WAH-NL",
+          "values": [
+            21.36,
+            -7.34
+          ]
+        },
+        {
+          "label": "LLaMA 1 13B",
+          "setting": "Fine-tuned on WAH-NL",
+          "values": [
+            29.47,
+            5.77
+          ]
+        },
+        {
+          "label": "LLaMA 1 30B",
+          "setting": "Fine-tuned on WAH-NL",
+          "values": [
+            33.78,
+            1.56
+          ]
+        }
+      ]
+    },
+    {
+      "key": "task-counts",
+      "title": "ALFRED · Successful plans by task type",
+      "source": "https://arxiv.org/html/2402.08178v1#A7.T7",
+      "locator": "Appendix G, Table 7, six task rows.",
+      "retrieved": "2026-12-13",
+      "condition": "Each heading gives the number of seen validation examples in parentheses. The cells count successful plans.",
+      "note": "The six printed denominators sum to 205. The authors describe 208 examples in Section 5.1. These counts cover only the rows shown.",
+      "columns": [
+        {
+          "name": "Pick & Place (49)",
+          "definition": "Successful plans for Pick & Place.",
+          "unit": "plans",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stack & Place (33)",
+          "definition": "Successful plans for Stack & Place.",
+          "unit": "plans",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cool & Place (39)",
+          "definition": "Successful plans for Cool & Place.",
+          "unit": "plans",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean & Place (35)",
+          "definition": "Successful plans for Clean & Place.",
+          "unit": "plans",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Heat & Place (34)",
+          "definition": "Successful plans for Heat & Place.",
+          "unit": "plans",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Examine in Light (15)",
+          "definition": "Successful plans for Examine in Light.",
+          "unit": "plans",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA 1 7B",
+          "setting": "Baseline",
+          "values": [
+            3,
+            0,
+            4,
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "label": "LLaMA 1 13B",
+          "setting": "Baseline",
+          "values": [
+            6,
+            0,
+            6,
+            10,
+            1,
+            3
+          ]
+        },
+        {
+          "label": "LLaMA 1 30B",
+          "setting": "Baseline",
+          "values": [
+            4,
+            0,
+            6,
+            8,
+            7,
+            3
+          ]
+        },
+        {
+          "label": "LLaMA 1 7B",
+          "setting": "Fine-tuned on ALFRED",
+          "values": [
+            19,
+            11,
+            15,
+            6,
+            13,
+            3
+          ]
+        },
+        {
+          "label": "LLaMA 1 13B",
+          "setting": "Fine-tuned on ALFRED",
+          "values": [
+            28,
+            10,
+            22,
+            10,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "LLaMA 1 30B",
+          "setting": "Fine-tuned on ALFRED",
+          "values": [
+            28,
+            16,
+            26,
+            17,
+            24,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "full-validation",
+      "title": "ALFRED · Full validation splits",
+      "source": "https://arxiv.org/html/2402.08178v1#S5.SS2.p6",
+      "locator": "Section 5.2, paragraph beginning “Additionally”, immediately before the next subsection.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors test one LLaMA 2 planner on both full validation sets. Most other experiments use a smaller seen sample.",
+      "note": "The paragraph gives the model family and size. Appendix A lists both a base model and a chat model of this size.",
+      "columns": [
+        {
+          "name": "Seen",
+          "definition": "Task success over the full seen validation set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen",
+          "definition": "Task success over the full unseen validation set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA 2 13B",
+          "setting": "Full validation",
+          "values": [
+            17.82,
+            17.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wah-task-types",
+      "title": "WAH-NL · Selected task types",
+      "source": "https://arxiv.org/html/2402.08178v1#S5.SS2.p3",
+      "locator": "Section 5.2, task-type analysis ending with Put Fridge and Prepare Snack. Table 4 names the GPT-3 variant.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors give the highest and lowest task-type averages for their GPT-3 175B baseline.",
+      "columns": [
+        {
+          "name": "Put Fridge",
+          "definition": "Average subgoal success on Put Fridge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Snack",
+          "definition": "Average subgoal success on Prepare Snack.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3 (text-davinci-003)",
+          "setting": "175B baseline",
+          "values": [
+            54.5,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "semantic-sampling",
+      "title": "WAH-NL · Semantic similarity sampling",
+      "source": "https://arxiv.org/html/2402.08178v1#S6.SS1.p2",
+      "locator": "Section 6.1, result for LLaMA 1 65B alongside Figure 5.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors select five in-context examples by semantic similarity. The text specifies the result for the largest planner.",
+      "columns": [
+        {
+          "name": "Subgoal success",
+          "definition": "Mean subgoal success on WAH-NL.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA 1 65B",
+          "setting": "Semantic similarity · five examples",
+          "values": [
+            43.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "implementation",
+      "title": "WAH-NL · Skill selection implementations",
+      "source": "https://arxiv.org/html/2402.08178v1#A2.p1",
+      "locator": "Appendix B, final two sentences. Appendix A, Table 3 lists the models.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare two skill selection implementations on WAH-NL. Processing time covers the experiment.",
+      "note": "The prose says GPT-Neo 6B. The 6B entry under GPT Neo in Table 3 is EleutherAI/gpt-j-6b. The rows retain the authors’ wording without a model link.",
+      "columns": [
+        {
+          "name": "Subgoal success",
+          "definition": "Mean subgoal success on WAH-NL.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time",
+          "definition": "Reported processing time.",
+          "unit": "min",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-Neo 6B",
+          "setting": "SayCan",
+          "values": [
+            21.65,
+            1649.2
+          ]
+        },
+        {
+          "label": "GPT-Neo 6B",
+          "setting": "Guidance",
+          "values": [
+            24.8,
+            87.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "examples-after-tuning",
+      "title": "ALFRED · Examples after fine-tuning",
+      "source": "https://arxiv.org/html/2402.08178v1#A7.p2",
+      "locator": "Appendix G, second paragraph, example with six in-context demonstrations.",
+      "retrieved": "2026-12-13",
+      "condition": "The fine-tuned planner receives six examples during evaluation on unseen validation scenes. Table 6 reports a separate zero-example condition.",
+      "columns": [
+        {
+          "name": "Unseen",
+          "definition": "Task success on the unseen validation set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA 1 30B",
+          "setting": "Fine-tuned on ALFRED · six examples",
+          "values": [
+            44.59
+          ]
+        }
+      ]
+    },
+    {
+      "key": "alfred-failure-analysis",
+      "title": "ALFRED · Failure categories",
+      "source": "https://arxiv.org/html/2402.08178v1#S5.T1",
+      "locator": "Table 1 and Section 5.2, GPT-3 baseline failures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors give counts and shares among failures. The percentages use failures as their denominator.",
+      "note": "The percentages follow the source’s rounding. The table cannot supply a separate task success rate.",
+      "columns": [
+        {
+          "name": "Count",
+          "definition": "Failures in this category.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Share",
+          "definition": "Share of the reported failures.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3 (text-davinci-003)",
+          "setting": "Action planning failure",
+          "values": [
+            46,
+            28.4
+          ]
+        },
+        {
+          "label": "GPT-3 (text-davinci-003)",
+          "setting": "Object selection failure",
+          "values": [
+            51,
+            31.5
+          ]
+        },
+        {
+          "label": "GPT-3 (text-davinci-003)",
+          "setting": "Absence of visual grounding",
+          "values": [
+            21,
+            13
+          ]
+        },
+        {
+          "label": "GPT-3 (text-davinci-003)",
+          "setting": "Lack of physical understanding",
+          "values": [
+            15,
+            9.3
+          ]
+        },
+        {
+          "label": "GPT-3 (text-davinci-003)",
+          "setting": "Misunderstanding inst.",
+          "values": [
+            10,
+            6.2
+          ]
+        },
+        {
+          "label": "GPT-3 (text-davinci-003)",
+          "setting": "Ambiguous/incorrect inst.",
+          "values": [
+            19,
+            11.7
+          ]
+        }
+      ]
+    }
+  ],
+  "manipulationnet": [
+    {
+      "key": "preliminary-autonomous",
+      "title": "Preliminary task-specific baselines · Autonomous",
+      "source": "https://arxiv.org/pdf/2603.04363v1#page=22",
+      "locator": "Page 22, Figure 7, bars 2–6 from left to right. Section 2.5 distinguishes the task-specific methods.",
+      "retrieved": "2026-12-13",
+      "condition": "Each bar represents a separate autonomous baseline during the test period. The authors express scores as percentages of the maximum for each task.",
+      "note": "The chart names the tasks and control modes. It gives no common model identity or pooled autonomous score.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Percentage of the maximum task score, as labeled in Figure 7.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Autonomous baseline",
+          "setting": "Peg-in-Hole Assembly",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "Autonomous baseline",
+          "setting": "Cable Management",
+          "values": [
+            10
+          ]
+        },
+        {
+          "label": "Autonomous baseline",
+          "setting": "Grasping in Clutter",
+          "values": [
+            16
+          ]
+        },
+        {
+          "label": "Autonomous baseline",
+          "setting": "Block Arrangement",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "Autonomous baseline",
+          "setting": "Tabletop Manipulation",
+          "values": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "preliminary-teleop",
+      "title": "Peg-in-Hole Assembly · Teleoperation reference",
+      "source": "https://arxiv.org/pdf/2603.04363v1#page=22",
+      "locator": "Page 22, Figure 7, leftmost bar marked Teleop.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report the teleoperation reference for one task during the test period.",
+      "note": "The operator participates in this comparison. This value does not describe an autonomous baseline.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Percentage of the maximum task score under teleoperation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Teleoperation",
+          "setting": "Peg-in-Hole Assembly",
+          "values": [
+            100
+          ]
+        }
+      ]
+    }
+  ],
+  "maniskill": [
+    {
+      "key": "drawer-scaling",
+      "title": "OpenCabinetDrawer · Demonstration counts",
+      "source": "https://arxiv.org/pdf/2107.14483v5#page=8",
+      "locator": "Page 8, Table 2, single environment.",
+      "retrieved": "2026-12-13",
+      "condition": "Each cell gives average success over 100 evaluation trajectories on one fixed object. The authors vary both demonstration count and training duration.",
+      "columns": [
+        {
+          "name": "10 demos",
+          "definition": "Success rate with 10 demonstrations and 2000 gradient steps.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "30 demos",
+          "definition": "Success rate with 30 demonstrations and 4000 gradient steps.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "100 demos",
+          "definition": "Success rate with 100 demonstrations and 10000 gradient steps.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "300 demos",
+          "definition": "Success rate with 300 demonstrations and 20000 gradient steps.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "1000 demos",
+          "definition": "Success rate with 1000 demonstrations and 40000 gradient steps.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BC",
+          "setting": "PointNet",
+          "values": [
+            0.13,
+            0.23,
+            0.37,
+            0.68,
+            0.76
+          ]
+        },
+        {
+          "label": "BC",
+          "setting": "PointNet + Transformer",
+          "values": [
+            0.16,
+            0.35,
+            0.51,
+            0.85,
+            0.9
+          ]
+        },
+        {
+          "label": "BCQ",
+          "setting": "PointNet + Transformer",
+          "values": [
+            0.02,
+            0.05,
+            0.23,
+            0.45,
+            0.55
+          ]
+        },
+        {
+          "label": "TD3+BC",
+          "setting": "PointNet + Transformer",
+          "values": [
+            0.03,
+            0.13,
+            0.22,
+            0.31,
+            0.57
+          ]
+        }
+      ]
+    },
+    {
+      "key": "object-generalization",
+      "title": "Object generalization · Four manipulation tasks",
+      "source": "https://arxiv.org/pdf/2107.14483v5#page=9",
+      "locator": "Page 9, Table 3. Algorithm and architecture span two columns per setting.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare point-cloud methods over five runs. Each test mean covers ten environments for one task, with 50 evaluation trajectories per environment.",
+      "note": "SD denotes standard deviation. The four tasks have separate rates. This table covers the original ManiSkill benchmark.",
+      "columns": [
+        {
+          "name": "OpenCabinetDoor",
+          "definition": "Average success rate on OpenCabinetDoor.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OpenCabinetDoor SD",
+          "definition": "Standard deviation for OpenCabinetDoor.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "OpenCabinetDrawer",
+          "definition": "Average success rate on OpenCabinetDrawer.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OpenCabinetDrawer SD",
+          "definition": "Standard deviation for OpenCabinetDrawer.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PushChair",
+          "definition": "Average success rate on PushChair.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PushChair SD",
+          "definition": "Standard deviation for PushChair.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "MoveBucket",
+          "definition": "Average success rate on MoveBucket.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MoveBucket SD",
+          "definition": "Standard deviation for MoveBucket.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BC",
+          "setting": "PointNet · Training",
+          "values": [
+            0.18,
+            0.02,
+            0.24,
+            0.03,
+            0.11,
+            0.02,
+            0.03,
+            0.01
+          ]
+        },
+        {
+          "label": "BC",
+          "setting": "PointNet · Test",
+          "values": [
+            0.04,
+            0.03,
+            0.11,
+            0.03,
+            0.09,
+            0.02,
+            0.02,
+            0.01
+          ]
+        },
+        {
+          "label": "BC",
+          "setting": "PointNet + Transformer · Training",
+          "values": [
+            0.3,
+            0.06,
+            0.37,
+            0.06,
+            0.18,
+            0.02,
+            0.15,
+            0.01
+          ]
+        },
+        {
+          "label": "BC",
+          "setting": "PointNet + Transformer · Test",
+          "values": [
+            0.11,
+            0.02,
+            0.12,
+            0.02,
+            0.08,
+            0.01,
+            0.08,
+            0.01
+          ]
+        },
+        {
+          "label": "BCQ",
+          "setting": "PointNet + Transformer · Training",
+          "values": [
+            0.16,
+            0.02,
+            0.22,
+            0.04,
+            0.11,
+            0.01,
+            0.08,
+            0.01
+          ]
+        },
+        {
+          "label": "BCQ",
+          "setting": "PointNet + Transformer · Test",
+          "values": [
+            0.04,
+            0.02,
+            0.11,
+            0.03,
+            0.08,
+            0.01,
+            0.06,
+            0.01
+          ]
+        },
+        {
+          "label": "TD3+BC",
+          "setting": "PointNet + Transformer · Training",
+          "values": [
+            0.13,
+            0.03,
+            0.18,
+            0.02,
+            0.12,
+            0.02,
+            0.05,
+            0.01
+          ]
+        },
+        {
+          "label": "TD3+BC",
+          "setting": "PointNet + Transformer · Test",
+          "values": [
+            0.04,
+            0.02,
+            0.1,
+            0.02,
+            0.08,
+            0.01,
+            0.03,
+            0.01
+          ]
+        }
+      ]
+    },
+    {
+      "key": "drawer-cabinets",
+      "title": "OpenCabinetDrawer · Number of cabinets",
+      "source": "https://arxiv.org/pdf/2107.14483v5#page=21",
+      "locator": "Appendix C.2, Table 5 on page 21.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors train SAC from scratch with state observations. They report success by number of cabinets in the demonstration collection experiment.",
+      "columns": [
+        {
+          "name": "1 cabinet",
+          "definition": "Success rate for the training group of this size.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "5 cabinets",
+          "definition": "Success rate for the training group of this size.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "10 cabinets",
+          "definition": "Success rate for the training group of this size.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "20 cabinets",
+          "definition": "Success rate for the training group of this size.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAC",
+          "setting": "State observations",
+          "values": [
+            100,
+            82,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "drawer-alpha",
+      "title": "OpenCabinetDrawer · TD3+BC comparison",
+      "source": "https://arxiv.org/pdf/2107.14483v5#page=24",
+      "locator": "Appendix Table 9, page 24.",
+      "retrieved": "2026-12-13",
+      "condition": "The study uses one fixed environment and 300 demonstrations. An alpha of zero gives behavior cloning.",
+      "columns": [
+        {
+          "name": "α = 0.00",
+          "definition": "Success rate for the printed alpha setting.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "α = 0.02",
+          "definition": "Success rate for the printed alpha setting.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "α = 0.2",
+          "definition": "Success rate for the printed alpha setting.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "α = 2.5",
+          "definition": "Success rate for the printed alpha setting.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TD3+BC",
+          "values": [
+            0.85,
+            0.31,
+            0.01,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "nist-assembly-task-board-1": [
+    {
+      "key": "large-gear",
+      "title": "REASSEMBLE · Large gear on Task Board 1",
+      "source": "https://www.roboticsproceedings.org/rss21/p059.pdf#page=12",
+      "locator": "RSS 2025 paper 059, page 12, right column under Figure 11. Page 13 identifies NIST Board 1.",
+      "retrieved": "2026-12-15",
+      "condition": "The authors evaluate the learned Dynamic Movement Primitive (DMP) framework on the large gear. They repeat each action ten times.",
+      "note": "The authors say that every placement succeeded. The four action counts do not give whole-board reliability or completion time.",
+      "columns": [
+        {
+          "name": "Pick",
+          "definition": "Successful pick actions in ten attempts.",
+          "unit": "successes / 10",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Insert",
+          "definition": "Successful insert actions in ten attempts.",
+          "unit": "successes / 10",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Remove",
+          "definition": "Successful remove actions in ten attempts.",
+          "unit": "successes / 10",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Place",
+          "definition": "Successful place actions in ten attempts.",
+          "unit": "successes / 10",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "REASSEMBLE DMP framework",
+          "setting": "Large gear · physical tests",
+          "values": [
+            8,
+            7,
+            8,
+            10
+          ]
+        }
+      ]
+    }
+  ],
+  "nuplan-closed-loop-planning-benchmark": [
+    {
+      "key": "val14",
+      "title": "nuPlan · Val14 validation",
+      "source": "https://proceedings.mlr.press/v229/dauner23a/dauner23a.pdf#page=6",
+      "locator": "Dauner et al., CoRL 2023, Table 2, PDF page 6. Section 3.1 defines the score scale.",
+      "retrieved": "2026-12-15",
+      "condition": "Val14 is the authors’ validation selection. Traffic can react to the planner or follow its recorded path. Both closed-loop scores use a 0–100 scale.",
+      "note": "PDM-Hybrid* uses a graph representation and was the challenge entry. PDM-Hybrid uses a centerline. The log replay is a reference and is omitted.",
+      "columns": [
+        {
+          "name": "CLS-R",
+          "definition": "Closed-loop score with reactive traffic.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLS-NR",
+          "definition": "Closed-loop score with nonreactive traffic.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OLS",
+          "definition": "Separate open-loop score for the same planner.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Time",
+          "definition": "Runtime in milliseconds.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Urban Driver",
+          "setting": "Polygon · Val14",
+          "values": [
+            50,
+            53,
+            82,
+            64
+          ]
+        },
+        {
+          "label": "GC-PGP",
+          "setting": "Graph · Val14",
+          "values": [
+            55,
+            59,
+            83,
+            100
+          ]
+        },
+        {
+          "label": "PlanCNN",
+          "setting": "Raster · Val14",
+          "values": [
+            72,
+            73,
+            64,
+            43
+          ]
+        },
+        {
+          "label": "IDM",
+          "setting": "Centerline · Val14",
+          "values": [
+            77,
+            76,
+            38,
+            27
+          ]
+        },
+        {
+          "label": "PDM-Open",
+          "setting": "Centerline · Val14",
+          "values": [
+            54,
+            50,
+            86,
+            7
+          ]
+        },
+        {
+          "label": "PDM-Closed",
+          "setting": "Centerline · Val14",
+          "values": [
+            92,
+            93,
+            42,
+            91
+          ]
+        },
+        {
+          "label": "PDM-Hybrid",
+          "setting": "Centerline · Val14",
+          "values": [
+            92,
+            93,
+            84,
+            96
+          ]
+        },
+        {
+          "label": "PDM-Hybrid*",
+          "setting": "Graph · Val14",
+          "values": [
+            92,
+            93,
+            84,
+            172
+          ]
+        }
+      ]
+    },
+    {
+      "key": "challenge-2023",
+      "title": "nuPlan · 2023 challenge",
+      "source": "https://proceedings.mlr.press/v229/dauner23a/dauner23a.pdf#page=7",
+      "locator": "Dauner et al., CoRL 2023, Table 3, PDF page 7, challenge results.",
+      "retrieved": "2026-12-15",
+      "condition": "The paper lists five planners on the challenge test. The two closed-loop columns use the 0–100 scale. The challenge score also includes open-loop forecasting.",
+      "note": "The paper describes 25 teams and prints only selected rows. The challenge score cannot serve as a closed-loop total. PDM-Hybrid* is the preliminary graph model.",
+      "columns": [
+        {
+          "name": "CLS-R",
+          "definition": "Closed-loop score with reactive traffic.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLS-NR",
+          "definition": "Closed-loop score with nonreactive traffic.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OLS",
+          "definition": "Separate open-loop score for the same planner.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Challenge score",
+          "definition": "Published mixed open-loop and closed-loop challenge score.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PDM-Hybrid*",
+          "setting": "2023 challenge · graph",
+          "values": [
+            93,
+            93,
+            83,
+            90
+          ]
+        },
+        {
+          "label": "hoplan",
+          "setting": "2023 challenge",
+          "values": [
+            89,
+            88,
+            85,
+            87
+          ]
+        },
+        {
+          "label": "pegasus_multi_path",
+          "setting": "2023 challenge",
+          "values": [
+            82,
+            85,
+            88,
+            85
+          ]
+        },
+        {
+          "label": "Urban Driver",
+          "setting": "2023 challenge",
+          "values": [
+            68,
+            70,
+            86,
+            75
+          ]
+        },
+        {
+          "label": "IDM",
+          "setting": "2023 challenge",
+          "values": [
+            72,
+            75,
+            29,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "key": "val14-components",
+      "title": "Val14 · PDM-Hybrid component scores",
+      "source": "https://danieldauner.github.io/assets/pdf/Dauner2023CORL_supplementary.pdf#page=7",
+      "locator": "Dauner et al., supplementary material, page 7, Table 5, CLS-R and CLS-NR headers.",
+      "retrieved": "2026-12-15",
+      "condition": "The authors report eight closed-loop components for PDM-Hybrid. They distinguish reactive and nonreactive traffic.",
+      "note": "The caption says CLS-S. The column header says CLS-R, consistent with the main paper. The table excludes log replay and metric weights.",
+      "columns": [
+        {
+          "name": "No at-fault Collisions (NC)",
+          "definition": "Published component score for No at-fault Collisions (NC) on Val14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Drivable Area Compliance (DAC)",
+          "definition": "Published component score for Drivable Area Compliance (DAC) on Val14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Driving Direction Compliance (DDC)",
+          "definition": "Published component score for Driving Direction Compliance (DDC) on Val14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Making Progress (MP)",
+          "definition": "Published component score for Making Progress (MP) on Val14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time to Collision (TTC) within bound",
+          "definition": "Published component score for Time to Collision (TTC) within bound on Val14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ego Progress (EP)",
+          "definition": "Published component score for Ego Progress (EP) on Val14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speed-limit Compliance (SC)",
+          "definition": "Published component score for Speed-limit Compliance (SC) on Val14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comfort (C)",
+          "definition": "Published component score for Comfort (C) on Val14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PDM-Hybrid",
+          "setting": "Val14 · CLS-R",
+          "values": [
+            98,
+            99,
+            100,
+            99,
+            93,
+            90,
+            100,
+            95
+          ]
+        },
+        {
+          "label": "PDM-Hybrid",
+          "setting": "Val14 · CLS-NR",
+          "values": [
+            98,
+            100,
+            100,
+            99,
+            93,
+            92,
+            100,
+            95
+          ]
+        }
+      ]
+    }
+  ],
+  "realfred": [
+    {
+      "key": "validation-plw",
+      "title": "Validation · Task and goal-condition success",
+      "source": "https://arxiv.org/html/2407.18550v1#Pt0.A3.T7",
+      "locator": "Appendix C, Table 7. Table 3 gives the same unweighted means.",
+      "retrieved": "2026-12-13",
+      "condition": "Each model has separate seen and unseen results. PLW weights success by path length. The authors report means and standard deviations (SD) across runs.",
+      "note": "The Seq2Seq unseen goal-condition SD is 0.06 in Table 7 and 0.00 in Table 3. This table follows Table 7.",
+      "columns": [
+        {
+          "name": "Task",
+          "definition": "Task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task SD",
+          "definition": "Standard deviation for Task.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Task PLW",
+          "definition": "Task PLW success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task PLW SD",
+          "definition": "Standard deviation for Task PLW.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Goal condition",
+          "definition": "Goal condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Goal condition SD",
+          "definition": "Standard deviation for Goal condition.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Goal condition PLW",
+          "definition": "Goal condition PLW success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Goal condition PLW SD",
+          "definition": "Standard deviation for Goal condition PLW.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Seq2Seq",
+          "setting": "Seen",
+          "values": [
+            0.77,
+            0.06,
+            0.47,
+            0.06,
+            6.93,
+            0.06,
+            4.73,
+            0.06
+          ]
+        },
+        {
+          "label": "Seq2Seq",
+          "setting": "Unseen",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            4.03,
+            0.06,
+            2.5,
+            0
+          ]
+        },
+        {
+          "label": "MOCA",
+          "setting": "Seen",
+          "values": [
+            12.64,
+            0.12,
+            8.35,
+            0.16,
+            20.95,
+            0.18,
+            13.43,
+            0.16
+          ]
+        },
+        {
+          "label": "MOCA",
+          "setting": "Unseen",
+          "values": [
+            1.44,
+            0.05,
+            0.56,
+            0.06,
+            6.76,
+            0.04,
+            3.64,
+            0.06
+          ]
+        },
+        {
+          "label": "ABP",
+          "setting": "Seen · authors’ implementation",
+          "values": [
+            24.71,
+            0.05,
+            15.49,
+            0.34,
+            33.8,
+            0.14,
+            23.27,
+            0.32
+          ]
+        },
+        {
+          "label": "ABP",
+          "setting": "Unseen · authors’ implementation",
+          "values": [
+            4.22,
+            0.05,
+            1.7,
+            0.08,
+            11.71,
+            0.27,
+            5.42,
+            0.13
+          ]
+        },
+        {
+          "label": "HLSM",
+          "setting": "Seen",
+          "values": [
+            4.23,
+            0.08,
+            0.72,
+            0.08,
+            9.14,
+            0.09,
+            2.67,
+            0.06
+          ]
+        },
+        {
+          "label": "HLSM",
+          "setting": "Unseen",
+          "values": [
+            1.08,
+            0.14,
+            0.19,
+            0.03,
+            6.12,
+            0.23,
+            1.52,
+            0.02
+          ]
+        },
+        {
+          "label": "FILM",
+          "setting": "Seen",
+          "values": [
+            7.08,
+            0.28,
+            1.87,
+            0.11,
+            11.93,
+            0.23,
+            4.82,
+            0.15
+          ]
+        },
+        {
+          "label": "FILM",
+          "setting": "Unseen",
+          "values": [
+            4.44,
+            0.17,
+            1.25,
+            0.1,
+            9.26,
+            0.13,
+            3.84,
+            0.11
+          ]
+        },
+        {
+          "label": "LLM-Planner",
+          "setting": "Seen · authors’ implementation",
+          "values": [
+            5.8,
+            0.19,
+            1.51,
+            0.03,
+            11.69,
+            0.35,
+            4.76,
+            0.07
+          ]
+        },
+        {
+          "label": "LLM-Planner",
+          "setting": "Unseen · authors’ implementation",
+          "values": [
+            3.33,
+            0.22,
+            0.96,
+            0.05,
+            8.29,
+            0.19,
+            3.49,
+            0.09
+          ]
+        },
+        {
+          "label": "CAPEAM",
+          "setting": "Seen · authors’ implementation",
+          "values": [
+            13.45,
+            0.05,
+            3.43,
+            0.06,
+            18.16,
+            0.27,
+            4.5,
+            0.05
+          ]
+        },
+        {
+          "label": "CAPEAM",
+          "setting": "Unseen · authors’ implementation",
+          "values": [
+            4.92,
+            0.22,
+            1.22,
+            0.03,
+            9.47,
+            0.23,
+            1.79,
+            0.04
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-plw",
+      "title": "Test · Task and goal-condition success",
+      "source": "https://arxiv.org/html/2407.18550v1#Pt0.A3.T8",
+      "locator": "Appendix C, Table 8. Table 3 gives the same unweighted means.",
+      "retrieved": "2026-12-13",
+      "condition": "Each model has separate seen and unseen results. PLW weights success by path length. The authors report means and standard deviations (SD) across runs.",
+      "note": "The human comparison in Table 3 uses a sample of 100 instructions. These rows cover the model experiments in Table 8.",
+      "columns": [
+        {
+          "name": "Task",
+          "definition": "Task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task SD",
+          "definition": "Standard deviation for Task.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Task PLW",
+          "definition": "Task PLW success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task PLW SD",
+          "definition": "Standard deviation for Task PLW.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Goal condition",
+          "definition": "Goal condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Goal condition SD",
+          "definition": "Standard deviation for Goal condition.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Goal condition PLW",
+          "definition": "Goal condition PLW success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Goal condition PLW SD",
+          "definition": "Standard deviation for Goal condition PLW.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Seq2Seq",
+          "setting": "Seen",
+          "values": [
+            1.1,
+            0,
+            0.05,
+            0.01,
+            6.6,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Seq2Seq",
+          "setting": "Unseen",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            3.5,
+            0,
+            2.8,
+            0
+          ]
+        },
+        {
+          "label": "MOCA",
+          "setting": "Seen",
+          "values": [
+            14.11,
+            0.03,
+            9.2,
+            0.05,
+            22.84,
+            0.04,
+            16.42,
+            0.04
+          ]
+        },
+        {
+          "label": "MOCA",
+          "setting": "Unseen",
+          "values": [
+            0.62,
+            0.08,
+            0.35,
+            0.05,
+            5.14,
+            0.08,
+            3.39,
+            0.06
+          ]
+        },
+        {
+          "label": "ABP",
+          "setting": "Seen · authors’ implementation",
+          "values": [
+            27.44,
+            0.4,
+            16.96,
+            0.16,
+            35.81,
+            0.23,
+            24.57,
+            0.19
+          ]
+        },
+        {
+          "label": "ABP",
+          "setting": "Unseen · authors’ implementation",
+          "values": [
+            3.54,
+            0.23,
+            1.51,
+            0.08,
+            10.57,
+            0.22,
+            5.59,
+            0.1
+          ]
+        },
+        {
+          "label": "HLSM",
+          "setting": "Seen",
+          "values": [
+            6.27,
+            0.04,
+            0.88,
+            0.1,
+            10.44,
+            0.13,
+            2.78,
+            0.1
+          ]
+        },
+        {
+          "label": "HLSM",
+          "setting": "Unseen",
+          "values": [
+            0.49,
+            0.16,
+            0.08,
+            0.03,
+            4.28,
+            0.13,
+            1.37,
+            0.16
+          ]
+        },
+        {
+          "label": "FILM",
+          "setting": "Seen",
+          "values": [
+            8.79,
+            0.07,
+            2.36,
+            0.01,
+            13.03,
+            0.08,
+            5.58,
+            0.08
+          ]
+        },
+        {
+          "label": "FILM",
+          "setting": "Unseen",
+          "values": [
+            2.15,
+            0.18,
+            0.56,
+            0.04,
+            6.56,
+            0.15,
+            3.16,
+            0.05
+          ]
+        },
+        {
+          "label": "LLM-Planner",
+          "setting": "Seen · authors’ implementation",
+          "values": [
+            8.16,
+            0.2,
+            2.2,
+            0.06,
+            13.2,
+            0.13,
+            5.72,
+            0.06
+          ]
+        },
+        {
+          "label": "LLM-Planner",
+          "setting": "Unseen · authors’ implementation",
+          "values": [
+            1.9,
+            0.13,
+            0.57,
+            0.04,
+            6.33,
+            0.02,
+            3.09,
+            0.04
+          ]
+        },
+        {
+          "label": "CAPEAM",
+          "setting": "Seen · authors’ implementation",
+          "values": [
+            15.61,
+            0.15,
+            3.68,
+            0.09,
+            20.22,
+            0.11,
+            5.39,
+            0.09
+          ]
+        },
+        {
+          "label": "CAPEAM",
+          "setting": "Unseen · authors’ implementation",
+          "values": [
+            2.87,
+            0.13,
+            0.84,
+            0.02,
+            7.36,
+            0.07,
+            2.01,
+            0.03
+          ]
+        }
+      ]
+    },
+    {
+      "key": "transfer",
+      "title": "Unseen validation · Visual domain transfer",
+      "source": "https://arxiv.org/html/2407.18550v1#S4.T4",
+      "locator": "Section 4.2, Table 4, rows (a)–(d). Table 3 identifies citation 33 as ABP.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors train ABP on either simulated scenes or scanned scenes. They evaluate selected tasks with familiar objects. The setting names the training source and the visual adaptation. The paper marks ABP as the authors’ implementation.",
+      "note": "Multi + Single and Single only use the group labels in the paper. The two columns can overlap.",
+      "columns": [
+        {
+          "name": "Multi + Single SR",
+          "definition": "Task success rate for Multi + Single.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Multi + Single PLWSR",
+          "definition": "Path-length-weighted task success rate for Multi + Single.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Single only SR",
+          "definition": "Task success rate for Single only.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Single only PLWSR",
+          "definition": "Path-length-weighted task success rate for Single only.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ABP",
+          "setting": "Sim2Real · None",
+          "values": [
+            0.115,
+            0.012,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "ABP",
+          "setting": "Sim2Real · CycleGan [79]",
+          "values": [
+            0.115,
+            0.016,
+            0.327,
+            0.065
+          ]
+        },
+        {
+          "label": "ABP",
+          "setting": "Sim2Real · UVCGAN-v2 [70]",
+          "values": [
+            0.115,
+            0.046,
+            0.327,
+            0.187
+          ]
+        },
+        {
+          "label": "ABP",
+          "setting": "Real2Real · None",
+          "values": [
+            2.405,
+            0.785,
+            2.614,
+            0.762
+          ]
+        }
+      ]
+    },
+    {
+      "key": "human-reference",
+      "title": "Unseen test · Human reference",
+      "source": "https://arxiv.org/html/2407.18550v1#S4.T3",
+      "locator": "Table 3, last row. Section 4.3, Human evaluation.",
+      "retrieved": "2026-12-13",
+      "condition": "Five participants each completed 20 tasks. The authors sampled 100 directives from the unseen test split.",
+      "note": "This reference covers a sample. The model rows in Table 8 cover the agent evaluations.",
+      "columns": [
+        {
+          "name": "Task",
+          "definition": "Human task success rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Task ±",
+          "definition": "Reported spread for Task.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Goal condition",
+          "definition": "Human goal-condition success rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Goal condition ±",
+          "definition": "Reported spread for Goal condition.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "setting": "Unseen test sample",
+          "values": [
+            85,
+            3.54,
+            91.3,
+            2.94
+          ]
+        }
+      ]
+    }
+  ],
+  "robocommons": [
+    {
+      "key": "original-blocks",
+      "title": "Original tasks · RoboEval – Blocks",
+      "source": "https://robo-commons.github.io/static/robocommons.pdf#page=6",
+      "locator": "Project PDF, page 6, Table II, RoboEval – Blocks rows. The leaderboard explains the later repairs.",
+      "retrieved": "2026-12-13",
+      "condition": "These five policies ran on the original 100 tasks in this framework. The authors give episode-weighted success rates and binomial standard errors (SE).",
+      "note": "This is the project PDF edition with 42,576 episodes across 15 policy and framework pairs. The repaired leaderboard uses different tests. Framework totals cover only that framework. Checkpoints can differ across tracks.",
+      "columns": [
+        {
+          "name": "Horizon",
+          "definition": "Episode-weighted success rate for Horizon in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Horizon SE",
+          "definition": "Standard error for Horizon.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Semantic grounding",
+          "definition": "Episode-weighted success rate for Semantic grounding in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Semantic grounding SE",
+          "definition": "Standard error for Semantic grounding.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Articulation & affordance",
+          "definition": "Episode-weighted success rate for Articulation & affordance in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Articulation & affordance SE",
+          "definition": "Standard error for Articulation & affordance.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Clutter",
+          "definition": "Episode-weighted success rate for Clutter in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clutter SE",
+          "definition": "Standard error for Clutter.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Spatial relations",
+          "definition": "Episode-weighted success rate for Spatial relations in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spatial relations SE",
+          "definition": "Standard error for Spatial relations.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Framework",
+          "definition": "Episode-weighted success rate for Framework in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Framework SE",
+          "definition": "Standard error for Framework.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MolmoAct2",
+          "setting": "Original tasks · RoboEval – Blocks",
+          "values": [
+            8.8,
+            1.6,
+            0.9,
+            0.7,
+            16.9,
+            2.1,
+            66.4,
+            2.3,
+            13.7,
+            1.7,
+            24.8,
+            1.1
+          ]
+        },
+        {
+          "label": "MolmoBot",
+          "setting": "Original tasks · RoboEval – Blocks",
+          "values": [
+            0.3,
+            0.3,
+            0.5,
+            0.5,
+            10.9,
+            1.7,
+            10.2,
+            1.5,
+            0.8,
+            0.4,
+            5,
+            0.5
+          ]
+        },
+        {
+          "label": "π0.5",
+          "setting": "Original tasks · RoboEval – Blocks",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0.3,
+            0.3,
+            0.4,
+            0.3,
+            0,
+            0,
+            0.2,
+            0.1
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "setting": "Original tasks · RoboEval – Blocks",
+          "values": [
+            0.9,
+            0.5,
+            0.9,
+            0.7,
+            8.8,
+            1.6,
+            15.5,
+            1.8,
+            2.8,
+            0.8,
+            6.5,
+            0.6
+          ]
+        },
+        {
+          "label": "Cosmos",
+          "setting": "Original tasks · RoboEval – Blocks",
+          "values": [
+            0,
+            0,
+            1,
+            0.7,
+            2.7,
+            1,
+            13.6,
+            1.9,
+            2.6,
+            0.9,
+            4.3,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "original-kitchen",
+      "title": "Original tasks · MolmoSpaces – Kitchen",
+      "source": "https://robo-commons.github.io/static/robocommons.pdf#page=6",
+      "locator": "Project PDF, page 6, Table II, MolmoSpaces – Kitchen rows. The leaderboard explains the later repairs.",
+      "retrieved": "2026-12-13",
+      "condition": "These five policies ran on the original 100 tasks in this framework. The authors give episode-weighted success rates and binomial standard errors (SE).",
+      "note": "This is the project PDF edition with 42,576 episodes across 15 policy and framework pairs. The repaired leaderboard uses different tests. Framework totals cover only that framework. Checkpoints can differ across tracks.",
+      "columns": [
+        {
+          "name": "Horizon",
+          "definition": "Episode-weighted success rate for Horizon in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Horizon SE",
+          "definition": "Standard error for Horizon.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Semantic grounding",
+          "definition": "Episode-weighted success rate for Semantic grounding in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Semantic grounding SE",
+          "definition": "Standard error for Semantic grounding.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Articulation & affordance",
+          "definition": "Episode-weighted success rate for Articulation & affordance in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Articulation & affordance SE",
+          "definition": "Standard error for Articulation & affordance.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Clutter",
+          "definition": "Episode-weighted success rate for Clutter in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clutter SE",
+          "definition": "Standard error for Clutter.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Spatial relations",
+          "definition": "Episode-weighted success rate for Spatial relations in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spatial relations SE",
+          "definition": "Standard error for Spatial relations.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Framework",
+          "definition": "Episode-weighted success rate for Framework in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Framework SE",
+          "definition": "Standard error for Framework.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MolmoAct2",
+          "setting": "Original tasks · MolmoSpaces – Kitchen",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            4.6,
+            1.4,
+            4.5,
+            1.5,
+            3.5,
+            1.3,
+            2.6,
+            0.5
+          ]
+        },
+        {
+          "label": "MolmoBot",
+          "setting": "Original tasks · MolmoSpaces – Kitchen",
+          "values": [
+            9,
+            2,
+            0,
+            0,
+            11.4,
+            2.1,
+            17.5,
+            2.7,
+            4,
+            1.4,
+            8.5,
+            0.9
+          ]
+        },
+        {
+          "label": "π0.5",
+          "setting": "Original tasks · MolmoSpaces – Kitchen",
+          "values": [
+            0,
+            0,
+            1.5,
+            0.9,
+            4.2,
+            1.3,
+            0,
+            0,
+            1,
+            0.7,
+            1.4,
+            0.4
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "setting": "Original tasks · MolmoSpaces – Kitchen",
+          "values": [
+            0.5,
+            0.5,
+            1,
+            0.7,
+            5.4,
+            1.5,
+            8,
+            1.9,
+            2,
+            1,
+            3.5,
+            0.6
+          ]
+        },
+        {
+          "label": "Cosmos",
+          "setting": "Original tasks · MolmoSpaces – Kitchen",
+          "values": [
+            0,
+            0,
+            0.5,
+            0.5,
+            5,
+            1.4,
+            0,
+            0,
+            2,
+            1,
+            1.6,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "original-libero",
+      "title": "Original tasks · LIBERO",
+      "source": "https://robo-commons.github.io/static/robocommons.pdf#page=6",
+      "locator": "Project PDF, page 6, Table II, LIBERO rows. The leaderboard explains the later repairs.",
+      "retrieved": "2026-12-13",
+      "condition": "These five policies ran on the original 100 tasks in this framework. The authors give episode-weighted success rates and binomial standard errors (SE).",
+      "note": "This is the project PDF edition with 42,576 episodes across 15 policy and framework pairs. The repaired leaderboard uses different tests. Framework totals cover only that framework. Checkpoints can differ across tracks.",
+      "columns": [
+        {
+          "name": "Horizon",
+          "definition": "Episode-weighted success rate for Horizon in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Horizon SE",
+          "definition": "Standard error for Horizon.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Semantic grounding",
+          "definition": "Episode-weighted success rate for Semantic grounding in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Semantic grounding SE",
+          "definition": "Standard error for Semantic grounding.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Articulation & affordance",
+          "definition": "Episode-weighted success rate for Articulation & affordance in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Articulation & affordance SE",
+          "definition": "Standard error for Articulation & affordance.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Clutter",
+          "definition": "Episode-weighted success rate for Clutter in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clutter SE",
+          "definition": "Standard error for Clutter.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Spatial relations",
+          "definition": "Episode-weighted success rate for Spatial relations in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spatial relations SE",
+          "definition": "Standard error for Spatial relations.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Framework",
+          "definition": "Episode-weighted success rate for Framework in this framework.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Framework SE",
+          "definition": "Standard error for Framework.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MolmoAct2",
+          "setting": "Original tasks · LIBERO",
+          "values": [
+            26.7,
+            1.4,
+            0,
+            0,
+            9.4,
+            0.9,
+            1.9,
+            0.4,
+            8.2,
+            0.8,
+            8.5,
+            0.4
+          ]
+        },
+        {
+          "label": "π0.5",
+          "setting": "Original tasks · LIBERO",
+          "values": [
+            17.7,
+            1.2,
+            0,
+            0,
+            6.4,
+            0.7,
+            41.7,
+            1.6,
+            12.9,
+            1,
+            14.2,
+            0.5
+          ]
+        },
+        {
+          "label": "X-VLA",
+          "setting": "Original tasks · LIBERO",
+          "values": [
+            5.5,
+            0.7,
+            0,
+            0,
+            4.9,
+            0.7,
+            6.6,
+            0.8,
+            2.5,
+            0.5,
+            3.6,
+            0.2
+          ]
+        },
+        {
+          "label": "VLA-JEPA",
+          "setting": "Original tasks · LIBERO",
+          "values": [
+            7.9,
+            0.8,
+            0,
+            0,
+            3.9,
+            0.6,
+            0,
+            0,
+            0.3,
+            0.1,
+            2.2,
+            0.2
+          ]
+        },
+        {
+          "label": "FastWAM",
+          "setting": "Original tasks · LIBERO",
+          "values": [
+            3.9,
+            0.6,
+            0,
+            0,
+            9.6,
+            0.9,
+            0.2,
+            0.1,
+            5.1,
+            0.7,
+            3.6,
+            0.2
+          ]
+        }
+      ]
+    }
+  ],
+  "roboverse": [
+    {
+      "key": "representative",
+      "title": "Imitation learning · Six representative tasks",
+      "source": "https://arxiv.org/html/2504.18904v1#S6.T2",
+      "locator": "Table II and Section VI, experimental settings.",
+      "retrieved": "2026-11-29",
+      "condition": "The authors report success rates from three random seeds. They train each policy for one task at a time.",
+      "note": "The average covers the six tasks in this table. It does not cover the remaining RoboVerse tasks or simulators.",
+      "columns": [
+        {
+          "name": "PickCube",
+          "definition": "Success rate on PickCube from ManiSkill.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "StackCube",
+          "definition": "Success rate on StackCube from ManiSkill.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CloseBox",
+          "definition": "Success rate on CloseBox from RLBench.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MoveSliderLeft",
+          "definition": "Success rate on MoveSliderLeft from CALVIN.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickChocolatePudding",
+          "definition": "Success rate on PickChocolatePudding from LIBERO.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "NutAssembly",
+          "definition": "Success rate on NutAssembly from RoboSuite.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Published average for these six tasks only.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Diffusion Policy",
+          "setting": "78M · single-task training",
+          "values": [
+            52.7,
+            53.8,
+            51.5,
+            76.5,
+            50,
+            7.1,
+            48.6
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "84M · single-task training",
+          "values": [
+            31.7,
+            36.7,
+            68.3,
+            85,
+            78.3,
+            0,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "key": "generalization",
+      "title": "Imitation learning · Generalization",
+      "source": "https://arxiv.org/html/2504.18904v1#S6.T3",
+      "locator": "Table III, including the OpenVLA footnote. Figure 9 defines the levels.",
+      "retrieved": "2026-11-29",
+      "condition": "Each row covers one task. The authors sampled 20 test scenarios for OpenVLA. The other methods use the specialist protocol.",
+      "note": "Level 0 repeats entries from Tables II and IV. The levels describe different conditions on the same tasks.",
+      "columns": [
+        {
+          "name": "Level 0",
+          "definition": "Success rate with task-space variation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Level 1",
+          "definition": "Success rate with environment variation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Level 2",
+          "definition": "Success rate with camera variation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Level 3",
+          "definition": "Success rate with lighting and reflection variation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Diffusion Policy",
+          "setting": "MoveSliderLeft",
+          "values": [
+            76.5,
+            81.3,
+            72,
+            60
+          ]
+        },
+        {
+          "label": "Diffusion Policy",
+          "setting": "CloseBox",
+          "values": [
+            51.5,
+            42.8,
+            20,
+            10.4
+          ]
+        },
+        {
+          "label": "Diffusion Policy",
+          "setting": "PickCube",
+          "values": [
+            52.7,
+            11.1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "MoveSliderLeft",
+          "values": [
+            85,
+            83.3,
+            43.3,
+            16.6
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "CloseBox",
+          "values": [
+            68.3,
+            73.3,
+            0,
+            20
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "PickCube",
+          "values": [
+            31.7,
+            30,
+            6.7,
+            3.3
+          ]
+        },
+        {
+          "label": "OpenVLA",
+          "setting": "MoveSliderLeft · 20 scenarios",
+          "values": [
+            45,
+            40,
+            35,
+            30
+          ]
+        },
+        {
+          "label": "OpenVLA",
+          "setting": "CloseBox · 20 scenarios",
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "OpenVLA",
+          "setting": "PickCube · 20 scenarios",
+          "values": [
+            40,
+            15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "vla",
+      "title": "Vision-language-action models · Simulation",
+      "source": "https://arxiv.org/html/2504.18904v1#S6.T4",
+      "locator": "Table IV. Appendix Table VIII repeats this grid.",
+      "retrieved": "2026-11-29",
+      "condition": "The models perform two simple tasks and three language-conditioned grasping tests. The authors split 58 objects into three sets of increasing difficulty.",
+      "columns": [
+        {
+          "name": "PickCube",
+          "definition": "Success rate on PickCube.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MoveSliderLeft",
+          "definition": "Success rate on MoveSliderLeft.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Object Set 1",
+          "definition": "Success rate on Object Set 1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Object Set 2",
+          "definition": "Success rate on Object Set 2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Object Set 3",
+          "definition": "Success rate on Object Set 3.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "OpenVLA",
+          "setting": "Single-task training",
+          "values": [
+            40,
+            45,
+            46,
+            33.3,
+            14.4
+          ]
+        },
+        {
+          "label": "Octo",
+          "setting": "Single-task training",
+          "values": [
+            50,
+            30,
+            42,
+            14.4,
+            2.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "direct-transfer",
+      "title": "Direct transfer · Physical grasping",
+      "source": "https://arxiv.org/html/2504.18904v1#S6.T5",
+      "locator": "Table V, Direct Sim-to-Real.",
+      "retrieved": "2026-11-29",
+      "condition": "The authors fine-tune each policy on adapted GraspNet demonstrations. Each grasp earns one point for success or half a point for contact.",
+      "note": "The physical tests use points with partial credit. The simulation tables use success rates.",
+      "columns": [
+        {
+          "name": "Pick up Wash Soap",
+          "definition": "Score out of 10 for Pick up Wash Soap.",
+          "unit": "points / 10",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lift Mouth Rinse",
+          "definition": "Score out of 10 for Lift Mouth Rinse.",
+          "unit": "points / 10",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Grasp Green Dish",
+          "definition": "Score out of 10 for Grasp Green Dish.",
+          "unit": "points / 10",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Octo",
+          "setting": "Fine-tuned · physical test",
+          "values": [
+            5,
+            3,
+            6
+          ]
+        },
+        {
+          "label": "OpenVLA",
+          "setting": "Fine-tuned · physical test",
+          "values": [
+            7,
+            8,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tabletop-mujoco-20261130",
+      "title": "Tabletop MuJoCo · Privileged baselines on November 30, 2026",
+      "source": "https://raw.githubusercontent.com/RoboVerseOrg/RoboVerse/main/docs/source/dataset_benchmark/benchmark/leaderboard.md",
+      "locator": "Official RoboVerse leaderboard, tabletop-mujoco, 2026-11-30-baselines. Lines 49–76, above Provisional submissions.",
+      "retrieved": "2026-12-15",
+      "condition": "The Franka simulations use MetaSim 1.0.0b0 at 43535d732a and MuJoCo 3.12.0. The rule is “first, budget 3x p75”. Each row covers one run of 50 episodes.",
+      "note": "This later edition has five tasks and four control policies. The publisher lists this submission as reproducible and says verification has yet to rerun. Provisional submissions are excluded.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Success rate on the leaderboard’s 0–1 scale.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lower 95%",
+          "definition": "Lower bound of the published 95% confidence interval.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95%",
+          "definition": "Upper bound of the published 95% confidence interval.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Episodes",
+          "definition": "Episodes for this policy and task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Steps",
+          "definition": "Mean steps per episode.",
+          "unit": "steps",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "hold",
+          "setting": "lift_peg_upright",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            738
+          ]
+        },
+        {
+          "label": "random",
+          "setting": "lift_peg_upright",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            738
+          ]
+        },
+        {
+          "label": "replay",
+          "setting": "lift_peg_upright",
+          "values": [
+            1,
+            0.929,
+            1,
+            50,
+            208.9
+          ]
+        },
+        {
+          "label": "scripted",
+          "setting": "lift_peg_upright",
+          "values": [
+            1,
+            0.929,
+            1,
+            50,
+            208.9
+          ]
+        },
+        {
+          "label": "hold",
+          "setting": "pick_cube",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            250
+          ]
+        },
+        {
+          "label": "random",
+          "setting": "pick_cube",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            250
+          ]
+        },
+        {
+          "label": "replay",
+          "setting": "pick_cube",
+          "values": [
+            1,
+            0.929,
+            1,
+            50,
+            78
+          ]
+        },
+        {
+          "label": "scripted",
+          "setting": "pick_cube",
+          "values": [
+            1,
+            0.929,
+            1,
+            50,
+            97.8
+          ]
+        },
+        {
+          "label": "hold",
+          "setting": "pull_cube",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            237
+          ]
+        },
+        {
+          "label": "random",
+          "setting": "pull_cube",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            237
+          ]
+        },
+        {
+          "label": "replay",
+          "setting": "pull_cube",
+          "values": [
+            1,
+            0.929,
+            1,
+            50,
+            63.9
+          ]
+        },
+        {
+          "label": "scripted",
+          "setting": "pull_cube",
+          "values": [
+            0.58,
+            0.442,
+            0.706,
+            50,
+            194.6
+          ]
+        },
+        {
+          "label": "hold",
+          "setting": "push_cube",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            216
+          ]
+        },
+        {
+          "label": "random",
+          "setting": "push_cube",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            216
+          ]
+        },
+        {
+          "label": "replay",
+          "setting": "push_cube",
+          "values": [
+            1,
+            0.929,
+            1,
+            50,
+            57.8
+          ]
+        },
+        {
+          "label": "scripted",
+          "setting": "push_cube",
+          "values": [
+            1,
+            0.929,
+            1,
+            50,
+            115.3
+          ]
+        },
+        {
+          "label": "hold",
+          "setting": "stack_cube",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            250
+          ]
+        },
+        {
+          "label": "random",
+          "setting": "stack_cube",
+          "values": [
+            0,
+            0,
+            0.071,
+            50,
+            250
+          ]
+        },
+        {
+          "label": "replay",
+          "setting": "stack_cube",
+          "values": [
+            1,
+            0.929,
+            1,
+            50,
+            134.4
+          ]
+        },
+        {
+          "label": "scripted",
+          "setting": "stack_cube",
+          "values": [
+            0.92,
+            0.812,
+            0.968,
+            50,
+            193.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tabletop-mujoco-macro-20261130",
+      "title": "Tabletop MuJoCo · Published five-task results",
+      "source": "https://raw.githubusercontent.com/RoboVerseOrg/RoboVerse/main/docs/source/dataset_benchmark/benchmark/leaderboard.md",
+      "locator": "Official RoboVerse leaderboard, tabletop-mujoco, Methods x tiers, lines 15–22. The submission date is November 30, 2026.",
+      "retrieved": "2026-12-15",
+      "condition": "Each method uses the privileged tier on all five tasks. The authors report 250 episodes per method for this MuJoCo edition.",
+      "note": "These are the publisher’s values for four control policies. Only the November 30 submission qualifies for this table. The original paper tests a different task set.",
+      "columns": [
+        {
+          "name": "Five tasks",
+          "definition": "Published success rate across these five tasks.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "scripted",
+          "setting": "Privileged",
+          "values": [
+            0.9
+          ]
+        },
+        {
+          "label": "hold",
+          "setting": "Privileged",
+          "values": [
+            0
+          ]
+        },
+        {
+          "label": "random",
+          "setting": "Privileged",
+          "values": [
+            0
+          ]
+        },
+        {
+          "label": "replay",
+          "setting": "Privileged",
+          "values": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "key": "edh-validation",
+      "title": "Execution from Dialogue History · Validation",
+      "source": "https://arxiv.org/html/2110.00534v3#S4.T4",
+      "locator": "Table 4, EDH Validation block. Section 4 defines trajectory weighting.",
+      "retrieved": "2026-11-20",
+      "condition": "The paper gives separate success rates for tasks (SR) and goal conditions (GC). Weights account for the length of the model trajectory.",
+      "note": "H adds a history loss. A uses ALFRED initialization. S uses ALFRED initialization with synthetic language. Lang and Vision are unimodal baselines.",
+      "columns": [
+        {
+          "name": "Seen SR",
+          "definition": "Seen task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen SR weighted",
+          "definition": "Seen task success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen GC",
+          "definition": "Seen goal-condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen GC weighted",
+          "definition": "Seen goal-condition success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR",
+          "definition": "Unseen task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR weighted",
+          "definition": "Unseen task success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen GC",
+          "definition": "Unseen goal-condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen GC weighted",
+          "definition": "Unseen goal-condition success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random",
+          "values": [
+            0.82,
+            0.62,
+            0.75,
+            0.43,
+            1.34,
+            0.43,
+            0.41,
+            0.07
+          ]
+        },
+        {
+          "label": "Lang",
+          "values": [
+            0.99,
+            0.28,
+            1.04,
+            0.29,
+            2.36,
+            0.23,
+            0.78,
+            0.29
+          ]
+        },
+        {
+          "label": "Vision",
+          "values": [
+            5.1,
+            1.15,
+            6.96,
+            1.76,
+            3.89,
+            0.61,
+            3.56,
+            0.73
+          ]
+        },
+        {
+          "label": "E.T.",
+          "values": [
+            5.76,
+            0.9,
+            7.99,
+            1.65,
+            4.96,
+            0.54,
+            4.71,
+            0.53
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H",
+          "values": [
+            7.4,
+            1.06,
+            10.31,
+            2.02,
+            4.31,
+            0.63,
+            4.51,
+            0.72
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+A",
+          "values": [
+            10.2,
+            0.71,
+            15.71,
+            4.07,
+            5.56,
+            0.51,
+            5.2,
+            0.77
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+S",
+          "values": [
+            8.55,
+            1.69,
+            12.84,
+            3.41,
+            7.83,
+            0.89,
+            9.07,
+            1.69
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+A",
+          "values": [
+            8.39,
+            0.82,
+            14.92,
+            3.03,
+            6.12,
+            0.88,
+            6.43,
+            1.12
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+S",
+          "values": [
+            9.38,
+            1.22,
+            15.97,
+            3.55,
+            5.7,
+            0.5,
+            6.38,
+            0.78
+          ]
+        }
+      ]
+    },
+    {
+      "key": "edh-test",
+      "title": "Execution from Dialogue History · Test",
+      "source": "https://arxiv.org/html/2110.00534v3#S4.T4",
+      "locator": "Table 4, EDH Test block. Section 4 defines trajectory weighting.",
+      "retrieved": "2026-11-20",
+      "condition": "The paper gives separate success rates for tasks (SR) and goal conditions (GC). Weights account for the length of the model trajectory.",
+      "note": "H adds a history loss. A uses ALFRED initialization. S uses ALFRED initialization with synthetic language. Lang and Vision are unimodal baselines.",
+      "columns": [
+        {
+          "name": "Seen SR",
+          "definition": "Seen task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen SR weighted",
+          "definition": "Seen task success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen GC",
+          "definition": "Seen goal-condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen GC weighted",
+          "definition": "Seen goal-condition success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR",
+          "definition": "Unseen task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR weighted",
+          "definition": "Unseen task success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen GC",
+          "definition": "Unseen goal-condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen GC weighted",
+          "definition": "Unseen goal-condition success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random",
+          "values": [
+            0.6,
+            0.09,
+            0.7,
+            0.27,
+            1.89,
+            0.94,
+            0.72,
+            0.16
+          ]
+        },
+        {
+          "label": "Lang",
+          "values": [
+            0.75,
+            0.27,
+            0.8,
+            0.31,
+            2.03,
+            0.29,
+            0.82,
+            0.14
+          ]
+        },
+        {
+          "label": "Vision",
+          "values": [
+            5.86,
+            0.32,
+            8.14,
+            1.09,
+            4.23,
+            0.56,
+            4.71,
+            0.66
+          ]
+        },
+        {
+          "label": "E.T.",
+          "values": [
+            4.8,
+            1.07,
+            8.08,
+            1.94,
+            5.02,
+            0.91,
+            5.57,
+            1.09
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H",
+          "values": [
+            6.01,
+            0.27,
+            10.33,
+            1.58,
+            5.68,
+            0.56,
+            6.34,
+            0.75
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+A",
+          "values": [
+            7.06,
+            0.53,
+            9.57,
+            1.44,
+            5.24,
+            0.67,
+            6.1,
+            1.01
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+S",
+          "values": [
+            4.2,
+            0.3,
+            6.37,
+            1.8,
+            3.88,
+            0.26,
+            4.86,
+            0.84
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+A",
+          "values": [
+            6.91,
+            0.37,
+            10.34,
+            1.54,
+            5.11,
+            0.67,
+            5.84,
+            1.17
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+S",
+          "values": [
+            6.31,
+            0.33,
+            9.68,
+            1.71,
+            5.29,
+            0.58,
+            6.19,
+            0.93
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tfd-validation",
+      "title": "Trajectory from Dialogue · Validation",
+      "source": "https://arxiv.org/html/2110.00534v3#S4.T4",
+      "locator": "Table 4, TfD Validation block. Section 4 defines trajectory weighting.",
+      "retrieved": "2026-11-20",
+      "condition": "The paper gives separate success rates for tasks (SR) and goal conditions (GC). Weights account for the length of the model trajectory.",
+      "note": "The weighted GC entries for E.T. exceed their unweighted counterparts. Section 4 defines a weight of at most one. Those four cells are withheld across the two splits. Rand is the random baseline.",
+      "columns": [
+        {
+          "name": "Seen SR",
+          "definition": "Seen task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen SR weighted",
+          "definition": "Seen task success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen GC",
+          "definition": "Seen goal-condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen GC weighted",
+          "definition": "Seen goal-condition success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR",
+          "definition": "Unseen task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR weighted",
+          "definition": "Unseen task success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen GC",
+          "definition": "Unseen goal-condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen GC weighted",
+          "definition": "Unseen goal-condition success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rand",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "E.T.",
+          "values": [
+            1.02,
+            0.17,
+            1.42,
+            null,
+            0.48,
+            0.12,
+            0.35,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tfd-test",
+      "title": "Trajectory from Dialogue · Test",
+      "source": "https://arxiv.org/html/2110.00534v3#S4.T4",
+      "locator": "Table 4, TfD Test block. Section 4 defines trajectory weighting.",
+      "retrieved": "2026-11-20",
+      "condition": "The paper gives separate success rates for tasks (SR) and goal conditions (GC). Weights account for the length of the model trajectory.",
+      "note": "The weighted GC entries for E.T. exceed their unweighted counterparts. Section 4 defines a weight of at most one. Those four cells are withheld across the two splits. Rand is the random baseline.",
+      "columns": [
+        {
+          "name": "Seen SR",
+          "definition": "Seen task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen SR weighted",
+          "definition": "Seen task success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen GC",
+          "definition": "Seen goal-condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen GC weighted",
+          "definition": "Seen goal-condition success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR",
+          "definition": "Unseen task success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen SR weighted",
+          "definition": "Unseen task success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen GC",
+          "definition": "Unseen goal-condition success rate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen GC weighted",
+          "definition": "Unseen goal-condition success rate weighted by trajectory length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rand",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "E.T.",
+          "values": [
+            0.51,
+            0.23,
+            1.6,
+            null,
+            0.17,
+            0.04,
+            0.67,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "edh-task-validation-seen",
+      "title": "Execution from Dialogue History · Validation seen by source task",
+      "source": "https://arxiv.org/html/2110.00534v3#A4.T7",
+      "locator": "Appendix D, Table 7, validation seen rows. The header orders +H+A before +S.",
+      "retrieved": "2026-11-20",
+      "condition": "Each percentage measures task success for dialogue histories from one source task.",
+      "note": "H adds a history loss. A uses ALFRED initialization. S uses ALFRED initialization with synthetic language. Lang and Vision are unimodal baselines.",
+      "columns": [
+        {
+          "name": "Make Coffee",
+          "definition": "Task success rate for Make Coffee.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Water Plant",
+          "definition": "Task success rate for Water Plant.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Make Plate Of Toast",
+          "definition": "Task success rate for Make Plate Of Toast.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Boil Potato",
+          "definition": "Task success rate for Boil Potato.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N Slices Of X In Y",
+          "definition": "Task success rate for N Slices Of X In Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N Cooked Slices Of X In Y",
+          "definition": "Task success rate for N Cooked Slices Of X In Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean All X",
+          "definition": "Task success rate for Clean All X.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Put All X In One Y",
+          "definition": "Task success rate for Put All X In One Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Put All X On Y",
+          "definition": "Task success rate for Put All X On Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Salad",
+          "definition": "Task success rate for Prepare Salad.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Sandwich",
+          "definition": "Task success rate for Prepare Sandwich.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Breakfast",
+          "definition": "Task success rate for Prepare Breakfast.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rand",
+          "values": [
+            2.17,
+            0,
+            0,
+            0,
+            2.08,
+            1.15,
+            0,
+            0,
+            0,
+            0.66,
+            1.02,
+            0
+          ]
+        },
+        {
+          "label": "Lang",
+          "values": [
+            0,
+            0,
+            2.38,
+            0,
+            1.04,
+            4.6,
+            2,
+            0,
+            0,
+            0.66,
+            1.02,
+            0.56
+          ]
+        },
+        {
+          "label": "Vision",
+          "values": [
+            17.39,
+            0,
+            0,
+            0,
+            7.29,
+            4.6,
+            8,
+            0,
+            6.25,
+            4.64,
+            4.08,
+            4.52
+          ]
+        },
+        {
+          "label": "E.T.",
+          "values": [
+            15.22,
+            10.53,
+            7.14,
+            17.39,
+            14.58,
+            8.05,
+            10,
+            12.82,
+            4.17,
+            3.97,
+            6.12,
+            4.52
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H",
+          "values": [
+            13.04,
+            10.53,
+            4.76,
+            8.7,
+            8.33,
+            4.6,
+            10,
+            5.13,
+            10.42,
+            4.64,
+            5.1,
+            2.82
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+A",
+          "values": [
+            8.7,
+            15.79,
+            4.76,
+            13.04,
+            10.42,
+            6.9,
+            4,
+            2.56,
+            8.33,
+            6.62,
+            5.1,
+            4.52
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+A",
+          "values": [
+            13.04,
+            10.53,
+            2.38,
+            4.35,
+            8.33,
+            5.75,
+            12,
+            7.69,
+            8.33,
+            3.97,
+            9.18,
+            4.52
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+S",
+          "values": [
+            13.04,
+            21.05,
+            7.14,
+            13.04,
+            12.5,
+            10.34,
+            6,
+            7.69,
+            10.42,
+            5.96,
+            6.12,
+            3.39
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+S",
+          "values": [
+            13.04,
+            5.26,
+            4.76,
+            13.04,
+            8.33,
+            8.05,
+            6,
+            2.56,
+            6.25,
+            6.62,
+            8.16,
+            4.52
+          ]
+        }
+      ]
+    },
+    {
+      "key": "edh-task-validation-unseen",
+      "title": "Execution from Dialogue History · Validation unseen by source task",
+      "source": "https://arxiv.org/html/2110.00534v3#A4.T7",
+      "locator": "Appendix D, Table 7, validation unseen rows. The header orders +H+A before +S.",
+      "retrieved": "2026-11-20",
+      "condition": "Each percentage measures task success for dialogue histories from one source task.",
+      "note": "H adds a history loss. A uses ALFRED initialization. S uses ALFRED initialization with synthetic language. Lang and Vision are unimodal baselines.",
+      "columns": [
+        {
+          "name": "Make Coffee",
+          "definition": "Task success rate for Make Coffee.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Water Plant",
+          "definition": "Task success rate for Water Plant.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Make Plate Of Toast",
+          "definition": "Task success rate for Make Plate Of Toast.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Boil Potato",
+          "definition": "Task success rate for Boil Potato.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N Slices Of X In Y",
+          "definition": "Task success rate for N Slices Of X In Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N Cooked Slices Of X In Y",
+          "definition": "Task success rate for N Cooked Slices Of X In Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean All X",
+          "definition": "Task success rate for Clean All X.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Put All X In One Y",
+          "definition": "Task success rate for Put All X In One Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Put All X On Y",
+          "definition": "Task success rate for Put All X On Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Salad",
+          "definition": "Task success rate for Prepare Salad.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Sandwich",
+          "definition": "Task success rate for Prepare Sandwich.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Breakfast",
+          "definition": "Task success rate for Prepare Breakfast.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rand",
+          "values": [
+            2,
+            0,
+            0,
+            0,
+            0.69,
+            0,
+            0.91,
+            1.02,
+            0,
+            0.75,
+            0.4,
+            0.27
+          ]
+        },
+        {
+          "label": "Lang",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0.69,
+            0.53,
+            0,
+            0,
+            2.94,
+            0.38,
+            0.4,
+            0.82
+          ]
+        },
+        {
+          "label": "Vision",
+          "values": [
+            4,
+            2.3,
+            1.17,
+            0.94,
+            4.17,
+            3.19,
+            4.55,
+            2.04,
+            0,
+            1.13,
+            2.78,
+            4.37
+          ]
+        },
+        {
+          "label": "E.T.",
+          "values": [
+            8,
+            2.3,
+            1.17,
+            6.6,
+            9.72,
+            4.26,
+            3.64,
+            6.12,
+            0,
+            6.04,
+            5.16,
+            5.19
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H",
+          "values": [
+            9,
+            5.75,
+            2.34,
+            6.6,
+            4.17,
+            4.26,
+            9.09,
+            1.02,
+            5.88,
+            2.26,
+            3.57,
+            6.28
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+A",
+          "values": [
+            7,
+            2.3,
+            2.34,
+            1.89,
+            9.03,
+            6.38,
+            3.64,
+            4.08,
+            4.41,
+            4.53,
+            3.97,
+            3.28
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+A",
+          "values": [
+            8,
+            1.15,
+            1.75,
+            4.72,
+            6.25,
+            2.13,
+            6.36,
+            3.06,
+            4.41,
+            1.51,
+            3.97,
+            5.19
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+S",
+          "values": [
+            7,
+            2.3,
+            2.92,
+            3.77,
+            9.03,
+            4.79,
+            4.55,
+            3.06,
+            0,
+            3.4,
+            4.37,
+            6.56
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+S",
+          "values": [
+            10,
+            3.45,
+            2.92,
+            7.55,
+            6.94,
+            4.26,
+            2.73,
+            3.06,
+            4.41,
+            3.02,
+            3.17,
+            4.37
+          ]
+        }
+      ]
+    },
+    {
+      "key": "edh-task-test-seen",
+      "title": "Execution from Dialogue History · Test seen by source task",
+      "source": "https://arxiv.org/html/2110.00534v3#A4.T7",
+      "locator": "Appendix D, Table 7, test seen rows. The header orders +H+A before +S.",
+      "retrieved": "2026-11-20",
+      "condition": "Each percentage measures task success for dialogue histories from one source task.",
+      "note": "H adds a history loss. A uses ALFRED initialization. S uses ALFRED initialization with synthetic language. Lang and Vision are unimodal baselines.",
+      "columns": [
+        {
+          "name": "Make Coffee",
+          "definition": "Task success rate for Make Coffee.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Water Plant",
+          "definition": "Task success rate for Water Plant.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Make Plate Of Toast",
+          "definition": "Task success rate for Make Plate Of Toast.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Boil Potato",
+          "definition": "Task success rate for Boil Potato.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N Slices Of X In Y",
+          "definition": "Task success rate for N Slices Of X In Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N Cooked Slices Of X In Y",
+          "definition": "Task success rate for N Cooked Slices Of X In Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean All X",
+          "definition": "Task success rate for Clean All X.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Put All X In One Y",
+          "definition": "Task success rate for Put All X In One Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Put All X On Y",
+          "definition": "Task success rate for Put All X On Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Salad",
+          "definition": "Task success rate for Prepare Salad.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Sandwich",
+          "definition": "Task success rate for Prepare Sandwich.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Breakfast",
+          "definition": "Task success rate for Prepare Breakfast.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rand",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1.43,
+            0,
+            4.05,
+            2,
+            0,
+            1.38,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Lang",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1.43,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            1.75
+          ]
+        },
+        {
+          "label": "Vision",
+          "values": [
+            4.17,
+            10,
+            8.33,
+            0,
+            4.29,
+            2.67,
+            6.76,
+            0,
+            2.13,
+            4.83,
+            1.47,
+            4.68
+          ]
+        },
+        {
+          "label": "E.T.",
+          "values": [
+            16.67,
+            15,
+            6.25,
+            4.17,
+            4.29,
+            5.33,
+            8.11,
+            4,
+            2.13,
+            6.9,
+            0,
+            4.68
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H",
+          "values": [
+            14.58,
+            5,
+            8.33,
+            4.17,
+            7.14,
+            8,
+            8.11,
+            6,
+            4.26,
+            4.83,
+            2.94,
+            6.43
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+A",
+          "values": [
+            10.42,
+            15,
+            6.25,
+            4.17,
+            5.71,
+            9.33,
+            6.76,
+            4,
+            6.38,
+            6.9,
+            2.94,
+            6.43
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+A",
+          "values": [
+            10.42,
+            15,
+            6.25,
+            0,
+            8.57,
+            4,
+            16.22,
+            8,
+            4.26,
+            4.14,
+            2.94,
+            8.77
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+S",
+          "values": [
+            12.5,
+            15,
+            4.17,
+            0,
+            5.71,
+            5.33,
+            6.76,
+            4,
+            0,
+            6.9,
+            1.47,
+            4.09
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+S",
+          "values": [
+            12.5,
+            15,
+            6.25,
+            4.17,
+            4.29,
+            2.67,
+            13.51,
+            6,
+            6.38,
+            6.21,
+            2.94,
+            6.43
+          ]
+        }
+      ]
+    },
+    {
+      "key": "edh-task-test-unseen",
+      "title": "Execution from Dialogue History · Test unseen by source task",
+      "source": "https://arxiv.org/html/2110.00534v3#A4.T7",
+      "locator": "Appendix D, Table 7, test unseen rows. The header orders +H+A before +S.",
+      "retrieved": "2026-11-20",
+      "condition": "Each percentage measures task success for dialogue histories from one source task.",
+      "note": "H adds a history loss. A uses ALFRED initialization. S uses ALFRED initialization with synthetic language. Lang and Vision are unimodal baselines.",
+      "columns": [
+        {
+          "name": "Make Coffee",
+          "definition": "Task success rate for Make Coffee.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Water Plant",
+          "definition": "Task success rate for Water Plant.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Make Plate Of Toast",
+          "definition": "Task success rate for Make Plate Of Toast.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Boil Potato",
+          "definition": "Task success rate for Boil Potato.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N Slices Of X In Y",
+          "definition": "Task success rate for N Slices Of X In Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N Cooked Slices Of X In Y",
+          "definition": "Task success rate for N Cooked Slices Of X In Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean All X",
+          "definition": "Task success rate for Clean All X.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Put All X In One Y",
+          "definition": "Task success rate for Put All X In One Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Put All X On Y",
+          "definition": "Task success rate for Put All X On Y.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Salad",
+          "definition": "Task success rate for Prepare Salad.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Sandwich",
+          "definition": "Task success rate for Prepare Sandwich.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prepare Breakfast",
+          "definition": "Task success rate for Prepare Breakfast.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rand",
+          "values": [
+            0.69,
+            0,
+            0.37,
+            0.53,
+            0.97,
+            1.87,
+            0.51,
+            0,
+            0,
+            1.06,
+            0,
+            0.87
+          ]
+        },
+        {
+          "label": "Lang",
+          "values": [
+            2.08,
+            0,
+            0.75,
+            0.53,
+            0.49,
+            1.49,
+            1.54,
+            0,
+            0,
+            1.06,
+            1.01,
+            0.22
+          ]
+        },
+        {
+          "label": "Vision",
+          "values": [
+            1.39,
+            0,
+            4.1,
+            4.28,
+            3.88,
+            1.87,
+            3.08,
+            3,
+            0,
+            4.22,
+            3.36,
+            2.17
+          ]
+        },
+        {
+          "label": "E.T.",
+          "values": [
+            4.86,
+            0,
+            5.22,
+            3.21,
+            4.85,
+            7.84,
+            10.26,
+            3,
+            5.22,
+            7.12,
+            6.04,
+            4.99
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H",
+          "values": [
+            9.72,
+            0,
+            3.36,
+            2.67,
+            6.8,
+            3.73,
+            5.64,
+            5,
+            5.22,
+            4.22,
+            4.36,
+            4.99
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+A",
+          "values": [
+            5.56,
+            0,
+            4.1,
+            6.95,
+            3.88,
+            6.34,
+            9.74,
+            5,
+            5.22,
+            7.12,
+            4.36,
+            4.99
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+A",
+          "values": [
+            9.72,
+            0,
+            5.97,
+            3.74,
+            4.85,
+            4.85,
+            5.13,
+            2,
+            5.22,
+            2.37,
+            3.02,
+            5.21
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+S",
+          "values": [
+            5.56,
+            0,
+            4.1,
+            6.42,
+            6.31,
+            8.58,
+            8.21,
+            5,
+            2.24,
+            9.23,
+            5.03,
+            4.77
+          ]
+        },
+        {
+          "label": "E.T.",
+          "setting": "+H+S",
+          "values": [
+            10.42,
+            0,
+            5.22,
+            3.21,
+            5.34,
+            4.48,
+            7.18,
+            2,
+            2.24,
+            4.75,
+            2.35,
+            3.69
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tatc",
+      "title": "Two-Agent Task Completion · Rule-based policies",
+      "source": "https://arxiv.org/html/2110.00534v3#S5.T5",
+      "locator": "Table 5, Rule Agent, Human and Success Rate. Section 5.2.",
+      "retrieved": "2026-11-20",
+      "condition": "A rule-based Commander and Follower attempt the task together. Their results cannot be compared directly with the single-follower trials.",
+      "note": "Task abbreviations follow the source. Dashes mark tasks without a completed rule-based policy. The authors give no definition of the ± terms. The last row covers only this two-agent test.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Share of successful two-agent sessions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Actions",
+          "definition": "Mean number of actions per session for the rule-based agents.",
+          "unit": "actions",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actions ±",
+          "definition": "Reported spread for Actions.",
+          "unit": "actions",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Human actions",
+          "definition": "Mean number of actions per session for the human comparison.",
+          "unit": "actions",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Human actions ±",
+          "definition": "Reported spread for Human actions.",
+          "unit": "actions",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rule-based agents",
+          "setting": "Plant",
+          "values": [
+            26.7,
+            230.26,
+            54.65,
+            67.93,
+            40.7
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Coffee",
+          "values": [
+            54.55,
+            120.24,
+            66.55,
+            72.29,
+            50.85
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Clean",
+          "values": [
+            52.98,
+            182.38,
+            79.84,
+            96.92,
+            71.31
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "All X Y",
+          "values": [
+            52.91,
+            126.82,
+            64.75,
+            103.53,
+            80.97
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Boil",
+          "values": [
+            0,
+            null,
+            null,
+            130.13,
+            94.8
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Toast",
+          "values": [
+            0,
+            null,
+            null,
+            136.11,
+            70.73
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "N Slices",
+          "values": [
+            22.51,
+            248.77,
+            98.57,
+            146.23,
+            113.96
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "X One Y",
+          "values": [
+            50.98,
+            150.09,
+            97.12,
+            147.8,
+            104.45
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Cooked",
+          "values": [
+            1.67,
+            424.25,
+            135.57,
+            189.26,
+            87.9
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Sndwch",
+          "values": [
+            0,
+            null,
+            null,
+            241.61,
+            100.86
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Salad",
+          "values": [
+            1.55,
+            351.2,
+            82.09,
+            253.94,
+            130.09
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Bfast",
+          "values": [
+            0,
+            null,
+            null,
+            359.9,
+            162.33
+          ]
+        },
+        {
+          "label": "Rule-based agents",
+          "setting": "Overall · two-agent task only",
+          "values": [
+            24.4,
+            161.54,
+            92,
+            164.65,
+            130.89
+          ]
+        }
+      ]
+    }
   ]
 }
