@@ -250344,11 +250344,14 @@
       "url": "https://github.com/run-llama/ExtractBench",
       "feed": "https://raw.githubusercontent.com/run-llama/ExtractBench/main/leaderboard-pro.csv",
       "terms": "Public official results, subject to the source repository license and host terms.",
-      "retrieved": "2026-12-14",
+      "headline": "The score is the percentage of perfect documents at 30 minutes across all six challenges. The 3-hour results use a separate deadline.",
+      "retrieved": "2026-12-15",
       "rows": 8,
       "unmatched": [
         "CodeBuddy Code (Tencent Hy4 Flash)",
         "Datalab Accurate",
+        "Datalab Balanced",
+        "Datalab Fast",
         "Extend Operator",
         "Gemini CLI (Gemini 4 Hydrogen)",
         "LlamaExtract Agentic",
@@ -250386,40 +250389,13 @@
         }
       },
       "stats": {
-        "Value_F1": {
-          "name": "Value F1",
-          "unit": "%",
-          "better": "higher"
+        "Documents": {
+          "name": "Document count",
+          "unit": "count"
         },
-        "Word_Grounding": {
-          "name": "Word grounding",
-          "unit": "%",
-          "better": "higher"
-        },
-        "Page_Grounding": {
-          "name": "Page grounding",
-          "unit": "%",
-          "better": "higher"
-        },
-        "Perfect_Documents_No_Time_Limit": {
-          "name": "Perfect documents without time limit",
-          "unit": "%",
-          "better": "higher"
-        },
-        "Value_F1_No_Time_Limit": {
-          "name": "Value F1 without time limit",
-          "unit": "%",
-          "better": "higher"
-        },
-        "Word_Grounding_No_Time_Limit": {
-          "name": "Word grounding without time limit",
-          "unit": "%",
-          "better": "higher"
-        },
-        "Page_Grounding_No_Time_Limit": {
-          "name": "Page grounding without time limit",
-          "unit": "%",
-          "better": "higher"
+        "Grounding_Documents": {
+          "name": "Grounding document count",
+          "unit": "count"
         },
         "Cost_Per_Page": {
           "name": "Cost per page",
@@ -250436,30 +250412,116 @@
           "unit": "usd",
           "better": "lower"
         },
-        "Documents": {
-          "name": "Document count",
-          "unit": "count"
+        "Latency_S_Per_Doc": {
+          "name": "Latency per document",
+          "unit": "seconds",
+          "better": "lower"
         },
-        "Grounding_Documents": {
-          "name": "Grounding document count",
-          "unit": "count"
+        "Perfect_Documents_3h": {
+          "name": "Perfect documents at 3 hours",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Value_F1": {
+          "name": "Value F1 at 30 minutes",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Value_F1_3h": {
+          "name": "Value F1 at 3 hours",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Value_Precision": {
+          "name": "Value precision at 30 minutes",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Value_Precision_3h": {
+          "name": "Value precision at 3 hours",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Value_Recall": {
+          "name": "Value recall at 30 minutes",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Value_Recall_3h": {
+          "name": "Value recall at 3 hours",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Word_Grounding": {
+          "name": "Word grounding at 30 minutes",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Word_Grounding_3h": {
+          "name": "Word grounding at 3 hours",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Page_Grounding": {
+          "name": "Page grounding at 30 minutes",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Page_Grounding_3h": {
+          "name": "Page grounding at 3 hours",
+          "unit": "%",
+          "better": "higher"
         },
         "Confidence_Coverage": {
-          "name": "Confidence coverage",
+          "name": "Confidence coverage at 30 minutes",
           "unit": "%",
-          "better": "higher",
-          "note": "Coverage of fields with confidence scores."
+          "better": "higher"
+        },
+        "Confidence_Coverage_3h": {
+          "name": "Confidence coverage at 3 hours",
+          "unit": "%",
+          "better": "higher"
         },
         "Confidence_AUGRC": {
-          "name": "Confidence AUGRC",
+          "name": "Confidence AUGRC at 30 minutes",
           "unit": "score",
-          "better": "lower",
-          "note": "Area under the gain risk curve for confidence scoring."
+          "better": "lower"
+        },
+        "Confidence_AUGRC_3h": {
+          "name": "Confidence AUGRC at 3 hours",
+          "unit": "score",
+          "better": "lower"
+        },
+        "interpretation_rules_3h": {
+          "name": "Perfect documents at 3 hours, interpretation rules",
+          "unit": "%",
+          "better": "higher"
+        },
+        "custom_terminology_3h": {
+          "name": "Perfect documents at 3 hours, custom terminology",
+          "unit": "%",
+          "better": "higher"
+        },
+        "conditional_aggregation_3h": {
+          "name": "Perfect documents at 3 hours, conditional aggregation",
+          "unit": "%",
+          "better": "higher"
+        },
+        "relational_diagrams_3h": {
+          "name": "Perfect documents at 3 hours, relational diagrams",
+          "unit": "%",
+          "better": "higher"
+        },
+        "charts_and_maps_3h": {
+          "name": "Perfect documents at 3 hours, charts and maps",
+          "unit": "%",
+          "better": "higher"
+        },
+        "long_single_pages_3h": {
+          "name": "Perfect documents at 3 hours, long single pages",
+          "unit": "%",
+          "better": "higher"
         }
-      },
-      "failed": {
-        "date": "2026-12-15",
-        "error": "No extractbench-pro score rows"
       }
     },
     "extractbench-pro-flat": {
@@ -274488,7 +274550,7 @@
       "feed": "https://flutter.dev/flutterbench",
       "terms": "The Flutter team publishes aggregate run and task metrics with its public leaderboard.",
       "headline": "Pass@5 is the share of 14 tasks with a perfect outcome in at least one of five trials. Infrastructure errors count as failures.",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "rows": 22,
       "unmatched": [],
       "harnesses": "system",
@@ -274570,6 +274632,53 @@
         }
       },
       "stats": {
+        "pass5": {
+          "name": "Pass^5",
+          "unit": "%",
+          "better": "higher",
+          "note": "Tasks passed on all five trials."
+        },
+        "passAt5Count": {
+          "name": "Tasks passed at least once",
+          "unit": "count",
+          "better": "higher"
+        },
+        "pass5Count": {
+          "name": "Tasks passed five times",
+          "unit": "count",
+          "better": "higher"
+        },
+        "avgScore": {
+          "name": "Average result score",
+          "unit": "%",
+          "better": "higher",
+          "note": "65% outcome and 35% quality."
+        },
+        "avgOutcome": {
+          "name": "Average outcome",
+          "unit": "%",
+          "better": "higher"
+        },
+        "avgQuality": {
+          "name": "Average quality",
+          "unit": "%",
+          "better": "higher"
+        },
+        "avgTokens": {
+          "name": "Input and output tokens per task",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "totalTokens": {
+          "name": "Average total tokens for one suite run",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "totalCost": {
+          "name": "Average total cost for one suite run",
+          "unit": "usd",
+          "better": "lower"
+        },
         "adaptive-material-cupertino-v1-result": {
           "name": "adaptive-material-cupertino v1 result",
           "unit": "%",
@@ -275079,58 +275188,7 @@
           "name": "overflow-bug v2 mean tokens",
           "unit": "tokens",
           "better": "lower"
-        },
-        "pass5": {
-          "name": "Pass^5",
-          "unit": "%",
-          "better": "higher",
-          "note": "Tasks passed on all five trials."
-        },
-        "passAt5Count": {
-          "name": "Tasks passed at least once",
-          "unit": "count",
-          "better": "higher"
-        },
-        "pass5Count": {
-          "name": "Tasks passed five times",
-          "unit": "count",
-          "better": "higher"
-        },
-        "avgScore": {
-          "name": "Average result score",
-          "unit": "%",
-          "better": "higher",
-          "note": "65% outcome and 35% quality."
-        },
-        "avgOutcome": {
-          "name": "Average outcome",
-          "unit": "%",
-          "better": "higher"
-        },
-        "avgQuality": {
-          "name": "Average quality",
-          "unit": "%",
-          "better": "higher"
-        },
-        "avgTokens": {
-          "name": "Input and output tokens per task",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Average total tokens for one suite run",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "totalCost": {
-          "name": "Average total cost for one suite run",
-          "unit": "usd",
-          "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-15",
-        "error": "Check Flutter Bench release and ranking"
       }
     },
     "fm-bench-2026": {
@@ -649497,28 +649555,37 @@
       "url": "https://www.benchmark.ai/multi-step-image-edit",
       "feed": "https://www.benchmark.ai/multi-step-image-edit",
       "terms": "The benchmark data and derived results are published under CC BY-SA 4.0. Results are credited to Rapidata.",
-      "retrieved": "2026-12-09",
-      "rows": 8,
+      "retrieved": "2026-12-15",
+      "rows": 20,
       "unmatched": [
         "FLUX 3 Image",
         "Ideogram 4.6 (Precise Edit, High Quality)",
         "MAI-Image-2.5-Pro",
-        "Qwen-Image-2.1-Pro (Thinking)"
+        "Nano Banana 2.1 (High Thinking)",
+        "Nano Banana Pro",
+        "Qwen-Image-2.1-Pro (Thinking)",
+        "Wan 2.7 Pro"
       ],
       "stats": {
         "responses": {
-          "name": "Responses",
-          "unit": "count"
+          "name": "Matches (rounded)",
+          "unit": "count",
+          "note": "The earlier table labeled this rounded match count “Responses”."
         },
         "winRate": {
           "name": "Win rate",
           "unit": "%",
           "better": "higher"
+        },
+        "responseCount": {
+          "name": "Human responses",
+          "unit": "count"
+        },
+        "pricePerImage": {
+          "name": "Price per image",
+          "unit": "usd",
+          "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-15",
-        "error": "Rapidata Multi-Step Image Edit: only 0 ranked rows"
       }
     },
     "rapidata-relative-camera-movement": {
@@ -681591,7 +681658,7 @@
       "url": "https://rotomarena.org/leaderboard/gen9ou-own-teams/",
       "feed": "https://rotomarena.org/leaderboard/gen9ou-own-teams/",
       "terms": "The robots file publishes content signals. RotomArena dedicates its ratings and match data to CC0. Smogon teams and Pokémon assets have separate rights. https://rotomarena.org/credits/",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-15",
       "rows": 8,
       "unmatched": [
         "Bonsai 2 27B",
@@ -681642,10 +681709,6 @@
           "name": "Tokens per turn",
           "unit": "tokens"
         }
-      },
-      "failed": {
-        "date": "2026-12-15",
-        "error": "Missing Gen9 ratings"
       }
     },
     "roughcut-bench": {
@@ -880258,28 +880321,6 @@
       }
     }
   },
-  "columns": [
-    "benchmark",
-    "model",
-    "setting",
-    "harness",
-    "score",
-    "date",
-    "cost",
-    "tokens",
-    "metrics",
-    "info"
-  ],
-  "otherColumns": [
-    "benchmark",
-    "name",
-    "setting",
-    "harness",
-    "score",
-    "date",
-    "cost",
-    "tokens",
-    "metrics",
-    "info"
-  ]
+  "columns": ["benchmark","model","setting","harness","score","date","cost","tokens","metrics","info"],
+  "otherColumns": ["benchmark","name","setting","harness","score","date","cost","tokens","metrics","info"]
 }
