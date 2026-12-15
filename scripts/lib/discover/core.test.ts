@@ -1,7 +1,8 @@
 // Tests for telling new benchmarks from cataloged ones: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { knownFind, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
+import { paperLocation } from '../paper-location.ts';
+import { papersForCatalog, TODAY, knownFind, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
 
 test('a cataloged benchmark with no paper link meets a paper with its name as known', () => {
   // GDPx is cataloged from SemiAnalysis's post and site, with no paper. The paper then waits on the New page,
@@ -13,6 +14,23 @@ test('a paper that introduces a test under a cataloged name, when the record has
   // the Collaborative Intelligence Benchmark's paper is arXiv 2611.02633
   assert.equal(knownFind({ name: 'Collaborative Intelligence Benchmark', introduced: true, arxiv: '2601.00001' }), undefined);
   assert.equal(knownFind({ name: 'Collaborative Intelligence Benchmark', introduced: true, arxiv: '2611.02633' }), 'collaborative-intelligence-benchmark');
+});
+
+test('a reviewed preprint takes precedence over a namesake and clears its stale paper suggestion', () => {
+  const arxiv = '2611.40844';
+  const url = 'https://arxiv.org/abs/' + arxiv;
+  assert.equal(knownFind({ name: 'JARVIS-Bench', introduced: true, url }), 'jarvis-bench-personal');
+  const lead = { benchmark: 'jarvis-bench-voicearena', arxiv, url, title: 'JARVIS-Bench', source: 'hf', first: TODAY, last: TODAY };
+  const unseen = { ...lead, arxiv: '2512.99999', url: 'https://arxiv.org/abs/2512.99999' };
+  assert.deepEqual(papersForCatalog([lead, unseen]), [unseen]);
+});
+
+test('preprint identity handles conference URLs, ACL, DOIs and versioned papers and expires with the source link', () => {
+  assert.equal(knownFind({ name: 'MARBLE (Spatial)', arxiv: '2506.22992v2' }), 'marble-spatial');
+  assert.equal(knownFind({ name: 'A paper title', arxiv: '2205.01381' }), 'kompetencer');
+  assert.equal(knownFind({ name: 'A paper title', arxiv: '2406.06918' }), 'humanevo');
+  const other = 'https://neurips.cc/virtual/2026/poster/123456';
+  assert.equal(paperLocation('jarvis-bench-personal', other).manuscript, other);
 });
 
 test('a launch of a cataloged benchmark under a variant of its maker\'s name, or linking its site, is known', () => {

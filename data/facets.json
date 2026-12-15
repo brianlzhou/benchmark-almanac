@@ -1,6 +1,6 @@
 {
   "note": "Each benchmark’s facet values, by benchmark id, from the codebook in data/facets-codebook.json. Tagged by Codex from each record and its sources (private/audits/facets-2026-11-19/), with a blind second tagger on a sample to measure agreement.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "agreement": {
     "fraudbench-goal-lab": {
       "construct": "propensity",
@@ -78473,7 +78473,8 @@
         "en"
       ],
       "input": [
-        "text"
+        "text",
+        "table"
       ],
       "output": [
         "text",
@@ -78489,8 +78490,15 @@
         "synthetic"
       ],
       "refresh": "static",
-      "runner": "anyone",
-      "basis": "original"
+      "runner": "host",
+      "basis": "original",
+      "occupations": [
+        "11",
+        "41",
+        "43",
+        "49",
+        "51"
+      ]
     },
     "cooperation-with-user-deception-anthropic": {
       "construct": "propensity",
@@ -133454,10 +133462,11 @@
         "none"
       ],
       "subject": [
-        "none"
+        "5.2"
       ],
       "language": [
-        "en"
+        "en",
+        "zh"
       ],
       "input": [
         "text",
@@ -133479,7 +133488,11 @@
       ],
       "refresh": "static",
       "runner": "host",
-      "basis": "original"
+      "basis": "original",
+      "occupations": [
+        "13",
+        "15"
+      ]
     },
     "finance-modeling": {
       "construct": "capability",
@@ -186662,7 +186675,8 @@
         "none"
       ],
       "source": [
-        "real-use"
+        "real-use",
+        "synthetic"
       ],
       "refresh": "static",
       "runner": "anyone",
@@ -278877,7 +278891,8 @@
         "terminal"
       ],
       "source": [
-        "real-use"
+        "real-use",
+        "experts"
       ],
       "refresh": "static",
       "runner": "anyone",
