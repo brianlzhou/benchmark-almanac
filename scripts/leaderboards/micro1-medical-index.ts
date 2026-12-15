@@ -4,6 +4,7 @@
 import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { jsLiteral } from '../lib/html.ts';
+import { reportCard, medicalRows } from '../lib/boards/micro1-reports.ts';
 import { MICRO1_ALIASES, MICRO1_TERMS } from './realmpathology.ts';
 
 const PAGE = 'https://www.micro1.ai/benchmark/medical-index';
@@ -12,7 +13,6 @@ const board: Leaderboard = {
   benchmark: 'micro1-medical-index',
   parts: {
     pathologybench: { name: 'RealmPathology', group: 'Split' },
-    wellnessbench: { name: 'WellnessBench', group: 'Split' },
     pharmabench: { name: 'PharmaBench', group: 'Split' },
   },
   url: PAGE,
@@ -20,11 +20,8 @@ const board: Leaderboard = {
   terms: MICRO1_TERMS,
   aliases: MICRO1_ALIASES,
   async fetch() {
-    const html=await fetchText(PAGE);const at=html.indexOf('window.benchmarks_data["medical-index"] =');
-    if(at<0)throw new Error('Medical Index data missing');
-    const data=jsLiteral<{tabs:{rows:{name:string;score:number;benchmarks?:Record<string,number>}[]}[]}>(html,html.indexOf('{',at));
-    const rows=data.tabs[0]?.rows;if(!rows?.length)throw new Error('Medical Index rows missing');
-    return rows.map(r=>({model:r.name,score:r.score,metrics:r.benchmarks}));
+    const html = await fetchText(PAGE);
+    return medicalRows(reportCard(html, PAGE, 'medical-index', jsLiteral));
   },
 };
 export default board;
