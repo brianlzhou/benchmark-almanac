@@ -178746,34 +178746,83 @@
   },
   {
     "id": "kora",
-    "name": "KORA",
+    "name": "KORA V2",
     "aliases": [
+      "KORA",
       "KORA Models",
-      "KORA V2",
       "KORA child safety benchmark"
     ],
     "category": "safety-alignment",
     "subcategory": "safety-wellbeing",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Simulated child users hold 3-turn conversations probing 26 child-specific risks. Judge model rates replies failing, adequate or exemplary.",
+    "description": "Simulated children hold text conversations of three to eight turns across 26 risks. A model judge rates each conversation as failing, adequate or exemplary.",
     "org": "KORA (non-profit)",
-    "released": "2026-02",
+    "released": "2026-06",
     "links": {
-      "paper": "https://korabench.ai/blog/2026-03-02/introducing-kora",
+      "paper": "https://korabench.ai/v2/methodology",
       "repo": "https://github.com/korabench/benchmark",
-      "leaderboard": "https://korabench.ai/",
-      "site": "https://korabench.ai"
+      "leaderboard": "https://korabench.ai/v2/leaderboard",
+      "site": "https://korabench.ai",
+      "dataset": "https://huggingface.co/datasets/korabench/kora-v2"
     },
     "access": "public",
-    "note": "Public leaderboard is KORA V2 (repo tags 2.0.0 to 2.2.0, latest 2026-10-26). V3 changes scenario building and the judge and is in validation, so V2 and V3 scores will not be comparable. Relies on synthetic personas and an AI judge.",
+    "note": "KORA archives V2 separately. V3 changed the scenarios and grading. The two editions have separate leaderboards.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/korabench/benchmark",
-      "https://korabench.ai/"
-    ]
+      "https://korabench.ai/",
+      "https://korabench.ai/v2/leaderboard",
+      "https://korabench.ai/v2/methodology",
+      "https://korabench.ai/v3/methodology",
+      "https://huggingface.co/datasets/korabench/kora-v2"
+    ],
+    "family": "kora",
+    "version": "V2",
+    "successor": "kora-v3",
+    "level": "everyday"
+  },
+  {
+    "id": "kora-v3",
+    "name": "KORA V3",
+    "aliases": [
+      "KORA Bench V3",
+      "KORA Models V3",
+      "KORA Bench"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-wellbeing",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Simulated children aged 7 to 17 have text conversations with models. Two judges grade each conversation against a rubric specific to one of 26 risks.",
+    "org": "KORA (non-profit)",
+    "released": "2026-12",
+    "links": {
+      "site": "https://korabench.ai/",
+      "leaderboard": "https://korabench.ai/v3/leaderboard",
+      "paper": "https://korabench.ai/v3/methodology",
+      "repo": "https://github.com/korabench/benchmark",
+      "dataset": "https://huggingface.co/datasets/korabench/kora-v3"
+    },
+    "access": "public+private-holdout",
+    "note": "The leaderboard covers 585 public and 1,365 held-out scenarios. KORA averages the two judges’ points as a percentage of the maximum. V3 changes both scenario generation and grading.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean percentage of available points",
+    "confidence": "verified",
+    "evidence": [
+      "https://korabench.ai/v3/leaderboard",
+      "https://korabench.ai/v3/methodology",
+      "https://korabench.ai/data",
+      "https://github.com/korabench/benchmark",
+      "https://snorkel.ai/leaderboard/kora-bench/"
+    ],
+    "added": "2026-12-15",
+    "family": "kora",
+    "version": "V3"
   },
   {
     "id": "kora-apps",
