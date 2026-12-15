@@ -75470,28 +75470,31 @@
     "category": "economic-work",
     "subcategory": "work-company",
     "level": "expert",
-    "scoring": "verified",
+    "scoring": "model-judged",
     "format": "agent-task",
-    "description": "Agents act as an employee inside a simulated property-management company with 21 staff, 41 outside contacts and 11 live enterprise tools. Across 75 dynamic workplace tasks, the agent must cooperate with simulated colleagues as the environment changes.",
+    "description": "Agents stand in for employees at a simulated property management company. They use 11 office services and coordinate with colleagues on 75 tasks as circumstances change.",
     "org": "Scale AI",
     "released": "2026-12",
     "links": {
       "site": "https://labs.scale.com/blog/cooperation-bench",
       "leaderboard": "https://labs.scale.com/leaderboard/cooperation-bench",
       "repo": "https://github.com/scaleapi/agentenv-framework",
-      "dataset": "https://huggingface.co/datasets/ScaleAI/cooperation-bench"
+      "dataset": "https://huggingface.co/datasets/ScaleAI/cooperation-bench",
+      "paper": "https://arxiv.org/abs/2612.15271"
     },
-    "access": "public",
-    "note": "Built on Scale's open-source AgentEnv framework. Scores report task completion rate in percent across 75 tasks.",
+    "access": "public+private-holdout",
+    "note": "Scale AI releases 25 tasks and holds back 50. Claude Opus 5.5 grades the final state against a rubric. Pass³ counts tasks that pass all three runs. The benchmark uses AgentEnv.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://labs.scale.com/leaderboard/cooperation-bench",
       "https://labs.scale.com/blog/cooperation-bench",
-      "https://huggingface.co/datasets/ScaleAI/cooperation-bench"
+      "https://huggingface.co/datasets/ScaleAI/cooperation-bench",
+      "https://arxiv.org/abs/2612.15271"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "metric": "Pass³"
   },
   {
     "id": "cooperation-with-user-deception-anthropic",
@@ -122727,18 +122730,22 @@
     "released": "2026-12-04",
     "links": {
       "site": "https://financelastexam.ai/",
-      "leaderboard": "https://financelastexam.ai/#leaderboard"
+      "leaderboard": "https://financelastexam.ai/#leaderboard",
+      "paper": "https://arxiv.org/abs/2612.10511"
     },
     "access": "public+private-holdout",
-    "note": "The v1.0 data file is dated December 4. The importer reproduces the task-weighted short-brief headline. Detailed-brief and combined overall scores remain separate statistics. MiniMax M4 is a preview checkpoint.",
+    "note": "The leaderboard ranks models by short-brief scores, weighting each of the 28 tasks equally. The paper also reports detailed briefs and both briefs combined. MiniMax M4 is a preview checkpoint.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://financelastexam.ai/",
-      "https://financelastexam.ai/#leaderboard"
+      "https://financelastexam.ai/#leaderboard",
+      "https://arxiv.org/abs/2612.10511",
+      "https://financelastexam.ai/assets/js/data.js"
     ],
-    "added": "2026-12-05"
+    "added": "2026-12-05",
+    "metric": "Short-brief gated score"
   },
   {
     "id": "finance-modeling",
@@ -169445,7 +169452,7 @@
       "site": "https://agentmemoryworld.github.io/jarvis-bench/"
     },
     "access": "public",
-    "note": "The project compares 54 models on preference reasoning and ten on each of the two other tasks. The C4 condition gives models additional survey information.",
+    "note": "The authors compare 54 models on preference reasoning and ten on proactive help and emotion modeling. They also test cross-domain transfer. The C4 condition supplies additional survey information.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -169454,10 +169461,11 @@
       "https://huggingface.co/datasets/WZDavid/JARVIS-Bench",
       "https://agentmemoryworld.github.io/jarvis-bench/",
       "https://raw.githubusercontent.com/AgentMemoryWorld/JARVIS-Bench/HEAD/README.md",
-      "https://agentmemoryworld.github.io/jarvis-bench/assets/data.js?v=institutions-20261125"
+      "https://agentmemoryworld.github.io/jarvis-bench/assets/data.js?v=institutions-20261125",
+      "https://arxiv.org/abs/2611.40844"
     ],
     "added": "2026-12-10",
-    "metric": "Preference, proactive help and emotion scores"
+    "metric": "Task-specific scores for four personalization tasks"
   },
   {
     "id": "jarvis-leaderboard-ai",
@@ -249666,7 +249674,8 @@
       "site": "https://openrsi.foundation/openrsi-physics/",
       "repo": "https://github.com/OpenRSI-Foundation/openphysics-bench",
       "dataset": "https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench",
-      "leaderboard": "https://openrsi.foundation/openrsi-physics/#leaderboard"
+      "leaderboard": "https://openrsi.foundation/openrsi-physics/#leaderboard",
+      "paper": "https://arxiv.org/abs/2612.18501"
     },
     "access": "public",
     "note": "Agents run inside harnesses including Codex CLI and Claude Code. The full set has 50 problems and the Lite subset has 20. Task packages require an access request.",
@@ -249676,7 +249685,8 @@
     "evidence": [
       "https://github.com/OpenRSI-Foundation/openphysics-bench",
       "https://openrsi.foundation/openrsi-physics/",
-      "https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench"
+      "https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench",
+      "https://arxiv.org/abs/2612.18501"
     ],
     "added": "2026-12-07"
   },
@@ -309113,7 +309123,8 @@
     "links": {
       "site": "https://oroagents.com/benchmarks/smb-bench",
       "leaderboard": "https://huggingface.co/spaces/oro-agents/smb-bench",
-      "dataset": "https://hub.harborframework.com/datasets/oro-agents/smb-bench"
+      "dataset": "https://hub.harborframework.com/datasets/oro-agents/smb-bench",
+      "paper": "https://arxiv.org/abs/2611.28158"
     },
     "access": "private",
     "note": "Six businesses, each played in normal, customer and supplier variants where the cost of shortfalls arrives weeks later. The fixed rule earns $6,412 a quarter and a scripted expert buyer $10,795. The simulator stays on ORO's hosted service, which needs a grant, and the grader is gated. Runs and traces are public on Hugging Face.",
@@ -309122,7 +309133,9 @@
     "confidence": "verified",
     "evidence": [
       "https://oroagents.com/benchmarks/smb-bench",
-      "https://hub.harborframework.com/datasets/oro-agents/smb-bench"
+      "https://hub.harborframework.com/datasets/oro-agents/smb-bench",
+      "https://arxiv.org/abs/2611.28158",
+      "https://huggingface.co/datasets/oro-agents/smb-bench"
     ]
   },
   {

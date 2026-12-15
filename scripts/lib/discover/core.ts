@@ -1,6 +1,7 @@
 // Shared parts of the discovery job: the run window, the names already cataloged, Stage A and Stage B,
 // the review store, and the reader handle that each source runs with.
 import { existsSync } from 'node:fs';
+import { paperLocation } from '../paper-location.ts';
 import { dataPath, readJson, key, today, daysAgo } from '../util.ts';
 
 export const DAYS = Number(process.argv[process.argv.indexOf('--days') + 1]) || 3;
@@ -71,13 +72,18 @@ const knownPapers = new Map<string, string>();
 export const arxivId = (url?: string) => url?.match(/(?:arxiv\.org\/(?:abs|pdf|html)|huggingface\.co\/papers)\/(\d{4}\.\d{4,5})/)?.[1];
 // every record with a name, for names two records share (Ai2's StateBench, Microsoft's STATE-Bench)
 const knownAll = new Map<string, string[]>();
+function catalogPaper(b: (typeof registry)[number]): string | undefined {
+  if (!b.links?.paper) return;
+  const { at } = paperLocation(b.id, b.links.paper);
+  return 'source' in at && at.source === 'arxiv' ? at.key : undefined;
+}
 for (const b of registry) {
   for (const n of [b.name, ...(b.aliases ?? [])])
     if (key(n).length >= 3) {
       known.set(key(n), b.id);
       if (!knownAll.get(key(n))?.includes(b.id)) knownAll.set(key(n), [...(knownAll.get(key(n)) ?? []), b.id]);
     }
-  const paper = arxivId(b.links?.paper);
+  const paper = catalogPaper(b);
   if (paper && !knownPapers.has(paper)) knownPapers.set(paper, b.id);
 }
 // finds someone already checked and left out (data/reviewed.json, shown on the New page) do not come back to the queue.
@@ -125,7 +131,7 @@ function otherWithSameName(c: { introduced?: boolean; arxiv?: string; repo?: str
   if (mineHost && !/^(?:arxiv\.org|github\.com|huggingface\.co|x\.com|bsky\.app)$/.test(mineHost) && Object.values(b.links ?? {}).some((u) => host(u) === mineHost)) return false;
   // a different paper counts only when the record has one. A record with no paper may simply be meeting its own
   // paper for the first time (FrontierPhysics' leaderboard came two months before its arXiv paper)
-  if (c.arxiv && b.links?.paper && c.arxiv !== arxivId(b.links.paper)) return true;
+  if (c.arxiv && b.links?.paper && c.arxiv !== catalogPaper(b)) return true;
   const mine = repoKey(c.repo);
   const theirs = repoKey(b.links?.repo);
   if (mine && theirs && mine !== theirs) return true;
@@ -145,8 +151,15 @@ function namedIds(name: string): string[] {
 }
 /** The registry id (or left-out mark) for a find, by the paper behind it or by its name. */
 export function knownFind(c: Lookup): string | undefined {
-  const paper = knownPapers.get(c.arxiv ?? arxivId(c.url) ?? '');
-  if (paper) return paper;
+  const ax = (c.arxiv ?? arxivId(c.url) ?? '').replace(/v\d+$/, '');
+  const paper = knownPapers.get(ax);
+  if (paper) {
+    // One paper can introduce multiple editions or tasks. Prefer a matching name within that paper.
+    return namedIds(c.name).find((id) => {
+      const b = registryById.get(id);
+      return b && catalogPaper(b) === ax;
+    }) ?? paper;
+  }
   // known when any record with the name is this test: a left-out mark, or a record it does not differ from
   return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(c, id)));
 }
@@ -414,9 +427,9 @@ function notePaper(id: string, c: Find, source: string) {
   paperFinds.set(ax, cur);
 }
 /** The papers still waiting: their record has no paper link yet, and a reader saw them in the last 30 days. */
-export function papersForCatalog(): PaperFind[] {
-  return [...paperFinds.values()]
-    .filter((p) => registryById.has(p.benchmark) && !registryById.get(p.benchmark)!.links?.paper && p.last >= daysAgo(30))
+export function papersForCatalog(pending: Iterable<PaperFind> = paperFinds.values()): PaperFind[] {
+  return [...pending]
+    .filter((p) => !knownPapers.has(p.arxiv) && registryById.has(p.benchmark) && !registryById.get(p.benchmark)!.links?.paper && p.last >= daysAgo(30))
     .sort((a, b) => b.last.localeCompare(a.last));
 }
 
