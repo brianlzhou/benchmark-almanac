@@ -243,6 +243,7 @@ export const excludedPapers: Readonly<Record<string, string>> = {
 export const openPreprints: Readonly<Record<string, readonly [string, string]>> = {
   'climatecheck-2026': ['ACL 2026.nslp-1.6', '2603.26449'],
   'eicat-impact-classification': ['ACL 2025.nlp4ecology-1.20', '2502.06551'],
+  'jarvis-bench-personal': ['https://neurips.cc/virtual/2026/poster/138895', '2611.40844'],
   'jcola': ['ACL 2024.lrec-main.828', '2309.12676'],
   'k-mhas': ['ACL 2022.coling-1.311', '2208.10684'],
   'kompetencer': ['ACL 2022.lrec-1.46', '2205.01381'],

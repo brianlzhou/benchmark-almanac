@@ -20,7 +20,8 @@ import { existsSync } from 'node:fs';
 import { dataPath, readJson, writeJson, fetchText, fetchJson, today } from './lib/util.ts';
 import { text as htmlText } from './lib/html.ts';
 import { aclAbstract, permitsAclReuse } from './lib/acl-abstract.ts';
-import { reviewedPapers, excludedPapers, openPreprints } from './lib/abstract-reviews.ts';
+import { reviewedPapers, excludedPapers } from './lib/abstract-reviews.ts';
+import { paperLocation, type PaperLocation } from './lib/paper-location.ts';
 
 interface Abstract {
   text: string;
@@ -61,34 +62,6 @@ const OWN = new Set(
 const NOT_OWN = new Set(
   'beyond-aime browsecomp-vl chatrag-bench cmimc-2025 crpe cv3-eval dpg-bench dream-1k flashdexretarget-50-motion-benchmark gorilla-api-bench halubench hr-bench humaneval-infilling humanevalpack imo-leanproofbench livesports-3k longbench-chat m-arenahard-v2 math-500 math-vr minimax-tts-multilingual-test-set mmeb mmeb-v2 mmmb molmoact2-sim-eval odv-bench olmocr-bench osworld-g refspatial-bench refspatial-expand-bench safelibero sarena screenspot seed-tts-eval smolinstruct spotsoundbench streambench-streamchat tracespatial-bench visualprobe vsi-super'.split(' '),
 );
-
-// ---- where each paper lives ------------------------------------------------------------------------
-
-type Where = { source: Abstract['source']; key: string; ref: string; url: string } | { skip: string };
-
-function locate(url: string): Where {
-  const arxiv =
-    url.match(/arxiv\.org\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5}|[a-z-]+(?:\.[a-z]{2})?\/\d{7})/i)?.[1] ??
-    url.match(/huggingface\.co\/papers\/(\d{4}\.\d{4,5})/)?.[1] ??
-    url.match(/10\.48550\/arxiv\.(\d{4}\.\d{4,5})/i)?.[1];
-  if (arxiv) return { source: 'arxiv', key: arxiv, ref: `arXiv:${arxiv}`, url: `https://arxiv.org/abs/${arxiv}` };
-  const acl = url.match(/aclanthology\.org\/([\w.-]+?)(?:\.pdf)?\/?$/)?.[1];
-  if (acl) {
-    // new ids start with the year (2024.emnlp-main.499), old ones carry two digits after the letter (D17-1088)
-    const yy = acl.match(/^(\d{4})\./)?.[1] ?? acl.match(/^[A-Z](\d\d)-/)?.[1];
-    const year = !yy ? 0 : yy.length === 4 ? Number(yy) : Number(yy) + (Number(yy) > 50 ? 1900 : 2000);
-    if (year < 2016) return { skip: 'license does not allow reuse' };
-    return { source: 'acl', key: acl, ref: `ACL ${acl}`, url: `https://aclanthology.org/${acl}/` };
-  }
-  const forum = url.match(/openreview\.net\/(?:forum|pdf)\?id=([\w-]+)/)?.[1];
-  if (forum) return { source: 'openreview', key: forum, ref: `OpenReview ${forum}`, url: `https://openreview.net/forum?id=${forum}` };
-  const doi =
-    url.match(/doi\.org\/(10\.\d{4,9}\/[^\s?#]+)/)?.[1] ??
-    url.match(/dl\.acm\.org\/doi\/(?:abs\/|full\/|pdf\/)?(10\.\d{4,9}\/[^\s?#]+)/)?.[1] ??
-    url.match(/(?:bio|med)rxiv\.org\/content\/(10\.\d{4,9}\/[\d.]*\d)(?:v\d+)?/)?.[1];
-  if (doi) return { source: 'crossref', key: doi, ref: `doi:${doi}`, url: `https://doi.org/${doi}` };
-  return { skip: 'host terms do not allow reuse or are unclear' };
-}
 
 // ---- readers ---------------------------------------------------------------------------------------
 
@@ -304,7 +277,7 @@ const benchmarks = readJson<Bench[]>(dataPath('benchmarks.json'));
 const out: Record<string, Abstract> = {};
 const why = new Map<string, string[]>();
 const leftOut = (id: string, reason: string) => why.set(reason, [...(why.get(reason) ?? []), id]);
-const todo: { b: Bench; at: Extract<Where, { source: string }> }[] = [];
+const todo: { b: Bench; at: Extract<PaperLocation, { source: string }> }[] = [];
 
 for (const b of benchmarks) {
   const paper = b.links?.paper;
@@ -313,13 +286,7 @@ for (const b of benchmarks) {
     if (current[b.id]) out[b.id] = current[b.id];
     continue;
   }
-  let manuscript = paper;
-  let at = locate(manuscript);
-  const preprint = openPreprints[b.id];
-  if (preprint && preprint[0] === ('ref' in at ? at.ref : paper)) {
-    manuscript = 'https://arxiv.org/abs/' + preprint[1];
-    at = locate(manuscript);
-  }
+  let { manuscript, at } = paperLocation(b.id, paper);
   if ('skip' in at) {
     leftOut(b.id, at.skip);
     continue;
