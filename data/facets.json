@@ -1,6 +1,6 @@
 {
   "note": "Each benchmark’s facet values, by benchmark id, from the codebook in data/facets-codebook.json. Tagged by Codex from each record and its sources (private/audits/facets-2026-11-19/), with a blind second tagger on a sample to measure agreement.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "agreement": {
     "fraudbench-goal-lab": {
       "construct": "propensity",
@@ -142677,6 +142677,81 @@
       "refresh": "static",
       "runner": "anyone",
       "basis": "original"
+    },
+    "frontierharness-eval-v1": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "code"
+      ],
+      "output": [
+        "code",
+        "action"
+      ],
+      "interaction": "agentic",
+      "environment": [
+        "terminal"
+      ],
+      "source": [
+        "derived"
+      ],
+      "refresh": "versioned",
+      "runner": "anyone",
+      "basis": "version",
+      "basedOn": [
+        "terminal-bench",
+        "deepswe"
+      ]
+    },
+    "frontierharness-eval-v1-1": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "code"
+      ],
+      "output": [
+        "code",
+        "action"
+      ],
+      "interaction": "agentic",
+      "environment": [
+        "terminal"
+      ],
+      "source": [
+        "derived"
+      ],
+      "refresh": "versioned",
+      "runner": "anyone",
+      "basis": "version",
+      "basedOn": [
+        "frontierharness-eval-v1",
+        "terminal-bench-2-1",
+        "terminal-bench-4-0"
+      ]
     },
     "frontiermath": {
       "construct": "capability",
@@ -399955,6 +400030,41 @@
         "vals-finance-agent-v2-1",
         "vals-tax-agent-bench"
       ],
+      "basis": "original"
+    },
+    "vals-harness-benchmark": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "unknown"
+      ],
+      "input": [
+        "text",
+        "code",
+        "image"
+      ],
+      "output": [
+        "code",
+        "action"
+      ],
+      "interaction": "agentic",
+      "environment": [
+        "terminal",
+        "code-sandbox"
+      ],
+      "source": [
+        "derived"
+      ],
+      "refresh": "static",
+      "runner": "host",
       "basis": "original"
     },
     "vals-impossible-refund": {
