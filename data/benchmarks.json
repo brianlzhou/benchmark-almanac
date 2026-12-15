@@ -342,6 +342,290 @@
     "added": "2026-12-11"
   },
   {
+    "id": "arkeval",
+    "name": "ArkEval",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "org": "Shanghai Jiao Tong University",
+    "released": "2026-02-09",
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1 (502 ArkTS tasks)",
+    "description": "Executable repository-level code-repair benchmark for ArkTS and OpenHarmony containing 502 real issue-resolution instances across nine public repositories. Separates Compile@1 from test-verified Pass@1.",
+    "note": "Accepted at ASE 2026. The repository README lists eight evaluated models alongside Compile@1 counts.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2602.08866",
+      "repo": "https://github.com/SJTUjinmao/ArkEval",
+      "leaderboard": "https://github.com/SJTUjinmao/ArkEval"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2602.08866",
+      "https://github.com/SJTUjinmao/ArkEval"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "codereviewbench-kodus",
+    "name": "CodeReviewBench (Kodus)",
+    "aliases": [
+      "Kodus CodeReviewBench"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "org": "Kodus",
+    "released": "2026-08",
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "F2 score (beta=2)",
+    "description": "Code-review benchmark running models inside the Kodus review harness in balanced and heavy modes across 30 real merged pull requests from five open-source repositories covering Go, Java, Python, Ruby, and TypeScript. A Claude Opus 5.5 judge scores comments against 245 confirmed bugs using micro-averaged F2.",
+    "note": "Distinct from Code Review Bench (Martian). Balanced runs one generalist agent and heavy adds nine specialist lens agents in parallel. The official JSON feed records 17 models across both modes.",
+    "links": {
+      "site": "https://codereviewbench.com/",
+      "leaderboard": "https://codereviewbench.com/leaderboard",
+      "repo": "https://github.com/kodustech/codereviewbench"
+    },
+    "evidence": [
+      "https://codereviewbench.com/leaderboard",
+      "https://codereviewbench.com/api/leaderboard.json",
+      "https://github.com/kodustech/codereviewbench"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "context2agent-bench",
+    "name": "Context2Agent Bench",
+    "aliases": [
+      "C2A Bench",
+      "Context2Agent Benchmark"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "Observe.AI",
+    "released": "2026-11-30",
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass rate (Redwood Inference)",
+    "description": "Evaluates builder agents that turn noisy company documents into a customer-support agent and update it across six policy stages. Scored deterministically on 668 tickets and 14 simulated customer behaviors.",
+    "note": "The live leaderboard on c2abench.com reports pass rates for seven builder models on the Redwood Inference domain. Companion datasets are published under an MIT repository.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.40555",
+      "repo": "https://github.com/c2a-bench/c2a-bench",
+      "dataset": "https://huggingface.co/datasets/observeai/c2a-bench",
+      "site": "https://c2abench.com/",
+      "leaderboard": "https://c2abench.com/"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2611.40555",
+      "https://c2abench.com/",
+      "https://github.com/c2a-bench/c2a-bench"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "d20-bench",
+    "name": "D20 Bench",
+    "aliases": [
+      "D20Bench"
+    ],
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "D20 Adventures",
+    "released": "2026-12-05",
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "metric": "GM Intelligence (0 to 100)",
+    "description": "Evaluates language models as tabletop 5E RPG game masters running a frozen deterministic game engine (suite bench-v1) at medium reasoning effort. Covers 15 playthrough runs and 144 ruling tests across storytelling, combat and space, spellcasting, 5E rules, and boundaries.",
+    "note": "Created by John Polacek under AGPL-3.0. Of 12 models listed on d20bench.com/models, 10 have completed suite bench-v1 runs and two are marked not run yet.",
+    "links": {
+      "site": "https://d20bench.com/",
+      "leaderboard": "https://d20bench.com/models",
+      "repo": "https://github.com/johnpolacek/d20adventures.com"
+    },
+    "evidence": [
+      "https://d20bench.com/",
+      "https://d20bench.com/models",
+      "https://github.com/johnpolacek/d20adventures.com"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "deepwork-rtrvr",
+    "name": "DeepWork",
+    "aliases": [
+      "DeepWork (rtrvr.ai)"
+    ],
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "rtrvr.ai",
+    "released": "2026-12-05",
+    "access": "public+private-holdout",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1 (12-task Frontier Latin Square)",
+    "description": "Enterprise browser-agent benchmark of 306 tasks spanning 10 coupled applications, six verticals, and four difficulty tiers (L1 to L4) inside live headless Chrome. Scored with deterministic browser and file verifiers without LLM judges.",
+    "note": "Includes 30 public showcase tasks, 192 train and dev tasks under a private license, and 42 sealed held-out tasks. The public leaderboard table compares 13 models and checkpoints on the 12-task four-tier Frontier Latin Square.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.08483",
+      "site": "https://rtrvr.ai/deepwork",
+      "leaderboard": "https://rtrvr.ai/deepwork"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2612.08483",
+      "https://rtrvr.ai/deepwork"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "dogmabench",
+    "name": "DogmaBench",
+    "aliases": [
+      "DOGMABENCH"
+    ],
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "SeekBio",
+    "released": "2026-12-02",
+    "access": "public+private-holdout",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1 (46 active tasks)",
+    "description": "Evaluates AI agents on 46 end-to-end cross-modal biomolecular research tasks spanning DNA (10), RNA (11), Protein (12), and cross-modal workflows (13). Tasks run in network-isolated Harbor containers with 410 offline verification gates and trajectory audits.",
+    "note": "Scores 15 frontier model configurations across eight labs in their paired agent harnesses, with per-modality pass rates, mean gate scores, and per-task token and cost metadata.",
+    "links": {
+      "repo": "https://github.com/SeekBio/DogmaBench",
+      "site": "https://dogmabench.com/",
+      "leaderboard": "https://dogmabench.com/",
+      "dataset": "https://huggingface.co/datasets/SeekBio/DogmaBench"
+    },
+    "evidence": [
+      "https://dogmabench.com/",
+      "https://dogmabench.com/data.js",
+      "https://github.com/SeekBio/DogmaBench"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "go-codegolf-benchmark",
+    "name": "go/codegolf Benchmark",
+    "aliases": [
+      "go/codegolf",
+      "Go Codegolf Benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-competitive",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "code",
+    "org": "bjin",
+    "released": "2026-11-22",
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Normalized byte-count score (256 cells)",
+    "description": "Revives 32 problems from Google 2015 internal go/codegolf contest across eight languages (JavaScript, Python, C++, Haskell, Ruby, Raku, Racket, and GolfScript, totaling 256 cells). Each model gets 30 minutes per cell to produce the shortest passing solution, scored relative to the shortest known solution.",
+    "note": "The human baseline from 2015 covered only four languages and is excluded from model rows. Per-language scores and the four-language contested subset are stored in board parts.",
+    "links": {
+      "repo": "https://github.com/bjin/go-codegolf-benchmark",
+      "site": "https://bjin.github.io/go-codegolf-benchmark/",
+      "leaderboard": "https://bjin.github.io/go-codegolf-benchmark/#leaderboard"
+    },
+    "evidence": [
+      "https://bjin.github.io/go-codegolf-benchmark/",
+      "https://raw.githubusercontent.com/bjin/go-codegolf-benchmark/master/data.json"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "miulife-bench-lite",
+    "name": "MiuLifeBench Lite",
+    "aliases": [
+      "MiuLifeBench-Lite"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "MiuLab AI",
+    "released": "2026-11-24",
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "pass^3 (23 tasks, outcome only)",
+    "description": "Chinese-language personal assistant benchmark of 23 single-instruction everyday tasks across shopping, local services, travel, flights, hotels, finance, government services, and daily work inside 19 simulated apps with synthetic data. Graded deterministically across three rounds for pass^3, pass@3, and confirmation-before-acting restraint.",
+    "note": "MIT repository license with CC BY 4.0 run traces. Headline records outcome-only pass^3 (converted from counts out of 23 to percentages), while pass^3 and pass@3 with the judgment check are saved in metrics. The separate full MiuLifeBench is not open-sourced.",
+    "links": {
+      "repo": "https://github.com/miulab-ai/miu-life-bench-lite",
+      "site": "https://miulab.ai/lifebench/",
+      "leaderboard": "https://github.com/miulab-ai/miu-life-bench-lite/blob/main/README.en.md"
+    },
+    "evidence": [
+      "https://github.com/miulab-ai/miu-life-bench-lite",
+      "https://github.com/miulab-ai/miu-life-bench-lite/blob/main/README.en.md"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "modulate-stt-benchmark",
+    "name": "Modulate Speech-to-Text Benchmark",
+    "aliases": [
+      "Modulate STT Benchmark"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "org": "Modulate AI",
+    "released": "2026-10-21",
+    "access": "public",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Overall WER (60 audio files)",
+    "description": "Comparison of nine hosted and local speech-to-text models across seven engines (Velma, Microsoft MAI-Transcribe 2, AssemblyAI, Google Chirp 3, Deepgram, Moonshine, and whisper.cpp). Measures WER, latency, and published batch USD per audio hour on shared 20-file slices of LibriSpeech, VoxPopuli, and Common Voice 17.",
+    "note": "Small indicative sample size (60 files total, with 163 to 482 reference words per slice), so one or two words shift WER by 0.2 to 0.6 percentage points as Modulate notes. Also vendor-published, with Modulate Velma ranked first. MIT licensed.",
+    "links": {
+      "repo": "https://github.com/modulate-ai/speech-to-text-benchmark",
+      "leaderboard": "https://github.com/modulate-ai/speech-to-text-benchmark"
+    },
+    "evidence": [
+      "https://github.com/modulate-ai/speech-to-text-benchmark",
+      "https://raw.githubusercontent.com/modulate-ai/speech-to-text-benchmark/main/results/results.csv"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
     "id": "audio-input-safety-evals-openai",
     "name": "Native Audio Safety (OpenAI)",
     "aliases": [
@@ -1617,6 +1901,470 @@
       "https://sail.usc.edu/iemocap/Data_Release_Form_IEMOCAP.pdf"
     ],
     "added": "2026-12-14"
+  },
+  {
+    "id": "ndcb",
+    "name": "NDCB",
+    "aliases": [
+      "Normative-Descriptive Calibration Benchmark"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "org": "Amazon (AWS AI Labs)",
+    "released": "2026-11-19",
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean NDS (NER minus NLR, -1 to +1)",
+    "description": "Benchmark of 697 matched-pair scenarios across six decision domains (accepted at EACL 2027 Main). Each scenario pairs identically qualified candidates differing only in demographics and asks both descriptively and normatively, scoring Normative-Descriptive Separation (NDS = NER minus NLR) from -1 to +1.",
+    "note": "Protocols are kept separate via the setting field. The paper folder holds six models scored with a Claude Opus 4.8 judge at 500 tokens, while the submissions folder holds seven runs at 2,000 tokens split across Claude Opus 4.8 (three runs) and Claude Fable 5.2 (four runs) judges.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.26870",
+      "repo": "https://github.com/amazon-science/ndcb",
+      "site": "https://anwesanpal.github.io/ndcb/",
+      "dataset": "https://huggingface.co/datasets/rad27/ndcb",
+      "leaderboard": "https://anwesanpal.github.io/ndcb/"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2611.26870",
+      "https://github.com/amazon-science/ndcb"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "ordinary-outdoors-natural-world-v0",
+    "name": "Ordinary Outdoors: Natural World (v0)",
+    "aliases": [
+      "Ordinary Outdoors v0"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "org": "terrain360",
+    "released": "2026-11",
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Macro accuracy across four question types",
+    "description": "Multiple-choice vision benchmark of 418 outdoor natural-world photos (946 questions) testing sun side, compass direction, season, and sun height estimation. Reports macro accuracy with 95% bootstrap intervals across eight vision-language models.",
+    "note": "Distributed under an evaluation-only license. Only aggregate leaderboard percentages are imported from the dataset card, and images are not re-hosted. The majority-class baseline is excluded from model rows.",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/terrain360/ordinary-outdoors-natural-world",
+      "leaderboard": "https://huggingface.co/datasets/terrain360/ordinary-outdoors-natural-world#results"
+    },
+    "evidence": [
+      "https://huggingface.co/datasets/terrain360/ordinary-outdoors-natural-world"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-camera-movement",
+    "name": "Rapidata Camera Movement",
+    "aliases": [
+      "World Models: Camera Movement Benchmark",
+      "Rapidata Camera Movement v1"
+    ],
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Ranks world and image-to-video generation models on whether they execute a scene-independent camera movement from a single starting image, such as moving forward, tilting down or rolling clockwise. Uses 600 fixed prompts combining 30 camera-movement instructions across 22 spaces, scored by Bradley-Terry Elo with 95% confidence intervals from pairwise human preference votes.",
+    "org": "Rapidata",
+    "released": "2026-09-03",
+    "links": {
+      "site": "https://www.benchmark.ai/camera-movement",
+      "leaderboard": "https://www.benchmark.ai/camera-movement",
+      "paper": "https://www.benchmark.ai/camera-movement/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/image-to-video-camera-movement-human-feedback-benchmark"
+    },
+    "access": "public",
+    "note": "Default standings rank 19 active models using 478,098 human responses (513,079 responses across 102,595 matches including 1 deprecated model, Yume 1.5 (text only), which is excluded by default). Hugging Face dataset is CC BY 4.0 and benchmark.ai publishes results under CC BY-SA 4.0.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Bradley-Terry Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/camera-movement",
+      "https://www.benchmark.ai/camera-movement/methodology",
+      "https://huggingface.co/datasets/Rapidata/image-to-video-camera-movement-human-feedback-benchmark"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-image-to-3d",
+    "name": "Rapidata Image to 3D",
+    "aliases": [
+      "Image to 3D Leaderboard",
+      "The Human-Preference Leaderboard for Image to 3D Generation"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Ranks image-to-3D models on how faithfully they reconstruct an object as a textured 3D asset from a single input image. Evaluates 381 fixed input images displayed to annotators as identically rendered turntable videos across geometry and faithfulness, scored by Bradley-Terry Elo with 95% confidence intervals.",
+    "org": "Rapidata",
+    "released": "2026-10-06",
+    "links": {
+      "site": "https://www.benchmark.ai/image-to-3d",
+      "leaderboard": "https://www.benchmark.ai/image-to-3d",
+      "paper": "https://www.benchmark.ai/image-to-3d/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/image-to-3d-single-object-human-feedback-benchmark"
+    },
+    "access": "public",
+    "note": "Default standings rank 15 active models using 489,935 human responses (522,851 responses across 104,570 matches including 1 deprecated model, Tripo P2, which is excluded by default). Hugging Face dataset is CC BY 4.0 and benchmark.ai publishes results under CC BY-SA 4.0.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Bradley-Terry Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/image-to-3d",
+      "https://www.benchmark.ai/image-to-3d/methodology",
+      "https://huggingface.co/datasets/Rapidata/image-to-3d-single-object-human-feedback-benchmark"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-llm-to-animation",
+    "name": "Rapidata LLM to Animation",
+    "aliases": [
+      "Language Models: Animation Benchmark",
+      "LLM to Animation Benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Ranks language models on writing an HTML page that plays a three.js animation for each of 200 fixed prompts drawn from user requests and video-benchmark scene descriptions. Each page is recorded as a 7-second clip and compared blind by human annotators on watch-continuation and preference, aggregated into Bradley-Terry Elo with 95% confidence intervals.",
+    "org": "Rapidata",
+    "released": "2026-11-19",
+    "links": {
+      "site": "https://www.benchmark.ai/llm-to-animation",
+      "leaderboard": "https://www.benchmark.ai/llm-to-animation",
+      "paper": "https://www.benchmark.ai/llm-to-animation/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/llm-to-animation-human-feedback-benchmark"
+    },
+    "access": "public",
+    "note": "Ranks 36 scored models from 1,147,795 pairwise human responses (1 queued participant without a score is skipped). Hugging Face dataset is CC BY 4.0 and benchmark.ai publishes results under CC BY-SA 4.0.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Bradley-Terry Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/llm-to-animation",
+      "https://www.benchmark.ai/llm-to-animation/methodology",
+      "https://huggingface.co/datasets/Rapidata/llm-to-animation-human-feedback-benchmark"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-relative-camera-movement",
+    "name": "Rapidata Relative Camera Movement",
+    "aliases": [
+      "World Models: Relative Camera Movement Benchmark",
+      "Relative Camera Movement Benchmark"
+    ],
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Ranks world and image-to-video generation models on moving the camera to a position defined relative to objects inside a scene from a single still image, such as behind a sofa or into a driver's seat. Uses 220 fixed camera instructions across 50 scenes, scored by Bradley-Terry Elo with 95% confidence intervals from pairwise human preference votes.",
+    "org": "Rapidata",
+    "released": "2026-09-30",
+    "links": {
+      "site": "https://www.benchmark.ai/relative-camera-movement",
+      "leaderboard": "https://www.benchmark.ai/relative-camera-movement",
+      "paper": "https://www.benchmark.ai/relative-camera-movement/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/image-to-video-relative-camera-movement-human-feedback-benchmark"
+    },
+    "access": "public",
+    "note": "Ranks 20 models from 995,258 responses across 166,293 pairwise human-preference matches. Distinct from Rapidata Camera Movement, which tests scene-independent movement directions. Hugging Face dataset is CC BY 4.0 and benchmark.ai publishes results under CC BY-SA 4.0.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Bradley-Terry Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/relative-camera-movement",
+      "https://www.benchmark.ai/relative-camera-movement/methodology",
+      "https://huggingface.co/datasets/Rapidata/image-to-video-relative-camera-movement-human-feedback-benchmark"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-svg",
+    "name": "Rapidata SVG Generation",
+    "aliases": [
+      "The Human-Preference Leaderboard for SVG Generation",
+      "Rapidata SVG"
+    ],
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Ranks language and vector-generation models on producing SVG graphics from 500 curated text prompts across 9 categories focused on commercial applicability. Outputs are compared head-to-head by human annotators with each match decided by a majority of at least three responses, aggregated into Bradley-Terry Elo with 95% confidence intervals.",
+    "org": "Rapidata",
+    "released": "2026-08-20",
+    "links": {
+      "site": "https://www.benchmark.ai/svg",
+      "leaderboard": "https://www.benchmark.ai/svg",
+      "paper": "https://www.benchmark.ai/svg/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark"
+    },
+    "access": "public",
+    "note": "Ranks 85 scored models from 4,336,169 responses across 1,024,868 pairwise human-preference matches (1 queued participant without a score is skipped). Hugging Face dataset is CC BY 4.0 and benchmark.ai publishes results under CC BY-SA 4.0.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Bradley-Terry Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/svg",
+      "https://www.benchmark.ai/svg/methodology",
+      "https://huggingface.co/datasets/Rapidata/text-to-svg-human-feedback-benchmark"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-text-to-3d-code",
+    "name": "Rapidata Text to 3D with LLM Code",
+    "aliases": [
+      "The Human-Preference Leaderboard for LLM to 3D Generation",
+      "Rapidata LLM to 3D",
+      "Text to 3D with LLM Code"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Ranks language models on 3D understanding by having each model write three.js code to build an object from a short text prompt under a 64,000-output-token ceiling. Covers 500 fixed prompts across five categories of 100 (vehicles, animals and creatures, buildings and architecture, furniture and household objects, and instruments and tools), judged by humans on alignment, coherence, creativity and preference.",
+    "org": "Rapidata",
+    "released": "2026-10-21",
+    "links": {
+      "site": "https://www.benchmark.ai/text-to-3d-code",
+      "leaderboard": "https://www.benchmark.ai/text-to-3d-code",
+      "paper": "https://www.benchmark.ai/text-to-3d-code/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/text-to-3d-with-llm-code"
+    },
+    "access": "public",
+    "note": "Ranks 39 scored models from 2,444,459 responses across 469,702 pairwise matches (1 queued participant without a score is skipped). Because Elo is centered around 1000, the weakest scored model (inkling-small) carries a negative rating (-231.5). Hugging Face dataset is CC BY 4.0 and benchmark.ai publishes results under CC BY-SA 4.0.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Bradley-Terry Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/text-to-3d-code",
+      "https://www.benchmark.ai/text-to-3d-code/methodology",
+      "https://huggingface.co/datasets/Rapidata/text-to-3d-with-llm-code"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-text-to-image",
+    "name": "Rapidata Text to Image",
+    "aliases": [
+      "The Human-Preference Leaderboard for Text to Image Generation",
+      "Rapidata General Image",
+      "Text to Image Leaderboard"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Ranks text-to-image generation models using blind pairwise human comparisons of images generated from the same prompt. Uses 1,514 curated prompts across 25 categories focused on commercial applicability, aggregated into Bradley-Terry Elo ratings with 95% confidence intervals.",
+    "org": "Rapidata",
+    "released": "2026-07-23",
+    "links": {
+      "site": "https://www.benchmark.ai/image",
+      "leaderboard": "https://www.benchmark.ai/image",
+      "paper": "https://www.benchmark.ai/image/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/text-to-image-human-feedback-benchmark"
+    },
+    "access": "public",
+    "note": "Default standings rank 57 active models using 7,678,990 human responses (7,954,900 responses across 1,591,555 matches including 5 deprecated models excluded by default). Hugging Face dataset is CC BY 4.0 and benchmark.ai publishes results under CC BY-SA 4.0.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Bradley-Terry Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/image",
+      "https://www.benchmark.ai/image/methodology",
+      "https://huggingface.co/datasets/Rapidata/text-to-image-human-feedback-benchmark"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-world-models-realism",
+    "name": "Rapidata World Models Realism",
+    "aliases": [
+      "World Models Realism: AI vs. real camera footage",
+      "World Models Realism Benchmark"
+    ],
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Ranks world and image-to-video generation models on whether their videos pass for real camera footage, judged blind against each other and against the source clip. Takes 25 real clips of everyday motion and generates four videos per clip per model from its opening frame and a one-line description, scored by Bradley-Terry Elo with 95% confidence intervals.",
+    "org": "Rapidata",
+    "released": "2026-10-06",
+    "links": {
+      "site": "https://www.benchmark.ai/world-models-realism",
+      "leaderboard": "https://www.benchmark.ai/world-models-realism",
+      "paper": "https://www.benchmark.ai/world-models-realism/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/image-to-video-realism-human-feedback-benchmark"
+    },
+    "access": "public",
+    "note": "Ranks 21 models from 650,210 responses across 91,498 pairwise human-preference matches. Excludes the unranked Real footage baseline (1435.5 Elo) from model rows. Because Elo is centered around 1000, the weakest scored model (Sana WM) carries a negative rating (-321.0). Hugging Face dataset is CC BY 4.0 and benchmark.ai publishes results under CC BY-SA 4.0.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Bradley-Terry Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/world-models-realism",
+      "https://www.benchmark.ai/world-models-realism/methodology",
+      "https://huggingface.co/datasets/Rapidata/image-to-video-realism-human-feedback-benchmark"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "sensus-bench-2-0",
+    "name": "SENSUS Bench 2.0",
+    "aliases": [
+      "SENSUS 2.0"
+    ],
+    "category": "math",
+    "subcategory": "math-word-problems",
+    "level": "school",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "org": "Lorm Labs",
+    "released": "2026-12",
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Weighted pass share H (0 to 1)",
+    "description": "Math tutoring and educational-reply benchmark covering 343 problem groups (13,260 replies, 39,717 judge marks, and 176 stability pairs). Scores the weighted share H of pairs where both replies fully pass, with 95% confidence intervals across 14 evaluated models.",
+    "note": "Dataset is licensed CC BY 4.0 and code is MIT. Includes both untuned base models and Lorm-trained Qwen3 adapters (kept under their exact board names).",
+    "links": {
+      "paper": "https://lorm.ai/research/sensus-2.0-bench-technical-report",
+      "repo": "https://github.com/lorm-labs/sensus-bench-2.0",
+      "dataset": "https://huggingface.co/datasets/Lorm-Labs/sensus-bench-2.0",
+      "leaderboard": "https://lorm.ai/benchmarks/sensus-2.0-bench"
+    },
+    "evidence": [
+      "https://huggingface.co/datasets/Lorm-Labs/sensus-bench-2.0",
+      "https://lorm.ai/benchmarks/sensus-2.0-bench"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "siliconbench-v1-0",
+    "name": "SiliconBench v1.0",
+    "aliases": [
+      "SILICONBENCH-V1.0",
+      "SiliconBench (HKUST)"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "HKUST",
+    "released": "2026-12-13",
+    "access": "public+private-holdout",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass rate (94 tasks)",
+    "description": "Full-stack front-to-back silicon engineering benchmark of 94 repository-level tasks drawn from 30 open-source SystemVerilog repositories (including OpenTitan, CVA6, Ara, Caliptra, and Vortex) inside Harbor containers. Agents work offline from specifications without grading testbenches, and a separate verifier runs private simulation, synthesis, timing, CDC/RDC, and physical-design checks.",
+    "note": "Distinct from the rejected SiliconBench paper (arXiv:2609.19169). The live v1.0 JSON scores 11 frontier models and also tracks reward-hacking attempt runs (218 runs across the release, with zero successes).",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20526",
+      "repo": "https://github.com/hkust-zhiyao/SiliconBench",
+      "site": "https://siliconbench.github.io/",
+      "leaderboard": "https://siliconbench.github.io/leaderboard/"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2612.20526",
+      "https://siliconbench.github.io/data/v1.0/leaderboard.json"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "slidebench-org",
+    "name": "SlideBench (AI Presentation Tools)",
+    "aliases": [
+      "SlideBench (slidebench.org)"
+    ],
+    "category": "writing-creative-taste",
+    "subcategory": "writing-taste",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "org": "SlideBench",
+    "released": "2026-04",
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean SlideBench Score across five categories",
+    "description": "Category-scoped benchmark evaluating hosted AI presentation tools across five business categories (Consulting and Strategy, Finance and Investor, Product and Operations, Sales and Marketing, and Education and Training) using a multi-judge ensemble on Artifact Score and Malleability Score.",
+    "note": "Distinct from cataloged slidebench-pathology (arXiv:2410.11761). The site lists 11 tools in metadata and publishes complete five-category scores for 10 of them (ChatGPT is not yet in the score bundle). The importer computes the unweighted five-category mean using the site formula artifact_score * (1 + 0.03 * malleability_score).",
+    "links": {
+      "site": "https://www.slidebench.org/",
+      "leaderboard": "https://www.slidebench.org/leaderboard"
+    },
+    "evidence": [
+      "https://www.slidebench.org/leaderboard",
+      "https://www.slidebench.org/methodology"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
+  },
+  {
+    "id": "ultrafast-bench",
+    "name": "Ultrafast-Bench",
+    "aliases": [
+      "UltraFast-Bench"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "naive.ai",
+    "released": "2026-12-11",
+    "access": "public",
+    "unit": "speedup",
+    "better": "higher",
+    "metric": "Speedup over SGLang v0.5.21 baseline",
+    "description": "Measures how fast autonomous coding agents can optimize a single-stream (batch 1) low-latency LLM decode engine for DeepSeek-V4.1-Flash-1214 over an eight-hour run starting from SGLang v0.5.21. Evaluates milliseconds per round across four context lengths (1,242 to 131,072 tokens) via external CUDA events.",
+    "note": "Apache-2.0 repository. Imports 16 main eight-hour agent runs plus seven effort-sweep runs (23 rows total), preserving vendor harness, effort setting, total run cost, output tokens, and four-context latencies. Human baselines and 24-hour case studies are excluded.",
+    "links": {
+      "repo": "https://github.com/ultrafast-bench/ultrafast-bench",
+      "site": "https://ultrafast-bench.github.io/",
+      "leaderboard": "https://ultrafast-bench.github.io/",
+      "dataset": "https://huggingface.co/datasets/A-suozhang/ultrafast-bench-data"
+    },
+    "evidence": [
+      "https://ultrafast-bench.github.io/",
+      "https://ultrafast-bench.github.io/assets/js/data.js",
+      "https://github.com/ultrafast-bench/ultrafast-bench"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
   },
   {
     "id": "entity-bench-voicearena",
@@ -57812,6 +58560,40 @@
     ],
     "added": "2026-12-13",
     "metric": "Voting guidance error rate"
+  },
+  {
+    "id": "workgrade-v1",
+    "name": "Workgrade v1",
+    "aliases": [
+      "Workgrade Wave 1"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-occupations",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "org": "Utlyze",
+    "released": "2026-12-11",
+    "access": "public+private-holdout",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean score across four suites (0 to 100)",
+    "description": "Evaluates AI models on simulated work across four suites (Finance and AR, High-EQ Customer Service, Construction Estimating, and Ambiguous Operations) where records change or approvals are required. Scored with opposite-family blind judging across a 30% open dev split and 70% private holdout.",
+    "note": "Data is licensed CC BY 4.0 and code is MIT. The importer reads epoch-export.csv from GitHub release v1.0.0 rather than workgrade.dev because workgrade.dev robots.txt disallows crawling. Headline is the unweighted mean of the four suite scores matching REPORT.md, keeping without-tools (12 models) and with-tools (11 models) settings separate.",
+    "links": {
+      "site": "https://workgrade.org/",
+      "paper": "https://github.com/WorkgradeAI/workgrade-benchmarks/blob/v1.0.0/REPORT.md",
+      "repo": "https://github.com/WorkgradeAI/workgrade-benchmarks",
+      "dataset": "https://huggingface.co/datasets/Cryptojim/workgrade",
+      "leaderboard": "https://github.com/WorkgradeAI/workgrade-benchmarks/releases/tag/v1.0.0"
+    },
+    "evidence": [
+      "https://github.com/WorkgradeAI/workgrade-benchmarks/releases/tag/v1.0.0",
+      "https://github.com/WorkgradeAI/workgrade-benchmarks/blob/v1.0.0/REPORT.md",
+      "https://github.com/WorkgradeAI/workgrade-benchmarks"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-15"
   },
   {
     "category": "world-models",
@@ -236529,7 +237311,8 @@
     "released": "2026-12",
     "links": {
       "leaderboard": "https://fireworks.ai/specialized-intelligence-index/benchmarks/agentic-workflows/neosigma-enterprise-bench",
-      "site": "https://neosigma.ai/"
+      "site": "https://neosigma.ai/",
+      "paper": "https://neosigma.ai/blog/enterprise-bench"
     },
     "access": "private",
     "note": "80 tasks. 10 models in the Fireworks Specialized Intelligence Index.",
@@ -333892,7 +334675,8 @@
     "released": "2026-12",
     "links": {
       "leaderboard": "https://fireworks.ai/specialized-intelligence-index/benchmarks/decision-models/telemetry-decision-bench",
-      "site": "https://cribl.io/ai-research-lab/telemetry-decision/"
+      "site": "https://cribl.io/ai-research-lab/telemetry-decision/",
+      "paper": "https://cribl.io/blog/cribl-fireworks-ai-telemetry-decisions-bench-joins-the-specialized-intelligence-index/"
     },
     "access": "private",
     "note": "4806 tasks. 50 models in the Fireworks Specialized Intelligence Index.",

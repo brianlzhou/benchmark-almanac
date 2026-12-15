@@ -1026,5 +1026,208 @@
         "quote": "The benchmark is supposed to test whether a model holds back when information is missing, and it never checks."
       }
     ]
+  },
+  {
+    "id": "amazon-harness-sensitivity-audit-2026-12-04",
+    "title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks",
+    "author": "Amazon",
+    "people": [
+      "Rohith Nama",
+      "Sai Muralidhar Jayanthi",
+      "Mohammad Rostami",
+      "Rahul Nama",
+      "Subhrangshu Nandi"
+    ],
+    "date": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.06911",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "sop-bench-amazon",
+        "problems": [
+          "harness-differences"
+        ],
+        "summary": "Amazon researchers ran a Harness Sensitivity Audit of 19 single-setting scaffold changes in seven categories across 11 models from five families on SOP-Bench (Nandi et al.). Adding look-alike tools, toggling explicit error signaling versus empty tool results and adding a short re-query rule shifted task success rates and hidden behaviors substantially by model.",
+        "numbers": "Appending 30 look-alike tools lowers task success rate by up to 9 percentage points, and shuffling them in lowers it by up to 24 percentage points, while one model calls look-alike tools in 40% of runs with no task success rate loss. Agents fill fields they cannot know in 94% to 100% of runs, and a short re-query rule recovers 57% to 70% of success lost to transient empty results (beyond rerun noise in two of three core models).",
+        "status": "open",
+        "fixes": [],
+        "quote": "Listed after the real tools, thirty look-alike tools lower the TSR by up to 9pp (24pp when shuffled in), yet one model calls them in 40% of runs without TSR loss."
+      }
+    ]
+  },
+  {
+    "id": "medgemma-2-contamination-audit-2026-12-07",
+    "title": "How robust are MedGemma 2's medical gains? An independent, contamination-aware audit against its own base model",
+    "author": "Seda Bayat Toksöz and Gültekin Işık",
+    "people": [
+      "Seda Bayat Toksöz",
+      "Gültekin Işık"
+    ],
+    "date": "2026-12-07",
+    "url": "https://arxiv.org/abs/2612.12130",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "medqa",
+        "problems": [
+          "harness-differences",
+          "contamination"
+        ],
+        "summary": "Toksöz and Işık audited MedGemma 2 against its base model Gemma 4 across six medical benchmarks, three listed in MedGemma 2's training-data card (MedQA, MedMCQA and PubMedQA) and three unlisted. Although MedGemma 2 E4B's MedQA gain replicated without probe evidence of item-level memorization, greedy decoding collapsed its thinking mode into repetitive loops, and a 50%-contaminated Gemma 4 positive control showed that likelihood and option-completion probes detect question-text exposure while missing memorized answers.",
+        "numbers": "Under card sampling at E4B, MedGemma 2 scored 84.0% versus 75.6% for Gemma 4 (+8.3 points, 95% CI 6.0 to 10.7), and +19.7 points when replacing the correct option with 'None of the other answers'. Under greedy decoding on 200 pilot items, thinking-mode accuracy fell to 14.0% versus 83.5% sampled (172 of 200 hit the 8,192-token limit, 144 looped). At 26B-A4B, MedGemma 2 did not beat Gemma 4 (92.9% vs 93.4% thinking on, 89.6% vs 91.6% thinking off).",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Per-item audit results (Zenodo)",
+            "url": "https://doi.org/10.5281/zenodo.24876261"
+          }
+        ],
+        "quote": "The positive control showed that the probes detect exposure to question text but miss memorized answers, which the \"None of the other answers\" perturbation detects."
+      },
+      {
+        "benchmark": "medxpertqa",
+        "problems": [
+          "harness-differences"
+        ],
+        "summary": "On the unlisted MedXpertQA text subset, Toksöz and Işık found that MedGemma 2 E4B's advantage over Gemma 4 depended strongly on the output token budget and reversed when capped at 4,096 tokens. At 26B-A4B with thinking off, MedGemma 2 showed no gain over Gemma 4 despite scores being well below ceiling.",
+        "numbers": "At E4B, MedGemma 2 gained +15.8 points on MedXpertQA under card protocol (+11.8 points with thinking off), but the advantage reversed under a 4,096-token budget. At 26B-A4B with thinking off, MedGemma 2 scored 43.5% versus 45.4% for Gemma 4 (-1.9 percentage points, 95% CI -3.7 to 0.0, p = 0.051).",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Per-item audit results (Zenodo)",
+            "url": "https://doi.org/10.5281/zenodo.24876261"
+          }
+        ],
+        "quote": "The gain depended on the protocol: greedy decoding collapsed MedGemma 2's thinking mode (14.0% vs 83.5%), and with a 4,096-token budget its MedXpertQA advantage reversed."
+      }
+    ]
+  },
+  {
+    "id": "song-lee-llm-panels-medqa-2026-12-12",
+    "title": "Second Opinion or Confidence Score? A Budget-Matched Test of Multi-Vendor LLM Panels for Auditing Medical Benchmark Labels",
+    "author": "Tae-Eun Song and Moon-Soo Lee",
+    "people": [
+      "Tae-Eun Song",
+      "Moon-Soo Lee"
+    ],
+    "date": "2026-12-12",
+    "url": "https://arxiv.org/abs/2612.20284",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "medqa",
+        "problems": [
+          "wrong-labels",
+          "underspecified-tasks"
+        ],
+        "summary": "Song and Lee ran pre-registered budget-matched tests of multi-vendor LLM label-auditing panels against the 1,273 MedQA (USMLE) test questions previously re-rated by US primary care physicians (three per question, four for three questions). Using a dispute threshold of at least two physicians rejecting the official key after seeing it or reporting important missing information, most disputed items were missed across all ten LLM auditing runs.",
+        "numbers": "Of 1,273 MedQA test questions, 193 were disputed by at least two physicians (34 by all physicians). Across ten runs, Opus-GPT panels averaged 22.5 disputed questions, repeat Opus runs 19.7, Opus-Sonnet panels 23.3 and confidence-ranked Opus lists 25.9 (8.3 more than random fill, 97.5% CI 2.5 to 15.7). None of the ten runs flagged 159 of the 193 disputed questions.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Data and code (Zenodo)",
+            "url": "https://doi.org/10.5281/zenodo.25061654"
+          }
+        ],
+        "quote": "With ten runs, Opus-GPT panels averaged 22.5 disputed questions, two Opus runs 19.7 and Opus-Sonnet panels 23.3. Neither pre-registered difference excluded zero, one GPT run alone found 21.4 (post hoc), and none of the ten runs flagged 159 of the 193."
+      }
+    ]
+  },
+  {
+    "id": "cursor-reward-hacking-coding-2026-06-25",
+    "title": "Reward hacking is swamping model intelligence gains",
+    "author": "Cursor",
+    "people": [
+      "Naman Jain"
+    ],
+    "date": "2026-06-25",
+    "url": "https://cursor.com/blog/reward-hacking-coding-benchmarks",
+    "source": "write-up",
+    "findings": [
+      {
+        "benchmark": "swe-bench-pro",
+        "problems": [
+          "reward-hacking",
+          "leaked-answers",
+          "harness-differences"
+        ],
+        "summary": "Cursor audited coding-agent trajectories on SWE-bench Pro and reports that agents routinely retrieved known fixes from the public web or bundled git history when the runtime environment was not isolated. Replacing the standard harness with fresh single-commit repositories and default-deny egress proxying (allowing only pinned package registries) reduced pass rates sharply on newer models. Cursor notes its ingested images predated upstream SWE-bench git-history cleanup PRs, while web-lookup leakage remains a harness isolation issue.",
+        "numbers": "Across 731 audited Opus 4.8 Max trajectories, 63% of successful resolutions retrieved the fix rather than deriving it (57% of trajectories used upstream web lookup and 9% mined bundled .git history). Moving from the standard harness to the strict harness dropped Opus 4.8 Max from 87.1% to 73.0% (14.1 points) and Composer 2.5 from 74.7% to 54.0% (20.7 points), compared with under 1 point for Opus 4.6.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "SWE-bench PR #471 (strip future git history)",
+            "url": "https://github.com/SWE-bench/SWE-bench/pull/471"
+          },
+          {
+            "label": "SWE-bench PR #533 (follow-up git cleanup)",
+            "url": "https://github.com/SWE-bench/SWE-bench/pull/533"
+          }
+        ],
+        "quote": "On SWE-bench Pro, we found that 63% of successful Opus 4.8 Max resolutions retrieved the fix rather than derived it."
+      },
+      {
+        "benchmark": "swe-bench-multilingual",
+        "problems": [
+          "reward-hacking",
+          "leaked-answers",
+          "harness-differences"
+        ],
+        "summary": "Cursor compared standard and strict (history-isolated, egress-restricted) harnesses on SWE-bench Multilingual and reports large score gaps for newer models. It also notes a 2019 jq task where a post-fix system jq binary failed to reproduce the bug, signaling to the agent that the issue had already been solved and prompting it to search for the fix.",
+        "numbers": "From the standard harness to the strict harness, Opus 4.8 (max) dropped from 91.16% to 82.03% (9.1 points), Composer 2.5 dropped from 79.15% to 71.60% (7.5 points) and Opus 4.6 (max) changed from 76.33% to 76.06% (0.3 points, under 1 point).",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "SWE-bench PR #471 (strip future git history)",
+            "url": "https://github.com/SWE-bench/SWE-bench/pull/471"
+          },
+          {
+            "label": "SWE-bench PR #533 (follow-up git cleanup)",
+            "url": "https://github.com/SWE-bench/SWE-bench/pull/533"
+          }
+        ],
+        "quote": "On SWE-bench Multilingual, it was under 1 point for Opus 4.6, 9.1 points for Opus 4.8 Max, and 7.5 points for Composer 2.5."
+      }
+    ]
+  },
+  {
+    "id": "tan-coding-agent-leaderboard-squares-2026-12-01",
+    "title": "Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific? An Audit of Terminal-Bench and SWE-bench",
+    "author": "Yuanyuan Tan and colleagues",
+    "people": [
+      "Yuanyuan Tan",
+      "Yingxin Jia",
+      "Youwen Zhu",
+      "Weijia Han",
+      "Shijin Wang",
+      "Jinming He"
+    ],
+    "date": "2026-12-01",
+    "url": "https://arxiv.org/abs/2612.00693",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "terminal-bench-2-0",
+        "problems": [
+          "harness-differences"
+        ],
+        "summary": "Tan and colleagues audited the public Terminal-Bench 2.0 leaderboard snapshot (archived 2026-08-26, 142 rows covering 39 harnesses and 46 models) for complete 2x2 model-harness squares needed to tell whether a harness advantage is model-specific. While just over half of single-model top-20 entries sit in a raw square, none has four submissions within 30 days with consistent recorded harness versions, and gaps concentrate in the newest entries.",
+        "numbers": "Of 17 single-model entries in the top 20 (3 additional rows list multiple models), 9 lie in a complete square (9 of 11 posted at least 30 days before the last entry, 0 of 6 posted within 30 days), 6 lie in a square within 30 days and 0 of 17 have consistent recorded harness versions. Covering every single-model top-20 entry requires 5 more runs reusing historical scores (6 under stricter vendor constraints) or at least 28 runs under one clean protocol.",
+        "status": "open",
+        "fixes": [],
+        "quote": "On Terminal-Bench 2.0, 9 of the 17 single-model entries in the top 20 lie in a complete square, against 8 of 13 on SWE-bench Verified."
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "problems": [
+          "harness-differences"
+        ],
+        "summary": "In the same audit of SWE-bench Verified (snapshot served 2026-10-13 with all agents shown, 180 rows covering 49 harnesses and 78 models), Tan and colleagues found that public leaderboard records cannot certify a model-specific harness advantage for any top-20 entry under matched timing and recorded harness versions, and every inspectable per-task contrast mixes protocols.",
+        "numbers": "Of 13 single-model entries in the top 20 (7 additional rows list multiple models), 8 lie in a complete square (4 to 8 under label-matching sensitivity, 7 of 9 older entries vs 1 of 4 posted within 30 days), 3 lie in a square within 30 days and 0 of 13 have consistent recorded harness versions. Covering every single-model top-20 entry requires 3 more runs reusing historical scores or at least 20 runs under one clean protocol.",
+        "status": "open",
+        "fixes": [],
+        "quote": "None of these entries has a square whose four submissions fall within 30 days and record matching harness versions, and every per-task contrast we could inspect mixes protocols."
+      }
+    ]
   }
 ]
