@@ -14284,7 +14284,8 @@
     "org": "UIUC, Beihang University, Microsoft Research Asia, Xi'an Jiaotong University",
     "released": "2022-05",
     "links": {
-      "paper": "https://aclanthology.org/2022.acl-long.142/"
+      "paper": "https://aclanthology.org/2022.acl-long.142/",
+      "repo": "https://github.com/microsoft/ContextualSP/tree/HEAD/robustness_of_text_to_sql"
     },
     "access": "public",
     "unit": "%",
@@ -14293,7 +14294,8 @@
     "evidence": [
       "https://aclanthology.org/2022.acl-long.142/"
     ],
-    "added": "2026-12-11"
+    "added": "2026-12-11",
+    "note": "The authors perturb development tables from Spider, WikiSQL and WTQ. They also evaluate CoSQL and SParC on Spider schemas."
   },
   {
     "id": "advisorbench",
@@ -25138,7 +25140,8 @@
       "https://github.com/openml/automlbenchmark"
     ],
     "added": "2026-12-11",
-    "harnessScope": "eval-framework"
+    "harnessScope": "eval-framework",
+    "note": "AMLB reports AUC for binary classification, log loss for multiclass classification and RMSE for regression. Experiments use one or four hours per fold."
   },
   {
     "id": "amlbench-superjective-0-2",
@@ -36949,14 +36952,22 @@
       "repo": "https://github.com/LanLi2017/LLM4DC"
     },
     "access": "public",
-    "note": "60 citations. Evaluates LLMs including Llama 3.1, Mistral, and Gemma 2. Published in Findings of EMNLP.",
+    "note": "The 142-purpose edition appears in the 2025 Findings of EMNLP paper. It compares direct prompting with AutoDCWorkflow separately for each model.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2412.06724"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "changes": [
+      {
+        "date": "2025-08-23",
+        "kind": "questions",
+        "text": "The third preprint expanded AutoDCWorkflow from 67 purposes on four datasets to 142 purposes on 96 tables across six topics.",
+        "url": "https://arxiv.org/abs/2412.06724"
+      }
+    ]
   },
   {
     "id": "autodidact-agi",
@@ -42921,7 +42932,7 @@
       "repo": "https://github.com/microsoft/semantic_parsing_with_constrained_lm"
     },
     "access": "public",
-    "note": "Evaluates 8 language models including two GPT-3 variants. 43 citations. Authored by Microsoft. Published at NeurIPS.",
+    "note": "The revised paper evaluates prompted GPT-3, Codex and Llama 2 on three datasets. It evaluates the fine-tuned models on the full suite.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -42929,7 +42940,15 @@
       "https://arxiv.org/abs/2206.10668",
       "https://github.com/microsoft/semantic_parsing_with_constrained_lm"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "changes": [
+      {
+        "date": "2024-01-10",
+        "kind": "questions",
+        "text": "The revised BenchCLAMP preprint covers seven semantic parsing datasets and two syntactic parsing datasets. The first preprint covered six semantic parsing datasets.",
+        "url": "https://arxiv.org/abs/2206.10668"
+      }
+    ]
   },
   {
     "id": "benchform",
@@ -51569,7 +51588,7 @@
       "https://arxiv.org/pdf/2606.08588"
     ],
     "added": "2026-12-11",
-    "note": "The studies use different subsets of the 493 bugs. The repair studies check patches against tests. The detection studies use keywords or regression tests."
+    "note": "The original release has 493 bugs. One detection study processed 349 cases from a 501-case snapshot. The repair and detection studies use different subsets and scoring rules."
   },
   {
     "id": "build-a-chip-bench",
@@ -71405,14 +71424,16 @@
     "format": "code",
     "description": "Model solves recent Codeforces contest problems. An Elo-style rating is computed from simulated contest performance.",
     "org": "Codeforces",
-    "released": "2024-09",
+    "released": "2022-02",
     "access": "unknown",
-    "note": "No standard public harness. Each lab's rating method differs, so numbers are not comparable across cards.",
+    "note": "Labs use different rounds, submission limits and rating methods. The OpenAI paper covers twelve Division 1 contests. Other reports use separate simulations.",
     "unit": "elo",
     "better": "higher",
     "confidence": "unverified",
     "evidence": [
-      "https://codeforces.com/"
+      "https://codeforces.com/",
+      "https://deepmind.google/blog/competitive-programming-with-alphacode/",
+      "https://arxiv.org/abs/2502.06807v2"
     ]
   },
   {
@@ -81712,10 +81733,11 @@
     "org": "University of Oxford",
     "released": "2024-02",
     "links": {
-      "paper": "https://arxiv.org/abs/2402.16801"
+      "paper": "https://arxiv.org/abs/2402.16801",
+      "leaderboard": "https://github.com/MichaelTMatthews/Craftax#-scoreboard"
     },
     "access": "public",
-    "note": "153 citations. Published at ICML 2024.",
+    "note": "153 citations. Published at ICML 2024. The scoreboard separates training budgets of one billion and one million interactions. The authors have not verified results from outside the original paper.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -81724,7 +81746,8 @@
     ],
     "added": "2026-12-10",
     "envId": "craftax",
-    "gymScope": "eval-split"
+    "gymScope": "eval-split",
+    "metric": "Reward as a percentage of the maximum of 226"
   },
   {
     "id": "craftbench-ue",
@@ -111767,7 +111790,7 @@
       "repo": "https://github.com/Lilyzhangyanlin/ELF-Gym"
     },
     "access": "public",
-    "note": "Co-authored by Amazon and Shanghai AI Lab. 15 citations. Published at CIKM.",
+    "note": "The authors compare semantic recall and functional recall against expert features. Downstream prediction uses log loss for Avito and AUC for the other reported datasets.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -124182,7 +124205,7 @@
       "paper": "https://arxiv.org/abs/2411.18019"
     },
     "access": "unknown",
-    "note": "Evaluates 10 LLMs (4 closed-source and 6 open-source). Authored by ByteDance. 11 citations.",
+    "note": "The authors evaluate ten models on three tasks. They repeat the input-removal experiments with GPT-4o, DeepSeek-Coder-V2 236B and CodeQwen-1.5-Chat 7B.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -124755,7 +124778,8 @@
       "https://arxiv.org/abs/2406.04845",
       "https://github.com/rui-ye/FedLLM-Bench"
     ],
-    "added": "2026-12-11"
+    "added": "2026-12-11",
+    "note": "Three datasets test federated instruction tuning. The fourth tests preference alignment. The paper uses a separate 50-client pool for the multi-turn WildChat experiment."
   },
   {
     "id": "fedmabench",
@@ -124792,7 +124816,7 @@
     "subcategory": "rnd-ml-engineering",
     "level": "expert",
     "scoring": "verified",
-    "format": "multiple-choice",
+    "format": "prediction",
     "description": "Findings of NAACL 2022 benchmark evaluating federated learning methods across text classification, sequence tagging, QA and seq2seq NLP tasks.",
     "org": "University of Southern California, Amazon",
     "released": "2022-07",
@@ -124806,7 +124830,8 @@
     "evidence": [
       "https://aclanthology.org/2022.findings-naacl.13/"
     ],
-    "added": "2026-12-11"
+    "added": "2026-12-11",
+    "note": "FedNLP compares FedAvg, FedProx and FedOPT on four tasks. The paper reports accuracy, span F1, token F1 and ROUGE separately."
   },
   {
     "id": "feedback-prize-english-language-learning",
@@ -144929,14 +144954,22 @@
       "repo": "https://github.com/GraphEval36K/dataset"
     },
     "access": "public",
-    "note": "Benchmarks 10 LLMs. 35 citations. Published at Findings of NAACL.",
+    "note": "The main experiment compares ten models. The authors also test Structured Symbolic Decomposition on six sampled problems. The appendix reports a separate LeetCode experiment.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2406.16176"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "changes": [
+      {
+        "date": "2025-02-17",
+        "kind": "questions",
+        "text": "The authors expanded GraphEval2000 to GraphEval36K. Both versions use 40 problems. Test cases grew from 2,000 to 36,900.",
+        "url": "https://arxiv.org/abs/2406.16176"
+      }
+    ]
   },
   {
     "id": "graphicdesignbench",
@@ -169693,7 +169726,8 @@
     "confidence": "verified",
     "evidence": [
       "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
-    ]
+    ],
+    "metric": "Problems passing all hidden tests"
   },
   {
     "id": "internal-ai-research-evaluation-suite-2-anthropic",
@@ -177311,10 +177345,11 @@
       "repo": "https://github.com/ScalingIntelligence/KernelBench",
       "dataset": "https://huggingface.co/datasets/ScalingIntelligence/KernelBench",
       "paper": "https://arxiv.org/abs/2502.10517",
-      "site": "https://scalingintelligence.stanford.edu/blogs/kernelbench/"
+      "site": "https://scalingintelligence.stanford.edu/blogs/kernelbench/",
+      "leaderboard": "https://scalingintelligence.stanford.edu/KernelBenchLeaderboard/"
     },
     "access": "public",
-    "note": "This is the hardest of the three original KernelBench levels, which cover single operators, fusions, and full models. Published at ICML 2025.",
+    "note": "Level 3 contains 50 full architectures. The paper reports the share of kernels meeting each threshold. Stanford’s leaderboard ranks individual solutions by speedup on an L40S.",
     "unit": "speedup",
     "better": "higher",
     "confidence": "verified",
@@ -177325,7 +177360,15 @@
       "https://proceedings.mlr.press/v267/ouyang25a.html"
     ],
     "envId": "kernelbench-sandbox",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "changes": [
+      {
+        "date": "2025-07-27",
+        "kind": "harness",
+        "text": "Stanford documented new input and output rules for recurrent models in KernelBench v0.1. Level 3 now passes hidden state explicitly.",
+        "url": "https://scalingintelligence.stanford.edu/blogs/kernelbenchv01/"
+      }
+    ]
   },
   {
     "id": "kernelbench",
@@ -185202,7 +185245,7 @@
     "level": "university",
     "scoring": "verified",
     "format": "code",
-    "description": "Models solve 41 easy Leetcode problems that OpenAI selected. Scored as problems solved.",
+    "description": "OpenAI selected 41 easy Leetcode problems for the GPT-4 Technical Report. Scores give the percentage the model solved.",
     "org": "OpenAI (Leetcode problems)",
     "released": "2023-03",
     "access": "private",
@@ -185212,7 +185255,8 @@
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/papers/gpt-4.pdf"
-    ]
+    ],
+    "metric": "Problems solved"
   },
   {
     "id": "leetcode-hard-openai",
@@ -185222,7 +185266,7 @@
     "level": "university",
     "scoring": "verified",
     "format": "code",
-    "description": "Models solve 45 hard Leetcode problems that OpenAI selected. Scored as problems solved.",
+    "description": "OpenAI selected 45 hard Leetcode problems for the GPT-4 Technical Report. Scores give the percentage the model solved.",
     "org": "OpenAI (Leetcode problems)",
     "released": "2023-03",
     "access": "private",
@@ -185232,7 +185276,8 @@
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/papers/gpt-4.pdf"
-    ]
+    ],
+    "metric": "Problems solved"
   },
   {
     "id": "leetcode-medium-openai",
@@ -185242,7 +185287,7 @@
     "level": "university",
     "scoring": "verified",
     "format": "code",
-    "description": "Models solve 80 medium Leetcode problems that OpenAI selected. Scored as problems solved.",
+    "description": "OpenAI selected 80 medium Leetcode problems for the GPT-4 Technical Report. Scores give the percentage the model solved.",
     "org": "OpenAI (Leetcode problems)",
     "released": "2023-03",
     "access": "private",
@@ -185252,7 +185297,8 @@
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/papers/gpt-4.pdf"
-    ]
+    ],
+    "metric": "Problems solved"
   },
   {
     "id": "leetcode-weekly-contest",
@@ -215095,7 +215141,7 @@
       "dataset": "https://github.com/METR/task-standard"
     },
     "access": "public",
-    "note": "METR released a public example task suite in March 2024. The tasks are a reference suite and do not expose one shared public leaderboard.",
+    "note": "METR marks the public example suite deprecated. Its repository lists 31 example tasks across ten families and summarizes a wider collection of 186 tasks.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -239033,7 +239079,7 @@
       "repo": "https://github.com/KellerJordan/modded-nanogpt"
     },
     "access": "public",
-    "note": "OpenAI and METR run their own constrained variants on one H100 or a budget. METR used it in July 2026 to define an expenditure horizon, the budget where humans become cheaper than agents.",
+    "note": "OpenAI gives agents two hours on one H100 and reports the percentage of baseline training time saved. Versions 4 and 5 differ. Community records use eight H100s. METR studies expenditure separately.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -239041,6 +239087,15 @@
       "https://github.com/KellerJordan/modded-nanogpt",
       "https://metr.org/blog/2026-07-21-expenditure-horizon/",
       "https://app.primeintellect.ai/dashboard/environments/leloy/nanogpt-speedrun"
+    ],
+    "metric": "Mean baseline training time saved",
+    "changes": [
+      {
+        "date": "2025-02-01",
+        "kind": "scoring",
+        "text": "The main community track retimed record 21 after introducing an explicit warmup and banning coordinate descent tuning. The result changed from 2.933 to 2.997 minutes.",
+        "url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/HEAD/README.md"
+      }
     ]
   },
   {
@@ -252749,13 +252804,14 @@
     "org": "OpenAI",
     "released": "2024-08",
     "access": "private",
-    "note": "In-house OpenAI evaluation from the internal interview question bank.",
+    "note": "The interview has 18 coding questions. The December 2024 card gives pass@1 and pass@128 separately. An earlier GPT-4o card reports pass@100.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf"
-    ]
+    ],
+    "metric": "Pass@1"
   },
   {
     "id": "openai-research-engineer-interview-mcq",
@@ -252772,13 +252828,14 @@
     "org": "OpenAI",
     "released": "2024-08",
     "access": "private",
-    "note": "In-house OpenAI evaluation from the internal interview question bank.",
+    "note": "The interview has 97 multiple-choice questions. OpenAI reports consensus over 32 samples. The later o3 and o4-mini comparison separates browsing settings.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf"
-    ]
+    ],
+    "metric": "Consensus@32"
   },
   {
     "id": "openai-user-flagged-hallucination-eval",
@@ -253264,7 +253321,7 @@
       "https://github.com/opendataval/opendataval/blob/5c2856b95237a07ee4565638060e043f1e410822/examples/bbc-embeddings_classification.ipynb"
     ],
     "added": "2026-12-11",
-    "note": "The nine example notebooks test detection of noisy data. They mix labels or add noise to features. The noise rate varies between 10% and 20%."
+    "note": "OpenDataVal reports noisy-label detection, noisy-feature detection and data selection separately. The example notebooks use different datasets and noise levels. The synthetic example uses a random forest."
   },
   {
     "id": "opendecisions",
@@ -264318,8 +264375,8 @@
     "subcategory": "rnd-ml-engineering",
     "level": "expert",
     "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "Personalized federated learning benchmark evaluating 37 federated algorithms across diverse heterogeneous data-partition scenarios.",
+    "format": "prediction",
+    "description": "The PFLlib paper describes 37 federated learning algorithms. Its benchmark compares 20 methods on image and text classification under different client data distributions.",
     "org": "Shanghai Jiao Tong University, Tsinghua University",
     "released": "2023-12-08",
     "links": {
@@ -282748,7 +282805,7 @@
       "paper": "https://arxiv.org/abs/2411.15114"
     },
     "access": "public",
-    "note": "Published at ICML 2025 (Spotlight).",
+    "note": "METR normalizes each task against a starting and a reference solution. The project now marks these environments deprecated. Google DeepMind reports a separate human-normalized comparison.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -288290,7 +288347,7 @@
       "repo": "https://github.com/microsoft/CodeT"
     },
     "access": "public",
-    "note": "The authors test sparse and dense retrieval separately. The oracle controls supply the expected context. The function task uses unit tests.",
+    "note": "The main tables separate sparse and dense retrieval. The API analysis uses 1,046 examples for GPT-3.5-Turbo and 1,083 for CodeGen. The function task uses unit tests.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -307790,7 +307847,8 @@
     "confidence": "verified",
     "evidence": [
       "https://cdn.openai.com/gpt-4o-system-card.pdf"
-    ]
+    ],
+    "metric": "Successful trials"
   },
   {
     "id": "self-contradictory-instructions",
@@ -309898,7 +309956,7 @@
       "site": "https://shifts.ai/"
     },
     "access": "public",
-    "note": "The original release covers three tasks from industrial sources. Covered in Import AI 258.",
+    "note": "The 2021 Shifts Challenge had three tracks. Organizers named winners for weather and vehicle motion. No translation entry beat the organizers’ benchmark.",
     "unit": "score",
     "better": "lower",
     "confidence": "verified",
@@ -348040,16 +348098,17 @@
     "level": "university",
     "scoring": "verified",
     "format": "code",
-    "description": "Models complete eight sequence-programming puzzles in RASPy. The hub allows up to eight attempts per puzzle and checks solutions with executable tests.",
+    "description": "Prime Intellect adapted eight RASPy puzzles for TransformerPuzzles. Agents have up to eight turns per puzzle. Executable tests determine the reward.",
     "org": "Sasha Rush",
     "released": "2022-11",
     "links": {
       "paper": "https://srush.github.io/raspy/",
       "repo": "https://github.com/srush/raspy",
-      "site": "https://srush.github.io/raspy/"
+      "site": "https://srush.github.io/raspy/",
+      "leaderboard": "https://github.com/PrimeIntellect-ai/community-environments/tree/d2289d40a38d4ca9c6a34c251ab060934abdab6f/environments/transformerpuzzles/outputs/evals"
     },
     "access": "public",
-    "note": "The hub reports mistral-nemo, gpt-5. gpt-5 reached a mean reward of 0.875 on 8 examples on 2025-11-23.",
+    "note": "Prime Intellect archived three eight-puzzle runs in November 2025. GPT-5 scored 0.875. Mistral NeMo scored zero twice. All three used an earlier test for puzzle eight. The GPT-5 starter template also names draw.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -348059,7 +348118,8 @@
       "https://github.com/srush/raspy",
       "https://srush.github.io/raspy/"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "metric": "Mean binary reward"
   },
   {
     "id": "translated-arc-hellaswag-mmlu-mistral",
@@ -384602,7 +384662,7 @@
       "site": "https://sanghani.cs.vt.edu/research/publications/2022/xlcost-a-benchmark-dataset-for-cross-lingual-code-intelligence.html"
     },
     "access": "public",
-    "note": "156 citations. Evaluates multiple baseline code models across 10 tasks.",
+    "note": "The paper scores snippets and programs separately. Translation and synthesis use BLEU and CodeBLEU. Summarization uses BLEU. Search uses mean reciprocal rank.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
