@@ -10,6 +10,7 @@ import { num, text } from '../lib/html.ts';
 const FEED = "https://allenai-asta-bench-leaderboard.hf.space/config";
 
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['ReAct'],
   benchmark: "astabench",
   parts: {
     literature: { name: 'Literature understanding', group: 'Task type' },

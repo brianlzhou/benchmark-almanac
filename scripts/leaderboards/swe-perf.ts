@@ -6,6 +6,7 @@ import { fetchJson } from '../lib/util.ts';
 
 const FEED = "https://swe-perf.github.io/performances.json";
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: "swe-perf",
   url: "https://swe-perf.github.io/performances.json",
   feed: FEED,

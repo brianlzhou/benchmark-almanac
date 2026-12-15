@@ -3,6 +3,7 @@ import { paperHtml, PAPER_TERMS } from '../lib/boards/arxiv-throttled.ts';
 import { flatPaperTables, grid } from '../lib/boards/arxiv-span-tables.ts';
 const URL = 'https://arxiv.org/html/2512.12730';
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['OpenHands'],
   benchmark: 'nl2repo-bench', static: 'paper', stats: {
     fullyPassedTasks: { name: 'Fully passed tasks', unit: 'count', better: 'higher' },
     easyFullyPassed: { name: 'Easy fully passed tasks', unit: 'count', better: 'higher' },

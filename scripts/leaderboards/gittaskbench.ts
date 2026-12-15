@@ -18,6 +18,7 @@ function numbers(c: string[]) {
   return { score: numberCell(c[1]), tokens: numberCell(c[3]), cost: c[4] === '-' ? undefined : numberCell(c[4]), metrics };
 }
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'gittaskbench', static: 'paper', url: 'https://github.com/QuantaAlpha/GitTaskBench', feed: FEED, terms: PAPER_TERMS,
   stats: {
     executionCompletion: { name: 'Execution completion rate', unit: '%', better: 'higher' },
