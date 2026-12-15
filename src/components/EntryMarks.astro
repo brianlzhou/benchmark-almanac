@@ -1,0 +1,82 @@
+---
+// Renders a single EntityMark or a paired [Harness] + [Model] (or [Model A] + [Model B]) lockup
+// for leaderboard entries that combine an agent harness with a tracked model (e.g. Claude Code + Kimi K3.1 Pro).
+import EntityMark from './EntityMark.astro';
+import { resolveSiteEntryMarks } from '../lib/entity-marks-runtime.ts';
+import type { EntryMarksQuery } from '../lib/entity-marks.ts';
+
+interface Props extends EntryMarksQuery {
+  size?: number;
+  class?: string;
+  /** Optional link for the primary (left / single) mark when the parent container is not already an anchor. */
+  primaryHref?: string;
+  /** Optional link for the secondary (right) mark in a paired lockup. */
+  secondaryHref?: string;
+}
+
+const { size = 16, class: cls = '', primaryHref, secondaryHref, ...query } = Astro.props;
+const marks = resolveSiteEntryMarks(query);
+const paired = marks.length === 2;
+// Scale each icon in a pair down slightly so the two-mark lockup matches the visual weight of a single mark,
+// preserves the exact vertical `size` box for horizontal baseline alignment, and fits comfortably inside 66px columns.
+const itemSize = paired ? Math.max(12, size - 2) : size;
+const plusSize = size >= 18 ? 7 : 6;
+---
+
+{
+  paired ? (
+    <span class:list={['mp', cls]} style={`--h:${size}px`}>
+      {primaryHref ? (
+        <a class="mp-link" href={primaryHref} tabindex="-1" aria-label={marks[0].title}>
+          <EntityMark resolved={marks[0]} size={itemSize} />
+        </a>
+      ) : (
+        <EntityMark resolved={marks[0]} size={itemSize} />
+      )}
+      <svg class="mp-plus" width={plusSize} height={plusSize} viewBox="0 0 8 8" aria-hidden="true">
+        <path d="M4 1.2v5.6M1.2 4h5.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+      </svg>
+      {secondaryHref ? (
+        <a class="mp-link" href={secondaryHref} tabindex="-1" aria-label={marks[1].title}>
+          <EntityMark resolved={marks[1]} size={itemSize} />
+        </a>
+      ) : (
+        <EntityMark resolved={marks[1]} size={itemSize} />
+      )}
+    </span>
+  ) : primaryHref ? (
+    <a class:list={['mp-link', cls]} href={primaryHref} tabindex="-1" aria-label={marks[0].title}>
+      <EntityMark resolved={marks[0]} size={size} />
+    </a>
+  ) : (
+    <EntityMark resolved={marks[0]} size={size} class={cls} />
+  )
+}
+
+<style>
+  .mp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: var(--h);
+    flex: none;
+  }
+  .mp-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    flex: none;
+    transition: opacity 120ms ease;
+  }
+  .mp-link:hover {
+    opacity: 0.78;
+  }
+  .mp-plus {
+    flex: none;
+    color: var(--ink-3);
+    opacity: 0.78;
+    display: block;
+  }
+</style>

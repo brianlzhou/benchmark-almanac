@@ -1,0 +1,149 @@
+---
+// Per-benchmark hosted product vs. raw-API comparison summary shown on /benchmarks/[id]/ when a mixed
+// board scores the exact same model both standalone (raw API) and inside a hosted AI product.
+import EntityMark from './EntityMark.astro';
+import ModelName from './ModelName.astro';
+import { productEvalById, productLiftsForBenchmark } from '../lib/products.ts';
+import { score as fmt } from '../lib/format.ts';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const rec = productEvalById(id);
+const lifts = rec ? productLiftsForBenchmark(id).slice(0, 6) : [];
+const fmtSigned = (v: number, unit: string) => {
+  const sign = v > 0 ? '+' : v < 0 ? '−' : '';
+  return unit === 'elo' ? `${sign}${Math.round(Math.abs(v))} Elo` : `${sign}${Math.abs(v).toFixed(1)} pp`;
+};
+---
+
+{
+  rec && lifts.length > 0 && (
+    <section class="pn-sec" id="product-lift">
+      <div class="sh-row">
+        <div class="sh">
+          <h2>Hosted product vs. raw API</h2>
+          <p>
+            This board compares hosted AI products alongside standalone model runs. Hosted product rows stay isolated from raw-model best-per-model ranks and lab reigns. See all hosted product evaluations on <a href="/products/">Products</a>.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="t pn-t" data-sort>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Raw API / baseline</th>
+              <th>Hosted product</th>
+              <th class="pn-viz-h">Score shift</th>
+              <th class="r">Lift</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lifts.map((l) => {
+              const isPct = l.unit === '%';
+              const x1 = isPct ? Math.max(0, Math.min(100, l.rawScore)) : 20;
+              const x2 = isPct ? Math.max(0, Math.min(100, l.productScore)) : l.lift >= 0 ? 84 : 8;
+              const col = l.lift >= 0 ? 'var(--lab-openai)' : 'var(--area-safety)';
+              return (
+                <tr>
+                  <td>
+                    <ModelName id={l.model} size={15} />
+                    {l.productSetting && <span class="muted pn-set"> {l.productSetting}</span>}
+                  </td>
+                  <td class="muted">
+                    <span>{l.rawLabel}</span>{' '}
+                    <span class="num nowrap">{fmt(l.rawScore, l.unit)}</span>
+                  </td>
+                  <td data-v={l.productName}>
+                    <span class="pn-pcell">
+                      <span class="pn-pwrap">
+                        <EntityMark product={l.productId} name={l.productName} size={15} />
+                        <a class="pn-hi" href={`/products/${l.productId}/`}>{l.productName}</a>
+                      </span>
+                      <span class="num nowrap">{fmt(l.productScore, l.unit)}</span>
+                    </span>
+                  </td>
+                  <td class="pn-viz">
+                    <svg
+                      width="112"
+                      height="16"
+                      viewBox="0 0 112 16"
+                      role="img"
+                      aria-label={`${l.modelName}: ${l.rawLabel} ${fmt(l.rawScore, l.unit)} to ${l.productName} ${fmt(l.productScore, l.unit)}`}
+                      tabindex="0"
+                      data-tv={fmtSigned(l.lift, l.unit)}
+                      data-tn={l.modelName}
+                      data-ts={`${l.rawLabel} ${fmt(l.rawScore, l.unit)} to ${l.productName} ${fmt(l.productScore, l.unit)}`}
+                    >
+                      <line x1="6" x2="106" y1="8" y2="8" stroke="var(--grid)" stroke-width="1.5" />
+                      <line x1={6 + x1} x2={6 + x2} y1="8" y2="8" stroke={col} stroke-width="2" />
+                      <circle cx={6 + x1} cy="8" r="3" fill="var(--bg)" stroke="var(--ink-3)" stroke-width="1.4" />
+                      <circle cx={6 + x2} cy="8" r="3.4" fill={col} />
+                    </svg>
+                  </td>
+                  <td class:list={['r num nowrap pn-sp', { neg: l.lift < 0 }]} data-v={l.lift}>
+                    {fmtSigned(l.lift, l.unit)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .pn-set {
+    font-size: 12.5px;
+    margin-left: 4px;
+  }
+  .pn-pwrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .pn-pcell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pn-hi {
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pn-hi:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .pn-viz-h,
+  .pn-viz {
+    width: 124px;
+  }
+  .pn-viz svg {
+    display: block;
+    overflow: visible;
+  }
+  .pn-sp {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .pn-sp.neg {
+    color: var(--area-safety);
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .pn-viz-h,
+    .pn-viz {
+      display: none;
+    }
+  }
+</style>

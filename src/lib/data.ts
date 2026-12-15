@@ -20,9 +20,22 @@ import leaderboardsText from '../../data/scores/leaderboards.json?raw';
 // the store keeps each board's rows in data/scores/rows/<first character of the board id>.json (scripts/lib/scores.ts)
 const leaderboardRowTexts = import.meta.glob<string>('../../data/scores/rows/*.json', { query: '?raw', import: 'default', eager: true });
 import harnessesJson from '../../data/harnesses.json';
+import productsJson from '../../data/products.json';
 import intervalsJson from '../../data/intervals.json';
-import type { Benchmark, Card, Harness, Lab, Model, Resource, Score, ScoreInfo } from './types.ts';
+import type { Benchmark, Card, Harness, Lab, Model, Product, Resource, Score, ScoreInfo } from './types.ts';
 import { areaOf } from './taxonomy.ts';
+import { buildProductIndex, observedProductDate, productForRow, resolveProduct } from './product-analytics.ts';
+import {
+  LAB_AGENT_IS_MODEL,
+  buildHarnessIndex,
+  buildLabIndex,
+  classifyEntryKind,
+  hkey,
+  isIsolatedEntryKind,
+  isModelRankableBenchmark,
+  type EntryKind,
+  type EntryKindContext,
+} from './entry-kind.ts';
 
 export const labs = labsJson as Lab[];
 export const models = modelsJson as Model[];
@@ -184,61 +197,57 @@ export function monthsBetween(a: string, b: string): number {
 // ---- harnesses ------------------------------------------------------------------------------------
 /** Harnesses and agents we know by name (data/harnesses.json). */
 export const harnesses = harnessesJson as Harness[];
-const hkey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-const harnessByKey = new Map(harnesses.flatMap((h) => [h.name, h.id, ...h.aliases].map((n) => [hkey(n), h] as const)));
+export const products = productsJson as Product[];
+const productIndex = buildProductIndex(products);
+export const productById = productIndex.byId;
+export const productOf = (name: string | null | undefined, opts?: { fromHarness?: boolean; benchmark?: string }) => resolveProduct(productIndex, name, opts);
+const harnessByKey = buildHarnessIndex(harnesses);
 export const harnessOf = (name: string | null | undefined) => (name ? harnessByKey.get(hkey(name)) : undefined);
-const labByKey = new Map(labs.flatMap((l) => [l.id, l.name, ...(l.aliases ?? [])].map((n) => [hkey(n), l.id] as const)));
+const labByKey = buildLabIndex(labs);
+const entryKindCtx: EntryKindContext = { benchById, modelById, boards: lb.boards, productIndex, harnessByKey, labByKey };
 
-/**
- * Whether a lab's own agent, run on the lab's own model (Claude Code with a Claude model), counts as the model's
- * score. When false, it shows as its own entry, like an agent made by someone else.
- */
-export const LAB_AGENT_IS_MODEL = true;
+export { LAB_AGENT_IS_MODEL, type EntryKind };
 
-/**
- * What a board entry is, by the harness it ran in. A board decides what its harness names mean
- * (scripts/leaderboards/types.ts): only a board marked `harnesses: 'system'` has agent entries.
- * - `model`: the model on its own, in the board's reference harness, a neutral one, or none named.
- * - `lab`: the model in its own maker's agent (Claude Code with a Claude model).
- * - `agent`: an agent or product someone else built around the model ("Arca" for Arca + GPT-6 Astra).
- * - `blend`: an entry that uses several models.
- */
-export type EntryKind = 'model' | 'lab' | 'agent' | 'blend';
 export function entryKind(benchmark: string, model: string, harness: string | null | undefined, info?: ScoreInfo): EntryKind {
-  const h = harness?.trim();
-  if ((info?.models?.length ?? 0) > 1) return 'blend';
-  const board = lb.boards[benchmark];
-  if (!h || board?.harnesses !== 'system') return 'model';
-  if (board.reference?.some((r) => hkey(r) === hkey(h))) return 'model';
-  // a submission named after its own model ("GPT-4" on GPT-4) is the model on its own
-  const m = modelById.get(model);
-  if (m && [m.name, m.id, ...(m.aliases ?? []), m.epoch ?? ''].some((n) => n && hkey(n) === hkey(h))) return 'model';
-  const known = harnessOf(h);
-  if (known?.kind === 'reference' || known?.kind === 'eval-framework') return 'model';
-  const maker = known?.maker ?? (info?.agentOrg ? labByKey.get(hkey(info.agentOrg)) : undefined);
-  return maker && maker === m?.lab ? 'lab' : 'agent';
+  return classifyEntryKind(entryKindCtx, benchmark, model, harness, info);
+}
+
+/** True when a matched row must stay out of raw-model ranks, model pages, lab credit and leadership reigns. */
+export function isIsolatedEntry(benchmark: string, model: string, harness: string | null | undefined, info?: ScoreInfo): boolean {
+  return isIsolatedEntryKind(entryKind(benchmark, model, harness, info));
 }
 
 /**
- * The views of a board that has agent entries: every entry, the runs that count as a model's own score, or only
- * runs in a standard harness. The benchmark page's Entries switch picks one for every chart of the official board.
+ * The views of a board that has agent or product entries: every entry, the models alone, only runs in a standard
+ * harness, or only hosted products. The benchmark page's Entries switch picks one for every chart of the official board.
  */
-export type EntryView = 'every' | 'models' | 'same';
-/** Whether an official-board score belongs in a view. Unlisted entries and agents appear only in `every`. */
-export function inEntryView(s: Pick<Score, 'benchmark' | 'model' | 'harness' | 'info' | 'system'>, view: EntryView): boolean {
+export type EntryView = 'every' | 'models' | 'same' | 'products';
+/** Whether an official-board score belongs in a view. Unlisted entries and agents appear only in `every` (or `products`). */
+export function inEntryView(s: Pick<Score, 'benchmark' | 'model' | 'harness' | 'info' | 'system' | 'product'>, view: EntryView): boolean {
   if (view === 'every') return true;
-  if (!s.model || s.system) return false;
+  if (view === 'products') return Boolean(s.product);
+  if (!s.model || s.system || isIsolatedEntry(s.benchmark, s.model, s.harness, s.info)) return false;
   return view === 'models' || entryKind(s.benchmark, s.model, s.harness, s.info) === 'model';
 }
 
 /**
- * The agent a board entry runs in, when the entry doesn't count as the model's own score: "Arca" for Arca + GPT-6
- * Astra. Undefined for the model's own score, which by LAB_AGENT_IS_MODEL includes its maker's own agent.
+ * The agent or hosted product a board entry runs in, when the entry doesn't count as the model's own score:
+ * "Arca" for Arca + GPT-6 Astra, or "Claude Cowork" for Claude Cowork + Claude Fable 5. Returns undefined
+ * for raw-model rows and for product-only rows whose model id already names the product (such as OpenAI
+ * deep research) so we don't duplicate its name.
  */
 function systemOf(benchmark: string, model: string, harness: string | null | undefined, info?: ScoreInfo): string | undefined {
   const kind = entryKind(benchmark, model, harness, info);
   if (kind === 'model' || (kind === 'lab' && LAB_AGENT_IS_MODEL)) return undefined;
-  return harness?.trim() || 'Several models';
+  const h = harness?.trim();
+  if (kind === 'blend') return h || 'Several models';
+  if (kind === 'product') {
+    if (!h) return undefined;
+    const m = modelById.get(model);
+    if (m && [m.name, m.id, ...(m.aliases ?? [])].some((n) => hkey(n) === hkey(h))) return undefined;
+    return h;
+  }
+  return h || 'Several models';
 }
 
 /**
@@ -258,6 +267,9 @@ function withInterval(value: number, metrics: Record<string, number> | null | un
 const boardRuns: Score[] = lb.rows.map(([benchmark, model, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
   const info = withInterval(value, metrics, rowInfo);
   const system = systemOf(benchmark, model, harness, info);
+  const board = lb.boards[benchmark];
+  const prod = productForRow(productIndex, { benchmark, model, harness }, board);
+  const prodObs = prod ? observedProductDate({ model, date, info }, board) : undefined;
   return {
     benchmark,
     model,
@@ -271,18 +283,19 @@ const boardRuns: Score[] = lb.rows.map(([benchmark, model, setting, harness, val
     ...(metrics ? { metrics } : {}),
     ...(info ? { info } : {}),
     ...(system ? { system } : {}),
+    ...(prod ? { product: prod.id, productRunDate: prodObs?.approx ? null : (prodObs?.date ?? null) } : {}),
     source: 'leaderboard' as const,
   };
 });
 
 /** Official leaderboard scores of models on their own: these count toward leaders, reigns and lab credit. */
-export const leaderboardScores: Score[] = boardRuns.filter((s) => !s.system);
+export const leaderboardScores: Score[] = boardRuns.filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness, s.info));
 
 /**
- * Entries that are an agent or product built around a model we track ("Arca + GPT-6 Astra"), or that use several
- * models. Pages show them on their benchmark's board under the agent's name. They never count as the model's score.
+ * Entries that are an agent or hosted product built around a model we track ("Arca + GPT-6 Astra"), product-only
+ * board rows, or blends. Pages show them on their benchmark's board, and they never count as the model's score.
  */
-export const systemScores: Score[] = boardRuns.filter((s) => !!s.system);
+export const systemScores: Score[] = boardRuns.filter((s) => isIsolatedEntry(s.benchmark, s.model, s.harness, s.info));
 
 const nameOf = (id: string) => (id.startsWith('~') ? id.slice(1) : (modelById.get(id)?.name ?? id));
 /** How a board entry reads: "Arca + GPT-6 Astra", "LemonHarness (Gemini 3.1 Pro + GPT-5.3 Codex)", or the model. */
@@ -299,6 +312,9 @@ export function entryLabel(s: Pick<Score, 'model' | 'name' | 'system' | 'info'>)
  */
 export const unlistedScores: Score[] = (lb.others ?? []).map(([benchmark, name, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
   const info = withInterval(value, metrics, rowInfo);
+  const board = lb.boards[benchmark];
+  const prod = productForRow(productIndex, { benchmark, model: '', name, harness }, board);
+  const prodObs = prod ? observedProductDate({ model: '', date, info }, board) : undefined;
   return {
     benchmark,
     model: '',
@@ -312,9 +328,13 @@ export const unlistedScores: Score[] = (lb.others ?? []).map(([benchmark, name, 
     tokens: tokens ?? null,
     ...(metrics ? { metrics } : {}),
     ...(info ? { info } : {}),
+    ...(prod ? { product: prod.id, productRunDate: prodObs?.approx ? null : (prodObs?.date ?? null) } : {}),
     source: 'leaderboard' as const,
   };
 });
+
+/** Every official leaderboard run that evaluates a canonical hosted AI product (from both matched and unlisted rows). */
+export const productScores: Score[] = [...boardRuns, ...unlistedScores].filter((s) => !!s.product);
 
 // An older epoch.json has no via column: its rows take the benchmark's kind, and collected ones name no source
 const viaOf = (r: EpochRow): Via => r[7] ?? (benchById.get(r[0])?.epoch?.runs === 'external' ? 'unknown' : 'epoch');
@@ -341,21 +361,24 @@ for (const s of boardRuns) if (readHosts.get(s.benchmark)?.has('epoch.ai')) {
   epochOwnBoardModels.get(s.benchmark)!.add(s.model);
 }
 
-/** Epoch AI's own runs: independent, like a leaderboard. */
+/** Epoch AI's own runs: independent, like a leaderboard (excluding isolated product/agent/blend entries). */
 export const epochScores: Score[] = epoch.rows
   .filter((r) => viaOf(r) === 'epoch' && !epochOwnBoardModels.get(r[0])?.has(r[1]))
-  .map((r) => ({ ...epochScore(r), source: 'epoch' as const }));
+  .map((r) => ({ ...epochScore(r), source: 'epoch' as const }))
+  .filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness));
 
 /**
  * Scores Epoch AI collected from somewhere else, and where from. A copy of a leaderboard the almanac reads
- * itself is dropped. A copy of another board ('board') counts as an independent run. A lab's report, a paper or
- * an unnamed source is a claim: it shows only where a page includes claimed scores.
+ * itself is dropped, and isolated product/agent/blend entries stay out of raw-model rankings. A copy of another
+ * board ('board') counts as an independent run. A lab's report, a paper or an unnamed source is a claim: it shows
+ * only where a page includes claimed scores.
  */
 export const collectedScores: Score[] = epoch.rows
   .filter((r) => viaOf(r) !== 'epoch')
   // a copy of a board we read ourselves: the same host, or no link at all (Epoch often names the board only)
   .filter((r) => !(viaOf(r) === 'board' && readHosts.has(r[0]) && (!hostOf(r[8]) || readHosts.get(r[0])!.has(hostOf(r[8])))))
-  .map((r) => ({ ...epochScore(r), source: 'collected' as const, via: viaOf(r) as Exclude<Via, 'epoch'>, from: r[8] ?? null }));
+  .map((r) => ({ ...epochScore(r), source: 'collected' as const, via: viaOf(r) as Exclude<Via, 'epoch'>, from: r[8] ?? null }))
+  .filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness));
 /** The collected scores that count as independent runs: copies of boards the almanac doesn't read itself. */
 export const viaBoardScores = collectedScores.filter((x) => x.via === 'board');
 /** The collected scores that are claims: a lab's report, a paper, or a source Epoch doesn't name. */
@@ -419,7 +442,8 @@ export const cardScores: Score[] = [...cards, ...systemCards].flatMap((c) =>
       date: c.date,
       source: 'card' as const,
       card: c.id,
-    })),
+    }))
+    .filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness)),
 );
 
 /** A benchmark's other measures (Benchmark.measures), by id. */
@@ -469,6 +493,7 @@ const claimsByBench = groupBy(collectedClaims, (s) => s.benchmark);
 const lbByBench = groupBy(leaderboardScores, (s) => s.benchmark);
 const sysByBench = groupBy(systemScores, (s) => s.benchmark);
 const unlistedByBench = groupBy(unlistedScores, (s) => s.benchmark);
+const productByBench = groupBy(productScores, (s) => s.benchmark);
 const cardScoresByBench = groupBy(cardScores, (s) => s.benchmark);
 
 /**
@@ -593,6 +618,8 @@ export interface BenchSummary {
   unlisted: Score[];
   /** Agents and products built around models we track, and blends, best per entry. Shown, never credited. */
   systems: Score[];
+  /** Hosted AI product runs on the official leaderboard, best per product/entry. Shown on /products/ and the Products tab. */
+  productBoard: Score[];
   /**
    * The official board with only the runs in the board's own harness, best per model: no maker's agents. Set on a
    * board of agent entries where a maker's agent holds some model's best score, and some model ran in the board's
@@ -671,6 +698,7 @@ export function benchSummary(id: string): BenchSummary {
                       : null;
   const board = boardOf(boardSource, { leaderboardBoard, epochBoard, viaBoard, cardBoard, claimBoard });
   const unlisted = bestPerModel(unlistedByBench.get(id) ?? [], b);
+  const productBoard = bestPerModel(productByBench.get(id) ?? [], b);
   const own = (x: Score) => entryKind(x.benchmark, x.model, x.harness, x.info) === 'model';
   const sameBoard = boardSource === 'leaderboard' && board.some((x) => !own(x)) ? bestPerModel((lbByBench.get(id) ?? []).filter(own), b) : [];
   const sameHarness = sameBoard.length ? sameBoard : undefined;
@@ -748,6 +776,7 @@ export function benchSummary(id: string): BenchSummary {
     boardSource,
     unlisted,
     systems,
+    productBoard,
     ...(sameHarness ? { sameHarness } : {}),
     shown,
     shownSource,
@@ -813,6 +842,7 @@ export function modelSummary(id: string): ModelSummary {
   if (!m) throw new Error(`unknown model ${id}`);
   const results: ModelResult[] = [];
   for (const b of benchmarks) {
+    if (!isModelRankableBenchmark(b)) continue;
     const s = benchSummary(b.id);
     // a lab's own number ranks only where labs' numbers are all the benchmark has. Where independent runs exist and
     // haven't scored this model, its lab's number shows unranked, so a claim never reads as first place.
@@ -843,6 +873,7 @@ export function modelSummary(id: string): ModelSummary {
 /** Models worth a page: anything with a launch post, an ECI score, or scores on three or more benchmarks from any source. */
 const benchesByModel = new Map<string, Set<string>>();
 for (const s of [...epochScores, ...collectedScores, ...leaderboardScores, ...cardScores]) {
+  if (!isModelRankableBenchmark(benchById.get(s.benchmark))) continue;
   let set = benchesByModel.get(s.model);
   if (!set) benchesByModel.set(s.model, (set = new Set()));
   set.add(s.benchmark);
@@ -858,6 +889,7 @@ export { eciOrder };
 /** Benchmarks in the order a model card shows them: what labs headlined in the last year and is not yet
  * saturated comes first, then everything else by how many models have a score. */
 export const benchPriority: string[] = benchmarks
+  .filter((b) => isModelRankableBenchmark(b))
   .map((b) => benchSummary(b.id))
   .filter((s) => (s.b.unit ?? '%') === '%' && s.board.length >= 5 && s.b.better !== 'lower')
   .map((s) => {

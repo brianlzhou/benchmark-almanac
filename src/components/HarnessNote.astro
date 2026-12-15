@@ -1,6 +1,7 @@
 ---
 // Per-benchmark harness comparison summary shown on /benchmarks/[id]/ when a benchmark evaluates
 // the exact same model across two or more harnesses under comparable settings.
+import EntityMark from './EntityMark.astro';
 import ModelName from './ModelName.astro';
 import { harnessEvalById, liftsForBenchmark } from '../lib/harnesses.ts';
 import { score as fmt } from '../lib/format.ts';
@@ -51,13 +52,31 @@ const leadCount = (n: number) => (n >= 1 && n <= 10 ? WORDS[n] : n.toLocaleStrin
                     <ModelName id={l.model} size={15} />
                     {l.setting && <span class="muted hn-set"> {l.setting}</span>}
                   </td>
-                  <td class="muted">
-                    <span>{l.worseHarness}</span>{' '}
-                    <span class="num nowrap">{fmt(l.worseScore, l.unit)}</span>
+                  <td class="muted" data-v={l.worseHarness}>
+                    <span class="hn-hcell">
+                      <span class="hn-hwrap">
+                        <EntityMark harness={l.worseHarnessId ?? l.worseHarness} name={l.worseHarness} size={15} />
+                        {l.worseHarnessId ? (
+                          <a class="hn-hlink" href={`/harnesses/${l.worseHarnessId}/`}>{l.worseHarness}</a>
+                        ) : (
+                          <span>{l.worseHarness}</span>
+                        )}
+                      </span>
+                      <span class="num nowrap">{fmt(l.worseScore, l.unit)}</span>
+                    </span>
                   </td>
-                  <td>
-                    <span class="hn-hi">{l.betterHarness}</span>{' '}
-                    <span class="num nowrap">{fmt(l.betterScore, l.unit)}</span>
+                  <td data-v={l.betterHarness}>
+                    <span class="hn-hcell">
+                      <span class="hn-hwrap">
+                        <EntityMark harness={l.betterHarnessId ?? l.betterHarness} name={l.betterHarness} size={15} />
+                        {l.betterHarnessId ? (
+                          <a class="hn-hi" href={`/harnesses/${l.betterHarnessId}/`}>{l.betterHarness}</a>
+                        ) : (
+                          <span class="hn-hi">{l.betterHarness}</span>
+                        )}
+                      </span>
+                      <span class="num nowrap">{fmt(l.betterScore, l.unit)}</span>
+                    </span>
                   </td>
                   <td class="hn-viz">
                     <svg
@@ -95,8 +114,35 @@ const leadCount = (n: number) => (n >= 1 && n <= 10 ? WORDS[n] : n.toLocaleStrin
     font-size: 12.5px;
     margin-left: 4px;
   }
+  .hn-hwrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .hn-hcell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .hn-hlink {
+    color: inherit;
+    text-decoration: none;
+  }
+  .hn-hlink:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .hn-hi {
     font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a.hn-hi:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .hn-viz-h,
   .hn-viz {

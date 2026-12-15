@@ -2,10 +2,11 @@
 // The rows of the /benchmarks/ table: one per benchmark, with its earlier versions folded under it. The page renders
 // the first FIRST_ROWS, and /benchmarks/rows.json renders the rest with this same component.
 import LabMark from './LabMark.astro';
+import EntityMark from './EntityMark.astro';
 import ReviewMark from './ReviewMark.astro';
-import { evalAttrs } from '../lib/eval-kind.ts';
+import { evalAttrs, evalScopeTokens, evalSubject } from '../lib/eval-kind.ts';
 import { facetAttrs, facetWords } from '../lib/facets.ts';
-import { modelById, monthsBetween, AS_OF, addedWindows } from '../lib/data.ts';
+import { entryLabel, modelById, monthsBetween, AS_OF, addedWindows } from '../lib/data.ts';
 import { CATEGORY_NAMES, LEVEL_BY_ID, SUB_BY_ID, areaOf, levelIndex } from '../lib/taxonomy.ts';
 import { score as fmt, monthYear } from '../lib/format.ts';
 import { nextVersion } from '../lib/reigns.ts';
@@ -25,6 +26,8 @@ const { rows, start } = Astro.props;
     rows.map((s, j) => {
       const i = start + j;
       const top = s.best ? modelById.get(s.best.model) : undefined;
+      const subj = evalSubject(s.b);
+      const topProd = !top && subj === 'product' ? (s.productBoard[0] ?? s.shown[0]) : undefined;
       const prev = s.b.family ? earlier(s.b.id) : [];
       const sub = s.b.subcategory ? SUB_BY_ID.get(s.b.subcategory) : undefined;
       const kind = sub?.name ?? CATEGORY_NAMES[s.b.category ?? 'other'] ?? 'Other';
@@ -38,6 +41,7 @@ const { rows, start } = Astro.props;
             data-later={i >= FIRST_ROWS ? '' : undefined}
             data-group={group}
             data-n={familySize(s.b) > 1 ? familySize(s.b) : undefined}
+            data-scope={evalScopeTokens(s.b)}
             data-area={`a:${areaOf(s.b.category)} c:${s.b.category ?? 'other'}${s.b.subcategory ? ` s:${s.b.subcategory}` : ''}`}
             data-level={s.b.level ?? ''}
             data-method={METHOD_GROUP[s.b.scoring ?? ''] ?? ''}
@@ -52,6 +56,22 @@ const { rows, start } = Astro.props;
             <td class="nm">
               <a href={`/benchmarks/${s.b.id}/`}>{s.b.name}</a>
               {group && s.b.version && !s.b.name.includes(s.b.version) && <span class="vtag">{vlabel(s.b.version)}</span>}
+              {subj === 'product' && (
+                <>
+                  {' '}
+                  <span class="etag etag-product" title="Evaluates hosted AI products only — isolated from raw-model rankings">
+                    <span class="edot" aria-hidden="true" />Product eval
+                  </span>
+                </>
+              )}
+              {subj === 'harness' && (
+                <>
+                  {' '}
+                  <span class="etag etag-harness" title="Dedicated agent harness or evaluation-framework benchmark">
+                    <span class="edot" aria-hidden="true" />Harness eval
+                  </span>
+                </>
+              )}
               {issuesByBenchmark.has(s.b.id) && (() => {
                 const iss = issuesByBenchmark.get(s.b.id)!;
                 const open = unresolved(iss).length;
@@ -87,14 +107,28 @@ const { rows, start } = Astro.props;
                 <span class="sl">{STATUS[s.status]}</span>
               </span>
             </td>
-            <td class="best-c" data-v={s.best && (s.b.unit ?? '%') === '%' ? String(s.best.value) : undefined}>
-              {s.best && top && (
+            <td class="best-c" data-v={(s.best ?? topProd) && (s.b.unit ?? '%') === '%' ? String((s.best ?? topProd)!.value) : undefined}>
+              {s.best && top ? (
                 <span class="best">
                   <LabMark lab={top.lab} size={14} />
                   <span class="bm">{top.name}</span>
                   <b class="num">{fmt(s.best.value, s.b.unit ?? '%')}</b>
                 </span>
-              )}
+              ) : topProd ? (
+                <span class="best best-prod" title="Top hosted product on this board (isolated from raw-model rankings)">
+                  <EntityMark
+                    product={topProd.product}
+                    system={topProd.system}
+                    harness={topProd.harness}
+                    name={topProd.name}
+                    lab={topProd.model ? modelById.get(topProd.model)?.lab : undefined}
+                    label={entryLabel(topProd)}
+                    size={14}
+                  />
+                  <span class="bm">{entryLabel(topProd)}</span>
+                  <b class="num">{fmt(topProd.value, s.b.unit ?? '%')}</b>
+                </span>
+              ) : null}
             </td>
             <td class="r" title={citeTip(s.cites)} data-w={windowCounts(s.cites)}>{s.cites.length || ''}</td>
             <td class="r muted" title={citeTip(s.docCites)} data-w={windowCounts(s.docCites)}>{s.docCites.length || ''}</td>
@@ -103,14 +137,17 @@ const { rows, start } = Astro.props;
           </tr>
           {prev.map((p, i) => {
             const ptop = p.best ? modelById.get(p.best.model) : undefined;
+            const pSubj = evalSubject(p.b);
             const next = nextVersion(p.b.id);
             const pkind = (p.b.subcategory ? SUB_BY_ID.get(p.b.subcategory)?.name : undefined) ?? CATEGORY_NAMES[p.b.category ?? 'other'] ?? 'Other';
             return (
-              <tr {...evalAttrs(p.b)} class:list={['ver', { last: i === prev.length - 1 }]} id={`v-${p.b.id}`} data-parent={group} data-review={reviewTokens([p.b.id])} hidden>
+              <tr {...evalAttrs(p.b)} class:list={['ver', { last: i === prev.length - 1 }]} id={`v-${p.b.id}`} data-parent={group} data-scope={evalScopeTokens(p.b)} data-review={reviewTokens([p.b.id])} hidden>
                 <td class="nm">
                   <span class="tree" aria-hidden="true" />
                   <a href={`/benchmarks/${p.b.id}/`}>{p.b.name}</a>
                   {p.b.version && !p.b.name.includes(p.b.version) && <span class="vtag">{vlabel(p.b.version)}</span>}
+                  {pSubj === 'product' && <>{' '}<span class="etag etag-product"><span class="edot" aria-hidden="true" />Product eval</span></>}
+                  {pSubj === 'harness' && <>{' '}<span class="etag etag-harness"><span class="edot" aria-hidden="true" />Harness eval</span></>}
                   <ReviewMark id={p.b.id} />
                   {next && <span class="desc">Replaced in {monthYear(next.date)}</span>}
                 </td>

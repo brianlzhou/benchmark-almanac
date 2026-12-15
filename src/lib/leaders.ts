@@ -4,6 +4,7 @@ import { reignRow, familyOf, originsOf, type ReignRow, type Source, type Origin 
 import type { Score } from './types.ts';
 import { levelIndex, RANKED_BY_PEOPLE_OR_MATCHES } from './taxonomy.ts';
 import { makerParts } from './makers.ts';
+import { isDedicatedHarnessEval, isProductOnlyEval } from './eval-kind.ts';
 
 /**
  * Whether the benchmark is a real race in the given pool. A lab's internal eval, which only that lab runs on
@@ -32,7 +33,13 @@ export function leaderRows(ids: string[], source: Source, limit = 14): ReignRow[
   const pick = (id: string) => ({ id, s: benchSummary(id), row: reignRow(id, source) });
   type Pick = { id: string; s: ReturnType<typeof benchSummary>; row: ReignRow };
   const ok = (x: ReturnType<typeof pick>): x is Pick =>
-    !!x.row && x.row.unit === '%' && x.row.reigns.length >= 1 && !RANKED_BY_PEOPLE_OR_MATCHES.has(x.s.b.scoring ?? '') && contested(x.s, source);
+    !!x.row &&
+    x.row.unit === '%' &&
+    x.row.reigns.length >= 1 &&
+    !RANKED_BY_PEOPLE_OR_MATCHES.has(x.s.b.scoring ?? '') &&
+    !isProductOnlyEval(x.s.b) &&
+    !isDedicatedHarnessEval(x.s.b) &&
+    contested(x.s, source);
   const chosen = ids
     .map(pick)
     .filter(ok)
@@ -83,7 +90,15 @@ export function mostReportedRows(asOf: string, families = 7, minVersion = 3) {
   const usable = (id: string, source: Source) => {
     const row = reignRow(id, source);
     const s = benchSummary(id);
-    return row && row.unit === '%' && row.reigns.length >= 1 && !RANKED_BY_PEOPLE_OR_MATCHES.has(s.b.scoring ?? '') && contested(s, source) ? row : null;
+    return row &&
+      row.unit === '%' &&
+      row.reigns.length >= 1 &&
+      !RANKED_BY_PEOPLE_OR_MATCHES.has(s.b.scoring ?? '') &&
+      !isProductOnlyEval(s.b) &&
+      !isDedicatedHarnessEval(s.b) &&
+      contested(s, source)
+      ? row
+      : null;
   };
   const versions = (fam: string) => familyOf(fam).filter((id) => (byVersion.get(id)?.size ?? 0) >= minVersion);
   const picked = [...byFam.entries()]

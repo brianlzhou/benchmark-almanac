@@ -3,6 +3,7 @@
 // Computes every metric live from data/ via src/lib/harnesses.ts.
 import Base from '../layouts/Base.astro';
 import AreaMark from '../components/AreaMark.astro';
+import EntityMark from '../components/EntityMark.astro';
 import LabMark from '../components/LabMark.astro';
 import ModelName from '../components/ModelName.astro';
 import Dropdown, { type Option } from '../components/Dropdown.astro';
@@ -256,8 +257,11 @@ const FIRST_DIR_ROWS = 150;
           <tbody>
             {activeHarnesses.map((h, i) => (
               <tr data-kind={h.kind} data-idx={i} hidden={i >= SCORECARD_INITIAL}>
-                <td class="hx-hname">
-                  {h.url ? <a href={h.url}>{h.name}</a> : <span>{h.name}</span>}
+                <td class="hx-hname" data-v={h.name}>
+                  <span class="hx-hwrap">
+                    <EntityMark harness={h.id} name={h.name} lab={h.isLabNative ? h.maker : undefined} size={16} />
+                    <a href={`/harnesses/${h.id}/`}>{h.name}</a>
+                  </span>
                 </td>
                 <td class="hx-maker">
                   {h.isLabNative ? (
@@ -348,13 +352,31 @@ const FIRST_DIR_ROWS = 150;
                     )}
                   </td>
                   <td><ModelName id={l.model} size={15} /></td>
-                  <td class="muted">
-                    <span>{l.worseHarness}</span>{' '}
-                    <span class="num nowrap">{fmt(l.worseScore, l.unit)}</span>
+                  <td class="muted" data-v={l.worseHarness}>
+                    <span class="hx-hcell">
+                      <span class="hx-hwrap">
+                        <EntityMark harness={l.worseHarnessId ?? l.worseHarness} name={l.worseHarness} size={15} />
+                        {l.worseHarnessId ? (
+                          <a class="hx-hlink" href={`/harnesses/${l.worseHarnessId}/`}>{l.worseHarness}</a>
+                        ) : (
+                          <span>{l.worseHarness}</span>
+                        )}
+                      </span>
+                      <span class="num nowrap">{fmt(l.worseScore, l.unit)}</span>
+                    </span>
                   </td>
-                  <td>
-                    <span class="hx-best-h">{l.betterHarness}</span>{' '}
-                    <span class="num nowrap">{fmt(l.betterScore, l.unit)}</span>
+                  <td data-v={l.betterHarness}>
+                    <span class="hx-hcell">
+                      <span class="hx-hwrap">
+                        <EntityMark harness={l.betterHarnessId ?? l.betterHarness} name={l.betterHarness} size={15} />
+                        {l.betterHarnessId ? (
+                          <a class="hx-best-h" href={`/harnesses/${l.betterHarnessId}/`}>{l.betterHarness}</a>
+                        ) : (
+                          <span class="hx-best-h">{l.betterHarness}</span>
+                        )}
+                      </span>
+                      <span class="num nowrap">{fmt(l.betterScore, l.unit)}</span>
+                    </span>
                   </td>
                   <td class="hx-db">
                     <svg
@@ -613,8 +635,19 @@ const FIRST_DIR_ROWS = 150;
   .hx-bar:hover rect {
     opacity: 0.82;
   }
-  .hx-hname a,
-  .hx-hname span {
+  .hx-hwrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .hx-hcell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .hx-hname a {
     font-weight: 500;
     color: var(--ink);
     text-decoration: none;
@@ -665,9 +698,23 @@ const FIRST_DIR_ROWS = 150;
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .hx-hlink {
+    color: inherit;
+    text-decoration: none;
+  }
+  .hx-hlink:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .hx-best-h {
     font-weight: 500;
     color: var(--ink);
+    text-decoration: none;
+  }
+  a.hx-best-h:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .hx-db-h,
   .hx-db {

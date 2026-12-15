@@ -1,0 +1,2512 @@
+[
+  {
+    "id": "gymnasium",
+    "name": "Gymnasium",
+    "aliases": [
+      "OpenAI Gym",
+      "Farama Gymnasium"
+    ],
+    "kind": "simulator",
+    "domain": "general-rl",
+    "org": "Farama Foundation",
+    "released": "2022-10",
+    "description": "Standard Python environment interface and maintained suite of classic control, MuJoCo, Box2D and Atari RL environments succeeding OpenAI Gym.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "gymnasium"
+    ],
+    "scale": "60+ environments",
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/Farama-Foundation/Gymnasium",
+      "paper": "https://arxiv.org/abs/2407.17032",
+      "site": "https://gymnasium.farama.org/"
+    }
+  },
+  {
+    "id": "mujoco",
+    "name": "MuJoCo",
+    "aliases": [
+      "Multi-Joint dynamics with Contact"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Google DeepMind",
+    "released": "2021-10",
+    "description": "Open-source physics engine powering continuous control, dexterous manipulation, locomotion and embodied RL environments.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "mujoco",
+      "gymnasium",
+      "jax"
+    ],
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google-deepmind/mujoco",
+      "site": "https://mujoco.org/"
+    }
+  },
+  {
+    "id": "isaac-sim",
+    "name": "Isaac Sim & Isaac Lab",
+    "aliases": [
+      "Isaac Sim",
+      "Isaac Lab",
+      "NVIDIA Isaac Lab"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "NVIDIA",
+    "released": "2023-06",
+    "description": "GPU-accelerated photorealistic physics simulator and modular robot learning framework for massively parallel RL training and sim-to-real evaluation.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "isaac-lab",
+      "gymnasium",
+      "usd"
+    ],
+    "hasHeldOutEval": false,
+    "license": "BSD-3-Clause",
+    "links": {
+      "repo": "https://github.com/isaac-sim/IsaacLab",
+      "site": "https://developer.nvidia.com/isaac/sim"
+    }
+  },
+  {
+    "id": "browsergym",
+    "name": "BrowserGym",
+    "aliases": [
+      "ServiceNow BrowserGym"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "web-browser",
+    "org": "ServiceNow Research",
+    "released": "2024-06",
+    "description": "Unified Gymnasium-compatible web browser environment hosting MiniWoB++, WorkArena, WebArena and VisualWebArena tasks with deterministic state verifiers.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "gymnasium",
+      "playwright"
+    ],
+    "scale": "1,000+ web tasks",
+    "hasHeldOutEval": true,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/ServiceNow/BrowserGym",
+      "paper": "https://arxiv.org/abs/2412.05467"
+    }
+  },
+  {
+    "id": "osworld",
+    "name": "OSWorld",
+    "aliases": [
+      "OSWorld Environment"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "XLANG Lab, HKU",
+    "released": "2024-04",
+    "description": "Real Ubuntu, Windows and macOS virtual-machine sandbox for open-ended computer-use agents with execution-based file and app state evaluators.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "vm",
+      "gymnasium"
+    ],
+    "scale": "369+ desktop tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "osworld",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/xlang-ai/OSWorld",
+      "paper": "https://arxiv.org/abs/2404.07972"
+    }
+  },
+  {
+    "id": "androidworld",
+    "name": "AndroidWorld",
+    "aliases": [
+      "Android World"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "Google Research",
+    "released": "2024-05",
+    "description": "Dynamic Android emulator environment with 116 parameterized tasks across 20 real mobile apps and deterministic state-based reward checkers.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "android-emulator",
+      "python"
+    ],
+    "scale": "116 dynamic tasks across 20 apps",
+    "hasHeldOutEval": true,
+    "benchmarkId": "androidworld",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google-research/android_world",
+      "paper": "https://arxiv.org/abs/2405.14573"
+    }
+  },
+  {
+    "id": "swe-gym",
+    "name": "SWE-Gym",
+    "aliases": [
+      "SWE-Gym Lite"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "UC Berkeley, CMU and OpenHands collaborators",
+    "released": "2024-12",
+    "description": "Executable Dockerized Python repository environment with 2,438 real GitHub issue instances and unit-test verifiers built for training software engineering agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "openhands"
+    ],
+    "scale": "2,438 repo tasks",
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/SWE-Gym/SWE-Gym",
+      "paper": "https://arxiv.org/abs/2412.21139"
+    }
+  },
+  {
+    "id": "r2e-gym",
+    "name": "R2E-Gym",
+    "aliases": [
+      "R2E-Gym Verifier"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "UC Berkeley",
+    "released": "2025-04",
+    "description": "Procedurally curated executable software engineering gym with over 8,100 real-repository problem environments and test-driven verifiers for RL and test-time scaling.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "docker",
+      "python"
+    ],
+    "scale": "8,100+ repo tasks",
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/R2E-Gym/R2E-Gym",
+      "paper": "https://arxiv.org/abs/2504.07164"
+    }
+  },
+  {
+    "id": "swe-smith",
+    "name": "SWE-smith",
+    "aliases": [
+      "SWE-Smith"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "Princeton University and Stanford University",
+    "released": "2025-04",
+    "description": "Scalable bug-synthesis toolkit and Dockerized SWE training environment capable of generating 50,000+ verifiable GitHub bug-fix tasks across 128 repositories.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "docker",
+      "swe-agent"
+    ],
+    "scale": "50,000+ synthesized tasks",
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/SWE-bench/SWE-smith",
+      "paper": "https://arxiv.org/abs/2504.21798"
+    }
+  },
+  {
+    "id": "endless-terminals",
+    "name": "Endless Terminals",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "Stanford University, Microsoft and UW-Madison",
+    "released": "2026-01",
+    "description": "Procedural Linux container task generator and RL environment producing verifiable multi-step shell and systems tasks for terminal agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "docker",
+      "harbor"
+    ],
+    "hasHeldOutEval": false,
+    "links": {
+      "repo": "https://github.com/kanishkg/endless-terminals",
+      "paper": "https://arxiv.org/abs/2601.16443"
+    }
+  },
+  {
+    "id": "cli-gym",
+    "name": "CLI-Gym",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "Beijing Institute of Technology, Huawei and CAS",
+    "released": "2026-02",
+    "description": "Containerized command-line RL environment suite for training and verifying autonomous terminal and DevOps agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "docker",
+      "shell"
+    ],
+    "hasHeldOutEval": false,
+    "links": {
+      "repo": "https://github.com/LiberCoders/CLI-Gym",
+      "paper": "https://arxiv.org/abs/2602.10999"
+    }
+  },
+  {
+    "id": "agentgym",
+    "name": "AgentGym",
+    "aliases": [],
+    "kind": "env-hub",
+    "domain": "general-rl",
+    "org": "Fudan University",
+    "released": "2024-06",
+    "description": "Unified HTTP-standardized suite of 14 interactive environments spanning web navigation, household tasks, SQL, science and games for agent trajectory training.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "http-api",
+      "python"
+    ],
+    "scale": "14 environments",
+    "hasHeldOutEval": true,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/WooooDyy/AgentGym",
+      "paper": "https://arxiv.org/abs/2406.04151"
+    }
+  },
+  {
+    "id": "agentgym-rl",
+    "name": "AgentGym-RL",
+    "aliases": [],
+    "kind": "env-hub",
+    "domain": "general-rl",
+    "org": "Fudan University and ByteDance",
+    "released": "2025-09",
+    "description": "Multi-turn reinforcement learning framework and decoupled environment server built on AgentGym for long-horizon agent policy optimization.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "http-api",
+      "verl"
+    ],
+    "hasHeldOutEval": true,
+    "links": {
+      "repo": "https://github.com/WooooDyy/AgentGym-RL",
+      "paper": "https://arxiv.org/abs/2509.08755"
+    }
+  },
+  {
+    "id": "prime-intellect-verifiers",
+    "name": "Prime Intellect Environments Hub",
+    "aliases": [
+      "Prime Intellect Environments Hub + verifiers",
+      "verifiers"
+    ],
+    "kind": "env-hub",
+    "domain": "general-rl",
+    "org": "Prime Intellect",
+    "released": "2025-08",
+    "description": "Open community hub and Python library of composable single-turn, multi-turn and tool-use RL environments with modular reward verifiers.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "verifiers",
+      "openai-api",
+      "docker"
+    ],
+    "hasHeldOutEval": true,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/PrimeIntellect-ai/verifiers",
+      "site": "https://app.primeintellect.ai/dashboard/environments",
+      "paper": "https://www.primeintellect.ai/blog/verifiers-v1"
+    }
+  },
+  {
+    "id": "openenv",
+    "name": "OpenEnv",
+    "aliases": [
+      "Meta OpenEnv"
+    ],
+    "kind": "env-hub",
+    "domain": "general-rl",
+    "org": "Meta PyTorch and Hugging Face",
+    "released": "2025-10",
+    "description": "Standardized containerized environment specification and Hugging Face Hub integration for authoring, sharing and running agentic RL environments.",
+    "reality": "sim",
+    "reward": "mixed",
+    "taskMode": "both",
+    "interfaces": [
+      "openenv",
+      "docker",
+      "gymnasium"
+    ],
+    "hasHeldOutEval": false,
+    "links": {
+      "repo": "https://github.com/openenv/OpenEnv",
+      "site": "https://huggingface.co/docs/openenv/index"
+    }
+  },
+  {
+    "id": "atropos",
+    "name": "Atropos",
+    "aliases": [
+      "Nous Atropos"
+    ],
+    "kind": "env-hub",
+    "domain": "general-rl",
+    "org": "Nous Research",
+    "released": "2025-04",
+    "description": "Asynchronous multi-environment rollout server and environment collection for training LLMs with online reinforcement learning across tool and reasoning tasks.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "http-api",
+      "python"
+    ],
+    "license": "MIT",
+    "hasHeldOutEval": false,
+    "links": {
+      "repo": "https://github.com/NousResearch/atropos"
+    }
+  },
+  {
+    "id": "benchflow",
+    "name": "BenchFlow",
+    "aliases": [],
+    "kind": "env-hub",
+    "domain": "general-rl",
+    "org": "BenchFlow",
+    "released": "2025-03",
+    "description": "Containerized multi-benchmark agent environment hub packaging coding, web and OS benchmarks behind a single execution API.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "http-api"
+    ],
+    "hasHeldOutEval": true,
+    "links": {
+      "repo": "https://github.com/benchflow-ai/benchflow",
+      "site": "https://benchflow.ai/"
+    }
+  },
+  {
+    "id": "reasoning-gym",
+    "name": "Reasoning Gym",
+    "aliases": [
+      "reasoning-gym"
+    ],
+    "kind": "env-hub",
+    "domain": "math-reasoning",
+    "org": "open-thought",
+    "released": "2025-01",
+    "description": "Procedural generator of over 100 algorithmically verified reasoning environments across arithmetic, logic, graphs, games and code for RLVR.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python",
+      "verl"
+    ],
+    "scale": "100+ procedural generators",
+    "hasHeldOutEval": true,
+    "benchmarkId": "reasoning-gym",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/open-thought/reasoning-gym",
+      "paper": "https://arxiv.org/abs/2505.24760"
+    }
+  },
+  {
+    "id": "deepresearchgym",
+    "name": "DeepResearchGym",
+    "aliases": [
+      "Deep Research Gym"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "deep-research",
+    "org": "Carnegie Mellon University and INESC-ID",
+    "released": "2025-05",
+    "description": "Reproducible local search-API sandbox indexing ClueWeb22 and FineWeb for deterministic deep-research agent training and evaluation.",
+    "reality": "sim",
+    "reward": "model-judged",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "http-api"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "deepresearchgym",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.19253"
+    }
+  },
+  {
+    "id": "appworld",
+    "name": "AppWorld",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "Stony Brook University and Allen Institute for AI",
+    "released": "2024-07",
+    "description": "Interactive sandbox of 9 simulated day-to-day apps with 457 APIs and 750 state-verified coding and tool-use tasks.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "http-api"
+    ],
+    "scale": "750 tasks across 9 apps",
+    "hasHeldOutEval": true,
+    "benchmarkId": "appworld",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/StonyBrookNLP/appworld",
+      "paper": "https://arxiv.org/abs/2407.18901"
+    }
+  },
+  {
+    "id": "scienceworld",
+    "name": "ScienceWorld",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "math-reasoning",
+    "org": "Allen Institute for AI",
+    "released": "2022-03",
+    "description": "Interactive text-based physics and chemistry laboratory simulator testing multi-step scientific experimentation and state tracking.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python",
+      "gymnasium"
+    ],
+    "scale": "30 task types, 7,200+ variations",
+    "hasHeldOutEval": true,
+    "benchmarkId": "scienceworld",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/allenai/ScienceWorld",
+      "paper": "https://arxiv.org/abs/2203.07540"
+    }
+  },
+  {
+    "id": "alfworld",
+    "name": "ALFWorld",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "robotics-embodied",
+    "org": "ALFWorld team",
+    "released": "2020-10",
+    "description": "Aligned text-game and embodied 3D household environment bridging TextWorld planning with ALFRED visual execution.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "textworld",
+      "ai2-thor",
+      "gymnasium"
+    ],
+    "scale": "3,827 household tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "alfworld",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/alfworld/alfworld",
+      "paper": "https://arxiv.org/abs/2010.03768"
+    }
+  },
+  {
+    "id": "procthor",
+    "name": "AI2-THOR & ProcTHOR",
+    "aliases": [
+      "AI2-THOR",
+      "ProcTHOR"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Allen Institute for AI",
+    "released": "2022-06",
+    "description": "Interactive Unity-based 3D indoor simulator and procedural house generator producing 10,000 simulated homes for embodied navigation and manipulation.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "ai2-thor",
+      "python"
+    ],
+    "scale": "10,000 procedural houses",
+    "hasHeldOutEval": true,
+    "benchmarkId": "procthor",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/allenai/procthor",
+      "paper": "https://arxiv.org/abs/2206.06994"
+    }
+  },
+  {
+    "id": "habitat",
+    "name": "Habitat",
+    "aliases": [
+      "Habitat-Sim",
+      "Habitat-Lab",
+      "Habitat 3.0"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Meta AI",
+    "released": "2023-10",
+    "description": "High-throughput 3D photorealistic embodied AI platform supporting indoor navigation, mobile manipulation and human-robot social collaboration.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "habitat",
+      "gymnasium"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "habitat-3-0-social-navigation",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/facebookresearch/habitat-lab",
+      "paper": "https://arxiv.org/abs/2310.13724"
+    }
+  },
+  {
+    "id": "libero",
+    "name": "LIBERO",
+    "aliases": [
+      "LIBERO Simulator"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "UT Austin",
+    "released": "2023-06",
+    "description": "Robosuite-backed lifelong robot manipulation environment and procedural task generator widely used as a foundation for VLA policy evaluation.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "robosuite",
+      "mujoco",
+      "gymnasium"
+    ],
+    "scale": "130+ manipulation tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "libero",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+      "paper": "https://arxiv.org/abs/2306.03310"
+    }
+  },
+  {
+    "id": "robocasa",
+    "name": "RoboCasa",
+    "aliases": [
+      "RoboCasa365"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "UT Austin and NVIDIA",
+    "released": "2024-06",
+    "description": "Large-scale photorealistic kitchen simulation framework built on MuJoCo with 120 scenes, 2,500+ 3D assets and atomic-to-composite manipulation tasks.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "robosuite",
+      "mujoco"
+    ],
+    "scale": "120 scenes, 100+ tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "robocasa",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/robocasa/robocasa",
+      "paper": "https://arxiv.org/abs/2406.02523"
+    }
+  },
+  {
+    "id": "maniskill",
+    "name": "ManiSkill",
+    "aliases": [
+      "ManiSkill3",
+      "SAPIEN ManiSkill"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "UC San Diego (Hao Su Lab)",
+    "released": "2024-10",
+    "description": "GPU-parallelized SAPIEN robotics simulator and visual RL benchmark platform supporting rigid, articulated and soft-body manipulation at 30,000+ FPS.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "gymnasium",
+      "sapien",
+      "pytorch"
+    ],
+    "scale": "50+ task families",
+    "hasHeldOutEval": true,
+    "benchmarkId": "maniskill3",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/mani-skill/ManiSkill",
+      "paper": "https://arxiv.org/abs/2410.00425"
+    }
+  },
+  {
+    "id": "omnigibson",
+    "name": "OmniGibson",
+    "aliases": [
+      "BEHAVIOR OmniGibson"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Stanford Vision and Learning Lab",
+    "released": "2024-03",
+    "description": "Omniverse-backed physics simulator modeling thermal, fluid, cloth and deformable household transitions for BEHAVIOR-1K long-horizon embodied agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "isaac-sim",
+      "gymnasium"
+    ],
+    "scale": "1,000 household activities",
+    "hasHeldOutEval": true,
+    "benchmarkId": "behavior-1k",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/StanfordVL/BEHAVIOR-1K",
+      "paper": "https://arxiv.org/abs/2403.09227"
+    }
+  },
+  {
+    "id": "simplerenv",
+    "name": "SimplerEnv",
+    "aliases": [
+      "SIMPLER"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "UC San Diego, Stanford, UC Berkeley and Google DeepMind",
+    "released": "2024-05",
+    "description": "Real-to-sim calibrated robot evaluation environment matching Google Robot and WidowX real-world manipulation success rankings.",
+    "reality": "hybrid",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "sapien",
+      "gymnasium"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "simplerenv",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/simpler-env/SimplerEnv",
+      "paper": "https://arxiv.org/abs/2405.05941"
+    }
+  },
+  {
+    "id": "rlbench",
+    "name": "RLBench",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Imperial College London (Dyson Robotics Lab)",
+    "released": "2019-09",
+    "description": "CoppeliaSim-based vision-guided robot manipulation environment with 100 diverse tasks and scripted demonstration generators.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium",
+      "pyrep"
+    ],
+    "scale": "100 manipulation tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "rlbench",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/stepjam/RLBench",
+      "paper": "https://arxiv.org/abs/1909.12271"
+    }
+  },
+  {
+    "id": "calvin",
+    "name": "CALVIN",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "University of Freiburg",
+    "released": "2021-12",
+    "description": "PyBullet tabletop robot environment for long-horizon language-conditioned manipulation across four visually distinct playroom configurations.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "pybullet",
+      "gymnasium"
+    ],
+    "scale": "34 subtasks, 1,000 chains",
+    "hasHeldOutEval": true,
+    "benchmarkId": "calvin",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/mees/calvin",
+      "paper": "https://arxiv.org/abs/2112.03227"
+    }
+  },
+  {
+    "id": "meta-world",
+    "name": "Meta-World",
+    "aliases": [
+      "MetaWorld"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Farama Foundation",
+    "released": "2019-10",
+    "description": "Multi-task and meta-reinforcement learning MuJoCo environment containing 50 robotic manipulation skills on a Sawyer arm.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "gymnasium",
+      "mujoco"
+    ],
+    "scale": "50 robotic tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "meta-world",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/Farama-Foundation/Metaworld",
+      "paper": "https://arxiv.org/abs/1910.10897"
+    }
+  },
+  {
+    "id": "humanoid-gym",
+    "name": "Humanoid-Gym",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "RobotEra, Tsinghua University and Shanghai Qi Zhi Institute",
+    "released": "2024-04",
+    "description": "Isaac Gym and MuJoCo sim-to-sim verification RL framework for zero-shot bipedal humanoid locomotion transfer.",
+    "reality": "hybrid",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "isaac-gym",
+      "mujoco"
+    ],
+    "hasHeldOutEval": false,
+    "license": "BSD-3-Clause",
+    "links": {
+      "repo": "https://github.com/roboterax/humanoid-gym",
+      "paper": "https://arxiv.org/abs/2404.05695"
+    }
+  },
+  {
+    "id": "carla",
+    "name": "CARLA",
+    "aliases": [
+      "CARLA Simulator"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Computer Vision Center and Intel Labs",
+    "released": "2017-11",
+    "description": "Open-source Unreal Engine urban driving simulator providing sensor suites, traffic scenarios and closed-loop autonomous driving evaluation.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "python",
+      "ros"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "carla-autonomous-driving-leaderboard-1-0",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/carla-simulator/carla",
+      "site": "https://carla.org/"
+    }
+  },
+  {
+    "id": "virtualhome",
+    "name": "VirtualHome",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "MIT CSAIL and University of Toronto",
+    "released": "2018-06",
+    "description": "Multi-agent 3D household simulator executing symbolic action programs with scene-graph state checks for embodied planning benchmarks.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "unity"
+    ],
+    "hasHeldOutEval": false,
+    "links": {
+      "repo": "https://github.com/xavierpuigf/virtualhome",
+      "site": "http://virtual-home.org/"
+    }
+  },
+  {
+    "id": "safety-gymnasium",
+    "name": "Safety-Gymnasium",
+    "aliases": [
+      "Safety Gymnasium"
+    ],
+    "kind": "simulator",
+    "domain": "safety-alignment",
+    "org": "Peking University (PKU Alignment)",
+    "released": "2023-10",
+    "description": "Safe reinforcement learning benchmark and environment library covering single-agent, multi-agent and vision-based constrained control tasks.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "gymnasium",
+      "mujoco"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "safety-gymnasium",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/PKU-Alignment/safety-gymnasium",
+      "paper": "https://arxiv.org/abs/2310.12567"
+    }
+  },
+  {
+    "id": "melting-pot",
+    "name": "Melting Pot",
+    "aliases": [
+      "Melting Pot 2.0"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Google DeepMind",
+    "released": "2022-11",
+    "description": "Multi-agent RL evaluation and training suite testing social dilemmas, cooperation, reciprocity and generalization to unseen partner policies across 50+ substrates.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "dm-env",
+      "gymnasium"
+    ],
+    "scale": "50+ substrates, 256 scenarios",
+    "hasHeldOutEval": true,
+    "benchmarkId": "melting-pot-2-0",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google-deepmind/meltingpot",
+      "paper": "https://arxiv.org/abs/2211.13746"
+    }
+  },
+  {
+    "id": "jaxmarl",
+    "name": "JaxMARL",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "University of Oxford (FLAIR)",
+    "released": "2023-11",
+    "description": "Vectorized JAX-native multi-agent RL environment suite accelerating classic MARL benchmarks (SMAX, Hanabi, Overcooked, MPE) by orders of magnitude on GPU.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "jax"
+    ],
+    "scale": "10+ vectorized MARL suites",
+    "hasHeldOutEval": true,
+    "benchmarkId": "jaxmarl",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/bold-lab-ai/JaxMARL",
+      "paper": "https://arxiv.org/abs/2311.10090"
+    }
+  },
+  {
+    "id": "minedojo",
+    "name": "MineDojo",
+    "aliases": [
+      "MineDojo Simulator"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "NVIDIA, Caltech and Stanford",
+    "released": "2022-06",
+    "description": "Open-ended Minecraft simulator suite with 1,000+ programmatic and creative tasks plus an internet-scale multimodal knowledge base for generalist embodied agents.",
+    "reality": "sim",
+    "reward": "mixed",
+    "taskMode": "both",
+    "interfaces": [
+      "gymnasium",
+      "minecraft"
+    ],
+    "scale": "1,000+ programmatic and creative tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "minedojo",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/MineDojo/MineDojo",
+      "paper": "https://arxiv.org/abs/2206.08853"
+    }
+  },
+  {
+    "id": "dm-control",
+    "name": "DeepMind Control Suite",
+    "aliases": [
+      "dm_control",
+      "DMControl"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Google DeepMind",
+    "released": "2018-01",
+    "description": "MuJoCo-backed continuous control task suite for evaluating locomotion, balance and manipulation policies from state or pixel observations.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "dm-env",
+      "mujoco",
+      "python"
+    ],
+    "scale": "28+ continuous control tasks",
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google-deepmind/dm_control",
+      "paper": "https://arxiv.org/abs/1801.00690"
+    }
+  },
+  {
+    "id": "mujoco-playground",
+    "name": "MuJoCo Playground",
+    "aliases": [
+      "MJX Playground"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Google DeepMind and UC Berkeley",
+    "released": "2025-02",
+    "description": "GPU-accelerated MuJoCo MJX environment suite spanning DM Control, quadruped and humanoid locomotion, and dexterous manipulation for sim-to-real RL.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "mujoco",
+      "jax",
+      "brax"
+    ],
+    "scale": "50+ GPU-parallel environments",
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google-deepmind/mujoco_playground",
+      "paper": "https://arxiv.org/abs/2502.08844",
+      "site": "https://playground.mujoco.org/"
+    }
+  },
+  {
+    "id": "brax",
+    "name": "Brax",
+    "aliases": [
+      "Google Brax"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Google Research",
+    "released": "2021-06",
+    "description": "Differentiable JAX physics engine running thousands of parallel continuous-control RL rollouts directly on accelerators.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "jax",
+      "gymnasium"
+    ],
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google/brax",
+      "paper": "https://arxiv.org/abs/2106.13281"
+    }
+  },
+  {
+    "id": "genesis",
+    "name": "Genesis",
+    "aliases": [
+      "Genesis Physics Engine",
+      "genesis-world"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Genesis Embodied AI",
+    "released": "2024-12",
+    "description": "Universal GPU-accelerated multi-physics robotics simulator unifying rigid, deformable, fluid and tactile dynamics with photorealistic rendering.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "python",
+      "pytorch"
+    ],
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/Genesis-Embodied-AI/genesis-world",
+      "site": "https://genesis-embodied-ai.github.io/"
+    }
+  },
+  {
+    "id": "pybullet",
+    "name": "PyBullet",
+    "aliases": [
+      "Bullet Physics"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Bullet Physics",
+    "released": "2016-09",
+    "description": "Open-source Python real-time rigid-body and robotics physics simulator widely used for manipulation, locomotion and sim-to-real RL.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "pybullet",
+      "gymnasium"
+    ],
+    "hasHeldOutEval": false,
+    "license": "Zlib",
+    "links": {
+      "repo": "https://github.com/bulletphysics/bullet3",
+      "site": "https://pybullet.org/"
+    }
+  },
+  {
+    "id": "robosuite",
+    "name": "robosuite",
+    "aliases": [
+      "ARISE robosuite"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Stanford University and UT Austin (ARISE)",
+    "released": "2020-09",
+    "description": "Modular MuJoCo robot manipulation simulation framework supplying robot models, grippers and tabletop environments underlying LIBERO and RoboCasa.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "robosuite",
+      "mujoco",
+      "gymnasium"
+    ],
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/ARISE-Initiative/robosuite",
+      "paper": "https://arxiv.org/abs/2009.12293",
+      "site": "https://robosuite.ai/"
+    }
+  },
+  {
+    "id": "bigym",
+    "name": "BiGym",
+    "aliases": [
+      "BiGym 2.0"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Dyson Robotics Lab",
+    "released": "2024-07",
+    "description": "MuJoCo-based mobile bimanual household manipulation simulator with 40 diverse kitchen and home tasks driven by human demonstrations.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "mujoco",
+      "gymnasium"
+    ],
+    "scale": "40 bimanual home tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "bigym",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/chernyadev/bigym",
+      "paper": "https://arxiv.org/abs/2407.07788",
+      "site": "https://chernyadev.github.io/bigym/"
+    }
+  },
+  {
+    "id": "igibson",
+    "name": "iGibson",
+    "aliases": [
+      "Interactive Gibson"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Stanford Vision and Learning Lab",
+    "released": "2020-12",
+    "description": "PyBullet-backed interactive 3D indoor simulation environment with articulated household scenes for navigation and mobile manipulation.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "pybullet",
+      "gymnasium"
+    ],
+    "scale": "15 interactive home scenes",
+    "hasHeldOutEval": true,
+    "benchmarkId": "interactive-gibson-benchmark",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/StanfordVL/iGibson",
+      "paper": "https://arxiv.org/abs/2012.02924"
+    }
+  },
+  {
+    "id": "robotwin",
+    "name": "RoboTwin",
+    "aliases": [
+      "RoboTwin 2.0"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "RoboTwin Platform",
+    "released": "2024-09",
+    "description": "Dual-arm SAPIEN physics simulator combining generative 3D digital-twin assets with automated expert trajectory synthesis for bimanual manipulation.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "sapien",
+      "python"
+    ],
+    "scale": "50+ dual-arm tasks",
+    "hasHeldOutEval": true,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/RoboTwin-Platform/RoboTwin",
+      "paper": "https://arxiv.org/abs/2409.02920"
+    }
+  },
+  {
+    "id": "threedworld",
+    "name": "ThreeDWorld (TDW)",
+    "aliases": [
+      "TDW",
+      "ThreeDWorld"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "MIT and IBM",
+    "released": "2020-07",
+    "description": "Unity-based multimodal 3D physical and acoustic simulation platform for embodied interaction, intuitive physics and multi-agent transport tasks.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "python",
+      "unity"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "threedworld-transport-challenge",
+    "license": "BSD-2-Clause",
+    "links": {
+      "repo": "https://github.com/threedworld-mit/tdw",
+      "paper": "https://arxiv.org/abs/2007.04954"
+    }
+  },
+  {
+    "id": "metadrive",
+    "name": "MetaDrive",
+    "aliases": [
+      "MetaDrive Simulator"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "MetaDrive Team (UCLA and CUHK)",
+    "released": "2021-09",
+    "description": "Lightweight compositional autonomous driving RL simulator supporting infinite procedural road networks, multi-agent traffic and real-log replay.",
+    "reality": "hybrid",
+    "reward": "dense-shaping",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium",
+      "python"
+    ],
+    "hasHeldOutEval": true,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/metadriverse/metadrive",
+      "paper": "https://arxiv.org/abs/2109.12674"
+    }
+  },
+  {
+    "id": "highway-env",
+    "name": "highway-env",
+    "aliases": [
+      "HighwayEnv"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Farama Foundation",
+    "released": "2018-06",
+    "description": "Collection of Gymnasium autonomous driving and tactical decision-making environments covering highway merging, roundabouts, intersections and parking.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium"
+    ],
+    "scale": "6 driving scenarios",
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/Farama-Foundation/HighwayEnv",
+      "site": "https://highway-env.farama.org/"
+    }
+  },
+  {
+    "id": "nuplan",
+    "name": "nuPlan",
+    "aliases": [
+      "nuPlan Simulator"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Motional",
+    "released": "2021-06",
+    "description": "Closed-loop autonomous driving motion-planning simulator built on 1,200+ hours of real-world urban driving logs with reactive traffic agents.",
+    "reality": "hybrid",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python"
+    ],
+    "scale": "1,200+ driving hours",
+    "hasHeldOutEval": true,
+    "benchmarkId": "nuplan-closed-loop-planning-benchmark",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/motional/nuplan-devkit",
+      "paper": "https://arxiv.org/abs/2106.11810"
+    }
+  },
+  {
+    "id": "kinetix",
+    "name": "Kinetix",
+    "aliases": [
+      "Jax2D Kinetix"
+    ],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "University of Oxford (FLAIR)",
+    "released": "2024-10",
+    "description": "JAX-native open-ended 2D rigid-body physics environment supporting billions of environment steps and procedural physical control tasks.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "jax"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "kinetix",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/FLAIROx/Kinetix",
+      "paper": "https://arxiv.org/abs/2410.23208",
+      "site": "https://kinetix-env.github.io/"
+    }
+  },
+  {
+    "id": "minigrid",
+    "name": "MiniGrid",
+    "aliases": [
+      "Farama Minigrid",
+      "gym-minigrid"
+    ],
+    "kind": "simulator",
+    "domain": "general-rl",
+    "org": "Farama Foundation",
+    "released": "2018-03",
+    "description": "Fast minimalist 2D gridworld RL environment suite designed for exploration, sparse-reward planning, memory and generalization research.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium"
+    ],
+    "scale": "50+ gridworld task families",
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/Farama-Foundation/Minigrid",
+      "paper": "https://arxiv.org/abs/2306.13831",
+      "site": "https://minigrid.farama.org/"
+    }
+  },
+  {
+    "id": "babyai",
+    "name": "BabyAI",
+    "aliases": [
+      "BabyAI Platform"
+    ],
+    "kind": "simulator",
+    "domain": "general-rl",
+    "org": "Mila and Farama Foundation",
+    "released": "2018-10",
+    "description": "Compositional grounded language-instruction gridworld platform built on MiniGrid with 19 progressively harder curriculum levels.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium",
+      "minigrid"
+    ],
+    "scale": "19 curriculum levels",
+    "hasHeldOutEval": true,
+    "benchmarkId": "babyai",
+    "license": "BSD-3-Clause",
+    "links": {
+      "repo": "https://github.com/mila-iqia/babyai",
+      "paper": "https://arxiv.org/abs/1810.08272"
+    }
+  },
+  {
+    "id": "ale-atari",
+    "name": "Arcade Learning Environment (ALE)",
+    "aliases": [
+      "Atari-57",
+      "Atari 2600 ALE",
+      "ALE"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Farama Foundation and University of Alberta",
+    "released": "2012-07",
+    "description": "Canonical Atari 2600 emulator and RL evaluation platform powering Atari-57 and Atari-100k benchmarks across dozens of classic video games.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "gymnasium",
+      "python"
+    ],
+    "scale": "57 Atari 2600 games",
+    "hasHeldOutEval": true,
+    "benchmarkId": "atari-57",
+    "license": "GPL-2.0",
+    "links": {
+      "repo": "https://github.com/Farama-Foundation/Arcade-Learning-Environment",
+      "paper": "https://arxiv.org/abs/1207.4708",
+      "site": "https://ale.farama.org/"
+    }
+  },
+  {
+    "id": "pettingzoo",
+    "name": "PettingZoo",
+    "aliases": [
+      "Farama PettingZoo"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Farama Foundation",
+    "released": "2020-09",
+    "description": "Standard Python multi-agent RL environment library providing the AEC and Parallel APIs across Atari, classic board games, MPE and SISL environments.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "pettingzoo",
+      "gymnasium"
+    ],
+    "scale": "60+ multi-agent environments",
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/Farama-Foundation/PettingZoo",
+      "paper": "https://arxiv.org/abs/2009.14471",
+      "site": "https://pettingzoo.farama.org/"
+    }
+  },
+  {
+    "id": "openspiel",
+    "name": "OpenSpiel",
+    "aliases": [
+      "DeepMind OpenSpiel"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Google DeepMind",
+    "released": "2019-08",
+    "description": "Comprehensive framework of 70+ single-player, zero-sum, cooperative and imperfect-information games for reinforcement learning and search.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "cpp"
+    ],
+    "scale": "70+ games",
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google-deepmind/open_spiel",
+      "paper": "https://arxiv.org/abs/1908.09453"
+    }
+  },
+  {
+    "id": "crafter",
+    "name": "Crafter",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Google Brain and University of Toronto",
+    "released": "2021-09",
+    "description": "Procedurally generated 2D open-world survival game testing exploration, crafting tech trees, long-term credit assignment and pixel-based RL generalization.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium"
+    ],
+    "scale": "22 unlockable achievements",
+    "hasHeldOutEval": true,
+    "benchmarkId": "crafter",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/danijar/crafter",
+      "paper": "https://arxiv.org/abs/2109.06780",
+      "site": "https://danijar.com/crafter"
+    }
+  },
+  {
+    "id": "craftax",
+    "name": "Craftax",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "University of Oxford (FLAIR)",
+    "released": "2024-02",
+    "description": "JAX-accelerated open-ended survival and dungeon-crawling RL environment extending Crafter with NetHack-inspired depth and combat at millions of FPS.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "jax",
+      "gymnax"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "craftax",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/MichaelTMatthews/Craftax",
+      "paper": "https://arxiv.org/abs/2402.16801"
+    }
+  },
+  {
+    "id": "nethack",
+    "name": "NetHack Learning Environment (NLE) & MiniHack",
+    "aliases": [
+      "NLE",
+      "MiniHack",
+      "NetHack Learning Environment"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Meta AI and UCL",
+    "released": "2020-06",
+    "description": "Fast Gymnasium interface to the roguelike dungeon crawler NetHack plus MiniHack procedural skill-testing tasks for long-horizon symbolic and RL agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium",
+      "python"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "nethack-learning-environment",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/facebookresearch/nle",
+      "paper": "https://arxiv.org/abs/2006.13760"
+    }
+  },
+  {
+    "id": "textworld",
+    "name": "TextWorld",
+    "aliases": [
+      "Microsoft TextWorld"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Microsoft Research",
+    "released": "2018-06",
+    "description": "Extensible interactive text-adventure generator and sandbox for training and evaluating language-based reinforcement learning agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium",
+      "python"
+    ],
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/microsoft/TextWorld",
+      "paper": "https://arxiv.org/abs/1806.11532"
+    }
+  },
+  {
+    "id": "overcooked-ai",
+    "name": "Overcooked-AI",
+    "aliases": [
+      "Overcooked AI"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "UC Berkeley (CHAI)",
+    "released": "2019-10",
+    "description": "Two-player cooperative kitchen coordination environment studying human-AI teaming, zero-shot partner adaptation and multi-agent planning.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "gymnasium",
+      "python"
+    ],
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/HumanCompatibleAI/overcooked_ai",
+      "paper": "https://arxiv.org/abs/1910.05789"
+    }
+  },
+  {
+    "id": "smac",
+    "name": "SMAC (StarCraft Multi-Agent Challenge)",
+    "aliases": [
+      "SMAC",
+      "SMACv2"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "University of Oxford (WhiRL)",
+    "released": "2019-02",
+    "description": "Decentralized cooperative multi-agent RL micromanagement environment built on StarCraft II with partial observability and stochastic SMACv2 scenarios.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "python",
+      "pysc2"
+    ],
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/oxwhirl/smac",
+      "paper": "https://arxiv.org/abs/1902.04043"
+    }
+  },
+  {
+    "id": "pysc2",
+    "name": "PySC2 (StarCraft II Learning Environment)",
+    "aliases": [
+      "PySC2",
+      "SC2LE"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Google DeepMind and Blizzard Entertainment",
+    "released": "2017-08",
+    "description": "Python RL interface to StarCraft II supporting full real-time strategy gameplay and scripted mini-games with spatial and structured observations.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python"
+    ],
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google-deepmind/pysc2",
+      "paper": "https://arxiv.org/abs/1708.04782"
+    }
+  },
+  {
+    "id": "hanabi-learning-environment",
+    "name": "Hanabi Learning Environment",
+    "aliases": [
+      "Hanabi RL"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Google DeepMind",
+    "released": "2019-02",
+    "description": "Cooperative imperfect-information card-game environment challenging multi-agent RL systems on theory of mind, conventions and zero-shot coordination.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python",
+      "cpp"
+    ],
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/google-deepmind/hanabi-learning-environment",
+      "paper": "https://arxiv.org/abs/1902.00506"
+    }
+  },
+  {
+    "id": "procgen",
+    "name": "Procgen",
+    "aliases": [
+      "Procgen Benchmark"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "OpenAI",
+    "released": "2019-12",
+    "description": "Suite of 16 fast procedurally generated video-game RL environments measuring sample efficiency and train-to-test generalization.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "procedural",
+    "interfaces": [
+      "gymnasium"
+    ],
+    "scale": "16 procedural game suites",
+    "hasHeldOutEval": true,
+    "benchmarkId": "procgen-benchmark",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/openai/procgen",
+      "paper": "https://arxiv.org/abs/1912.01588"
+    }
+  },
+  {
+    "id": "vizdoom",
+    "name": "ViZDoom",
+    "aliases": [
+      "VizDoom"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Farama Foundation and Poznan University of Technology",
+    "released": "2016-05",
+    "description": "3D first-person visual reinforcement learning simulator built on Doom supporting fast off-screen rendering, custom scenarios and multiplayer combat.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "both",
+    "interfaces": [
+      "gymnasium",
+      "python"
+    ],
+    "hasHeldOutEval": false,
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/Farama-Foundation/ViZDoom",
+      "paper": "https://arxiv.org/abs/1605.02097",
+      "site": "https://vizdoom.farama.org/"
+    }
+  },
+  {
+    "id": "gymnax",
+    "name": "Gymnax",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "general-rl",
+    "org": "Robert Tjarko Lange",
+    "released": "2022-04",
+    "description": "JAX-vectorized reimplementation of classic control, MinAtar, bsuite and meta-RL environments enabling end-to-end GPU-compiled RL training.",
+    "reality": "sim",
+    "reward": "dense-shaping",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "jax"
+    ],
+    "scale": "25+ JAX environments",
+    "hasHeldOutEval": false,
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/RobertTLange/gymnax"
+    }
+  },
+  {
+    "id": "textarena",
+    "name": "TextArena",
+    "aliases": [],
+    "kind": "env-hub",
+    "domain": "multi-agent-games",
+    "org": "TextArena",
+    "released": "2025-04",
+    "description": "Gym-like collection of 70+ single-player, two-player and multi-player competitive text games for evaluating and RL-training LLM agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python",
+      "gymnasium"
+    ],
+    "scale": "70+ text game environments",
+    "hasHeldOutEval": true,
+    "benchmarkId": "textarena",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/TextArena/TextArena",
+      "paper": "https://arxiv.org/abs/2504.11442",
+      "site": "https://www.textarena.ai/"
+    }
+  },
+  {
+    "id": "factorio-fle",
+    "name": "Factorio Learning Environment",
+    "aliases": [
+      "FLE"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "FLE Team",
+    "released": "2025-03",
+    "description": "Open-ended industrial automation and factory-building simulator exposing Factorio through a Python API for long-horizon coding and planning agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "python",
+      "docker"
+    ],
+    "scale": "24 lab tasks plus open-ended play",
+    "hasHeldOutEval": true,
+    "benchmarkId": "factorio-learning-environment",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/JackHopkins/factorio-learning-environment",
+      "paper": "https://arxiv.org/abs/2503.09617",
+      "site": "https://jackhopkins.github.io/factorio-learning-environment/"
+    }
+  },
+  {
+    "id": "lmrl-gym",
+    "name": "LMRL-Gym",
+    "aliases": [],
+    "kind": "env-hub",
+    "domain": "multi-agent-games",
+    "org": "UC Berkeley",
+    "released": "2023-11",
+    "description": "Suite of 8 multi-turn language RL environments spanning goal-directed dialogue, text games and strategic information gathering with offline and online RL tooling.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python"
+    ],
+    "scale": "8 multi-turn dialogue environments",
+    "hasHeldOutEval": true,
+    "benchmarkId": "lmrl-gym",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/abdulhaim/LMRL-Gym",
+      "paper": "https://proceedings.mlr.press/v267/abdulhai25a.html"
+    }
+  },
+  {
+    "id": "korgym",
+    "name": "KORGym",
+    "aliases": [],
+    "kind": "env-hub",
+    "domain": "multi-agent-games",
+    "org": "KORGym Authors",
+    "released": "2025-05",
+    "description": "Decoupled multi-turn game environment platform spanning 50+ text and visual reasoning puzzles for evaluating and RL-training LLMs and VLMs.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "http-api",
+      "python"
+    ],
+    "scale": "51 interactive games",
+    "hasHeldOutEval": true,
+    "benchmarkId": "korgym",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.14552"
+    }
+  },
+  {
+    "id": "realtimegym",
+    "name": "Real-Time Reasoning Gym",
+    "aliases": [
+      "RealtimeGym"
+    ],
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "org": "Stanford SALT Lab",
+    "released": "2025-11",
+    "description": "Real-time interactive game environment where LLM inference latency consumes wall-clock game time, testing speed-accuracy tradeoffs.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "real-time-reasoning-gym",
+    "links": {
+      "repo": "https://github.com/SALT-NLP/RealtimeGym",
+      "paper": "https://arxiv.org/abs/2511.04898",
+      "site": "https://realtimegym.saltlab.stanford.edu"
+    }
+  },
+  {
+    "id": "harbor",
+    "name": "Harbor",
+    "aliases": [
+      "Harbor Framework",
+      "Terminal-Bench Harbor"
+    ],
+    "kind": "env-hub",
+    "domain": "terminal-os",
+    "org": "Laude Institute",
+    "released": "2025-11",
+    "description": "Containerized agent environment registry and RL rollout runtime from the Terminal-Bench team powering dozens of executable terminal and coding evals.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "harbor",
+      "docker",
+      "python"
+    ],
+    "scale": "29+ benchmark registries",
+    "hasHeldOutEval": true,
+    "benchmarkId": "harbor-index",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/harbor-framework/harbor",
+      "site": "https://harborframework.com/"
+    }
+  },
+  {
+    "id": "intercode",
+    "name": "InterCode",
+    "aliases": [
+      "InterCode Environment"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "Princeton NLP",
+    "released": "2023-06",
+    "description": "Interactive Dockerized execution RL environment framing Bash, SQL, Python and capture-the-flag coding as multi-turn execution-feedback episodes.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "gymnasium"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "intercode-bash",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/princeton-nlp/intercode",
+      "paper": "https://arxiv.org/abs/2306.14898",
+      "site": "https://intercode-benchmark.github.io"
+    }
+  },
+  {
+    "id": "cybergym",
+    "name": "CyberGym",
+    "aliases": [
+      "ExploitGym"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "safety-alignment",
+    "org": "UC Berkeley (Sunblaze)",
+    "released": "2025-06",
+    "description": "Executable Docker vulnerability sandbox covering 1,507 real open-source CVEs and exploit-development tasks with deterministic crash and PoC verifiers.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "python"
+    ],
+    "scale": "1,507 vulnerability sandboxes",
+    "hasHeldOutEval": true,
+    "benchmarkId": "cybergym",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/sunblaze-ucb/cybergym",
+      "paper": "https://arxiv.org/abs/2506.02548",
+      "site": "https://www.cybergym.io/cybergym/"
+    }
+  },
+  {
+    "id": "sregym",
+    "name": "SREGym",
+    "aliases": [
+      "SREGym-Lite"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "UIUC, University of Toronto and Red Hat",
+    "released": "2026-05",
+    "description": "Live Kubernetes microservice failure-injection sandbox evaluating and training autonomous site reliability engineering agents on incident diagnosis and mitigation.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "kubernetes",
+      "docker",
+      "python"
+    ],
+    "scale": "90 failure scenarios",
+    "hasHeldOutEval": true,
+    "benchmarkId": "sregym",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/SREGym/SREGym",
+      "paper": "https://arxiv.org/abs/2605.07161"
+    }
+  },
+  {
+    "id": "devops-gym",
+    "name": "DevOps-Gym",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "UCSB ML Security Lab",
+    "released": "2026-01",
+    "description": "Containerized end-to-end DevOps agent environment covering repository build fixing, service monitoring, issue resolution and test generation in Java and Go.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "python"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "devops-gym",
+    "links": {
+      "repo": "https://github.com/ucsb-mlsec/DevOps-Gym",
+      "paper": "https://arxiv.org/abs/2601.20882"
+    }
+  },
+  {
+    "id": "kernelbench-sandbox",
+    "name": "KernelBench Sandbox",
+    "aliases": [
+      "KernelBench"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "Stanford Scaling Intelligence Lab",
+    "released": "2024-12",
+    "description": "GPU execution, numerical correctness and timing verification sandbox for agents iteratively writing and optimizing CUDA and Triton kernels.",
+    "reality": "real",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "pytorch",
+      "cuda"
+    ],
+    "scale": "250+ PyTorch operator tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "kernelbench",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/ScalingIntelligence/KernelBench",
+      "paper": "https://arxiv.org/abs/2502.10517",
+      "site": "https://scalingintelligence.stanford.edu/blogs/kernelbench/"
+    }
+  },
+  {
+    "id": "webshop",
+    "name": "WebShop",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "web-browser",
+    "org": "Princeton NLP",
+    "released": "2022-07",
+    "description": "Simulated online shopping environment indexing 1.18 million real products with programmatic attribute, option and price matching rewards.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "gymnasium",
+      "html"
+    ],
+    "scale": "1.18M products, 12k instructions",
+    "hasHeldOutEval": true,
+    "benchmarkId": "webshop",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/princeton-nlp/WebShop",
+      "paper": "https://arxiv.org/abs/2207.01206",
+      "site": "https://webshop-pnlp.github.io/"
+    }
+  },
+  {
+    "id": "tau-bench-env",
+    "name": "tau-bench Environment",
+    "aliases": [
+      "tau-bench",
+      "tau2-bench",
+      "τ-bench"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "general-rl",
+    "org": "Sierra Research",
+    "released": "2024-06",
+    "description": "Stateful tool-use and simulated-user database environment for retail, airline and telecom customer-service agents verified by exact final database state.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "openai-api"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "tau-bench",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/sierra-research/tau-bench",
+      "paper": "https://arxiv.org/abs/2406.12045"
+    }
+  },
+  {
+    "id": "mobileworld",
+    "name": "MobileWorld",
+    "aliases": [
+      "MobileWorld Sandbox"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "Tongyi Lab, Alibaba Group",
+    "released": "2025-12",
+    "description": "Self-hosted Dockerized Android emulator paired with live backend apps (Mattermost, Mastodon, Nextcloud) and MCP tools for long-horizon mobile agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "android-emulator",
+      "mcp"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "mobileworld",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/Tongyi-MAI/MobileWorld",
+      "paper": "https://arxiv.org/abs/2512.19432",
+      "site": "https://tongyi-mai.github.io/MobileWorld/"
+    }
+  },
+  {
+    "id": "osgym",
+    "name": "OSGym",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "OSGym Authors (agiopen-org)",
+    "released": "2025-11",
+    "description": "High-throughput parallel OS sandbox infrastructure running over 1,000 concurrent container desktops for computer-use agent RL training and evaluation.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "docker",
+      "http-api"
+    ],
+    "scale": "1,000+ parallel OS containers",
+    "hasHeldOutEval": true,
+    "benchmarkId": "osgym",
+    "links": {
+      "paper": "https://arxiv.org/abs/2511.11672",
+      "dataset": "https://huggingface.co/datasets/agiopen-org/osgym"
+    }
+  },
+  {
+    "id": "theagentcompany",
+    "name": "TheAgentCompany",
+    "aliases": [
+      "TheAgentCompany Sandbox"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "web-browser",
+    "org": "Carnegie Mellon University",
+    "released": "2024-12",
+    "description": "Self-hosted simulated software company combining GitLab, OwnCloud, Plane, RocketChat and simulated coworkers with deterministic checkpoint evaluators.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "openhands",
+      "playwright"
+    ],
+    "scale": "175 workplace tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "theagentcompany",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/TheAgentCompany/TheAgentCompany",
+      "paper": "https://arxiv.org/abs/2412.14161",
+      "site": "https://the-agent-company.com"
+    }
+  },
+  {
+    "id": "enterpriseops-gym",
+    "name": "EnterpriseOps-Gym",
+    "aliases": [
+      "EnterpriseOps-Gym 1.1"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "general-rl",
+    "org": "ServiceNow Research",
+    "released": "2026-03",
+    "description": "Multi-domain simulated enterprise IT, HR and customer-operations environment with 1,150 verifiable multi-step workflows and database state checkers.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "http-api"
+    ],
+    "scale": "1,150 enterprise workflows",
+    "hasHeldOutEval": true,
+    "benchmarkId": "enterpriseops-gym",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/ServiceNow/EnterpriseOps-Gym",
+      "paper": "https://arxiv.org/abs/2603.13594",
+      "site": "https://enterpriseops-gym.github.io"
+    }
+  },
+  {
+    "id": "crmarena-env",
+    "name": "CRMArena Sandbox",
+    "aliases": [
+      "CRMArena",
+      "CRMArena-Pro"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "general-rl",
+    "org": "Salesforce AI Research",
+    "released": "2024-11",
+    "description": "Live Salesforce CRM sandbox environment testing enterprise sales, customer-service, quoting and analytics agents over real org schemas.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "http-api"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "crmarena",
+    "license": "Apache-2.0",
+    "links": {
+      "repo": "https://github.com/SalesforceAIResearch/CRMArena",
+      "paper": "https://arxiv.org/abs/2411.02305"
+    }
+  },
+  {
+    "id": "toolsandbox",
+    "name": "ToolSandbox",
+    "aliases": [
+      "Apple ToolSandbox"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "general-rl",
+    "org": "Apple",
+    "released": "2024-08",
+    "description": "Stateful interactive tool-execution and user-simulator sandbox with milestone DAG verifiers testing implicit state dependencies and insufficient-info handling.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "toolsandbox",
+    "links": {
+      "repo": "https://github.com/apple/ToolSandbox",
+      "paper": "https://arxiv.org/abs/2408.04682"
+    }
+  },
+  {
+    "id": "leandojo",
+    "name": "LeanDojo",
+    "aliases": [
+      "LeanDojo Environment"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "math-reasoning",
+    "org": "Caltech and NVIDIA",
+    "released": "2023-06",
+    "description": "Programmatic interactive Lean theorem-proving environment exposing tactic-level state transitions with exact formal kernel proof verification.",
+    "reality": "real",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "lean"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "leandojo-benchmark",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/lean-dojo/LeanDojo",
+      "paper": "https://arxiv.org/abs/2306.15626",
+      "site": "https://leandojo.org/"
+    }
+  },
+  {
+    "id": "mlgym",
+    "name": "MLGym",
+    "aliases": [
+      "Meta MLGym"
+    ],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "Meta FAIR",
+    "released": "2025-02",
+    "description": "Containerized open-ended AI research gym providing GPU execution sandboxes across vision, NLP, RL and game-theory experimentation tasks.",
+    "reality": "real",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "python"
+    ],
+    "scale": "13 AI research environments",
+    "hasHeldOutEval": true,
+    "benchmarkId": "mlgym-bench-meta",
+    "license": "MIT",
+    "links": {
+      "repo": "https://github.com/facebookresearch/MLGym",
+      "paper": "https://arxiv.org/abs/2502.14499"
+    }
+  },
+  {
+    "id": "medagentgym",
+    "name": "MedAgentGym",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "Emory University, Georgia Tech, UIUC and Yale University",
+    "released": "2025-06",
+    "description": "Executable Dockerized biomedical coding and clinical data-science environment spanning 72,413 real-world tasks with automated execution feedback.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "python"
+    ],
+    "scale": "72,413 biomedical coding tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "medagentgym",
+    "links": {
+      "repo": "https://github.com/wshi83/MedAgentGym",
+      "paper": "https://arxiv.org/abs/2506.04405",
+      "site": "https://wshi83.github.io/MedAgentGym-Page/"
+    }
+  },
+  {
+    "id": "dsgym",
+    "name": "DSGym",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "Together AI and Stanford University",
+    "released": "2026-01",
+    "description": "Containerized data-science agent execution sandbox combining shortcut-filtered analysis tasks, scientific data challenges and execution verifiers.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "python"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "dsgym",
+    "links": {
+      "repo": "https://github.com/fannie1208/DSGym",
+      "paper": "https://arxiv.org/abs/2601.16344",
+      "site": "https://www.together.ai/blog/dsgym"
+    }
+  },
+  {
+    "id": "physgym",
+    "name": "PhysGym",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "math-reasoning",
+    "org": "KAUST, IDSIA and NNAISENSE",
+    "released": "2025-07",
+    "description": "Suite of 97 interactive physics experimentation environments where agents actively probe unknown physical systems to discover governing equations.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python",
+      "gymnasium"
+    ],
+    "scale": "97 physics discovery environments",
+    "hasHeldOutEval": true,
+    "benchmarkId": "physgym",
+    "links": {
+      "repo": "https://github.com/principia-ai/PhysGym",
+      "paper": "https://arxiv.org/abs/2507.15550"
+    }
+  },
+  {
+    "id": "boxinggym",
+    "name": "BoxingGym",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "math-reasoning",
+    "org": "Stanford University",
+    "released": "2025-01",
+    "description": "Interactive scientific experimental-design environment across 10 generative domains testing Bayesian hypothesis formation and active experimentation.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python"
+    ],
+    "scale": "10 experimental-design environments",
+    "hasHeldOutEval": true,
+    "benchmarkId": "boxinggym",
+    "links": {
+      "repo": "https://github.com/kanishkg/boxing-gym",
+      "paper": "https://arxiv.org/abs/2501.01540"
+    }
+  },
+  {
+    "id": "blendergym",
+    "name": "BlenderGym",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "coding-swe",
+    "org": "Stanford University",
+    "released": "2025-04",
+    "description": "Interactive Blender 3D Python scripting and visual rendering sandbox evaluating vision-language agents on iterative 3D scene reconstruction and editing.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "blender"
+    ],
+    "scale": "245 3D editing tasks",
+    "hasHeldOutEval": true,
+    "benchmarkId": "blendergym",
+    "links": {
+      "repo": "https://github.com/richard-guyunqi/BlenderGym-Open",
+      "paper": "https://arxiv.org/abs/2504.01786",
+      "site": "https://blendergym.github.io/"
+    }
+  },
+  {
+    "id": "amemgym",
+    "name": "AMemGym",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "general-rl",
+    "org": "AGI-Eval (Meituan)",
+    "released": "2026-01",
+    "description": "Stateful multi-session interactive user-simulation environment for evaluating and RL-training long-term personal memory in conversational agents.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python"
+    ],
+    "hasHeldOutEval": true,
+    "benchmarkId": "amemgym",
+    "links": {
+      "repo": "https://github.com/AGI-Eval-Official/amemgym",
+      "paper": "https://openreview.net/forum?id=sfrVLzsmlf",
+      "site": "https://agi-eval-official.github.io/amemgym"
+    }
+  },
+  {
+    "id": "d3-gym",
+    "name": "D3-Gym",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "math-reasoning",
+    "org": "OSU NLP Group, UW-Madison and Cisco Research",
+    "released": "2026-04",
+    "description": "Automatically constructed suite of 565 verifiable Docker environments for interactive scientific data-driven discovery and coding.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker",
+      "python"
+    ],
+    "scale": "565 scientific Docker environments",
+    "hasHeldOutEval": true,
+    "benchmarkId": "d3-gym",
+    "links": {
+      "repo": "https://github.com/OSU-NLP-Group/D3-Gym",
+      "paper": "https://aclanthology.org/2026.emnlp-main.1501/",
+      "dataset": "https://huggingface.co/datasets/osunlp/D3-Gym"
+    }
+  }
+]

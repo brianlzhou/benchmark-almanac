@@ -4,8 +4,10 @@
 // baseline. Every model on the board is drawn. A board wider than the page scrolls sideways, with
 // arrows and a count of the ranks in view. Desktop only; phones get BarBoard.
 import type { Score } from '../lib/types.ts';
-import LabMark from './LabMark.astro';
-import { modelById, sourceLabel, isClaim, isRerun, entryLabel, intervalName } from '../lib/data.ts';
+import EntryMarks from './EntryMarks.astro';
+import { LEADERBOARDS, modelById, sourceLabel, isClaim, isRerun, entryLabel, intervalName } from '../lib/data.ts';
+import { blendLabsOf, productMatchesLab, resolveSiteEntityHref } from '../lib/entity-marks-runtime.ts';
+import { isKaggleCompetitionBoard } from '../lib/product-analytics.ts';
 import { labColor, agentTint } from '../lib/palette.ts';
 import { scoreBare, score as fmt, monthYear } from '../lib/format.ts';
 import { niceMax, ratingFloor } from '../lib/scale.ts';
@@ -68,28 +70,84 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
         rows.map((s, i) => {
           // an agent system or blend reads as the board names it ("Arca + GPT-6 Astra"). An agent takes a pale tint
           // of its model's lab and a blend stays gray, since neither counts for the lab.
-          const m = s.system ? undefined : modelById.get(s.model);
-          const color = !s.system ? labColor(m?.lab) : (s.info?.models?.length ?? 0) > 1 ? labColor(undefined) : agentTint(modelById.get(s.model)?.lab);
-          const href = !s.system && featuredIds.has(s.model) ? `/models/${s.model}/` : undefined;
+          const tracked = modelById.get(s.model);
+          const m = s.system ? undefined : tracked;
+          const sys = s.system && s.system !== 'Several models' ? s.system : undefined;
+          const blend = (s.info?.models?.length ?? 0) > 1;
+          const isKaggle = isKaggleCompetitionBoard(LEADERBOARDS[s.benchmark]);
+          const color = !s.system ? labColor(m?.lab) : blend ? labColor(undefined) : agentTint(tracked?.lab);
           // an entry not in the model list keeps the board's own name, in gray
           const label = s.system ? entryLabel(s) : (m?.name ?? s.name ?? s.model);
+          const sysHref = sys ? resolveSiteEntityHref({ product: s.product, system: sys, harness: s.harness }) : undefined;
+          const modelHref = !blend && featuredIds.has(s.model) ? `/models/${s.model}/` : undefined;
+          const unlistedHref = !sys && !blend && !tracked ? resolveSiteEntityHref({ product: s.product, name: s.name ?? label, harness: s.harness, kaggleCompetition: isKaggle }) : undefined;
+          const splitLinks = Boolean(sys && sysHref && modelHref && !blend);
+          const href = splitLinks ? undefined : sys ? (sysHref ?? modelHref) : (modelHref ?? unlistedHref);
           const wk = whisker(s);
+          const tipAttrs = {
+            'data-tv': fmt(s.value, unit),
+            'data-tn': `${i + 1}. ${label}${s.setting && s.setting !== 'unknown' ? ` (${s.setting})` : ''}`,
+            'data-ts': `${src(s)}${s.date ? `, ${monthYear(s.date)}` : ''}${wk ? `\n\n${wk.text}` : ''}`,
+          };
           return (
             <li {...frontierAttrs(s.model)} class:list={['col', { unlisted: !m }]}>
-              <a
-                href={href}
-                data-tv={fmt(s.value, unit)}
-                data-tn={`${i + 1}. ${label}${s.setting && s.setting !== 'unknown' ? ` (${s.setting})` : ''}`}
-                data-ts={`${src(s)}${s.date ? `, ${monthYear(s.date)}` : ''}${wk ? `\n\n${wk.text}` : ''}`}
-              >
-                <span class="plot" style={wk ? `--up:${wk.up.toFixed(1)}px` : undefined}>
-                  <span class="v num">{scoreBare(s.value, unit)}</span>
-                  <span class:list={['bar', { claim: isClaim(s), rerun: isRerun(s) }]} style={`height:${h(s.value)}px;background-color:${color}`} />
-                  {wk && <span class="wk" style={`bottom:${wk.bottom.toFixed(1)}px;height:${wk.height.toFixed(1)}px`} aria-hidden="true" />}
-                </span>
-                <LabMark lab={m?.lab} size={18} class="lm" label={m ? undefined : label} />
-                <span class="n">{label}</span>
-              </a>
+              {splitLinks ? (
+                <div class="col-box" {...tipAttrs}>
+                  <a class="col-bar" href={sysHref} aria-label={`${sys} (${label})`}>
+                    <span class="plot" style={wk ? `--up:${wk.up.toFixed(1)}px` : undefined}>
+                      <span class="v num">{scoreBare(s.value, unit)}</span>
+                      <span class:list={['bar', { claim: isClaim(s), rerun: isRerun(s) }]} style={`height:${h(s.value)}px;background-color:${color}`} />
+                      {wk && <span class="wk" style={`bottom:${wk.bottom.toFixed(1)}px;height:${wk.height.toFixed(1)}px`} aria-hidden="true" />}
+                    </span>
+                  </a>
+                  <EntryMarks
+                    product={s.product}
+                    system={sys}
+                    harness={s.harness}
+                    modelLab={tracked?.lab}
+                    modelLabel={tracked?.name}
+                    productMatchesModelLab={productMatchesLab(s.product, tracked?.lab)}
+                    isBlend={blend}
+                    blendLabs={blendLabsOf(s.info?.models)}
+                    name={s.name ?? label}
+                    label={label}
+                    kaggleCompetition={isKaggle}
+                    size={18}
+                    class="lm"
+                    primaryHref={sysHref}
+                    secondaryHref={modelHref}
+                  />
+                  <span class="n">
+                    <a class="col-l" href={sysHref}>{sys}</a>
+                    <span class="col-p"> + </span>
+                    <a class="col-l" href={modelHref}>{tracked?.name ?? s.model}</a>
+                  </span>
+                </div>
+              ) : (
+                <a href={href} {...tipAttrs}>
+                  <span class="plot" style={wk ? `--up:${wk.up.toFixed(1)}px` : undefined}>
+                    <span class="v num">{scoreBare(s.value, unit)}</span>
+                    <span class:list={['bar', { claim: isClaim(s), rerun: isRerun(s) }]} style={`height:${h(s.value)}px;background-color:${color}`} />
+                    {wk && <span class="wk" style={`bottom:${wk.bottom.toFixed(1)}px;height:${wk.height.toFixed(1)}px`} aria-hidden="true" />}
+                  </span>
+                  <EntryMarks
+                    product={s.product}
+                    system={sys}
+                    harness={s.harness}
+                    modelLab={tracked?.lab}
+                    modelLabel={tracked?.name}
+                    productMatchesModelLab={productMatchesLab(s.product, tracked?.lab)}
+                    isBlend={blend}
+                    blendLabs={blendLabsOf(s.info?.models)}
+                    name={s.name ?? label}
+                    label={label}
+                    kaggleCompetition={isKaggle}
+                    size={18}
+                    class="lm"
+                  />
+                  <span class="n">{label}</span>
+                </a>
+              )}
             </li>
           );
         })
@@ -246,7 +304,8 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
   [data-cols-range]:not(:empty) + .base {
     margin-left: 0.4em;
   }
-  .col > a {
+  .col > a,
+  .col > .col-box {
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -257,8 +316,27 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
     padding: 0 2px 4px;
     transition: background-color 140ms ease;
   }
-  .col > a:hover {
+  .col > a:hover,
+  .col > .col-box:hover {
     background: var(--hover);
+  }
+  .col-bar {
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .col-l {
+    color: inherit;
+    text-decoration: none;
+  }
+  .col-l:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--ink-4);
+  }
+  .col-p {
+    color: var(--ink-3);
   }
   .plot {
     position: relative;

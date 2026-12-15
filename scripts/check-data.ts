@@ -2,7 +2,9 @@
 // values, and short texts follow the house style. Exits 1 on any error.
 //
 // usage: node scripts/check-data.ts
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
 import { checkMeasureTables } from '../src/lib/measure-tables.ts';
@@ -36,6 +38,16 @@ const UNITS = new Set(['%', 'elo', 'rating', 'usd', 'minutes', 'score', 'index',
 const CHANGE_KINDS = new Set(['regrade', 'grader', 'subset', 'harness', 'scoring', 'questions', 'policy']);
 const HARNESS_SCOPES = new Set(['agent-harness', 'eval-framework', 'meta-leaderboard']);
 const HARNESS_KINDS = new Set(['reference', 'agent', 'eval-framework']);
+const PRODUCT_SCOPES = new Set(['product-only', 'mixed']);
+const PRODUCT_KINDS = new Set(['assistant', 'personal-agent', 'deep-research', 'coding-ide', 'general-agent', 'search']);
+const PRODUCT_BACKINGS = new Set(['opaque', 'routed', 'selectable', 'fixed-lab']);
+const PRODUCT_TOOLS = new Set(['web-search', 'code-exec', 'browser', 'files', 'memory', 'connectors', 'ide']);
+const GYM_KINDS = new Set(['simulator', 'agent-sandbox', 'env-hub']);
+const GYM_DOMAINS = new Set(['coding-swe', 'terminal-os', 'web-browser', 'deep-research', 'math-reasoning', 'robotics-embodied', 'multi-agent-games', 'safety-alignment', 'general-rl']);
+const GYM_REALITIES = new Set(['sim', 'real', 'hybrid']);
+const GYM_REWARDS = new Set(['verifiable', 'dense-shaping', 'model-judged', 'human-feedback', 'mixed']);
+const GYM_TASK_MODES = new Set(['procedural', 'fixed-pool', 'both']);
+const GYM_SCOPES = new Set(['eval-split', 'built-on', 'paired-training-gym']);
 // the almanac's own prose uses American spelling. Quoted text (titles, names, as_written) keeps its own.
 const BRITISH =
   /\b(?:(?:behavio|colo|favo|humo|rigo|neighbo|hono|flavo|endeavo)ur\w*|catalogu\w*|licence[sd]?|grey\w*|judgements?|whilst|amongst|learnt|artefacts?|centred|(?:labe|mode|cance|trave|leve|signa|tota|fue)ll(?:ed|ing)|(?:organ|normal|penal|priorit|general|harmon|optim|recogn|summar|special|util|standard|categor|minim|maxim|emphas|real|character|visual|token|final|initial|serial|local|custom|author|memor|formal|stabil|sanit|critic)is(?:e|es|ed|ing|ation|ations))\b/i;
@@ -76,6 +88,9 @@ for (const b of benchmarks) {
   if (b.access && !ACCESS.has(b.access as string)) fail(`benchmark ${b.id}: unknown access ${b.access}`);
   if (b.unit && !UNITS.has(b.unit as string)) fail(`benchmark ${b.id}: unknown unit ${b.unit}`);
   if (b.harnessScope && !HARNESS_SCOPES.has(b.harnessScope as string)) fail(`benchmark ${b.id}: unknown harnessScope ${b.harnessScope}`);
+  if (b.productScope && !PRODUCT_SCOPES.has(b.productScope as string)) fail(`benchmark ${b.id}: unknown productScope ${b.productScope}`);
+  if (b.gymScope && !GYM_SCOPES.has(b.gymScope as string)) fail(`benchmark ${b.id}: unknown gymScope ${b.gymScope}`);
+  if (b.gymScope && !b.envId) fail(`benchmark ${b.id}: gymScope requires envId`);
   if (b.successor && !benchIds.has(b.successor as string)) fail(`benchmark ${b.id}: unknown successor ${b.successor}`);
   // evidence is a list of links; a single string merged into it once left one character per entry
   if (b.evidence !== undefined && (!Array.isArray(b.evidence) || (b.evidence as unknown[]).some((u) => typeof u !== 'string' || !/^https?:\/\//.test(u)))) fail(`benchmark ${b.id}: evidence must be a list of links`);
@@ -325,6 +340,71 @@ for (const r of boards.rows) {
       seenNames.set(k, h.id);
     }
   }
+
+  // data/products.json: hosted AI products tracked separately from raw model snapshots
+  if (existsSync(dataPath('products.json'))) {
+    const products = readJson<{ id: string; name: string; aliases: string[]; harnessAliases?: string[]; maker: string; kind: string; backing: string; tools?: string[]; harnessId?: string; url: string; launched?: string; note?: string }[]>(dataPath('products.json'));
+    const seenProductIds = new Set<string>();
+    const seenProdNames = new Map<string, string>();
+    for (const p of products) {
+      if (!p.id || !/^[a-z0-9][a-z0-9-]*$/.test(p.id)) fail(`product ${p.id}: bad id`);
+      if (seenProductIds.has(p.id)) fail(`product ${p.id}: duplicate id`);
+      seenProductIds.add(p.id);
+      if (!p.name || !Array.isArray(p.aliases) || !p.maker) fail(`product ${p.id}: needs name, aliases and maker`);
+      if (!PRODUCT_KINDS.has(p.kind)) fail(`product ${p.id}: unknown kind ${p.kind}`);
+      if (!PRODUCT_BACKINGS.has(p.backing)) fail(`product ${p.id}: unknown backing ${p.backing}`);
+      if (p.tools && (!Array.isArray(p.tools) || p.tools.some((t) => !PRODUCT_TOOLS.has(t)))) fail(`product ${p.id}: unknown tool in tools`);
+      if (p.harnessId && !seenHarnessIds.has(p.harnessId)) fail(`product ${p.id}: unknown harnessId ${p.harnessId}`);
+      if (!/^https?:\/\//.test(p.url ?? '')) fail(`product ${p.id}: url is not a web address: ${p.url}`);
+      if (p.launched && !/^\d{4}-\d\d$/.test(p.launched)) fail(`product ${p.id}: bad launched month ${p.launched}`);
+      if (p.note) {
+        if (/;/.test(p.note)) fail(`product ${p.id}: note has a semicolon`);
+        if (/\s[—–]\s|\s--\s/.test(p.note)) fail(`product ${p.id}: note uses a dash as punctuation`);
+        if (/·/.test(p.note)) fail(`product ${p.id}: note has a middle dot`);
+        const uk = p.note.match(BRITISH);
+        if (uk) fail(`product ${p.id}: note uses British spelling "${uk[0]}"`);
+      }
+      for (const n of [p.id, p.name, ...p.aliases, ...(p.harnessAliases ?? [])]) {
+        const k = n.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (seenProdNames.has(k) && seenProdNames.get(k) !== p.id) fail(`product ${p.id}: name ${n} is also ${seenProdNames.get(k)}`);
+        seenProdNames.set(k, p.id);
+      }
+    }
+  }
+
+  // data/gyms.json: interactive RL gyms, simulators and agent sandboxes
+  if (existsSync(dataPath('gyms.json'))) {
+    const gyms = readJson<{ id: string; name: string; aliases?: string[]; kind: string; domain: string; org: string; released?: string; description: string; reality: string; reward: string; taskMode: string; interfaces?: string[]; scale?: string; hasHeldOutEval: boolean; license?: string; links: Record<string, string>; benchmarkId?: string; note?: string }[]>(dataPath('gyms.json'));
+    const seenGymIds = new Set<string>();
+    for (const g of gyms) {
+      if (!g.id || !/^[a-z0-9][a-z0-9-]*$/.test(g.id)) fail(`gym ${g.id}: bad id`);
+      if (seenGymIds.has(g.id)) fail(`gym ${g.id}: duplicate id`);
+      seenGymIds.add(g.id);
+      if (!g.name || !g.org || !g.description) fail(`gym ${g.id}: needs name, org and description`);
+      if (!GYM_KINDS.has(g.kind)) fail(`gym ${g.id}: unknown kind ${g.kind}`);
+      if (!GYM_DOMAINS.has(g.domain)) fail(`gym ${g.id}: unknown domain ${g.domain}`);
+      if (!GYM_REALITIES.has(g.reality)) fail(`gym ${g.id}: unknown reality ${g.reality}`);
+      if (!GYM_REWARDS.has(g.reward)) fail(`gym ${g.id}: unknown reward ${g.reward}`);
+      if (!GYM_TASK_MODES.has(g.taskMode)) fail(`gym ${g.id}: unknown taskMode ${g.taskMode}`);
+      if (typeof g.hasHeldOutEval !== 'boolean') fail(`gym ${g.id}: hasHeldOutEval must be boolean`);
+      if (g.released && !/^\d{4}(-\d\d)?$/.test(g.released)) fail(`gym ${g.id}: bad released date ${g.released}`);
+      if (g.benchmarkId && !benchIds.has(g.benchmarkId)) fail(`gym ${g.id}: unknown benchmarkId ${g.benchmarkId}`);
+      if (!g.links || typeof g.links !== 'object') fail(`gym ${g.id}: needs links`);
+      else for (const [lk, lv] of Object.entries(g.links)) if (!/^https?:\/\//.test(lv)) fail(`gym ${g.id}: ${lk} link is not a web address: ${lv}`);
+      for (const f of ['description', 'note'] as const) {
+        const t = g[f];
+        if (!t) continue;
+        if (/;/.test(t)) fail(`gym ${g.id}: ${f} has a semicolon`);
+        if (/\s[—–]\s|\s--\s/.test(t)) fail(`gym ${g.id}: ${f} uses a dash as punctuation`);
+        if (/·/.test(t)) fail(`gym ${g.id}: ${f} has a middle dot`);
+        const uk = t.match(BRITISH);
+        if (uk) fail(`gym ${g.id}: ${f} uses British spelling "${uk[0]}"`);
+      }
+    }
+    for (const b of benchmarks) {
+      if (b.envId && !seenGymIds.has(b.envId as string)) fail(`benchmark ${b.id}: unknown envId ${b.envId}`);
+    }
+  }
 }
 
 // paper abstracts written by scripts/abstracts.ts: only for known benchmarks, and only under an open license
@@ -526,6 +606,40 @@ const launchPostIds = new Set<string>();
       if (!date(r.reviewed)) fail(`epoch-reviews.json: ${id} needs the review's date`);
       if (typeof r.summary !== 'string' || r.summary.length < 40) fail(`epoch-reviews.json: ${id} needs Epoch's summary`);
     } else if (r.verdict !== 'not-enough-info') fail(`epoch-reviews.json: ${id} is ${String(r.verdict)} but links no review`);
+  }
+}
+
+// Brand marks (src/lib/marks.ts): every referenced lab and entity SVG exists on disk, and every entity mark
+// is documented in public/marks/LICENSE. Guarded by existsSync so isolated data-only copies (accept.test.ts) pass.
+{
+  const repoRoot = resolve(import.meta.dirname, '..');
+  const marksTs = join(repoRoot, 'src', 'lib', 'marks.ts');
+  const labsDir = join(repoRoot, 'public', 'labs');
+  const marksDir = join(repoRoot, 'public', 'marks');
+  if (existsSync(marksTs) && existsSync(labsDir)) {
+    const { COLOR_MARKS, MONO_MARKS, ENTITY_MARKS } = (await import(pathToFileURL(marksTs).href)) as {
+      COLOR_MARKS: Set<string>;
+      MONO_MARKS: Set<string>;
+      ENTITY_MARKS: readonly { id: string; file: string }[];
+    };
+    for (const id of COLOR_MARKS) {
+      if (!existsSync(join(labsDir, `${id}-color.svg`))) fail(`marks.ts: missing public/labs/${id}-color.svg`);
+    }
+    for (const id of MONO_MARKS) {
+      if (!existsSync(join(labsDir, `${id}.svg`))) fail(`marks.ts: missing public/labs/${id}.svg`);
+    }
+    if (ENTITY_MARKS.length > 0) {
+      const licensePath = join(marksDir, 'LICENSE');
+      const licenseText = existsSync(licensePath) ? readFileSync(licensePath, 'utf8') : '';
+      if (!licenseText) fail('marks.ts: missing public/marks/LICENSE');
+      const seen = new Set<string>();
+      for (const m of ENTITY_MARKS) {
+        if (seen.has(m.id)) fail(`marks.ts: duplicate entity mark id ${m.id}`);
+        seen.add(m.id);
+        if (!existsSync(join(marksDir, m.file))) fail(`marks.ts: missing public/marks/${m.file}`);
+        if (licenseText && !licenseText.includes(m.file)) fail(`public/marks/LICENSE: missing attribution for ${m.file}`);
+      }
+    }
   }
 }
 

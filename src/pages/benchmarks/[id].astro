@@ -16,6 +16,7 @@ import EffortChart from '../../components/EffortChart.astro';
 import { untested } from '../../lib/coverage.ts';
 import { boardLinkKind, boardLinkText, unreadWhy } from '../../lib/unread.ts';
 import ModelName from '../../components/ModelName.astro';
+import EntityMark from '../../components/EntityMark.astro';
 import LabMark from '../../components/LabMark.astro';
 import AuthorsWords from '../../components/AuthorsWords.astro';
 import abstractsJson from '../../../data/abstracts.json';
@@ -55,7 +56,14 @@ import { isScoredTable } from '../../lib/measure-tables.ts';
 import { measureTablesFor } from '../../lib/measure-table-data.ts';
 import { suiteScores } from '../../lib/suite-scores.ts';
 import HarnessNote from '../../components/HarnessNote.astro';
+import ProductNote from '../../components/ProductNote.astro';
+import GymNote from '../../components/GymNote.astro';
 import { harnessEvalById } from '../../lib/harnesses.ts';
+import { productEvalById } from '../../lib/products.ts';
+import { isKaggleCompetitionBoard } from '../../lib/product-analytics.ts';
+import { resolveSiteEntityHref } from '../../lib/entity-marks-runtime.ts';
+import { isDedicatedHarnessEval, isProductOnlyEval } from '../../lib/eval-kind.ts';
+import { gymForBenchmark } from '../../lib/gyms.ts';
 import { launchOf, compact } from '../../lib/traction.ts';
 import { claimsForBenchmark, claimStats } from '../../lib/claims.ts';
 import type { ChangeKind } from '../../lib/types.ts';
@@ -86,6 +94,8 @@ const measureSection = launchRows.some(({ result }) => result.measure && result.
 const launch = launchOf(b.id);
 const epochReview = epochReviewOf(b.id);
 const harnessEval = harnessEvalById(b.id);
+const productEval = productEvalById(b.id);
+const gymLink = gymForBenchmark(b.id);
 const issues = issuesByBenchmark.get(b.id) ?? [];
 // a chart the official leaderboard draws from more than its headline score (scripts/leaderboards/types.ts)
 const boardChart = LEADERBOARDS[b.id]?.chart;
@@ -167,6 +177,7 @@ const WHY: Record<string, string> = { saturated: 'after it saturated', replaced:
 const succ = b.successor ? benchById.get(b.successor) : undefined;
 const gap = untested(b.id);
 const official = LEADERBOARDS[b.id];
+const isKaggle = isKaggleCompetitionBoard(official);
 // other sources whose runs of the same open test the board adds, such as Kaggle Benchmarks (scripts/lib/boards/kaggle.ts)
 const alsoRuns = Object.values(official?.sources ?? {});
 const alsoText = alsoRuns.length ? ` (with ${alsoRuns.map((o) => o.name).join(' and ')} runs)` : '';
@@ -273,13 +284,19 @@ const shownWhat = (s.unlisted.length || s.systems.length) && s.shownSource === '
 // the standard harnesses the third view's runs used, by their usual names ("Terminus 2", "mini-SWE-agent")
 const refNames = [...new Map((s.sameHarness ?? []).flatMap((x) => (x.harness ? [harnessOf(x.harness)?.name ?? x.harness] : [])).map((n) => [n.toLowerCase(), n])).values()];
 const refName = refNames.length && refNames.length <= 3 ? refNames.join(' or ') : 'a standard harness';
+const refHref = refNames.length === 1 ? resolveSiteEntityHref({ harness: refNames[0] }) : undefined;
 const modelsTip = `One row per model we track, at its best score on its own${LAB_AGENT_IS_MODEL ? ' or in its maker’s own agent, such as Claude Code with a Claude model' : ''}. Agents by other companies, blends and models we don’t track are left out. Leaders and model pages use this score.`;
+const productTip = 'Only hosted AI product runs on this board (such as ChatGPT, Claude.ai, Gemini App, Perplexity, Harvey or coding IDEs). Hosted products update silently on the server and never count toward raw-model leaders.';
+const productOnly = isProductOnlyEval(b);
+const dedicatedHarness = !productOnly && isDedicatedHarnessEval(b);
+const hasProductsTab = !productOnly && s.productBoard.length > 0 && s.productBoard.length < s.shown.length;
 const entryViews =
   s.shownSource === 'leaderboard' && s.boardSource === 'leaderboard'
     ? [
         { key: 'every', label: 'Every entry', scores: s.shown, what: shownWhat, tip: `Every entry on ${boardName}, best per entry. Agents by other companies show in a pale shade of their model’s lab color, and blends in gray, each under its own name. They don’t count toward leaders.` },
-        ...(shownWhat === 'entries' ? [{ key: 'models', label: 'Models', scores: s.board, what: 'models', tip: modelsTip }] : []),
+        ...(shownWhat === 'entries' && s.board.length > 0 ? [{ key: 'models', label: 'Models', scores: s.board, what: 'models', tip: modelsTip }] : []),
         ...(s.sameHarness ? [{ key: 'same', label: 'Standard harness', scores: s.sameHarness, what: 'models', tip: `Only runs in ${refName}, a harness no model’s maker built, so every model used the same tools. A model that never ran in one drops out.` }] : []),
+        ...(hasProductsTab ? [{ key: 'products', label: 'Products', scores: s.productBoard, what: 'entries', tip: productTip }] : []),
       ]
     : [];
 const views = entryViews.length > 1 ? entryViews : [{ key: 'every', label: '', scores: s.shown, what: shownWhat, tip: '' }];
@@ -306,6 +323,7 @@ const defaultPool = poolOn ? [...(openable.length ? openable : pools)].sort((a, 
 const hasIv = (xs: Score[]) => xs.some((x) => x.info?.low !== undefined && x.info?.high !== undefined);
 const wkPools = [...(views.some((v) => hasIv(v.scores)) ? ['headline'] : []), ...pools.slice(1).filter((v) => hasIv(v.board)).map((v) => v.pool)];
 const sameBest = s.sameHarness?.[0];
+const prodBest = hasProductsTab ? s.productBoard[0] : undefined;
 // every chart of the official board follows the Entries switch: one render per view, shown by CSS
 const effortViews = views.map((v) => {
   const e = v.key === 'every' ? effort : effortView(b.id, v.key as EntryView);
@@ -417,7 +435,7 @@ const cite = {
         <div class="pool-headline">
           {otherAhead && (
             <span class="mast-lead ent-every">
-              <ModelName id={otherAhead.model} name={otherAhead.name} system={otherAhead.system} models={otherAhead.info?.models} size={18} />
+              <ModelName id={otherAhead.model} name={otherAhead.name} system={otherAhead.system} product={otherAhead.product} harness={otherAhead.harness} models={otherAhead.info?.models} kaggleCompetition={isKaggle} size={18} />
               <b class="num">{fmt(otherAhead.value, unit)}</b>
               <span class="muted">tops its leaderboard</span>
             </span>
@@ -433,7 +451,14 @@ const cite = {
             <span class="mast-lead ent-same">
               <ModelName id={sameBest.model} size={18} />
               <b class="num">{fmt(sameBest.value, unit)}</b>
-              <span class="muted">leads in {refName}</span>
+              <span class="muted">leads in {refHref ? <a class="ef-hlink" href={refHref}>{refName}</a> : refName}</span>
+            </span>
+          )}
+          {prodBest && (
+            <span class="mast-lead ent-products">
+              <ModelName id={prodBest.model} name={prodBest.name} system={prodBest.system} product={prodBest.product} harness={prodBest.harness} models={prodBest.info?.models} size={18} />
+              <b class="num">{fmt(prodBest.value, unit)}</b>
+              <span class="muted">leads hosted products</span>
             </span>
           )}
         </div>
@@ -454,6 +479,24 @@ const cite = {
           <span class="dot" />
           <span class="sl">{STATUS[s.status]}</span>
         </span>
+        {productOnly && (
+          <a class="tag eval-tag eval-product" href="/products/" title="Evaluates hosted AI products only — isolated from raw-model leaders and reigns">
+            <span class="dot" />
+            <span class="sl">Product eval</span>
+          </a>
+        )}
+        {dedicatedHarness && (
+          <a class="tag eval-tag eval-harness" href="/harnesses/" title="Dedicated agent harness or evaluation-framework benchmark">
+            <span class="dot" />
+            <span class="sl">Harness eval</span>
+          </a>
+        )}
+        {!productOnly && hasProductsTab && (
+          <a class="tag eval-tag eval-mixed" href="/products/" title="Scores hosted AI products alongside raw models; hosted products stay isolated from raw-model leaders">
+            <span class="dot" />
+            <span class="sl">Includes hosted products</span>
+          </a>
+        )}
         {issues.length > 0 && (
           <a class="tag ki-flag" href="#issues">
             <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 1.5l5.2 9.5H1.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><path d="M6.5 5.2v2.6M6.5 9.4v.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>
@@ -646,6 +689,22 @@ const cite = {
                 </dd>
               </div>
             )}
+            {productEval && (
+              <div>
+                <dt>Hosted products</dt>
+                <dd>
+                  <a class="mk" href="/products/">{productEval.distinctProducts > 0 ? `${productEval.distinctProducts} ${productEval.distinctProducts === 1 ? 'hosted product' : 'hosted products'} scored` : 'Product evaluation'}</a>{productEval.scope === 'product-only' ? <span class="muted">, product-only board</span> : productEval.maxApiLift !== null ? <span class="muted">, shifts up to {productEval.maxApiLiftUnit === 'elo' ? `${Math.round(Math.abs(productEval.maxApiLift))} Elo` : `${Math.round(Math.abs(productEval.maxApiLift) * 10) / 10} pp`} vs. raw API</span> : null}
+                </dd>
+              </div>
+            )}
+            {gymLink && (
+              <div>
+                <dt>RL gym</dt>
+                <dd>
+                  <a class="mk" href={`/gyms/#${gymLink.row.gym.id}`}>{gymLink.row.gym.name}</a><span class="muted">{gymLink.scope === 'eval-split' ? ', held-out eval split' : gymLink.scope === 'paired-training-gym' ? ', paired training gym' : ', shared simulator'}</span>
+                </dd>
+              </div>
+            )}
           </dl>
           <FacetList id={b.id} arena={arena} />
           {
@@ -729,7 +788,13 @@ const cite = {
           {s.shown.length > 0 && (
             <div class="stat">
               <div class="v">{s.shown.length.toLocaleString('en-US')}</div>
-              <div class="l">{shownWhat === 'entries' ? `Entries ${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}, ${count(s.board.length, 'model')} we track` : `${s.shown.length === 1 ? 'Model scored' : 'Models scored'} ${SRC[s.shownSource ?? 'card']}`}</div>
+              <div class="l">
+                {productOnly
+                  ? `Hosted ${s.shown.length === 1 ? 'product' : 'products'} ${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}`
+                  : shownWhat === 'entries'
+                    ? `Entries ${boardHost ? `on ${boardHost}’s leaderboard` : paperBoard ? 'in its paper' : 'on its own leaderboard'}${s.board.length > 0 ? `, ${count(s.board.length, 'model')} we track` : ''}`
+                    : `${s.shown.length === 1 ? 'Model scored' : 'Models scored'} ${SRC[s.shownSource ?? 'card']}`}
+              </div>
             </div>
           )}
           {s.cites.length > 0 && (
@@ -792,9 +857,6 @@ const cite = {
       )
     }
 
-    <IndexAnatomy id={b.id} />
-    <HarnessNote id={b.id} />
-
     {
       s.shown.length > 0 && (
         <section class="views">
@@ -805,18 +867,26 @@ const cite = {
                   <span class="ent-every">{otherAhead ? `${entryLabel(otherAhead)} tops the leaderboard with ${fmt(otherAhead.value, unit)}` : leaderLine(s, gap?.last)}</span>
                   {views.length > 1 && <span class="ent-models">{leaderLine(s, gap?.last)}</span>}
                   {sameBest && <span class="ent-same">{`${modelById.get(sameBest.model)?.name ?? sameBest.model} leads with ${fmt(sameBest.value, unit)} in ${refName}`}</span>}
+                  {prodBest && <span class="ent-products">{`${entryLabel(prodBest)} leads hosted products with ${fmt(prodBest.value, unit)}`}</span>}
                 </h2>
                 <p>
                   {s.shownSource === 'leaderboard' ? (
                     <>
                       Best score per {shownWhat === 'entries' ? 'entry' : 'model'} from {boardHost ? <a href={official?.url}>{boardHost}’s leaderboard</a> : paperBoard ? <>the benchmark's <a href={official?.url}>paper</a></> : <>the benchmark's <a href={official?.url}>own leaderboard</a></>}{alsoRuns.length > 0 && <>{' '}and the runs of the same open test on {alsoRuns.map((o, i) => <>{i ? ' and ' : ''}<a href={o.url}>{o.name}</a></>)}</>}{updates?.kind === 'stopped' ? `, last read on ${humanDate(official?.retrieved)}. ${updates.failing ? 'We can’t read it now' : 'We haven’t read it since'}, so newer models may be missing. ` : <>, read on <span data-volatile>{humanDate(official?.retrieved)}</span>. </>}{paperBoard && !alsoRuns.length && 'A paper’s table doesn’t add newer models. '}{alsoRuns.length > 0 && 'Point at a bar to see which source ran it. '}{official?.headline && `${official.headline} `}{s.systems.length ? 'Where a model ran on its own with several settings, we keep its best.' : 'Where a model ran with several settings or harnesses, we keep its best.'}{effort && ' Every run is in the next chart.'}
                       <span class="ent-every">
-                        {shownWhat === 'entries' && (s.systems.length ? ` Agents other companies built around a model get a pale shade of that model's lab color. Gray marks blends and entries not in our model list, such as fine-tunes and older models. None of these count toward leaders.` : ` Names in gray aren't in our model list: fine-tunes, agent systems, products and older models. They don't count toward leaders.`)}
-                        {otherAhead && s.best && ` The best ${otherAhead.system ? 'model on its own' : 'model we track'} is ${modelById.get(s.best.model)?.name ?? s.best.model}, at ${fmt(s.best.value, unit)}.`}
-                        {s.systems.length > 0 && ` Agents built around a model, such as ${entryLabel(s.systems[0])}, are their own entries. We don't count them as the model's score.`}
+                        {productOnly
+                          ? ' This benchmark evaluates hosted AI products only. Entries never count toward raw-model leaders or lab reigns.'
+                          : (
+                              <>
+                                {shownWhat === 'entries' && (s.systems.length ? ` Agents other companies built around a model get a pale shade of that model's lab color. Gray marks blends and entries not in our model list, such as fine-tunes and older models. None of these count toward leaders.` : ` Names in gray aren't in our model list: fine-tunes, agent systems, products and older models. They don't count toward leaders.`)}
+                                {otherAhead && s.best && ` The best ${otherAhead.system ? 'model on its own' : 'model we track'} is ${modelById.get(s.best.model)?.name ?? s.best.model}, at ${fmt(s.best.value, unit)}.`}
+                                {s.systems.length > 0 && ` Agents built around a model, such as ${entryLabel(s.systems[0])}, are their own entries. We don't count them as the model's score.`}
+                              </>
+                            )}
                       </span>
                       {views.some((v) => v.key === 'models') && <span class="ent-models"> This view shows only models we track, each at its best.</span>}
                       {sameBest && <span class="ent-same">{` This view keeps only runs in ${refName}, a harness no model’s maker built. A maker’s own agent, such as Claude Code with a Claude model, is left out.`}</span>}
+                      {prodBest && <span class="ent-products"> This view shows only hosted AI products on the board, isolated from raw-model leaders.</span>}
                     </>
                   ) : s.boardSource === 'epoch' ? (
                     'Best score per model from Epoch AI’s own runs, drawn dotted as reruns. Where a model ran with several settings or harnesses, we keep its best.'
@@ -957,14 +1027,27 @@ const cite = {
                         <tr {...frontierAttrs(x.model)}>
                           <td class="rank">{i + 1}</td>
                           <td>
-                            <ModelName id={x.model} name={x.name} system={x.system} models={x.info?.models} verified={verifiedOf(x)} />
+                            <ModelName id={x.model} name={x.name} system={x.system} product={x.product} harness={x.harness} models={x.info?.models} verified={verifiedOf(x)} kaggleCompetition={isKaggle} />
                             {aboutOf(x) && <span class="muted about"> {aboutOf(x)}</span>}
                           </td>
                           <td class="r nowrap" data-v={x.value} title={scoreNote(x)}>
                             {fmt(x.value, unit)}
                             {pmOf(x) && <span class="pm muted"> {pmOf(x)}</span>}
                           </td>
-                          <td class="muted">{[x.setting, x.system ? null : x.harness].filter((v) => v && v !== 'unknown').join(', ')}</td>
+                          <td class="muted">
+                            {(() => {
+                              const setVal = x.setting && x.setting !== 'unknown' ? x.setting : null;
+                              const hVal = !x.system && x.harness && x.harness !== 'unknown' ? x.harness : null;
+                              const hHref = hVal ? resolveSiteEntityHref({ harness: hVal }) : undefined;
+                              return (
+                                <>
+                                  {setVal}
+                                  {setVal && hVal && ', '}
+                                  {hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
+                                </>
+                              );
+                            })()}
+                          </td>
                           {hasBy && <td class="muted">{x.info?.submitter ?? ''}</td>}
                           {hasAgentBy && <td class="muted">{x.info?.agentOrg ?? ''}</td>}
                           <td class="muted num nowrap">{hasRun && !x.model ? '' : monthYear(x.date)}</td>
@@ -988,9 +1071,22 @@ const cite = {
                     {v.board.map((x, i) => (
                       <tr {...frontierAttrs(x.model)}>
                         <td class="rank">{i + 1}</td>
-                        <td><ModelName id={x.model} name={x.name} /></td>
+                        <td><ModelName id={x.model} name={x.name} product={x.product} harness={x.harness} kaggleCompetition={isKaggle} /></td>
                         <td class="r">{fmt(x.value, unit)}</td>
-                        <td class="muted">{[x.setting, x.harness].filter((w) => w && w !== 'unknown').join(', ')}</td>
+                        <td class="muted">
+                          {(() => {
+                            const setVal = x.setting && x.setting !== 'unknown' ? x.setting : null;
+                            const hVal = x.harness && x.harness !== 'unknown' ? x.harness : null;
+                            const hHref = hVal ? resolveSiteEntityHref({ harness: hVal }) : undefined;
+                            return (
+                              <>
+                                {setVal}
+                                {setVal && hVal && ', '}
+                                {hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
+                              </>
+                            );
+                          })()}
+                        </td>
                         <td class="muted num">{monthYear(x.date)}</td>
                         <td class="muted">{sourceLabel(x)}</td>
                       </tr>
@@ -1021,6 +1117,11 @@ const cite = {
         </section>
       )
     }
+
+    <HarnessNote id={b.id} />
+    <ProductNote id={b.id} />
+    <GymNote id={b.id} />
+    <IndexAnatomy id={b.id} />
 
     {catViews.length > 0 && <ArenaCategories views={catViews} overall={s.leaderboardBoard.length ? s.leaderboardBoard : s.board} unit={unit} arena={catOwner} />}
     {partViews.length > 0 && <ArenaCategories kind="parts" views={partViews} overall={s.leaderboardBoard.length ? s.leaderboardBoard : s.board} unit={unit} arena={boardIs} />}
@@ -1055,8 +1156,23 @@ const cite = {
               <tbody>
                 {boardChartRuns.map(({ r, x, y }) => (
                   <tr>
-                    <td>{r.model && !r.system ? <ModelName id={r.model} /> : <span class="muted">{entryLabel(r)}</span>}</td>
-                    <td class="muted">{[r.setting, r.harness].filter(Boolean).join(', ')}</td>
+                    <td>
+                      <ModelName id={r.model} name={r.name} system={r.system} product={r.product} harness={r.harness} models={r.info?.models} kaggleCompetition={isKaggle} />
+                    </td>
+                    <td class="muted">
+                      {(() => {
+                        const setVal = r.setting && r.setting !== 'unknown' ? r.setting : null;
+                        const hVal = r.harness && r.harness !== 'unknown' ? r.harness : null;
+                        const hHref = hVal ? resolveSiteEntityHref({ harness: hVal }) : undefined;
+                        return (
+                          <>
+                            {setVal}
+                            {setVal && hVal && ', '}
+                            {hVal && (hHref ? <a class="ef-hlink" href={hHref}>{hVal}</a> : hVal)}
+                          </>
+                        );
+                      })()}
+                    </td>
                     <td class="r" data-v={String(y)}>{chartNum(y, boardChart.y.unit)}</td>
                     <td class="r muted" data-v={String(x)}>{chartNum(x, boardChart.x.unit)}</td>
                   </tr>
@@ -1118,16 +1234,35 @@ const cite = {
                 <tr><th>Model</th><th>Effort</th><th>Harness</th><th class="r">Score</th><th class="r">{effort.costPer === 'run' ? 'Cost of the full run' : 'Cost per task'}</th><th class="r">Output tokens</th></tr>
               </thead>
               <tbody>
-                {effortRuns.map((r) => (
-                  <tr>
-                    <td>{r.counted ? <ModelName id={r.model} /> : <span class="muted">{r.label}</span>}</td>
-                    <td class="muted">{r.setting ?? ''}</td>
-                    <td class="muted">{r.harness ?? ''}</td>
-                    <td class="r">{fmt(r.value, unit)}</td>
-                    <td class="r muted">{r.cost !== null ? usd(r.cost) : ''}</td>
-                    <td class="r muted">{r.tokens !== null ? r.tokens.toLocaleString('en-US') : ''}</td>
-                  </tr>
-                ))}
+                {effortRuns.map((r) => {
+                  const kh = r.harness ? harnessOf(r.harness) : undefined;
+                  return (
+                    <tr>
+                      <td>
+                        <ModelName
+                          id={r.model}
+                          system={r.system}
+                          product={r.product}
+                          harness={r.harness}
+                          models={r.models}
+                          kaggleCompetition={isKaggle}
+                        />
+                      </td>
+                      <td class="muted">{r.setting ?? ''}</td>
+                      <td class="muted">
+                        {r.harness && (
+                          <span class="ef-hwrap">
+                            <EntityMark harness={kh?.id ?? r.harness} name={r.harness} size={14} />
+                            {kh ? <a class="ef-hlink" href={`/harnesses/${kh.id}/`}>{r.harness}</a> : <span>{r.harness}</span>}
+                          </span>
+                        )}
+                      </td>
+                      <td class="r">{fmt(r.value, unit)}</td>
+                      <td class="r muted">{r.cost !== null ? usd(r.cost) : ''}</td>
+                      <td class="r muted">{r.tokens !== null ? r.tokens.toLocaleString('en-US') : ''}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -1172,6 +1307,7 @@ const cite = {
           </div>
           <div class="ent-not-same"><ScoreChart s={s} /></div>
           {views.some((v) => v.key === 'same') && <div class="ent-same"><ScoreChart s={s} entries="same" /></div>}
+          {views.some((v) => v.key === 'products') && <div class="ent-products"><ScoreChart s={s} /></div>}
         </section>
       )
     }
@@ -1819,6 +1955,26 @@ const cite = {
     text-decoration: underline;
     text-decoration-color: var(--ink-4);
   }
+  .eval-tag {
+    text-decoration: none;
+    align-items: center;
+  }
+  .eval-tag .sl {
+    color: var(--ink-2);
+  }
+  .eval-tag:hover .sl {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-4);
+  }
+  .eval-product .dot {
+    background: var(--area-work);
+  }
+  .eval-harness .dot {
+    background: var(--area-code);
+  }
+  .eval-mixed .dot {
+    background: var(--area-knowledge);
+  }
   .changes {
     list-style: none;
     margin: 0;
@@ -1842,5 +1998,20 @@ const cite = {
   .changes p {
     margin: 4px 0 0;
     color: var(--ink-2);
+  }
+  .ef-hwrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .ef-hlink {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ef-hlink:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 </style>

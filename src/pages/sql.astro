@@ -18,7 +18,9 @@ const rowsOf = (t: string) => Number((db.prepare(`select count(*) as n from ${t}
 const counts = Object.fromEntries(TABLES.map((t) => [t.name, rowsOf(t.name)]));
 const viewCounts = Object.fromEntries(VIEWS.map((v) => [v.name, rowsOf(v.name)]));
 const about = Object.fromEntries((db.prepare('select key, value from about').all() as { key: string; value: string }[]).map((r) => [r.key, r.value]));
-const scoreModels = Number((db.prepare("select count(*) as n from scores where entry_kind = 'model'").get() as { n: number }).n);
+const scoreModels = Number((db.prepare("select count(*) as n from scores where entry_kind in ('model', 'lab')").get() as { n: number }).n);
+const scoreSystems = Number((db.prepare("select count(*) as n from scores where entry_kind in ('agent', 'product', 'blend')").get() as { n: number }).n);
+const scoreUnlisted = Number((db.prepare("select count(*) as n from scores where entry_kind = 'unlisted'").get() as { n: number }).n);
 const first = EXAMPLES[0];
 const firstRows = db.prepare(first.sql).all() as Record<string, unknown>[];
 const firstCols = firstRows.length ? Object.keys(firstRows[0]) : [];
@@ -181,7 +183,7 @@ sqlite3 benchmark-almanac.db "select * from about"</pre>
           ))
         }
       </div>
-      <p class="sq-small sq-foot">Of the {n(counts.scores)} scores, {n(scoreModels)} are on models we track. The rest are unlisted entries that boards show under their own names.</p>
+      <p class="sq-small sq-foot">Of the {n(counts.scores)} scores, {n(scoreModels)} are model-counted runs (standalone, reference-harness or maker-agent), {n(scoreSystems)} are tracked-model runs isolated as third-party agents, hosted products or blends, and {n(scoreUnlisted)} are unlisted entries that boards show under their own names.</p>
     </section>
   </div>
 </Base>

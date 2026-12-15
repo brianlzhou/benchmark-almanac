@@ -1,0 +1,539 @@
+---
+// Individual detail page for every canonical agent harness, scaffold or framework in data/harnesses.json.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import AreaMark from '../../components/AreaMark.astro';
+import EntityMark from '../../components/EntityMark.astro';
+import LabMark from '../../components/LabMark.astro';
+import ModelName from '../../components/ModelName.astro';
+import { harnesses } from '../../lib/data.ts';
+import {
+  HARNESS_KIND_LABEL,
+  HARNESS_KIND_PLURAL,
+  harnessDetail,
+} from '../../lib/entity-detail.ts';
+import { repoName, score as fmt } from '../../lib/format.ts';
+
+export function getStaticPaths() {
+  return harnesses.map((h) => ({ params: { id: h.id } }));
+}
+
+const { id } = Astro.params;
+const detail = harnessDetail(id!)!;
+const { harness: h, scorecard: sc, makerHasLabPage, linkedProducts, lifts, benchmarks: benchRows, peers } = detail;
+
+const kindLabel = HARNESS_KIND_LABEL[h.kind] ?? h.kind;
+const kindPlural = HARNESS_KIND_PLURAL[h.kind] ?? 'harnesses';
+
+const LIFT_INITIAL = 20;
+const LIFT_MAX_ROWS = 80;
+const PEER_CAP = 24;
+const shownPeers = peers.slice(0, PEER_CAP);
+const hiddenPeers = peers.length - shownPeers.length;
+const totalAhead = lifts.filter((l) => l.lift > 0).length;
+const totalBehind = lifts.filter((l) => l.lift < 0).length;
+// Keep at most the widest ahead and widest behind rival per (benchmark, model) so crowded boards
+// do not crowd out other benchmarks, then cap DOM rows at 80 (full counts stay in the caption).
+const pickedByBenchModel = new Map<string, { pos?: (typeof lifts)[number]; neg?: (typeof lifts)[number] }>();
+for (const l of lifts) {
+  const k = `${l.benchmark}\0${l.model}`;
+  let slot = pickedByBenchModel.get(k);
+  if (!slot) {
+    slot = {};
+    pickedByBenchModel.set(k, slot);
+  }
+  if (l.lift > 0 && (!slot.pos || l.lift > slot.pos.lift)) slot.pos = l;
+  if (l.lift < 0 && (!slot.neg || l.lift < slot.neg.lift)) slot.neg = l;
+}
+const displayLifts = [...pickedByBenchModel.values()]
+  .flatMap((s) => [s.pos, s.neg].filter((x): x is (typeof lifts)[number] => !!x))
+  .sort((a, b) => Math.abs(b.lift) - Math.abs(a.lift) || a.benchmarkName.localeCompare(b.benchmarkName) || a.modelName.localeCompare(b.modelName))
+  .slice(0, LIFT_MAX_ROWS);
+const aheadCount = displayLifts.filter((l) => l.lift > 0).length;
+const behindCount = displayLifts.filter((l) => l.lift < 0).length;
+const showLiftFilter = aheadCount > 0 && behindCount > 0;
+
+const BOARD_LABEL: Record<string, string> = {
+  live: 'Live',
+  paper: 'Paper',
+  none: 'No board',
+};
+
+const fmtSigned = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)} pp`;
+
+const lede = (() => {
+  if (sc.benchmarksCovered === 0) {
+    return `${h.name} is a canonical ${kindLabel.toLowerCase()} from ${sc.makerName} in the Benchmark Almanac harness registry.`;
+  }
+  const bits = [
+    `${h.name} is ${h.kind === 'agent' || h.kind === 'eval-framework' ? 'an' : 'a'} ${kindLabel.toLowerCase()} from ${sc.makerName}, evaluated across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} (${sc.entries.toLocaleString('en-US')} ${sc.entries === 1 ? 'entry' : 'entries'})`,
+  ];
+  if (sc.avgLiftVsOther !== null) {
+    bits.push(`averaging ${fmtSigned(sc.avgLiftVsOther)} against rival canonical harnesses on the exact same model`);
+  }
+  return `${bits.join(', ')}.`;
+})();
+
+const liftCaption = (() => {
+  if (!lifts.length) return '';
+  const lead =
+    displayLifts.length < lifts.length
+      ? `Showing ${displayLifts.length} widest swings across ${lifts.length.toLocaleString('en-US')} paired same-model comparisons where ${h.name} ran alongside another canonical harness under a matching setting (${totalAhead} ahead, ${totalBehind} behind)`
+      : `${lifts.length} paired same-model, same-benchmark comparisons where ${h.name} ran alongside another canonical harness under a matching setting (${totalAhead} ahead, ${totalBehind} behind)`;
+  const parts = [lead];
+  if (sc.avgLiftVsRef !== null) {
+    parts.push(`averaging ${fmtSigned(sc.avgLiftVsRef)} against reference scaffolds (${sc.pairedVsRefCount} ${sc.pairedVsRefCount === 1 ? 'pair' : 'pairs'})`);
+  }
+  return `${parts.join(', ')}. Positive values always mean better performance.`;
+})();
+
+const benchCaption = (() => {
+  if (!benchRows.length) return `No official leaderboard rows are matched to ${h.name} yet.`;
+  const liveCount = benchRows.filter((r) => r.boardKind === 'live').length;
+  const paperCount = benchRows.filter((r) => r.boardKind === 'paper').length;
+  return `${benchRows.length} ${benchRows.length === 1 ? 'benchmark' : 'benchmarks'} with verified runs in ${h.name} (${liveCount} live, ${paperCount} paper), showing the best model scored in this harness on each board.`;
+})();
+
+const trail = [{ href: '/harnesses/', label: 'Harnesses' }];
+const metaDescription = `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): evaluated across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} (${sc.entries.toLocaleString('en-US')} entries)${sc.avgLiftVsOther !== null ? `, averaging ${fmtSigned(sc.avgLiftVsOther)} same-model lift` : ''}.`;
+---
+
+<Base
+  title={h.name}
+  searchTitle={`${h.name} harness evaluations and same-model lifts`}
+  description={metaDescription}
+  crumbs={trail}
+  cite={{ title: `${h.name} harness evaluations` }}
+>
+  <div class="page dh">
+    <header class="head">
+      <Crumbs items={trail} />
+      <h1 class="with-mark">
+        <EntityMark harness={h.id} name={h.name} lab={sc.isLabNative ? h.maker : undefined} size={32} />
+        <span>{h.name}</span>
+      </h1>
+      <p class="lede">{lede}</p>
+      <div class="facts">
+        {
+          sc.isLabNative ? (
+            makerHasLabPage ? (
+              <a class="dh-lab" href={`/labs/${h.maker}/`}>
+                <LabMark lab={h.maker} size={15} />
+                <span>{sc.makerName}</span>
+              </a>
+            ) : (
+              <span class="dh-lab">
+                <LabMark lab={h.maker} size={15} />
+                <b>{sc.makerName}</b>
+              </span>
+            )
+          ) : (
+            <span>Maker <b>{sc.makerName}</b></span>
+          )
+        }
+        <span>Kind <b>{kindLabel}</b></span>
+        <span><b>{sc.benchmarksCovered}</b> {sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} covered</span>
+        <span><b>{sc.entries.toLocaleString('en-US')}</b> scored {sc.entries === 1 ? 'entry' : 'entries'}</span>
+        {sc.trackedModels > 0 && (
+          <span><b>{sc.trackedModels}</b> tracked {sc.trackedModels === 1 ? 'model' : 'models'}</span>
+        )}
+        {sc.top1Count > 0 && (
+          <span><b>{sc.top1Count}</b> #1 {sc.top1Count === 1 ? 'finish' : 'finishes'}</span>
+        )}
+        {sc.meanRank !== null && <span>Mean rank <b>#{sc.meanRank.toFixed(1)}</b></span>}
+        {sc.avgLiftVsOther !== null && (
+          <span>
+            Avg same-model lift{' '}
+            <b class:list={['dh-lift', { pos: sc.avgLiftVsOther > 0, neg: sc.avgLiftVsOther < 0 }]}>
+              {fmtSigned(sc.avgLiftVsOther)}
+            </b>{' '}
+            ({sc.pairedVsOtherCount})
+          </span>
+        )}
+        {h.url && <a href={h.url}>{repoName(h.url)}</a>}
+        {linkedProducts.map((prod) => (
+          <span>
+            Hosted product <a href={`/products/${prod.id}/`}>{prod.name}</a>
+          </span>
+        ))}
+      </div>
+    </header>
+
+    {
+      lifts.length > 0 && (
+        <section id="lifts">
+          <div class="sh-row">
+            <div class="sh">
+              <h2>Same-model harness comparisons</h2>
+              <p>{liftCaption}</p>
+            </div>
+            {showLiftFilter && (
+              <div class="seg" role="radiogroup" aria-label="Comparison direction" data-lift-dir>
+                <label><input type="radio" name="dh-lift-dir" value="" checked />All ({displayLifts.length})</label>
+                <label><input type="radio" name="dh-lift-dir" value="pos" />{h.name} ahead ({aheadCount})</label>
+                <label><input type="radio" name="dh-lift-dir" value="neg" />Rival ahead ({behindCount})</label>
+              </div>
+            )}
+          </div>
+          <div class="table-wrap">
+            <table class="t dh-lt" data-sort data-lift-table>
+              <thead>
+                <tr>
+                  <th>Benchmark</th>
+                  <th>Model</th>
+                  <th>Rival harness</th>
+                  <th class="r">{h.name}</th>
+                  <th class="dh-db-h" data-nosort>Score shift</th>
+                  <th class="r">Lift</th>
+                </tr>
+              </thead>
+              <tbody>
+                {displayLifts.map((l, i) => {
+                  const x1 = Math.max(0, Math.min(100, l.rivalScore));
+                  const x2 = Math.max(0, Math.min(100, l.thisScore));
+                  const col = l.lift >= 0 ? 'var(--lab-openai)' : 'var(--area-safety)';
+                  const dir = l.lift > 0 ? 'pos' : l.lift < 0 ? 'neg' : 'flat';
+                  return (
+                    <tr data-dir={dir} data-idx={i} hidden={i >= LIFT_INITIAL}>
+                      <td>
+                        <a class="dh-bcomp" href={`/benchmarks/${l.benchmark}/`}>
+                          <AreaMark area={l.area} size={9} />
+                          <span>{l.benchmarkName}</span>
+                        </a>
+                        {(l.setting || l.better === 'lower') && (
+                          <div class="dh-sub muted">
+                            {[l.setting, l.better === 'lower' ? 'lower is better' : ''].filter(Boolean).join(', ')}
+                          </div>
+                        )}
+                      </td>
+                      <td><ModelName id={l.model} size={15} /></td>
+                      <td class="muted" data-v={l.rivalName}>
+                        <span class="dh-hcell">
+                          <span class="dh-hwrap">
+                            <EntityMark harness={l.rivalId} name={l.rivalName} size={15} />
+                            <a class="dh-rlink" href={`/harnesses/${l.rivalId}/`}>{l.rivalName}</a>
+                          </span>
+                          <span class="num nowrap">{fmt(l.rivalScore, l.unit)}</span>
+                        </span>
+                      </td>
+                      <td class="r num nowrap dh-score" data-v={l.thisScore}>
+                        {fmt(l.thisScore, l.unit)}
+                      </td>
+                      <td class="dh-db">
+                        <svg
+                          width="112"
+                          height="16"
+                          viewBox="0 0 112 16"
+                          role="img"
+                          aria-label={`${l.modelName} on ${l.benchmarkName}: ${l.rivalName} ${fmt(l.rivalScore, l.unit)} to ${h.name} ${fmt(l.thisScore, l.unit)}`}
+                          tabindex="0"
+                          data-tv={fmtSigned(l.lift)}
+                          data-tn={`${l.modelName} on ${l.benchmarkName}`}
+                          data-ts={`${l.rivalName}: ${fmt(l.rivalScore, l.unit)} to ${h.name}: ${fmt(l.thisScore, l.unit)}${l.better === 'lower' ? ' (lower is better)' : ''}`}
+                        >
+                          <line x1="6" x2="106" y1="8" y2="8" stroke="var(--grid)" stroke-width="1.5" />
+                          <line x1={6 + x1} x2={6 + x2} y1="8" y2="8" stroke={col} stroke-width="2" />
+                          <circle cx={6 + x1} cy={8} r="3" fill="var(--bg)" stroke="var(--ink-3)" stroke-width="1.4" />
+                          <circle cx={6 + x2} cy={8} r="3.4" fill={col} />
+                        </svg>
+                      </td>
+                      <td class:list={['r num nowrap dh-sp', { neg: l.lift < 0 }]} data-v={l.lift}>
+                        {fmtSigned(l.lift)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {displayLifts.length > LIFT_INITIAL && (
+            <button type="button" class="more-rows" data-lift-more>
+              Show all {displayLifts.length} comparisons
+            </button>
+          )}
+        </section>
+      )
+    }
+
+    <section id="benchmarks">
+      <div class="sh">
+        <h2>Every benchmark evaluated with {h.name}</h2>
+        <p>{benchCaption}</p>
+      </div>
+      {
+        benchRows.length > 0 ? (
+          <div class="table-wrap">
+            <table class="t dh-bt" data-sort>
+              <thead>
+                <tr>
+                  <th>Benchmark</th>
+                  <th>Best model in {h.name}</th>
+                  <th class="r">Best score</th>
+                  <th class="r">Models</th>
+                  <th class="r">Entries</th>
+                  <th>Board</th>
+                </tr>
+              </thead>
+              <tbody>
+                {benchRows.map((r) => (
+                  <tr>
+                    <td data-v={r.benchmarkName}>
+                      <a class="dh-bcomp" href={`/benchmarks/${r.benchmarkId}/`}>
+                        <AreaMark area={r.area} size={9} />
+                        <span>{r.benchmarkName}</span>
+                      </a>
+                      {r.canonRank !== null && (
+                        <div class="dh-sub muted">
+                          {r.canonRank === 1 ? '#1' : `#${r.canonRank}`} of {r.canonOf} canonical harnesses
+                        </div>
+                      )}
+                    </td>
+                    <td>
+                      {r.bestModelId ? (
+                        <ModelName id={r.bestModelId} setting={r.bestSetting} size={15} />
+                      ) : r.bestEntryName ? (
+                        <span class="muted">{r.bestEntryName}</span>
+                      ) : (
+                        <span class="muted">Unlisted</span>
+                      )}
+                    </td>
+                    <td class="r num nowrap dh-score" data-v={r.bestScore}>
+                      {fmt(r.bestScore, r.unit)}
+                      {r.better === 'lower' && <small class="dh-dir muted"> lower is better</small>}
+                    </td>
+                    <td class="r num" data-v={r.distinctModels}>
+                      {r.distinctModels || ''}
+                    </td>
+                    <td class="r num muted" data-v={r.entryCount}>
+                      {r.entryCount.toLocaleString('en-US')}
+                    </td>
+                    <td class="muted nowrap">{BOARD_LABEL[r.boardKind] ?? r.boardKind}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p class="muted">
+            {h.name} is cataloged in the canonical harnesses registry, with no official leaderboard runs matched yet. See <a href="/harnesses/">all harnesses</a>.
+          </p>
+        )
+      }
+    </section>
+
+    {
+      peers.length > 0 && (
+        <section id="similar">
+          <div class="sh">
+            <h2>Other {kindPlural}</h2>
+            <p>Canonical {kindPlural} in the catalog, ordered by benchmark coverage.</p>
+          </div>
+          <ul class="dh-peers">
+            {shownPeers.map((peer) => (
+              <li>
+                <a class="dh-peer" href={`/harnesses/${peer.id}/`}>
+                  <EntityMark
+                    harness={peer.id}
+                    name={peer.name}
+                    lab={peer.isLabNative ? peer.maker : undefined}
+                    size={18}
+                  />
+                  <span class="dh-peer-n">{peer.name}</span>
+                  {peer.benchmarksCovered > 0 && (
+                    <span class="dh-peer-c num muted">
+                      {peer.benchmarksCovered} {peer.benchmarksCovered === 1 ? 'board' : 'boards'}
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+            {hiddenPeers > 0 && (
+              <li>
+                <a class="dh-peer dh-peer-all" href="/harnesses/#scorecard">
+                  +{hiddenPeers} more on Harnesses
+                </a>
+              </li>
+            )}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  const liftRadios = document.querySelectorAll<HTMLInputElement>('[data-lift-dir] input[type="radio"]');
+  const liftTable = document.querySelector<HTMLTableElement>('[data-lift-table]');
+  const liftMore = document.querySelector<HTMLButtonElement>('[data-lift-more]');
+  let liftExpanded = false;
+  const LIFT_INITIAL = 20;
+
+  function applyLifts() {
+    if (!liftTable) return;
+    const dir = [...liftRadios].find((r) => r.checked)?.value ?? '';
+    const rows = [...liftTable.tBodies[0].rows];
+    let shown = 0;
+    let matched = 0;
+    for (const tr of rows) {
+      const ok = !dir || tr.dataset.dir === dir;
+      if (ok) {
+        matched++;
+        const hide = !liftExpanded && !dir && shown >= LIFT_INITIAL;
+        tr.hidden = hide;
+        if (!hide) shown++;
+      } else {
+        tr.hidden = true;
+      }
+    }
+    if (liftMore) liftMore.hidden = liftExpanded || !!dir || matched <= LIFT_INITIAL;
+  }
+
+  for (const r of liftRadios) r.addEventListener('change', applyLifts);
+  liftMore?.addEventListener('click', () => {
+    liftExpanded = true;
+    applyLifts();
+  });
+</script>
+
+<style>
+  .with-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .dh-lab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  a.dh-lab:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .dh-lift.pos {
+    color: var(--ink);
+  }
+  .dh-lift.neg {
+    color: var(--area-safety);
+  }
+  .dh-bcomp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .dh-bcomp:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .dh-sub {
+    margin-top: 2px;
+    padding-left: 17px;
+    font-size: 12.5px;
+    max-width: 36ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dh-hcell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dh-hwrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .dh-rlink {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .dh-rlink:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .dh-score {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .dh-dir {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+  .dh-db-h,
+  .dh-db {
+    width: 124px;
+  }
+  .dh-db svg {
+    display: block;
+    overflow: visible;
+  }
+  .dh-sp {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .dh-sp.neg {
+    color: var(--area-safety);
+  }
+  .dh-peers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dh-peer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .dh-peer:hover {
+    background: var(--hover);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .dh-peer-n {
+    font-weight: 500;
+  }
+  .dh-peer-c {
+    font-size: 12.5px;
+  }
+  .dh-peer-all {
+    color: var(--ink-2);
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  @media (max-width: 780px) {
+    .dh-db-h,
+    .dh-db {
+      display: none;
+    }
+  }
+  @media (max-width: 680px) {
+    .dh-bt th:nth-child(4),
+    .dh-bt td:nth-child(4),
+    .dh-bt th:nth-child(5),
+    .dh-bt td:nth-child(5),
+    .dh-bt th:nth-child(6),
+    .dh-bt td:nth-child(6) {
+      display: none;
+    }
+  }
+</style>

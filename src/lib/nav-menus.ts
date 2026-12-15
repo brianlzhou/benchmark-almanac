@@ -162,6 +162,55 @@ const ART = {
           `<circle cx="${[48, 44, 52][i]}" cy="${y}" r="2.8" fill="${[C1, C2, C3][i]}"/>`,
       )
       .join(''),
+  products:
+    `<rect x="7" y="7" width="50" height="26" rx="3" fill="none" stroke="${INK}" stroke-width="1.2"/>` +
+    `<line x1="7" x2="57" y1="14" y2="14" stroke="${INK}" stroke-width="1"/>` +
+    `<circle cx="12" cy="10.5" r="1.4" fill="${C1}"/><circle cx="17" cy="10.5" r="1.4" fill="${C2}"/><circle cx="22" cy="10.5" r="1.4" fill="${C3}"/>` +
+    `<rect x="12" y="18" width="22" height="3.5" rx="1" fill="${C1}"/><rect x="12" y="25" width="34" height="3.5" rx="1" fill="${C2}" opacity="0.75"/>`,
+  gyms:
+    `<rect x="8" y="8" width="16" height="11" rx="2" fill="none" stroke="${C3}" stroke-width="1.3"/><rect x="8" y="23" width="16" height="10" rx="2" fill="none" stroke="${C1}" stroke-width="1.3"/>` +
+    `<path d="M24 13.5H33V20H40M24 28H33V20" fill="none" stroke="${INK}" stroke-width="1.2"/>` +
+    `<rect x="40" y="12" width="16" height="16" rx="2.5" fill="none" stroke="${C2}" stroke-width="1.4"/><circle cx="48" cy="20" r="3" fill="${C2}"/>`,
+  benchmarks:
+    [10, 20, 30]
+      .map(
+        (y, i) =>
+          `<circle cx="10" cy="${y}" r="2.6" fill="${[C1, C2, C3][i]}"/>` +
+          `<rect x="17" y="${y - 2.5}" width="${[36, 26, 32][i]}" height="5" rx="1.5" fill="${INK}" opacity="0.55"/>` +
+          `<rect x="17" y="${y - 2.5}" width="${[22, 18, 25][i]}" height="5" rx="1.5" fill="${[C1, C2, C3][i]}"/>`,
+      )
+      .join(''),
+  arenas:
+    base +
+    `<path d="M8 29L20 24L32 19L44 13L56 9" fill="none" stroke="${C1}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M8 31L20 27L32 24L44 19L56 16" fill="none" stroke="${C2}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<circle cx="56" cy="9" r="2.4" fill="${C1}"/><circle cx="56" cy="16" r="2.4" fill="${C2}"/>`,
+  indexes:
+    base +
+    `<path d="M8 30C18 28 28 22 38 15S50 9 58 8" fill="none" stroke="${C3}" stroke-width="1.8" stroke-linecap="round"/>` +
+    [
+      [14, 29, C1],
+      [24, 25, C2],
+      [34, 18, C1],
+      [44, 13, C2],
+      [54, 9, C3],
+    ]
+      .map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.3" fill="${c}"/>`)
+      .join(''),
+};
+
+export const BENCHMARKS: NavMenu = {
+  href: '/benchmarks/',
+  title: 'What we track',
+  under: ['/benchmarks/', '/categories/', '/harnesses/', '/products/', '/gyms/'],
+  items: [
+    { href: '/benchmarks/', name: 'All benchmarks', line: 'The full catalog, with filters', art: ART.benchmarks },
+    { href: '/arenas/', name: 'Arenas', line: 'Head-to-head human preference boards', art: ART.arenas },
+    { href: '/indexes/', name: 'Indexes', line: 'Composite scores across benchmarks', art: ART.indexes },
+    { href: '/harnesses/', name: 'Harnesses', line: 'Agent harnesses and same-model lifts', art: ART.harnesses },
+    { href: '/products/', name: 'Products', line: 'Hosted AI products and API lifts', art: ART.products },
+    { href: '/gyms/', name: 'RL gyms', line: 'Interactive RL gyms and simulators', art: ART.gyms },
+  ],
 };
 
 export const PLAYGROUND: NavMenu = {
@@ -208,10 +257,13 @@ export const MORE_MENU: NavMenu = {
 
 /** Previews for nav links that fold into More on mid-size screens (960 to 1259px). */
 export const FOLD_PREVIEWS: Record<string, { line: string; art: string }> = {
-  '/harnesses/': { line: 'Agent harnesses and same-model lifts', art: ART.harnesses },
   '/cards/': { line: 'Launch posts and system cards', art: ART.cards },
   '/insights/': { line: 'How AI evaluation is changing', art: ART.reporting },
   '/playground/': { line: 'Tools to explore the data', art: ART.compare },
 };
 
-export const NAV_MENUS: Record<string, NavMenu> = { [PLAYGROUND.href]: PLAYGROUND, [INSIGHTS.href]: INSIGHTS };
+export const NAV_MENUS: Record<string, NavMenu> = {
+  [BENCHMARKS.href]: BENCHMARKS,
+  [PLAYGROUND.href]: PLAYGROUND,
+  [INSIGHTS.href]: INSIGHTS,
+};

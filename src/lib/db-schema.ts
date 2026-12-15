@@ -87,6 +87,11 @@ export const TABLES: Table[] = [
       c('epoch_name', 'TEXT', 'The benchmark’s name in Epoch AI’s data.'),
       c('refreshes', 'TEXT', 'Dated question refreshes that kept one record, as JSON.'),
       c('changes', 'TEXT', 'Dated changes that alter what a score means, as JSON.'),
+      c('harness_scope', 'TEXT', 'agent-harness, eval-framework or meta-leaderboard when the benchmark is dedicated to evaluating harnesses.'),
+      c('product_scope', 'TEXT', 'product-only or mixed when the benchmark scores hosted AI products.'),
+      c('eval_subject', 'TEXT', 'What the benchmark primarily evaluates: model, product or harness.'),
+      c('env_id', 'TEXT', 'Underlying RL gym or environment id (gyms.id), when linked.'),
+      c('gym_scope', 'TEXT', 'eval-split, built-on or paired-training-gym when linked to a gym.'),
     ],
   },
   {
@@ -130,7 +135,7 @@ export const TABLES: Table[] = [
       c('benchmark', 'TEXT', 'Benchmark id.'),
       c('model', 'TEXT', 'Model id, or empty for an unlisted entry.'),
       c('entry_name', 'TEXT', 'The board’s own name for an unlisted entry (a fine-tune, agent or product we don’t track).'),
-      c('entry_kind', 'TEXT', 'model, or unlisted. Unlisted entries never count toward leaders on the site.'),
+      c('entry_kind', 'TEXT', 'model, lab (maker’s own agent on its own model), agent (third-party agent or scaffold), product (hosted AI product or product-only benchmark row), blend (multi-model entry) or unlisted. Only model and lab rows count toward model rankings on the site; the rest never do.'),
       c('source', 'TEXT', 'leaderboard, epoch (Epoch AI’s own run), collected (a score Epoch AI collected elsewhere) or card (a lab’s own document).'),
       c('via', 'TEXT', 'For a collected score: board, lab, paper or unknown.'),
       c('from_source', 'TEXT', 'For a collected score: the source Epoch AI names.'),
@@ -140,6 +145,7 @@ export const TABLES: Table[] = [
       c('setting', 'TEXT', 'Effort level, tools or another way of running the whole benchmark.'),
       c('harness', 'TEXT', 'Agent, scaffold or harness, when the source names one.'),
       c('harness_id', 'TEXT', 'Canonical harness id (harnesses.id), when the harness is in data/harnesses.json.'),
+      c('product_id', 'TEXT', 'Canonical hosted product id (products.id), when the row evaluates a hosted AI product.'),
       c('value', 'REAL', 'The score, in the unit column. Percentages run from 0 to 100.'),
       c('unit', 'TEXT', 'The score’s unit.'),
       c('date', 'TEXT', 'For a board row on a model, the model’s release date. For an unlisted entry, the date the board gives. For a lab number, the document’s date.'),
@@ -241,6 +247,48 @@ export const TABLES: Table[] = [
       c('aliases', 'TEXT', 'Other names, as a JSON array.'),
     ],
   },
+  {
+    name: 'products',
+    doc: 'Hosted AI products scored on official leaderboards (data/products.json).',
+    cols: [
+      c('id', 'TEXT', 'Product id.', true),
+      c('name', 'TEXT', 'Canonical product name.'),
+      c('maker', 'TEXT', 'Lab id (labs.id) when a lab makes it, otherwise the company name.'),
+      c('kind', 'TEXT', 'assistant, personal-agent, deep-research, coding-ide, general-agent or search.'),
+      c('backing', 'TEXT', 'opaque, routed, selectable or fixed-lab.'),
+      c('tools', 'TEXT', 'Bundled capabilities, as a JSON array.'),
+      c('harness_id', 'TEXT', 'Companion harness id (harnesses.id) when the product also ships a CLI scaffold.'),
+      c('url', 'TEXT', 'Website.'),
+      c('launched', 'TEXT', 'Launch month, YYYY-MM.'),
+      c('aliases', 'TEXT', 'Other names, as a JSON array.'),
+    ],
+  },
+  {
+    name: 'gyms',
+    doc: 'Interactive RL gyms, simulators, agent sandboxes and environment hubs (data/gyms.json).',
+    cols: [
+      c('id', 'TEXT', 'Gym id.', true),
+      c('name', 'TEXT', 'Gym name.'),
+      c('kind', 'TEXT', 'simulator, agent-sandbox or env-hub.'),
+      c('domain', 'TEXT', 'coding-swe, terminal-os, web-browser, deep-research, math-reasoning, robotics-embodied, multi-agent-games, safety-alignment or general-rl.'),
+      c('org', 'TEXT', 'Who maintains it.'),
+      c('released', 'TEXT', 'Release month, YYYY-MM.'),
+      c('reality', 'TEXT', 'sim, real or hybrid.'),
+      c('reward', 'TEXT', 'verifiable, dense-shaping, model-judged, human-feedback or mixed.'),
+      c('task_mode', 'TEXT', 'procedural, fixed-pool or both.'),
+      c('interfaces', 'TEXT', 'Python or protocol interfaces, as a JSON array.'),
+      c('scale', 'TEXT', 'Approximate number of tasks or environments.'),
+      c('has_held_out_eval', 'INTEGER', '1 when the gym includes an official frozen held-out evaluation split.'),
+      c('license', 'TEXT', 'Open-source license.'),
+      c('benchmark_id', 'TEXT', 'Companion benchmark id (benchmarks.id) when the gym ships its own eval suite.'),
+      c('repo', 'TEXT', 'Code repository.'),
+      c('paper', 'TEXT', 'Paper link.'),
+      c('site', 'TEXT', 'Website.'),
+      c('dataset', 'TEXT', 'Dataset link.'),
+      c('description', 'TEXT', 'What the environment simulates or tests.'),
+      c('aliases', 'TEXT', 'Other names, as a JSON array.'),
+    ],
+  },
 ];
 
 export interface View {
@@ -252,14 +300,14 @@ export interface View {
 export const VIEWS: View[] = [
   {
     name: 'model_scores',
-    doc: 'Scores on tracked models with benchmark, model and lab names, leaving out the copies the site hides.',
+    doc: 'Model-rankable scores on tracked models (model and maker-lab-agent runs on benchmarks whose primary subject is models), leaving out product-only and dedicated harness benchmarks, third-party agents, hosted products, blends and site-hidden copies.',
     sql: `select s.benchmark, b.name as benchmark_name, b.area, s.model, m.name as model_name, m.lab, l.name as lab_name,
   m.released, s.source, s.independent, s.claim, s.value, s.unit, b.better, s.setting, s.harness, s.date, s.cost, s.tokens, s.card
 from scores s
 join benchmarks b on b.id = s.benchmark
 join models m on m.id = s.model
 left join labs l on l.id = m.lab
-where s.entry_kind = 'model' and s.site_hidden = 0`,
+where s.entry_kind in ('model', 'lab') and s.site_hidden = 0 and b.eval_subject = 'model'`,
   },
   {
     name: 'best_independent',
@@ -293,6 +341,43 @@ group by b.id
 having (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) >= 2)
   or count(distinct s.harness_id) >= 2
   or (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) = 1 and sum(case when (s.harness is null or trim(s.harness) = '') and s.model is not null and s.model <> '' then 1 else 0 end) > 0)`,
+  },
+  {
+    name: 'product_scores',
+    doc: 'Official leaderboard scores of canonical hosted AI products, joined with product and benchmark metadata.',
+    sql: `select s.product_id, p.name as product_name, p.maker, p.kind, p.backing,
+  s.benchmark, b.name as benchmark_name, b.area, s.model, s.entry_name, s.setting, s.harness,
+  s.value, s.unit, b.better, s.date, s.cost
+from scores s
+join products p on p.id = s.product_id
+join benchmarks b on b.id = s.benchmark
+where s.source = 'leaderboard' and s.product_id is not null`,
+  },
+  {
+    name: 'product_evals',
+    doc: 'Benchmarks that evaluate at least one canonical hosted AI product, with product and model counts.',
+    sql: `select b.id as benchmark, b.name as benchmark_name, b.area, b.released,
+  coalesce(b.product_scope, case when count(distinct case when s.product_id is null and s.model is not null and s.model <> '' then s.model end) = 0 then 'product-only' else 'mixed' end) as product_scope,
+  count(distinct s.product_id) as products,
+  count(distinct case when s.product_id is null and s.model is not null and s.model <> '' then s.model end) as models,
+  count(*) as rows,
+  bo.paper
+from scores s
+join benchmarks b on b.id = s.benchmark
+join boards bo on bo.benchmark = s.benchmark
+where s.source = 'leaderboard'
+group by b.id
+having count(distinct s.product_id) >= 1`,
+  },
+  {
+    name: 'gym_benchmarks',
+    doc: 'Cataloged benchmarks linked to an underlying interactive RL gym or environment.',
+    sql: `select g.id as gym_id, g.name as gym_name, g.kind as gym_kind, g.domain as gym_domain, g.reward,
+  b.id as benchmark_id, b.name as benchmark_name, coalesce(b.gym_scope, 'built-on') as gym_scope,
+  b.area, b.released, case when bo.benchmark is not null then 1 else 0 end as has_board
+from benchmarks b
+join gyms g on g.id = b.env_id
+left join boards bo on bo.benchmark = b.id`,
   },
 ];
 
@@ -353,7 +438,7 @@ limit 25`,
 -- headroom_closed_pct is the share of the gap to 100% that the new model closed.
 with best as (
   select model, benchmark, max(value) as score
-  from scores
+  from model_scores
   where source = 'card'
   group by model, benchmark
 )
@@ -401,14 +486,13 @@ limit 20;`,
     id: 'most-scored',
     label: 'Benchmarks by number of models',
     sql: `-- Which benchmarks have scores for the most models, and how often do labs cite them?
-select b.name as benchmark, b.area, substr(b.released, 1, 4) as released,
-       count(distinct s.model) as models,
-       count(distinct s.source) as sources,
+select ms.benchmark_name as benchmark, ms.area, substr(b.released, 1, 4) as released,
+       count(distinct ms.model) as models,
+       count(distinct ms.source) as sources,
        (select count(distinct r.card) from card_results r
         where r.benchmark = b.id) as lab_documents
-from scores s join benchmarks b on b.id = s.benchmark
-where s.entry_kind = 'model' and s.site_hidden = 0
-group by s.benchmark
+from model_scores ms join benchmarks b on b.id = ms.benchmark
+group by ms.benchmark
 order by models desc
 limit 25;`,
   },
@@ -451,11 +535,11 @@ limit 25;`,
     label: 'Lab numbers against boards',
     sql: `-- Where does a lab's own number differ most from the official board?
 with lab as (
-  select benchmark, model, max(value) as v from scores
+  select benchmark, model, max(value) as v from model_scores
   where source = 'card' group by benchmark, model
 ), board as (
-  select benchmark, model, max(value) as v from scores
-  where source = 'leaderboard' and entry_kind = 'model' group by benchmark, model
+  select benchmark, model, max(value) as v from model_scores
+  where source = 'leaderboard' group by benchmark, model
 )
 select b.name as benchmark, m.name as model, l.name as lab,
        round(lab.v, 1) as lab_says, round(board.v, 1) as board_says,
@@ -502,5 +586,29 @@ left join scores s on s.benchmark = bo.benchmark and s.source = 'leaderboard'
 where bo.noncommercial = 1
 group by bo.benchmark
 order by scores desc;`,
+  },
+  {
+    id: 'hosted-products',
+    label: 'Most-scored hosted products',
+    sql: `-- Which hosted AI products appear across the most official leaderboards?
+select product_name, maker, kind, backing,
+       count(distinct benchmark) as benchmarks,
+       count(*) as scored_runs
+from product_scores
+group by product_id
+order by benchmarks desc, scored_runs desc
+limit 25;`,
+  },
+  {
+    id: 'shared-rl-gyms',
+    label: 'Benchmarks sharing RL gyms',
+    sql: `-- Which interactive RL gyms underpin the most cataloged benchmarks?
+select gym_name, gym_kind, gym_domain, reward,
+       count(*) as benchmarks,
+       sum(has_board) as with_boards
+from gym_benchmarks
+group by gym_id
+order by benchmarks desc, gym_name
+limit 25;`,
   },
 ];

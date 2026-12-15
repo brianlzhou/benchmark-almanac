@@ -1,0 +1,514 @@
+---
+// Individual detail page for every canonical hosted AI product in data/products.json.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import AreaMark from '../../components/AreaMark.astro';
+import EntityMark from '../../components/EntityMark.astro';
+import LabMark from '../../components/LabMark.astro';
+import ModelName from '../../components/ModelName.astro';
+import { products } from '../../lib/data.ts';
+import {
+  PRODUCT_BACKING_LABEL,
+  PRODUCT_KIND_LABEL,
+  PRODUCT_KIND_PLURAL,
+  PRODUCT_TOOL_LABEL,
+  productDetail,
+} from '../../lib/entity-detail.ts';
+import { hostname, humanDate, monthYear, score as fmt } from '../../lib/format.ts';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { id: p.id } }));
+}
+
+const { id } = Astro.params;
+const detail = productDetail(id!)!;
+const { product: p, scorecard: sc, makerHasLabPage, linkedHarness, lifts, benchmarks: benchRows, peers } = detail;
+
+const kindLabel = PRODUCT_KIND_LABEL[p.kind] ?? p.kind;
+const kindPlural = PRODUCT_KIND_PLURAL[p.kind] ?? 'products';
+const backingLabel = PRODUCT_BACKING_LABEL[p.backing] ?? p.backing;
+const toolsText = sc.tools.map((t) => PRODUCT_TOOL_LABEL[t] ?? t).join(', ');
+
+const LIFT_INITIAL = 18;
+const PEER_CAP = 24;
+const shownPeers = peers.slice(0, PEER_CAP);
+const hiddenPeers = peers.length - shownPeers.length;
+const pctLifts = lifts.filter((l) => l.unit === '%');
+const eloLifts = lifts.filter((l) => l.unit === 'elo');
+const helpedCount = lifts.filter((l) => l.lift > 0).length;
+const hurtCount = lifts.filter((l) => l.lift < 0).length;
+const showLiftFilter = helpedCount > 0 && hurtCount > 0;
+
+const productOnlyCount = benchRows.filter((r) => r.scope === 'product-only').length;
+const mixedCount = benchRows.filter((r) => r.scope === 'mixed').length;
+const hasApproxDate = benchRows.some((r) => r.runDate && r.runDateApprox) || (!!sc.latestRunDate && sc.latestRunDateApprox);
+
+const SCOPE_LABEL: Record<string, string> = {
+  'product-only': 'Product-only',
+  mixed: 'Mixed',
+};
+
+const fmtSigned = (v: number, unit = '%') => {
+  const sign = v > 0 ? '+' : v < 0 ? '−' : '';
+  const abs = Math.abs(v);
+  return unit === 'elo' ? `${sign}${Math.round(abs)} Elo` : `${sign}${abs.toFixed(1)} pp`;
+};
+const shortDate = (iso: string | null) => {
+  if (!iso) return '';
+  return iso.length >= 10 ? humanDate(iso.slice(0, 10)) : monthYear(iso);
+};
+
+const lede =
+  p.note ||
+  `${p.name} is a hosted ${kindLabel.toLowerCase()} from ${sc.makerName} tracked separately from raw model snapshots.`;
+
+const liftCaption = (() => {
+  if (!lifts.length) return '';
+  if (pctLifts.length && sc.avgApiLift !== null) {
+    return `Across ${pctLifts.length} paired percentage-point ${pctLifts.length === 1 ? 'run' : 'runs'}${eloLifts.length ? ` (plus ${eloLifts.length} Elo)` : ''}, ${p.name} averages ${fmtSigned(sc.avgApiLift)} against the exact same model on a raw API or standalone baseline (${helpedCount} higher, ${hurtCount} lower).`;
+  }
+  return `${lifts.length} paired ${lifts.length === 1 ? 'comparison' : 'comparisons'} where ${p.name} ran alongside the exact same model on a raw API or standalone baseline (${helpedCount} higher, ${hurtCount} lower).`;
+})();
+
+const benchCaption = (() => {
+  if (!benchRows.length) return `No official leaderboard scores are matched to ${p.name} yet.`;
+  const parts = [
+    `${p.name} has verified scores across ${benchRows.length} ${benchRows.length === 1 ? 'benchmark' : 'benchmarks'} (${productOnlyCount} product-only, ${mixedCount} mixed with raw models)`,
+  ];
+  if (sc.wins > 0) parts.push(`holding #1 among tracked products on ${sc.wins}`);
+  return `${parts.join(', ')}. Each row shows the product's best score on that board.`;
+})();
+
+const trail = [{ href: '/products/', label: 'Products' }];
+const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): verified scores across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'}${sc.avgApiLift !== null ? `, averaging ${fmtSigned(sc.avgApiLift)} vs. raw API` : ''}.`;
+---
+
+<Base
+  title={p.name}
+  searchTitle={`${p.name} benchmark scores and raw API comparisons`}
+  description={metaDescription}
+  crumbs={trail}
+  cite={{ title: `${p.name} benchmark scores` }}
+>
+  <div class="page dp">
+    <header class="head">
+      <Crumbs items={trail} />
+      <h1 class="with-mark">
+        <EntityMark product={p.id} name={p.name} lab={sc.makerIsLab ? p.maker : undefined} size={32} />
+        <span>{p.name}</span>
+      </h1>
+      <p class="lede">{lede}</p>
+      <div class="facts">
+        {
+          sc.makerIsLab ? (
+            makerHasLabPage ? (
+              <a class="dp-lab" href={`/labs/${p.maker}/`}>
+                <LabMark lab={p.maker} size={15} />
+                <span>{sc.makerName}</span>
+              </a>
+            ) : (
+              <span class="dp-lab">
+                <LabMark lab={p.maker} size={15} />
+                <b>{sc.makerName}</b>
+              </span>
+            )
+          ) : (
+            <span>Maker <b>{sc.makerName}</b></span>
+          )
+        }
+        <span>Kind <b>{kindLabel}</b></span>
+        <span>Backing <b>{backingLabel}</b></span>
+        {toolsText && <span>Tools <b>{toolsText}</b></span>}
+        <span><b>{sc.benchmarksCovered}</b> {sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} scored</span>
+        {sc.wins > 0 && (
+          <span><b>{sc.wins}</b> #1 {sc.wins === 1 ? 'finish' : 'finishes'} among products</span>
+        )}
+        {sc.meanRank !== null && <span>Mean rank <b>#{sc.meanRank.toFixed(1)}</b></span>}
+        {sc.avgApiLift !== null && (
+          <span>
+            Avg vs. raw API{' '}
+            <b class:list={['dp-lift', { pos: sc.avgApiLift > 0, neg: sc.avgApiLift < 0 }]}>
+              {fmtSigned(sc.avgApiLift)}
+            </b>{' '}
+            ({sc.apiLiftCount})
+          </span>
+        )}
+        {sc.latestRunDate && (
+          <span title={sc.latestRunDateApprox ? 'Board read date (board omits per-run dates)' : 'Observed evaluation date'}>
+            Latest run <b>{shortDate(sc.latestRunDate)}{sc.latestRunDateApprox ? '*' : ''}</b>
+          </span>
+        )}
+        {p.url && <a href={p.url}>{hostname(p.url)}</a>}
+        {linkedHarness && (
+          <span>
+            Harness <a href={`/harnesses/${linkedHarness.id}/`}>{linkedHarness.name}</a>
+          </span>
+        )}
+      </div>
+    </header>
+
+    {
+      lifts.length > 0 && (
+        <section id="lifts">
+          <div class="sh-row">
+            <div class="sh">
+              <h2>How does {p.name} compare to the raw API?</h2>
+              <p>{liftCaption}</p>
+            </div>
+            {showLiftFilter && (
+              <div class="seg" role="radiogroup" aria-label="Lift direction" data-lift-dir>
+                <label><input type="radio" name="dp-lift-dir" value="" checked />All ({lifts.length})</label>
+                <label><input type="radio" name="dp-lift-dir" value="pos" />Product helps ({helpedCount})</label>
+                <label><input type="radio" name="dp-lift-dir" value="neg" />Product hurts ({hurtCount})</label>
+              </div>
+            )}
+          </div>
+          <div class="table-wrap">
+            <table class="t dp-lt" data-sort data-lift-table>
+              <thead>
+                <tr>
+                  <th>Benchmark</th>
+                  <th>Model</th>
+                  <th>Raw API / baseline</th>
+                  <th class="r">{p.name}</th>
+                  <th class="dp-db-h" data-nosort>Score shift</th>
+                  <th class="r">Lift</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lifts.map((l, i) => {
+                  const isPct = l.unit === '%';
+                  const x1 = isPct ? Math.max(0, Math.min(100, l.rawScore)) : 20;
+                  const x2 = isPct ? Math.max(0, Math.min(100, l.productScore)) : l.lift >= 0 ? 84 : 8;
+                  const col = l.lift >= 0 ? 'var(--lab-openai)' : 'var(--area-safety)';
+                  const dir = l.lift > 0 ? 'pos' : l.lift < 0 ? 'neg' : 'flat';
+                  return (
+                    <tr data-dir={dir} data-idx={i} hidden={i >= LIFT_INITIAL}>
+                      <td>
+                        <a class="dp-bcomp" href={`/benchmarks/${l.benchmark}/`}>
+                          <AreaMark area={l.area} size={9} />
+                          <span>{l.benchmarkName}</span>
+                        </a>
+                        {l.productSetting && <div class="dp-sub muted">{l.productSetting}</div>}
+                      </td>
+                      <td><ModelName id={l.model} size={15} /></td>
+                      <td class="muted" data-v={l.rawScore}>
+                        <span>{l.rawLabel}</span>{' '}
+                        <span class="num nowrap">{fmt(l.rawScore, l.unit)}</span>
+                      </td>
+                      <td class="r num nowrap dp-score" data-v={l.productScore}>
+                        {fmt(l.productScore, l.unit)}
+                      </td>
+                      <td class="dp-db">
+                        <svg
+                          width="112"
+                          height="16"
+                          viewBox="0 0 112 16"
+                          role="img"
+                          aria-label={`${l.modelName} on ${l.benchmarkName}: ${l.rawLabel} ${fmt(l.rawScore, l.unit)} to ${p.name} ${fmt(l.productScore, l.unit)}`}
+                          tabindex="0"
+                          data-tv={fmtSigned(l.lift, l.unit)}
+                          data-tn={`${l.modelName} on ${l.benchmarkName}`}
+                          data-ts={`${l.rawLabel}: ${fmt(l.rawScore, l.unit)} to ${p.name}: ${fmt(l.productScore, l.unit)}`}
+                        >
+                          <line x1="6" x2="106" y1="8" y2="8" stroke="var(--grid)" stroke-width="1.5" />
+                          <line x1={6 + x1} x2={6 + x2} y1="8" y2="8" stroke={col} stroke-width="2" />
+                          <circle cx={6 + x1} cy={8} r="3" fill="var(--bg)" stroke="var(--ink-3)" stroke-width="1.4" />
+                          <circle cx={6 + x2} cy={8} r="3.4" fill={col} />
+                        </svg>
+                      </td>
+                      <td class:list={['r num nowrap dp-sp', { neg: l.lift < 0 }]} data-v={isPct ? l.lift : l.lift / 10}>
+                        {fmtSigned(l.lift, l.unit)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {lifts.length > LIFT_INITIAL && (
+            <button type="button" class="more-rows" data-lift-more>
+              Show all {lifts.length} product-vs-API comparisons
+            </button>
+          )}
+        </section>
+      )
+    }
+
+    <section id="benchmarks">
+      <div class="sh">
+        <h2>Every benchmark score for {p.name}</h2>
+        <p>{benchCaption}</p>
+      </div>
+      {
+        benchRows.length > 0 ? (
+          <>
+            <div class="table-wrap">
+              <table class="t dp-bt" data-sort>
+                <thead>
+                  <tr>
+                    <th>Benchmark</th>
+                    <th>Scope</th>
+                    <th>Backing model and setting</th>
+                    <th class="r">Score</th>
+                    <th class="r" data-first="asc">Rank among products</th>
+                    <th class="r">Observed run</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {benchRows.map((r) => (
+                    <tr>
+                      <td data-v={r.benchmarkName}>
+                        <a class="dp-bcomp" href={`/benchmarks/${r.benchmarkId}/`}>
+                          <AreaMark area={r.area} size={9} />
+                          <span>{r.benchmarkName}</span>
+                        </a>
+                        {r.runCount > 1 && <div class="dp-sub muted">Best of {r.runCount} scored runs</div>}
+                      </td>
+                      <td class="muted nowrap">{SCOPE_LABEL[r.scope] ?? r.scope}</td>
+                      <td>
+                        {r.modelId ? (
+                          <ModelName id={r.modelId} setting={r.setting} size={15} />
+                        ) : r.setting ? (
+                          <span class="muted">{r.setting}</span>
+                        ) : (
+                          <span class="muted">Undisclosed</span>
+                        )}
+                      </td>
+                      <td class="r num nowrap dp-score" data-v={r.score}>
+                        {fmt(r.score, r.unit)}
+                        {r.better === 'lower' && <small class="dp-dir muted"> lower is better</small>}
+                      </td>
+                      <td class="r nowrap" data-v={r.rank !== null ? r.rank + r.of / 10000 : 999}>
+                        {r.rank !== null ? (
+                          <>
+                            {r.rank === 1 ? <b>#1</b> : `#${r.rank}`}{' '}
+                            <span class="muted">of {r.of}</span>
+                          </>
+                        ) : (
+                          <span class="muted">Only tracked</span>
+                        )}
+                      </td>
+                      <td
+                        class="r num muted nowrap"
+                        data-v={r.runDate ?? ''}
+                        title={r.runDateApprox ? 'Board read date (board omits per-run dates)' : 'Observed evaluation date'}
+                      >
+                        {shortDate(r.runDate)}{r.runDate && r.runDateApprox ? '*' : ''}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {hasApproxDate && (
+              <p class="dp-foot muted">
+                * Board read date shown where the leaderboard does not publish individual run dates.
+              </p>
+            )}
+          </>
+        ) : (
+          <p class="muted">
+            {p.name} is cataloged in the products registry, with no official leaderboard runs matched yet. See <a href="/products/">all hosted products</a>.
+          </p>
+        )
+      }
+    </section>
+
+    {
+      peers.length > 0 && (
+        <section id="similar">
+          <div class="sh">
+            <h2>Similar {kindPlural}</h2>
+            <p>Other tracked {kindPlural} in the catalog, ordered by benchmark coverage.</p>
+          </div>
+          <ul class="dp-peers">
+            {shownPeers.map((peer) => (
+              <li>
+                <a class="dp-peer" href={`/products/${peer.id}/`}>
+                  <EntityMark
+                    product={peer.id}
+                    name={peer.name}
+                    lab={peer.makerIsLab ? peer.maker : undefined}
+                    size={18}
+                  />
+                  <span class="dp-peer-n">{peer.name}</span>
+                  {peer.benchmarksCovered > 0 && (
+                    <span class="dp-peer-c num muted">
+                      {peer.benchmarksCovered} {peer.benchmarksCovered === 1 ? 'board' : 'boards'}
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+            {hiddenPeers > 0 && (
+              <li>
+                <a class="dp-peer dp-peer-all" href="/products/#scorecard">
+                  +{hiddenPeers} more on Products
+                </a>
+              </li>
+            )}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  const liftRadios = document.querySelectorAll<HTMLInputElement>('[data-lift-dir] input[type="radio"]');
+  const liftTable = document.querySelector<HTMLTableElement>('[data-lift-table]');
+  const liftMore = document.querySelector<HTMLButtonElement>('[data-lift-more]');
+  let liftExpanded = false;
+  const LIFT_INITIAL = 18;
+
+  function applyLifts() {
+    if (!liftTable) return;
+    const dir = [...liftRadios].find((r) => r.checked)?.value ?? '';
+    const rows = [...liftTable.tBodies[0].rows];
+    let shown = 0;
+    let matched = 0;
+    for (const tr of rows) {
+      const ok = !dir || tr.dataset.dir === dir;
+      if (ok) {
+        matched++;
+        const hide = !liftExpanded && !dir && shown >= LIFT_INITIAL;
+        tr.hidden = hide;
+        if (!hide) shown++;
+      } else {
+        tr.hidden = true;
+      }
+    }
+    if (liftMore) liftMore.hidden = liftExpanded || !!dir || matched <= LIFT_INITIAL;
+  }
+
+  for (const r of liftRadios) r.addEventListener('change', applyLifts);
+  liftMore?.addEventListener('click', () => {
+    liftExpanded = true;
+    applyLifts();
+  });
+</script>
+
+<style>
+  .with-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .dp-lab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  a.dp-lab:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .dp-lift.pos {
+    color: var(--ink);
+  }
+  .dp-lift.neg {
+    color: var(--area-safety);
+  }
+  .dp-bcomp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .dp-bcomp:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .dp-sub {
+    margin-top: 2px;
+    padding-left: 17px;
+    font-size: 12.5px;
+    max-width: 36ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dp-score {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .dp-dir {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+  .dp-db-h,
+  .dp-db {
+    width: 124px;
+  }
+  .dp-db svg {
+    display: block;
+    overflow: visible;
+  }
+  .dp-sp {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .dp-sp.neg {
+    color: var(--area-safety);
+  }
+  .dp-foot {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .dp-peers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dp-peer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .dp-peer:hover {
+    background: var(--hover);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .dp-peer-n {
+    font-weight: 500;
+  }
+  .dp-peer-c {
+    font-size: 12.5px;
+  }
+  .dp-peer-all {
+    color: var(--ink-2);
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  @media (max-width: 780px) {
+    .dp-db-h,
+    .dp-db {
+      display: none;
+    }
+  }
+  @media (max-width: 680px) {
+    .dp-bt th:nth-child(2),
+    .dp-bt td:nth-child(2),
+    .dp-bt th:nth-child(6),
+    .dp-bt td:nth-child(6) {
+      display: none;
+    }
+  }
+</style>

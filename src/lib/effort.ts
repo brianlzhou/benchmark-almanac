@@ -2,7 +2,7 @@
 // (low, medium, high, xhigh, max), and some report the cost of each run. The main board keeps each
 // model's best run; this module keeps every run, grouped into one series per model and harness.
 import type { Score } from './types.ts';
-import { leaderboardScores, systemScores, benchById, modelById, LEADERBOARDS, entryKind, entryLabel, inEntryView, type EntryKind, type EntryView } from './data.ts';
+import { leaderboardScores, systemScores, benchById, modelById, LEADERBOARDS, entryKind, entryLabel, inEntryView, isIsolatedEntry, type EntryKind, type EntryView } from './data.ts';
 
 export interface Run {
   model: string;
@@ -11,6 +11,9 @@ export interface Run {
   kind: EntryKind;
   /** Whether the run counts as the model's own score (a standard harness, or by LAB_AGENT_IS_MODEL its maker's agent). */
   counted: boolean;
+  system?: string;
+  product?: string | null;
+  models?: string[];
   harness: string | null;
   setting: string | null;
   value: number;
@@ -73,7 +76,20 @@ export function effortView(benchmark: string, entries: EntryView = 'every'): Eff
   const runs: Run[] = [...leaderboardScores, ...systemScores]
     .filter((s: Score) => s.benchmark === benchmark && s.unit === unit)
     .filter((s) => inEntryView(s, entries))
-    .map((s) => ({ model: s.model, label: entryLabel(s), kind: entryKind(s.benchmark, s.model, s.harness, s.info), counted: !s.system, harness: clean(s.harness), setting: clean(s.setting), value: s.value, cost: s.cost ?? null, tokens: s.tokens ?? null }));
+    .map((s) => ({
+      model: s.model,
+      label: entryLabel(s),
+      kind: entryKind(s.benchmark, s.model, s.harness, s.info),
+      counted: !isIsolatedEntry(s.benchmark, s.model, s.harness, s.info),
+      ...(s.system ? { system: s.system } : {}),
+      ...(s.product ? { product: s.product } : {}),
+      ...(s.info?.models ? { models: s.info.models } : {}),
+      harness: clean(s.harness),
+      setting: clean(s.setting),
+      value: s.value,
+      cost: s.cost ?? null,
+      tokens: s.tokens ?? null,
+    }));
   if (!runs.length) return null;
 
   const groups = new Map<string, Run[]>();
