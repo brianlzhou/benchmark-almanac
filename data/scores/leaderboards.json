@@ -40001,6 +40001,63 @@
         }
       }
     },
+    "appliedresearch-bench": {
+      "url": "https://zavo.ai/appliedresearch-bench#results",
+      "feed": "https://zavo.ai/appliedresearch-bench",
+      "terms": "Zavo publishes this comparison. Its robots.txt allows general reads for reference and excludes training crawlers. No separate results license was found.",
+      "headline": "Zavo averages three runs per task and gives each of eight families equal weight across 34 tasks.",
+      "retrieved": "2026-12-15",
+      "rows": 12,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "openScore": {
+          "name": "Open Score",
+          "group": "Task family"
+        },
+        "powderLab": {
+          "name": "Powder Lab",
+          "group": "Task family"
+        },
+        "speedCamera": {
+          "name": "Speed Camera",
+          "group": "Task family"
+        },
+        "lostTongue": {
+          "name": "Lost Tongue",
+          "group": "Task family"
+        },
+        "satellite": {
+          "name": "Satellite",
+          "group": "Task family"
+        },
+        "bounceLab": {
+          "name": "Bounce Lab",
+          "group": "Task family"
+        },
+        "houseRules": {
+          "name": "House Rules",
+          "group": "Task family"
+        },
+        "shredder": {
+          "name": "Shredder",
+          "group": "Task family"
+        }
+      },
+      "stats": {
+        "hours": {
+          "name": "Hours used per task",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "cost34": {
+          "name": "Cost for 34 runs",
+          "unit": "usd",
+          "better": "lower",
+          "note": "Zavo reports this separately from rounded cost per task."
+        }
+      }
+    },
     "apprenticebench": {
       "url": "https://apprenticebench.com/",
       "feed": "https://apprenticebench.com/assets/index-*.js (leaderboard literal, passed / n)",
@@ -54209,7 +54266,11 @@
           "name": "End-to-end discovery",
           "group": "Task type"
         }
-      }
+      },
+      "harnesses": "system",
+      "reference": [
+        "ReAct"
+      ]
     },
     "astockarena": {
       "url": "https://arxiv.org/abs/2611.00515",
@@ -124160,6 +124221,19 @@
         "openrouter-owl-alpha"
       ]
     },
+    "clawbenchpro": {
+      "url": "https://github.com/Herrieson/nanoclaw",
+      "feed": "https://raw.githubusercontent.com/Herrieson/nanoclaw/HEAD/docs/figures/harness-comparison.png",
+      "terms": "Liu et al. publish this comparison in their repository. The raw host returned 404 for robots.txt. The dataset license alone does not establish a chart license.",
+      "headline": "The authors plot five models per harness in an illustrative comparison. The bars show average task score. The paper reports all-check completion separately.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 19,
+      "unmatched": [
+        "Deepseek-4.0-flash"
+      ],
+      "harnesses": "system"
+    },
     "clawmark": {
       "url": "https://arxiv.org/abs/2604.23781",
       "feed": "https://arxiv.org/html/2604.23781",
@@ -159437,7 +159511,11 @@
       "retrieved": "2026-12-15",
       "rows": 49,
       "unmatched": [],
-      "verified": "reproduced by the HAL team"
+      "verified": "reproduced by the HAL team",
+      "harnesses": "system",
+      "reference": [
+        "CORE-Agent"
+      ]
     },
     "core-code-reasoning": {
       "url": "https://corebench.github.io/",
@@ -191147,6 +191225,17 @@
           "name": "AIME 24&25 (problems solved out of 15)"
         }
       }
+    },
+    "deepseek-rnd-coding-benchmark": {
+      "url": "https://arxiv.org/html/2606.19348#S5.T8",
+      "feed": "https://arxiv.org/html/2606.19348",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "headline": "DeepSeek reports pass rates on 30 internal coding tasks with human-written rubrics. The authors distinguish reasoning settings and give no harness name here.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 6,
+      "unmatched": [],
+      "harnesses": "system"
     },
     "deepshop": {
       "url": "https://arxiv.org/abs/2506.02839",
@@ -275522,7 +275611,8 @@
           "unit": "minutes",
           "better": "lower"
         }
-      }
+      },
+      "harnesses": "system"
     },
     "fmow-wilds": {
       "url": "https://wilds.stanford.edu/leaderboard/#fmow",
@@ -302676,7 +302766,8 @@
           "unit": "tokens",
           "better": "lower"
         }
-      }
+      },
+      "harnesses": "system"
     },
     "gjcool-vertical-book-ocr": {
       "url": "https://ocr.gj.cool/article/2026-04-03-ocr-model",
@@ -336470,6 +336561,78 @@
           "better": "lower"
         }
       }
+    },
+    "hy-backend-2-tencent": {
+      "url": "https://huggingface.co/tencent/Hy3",
+      "feed": "https://huggingface.co/tencent/Hy3/resolve/main/assets/benchmark-appendix.png, https://huggingface.co/tencent/Hy4-preview/resolve/main/assets/benchmark-appendix.jpg",
+      "terms": "Tencent publishes these comparison charts on Hugging Face. Its robots.txt allows general reads. The model licenses do not establish a separate results license.",
+      "headline": "Tencent reports Hy3 twice on Hy-Backend 2.0. The Hy4 preview appendix warns that evaluation changes can change earlier results.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 18,
+      "unmatched": [],
+      "harnesses": "system"
+    },
+    "hy-backend-tencent": {
+      "url": "https://huggingface.co/tencent/Hy3-preview",
+      "feed": "https://huggingface.co/tencent/Hy3-preview/resolve/main/assets/bench_claw_agent2.jpg",
+      "terms": "Tencent publishes these comparison charts on Hugging Face. Its robots.txt allows general reads. The model licenses do not establish a separate results license.",
+      "headline": "Tencent reports five agent results for the original Hy-Backend. The author does not identify the harness.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 4,
+      "unmatched": [
+        "Hy2"
+      ],
+      "harnesses": "system"
+    },
+    "hy-companybench-2-tencent": {
+      "url": "https://huggingface.co/tencent/Hy4",
+      "feed": "https://huggingface.co/tencent/Hy4-preview/resolve/main/assets/benchmark-appendix.jpg, https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg",
+      "terms": "Tencent publishes these comparison charts on Hugging Face. Its robots.txt allows general reads. The model licenses do not establish a separate results license.",
+      "headline": "Tencent calls this test V2 in the Hy4 preview report and 2.0 in the Hy4 report. The later report specifies the harness versions.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 13,
+      "unmatched": [],
+      "harnesses": "system"
+    },
+    "hy-companybench-tencent": {
+      "url": "https://huggingface.co/tencent/Hy3",
+      "feed": "https://huggingface.co/tencent/Hy3/resolve/main/assets/benchmark-appendix.png",
+      "terms": "Tencent publishes these comparison charts on Hugging Face. Its robots.txt allows general reads. The model licenses do not establish a separate results license.",
+      "headline": "The Hy3 appendix reports agent scores for the first Hy-CompanyBench. Tencent used Codex for GPT-5.5 and Claude Code for the other models.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 10,
+      "unmatched": [],
+      "harnesses": "system"
+    },
+    "hy-swe-max-tencent": {
+      "url": "https://huggingface.co/tencent/Hy4-preview",
+      "feed": "https://huggingface.co/tencent/Hy3-preview/resolve/main/assets/bench_claw_agent2.jpg, https://huggingface.co/tencent/Hy3/resolve/main/assets/benchmark-appendix.png, https://huggingface.co/tencent/Hy4-preview/resolve/main/assets/benchmark-appendix.jpg",
+      "terms": "Tencent publishes these comparison charts on Hugging Face. Its robots.txt allows general reads. The model licenses do not establish a separate results license.",
+      "headline": "Tencent reports Hy-SWE Max under that name and later as Hy-SWE Max Verified. Only the latter appendix specifies 300 tasks and three runs.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 20,
+      "unmatched": [
+        "Hy2"
+      ],
+      "harnesses": "system"
+    },
+    "hy-vibe-tencent": {
+      "url": "https://huggingface.co/tencent/Hy3-preview",
+      "feed": "https://huggingface.co/tencent/Hy3-preview/resolve/main/assets/bench_claw_agent2.jpg",
+      "terms": "Tencent publishes these comparison charts on Hugging Face. Its robots.txt allows general reads. The model licenses do not establish a separate results license.",
+      "headline": "The Hy3 preview report compares five agents on Hy-Vibe. Tencent does not identify the harness.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 4,
+      "unmatched": [
+        "Hy2"
+      ],
+      "harnesses": "system"
     },
     "hy3d-bench": {
       "url": "https://arxiv.org/html/2602.03907",
@@ -466022,7 +466185,11 @@
           "name": "Follow-up correctness",
           "unit": "%"
         }
-      }
+      },
+      "harnesses": "system",
+      "reference": [
+        "NoMem"
+      ]
     },
     "memtrapbench": {
       "url": "https://arxiv.org/html/2608.20202",
@@ -484907,7 +485074,8 @@
           "unit": "%",
           "better": "higher"
         }
-      }
+      },
+      "harnesses": "system"
     },
     "mm-clawbench": {
       "url": "https://filecdn.minimax.chat/public/4f5db695-e248-481a-9081-311b35ba5a87.jpg",
@@ -546266,7 +546434,11 @@
           "name": "Average tool uses per task",
           "unit": "count"
         }
-      }
+      },
+      "harnesses": "system",
+      "reference": [
+        "OpenHands"
+      ]
     },
     "nl2sql-bugs": {
       "url": "https://arxiv.org/abs/2503.11984",
@@ -596183,6 +596355,164 @@
         "geometric": {
           "name": "Geometric Change",
           "unit": "%"
+        }
+      }
+    },
+    "originbench-1-0": {
+      "url": "https://dataorigin.ai/benchmarks/originbench/#leaderboard",
+      "feed": "https://dataorigin.ai/benchmarks/originbench-data.js",
+      "terms": "DataOrigin publishes the leaderboard and public dataset card. Both hosts allow general reads in robots.txt. This reader uses no gated files.",
+      "headline": "One full reward solves a task. Attempts vary across the 112 tasks. DataOrigin names the command-line agents on the public card, including Codex CLI for Grok.",
+      "retrieved": "2026-12-15",
+      "rows": 7,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "trivial": {
+          "name": "Trivial (4 tasks)",
+          "group": "Difficulty"
+        },
+        "easy": {
+          "name": "Easy (42 tasks)",
+          "group": "Difficulty"
+        },
+        "medium": {
+          "name": "Medium (31 tasks)",
+          "group": "Difficulty"
+        },
+        "hard": {
+          "name": "Hard (26 tasks)",
+          "group": "Difficulty"
+        },
+        "expert": {
+          "name": "Expert (9 tasks)",
+          "group": "Difficulty"
+        },
+        "evolution": {
+          "name": "Release evolution (39 tasks)",
+          "group": "Workflow",
+          "note": "DataOrigin inferred 71 of the 112 workflow labels from task keywords or names."
+        },
+        "parity": {
+          "name": "Behaviour parity (13 tasks)",
+          "group": "Workflow",
+          "note": "DataOrigin inferred 71 of the 112 workflow labels from task keywords or names."
+        },
+        "fix": {
+          "name": "Behaviour fix (9 tasks)",
+          "group": "Workflow",
+          "note": "DataOrigin inferred 71 of the 112 workflow labels from task keywords or names."
+        },
+        "port": {
+          "name": "Cross-language port (10 tasks)",
+          "group": "Workflow",
+          "note": "DataOrigin inferred 71 of the 112 workflow labels from task keywords or names."
+        },
+        "feature": {
+          "name": "Feature build (41 tasks)",
+          "group": "Workflow",
+          "note": "DataOrigin inferred 71 of the 112 workflow labels from task keywords or names."
+        },
+        "hardExpert35": {
+          "name": "Hard and Expert (35 tasks)",
+          "group": "Difficulty",
+          "note": "DataOrigin gives the combined score in its Expert comparison."
+        },
+        "common76": {
+          "name": "At least one graded attempt (76 tasks)",
+          "group": "Common coverage",
+          "note": "Every system received at least one graded attempt on each of these 76 tasks."
+        },
+        "balanced60": {
+          "name": "Five graded attempts (60 tasks)",
+          "group": "Common coverage",
+          "note": "Every system received exactly five graded attempts per task. One full reward solves the task."
+        }
+      },
+      "stats": {
+        "expertGraded": {
+          "name": "Expert tasks graded",
+          "unit": "count",
+          "note": "The Expert score counts all nine tasks, including those without a graded run."
+        },
+        "expertReward": {
+          "name": "Mean reward on graded Expert tasks",
+          "unit": "%",
+          "note": "The number of graded tasks varies by system. DataOrigin gives this figure for five systems."
+        },
+        "verifierMean": {
+          "name": "Mean verifier reward",
+          "unit": "score",
+          "note": "DataOrigin displays the mean on a 0 to 100 scale beside the task solve rate."
+        },
+        "rewardGap": {
+          "name": "Pass@5 minus mean reward",
+          "unit": "score",
+          "note": "DataOrigin prints the signed difference in percentage points."
+        },
+        "failedMean": {
+          "name": "Mean reward on failed runs",
+          "unit": "score",
+          "note": "The source uses failed runs with individual rewards on a 0 to 1 scale."
+        },
+        "failedMedian": {
+          "name": "Median reward on failed runs",
+          "unit": "score",
+          "note": "The source reports this on a 0 to 1 scale for two systems."
+        },
+        "uniqueSolves": {
+          "name": "Tasks solved only by this system",
+          "unit": "count",
+          "note": "DataOrigin states this count for three systems. Attempt coverage differs."
+        },
+        "balancedRunRate": {
+          "name": "Successful runs on the 60 common tasks",
+          "unit": "%",
+          "note": "Each agent has 300 graded runs on this subset. DataOrigin reports this as a diagnostic."
+        },
+        "tasksSolved": {
+          "name": "Tasks solved at least once",
+          "unit": "count",
+          "better": "higher"
+        },
+        "solid": {
+          "name": "Tasks solved on every graded run",
+          "unit": "count",
+          "better": "higher"
+        },
+        "intermittent": {
+          "name": "Tasks solved on some graded runs",
+          "unit": "count"
+        },
+        "unsolved": {
+          "name": "Tasks never solved",
+          "unit": "count",
+          "better": "lower"
+        },
+        "attempted": {
+          "name": "Runs attempted",
+          "unit": "count"
+        },
+        "graded": {
+          "name": "Graded runs",
+          "unit": "count"
+        },
+        "solvedRuns": {
+          "name": "Successful runs",
+          "unit": "count",
+          "note": "DataOrigin gives inconsistent run figures for Gemini 4 Neon. Its task results agree across both sources."
+        },
+        "errored": {
+          "name": "Runs with errors",
+          "unit": "count"
+        },
+        "errorRate": {
+          "name": "Run error rate",
+          "unit": "%"
+        },
+        "ungradedTasks": {
+          "name": "Tasks without a graded run",
+          "unit": "count"
         }
       }
     },
@@ -739573,6 +739903,10 @@
         "SFT CodeS-15B",
         "Sophon-Agent",
         "TCDataAgent-SQL with Contextual Scaling Engine"
+      ],
+      "harnesses": "system",
+      "reference": [
+        "Spider-Agent"
       ]
     },
     "spider2-aifunc": {
@@ -758680,6 +759014,19 @@
         }
       }
     },
+    "svg-bench-minimax": {
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "feed": "https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/figures/benchmark.jpeg",
+      "terms": "MiniMax publishes the full M3 chart on Hugging Face. Robots.txt allows general reads. No separate score license was found.",
+      "headline": "MiniMax averages three runs in Claude Code and uses a vision-language model to assess the rendered SVGs.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 9,
+      "unmatched": [],
+      "reference": [
+        "Claude Code"
+      ]
+    },
     "svg-bench-starvector": {
       "url": "https://starvector.github.io/starvector/",
       "feed": "https://starvector.github.io/starvector/",
@@ -761453,7 +761800,8 @@
           "unit": "%",
           "better": "higher"
         }
-      }
+      },
+      "harnesses": "system"
     },
     "swe-polybench": {
       "url": "https://amazon-science.github.io/SWE-PolyBench/",
@@ -803334,6 +803682,18 @@
           "note": "Accuracy from 0 to 1."
         }
       }
+    },
+    "u-artifacts-bytedance": {
+      "url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf#page=7",
+      "feed": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf",
+      "terms": "ByteDance Seed publishes the model card. The PDF host returned 404 for robots.txt. No separate score license was found.",
+      "headline": "ByteDance reports U-Artifacts pass@1 for five models. A GUI agent evaluates the artifacts across four task families.",
+      "static": "paper",
+      "retrieved": "2026-12-15",
+      "rows": 4,
+      "unmatched": [
+        "Gemini-2.5-pro (snapshot unspecified)"
+      ]
     },
     "u-math": {
       "url": "https://huggingface.co/spaces/toloka/u-math-leaderboard",

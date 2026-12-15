@@ -7,6 +7,7 @@ import { num, text, tables } from '../lib/html.ts';
 
 const FEED = "https://spider2-sql.github.io/";
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['Spider-Agent'],
  benchmark: "spider-2",
  url: "https://spider2-sql.github.io/",
  feed: FEED,

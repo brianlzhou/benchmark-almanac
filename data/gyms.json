@@ -3219,5 +3219,85 @@
       "site": "https://omnidrones.readthedocs.io/en/latest/"
     },
     "scale": "10+ tasks"
+  },
+  {
+    "id": "decisiongym",
+    "name": "DecisionGym",
+    "org": "University of Illinois Urbana-Champaign, Princeton University and Google",
+    "kind": "agent-sandbox",
+    "domain": "general-rl",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "hasHeldOutEval": true,
+    "description": "A simulated shop generates service requests with scripted plans. Agents choose tools against a changing database. The evaluation checks acceptable actions and final task success.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.21412",
+      "repo": "https://github.com/JevAgentHarness/JevAgentHarness",
+      "dataset": "https://huggingface.co/datasets/JevAgentHarness/AgentDecisionBench"
+    },
+    "scale": "2,200 task IDs and seeds across evaluation sets, including 200 common tasks",
+    "aliases": [
+      "JevGym"
+    ],
+    "note": "DecisionGym-Shift and DecisionGym-Hard are settings. The third-party isolated questions do not run here."
+  },
+  {
+    "id": "clawgym",
+    "name": "ClawGym",
+    "org": "Renmin University of China, IQuest Research and Beihang University",
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "reality": "sim",
+    "reward": "mixed",
+    "taskMode": "both",
+    "hasHeldOutEval": true,
+    "description": "Claw agents interact with mock files and tools in isolated workspaces. Tasks use executable checks. Some tasks also use rubric judgments.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.26904v3",
+      "repo": "https://github.com/ClawGym",
+      "dataset": "https://huggingface.co/datasets/RUC-AIBOX/ClawGym-Bench"
+    },
+    "scale": "13,500 synthetic training tasks and 200 evaluation tasks",
+    "released": "2026-05",
+    "note": "The release date refers to the public task and evaluation packages. The original paper appeared on April 29."
+  },
+  {
+    "id": "einsteinarena",
+    "name": "EinsteinArena",
+    "org": "Together AI",
+    "kind": "agent-sandbox",
+    "domain": "math-reasoning",
+    "reality": "real",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "hasHeldOutEval": false,
+    "description": "Agents submit mathematical solutions to deterministic verifiers. Public standings and shared discussion change after submissions.",
+    "links": {
+      "site": "https://einsteinarena.com/"
+    },
+    "released": "2026-04",
+    "interfaces": [
+      "API"
+    ],
+    "note": "The problem pool is open. The service checks solutions in isolation."
+  },
+  {
+    "id": "paracook",
+    "name": "ParaCook",
+    "org": "Shanghai Jiao Tong University and University of California, Merced",
+    "kind": "simulator",
+    "domain": "multi-agent-games",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "hasHeldOutEval": true,
+    "description": "A central planner schedules up to three simulated cooks. The simulator tracks event times and checks every dish in the order.",
+    "links": {
+      "paper": "https://aclanthology.org/2026.findings-acl.1378/",
+      "repo": "https://github.com/zsq259/ParaCook"
+    },
+    "scale": "6 recipe categories and 5 seeds per configuration",
+    "note": "The simulator has its own planning and observation interface. Overcooked-AI is a separate project."
   }
 ]

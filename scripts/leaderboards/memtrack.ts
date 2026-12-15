@@ -7,6 +7,7 @@ import { flatPaperTables, grid, checked } from '../lib/boards/arxiv-span-tables.
 const url = 'https://arxiv.org/html/2510.01353';
 const percent = (s: string) => Number((100 * numberCell(s)).toFixed(3));
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['NoMem'],
   benchmark:'memtrack', static:'paper', url, feed:url, terms:PAPER_TERMS,
   parts: {
     efficiency:{name:'Efficiency',unit:'%'}, redundancy:{name:'Redundancy',unit:'%',better:'lower'},

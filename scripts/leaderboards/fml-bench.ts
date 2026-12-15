@@ -15,6 +15,7 @@ const parts = {
 } as const;
 const names = ['Generalization', 'Data Eff.', 'Rep. Learn.', 'Cont. Learn.', 'Causality', 'Robust. & Rel.', 'Privacy', 'Fair. & Bias'];
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'fml-bench', static: 'paper', url: feed, feed, parts,
   stats: {
     explorationDiversity: { name: 'Exploration diversity', unit: 'count', better: 'higher' },
