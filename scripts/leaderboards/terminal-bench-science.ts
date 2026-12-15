@@ -30,6 +30,7 @@ const board: Leaderboard = {
   aliases: {},
   stats: {
     passes: { name: 'Passes', unit: 'count' },
+    evaluations: { name: 'Scored trials', unit: 'count', note: 'The board divides passes by this count to calculate the resolution rate.' },
     runCostUsd: { name: 'Run cost', unit: 'usd', better: 'lower' },
     runTotalTokens: { name: 'Run total tokens', unit: 'tokens' },
     totalTokens: { name: 'Total tokens per trial', unit: 'tokens' },
@@ -44,6 +45,15 @@ const board: Leaderboard = {
       if (!model || /^multiple$/i.test(model)) continue;
       const { accuracy, tasks, total_cost_usd: total, accuracy_stderr: sem, total_tokens: totalTokens } = r.metrics;
       const metrics: Record<string, number> = {};
+      // Five rows report n_trials = 0 while their pass rate still uses 210 trials.
+      // Keep the scoring denominator separate from n_trials.
+      if (typeof tasks === 'number' && Number.isInteger(tasks) && tasks > 0) {
+        if (typeof r.metrics.passes !== 'number' || !Number.isInteger(r.metrics.passes) ||
+          r.metrics.passes < 0 || r.metrics.passes > tasks || typeof accuracy !== 'number' ||
+          !Number.isFinite(accuracy) || Math.abs(100 * r.metrics.passes / tasks - accuracy) > 0.005)
+          throw new Error('Terminal-Bench-Science: trial count disagrees with the pass rate');
+        metrics.evaluations = tasks;
+      }
       if (typeof r.metrics.passes === 'number') metrics.passes = r.metrics.passes;
       if (typeof total === 'number') metrics.runCostUsd = total;
       if (typeof sem === 'number') metrics.stderr = sem;

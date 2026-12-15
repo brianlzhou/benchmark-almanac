@@ -27,7 +27,7 @@ import { ROWS_DIR, STORE_FILE, readScores, readScoresAt } from './lib/scores.ts'
 
 type BoardRow = [string, string, string | null, string | null, ...unknown[]];
 interface Scores {
-  boards: Record<string, unknown>;
+  boards: Record<string, { sources?: Record<string, { published?: string }> }>;
   rows: BoardRow[];
   others?: BoardRow[];
 }
@@ -58,8 +58,15 @@ const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encodi
 function keysOf(s: Scores) {
   const keys = new Set<string>();
   const perBoard = new Map<string, number>();
-  for (const r of s.rows) keys.add(rowKey(r[0], r[1], r[2], r[3]));
-  for (const r of s.others ?? []) keys.add(rowKey(r[0], `~${r[1]}`, r[2], r[3]));
+  // A historical table has its own publication date. Keep it out of the live
+  // post count, including when --backfill replays the import from git.
+  function collect(r: BoardRow, entry: string) {
+    const source = (r[9] as { source?: string } | undefined)?.source;
+    if (source && s.boards[r[0]]?.sources?.[source]?.published) return;
+    keys.add(rowKey(r[0], entry, r[2], r[3]));
+  }
+  for (const r of s.rows) collect(r, r[1]);
+  for (const r of s.others ?? []) collect(r, `~${r[1]}`);
   for (const k of keys) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
@@ -68,7 +75,7 @@ function keysOf(s: Scores) {
 }
 type Snapshot = ReturnType<typeof keysOf> & { catalog: Set<string> };
 
-const snapshot = (scores: Scores, models: { id: string }[]): Snapshot => ({ ...keysOf(scores), catalog: new Set(models.map((m) => m.id)) });
+export const snapshot = (scores: Scores, models: { id: string }[]): Snapshot => ({ ...keysOf(scores), catalog: new Set(models.map((m) => m.id)) });
 
 /**
  * The rows new in `cur` against `prev`, as posts we can date: on a board we already read, for a model already in the

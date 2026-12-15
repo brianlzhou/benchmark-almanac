@@ -723171,12 +723171,18 @@
     },
     "slopcodebench": {
       "url": "https://www.scbench.ai/leaderboard",
-      "feed": "https://www.scbench.ai/leaderboard (server-rendered table, Iso Solve)",
+      "feed": "https://www.scbench.ai/leaderboard (published runs, Iso Solve)",
       "terms": "Server-rendered public page; scbench.ai serves no robots.txt (the path returns a 404 page) and publishes no terms.",
-      "retrieved": "2026-12-14",
-      "rows": 32,
+      "retrieved": "2026-12-15",
+      "rows": 34,
       "unmatched": [],
+      "harnesses": "system",
       "stats": {
+        "rank": {
+          "name": "Run rank",
+          "unit": "count",
+          "better": "lower"
+        },
         "strictSolve": {
           "name": "Strict solve rate",
           "unit": "%",
@@ -723184,6 +723190,11 @@
         },
         "coreSolve": {
           "name": "Core solve rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "problemsSolved": {
+          "name": "Problems solved",
           "unit": "%",
           "better": "higher"
         },
@@ -723198,6 +723209,16 @@
           "unit": "score",
           "better": "lower",
           "note": "Union of flagged and clone lines divided by lines of code."
+        },
+        "astGrep": {
+          "name": "AST-Grep flags",
+          "unit": "score",
+          "note": "Unscaled mean from the board’s AST-Grep column."
+        },
+        "cloned": {
+          "name": "Cloned lines",
+          "unit": "score",
+          "note": "Unscaled mean from the board’s cloned lines column."
         }
       }
     },
@@ -777623,8 +777644,8 @@
       "url": "https://www.tbench.ai/?version=2.0",
       "feed": "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read (POST {\"package\":\"terminal-bench/terminal-bench-2\",\"name\":\"2-0\"})",
       "terms": "Public, unauthenticated Harbor Hub endpoint that tbench.ai itself calls, under the Harbor Hub Terms of Service; the Terminal-Bench repository is Apache-2.0.",
-      "retrieved": "2026-12-14",
-      "rows": 139,
+      "retrieved": "2026-12-15",
+      "rows": 148,
       "unmatched": [
         "AfterQuery-GPT-OSS-20B",
         "MiniMax M2.7 Highspeed",
@@ -777634,7 +777655,16 @@
         "Terminus 2"
       ],
       "harnesses": "system",
-      "verified": "marked verified on the Terminal-Bench board"
+      "verified": "marked verified on the Terminal-Bench board",
+      "sources": {
+        "comparison": {
+          "name": "Terminal-Bench 2.1 release comparison",
+          "published": "2026-05-06",
+          "feed": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "url": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "terms": "The Terminal-Bench authors report these fixed results in their May 6, 2026 announcement."
+        }
+      }
     },
     "terminal-bench-2-0-verified-zai": {
       "url": "https://huggingface.co/datasets/zai-org/terminal-bench-2-verified",
@@ -777648,8 +777678,8 @@
       "url": "https://www.tbench.ai/?version=2.1",
       "feed": "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read (POST {\"package\":\"terminal-bench/terminal-bench-2-1\",\"name\":\"main\"})",
       "terms": "Public, unauthenticated Harbor Hub endpoint that tbench.ai itself calls, under the Harbor Hub Terms of Service; the Terminal-Bench repository is Apache-2.0.",
-      "retrieved": "2026-12-14",
-      "rows": 22,
+      "retrieved": "2026-12-15",
+      "rows": 36,
       "unmatched": [],
       "chart": {
         "title": "Pareto: accuracy against time",
@@ -777719,6 +777749,15 @@
           "name": "Run cost",
           "unit": "usd",
           "better": "lower"
+        }
+      },
+      "sources": {
+        "comparison": {
+          "name": "Terminal-Bench 2.1 release comparison",
+          "published": "2026-05-06",
+          "feed": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "url": "https://www.tbench.ai/news/terminal-bench-2-1",
+          "terms": "The Terminal-Bench authors report these fixed results in their May 6, 2026 announcement."
         }
       }
     },
@@ -778031,7 +778070,7 @@
       "url": "https://www.terminal-bench-science.ai/",
       "feed": "https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read (POST {\"package\":\"terminal-bench-science/terminal-bench-science\",\"name\":\"v0-1-eval\"})",
       "terms": "Public, unauthenticated Harbor Hub endpoint behind the site, under the Harbor Hub Terms of Service; the site robots.txt disallows only its own /api/ proxy, and the repository is Apache-2.0.",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "rows": 18,
       "unmatched": [],
       "harnesses": "system",
@@ -778039,6 +778078,11 @@
         "passes": {
           "name": "Passes",
           "unit": "count"
+        },
+        "evaluations": {
+          "name": "Scored trials",
+          "unit": "count",
+          "note": "The board divides passes by this count to calculate the resolution rate."
         },
         "runCostUsd": {
           "name": "Run cost",
