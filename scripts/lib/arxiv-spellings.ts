@@ -51,6 +51,7 @@ const reviewed: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   '2611.13213v2:f746c47404282180d002667db8bfc096b459032c1489cd7974a7290121fb06a1': { '\\bench': 'NEST', '\\totalvids': '1,208' },
   '2611.20447v1:30935ea6b4fb95c16daf6f650713bdd0fb792a24289b71a65e4b1e86dfaf52e8': { 'v in \\1,2,4,8,16,32,64,128': 'v∈{1,2,4,8,16,32,64,128},' },
   '2611.24408v1:9c4a8b444660e6eef38865bab0555353dde77c4521779b3559aa669d76e7f49a': { '\\nvideos': '54,600', '\\nmodels': 'fifteen' },
+  '2612.05657v1:57cdda3eb65a103f9956468dee5faffd01d350ffb51d7c9fe97b5649a2b7e6bd': { '$harness$': 'harness' },
   '2612.19738v1:58e9c5ac7f610445e79d091c227ed5d06d2552b9972310adbd7e80919baf505e': { '\\textbf\\benchmark': 'CAESR-Bench' },
 };
 
