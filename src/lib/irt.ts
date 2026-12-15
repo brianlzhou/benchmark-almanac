@@ -70,12 +70,15 @@ export function fitIrt(obs: Obs[], { iters = 4000, lam = 1e-3, lr = 0.05 } = {})
       g[D + j] += (2 * lam * p[D + j]) / nb;
       g[S + j] += (20 * lam * p[S + j]) / nb;
     }
+    // A fixed step keeps Adam oscillating near the minimum. Tiny rounding differences across CPUs then
+    // change the final ranks. Taper the step linearly so both the full fit and the held-out fits settle.
+    const step = (lr * (iters - t + 1)) / iters;
     const c1 = 1 - b1 ** t;
     const c2 = 1 - b2 ** t;
     for (let x = 0; x < size; x++) {
       m1[x] = b1 * m1[x] + (1 - b1) * g[x];
       m2[x] = b2 * m2[x] + (1 - b2) * g[x] * g[x];
-      p[x] -= (lr * (m1[x] / c1)) / (Math.sqrt(m2[x] / c2) + 1e-9);
+      p[x] -= (step * (m1[x] / c1)) / (Math.sqrt(m2[x] / c2) + 1e-9);
     }
   }
 

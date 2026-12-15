@@ -43,6 +43,18 @@ test('the same scores give the same fit', () => {
   assert.deepEqual([...a.theta], [...b.theta]);
 });
 
+test('the fit settles despite rounding differences in gradient sums', () => {
+  // Reversing the observations changes the order of floating-point additions, without changing the objective.
+  for (const iters of [2500, 4000]) {
+    const a = fitIrt(all, { iters });
+    const b = fitIrt([...all].reverse(), { iters });
+    for (const key of ['theta', 'difficulty', 'slope'] as const) {
+      const delta = Math.max(...a[key].map((x, i) => Math.abs(x - b[key][i])));
+      assert.ok(delta < 1e-8, `${key} drifted by ${delta} after ${iters} steps`);
+    }
+  }
+});
+
 test('held-out scores are predicted better than by each benchmark average', () => {
   const train = all.filter((_, k) => k % 5 !== 0);
   const test = all.filter((_, k) => k % 5 === 0);
