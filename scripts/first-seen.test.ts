@@ -1,0 +1,248 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { newPosts, rowKey, snapshot, updateLedger, type Ledger } from './first-seen.ts';
+
+type Scores = Parameters<typeof snapshot>[0];
+type Row = Scores['rows'][number];
+const board = 'livebench-2-0';
+const source = { url: 'https://livebench.ai', feed: 'https://livebench.ai/data/table.csv' };
+const catalog = [{ id: 'muse-ember-1-1', name: 'Muse Ember 1.1' }, { id: 'muse-ember' }];
+const old: Row = [board, 'muse-ember-1.1', 'max', null, 69.88, null];
+const current: Row = [board, 'muse-ember-1-1', 'max', null, 69.88, '2026-12-03'];
+const key = (r: Row) => rowKey(r[0], r[1], r[2], r[3]);
+const scores = (rows: Row[], others: Row[] = [], facts: Scores['boards'][string] = source): Scores =>
+  ({ boards: { [board]: facts }, rows, others });
+const before = snapshot(scores([], [old]), catalog);
+const after = snapshot(scores([current]), catalog);
+const since = '2026-11-01', first = '2026-12-09', day = '2026-12-15';
+const prior: Ledger['rows'][number] = [board, '~muse-ember-1.1', 'max', null, first];
+function ledger(...rows: Ledger['rows']): Ledger {
+  return { about: '', since, updated: first, boards: {}, columns: [], rows };
+}
+
+test('a verified rematch inherits a date, keeps its old key and never adds a post on retry', () => {
+  const data = ledger([...prior]);
+  assert.deepEqual(updateLedger(data, before, after, day), { rows: [], boards: [], mass: [] });
+  assert.deepEqual(data.rows, [prior, [board, current[1], 'max', null, first]]);
+  assert.equal(data.updated, day);
+  const saved = structuredClone(data);
+  updateLedger(data, before, after, '2026-12-16');
+  updateLedger(data, after, before, '2026-12-17');
+  assert.deepEqual(data, saved);
+});
+
+test('a rematch never invents a first day and uses the earliest known date at either key', () => {
+  const data = ledger();
+  updateLedger(data, before, after, day);
+  assert.deepEqual(data, ledger());
+  for (const date of ['2026-12-04', '2026-12-13']) {
+    const data = ledger([...prior], [board, current[1], 'max', null, date]);
+    updateLedger(data, before, after, day);
+    assert.equal(data.rows.length, 2);
+    assert.equal(data.rows[1][4], date < first ? date : first);
+  }
+});
+
+test('a catalog addition can inherit an old day without dating other rows on its first day', () => {
+  const data = ledger([...prior]);
+  const start = snapshot(scores([], [old]), []);
+  const end = snapshot(scores([current, [board, current[1], 'low', null]]), catalog);
+  updateLedger(data, start, end, since);
+  assert.deepEqual(data, ledger(prior));
+  updateLedger(data, start, end, day);
+  assert.deepEqual(data.rows, [prior, [board, current[1], 'max', null, first]]);
+});
+
+test('a rolling score can change, but a tie with a different model, setting or harness is a new post', () => {
+  const changed: Row = [board, current[1], 'max', null, 68];
+  const ties: Row[] = [
+    [board, 'muse-ember', 'max', null, 69.88],
+    [board, current[1], 'high', null, 69.88],
+    [board, current[1], 'max', 'Codex', 69.88],
+  ];
+  const end = snapshot(scores([changed, ...ties]), catalog);
+  assert.deepEqual(newPosts(before, end, new Set()).rows, ties.map(key));
+  assert.deepEqual(newPosts(before, snapshot(scores([current], [old]), catalog), new Set()).rows, [key(current)]);
+});
+
+test('a new run or source stays distinct even with an identical model and score', () => {
+  const details = { submitter: 'Team', agentOrg: 'Lab', models: ['muse-ember', 'muse-ember-1-1'], link: 'https://livebench.ai/run', source: 'a' };
+  const facts = { ...source, sources: { a: source, b: source } };
+  const start = snapshot(scores([], [[board, old[1], old[2], old[3], old[4], first, null, null, null, details]], facts), catalog);
+  const posts = (changes: object = {}, boardFacts: Scores['boards'][string] = facts) => {
+    const row: Row = [...current, null, null, null, { ...details, run: first, ...changes }];
+    return newPosts(start, snapshot(scores([row], [], boardFacts), catalog), new Set()).rows;
+  };
+  assert.deepEqual(posts(), []);
+  for (const change of [{ run: day }, { run: undefined }, { submitter: 'Other' }, { agentOrg: 'Other' },
+    { models: ['muse-ember'] }, { link: 'https://livebench.ai/new' }, { source: 'b' }]) {
+    assert.deepEqual(posts(change), [key(current)]);
+  }
+  for (const boardFacts of [{}, { ...facts, url: 'other' }, { ...facts, feed: 'other' },
+    { ...facts, sources: { a: { ...source, url: 'other' } } }]) {
+    assert.deepEqual(posts({}, boardFacts), [key(current)]);
+  }
+});
+
+test('duplicate entries, ambiguous catalog names and unknown variants do not transfer dates', () => {
+  const posts = (others: Row[], rows = [current], models: Parameters<typeof snapshot>[1] = catalog) =>
+    newPosts(snapshot(scores([], others), models), snapshot(scores(rows), models), new Set()).rows;
+  assert.deepEqual(posts([old, old]), [key(current)]);
+  assert.deepEqual(posts([old], [current, current]), [key(current)]);
+  assert.deepEqual(posts([old, [board, current[1], 'max', null]]), [key(current)]);
+  assert.deepEqual(posts([old], [current], [...catalog, { id: 'another', aliases: [old[1]] }]), [key(current)]);
+  for (const name of ['Muse Ember 11', 'Muse Ember 1.10', 'Muse Ember 1.1-latest', 'other/muse-ember-1.1', 'Muse Ember 1.1 (low)']) {
+    assert.deepEqual(posts([[board, name, 'max', null, 69.88]]), [key(current)]);
+  }
+});
+
+test('an exact repository path, a catalog alias and an explicit effort can resolve without hiding a new post', () => {
+  const models = [...catalog, { id: 'model', aliases: ['Alias'], card: 'https://huggingface.co/owner/repo' }];
+  const names = ['owner/repo', 'Alias', 'Muse Ember 1.1 (Max)', 'muse-ember', 'Muse Ember 1.1'];
+  const others: Row[] = names.map((name, i) => [board, name, null, 'h' + i]);
+  const rows: Row[] = ['model', 'model', current[1], 'muse-ember', current[1]].map((name, i) =>
+    [board, name, i === 2 ? 'max' : null, 'h' + i]);
+  const fresh: Row = [board, 'model', null, 'new'];
+  const start = snapshot(scores([], others), models);
+  const end = snapshot(scores([...rows, fresh]), models);
+  assert.deepEqual(newPosts(start, end, new Set()), { rows: [key(fresh)], boards: [], mass: [] });
+});
+
+test('reviewed aliases apply only to that board, and changed or ambiguous prior identities do not transfer', () => {
+  const alias = 'A display label';
+  const unlisted = scores([], [[board, alias, 'max', null]]);
+  const start = snapshot(unlisted, catalog);
+  const end = snapshot(scores([current]), catalog, { [board]: { [alias]: current[1] } });
+  assert.deepEqual(newPosts(start, end, new Set()).rows, []);
+  const elsewhere = snapshot(scores([current]), catalog, { other: { [alias]: current[1] } });
+  assert.deepEqual(newPosts(start, elsewhere, new Set()).rows, [key(current)]);
+  const changed = snapshot(unlisted, catalog, { [board]: { [alias]: 'muse-ember' } });
+  assert.deepEqual(newPosts(changed, end, new Set()).rows, [key(current)]);
+  const ambiguous = snapshot(unlisted, catalog.map(m => ({ ...m, aliases: [alias] })));
+  assert.deepEqual(newPosts(ambiguous, end, new Set()).rows, [key(current)]);
+});
+
+const anpi = 'anpi-v3';
+const robomme = 'robomme';
+const pages = {
+  [anpi]: 'https://anpaure.github.io/pretraining-index/v3.html',
+  [robomme]: 'https://robomme.github.io/leaderboard.html',
+};
+const models = [{ id: 'demo', name: 'Demo' }, { id: 'demo-1017', name: 'Demo 1017' }];
+function sample(n: number, model = 'demo', provider = 'openrouter', suffix = ''): Row {
+  return [anpi, model, provider + (n === 582 ? '' : ' · ' + n + '/582 cloze documents') + suffix, null,
+    n === 582 ? 80.8 : 80.9, '2026-04-01', null, null,
+    { documents: n, hardDocuments: n - 500, blanks: 5514 - (582 - n) * 10 }, { low: 73, high: 88, open: true }];
+}
+function robot(name: string): Row {
+  return [robomme, name, null, null, 99.37, null, 30, null,
+    Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['part' + i, i])), { open: false }];
+}
+function view(rows: Row[], others: Row[] = [], details: Scores['boards'][string] = {}, catalog = models) {
+  const id = (rows[0] ?? others[0])[0];
+  const url = pages[id as keyof typeof pages];
+  return snapshot({ boards: { [id]: { url, feed: url, ...details } }, rows, others }, catalog);
+}
+const rawKey = (r: Row) => rowKey(r[0], '~' + r[1], r[2], r[3]);
+const posts = (a: ReturnType<typeof view>, b: ReturnType<typeof view>) => newPosts(a, b, new Set()).rows;
+
+test('ANPI progress can change the score and count without merging provider, effort or template variants', () => {
+  const other = sample(579, 'demo', 'tinker');
+  for (const [a, b] of [[sample(580), sample(582)], [sample(571), sample(573)],
+    [sample(575, 'demo', 'prime, openrouter_special'), sample(582, 'demo', 'prime, openrouter_special')],
+    [sample(578, 'demo', 'openrouter_special', ' · without chat template'), sample(582, 'demo', 'openrouter_special', ' · without chat template')]]) {
+    const start = view([other, a]), end = view([b, other]);
+    const state = ledger([anpi, a[1], a[2], a[3], first]);
+    assert.deepEqual(updateLedger(state, start, end, day).rows, []);
+    assert.deepEqual(state.rows.at(-1), [anpi, b[1], b[2], b[3], first]);
+    assert.equal(state.rows.length, 2);
+    updateLedger(state, start, end, day);
+    assert.equal(state.rows.length, 2);
+  }
+  const start = view([sample(581)]);
+  for (const b of [sample(582, 'demo', 'tinker'), sample(582, 'demo', 'prime, openrouter'),
+    sample(582, 'demo', 'openrouter', ' · floor estimate'), sample(582, 'demo', 'openrouter', ' · without chat template'),
+    sample(582, 'demo-1017'), sample(578)]) assert.deepEqual(posts(start, view([b])), [key(b)]);
+});
+
+test('ANPI requires the exact feed, a unique predecessor, consistent counts and no changed identifiers', () => {
+  const a = sample(580), b = sample(582);
+  const start = view([a]), end = view([b]);
+  for (const old of [[a, a], [a, sample(579)]]) assert.deepEqual(posts(view(old), end), [key(b)]);
+  for (const after of [[b, b], [a, b], [b, sample(581)]]) assert(posts(start, view(after)).includes(key(b)));
+  for (const id of ['url', 'feed']) assert.deepEqual(posts(start, view([b], [], { [id]: 'changed' })), [key(b)]);
+  for (const [n, value] of [[2, 'openrouter · 581/582 cloze documents'], [3, 'Harness'], [5, '2026-12-01'],
+    [8, null], [8, { documents: 582, hardDocuments: 81, blanks: 5514 }],
+    [8, { documents: 582, hardDocuments: 82, blanks: 5513 }],
+    [9, { source: 'extra', open: true }], [9, { run: day, open: true }],
+    [9, { submitter: 'Lab', open: true }], [9, { open: false }]] as const) {
+    const changed = [...b] as Row;
+    (changed as unknown[])[n] = value;
+    assert.deepEqual(posts(start, view([changed])), [key(changed)]);
+  }
+});
+
+test('ANPI permits one exact unlisted promotion while an unlisted later snapshot remains new', () => {
+  const a = sample(580, 'Demo'), b = sample(582), later = sample(582, 'Demo (1214)');
+  a[5] = later[5] = null;
+  const start = view([], [a]);
+  assert.deepEqual(posts(start, view([b], [later])), [rawKey(later)]);
+  assert.deepEqual(posts(start, view([sample(582, 'demo-1017')])), [key(sample(582, 'demo-1017'))]);
+  for (const name of ['Demo (1017)', 'Demo (snapshot unspecified)', 'Demo 1214', 'Other/Demo']) {
+    const raw = sample(580, name);
+    raw[5] = null;
+    assert.deepEqual(posts(view([], [raw]), view([b])), [key(b)]);
+  }
+  const conflict = view([], [a], {}, [{ id: 'demo', name: 'Other' }, { id: 'demo-1017', name: 'Demo' }]);
+  assert.deepEqual(posts(conflict, view([b])), [key(b)]);
+});
+
+test('RoboMME only moves a reviewed author credit when all 20 measurements and remaining fields agree', () => {
+  const a = robot('Code-as-Memory (Ryu et al.)'), b = robot('Code-as-Memory');
+  const start = view([], [a]), end = view([], [b]);
+  assert.deepEqual(posts(start, end), []);
+  const state = ledger([robomme, '~' + a[1], null, null, first]);
+  updateLedger(state, start, end, day);
+  assert.deepEqual(state.rows.at(-1), [robomme, '~' + b[1], null, null, first]);
+  const other = robot('Code-as-Memory (Other et al.)');
+  for (const alternatives of [[other], [a, other], [a, a], [robot('Code-as-Memory (1017)')]])
+    assert.deepEqual(posts(view([], alternatives), end), [rawKey(b)]);
+  for (const alternatives of [[b, b], [b, a], [b, other]])
+    assert(posts(start, view([], alternatives)).includes(rawKey(b)));
+  for (const [n, value] of [[2, 'high'], [3, 'different'], [4, 99], [5, day], [6, 31], [8, null],
+    [8, { ...(b[8] as object), part7: 99 }], [9, { open: true }]] as const) {
+    const changed = [...b] as Row;
+    (changed as unknown[])[n] = value;
+    assert.deepEqual(posts(start, view([], [changed])), [rawKey(changed)]);
+  }
+  const y = robot('SimpleMemVLA (Yin et al.)'), z = robot('SimpleMemVLA');
+  const d = structuredClone(y), e = structuredClone(z);
+  d[4] = e[4] = 79.83;
+  assert.deepEqual(posts(view([], [y, d]), view([], [z, e])), [rawKey(z)]);
+});
+
+test('published sources stay outside both transfer and new-post counts', () => {
+  const facts = { sources: { paper: { published: '2026-10-01' } } };
+  const a = sample(581), b = sample(582);
+  const historical = structuredClone(a);
+  historical[9] = { source: 'paper', open: true };
+  assert.deepEqual(posts(view([historical], [], facts), view([b])), [key(b)]);
+  const after = structuredClone(b);
+  after[9] = { source: 'paper', open: true };
+  const state = ledger([anpi, a[1], a[2], a[3], first]);
+  updateLedger(state, view([a]), view([after], [], facts), day);
+  assert.equal(state.rows.length, 1);
+  assert.deepEqual(posts(view([a, historical], [], facts), view([b])), []);
+});
+
+test('backfill skips only a verified reversal to the immediate parent rows after a branch interleaves', () => {
+  const a = sample(580), b = sample(582);
+  const start = view([a]), end = view([b]);
+  const data = ledger();
+  updateLedger(data, start, end, day);
+  assert.deepEqual(updateLedger(data, end, start, day, start.annotated).rows, []);
+  updateLedger(data, start, end, day);
+  assert.deepEqual(data.rows, []);
+  assert.deepEqual(updateLedger(ledger(), end, start, day).rows, [key(a)]);
+  assert.deepEqual(updateLedger(ledger(), end, start, day, view([sample(579)]).annotated).rows, [key(a)]);
+});
