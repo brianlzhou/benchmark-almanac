@@ -20,6 +20,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
 import { readScores, writeScores } from './lib/scores.ts';
 import { scoreValues } from './lib/score-precision.ts';
+import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
 import { withoutNonModels } from './lib/not-models.ts';
 import { makeResolver } from './lib/models.ts';
@@ -222,6 +223,7 @@ function readsStaticToday(id: string, retrieved: string | undefined): boolean {
 const dir = join(ROOT, 'scripts', 'leaderboards');
 const files = readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'types.ts');
 let failed = 0;
+const paused = new Set(Object.keys(store.boards).filter((id) => pausedBoard(store.boards[id])));
 const seen = new Set<string>();
 for (const f of files) {
   let board: Leaderboard | undefined;
@@ -239,6 +241,15 @@ for (const f of files) {
     continue;
   }
   seen.add(board.benchmark).add(f.replace(/\.ts$/, ''));
+  // Register the importer first. Skip even the metadata refresh and offline rematch
+  // so a pause preserves the entire last read, including any earlier failure.
+  if (pausedBoard(board) || paused.has(board.benchmark)) {
+    const file = f.replace(/\.ts$/, '');
+    paused.add(board.benchmark).add(file);
+    if (!only || only.includes(board.benchmark) || only.includes(file))
+      console.log(`  ${board.benchmark}: paused pending permission for automated reads`);
+    continue;
+  }
   // who runs a board is the importer's own fact, so every run refreshes it, also for boards it does not read
   const kept = store.boards[board.benchmark];
   if (!dry && kept) {
@@ -383,11 +394,14 @@ if (unknown.length) {
   process.exit(1);
 }
 
+// An explicit request containing only paused boards must not advance the store date.
+if (only?.length && only.every((id) => paused.has(id))) process.exit(0);
+
 if (!dry) {
   // on a full run, a board whose importer file is gone loses its rows
   if (!only)
     for (const id of Object.keys(store.boards))
-      if (!seen.has(id)) {
+      if (!seen.has(id) && !pausedBoard(store.boards[id])) {
         console.log(`  ${id}: no importer any more, rows removed`);
         delete store.boards[id];
       }
@@ -396,10 +410,11 @@ if (!dry) {
   store.retrieved = today();
   store.columns = COLUMNS;
   // rows kept from a board that failed may predate the cost and tokens columns
-  store.rows = store.rows.map((r) => [...r.slice(0, 6), r[6] ?? null, r[7] ?? null, ...(r[9] ? [r[8] ?? null, r[9]] : r[8] ? [r[8]] : [])] as Row);
-  store.rows.sort((a, b) => a[0].localeCompare(b[0]) || (a[5] ?? '').localeCompare(b[5] ?? '') || a[1].localeCompare(b[1]));
+  store.rows = store.rows.map((r) => paused.has(r[0]) ? r : [...r.slice(0, 6), r[6] ?? null, r[7] ?? null, ...(r[9] ? [r[8] ?? null, r[9]] : r[8] ? [r[8]] : [])] as Row);
+  // Preserve the published row order within paused boards, including later manual matches.
+  store.rows.sort((a, b) => a[0].localeCompare(b[0]) || (paused.has(a[0]) ? 0 : (a[5] ?? '').localeCompare(b[5] ?? '') || a[1].localeCompare(b[1])));
   const others = (store.others ?? []).filter((r) => store.boards[r[0]]);
-  others.sort((a, b) => a[0].localeCompare(b[0]) || b[4] - a[4] || a[1].localeCompare(b[1]));
+  others.sort((a, b) => a[0].localeCompare(b[0]) || (paused.has(a[0]) ? 0 : b[4] - a[4] || a[1].localeCompare(b[1])));
   const boards = Object.fromEntries(Object.entries(store.boards).sort(([a], [b]) => a.localeCompare(b)));
   // the field watch's two files: what each feed publishes, and what to review
   const sortKeys = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([id]) => store.boards[id]).sort(([a], [b]) => a.localeCompare(b)));

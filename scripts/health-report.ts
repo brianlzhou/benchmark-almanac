@@ -9,23 +9,25 @@
 // usage: node scripts/health-report.ts [out.md]
 import { existsSync, writeFileSync } from 'node:fs';
 import { dataPath, readJson, today } from './lib/util.ts';
+import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { nameKey } from '../src/lib/tasks.ts';
 
 const opt = <T>(path: string, fallback: T): T => (existsSync(path) ? readJson<T>(path) : fallback);
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const now = today();
 
-type Board = { url?: string; retrieved?: string; local?: true; failed?: { date: string; error: string } };
+type Board = { url?: string; feed?: string; retrieved?: string; local?: true; failed?: { date: string; error: string } };
 const lb = readJson<{ boards: Record<string, Board>; unread?: Record<string, { since: string; date: string; error: string }> }>(dataPath('scores', 'leaderboards.json'));
 // importers that have failed every read, so their boards have no facts and no `failed` record (listed from 2026-11-23)
 const unread = Object.entries(lb.unread ?? {}).sort((a, b) => a[1].since.localeCompare(b[1].since) || a[0].localeCompare(b[0]));
+const paused = Object.entries(lb.boards).filter(([, b]) => pausedBoard(b));
 const failing = Object.entries(lb.boards)
-  .filter(([, b]) => b.failed)
+  .filter(([, b]) => b.failed && !pausedBoard(b))
   .map(([id, b]) => ({ id, since: b.retrieved ?? '', error: b.failed!.error, url: b.url ?? '' }))
   .sort((a, b) => a.since.localeCompare(b.since));
 // the GitHub sync skips these, so a stale one means the maintainer's computer hasn't run its daily read
 const staleLocal = Object.entries(lb.boards)
-  .filter(([, b]) => b.local && !b.failed && b.retrieved && days(b.retrieved, now) >= 3)
+  .filter(([, b]) => b.local && !pausedBoard(b) && !b.failed && b.retrieved && days(b.retrieved, now) >= 3)
   .sort((a, b) => (a[1].retrieved ?? '').localeCompare(b[1].retrieved ?? ''));
 
 const review = opt<{ boards: Record<string, { field: string; kind: string; why: string }[]> }>(dataPath('scores', 'field-review.json'), { boards: {} }).boards;
@@ -65,11 +67,17 @@ const broken = Object.entries(links).filter(([, r]) => r.ok === false && r.statu
 const out: string[] = [];
 out.push(`This issue is rewritten by the daily sync. Last update: ${now}.`, '');
 out.push(`## Importers that failed (${failing.length})`, '');
-if (!failing.length) out.push('Every board read cleanly.', '');
+if (!failing.length) out.push('No active importer has a recorded failure.', '');
 else {
   out.push('A board keeps its last rows when its importer fails. One failing for three days or more needs a fix in `scripts/leaderboards/`. After seven days its page says the scores are no longer updated automatically.', '');
   out.push('| Board | Last good read | Days | Error |', '|---|---|---|---|');
   for (const f of failing) out.push(`| [${f.id}](${f.url}) | ${f.since || 'never'} | ${f.since ? days(f.since, now) : ''} | ${f.error.replace(/\|/g, '/').slice(0, 120)} |`);
+  out.push('');
+}
+if (paused.length) {
+  out.push(`## Automated reads paused (${paused.length})`, '');
+  out.push('We kept the last scores while we check permission for automated reads. Review earlier failures separately before resuming.', '');
+  for (const [id, b] of paused) out.push(`- [${id}](${b.url}): last read ${b.retrieved}${b.failed ? `, last failure ${b.failed.date} (` + b.failed.error.slice(0, 120) + ')' : ''}`);
   out.push('');
 }
 if (unread.length) {

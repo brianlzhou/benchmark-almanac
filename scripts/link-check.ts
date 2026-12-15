@@ -18,6 +18,7 @@
 //                 recheck the catalog a slice at a time, so the file changes a little each day, not all at once.
 //   --dry         print what would be checked and stop
 import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
+import { pausedURL } from '../src/lib/source-pauses.ts';
 import { dirname } from 'node:path';
 import { dataPath, readJson, today } from './lib/util.ts';
 
@@ -63,6 +64,13 @@ const results: Record<string, Result> = {};
 for (const u of urls) if (old[u]) results[u] = old[u];
 
 let todo = urls.filter((u) => !fresh(u) && (!onlyHosts || onlyHosts.includes(hostOf(u))) && (!failedOnly || (!!old[u] && old[u].ok !== true)));
+// Keep prior results and their original check dates. Paused URLs consume no daily slots.
+const selected = todo.length;
+todo = todo.filter((u) => !pausedURL(u) && !pausedURL(old[u]?.final));
+if (selected > todo.length) {
+  console.log(`  ${selected - todo.length} links paused pending permission for automated reads.`);
+  if (!todo.length) process.exit(0);
+}
 // the sort is stable, so links checked on the same day keep their alphabetical order
 if (oldest > 0) todo = todo.sort((a, b) => (old[a]?.at ?? '').localeCompare(old[b]?.at ?? '')).slice(0, oldest);
 const byHost = new Map<string, string[]>();
