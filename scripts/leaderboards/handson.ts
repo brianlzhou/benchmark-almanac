@@ -8,6 +8,10 @@ const FEED = 'https://llltttwww.github.io/HandsOn-website/assets/leaderboard.jso
 
 interface HandsOnModel {
   model: string;
+  core_trials?: number | null;
+  transfer_trials?: number | null;
+  core_successes?: number | null;
+  transfer_successes?: number | null;
   core_percent?: number | null;
   transfer_percent?: number | null;
   overall_percent?: number | null;
@@ -29,6 +33,12 @@ const board: Leaderboard = {
   parts: {
     core_50: { name: 'Core-50', group: 'Suite' },
     transfer_16: { name: 'Transfer-16', group: 'Suite' },
+  },
+  stats: {
+    coreTrials: { name: 'Core-50 trials', unit: 'count' },
+    coreSuccesses: { name: 'Core-50 successes', unit: 'count' },
+    transferTrials: { name: 'Transfer-16 trials', unit: 'count' },
+    transferSuccesses: { name: 'Transfer-16 successes', unit: 'count' },
   },
   async fetch() {
     const data = await fetchJson<{ models?: HandsOnModel[] }>(FEED);
@@ -52,6 +62,19 @@ const board: Leaderboard = {
       const metrics: Record<string, number> = {};
       if (typeof m.core_percent === 'number') metrics.core_50 = round(m.core_percent);
       if (typeof m.transfer_percent === 'number') metrics.transfer_16 = round(m.transfer_percent);
+      // The headline weights tasks. The two suites can have different trial counts per task.
+      for (const suite of ['core', 'transfer'] as const) {
+        const trials = m[suite === 'core' ? 'core_trials' : 'transfer_trials'];
+        const successes = m[suite === 'core' ? 'core_successes' : 'transfer_successes'];
+        if (trials == null && successes == null) continue;
+        if (typeof trials !== 'number' || !Number.isSafeInteger(trials) || trials < 1)
+          throw new Error('HandsOn: invalid ' + suite + ' trials');
+        metrics[suite + 'Trials'] = trials;
+        if (successes == null) continue;
+        if (!Number.isSafeInteger(successes) || successes < 0 || successes > trials)
+          throw new Error('HandsOn: invalid ' + suite + ' successes');
+        metrics[suite + 'Successes'] = successes;
+      }
       const ci = m.ci95_percent;
       const date = m.listed_at && /^\d{4}-\d{2}-\d{2}$/.test(m.listed_at) ? m.listed_at : undefined;
       const link = m.links?.report || m.links?.code;

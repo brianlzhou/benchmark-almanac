@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 // ACL Anthology previously wrapped the abstract in a span. Current pages use
 // paragraphs inside a nested div. Bound both searches to the abstract card.
 function attr(tag: string, name: string): string | undefined {
@@ -63,4 +65,36 @@ export function aclAbstract(html: string): { title: string; abstract: string } |
       return;
     }
   }
+}
+
+// Page 1 of each ACL PDF shows the word boundaries in WMT21 and the four missing names in ∞Bench.
+// ACL has no revision ID. Match the complete cleaned excerpt and preserve its original scope.
+const reviewedExcerpts: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  '2021.wmt-1.1:01c576c6c4f6f9b6246ae22bc224504e216d6e8e222f6f72570172d59f291b94': {
+    'newstranslation': 'news translation',
+    'low-resourcetranslation': 'low-resource translation',
+    'thetriangular': 'the triangular',
+    'automaticpost-editing': 'automatic post-editing',
+    'Con-ference': 'Conference',
+    '2021.In': '2021. In',
+    'tobuild': 'to build',
+    'of10': 'of 10',
+    'setsconsisting': 'sets consisting',
+    'taskwas': 'task was',
+    'toprobe': 'to probe',
+  },
+  '2024.acl-long.814:b374bcf5cd8a334f214fd7e998c05e55e6f49c6e86bb330a18db51ddf18535c4': {
+    'we propose ,': 'we propose ∞Bench,',
+    '100K tokens. comprises': '100K tokens. ∞Bench comprises',
+    'The tasks in are': 'The tasks in ∞Bench are',
+    'Based on ,': 'Based on ∞Bench,',
+  },
+};
+
+export function renderAclAbstract(id: string, text: string): string {
+  const hash = createHash('sha256').update(text).digest('hex');
+  const rule = reviewedExcerpts[id + ':' + hash];
+  if (!rule) return text;
+  for (const [token, spelling] of Object.entries(rule)) text = text.replace(token, spelling);
+  return text;
 }
