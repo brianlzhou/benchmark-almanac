@@ -121,6 +121,8 @@ export interface Site {
   org: string;
   records: number;
   rootRecords?: number;
+  /** On note.com each account has its own maker and publication history. */
+  accounts?: Map<string, Site>;
 }
 
 export interface CatalogRecord {
@@ -156,19 +158,34 @@ export function buildCatalogSites(
   const hostLatest = new Map<string, string>();
   const rootOrgs = new Map<string, Map<string, number>>();
   const rootCount = new Map<string, number>();
+  const accounts = new Map<string, Site>();
 
   for (const b of registry) {
     const hosts = new Set<string>();
+    const authors = new Set<string>();
     for (const [kind, v] of Object.entries(b.links ?? {}))
       for (const u of ([] as unknown[]).concat(kind === 'paper' || kind === 'repo' || kind === 'dataset' ? [] : v)) {
         if (typeof u !== 'string') continue;
         try {
-          const h = new URL(u).hostname.toLowerCase().replace(/^www\./, '');
+          const page = new URL(u);
+          const h = page.hostname.toLowerCase().replace(/^www\./, '');
+          if (h === 'note.com') {
+            const author = noteAuthor(page.pathname);
+            if (!author || !b.org) continue;
+            authors.add(author);
+          }
           if (!SKIP_HOSTS.test(h)) hosts.add(h);
         } catch {
           // a malformed link names no site
         }
       }
+    if (b.org) for (const author of authors) {
+      const existing = accounts.get(author);
+      if (existing) {
+        existing.records++;
+        if (existing.org !== b.org) existing.org = '';
+      } else accounts.set(author, { host: 'note.com', org: b.org, records: 1 });
+    }
     const roots = new Set<string>();
     for (const h of hosts) {
       const orgs = hostOrgs.get(h) ?? new Map<string, number>();
@@ -177,7 +194,7 @@ export function buildCatalogSites(
       const rel = (b.released ?? '').slice(0, 7);
       if (rel > (hostLatest.get(h) ?? '')) hostLatest.set(h, rel);
       const r = rootDomain(h);
-      if (!SKIP_HOSTS.test(r)) roots.add(r);
+      if (h !== 'atlas.village.dev' && !SKIP_HOSTS.test(r)) roots.add(r);
     }
     for (const r of roots) {
       rootCount.set(r, (rootCount.get(r) ?? 0) + 1);
@@ -202,7 +219,7 @@ export function buildCatalogSites(
   // Root-domain promotion: when a subdomain has >= 2 records, also watch its registrable root domain.
   for (const [host, orgs] of hostOrgs) {
     const records = sum(orgs);
-    if (records < 2) continue;
+    if (records < 2 || host === 'atlas.village.dev') continue;
     const root = rootDomain(host);
     if (root === host || SKIP_HOSTS.test(root) || byHost.has(root)) continue;
     const direct = sum(hostOrgs.get(root));
@@ -225,6 +242,12 @@ export function buildCatalogSites(
       byHost.set(host, { host, org: seed.org, records: direct, rootRecords: Math.max(direct, rootRecords) });
     }
   }
+
+  const notes = byHost.get('note.com');
+  if (notes) notes.accounts = accounts;
+  // A link from a catalog entry to this directory does not identify the maker of its other entries.
+  const atlas = byHost.get('atlas.village.dev');
+  if (atlas) atlas.org = '';
 
   return [...byHost.values()].sort((a, b) => (b.rootRecords ?? b.records) - (a.rootRecords ?? a.records) || b.records - a.records || a.host.localeCompare(b.host));
 }
@@ -323,16 +346,36 @@ const sameSite = (u: string, host: string) => {
     return false;
   }
 };
+const noteAuthor = (path: string) => path.match(/^\/([\w-]+)\/n\/[\w-]+\/?$/)?.[1];
+
+/** Limit shared publishing sites to accounts whose owner the catalog identifies. */
+export function siteForPage(site: Site, url: string): Site | undefined {
+  if (!site.accounts) return site;
+  if (!URL.canParse(url)) return;
+  const page = new URL(url);
+  if (page.hostname.replace(/^www\./, '') !== site.host) return;
+  const author = noteAuthor(page.pathname);
+  const account = author && site.accounts.get(author);
+  return account && account.org ? account : undefined;
+}
+
 /** Ranks a page address: benchmark-like first, then posts. Zero means not worth opening. */
 export function pageRank(url: string): number {
   const p = pathOf(url);
   if (!p || p === '/' || SKIP_PATH.test(p)) return 0;
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  const path = p.split('?')[0];
+  if (host === '21st.dev' && /^\/@[^/]+\/(?:templates|components)(?:\/|$)/i.test(path)) return 0;
+  if (host === 'atlas.village.dev' && /^\/models(?:\/|$)/.test(path)) return 0;
+  if (host === 'note.com' && noteAuthor(path)) return 1;
   const slug = p.split('/').filter(Boolean).pop() ?? '';
   // a page under /benchmarks/ or /leaderboard/ counts like one whose own name says so (vals.ai/benchmarks/a2j)
   if (BENCH_PATH.test(p.split('?')[0])) return 2;
   if (POST_PATH.test(p) || /-/.test(slug)) return 1;
   return 0;
 }
+
+const description = (html: string) => decode((html.match(/<meta[^>]+(?:name="description"|property="og:description")[^>]+content="([^"]+)"/i) ?? [])[1] ?? '');
 
 /** What one page launches, if anything: the names it introduces, or a benchmark its title names. */
 export function pageFinds(html: string, url: string): { names: string[]; introduced: boolean; title: string; text: string } {
@@ -347,6 +390,19 @@ export function pageFinds(html: string, url: string): { names: string[]; introdu
   const head = title.split(/\s+[|·•›»–—-]\s+/)[0].trim();
   // (a heading runs into the paragraph under it once tags are gone: "Introducing AutoCAD Bench A 50-task benchmark")
   const clean = (n: string) => n.replace(LEAD_WORDS, '').replace(PAGE_SUFFIX, '').replace(/\s+(?:A|An|The)$/, '').trim();
+  // Speko publishes an individual result page under the board for each model.
+  const path = pathOf(url).split('?')[0];
+  const host = path ? new URL(url).hostname.replace(/^www\./, '') : '';
+  if (host === 'speko.com' && /^\/benchmarks\/(?:llm|stt|tts|s2s)\/[^/]+\/?$/.test(path)) {
+    const about = description(html);
+    if (/\bon the public Speko [\w-]+ benchmark:/i.test(about) && !/\b(?:introducing|new protocol|revised scoring)\b/i.test(head))
+      return { names: [], introduced: false, title: head, text };
+  }
+  // The title of a Village leaderboard includes the track, often after a colon.
+  if (host === 'atlas.village.dev' && /^\/benchmarks\/[^/]+\/?$/.test(path) && /\s+leaderboard$/i.test(head)) {
+    const name = clean(head);
+    if (name && !GENERIC_NAME.test(name)) return { names: [name], introduced: false, title: head, text };
+  }
   // an explainer or a guide is not a launch, and a whole sentence is not a name
   if (EXPLAINER.test(head)) return { names: [], introduced: false, title: head, text };
   const slug = key(pathOf(url).split('/').filter(Boolean).pop() ?? '');
@@ -436,6 +492,7 @@ export function selectFreshEntries(
  * its address is a benchmark's own page (Markov's third benchmark, Clash Royale Bench, sat one point under the bar).
  */
 export function siteAttribution(site: Site, entryUrl: string, introduced: boolean, rank: number): { curated: { source: string; url: string } } | { feed: string } {
+  if (site.host === 'atlas.village.dev') return { feed: 'Village LLM Atlas' };
   const records = site.rootRecords ?? site.records;
   return ((introduced || rank === 2) && records >= 3) || (introduced && rank === 2 && records >= 2)
     ? { curated: { source: `${site.org} site`, url: entryUrl } }
@@ -568,16 +625,19 @@ export async function sites(r: Reader) {
     }
     r.read(entries.length);
     const name = `site:${site.host}`;
-    const sel = selectFreshEntries(entries, site.host, robots, FROM, seen[name]);
+    const eligible = site.accounts ? entries.filter((entry) => siteForPage(site, entry.url)) : entries;
+    const sel = selectFreshEntries(eligible, site.host, robots, FROM, seen[name]);
     if (sel.isBaseline) baselines++;
     if (sel.ids?.length) r.remember(name, sel.ids);
     let n = 0;
     for (const entry of sel.fresh) {
       const rank = pageRank(entry.url);
       if (!rank) continue;
+      const publisher = siteForPage(site, entry.url);
+      if (!publisher) continue;
       n++;
       if (wasOpened.has(openedKey(entry))) skippedOpened++;
-      else pending.push({ site, entry, rank, robots });
+      else pending.push({ site: publisher, entry, rank, robots });
     }
     stats.push(`${site.host}\t${how}\t${sel.entries.length} pages\t${sel.mode}\t${n} new\t${Date.now() - t0} ms`);
     if (process.env.SITES_DEBUG) listed.push(...sel.entries.map((e) => `${site.host}\t${sel.mode}\t${e.url}`));
@@ -628,8 +688,10 @@ export async function sites(r: Reader) {
   function found(site: Site, entry: Entry, html: string, rank: number) {
     const f = pageFinds(html, entry.url);
     // a post about problems in a benchmark we catalog, judged on its title, its summary line and its opening
-    const about = decode((html.match(/<meta[^>]+(?:name="description"|property="og:description")[^>]+content="([^"]+)"/i) ?? [])[1] ?? '');
-    const audit = noteAudit({ title: f.title, text: `${about} ${f.text.slice(0, AUDIT_CHARS)}`, url: entry.url, source: `${site.org} site`, date: entry.date?.slice(0, 10) });
+    const about = description(html);
+    const how = siteAttribution(site, entry.url, f.introduced, rank);
+    const source = 'curated' in how ? how.curated.source : how.feed;
+    const audit = noteAudit({ title: f.title, text: `${about} ${f.text.slice(0, AUDIT_CHARS)}`, url: entry.url, source, date: entry.date?.slice(0, 10) });
     // an audit says who released the benchmark it examines ("Mercor recently released CoworkerBench"), which reads
     // like a launch by the auditor: a second benchmark of that name from another maker
     if (audit) f.names = f.names.filter((n) => !knownId(n));
@@ -639,14 +701,13 @@ export async function sites(r: Reader) {
     for (const nm of f.names.filter((n) => n.length <= 60)) {
       // a launch or dedicated benchmark page on the site of a maker with three or more cataloged benchmarks is the
       // maker's own word, like a lab's launch post. Anything else waits on the watch list for a second source.
-      const how = siteAttribution(site, entry.url, f.introduced, rank);
       r.add(
         {
           key: key(nm),
           name: nm,
           title: f.title || nm,
           url: entry.url,
-          org: site.org,
+          org: site.org || undefined,
           repo: repo && key(repo.split('/').pop() ?? '').includes(key(nm).slice(0, 6)) ? repo : undefined,
           introduced: f.introduced,
           stageA: f.introduced ? 6 : 5,

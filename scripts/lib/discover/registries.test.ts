@@ -34,6 +34,11 @@ test('parseHfSpaces filters aggregators and low-like spaces, keeps known orgs, a
   );
 });
 
+test('copied general Spaces stay out without dropping specialized leaderboards', () => {
+  const ids = ['gsaivinay/open_llm_leaderboard', 'huggingface-projects/Leaderboard-Restart', 'Icelandic-LLM/Icelandic_LLM_Leaderboard'];
+  assert.deepEqual(parseHfSpaces(ids.map((id) => ({ id, likes: 100 }))).map((s) => s.id), [ids[2]]);
+});
+
 test('parseEuroEvalConfig extracts dataset id, pretty name, and HF dataset id', () => {
   const py = `
 SCALA_DA_CONFIG = DatasetConfig(

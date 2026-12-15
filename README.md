@@ -82,8 +82,8 @@ mix across versions.
 | Workflow | When | What it does |
 | --- | --- | --- |
 | `check.yml` | Every pull request and every push to `main` | Runs the data check, the type check, the tests and the build. |
-| `discover.yml` | Daily, 10:30 UTC | Runs the discovery job and keeps one pull request open with the new queue. |
-| `sync.yml` | Daily, 12:00 UTC | Syncs Epoch AI, the leaderboards, GitHub facts and new abstracts, checks and builds, and keeps one pull request open with the changes. |
+| `discover.yml` | Every six hours at minute 41 UTC | Updates the benchmark, audit and model queues. The job opens a pull request and attempts to merge it. |
+| `sync.yml` | 03:23 and 15:23 UTC | Syncs Epoch AI, the leaderboards, GitHub facts and new abstracts. After checks and the build pass, the job opens a pull request and attempts to merge it. |
 | `indexnow.yml` | Vercel finishes a production deploy of `main` | Sends the pages that the deploy changed to IndexNow, so Bing and the other IndexNow search engines crawl them soon. The build finds those pages by comparing each page's text with the live site's (`scripts/lib/indexnow.ts`). |
 | `submission.yml` | A benchmark submission issue opens or changes | Replies to the issue and labels it. |
 | `tasks.yml` | Only when run by hand | Keeps up to a chosen number of Contribute-page tasks open as "good first issue" issues. It never opens a second issue for a task, never reopens a closed one, and closes an issue once the data has the answer. |
