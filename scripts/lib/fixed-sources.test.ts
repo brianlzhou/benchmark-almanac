@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { boardLabel, citationLabel, fixedSource, fixedTitle } from '../../src/lib/fixed-sources.ts';
+import { boardLabel, citationLabel, fixedSource, fixedTitle, namedSource } from '../../src/lib/fixed-sources.ts';
 
 const axis = 'spatial-agent-index';
 const article = 'https://www.axisspatial.com/blog/same-model-different-harness';
@@ -54,4 +54,32 @@ test('credits use the benchmark name with one article', () => {
   assert.equal(fixedTitle('The BabyLM Challenge', 'report'), 'the BabyLM Challenge report');
   assert.equal(fixedTitle('PrediBench', 'report'), 'the PrediBench report');
   assert.equal(fixedTitle('IFScale', 'paper'), 'the IFScale paper');
+});
+
+test('a named report keeps its publisher and independent catalog citation', () => {
+  const id = 'ade-bench';
+  const board = fixed('https://github.com/laude-institute/harbor/tree/main/adapters/adebench');
+  const source = fixedSource(id, board);
+  assert.equal(source, 'report');
+  assert.deepEqual(namedSource('Harbor', source), {
+    title: 'Harbor’s report', short: 'Harbor report', preposition: 'in', location: 'in Harbor’s report',
+  });
+  assert.equal(namedSource('Harbor', undefined)?.location, 'on Harbor’s leaderboard');
+  assert.equal(namedSource(undefined, source), undefined);
+  assert.equal(namedSource('Harbor', 'paper')?.title, 'Harbor’s leaderboard');
+  assert.equal(citationLabel(id, 'https://www.getdbt.com/blog/ade-bench-dbt-data-benchmarking'), 'Report');
+  assert.equal(citationLabel(id, paper), 'Paper');
+  assert.equal(fixedSource(id, fixed(paper)), 'paper');
+  assert.equal(fixedSource(id, { url: board.url }), undefined);
+});
+
+test('a conference poster and a methods page describe the benchmark separately from the results', () => {
+  const poster = 'https://neurips.cc/virtual/2026/poster/139365';
+  const methods = 'https://research.meta.ai/static/muse-spark-1-3-multimodal-evaluation-methodology';
+  assert.equal(citationLabel('clawbenchpro', poster), 'Poster');
+  assert.equal(citationLabel('clawbenchpro', 'https://github.com/Herrieson/nanoclaw'), 'Report');
+  assert.equal(citationLabel('agentic-if-index', methods), 'Methodology');
+  assert.equal(citationLabel('agentic-if-index', poster), 'Paper');
+  assert.equal(fixedSource('clawbenchpro', fixed(poster)), 'paper');
+  assert.equal(citationLabel('deepseek-rnd-coding-benchmark', 'https://arxiv.org/abs/2606.19348'), 'Paper');
 });

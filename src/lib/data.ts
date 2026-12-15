@@ -2,7 +2,7 @@
 // A broken reference (a card naming a model that is not in models.json) fails the build.
 
 import { pausedBoard } from './source-pauses.ts';
-import { fixedSource } from './fixed-sources.ts';
+import { fixedSource, namedSource } from './fixed-sources.ts';
 import { citationsByBenchmark, type CardCitation } from './card-citations.ts';
 import { measureTablesFor } from './measure-table-data.ts';
 import { matchesCatalogPaper, taskScoreSource } from './measure-tables.ts';
@@ -413,8 +413,9 @@ export function sourceLabel(x: Pick<Score, 'source' | 'via' | 'from'> & Partial<
     // a board that adds another source's runs names the source of each run (scripts/lib/boards/kaggle.ts)
     const other = x.info?.source ? board?.sources?.[x.info.source] : undefined;
     if (other) return `${other.name} run`;
-    if (board?.host) return `${board.host} leaderboard`;
     const fixed = fixedSource(x.benchmark ?? '', board);
+    const named = namedSource(board?.host, fixed);
+    if (named) return named.short;
     if (fixed) return `Benchmark ${fixed}`;
     return 'Official leaderboard';
   }
