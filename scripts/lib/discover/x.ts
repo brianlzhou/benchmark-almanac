@@ -5,13 +5,15 @@
 //
 // It runs only where Grok Build is installed and signed in (a maintainer's computer), not in GitHub Actions. A scan
 // is one short Grok run for each search part and each day of the window, a few at a time (see xSlices). Grok
-// answers in JSON against a schema. Grok makes up post URLs, so every post is checked on FxTwitter's public mirror
-// and every other link is fetched before it counts. The finds go to the review queue like any other feed.
+// may invent post URLs and like counts. Use a separate page that names the benchmark as the review source.
+// The mirror disallows automated access. This reader never verifies a post or assigns engagement credit.
 import { execFile } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { text as visibleText } from '../html.ts';
+import { pausedURL } from '../../../src/lib/source-pauses.ts';
 import { key } from '../util.ts';
 import { FROM, TODAY, GENERAL, NICHE, arxivId, githubRepo, seen, type Reader } from './core.ts';
 
@@ -110,21 +112,21 @@ async function pool<T, R>(items: T[], n: number, stopAt: number, fn: (item: T) =
   return out;
 }
 
-/** What FxTwitter's public mirror says about one post. */
-export interface XPost {
-  url: string;
-  created_at: string;
-  likes: number;
-  text: string;
-  author: { screen_name: string };
+// Exclude X and its shortener even when a proposed URL uses a subdomain or a trailing dot.
+function projectLink(raw: unknown): raw is string {
+  if (typeof raw !== 'string' || !URL.canParse(raw)) return false;
+  const u = new URL(raw);
+  const host = u.hostname.toLowerCase().replace(/\.+$/, '');
+  return /^https?:$/.test(u.protocol) && !u.username && !u.password && !u.port &&
+    !/(?:^|\.)(?:x\.com|twitter\.com|t\.co|fxtwitter\.com|vxtwitter\.com|localhost|local|internal)$/.test(host) &&
+    /\.[a-z][a-z0-9-]+$/.test(host) && !pausedURL(raw);
 }
 
-/** Lowercase letters and digits only, for finding a benchmark's name in a page. */
-const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const flat = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 /** The non-X links written in a post's text. */
 export const postLinks = (text: string) =>
-  [...new Set((text.match(/https?:\/\/[^\s<>"')\]]+/g) ?? []).map((u) => u.replace(/[.,;:!?]+$/, '')))].filter((u) => !/^https?:\/\/(?:[\w-]+\.)?(?:x|twitter)\.com\b|t\.co\//.test(u));
+  [...new Set((text.match(/https?:\/\/[^\s<>"')\]]+/g) ?? []).map((u) => u.replace(/[.,;:!?]+$/, '')))].filter(projectLink);
 
 /** The top-level JSON objects in a string, in order, skipping text that does not parse. */
 export function jsonObjects(s: string): unknown[] {
@@ -162,34 +164,35 @@ export function xLaunches(stdout: string): XLaunch[] {
   const byPost = new Map<string, XLaunch>();
   for (const a of answers)
     for (const l of Array.isArray(a?.launches) ? a.launches : [])
-      if (l?.name && typeof l.post_url === 'string' && /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/\d+/.test(l.post_url))
+      if (typeof l?.name === 'string' && l.name.trim() && typeof l.post_url === 'string' && /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/\d+/.test(l.post_url))
         byPost.set(l.post_url, {
           ...l,
-          links: [...new Set((Array.isArray(l.links) ? l.links : []).filter((u) => typeof u === 'string' && /^https?:\/\//.test(u) && !/^https?:\/\/(?:[\w-]+\.)?(?:x|twitter)\.com\b|t\.co\//.test(u)))],
+          links: [...new Set((Array.isArray(l.links) ? l.links : []).filter(projectLink))],
         });
   return [...byPost.values()];
 }
 
-/**
- * The post on FxTwitter's public mirror (api.fxtwitter.com), which reads X without X's paid API. `null` when the
- * mirror says the post does not exist, which is how a URL Grok made up shows, and `undefined` when the mirror did
- * not answer.
- */
-async function fxPost(r: Reader, postUrl: string): Promise<XPost | null | undefined> {
-  const m = postUrl.match(/^https:\/\/(?:x|twitter)\.com\/(\w+)\/status\/(\d+)/);
-  if (!m) return null;
-  try {
-    const res = await r.request(`https://api.fxtwitter.com/${m[1]}/status/${m[2]}`, { timeout: 20_000 });
-    return ((await res.json()) as { tweet?: XPost }).tweet ?? null;
-  } catch (e) {
-    return /HTTP 404\b/.test((e as Error).message ?? '') ? null : undefined;
+// Only project links can support a lead. A provider's search answer is never the evidence.
+export async function verifiedLaunchLinks(r: Pick<Reader, 'text'>, launch: XLaunch): Promise<string[]> {
+  const name = flat(launch.name);
+  if (name.length < 3) return [];
+  const links = [...new Set(launch.links.filter(projectLink))].slice(0, 5);
+  const live: string[] = [];
+  for (const url of links) {
+    try {
+      const page = await r.text(url, { timeout: 20_000, redirect: 'error' });
+      if (flat(visibleText(page)).includes(name)) live.push(url);
+    } catch {
+      // An unavailable page gives no evidence for this lead. Check its other sources.
+    }
   }
+  return live;
 }
 
 // Each Grok run gets 10 minutes. In a test on 2026-11-23, 16 runs for one part and one day took 31 s to 421 s
 // (median about 200 s). Three hit the 420 s limit set then, and two of them were the four-search part, now split.
-// Four run at a time, and no run starts in the last 13 minutes of the reader's 40, which leaves time for the post
-// and link checks. Runs that never start count as failures and are made by the next scan.
+// Four run at a time, and no run starts in the last 13 minutes of the reader's 40, which leaves time for the
+// project link checks. Runs that never start count as failures and are made by the next scan.
 const RUN_SECONDS = 600;
 const AT_ONCE = 4;
 export const X_SECONDS = 2400;
@@ -277,28 +280,12 @@ export async function xGrok(r: Reader) {
       }
   const launches = [...seenNames.values()];
   r.read(launches.length);
-  let madeUp = 0;
   for (const l of launches) {
     // the almanac never uses Artificial Analysis data, so its own benchmarks are not candidates
     if (/artificial\s*analysis|artificialanalysis\.ai/i.test(`${l.org ?? ''} ${l.links.join(' ')}`)) continue;
-    // Grok makes up post URLs (on 2026-11-23 it gave a status ID that never existed for Hyper-Intervention), so the
-    // post counts only when FxTwitter has it, and then its likes and links come from the post itself
-    const post = await fxPost(r, l.post_url);
-    if (post === null) madeUp++;
-    const fromPost = new Set(post ? postLinks(post.text) : []);
-    const links = [...new Set([...fromPost, ...l.links])].slice(0, 5);
-    // A link counts only when it answers, and a link from Grok rather than the post only when its page names the
-    // benchmark. In a test on 2026-11-23 Grok gave arXiv IDs that opened other people's papers.
-    const name = flat(l.name);
-    const live: string[] = [];
-    for (const u of links) {
-      const page = await r.text(u, { timeout: 20_000 }).catch(() => undefined);
-      if (page !== undefined && (fromPost.has(u) || (name.length >= 3 && flat(page).includes(name)))) live.push(u);
-    }
-    if (live.length < links.length) r.note(`${l.name}: dropped ${links.length - live.length} link(s) that did not answer or did not name it`);
-    // with no real post and no link that names it, nothing shows the launch exists
-    if (!post && !live.length) {
-      r.note(`${l.name}: dropped, ${post === null ? 'its post is not on X' : 'FxTwitter did not answer'} and no link names it`);
+    const live = await verifiedLaunchLinks(r, l);
+    if (!live.length) {
+      r.note(`${l.name}: no independent link names this benchmark`);
       continue;
     }
     const repo = live.map((u) => githubRepo(u)).find(Boolean);
@@ -309,12 +296,10 @@ export async function xGrok(r: Reader) {
         key: key(l.name),
         name: l.name,
         title: (l.summary ?? l.name).slice(0, 160),
-        url: site ?? post?.url ?? live[0],
+        url: site ?? live[0],
         org: l.org,
         arxiv: live.map((u) => arxivId(u)).find(Boolean),
         repo,
-        // only a like count FxTwitter read counts, since Grok's counts are as unreliable as its URLs
-        upvotes: post?.likes,
         introduced: true,
         stageA: 5,
         general: GENERAL.test(text),
@@ -323,7 +308,6 @@ export async function xGrok(r: Reader) {
       { feed: 'X (via Grok)' },
     );
   }
-  if (madeUp) r.note(`${madeUp} post URL(s) from Grok are not on X`);
   // a scan with a failed run is a failed scan, so the maintainer's job tries again, but the finds above still count
   if (failed.length) throw new Error(`${failed.length} of ${slices.length} X searches failed`);
 }

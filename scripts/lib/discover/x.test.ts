@@ -1,7 +1,7 @@
 // Tests for reading Grok's X search answer: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { X_SEARCHES, postLinks, xLaunches, xPrompt, xSlices } from './x.ts';
+import { X_SEARCHES, postLinks, verifiedLaunchLinks, xLaunches, xPrompt, xSlices } from './x.ts';
 
 test('makes one run for each part and day, newest first, and skips the runs an earlier scan finished', () => {
   const got = xSlices('2026-11-20', '2026-11-22', ['2026-11-21 launches']);
@@ -52,4 +52,26 @@ test('keeps launches with an X post and drops X links from the source links', ()
   const got = xLaunches(out);
   assert.equal(got.length, 1);
   assert.deepEqual(got[0].links, ['https://www.juliusresearch.ai/blog/deep-finance']);
+});
+
+test('X leads require matching visible evidence without mirror reads, redirects or model-supplied likes', async () => {
+  const requested: string[] = [];
+  const reader = { text: async (url: string, options?: { redirect?: RequestRedirect }) => {
+    requested.push(url);
+    assert.equal(options?.redirect, 'error');
+    if (url.endsWith('/fail')) throw new Error('no reply');
+    if (url.endsWith('/script')) return '<script>Bench Pro</script>Different dataset';
+    return '<h1>Bench-Pro</h1>';
+  } };
+  const launch = {
+    name: 'Bench Pro', post_url: 'https://x.com/author/status/1', date: '2026-12-15', likes: 999999,
+    links: [
+      'https://X.com./author/status/1', 'https://twitter.com/author', 'https://t.co/fake', 'https://api.fxtwitter.com/author/status/1',
+      'https://user@x.com/path', 'https://example.org/fail', 'https://example.org/script', 'https://example.org/real',
+    ],
+  };
+  assert.deepEqual(await verifiedLaunchLinks(reader, launch), ['https://example.org/real']);
+  assert.deepEqual(requested, ['https://example.org/fail', 'https://example.org/script', 'https://example.org/real']);
+  assert.deepEqual(await verifiedLaunchLinks(reader, { ...launch, links: [] }), []);
+  assert.deepEqual(await verifiedLaunchLinks(reader, { ...launch, name: 'Other Bench' }), []);
 });
