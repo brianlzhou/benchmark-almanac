@@ -1,5 +1,6 @@
 // Terminal-Bench 2.0 publishes accuracy, rank, intervals and agent configurations.
 // Its archived rows have no measured cost, tokens or time.
+import { withTerminalComparison } from '../lib/boards/terminal-bench-comparison.ts';
 import type { Leaderboard } from './types.ts';
 import { makeTerminalBench } from '../lib/boards/terminal-bench.ts';
 
@@ -21,4 +22,4 @@ const board: Leaderboard = {
   }),
   chart: undefined,
 };
-export default board;
+export default withTerminalComparison(board);

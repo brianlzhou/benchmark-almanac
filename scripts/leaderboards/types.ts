@@ -71,6 +71,8 @@ export interface LeaderboardRow {
  * test. Pages credit it and name it on each of its rows (scripts/lib/boards/kaggle.ts).
  */
 export interface BoardSource {
+  /** Publication day of a fixed table. Importing its rows later does not make them new posts. */
+  published?: string;
   /** Its name, as pages show it: "Kaggle Benchmarks". */
   name: string;
   /** The page people read. */

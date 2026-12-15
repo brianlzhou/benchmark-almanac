@@ -115,7 +115,7 @@ type Board = {
   /** Columns that hold another of the benchmark's measures: metric key -> measure id (Benchmark.measures). */
   measures?: Record<string, string>;
   /** Other sources whose runs of the same open test the board adds, by the key their rows carry in info.source. */
-  sources?: Record<string, { name: string; url: string; feed: string; terms: string }>;
+  sources?: Record<string, { name: string; url: string; feed: string; terms: string; published?: string }>;
   /** true when GitHub's runners can't read the board, so a maintainer's computer reads it (scripts/lib/local-boards.ts). */
   local?: true;
   failed?: { date: string; error: string };
