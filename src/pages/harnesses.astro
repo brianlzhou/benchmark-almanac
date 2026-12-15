@@ -87,6 +87,7 @@ const boardOptions: Option[] = [
   { value: '', label: 'Any board' },
   { value: 'live', label: 'Live leaderboard', count: evals.filter((e) => e.boardKind === 'live').length },
   { value: 'paper', label: 'Fixed table', count: evals.filter((e) => e.boardKind === 'paper').length },
+  { value: 'comparison', label: 'Descriptive comparison', count: evals.filter((e) => e.boardKind === 'comparison').length },
   { value: 'none', label: 'No board yet', count: evals.filter((e) => e.boardKind === 'none').length },
 ];
 const scopeOptions: Option[] = [
@@ -469,7 +470,11 @@ const FIRST_DIR_ROWS = 150;
                   </td>
                   <td class="muted nowrap">{areaName}</td>
                   <td class="muted nowrap">{SCOPE_LABEL[e.scope]}</td>
-                  <td class="muted nowrap">{boardLabel(e.id, e.boardKind, LEADERBOARDS[e.id])}</td>
+                  <td class="muted nowrap">{
+                    e.boardKind === 'comparison'
+                      ? <a href={`/benchmarks/${e.id}/#measure-tables`}>Comparison</a>
+                      : boardLabel(e.id, e.boardKind, LEADERBOARDS[e.id])
+                  }</td>
                   <td class="r num" data-v={e.distinctHarnesses}>{e.distinctHarnesses || ''}</td>
                   <td class="r num muted" data-v={e.modelCount}>{e.modelCount || ''}</td>
                   <td class="r num nowrap" data-v={spread ?? -1}>

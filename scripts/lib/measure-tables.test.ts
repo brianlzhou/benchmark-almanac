@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
+import { checkHarnessComparison, checkMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
 
 const ok: MeasureTables = {
   demo: [{
@@ -196,4 +196,26 @@ test('paper attribution does not equate unrelated papers, hosts, or items in one
   assert.equal(matchesCatalogPaper('https://github.com/x/y/blob/main/results.md', 'https://github.com/x/y'), false);
   assert.equal(matchesCatalogPaper('https://aclanthology.org/2026.smm4h-1.49/', 'https://aclanthology.org/2026.smm4h-1.49.pdf'), true);
   assert.equal(matchesCatalogPaper('https://arxiv.org/abs/2406.04229', 'https://arxiv.org/pdf/2406.04229v2'), false);
+});
+
+test('named harness participants require a descriptive comparison with distinct registered IDs', () => {
+  const record = { id: 'demo', harnessScope: 'agent-harness', descriptiveHarnesses: ['a', 'b'] };
+  const ids = new Set(['a', 'b']);
+  const tables: MeasureTables = { demo: [{
+    ...ok.demo[0], descriptive: true,
+    columns: [{ name: 'Steps saved', definition: 'Relative reduction', unit: '%', better: null, kind: 'stat' }],
+    rows: [{ label: 'Compared', values: [7] }],
+  }] };
+  checkMeasureTables(tables, new Set(['demo']), new Set());
+  checkHarnessComparison(record, tables, ids, false);
+  for (const v of [[], ['a'], ['a', 'a'], ['a', 'x'], 'a', null]) {
+    assert.throws(() => checkHarnessComparison({ ...record, descriptiveHarnesses: v }, tables, ids, false), /distinct registered/);
+  }
+  for (const wrong of [{}, { demo: [] }, ok]) {
+    assert.throws(() => checkHarnessComparison(record, wrong, ids, false), /descriptive harness/);
+  }
+  assert.throws(() => checkHarnessComparison({ ...record, harnessScope: 'eval-framework' }, tables, ids, false));
+  assert.throws(() => checkHarnessComparison(record, tables, ids, true));
+  tables.demo[0].rows[0].model = 'demo';
+  assert.throws(() => checkHarnessComparison(record, tables, ids, false));
 });

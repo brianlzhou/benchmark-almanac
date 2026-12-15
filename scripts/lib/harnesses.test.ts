@@ -322,3 +322,22 @@ test('db-schema exposes harnesses table, harness_evals view and harness columns'
   assert.ok(harnessEvalsView.sql.includes('from benchmarks'));
   assert.ok(harnessEvalsView.sql.includes('left join scores'));
 });
+
+test('a descriptive comparison identifies both harnesses without inventing results or paired model lifts', () => {
+  const input = synthInput();
+  const before = computeHarnessScorecard(input);
+  const paired = computeSameModelHarnessLifts(input, { canonicalOnly: true });
+  const benchmarks = input.benchmarks.map((b) =>
+    b.id === 'bench-explicit' ? { ...b, descriptiveHarnesses: ['codex', 'claude-code'] } : b);
+  const compared = { ...input, benchmarks };
+  const e = computeAllHarnessEvals(compared).find((b) => b.id === 'bench-explicit')!;
+  assert.equal(e.scope, 'harness-bench');
+  assert.equal(e.boardKind, 'comparison');
+  assert.equal(e.distinctHarnesses, 2);
+  assert.deepEqual(e.canonicalHarnesses.map((h) => h.id), ['claude-code', 'codex']);
+  assert.equal(e.modelCount, 0);
+  assert.equal(e.entryCount, 0);
+  assert.equal(e.maxSameModelSpread, null);
+  assert.deepEqual(computeHarnessScorecard(compared), before);
+  assert.deepEqual(computeSameModelHarnessLifts(compared, { canonicalOnly: true }), paired);
+});
