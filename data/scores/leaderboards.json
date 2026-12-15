@@ -403066,13 +403066,15 @@
       ]
     },
     "legal-research-bench": {
-      "url": "https://www.vals.ai/benchmarks/legal_research",
-      "feed": "https://www.vals.ai/benchmarks/legal_research (server-rendered leaderboard table)",
-      "terms": "Server-rendered page on vals.ai: the site publishes no terms of use, robots.txt allows these pages, and the footer reserves all rights, so scores are cited to Vals AI.",
-      "retrieved": "2026-12-09",
-      "rows": 104,
+      "url": "https://www.vals.ai/benchmarks/legal_research_v1",
+      "feed": "https://www.vals.ai/benchmarks/legal_research_v1 (v1 All-Pass table and inline aggregate charts). Four repriced entries retain their December 9, 2026 costs.",
+      "terms": "Vals AI publishes these aggregate scores. Its robots.txt allows this path. The footer says “All rights reserved.”",
+      "headline": "Vals AI reports the All-Pass percentage on the v1 dataset. Scores across v1 and v2 are not comparable.",
+      "retrieved": "2026-12-15",
+      "rows": 105,
       "unmatched": [
-        "Astra for Law"
+        "Astra for Law",
+        "Ergo 1.0 (12/11/26)"
       ],
       "chart": {
         "title": "All-Pass against latency",
@@ -403154,10 +403156,98 @@
           "unit": "count",
           "better": "lower"
         }
+      }
+    },
+    "legal-research-bench-v2": {
+      "url": "https://www.vals.ai/benchmarks/legal_research",
+      "feed": "https://www.vals.ai/benchmarks/legal_research (v2 All-Pass table and inline aggregate charts)",
+      "terms": "Vals AI publishes these aggregate scores. Its robots.txt allows this path. The footer says “All rights reserved.”",
+      "headline": "Vals AI reports the All-Pass percentage on the v2 dataset. Scores across v1 and v2 are not comparable.",
+      "retrieved": "2026-12-15",
+      "rows": 42,
+      "unmatched": [
+        "Ergo 1.0 (12/11/26)"
+      ],
+      "chart": {
+        "title": "All-Pass against latency",
+        "note": "The Vals scatter chart with its x axis switched from Cost to Latency: mean time per test against accuracy, on a log scale.",
+        "x": {
+          "key": "latency",
+          "label": "Latency (mean per test)",
+          "unit": "s",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "All-Pass",
+          "unit": "%",
+          "better": "higher"
+        }
       },
-      "failed": {
-        "date": "2026-12-15",
-        "error": "43 entries against 105 last time; rerun with --allow-drop if the board really shrank"
+      "stats": {
+        "token_tasks_measured": {
+          "name": "Tasks with token counts",
+          "unit": "count"
+        },
+        "token_totals:input_tokens": {
+          "name": "Total input tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "token_totals:output_tokens": {
+          "name": "Total output tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "token_totals:reasoning_tokens": {
+          "name": "Total reasoning tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "token_totals:cache_read_tokens": {
+          "name": "Total cache read tokens",
+          "unit": "tokens"
+        },
+        "token_totals:cache_write_tokens": {
+          "name": "Total cache write tokens",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "turn_metrics:tasks_measured": {
+          "name": "Tasks with turn counts",
+          "unit": "count"
+        },
+        "turn_metrics:avg_turns": {
+          "name": "Mean turns per test",
+          "unit": "count",
+          "better": "lower"
+        },
+        "turn_metrics:avg_query_seconds": {
+          "name": "Mean query latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "turn_metrics:median_query_seconds": {
+          "name": "Median query latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "turn_metrics:avg_ttft_seconds": {
+          "name": "Mean time to first token",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "latency": {
+          "name": "Latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "turns": {
+          "name": "Turns per test",
+          "unit": "count",
+          "better": "lower"
+        }
       }
     },
     "legal-retrieval-housing-statute-qa": {

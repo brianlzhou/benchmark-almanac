@@ -185375,9 +185375,11 @@
   },
   {
     "id": "legal-research-bench",
-    "name": "Legal Research Bench",
+    "name": "Legal Research Bench v1",
+    "version": "v1",
     "aliases": [
-      "Vals Legal Research Bench"
+      "Vals Legal Research Bench",
+      "Legal Research Bench"
     ],
     "category": "domain-legal-finance-medical",
     "subcategory": "domain-law",
@@ -185388,18 +185390,49 @@
     "org": "Vals AI",
     "released": "2026-06",
     "links": {
-      "leaderboard": "https://www.vals.ai/benchmarks/legal_research",
+      "leaderboard": "https://www.vals.ai/benchmarks/legal_research_v1",
       "paper": "https://arxiv.org/abs/2610.00609"
     },
     "access": "private",
-    "note": "Proprietary questions written by practicing lawyers. Vals runs every model. The board uses all-pass scoring. OpenAI's Astra for Law claim used 200 private validation questions run by OpenAI, not Vals.",
+    "note": "Proprietary questions written by practicing lawyers. Vals runs every model. Vals reports All-Pass scores for v1. The v2 dataset differs, so the scores are not comparable. OpenAI's Astra for Law claim used 200 private validation questions run by OpenAI, not Vals.",
+    "metric": "All-Pass",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www.vals.ai/updates",
-      "https://www.vals.ai/benchmarks/legal_research"
-    ]
+      "https://www.vals.ai/benchmarks/legal_research_v1"
+    ],
+    "family": "legal-research-bench"
+  },
+  {
+    "id": "legal-research-bench-v2",
+    "name": "Legal Research Bench v2",
+    "version": "v2",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "description": "Agents answer 208 private US legal research questions. GPT-5.4 checks each answer against a rubric written by lawyers. Every required element must pass.",
+    "org": "Vals AI",
+    "links": {
+      "leaderboard": "https://www.vals.ai/benchmarks/legal_research"
+    },
+    "access": "private",
+    "note": "For v2, Vals revised some questions and rubrics. The agent harness also gained PDF text extraction. These changes limit comparisons with v1.",
+    "metric": "All-Pass",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.vals.ai/benchmarks/legal_research",
+      "https://www.vals.ai/benchmarks/legal_research_v1",
+      "https://www.vals.ai/news/updates"
+    ],
+    "released": "2026-12",
+    "added": "2026-12-15",
+    "scoring": "model-judged",
+    "level": "expert",
+    "format": "open-ended",
+    "family": "legal-research-bench"
   },
   {
     "id": "legal-world-sample",

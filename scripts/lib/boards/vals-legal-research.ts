@@ -1,0 +1,203 @@
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
+import type { LeaderboardRow } from '../../leaderboards/types.ts';
+
+// The public slug moved to a different dataset. The old model links and even
+// some scores occur in both editions, so neither is an edition identifier.
+export const editions = {
+  'legal-research-bench': { version: '1', slug: 'legal_research_v1', id: 'legal_research', title: 'Legal Research Bench', floor: 107 },
+  'legal-research-bench-v2': { version: '2', slug: 'legal_research', id: 'legal_research_v2', title: 'Legal Research Bench v2', floor: 43 },
+} as const;
+type Benchmark = keyof typeof editions;
+type Metrics = Record<string, number>;
+type Stored = [string, string, string | null, string | null, number, string | null, number | null, number | null,
+  Metrics?, { link?: string; low?: number; high?: number }?];
+export type Shard = { rows: Stored[]; others: Stored[] };
+type Resolve = (name: string) => { id: string; setting?: string } | null;
+type Cell = { text: string; html: string };
+type Run = {
+  accuracy: number; stderr: number; cost_per_test: number | null; latency: number; harness: string | null;
+  token_tasks_measured: number; token_totals: Record<string, number | null>;
+  turn_metrics: Record<string, unknown>;
+};
+type Detail = Run & { provider?: string | null; temperature?: number | null; top_p?: number | null;
+  max_output_tokens?: number | null; reasoning?: string | null; reasoning_effort?: string | null;
+  compute_effort?: string | null; verbosity?: string | null };
+type Chart = {
+  metadata: {
+    version: string; slug: string; benchmark_id: string; benchmark: string; family: string; total_models: number;
+    dataset_type: string; mode: string; runner: string; use_cost_per_test: boolean; token_tasks_measured: number;
+    tasks: Record<string, string>; models: string[]; show_stderr?: boolean; show_latency?: boolean;
+  };
+  tasks: { overall: Record<string, Run> };
+};
+
+// Pin the first import to reviewed aggregate measurements and reported settings.
+// Once stored, coverage and all persisted fields must survive every further refresh.
+const initial = {
+  'legal-research-bench': 'e184b73058749e6965d5142a7239a80133a292b317ebb25b1fa111154dab3403',
+  'legal-research-bench-v2': 'b951d940a2d285f94c6dc8e83f79067ec0b6227334949cf00b081a2be2ef3060',
+};
+const HEADER = ['Rank', 'Model', 'All-Pass', 'Cost / Test', 'Tokens / Test', 'Duration / Test'];
+const RUN_FIELDS = ['accuracy', 'cost_per_test', 'harness', 'latency', 'stderr', 'token_tasks_measured', 'token_totals', 'turn_metrics'];
+const DETAILS = [...RUN_FIELDS, 'provider', 'temperature', 'top_p', 'max_output_tokens', 'reasoning',
+  'reasoning_effort', 'compute_effort', 'verbosity'];
+const METRICS = {
+  token_totals: ['input_tokens', 'output_tokens', 'reasoning_tokens', 'cache_read_tokens', 'cache_write_tokens'],
+  turn_metrics: ['tasks_measured', 'avg_turns', 'avg_query_seconds', 'median_query_seconds', 'avg_ttft_seconds', 'output_time_split'],
+};
+const LAW = 'openai/gpt-6.2-astra-law';
+const DATED = 'amazon/ergo-1.0-2026-12-11';
+// Dec 9 stored price and Dec 15 displayed price. Keep the historical price
+// only for these verified pairs, never for a different model or edition.
+const PRICES = new Map<string, [number, number]>([
+  ['grok/grok-4.7', [4.92, 2.58]],
+  ['openai/gpt-6.1-sol', [3.38, 2.13]],
+  ['openai/gpt-6-luna', [0.44, 0.30]],
+  ['openai/gpt-6-sol', [4.90, 2.92]],
+]);
+
+function check(ok: unknown, field: string): asserts ok {
+  if (!ok) throw new Error('Legal Research Bench: review ' + field);
+}
+const valid = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+const rounded = (n?: number) => n === undefined ? undefined : Number(n.toPrecision(5));
+
+/** Both chart copies and the table must belong to the same response. */
+export function legalResearchRows(
+  benchmark: Benchmark, tables: Cell[][][], charts: unknown[], previous: Shard, resolve: Resolve,
+): LeaderboardRow[] {
+  const edition = editions[benchmark];
+  const legacy = edition.version === '1';
+  const [first, second] = charts as Chart[];
+  const md = first?.metadata;
+  const runs = first?.tasks?.overall;
+  const table = tables[0];
+  check(tables.length === 1 && isDeepStrictEqual(table?.[0]?.map(c => c.text), HEADER), 'All-Pass header');
+  check(charts.length === 2 && md && runs && isDeepStrictEqual(md, second?.metadata) &&
+    md.version === edition.version && md.slug === edition.slug && md.benchmark_id === edition.id &&
+    md.benchmark === edition.title && md.family === 'legal_research', 'edition for ' + benchmark);
+  check(md.dataset_type === 'private' && md.mode === 'agentic' && md.runner === 'external' &&
+    md.use_cost_per_test === true && md.show_stderr !== false && md.show_latency !== false &&
+    md.token_tasks_measured === 208 && md.tasks?.overall === 'Overall' &&
+    md.tasks.weighted_pass === 'Weighted Pass', 'evaluation metadata');
+  const count = table.length - 1;
+  check(count >= edition.floor && md.total_models === count && Array.isArray(md.models) &&
+    md.models.length === count && new Set(md.models).size === count && md.models.every(k => Object.hasOwn(runs, k)) &&
+    Object.keys(runs).length === count && Object.keys(second.tasks?.overall ?? {}).length === count, 'coverage');
+
+  const prior = new Map<string, Stored>();
+  for (const r of [...previous.rows, ...previous.others]) {
+    if (r[0] !== benchmark) continue;
+    const key = r[9]?.link ?? r[1];
+    check(!prior.has(key), 'duplicate stored link ' + key);
+    prior.set(key, r);
+  }
+  check(prior.size >= edition.floor || prior.size === (legacy ? 105 : 0), 'previous coverage');
+  const seed: string[] | undefined = prior.size < edition.floor ? [] : undefined;
+  if (seed && legacy) {
+    // Sorted complete tuples, including the one entry without a model link.
+    const original = [...prior.values()].map(r => JSON.stringify(r)).sort().join('\n');
+    check(createHash('sha256').update(original).digest('hex') ===
+      '2b92984abe96cef3b6c71ea33442cc0fbd4e1375d5d84d9ff9caf020121663fc', 'original 105 rows');
+  }
+  const seen = new Set<string>();
+  const names = new Set<string>();
+  const identities = new Set<string>();
+  const result: LeaderboardRow[] = [];
+  for (const [i, cells] of table.slice(1).entries()) {
+    check(cells.length === HEADER.length && cells[0].text === String(i + 1), 'row ' + (i + 1));
+    const [, cell, headline, price] = cells;
+    const links = [...cell.html.matchAll(/\bhref="([^"]*)"/g)].map(m => m[1]);
+    const isLaw = legacy && cell.text === 'Astra for Law';
+    check(isLaw ? links.length === 0 : links.length === 1 && /^\/models\/[A-Za-z0-9.-]+_[A-Za-z0-9_.+-]+$/.test(links[0]), 'model link ' + cell.text);
+    const link = isLaw ? undefined : 'https://www.vals.ai' + links[0];
+    const key = isLaw ? LAW : links[0].slice('/models/'.length).replace('_', '/');
+    check(!key.endsWith('/.') && !key.endsWith('/..'), 'model link ' + key);
+    const run = runs[key];
+    const other: Detail = second.tasks.overall[key];
+    check(run && other && !seen.has(key) && !names.has(cell.text) && cell.text &&
+      Object.entries(run).every(([k, v]) => isDeepStrictEqual(Reflect.get(other, k), v)), 'chart join ' + key);
+    check(Object.keys(run).length === RUN_FIELDS.length && Object.keys(run).every(k => RUN_FIELDS.includes(k)) &&
+      Object.keys(other).every(k => DETAILS.includes(k)),
+      'run fields ' + key);
+    seen.add(key);
+    names.add(cell.text);
+    check(run.harness === null && /^\d{1,3}\.\d{2}%$/.test(headline.text), 'headline ' + key);
+    const score = Number(headline.text.slice(0, -1));
+    check(valid(run.accuracy) && run.accuracy <= 100 && score <= 100 && Math.abs(run.accuracy - score) < 0.006, 'score ' + key);
+    if (key === 'google/gemini-4-carbon') check(score === (legacy ? 55.77 : 63.94), 'edition score');
+    if (key === DATED) check(cell.text === 'Ergo 1.0 (12/11/26)', 'dated model');
+    if (key === LAW) check(isLaw && score === 53.85, 'unlinked law entry');
+
+    const usd = price.text === '-' ? undefined : Number(price.text.slice(1));
+    // Two v1 entries have a dash in the price column despite a non-null chart estimate.
+    check(usd === undefined ? run.cost_per_test === null || (legacy && valid(run.cost_per_test) &&
+      (key === 'poolside/laguna-m.1' || key === 'poolside/laguna-xs.2'))
+      : /^\$\d+\.\d{2}$/.test(price.text) && valid(run.cost_per_test) && Math.abs(usd - run.cost_per_test) < 0.006, 'cost ' + key);
+    const measured = run.token_tasks_measured;
+    const output = run.token_totals?.output_tokens;
+    const turns = run.turn_metrics?.avg_turns;
+    check(Number.isInteger(measured) && measured > 0 && measured <= 208 && valid(output) && output > 0 &&
+      valid(turns) && turns > 0 && valid(run.latency) && run.latency > 0 && valid(run.stderr) &&
+      (run.stderr > 0 || score === 0 || score === 100), 'measurement ' + key);
+    const metrics: Metrics = { latency: run.latency };
+    if (run.stderr > 0) {
+      metrics.ciLow = run.accuracy - 1.96 * run.stderr;
+      metrics.ciHigh = run.accuracy + 1.96 * run.stderr;
+    }
+    metrics.turns = turns;
+    metrics.stderr = run.stderr;
+    metrics.token_tasks_measured = measured;
+    for (const group of ['turn_metrics', 'token_totals'] as const) {
+      for (const [field, value] of Object.entries(run[group])) {
+        check(METRICS[group].includes(field), group + ' ' + field);
+        if (value === null || (group === 'turn_metrics' && field === 'output_time_split')) continue;
+        check(valid(value), group + ' ' + field);
+        metrics[group + ':' + field] = value;
+      }
+    }
+    for (const field of ['token_totals:input_tokens', 'turn_metrics:tasks_measured', 'turn_metrics:avg_query_seconds', 'turn_metrics:median_query_seconds'])
+      check(valid(metrics[field]), field + ' ' + key);
+    const turnCount = metrics['turn_metrics:tasks_measured'];
+    check(Number.isInteger(turnCount) && turnCount > 0 && turnCount <= 208 &&
+      Number.isSafeInteger(output) && Number.isSafeInteger(metrics['token_totals:input_tokens']), 'counts ' + key);
+
+    // Short preview months are display annotations. Keep the full Ergo date.
+    const model = cell.text.replace(/\s+\(\d\d\/\d\d\)$/, '');
+    const setting = key.endsWith('-thinking') && !/think|reason/i.test(model) ? 'thinking' : undefined;
+    seed?.push(JSON.stringify([key, cell.text, headline.text, price.text, run.accuracy, run.stderr, run.latency,
+      run.cost_per_test, measured, output, turns, other.provider, other.temperature, other.top_p, other.max_output_tokens,
+      other.reasoning, other.reasoning_effort, other.compute_effort, other.verbosity]));
+    const row: LeaderboardRow = { model, setting, score, link, cost: usd, tokens: output / measured,
+      metrics, low: metrics.ciLow, high: metrics.ciHigh };
+    const hit = resolve(model);
+    if (isLaw || key === DATED) check(!hit, 'unreviewed model alias ' + model);
+    const identity = JSON.stringify([hit?.id ?? model, setting ?? hit?.setting ?? null]);
+    check(!identities.has(identity), 'duplicate model and setting ' + key);
+    identities.add(identity);
+    const old = prior.get(link ?? model);
+    if (old) {
+      check((hit?.id ?? model) === old[1] && (setting ?? hit?.setting ?? null) === old[2] && old[3] === null &&
+        old[4] === score && old[7] === Math.round(output / measured) && old[9]?.link === link &&
+        old[9]?.low === rounded(row.low) && old[9]?.high === rounded(row.high), 'stored row ' + key);
+      const prices = legacy ? PRICES.get(key) : undefined;
+      check(prices ? old[6] === prices[0] && usd === prices[1] : old[6] === (usd && usd > 0 ? Number(usd.toPrecision(4)) : null),
+        'stored price ' + key);
+      check(old[8] && Object.entries(old[8]).every(([k, v]) => rounded(metrics[k]) === v), 'stored metrics ' + key);
+      // Preserve even the sparser historical records and their original field order.
+      row.metrics = { ...old[8] };
+      row.cost = old[6] ?? undefined;
+      prior.delete(link ?? model);
+    }
+    result.push(row);
+  }
+  check(seen.has('google/gemini-4-carbon') && seen.has(DATED) && seen.has('amazon/ergo-1.0') &&
+    seen.has('openai/gpt-6.3-astra') && seen.has(LAW) === legacy, 'edition anchors');
+  check(prior.size === 0, 'missing stored model');
+  if (seed) {
+    const sha = createHash('sha256').update(seed.sort().join('\n')).digest('hex');
+    check(sha === initial[benchmark], 'initial snapshot for ' + benchmark + ' (' + sha + ')');
+  }
+  return result;
+}
