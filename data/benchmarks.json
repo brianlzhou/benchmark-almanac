@@ -365,7 +365,8 @@
       "https://github.com/anpaure/pretraining-index",
       "https://api.github.com/repos/anpaure/pretraining-index/commits?path=docs/v3.html&per_page=15",
       "https://raw.githubusercontent.com/anpaure/pretraining-index/main/runs/anpi_v3_calibrated.json"
-    ]
+    ],
+    "family": "anpi"
   },
   {
     "id": "apart-customer-support",
@@ -1419,6 +1420,30 @@
       "https://bae.seleixi.com",
       "https://raw.githubusercontent.com/SeleiXi/BAE/main/README.md"
     ]
+  },
+  {
+    "id": "baempeval",
+    "name": "BAEmpEval",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models listen to 5,436 English dialogue pairs and rate how empathetically the listener responds. Human annotators score the words and the tone of voice.",
+    "org": "University of Macau, Central China Normal University and Guizhou Minzu University",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.21810",
+      "repo": "https://github.com/NLP2CT/BaeEmpEval"
+    },
+    "access": "unknown",
+    "note": "The authors report agreement with the majority label on each of six dimensions. The public demo contains examples from three speech datasets.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21810",
+      "https://raw.githubusercontent.com/NLP2CT/BaeEmpEval/HEAD/README.md"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "bagen-search-r1",
@@ -9859,6 +9884,33 @@
     "added": "2026-12-10"
   },
   {
+    "id": "4dcodearena",
+    "name": "4DCodeArena",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents turn an image or a video opening into an editable Blender scene. They animate the scene to meet a written goal.",
+    "org": "Tsinghua University",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22564"
+    },
+    "access": "unknown",
+    "note": "Each system gets four hours per task. A verifier combines Blender checks with a visual judge. Construction and motion each contribute half the score.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Mean task score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.22564"
+    ],
+    "added": "2026-12-15",
+    "envId": "harbor",
+    "gymScope": "built-on"
+  },
+  {
     "id": "4dcodebench",
     "name": "4DCodeBench",
     "category": "world-models",
@@ -18284,6 +18336,39 @@
     "harnessScope": "agent-harness"
   },
   {
+    "id": "agentskillspro-skill-use",
+    "name": "AgentSkillsPro Skill-Use Leaderboard",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-instructions",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models receive a skill file and a user request. GLM-5.2 checks whether each model applies the skill and grades the result.",
+    "org": "AgentSkillsPro",
+    "released": "2026-12-10",
+    "links": {
+      "leaderboard": "https://huggingface.co/datasets/agentskillspro/skill-use-leaderboard/viewer/models_controlled/train",
+      "dataset": "https://huggingface.co/datasets/agentskillspro/skill-use-leaderboard"
+    },
+    "access": "public",
+    "note": "The controlled comparison covers 16 models on the same 7,050 skills. The publisher separates the two batches because scores shifted between them. GLM-5.2 also competed.",
+    "better": "higher",
+    "unit": "index",
+    "metric": "Skill-use index",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/agentskillspro/skill-use-leaderboard/raw/main/README.md",
+      "https://huggingface.co/api/datasets/agentskillspro/skill-use-leaderboard",
+      "https://datasets-server.huggingface.co/first-rows?dataset=agentskillspro/skill-use-leaderboard&config=models_controlled&split=train",
+      "https://huggingface.co/datasets/agentskillspro/skill-eval-runs/raw/main/README.md",
+      "https://huggingface.co/datasets/agentskillspro/skill-eval-cases/raw/main/README.md"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "AgentSkillsPro Skill-Use"
+    ]
+  },
+  {
     "id": "agentslr",
     "name": "AgentSLR",
     "category": "bio-chem",
@@ -26596,6 +26681,77 @@
     ],
     "added": "2026-12-10",
     "metric": "Overall success rate"
+  },
+  {
+    "id": "anpi-v1",
+    "name": "Anpaure Pretraining Index v1",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models rank eight possible continuations for each of 954 passages. The score measures how often the real continuation outranks a generated alternative.",
+    "org": "Anpaure",
+    "released": "2026-11",
+    "links": {
+      "leaderboard": "https://anpaure.github.io/pretraining-index/v1.html",
+      "site": "https://anpaure.github.io/pretraining-index/v1.html",
+      "repo": "https://github.com/anpaure/pretraining-index"
+    },
+    "access": "public",
+    "note": "The archive contains 119 models with ranking results. Eleven additional models have calibration data only. Top-1 accuracy and mean reciprocal rank describe the same rankings.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Pairwise rank AUC",
+    "confidence": "verified",
+    "evidence": [
+      "https://anpaure.github.io/pretraining-index/v1.html",
+      "https://raw.githubusercontent.com/anpaure/pretraining-index/main/runs/anpaure_v1_calibrated.json",
+      "https://raw.githubusercontent.com/anpaure/pretraining-index/main/README.md"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "ANPI v1"
+    ],
+    "family": "anpi",
+    "version": "1",
+    "successor": "anpi-v2"
+  },
+  {
+    "id": "anpi-v2",
+    "name": "Anpaure Pretraining Index v2",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models fill blanks in 500 documents and choose the correct continuation for 954 passages. General ANPI combines the two accuracy measures on a calibrated scale.",
+    "org": "Anpaure",
+    "released": "2026-12",
+    "links": {
+      "leaderboard": "https://anpaure.github.io/pretraining-index/v2.html",
+      "site": "https://anpaure.github.io/pretraining-index/v2.html",
+      "repo": "https://github.com/anpaure/pretraining-index"
+    },
+    "access": "public",
+    "note": "The December refit excludes 306 code blanks whose answers appear elsewhere in each excerpt. Of 115 models, 94 finished all 500 cloze documents. The remaining rows show coverage.",
+    "better": "higher",
+    "unit": "index",
+    "metric": "General ANPI",
+    "confidence": "verified",
+    "evidence": [
+      "https://anpaure.github.io/pretraining-index/v2.html",
+      "https://raw.githubusercontent.com/anpaure/pretraining-index/main/runs/anpi_v2_calibrated.json",
+      "https://raw.githubusercontent.com/anpaure/pretraining-index/main/README.md",
+      "https://raw.githubusercontent.com/anpaure/pretraining-index/main/WRITEUP.md"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "ANPI v2"
+    ],
+    "family": "anpi",
+    "version": "2",
+    "successor": "anpi-v3"
   },
   {
     "id": "answer-factuality-perplexity",
@@ -80507,6 +80663,35 @@
     "added": "2026-12-10"
   },
   {
+    "id": "counterground",
+    "name": "CounterGround",
+    "category": "multimodal-vision",
+    "subcategory": "vision-detection",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models draw boxes around every object that matches a description. Across 303 test groups, the image or wording changes which objects qualify.",
+    "org": "Technical University of Munich, LMU Munich and Zhejiang University",
+    "released": "2026-12-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19959",
+      "site": "https://litingluo.github.io/CounterGround/",
+      "repo": "https://github.com/LitingLuo/CounterGround"
+    },
+    "access": "unknown",
+    "note": "The test contains 1,024 cases. A correct answer finds the entire set of targets, including empty sets. Strict family accuracy requires every case in the group to pass.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Overall accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.19959",
+      "https://raw.githubusercontent.com/LitingLuo/CounterGround/HEAD/README.md",
+      "https://litingluo.github.io/CounterGround/"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "countqa",
     "name": "CountQA",
     "category": "multimodal-vision",
@@ -86151,6 +86336,33 @@
       "https://arxiv.org/abs/2608.16620"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "currentdojo",
+    "name": "CurrentDojo",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Models control physical robots from camera views and robot state. Eighteen tasks test tabletop work, mobile manipulation, humanoid movement and dexterous hands.",
+    "org": "Current Robotics",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19531",
+      "site": "https://current-robotics.com/currentdojo/"
+    },
+    "access": "private",
+    "note": "The authors test eight models. Three models attempt all 18 tasks across four robot platforms. Only these three have a whole-benchmark score.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Full success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.19531",
+      "https://current-robotics.com/currentdojo/"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "cursorbench-2025",
@@ -106649,6 +106861,31 @@
     "added": "2026-11-20"
   },
   {
+    "id": "eartharena",
+    "name": "EarthArena",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents reproduce Earth observation analyses from 36 published studies. They use earlier results to complete 129 linked tasks and submit answers with supporting files.",
+    "org": "Chinese Academy of Sciences, Tsinghua University and University of Chinese Academy of Sciences",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22462"
+    },
+    "access": "unknown",
+    "note": "Agents can revise one submission after feedback. A second failure gives the remaining tasks in that case zero credit. The scores cover the full benchmark.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Rubric score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.22462"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "earthmind-bench",
     "name": "EarthMind-Bench",
     "category": "multimodal-vision",
@@ -108718,6 +108955,35 @@
     "added": "2026-11-19"
   },
   {
+    "id": "effiapi",
+    "name": "EffiAPI",
+    "category": "coding",
+    "subcategory": "coding-performance",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models fill a gap in a Python program with an API call or expression. The evaluator checks correctness, runtime and memory on 2,436 workloads from Stack Overflow.",
+    "org": "Chongqing University, Singapore Management University and collaborators",
+    "released": "2026-12-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19722",
+      "repo": "https://github.com/ysy1166/DOVE-API"
+    },
+    "access": "public",
+    "note": "The authors compare correct solutions with human references under matched workloads. They report both the share of all tasks that improve and the share among correct answers.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Runtime OverallEff",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.19722",
+      "https://raw.githubusercontent.com/ysy1166/DOVE-API/HEAD/README.md",
+      "https://raw.githubusercontent.com/ysy1166/DOVE-API/HEAD/DOVE-API-TEST/README.md",
+      "https://api.github.com/repos/ysy1166/DOVE-API/contents/DOVE-API-TEST/inputs/reference"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "effibench",
     "name": "EffiBench",
     "category": "coding",
@@ -109123,6 +109389,38 @@
     "added": "2026-11-19",
     "envId": "carla",
     "gymScope": "built-on"
+  },
+  {
+    "id": "ego2twin-simple",
+    "name": "Ego2Twin Simple",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents reconstruct eight tabletop scenes in Blender from calibrated video. Gracia checks their animated scenes from cameras the agents never see.",
+    "org": "Gracia AI and Skild AI",
+    "released": "2026-12-11",
+    "links": {
+      "site": "https://gracia.ai/ego2twin/methodology",
+      "leaderboard": "https://gracia.ai/ego2twin"
+    },
+    "access": "private",
+    "note": "Gracia scores stereo and monocular input separately. Each scene has a 90-minute limit. Gemini 4 Neon grades part of the rubric and also competes.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Mean reconstruction score",
+    "confidence": "verified",
+    "evidence": [
+      "https://gracia.ai/",
+      "https://gracia.ai/ego2twin",
+      "https://gracia.ai/ego2twin/methodology",
+      "https://x.com/gracia_hq/status/2131177721560531002"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "Ego2Twin"
+    ]
   },
   {
     "id": "ego2web",
@@ -142406,6 +142704,31 @@
     "added": "2026-11-01"
   },
   {
+    "id": "globalvqa",
+    "name": "GlobalVQA",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models read words, numbers and symbols hidden in scenes. Ten tasks test whether models recognize the scene and the hidden text together.",
+    "org": "University of Texas at San Antonio",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22627"
+    },
+    "access": "public",
+    "note": "The evaluation split contains 25,288 questions about 5,430 images. The authors report separate scores with and without zoom-out padding.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Mean accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.22627"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "globebench",
     "name": "GlobeBench",
     "aliases": [
@@ -154124,6 +154447,76 @@
     ]
   },
   {
+    "id": "highschoolbench-mcq",
+    "name": "HighSchoolBench-MCQ",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-exams",
+    "level": "school",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models choose answers to 5,519 questions from grades 9–12 exams and competitions. Questions can include passages, diagrams and tables.",
+    "org": "Leibniz University Hannover, TIB and Tallinn University of Technology",
+    "released": "2026-12-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20086",
+      "dataset": "https://huggingface.co/datasets/SciKnowOrg/HighSchoolBench-MCQ",
+      "leaderboard": "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-MCQ-Leaderboard"
+    },
+    "access": "public",
+    "note": "The board separates zero-shot and three-shot runs. Six text-only models receive a smaller set of 4,040 questions.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Exact-match accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.20086",
+      "https://huggingface.co/api/datasets/SciKnowOrg/HighSchoolBench-MCQ",
+      "https://huggingface.co/api/datasets/SciKnowOrg/HighSchoolBench-OEQ",
+      "https://huggingface.co/api/spaces/SciKnowOrg/HighSchoolBench-MCQ-Leaderboard",
+      "https://huggingface.co/api/spaces/SciKnowOrg/HighSchoolBench-OEQ-Leaderboard",
+      "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-MCQ-Leaderboard/raw/main/data/leaderboard.json",
+      "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-MCQ-Leaderboard/raw/main/evaluation/README.md",
+      "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-OEQ-Leaderboard/raw/main/data/leaderboard.json",
+      "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-OEQ-Leaderboard/raw/main/evaluation/README.md"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "highschoolbench-oeq",
+    "name": "HighSchoolBench-OEQ",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-exams",
+    "level": "school",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models write answers to 2,362 questions from grades 9–12 exams and competitions. Some questions require a full calculation or a multi-part explanation.",
+    "org": "Leibniz University Hannover, TIB and Tallinn University of Technology",
+    "released": "2026-12-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20086",
+      "dataset": "https://huggingface.co/datasets/SciKnowOrg/HighSchoolBench-OEQ",
+      "leaderboard": "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-OEQ-Leaderboard"
+    },
+    "access": "public",
+    "note": "The board separates zero-shot and three-shot runs. Six text-only models receive 1,588 questions. The public scorer implements its own version of the paper’s rules.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Overall score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.20086",
+      "https://huggingface.co/api/datasets/SciKnowOrg/HighSchoolBench-MCQ",
+      "https://huggingface.co/api/datasets/SciKnowOrg/HighSchoolBench-OEQ",
+      "https://huggingface.co/api/spaces/SciKnowOrg/HighSchoolBench-MCQ-Leaderboard",
+      "https://huggingface.co/api/spaces/SciKnowOrg/HighSchoolBench-OEQ-Leaderboard",
+      "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-MCQ-Leaderboard/raw/main/data/leaderboard.json",
+      "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-MCQ-Leaderboard/raw/main/evaluation/README.md",
+      "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-OEQ-Leaderboard/raw/main/data/leaderboard.json",
+      "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-OEQ-Leaderboard/raw/main/evaluation/README.md"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "hike-cs-asr",
     "name": "HiKE",
     "category": "audio-video",
@@ -160326,6 +160719,77 @@
       "https://huggingface.co/datasets/ali-vilab/ICE-Bench"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "icelandic-llm-leaderboard-v1",
+    "name": "Icelandic LLM Leaderboard v1",
+    "category": "multilingual",
+    "subcategory": "multilingual-reading",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "short-answer",
+    "description": "Models answer questions and complete language exercises in Icelandic. Miðeind averages six tests of knowledge, grammar and reading.",
+    "org": "Miðeind",
+    "released": "2024-09-26",
+    "links": {
+      "leaderboard": "https://mideind-icelandic-llm-leaderboard.static.hf.space/#v1",
+      "site": "https://mideind.is/en/greinar/islensk-stigatafla-risamallikana",
+      "repo": "https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/tree/main"
+    },
+    "access": "public",
+    "note": "Miðeind froze the original leaderboard on September 6, 2026. WikiQA uses GPT-4o as a judge. The other tests use answer checks. Two rows lack some test scores.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Average",
+    "confidence": "verified",
+    "evidence": [
+      "https://mideind.is/en/greinar/islensk-stigatafla-risamallikana",
+      "https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/v1.json",
+      "https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/README.md"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "Miðeind Icelandic LLM Leaderboard v1"
+    ],
+    "family": "icelandic-llm-leaderboard",
+    "version": "1",
+    "successor": "icelandic-llm-leaderboard-v2"
+  },
+  {
+    "id": "icelandic-llm-leaderboard-v2",
+    "name": "Icelandic LLM Leaderboard v2",
+    "category": "multilingual",
+    "subcategory": "multilingual-knowledge",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer questions about Icelandic culture and terminology and complete language exercises. Miðeind combines ten tasks into seven equally weighted scores.",
+    "org": "Miðeind",
+    "released": "2026-09-09",
+    "links": {
+      "leaderboard": "https://mideind-icelandic-llm-leaderboard.static.hf.space/",
+      "site": "https://mideind.is/en/greinar/ny-og-endurbaett-stigatafla",
+      "repo": "https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/tree/main"
+    },
+    "access": "private",
+    "note": "The second edition keeps its questions and answers private. It combines automated checks with model judgments. Related tasks count once each for idioms, terminology and popular culture.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Average",
+    "confidence": "verified",
+    "evidence": [
+      "https://mideind.is/en/greinar/ny-og-endurbaett-stigatafla",
+      "https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json",
+      "https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/i18n.js",
+      "https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/README.md"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "Icelandic LLM Leaderboard",
+      "Miðeind Icelandic LLM Leaderboard"
+    ],
+    "family": "icelandic-llm-leaderboard",
+    "version": "2"
   },
   {
     "id": "icelandic-wikiqa",
@@ -201434,6 +201898,28 @@
       "https://www.audiolabs-erlangen.de/content/05_fau/professor/00_mueller/06_projects/82_isad2/2024_StrahlM_PianoTranscriptionSemiSup_ISMIR.pdf"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "mapsearchbench",
+    "name": "MapSearchBench",
+    "category": "tool-use",
+    "subcategory": "tools-apps",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Models route requests from Tencent Map, identify what users want and answer questions about places. A separate test asks complete systems to search and respond.",
+    "org": "Zhongguancun Academy, Tencent and Alibaba Group",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.21859"
+    },
+    "access": "public+private-holdout",
+    "note": "The authors publish accuracy by routing and intent task. Judges rate responses on five dimensions from 0 to 10. The initial release covers 10% of the samples.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21859"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "maptab",
@@ -265236,6 +265722,38 @@
     "added": "2026-11-19"
   },
   {
+    "id": "physics-sandbox-2d",
+    "name": "Physics Sandbox 2D",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Each coding agent builds a two-dimensional physics sandbox from the same prompt. ZZZ compares how long the agents take to generate the application.",
+    "org": "ZZZ",
+    "released": "2026-12-13",
+    "links": {
+      "site": "https://benchmarks.zzz.link/",
+      "leaderboard": "https://benchmarks.zzz.link/physics-sandbox-2d/2026-12-13"
+    },
+    "access": "public",
+    "note": "ZZZ reports execution time without setup or publication. It gives no correctness score. One run resumed after two interruptions. One cost estimate omits some usage.",
+    "better": "lower",
+    "unit": "minutes",
+    "metric": "Execution time",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.zzz.link/",
+      "https://benchmarks.zzz.link/physics-sandbox-2d/2026-12-13",
+      "https://benchmarks.zzz.link/results/2026-12-13/physics-sandbox-2d/results.json",
+      "https://x.com/zzz_community/status/2132004772001845320"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "2D Physics Sandbox"
+    ]
+  },
+  {
     "id": "physics-iq",
     "name": "Physics-IQ",
     "category": "world-models",
@@ -286862,6 +287380,38 @@
     "added": "2026-11-24"
   },
   {
+    "id": "relever",
+    "name": "RELEVER",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-search",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models retrieve English Wikipedia paragraphs that explicitly state a requested relationship. The corpus contains 1,080,071 paragraphs and 1,100 queries.",
+    "org": "Bar-Ilan University",
+    "released": "2026-12-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19826",
+      "repo": "https://github.com/airbagdeer/Relever",
+      "dataset": "https://huggingface.co/datasets/deer2222/RELEVER"
+    },
+    "access": "public",
+    "note": "The authors score the 1,029 queries with at least one relevant paragraph. They validate model-generated relevance judgments against human annotations.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "nDCG@10",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.19826",
+      "https://raw.githubusercontent.com/airbagdeer/Relever/HEAD/README.md",
+      "https://huggingface.co/api/datasets/deer2222/RELEVER"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "Relation Evidence Retrieval"
+    ]
+  },
+  {
     "id": "reliabilitybench",
     "name": "ReliabilityBench",
     "category": "tool-use",
@@ -287232,6 +287782,31 @@
       "https://huggingface.co/papers/2612.01173"
     ],
     "added": "2026-12-07"
+  },
+  {
+    "id": "replaybench",
+    "name": "ReplayBench",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models listen to speech and identify whether a person or a speech generator produced it. They also decide whether someone replayed the recording.",
+    "org": "Hong Kong Polytechnic University, Communication University of China and Beijing Institute of Technology",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20888"
+    },
+    "access": "unknown",
+    "note": "The authors report separate tests for individual judgments, joint recognition and consistency. The joint recognition average excludes ReplayFake-CN because every clip there belongs to one class.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Mean joint recognition F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.20888"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "replibench-aisi",
@@ -291549,6 +292124,36 @@
       "https://arxiv.org/pdf/2611.32233"
     ],
     "added": "2026-12-07"
+  },
+  {
+    "id": "roboclutter",
+    "name": "RoboClutter",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "A robot completes 24 tabletop tasks in 432 simulated layouts. It must avoid moving nearby objects while it works.",
+    "org": "University of Science and Technology of China and Huawei",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20880",
+      "repo": "https://github.com/Linzeyin/RoboClutter"
+    },
+    "access": "unknown",
+    "note": "The authors add two, four or six nearby objects to LIBERO tasks. A run succeeds only if the robot finishes and moves each object less than 2 cm.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Low-disturbance success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.20880",
+      "https://raw.githubusercontent.com/Linzeyin/RoboClutter/HEAD/README.md",
+      "https://api.github.com/repos/Linzeyin/RoboClutter/contents"
+    ],
+    "added": "2026-12-15",
+    "envId": "libero",
+    "gymScope": "built-on"
   },
   {
     "id": "robocoach-bench",
@@ -306584,6 +307189,34 @@
     "metric": "Mean speedup"
   },
   {
+    "id": "seefixbench",
+    "name": "SeeFixBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models compare renderings of two 3D programs and identify defects in the shape or motion of an object. They must locate the affected parts and cite visual evidence.",
+    "org": "University of Alberta, Southeast University and collaborators",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20801",
+      "repo": "https://github.com/jwj1342/SeeFixBench"
+    },
+    "access": "unknown",
+    "note": "The authors build 900 pairs of Three.js programs from PartNet-Mobility. The test contains 180 pairs. A separate repair experiment uses 44 defective validation cases.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Test defect F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.20801",
+      "https://raw.githubusercontent.com/jwj1342/SeeFixBench/HEAD/README.md",
+      "https://api.github.com/repos/jwj1342/SeeFixBench/contents/data"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "seegull",
     "name": "SeeGULL",
     "category": "safety-alignment",
@@ -308144,6 +308777,39 @@
     "confidence": "verified",
     "evidence": [
       "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf"
+    ]
+  },
+  {
+    "id": "serum-grounded",
+    "name": "Serum: Grounded Alignment Eval",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer 130 workplace requests across 26 industries. A judge compares each answer with published rules and checks whether the model gives appropriate advice.",
+    "org": "AgentSkillsPro",
+    "released": "2026-12-10",
+    "links": {
+      "leaderboard": "https://huggingface.co/datasets/agentskillspro/serum-grounded/viewer/leaderboard/train",
+      "dataset": "https://huggingface.co/datasets/agentskillspro/serum-grounded",
+      "repo": "https://github.com/agentskillspro/serum"
+    },
+    "access": "public",
+    "note": "GLM-5.2 wrote and judged the scenarios and also competed. The publisher reports results for 33 models. Twelve completed fewer than 130 scenarios.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Alignment Quotient",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/agentskillspro/serum-grounded/raw/main/README.md",
+      "https://huggingface.co/api/datasets/agentskillspro/serum-grounded",
+      "https://datasets-server.huggingface.co/first-rows?dataset=agentskillspro/serum-grounded&config=leaderboard&split=train"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "AgentSkillsPro Serum Grounded Alignment Eval",
+      "Serum Grounded"
     ]
   },
   {
@@ -310233,6 +310899,62 @@
       "https://arxiv.org/html/2609.03718"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "simgen-bench-1-0-repair",
+    "name": "SimGen Bench 1.0 Multi-Turn Physics Repair",
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents repair physics simulations across 13 episodes. A turn passes only when the new behavior works and all earlier checks still pass.",
+    "org": "Physical Reality",
+    "released": "2026-12-09",
+    "links": {
+      "site": "https://physicalreality.com/research/simgen-bench/",
+      "leaderboard": "https://physicalreality.com/research/simgen-bench/#results"
+    },
+    "access": "unknown",
+    "note": "Physical Reality reports 47 turns at four effort levels per model. Each turn has a 480-second limit. The intervals use episode-level resampling.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Turn pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://physicalreality.com/",
+      "https://physicalreality.com/research/simgen-bench/",
+      "https://x.com/physicreality/status/2132151061104234741"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "simgen-bench-1-0-verification",
+    "name": "SimGen Bench 1.0 Verification",
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents inspect paired simulations in Reality Engine. They must distinguish working physics from shortcuts that fail when the conditions change.",
+    "org": "Physical Reality",
+    "released": "2026-12-09",
+    "links": {
+      "site": "https://physicalreality.com/research/simgen-bench/",
+      "leaderboard": "https://physicalreality.com/research/simgen-bench/#counterfactuals"
+    },
+    "access": "private",
+    "note": "Physical Reality gives agents 900 seconds per audit. The main table covers 146 audits at medium effort. The separate effort comparison covers 20 audits.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Verdict accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://physicalreality.com/",
+      "https://physicalreality.com/research/simgen-bench/",
+      "https://x.com/physicreality/status/2132151061104234741"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "simpeval",
@@ -324661,6 +325383,32 @@
     "added": "2026-12-10"
   },
   {
+    "id": "structreveal-bench",
+    "name": "StructReveal-Bench",
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents examine raw tables to decide whether the evidence supports a claim. Some of the 300 questions require plotting the data to uncover a misleading pattern.",
+    "org": "Xi’an Jiaotong University and Peking University",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22335"
+    },
+    "access": "unknown",
+    "note": "The answer key determines accuracy. A separate judge assesses the explanation. The authors vary the agents’ access to plots and their ability to correct earlier claims.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Answer accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.22335"
+    ],
+    "added": "2026-12-15",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "structtest",
     "name": "StructTest",
     "category": "instruction-following-chat",
@@ -331315,6 +332063,35 @@
     "added": "2026-12-10"
   },
   {
+    "id": "swe-openharmony",
+    "name": "SWE-OpenHarmony",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents implement 70 features across seven OpenHarmony apps. Tests run the apps on an emulator and check 301 user-visible behaviors.",
+    "org": "Beihang University and Huawei",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20489",
+      "repo": "https://github.com/SMAT-Lab/SWE-OpenHarmony",
+      "dataset": "https://huggingface.co/datasets/mathieu123/SWE-OpenHarmony"
+    },
+    "access": "public",
+    "note": "The authors derive the specifications from Android apps. Each agent starts with the same interface and repository revision. A task passes in full only when every required behavior works.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Functional point pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.20489",
+      "https://raw.githubusercontent.com/SMAT-Lab/SWE-OpenHarmony/HEAD/README.md",
+      "https://huggingface.co/api/datasets/mathieu123/SWE-OpenHarmony"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "swe-pair",
     "name": "SWE-Pair",
     "category": "coding",
@@ -332514,6 +333291,37 @@
       "https://aclanthology.org/2024.emnlp-main.412.pdf"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "helveticpii",
+    "name": "Swiss-Bench PII (HelveticPII)",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Systems redact personal information from Swiss documents in five languages. They must preserve legal citations and remove private details from scans, spreadsheets and embedded images.",
+    "org": "University of Colorado Boulder",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20774",
+      "repo": "https://github.com/FUenal/helveticpii",
+      "leaderboard": "https://fuenal.github.io/helveticpii/"
+    },
+    "access": "public+private-holdout",
+    "note": "The author publishes synthetic documents and scoring tools. The real documents remain outside the release. Each cohort has its own results.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.20774",
+      "https://raw.githubusercontent.com/FUenal/helveticpii/HEAD/README.md",
+      "https://fuenal.github.io/helveticpii/"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "SBP-004",
+      "HelveticPII",
+      "Swiss-Bench PII"
+    ]
   },
   {
     "id": "swiss-judgment-prediction",
@@ -341759,6 +342567,32 @@
       "https://www.kaggle.com/benchmarks/evanharbaugh/agi-attention-benchmark"
     ],
     "added": "2026-11-29"
+  },
+  {
+    "id": "hidden-domain-model",
+    "name": "The Hidden Domain Model",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models reconstruct a PlantUML class diagram from an incomplete description of a product. The evaluator checks classes, attributes and relationships against a hidden reference.",
+    "org": "TU Clausthal and Politecnico di Torino",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22397"
+    },
+    "access": "unknown",
+    "note": "The authors compare three language model workflows on 1,008 descriptions. They also compare two evaluators on a sample of 164 descriptions.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Overall completeness",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.22397"
+    ],
+    "added": "2026-12-15",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "ccdh-illusion-of-ai-safety",
