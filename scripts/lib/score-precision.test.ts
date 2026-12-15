@@ -29,3 +29,11 @@ test('live reports can preserve individual exact metrics without changing estima
     cost: 0.01235,
   });
 });
+
+test('a live board can keep published cents on whole-run costs without changing default rounding', () => {
+  const row = { model: 'A', score: 35.031, cost: 380.23, metrics: { value: 0.596116 } };
+  assert.equal(scoreValues(row, false).cost, 380.2);
+  assert.equal(scoreValues(row, false, ['cost']).cost, 380.2);
+  assert.deepEqual(scoreValues({ ...row, preserveCostPrecision: true }, false), { score: 35.03, cost: 380.23, metrics: { value: 0.59612 } });
+  assert.equal(scoreValues({ ...row, preserveCostPrecision: true, cost: NaN }, false).cost, null);
+});
