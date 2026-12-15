@@ -114,7 +114,21 @@ export default defineConfig({
   compressHTML: true,
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   // Reporting moved under Insights on 2026-11-17. Vercel sends the same redirect with the query kept (vercel.json).
-  redirects: { '/benchmarks/factscore-precision/': '/benchmarks/factscore/', '/benchmarks/programbench-almost/': '/benchmarks/programbench/', '/benchmarks/programbench-tests-passed/': '/benchmarks/programbench/', '/benchmarks/kradleverse/': '/benchmarks/kradlebench/', '/benchmarks/tumtraffic-videoqa/': '/benchmarks/tumtraf-videoqa/', '/reporting': '/insights/reporting/' },
+  redirects: {
+    '/benchmarks/factscore-precision/': '/benchmarks/factscore/',
+    '/benchmarks/programbench-almost/': '/benchmarks/programbench/',
+    '/benchmarks/programbench-tests-passed/': '/benchmarks/programbench/',
+    '/benchmarks/kradleverse/': '/benchmarks/kradlebench/',
+    '/benchmarks/tumtraffic-videoqa/': '/benchmarks/tumtraf-videoqa/',
+    '/reporting': '/insights/reporting/',
+    '/makers/ai4bharat-at-iit-madras/': '/makers/ai4bharat/',
+    '/makers/artificial-intelligence-laboratory/': '/makers/mit-csail/',
+    '/makers/bigcode-project/': '/makers/bigcode/',
+    '/makers/cornell/': '/makers/cornell-university/',
+    '/makers/mit-computer-science/': '/makers/mit-csail/',
+    '/makers/uiuc-secure-learning-lab/': '/makers/uiuc/',
+    '/makers/university-of-illinois-urbana-champaign/': '/makers/uiuc/',
+  },
   build: { inlineStylesheets: 'auto' },
   integrations: [
     sitemap({

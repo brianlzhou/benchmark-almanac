@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { buildSitemapMeta, isoDate, SITEMAP_CHUNKS } from './sitemap-meta.ts';
 import { sitemapPaths } from './indexnow.ts';
 import { buildLabLookup, makerIdWith, makerPartsWith } from '../../src/lib/maker-slug.ts';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -54,6 +54,15 @@ test('IndexNow reads every sitemap file, whatever its name', () => {
   for (const chunk of SITEMAP_CHUNKS) writeFileSync(join(dist, `sitemap-${chunk}-0.xml`), file(`/${chunk}/`));
   writeFileSync(join(dist, 'sitemap-index.xml'), '<sitemapindex></sitemapindex>');
   assert.deepEqual(sitemapPaths(dist).sort(), SITEMAP_CHUNKS.map((c) => `/${c}/`).sort());
+});
+
+test('university names do not give one lab credit for neighboring departments', () => {
+  const labs = buildLabLookup(JSON.parse(readFileSync(new URL('../../data/labs.json', import.meta.url), 'utf8')));
+  const ids = (s: string) => makerPartsWith(s, labs).map((p) => makerIdWith(p.text, labs));
+  assert.deepEqual(ids('MIT Computer Science and Artificial Intelligence Laboratory'), ['mit-csail']);
+  assert.deepEqual(ids('MIT CSAIL + MIT Media Lab'), ['mit-csail', 'mit-media-lab']);
+  assert.deepEqual(ids('MIT Madry Lab'), ['mit-madry-lab']);
+  assert.deepEqual(ids('Korea University and DMIS Lab'), ['korea-university', 'dmis-lab']);
 });
 
 test('a word that names no organization gets no maker page', () => {
