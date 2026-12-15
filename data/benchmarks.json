@@ -387688,5 +387688,108 @@
       "https://raw.githubusercontent.com/zsq259/ParaCook/HEAD/README.md"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "agenteval-agentgym",
+    "name": "AgentEval (AgentGym)",
+    "aliases": [
+      "AgentEval"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents follow 1,160 held-out instructions across 14 AgentGym environments. Tasks include web shopping, household activities and tool calls.",
+    "org": "Fudan University",
+    "released": "2024-06-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2406.04151",
+      "repo": "https://github.com/WooooDyy/AgentGym",
+      "dataset": "https://huggingface.co/datasets/AgentGym/AgentEval",
+      "site": "https://agentgym.github.io/"
+    },
+    "access": "public",
+    "note": "The paper compares 13 systems across 11 environments. It reports success rates, rewards and interaction counts separately. AgentTraj contains training trajectories.",
+    "confidence": "verified",
+    "envId": "agentgym",
+    "gymScope": "eval-split",
+    "evidence": [
+      "https://arxiv.org/abs/2406.04151",
+      "https://arxiv.org/html/2406.04151",
+      "https://raw.githubusercontent.com/WooooDyy/AgentGym/main/README.md",
+      "https://agentgym.github.io/",
+      "https://huggingface.co/api/datasets/AgentGym/AgentEval"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "webgames",
+    "name": "WebGames",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "family": "webgames",
+    "version": "Original",
+    "successor": "webgames-150",
+    "description": "Browser agents complete more than 50 interactive challenges on self-contained web pages. Each challenge returns a unique code when the agent succeeds.",
+    "org": "Convergence Labs and Clusterfudge",
+    "released": "2025-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.18356",
+      "repo": "https://github.com/convergence-ai/webgames",
+      "dataset": "https://huggingface.co/datasets/convergence-ai/webgames"
+    },
+    "access": "public",
+    "note": "The original paper compares five model configurations and Convergence’s Proxy assistant. The June 2025 comparison uses a larger task set.",
+    "unit": "%",
+    "metric": "Task success rate",
+    "better": "higher",
+    "confidence": "verified",
+    "productScope": "mixed",
+    "evidence": [
+      "https://arxiv.org/abs/2502.18356",
+      "https://arxiv.org/html/2502.18356",
+      "https://raw.githubusercontent.com/convergence-ai/webgames/650dce91a728856165ef3c241d71e75145cd15c3/README.md",
+      "https://huggingface.co/api/datasets/convergence-ai/webgames",
+      "https://raw.githubusercontent.com/convergence-ai/proxy-lite/main/README.md"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "webgames-150",
+    "name": "WebGames (150 challenges)",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "family": "webgames",
+    "version": "150 challenges",
+    "description": "Agents complete 150 browser challenges from 53 task families. The authors compare ten configurations across three difficulty levels and five weighted categories.",
+    "org": "Convergence AI",
+    "released": "2025-06-02",
+    "links": {
+      "repo": "https://github.com/convergence-ai/webgames/tree/309866f64642b864414ca2c7ff956e59e01d3317",
+      "leaderboard": "https://github.com/convergence-ai/webgames/blob/309866f64642b864414ca2c7ff956e59e01d3317/README.md#results"
+    },
+    "access": "public",
+    "note": "The results include separate text-only and computer-use configurations. The published average of the five category scores differs from overall task success.",
+    "unit": "%",
+    "metric": "Task success rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/convergence-ai/webgames/main/README.md",
+      "https://api.github.com/repos/convergence-ai/webgames/commits?path=README.md&per_page=25",
+      "https://raw.githubusercontent.com/convergence-ai/webgames/309866f64642b864414ca2c7ff956e59e01d3317/analysis/README.md",
+      "https://raw.githubusercontent.com/convergence-ai/webgames/309866f64642b864414ca2c7ff956e59e01d3317/analysis/outputs2/01_overall_success_per_model.csv",
+      "https://raw.githubusercontent.com/convergence-ai/webgames/309866f64642b864414ca2c7ff956e59e01d3317/analysis/outputs2/03_success_vs_difficulty_per_model.csv",
+      "https://raw.githubusercontent.com/convergence-ai/webgames/309866f64642b864414ca2c7ff956e59e01d3317/analysis/outputs2/07_model_performance_radar_data.csv",
+      "https://raw.githubusercontent.com/convergence-ai/webgames/309866f64642b864414ca2c7ff956e59e01d3317/analysis/outputs2/11_model_category_performance.csv"
+    ],
+    "added": "2026-12-15"
   }
 ]

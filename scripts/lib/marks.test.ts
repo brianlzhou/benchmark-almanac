@@ -277,9 +277,10 @@ test('all ENTITY_MARKS files exist on disk, are safe valid square SVGs, and are 
   }
 });
 
-// Both publishers restrict reuse of their logos. Keep their names and use the site's circular initials.
+// Lemon Slice and Tavus restrict reuse of their logos. Keep their names and use the site's circular initials.
 // https://lemonslice.com/terms §6.3 and https://www.tavus.io/website-terms-of-service §1.5
-const initialProducts = ['lemonslice', 'tavus-cvi'];
+// The Proxy Lite project publishes its own mark. The WebGames paper tests the earlier Proxy service.
+const initialProducts = ['convergence-proxy', 'lemonslice', 'tavus-cvi'];
 
 test('every product uses a brand mark or its reviewed initial', () => {
   const ctx = buildEntityMarkContext({ products, harnesses, labs });
