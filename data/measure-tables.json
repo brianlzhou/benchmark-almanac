@@ -1033971,6 +1033971,210 @@
       ]
     }
   ],
+  "twinenv-bench": [
+    {
+      "key": "original-117",
+      "title": "Original 117-task release",
+      "source": "https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/458f564552be6be473a2bee71902566e09b76cd3/README.md",
+      "locator": "Main Benchmark Results, nine models and the separate Claude Opus 5.5 result",
+      "retrieved": "2026-12-15",
+      "condition": "The original release paired 117 tasks across 234 environments. Each task had three trials per environment.",
+      "note": "The main comparison excludes refusals. TraceLite also reports Claude Opus 5.5 with refusals counted as failures. The live leaderboard uses a different set of 93 tasks.",
+      "columns": [
+        {
+          "name": "Base@1",
+          "definition": "Pass rate in the baseline environment.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Target@1",
+          "definition": "Pass rate after the environment changed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Shift",
+          "definition": "Target pass rate minus baseline pass rate, in percentage points.",
+          "unit": "pp",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exposed",
+          "definition": "Target pass rate when an error reveals the change.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Latent",
+          "definition": "Target pass rate when the change stays hidden.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Share of tasks solved in at least one of three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass^3",
+          "definition": "Share of tasks solved in all three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Non-refusal runs",
+          "values": [
+            98.4,
+            67.1,
+            -31.3,
+            74.1,
+            59.3,
+            73.9,
+            59.5
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Max",
+          "model": "qwen-3-8-max",
+          "setting": "Non-refusal runs",
+          "values": [
+            95.1,
+            63.8,
+            -31.3,
+            75.1,
+            52.3,
+            76.9,
+            47
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Non-refusal runs",
+          "values": [
+            97.4,
+            63,
+            -34.4,
+            77.4,
+            48.3,
+            68.4,
+            58.1
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Non-refusal runs",
+          "values": [
+            99.1,
+            61,
+            -38.1,
+            73.4,
+            48.3,
+            70.1,
+            51.3
+          ]
+        },
+        {
+          "label": "Hy4 Flash",
+          "model": "tencent-hy4-flash",
+          "setting": "Non-refusal runs",
+          "values": [
+            99.7,
+            55.3,
+            -44.4,
+            69.5,
+            40.8,
+            65.8,
+            45.3
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "Non-refusal runs",
+          "values": [
+            99.4,
+            41.6,
+            -57.8,
+            46.3,
+            36.8,
+            58.1,
+            25.6
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Non-refusal runs",
+          "values": [
+            96.9,
+            40.7,
+            -56.2,
+            53.7,
+            27.6,
+            52.1,
+            28.2
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "setting": "Non-refusal runs",
+          "values": [
+            97.4,
+            34.5,
+            -62.9,
+            46.3,
+            22.4,
+            47,
+            22.2
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Non-refusal runs",
+          "values": [
+            99.1,
+            26.8,
+            -72.3,
+            39.5,
+            13.8,
+            39.3,
+            14.5
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Refusals count as failures",
+          "values": [
+            88,
+            58.7,
+            -29.3,
+            67.8,
+            49.4,
+            70.1,
+            47.9
+          ]
+        }
+      ]
+    }
+  ],
   "uav-flow": [
     {
       "key": "latency",

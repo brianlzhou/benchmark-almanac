@@ -1,4 +1,4 @@
-// TwinEnv-Bench (TraceLite AI): counterfactual environment adaptation leaderboard across 117 paired tasks and 5 OS layers.
+// TwinEnv-Bench (TraceLite AI): counterfactual environment adaptation leaderboard across 93 paired tasks and 5 OS layers.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
@@ -8,11 +8,10 @@ interface TwinEnvRecord {
   model: string;
   provider?: string;
   scope: string;
-  accounting: string;
   target1: number;
   base1: number;
   shift_drop: number;
-  exposed1: number;
+  exposed1: number | null;
   latent1: number;
   pass_at_3: number;
   pass_hat_3: number;
@@ -23,13 +22,63 @@ interface TwinEnvRecord {
   cost: number;
 }
 
-const LAYER_PREFIXES: [string, string][] = [
-  ['E1 System', 'e1System'],
-  ['E2 Software Stack', 'e2SoftwareStack'],
-  ['E3 Execution Context', 'e3ExecutionContext'],
-  ['E4 Boundary', 'e4Boundary'],
-  ['E5 State', 'e5State'],
-];
+const layers = [
+  ['E1 System (18)', 'e1System'],
+  ['E2 Software Stack (24)', 'e2SoftwareStack'],
+  ['E3 Execution Context (21)', 'e3ExecutionContext'],
+  ['E4 Boundary (24)', 'e4Boundary'],
+  ['E5 State (6)', 'e5State'],
+] as const;
+const full = 'All 93 tasks';
+const scopes = new Set<string>([full, ...layers.map(([scope]) => scope)]);
+const percent = (n: unknown): n is number => typeof n === 'number' && n >= 0 && n <= 100;
+
+// The original 117-task release reported two refusal policies. Open-93 has one primary result
+// per model. Never interpret the first row of an unfamiliar release as that result.
+export function twinEnvRows(html: string): LeaderboardRow[] {
+  const match = html.match(/<script[^>]*id="leaderboardData"[^>]*>([\s\S]*?)<\/script>/i);
+  if (!match || !/Open-93 Verified/i.test(html) || !/K\s*=\s*3\b/.test(html)) {
+    throw new Error('Check TwinEnv-Bench Open-93 release and trial count');
+  }
+  const records = JSON.parse(match[1]) as TwinEnvRecord[];
+  if (!Array.isArray(records)) throw new Error('Missing TwinEnv-Bench records');
+  const models = new Map<string, Map<string, TwinEnvRecord>>();
+  for (const r of records) {
+    const model = r.model?.trim();
+    if (!model || !scopes.has(r.scope) || 'accounting' in r || !percent(r.target1)) {
+      throw new Error('Check TwinEnv-Bench model, scope and scoring policy');
+    }
+    const group = models.get(model) ?? new Map<string, TwinEnvRecord>();
+    if (group.has(r.scope)) throw new Error('Duplicate TwinEnv-Bench scope for ' + model);
+    group.set(r.scope, r);
+    models.set(model, group);
+  }
+  if (models.size < 9) throw new Error('Incomplete TwinEnv-Bench model list');
+  return Array.from(models, ([model, group]) => {
+    const main = group.get(full);
+    if (!main || group.size !== scopes.size) throw new Error('Incomplete TwinEnv-Bench results for ' + model);
+    if (
+      !percent(main.exposed1) || !percent(main.latent1) || !percent(main.base1) ||
+      !percent(main.pass_at_3) || !percent(main.pass_hat_3) || !percent(main.probe_pct) ||
+      !Number.isFinite(main.shift_drop) || Math.abs(main.target1 - main.base1 - main.shift_drop) > 0.16 ||
+      ![main.cost, main.cmds, main.tokens_k, main.time_s].every(n => Number.isFinite(n) && n >= 0)
+    ) throw new Error('Invalid TwinEnv-Bench metrics for ' + model);
+    const metrics: Record<string, number> = {
+      exposed1: main.exposed1,
+      latent1: main.latent1,
+      base1: main.base1,
+      shiftDrop: main.shift_drop,
+      passAt3: main.pass_at_3,
+      passHat3: main.pass_hat_3,
+      probePct: main.probe_pct,
+      cmds: main.cmds,
+      totalTokens: Math.round(main.tokens_k * 1000),
+      latency: main.time_s,
+    };
+    for (const [scope, key] of layers) metrics[key] = group.get(scope)!.target1;
+    return { model, score: main.target1, trials: 3, cost: main.cost, metrics };
+  });
+}
 
 const board: Leaderboard = {
   benchmark: 'twinenv-bench',
@@ -113,62 +162,8 @@ const board: Leaderboard = {
     note: 'Strict pass^3 reliability against mean USD cost per executed target run, matching the TraceLite cost Pareto figure.',
   },
 
-  async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchText(PAGE);
-    const jsonMatch = html.match(/<script[^>]*id="leaderboardData"[^>]*>([\s\S]*?)<\/script>/i);
-    if (!jsonMatch) throw new Error('Missing #leaderboardData JSON in TwinEnv-Bench leaderboard');
-
-    const records = JSON.parse(jsonMatch[1]) as TwinEnvRecord[];
-    if (!Array.isArray(records) || records.length < 9) {
-      throw new Error(`Expected TwinEnv-Bench records, got ${records.length}`);
-    }
-
-    const byKey = new Map<string, TwinEnvRecord[]>();
-    for (const r of records) {
-      const key = `${r.accounting}::${r.model}`;
-      const list = byKey.get(key) ?? [];
-      list.push(r);
-      byKey.set(key, list);
-    }
-
-    const rows: LeaderboardRow[] = [];
-    for (const group of byKey.values()) {
-      const main = group.find((r) => /^All \d+ tasks$/i.test(r.scope));
-      if (!main || !Number.isFinite(main.target1)) continue;
-
-      const metrics: Record<string, number> = {
-        exposed1: main.exposed1,
-        latent1: main.latent1,
-        base1: main.base1,
-        shiftDrop: main.shift_drop,
-        passAt3: main.pass_at_3,
-        passHat3: main.pass_hat_3,
-        probePct: main.probe_pct,
-        cmds: main.cmds,
-        totalTokens: Math.round(main.tokens_k * 1000),
-        latency: main.time_s,
-      };
-      for (const layerRec of group) {
-        const lk = LAYER_PREFIXES.find(([prefix]) => layerRec.scope.startsWith(prefix))?.[1];
-        if (lk && Number.isFinite(layerRec.target1)) {
-          metrics[lk] = layerRec.target1;
-        }
-      }
-
-      rows.push({
-        model: main.model.trim(),
-        setting: main.accounting === 'refusal_zero' ? 'Refusal as zero' : undefined,
-        score: main.target1,
-        trials: 3,
-        cost: Number.isFinite(main.cost) ? main.cost : undefined,
-        metrics,
-      });
-    }
-
-    if (rows.length < 9) {
-      throw new Error(`Expected TwinEnv-Bench rows, got ${rows.length}`);
-    }
-    return rows;
+  async fetch() {
+    return twinEnvRows(await fetchText(PAGE));
   },
 };
 
