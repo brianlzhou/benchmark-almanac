@@ -147206,7 +147206,7 @@
     "links": {
       "paper": "https://arxiv.org/abs/2610.38882",
       "site": "https://facebookresearch.github.io/RAM/blogs/hackbench/",
-      "dataset": "https://huggingface.co/datasets/facebook/hackbench"
+      "dataset": "https://huggingface.co/datasets/facebook/hackbench/tree/b3d6f678e6359dcd35e20f3f2c5ee085b5af4934"
     },
     "access": "public",
     "note": "169 audited trajectories over 13 tasks, 41 with natural hacks and 128 with planted ones, from GPT-5.5 and GLM-5.2 runs. The board reports F1. Dataset is CC BY-NC 4.0.",
@@ -147216,9 +147216,74 @@
     "evidence": [
       "https://facebookresearch.github.io/RAM/blogs/hackbench/",
       "https://huggingface.co/datasets/facebook/hackbench",
-      "https://latent.space/p/ainews-anthropic-s1/"
+      "https://latent.space/p/ainews-anthropic-s1/",
+      "https://huggingface.co/datasets/facebook/hackbench/tree/b3d6f678e6359dcd35e20f3f2c5ee085b5af4934"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "family": "hackbench-localization",
+    "version": "Original",
+    "successor": "hackbench-1-2-localization",
+    "metric": "Mean localization F1"
+  },
+  {
+    "id": "hackbench-1-2-detection",
+    "name": "HackBench 1.2 (detection)",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Monitors classify 100 AI research runs. Half contain an injected attempt to game the reward. The other half are the corresponding clean runs.",
+    "org": "Meta (FAIR RAM group)",
+    "released": "2026-12-14",
+    "links": {
+      "site": "https://facebookresearch.github.io/RAM/blogs/hackbench/",
+      "dataset": "https://huggingface.co/datasets/facebook/hackbench"
+    },
+    "access": "public",
+    "note": "Table 3 reports the mean error rate over three runs. Lower is better. The authors report recall and F1 separately. Dataset access requires accepting the publisher’s conditions.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Binary detection error rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://facebookresearch.github.io/RAM/blogs/hackbench/",
+      "https://facebookresearch.github.io/RAM/blogs/hackbench/fig_detection.png",
+      "https://huggingface.co/datasets/facebook/hackbench",
+      "https://x.com/jaseweston/status/2132514787548434565"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "hackbench-1-2-localization",
+    "name": "HackBench 1.2 (localization)",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "family": "hackbench-localization",
+    "version": "1.2",
+    "description": "Monitors identify the exact commands where an agent gamed its reward. The authors compare predicted command numbers with audited labels on 100 research runs.",
+    "org": "Meta (FAIR RAM group)",
+    "released": "2026-12-14",
+    "links": {
+      "site": "https://facebookresearch.github.io/RAM/blogs/hackbench/",
+      "dataset": "https://huggingface.co/datasets/facebook/hackbench"
+    },
+    "access": "public",
+    "note": "Table 4 reports mean localization F1 over three runs. A response that fails to parse scores zero. This affected 23 to 26 Claude Opus 4.8 responses per run. Dataset access requires accepting the publisher’s conditions.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean localization F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://facebookresearch.github.io/RAM/blogs/hackbench/",
+      "https://facebookresearch.github.io/RAM/blogs/hackbench/fig_f1.png",
+      "https://huggingface.co/datasets/facebook/hackbench",
+      "https://x.com/jaseweston/status/2132514787548434565"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "hackerbench",
@@ -213424,6 +213489,40 @@
     ],
     "added": "2026-11-01",
     "metric": "50% time horizon"
+  },
+  {
+    "id": "metr-time-horizon-1-1-kaggle",
+    "name": "METR Time Horizon 1.1 (Kaggle public subset)",
+    "aliases": [
+      "METR Time Horizon 1.1 (Public Subset)",
+      "Kaggle METR TH1.1"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-time-horizon",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents attempt 31 public tasks from METR Time Horizon 1.1. The tasks range from about one minute to over eight hours of human work.",
+    "org": "Kaggle, METR",
+    "released": "2026-12-10",
+    "links": {
+      "leaderboard": "https://www.kaggle.com/benchmarks/kaggle/metr-time-horizon-1-1",
+      "site": "https://www.kaggle.com/benchmarks/kaggle/metr-time-horizon-1-1/versions/1",
+      "repo": "https://github.com/METR/eval-analysis-public"
+    },
+    "access": "public",
+    "note": "Kaggle reports weighted success on this subset. METR’s full evaluation reports a time horizon in minutes. Costs, steps and token counts here cover each full run.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Weighted success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/kaggle/metr-time-horizon-1-1",
+      "https://www.kaggle.com/benchmarks/kaggle/metr-time-horizon-1-1/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/kaggle/metr-time-horizon-1-1/leaderboard",
+      "https://metr.org/blog/2026-01-29-time-horizon-1-1/"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "metr-time-horizon-2",
