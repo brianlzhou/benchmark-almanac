@@ -38,6 +38,8 @@ export interface EntityMarkQuery {
   label?: string | null;
   /** True on Kaggle competition leaderboards whose unlisted rows are competitor user handles. */
   kaggleCompetition?: boolean;
+  /** Optional benchmark id used to disambiguate homonymous harness names (e.g. GenericAgent). */
+  benchmark?: string | null;
 }
 
 export interface EntityMarkContext {
@@ -206,7 +208,7 @@ interface Candidate {
   role: 'product' | 'harness' | 'system' | 'name';
 }
 
-function matchEntityMark(cand: Candidate, ctx: EntityMarkContext): EntityMarkSpec | undefined {
+function matchEntityMark(cand: Candidate, ctx: EntityMarkContext, benchmark?: string): EntityMarkSpec | undefined {
   const k = markKey(cand.raw);
   if (!k) return undefined;
   const allowSpec = (spec: EntityMarkSpec | undefined) => (spec && (!spec.harnessOnly || cand.role !== 'name') ? spec : undefined);
@@ -229,7 +231,7 @@ function matchEntityMark(cand: Candidate, ctx: EntityMarkContext): EntityMarkSpe
   }
 
   // 1c. Canonical harness lookup -> entity mark by harness.id
-  const h = resolveHarness(cand.raw, ctx.harnessIndex);
+  const h = resolveHarness(cand.raw, ctx.harnessIndex, benchmark ? { benchmark } : undefined);
   if (h) {
     const byH = allowSpec(ctx.entityById.get(h.id) ?? ctx.entityByKey.get(markKey(h.id)) ?? ctx.entityByKey.get(markKey(h.name)));
     if (byH) return byH;
@@ -248,7 +250,7 @@ function matchEntityMark(cand: Candidate, ctx: EntityMarkContext): EntityMarkSpe
   return undefined;
 }
 
-function matchMakerLab(cand: Candidate, ctx: EntityMarkContext): string | undefined {
+function matchMakerLab(cand: Candidate, ctx: EntityMarkContext, benchmark?: string): string | undefined {
   const fromHarness = cand.role !== 'name';
   const prod = lookupProduct(cand.raw, fromHarness, ctx);
   if (prod) {
@@ -256,7 +258,7 @@ function matchMakerLab(cand: Candidate, ctx: EntityMarkContext): string | undefi
     if (lab) return lab;
   }
 
-  const h = resolveHarness(cand.raw, ctx.harnessIndex);
+  const h = resolveHarness(cand.raw, ctx.harnessIndex, benchmark ? { benchmark } : undefined);
   if (h) {
     const lab = resolveMakerLab(h.maker, ctx);
     if (lab) return lab;
@@ -296,15 +298,16 @@ export function resolveEntityMark(query: EntityMarkQuery, ctx: EntityMarkContext
     labTitle ||
     '';
 
+  const benchmark = query.benchmark?.trim() || undefined;
   // Tier 1: Direct custom entity mark in public/marks/
   for (const cand of candidates) {
-    const spec = matchEntityMark(cand, ctx);
+    const spec = matchEntityMark(cand, ctx, benchmark);
     if (spec) return makeEntityResult(spec, query.label?.trim() || query.name?.trim() || spec.name);
   }
 
   // Tier 2: Maker lab mark in public/labs/
   for (const cand of candidates) {
-    const lab = matchMakerLab(cand, ctx);
+    const lab = matchMakerLab(cand, ctx, benchmark);
     if (lab) {
       const title = query.label?.trim() || query.name?.trim() || ctx.labById.get(lab)?.name || lab;
       const res = makeLabResult(lab, title);
@@ -439,6 +442,8 @@ export interface EntityLinkQuery {
   name?: string | null;
   /** True on Kaggle competition boards so competitor handles never link to products/harnesses. */
   kaggleCompetition?: boolean;
+  /** Optional benchmark id used to disambiguate homonymous harness names (e.g. GenericAgent). */
+  benchmark?: string | null;
 }
 
 /**
@@ -447,13 +452,14 @@ export interface EntityLinkQuery {
  */
 export function resolveEntityHref(query: EntityLinkQuery, ctx: EntityMarkContext): string | undefined {
   const sys = query.system && query.system !== 'Several models' ? query.system.trim() : undefined;
+  const hOpts = query.benchmark?.trim() ? { benchmark: query.benchmark.trim() } : undefined;
 
   if (sys) {
     if (query.product?.trim()) {
       const prod = ctx.productIndex.byId.get(query.product.trim());
       if (prod && !prod.harnessId) return `/products/${prod.id}/`;
     }
-    const h = resolveHarness(sys, ctx.harnessIndex);
+    const h = resolveHarness(sys, ctx.harnessIndex, hOpts);
     if (h) return `/harnesses/${h.id}/`;
     if (query.product?.trim()) {
       const prod = ctx.productIndex.byId.get(query.product.trim());
@@ -473,10 +479,10 @@ export function resolveEntityHref(query: EntityLinkQuery, ctx: EntityMarkContext
     const raw = query.name.trim();
     const prod = resolveProduct(ctx.productIndex, raw, { fromHarness: false });
     if (prod) return `/products/${prod.id}/`;
-    const h = resolveHarness(raw, ctx.harnessIndex);
+    const h = resolveHarness(raw, ctx.harnessIndex, hOpts);
     if (h) return `/harnesses/${h.id}/`;
     if (isUndisclosedName(raw) && query.harness?.trim()) {
-      const uh = resolveHarness(query.harness.trim(), ctx.harnessIndex);
+      const uh = resolveHarness(query.harness.trim(), ctx.harnessIndex, hOpts);
       if (uh) return `/harnesses/${uh.id}/`;
     }
     return undefined;
@@ -484,7 +490,7 @@ export function resolveEntityHref(query: EntityLinkQuery, ctx: EntityMarkContext
 
   if (!query.name?.trim() && query.harness?.trim()) {
     const rawH = query.harness.trim();
-    const h = resolveHarness(rawH, ctx.harnessIndex);
+    const h = resolveHarness(rawH, ctx.harnessIndex, hOpts);
     if (h) return `/harnesses/${h.id}/`;
     const prod = resolveProduct(ctx.productIndex, rawH, { fromHarness: true });
     if (prod) return `/products/${prod.id}/`;

@@ -110,7 +110,7 @@ export function classifyEntryKind(
   // A submission named after its own model ("GPT-4" on GPT-4) is the model on its own.
   const m = ctx.modelById.get(model);
   if (m && [m.name, m.id, ...(m.aliases ?? []), m.epoch ?? ''].some((n) => n && harnessKey(n) === hk)) return 'model';
-  const known = resolveHarness(h, ctx.harnessByKey);
+  const known = resolveHarness(h, ctx.harnessByKey, { benchmark });
   if (known?.kind === 'reference' || known?.kind === 'eval-framework') return 'model';
   const maker = known?.maker ?? (info?.agentOrg ? ctx.labByKey.get(harnessKey(info.agentOrg)) : undefined);
   return maker && maker === m?.lab ? 'lab' : 'agent';

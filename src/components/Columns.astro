@@ -78,9 +78,9 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
           const color = !s.system ? labColor(m?.lab) : blend ? labColor(undefined) : agentTint(tracked?.lab);
           // an entry not in the model list keeps the board's own name, in gray
           const label = s.system ? entryLabel(s) : (m?.name ?? s.name ?? s.model);
-          const sysHref = sys ? resolveSiteEntityHref({ product: s.product, system: sys, harness: s.harness }) : undefined;
+          const sysHref = sys ? resolveSiteEntityHref({ product: s.product, system: sys, harness: s.harness, benchmark: s.benchmark }) : undefined;
           const modelHref = !blend && featuredIds.has(s.model) ? `/models/${s.model}/` : undefined;
-          const unlistedHref = !sys && !blend && !tracked ? resolveSiteEntityHref({ product: s.product, name: s.name ?? label, harness: s.harness, kaggleCompetition: isKaggle }) : undefined;
+          const unlistedHref = !sys && !blend && !tracked ? resolveSiteEntityHref({ product: s.product, name: s.name ?? label, harness: s.harness, kaggleCompetition: isKaggle, benchmark: s.benchmark }) : undefined;
           const splitLinks = Boolean(sys && sysHref && modelHref && !blend);
           const href = splitLinks ? undefined : sys ? (sysHref ?? modelHref) : (modelHref ?? unlistedHref);
           const wk = whisker(s);

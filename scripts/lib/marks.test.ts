@@ -448,6 +448,9 @@ test('resolveEntityHref routes products, harnesses, systems and Setting harnesse
   assert.equal(resolveEntityHref({ harness: 'Codex' }, ctx), '/harnesses/codex/');
   assert.equal(resolveEntityHref({ harness: 'Antigravity CLI' }, ctx), '/harnesses/antigravity/');
   assert.equal(resolveEntityHref({ harness: 'Terminus 2' }, ctx), '/harnesses/terminus-2/');
+  assert.equal(resolveEntityHref({ system: 'GenericAgent', harness: 'GenericAgent', benchmark: 'miniwob-plus-plus' }, ctx), '/harnesses/agentlab-genericagent/');
+  assert.equal(resolveEntityHref({ harness: 'GenericAgent', benchmark: 'webarena-pro' }, ctx), '/harnesses/agentlab-genericagent/');
+  assert.equal(resolveEntityHref({ system: 'GenericAgent', harness: 'GenericAgent', benchmark: 'claw-swe-bench' }, ctx), '/harnesses/genericagent/');
 
   // Unbranded scaffold and Kaggle competitor guard -> undefined
   assert.equal(resolveEntityHref({ system: 'NexAU-AHE', harness: 'NexAU-AHE' }, ctx), undefined);

@@ -29,8 +29,10 @@ interface Props {
   verified?: string;
   /** True on Kaggle competition boards so competitor handles never match brand marks. */
   kaggleCompetition?: boolean;
+  /** Optional benchmark id used to disambiguate homonymous harness names (e.g. GenericAgent). */
+  benchmark?: string | null;
 }
-const { id, setting, link = true, size = 16, name, system, product, harness, models, verified, kaggleCompetition = false } = Astro.props;
+const { id, setting, link = true, size = 16, name, system, product, harness, models, verified, kaggleCompetition = false, benchmark } = Astro.props;
 const m = modelById.get(id);
 const unlisted = !m && !!name;
 const sys = system && system !== 'Several models' ? system : undefined;
@@ -51,9 +53,9 @@ const blendItems =
       })
     : undefined;
 const blend = blendItems ? blendItems.map((x) => x.label).join(' + ') : undefined;
-const sysHref = link && sys ? resolveSiteEntityHref({ product, system: sys, harness }) : undefined;
+const sysHref = link && sys ? resolveSiteEntityHref({ product, system: sys, harness, benchmark }) : undefined;
 const modelHref = link && !hasMultiModel && featuredIds.has(id) ? `/models/${id}/` : undefined;
-const unlistedHref = link && !sys && !hasMultiModel && !m ? resolveSiteEntityHref({ product, name, harness, kaggleCompetition }) : undefined;
+const unlistedHref = link && !sys && !hasMultiModel && !m ? resolveSiteEntityHref({ product, name, harness, kaggleCompetition, benchmark }) : undefined;
 const composite = !!(sys || hasMultiModel);
 const wholeHref = composite ? undefined : (modelHref ?? unlistedHref);
 const extra = [m?.version, setting && setting !== 'unknown' ? setting : null].filter(Boolean).join(', ');

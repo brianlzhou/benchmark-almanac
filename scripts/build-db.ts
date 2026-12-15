@@ -50,7 +50,8 @@ const gyms = readJson<Json[]>(dataPath('gyms.json'));
 const productIndex = buildProductIndex(products);
 const harnessByKey = buildHarnessIndex(harnesses);
 const labByKey = buildLabIndex(labs as Lab[]);
-const harnessIdOf = (raw: string | null | undefined) => resolveHarness(raw, harnessByKey)?.id ?? null;
+const harnessIdOf = (raw: string | null | undefined, benchmark?: string) =>
+  resolveHarness(raw, harnessByKey, benchmark ? { benchmark } : undefined)?.id ?? null;
 
 // ---- the taxonomy's names, read from the site's module, which Node cannot import (it imports JSON bare) ----
 const taxSrc = readFileSync(join(ROOT, 'src', 'lib', 'taxonomy.ts'), 'utf8');
@@ -190,7 +191,7 @@ for (const r of lb.rows as any[][]) {
   const prod = productForRow(productIndex, { benchmark: r[0], model: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
     benchmark: r[0], model: r[1], entry_kind: classifyEntryKind(entryKindCtx, r[0], r[1], r[3], r[9]), source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
-    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
   counts.leaderboard++;
@@ -200,7 +201,7 @@ for (const r of (lb.others ?? []) as any[][]) {
   const prod = productForRow(productIndex, { benchmark: r[0], model: '', name: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
     benchmark: r[0], entry_name: r[1], entry_kind: 'unlisted', source: 'leaderboard', independent: 1, claim: 0, site_hidden: 0,
-    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
   counts.unlisted++;
@@ -214,7 +215,7 @@ for (const r of epoch.rows as any[][]) {
   putScore({
     benchmark: r[0], model: r[1], entry_kind: classifyEntryKind(entryKindCtx, r[0], r[1], r[3]), source: own ? 'epoch' : 'collected', via: own ? null : via, from_source: own ? null : (r[8] ?? null),
     independent: own || via === 'board' ? 1 : 0, claim: own || via === 'board' ? 0 : 1, site_hidden: hidden ? 1 : 0,
-    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
+    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
     metrics: json(r[6]), license: epoch.license, noncommercial: 0,
   });
   counts[own ? 'epoch' : 'collected']++;

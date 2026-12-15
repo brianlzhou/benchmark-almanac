@@ -230,6 +230,13 @@ test('live data/harnesses.json preserves original entries, resolves uniquely and
   assert.equal(resolveHarness('Claude Code', idx)?.id, 'claude-code');
   assert.equal(resolveHarness('OpenHands', idx)?.id, 'openhands');
   assert.equal(resolveHarness('Inspect', idx)?.id, 'inspect-ai');
+  // Board-scoped GenericAgent disambiguation: BrowserGym/AgentLab vs lsdefine/GenericAgent
+  assert.equal(resolveHarness('GenericAgent', idx, { benchmark: 'miniwob-plus-plus' })?.id, 'agentlab-genericagent');
+  assert.equal(resolveHarness('GenericAgent', idx, { benchmark: 'webarena-pro' })?.id, 'agentlab-genericagent');
+  assert.equal(resolveHarness('GenericAgent', idx, { benchmark: 'claw-swe-bench' })?.id, 'genericagent');
+  assert.equal(resolveHarness('GenericAgent', idx, { benchmark: 'gaia' })?.id, 'genericagent');
+  assert.equal(resolveHarness('GenericAgent', idx, { benchmark: 'sea-eval-2026' })?.id, 'genericagent');
+  assert.equal(resolveHarness('AgentLab GenericAgent', idx)?.id, 'agentlab-genericagent');
 
   // Run analytics on live catalog and assert core invariants
   const taxSrc = readFileSync(join(ROOT, 'src', 'lib', 'taxonomy.ts'), 'utf8');

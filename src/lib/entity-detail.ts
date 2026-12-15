@@ -332,7 +332,7 @@ function buildAllHarnessDetails(): Map<string, HarnessDetail> {
     if (!Number.isFinite(r.value)) continue;
     const b = benchById.get(r.benchmark);
     if (!b) continue;
-    const canon = resolveHarness(r.harness, harnessIndex);
+    const canon = resolveHarness(r.harness, harnessIndex, { benchmark: b.id });
     if (!canon) continue;
     const better: 'higher' | 'lower' = b.better === 'lower' ? 'lower' : 'higher';
 

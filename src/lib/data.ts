@@ -205,7 +205,8 @@ const productIndex = buildProductIndex(products);
 export const productById = productIndex.byId;
 export const productOf = (name: string | null | undefined, opts?: { fromHarness?: boolean; benchmark?: string }) => resolveProduct(productIndex, name, opts);
 const harnessByKey = buildHarnessIndex(harnesses);
-export const harnessOf = (name: string | null | undefined) => resolveHarness(name, harnessByKey);
+export const harnessOf = (name: string | null | undefined, benchmark?: string) =>
+  resolveHarness(name, harnessByKey, benchmark ? { benchmark } : undefined);
 const labByKey = buildLabIndex(labs);
 const entryKindCtx: EntryKindContext = { benchById, modelById, boards: lb.boards, productIndex, harnessByKey, labByKey };
 
