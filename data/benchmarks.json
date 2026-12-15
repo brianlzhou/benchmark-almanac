@@ -72999,6 +72999,41 @@
     "metric": "Pass@8"
   },
   {
+    "id": "conala",
+    "name": "CoNaLa",
+    "aliases": [
+      "CoNaLa Corpus",
+      "Code/Natural Language Challenge"
+    ],
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models convert rewritten English questions from Stack Overflow into Python snippets. CoNaLa scores tokenized predictions against reference snippets for 500 test examples.",
+    "org": "Carnegie Mellon University",
+    "released": "2018-05",
+    "links": {
+      "site": "https://conala-corpus.github.io/",
+      "paper": "https://arxiv.org/abs/1805.08949",
+      "leaderboard": "https://conala-corpus.github.io/",
+      "repo": "https://github.com/conala-corpus/conala-baseline"
+    },
+    "access": "public",
+    "note": "The organizers provide 2,379 annotated training pairs and 598,237 mined pairs. The project page preserves two June 2018 baselines. Xu et al. report separate TranX runs.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://conala-corpus.github.io/",
+      "https://arxiv.org/abs/1805.08949",
+      "https://doi.org/10.1145/3196398.3196408",
+      "https://aclanthology.org/2020.acl-main.538.pdf"
+    ],
+    "added": "2026-12-15",
+    "metric": "Corpus BLEU"
+  },
+  {
     "id": "conan-detective",
     "name": "Conan",
     "category": "long-context",
@@ -81627,7 +81662,7 @@
     "level": "university",
     "scoring": "verified",
     "format": "code",
-    "description": "Models translate Chinese natural-language questions into SQL queries over cross-domain English-schema relational databases derived from Spider. Scored by exact match and execution accuracy.",
+    "description": "Models translate Chinese questions into SQL over databases with English schemas. The leaderboard compares the clauses of each predicted query with the reference and ignores literal values.",
     "org": "Westlake University",
     "released": "2019-09-29",
     "links": {
@@ -81637,7 +81672,7 @@
       "leaderboard": "https://taolusi.github.io/CSpider-explorer"
     },
     "access": "public",
-    "note": "Published at EMNLP 2019 with 208 GitHub stars. Cross-lingual Chinese question to English database schema semantic parsing benchmark.",
+    "note": "The CSpider team released the test set and closed submissions on March 1, 2024. The leaderboard reports development and test scores.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -81646,7 +81681,8 @@
       "https://github.com/taolusi/chisp",
       "https://taolusi.github.io/CSpider-explorer"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Test exact set match without values"
   },
   {
     "id": "csr-bench",
@@ -242438,6 +242474,39 @@
     "added": "2026-12-07"
   },
   {
+    "id": "odex",
+    "name": "ODEX",
+    "aliases": [
+      "Open-Domain EXecution-based benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models generate Python functions for 945 Stack Overflow requests in four languages. The authors check the code against 1,707 human-written tests. The tasks use 79 libraries.",
+    "org": "Carnegie Mellon University",
+    "released": "2022-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2212.10481",
+      "repo": "https://github.com/zorazrw/odex",
+      "site": "https://code-eval.github.io/"
+    },
+    "access": "public",
+    "note": "ODEX adapts CoNaLa and MCoNaLa for execution tests. The authors report results by language and separate tasks that use libraries from those that do not.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2212.10481",
+      "https://github.com/zorazrw/odex",
+      "https://code-eval.github.io/",
+      "https://aclanthology.org/2023.findings-emnlp.89.pdf"
+    ],
+    "added": "2026-12-15",
+    "metric": "Pass@k by language"
+  },
+  {
     "id": "odi-bench",
     "name": "ODI-Bench",
     "category": "multimodal-vision",
@@ -342582,6 +342651,39 @@
       "https://arxiv.org/abs/2505.17629"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "transcoder",
+    "name": "TransCoder benchmark",
+    "aliases": [
+      "TransCoder",
+      "TransCoder test set"
+    ],
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models translate GeeksforGeeks functions between C++, Java and Python. A translation passes if it matches the reference output for every test input.",
+    "org": "Facebook AI Research",
+    "released": "2020-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2006.03511",
+      "repo": "https://github.com/facebookresearch/CodeGen"
+    },
+    "access": "public",
+    "note": "The authors report six translation directions separately. They selected checkpoints by direction. Later repository results use updated code and libraries.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2006.03511",
+      "https://github.com/facebookresearch/CodeGen",
+      "https://proceedings.neurips.cc/paper/2020/file/ed23fbf18c2cd35f8c7f8de44f85c08d-Paper.pdf",
+      "https://github.com/facebookresearch/CodeGen/blob/main/docs/transcoder.md"
+    ],
+    "added": "2026-12-15",
+    "metric": "Computational accuracy by translation direction"
   },
   {
     "id": "transedit-bench",
