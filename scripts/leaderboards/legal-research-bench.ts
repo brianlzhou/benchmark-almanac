@@ -2,7 +2,7 @@
 import type { Leaderboard } from './types.ts';
 import { VALS_ALIASES, valsPage, valsView, VALS_LATENCY_CHART } from './vals-index.ts';
 import { VALS_DETAILS_STATS } from '../lib/boards/vals-details.ts';
-import { editions, legalResearchRows, type Shard } from '../lib/boards/vals-legal-research.ts';
+import { editions, legalResearchParts, legalResearchRows, type Shard } from '../lib/boards/vals-legal-research.ts';
 import { tables } from '../lib/html.ts';
 import { makeResolver } from '../lib/models.ts';
 import { dataPath, fetchText, readJson } from '../lib/util.ts';
@@ -16,13 +16,14 @@ export function legalResearchBoard(benchmark: keyof typeof editions): Leaderboar
   return {
     benchmark,
     url,
-    feed: url + ' (v' + version + ' All-Pass table and inline aggregate charts)' +
+    feed: url + ' (v' + version + ' All-Pass table, inline aggregate charts and whole-percent heatmaps)' +
       (version === '1' ? '. Four repriced entries retain their December 9, 2026 costs.' : ''),
     terms: 'Vals AI publishes these aggregate scores. Its robots.txt allows this path. The footer says “All rights reserved.”',
     headline: 'Vals AI reports the All-Pass percentage on the v' + version + ' dataset. Scores across v1 and v2 are not comparable.',
     headlineFromFeed: true,
     chart: { ...VALS_LATENCY_CHART, title: 'All-Pass against latency', y: { ...VALS_LATENCY_CHART.y, label: 'All-Pass' } },
     aliases,
+    parts: legalResearchParts(benchmark),
     stats: { ...VALS_DETAILS_STATS, latency: { name: 'Latency', unit: 'seconds', better: 'lower' }, turns: { name: 'Turns per test', unit: 'count', better: 'lower' } },
     async fetch() {
       const html = await fetchText(url, { redirect: 'error' });
@@ -34,7 +35,7 @@ export function legalResearchBoard(benchmark: keyof typeof editions): Leaderboar
       const shard = readJson<Shard>(dataPath('scores', 'rows', 'l.json'));
       const overrides = readJson<{ boards: Record<string, Record<string, string>> }>(dataPath('board-aliases.json'));
       const resolve = makeResolver({ ...overrides.boards[benchmark], ...aliases });
-      return legalResearchRows(benchmark, tables(html), charts, shard, resolve);
+      return legalResearchRows(benchmark, tables(html), charts, shard, resolve, html);
     },
   };
 }

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
+import { text } from '../html.ts';
 import type { LeaderboardRow } from '../../leaderboards/types.ts';
 
 // The public slug moved to a different dataset. The old model links and even
@@ -63,9 +64,78 @@ function check(ok: unknown, field: string): asserts ok {
 const valid = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
 const rounded = (n?: number) => n === undefined ? undefined : Number(n.toPrecision(5));
 
+const areas = {
+  administrative_regulatory: 'Administrative / Regulatory', business_commercial: 'Business & Commercial',
+  civil_litigation: 'Civil Litigation', constitutional_civil_rights: 'Constitutional / Civil Rights',
+  criminal: 'Criminal', family: 'Family', health: 'Health', immigration: 'Immigration',
+};
+const reasoning = {
+  doctrinal_rule_reasoning: 'Doctrinal Rule Reasoning', statutory_interpretation: 'Statutory Interpretation',
+  regulatory_framework_interpretation: 'Regulatory Framework Interpretation',
+};
+const flags = { reconciliation: 'Reconciliation', temporal_validity: 'Temporal Validity' };
+const splitPins = {
+  'legal-research-bench': '98cf98e3d5afb273ea3d97bf3278a4c338eafaeebfcbbd55ca6eba77ce330487',
+  'legal-research-bench-v2': '4674d812c724418a16f87f28725af043928f58c915b8ebd2b1c587d18b2575f1',
+};
+
+// The v1 reasoning chart covers only a 14-model study. Both practice charts and the
+// v2 reasoning chart print whole All-Pass percentages for every leaderboard model.
+export function legalResearchParts(benchmark: Benchmark) {
+  const group = (group: string, labels: Record<string, string>) =>
+    Object.fromEntries(Object.entries(labels).map(([key, name]) => [key, { name, group, unit: '%' }]));
+  return {
+    ...group('Practice area', areas),
+    ...(editions[benchmark].version === '2'
+      ? { ...group('Reasoning type', reasoning), ...group('Overlay flag', flags) } : {}),
+  };
+}
+
+function heatmap(html: string, legacy: boolean, component: string, title: string, labels: Record<string, string>) {
+  const islands = [...html.matchAll(/<astro-island\b([^>]*\bcomponent-export="(?:AreaAllPassHeatmap|CategoryAllPassHeatmap)"[^>]*)>([\s\S]*?)<\/astro-island>/g)]
+    .filter(m => m[1].includes('component-export="' + component + '"'));
+  const module = legacy ? 'LegalResearchCharts' : 'LegalResearchV2Charts';
+  check(islands.length === 1 && islands[0][1].includes('component-url="/_astro/' + module + '.'), component);
+  const props = JSON.parse(text(islands[0][1].match(/\bprops="([^"]+)"/)?.[1] ?? '{}'));
+  const heading = 'All-Pass Accuracy by Model and ' + title;
+  check(isDeepStrictEqual(props.title, [0, heading]) &&
+    isDeepStrictEqual(props.dimensionLabel, [0, title === 'Area of Law' ? 'Area of law' : 'Reasoning type']), 'heatmap title props');
+  const body = islands[0][2];
+  const [head, ...rows] = body.split('<div title="');
+  check(text(head.match(/<strong\b[^>]*>([^<]*)<\/strong>/)?.[1] ?? '') === heading &&
+    body.includes('% all-pass'), 'heatmap title');
+  const fields = new Map(Object.entries(labels).map(([k, name]) => [Object.hasOwn(flags, k) ? '▲ ' + name : name, k]));
+  const columns = [...head.matchAll(/<span class="min-w-0">([^<]+)<\/span>/g)].map(m => {
+    const k = fields.get(text(m[1]));
+    check(k, 'heatmap column');
+    return k;
+  });
+  check(columns.length === fields.size && new Set(columns).size === fields.size, 'heatmap columns');
+  const result = new Map<string, Metrics>();
+  for (const [i, row] of rows.entries()) {
+    const label = row.match(/^([^"]+)"[^>]*><span class="truncate">([^<]+)<\/span><\/div>/);
+    check(label, 'heatmap label');
+    const name = text(label[1]);
+    check(name && name === text(label[2]) && !result.has(name), 'heatmap model ' + name);
+    // Read only the visible percentages. Bar widths and colors are presentation.
+    const cell = /<div class="[^"]*\btabular-nums\b[^"]*"[^>]*>(100|[1-9]?[0-9])<\/div>/y;
+    cell.lastIndex = label[0].length;
+    const scores: Metrics = {};
+    for (const key of columns) {
+      const value = cell.exec(row);
+      check(value, 'heatmap score ' + key);
+      scores[key] = Number(value[1]);
+    }
+    const tail = row.slice(cell.lastIndex);
+    check(i === rows.length - 1 ? tail.startsWith('</div></div>') && !tail.includes('tabular-nums') : !tail, 'heatmap width');
+    result.set(name, scores);
+  }
+  return result;
+}
+
 /** Both chart copies and the table must belong to the same response. */
 export function legalResearchRows(
-  benchmark: Benchmark, tables: Cell[][][], charts: unknown[], previous: Shard, resolve: Resolve,
+  benchmark: Benchmark, tables: Cell[][][], charts: unknown[], previous: Shard, resolve: Resolve, html: string,
 ): LeaderboardRow[] {
   const edition = editions[benchmark];
   const legacy = edition.version === '1';
@@ -86,6 +156,13 @@ export function legalResearchRows(
     md.models.length === count && new Set(md.models).size === count && md.models.every(k => Object.hasOwn(runs, k)) &&
     Object.keys(runs).length === count && Object.keys(second.tasks?.overall ?? {}).length === count, 'coverage');
 
+  check(Object.entries(areas).every(([key, name]) => md.tasks[key] === name &&
+    md.tasks['weighted_pass__' + key] === name), 'practice area metadata');
+  const area = heatmap(html, legacy, 'AreaAllPassHeatmap', 'Area of Law', areas);
+  const category = legacy ? undefined :
+    heatmap(html, false, 'CategoryAllPassHeatmap', 'Reasoning Type', { ...reasoning, ...flags });
+  check(area.size === count && (!category || category.size === count), 'heatmap coverage');
+
   const prior = new Map<string, Stored>();
   for (const r of [...previous.rows, ...previous.others]) {
     if (r[0] !== benchmark) continue;
@@ -101,6 +178,10 @@ export function legalResearchRows(
     check(createHash('sha256').update(original).digest('hex') ===
       '2b92984abe96cef3b6c71ea33442cc0fbd4e1375d5d84d9ff9caf020121663fc', 'original 105 rows');
   }
+  const keys = Object.keys(legalResearchParts(benchmark));
+  const coverage = [...prior.values()].map(r => keys.filter(k => r[8]?.[k] !== undefined).length);
+  const splitSeed: string[] | undefined = coverage.every(n => n === 0) ? [] : undefined;
+  check(splitSeed || coverage.every(n => n === keys.length), 'stored heatmap coverage');
   const seen = new Set<string>();
   const names = new Set<string>();
   const identities = new Set<string>();
@@ -141,6 +222,10 @@ export function legalResearchRows(
     check(Number.isInteger(measured) && measured > 0 && measured <= 208 && valid(output) && output > 0 &&
       valid(turns) && turns > 0 && valid(run.latency) && run.latency > 0 && valid(run.stderr) &&
       (run.stderr > 0 || score === 0 || score === 100), 'measurement ' + key);
+    // Heatmap rows and columns change order. Join the exact label before stripping a preview date.
+    check(area.has(cell.text) && (!category || category.has(cell.text)), 'heatmap join ' + key);
+    const splits = { ...area.get(cell.text), ...category?.get(cell.text) };
+    if (splitSeed) for (const k of keys) splitSeed.push(JSON.stringify([key, k, splits[k]]));
     const metrics: Metrics = { latency: run.latency };
     if (run.stderr > 0) {
       metrics.ciLow = run.accuracy - 1.96 * run.stderr;
@@ -169,6 +254,7 @@ export function legalResearchRows(
     seed?.push(JSON.stringify([key, cell.text, headline.text, price.text, run.accuracy, run.stderr, run.latency,
       run.cost_per_test, measured, output, turns, other.provider, other.temperature, other.top_p, other.max_output_tokens,
       other.reasoning, other.reasoning_effort, other.compute_effort, other.verbosity]));
+    Object.assign(metrics, splits);
     const row: LeaderboardRow = { model, setting, score, link, cost: usd, tokens: output / measured,
       metrics, low: metrics.ciLow, high: metrics.ciHigh };
     const hit = resolve(model);
@@ -186,7 +272,7 @@ export function legalResearchRows(
         'stored price ' + key);
       check(old[8] && Object.entries(old[8]).every(([k, v]) => rounded(metrics[k]) === v), 'stored metrics ' + key);
       // Preserve even the sparser historical records and their original field order.
-      row.metrics = { ...old[8] };
+      row.metrics = { ...old[8], ...splits };
       row.cost = old[6] ?? undefined;
       prior.delete(link ?? model);
     }
@@ -198,6 +284,10 @@ export function legalResearchRows(
   if (seed) {
     const sha = createHash('sha256').update(seed.sort().join('\n')).digest('hex');
     check(sha === initial[benchmark], 'initial snapshot for ' + benchmark + ' (' + sha + ')');
+  }
+  if (splitSeed) {
+    const sha = createHash('sha256').update(splitSeed.sort().join('\n')).digest('hex');
+    check(sha === splitPins[benchmark], 'initial heatmap snapshot for ' + benchmark + ' (' + sha + ')');
   }
   return result;
 }
