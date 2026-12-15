@@ -21,6 +21,7 @@ import { humanDate, monthYear, score as fmt } from '../lib/format.ts';
 
 const evals = allProductEvals();
 const scorecard = productScorecard();
+const makerByProduct = new Map(scorecard.map((p) => [p.id, p.makerName]));
 const activeProducts = scorecard.filter((p) => p.benchmarksCovered > 0);
 const lifts = productVsApiLifts();
 const trend = productTrendByYear();
@@ -457,7 +458,8 @@ const shortDate = (iso: string | null) => {
             {evals.map((e) => {
               const areaName = AREA_BY_ID.get(e.area)?.name ?? e.area;
               const preview = e.productNames.slice(0, 3).join(', ');
-              const searchWords = [e.org, areaName, ...e.productNames].join(' ').toLowerCase();
+              const makers = new Set(e.productIds.map((id) => makerByProduct.get(id)));
+              const searchWords = [e.org, areaName, ...e.productNames, ...makers].join(' ').toLowerCase();
               const scopeKey = scopeKeyOf(e);
               return (
                 <tr
