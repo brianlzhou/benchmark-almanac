@@ -33,7 +33,7 @@ export type ScoreEntryKind = EntryKind | 'unlisted';
 export type EvalSubject = 'model' | 'product' | 'harness';
 
 /** Hosted apps in these categories stay isolated from raw-model ranks even if they also have a harnessId. */
-export const HOSTED_APP_KINDS: ReadonlySet<Product['kind']> = new Set(['assistant', 'personal-agent', 'deep-research', 'search', 'audio']);
+export const HOSTED_APP_KINDS: ReadonlySet<Product['kind']> = new Set(['assistant', 'personal-agent', 'deep-research', 'search', 'audio', 'avatar']);
 
 /** Build a normalized lookup map from lab id, name or alias to canonical lab id. */
 export function buildLabIndex(labs: readonly Pick<Lab, 'id' | 'name' | 'aliases'>[]): Map<string, string> {

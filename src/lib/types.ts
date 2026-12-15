@@ -279,6 +279,7 @@ export const PRODUCT_KINDS = {
   'general-agent': { label: 'General agent', plural: 'general agents', filter: 'Agents' },
   search: { label: 'Search', plural: 'search products', filter: 'Search' },
   audio: { label: 'Audio', plural: 'audio products', filter: 'Audio' },
+  avatar: { label: 'Avatar', plural: 'avatar products', filter: 'Avatars' },
 } as const;
 export type ProductKind = keyof typeof PRODUCT_KINDS;
 

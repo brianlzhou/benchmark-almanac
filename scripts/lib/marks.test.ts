@@ -277,17 +277,28 @@ test('all ENTITY_MARKS files exist on disk, are safe valid square SVGs, and are 
   }
 });
 
-test('live ENTITY_MARKS covers 100% of data/products.json and all branded data/harnesses.json cleanly', () => {
+// Both publishers restrict reuse of their logos. Keep their names and use the site's circular initials.
+// https://lemonslice.com/terms §6.3 and https://www.tavus.io/website-terms-of-service §1.5
+const initialProducts = ['lemonslice', 'tavus-cvi'];
+
+test('every product uses a brand mark or its reviewed initial', () => {
   const ctx = buildEntityMarkContext({ products, harnesses, labs });
   const labIdSet = new Set(labs.map((l) => l.id));
 
-  // Every canonical product in data/products.json must resolve to a real entity or lab mark
+  // Require an exact match, including the two intentional initials.
   const missingProducts: string[] = [];
   for (const p of products) {
     const res = resolveEntityMark({ product: p.id, name: p.name, lab: labIdSet.has(p.maker) ? p.maker : undefined }, ctx);
     if (res.source === 'initial') missingProducts.push(p.id);
   }
-  assert.deepEqual(missingProducts, [], `products missing marks: ${missingProducts.join(', ')}`);
+  assert.deepEqual(missingProducts.sort(), initialProducts);
+  for (const id of initialProducts) {
+    const p = products.find(p => p.id === id)!;
+    const resolved = resolveEntityMark({ product: id, name: p.name }, ctx);
+    assert.equal(resolved.title, p.name);
+    assert.equal(resolved.src, undefined);
+    assert.ok(p.boardOnly);
+  }
 
   // Branded harnesses coverage check
   let coveredHarnesses = 0;
@@ -461,7 +472,7 @@ test('a board-specific product mark needs a resolved product, even if its ID mat
   const ctx = buildEntityMarkContext({ products, harnesses, labs });
   for (const p of products.filter(p => p.boardOnly)) {
     const resolved = resolveEntityMark({ product: p.id, name: p.name }, ctx);
-    assert.notEqual(resolved.source, 'initial', p.id);
+    assert.equal(resolved.source === 'initial', initialProducts.includes(p.id), p.id);
     for (const raw of [p.name, p.id]) {
       for (const field of ['name', 'harness', 'system'] as const) {
         const query = { [field]: raw, benchmark: 'unrelated' };
