@@ -1,6 +1,7 @@
 // finch-finworkbench: whole-benchmark scores transcribed on 2026-11-08.
 // Image: https://huggingface.co/datasets/FinWorkBench/Finch/resolve/main/figs/exp_results.jpg
 // Automated-evaluation pass rate is the common headline for all eight systems. Human-evaluation pass rates remain metrics. Product and API are full-benchmark harnesses.
+// Section 3.1 of https://arxiv.org/html/2512.13168 identifies the product-side agents.
 // Two separate visual passes agreed. A changed SHA-256 requires a new transcription.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 const FEED = "https://huggingface.co/datasets/FinWorkBench/Finch/resolve/main/figs/exp_results.jpg (transcribed 2026-11-08)";
@@ -11,7 +12,7 @@ const ROWS: LeaderboardRow[] = [
   {
     "model": "GPT-5.1 Pro",
     "score": 41.9,
-    "harness": "Product",
+    "harness": "ChatGPT",
     "metrics": {
       "humanPassRate": 38.4
     }
@@ -19,7 +20,7 @@ const ROWS: LeaderboardRow[] = [
   {
     "model": "Claude Sonnet 4.5",
     "score": 29.1,
-    "harness": "Product",
+    "harness": "Claude.ai",
     "metrics": {
       "humanPassRate": 25.0
     }
@@ -27,7 +28,7 @@ const ROWS: LeaderboardRow[] = [
   {
     "model": "Claude Opus 4.5",
     "score": 43.0,
-    "harness": "Product"
+    "harness": "Claude.ai"
   },
   {
     "model": "GPT-5.1",

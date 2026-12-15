@@ -23,6 +23,7 @@ function entrant(team: string, run: string) {
   if (team === 'ezrasmink' && run.startsWith('UAms_task4_')) return {model:run.slice('UAms_task4_'.length),submitter:'UAms',harness:'Humor detection and pun reranking'};
 }
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark:'clef-joker-2026-humor-generation',url:'https://www.joker-project.com/2026/leaderboards/',feed,
   terms:'The JOKER lab publishes the final results at https://www.joker-project.com/2026/leaderboards/. Source attribution applies.',
   parts:{en:'English', es:'Spanish', fr:'French'},

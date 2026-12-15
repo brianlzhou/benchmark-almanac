@@ -6,6 +6,7 @@ import { checked, grid, paperTables } from '../lib/boards/arxiv-span-tables.ts';
 
 const feed = 'https://arxiv.org/html/2505.24785';
 const board: Leaderboard = {
+  harnesses: 'system',
   stats: {
     Design: { name: 'Design score', unit: 'score', better: 'higher' }, Implementation: { name: 'Implementation score', unit: 'score', better: 'higher' }, Execution: { name: 'Execution score', unit: 'score', better: 'higher' },
     'Executable implementation': { name: 'Executable implementation score', unit: 'score', better: 'higher' }, Conclusion: { name: 'Conclusion score', unit: 'score', better: 'higher' },

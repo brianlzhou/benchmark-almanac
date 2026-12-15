@@ -18,6 +18,7 @@ interface Entry {
 }
 
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'spreadsheetbench-verified',
   url: SSB_PAGE,
   feed: ssbFeed(FILE),

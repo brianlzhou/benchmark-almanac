@@ -1188,6 +1188,7 @@ const study2: PaperComponents[] = [
   },
 ];
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['Default streaming harness'],
   benchmark: 'proactive-videoqa-pku',
   url: 'https://arxiv.org/abs/2507.09313',
   feed: 'https://arxiv.org/html/2507.09313',

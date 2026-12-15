@@ -10,6 +10,7 @@ const endpoints: Record<string, string> = {
   'GPT-3.5 Turbo': 'gpt-3.5-turbo-1106', 'GPT-4': 'gpt-4-0613', 'GPT-4 Turbo': 'gpt-4-1106-preview',
 };
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'deep-memory-retrieval', static: 'paper', url: feed, feed,
   terms: 'The authors publish Table 2 under the license listed at https://arxiv.org/abs/2310.08560.',
   stats: { rougeL: { name: 'ROUGE-L recall', unit: 'score', better: 'higher' } },

@@ -14,6 +14,7 @@ const REPO = 'google-deepmind/physics-IQ-benchmark';
 const FEED = ghRaw(REPO, 'README.md');
 
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'physics-iq',
   url: `https://github.com/${REPO}#leaderboard`,
   feed: `${FEED} (Physics-IQ Original Leaderboard, Physics-IQ score)`,

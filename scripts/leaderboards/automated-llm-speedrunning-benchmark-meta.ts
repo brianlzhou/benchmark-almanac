@@ -6,6 +6,7 @@ import { checked, grid, paperTables } from '../lib/boards/arxiv-span-tables.ts';
 
 const feed = 'https://arxiv.org/html/2506.22419';
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'automated-llm-speedrunning-benchmark-meta', static: 'paper', url: feed, feed,
   terms: 'Meta releases the benchmark under CC BY-NC 4.0. https://github.com/facebookresearch/llm-speedrunner',
   async fetch() {

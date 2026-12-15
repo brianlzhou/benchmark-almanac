@@ -246,3 +246,38 @@ test('backfill skips only a verified reversal to the immediate parent rows after
   assert.deepEqual(updateLedger(ledger(), end, start, day).rows, [key(a)]);
   assert.deepEqual(updateLedger(ledger(), end, start, day, view([sample(579)]).annotated).rows, [key(a)]);
 });
+
+test('identifying a web service preserves history only for the exact source and unchanged measurements', () => {
+  const id = 'mossbench', model = 'claude-3-opus';
+  const feed = 'https://raw.githubusercontent.com/xirui-li/MOSSBench/HEAD/README.md';
+  const previous: Row = [id, model, 'Web version', null, 70.67, '2024-02-29', null, null, { rank: 1 }, { run: '2024-06-22' }];
+  const next: Row = [...previous];
+  next[3] = 'Claude.ai';
+  const snap = (rows: Row[], url = feed) => snapshot({ boards: { [id]: { url, feed } }, rows }, [{ id: model }]);
+  const a = snap([previous]), b = snap([next]);
+  const history = ledger([id, model, 'Web version', null, first]);
+  assert.deepEqual(updateLedger(history, a, b, day).rows, []);
+  assert.deepEqual(history.rows[1], [id, model, 'Web version', 'Claude.ai', first]);
+  assert.deepEqual(updateLedger(ledger(), b, a, day, a.annotated).rows, []);
+  for (const altered of [snap([next], 'other'), snap([previous, next]), snap([next, next])]) {
+    assert.deepEqual(newPosts(a, altered, new Set()).rows, [key(next)]);
+  }
+  for (const [column, value] of [[4, 71], [8, { rank: 2 }], [9, { run: '2024-06-23' }]] as const) {
+    const changed: Row = [...next];
+    changed[column] = value;
+    assert.deepEqual(newPosts(a, snap([changed]), new Set()).rows, [key(next)]);
+  }
+});
+
+test('Proof News carries a zero into the named ChatGPT row without recording a new post', () => {
+  const id = 'proof-news-election-myths', model = 'gpt-4-jun-2023';
+  const feed = 'https://raw.githubusercontent.com/ProofNews/aidp/main/data/Chatbots_Election_Misinfo.csv';
+  const boards = { [id]: { url: 'article', feed } };
+  const rows: Row[] = [[id, model, null, null, 0, '2023-06-13', null, null, { refusal: 0 }, { trials: 5 }]];
+  const others: Row[] = [[id, 'ChatGPT Web', 'Free service (source label GPT 4)', null, 0, null, ...rows[0].slice(6)]];
+  const a = snapshot({ boards, rows }, [{ id: model }]);
+  const b = snapshot({ boards, rows: [], others }, [{ id: model }]);
+  const history = ledger([id, model, null, null, first]);
+  assert.deepEqual(updateLedger(history, a, b, day).rows, []);
+  assert.deepEqual(history.rows[1], [id, '~ChatGPT Web', others[0][2], null, first]);
+});

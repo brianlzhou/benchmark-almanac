@@ -7,6 +7,7 @@ import { paperTables, paperModel } from '../lib/boards/arxiv-nested-tables.ts';
 
 const FEED = "https://arxiv.org/html/2502.08047";
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: "worldgui",
   static: 'paper',
   url: "https://github.com/showlab/WorldGUI",

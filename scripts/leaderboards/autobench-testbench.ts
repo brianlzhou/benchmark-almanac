@@ -13,6 +13,7 @@ const models = ['gpt-4o-2024-08-06', 'claude-3-5-sonnet-20240620', 'gpt-4o-mini-
 const methods = ['CorrectBench', 'AutoBench', 'Baseline'];
 
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['Baseline'],
   benchmark: 'autobench-testbench', static: 'paper', url, feed,
   terms: 'The authors publish Figure 7 at https://arxiv.org/abs/2411.08510 under the license listed there.',
   headline: 'Eval2 pass rates are read from Figure 7 to the nearest tenth of a percentage point.',

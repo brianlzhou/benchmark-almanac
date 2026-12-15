@@ -9,6 +9,7 @@ import { withHal } from '../lib/boards/hal.ts';
 
 const url = 'https://arxiv.org/html/2410.05080';
 const paper = {
+  harnesses: 'system',
   benchmark: 'scienceagentbench', static: 'paper', url, feed: url,
   terms: 'The authors publish Table 3 on arXiv. https://arxiv.org/abs/2410.05080',
   aliases: {

@@ -8,6 +8,7 @@ const url = 'https://arxiv.org/html/2504.15254';
 const settings = ['Single-shot', 'Compiler repair (3 rounds)', 'Test repair (3 rounds)'];
 
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'crust-bench', static: 'paper', url, feed: url, terms: PAPER_TERMS,
   aliases: {'Claude 3.7':'claude-3-7-sonnet', 'Qwen-2.5-Coder-32B':'qwen2-5-coder-32b-instruct'},
   parts: {build: {name: 'Build', unit: '%'}},

@@ -73,7 +73,7 @@ function keysOf(s: Scores) {
     const k = rowKey(r[0], entry, r[2], r[3]);
     // Duplicate keys have no unique predecessor. The unlisted row stores the run date in its date column.
     const facts = entry.startsWith('~') ? { ...info, run: r[5] as string | undefined } : info;
-    if (r[0] === 'anpi-v3' || r[0] === 'robomme') annotated.set(k, r);
+    if (r[0] === 'anpi-v3' || r[0] === 'robomme' || correctedBoards.has(r[0])) annotated.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
   }
   for (const r of s.rows) collect(r, r[1]);
@@ -129,12 +129,50 @@ const credits = new Map([
   ['SAM2Act', 'Fang et al.'], ['DP-Unet', 'Chi et al.'],
 ]);
 
+// Reviewed corrections to existing rows. A different feed, metric, setting or
+// participant is a new observation. Never infer a rename from equal scores alone.
+type Identity = [entry: string, setting: string | null, harness: string | null];
+const corrections: [board: string, feed: string, before: Identity, after: Identity][] = [];
+for (const size of [3, 7, 32, 72]) {
+  for (const harness of [null, 'Ego3D-VLM']) {
+    corrections.push(['ego3d-bench', 'https://arxiv.org/html/2509.06266',
+      [`qwen2-5-${size}b`, null, harness], [`qwen2-5-vl-${size}b`, null, harness]]);
+  }
+}
+for (const [model, product] of [['gpt-5-1-pro', 'ChatGPT'], ['claude-sonnet-4-5', 'Claude.ai'], ['claude-opus-4-5', 'Claude.ai']]) {
+  corrections.push(['finch-finworkbench', 'https://huggingface.co/datasets/FinWorkBench/Finch/resolve/main/figs/exp_results.jpg (transcribed 2026-11-08)',
+    [model, null, 'Product'], [model, null, product]]);
+}
+for (const [entry, product] of [['claude-3-opus', 'Claude.ai'], ['gpt-4o-may-2024', 'ChatGPT'], ['~Gemini Advanced', 'Gemini App']]) {
+  corrections.push(['mossbench', 'https://raw.githubusercontent.com/xirui-li/MOSSBench/HEAD/README.md',
+    [entry, 'Web version', null], [entry, 'Web version', product]]);
+}
+corrections.push(['proof-news-election-myths', 'https://raw.githubusercontent.com/ProofNews/aidp/main/data/Chatbots_Election_Misinfo.csv',
+  ['gpt-4-jun-2023', null, null], ['~ChatGPT Web', 'Free service (source label GPT 4)', null]]);
+const correctedBoards = new Set(corrections.map(([id]) => id));
+
+function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  for (const [id, feed, before, after] of corrections) {
+    if (cur.boards[id]?.feed !== feed || !sameSource(prev.boards[id], cur.boards[id])) continue;
+    const old = rowKey(id, ...before), key = rowKey(id, ...after);
+    if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key)) continue;
+    if (!prev.entries.get(old) || !cur.entries.get(key)) continue;
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (!a || !b || !Number.isFinite(a[4]) || a[4] !== b[4] || !isDeepStrictEqual(a.slice(6), b.slice(6))) continue;
+    // Column 5 holds the catalog release date for matched models and the run date for named entries.
+    if (before[0] === after[0] ? a[5] !== b[5] : after[0].startsWith('~') && b[5] != null) continue;
+    moved.set(key, old);
+  }
+}
+
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  correctionMoves(prev, cur, moved, candidates);
   // Reject competing labels even if one stays or the two measurements differ.
   function unique(s: Snapshot) {
     const byName = new Map<string, string | null>();
     for (const [k, r] of s.annotated) {
       const [board, entry] = k.split('\t');
+      if (correctedBoards.has(board)) continue;
       let name = r[1];
       if (board === 'robomme') name = name.replace(/ \([^()]+\)$/, '');
       else if (entry.startsWith('~')) name = cur.resolve(board, name)?.id ?? entry;

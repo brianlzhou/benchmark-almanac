@@ -28,6 +28,7 @@ const identity = (name: string) => /^(?:gpt4o|gpt4|gpt4turbo|gpt4v|gpt35turbo|ge
 
 const FEED = "https://www.betaspacestudio.com/en/resources/trlawbench";
 const board: Leaderboard = {
+  harnesses: 'system',
   "benchmark": "trlawbench",
   "url": "https://www.betaspacestudio.com/en/resources/trlawbench",
   "feed": "https://www.betaspacestudio.com/en/resources/trlawbench",

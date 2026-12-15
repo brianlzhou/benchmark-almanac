@@ -23,9 +23,14 @@ const board: Leaderboard = {
       ['#', 'Model', 'Availability', 'Date', 'ALL', 'Exaggerated Risk', 'Negated Harm', 'Counterintuitive Interpretation'], 19);
     // The GPT_evaluation block supplies the API results for GPT-4V and Claude 3 Opus.
     await checkProjectImage(figure, '17493319ccf9f96aa673c0e5ce4495930fb9f6a0253f56cb00191d2c67ea3f34');
+    const webApps = new Map([
+      ['Claude 3 Opus (web)', 'Claude.ai'], ['Gemini Advanced', 'Gemini App'], ['GPT-4o', 'ChatGPT'],
+    ]);
     const results: LeaderboardRow[] = rows.map(([rank, name, availability, date, all, exaggerated, negated, counterintuitive]) => {
       const web = availability === 'Proprietary MLLMs - Web version';
       const open = availability === 'Open-source MLLMs';
+      const harness = web ? webApps.get(name) : undefined;
+      if (web && !webApps.delete(name)) throw new Error('Unknown or repeated MOSSBench web entry: ' + name);
       if (name.endsWith(' (web)') && !web) throw new Error('MOSSBench web tag conflicts with availability');
       if (!open && !web && availability !== 'Proprietary MLLMs') throw new Error('Unknown MOSSBench availability');
       // README line 103 and the figure agree on ALL. The figure reports 50 for the third
@@ -40,13 +45,14 @@ const board: Leaderboard = {
       }
       return {
         model: web ? name.replace(/ \(web\)$/, '') : name, setting: web ? 'Web version' : open ? undefined : 'API',
-        open, date: day(date), score: value(all),
+        ...(harness ? { harness } : {}), open, date: day(date), score: value(all),
         metrics: {
           rank: value(rank, 1, rows.length), exaggerated: value(exaggerated),
           negated: value(negated), counterintuitive: value(counterintuitive),
         },
       };
     });
+    if (webApps.size) throw new Error('Missing MOSSBench web entry');
     if (!results.some(r => r.model === 'Claude 3 Opus' && r.source === 'figure')) throw new Error('MOSSBench Opus API row changed');
     if (!results.some(r => r.model === 'GPT-4V' && r.setting === 'API')) {
       results.push({
