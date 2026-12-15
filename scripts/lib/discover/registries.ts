@@ -466,7 +466,7 @@ export function parseHfSpaces(spaces: HfSpace[]): ParsedHfSpace[] {
     const [author = '', slug = ''] = s.id.split('/');
     if (!author || !slug) continue;
     if (HF_SPACE_SKIP_AUTHORS.has(author.toLowerCase())) continue;
-    if (HF_SPACE_SKIP_SLUG.test(slug)) continue;
+    if (HF_SPACE_SKIP_SLUG.test(slug.replace(/_/g, '-')) || s.id.toLowerCase() === 'huggingface-projects/leaderboard-restart') continue;
     const likes = s.likes ?? 0;
     if (likes < HF_SPACE_MIN_LIKES && !KNOWN_ORGS.test(author)) continue;
     const rawName = HF_SPACE_GENERIC_SLUG.test(slug) ? author : slug.replace(/[-_ ]+leaderboards?$/i, '');

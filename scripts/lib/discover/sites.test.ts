@@ -15,6 +15,7 @@ import {
   extractHubLinks,
   selectFreshEntries,
   siteAttribution,
+  siteForPage,
   readingOrder,
   openedKey,
 } from './sites.ts';
@@ -247,4 +248,48 @@ test('selectFreshEntries filters non-English locales and /docs/ before MAX_PAGES
   const hugeRes = selectFreshEntries(hugeFake, 'huge.ai', robots, '2026-11-30');
   assert.equal(hugeRes.mode, 'too many undated pages');
   assert.equal(hugeRes.fresh.length, 0);
+});
+
+test('community templates and model profiles cannot displace actual benchmark pages', () => {
+  assert.equal(pageRank('https://21st.dev/@8b/templates/free-html-gym'), 0);
+  assert.equal(pageRank('https://www.21st.dev/@studio/components/score-leaderboard?x=1'), 0);
+  assert.equal(pageRank('https://21st.dev/benchmarks/copy/method'), 2);
+  assert.equal(pageRank('https://atlas.village.dev/models/vending-bench-human-baseline'), 0);
+  assert.equal(pageRank('https://atlas.village.dev/benchmarks/anpaure-pretraining-index'), 2);
+  assert.equal(pageRank('https://example.org/models/sim-gym'), 2);
+});
+
+test('note.com only credits the exact cataloged account with its own record count', () => {
+  const url = 'https://note.com/first/n/n123';
+  const registry = [
+    { org: 'First', links: { site: url, blog: url } },
+    { org: 'Second', links: { site: 'https://note.com/second/n/n111' } },
+    { org: 'Second', links: { site: 'https://note.com/second/n/n222' } },
+  ];
+  const [site] = buildCatalogSites(registry, 2, { seeds: [] });
+  assert.deepEqual(siteForPage(site, 'https://note.com/first/n/n456'), { host: 'note.com', org: 'First', records: 1 });
+  assert.equal(siteForPage(site, 'https://note.com/second/n/n333')?.records, 2);
+  assert.equal(siteForPage(site, 'https://note.com/first2/n/n123'), undefined);
+  assert.equal(siteForPage(site, 'https://other.note.com/first/n/n123'), undefined);
+  assert.equal(siteForPage(site, 'bad'), undefined);
+  assert.equal(pageRank(url), 1);
+});
+
+test('a Village leaderboard keeps its complete track and gets no maker credit', () => {
+  const url = 'https://atlas.village.dev/benchmarks/legal-benchmarks-contract-workflows';
+  const [site] = buildCatalogSites([{ org: 'A prior maker', links: { site: url } }], 1, { seeds: [] });
+  assert.equal(site.org, '');
+  assert.deepEqual(siteAttribution({ ...site, records: 8, rootRecords: 8 }, url, true, 2), { feed: 'Village LLM Atlas' });
+  assert.deepEqual(pageFinds('<title>Legal Benchmarks: Contract Workflows leaderboard</title>', url).names, ['Legal Benchmarks: Contract Workflows']);
+  assert.deepEqual(pageFinds('<title>Introducing ScoreBench v2 leaderboard — Village LLM Atlas</title>', url).names, ['ScoreBench v2']);
+});
+
+test('a Speko single-model result needs both the detail path and the result description to be skipped', () => {
+  const path = 'https://speko.com/benchmarks/stt';
+  const title = '<title>Example STT Benchmark | Speko</title>';
+  const meta = '<meta name="description" content="Example on the public Speko Speech-to-Text benchmark: word error rate and latency.">';
+  assert.deepEqual(pageFinds(title + meta, path + '/example').names, []);
+  assert.deepEqual(pageFinds(title + meta, path).names, ['Example STT Benchmark']);
+  assert.deepEqual(pageFinds(title, path + '/example').names, ['Example STT Benchmark']);
+  assert.deepEqual(pageFinds('<title>Introducing Example STT Benchmark</title>' + meta, path + '/example').names, ['Example STT Benchmark']);
 });
