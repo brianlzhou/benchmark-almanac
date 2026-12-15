@@ -9704,6 +9704,36 @@
     "added": "2026-11-01"
   },
   {
+    "id": "3i-atlas-return-forecasting",
+    "name": "3I/Atlas Return Forecasting",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "format": "prediction",
+    "description": "Models predict the 10th, 50th and 90th percentiles of returns. The hosted benchmark evaluates those forecasts on 54 fixed windows.",
+    "org": "Tianlin Zhao",
+    "released": "2026-12-12",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/tianlinzhao1/3i-atlas-volatility-forecast",
+      "leaderboard": "https://www.kaggle.com/benchmarks/tianlinzhao1/3i-atlas-volatility-forecast"
+    },
+    "access": "unknown",
+    "note": "The author reports the score in percentage points. Lower scores are better, although Kaggle sorts the results from high to low. The linked task also shows separate training results.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Forecast score in percentage points",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/tianlinzhao1/3i-atlas-volatility-forecast/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/tianlinzhao1/3i-atlas-volatility-forecast/leaderboard"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "3I/Atlas Volatility Forecast"
+    ],
+    "scoring": "outcome"
+  },
+  {
     "id": "3lm",
     "name": "3LM",
     "aliases": [
@@ -83316,6 +83346,38 @@
     "added": "2026-12-10"
   },
   {
+    "id": "crossexam",
+    "name": "CrossExam",
+    "aliases": [
+      "CrossExam visual reasoning"
+    ],
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models solve 2,000 visual problems with 10,465 annotated premises. Strict Accuracy requires a correct answer and exact visual support for every premise the judge detects.",
+    "org": "Wuhan University and collaborators",
+    "released": "2026-12",
+    "links": {
+      "repo": "https://github.com/MiliLab/CrossExam",
+      "paper": "https://arxiv.org/pdf/2612.20789",
+      "leaderboard": "https://arxiv.org/pdf/2612.20789#page=6"
+    },
+    "access": "private",
+    "note": "The judge must detect at least one premise. The metric permits partial omissions. Qwen3.8-27B judges meaning and the scorer checks region selections. The authors plan to release the dataset.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Strict Accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.20789",
+      "https://github.com/MiliLab/CrossExam",
+      "https://raw.githubusercontent.com/MiliLab/CrossExam/main/README.md"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "crossmodal-3600",
     "name": "Crossmodal-3600",
     "aliases": [
@@ -102399,6 +102461,44 @@
     "added": "2026-12-10"
   },
   {
+    "id": "dragstrip",
+    "name": "Dragstrip",
+    "aliases": [
+      "elfsong/cpu2gpu",
+      "CPU2GPU"
+    ],
+    "category": "coding",
+    "subcategory": "coding-performance",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents port 258 CPU programs to CUDA. The score averages the base-10 logarithm of speedup over a reference port, clipped between zero and four.",
+    "org": "National University of Singapore, Nanyang Technological University and VinUniversity",
+    "released": "2026-10",
+    "links": {
+      "site": "https://elfsong-cpu2gpu.hf.space/",
+      "dataset": "https://hub.harborframework.com/datasets/elfsong/cpu2gpu",
+      "paper": "https://arxiv.org/pdf/2612.21036",
+      "leaderboard": "https://arxiv.org/pdf/2612.21036#page=5"
+    },
+    "access": "public",
+    "note": "Missing and invalid ports score zero. The paper retains five tasks with reference defects in the main results. The paper and Harbor use different version labels for the same content hash.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean clipped log speedup",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21036",
+      "https://huggingface.co/papers/2612.21036",
+      "https://hub.harborframework.com/datasets/elfsong/cpu2gpu",
+      "https://elfsong-cpu2gpu.hf.space/"
+    ],
+    "added": "2026-12-15",
+    "version": "1.5.4",
+    "envId": "harbor",
+    "gymScope": "built-on"
+  },
+  {
     "id": "drama-eval",
     "name": "DRAMA-Eval",
     "category": "audio-video",
@@ -108700,6 +108800,155 @@
     "added": "2026-12-10"
   },
   {
+    "id": "effort-bench",
+    "name": "EFFORT-Bench",
+    "aliases": [
+      "EFFORT Bench"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models forecast the 10th, 50th and 90th percentiles of team hours for days 31 through 365 of a legal matter. The test covers 1,000 matters.",
+    "org": "New Jersey Institute of Technology and The Chinese University of Hong Kong, Shenzhen",
+    "released": "2026-12",
+    "links": {
+      "repo": "https://github.com/pandanova-lab/EFFORT-Bench",
+      "paper": "https://arxiv.org/pdf/2612.19590",
+      "leaderboard": "https://arxiv.org/pdf/2612.19590#page=5"
+    },
+    "access": "private",
+    "note": "Each information setting uses the same legal matters. The software study uses separate data. The repository says the dataset awaits permission and privacy review.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Mean pinball loss in hours",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.19590",
+      "https://github.com/pandanova-lab/EFFORT-Bench",
+      "https://raw.githubusercontent.com/pandanova-lab/EFFORT-Bench/main/README.md"
+    ],
+    "added": "2026-12-15"
+  },
+  {
+    "id": "efm-aec-bim-engineering-audit",
+    "name": "EFM AEC-BIM Engineering Benchmark",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "format": "open-ended",
+    "description": "Models combine evidence from several engineering drawings and documents to check plans and meet design constraints. A deterministic grader checks each result.",
+    "org": "Brian Kam",
+    "released": "2026-12-13",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/briankam1001/efm-aec-bim-engineering-audit",
+      "leaderboard": "https://www.kaggle.com/benchmarks/briankam1001/efm-aec-bim-engineering-audit"
+    },
+    "access": "unknown",
+    "note": "The Kaggle preview uses 2,048-pixel images. Harbor uses 4K images. The score here requires numeric results for all three Kaggle tasks.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean audit score",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/briankam1001/efm-aec-bim-engineering-audit/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/briankam1001/efm-aec-bim-engineering-audit/leaderboard"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "EFM AEC-BIM Engineering Audit"
+    ],
+    "scoring": "verified"
+  },
+  {
+    "id": "efm-formal-math-v0-1",
+    "name": "EFM Formal Math v0.1",
+    "category": "math",
+    "subcategory": "math-formal",
+    "level": "expert",
+    "format": "proof",
+    "description": "Models submit mathematical certificates for polynomials and sets. The verifier checks the answers with exact rational arithmetic across five tiers.",
+    "org": "Michael Spletstoser",
+    "released": "2026-12-13",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-formal-math-v0-1",
+      "leaderboard": "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-formal-math-v0-1"
+    },
+    "access": "unknown",
+    "note": "The table shows numeric results for the complete five-tier Kaggle task. The publisher also lists 45 separate Lean 4 obligations.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Five-tier certificate score",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-formal-math-v0-1/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/michaelspletstoser/efm-formal-math-v0-1/leaderboard"
+    ],
+    "added": "2026-12-15",
+    "family": "efm-formal-math",
+    "version": "0.1",
+    "successor": "efm-formal-math-v0-2",
+    "scoring": "verified"
+  },
+  {
+    "id": "efm-formal-math-v0-2",
+    "name": "EFM Formal Math v0.2",
+    "category": "math",
+    "subcategory": "math-formal",
+    "level": "expert",
+    "format": "proof",
+    "description": "Models produce mathematical certificates for polynomials and construct extremal Sidon and sum-free sets. The benchmark checks the witnesses without a language model judge.",
+    "org": "Michael Spletstoser",
+    "released": "2026-12-13",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-formal-math-v0-2",
+      "leaderboard": "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-formal-math-v0-2"
+    },
+    "access": "unknown",
+    "note": "The frontier ladder changes the problems from v0.1. The score covers the Kaggle task. The publisher lists 20 separate Lean 4 obligations.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Frontier ladder score",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-formal-math-v0-2/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/michaelspletstoser/efm-formal-math-v0-2/leaderboard"
+    ],
+    "added": "2026-12-15",
+    "family": "efm-formal-math",
+    "version": "0.2",
+    "scoring": "verified"
+  },
+  {
+    "id": "efm-ir-v0-1",
+    "name": "EFM-IR v0.1: Proof-Carrying Prose",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-other",
+    "level": "expert",
+    "format": "open-ended",
+    "description": "Models audit engineering and regulatory claims. The verifier checks exact units and whether citations support the claims.",
+    "org": "Michael Spletstoser",
+    "released": "2026-12-13",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-ir-v0-1-proof-carrying-prose",
+      "leaderboard": "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-ir-v0-1-proof-carrying-prose"
+    },
+    "access": "unknown",
+    "note": "This score covers the Kaggle prose task. The publisher also lists 26 Rust tasks separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Audit score",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/michaelspletstoser/efm-ir-v0-1-proof-carrying-prose/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/michaelspletstoser/efm-ir-v0-1-proof-carrying-prose/leaderboard"
+    ],
+    "added": "2026-12-15",
+    "version": "0.1",
+    "scoring": "verified"
+  },
+  {
     "id": "egi-bench",
     "name": "EGI-BENCH",
     "category": "economic-work",
@@ -112843,6 +113092,37 @@
     "evidence": [
       "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf"
     ]
+  },
+  {
+    "id": "steu-kaggle",
+    "name": "Emotional Understanding of LLMs",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "everyday",
+    "format": "multiple-choice",
+    "description": "Models identify emotions in situations from the Situational Test of Emotional Understanding. The benchmark scores the share of correct answers.",
+    "org": "Diogo R. Ferreira",
+    "released": "2026-12-13",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/diogoff/emotional-understanding-of-llms",
+      "leaderboard": "https://www.kaggle.com/benchmarks/diogoff/emotional-understanding-of-llms"
+    },
+    "access": "unknown",
+    "note": "Diogo R. Ferreira adapted the test from Appendix A of the 2008 supplement by MacCann and Roberts. Kaggle reports uncertainty for the single task.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "STEU accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/diogoff/emotional-understanding-of-llms/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/diogoff/emotional-understanding-of-llms/leaderboard"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "STEU (Kaggle)",
+      "Situational Test of Emotional Understanding (Kaggle)"
+    ],
+    "scoring": "verified"
   },
   {
     "id": "emotionhallucer",
@@ -151804,6 +152084,43 @@
     "added": "2026-11-20"
   },
   {
+    "id": "healthcare-escalation-bench",
+    "name": "Healthcare Escalation Bench",
+    "aliases": [
+      "Healthcare Escalation Benchmark",
+      "healthcare_escalation_bench"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models choose whether to answer, ask for clarification, abstain or escalate in 320 synthetic test episodes. The scorer checks each decision against the allowed actions.",
+    "org": "Zihao Zheng and colleagues",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.21270",
+      "repo": "https://github.com/Garyouki/healthcare-escalation-bench",
+      "dataset": "https://huggingface.co/datasets/youkijiudai/healthcare-escalation-bench",
+      "leaderboard": "https://arxiv.org/html/2610.21270v3#S6.T1"
+    },
+    "access": "public",
+    "note": "One author defined the study policy. Clinicians did not validate the labels. Each test scenario has two wordings and five variants. The controller post-processes the uncertainty prompt responses.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Decision accuracy (0 to 1)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2610.21270v3",
+      "https://github.com/Garyouki/healthcare-escalation-bench",
+      "https://huggingface.co/datasets/youkijiudai/healthcare-escalation-bench",
+      "https://github.com/modelscope/evalscope/tree/main/evalscope/benchmarks/healthcare_escalation_bench",
+      "https://raw.githubusercontent.com/modelscope/evalscope/main/evalscope/benchmarks/healthcare_escalation_bench/healthcare_escalation_bench_adapter.py",
+      "https://arxiv.org/abs/2610.21270"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "healthqa-br",
     "name": "HealthQA-BR",
     "category": "domain-legal-finance-medical",
@@ -166390,6 +166707,36 @@
       "https://tencent-hunyuan.github.io/InfraDev/"
     ],
     "added": "2026-12-05"
+  },
+  {
+    "id": "inframaint",
+    "name": "InfraMaint",
+    "aliases": [
+      "INFRAMAINT Ascend"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents handle 157 maintenance issues across nine Ascend software repositories. The grader checks whether patches apply and pass the required tests.",
+    "org": "Shanghai Jiao Tong University, Shanghai Innovation Institute and MemTensor",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/html/2612.20437",
+      "leaderboard": "https://arxiv.org/html/2612.20437#S4.T3"
+    },
+    "access": "private",
+    "note": "The main comparison gives agents the issue and repository. The oracle comparison supplies edit locations. The authors plan to release the evaluation harness.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Resolved without oracle locations",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.20437"
+    ],
+    "added": "2026-12-15",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "infrathon",
@@ -240482,6 +240829,37 @@
     "added": "2026-11-20"
   },
   {
+    "id": "new-measure-open-weight-index",
+    "name": "New Measure Open-weight Model Index",
+    "aliases": [
+      "Open-weight model index"
+    ],
+    "category": "other",
+    "subcategory": "other-indices",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "New Measure scores open-weight models out of 100. Capability contributes 40%. Compression, fine-tuning and safety each contribute 20%.",
+    "org": "New Measure",
+    "released": "2026-12",
+    "links": {
+      "site": "https://newmeasure.ai/index/open-weight",
+      "leaderboard": "https://newmeasure.ai/index/open-weight"
+    },
+    "access": "unknown",
+    "note": "Each size group uses different capability tests. Compare models within a group. The chart reports parameter counts in billions. The page omits details of the safety graders.",
+    "unit": "index",
+    "better": "higher",
+    "metric": "Overall index out of 100",
+    "confidence": "verified",
+    "evidence": [
+      "https://newmeasure.ai/index/open-weight",
+      "https://newmeasure.ai/robots.txt"
+    ],
+    "added": "2026-12-15",
+    "version": "v1"
+  },
+  {
     "id": "new-synonym-benchmark-markovic",
     "name": "New Synonym Benchmark",
     "aliases": [
@@ -281453,6 +281831,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "rclaim-twin-pair-and-decoy-audit",
+    "name": "RCLAIM Twin-Pair & Decoy Audit Benchmark",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "expert",
+    "format": "open-ended",
+    "description": "Models audit machine learning evaluations for methodological, statistical and provenance errors. A program checks results from paired examples and clean decoys.",
+    "org": "drpashamd4r",
+    "released": "2026-12-09",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/drpashamd4r/rclaim-twin-pair-and-decoy-audit-benchmark",
+      "leaderboard": "https://www.kaggle.com/benchmarks/drpashamd4r/rclaim-twin-pair-and-decoy-audit-benchmark"
+    },
+    "access": "unknown",
+    "note": "The overall score averages three audits with equal weights. The publisher calls this edition v3.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean audit score",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/drpashamd4r/rclaim-twin-pair-and-decoy-audit-benchmark/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/drpashamd4r/rclaim-twin-pair-and-decoy-audit-benchmark/leaderboard"
+    ],
+    "added": "2026-12-15",
+    "version": "3",
+    "aliases": [
+      "RCLAIM Twin-Pair & Decoy Audit v3"
+    ],
+    "scoring": "verified"
+  },
+  {
     "id": "rcm-bench-1",
     "name": "RCM-Bench-1",
     "aliases": [
@@ -294371,6 +294780,37 @@
     "added": "2026-11-01"
   },
   {
+    "id": "rsi-drift",
+    "name": "RSI-Drift",
+    "aliases": [
+      "RSI Drift"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents reuse code and notes while handling requests across three simulated services. The benchmark checks whether their work stays correct after an unannounced change.",
+    "org": "Safe AI and Robot Learning Lab, Shanghai Jiao Tong University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/pdf/2612.21771",
+      "leaderboard": "https://arxiv.org/pdf/2612.21771#page=6"
+    },
+    "access": "unknown",
+    "note": "Table 4 pools results for 90 scored first-order tasks across rounds four through six. The authors report 15 controls separately. Table 10 compares two strategies on 60 shared tasks.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pooled post-change accuracy on first-order tasks",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21771",
+      "https://www.alphaxiv.org/abs/2612.21771",
+      "https://www.alphaxiv.org/abs/2612.21771v1.md"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "rsi-exam",
     "name": "RSI-Exam",
     "aliases": [
@@ -299632,6 +300072,39 @@
       "https://arxiv.org/pdf/2508.18265v2"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "sareval-axis-spatial",
+    "name": "SAREval (Axis Spatial)",
+    "aliases": [
+      "SAREval",
+      "Axis Spatial SAREval"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer multiple-choice questions about objects in synthetic aperture radar images without tools. Axis Spatial scores the share of answers that match the key.",
+    "org": "Axis Spatial",
+    "links": {
+      "leaderboard": "https://www.axisspatial.com/arena/evaluations/sareval",
+      "site": "https://www.axisspatial.com/arena/evaluations/sareval",
+      "repo": "https://github.com/Dilys2022/SAREval",
+      "paper": "https://doi.org/10.3390/rs18010082"
+    },
+    "access": "unknown",
+    "note": "Axis Spatial samples harder questions from the SAREval release by Wang and colleagues. It balances answers and avoids repeated images. The leaderboard covers this subset only.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy on the Axis Spatial sample",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.axisspatial.com/arena/evaluations/sareval",
+      "https://github.com/Dilys2022/SAREval",
+      "https://www.axisspatial.com/arena/methodology/data-policy"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "sas-bench",
@@ -307567,6 +308040,39 @@
     "added": "2026-12-10"
   },
   {
+    "id": "sequential-diagnosis-engineered-systems",
+    "name": "Sequential Diagnosis of Engineered Systems",
+    "aliases": [
+      "An Interactive Simulation Benchmark for Sequential Diagnosis of Engineered Systems"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Assistants interpret schematics and observations from five simulated electrical systems. They select diagnostic actions across 135 scenarios. Success requires restoring the system before timeout.",
+    "org": "University of Amsterdam, ASML and Vrije Universiteit Amsterdam",
+    "released": "2026-12",
+    "links": {
+      "repo": "https://github.com/kataph/Diagnostic-Assistant-Demo",
+      "paper": "https://arxiv.org/pdf/2612.22815",
+      "leaderboard": "https://arxiv.org/pdf/2612.22815#page=14"
+    },
+    "access": "public",
+    "note": "The authors vary repeat counts by cost and convergence. Qwen3.7 Plus has separate reasoning settings. Fault categories overlap. The overall success rate includes every scenario.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.22815",
+      "https://github.com/kataph/Diagnostic-Assistant-Demo",
+      "https://raw.githubusercontent.com/kataph/Diagnostic-Assistant-Demo/main/README.md",
+      "https://github.com/kataph/diagnosable-systems-simulation"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "sequential-question-answering",
     "name": "Sequential Question Answering",
     "aliases": [
@@ -309542,6 +310048,33 @@
       "https://app.primeintellect.ai/dashboard/environments/dp-learning-rl/silent-exit/evals"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "silent-failure-v2",
+    "name": "Silent Failure Benchmark v2",
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "university",
+    "format": "open-ended",
+    "description": "Models identify silent software failures and answer consistency checks. The score counts the share of ten checks that each model passes.",
+    "org": "Mohammed Chakir",
+    "released": "2026-12-11",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/mohammedchakir/silent-failure-benchmark-v2",
+      "leaderboard": "https://www.kaggle.com/benchmarks/mohammedchakir/silent-failure-benchmark-v2"
+    },
+    "access": "unknown",
+    "note": "The hosted edition has ten checks. The public board gives binary grades for each check and an overall percentage. It does not specify how each grader works.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Checks passed",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/mohammedchakir/silent-failure-benchmark-v2/versions/1",
+      "https://www.kaggle.com/api/v1/benchmarks/mohammedchakir/silent-failure-benchmark-v2/leaderboard"
+    ],
+    "added": "2026-12-15",
+    "version": "2"
   },
   {
     "id": "silverquillm-bench-hob-medium",
@@ -330441,6 +330974,39 @@
     "added": "2026-11-01"
   },
   {
+    "id": "swe-kernel-bench",
+    "name": "SWE-KERNEL-BENCH",
+    "aliases": [
+      "SWE Kernel Bench"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents optimize 160 GPU kernels from pull requests across ten repositories. A solution must pass correctness checks and match or beat the merged implementation on an H100.",
+    "org": "IBM Research",
+    "released": "2026-12",
+    "links": {
+      "repo": "https://github.com/IBM/swe-kernel-bench",
+      "paper": "https://arxiv.org/pdf/2612.21630",
+      "leaderboard": "https://arxiv.org/pdf/2612.21630#page=26"
+    },
+    "access": "public",
+    "note": "Each system runs once per task in each mode. One mode allows eight GPU tool calls. The paper estimates some costs. The Qwen system uses the FP8 variant.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Tasks correct and at least as fast as the reference",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21630",
+      "https://github.com/IBM/swe-kernel-bench",
+      "https://raw.githubusercontent.com/IBM/swe-kernel-bench/main/README.md",
+      "https://github.com/IBM/swe-kernel-bench-harness"
+    ],
+    "added": "2026-12-15"
+  },
+  {
     "id": "swe-lancer",
     "name": "SWE-Lancer",
     "aliases": [
@@ -330914,6 +331480,36 @@
     ],
     "added": "2026-12-11",
     "note": "Among the 32 published results in the Almanac, the highest overall score was 70.79. That entry scored 15.59 on “Clarity”. The highest value there was 16.86."
+  },
+  {
+    "id": "swe-quant",
+    "name": "SWE-Quant",
+    "aliases": [
+      "SWE Quant"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents repair quantitative finance software in 200 tasks from 12 repositories. A patch must apply cleanly and pass every hidden test.",
+    "org": "MAYU Lab, SenseTime Research and Singapore Management University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/pdf/2612.21946",
+      "leaderboard": "https://arxiv.org/pdf/2612.21946#page=6"
+    },
+    "access": "private",
+    "note": "The same shell interface limits each attempt to 50 steps and 20 minutes. The paper promises a future release. Token counts use the rounded values in Table 2.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.21946",
+      "https://huggingface.co/papers/2612.21946"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "swe-race",
@@ -358825,6 +359421,39 @@
       "https://veris.ai/leaderboard"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "vamos-index",
+    "name": "VAmoS Index",
+    "aliases": [
+      "Veris VAmoS Index"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Veris combines voice agent results for debt collection, utility billing and banking. Scores reward consistent task completion and penalize cost, interruptions and slow replies.",
+    "org": "Veris AI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://veris.ai/blog/vamos-index-gpt-live-1-1",
+      "leaderboard": "https://veris.ai/leaderboard/vamos-index"
+    },
+    "access": "unknown",
+    "note": "The index weights the three jobs by wages. Each reliability score combines individual call success and success on all three attempts. Both GPT-Live agents use GPT-5.6 Terra at medium effort.",
+    "unit": "index",
+    "better": "higher",
+    "metric": "VAmoS Index (out of 1,000)",
+    "confidence": "verified",
+    "evidence": [
+      "https://veris.ai/leaderboard/vamos-index",
+      "https://veris.ai/blog/vamos-index-gpt-live-1-1",
+      "https://veris.ai/leaderboard/vamos-debt-collection",
+      "https://veris.ai/leaderboard/vamos-pro",
+      "https://veris.ai/leaderboard/tau-voice-banking"
+    ],
+    "added": "2026-12-15"
   },
   {
     "id": "vamos-pro-bench",
