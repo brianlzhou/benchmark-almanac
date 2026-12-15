@@ -84869,7 +84869,7 @@
       "source": "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark/raw/874416d994de9aa8b1b316543f5ea27f14839365/data/blind_scores.csv",
       "locator": "Image category, Commercial & bilingual posters (1K).",
       "retrieved": "2026-12-15",
-      "condition": "The publisher includes Recraft V4.1 for this job. It lacks results on two other jobs and has no five-job average.",
+      "condition": "BiBi’s 15 December 2026 snapshot includes Recraft V4.1 on this job. It lacks headshot and product photo results, so BiBi gives it no five-job mean.",
       "columns": [
         {
           "name": "BiBi Score",
@@ -84887,14 +84887,14 @@
         },
         {
           "name": "Reliability",
-          "definition": "Share of outputs that pass.",
+          "definition": "BiBi gives full credit for a pass, half for a small slip and none for a failure.",
           "unit": "%",
           "better": "higher",
           "kind": "stat"
         },
         {
           "name": "Cost per usable result",
-          "definition": "Cost of one usable result, including retries.",
+          "definition": "BiBi divides the cost of all attempts, including retries, by the number of passes and small slips.",
           "unit": "USD",
           "better": "lower",
           "kind": "stat"
@@ -84972,7 +84972,7 @@
       "source": "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark/raw/874416d994de9aa8b1b316543f5ea27f14839365/data/blind_scores.csv",
       "locator": "Image category, Social covers & thumbnails (1K).",
       "retrieved": "2026-12-15",
-      "condition": "The publisher includes Recraft V4.1 for this job. It lacks results on two other jobs and has no five-job average.",
+      "condition": "BiBi’s 15 December 2026 snapshot includes Recraft V4.1 on this job. It lacks headshot and product photo results, so BiBi gives it no five-job mean.",
       "columns": [
         {
           "name": "BiBi Score",
@@ -84990,14 +84990,14 @@
         },
         {
           "name": "Reliability",
-          "definition": "Share of outputs that pass.",
+          "definition": "BiBi gives full credit for a pass, half for a small slip and none for a failure.",
           "unit": "%",
           "better": "higher",
           "kind": "stat"
         },
         {
           "name": "Cost per usable result",
-          "definition": "Cost of one usable result, including retries.",
+          "definition": "BiBi divides the cost of all attempts, including retries, by the number of passes and small slips.",
           "unit": "USD",
           "better": "lower",
           "kind": "stat"
@@ -85075,7 +85075,7 @@
       "source": "https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark/raw/874416d994de9aa8b1b316543f5ea27f14839365/data/blind_scores.csv",
       "locator": "Image category, Character reference sheets (2K).",
       "retrieved": "2026-12-15",
-      "condition": "The publisher includes Recraft V4.1 for this job. It lacks results on two other jobs and has no five-job average.",
+      "condition": "BiBi’s 15 December 2026 snapshot includes Recraft V4.1 on this job. It lacks headshot and product photo results, so BiBi gives it no five-job mean.",
       "columns": [
         {
           "name": "BiBi Score",
@@ -85093,14 +85093,14 @@
         },
         {
           "name": "Reliability",
-          "definition": "Share of outputs that pass.",
+          "definition": "BiBi gives full credit for a pass, half for a small slip and none for a failure.",
           "unit": "%",
           "better": "higher",
           "kind": "stat"
         },
         {
           "name": "Cost per usable result",
-          "definition": "Cost of one usable result, including retries.",
+          "definition": "BiBi divides the cost of all attempts, including retries, by the number of passes and small slips.",
           "unit": "USD",
           "better": "lower",
           "kind": "stat"
@@ -85171,6 +85171,230 @@
           ]
         }
       ]
+    }
+  ],
+  "bibi-model-video": [
+    {
+      "key": "round-1-human",
+      "title": "Human video · Round 1",
+      "source": "https://www.bibimodel.com/compare/best-ai-video-model/",
+      "locator": "Full 13-brief leaderboard, R1 Human (2 briefs).",
+      "retrieved": "2026-12-15",
+      "condition": "BiBi tested two briefs in Round 1. The current video ranking uses only the two Round 2 jobs.",
+      "columns": [
+        {
+          "name": "BiBi Score",
+          "definition": "BiBi’s score for the two Round 1 human video briefs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reliability",
+          "definition": "BiBi gives full credit for a pass, half for a small slip and none for a failure.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniMax H3",
+          "values": [
+            80,
+            100
+          ]
+        },
+        {
+          "label": "Grok Video 1.5",
+          "values": [
+            47,
+            50
+          ]
+        },
+        {
+          "label": "Wan 3.0",
+          "values": [
+            48,
+            50
+          ]
+        },
+        {
+          "label": "Gemini Omni 1.1 Flash",
+          "values": [
+            62,
+            75
+          ]
+        },
+        {
+          "label": "Kling 4.0",
+          "values": [
+            75,
+            75
+          ]
+        },
+        {
+          "label": "Seedance 2.5",
+          "values": [
+            51,
+            75
+          ]
+        },
+        {
+          "label": "FLUX 3 Video",
+          "values": [
+            49,
+            50
+          ]
+        }
+      ],
+      "note": "BiBi Model AI Benchmark Lab publishes the comparison guide under CC BY 4.0."
+    },
+    {
+      "key": "round-2-details",
+      "title": "Human video and product ads · Round 2",
+      "source": "https://www.bibimodel.com/compare/best-ai-video-model/",
+      "locator": "Full 13-brief leaderboard, R2 Human (8 briefs) and R2 Ads (3 briefs).",
+      "retrieved": "2026-12-15",
+      "condition": "The guide counts full passes separately from small slips. It gives two costs to three decimal places. BiBi rounds those costs on the leaderboard.",
+      "columns": [
+        {
+          "name": "Human clips · full passes",
+          "definition": "Full passes among eight human video briefs.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Ads · full passes",
+          "definition": "Full passes among three product ad briefs.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Human clips · visual quality",
+          "definition": "Mean visual rating on a scale from 1 to 10.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Human clips · audio quality",
+          "definition": "Mean native audio rating on a scale from 1 to 10.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Ads · audio quality",
+          "definition": "Mean native audio rating on a scale from 1 to 10.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per usable human clip",
+          "definition": "Cost per usable five-second clip in BiBi’s video comparison.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per usable ad",
+          "definition": "Cost per usable ten-second ad in BiBi’s video comparison.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniMax H3",
+          "values": [
+            8,
+            2,
+            5.74,
+            5.4,
+            6.26,
+            0.5,
+            1
+          ]
+        },
+        {
+          "label": "Grok Video 1.5",
+          "values": [
+            8,
+            2,
+            6.58,
+            6.07,
+            5.56,
+            1.13,
+            2.25
+          ]
+        },
+        {
+          "label": "Wan 3.0",
+          "values": [
+            6,
+            2,
+            5.62,
+            null,
+            null,
+            0.5,
+            0.875
+          ]
+        },
+        {
+          "label": "Gemini Omni 1.1 Flash",
+          "values": [
+            7,
+            3,
+            5.9,
+            5.64,
+            6.19,
+            0.75,
+            1.5
+          ]
+        },
+        {
+          "label": "Kling 4.0",
+          "values": [
+            7,
+            1,
+            5.36,
+            5.32,
+            5.11,
+            0.643,
+            3.38
+          ]
+        },
+        {
+          "label": "Seedance 2.5",
+          "values": [
+            8,
+            1,
+            5.89,
+            null,
+            null,
+            1.75,
+            3.5
+          ]
+        },
+        {
+          "label": "FLUX 3 Video",
+          "values": [
+            6,
+            2,
+            5.1,
+            null,
+            null,
+            1.5,
+            3
+          ]
+        }
+      ],
+      "note": "BiBi reports audio ratings only for models that produced sound. Audio does not contribute to the BiBi Score."
     }
   ],
   "bible-accuracy-benchmark-youversion": [
