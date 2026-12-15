@@ -1,6 +1,8 @@
 // Paper-specific exceptions. A change of paper requires a fresh identity check.
 // These papers introduce the task under a different title or describe several related tasks.
 export const reviewedPapers: Readonly<Record<string, string>> = {
+  'robocoliseum': 'arXiv:2601.02078',
+  'system-one-eval': 'arXiv:2612.22646',
   'healthcare-escalation-bench': 'arXiv:2610.21270',
   'conala': 'arXiv:1805.08949',
   'humanevo': 'arXiv:2406.06918',

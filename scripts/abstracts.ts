@@ -20,6 +20,7 @@ import { existsSync } from 'node:fs';
 import { dataPath, readJson, writeJson, fetchText, fetchJson, today } from './lib/util.ts';
 import { text as htmlText } from './lib/html.ts';
 import { aclAbstract, permitsAclReuse } from './lib/acl-abstract.ts';
+import { renderArxivAbstract } from './lib/arxiv-spellings.ts';
 import { reviewedPapers, excludedPapers } from './lib/abstract-reviews.ts';
 import { paperLocation, type PaperLocation } from './lib/paper-location.ts';
 
@@ -90,7 +91,10 @@ async function readArxiv(ids: string[]): Promise<Map<string, Paper>> {
       const id = version && ids.includes(version) ? version : version?.replace(/v\d+$/, '');
       const title = e.match(/<title>([\s\S]*?)<\/title>/)?.[1];
       const summary = e.match(/<summary>([\s\S]*?)<\/summary>/)?.[1];
-      if (id && title && summary && title.trim() !== 'Error') out.set(id, { title: clean(plain(title)), abstract: clean(plain(summary)), license: 'CC0 1.0' });
+      if (id && version && title && summary && title.trim() !== 'Error') {
+        const abstract = renderArxivAbstract(version, clean(plain(summary)));
+        out.set(id, { title: clean(plain(title)), abstract, license: 'CC0 1.0' });
+      }
     }
   };
   for (let i = 0; i < ids.length; i += 100) read(await ask(ids.slice(i, i + 100)));
