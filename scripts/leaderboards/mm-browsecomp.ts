@@ -7,6 +7,7 @@ const FEED = "https://arxiv.org/html/2508.13186";
 import { paperTables, paperModel } from '../lib/boards/arxiv-nested-tables.ts';
 const categories = ['media', 'technology', 'society', 'geography', 'academics'];
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: "mm-browsecomp", static: 'paper',
   stats: {
     strictAccuracy: { name: 'Strict accuracy', unit: '%', better: 'higher' },

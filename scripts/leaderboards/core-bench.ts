@@ -11,6 +11,7 @@ const URL = halUrl('corebench_hard');
 
 // the table and its columns are read in scripts/lib/boards/hal.ts, shared with HAL's runs on other boards
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['CORE-Agent'],
   benchmark: 'core-bench',
   url: URL,
   feed: `${URL} (leaderboard table)`,
