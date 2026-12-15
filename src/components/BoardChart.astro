@@ -53,7 +53,7 @@ const pts: Pt[] = [...leaderboardScores, ...systemScores, ...unlistedScores]
 const ox = chart.x.better === 'higher' ? -1 : 1;
 const oy = chart.y.better === 'lower' ? -1 : 1;
 const frontier: Pt[] = [];
-for (const p of [...pts].sort((a, b) => ox * (a.x - b.x) || oy * (b.y - a.y))) {
+for (const p of chart.frontier === false ? [] : [...pts].sort((a, b) => ox * (a.x - b.x) || oy * (b.y - a.y))) {
   if (!frontier.length || oy * p.y > oy * frontier.at(-1)!.y) {
     p.front = true;
     frontier.push(p);
@@ -165,7 +165,7 @@ const sizes = [
           ))}
           <text class="axis" x={(z.pad.l + z.w - z.pad.r) / 2} y={z.h - 10} text-anchor="middle">{`${axisTitle(chart.x)}${chart.x.better === 'lower' ? ', lower is better' : ''}`}</text>
           <text class="axis" transform={`translate(13 ${(z.pad.t + z.h - z.pad.b) / 2}) rotate(-90)`} text-anchor="middle">{axisTitle(chart.y)}</text>
-          <path class="front" d={z.d} />
+          {z.d && <path class="front" d={z.d} />}
           {[...pts]
             .sort((a, b) => Number(a.front) - Number(b.front))
             .map((p) => (

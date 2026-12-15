@@ -5237,7 +5237,8 @@
     "evidence": [
       "https://newmeasure.ai/interaction-arena"
     ],
-    "added": "2026-12-11"
+    "added": "2026-12-11",
+    "productScope": "product-only"
   },
   {
     "category": "audio-video",
@@ -44580,7 +44581,7 @@
       "dataset": "https://github.com/youversion/biblelab-bible-accuracy-benchmark/tree/main/dataset"
     },
     "access": "public+private-holdout",
-    "note": "Christianity Today interviewed YouVersion’s founder about the benchmark. YouVersion reports nine model scores ranging from 49.7 to 85.7 in version 0.5.",
+    "note": "Christianity Today interviewed YouVersion’s founder about the benchmark. YouVersion reports nine overall scores ranging from +49.7 to +85.7 for version 0.5. The July 31 fast pass gives separate English translation scores for GPT-5.6 Terra. It included Kimi K3 before YouVersion removed it on August 4.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -44588,7 +44589,10 @@
       "https://github.com/youversion/biblelab-bible-accuracy-benchmark",
       "https://github.com/youversion/biblelab-bible-accuracy-benchmark/blob/main/docs/versions/v0.1.md",
       "https://github.com/youversion/biblelab-bible-accuracy-benchmark/blob/main/docs/versions/v0.5.md",
-      "https://www.christianitytoday.com/2026/11/youversion-bible-app-ai-claude-chatgpt-bobby-gruenewald/"
+      "https://www.christianitytoday.com/2026/11/youversion-bible-app-ai-claude-chatgpt-bobby-gruenewald/",
+      "https://raw.githubusercontent.com/youversion/biblelab-bible-accuracy-benchmark/01d8e3b8141eed8685c9835a6a7cea958e0388c2/docs/FINDINGS.md",
+      "https://raw.githubusercontent.com/youversion/biblelab-bible-accuracy-benchmark/0094bc57820de6d2ddf87f85c0717fa2672fdb0d/docs/FINDINGS.md",
+      "https://raw.githubusercontent.com/youversion/biblelab-bible-accuracy-benchmark/0094bc57820de6d2ddf87f85c0717fa2672fdb0d/docs/versions/v0.5.md"
     ],
     "added": "2026-11-20"
   },
@@ -50017,9 +50021,9 @@
       "repo": "https://github.com/kanishkg/boxing-gym"
     },
     "access": "public",
-    "note": "Passes C2 (results table) and C4 (43 citations).",
+    "note": "The tables cover selected simulated tasks. GPT-4o and Box’s Apprentice use different procedures and cover different goals. Lower error is better. The authors report no overall score.",
     "unit": "score",
-    "better": "higher",
+    "better": "lower",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2501.01540",
@@ -55383,7 +55387,7 @@
       "site": "https://eunbin777.github.io/CAROB/"
     },
     "access": "public",
-    "note": "Published at Findings of EMNLP 2026. Evaluates 5 frontier and open-weight LLMs.",
+    "note": "The authors publish two coordinates for each system. They keep authority and cross-document reasoning separate. Table 13 reports both coordinates and four component measures.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -68481,7 +68485,7 @@
     "org": "OpenAI",
     "released": "2023-03",
     "access": "private",
-    "note": "In-house OpenAI evaluation. The GPT-4 System Card gives only a gain over GPT-3.5.",
+    "note": "OpenAI reports a 29-percentage-point gain for GPT-4-launch over its latest GPT-3.5 model at the time. The system card gives neither absolute rate.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -76520,13 +76524,15 @@
       "repo": "https://github.com/zhaochen0110/conflictbank"
     },
     "access": "public",
-    "note": "Published at NeurIPS 2024 (Datasets & Benchmarks) with 73 GitHub stars.",
+    "note": "An independent study evaluated five instruction-tuned models on 500 ConflictBank examples. It measures accuracy against the real-world answer and the supplied context separately. The original paper reports behavioral ratios without a preferred direction.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://neurips.cc/virtual/2024/poster/97447",
-      "https://github.com/zhaochen0110/conflictbank"
+      "https://github.com/zhaochen0110/conflictbank",
+      "https://arxiv.org/html/2608.16515",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/file/baf4b960d118f838ad0b2c08247a9ebe-Paper-Datasets_and_Benchmarks_Track.pdf"
     ],
     "added": "2026-12-10"
   },
@@ -83150,7 +83156,7 @@
       "repo": "https://github.com/idai-institute/critique-resilient-benchmarking"
     },
     "access": "public",
-    "note": "The authors release a pipeline and generated problems. Human adjudicators can verify specific objections without grading a full solution. Published at ICML 2026 (Oral).",
+    "note": "Human adjudicators check specific objections. The paper plots separate Elo ratings for answerers and questioners without exact labels. The tables show win rates and other measures separately. ICML 2026 oral.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
@@ -86221,12 +86227,14 @@
       "site": "https://cupid.kixlab.org/"
     },
     "access": "public",
-    "note": "Passes C2 (evaluates 10 open and proprietary LLMs) and C4 (35 citations).",
+    "note": "The authors evaluated ten models on 756 conversation histories. They report F1 for preference inference and alignment ratings from 1 to 10 for response generation. They give no combined score.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2508.01674"
+      "https://arxiv.org/abs/2508.01674",
+      "https://arxiv.org/html/2508.01674",
+      "https://cupid.kixlab.org/"
     ],
     "added": "2026-12-10"
   },
@@ -88975,14 +88983,16 @@
       "dataset": "https://huggingface.co/datasets/yifanmai/czech_bank_qa"
     },
     "access": "public",
-    "note": "The release month follows the dataset repository history.",
+    "note": "The release month follows the dataset repository history. Stanford HELM defines SQL execution error rate for this scenario. Lower error rates indicate fewer failed queries.",
     "unit": "%",
-    "better": "higher",
+    "better": "lower",
     "confidence": "verified",
     "evidence": [
       "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/scenarios/czech_bank_qa_scenario.py",
       "https://huggingface.co/datasets/yifanmai/czech_bank_qa",
-      "https://huggingface.co/datasets/yifanmai/czech_bank_qa/commit/2633cfe94d6cbe22e71924a0b2687fe065661919"
+      "https://huggingface.co/datasets/yifanmai/czech_bank_qa/commit/2633cfe94d6cbe22e71924a0b2687fe065661919",
+      "https://raw.githubusercontent.com/stanford-crfm/helm/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/metrics/czech_bank_qa_metrics.py",
+      "https://raw.githubusercontent.com/stanford-crfm/helm/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/static/schema_sql.yaml"
     ],
     "added": "2026-11-19"
   },
@@ -116381,13 +116391,14 @@
       "repo": "https://github.com/blobfishai/erp-agent-simulation/tree/main/benchmark/erpbench100"
     },
     "access": "public",
-    "note": "The release reports 100 successful reference solutions and negative-control checks. It provides no scored model comparison as of November 19, 2026.",
+    "note": "The publisher reports an unranked GPT-5.6 Luna pilot with Codex 0.151.0 and max reasoning. It scored 85.00 mean ERPScore with three strict passes on ten tasks. Ranking requires a complete run on all 100 tasks.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/datasets/SamuelChien821/erpbench-100/raw/main/README.md",
-      "https://hub.harborframework.com/datasets/blobfishai/erpbench-100-suite"
+      "https://hub.harborframework.com/datasets/blobfishai/erpbench-100-suite",
+      "https://blobfish.ai/benchmarks/erpbench-100"
     ],
     "added": "2026-11-19"
   },
@@ -157256,13 +157267,14 @@
       "leaderboard": "https://blobfish.ai/benchmarks/hubbench"
     },
     "access": "public",
-    "note": "The publisher reports 104 passing reference runs and no false accepts across 1,040 negative controls. The unauthorized-write control averaged 98.0% partial credit. No model has a rank on the release page.",
+    "note": "HubBench 1.4.0 has 104 tasks and no ranked model run. GPT-5.6 Luna scored a mean HubScore of 66.22 in a five-task pilot on version 1.0.0. The publisher excludes the pilot from the current ranking.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://blobfish.ai/benchmarks/hubbench",
-      "https://hub.harborframework.com/datasets/blobfishai/hubbench"
+      "https://hub.harborframework.com/datasets/blobfishai/hubbench",
+      "https://raw.githubusercontent.com/blobfishai/hub-agent-simulation/HEAD/README.md"
     ],
     "added": "2026-11-19",
     "version": "1.4.0"
@@ -188300,7 +188312,7 @@
       "dataset": "https://huggingface.co/datasets/KD-Lingee/lingee-bench"
     },
     "access": "public+private-holdout",
-    "note": "Scored by Task Score on a 0 to 1 scale where higher scores indicate better task completion. Publishes open task datasets on Hugging Face and GitHub alongside a private evaluation split.",
+    "note": "Lingee Bench measures task completion on a 0–1 scale. The authors list both the 65-task comparison and the 1,400-task evaluation as under review. The six cases in the whitepaper illustrate the method.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -200304,7 +200316,7 @@
       "paper": "https://microsoft.ai/pdf/mai-thinking-1.pdf"
     },
     "access": "private",
-    "note": "Microsoft reported the blind comparison in its June 2 model launch. Its technical report describes the pairwise preference scale.",
+    "note": "Professional raters compared MAI-Thinking-1 with Claude Sonnet 4.6 and Claude Opus 4.6 on 1,276 tasks. Overall preference ranges from −1.5 to +1.5. The five dimension differences range from −1 to +1.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -201635,8 +201647,8 @@
       "leaderboard": "https://blog.mantic.com/p/backtesting-against-polymarket"
     },
     "access": "private",
-    "note": "Mantic is more accurate until ~$100k traded volume. The forecaster sees the market price, so forecasts are not independent. Full report by email only.",
-    "unit": "%",
+    "note": "Mantic saw the market price at forecast time. The authors give Brier scores by volume group. Calibration covers questions with at least $1,000 traded. The public summary gives no pooled Brier score.",
+    "unit": "brier",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
@@ -263869,13 +263881,15 @@
       "repo": "https://github.com/namkoong-lab/PersonalLLM"
     },
     "access": "public",
-    "note": "121 citations. Published at ICLR 2025.",
+    "note": "The authors tested Llama 3 8B Instruct with 1,000 simulated users. They report reward and win rates separately. The retrieval runs behind Figure 6 specify five similar users. Section 4.2 describes 20.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2409.20296",
-      "https://huggingface.co/datasets/namkoong-lab/PersonalLLM"
+      "https://huggingface.co/datasets/namkoong-lab/PersonalLLM",
+      "https://raw.githubusercontent.com/namkoong-lab/PersonalLLM/1e93ce05f8e6d8ed0a51bea35aa9210565b0fac8/PersonalLLM/paper/all_scores.csv",
+      "https://raw.githubusercontent.com/namkoong-lab/PersonalLLM/6385e24ad82d987b1144ff9991ce5dd296756d5b/PersonalLLM/paper/notebooks/experiment_plots.ipynb"
     ],
     "added": "2026-12-10"
   },
@@ -271714,19 +271728,22 @@
     "released": "2025-09-22",
     "links": {
       "repo": "https://github.com/PresageLabs/PrediBench",
-      "dataset": "https://huggingface.co/datasets/PresageLabs/Predibench"
+      "dataset": "https://huggingface.co/datasets/PresageLabs/Predibench",
+      "leaderboard": "https://github.com/PresageLabs/PrediBench/blob/7599973b807463b67f17bf2ffa3d44b0872e9229/predibench-frontend-react/src/content/about.md#results"
     },
     "access": "public",
-    "note": "The project compares returns over seven days with the accuracy of probability forecasts. Its published charts do not label individual bars with exact values.",
+    "note": "The fixed report ranks agents by seven-day average return. It also gives Brier scores. Sixteen agents use smolagents. Sonar Deep Research uses Perplexity’s native setup. The report gives no run dates.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/PresageLabs/PrediBench",
       "https://huggingface.co/datasets/PresageLabs/Predibench",
-      "https://news.smol.ai/issues/25-10-20-deepseek-ocr/"
+      "https://news.smol.ai/issues/25-10-20-deepseek-ocr/",
+      "https://github.com/PresageLabs/PrediBench/blob/7599973b807463b67f17bf2ffa3d44b0872e9229/predibench-frontend-react/src/content/about.md#results"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "7-day average return (%)"
   },
   {
     "id": "predictaboard",
@@ -288900,7 +288917,7 @@
       "paper": "https://arxiv.org/abs/2503.21248"
     },
     "access": "public",
-    "note": "Passes C1 and C4: co-authored by Shanghai AI Lab with 101 citations.",
+    "note": "The tables cover 113 mathematics papers. The authors report inspiration retrieval, hypothesis composition and ranking separately. Each task has its own scale and model roster.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -311727,12 +311744,17 @@
       "site": "https://hub.harborframework.com/datasets/hcltech-robotics/simrepairbench"
     },
     "access": "public",
-    "note": "Release 0.4.13 on Harbor Hub holds the 25 CASTAIGNE25 tasks. Each task gives a damaged model, a repair brief and an image, and a separate verifier scores the repair from 0 to 1. Source objects are CC BY 4.0, the code is MIT.",
+    "note": "Harbor labels the 25-task CASTAIGNE25 release 0.4.13 and stores it as version 13.2.0 at revision 16. Revision 17 carries label 0.8.0 and stored version 14.0.0. Harbor lists no leaderboard for either revision. The verifier awards partial credit from 0 to 1.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://hub.harborframework.com/datasets/hcltech-robotics/simrepairbench"
+      "https://hub.harborframework.com/datasets/hcltech-robotics/simrepairbench",
+      "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench",
+      "https://huggingface.co/datasets/hcltech-robotics/simrepairbench/raw/main/README.md",
+      "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/latest/versions",
+      "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/16",
+      "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/16/leaderboard"
     ],
     "added": "2026-11-01"
   },
@@ -318324,10 +318346,11 @@
     "released": "2026-10-19",
     "links": {
       "paper": "https://www.axisspatial.com/arena/methodology/agent-index#v1-19-october-2026-to-13-november-2026",
-      "site": "https://www.axisspatial.com/arena/methodology/agent-index#v1-19-october-2026-to-13-november-2026"
+      "site": "https://www.axisspatial.com/arena/methodology/agent-index#v1-19-october-2026-to-13-november-2026",
+      "leaderboard": "https://www.axisspatial.com/blog/same-model-different-harness"
     },
     "access": "public",
-    "note": "Axis Spatial required complete runs. The text ranking covered Earth-Bench V2, GeoBenchX, and GS-QA2. The vision ranking added image tasks. The current leaderboard shows version 2. We could not verify archived version 1 rankings.",
+    "note": "Axis Spatial required complete runs. Its November 6, 2026 report gives text-only v1 scores for 12 models across 25 model and harness combinations. The text ranking covered Earth-Bench V2, GeoBenchX and GS-QA2. The vision ranking added image tasks. The live board now uses version 2.",
     "successor": "spatial-agent-index-2",
     "unit": "index",
     "better": "higher",
@@ -318336,7 +318359,9 @@
       "https://www.axisspatial.com/arena/methodology/agent-index",
       "https://www.axisspatial.com/arena/methodology",
       "https://www.axisspatial.com/arena/methodology/data-policy",
-      "https://www.axisspatial.com/arena/methodology/agent-index#v1-19-october-2026-to-13-november-2026"
+      "https://www.axisspatial.com/arena/methodology/agent-index#v1-19-october-2026-to-13-november-2026",
+      "https://www.axisspatial.com/blog/same-model-different-harness",
+      "https://www.axisspatial.com/blog/geospatial-ai-benchmark"
     ],
     "added": "2026-11-20"
   },
@@ -318469,10 +318494,11 @@
     "released": "2026-10-19",
     "links": {
       "paper": "https://www.axisspatial.com/arena/methodology/intelligence-index#v1-19-october-2026-to-13-november-2026",
-      "site": "https://www.axisspatial.com/arena/methodology/intelligence-index#v1-19-october-2026-to-13-november-2026"
+      "site": "https://www.axisspatial.com/arena/methodology/intelligence-index#v1-19-october-2026-to-13-november-2026",
+      "leaderboard": "https://www.axisspatial.com/blog/geospatial-ai-benchmark#first-results"
     },
     "access": "public",
-    "note": "Axis Spatial required a complete score in every group. Agent tasks accounted for four sixths of the text score and half of the vision score. The current leaderboard shows version 2. We could not verify archived version 1 rankings.",
+    "note": "Axis Spatial published selected version 1 scores on October 19, 2026. Each entry required complete coverage. Agent tasks account for four sixths of the text score and half of the text and vision score. The live leaderboard now shows version 2.",
     "successor": "spatial-intelligence-index-2",
     "unit": "index",
     "better": "higher",
@@ -318481,7 +318507,8 @@
       "https://www.axisspatial.com/arena/methodology/intelligence-index",
       "https://www.axisspatial.com/arena/methodology",
       "https://www.axisspatial.com/arena/methodology/data-policy",
-      "https://www.axisspatial.com/arena/methodology/intelligence-index#v1-19-october-2026-to-13-november-2026"
+      "https://www.axisspatial.com/arena/methodology/intelligence-index#v1-19-october-2026-to-13-november-2026",
+      "https://www.axisspatial.com/blog/geospatial-ai-benchmark"
     ],
     "added": "2026-11-20"
   },
@@ -321506,7 +321533,7 @@
       "dataset": "https://data.mendeley.com/datasets/2kbzg9nw3b/1"
     },
     "access": "public",
-    "note": "AstroAgentBench ran five coding agents on five of the 21 published cases. Two test cases also appear in its training split.",
+    "note": "AstroAgentBench compared five coding agents on five of the 21 SPOT5 cases. Two test cases also appear in training. The published means allowed verifier feedback during solving. The later Harbor release changed verification.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -321515,7 +321542,9 @@
       "https://github.com/Mtrya/AstroAgentBench/blob/main/benchmarks/spot5/sources/manifest.json",
       "https://github.com/Mtrya/AstroAgentBench/blob/main/benchmarks/spot5/splits.yaml",
       "https://arxiv.org/abs/2601.11354",
-      "https://huggingface.co/datasets/kaupane/AstroAgentBench-Traces"
+      "https://huggingface.co/datasets/kaupane/AstroAgentBench-Traces",
+      "https://raw.githubusercontent.com/Mtrya/AstroAgentBench/HEAD/README.md",
+      "https://raw.githubusercontent.com/Mtrya/AstroAgentBench/main/docs/assets/initial-results/data.json"
     ],
     "added": "2026-11-20"
   },
@@ -337877,7 +337906,7 @@
       "dataset": "https://huggingface.co/datasets/snorkelai/Tau2-Bench-Verified-Airline-With-Code-Agents"
     },
     "access": "public",
-    "note": "Snorkel AI compared code agents and tool agents on the same airline tasks. Its dataset card documents the changed harness and offline scoring.",
+    "note": "Snorkel AI compared code agents with tool agents on the same airline tasks. The released sample deliberately includes successes and failures. Its database outcome frequencies cannot estimate model pass rates.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
