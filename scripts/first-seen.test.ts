@@ -281,3 +281,22 @@ test('Proof News carries a zero into the named ChatGPT row without recording a n
   assert.deepEqual(updateLedger(history, a, b, day).rows, []);
   assert.deepEqual(history.rows[1], [id, '~ChatGPT Web', others[0][2], null, first]);
 });
+
+test('a moved self-hosted Epoch result keeps the run date and task version', () => {
+  const id = 'chess-puzzles', model = 'gemma-4-31b-it', setting = 'task version 2.1.0';
+  const boards = { [id]: { url: 'epoch', feed: 'https://epoch.ai/data/benchmarks.csv (Chess Puzzles)' } };
+  const named = '~gemma-4-31B-it-self-hosted';
+  const old: Row = [id, named.slice(1), setting, 'Epoch', 7, '2026-12-10', null, null, null, { open: true }];
+  const row: Row = [id, model, 'self-hosted, ' + setting, 'Epoch', 7, '2026-04-02', null, null, null, { open: true, run: old[5] }];
+  const a = snapshot({ boards, rows: [], others: [old] }, [{ id: model }]);
+  const snap = (r: Row) => snapshot({ boards, rows: [r] }, [{ id: model }]);
+  const history = ledger([id, named, setting, 'Epoch', first]);
+  assert.deepEqual(updateLedger(history, a, snap(row), day).rows, []);
+  assert.deepEqual(history.rows[1], [id, model, row[2], 'Epoch', first]);
+  const version: Row = [...row], date: Row = [...row];
+  version[2] = 'self-hosted, task version 2.2.0';
+  date[9] = { open: true, run: '2026-12-11' };
+  for (const changed of [version, date]) {
+    assert.deepEqual(newPosts(a, snap(changed), new Set()).rows, [key(changed)]);
+  }
+});

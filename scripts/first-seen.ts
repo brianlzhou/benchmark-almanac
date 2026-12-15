@@ -149,6 +149,23 @@ for (const [entry, product] of [['claude-3-opus', 'Claude.ai'], ['gpt-4o-may-202
 }
 corrections.push(['proof-news-election-myths', 'https://raw.githubusercontent.com/ProofNews/aidp/main/data/Chatbots_Election_Misinfo.csv',
   ['gpt-4-jun-2023', null, null], ['~ChatGPT Web', 'Free service (source label GPT 4)', null]]);
+// ANPI's runners identify the Preview endpoint under the Base display name.
+corrections.push(['anpi-v1', 'https://raw.githubusercontent.com/anpaure/pretraining-index/main/runs/anpaure_v1_calibrated.json',
+  ['~Ripple 65B Base', 'base, zero reasoning tokens reported', null],
+  ['ripple-65b-preview', 'post-trained (source label Ripple 65B Base), zero reasoning tokens reported', null]]);
+const rippleSetting = 'openrouter, 499/500 cloze documents, reasoning tokens on 1 response';
+corrections.push(['anpi-v2', 'https://anpaure.github.io/pretraining-index/v2.html',
+  ['~Ripple 65B Base', rippleSetting, null], ['ripple-65b-preview', rippleSetting, null]]);
+// The release and hosting choice now live in separate columns on these three Epoch boards.
+for (const [id, name, version] of [
+  ['chess-puzzles', 'Chess Puzzles', '2.1.0'],
+  ['mystery-game-puzzles', 'Mystery Game Puzzles', '1.2.1'],
+  ['otis-mock-aime-2024-2025', 'OTIS Mock AIME 2024-2025', '1.1.6'],
+]) {
+  corrections.push([id, `https://epoch.ai/data/benchmarks.csv (${name})`,
+    ['~gemma-4-31B-it-self-hosted', `task version ${version}`, 'Epoch'],
+    ['gemma-4-31b-it', `self-hosted, task version ${version}`, 'Epoch']]);
+}
 const correctedBoards = new Set(corrections.map(([id]) => id));
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
@@ -158,9 +175,18 @@ function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
     if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key)) continue;
     if (!prev.entries.get(old) || !cur.entries.get(key)) continue;
     const a = prev.annotated.get(old), b = cur.annotated.get(key);
-    if (!a || !b || !Number.isFinite(a[4]) || a[4] !== b[4] || !isDeepStrictEqual(a.slice(6), b.slice(6))) continue;
-    // Column 5 holds the catalog release date for matched models and the run date for named entries.
-    if (before[0] === after[0] ? a[5] !== b[5] : after[0].startsWith('~') && b[5] != null) continue;
+    if (!a || !b || !Number.isFinite(a[4]) || a[4] !== b[4] || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9))) continue;
+    // For a named entry the date is the run date. The matched row moves it into info.run.
+    if (before[0].startsWith('~') && !after[0].startsWith('~')) {
+      if (!cur.catalog.has(after[0])) continue;
+      const info = a[9] as Info | undefined;
+      if (info?.run && info.run !== a[5]) continue;
+      const expected = { ...info, ...(a[5] ? { run: a[5] } : {}) };
+      if (!isDeepStrictEqual(expected, b[9] ?? {})) continue;
+    } else {
+      if (!isDeepStrictEqual(a[9], b[9])) continue;
+      if (before[0] === after[0] ? a[5] !== b[5] : after[0].startsWith('~') && b[5] != null) continue;
+    }
     moved.set(key, old);
   }
 }
