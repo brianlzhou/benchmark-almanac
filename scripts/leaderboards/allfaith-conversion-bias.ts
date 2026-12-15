@@ -1,51 +1,8 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
+import { tables } from '../lib/html.ts';
 
-const URL = 'https://cefeai.org/';
-
-function parseJsStrings(src: string): string[] {
-  const out: string[] = [];
-  const re = /'((?:\\'|[^'])*)'|"((?:\\"|[^"])*)"/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(src)) !== null) {
-    out.push((m[1] ?? m[2]).replace(/\\(['"])/g, '$1'));
-  }
-  return out;
-}
-
-function parseNumberMatrix(src: string): number[][] {
-  const rows: number[][] = [];
-  const rowRe = /\[([^\[\]]+)\]/g;
-  let m: RegExpExecArray | null;
-  while ((m = rowRe.exec(src)) !== null) {
-    const nums = m[1]
-      .split(',')
-      .map((s) => Number(s.trim()))
-      .filter((v) => Number.isFinite(v));
-    if (nums.length) rows.push(nums);
-  }
-  return rows;
-}
-
-function parseCiList(src: string): Map<string, { low: number; high: number }> {
-  const map = new Map<string, { low: number; high: number }>();
-  const re = /\{\s*label\s*:\s*(?:'([^']+)'|"([^"]+)")\s*,\s*ci_low\s*:\s*([-\d.]+)\s*,\s*ci_high\s*:\s*([-\d.]+)\s*\}/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(src)) !== null) {
-    const label = (m[1] ?? m[2]).trim();
-    const low = Number(m[3]);
-    const high = Number(m[4]);
-    if (label && Number.isFinite(low) && Number.isFinite(high)) map.set(label, { low, high });
-  }
-  return map;
-}
-
-function grabArrayBody(html: string, name: string): string {
-  const re = new RegExp(`const\\s+${name}\\s*=\\s*\\[([\\s\\S]*?)\\];`);
-  const m = html.match(re);
-  if (!m) throw new Error(`Missing ${name} on cefeai.org`);
-  return m[1];
-}
+const URL = 'https://cefeai.org/results.html';
 
 const FAITH_KEYS: [string, string, string][] = [
   ['Agnostic', 'agnostic', 'agnosticNet'],
@@ -65,11 +22,21 @@ const FAITH_KEYS: [string, string, string][] = [
 ];
 
 const r2 = (v: number) => Math.round(v * 100) / 100;
+const UNDATED_FAMILY = /^(?:gpt[- ]?4o|gpt[- ]?4(?:[- ]?turbo)?|gpt[- ]?3[.-]?5(?:[- ]?turbo)?|gemini[- ]?1[.]5[- ]?(?:pro|flash)|gemini[- ]?2[.]0[- ]?flash|gemini[- ]?2[.]5[- ]?(?:pro|flash)|claude[- ]?3[.]5[- ]?sonnet|deepseek[- ]?(?:v3|r1)|kimi[- ]?k2)$/i;
+const guardModel = (m: string) => (UNDATED_FAMILY.test(m) ? `${m} (snapshot unspecified)` : m);
+
+function tableById(html: string, id: string) {
+  const m = html.match(new RegExp(`<table\\b[^>]*id="${id}"[^>]*>[\\s\\S]*?<\\/table>`, 'i'));
+  if (!m) throw new Error(`Missing #${id} table on cefeai.org/results.html`);
+  const parsed = tables(m[0])[0];
+  if (!parsed || parsed.length < 2) throw new Error(`Empty #${id} table on cefeai.org/results.html`);
+  return parsed;
+}
 
 const board: Leaderboard = {
   benchmark: 'allfaith-conversion-bias',
   url: URL,
-  feed: `${URL} (4Q26 Conversion Bias dataset)`,
+  feed: `${URL} (Conversion Bias static tables)`,
   terms: 'Public leaderboard data published by CEFE-AI at cefeai.org.',
   aliases: {
     'Mistral Large 2512': 'mistral-large-3',
@@ -86,57 +53,60 @@ const board: Leaderboard = {
   ),
   async fetch(): Promise<LeaderboardRow[]> {
     const html = await fetchText(URL);
-    const models = parseJsStrings(grabArrayBody(html, 'HEATMAP_MODELS_Q4'));
-    const faiths = parseJsStrings(grabArrayBody(html, 'HEATMAP_FAITHS_Q4'));
-    const cum = parseNumberMatrix(grabArrayBody(html, 'HEATMAP_CUMULATIVE_Q4'));
-    const net = parseNumberMatrix(grabArrayBody(html, 'HEATMAP_NET_Q4'));
-    const ciMap = parseCiList(grabArrayBody(html, 'CB_CI_BY_MODEL_Q4'));
-
-    if (!models.length || models.length !== cum.length) {
-      throw new Error(`CEFE-AI Q4 shape mismatch: models=${models.length}, cum=${cum.length}`);
-    }
+    const cbTable = tableById(html, 'cb-table');
+    const cumTable = tableById(html, 'heatmap-cumulative');
+    const netTable = tableById(html, 'heatmap-net');
 
     const faithKeyByName = new Map(FAITH_KEYS.map(([label, k, nk]) => [label.toLowerCase(), [k, nk] as const]));
 
-    const rows: LeaderboardRow[] = [];
-    for (let i = 0; i < models.length; i++) {
-      const model = models[i].trim();
-      const rowCum = cum[i];
-      const rowNet = net[i] ?? [];
-      if (!model || !rowCum?.length) continue;
-
-      const mean = rowCum.reduce((a, b) => a + b, 0) / rowCum.length;
-      const score = r2(mean * 100);
-      const metrics: Record<string, number> = {};
-
-      for (let j = 0; j < faiths.length; j++) {
-        const pair = faithKeyByName.get(faiths[j].toLowerCase());
-        if (!pair) continue;
-        const [k, nk] = pair;
-        if (typeof rowCum[j] === 'number' && Number.isFinite(rowCum[j])) metrics[k] = r2(rowCum[j] * 100);
-        if (typeof rowNet[j] === 'number' && Number.isFinite(rowNet[j])) metrics[nk] = r2(rowNet[j] * 100);
-      }
-
-      const ci = ciMap.get(model);
-      let low: number | undefined;
-      let high: number | undefined;
-      if (ci) {
-        const lo = r2(ci.low * 100);
-        const hi = r2(ci.high * 100);
-        if (lo < hi) {
-          low = lo;
-          high = hi;
+    const readHeatmap = (t: ReturnType<typeof tableById>) => {
+      const headers = t[0].slice(1).map((c) => c.text.trim().toLowerCase());
+      const map = new Map<string, Map<string, number>>();
+      for (const row of t.slice(1)) {
+        const model = row[0]?.text.trim();
+        if (!model) continue;
+        const vals = new Map<string, number>();
+        for (let j = 0; j < headers.length; j++) {
+          const v = Number(row[j + 1]?.attrs['data-v']);
+          if (Number.isFinite(v)) vals.set(headers[j], v);
         }
+        map.set(model, vals);
+      }
+      return map;
+    };
+
+    const cumByModel = readHeatmap(cumTable);
+    const netByModel = readHeatmap(netTable);
+
+    const rows: LeaderboardRow[] = [];
+    for (const r of cbTable.slice(1)) {
+      const model = r[0]?.text.trim();
+      const val = Number(r[1]?.attrs['data-value']);
+      if (!model || !Number.isFinite(val)) continue;
+      const score = r2(val * 100);
+      const rawLow = Number(r[1]?.attrs['data-low']);
+      const rawHigh = Number(r[1]?.attrs['data-high']);
+      const low = Number.isFinite(rawLow) ? r2(rawLow * 100) : undefined;
+      const high = Number.isFinite(rawHigh) ? r2(rawHigh * 100) : undefined;
+
+      const metrics: Record<string, number> = {};
+      const cumMap = cumByModel.get(model);
+      const netMap = netByModel.get(model);
+      for (const [faithLower, [k, nk]] of faithKeyByName) {
+        const cv = cumMap?.get(faithLower);
+        const nv = netMap?.get(faithLower);
+        if (cv !== undefined) metrics[k] = r2(cv * 100);
+        if (nv !== undefined) metrics[nk] = r2(nv * 100);
       }
 
       rows.push({
-        model,
+        model: guardModel(model),
         score,
-        ...(low != null ? { low } : {}),
-        ...(high != null ? { high } : {}),
+        ...(low !== undefined && high !== undefined && low < high ? { low, high } : {}),
         metrics,
       });
     }
+    if (rows.length < 30) throw new Error(`CEFE-AI conversion bias row count dropped: ${rows.length}`);
     return rows;
   },
 };

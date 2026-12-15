@@ -157,6 +157,94 @@ export const dwarkesh = (r: Reader) =>
 
 export const interconnects = (r: Reader) => newsletter(r, { source: 'Interconnects', feed: 'https://www.interconnects.ai/feed', own: /interconnects\.ai/ });
 
+// Sebastian Raschka's Ahead of AI: deep technical newsletter covering LLM evaluations and open benchmarks.
+export const aheadOfAi = (r: Reader) =>
+  newsletter(r, { source: 'Ahead of AI', feed: 'https://magazine.sebastianraschka.com/feed', own: /sebastianraschka\.com/, evalSection: /benchmark|evals?|leaderboard/i });
+
+// Last Week in AI: weekly roundup summarizing new AI benchmarks and evaluation papers.
+export const lastWeekInAi = (r: Reader) =>
+  newsletter(r, { source: 'Last Week in AI', feed: 'https://lastweekin.ai/feed', own: /lastweekin\.ai/, evalSection: /benchmark|evals?|leaderboard/i });
+
+// AlphaSignal: daily AI research newsletter (robots.txt allows search and AI indexing via RSS).
+export const alphasignal = (r: Reader) =>
+  newsletter(r, { source: 'AlphaSignal', feed: 'https://alphasignal.ai/feed', own: /alphasignal\.ai/, evalSection: /benchmark|evals?|leaderboard/i });
+
+// Simon Willison's Weblog: tracks practical developer, agent, and coding benchmarks launched outside papers.
+export const simonWillison = (r: Reader) =>
+  newsletter(r, { source: "Simon Willison's Weblog", feed: 'https://simonwillison.net/atom/everything/', own: /simonwillison\.net/, posts: /\b(benchmark|eval|evals|leaderboard|arena)\b/i });
+
+// METR Blog: announces METR's own autonomy, time-horizon, and capability evaluations via official RSS.
+export const metrBlog = (r: Reader) =>
+  newsletter(r, { source: 'METR', feed: 'https://metr.org/blog/rss.xml', own: /metr\.org/, launches: 'METR', evalSection: /benchmark|eval|horizon|task/i });
+
+// MLCommons news feed: announces MLPerf and AILuminate benchmark releases.
+export const mlcommons = (r: Reader) =>
+  newsletter(r, { source: 'MLCommons', feed: 'https://mlcommons.org/feed/', own: /mlcommons\.org/, launches: 'MLCommons', posts: /\b(benchmark|mlperf|ailuminate|eval|leaderboard)\b/i });
+
+// Redwood Research blog: publishes AI control, sabotage, and safety evaluations.
+export const redwoodResearch = (r: Reader) =>
+  newsletter(r, { source: 'Redwood Research', feed: 'https://blog.redwoodresearch.org/feed', own: /redwoodresearch\.org/, launches: 'Redwood Research', evalSection: /benchmark|eval|control|sabotage/i });
+
+// Palisade Research blog: publishes offensive cyber, scheming, and dangerous-capability benchmarks.
+export const palisadeResearch = (r: Reader) =>
+  newsletter(r, { source: 'Palisade Research', feed: 'https://palisaderesearch.org/feed.xml', own: /palisaderesearch\.org/, launches: 'Palisade Research', evalSection: /benchmark|eval|cyber|safety/i });
+
+// LessWrong and Alignment Forum posts tagged "AI Evaluations" or "AI Benchmarking" via the public GraphQL API.
+export interface LessWrongPost {
+  _id?: string;
+  title?: string;
+  pageUrl?: string;
+  postedAt?: string;
+  baseScore?: number;
+  contents?: { html?: string | null } | null;
+}
+export function parseLesswrongPosts(posts: LessWrongPost[], from = FROM, minKarma = 20): { id: string; title: string; url: string; date: string; karma: number; html: string }[] {
+  const out: { id: string; title: string; url: string; date: string; karma: number; html: string }[] = [];
+  const seenIds = new Set<string>();
+  for (const p of posts) {
+    const id = p._id ?? '';
+    const title = (p.title ?? '').trim();
+    const url = p.pageUrl ?? '';
+    const date = (p.postedAt ?? '').slice(0, 10);
+    const karma = p.baseScore ?? 0;
+    if (!id || !title || !url || seenIds.has(id) || date < from || karma < minKarma) continue;
+    seenIds.add(id);
+    out.push({ id, title, url, date, karma, html: p.contents?.html ?? '' });
+  }
+  return out;
+}
+export async function lesswrongEvals(r: Reader) {
+  // Tag IDs for "AI Evaluations" (FBRwHSmTudwiHHtrn) and "AI Benchmarking" (ZwpcAKEFoYa3uBEjA)
+  const tagIds = ['FBRwHSmTudwiHHtrn', 'ZwpcAKEFoYa3uBEjA'];
+  const all: LessWrongPost[] = [];
+  for (const tagId of tagIds) {
+    const query = `{ posts(input: { terms: { view: "tagRelevance", tagId: "${tagId}", limit: 30, sortedBy: "new" } }) { results { _id title pageUrl postedAt baseScore contents { html } } } }`;
+    const res = await r
+      .json<{ data?: { posts?: { results?: LessWrongPost[] } } }>('https://www.lesswrong.com/graphql', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ query }),
+        timeout: 30_000,
+      })
+      .catch(() => ({ data: undefined }));
+    all.push(...(res.data?.posts?.results ?? []));
+  }
+  const posts = parseLesswrongPosts(all, FROM);
+  r.read(posts.length);
+  for (const p of posts) {
+    const text = stripTags(p.html).slice(0, 8000);
+    noteAudit({ key: p.url, title: p.title, text, url: p.url, source: 'LessWrong', date: p.date });
+    for (const nm of launchNames(text.slice(0, 4000), p.title)) {
+      r.add({ key: key(nm), name: nm, title: p.title, url: p.url, upvotes: p.karma, introduced: true, stageA: 6, general: true }, { curated: { source: 'LessWrong', url: p.url } });
+    }
+    for (const m of benchmarkMentions(p.html, { own: /lesswrong\.com|alignmentforum\.org/ })) {
+      const url = m.url ?? p.url;
+      const arxiv = arxivId(url);
+      r.add({ key: arxiv ?? key(m.name), name: m.name, title: m.name, url, arxiv, repo: githubRepo(url), stageA: 5, general: true }, { feed: 'LessWrong' });
+    }
+  }
+}
+
 // Prime Intellect publishes audits of public evaluations on its blog (AutomationBench, OfficeQA Pro v2 and
 // HLE-Diamond on 2026-11-03). The blog has no feed, so its sitemap, which robots.txt allows and which dates each
 // post, gives the new posts. Its terms have no clause about automated reading. Posts go only to the audit queue.

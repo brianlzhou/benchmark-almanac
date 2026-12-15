@@ -6,10 +6,11 @@ import { tables } from '../lib/html.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 
 const url = 'https://hub.harborframework.com/datasets/doe/legal-world-sample';
+const feed = `${url}?tab=readme`;
 const parts = { production: 'supplemental-production', hearing: 'tell-client-hearing-stands',
   intake: 'intake-conflict-opposing-party', settlement: 'settlement-counteroffer' };
 const board: Leaderboard = {
-  benchmark: 'legal-world-sample', url, feed: url,
+  benchmark: 'legal-world-sample', url, feed,
   terms: 'The publisher marks the dataset private for licensed use only. These results appear publicly at ' + url,
   parts, stats: {
     pass3: { name: 'Tasks passed in every run', unit: '%', better: 'higher' },
@@ -18,7 +19,7 @@ const board: Leaderboard = {
     opened: { name: 'Runs that opened the deciding record', unit: '%' },
   },
   async fetch() {
-    const grids = tables(await fetchText(url)).map(t => t.map(row => row.map(c => c.text)));
+    const grids = tables(await fetchText(feed)).map(t => t.map(row => row.map(c => c.text)));
     function table(header: string[]) {
       const t = grids.find(t => JSON.stringify(t[0]) === JSON.stringify(header));
       if (!t) throw new Error('Missing table: ' + header.join(', '));

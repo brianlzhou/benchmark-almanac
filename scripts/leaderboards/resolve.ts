@@ -8,6 +8,13 @@ const board: Leaderboard = {
   url: 'https://www.kaggle.com/benchmarks/puriadityakumar/resolve',
   feed: kaggleFeed('puriadityakumar', 'resolve'),
   terms: KAGGLE_TERMS,
-  fetch: () => kaggleRowsWithBounds('puriadityakumar', 'resolve', "(Overall)", 100),
+  parts: {
+    "resolve": "Resolve",
+    "resolvePlus": "Resolve Plus",
+  },
+  fetch: () => kaggleRowsWithBounds('puriadityakumar', 'resolve', "(Overall)", 100, {
+    "resolve": { task: "resolve", scale: 100 },
+    "resolvePlus": { task: "resolve-plus", scale: 100 },
+  }),
 };
 export default board;

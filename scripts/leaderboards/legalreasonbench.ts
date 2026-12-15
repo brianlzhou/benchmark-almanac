@@ -7,7 +7,7 @@
 import { fetchText } from '../lib/util.ts';
 import { tables, num } from '../lib/html.ts';
 import type { Leaderboard } from './types.ts';
-import { MICRO1_ALIASES, MICRO1_TERMS, micro1Rows } from './realmpathology.ts';
+import { MICRO1_ALIASES, MICRO1_TERMS, micro1Data, micro1Rows } from './realmpathology.ts';
 
 const PAGE = 'https://www.micro1.ai/benchmark/legal-reason-bench';
 
@@ -44,19 +44,16 @@ const board: Leaderboard = {
     }
     // The live leaderboard adds models before the static report tables are revised.
     // Read literal values only, never execute the site's JavaScript.
-    const source = html.split('window.benchmarks_data["legal-reason-bench"] =')[1]?.split('</script>')[0];
-    if (!source) throw new Error('LegalReasonBench live data missing');
-    const read = (id: string) => {
-      const part = source.split(`id: "${id}"`)[1]?.match(/rows:\s*\[([\s\S]*?)\]/)?.[1];
-      if (!part) throw new Error(`LegalReasonBench ${id} rows missing`);
-      return [...part.matchAll(/name:\s*"([^"]+)"\s*,\s*score:\s*([\d.]+)/g)]
-        .map(m=>({model:clean(m[1]),score:Number(m[2])}));
-    };
-    const best = new Map(read('best-at-3').map(r=>[r.model,r.score]));
-    for (const current of read('mean')) {
-      const old = rows.find(r=>r.model===current.model);
-      if (old && Math.abs(old.score-current.score)>0.011) throw new Error(`Report score changed for ${current.model}`);
-      if (!old) rows.push({...current, metrics:{...(best.has(current.model)?{bestOf3:best.get(current.model)!}:{})}});
+    const [meanLive, bestLive] = await Promise.all([
+      micro1Data(PAGE, 'legal-reason-bench', 'mean'),
+      micro1Data(PAGE, 'legal-reason-bench', 'best-at-3'),
+    ]);
+    const best = new Map(bestLive.map(r=>[clean(r.model),r.score]));
+    for (const current of meanLive) {
+      const model = clean(current.model);
+      const old = rows.find(r=>r.model===model);
+      if (old && Math.abs(old.score-current.score)>0.011) throw new Error(`Report score changed for ${model}`);
+      if (!old) rows.push({model, score: current.score, metrics:{...(best.has(model)?{bestOf3:best.get(model)!}:{})}});
     }
     return rows;
   },

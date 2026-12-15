@@ -1,50 +1,63 @@
-// ToTTo evaluates controlled table-to-text generation over 120K Wikipedia tables with highlighted
-// cells. Table 8 of the EMNLP 2020 paper reports multi-reference test-set Overall BLEU (headline)
-// and PARENT, along with Overlap and Nonoverlap subset scores.
+// The authors keep their multi-reference test leaderboard in the README.
+// Table 8 of the original paper predates the BLEURT column and later runs.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { pdfText } from '../lib/boards/pdf-text.ts';
+import { fetchText } from '../lib/util.ts';
+import { tables } from '../lib/html.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 
-const feed = 'https://aclanthology.org/2020.emnlp-main.89.pdf';
-
+const feed = 'https://raw.githubusercontent.com/google-research-datasets/ToTTo/HEAD/README.md';
+const parts = ['overlapBleu', 'overlapParent', 'overlapBleurt', 'nonoverlapBleu', 'nonoverlapParent', 'nonoverlapBleurt'];
+const measures = ['bleu', 'parent', 'bleurt', ...parts];
+const original = new Map([
+  ['BERT-to-BERT (Wiki+Books)', 'BERT-to-BERT (Books+Wiki)'],
+  ['BERT-to-BERT (Books)', 'BERT-to-BERT (Books)'],
+  ['Pointer Generator', 'Pointer-Generator'],
+  ['Content Planner', 'Puduppully et al. (2019)'],
+]);
 const board: Leaderboard = {
-  benchmark: 'totto',
-  static: 'paper',
-  url: 'https://aclanthology.org/2020.emnlp-main.89/',
-  feed,
-  terms: 'The ACL Anthology publishes the EMNLP 2020 paper at https://aclanthology.org/2020.emnlp-main.89/.',
-  parts: {
-    overlapBleu: { name: 'Overlap subset BLEU', unit: 'score' },
-    nonoverlapBleu: { name: 'Nonoverlap subset BLEU', unit: 'score' },
-  },
+  benchmark: 'totto', feed, url: 'https://github.com/google-research-datasets/ToTTo#leaderboard',
+  terms: 'The authors publish official test results in the ToTTo repository. See Table 8 of https://aclanthology.org/2020.emnlp-main.89/ for the original systems.',
+  headline: 'Overall multi-reference test BLEU. The authors also report PARENT and BLEURT across both subsets. A Wiki flag of 1 means the system used auxiliary Wikipedia data.',
+  parts: Object.fromEntries(parts.map((key, i) => [key, {
+    name: (i < 3 ? 'Overlap' : 'Nonoverlap') + ' ' + ['BLEU', 'PARENT', 'BLEURT'][i % 3],
+    group: i < 3 ? 'Overlap subset' : 'Nonoverlap subset', unit: 'score', better: 'higher',
+  }])),
   stats: {
     parent: { name: 'Overall PARENT', unit: 'score', better: 'higher' },
-    overlapParent: { name: 'Overlap PARENT', unit: 'score', better: 'higher' },
-    nonoverlapParent: { name: 'Nonoverlap PARENT', unit: 'score', better: 'higher' },
+    bleurt: { name: 'Overall BLEURT', unit: 'score', better: 'higher' },
+    usesWiki: { name: 'Wiki flag', unit: 'count', note: '1 for auxiliary Wikipedia training data, 0 otherwise.' },
   },
   async fetch() {
-    const pdf = await pdfText(feed);
-    const page = pdf.split('\f').find((p) => p.includes('Table 8: Performance compared to multiple references'));
-    if (!page) throw new Error('Missing ToTTo Table 8');
-    const block = page.split('Table 8:')[0];
-    const rows: LeaderboardRow[] = [];
-    for (const line of block.split('\n')) {
-      const m = line.trim().match(/^(.+?)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)$/);
-      if (!m) continue;
-      rows.push({
-        model: m[1].replace(/\s+/g, ' ').trim(),
-        score: Number(m[2]),
-        metrics: {
-          parent: Number(m[3]),
-          overlapBleu: Number(m[4]),
-          overlapParent: Number(m[5]),
-          nonoverlapBleu: Number(m[6]),
-          nonoverlapParent: Number(m[7]),
-        },
-      });
+    const html = await fetchText(feed);
+    const selected = tables(html).filter(t => t[1]?.[2]?.text === 'Uses Wiki');
+    const t = selected[0];
+    if (selected.length !== 1 || t[0].slice(3).map(c => c.text).join('|') !== 'Overall|Overlap Subset|Non-Overlap Subset' ||
+        t[1].map(c => c.text).join('|') !== 'Model|Link|Uses Wiki|BLEU|PARENT|BLEURT|BLEU|PARENT|BLEURT|BLEU|PARENT|BLEURT') {
+      throw new Error('ToTTo: test leaderboard headers changed');
     }
-    return checked(rows, 4);
+    const rows: LeaderboardRow[] = [];
+    const missing = new Set(original.keys());
+    for (const r of t.slice(2)) {
+      if (r.length !== 12 || !['yes', 'no'].includes(r[2].text)) throw new Error('ToTTo: incomplete result');
+      const name = r[0].text;
+      if (name === 'Content Planner' && !r[1].text.includes('Puduppully')) throw new Error('ToTTo: changed content planner');
+      missing.delete(name);
+      const model = original.get(name) ?? name;
+      const values = r.slice(3).map((c, i) => {
+        // Leading decimal points and negative values are valid for BLEURT.
+        const n = Number(c.text);
+        if (!/^-?(?:\d+\.?\d*|\.\d+)$/.test(c.text) || !Number.isFinite(n) || (i % 3 !== 2 && (n < 0 || n > 100))) {
+          throw new Error('ToTTo: invalid test metric');
+        }
+        return n;
+      });
+      const metrics = Object.fromEntries(measures.slice(1).map((key, i) => [key, values[i + 1]]));
+      metrics.usesWiki = Number(r[2].text === 'yes');
+      const link = r[1].html.match(/href="(https:\/\/[^"]+)"/)?.[1];
+      rows.push({ model, score: values[0], metrics, link });
+    }
+    if (missing.size) throw new Error('ToTTo: missing paper baseline');
+    return checked(rows, 15);
   },
 };
-
 export default board;

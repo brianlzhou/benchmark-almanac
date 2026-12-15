@@ -7,6 +7,9 @@
 // auditOf() runs once per benchmark page, so everything shared is computed once on first use, and each call only
 // reads the benchmark's own summary (memoized in data.ts) and a few small maps.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { reportedCount } from './card-citations.ts';
+import { isScoredTable } from './measure-tables.ts';
+import { measureTablesFor } from './measure-table-data.ts';
 import { join } from 'node:path';
 import {
   AS_OF,
@@ -372,37 +375,42 @@ export function auditOf(id: string): BenchAudit {
 
   // -- scores
   const official = s.leaderboardBoard.length + s.systems.length + s.unlisted.length;
-  const launchScored = s.cites.filter((c) => c.score !== null).length;
-  const docScored = s.docCites.filter((c) => c.score !== null).length;
+  const launchScored = reportedCount(s.cites);
+  const docScored = reportedCount(s.docCites);
+  const measures = measureTablesFor(id);
+  const taskTables = measures.filter(isScoredTable).length;
+  const descriptiveOnly = measures.length > 0 && !taskTables;
   const sources = [
     official && `${board?.static === 'paper' ? 'the benchmark’s paper' : 'the official leaderboard'} (${count(official, 'entry', 'entries')})`,
     s.epochBoard.length && `Epoch AI’s runs (${count(s.epochBoard.length, 'model')})`,
     s.viaBoard.length && `boards Epoch AI copied (${count(s.viaBoard.length, 'model')})`,
+    taskTables && count(taskTables, 'task table'),
     launchScored && `launch posts (${count(launchScored, 'score')})`,
     docScored && `system cards (${count(docScored, 'score')})`,
     s.claimBoard.length && `claims Epoch AI collected (${count(s.claimBoard.length, 'model')})`,
   ].filter((v): v is string => !!v);
   const independent = official + s.epochBoard.length + s.viaBoard.length > 0;
   const anyScore = sources.length > 0;
+  const noRankedModels = descriptiveOnly ? 'These observations have no ranking across models.' : taskTables ? 'The task tables give separate scores without an overall ranking.' : launchScored + docScored ? 'The lab results do not give comparable overall scores.' : 'No models scored yet.';
   add(
     'scores.sources',
     // how widely a test has been run is coverage, not an error in our data, so it's a note (2026-11-18)
-    independent ? 'pass' : !anyScore ? 'warn' : 'info',
+    independent ? 'pass' : !anyScore && !descriptiveOnly ? 'warn' : 'info',
     !anyScore
-      ? 'No scores from any source yet.'
-      : `${independent ? 'Scores' : inHouse ? 'Only labs’ own numbers, as expected for an in-house eval. Scores' : 'Only labs’ own numbers, so no one else has checked them. Scores'} from ${listText(sources)}.`,
+      ? descriptiveOnly ? 'The study reports descriptive results without performance scores.' : 'No scores from any source yet.'
+      : `${independent || taskTables ? 'Scores' : inHouse ? 'Only labs’ own numbers, as expected for an in-house eval. Scores' : 'Only labs’ own numbers, so no one else has checked them. Scores'} from ${listText(sources)}.`,
   );
   const extra = s.unlisted.length + s.systems.length;
   add(
     'scores.models',
     s.nScores >= 5 || (s.nScores + extra >= 5 && official > 0) ? 'pass' : 'info',
     s.nScores + extra === 0
-      ? 'No models scored yet.'
+      ? noRankedModels
       : !s.nScores
         ? `${count(extra, 'entry', 'entries')} on its leaderboard, none a model we track.`
         : `${s.nScores + extra >= 5 ? '' : 'Only '}${count(s.nScores, 'model')} we track${extra ? `, plus ${count(extra, 'other entry', 'other entries')} on its leaderboard` : ''}.`,
   );
-  if (!s.lastAdded) add('scores.recent', 'info', 'No scores yet.');
+  if (!s.lastAdded) add('scores.recent', 'info', anyScore || descriptiveOnly ? 'No dated overall score.' : 'No scores yet.');
   else {
     const m = monthsBetween(s.lastAdded.date, AS_OF);
     const who = s.lastAdded.model ? (modelById.get(s.lastAdded.model)?.name ?? s.lastAdded.model) : '';
@@ -427,7 +435,7 @@ export function auditOf(id: string): BenchAudit {
     const inTop = x.top10.filter((m) => scored.has(m));
     const strongest = ranked[0];
     const lead = strongest ? `${modelById.get(strongest)?.name ?? strongest} (#${x.eciRank.get(strongest)})` : '';
-    if (!scored.size) add('scores.frontier', 'info', 'No models scored yet.');
+    if (!scored.size) add('scores.frontier', 'info', noRankedModels);
     else if (!strongest) add('scores.frontier', 'info', 'None of its models are on the capabilities index.');
     else if (inTop.length >= 3) add('scores.frontier', 'pass', `${inTop.length} of the top 10 have a score, led by ${lead}.`);
     else if (retired || inHouse)
@@ -435,7 +443,7 @@ export function auditOf(id: string): BenchAudit {
     else add('scores.frontier', 'info', `${inTop.length ? `Only ${inTop.length} of the top 10 ${inTop.length === 1 ? 'has' : 'have'}` : 'None of the top 10 has'} a score. The strongest tested is ${lead}.`);
   }
   if (!pct || !higher) add('scores.headroom', 'info', pct ? 'Lower is better, so there’s no ceiling to reach.' : `Scored as ${UNIT_NAME[unit] ?? unit}, with no fixed ceiling.`);
-  else if (!best) add('scores.headroom', 'info', 'No scores yet.');
+  else if (!best) add('scores.headroom', 'info', anyScore ? 'No overall score to compare.' : 'No scores yet.');
   else if (saturated) add('scores.headroom', 'info', `Saturated. The best is ${fmt(best.value, unit)}, past 85% since ${longMonthYear(s.saturatedAt)}.`);
   else add('scores.headroom', 'pass', `The best is ${fmt(best.value, unit)}, under ${SATURATED}%, so it still separates models.`);
 

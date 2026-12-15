@@ -17,11 +17,13 @@ const board: Leaderboard = {
   url: "https://euroeval.com/leaderboards/european",
   feed: FEED,
   terms: "The repository uses the MIT License for its software and documentation. The leaderboard does not specify separate data terms. https://github.com/EuroEval/EuroEval/blob/main/LICENSE",
+  headline: 'EuroEval ranks test runs by European rank score. Lower is better. Validation runs and language results without a European rank appear separately.',
   stats: {
     Context: { name: 'Context length', unit: 'tokens' },
     Vocabulary: { name: 'Vocabulary size', unit: 'tokens' },
   },
   aliases: {
+    "google/gemma-3-270m": "gemma-3-270m-base",
     "Qwen/Qwen3.6-27B-FP8": "qwen3-6-27b",
     "Qwen/Qwen3.5-35B-A3B-FP8": "qwen3-5-35b-a3b",
     "mistralai/Mistral-Large-3-675B-Instruct-2512": "mistral-large-3",
@@ -51,6 +53,8 @@ const board: Leaderboard = {
       const label = text(r.Model);
       const [, model, effort, config] = label.match(/^([^#(]+?)(?:#([^ (]+))?(?: \(([^)]+)\))?$/) ?? [];
       if (!model) throw new Error('Unexpected EuroEval label: ' + label);
+      if (config && !/^(?:zero-shot(?:, val)?|val)$/.test(config)) throw new Error('Unknown EuroEval split: ' + config);
+      if (config?.endsWith('val')) continue;
       const metrics: Record<string,number> = {};
       for (const lang of langs) {
         if (r[lang] === '-') continue;
@@ -59,9 +63,11 @@ const board: Leaderboard = {
         metrics[lang+'Ci'] = delta;
       }
       for (const key of ['Context','Vocabulary']) if (Number.isFinite(Number(r[key]))) metrics[key] = Number(r[key]);
-      rows.push({ model: model.trim(), setting: [effort,config].filter(Boolean).join(', ') || undefined, score: mean, low: mean-margin, high: mean+margin, metrics, open: r.Open === '✓', params: Number(r.Parameters)/1e9 || undefined, link: r.Model.match(/href=['"]([^'"]+)/)?.[1] });
+      const checkpoint = model === 'meta-llama/Llama-3.1-8B' ? 'Base'
+        : model === 'meta-llama/Llama-3.1-8B-Instruct' ? 'Instruct' : undefined;
+      rows.push({ model: model.trim(), setting: [checkpoint,effort,config].filter(Boolean).join(', ') || undefined, score: mean, low: mean-margin, high: mean+margin, metrics, open: r.Open === '✓', params: Number(r.Parameters)/1e9 || undefined, link: r.Model.match(/href=['"]([^'"]+)/)?.[1] });
     }
-    if (rows.length < 178) throw new Error('Expected at least 178 scored EuroEval configurations');
+    if (rows.length < 52) throw new Error('Incomplete EuroEval test ranking');
     return rows;
   },
 };

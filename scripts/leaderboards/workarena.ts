@@ -22,11 +22,14 @@ const board: Leaderboard = {
  url: "https://arxiv.org/html/2403.07718",
  feed: FEED,
  terms: "Public author results read with the Almanac user agent. Attribution and source licensing apply.",
+ // Paper explicitly identifies GPT-3.5 (gpt-3.5-turbo-1106), GPT-4o (gpt-4o-2024-05-13), and Llama3 (meta-llama-3-70B-instruct).
+ aliases: { 'Llama-3-70B-Instruct': 'llama-3-70b' },
 
  async fetch(): Promise<LeaderboardRow[]> {
 const t=tables(await fetchText(FEED)).map(t=>t.map(r=>r.map(c=>c.text))).find(t=>t.some(r=>r[0]==='WorkArena (33 tasks)'));
  if(!t)throw new Error('WorkArena overall row missing');const all=t.find(r=>r[0]==='WorkArena (33 tasks)')!;
- return checked(t[0].slice(1).map((model,j)=>({model:model==='GPT-4o-V'?'GPT-4o':model==='Llama3'?'Llama 3 (size unspecified)':model,setting:model==='GPT-4o-V'?'vision and accessibility tree':'accessibility tree',harness:'BrowserGym baseline agent',score:num(all[1+j*2])!,metrics:{stderr:num(all[2+j*2])!,...Object.fromEntries(t.slice(3,10).map(r=>[r[0],num(r[1+j*2])!]))}})),4);
+ const mapModel = (m: string) => m === 'GPT-3.5' ? 'gpt-3.5-turbo-1106' : m === 'GPT-4o' || m === 'GPT-4o-V' ? 'gpt-4o-2024-05-13' : m === 'Llama3' ? 'Llama-3-70B-Instruct' : m;
+ return checked(t[0].slice(1).map((model,j)=>({model:mapModel(model),setting:model==='GPT-4o-V'?'vision and accessibility tree':'accessibility tree',harness:'BrowserGym baseline agent',score:num(all[1+j*2])!,metrics:{stderr:num(all[2+j*2])!,...Object.fromEntries(t.slice(3,10).map(r=>[r[0],num(r[1+j*2])!]))}})),4);
  },
 };
 export default board;

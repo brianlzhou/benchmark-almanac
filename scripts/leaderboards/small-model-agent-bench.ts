@@ -16,6 +16,7 @@ const board: Leaderboard = {
     planning: 'Planning',
     stateTracking: 'State tracking',
     stopping: 'Stopping',
+    "recovery": "Recovery",
   },
   fetch: () => kaggleRowsWithBounds('cacinie', 'smab-small-model-agent-bench', "(Overall)", 100, {
     arguments: { task: 'smab_arguments', scale: 100 },
@@ -25,6 +26,7 @@ const board: Leaderboard = {
     planning: { task: 'smab_planning', scale: 100 },
     stateTracking: { task: 'smab_state_tracking', scale: 100 },
     stopping: { task: 'smab_stopping', scale: 100 },
+    "recovery": { task: "smab_recovery", scale: 100 },
   }),
 };
 export default board;

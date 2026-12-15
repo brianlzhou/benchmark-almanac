@@ -9,6 +9,8 @@ import ReignChart from '../../components/ReignChart.astro';
 import { reignRow } from '../../lib/reigns.ts';
 import { leaderRows } from '../../lib/leaders.ts';
 import { effortView, usd, costUnit } from '../../lib/effort.ts';
+import { citationRows } from '../../lib/card-citations.ts';
+import { measureOf } from '../../lib/data.ts';
 import type { EntryView } from '../../lib/data.ts';
 import EffortChart from '../../components/EffortChart.astro';
 import { untested } from '../../lib/coverage.ts';
@@ -39,7 +41,7 @@ import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
 import { AREA_BY_ID, CATEGORY_NAMES, SUB_BY_ID, LEVEL_BY_ID, SCORING_BY_ID, FORMAT_BY_ID, SECTION_NAMES, RANKED_BY_PEOPLE_OR_MATCHES } from '../../lib/taxonomy.ts';
 import { leaderLine, lifeLine, setAsOf } from '../../lib/findings.ts';
-import { monthYear, fullDate, humanDate, longMonthYear, proseDates, score as fmt, count, repoName, hostname, shortNum } from '../../lib/format.ts';
+import { monthYear, fullDate, humanDate, longMonthYear, proseDates, score as fmt, count, repoName, hostname, shortNum, detailedPercent } from '../../lib/format.ts';
 import githubJson from '../../../data/github.json';
 import ClaimTable from '../../components/ClaimTable.astro';
 import ArenaCategories from '../../components/ArenaCategories.astro';
@@ -48,6 +50,12 @@ import { arenaCategories } from '../../lib/arena-categories.ts';
 import { boardParts } from '../../lib/board-parts.ts';
 import FacetList from '../../components/FacetList.astro';
 import IndexAnatomy from '../../components/IndexAnatomy.astro';
+import MeasureTables from '../../components/MeasureTables.astro';
+import { isScoredTable } from '../../lib/measure-tables.ts';
+import { measureTablesFor } from '../../lib/measure-table-data.ts';
+import { suiteScores } from '../../lib/suite-scores.ts';
+import HarnessNote from '../../components/HarnessNote.astro';
+import { harnessEvalById } from '../../lib/harnesses.ts';
 import { launchOf, compact } from '../../lib/traction.ts';
 import { claimsForBenchmark, claimStats } from '../../lib/claims.ts';
 import type { ChangeKind } from '../../lib/types.ts';
@@ -62,8 +70,22 @@ setAsOf(AS_OF);
 const { id } = Astro.params;
 const s = benchSummary(id!);
 const b = s.b;
+const taskTables = measureTablesFor(b.id);
+const separateTasks = (suiteScores.get(b.id) ?? []).flatMap((key) => {
+  const task = benchById.get(key);
+  return task && benchSummary(key).shown.length ? [task] : [];
+});
+const descriptiveOnly = taskTables.length > 0 && !taskTables.some(isScoredTable) && !s.shown.length;
+const launchRows = citationRows(s.cites);
+const docRows = citationRows(s.docCites);
+const hasLaunchMeasures = launchRows.some(({ result }) => result.measure);
+const hasDocMeasures = docRows.some(({ result }) => result.measure);
+const measureSection = launchRows.some(({ result }) => result.measure && result.score !== null)
+  ? '#launch-results'
+  : docRows.some(({ result }) => result.measure && result.score !== null) ? '#document-results' : undefined;
 const launch = launchOf(b.id);
 const epochReview = epochReviewOf(b.id);
+const harnessEval = harnessEvalById(b.id);
 const issues = issuesByBenchmark.get(b.id) ?? [];
 // a chart the official leaderboard draws from more than its headline score (scripts/leaderboards/types.ts)
 const boardChart = LEADERBOARDS[b.id]?.chart;
@@ -80,7 +102,7 @@ const boardRunsFor = (view: EntryView) =>
   : [];
 const chartNum = (v: number, unit?: string) => {
   const n = Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : String(Math.round(v * 100) / 100);
-  return unit === '%' ? `${Math.round(v * 10) / 10}%` : unit === '$' || unit === 'usd' ? `$${n}` : unit ? `${n} ${unit}` : n;
+  return unit === '%' ? `${detailedPercent(v) ?? Math.round(v * 10) / 10}%` : unit === '$' || unit === 'usd' ? `$${n}` : unit ? `${n} ${unit}` : n;
 };
 const openIssues = unresolved(issues).length;
 // What the official board says about each entry, beyond its score. A column shows only when some entry has it.
@@ -350,7 +372,9 @@ const trail = [
 // what the benchmark tests
 const metaLead = otherAhead ? `${entryLabel(otherAhead)} tops the leaderboard with ${fmt(otherAhead.value, unit)}` : s.best ? leaderLine(s, gap?.last) : '';
 // Search engines get the words people search for. A page with no scores has no leaderboard to offer.
-const searchTitle = s.nScores > 0 ? `${b.name} leaderboard and scores (${longMonthYear(AS_OF)})` : `${b.name} benchmark: what it tests`;
+const searchTitle = s.nScores > 0 ? `${b.name} leaderboard and scores (${longMonthYear(AS_OF)})`
+  : descriptiveOnly ? `${b.name} descriptive results`
+  : taskTables.length ? `${b.name} benchmark scores by task` : `${b.name} benchmark: what it tests`;
 const metaDescription = `${metaLead ? `${metaLead}. ` : ''}${b.description ?? `${b.name}: scores, leaderboard, and which model cards report it.`}`;
 // schema.org Dataset, for Google Dataset Search: the benchmark's tasks, who made them, and where they live
 const dataset = {
@@ -366,7 +390,11 @@ const dataset = {
     return same.length ? { sameAs: same } : {};
   })(),
   keywords: [...new Set(['AI benchmark', area.name, catName])],
-  variableMeasured: { '@type': 'PropertyValue', name: 'Score', unitText: unit },
+  variableMeasured: taskTables.length && !s.shown.length
+    ? taskTables.flatMap((t) => t.columns.filter((c) => descriptiveOnly || c.kind === 'score').map((c) => ({
+        '@type': 'PropertyValue', name: t.title + ' · ' + c.name, unitText: c.unit,
+      })))
+    : { '@type': 'PropertyValue', name: 'Score', unitText: unit },
   includedInDataCatalog: { '@type': 'DataCatalog', '@id': new URL(`/${CATALOG_ID}`, Astro.site).href, name: SITE_NAME, url: new URL('/', Astro.site).href },
 };
 // the cite button names this page for what the almanac adds, and points readers to the makers' own paper for the
@@ -374,7 +402,7 @@ const dataset = {
 const abstract = (abstractsJson as Record<string, PaperAbstract>)[b.id];
 const arxivId = b.links?.paper?.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/)?.[1];
 const cite = {
-  title: `${b.name} scores`,
+  title: descriptiveOnly ? `${b.name} descriptive results` : `${b.name} scores`,
   subject: b.name,
   source: b.links?.paper ? { label: abstract?.title ?? 'linked here', url: b.links.paper, bibtex: arxivId ? `https://arxiv.org/bibtex/${arxivId}` : undefined } : undefined,
 };
@@ -610,10 +638,18 @@ const cite = {
                 </dd>
               </div>
             )}
+            {harnessEval && (
+              <div>
+                <dt>Harnesses</dt>
+                <dd>
+                  <a class="mk" href="/harnesses/">{harnessEval.distinctHarnesses > 0 ? `${harnessEval.distinctHarnesses} ${harnessEval.distinctHarnesses === 1 ? 'harness' : 'harnesses'} compared` : 'Dedicated harness evaluation'}</a>{harnessEval.maxCanonicalSpread !== null && harnessEval.maxCanonicalSpread >= 1 ? <span class="muted">, up to {Math.round(harnessEval.maxCanonicalSpread * 10) / 10} pp same-model spread</span> : harnessEval.maxSameModelSpread !== null && harnessEval.maxSameModelSpread >= 1 ? <span class="muted">, up to {Math.round(harnessEval.maxSameModelSpread * 10) / 10} pp same-model spread</span> : null}
+                </dd>
+              </div>
+            )}
           </dl>
           <FacetList id={b.id} arena={arena} />
           {
-            (strongest || s.last || s.docCites.length > 0 || s.lastAdded || s.refreshed || updates) && (
+            (strongest || s.last || s.docCites.length > 0 || s.lastAdded || s.refreshed || updates || onePaper) && (
               <dl class="kv">
                 {strongest && (
                   <div>
@@ -712,16 +748,39 @@ const cite = {
       )
     }
 
+    {taskTables.length > 0 && <MeasureTables tables={taskTables} hasOverall={s.shown.length > 0} />}
+
     {
-      s.shown.length === 0 && (
+      separateTasks.length > 0 && (
+        <section class="suite-scores" aria-labelledby="suite-scores-title">
+          <div class="sh">
+            <h2 id="suite-scores-title">Separate results</h2>
+            {!s.shown.length && <p>We have no overall score for {b.name}. These results have their own pages.</p>}
+          </div>
+          <ul>
+            {separateTasks.map((task) => (
+              <li><a href={'/benchmarks/' + task.id + '/'}>{task.name}</a></li>
+            ))}
+          </ul>
+          {b.links?.leaderboard && !s.shown.length && !taskTables.length && (
+            <a class="live" href={b.links.leaderboard}>{boardLinkText(b.links.leaderboard)}</a>
+          )}
+        </section>
+      )
+    }
+
+    {
+      s.shown.length === 0 && !taskTables.length && !separateTasks.length && (
         <section class="none">
           <div class="sh">
-            <h2>No scores here yet</h2>
-            <p>
-              {b.links?.leaderboard
-                ? (unreadWhy(b.links.leaderboard) ?? `We have no scores for ${b.name} yet.`)
-                : `No lab, leaderboard or Epoch AI run has reported a score for ${b.name} yet.`}
-            </p>
+            <h2>{measureSection ? 'Scores by measure' : 'No scores here yet'}</h2>
+            {measureSection ? (
+              <p>The reports give <a href={measureSection}>separate scores</a>. We have no overall score for {b.name}.</p>
+            ) : (
+              <p>
+                {unreadWhy(b.links?.leaderboard) ?? `We have no scores for ${b.name} yet.`}
+              </p>
+            )}
           </div>
           {b.links?.leaderboard && (
             <a class="live" href={b.links.leaderboard}>
@@ -734,6 +793,7 @@ const cite = {
     }
 
     <IndexAnatomy id={b.id} />
+    <HarnessNote id={b.id} />
 
     {
       s.shown.length > 0 && (
@@ -1128,18 +1188,23 @@ const cite = {
       {s.cites.length > 0 && <CardTicks citing={new Set(s.cites.map((c) => c.card.id))} labs={s.labs} />}
       {
         s.cites.length > 0 && (
-          <div class="table-wrap cites">
+          <div class="table-wrap cites" id="launch-results">
             <table class="t" data-sort>
               <thead>
-                <tr><th>Date</th><th>Launch post</th><th class="r">Score</th><th>As the post writes it</th></tr>
+                <tr><th>Date</th><th>Launch post</th>{hasLaunchMeasures && <th>Measure</th>}<th class="r">Score</th><th>As the post writes it</th></tr>
               </thead>
               <tbody>
-                {s.cites.slice().reverse().map((c) => (
+                {launchRows.map(({ card, result }) => (
                   <tr>
-                    <td class="muted num nowrap">{fullDate(c.card.date)}</td>
-                    <td><a class="card-l" href={c.card.url ?? `/cards/#${c.card.id}`}><LabMark lab={c.card.lab} size={15} />{modelById.get(c.card.model)?.name}</a></td>
-                    <td class="r">{c.score !== null ? shortNum(c.score) : ''}</td>
-                    <td class="muted">{c.asWritten}</td>
+                    <td class="muted num nowrap">{fullDate(card.date)}</td>
+                    <td><a class="card-l" href={card.url ?? `/cards/#${card.id}`}><LabMark lab={card.lab} size={15} />{modelById.get(card.model)?.name}</a></td>
+                    {hasLaunchMeasures && (
+                      <td title={measureOf(b.id, result.measure)?.note}>
+                        {measureOf(b.id, result.measure)?.name ?? (result.score === null ? '' : b.metric ?? 'Overall')}
+                      </td>
+                    )}
+                    <td class="r">{result.score !== null ? shortNum(result.score) + (result.measure && result.unit === '%' ? '%' : '') : ''}</td>
+                    <td class="muted">{result.as_written}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1162,25 +1227,30 @@ const cite = {
               Besides launch posts, we read the system cards, model cards and technical reports labs publish with a release. They report far more, including safety and frontier-risk tests.{s.cites.length === 0 && carryLine}
             </p>
           </div>
-          <div class="table-wrap cites">
+          <div class="table-wrap cites" id="document-results">
             <table class="t" data-sort>
               <thead>
-                <tr><th>Date</th><th>Document</th><th class="r">Score</th><th>As the document writes it</th><th>Section</th></tr>
+                <tr><th>Date</th><th>Document</th>{hasDocMeasures && <th>Measure</th>}<th class="r">Score</th><th>As the document writes it</th><th>Section</th></tr>
               </thead>
               <tbody>
-                {s.docCites.slice().reverse().map((c) => (
+                {docRows.map(({ card, result }) => (
                   <tr>
-                    <td class="muted num nowrap">{fullDate(c.card.date)}</td>
+                    <td class="muted num nowrap">{fullDate(card.date)}</td>
                     <td class="docc">
-                      <a class="card-l" href={c.card.url ?? `/cards/#${c.card.id}`}>
-                        <LabMark lab={c.card.lab} size={15} />
-                        {modelById.get(c.card.model)?.name}
+                      <a class="card-l" href={card.url ?? `/cards/#${card.id}`}>
+                        <LabMark lab={card.lab} size={15} />
+                        {modelById.get(card.model)?.name}
                       </a>
-                      <span class="muted doc">{c.card.doc ?? 'system card'}</span>
+                      <span class="muted doc">{card.doc ?? 'system card'}</span>
                     </td>
-                    <td class="r">{c.score !== null ? shortNum(c.score) : ''}</td>
-                    <td class="muted">{c.asWritten}</td>
-                    <td class="muted nowrap">{c.section ? (SECTION_NAMES[c.section] ?? c.section) : ''}</td>
+                    {hasDocMeasures && (
+                      <td title={measureOf(b.id, result.measure)?.note}>
+                        {measureOf(b.id, result.measure)?.name ?? (result.score === null ? '' : b.metric ?? 'Overall')}
+                      </td>
+                    )}
+                    <td class="r">{result.score !== null ? shortNum(result.score) + (result.measure && result.unit === '%' ? '%' : '') : ''}</td>
+                    <td class="muted">{result.as_written}</td>
+                    <td class="muted nowrap">{result.section ? (SECTION_NAMES[result.section] ?? result.section) : ''}</td>
                   </tr>
                 ))}
               </tbody>
@@ -1306,6 +1376,19 @@ const cite = {
 </Base>
 
 <style>
+  .suite-scores {
+    margin-block: 40px;
+  }
+  .suite-scores ul {
+    margin-block: 12px;
+    padding-inline-start: 20px;
+  }
+  .suite-scores li + li {
+    margin-top: 6px;
+  }
+  .suite-scores li a {
+    overflow-wrap: anywhere;
+  }
   .live {
     display: inline-flex;
     align-items: center;

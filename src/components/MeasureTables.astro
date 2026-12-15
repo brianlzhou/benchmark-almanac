@@ -1,0 +1,102 @@
+---
+import { isScoredTable, type MeasureTable } from '../lib/measure-tables.ts';
+import { featuredIds } from '../lib/routes.ts';
+
+interface Props {
+  tables: MeasureTable[];
+  hasOverall: boolean;
+}
+const { tables, hasOverall } = Astro.props;
+const scored = tables.some(isScoredTable);
+---
+
+<section id="measure-tables" class="mt" aria-labelledby="measure-tables-title">
+  <div class="sh">
+    <h2 id="measure-tables-title">{scored ? 'Scores by task' : 'Descriptive results'}</h2>
+    <p>
+      {scored
+        ? (hasOverall ? 'These results cover separate tasks or settings.' : 'The sources report separate results. We have no overall score.')
+        : 'The authors describe model behavior. These observations do not rank systems.'}
+      {scored && ' Compare systems within one column and setting.'} A dash indicates that the source gives no exact value.
+    </p>
+  </div>
+  {tables.map((table, i) => (
+    <details class="study" id={'study-' + table.key} open={i === 0}>
+      <summary>
+        {table.title}
+        <span class="muted">{table.rows.length} {table.rows.length === 1 ? 'result' : 'results'} · {table.columns.length} {table.columns.length === 1 ? 'measure' : 'measures'}</span>
+      </summary>
+      <div class="context">
+        <p>{table.condition} {table.note}</p>
+        <div class="citation"><a href={table.source}>{table.locator}</a><time datetime={table.retrieved}>Read {table.retrieved}</time></div>
+      </div>
+      <div class="table-wrap" role="region" aria-label={table.title} tabindex="0">
+        <table class="t" aria-label={table.title}>
+          <thead>
+            <tr>
+              <th scope="col">System</th>
+              {table.columns.map((c) => (
+                <th scope="col" class="r" title={c.definition}>
+                  {c.name}
+                  <span class="spec">{c.unit}{c.target !== undefined && ' · target ' + c.target + (c.unit === '%' ? '%' : '')}{c.better && <span aria-label={c.better + ' is better'} title={c.better + ' is better'}>{c.better === 'higher' ? ' ↑' : ' ↓'}</span>}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r) => (
+              <tr>
+                <th scope="row">
+                  {r.model && featuredIds.has(r.model) ? <a href={'/models/' + r.model + '/'}>{r.label}</a> : r.label}
+                  {r.setting && <span class="setting">{r.setting}</span>}
+                </th>
+                {r.values.map((value, j) => (
+                  <td class="r num">
+                    {value === null ? <span class="muted" aria-label="No value">—</span> : String(value) + (table.columns[j].unit === '%' ? '%' : '')}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <details class="definitions">
+        <summary>What the columns mean</summary>
+        <dl>
+          {table.columns.map((c) => (
+            <div>
+              <dt>{c.name}</dt>
+              <dd>{c.definition}{c.target !== undefined && ' Closer to ' + c.target + (c.unit === '%' ? '%' : '') + ' is better.'}{c.better && (c.better === 'higher' ? ' Higher is better.' : ' Lower is better.')}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    </details>
+  ))}
+</section>
+
+<style>
+  .mt { margin: 40px 0; min-width: 0; }
+  .sh { margin-bottom: 18px; }
+  .study { border-block-start: 1px solid var(--grid); }
+  .study:last-child { border-block-end: 1px solid var(--grid); }
+  summary { padding: 16px 0; cursor: pointer; font-weight: 550; }
+  summary span { margin-left: 8px; font-size: 13px; font-weight: 400; white-space: nowrap; }
+  .context { display: flex; gap: 10px 32px; justify-content: space-between; flex-wrap: wrap; align-items: baseline; margin-bottom: 20px; }
+  .context p { flex: 1 1 32em; margin: 0; max-width: 78ch; font-size: 14px; color: var(--ink-2); }
+  .context a { font-size: 14px; }
+  .citation time { display: block; margin-top: 3px; color: var(--ink-3); font-size: 12px; }
+  .table-wrap { margin: 0; padding: 0; max-width: 100%; }
+  .t th { white-space: normal; vertical-align: bottom; min-width: 5.7rem; overflow-wrap: break-word; }
+  .t th:first-child { position: sticky; left: 0; background: var(--bg); min-width: clamp(7rem, 28vw, 10rem); z-index: 1; }
+  .t th[scope="row"] { color: var(--ink); border-top: 1px solid var(--grid); padding-block: 12px; vertical-align: middle; font-size: 14px; line-height: 1.35; }
+  .t th[scope="row"] { overflow-wrap: anywhere; }
+  .setting, .spec { display: block; margin-top: 4px; color: var(--ink-3); font-size: 12px; font-weight: 400; }
+  .spec { font-variant-numeric: tabular-nums; }
+  .definitions { margin-bottom: 10px; font-size: 13px; }
+  .definitions summary { font-weight: 500; }
+  dl { margin: 0; padding-bottom: 12px; }
+  dl div { display: grid; grid-template-columns: minmax(6rem, 28%) 1fr; gap: 16px; padding: 5px 0; overflow-wrap: anywhere; }
+  dt { font-weight: 500; }
+  dd { margin: 0; color: var(--ink-2); }
+</style>

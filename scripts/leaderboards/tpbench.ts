@@ -1,5 +1,5 @@
 // TPBench evaluates theoretical physics reasoning from undergraduate coursework to research-level derivations.
-// Table 2 of arXiv:2502.15815 reports avg@5 and best@5 accuracy across five difficulty levels for 10 frontier models.
+// Table 3 of arXiv:2502.15815 reports avg@5 and best@5 accuracy across five difficulty levels for 10 frontier models.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
 import { paperTables, grid, checked } from '../lib/boards/arxiv-span-tables.ts';
@@ -17,7 +17,7 @@ const board: Leaderboard = {
   static: 'paper',
   url: 'https://tpbench.org/',
   feed,
-  terms: 'The authors publish Table 2 on arXiv. https://arxiv.org/abs/2502.15815',
+  terms: 'The authors publish Table 3 on arXiv. https://arxiv.org/abs/2502.15815',
   aliases: {
     'o1 (high)': 'o1',
     'o3-mini (high)': 'o3-mini',
@@ -28,6 +28,11 @@ const board: Leaderboard = {
     'QwQ-32B': 'qwq-32b-preview',
   },
   parts: {
+    level1Best: { name: 'Level 1 best@5', group: 'Best of five', unit: '%', better: 'higher' },
+    level2Best: { name: 'Level 2 best@5', group: 'Best of five', unit: '%', better: 'higher' },
+    level3Best: { name: 'Level 3 best@5', group: 'Best of five', unit: '%', better: 'higher' },
+    level4Best: { name: 'Level 4 best@5', group: 'Best of five', unit: '%', better: 'higher' },
+    level5Best: { name: 'Level 5 best@5', group: 'Best of five', unit: '%', better: 'higher' },
     level1: { name: 'Level 1 (Easy Undergrad)', group: 'Difficulty' },
     level2: { name: 'Level 2 (Undergrad)', group: 'Difficulty' },
     level3: { name: 'Level 3 (Easy Grad)', group: 'Difficulty' },
@@ -45,7 +50,7 @@ const board: Leaderboard = {
       t[0]?.some((c) => /5-Research/i.test(c)) &&
       t[1]?.includes('avg@5'),
     );
-    if (!t2) throw new Error('Missing TPBench Table 2');
+    if (!t2) throw new Error('Missing TPBench Table 3');
 
     const rows: LeaderboardRow[] = [];
     for (const cells of t2.slice(2)) {
@@ -66,7 +71,14 @@ const board: Leaderboard = {
       if (bests.every(Number.isFinite)) {
         metrics.bestAt5 = round2((bests.reduce((a, b) => a + b, 0) / bests.length) * 100);
       }
-      rows.push({ model, score, metrics });
+      // Spreads stay beside the avg@5 metrics in percentage points, never as headline bounds.
+      for (let i = 0; i < 5; i++) {
+        const pair = cells[2 * i + 1].match(/^(\d+(?:\.\d+)?)\s*\((\d+(?:\.\d+)?)\)$/);
+        if (!pair || !Number.isFinite(bests[i])) throw new Error('Invalid TPBench level for ' + model);
+        metrics['level' + (i + 1) + 'Std'] = round2(Number(pair[2]) * 100);
+        metrics['level' + (i + 1) + 'Best'] = round2(bests[i] * 100);
+      }
+      rows.push({ model, score, metrics, trials: 5 });
     }
     return checked(rows, 10);
   },

@@ -16019,6 +16019,12 @@
         "as_written": "DeepSearchQA (Agentic browsing)"
       },
       {
+        "benchmark": "agentic-if-index",
+        "score": 57.8,
+        "unit": "index",
+        "as_written": "Agentic IF Index, 57.8"
+      },
+      {
         "benchmark": "automationbench",
         "measure": "public-v3",
         "score": 49.6,
@@ -17665,7 +17671,7 @@
         "as_written": "Agents’ Last Exam, Muse Ember max reasoning"
       },
       {
-        "benchmark": "personal-superintelligence-index-meta",
+        "benchmark": "personal-superintelligence-index-meta-ember",
         "score": 46.8,
         "unit": "%",
         "as_written": "Personal Superintelligence Index, Muse Ember max reasoning"
@@ -19799,7 +19805,7 @@
         "as_written": "BeyondAIME"
       },
       {
-        "benchmark": "workspacebench",
+        "benchmark": "workspacebench-lite",
         "score": 53.0,
         "unit": "%",
         "as_written": "Workspace Bench (Total, 100-task OpenClaw setting)"
@@ -22108,10 +22114,11 @@
         "as_written": "HLE-text (search agent, Table 11) 54.2 / HLE (no tool, text only) 32.4"
       },
       {
-        "benchmark": "hle-verified",
+        "benchmark": "humanitys-last-exam",
         "score": 73.6,
         "unit": "%",
-        "as_written": "HLE-Verified (search agent)"
+        "as_written": "HLE-Verified (search agent)",
+        "measure": "seed-verified-search"
       },
       {
         "benchmark": "simpleqa-verified",
@@ -23593,7 +23600,7 @@
     "title": "Baichuan-M3-235B model card (Hugging Face)",
     "url": "https://huggingface.co/baichuan-inc/Baichuan-M3-235B",
     "tier": "flagship",
-    "notes": "Medical model fine-tuned from Qwen3-235B-A22B. Scores are read by eye from two chart images (hb_metrics.png, scan_metrics.png). SCAN-bench is the mean of Clinical Inquiry 74.9, Lab Test 72.1 and Diagnosis 74.4. Date is the Hugging Face repo creation date. The paper is arXiv 2602.06570.",
+    "notes": "Medical model fine-tuned from Qwen3-235B-A22B. Scores are read by eye from two chart images (hb_metrics.png, scan_metrics.png). The SCAN-bench chart reports Clinical Inquiry, Lab Test and Diagnosis separately. Date is the Hugging Face repo creation date. The paper is arXiv 2602.06570.",
     "results": [
       {
         "benchmark": "healthbench",
@@ -23615,9 +23622,9 @@
       },
       {
         "benchmark": "scanbench-baichuan",
-        "score": 73.8,
+        "score": null,
         "unit": "%",
-        "as_written": "Mean of SCAN-bench Clinical Inquiry 74.9 / Lab Test 72.1 / Diagnosis 74.4"
+        "as_written": "SCAN-bench station scores — Clinical Inquiry 74.9, Lab Test 72.1, Diagnosis 74.4. No overall score reported."
       }
     ]
   },
@@ -44895,9 +44902,9 @@
       },
       {
         "benchmark": "icho-2025",
-        "score": null,
+        "score": 82.8,
         "unit": "%",
-        "as_written": "2025 Chemistry Olympiad written sections, gold medal-level"
+        "as_written": "International Chemistry Olympiad 2025 (theory), 82.8% (February 2026 evaluation table)"
       },
       {
         "benchmark": "cmt-benchmark",
@@ -49103,7 +49110,7 @@
       {
         "benchmark": "asr-internal-transcription-qwen",
         "measure": "news-multilingual",
-        "score": 12.80,
+        "score": 12.8,
         "unit": "%",
         "as_written": "News-Multilingual WER (Qwen-ASR Internal Benchmarks), Qwen3-ASR-1.7B"
       }
@@ -53261,90 +53268,6 @@
     ]
   },
   {
-    "id": "openai-gpt-6-3-astra-2026-12-11",
-    "lab": "openai",
-    "model": "gpt-6-3-astra",
-    "date": "2026-12-11",
-    "title": "Introducing GPT-6.3 Astra",
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-    "tier": "flagship",
-    "notes": "openai.com refuses scripts, so the post was read from a Wayback Machine copy taken at 19:36 UTC on launch day. The post's table gives a score and a cost per task for nine benchmarks and names no effort level. The Terminal-Bench 4.1 chart's embedded data puts the table's 67.3% at Max effort, so the table is read as Max effort. The AA Intelligence Index, FrontierCode-AA and Harvey LAB-AA rows are Artificial Analysis runs, and the Vals Index and Code Migration rows are Vals AI benchmarks. LVBench comes from chart data. KernelGen 1P (v4) and the open math problems are recorded at Max effort. Persistent mode, a new mode that lets the model work up to 24 hours on one request, scored higher on both, and those scores are in each line. The post's KernelGen 1P is version 4, and its scores do not compare with the KernelGen 1P score in the system card. Three charts at medium effort (AA Intelligence Index 57.2, Terminal-Bench 4.1 as run by Artificial Analysis 60.6%, FrontierCode-AA 2.0 44.8%) are not recorded as scores. Costs per task are not recorded. Astra for Law is a separate configuration and is not recorded here.",
-    "results": [
-      {
-        "benchmark": "vals-index",
-        "score": 71.7,
-        "unit": "%",
-        "as_written": "Vals Index v2.3 (GPT-6.3 Astra)"
-      },
-      {
-        "benchmark": "artificial-analysis-intelligence-index",
-        "score": 64.0,
-        "unit": "index",
-        "as_written": "AA Intelligence Index v5.0.2 (GPT-6.3 Astra), an Artificial Analysis run"
-      },
-      {
-        "benchmark": "terminal-bench-4-1",
-        "score": 67.3,
-        "unit": "%",
-        "as_written": "Terminal-Bench 4.1 (GPT-6.3 Astra Max)"
-      },
-      {
-        "benchmark": "frontiercode-2-0",
-        "score": 48.4,
-        "unit": "%",
-        "as_written": "FrontierCode-AA 2.0 (GPT-6.3 Astra), an Artificial Analysis run"
-      },
-      {
-        "benchmark": "vals-code-migration-1-1",
-        "score": 89.6,
-        "unit": "%",
-        "as_written": "Vals Code Migration v1.1 (GPT-6.3 Astra)"
-      },
-      {
-        "benchmark": "terminal-bench-science",
-        "score": 78.9,
-        "unit": "%",
-        "as_written": "Terminal-Bench-Science 0.1 (GPT-6.3 Astra)"
-      },
-      {
-        "benchmark": "harvey-lab-aa-1-1",
-        "score": 17.5,
-        "unit": "%",
-        "as_written": "Harvey Legal Agent Benchmark-AA v1.1 (GPT-6.3 Astra), an Artificial Analysis run"
-      },
-      {
-        "benchmark": "deepfinance",
-        "score": 64.7,
-        "unit": "%",
-        "as_written": "Julius DeepFinance (GPT-6.3 Astra)"
-      },
-      {
-        "benchmark": "data-science-tasks-openai",
-        "score": 51.0,
-        "unit": "%",
-        "as_written": "Data Science (internal) (GPT-6.3 Astra)"
-      },
-      {
-        "benchmark": "lvbench",
-        "score": 90.6,
-        "unit": "%",
-        "as_written": "LVBench accuracy (GPT-6.3 Astra with perception)"
-      },
-      {
-        "benchmark": "kernelgen-1p-v4-openai",
-        "score": 60.8,
-        "unit": "%",
-        "as_written": "KernelGen 1P (v4) (GPT-6.3 Astra at Max, 76.5 in persistent mode with a 24-hour limit)"
-      },
-      {
-        "benchmark": "open-math-problems-openai",
-        "score": 67.3,
-        "unit": "%",
-        "as_written": "Open math problems, internal benchmark (GPT-6.3 Astra at Max, 78.5 in persistent mode with a 24-hour limit)"
-      }
-    ]
-  },
-  {
     "id": "google-gemini-4-neon-2026-11-18",
     "lab": "google",
     "model": "gemini-4-neon",
@@ -53690,7 +53613,7 @@
       {
         "benchmark": "asr-internal-transcription-qwen",
         "measure": "dialog-cantonese",
-        "score": 4.80,
+        "score": 4.8,
         "unit": "%",
         "as_written": "Dialog-Cantonese WER, Qwen3-ASR-0.6B"
       },
@@ -53880,70 +53803,6 @@
         "score": 49.8,
         "unit": "score",
         "as_written": "ProactiveVideoQA PAUC@0.5, WEB and EGO subsets, High"
-      }
-    ]
-  },
-  {
-    "id": "google-gemini-transcribe-1-2026-12-10",
-    "lab": "google",
-    "model": "gemini-transcribe-1",
-    "date": "2026-12-10",
-    "title": "Accurate, robust transcription for real-world audio (Google blog)",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-    "tier": "mid",
-    "notes": "Gemini Transcribe 1 is the batch model of the pair. The score is the chart label in the evals methodology PDF (deepmind.google/models/evals-methodology/gemini-transcribe-1), and the post quotes the same number from Artificial Analysis. The Voice Arena Entity Bench numbers are the PDF's word error rate and entity accuracy over seven English accents. Google does not quote the board's headline, Task Success Rate. FLEURS is printed per language for 25 languages with no average, so it is not recorded. The model card says both models are adapted from Gemini 3 Pro.",
-    "results": [
-      {
-        "benchmark": "aa-wer",
-        "score": 2.2,
-        "unit": "%",
-        "as_written": "Artificial Analysis batch accuracy, AA-WER, an Artificial Analysis run"
-      },
-      {
-        "benchmark": "entity-bench-voicearena",
-        "measure": "entity-accuracy",
-        "score": 72.7,
-        "unit": "%",
-        "as_written": "Voice Arena accented English, entity accuracy over seven accents"
-      },
-      {
-        "benchmark": "entity-bench-voicearena",
-        "measure": "wer",
-        "score": 6.0,
-        "unit": "%",
-        "as_written": "Voice Arena accented English, word error rate over seven accents"
-      }
-    ]
-  },
-  {
-    "id": "google-gemini-transcribe-live-1-2026-12-10",
-    "lab": "google",
-    "model": "gemini-transcribe-live-1",
-    "date": "2026-12-10",
-    "title": "Accurate, robust transcription for real-world audio (Google blog)",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-    "tier": "mid",
-    "notes": "Gemini Transcribe Live 1 is the streaming model of the pair. The score is the chart label in the evals methodology PDF (deepmind.google/models/evals-methodology/gemini-transcribe-1), and the post quotes the same number from Artificial Analysis. The Voice Arena Entity Bench numbers are the PDF's streaming word error rate and entity accuracy over seven English accents. Google does not quote the board's headline, Task Success Rate. On Simple Voice Queries (SVQ) in 12 locales the PDF gives a streaming word error rate of 10.34% on clean speech and 11.88% with background speech, and the catalog has no record for that test. FLEURS is printed per language for 25 languages with no average, so it is not recorded. The model card says both models are adapted from Gemini 3 Pro.",
-    "results": [
-      {
-        "benchmark": "aa-wer",
-        "score": 2.6,
-        "unit": "%",
-        "as_written": "Artificial Analysis streaming accuracy, AA-WER, an Artificial Analysis run"
-      },
-      {
-        "benchmark": "entity-bench-voicearena",
-        "measure": "entity-accuracy",
-        "score": 72.7,
-        "unit": "%",
-        "as_written": "Voice Arena accented English, entity accuracy over seven accents, streaming"
-      },
-      {
-        "benchmark": "entity-bench-voicearena",
-        "measure": "wer",
-        "score": 6.1,
-        "unit": "%",
-        "as_written": "Voice Arena accented English, word error rate over seven accents, streaming"
       }
     ]
   },
@@ -61299,6 +61158,154 @@
     ]
   },
   {
+    "id": "openai-gpt-6-3-astra-2026-12-11",
+    "lab": "openai",
+    "model": "gpt-6-3-astra",
+    "date": "2026-12-11",
+    "title": "Introducing GPT-6.3 Astra",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "tier": "flagship",
+    "notes": "openai.com refuses scripts, so the post was read from a Wayback Machine copy taken at 19:36 UTC on launch day. The post's table gives a score and a cost per task for nine benchmarks and names no effort level. The Terminal-Bench 4.1 chart's embedded data puts the table's 67.3% at Max effort, so the table is read as Max effort. The AA Intelligence Index, FrontierCode-AA and Harvey LAB-AA rows are Artificial Analysis runs, and the Vals Index and Code Migration rows are Vals AI benchmarks. LVBench comes from chart data. KernelGen 1P (v4) and the open math problems are recorded at Max effort. Persistent mode, a new mode that lets the model work up to 24 hours on one request, scored higher on both, and those scores are in each line. The post's KernelGen 1P is version 4, and its scores do not compare with the KernelGen 1P score in the system card. Three charts at medium effort (AA Intelligence Index 57.2, Terminal-Bench 4.1 as run by Artificial Analysis 60.6%, FrontierCode-AA 2.0 44.8%) are not recorded as scores. Costs per task are not recorded. Astra for Law is a separate configuration and is not recorded here.",
+    "results": [
+      {
+        "benchmark": "vals-index",
+        "score": 71.7,
+        "unit": "%",
+        "as_written": "Vals Index v2.3 (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "artificial-analysis-intelligence-index",
+        "score": 64.0,
+        "unit": "index",
+        "as_written": "AA Intelligence Index v5.0.2 (GPT-6.3 Astra), an Artificial Analysis run"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 67.3,
+        "unit": "%",
+        "as_written": "Terminal-Bench 4.1 (GPT-6.3 Astra Max)"
+      },
+      {
+        "benchmark": "frontiercode-2-0",
+        "score": 48.4,
+        "unit": "%",
+        "as_written": "FrontierCode-AA 2.0 (GPT-6.3 Astra), an Artificial Analysis run"
+      },
+      {
+        "benchmark": "vals-code-migration-1-1",
+        "score": 89.6,
+        "unit": "%",
+        "as_written": "Vals Code Migration v1.1 (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "terminal-bench-science",
+        "score": 78.9,
+        "unit": "%",
+        "as_written": "Terminal-Bench-Science 0.1 (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "harvey-lab-aa-1-1",
+        "score": 17.5,
+        "unit": "%",
+        "as_written": "Harvey Legal Agent Benchmark-AA v1.1 (GPT-6.3 Astra), an Artificial Analysis run"
+      },
+      {
+        "benchmark": "deepfinance",
+        "score": 64.7,
+        "unit": "%",
+        "as_written": "Julius DeepFinance (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "data-science-tasks-openai",
+        "score": 51.0,
+        "unit": "%",
+        "as_written": "Data Science (internal) (GPT-6.3 Astra)"
+      },
+      {
+        "benchmark": "lvbench",
+        "score": 90.6,
+        "unit": "%",
+        "as_written": "LVBench accuracy (GPT-6.3 Astra with perception)"
+      },
+      {
+        "benchmark": "kernelgen-1p-v4-openai",
+        "score": 60.8,
+        "unit": "%",
+        "as_written": "KernelGen 1P (v4) (GPT-6.3 Astra at Max, 76.5 in persistent mode with a 24-hour limit)"
+      },
+      {
+        "benchmark": "open-math-problems-openai",
+        "score": 67.3,
+        "unit": "%",
+        "as_written": "Open math problems, internal benchmark (GPT-6.3 Astra at Max, 78.5 in persistent mode with a 24-hour limit)"
+      }
+    ]
+  },
+  {
+    "id": "google-gemini-transcribe-1-2026-12-10",
+    "lab": "google",
+    "model": "gemini-transcribe-1",
+    "date": "2026-12-10",
+    "title": "Accurate, robust transcription for real-world audio (Google blog)",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "tier": "mid",
+    "notes": "Gemini Transcribe 1 is the batch model of the pair. The score is the chart label in the evals methodology PDF (deepmind.google/models/evals-methodology/gemini-transcribe-1), and the post quotes the same number from Artificial Analysis. The Voice Arena Entity Bench numbers are the PDF's word error rate and entity accuracy over seven English accents. Google does not quote the board's headline, Task Success Rate. FLEURS is printed per language for 25 languages with no average, so it is not recorded. The model card says both models are adapted from Gemini 3 Pro.",
+    "results": [
+      {
+        "benchmark": "aa-wer",
+        "score": 2.2,
+        "unit": "%",
+        "as_written": "Artificial Analysis batch accuracy, AA-WER, an Artificial Analysis run"
+      },
+      {
+        "benchmark": "entity-bench-voicearena",
+        "measure": "entity-accuracy",
+        "score": 72.7,
+        "unit": "%",
+        "as_written": "Voice Arena accented English, entity accuracy over seven accents"
+      },
+      {
+        "benchmark": "entity-bench-voicearena",
+        "measure": "wer",
+        "score": 6.0,
+        "unit": "%",
+        "as_written": "Voice Arena accented English, word error rate over seven accents"
+      }
+    ]
+  },
+  {
+    "id": "google-gemini-transcribe-live-1-2026-12-10",
+    "lab": "google",
+    "model": "gemini-transcribe-live-1",
+    "date": "2026-12-10",
+    "title": "Accurate, robust transcription for real-world audio (Google blog)",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "tier": "mid",
+    "notes": "Gemini Transcribe Live 1 is the streaming model of the pair. The score is the chart label in the evals methodology PDF (deepmind.google/models/evals-methodology/gemini-transcribe-1), and the post quotes the same number from Artificial Analysis. The Voice Arena Entity Bench numbers are the PDF's streaming word error rate and entity accuracy over seven English accents. Google does not quote the board's headline, Task Success Rate. On Simple Voice Queries (SVQ) in 12 locales the PDF gives a streaming word error rate of 10.34% on clean speech and 11.88% with background speech, and the catalog has no record for that test. FLEURS is printed per language for 25 languages with no average, so it is not recorded. The model card says both models are adapted from Gemini 3 Pro.",
+    "results": [
+      {
+        "benchmark": "aa-wer",
+        "score": 2.6,
+        "unit": "%",
+        "as_written": "Artificial Analysis streaming accuracy, AA-WER, an Artificial Analysis run"
+      },
+      {
+        "benchmark": "entity-bench-voicearena",
+        "measure": "entity-accuracy",
+        "score": 72.7,
+        "unit": "%",
+        "as_written": "Voice Arena accented English, entity accuracy over seven accents, streaming"
+      },
+      {
+        "benchmark": "entity-bench-voicearena",
+        "measure": "wer",
+        "score": 6.1,
+        "unit": "%",
+        "as_written": "Voice Arena accented English, word error rate over seven accents, streaming"
+      }
+    ]
+  },
+  {
     "id": "nvidia-alpamayo-1-5-10b-2026-03-19",
     "lab": "nvidia",
     "model": "alpamayo-1-5-10b",
@@ -63030,7 +63037,7 @@
       {
         "benchmark": "refmvp-eval",
         "score": 65.5,
-        "unit": "%",
+        "unit": "score",
         "as_written": "RefMVP-Eval, Loc. J_src"
       },
       {
@@ -63120,7 +63127,7 @@
       {
         "benchmark": "refmvp-eval",
         "score": 66.4,
-        "unit": "%",
+        "unit": "score",
         "as_written": "RefMVP-Eval, Loc. J_src"
       },
       {
@@ -63178,10 +63185,11 @@
         "as_written": "AutomationBench-AA, Artificial Analysis, tasks completed"
       },
       {
-        "benchmark": "personal-superintelligence-index-meta",
+        "benchmark": "personal-superintelligence-index-meta-ember",
         "score": 50.6,
         "unit": "index",
-        "as_written": "Personal Superintelligence Index, max"
+        "as_written": "Personal Superintelligence Index, max",
+        "measure": "ember-1-1-index"
       },
       {
         "benchmark": "agent-arena-index",

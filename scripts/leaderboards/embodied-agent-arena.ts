@@ -17,6 +17,7 @@ const board: Leaderboard = {
     const main = parseCsv(await fetchText(feed));
     const rows = new Map<string, LeaderboardRow>();
     board.parts = {};
+    board.stats = {};
     for (const r of main) {
       const key = r.domain + ': ' + r.metric.replaceAll('–','-');
       const value = numberCell(r.value);
@@ -30,6 +31,9 @@ const board: Leaderboard = {
       board.parts[key] = {name:r.metric.replaceAll('–','-'),group:r.domain,unit:r.unit === '%' ? '%' : 'score',
         better:r.better_direction === 'lower' ? 'lower' : 'higher',note:'Reported unit: ' + r.unit + '.'};
       row.metrics![key] = value;
+      if (!Number.isSafeInteger(runs) || runs < 1) throw new Error('Unexpected domain runs');
+      row.metrics![key + 'Runs'] = runs;
+      board.stats[key + 'Runs'] = { name:key + ' runs', unit: 'count' };
       if (r.run_sd) row.metrics![key + 'Std'] = numberCell(r.run_sd);
     }
     if (Object.keys(board.parts).length !== 8 || main.length !== rows.size * 8) throw new Error('Incomplete domain results');
@@ -44,6 +48,10 @@ const board: Leaderboard = {
       // source-level accuracy and IoU are higher-better, unlike the rotation-error headline
       board.parts[key] = {name: r.source.replace(/^w[25]_/, '') + ': ' + r.metric.replaceAll('_',' '), group:'Source-level results', unit, better:'higher'};
       row.metrics![key] = numberCell(r.mean);
+      const runs = numberCell(r.runs);
+      if (!Number.isSafeInteger(runs) || runs < 1) throw new Error('Unexpected source runs');
+      row.metrics![key + 'Runs'] = runs;
+      board.stats[key + 'Runs'] = { name:key + ' runs', unit: 'count' };
       if (r.run_sd) row.metrics![key + 'Std'] = numberCell(r.run_sd);
     }
     return checked([...rows.values()], 10);

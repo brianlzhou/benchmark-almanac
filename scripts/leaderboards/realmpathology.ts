@@ -8,7 +8,7 @@
 // in to the separate Reasoning tokens (k) table, converted to reasoningTokens without setting output tokens.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { jsLiteral, num, tables } from '../lib/html.ts';
+import { jsLiteral, num, tables, text } from '../lib/html.ts';
 
 export const MICRO1_TERMS =
   'Static report page on micro1.ai; robots.txt allows all paths, and the legal center lists no website terms of use (only privacy, cookie, candidate and referral terms).';
@@ -94,21 +94,68 @@ interface Micro1Data {
  * as data, never run. Pages also carry other boards' cards, so the key must be the one the page's own
  * leaderboard element names (data-benchmark-id). The default tab is the card's headline; `tab` overrides it.
  */
+function parseMicro1Bars(block: string): { name: string; score: number }[] {
+  const out: { name: string; score: number }[] = [];
+  const chunks = block.split(/<div class="flex h-\[17px\] w-full items-center justify-between gap-2"/).slice(1);
+  for (const chunk of chunks) {
+    const nameRaw = chunk.match(/<span class="body-m m-0 truncate[^"]*"[^>]*>([\s\S]*?)<\/span>/)?.[1];
+    const scoreRaw = chunk.match(/<span class="body-m m-0 shrink-0[^"]*"[^>]*>([\s\S]*?)<\/span>/)?.[1];
+    const name = text(nameRaw ?? '').trim();
+    const score = num(text(scoreRaw ?? ''));
+    if (name && score !== undefined) out.push({ name, score });
+  }
+  return out;
+}
+
 export async function micro1Data(page: string, key: string, tab?: string): Promise<LeaderboardRow[]> {
   const html = await fetchText(page);
-  if (!html.includes(`data-benchmark-id="${key}"`)) throw new Error(`no leaderboard ${key} on ${page}`);
+  let rawRows: { name: string; score: number }[] | undefined;
+
+  // Legacy Webflow pages embed window.benchmarks_data["<key>"] inline.
   const marker = `window.benchmarks_data["${key}"] =`;
   const at = html.indexOf(marker);
-  if (at < 0) throw new Error(`no data for ${key} on ${page}`);
-  const data = jsLiteral<Micro1Data>(html, html.indexOf('{', at));
-  const want = tab ?? data.defaultTab;
-  // index cards keep their composite rows in a tab whose id differs from defaultTab
-  const t = data.tabs.find((x) => x.id === want) ?? (data.tabs.length === 1 ? data.tabs[0] : undefined);
-  if (!t?.rows?.length) throw new Error(`no rows in tab ${want} for ${key}`);
+  if (at >= 0 && html.includes(`data-benchmark-id="${key}"`)) {
+    const data = jsLiteral<Micro1Data>(html, html.indexOf('{', at));
+    const want = tab ?? data.defaultTab;
+    const t = data.tabs.find((x) => x.id === want) ?? (data.tabs.length === 1 ? data.tabs[0] : undefined);
+    if (!t?.rows?.length) throw new Error(`no rows in tab ${want} for ${key}`);
+    rawRows = t.rows;
+  } else {
+    // Astro SSR pages render leaderboard tabs as data-mlb-panel or data-bench-metric-panel, or a single data-score-bars block.
+    const panelRe = /data-(?:mlb|bench-metric)-panel="([^"]+)"/g;
+    const matches = [...html.matchAll(panelRe)];
+    if (matches.length) {
+      const panels = matches.map((m, i) => {
+        const start = m.index!;
+        const nextPanel = matches[i + 1]?.index ?? html.length;
+        const nextSec = html.indexOf('</section>', start);
+        const end = Math.min(nextPanel, nextSec > start ? nextSec : html.length);
+        return { id: m[1], block: html.slice(start, end) };
+      });
+      const aliases = tab === 'best' ? ['best', 'best3', 'best-at-3'] : tab ? [tab] : [];
+      const chosen = tab ? panels.find((p) => aliases.includes(p.id)) : panels[0];
+      if (!chosen) throw new Error(`no panel ${tab} for ${key} on ${page}`);
+      rawRows = parseMicro1Bars(chosen.block);
+    } else {
+      const sbAt = html.indexOf('data-score-bars');
+      if (sbAt >= 0) {
+        const nextSec = html.indexOf('</section>', sbAt);
+        rawRows = parseMicro1Bars(html.slice(sbAt, nextSec > sbAt ? nextSec : sbAt + 120000));
+      }
+    }
+  }
+
+  if (!rawRows?.length) throw new Error(`no leaderboard ${key} on ${page}`);
+
   // The report chart carries intervals for the original evaluated models only.
-  const reportAt = key === 'mission-report' ? html.indexOf('MODELS=[{n:') : -1;
-  const report = reportAt < 0 ? [] : jsLiteral<{ n: string; mean: number; lo: number; hi: number }[]>(html.slice(reportAt).replace(/:\.(\d)/g, ':0.$1'), html.slice(reportAt).indexOf('['));
-  return t.rows
+  let reportSrc = html;
+  if (key === 'mission-report' && !html.includes('MODELS=[{n:')) {
+    const jsPath = html.match(/<script[^>]+src="([^"]*\/mission-report\/mrb\.js)"/)?.[1];
+    if (jsPath) reportSrc = await fetchText(new URL(jsPath, page).href);
+  }
+  const reportAt = key === 'mission-report' ? reportSrc.indexOf('MODELS=[{n:') : -1;
+  const report = reportAt < 0 ? [] : jsLiteral<{ n: string; mean: number; lo: number; hi: number }[]>(reportSrc.slice(reportAt).replace(/:\.(\d)/g, ':0.$1'), reportSrc.slice(reportAt).indexOf('['));
+  return rawRows
     .map((r) => ({ model: r.name.replace(/[\s*†‡]+$/u, '').trim(), score: r.score, ...(key === 'mission-report' ? { trials: 3 } : {}), ...(() => {
       const details = report.find(x => x.n === r.name && x.mean === r.score);
       return details ? { low: details.lo, high: details.hi } : {};

@@ -1,0 +1,167 @@
+// The PDF supplies these printed values. Check the source hash before every replay.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+const rows: LeaderboardRow[] = [
+  { model: 'Claude-3-5-Haiku-20241022', score: 49.35, setting: 'Baseline', metrics: { weighted: 47.55 } },
+  { model: 'Claude-3-7-Sonnet-20250219', score: 57.65, setting: 'Baseline', metrics: { weighted: 55.62 } },
+  { model: 'ClinicalCamel-70B', score: 46.83, setting: 'Baseline', metrics: { weighted: 43.6 } },
+  { model: 'Deepseek-V3', score: 59.57, setting: 'Baseline', metrics: { weighted: 57.7 } },
+  { model: 'Deepseek-R1', score: 60.06, setting: 'Baseline', metrics: { weighted: 58.12 } },
+  { model: 'GPT-4.1', score: 64.39, setting: 'Baseline', metrics: { weighted: 62.54 } },
+  { model: 'GPT-4o-mini', score: 55.57, setting: 'Baseline', metrics: { weighted: 53.42 } },
+  { model: 'O1', score: 62.39, setting: 'Baseline', metrics: { weighted: 60.49 } },
+  { model: 'O4-mini', score: 60.75, setting: 'Baseline', metrics: { weighted: 58.9 } },
+  { model: 'Llama-3.1-8B-Instruct', score: 49.55, setting: 'Baseline', metrics: { weighted: 47.06 } },
+  { model: 'Llama-3.1-70B-Instruct', score: 56.54, setting: 'Baseline', metrics: { weighted: 54.31 } },
+  { model: 'Llama-3.2-1B-Instruct', score: 31.21, setting: 'Baseline', metrics: { weighted: 28.89 } },
+  { model: 'Llama-3.2-3B-Instruct', score: 43.77, setting: 'Baseline', metrics: { weighted: 41.74 } },
+  { model: 'Medalpaca-7b', score: 41.16, setting: 'Baseline', metrics: { weighted: 38.99 } },
+  { model: 'Medalpaca-13b', score: 27.21, setting: 'Baseline', metrics: { weighted: 25.16 } },
+  { model: 'Meditron-7b', score: 17.01, setting: 'Baseline', metrics: { weighted: 14.58 } },
+  { model: 'Meditron-70b', score: 25.3, setting: 'Baseline', metrics: { weighted: 22.95 } },
+  { model: 'Mistral-7B-Instruct-v0.3', score: 50.34, setting: 'Baseline', metrics: { weighted: 48.13 } },
+  { model: 'Mixtral-8x7B-Instruct-v0.1', score: 50.95, setting: 'Baseline', metrics: { weighted: 49.15 } },
+  { model: 'Qwen2.5-1.5B-Instruct', score: 42.42, setting: 'Baseline', metrics: { weighted: 40.44 } },
+  { model: 'Qwen2.5-7B-Instruct', score: 51.88, setting: 'Baseline', metrics: { weighted: 50.07 } },
+  { model: 'Qwen3-4B', score: 47.89, setting: 'Baseline', metrics: { weighted: 46.24 } },
+  { model: 'Qwen3-8B', score: 49.36, setting: 'Baseline', metrics: { weighted: 47.33 } },
+  { model: 'Qwen3-14B', score: 55.54, setting: 'Baseline', metrics: { weighted: 53.54 } },
+  { model: 'Qwen3-32B', score: 55.53, setting: 'Baseline', metrics: { weighted: 53.66 } },
+  {
+    model: 'Claude-3-5-Haiku-20241022',
+    score: 67.25,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 65.79, gain: 36, weightedGain: 38 },
+  },
+  {
+    model: 'ClinicalCamel-70B',
+    score: 60.99,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 58.29, gain: 30, weightedGain: 34 },
+  },
+  {
+    model: 'Deepseek-V3',
+    score: 60.1,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 57.91, gain: 1, weightedGain: 0 },
+  },
+  {
+    model: 'GPT-4.1',
+    score: 77.46,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 75.96, gain: 20, weightedGain: 21 },
+  },
+  {
+    model: 'O4-mini',
+    score: 78.31,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 76.77, gain: 29, weightedGain: 30 },
+  },
+  {
+    model: 'Llama-3.1-8B-Instruct',
+    score: 67.07,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 65.36, gain: 35, weightedGain: 39 },
+  },
+  {
+    model: 'Llama-3.1-70B-Instruct',
+    score: 76.86,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 75.47, gain: 36, weightedGain: 39 },
+  },
+  {
+    model: 'Llama-3.2-1B-Instruct',
+    score: 35.36,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 32.44, gain: 13, weightedGain: 12 },
+  },
+  {
+    model: 'Medalpaca-7b',
+    score: 40.7,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 37.55, gain: -1, weightedGain: -4 },
+  },
+  {
+    model: 'Medalpaca-13b',
+    score: 29.1,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 26.39, gain: 7, weightedGain: 5 },
+  },
+  {
+    model: 'Meditron-7b',
+    score: 29.19,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 27.12, gain: 72, weightedGain: 86 },
+  },
+  {
+    model: 'Meditron-70b',
+    score: 48.96,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 46.28, gain: 94, weightedGain: 102 },
+  },
+  {
+    model: 'Mixtral-8x7B-Instruct-v0.1',
+    score: 62.05,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 59.88, gain: 22, weightedGain: 22 },
+  },
+  {
+    model: 'Qwen3-8B',
+    score: 66.68,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 64.65, gain: 35, weightedGain: 37 },
+  },
+  {
+    model: 'Qwen3-4B',
+    score: 62.51,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 60.48, gain: 31, weightedGain: 31 },
+  },
+  {
+    model: 'Qwen3-14B',
+    score: 73.99,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 72.3, gain: 33, weightedGain: 35 },
+  },
+  {
+    model: 'Qwen3-32B',
+    score: 72.6,
+    setting: 'Guidelines in prompt',
+    metrics: { weighted: 71.06, gain: 31, weightedGain: 32 },
+  },
+  {
+    model: 'Llama-3.1-8B-Instruct',
+    score: 50.14,
+    setting: 'Fine-tuned',
+    metrics: { weighted: 47.72, gain: 1, weightedGain: 1 },
+  },
+  {
+    model: 'Llama-3.2-1B-Instruct',
+    score: 31.7,
+    setting: 'Fine-tuned',
+    metrics: { weighted: 29.41, gain: 2, weightedGain: 2 },
+  },
+  { model: 'Medalpaca-7b', score: 41.35, setting: 'Fine-tuned', metrics: { weighted: 39.36, gain: 0, weightedGain: 1 } },
+  { model: 'Meditron-7b', score: 33.34, setting: 'Fine-tuned', metrics: { weighted: 30.44, gain: 96, weightedGain: 109 } },
+  { model: 'Qwen3-4B', score: 48.44, setting: 'Fine-tuned', metrics: { weighted: 46.61, gain: 1, weightedGain: 1 } },
+  { model: 'Qwen3-8B', score: 49.72, setting: 'Fine-tuned', metrics: { weighted: 47.57, gain: 1, weightedGain: 1 } },
+];
+const board: Leaderboard = {
+  headline:
+    'The authors report accuracy and weighted accuracy across 25 models. They also compare guideline prompts for 17 models and fine-tuning for six models. The improvements are relative percentages.',
+  stats: {
+    weighted: { name: 'Weighted accuracy', unit: '%', better: 'higher' },
+    gain: { name: 'Relative improvement (%)', unit: 'score', better: 'higher' },
+    weightedGain: { name: 'Relative improvement in weighted accuracy (%)', unit: 'score', better: 'higher' },
+  },
+  benchmark: 'medguide',
+  terms:
+    'Results from Tables 3, 4 and 5 on pages 21, 24 and 26 of arXiv:2505.11613. The authors list arXiv.org perpetual non-exclusive license.',
+  url: 'https://arxiv.org/abs/2505.11613',
+  feed: 'https://arxiv.org/pdf/2505.11613',
+  static: 'paper',
+  async fetch() {
+    return paperChartRows(board.feed, '28ee60bd0fbd909803546d08b378059586c83fd496b75ac465ba5fef12b91532', rows);
+  },
+};
+export default board;

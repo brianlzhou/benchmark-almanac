@@ -8,6 +8,8 @@ const header = ["Model", "Input", "Process", "2D Start", "2D End", "3D Start", "
 const columns: Record<string, number> = {"start2D": 3, "end2D": 4, "start3D": 5, "end3D": 6};
 const board: Leaderboard = {
   benchmark: "tracespatial-bench", url: feed, feed, static: 'paper',
+  // Matches board-aliases convention for standard non-thinking Qwen3-VL Instruct evaluations.
+  aliases: { 'Qwen3-VL-4B': 'qwen3-vl-4b-instruct', 'Qwen3-VL-8B': 'qwen3-vl-8b-instruct' },
   terms: "The authors publish this table under the terms linked at https://arxiv.org/abs/2512.13660." ,
   parts: {"start2D": "2D Start", "end2D": "2D End", "start3D": "3D Start", "end3D": "3D End"},
   async fetch() {

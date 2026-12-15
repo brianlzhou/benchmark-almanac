@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { buildSitemapMeta, isoDate, SITEMAP_CHUNKS } from './sitemap-meta.ts';
 import { sitemapPaths } from './indexnow.ts';
 import { buildLabLookup, makerIdWith, makerPartsWith } from '../../src/lib/maker-slug.ts';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -56,10 +56,53 @@ test('IndexNow reads every sitemap file, whatever its name', () => {
   assert.deepEqual(sitemapPaths(dist).sort(), SITEMAP_CHUNKS.map((c) => `/${c}/`).sort());
 });
 
+test('university names do not give one lab credit for neighboring departments', () => {
+  const labs = buildLabLookup(JSON.parse(readFileSync(new URL('../../data/labs.json', import.meta.url), 'utf8')));
+  const ids = (s: string) => makerPartsWith(s, labs).map((p) => makerIdWith(p.text, labs));
+  assert.deepEqual(ids('MIT Computer Science and Artificial Intelligence Laboratory'), ['mit-csail']);
+  assert.deepEqual(ids('MIT CSAIL + MIT Media Lab'), ['mit-csail', 'mit-media-lab']);
+  assert.deepEqual(ids('MIT Madry Lab'), ['mit-madry-lab']);
+  assert.deepEqual(ids('Korea University and DMIS Lab'), ['korea-university', 'dmis-lab']);
+});
+
 test('a word that names no organization gets no maker page', () => {
   const labs = buildLabLookup([{ id: 'openai', name: 'OpenAI' }]);
   for (const word of ['colleagues', 'collaborators', 'university collaborators', 'partner institutions', 'community contributors', 'Hendrycks et al.']) assert.equal(makerIdWith(word, labs), undefined, word);
   assert.equal(makerIdWith('MTEB community', labs), 'mteb-community');
   assert.equal(makerIdWith('OpenAI Research', labs), 'openai');
   assert.deepEqual(makerPartsWith('Amber Stubbs and colleagues', labs).map((p) => p.text), ['Amber Stubbs', 'colleagues']);
+});
+
+test('the sitemap counts numeric scores, including zero, named measures and separate tasks', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'almanac-coverage-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const save = (name: string, data: unknown) => writeFileSync(join(root, name + '.json'), JSON.stringify(data));
+  mkdirSync(join(root, 'scores/rows'), { recursive: true });
+  const withScores = ['zero', 'part', 'named', 'board', 'entry'];
+  const withoutScores = ['mention', 'stats', 'unit', 'bad-measure', 'out-of-range', 'absent'];
+  save('benchmarks', [...withScores, ...withoutScores].map((id) => ({
+    id, unit: '%', measures: [{ id: 'other', unit: 'score' }],
+  })));
+  for (const file of ['models', 'labs', 'system-cards']) save(file, []);
+  save('reviewed', {});
+  const columns = ['benchmark', 'model', 'date', 'score'];
+  save('scores/leaderboards', { columns, retrieved: '2026-12-01' });
+  save('scores/rows/b', { rows: [['board', 'a', null, 0]], others: [['entry', 'b', null, 0]] });
+  save('scores/epoch', { columns, rows: [['absent', 'c', null, null]] });
+  save('cards', [{ date: '2026-11-10', results: [
+    { benchmark: 'zero', score: 0 },
+    { benchmark: 'mention', score: null },
+    { benchmark: 'unit', score: 2, unit: 'minutes' },
+    { benchmark: 'out-of-range', score: 101 },
+    { benchmark: 'named', score: 0, unit: 'score', measure: 'other' },
+    { benchmark: 'bad-measure', score: 7, unit: 'score', measure: 'unlisted' },
+  ] }]);
+  const table = (kind: string) => [{ retrieved: '2026-12-02', columns: [{ kind }], rows: [{ values: [0] }] }];
+  save('measure-tables', { part: table('score'), stats: table('stat') });
+  const sample = buildSitemapMeta(root);
+  for (const id of withScores) assert.equal(sample.chunkOf(SITE + '/benchmarks/' + id + '/'), 'benchmarks', id);
+  for (const id of withoutScores) assert.equal(sample.chunkOf(SITE + '/benchmarks/' + id + '/'), 'benchmarks-no-scores', id);
+  assert.equal(sample.lastmodOf(SITE + '/benchmarks/part/'), '2026-12-02');
+  assert.equal(sample.lastmodOf(SITE + '/benchmarks/stats/'), '2026-12-02');
+  assert.equal(sample.lastmodOf(SITE + '/benchmarks/mention/'), '2026-11-10');
 });

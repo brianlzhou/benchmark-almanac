@@ -11,7 +11,7 @@ const board: Leaderboard = {
   terms: "The Space repository uses Apache 2.0. The linked CSV contains the baseline submission. Hugging Face robots.txt allows the file.",
   parts: {"Multi-Spectral-Dependent":"Multi-Spectral-Dependent","Multi-Temporal":"Multi-Temporal","Pixel-wise":"Pixel-wise","Classification":"Classification","Detection (Object/Instance)":"Detection (Object/Instance)","Under 10m Resolution":"Under 10m Resolution","10m and Above Resolution":"10m and Above Resolution","RGB/NIR":"RGB/NIR"},
   async fetch() {
-    return chartRows(feed, '664778491bc8bf64e436b9303d8221406666a620a40966dfc75f64e3f8af0f8d', [
+    return chartRows(feed, '63608c95a2a8054d59e5170e730870c636d87f22059f3f29cc1c0ef1180a1dfc', [
       {"model":"Clay-V1 ViT-B","score":77.8,"params":0.1,"setting":"Fully fine-tuned, submission 114be1f0","metrics":{"Multi-Spectral-Dependent":66.1,"Multi-Temporal":81.7,"Pixel-wise":77.6,"Classification":45.9,"Detection (Object/Instance)":67.8,"Under 10m Resolution":67.4,"10m and Above Resolution":67.3,"RGB/NIR":72.8}},
       {"model":"ConvNext-Large-ImageNet","score":69.9,"params":0.23,"setting":"Fully fine-tuned, submission 114be1f0","metrics":{"Multi-Spectral-Dependent":65.4,"Multi-Temporal":58.8,"Pixel-wise":73.6,"Classification":75.9,"Detection (Object/Instance)":63.1,"Under 10m Resolution":78.7,"10m and Above Resolution":72.3,"RGB/NIR":72.7}},
       {"model":"ConvNext-XLarge-ImageNet","score":77.8,"params":0.39,"setting":"Fully fine-tuned, submission 114be1f0","metrics":{"Multi-Spectral-Dependent":65.8,"Multi-Temporal":65.4,"Pixel-wise":74.2,"Classification":73.8,"Detection (Object/Instance)":95.1,"Under 10m Resolution":81.4,"10m and Above Resolution":69.7,"RGB/NIR":74.3}},
@@ -28,7 +28,8 @@ const board: Leaderboard = {
       {"model":"TerraMind-V1-Large","score":61.4,"params":0.3,"setting":"Fully fine-tuned, submission 114be1f0","metrics":{"Multi-Spectral-Dependent":71.5,"Multi-Temporal":94.1,"Pixel-wise":71.3,"Classification":63,"Detection (Object/Instance)":43.8,"Under 10m Resolution":63.6,"10m and Above Resolution":72.3,"RGB/NIR":57.3}},
       {"model":"Clay-V1 ViT-B","score":78.6,"params":0.1,"setting":"Fully fine-tuned, submission 2ce4a907","metrics":{"Multi-Spectral-Dependent":68,"Multi-Temporal":83.7,"Pixel-wise":78.4,"Classification":45.9,"Detection (Object/Instance)":67.8,"Under 10m Resolution":67.4,"10m and Above Resolution":68.4,"RGB/NIR":72.8}},
       {"model":"DOFA-ViT 300M","score":61.9,"params":0.3,"setting":"Fully fine-tuned, submission 2ce4a907","metrics":{"Multi-Spectral-Dependent":62,"Multi-Temporal":69.2,"Pixel-wise":67,"Classification":66.6,"Detection (Object/Instance)":25.9,"Under 10m Resolution":73.7,"10m and Above Resolution":62.9,"RGB/NIR":68.1}},
-      {"model":"TerraMind-V1-Large","score":67.4,"params":0.3,"setting":"Fully fine-tuned, submission 2ce4a907","metrics":{"Multi-Spectral-Dependent":81.8,"Multi-Temporal":98.1,"Pixel-wise":76.7,"Classification":63.7,"Detection (Object/Instance)":43.5,"Under 10m Resolution":63.4,"10m and Above Resolution":79.6,"RGB/NIR":57.2}}
+      {"model":"TerraMind-V1-Large","score":67.4,"params":0.3,"setting":"Fully fine-tuned, submission 2ce4a907","metrics":{"Multi-Spectral-Dependent":81.8,"Multi-Temporal":98.1,"Pixel-wise":76.7,"Classification":63.7,"Detection (Object/Instance)":43.5,"Under 10m Resolution":63.4,"10m and Above Resolution":79.6,"RGB/NIR":57.2}},
+      {"model":"MS-ConvNeXt-XL (Satlyst)","score":91.1,"params":0.35,"setting":"Fully fine-tuned, submission cc6f0fce"}
     ]);
   },
 };

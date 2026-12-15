@@ -20,18 +20,21 @@ const board: Leaderboard = {
   },
   async fetch(): Promise<LeaderboardRow[]> {
     const rows = parseCsv(await fetchText(FEED));
-    const totals = new Map<string, { passed: number; scored: number; metrics: Record<string, number> }>();
+    const totals = new Map<string, { date: string; passed: number; scored: number; metrics: Record<string, number> }>();
     for (const row of rows) {
       if (row.round !== 'Round 4') continue;
       const match = row.passed_of_scored.match(/^(\d+)\/(\d+)$/);
       if (!row.vendor || !row.test_id || !match) throw new Error('Invalid Cozzo CSV row');
-      const entry = totals.get(row.vendor) ?? { passed: 0, scored: 0, metrics: {} };
+      const entry = totals.get(row.vendor) ?? { date: row.test_date, passed: 0, scored: 0, metrics: {} };
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(row.test_date) || row.test_date !== entry.date) {
+        throw new Error('Expected a single test date per vendor in Round 4');
+      }
       const passed = Number(match[1]), scored = Number(match[2]);
       entry.passed += passed; entry.scored += scored;
       entry.metrics[row.test_id] = scored ? passed / scored * 100 : 0;
       totals.set(row.vendor, entry);
     }
-    const out = [...totals.entries()].map(([model, value]) => ({ model, score: value.passed / value.scored * 100, metrics: value.metrics }));
+    const out = [...totals.entries()].map(([model, value]) => ({ model, date: value.date, score: value.passed / value.scored * 100, metrics: value.metrics }));
     return checked(out, 2);
   },
 };

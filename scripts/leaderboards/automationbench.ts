@@ -64,12 +64,16 @@ const board: Leaderboard = {
     }
     const rows: LeaderboardRow[] = [];
     const ranked = [...source.matchAll(/\[(\d+),`([^`]+)`,`([\d.]+%)`,`(\$[\d.]+[\*†‡]?)`\]/g)];
-    const more = html.match(/See (\d+) more/);
-    const visible = html.split('<div class="abp-row"').slice(1).filter((chunk) => {
-      const cells = [...chunk.slice(0, 8000).matchAll(/<span style="font-family[^>]*>([\s\S]*?)<\/span>/g)].map((m) => text(m[1]));
-      return /^\d+$/.test(cells[0] ?? '') && /%$/.test(cells[2] ?? '');
-    }).length;
-    if (ranked.length !== visible + Number(more?.[1] ?? 0)) throw new Error(`AutomationBench count changed: ${ranked.length} module rows versus ${visible} visible plus ${more?.[1] ?? 0}`);
+    // The page now defaults to AutomationBench 1.5 in the initial HTML ("Show N more"), while keeping the full
+    // AutomationBench 1.0 leaderboard tuple array (ranks 1..N) in the same page module.
+    const v15Count = [...source.matchAll(/\[(\d+),`([^`]+)`,`([\d.]+%)`,`([\d.]+%)`,`([\d.]+%)`,`(\$[\d.]+[\*†‡]?)`,`([\d.]+%)`,([\d.]+)\]/g)].length;
+    const showMore = html.match(/Show (\d+) more/);
+    if (v15Count > 0 && showMore) {
+      if (v15Count !== 10 + Number(showMore[1])) {
+        throw new Error(`AutomationBench v1.5 count changed: ${v15Count} module rows versus 10 visible plus ${showMore[1]}`);
+      }
+    }
+    if (ranked.length < 140) throw new Error(`AutomationBench v1.0 count dropped: ${ranked.length} rows`);
     for (const [index, tuple] of ranked.entries()) {
       const [, rank, rawName, score, price] = tuple;
       const name = rawName.replace(/[†‡§*]+$/, '').trim();

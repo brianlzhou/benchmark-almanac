@@ -1,0 +1,60 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'r1-onevision-bench',
+  paper: '2503.10615',
+  terms: 'Results from Table 3 of arXiv:2503.10615. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 3 gives average accuracy on R1-Onevision-Bench. Grade and subject provide two breakdowns of the same evaluation.',
+  parts: {
+    juniorHighSchool: { name: 'Junior high school', unit: '%', better: 'higher', group: 'Grade' },
+    highSchool: { name: 'High school', unit: '%', better: 'higher', group: 'Grade' },
+    college: { name: 'College', unit: '%', better: 'higher', group: 'Grade' },
+    socialTest: { name: 'Social test', unit: '%', better: 'higher', group: 'Grade' },
+    math: { name: 'Math', unit: '%', better: 'higher', group: 'Subject' },
+    physics: { name: 'Physics', unit: '%', better: 'higher', group: 'Subject' },
+    chemistry: { name: 'Chemistry', unit: '%', better: 'higher', group: 'Subject' },
+    biology: { name: 'Biology', unit: '%', better: 'higher', group: 'Subject' },
+    deduction: { name: 'Deduction', unit: '%', better: 'higher', group: 'Subject' },
+  },
+  blocks: [
+    {
+      anchor: 'S5.T3',
+      digest: '101cd8bb0efec447884d',
+      rows: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14],
+      model: 0,
+      score: 1,
+      figureDigest: '57236f4164f9225584a0',
+      names: {
+        '5': 'Claude 3.5 (variant unspecified)',
+        '7': 'MiniCPM-o-2.6',
+        '8': 'InternVL2.5-8B',
+        '9': 'InternVL2.5-8B-MPO',
+      },
+      weightRows: {
+        '3': false,
+        '4': false,
+        '5': false,
+        '7': true,
+        '8': true,
+        '9': true,
+        '10': true,
+        '11': true,
+        '12': true,
+        '13': true,
+        '14': true,
+      },
+      metrics: {
+        juniorHighSchool: 2,
+        highSchool: 3,
+        college: 4,
+        socialTest: 5,
+        math: 6,
+        physics: 7,
+        chemistry: 8,
+        biology: 9,
+        deduction: 10,
+      },
+    },
+  ],
+});

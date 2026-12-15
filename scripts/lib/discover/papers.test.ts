@@ -16,6 +16,7 @@ import {
   hfPaperStageA,
   miniconfAttribution,
   parseAclAnthologyXml,
+  parseAlphaxivFeed,
   parseMiniconfAwardsHtml,
   parseMiniconfVirtualHtml,
   parseNeuripsVirtualHtml,
@@ -472,4 +473,26 @@ test('parseAclAnthologyXml strips <fixed-case> tags without inserting stray spac
   assert.equal(papers[0].award, 'Best Resource Paper');
   assert.equal(papers[1].title, 'HSCodeComp: Benchmarking ADEPT-SQL and LLMs');
   assert.equal(papers[1].abstract, 'We present HSCodeComp for evaluating coding models.');
+});
+
+test('parseAlphaxivFeed skips withdrawn papers, deduplicates, and extracts votes and GitHub links', () => {
+  const parsed = parseAlphaxivFeed([
+    {
+      universal_paper_id: '2611.12345',
+      title: 'NovaBench: Testing Agents',
+      abstract: 'We introduce NovaBench for agentic models.',
+      first_publication_date: '2026-11-10T00:00:00Z',
+      github_url: 'https://github.com/org/novabench',
+      github_stars: 120,
+      organization_info: [{ name: 'Stanford' }],
+      metrics: { public_total_votes: 34 },
+    },
+    { universal_paper_id: '2611.12345', title: 'Duplicate' },
+    { universal_paper_id: '2611.99999', title: 'Withdrawn', withdrawn: true },
+  ]);
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].arxiv, '2611.12345');
+  assert.equal(parsed[0].votes, 34);
+  assert.equal(parsed[0].repo, 'https://github.com/org/novabench');
+  assert.equal(parsed[0].org, 'Stanford');
 });

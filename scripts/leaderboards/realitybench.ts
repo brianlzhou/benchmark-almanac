@@ -20,6 +20,7 @@ const board: Leaderboard = {
     search: 'Search',
     settings: 'Settings',
     workflow: 'Workflow',
+    "authLogin": "Login",
   },
   fetch: () => kaggleRowsWithBounds('neondev0', 'realitybench', "(Overall)", 1, {
     checkout: { task: 'realitybench-checkout' },
@@ -33,6 +34,7 @@ const board: Leaderboard = {
     search: { task: 'realitybench-search' },
     settings: { task: 'realitybench-settings' },
     workflow: { task: 'realitybench-workflow' },
+    "authLogin": { task: "realitybench-auth-login", scale: 1 },
   }),
 };
 export default board;

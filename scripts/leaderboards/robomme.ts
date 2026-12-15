@@ -75,7 +75,8 @@ const board: Leaderboard = {
     if (end === -1) throw new Error('RoboMME: RESULTS end not found');
     const jsonText = html
       .slice(start + 'var RESULTS = '.length, end + 1)
-      .replace(/^\s*\/\/.*$/gm, '');
+      .replace(/^\s*\/\/.*$/gm, '')
+      .replace(/:\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(?=\s*[,}\n])/g, (_, a: string, b: string) => `: ${Number(a) / Number(b)}`);
     const data = JSON.parse(jsonText) as RoboMmeResults;
 
     const rows: LeaderboardRow[] = [];

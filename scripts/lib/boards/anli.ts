@@ -10,6 +10,7 @@ export function anliBoard(round: 1 | 2 | 3): Leaderboard {
   return {
     benchmark: `anli-r${round}`, url: 'https://github.com/facebookresearch/anli', feed: FEED,
     terms: 'The authors license ANLI under Creative Commons NonCommercial 4.0; retain attribution and follow the source terms.',
+    aliases: { 'GPT-3': 'gpt-3-175b-davinci' },
     async fetch() {
       const source = (await fetchText(FEED)).replace(/^(?!\s*\|)([^\n]*\|[^\n]*)$/gm, '|$1|');
       const rows: LeaderboardRow[] = [];

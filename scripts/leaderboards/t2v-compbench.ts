@@ -20,6 +20,8 @@ const board: Leaderboard = {
   url: 'https://t2v-compbench-2025.github.io/',
   feed,
   terms: 'The authors publish Table 1 on arXiv. https://arxiv.org/abs/2407.14505',
+  // Reference [61] cites Genmo Team, Mochi 1 (https://github.com/genmoai/models, 2024).
+  aliases: { Mochi: 'mochi-v1' },
   parts: {
     consistAttr: { name: 'Consistent attribute', group: 'Dimension' },
     dynamicAttr: { name: 'Dynamic attribute', group: 'Dimension' },

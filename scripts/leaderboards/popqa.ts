@@ -25,6 +25,7 @@ const board: Leaderboard = {
   terms: 'Hugging Face allows crawling. The SearchAgent Leaderboard Space publishes these public evaluation JSON files.',
   headline: 'Exact match accuracy (%) on PopQA from the SearchAgent Leaderboard on Hugging Face.',
   harnesses: 'system',
+  aliases: { 'Qwen2.5-7B-Instruct': 'qwen2-5-7b' },
   async fetch(): Promise<LeaderboardRow[]> {
     const files = await fetchJson<HfTreeFile[]>(TREE_API);
     const jsonFiles = files.filter((f) => f.type === 'file' && f.path.endsWith('.json'));
@@ -40,9 +41,10 @@ const board: Leaderboard = {
       if (typeof em !== 'number' || !Number.isFinite(em)) continue;
       const fallback = jsonFiles[i].path.replace(/^eval-results\//, '').replace(/\.json$/, '');
       const name = (p.config?.model_name ?? fallback).trim();
+      const base = /^(Direct-Inference|CoT|RAG)-Qwen2\.5-7b-Instruct$/.exec(name);
       rows.push({
-        model: name,
-        harness: name,
+        model: base ? 'Qwen2.5-7B-Instruct' : name,
+        harness: base ? base[1].replaceAll('-', ' ') : name,
         score: em * 100,
       });
     }

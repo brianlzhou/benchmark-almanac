@@ -36,46 +36,63 @@ export const METR_STATS = {
  * with the p50 horizon's 95% interval (metrics.ciLow, ciHigh), the p80 horizon (metrics.p80, minutes), and average score.
  */
 export async function metrRows(feed: string): Promise<LeaderboardRow[]> {
-  const [yaml, js] = await Promise.all([fetchText(feed), fetchText(NAMES).catch(() => '')]);
+  const [yaml, js] = await Promise.all([fetchText(feed), fetchText(NAMES)]);
+  const rows = parseMetrResults(yaml, js);
+  const minimum = feed === metrFeed('1_0') ? 33 : 26;
+  if (rows.length < minimum) throw new Error('METR result count fell below ' + minimum);
+  return rows;
+}
+
+export function parseMetrResults(yaml: string, js: string): LeaderboardRow[] {
   const names = new Map<string, string>();
-  for (const m of js.matchAll(/'([a-z0-9_]+)':\s*\{\s*name:\s*'((?:[^'\\]|\\.)*)'/g))
+  for (const m of js.matchAll(/'([a-z0-9_-]+)':\s*\{\s*name:\s*'((?:[^'\\]|\\.)*)'/g))
     names.set(m[1], m[2].replace(/\\'/g, "'"));
-  const body = yaml.slice(yaml.indexOf('\nresults:\n'));
+  // Missing chart labels would change the recorded identities of older models.
+  if (!names.size) throw new Error('METR chart labels missing');
+  const sections = yaml.replace(/\r\n/g, '\n').split('\nresults:\n');
+  if (sections.length !== 2) throw new Error('METR results section changed');
+  const body = sections[1].split(/^\S/m, 1)[0];
+  const expected = body.match(/^ {2}\S.*$/gm) ?? [];
+  const seen = new Set<string>();
   const rows: LeaderboardRow[] = [];
   // each result is a two-space-indented key followed by its deeper-indented block
-  for (const m of body.matchAll(/^ {2}([a-z0-9_]+):\n((?:^ {4,}.*\n?)*)/gm)) {
+  for (const m of body.matchAll(/^ {2}([a-z0-9_-]+):\n((?:^ {4,}.*\n?)*)/gm)) {
     const [, key, block] = m;
-    const p50 = block.match(/^ {6}p50_horizon_length:\n(?:^ {8}.*\n)*?^ {8}estimate:\s*([\d.eE+-]+)/m);
-    if (!p50) continue;
+    if (seen.has(key)) throw new Error('Duplicate METR result ' + key);
+    seen.add(key);
     // one number under one of the metrics, such as p50_horizon_length's ci_low
     const field = (metric: string, name: string) => {
-      const v = block.match(new RegExp(`^ {6}${metric}:\\n(?:^ {8}.*\\n)*?^ {8}${name}:\\s*([\\d.eE+-]+)`, 'm'))?.[1];
+      const v = block.match(new RegExp(`^ {6}${metric}:\\n(?:^ {8}.*\\n)*?^ {8}${name}:\\s*([\\d.eE+-]+)[ \\t]*$`, 'm'))?.[1];
       return v === undefined || !Number.isFinite(Number(v)) ? undefined : Number(v);
     };
+    const score = field('p50_horizon_length', 'estimate');
+    if (score === undefined || score < 0) throw new Error('Invalid METR time horizon for ' + key);
     const [ciLow, ciHigh, p80, p80Low, p80High, avgScore] = [
       field('p50_horizon_length', 'ci_low'), field('p50_horizon_length', 'ci_high'),
       field('p80_horizon_length', 'estimate'), field('p80_horizon_length', 'ci_low'), field('p80_horizon_length', 'ci_high'),
       field('average_score', 'estimate'),
     ];
-    const metrics = {
-      ...(ciLow !== undefined && ciHigh !== undefined ? { ciLow, ciHigh } : {}),
-      ...(p80 !== undefined ? { p80 } : {}),
-      ...(p80Low !== undefined && p80High !== undefined ? { p80Low, p80High } : {}),
-      ...(avgScore !== undefined ? { averageScore: avgScore * 100 } : {}),
-    };
+    if (ciLow === undefined || ciHigh === undefined || ciLow < 0 || ciLow > score || score > ciHigh ||
+        p80 === undefined || p80Low === undefined || p80High === undefined || p80Low < 0 ||
+        p80Low > p80 || p80 > p80High || avgScore === undefined || avgScore < 0 || avgScore > 1) {
+      throw new Error('Invalid METR measures for ' + key);
+    }
+    const metrics = { ciLow, ciHigh, p80, p80Low, p80High, averageScore: avgScore * 100 };
     const scaffolds = [...block.matchAll(/^ {4}- (.+)$/gm)].map((s) => s[1].split(',').at(-1)!.trim());
     const agent = scaffolds.at(-1);
     const base = key.replace(/_inspect$/, '');
+    // METR's 1.1 file uses o1_inspect. Only o1_elicited has a chart label.
+    const model = names.get(base) ?? names.get(key) ?? (base === 'o1' ? 'o1' : undefined);
+    if (!model) throw new Error('Missing METR model label for ' + key);
     rows.push({
-      model: names.get(base) ?? names.get(key) ?? base.replace(/_/g, '-'),
-      score: Number(p50[1]),
-      ...(ciLow !== undefined && ciHigh !== undefined ? { low: ciLow, high: ciHigh } : {}),
+      model, score,
+      low: ciLow, high: ciHigh,
       harness: agent && agent !== 'null' ? agent : undefined,
       date: block.match(/^ {4}release_date:\s*([\d-]+)/m)?.[1],
-      ...(Object.keys(metrics).length ? { metrics } : {}),
+      metrics,
     });
   }
-  if (!rows.length) throw new Error('no results in the METR YAML');
+  if (!rows.length || rows.length !== expected.length) throw new Error('Incomplete METR results');
   return rows;
 }
 

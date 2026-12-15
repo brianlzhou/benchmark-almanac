@@ -1,26 +1,31 @@
-// Paper Table 2: full revised HLE-Verified accuracy. The subset columns compare raw and revised accuracy and calibration.
-import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { paperHtml, PAPER_TERMS } from '../lib/boards/arxiv-throttled.ts';
-import { inlinePaperTables } from '../lib/boards/arxiv-inline-tables.ts';
+// The paper's Table 2 uses text-only Full. That separate result belongs to
+// hle-verified-text-full. Google's methods, p. 3, specify exactly 668 + 1,143
+// questions with 689 uncertain items excluded. Both charts are on page 5.
+// https://storage.googleapis.com/deepmind-media/gemini/gemini_3-8_flash_model_evaluation.pdf
+// https://storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_model_evaluation.pdf
+import type { Leaderboard } from './types.ts';
+import { chartRows } from '../lib/boards/transcribed-chart.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
-import { num } from '../lib/html.ts';
-const feed='https://arxiv.org/html/2602.13964';
-export default {
- benchmark:'hle-verified', static: 'paper', parts: {
-  revisedSubsetAccuracy: { name: 'Revised subset', group: 'Split' },
-}, stats: {
-  calibrationError:{name:'Revised full calibration error',unit:'%',better:'lower'},
-  rawHleAccuracy:{name:'Raw HLE accuracy',unit:'%',better:'higher'},
-  rawCalibrationError:{name:'Raw full calibration error',unit:'%',better:'lower'},
-  accuracyChange:{name:'Full accuracy change',unit:'%',better:'higher'},
-  rawSubsetAccuracy:{name:'Raw subset accuracy',unit:'%',better:'higher'},
-  rawSubsetCalibrationError:{name:'Raw subset calibration error',unit:'%',better:'lower'},
-  subsetAccuracyChange:{name:'Subset accuracy change',unit:'%',better:'higher'},
-  revisedSubsetCalibrationError:{name:'Revised subset calibration error',unit:'%',better:'lower'},
-},url:'https://arxiv.org/abs/2602.13964',feed,terms:PAPER_TERMS,
- async fetch():Promise<LeaderboardRow[]> {
-  const t=inlinePaperTables(await paperHtml(feed)).find(t=>t[1]?.[3]==='Revised: HLE-Verified Full');
-  if(!t)throw new Error('HLE-Verified full results missing');
-  return checked(t.slice(3).map(r=>({model:r[0].replace('Gemini3-pro','Gemini 3 Pro').replace(/Claude-Opus(4\.[56])/,'Claude Opus $1').replace('-High','').replace('Qwen3-Max-Thinking','Qwen3-Max-Thinking (snapshot unspecified)'),score:num(r[3])!,setting:r[0].endsWith('-High')?'high effort':undefined,metrics:{calibrationError:num(r[4])!,rawHleAccuracy:num(r[1])!,rawCalibrationError:num(r[2])!,accuracyChange:num(r[5])!,rawSubsetAccuracy:num(r[6])!,rawSubsetCalibrationError:num(r[7])!,subsetAccuracyChange:num(r[10])!,revisedSubsetAccuracy:num(r[8])!,revisedSubsetCalibrationError:num(r[9])!}})),3);
- },
-} satisfies Leaderboard;
+
+const current = 'https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-8-Flash-Model-Card.pdf';
+const previous = 'https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-7-Flash-Model-Card.pdf';
+const board: Leaderboard = {
+  benchmark: 'hle-verified', static: 'paper', host: 'Google DeepMind',
+  url: 'https://deepmind.google/models/model-cards/gemini-3-8-flash/', feed: current,
+  terms: 'Google DeepMind publishes its evaluation on page 5 of its Gemini 3.8 Flash and 3.7 Flash model cards.',
+  headline: 'Google DeepMind measured accuracy on 1,811 verified or revised items. It excluded 689 uncertain items. Filters blocked many questions for Sonnet 5 and a few for Opus 5.',
+  async fetch() {
+    const latest = await chartRows(current, 'fd9b9494c8cb0da6dc16777c3df70d9f9226708e08ba7c9337222207c5d482af', [
+      {model: 'Gemini 3.8 Flash', score: 54.9}, {model: 'Gemini 3.7 Flash', score: 53.6},
+      {model: 'Claude Opus 5', score: 54.4}, {model: 'Claude Sonnet 5', score: 31.0},
+      {model: 'GPT-5.6 Sol', score: 54.5}, {model: 'GPT-5.6 Terra', score: 51.1},
+    ]);
+    // Three repeated scores agree. The 3.7 card alone adds Gemini 3.6 Flash.
+    // It gives no Muse Spark score.
+    const prior = await chartRows(previous, '6d7f1347e7f55d44a634bef40bd96fd3e70d331826382c75733b633af3be9aef', [
+      {model: 'Gemini 3.6 Flash', score: 51.2, link: previous + '#page=5'},
+    ]);
+    return checked([...latest.map(row => ({...row, link: current + '#page=5'})), ...prior], 7);
+  },
+};
+export default board;

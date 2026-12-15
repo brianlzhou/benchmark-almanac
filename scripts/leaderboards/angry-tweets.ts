@@ -1,11 +1,22 @@
-// Angry Tweets tests Danish sentiment classification.
-// EuroEval reports Matthews correlation as a percentage for the test split.
 import type { Leaderboard } from './types.ts';
-import { fetchText, parseCsv } from '../lib/util.ts';
-import { text } from '../lib/html.ts';
-const FEED='https://euroeval.com/leaderboards-csv/danish_all_models.csv';
-const board:Leaderboard={benchmark:'angry-tweets',url:'https://euroeval.com/datasets/danish#angry-tweets',feed:FEED,terms:'EuroEval publishes this leaderboard publicly. The EuroEval software uses the MIT License. https://github.com/EuroEval/EuroEval/blob/main/LICENSE',stats:{validation:{name:'Validation Matthews correlation',unit:'%',better:'higher'}},async fetch(){
- const csv=await fetchText(FEED); const rows=parseCsv(csv.slice(csv.indexOf('Rank,Model,'))); const key=Object.keys(rows[0]).find(k=>k.includes('#angry-tweets')); if(!key)throw Error('Angry Tweets column missing');
- const out=rows.flatMap(r=>{const cell=r[key]; if(!cell||cell==='-')return []; const m=cell.match(/^(-?\d+(?:\.\d+)?)\s*±\s*(\d+(?:\.\d+)?)(?:\s*\/\s*(-?\d+(?:\.\d+)?)\s*±\s*(\d+(?:\.\d+)?))?/); if(!m)throw Error('Invalid Angry Tweets score'); const label=text(r.Model).trim(); const setting=label.match(/\(([^)]+)\)$/)?.[1]; return [{model:label.replace(/ \([^)]+\)$/,''),setting,score:Number(m[1]),low:Number(m[1])-Number(m[2]),high:Number(m[1])+Number(m[2]),metrics:m[3]?{validation:Number(m[3])}:undefined}];});
- if(out.length<5)throw Error('Too few Angry Tweets rows'); return out;
-}}; export default board;
+import { fetchText } from '../lib/util.ts';
+import { euroTestRows } from '../lib/boards/euroeval-pair.ts';
+
+const feed = 'https://euroeval.com/leaderboards-csv/danish_all_models.csv';
+const board: Leaderboard = {
+  benchmark: 'angry-tweets', host: 'EuroEval',
+  url: 'https://euroeval.com/leaderboards/danish', feed,
+  aliases: { 'google/gemma-3-270m': 'gemma-3-270m-base' },
+  terms: 'EuroEval publishes the results and explains the scoring rules and intervals at https://euroeval.com/faq/.',
+  headline: 'EuroEval reports the Matthews correlation coefficient on the test split. Macro F1 is a second measure on that split. Validation runs appear separately.',
+  exactMetrics: ['scored', 'failures', 'vocabulary', 'contextWindow'],
+  stats: {
+    macroF1: { name: 'Macro F1', unit: '%', better: 'higher' },
+    scored: { name: 'Scored examples across iterations', unit: 'count' },
+    failures: { name: 'Failed examples', unit: 'count', better: 'lower' },
+    vocabulary: { name: 'Vocabulary size', unit: 'tokens' },
+    contextWindow: { name: 'Context window', unit: 'tokens' },
+  },
+  async fetch() { return euroTestRows(await fetchText(feed), 'angry_tweets'); },
+};
+export default board;

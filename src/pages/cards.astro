@@ -3,7 +3,7 @@ import { qlink } from '../lib/qlink.ts';
 import Base from '../layouts/Base.astro';
 import AreaShare from '../components/AreaShare.astro';
 import LabMark from '../components/LabMark.astro';
-import { cards, systemCards, labById, modelById, benchById } from '../lib/data.ts';
+import { cards, systemCards, measureOf, labById, modelById, benchById } from '../lib/data.ts';
 import { SECTION_NAMES, SECTION_ORDER } from '../lib/taxonomy.ts';
 import { fullDate, shortNum, humanDate } from '../lib/format.ts';
 import { featuredIds } from '../lib/routes.ts';
@@ -12,7 +12,7 @@ import { featuredIds } from '../lib/routes.ts';
 const prev = new Map<string, string[]>();
 const rows = cards.map((c) => {
   const k = `${c.lab}|${c.tier === 'small' || c.tier === 'open-weights' ? 'small' : 'big'}`;
-  const names = c.results.map((r) => r.benchmark);
+  const names = [...new Set(c.results.map((r) => r.benchmark))];
   const p = prev.get(k);
   prev.set(k, names);
   return { c, added: p ? names.filter((n) => !p.includes(n)) : [], dropped: p ? p.filter((n) => !names.includes(n)) : [], first: !p };
@@ -35,7 +35,7 @@ for (const d of systemCards) {
   const kind = (d.doc ?? 'system card').replace(' addendum', '');
   const size = tierOf.get(d.model) ?? (d.release ? tierOf.get(cardById.get(d.release)?.model ?? '') : undefined) ?? 'big';
   const k = `${d.lab}|${kind}|${size}`;
-  const names = d.results.map((r) => r.benchmark);
+  const names = [...new Set(d.results.map((r) => r.benchmark))];
   const p = prevDoc.get(k);
   if (!addendum) prevDoc.set(k, names);
   docDiff.set(d.id, {
@@ -56,8 +56,9 @@ const docsFor = (c: (typeof cards)[number]) => {
       for (const r of extra) bySec.set(r.section ?? 'other', [...(bySec.get(r.section ?? 'other') ?? []), r]);
       const rank = (k: string) => (SECTION_ORDER.includes(k) ? SECTION_ORDER.indexOf(k) : 99);
       const diff = docDiff.get(d.id)!;
-      const fresh = extra.filter((r) => diff.added.has(r.benchmark)).length;
-      return { d, extra, fresh, diff, groups: [...bySec.entries()].sort(([a], [b]) => rank(a) - rank(b)) };
+      const extraIds = new Set(extra.map((r) => r.benchmark));
+      const fresh = [...extraIds].filter((id) => diff.added.has(id)).length;
+      return { d, extra: extraIds.size, fresh, diff, groups: [...bySec.entries()].sort(([a], [b]) => rank(a) - rank(b)) };
     });
 };
 ---
@@ -107,7 +108,7 @@ const docsFor = (c: (typeof cards)[number]) => {
                       <ul class="chips">
                         {c.results.map((r) => (
                           <li class:list={{ add: !first && added.includes(r.benchmark) }}>
-                            <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{benchById.get(r.benchmark)?.name}</a>
+                            <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{benchById.get(r.benchmark)?.name}{r.measure && ` · ${measureOf(r.benchmark, r.measure)?.name ?? r.measure}`}</a>
                             {r.score != null && <span class="sc">{shortNum(r.score)}</span>}
                           </li>
                         ))}
@@ -127,7 +128,7 @@ const docsFor = (c: (typeof cards)[number]) => {
                           <summary>
                             <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
                             <span>
-                              {d.model !== c.model && `${modelById.get(d.model)?.name ?? d.model}: `}Its {d.doc ?? 'system card'} adds {extra.length} {extra.length === 1 ? 'evaluation' : 'evaluations'}
+                              {d.model !== c.model && `${modelById.get(d.model)?.name ?? d.model}: `}Its {d.doc ?? 'system card'} adds {extra} {extra === 1 ? 'evaluation' : 'evaluations'}
                             </span>
                             {fresh > 0 && <span class="fresh">{fresh} new</span>}
                             {diff.dropped.length > 0 && <span class="muted">{diff.dropped.length} dropped</span>}
@@ -141,7 +142,7 @@ const docsFor = (c: (typeof cards)[number]) => {
                                 <ul class="chips">
                                   {rs.map((r) => (
                                     <li class:list={{ add: !diff.first && diff.added.has(r.benchmark) }}>
-                                      <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{benchById.get(r.benchmark)?.name ?? r.benchmark}</a>
+                                      <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{benchById.get(r.benchmark)?.name ?? r.benchmark}{r.measure && ` · ${measureOf(r.benchmark, r.measure)?.name ?? r.measure}`}</a>
                                       {r.score != null && <span class="sc">{shortNum(r.score)}</span>}
                                     </li>
                                   ))}

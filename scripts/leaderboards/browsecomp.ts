@@ -18,4 +18,10 @@ const board = {
     return checked(rows,3);
   },
 } satisfies Leaderboard;
-export default withKaggle(board, { owner: 'openai', slug: 'browsecomp', task: 'Score', scale: 100 });
+export default withKaggle(board, {
+  owner: 'openai',
+  slug: 'browsecomp',
+  task: 'Accuracy',
+  scale: 1,
+  extra: { calibrationError: { task: 'Calibration Error', scale: 100 } },
+});

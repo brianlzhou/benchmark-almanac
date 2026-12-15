@@ -8,7 +8,8 @@ const FEED='https://fireworks.ai/specialized-intelligence-index/api/index.json';
 type FeedPayload = { benchmarks: { id: string; last_updated: string; headline_metric: { unit: string }; results: Run[] }[] };
 let cachedFeed: Promise<FeedPayload> | undefined;
 const readFeed = () => (cachedFeed ??= fetchJson<FeedPayload>(FEED));
-export function fireworksBoard(benchmark:string,slug:string):Leaderboard {
+// A benchmark can add its own published fields without requesting the shared index a second time.
+export function fireworksBoard(benchmark:string,slug:string, enrich?: (row: LeaderboardRow, raw: Record<string, unknown>) => void):Leaderboard {
  return {benchmark,url:`https://fireworks.ai/specialized-intelligence-index/benchmarks/${slug}`,feed:FEED,
   terms:'Fireworks terms restrict automated extraction; the almanac credits Fireworks AI and the named benchmark contributor and links the source.',
   chart:{title:'Score vs. cost per task',x:{key:'cost',label:'Cost per task',unit:'$',better:'lower'},y:{key:'score',label:'Score',unit:'%',better:'higher'}},
@@ -28,7 +29,9 @@ export function fireworksBoard(benchmark:string,slug:string):Leaderboard {
     else if (typeof r.confidence_interval_95 === 'string') { const m = r.confidence_interval_95.match(/(-?\d+(?:\.\d+)?)\s*[–-]\s*(-?\d+(?:\.\d+)?)/); if (m) { low = Number(m[1]); high = Number(m[2]); } }
     const trials = r.per_run_scores?.length || (typeof r.metrics.k?.value === 'number' && r.metrics.k.value > 0 ? r.metrics.k.value : undefined);
     const harness = typeof r.raw?.harness === 'string' && r.raw.harness.trim() ? r.raw.harness.trim() : undefined;
-    return {model:r.model,score,setting:r.raw?.reasoning,harness,date:source.last_updated,cost:cost?.unit==='USD'?cost.value??undefined:undefined,tokens:output?.value??undefined,trials,low,high,metrics};
+    const row: LeaderboardRow = {model:r.model,score,setting:r.raw?.reasoning,harness,date:source.last_updated,cost:cost?.unit==='USD'?cost.value??undefined:undefined,tokens:output?.value??undefined,trials,low,high,metrics};
+    enrich?.(row, r.raw ?? {});
+    return row;
    });
    if(!rows.length)throw new Error('Fireworks result rows missing');return rows;
   }

@@ -6,9 +6,8 @@ import { fetchText } from '../lib/util.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 
 const url = 'https://builders.ramp.com/post/credit-analysis-using-semantics';
-const feed = 'https://builders.ramp.com/assets/index-DaCNdoGx.js';
 const board: Leaderboard = {
-  benchmark: 'agentic-credit-analysis-ramp', url, feed,
+  benchmark: 'agentic-credit-analysis-ramp', url, feed: `${url} (page script bundle)`,
   terms: 'Ramp publishes the chart in its engineering article. https://ramp.com/terms-of-service',
   parts: { pnl: 'P&L', balanceSheet: 'Balance sheet' },
   stats: {
@@ -19,7 +18,10 @@ const board: Leaderboard = {
   },
   harnesses: 'system',
   async fetch() {
-    const bundle = await fetchText(feed);
+    const html = await fetchText(url);
+    const scriptPath = html.match(/<script[^>]+src="(\/assets\/index-[^"]+\.js)"/)?.[1];
+    if (!scriptPath) throw new Error('Missing Ramp page script bundle');
+    const bundle = await fetchText(new URL(scriptPath, url).href);
     const table = bundle.match(/\[\{name:"[^"]+",pnl:\{alone:\{matchRate:[^\]]+\}\]/)?.[0];
     if (!table) throw new Error('Missing Ramp model comparison');
     const models = JSON.parse(table.replace(/([{,])(\w+):/g, '$1"$2":'));

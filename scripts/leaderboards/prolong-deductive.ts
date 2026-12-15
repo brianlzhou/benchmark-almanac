@@ -1,0 +1,121 @@
+// ProloNg. Figures 2 and 3, Tables 1 and 2 and the authors’ ProloNg predictions.
+// The score is exact accuracy across 2,400 Prolog queries from the authors’ published predictions. Each depth has 100 provable and 100 unprovable queries. Missing answers count as errors.
+// The source digest guards the reviewed values. Recheck the table if it changes.
+import { createHash } from 'node:crypto';
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { fetchBytes } from '../lib/util.ts';
+import { checked } from '../lib/boards/arxiv-span-tables.ts';
+
+const feed = 'https://aclanthology.org/2026.findings-emnlp.1888.pdf';
+const digest = '7f244b88b724cd2bb7460fc037108b995800e69227f26c382f96276ba9919a32';
+const board: Leaderboard = {
+  benchmark: 'prolong-deductive',
+  static: 'paper',
+  url: 'https://aclanthology.org/2026.findings-emnlp.1888/',
+  feed,
+  terms: "The ACL Anthology hosts the paper. See https://aclanthology.org/faq/copyright/ for rights and attribution.",
+  headline: "The score is exact accuracy across 2,400 Prolog queries from the authors’ published predictions. Each depth has 100 provable and 100 unprovable queries. Missing answers count as errors.",
+  parts: {
+    "depth0": {"name": "Depth 0", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth2": {"name": "Depth 2", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth4": {"name": "Depth 4", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth6": {"name": "Depth 6", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth8": {"name": "Depth 8", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth10": {"name": "Depth 10", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth12": {"name": "Depth 12", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth14": {"name": "Depth 14", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth16": {"name": "Depth 16", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth18": {"name": "Depth 18", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth20": {"name": "Depth 20", "unit": "%", "better": "higher", "group": "All queries"},
+    "depth22": {"name": "Depth 22", "unit": "%", "better": "higher", "group": "All queries"},
+    "provable": {"name": "Provable", "unit": "%", "better": "higher", "group": "Gold label"},
+    "provable0": {"name": "Depth 0", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable2": {"name": "Depth 2", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable4": {"name": "Depth 4", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable6": {"name": "Depth 6", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable8": {"name": "Depth 8", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable10": {"name": "Depth 10", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable12": {"name": "Depth 12", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable14": {"name": "Depth 14", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable16": {"name": "Depth 16", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable18": {"name": "Depth 18", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable20": {"name": "Depth 20", "unit": "%", "better": "higher", "group": "Provable"},
+    "provable22": {"name": "Depth 22", "unit": "%", "better": "higher", "group": "Provable"},
+    "unprovable": {"name": "Unprovable", "unit": "%", "better": "higher", "group": "Gold label"},
+    "unprovable0": {"name": "Depth 0", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable2": {"name": "Depth 2", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable4": {"name": "Depth 4", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable6": {"name": "Depth 6", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable8": {"name": "Depth 8", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable10": {"name": "Depth 10", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable12": {"name": "Depth 12", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable14": {"name": "Depth 14", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable16": {"name": "Depth 16", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable18": {"name": "Depth 18", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable20": {"name": "Depth 20", "unit": "%", "better": "higher", "group": "Unprovable"},
+    "unprovable22": {"name": "Depth 22", "unit": "%", "better": "higher", "group": "Unprovable"},
+  },
+  stats: {
+    "correct": {"name": "Correct answers", "unit": "count"},
+    "missing": {"name": "Missing answers", "unit": "count"},
+    "length": {"name": "Output limit stops", "unit": "count"},
+    "interrupted": {"name": "Server interruptions", "unit": "count"},
+    "input": {"name": "Mean input per query", "unit": "tokens"},
+    "predictTrue": {"name": "Answered provable", "unit": "%"},
+    "predictFalse": {"name": "Answered unprovable", "unit": "%"},
+    "yes0": {"name": "Depth 0, provable responses", "unit": "%"},
+    "no0": {"name": "Depth 0, unprovable responses", "unit": "%"},
+    "empty0": {"name": "Depth 0, no answer responses", "unit": "%"},
+    "yes2": {"name": "Depth 2, provable responses", "unit": "%"},
+    "no2": {"name": "Depth 2, unprovable responses", "unit": "%"},
+    "empty2": {"name": "Depth 2, no answer responses", "unit": "%"},
+    "yes4": {"name": "Depth 4, provable responses", "unit": "%"},
+    "no4": {"name": "Depth 4, unprovable responses", "unit": "%"},
+    "empty4": {"name": "Depth 4, no answer responses", "unit": "%"},
+    "yes6": {"name": "Depth 6, provable responses", "unit": "%"},
+    "no6": {"name": "Depth 6, unprovable responses", "unit": "%"},
+    "empty6": {"name": "Depth 6, no answer responses", "unit": "%"},
+    "yes8": {"name": "Depth 8, provable responses", "unit": "%"},
+    "no8": {"name": "Depth 8, unprovable responses", "unit": "%"},
+    "empty8": {"name": "Depth 8, no answer responses", "unit": "%"},
+    "yes10": {"name": "Depth 10, provable responses", "unit": "%"},
+    "no10": {"name": "Depth 10, unprovable responses", "unit": "%"},
+    "empty10": {"name": "Depth 10, no answer responses", "unit": "%"},
+    "yes12": {"name": "Depth 12, provable responses", "unit": "%"},
+    "no12": {"name": "Depth 12, unprovable responses", "unit": "%"},
+    "empty12": {"name": "Depth 12, no answer responses", "unit": "%"},
+    "yes14": {"name": "Depth 14, provable responses", "unit": "%"},
+    "no14": {"name": "Depth 14, unprovable responses", "unit": "%"},
+    "empty14": {"name": "Depth 14, no answer responses", "unit": "%"},
+    "yes16": {"name": "Depth 16, provable responses", "unit": "%"},
+    "no16": {"name": "Depth 16, unprovable responses", "unit": "%"},
+    "empty16": {"name": "Depth 16, no answer responses", "unit": "%"},
+    "yes18": {"name": "Depth 18, provable responses", "unit": "%"},
+    "no18": {"name": "Depth 18, unprovable responses", "unit": "%"},
+    "empty18": {"name": "Depth 18, no answer responses", "unit": "%"},
+    "yes20": {"name": "Depth 20, provable responses", "unit": "%"},
+    "no20": {"name": "Depth 20, unprovable responses", "unit": "%"},
+    "empty20": {"name": "Depth 20, no answer responses", "unit": "%"},
+    "yes22": {"name": "Depth 22, provable responses", "unit": "%"},
+    "no22": {"name": "Depth 22, unprovable responses", "unit": "%"},
+    "empty22": {"name": "Depth 22, no answer responses", "unit": "%"},
+  },
+  async fetch() {
+    const source = await fetchBytes(feed);
+    if (createHash('sha256').update(new Uint8Array(source)).digest('hex') !== digest) {
+      throw new Error('The source changed. Review the cited table before updating the scores.');
+    }
+    const rows: LeaderboardRow[] = [
+      {"model": "Claude-Opus-4.7", "score": 82.75, "setting": "High effort where supported, 64k output tokens", "link": "https://github.com/halnegheimish/ProloNg/blob/f19c2d839e3d6351f6cc926b5d27073ad3e4553e/preds/preds_prolong_claude-opus-4.7.csv", "metrics": {"correct": 1986, "missing": 54, "length": 42, "interrupted": 0, "predictFalse": 62.333333, "predictTrue": 35.416667, "depth0": 95.5, "yes0": 50.0, "no0": 45.5, "empty0": 4.5, "depth2": 100.0, "yes2": 50.0, "no2": 50.0, "empty2": 0.0, "depth4": 99.5, "yes4": 50.5, "no4": 49.5, "empty4": 0.0, "depth6": 99.0, "yes6": 50.0, "no6": 50.0, "empty6": 0.0, "depth8": 96.5, "yes8": 47.5, "no8": 52.5, "empty8": 0.0, "depth10": 96.0, "yes10": 47.0, "no10": 53.0, "empty10": 0.0, "depth12": 90.5, "yes12": 40.5, "no12": 59.5, "empty12": 0.0, "depth14": 87.0, "yes14": 38.0, "no14": 61.5, "empty14": 0.5, "depth16": 67.0, "yes16": 22.5, "no16": 76.5, "empty16": 1.0, "depth18": 60.5, "yes18": 15.5, "no18": 82.5, "empty18": 2.0, "depth20": 54.5, "yes20": 8.0, "no20": 84.0, "empty20": 8.0, "depth22": 47.0, "yes22": 5.5, "no22": 83.5, "empty22": 11.0, "provable": 69.25, "provable0": 100.0, "provable2": 100.0, "provable4": 100.0, "provable6": 99.0, "provable8": 94.0, "provable10": 93.0, "provable12": 81.0, "provable14": 75.0, "provable16": 40.0, "provable18": 27.0, "provable20": 14.0, "provable22": 8.0, "unprovable": 96.25, "unprovable0": 91.0, "unprovable2": 100.0, "unprovable4": 99.0, "unprovable6": 99.0, "unprovable8": 99.0, "unprovable10": 99.0, "unprovable12": 100.0, "unprovable14": 99.0, "unprovable16": 94.0, "unprovable18": 94.0, "unprovable20": 95.0, "unprovable22": 86.0}},
+      {"model": "GPT-5.5", "score": 90.083333, "setting": "High effort where supported, 64k output tokens", "tokens": 6488.633333, "link": "https://github.com/halnegheimish/ProloNg/blob/f19c2d839e3d6351f6cc926b5d27073ad3e4553e/preds/preds_prolong_gpt-5.5.csv", "metrics": {"correct": 2162, "missing": 0, "length": 0, "interrupted": 0, "predictFalse": 52.666667, "predictTrue": 47.333333, "depth0": 100.0, "yes0": 50.0, "no0": 50.0, "empty0": 0.0, "depth2": 100.0, "yes2": 50.0, "no2": 50.0, "empty2": 0.0, "depth4": 100.0, "yes4": 50.0, "no4": 50.0, "empty4": 0.0, "depth6": 99.0, "yes6": 51.0, "no6": 49.0, "empty6": 0.0, "depth8": 98.0, "yes8": 52.0, "no8": 48.0, "empty8": 0.0, "depth10": 96.0, "yes10": 54.0, "no10": 46.0, "empty10": 0.0, "depth12": 94.0, "yes12": 53.0, "no12": 47.0, "empty12": 0.0, "depth14": 93.0, "yes14": 48.0, "no14": 52.0, "empty14": 0.0, "depth16": 85.5, "yes16": 44.5, "no16": 55.5, "empty16": 0.0, "depth18": 82.0, "yes18": 46.0, "no18": 54.0, "empty18": 0.0, "depth20": 67.5, "yes20": 37.5, "no20": 62.5, "empty20": 0.0, "depth22": 66.0, "yes22": 32.0, "no22": 68.0, "empty22": 0.0, "provable": 87.416667, "provable0": 100.0, "provable2": 100.0, "provable4": 100.0, "provable6": 100.0, "provable8": 100.0, "provable10": 100.0, "provable12": 97.0, "provable14": 91.0, "provable16": 80.0, "provable18": 78.0, "provable20": 55.0, "provable22": 48.0, "unprovable": 92.75, "unprovable0": 100.0, "unprovable2": 100.0, "unprovable4": 100.0, "unprovable6": 98.0, "unprovable8": 96.0, "unprovable10": 92.0, "unprovable12": 91.0, "unprovable14": 95.0, "unprovable16": 91.0, "unprovable18": 86.0, "unprovable20": 80.0, "unprovable22": 84.0, "input": 14492.589167}},
+      {"model": "GPT-5.4-mini", "score": 71.875, "setting": "High effort where supported, 64k output tokens", "tokens": 4786.948333, "link": "https://github.com/halnegheimish/ProloNg/blob/f19c2d839e3d6351f6cc926b5d27073ad3e4553e/preds/preds_prolong_gpt-5.4-mini.csv", "metrics": {"correct": 1725, "missing": 0, "length": 0, "interrupted": 0, "predictFalse": 47.291667, "predictTrue": 52.708333, "depth0": 100.0, "yes0": 50.0, "no0": 50.0, "empty0": 0.0, "depth2": 100.0, "yes2": 50.0, "no2": 50.0, "empty2": 0.0, "depth4": 96.0, "yes4": 53.0, "no4": 47.0, "empty4": 0.0, "depth6": 84.5, "yes6": 61.5, "no6": 38.5, "empty6": 0.0, "depth8": 75.5, "yes8": 65.5, "no8": 34.5, "empty8": 0.0, "depth10": 72.0, "yes10": 56.0, "no10": 44.0, "empty10": 0.0, "depth12": 62.0, "yes12": 56.0, "no12": 44.0, "empty12": 0.0, "depth14": 61.5, "yes14": 55.5, "no14": 44.5, "empty14": 0.0, "depth16": 56.0, "yes16": 49.0, "no16": 51.0, "empty16": 0.0, "depth18": 57.0, "yes18": 51.0, "no18": 49.0, "empty18": 0.0, "depth20": 48.5, "yes20": 41.5, "no20": 58.5, "empty20": 0.0, "depth22": 49.5, "yes22": 43.5, "no22": 56.5, "empty22": 0.0, "provable": 74.583333, "provable0": 100.0, "provable2": 100.0, "provable4": 99.0, "provable6": 96.0, "provable8": 91.0, "provable10": 78.0, "provable12": 68.0, "provable14": 67.0, "provable16": 55.0, "provable18": 58.0, "provable20": 40.0, "provable22": 43.0, "unprovable": 69.166667, "unprovable0": 100.0, "unprovable2": 100.0, "unprovable4": 93.0, "unprovable6": 73.0, "unprovable8": 60.0, "unprovable10": 66.0, "unprovable12": 56.0, "unprovable14": 56.0, "unprovable16": 57.0, "unprovable18": 56.0, "unprovable20": 57.0, "unprovable22": 56.0, "input": 14492.589167}},
+      {"model": "DeepSeek-V4-Pro", "score": 70.791667, "setting": "High effort where supported, 64k output tokens", "tokens": 6397.767917, "link": "https://github.com/halnegheimish/ProloNg/blob/f19c2d839e3d6351f6cc926b5d27073ad3e4553e/preds/preds_prolong_deepseek-v4-pro.csv", "params": 1600, "metrics": {"correct": 1699, "missing": 79, "length": 14, "interrupted": 0, "predictFalse": 73.791667, "predictTrue": 22.916667, "depth0": 97.5, "yes0": 49.5, "no0": 48.5, "empty0": 2.0, "depth2": 97.0, "yes2": 47.5, "no2": 49.5, "empty2": 3.0, "depth4": 97.0, "yes4": 48.0, "no4": 49.5, "empty4": 2.5, "depth6": 94.5, "yes6": 45.0, "no6": 51.5, "empty6": 3.5, "depth8": 88.5, "yes8": 41.0, "no8": 56.0, "empty8": 3.0, "depth10": 74.0, "yes10": 25.5, "no10": 69.0, "empty10": 5.5, "depth12": 56.5, "yes12": 7.5, "no12": 89.0, "empty12": 3.5, "depth14": 52.5, "yes14": 4.0, "no14": 93.5, "empty14": 2.5, "depth16": 51.0, "yes16": 2.0, "no16": 94.0, "empty16": 4.0, "depth18": 47.0, "yes18": 1.5, "no18": 94.5, "empty18": 4.0, "depth20": 48.0, "yes20": 1.0, "no20": 96.5, "empty20": 2.5, "depth22": 46.0, "yes22": 2.5, "no22": 94.0, "empty22": 3.5, "provable": 45.0, "provable0": 98.0, "provable2": 95.0, "provable4": 96.0, "provable6": 90.0, "provable8": 81.0, "provable10": 50.0, "provable12": 15.0, "provable14": 8.0, "provable16": 4.0, "provable18": 1.0, "provable20": 1.0, "provable22": 1.0, "unprovable": 96.583333, "unprovable0": 97.0, "unprovable2": 99.0, "unprovable4": 98.0, "unprovable6": 99.0, "unprovable8": 96.0, "unprovable10": 98.0, "unprovable12": 98.0, "unprovable14": 97.0, "unprovable16": 98.0, "unprovable18": 93.0, "unprovable20": 95.0, "unprovable22": 91.0, "input": 15638.150833}},
+      {"model": "Kimi-K2.6", "score": 71.125, "setting": "High effort where supported, 64k output tokens", "tokens": 13851.47625, "link": "https://github.com/halnegheimish/ProloNg/blob/f19c2d839e3d6351f6cc926b5d27073ad3e4553e/preds/preds_prolong_kimi-k2.6.csv", "params": 1000, "metrics": {"correct": 1707, "missing": 211, "length": 207, "interrupted": 4, "predictFalse": 59.75, "predictTrue": 31.458333, "depth0": 100.0, "yes0": 50.0, "no0": 50.0, "empty0": 0.0, "depth2": 98.5, "yes2": 48.5, "no2": 51.5, "empty2": 0.0, "depth4": 99.0, "yes4": 49.0, "no4": 51.0, "empty4": 0.0, "depth6": 95.0, "yes6": 48.0, "no6": 52.0, "empty6": 0.0, "depth8": 90.0, "yes8": 44.5, "no8": 54.5, "empty8": 1.0, "depth10": 77.0, "yes10": 41.5, "no10": 56.5, "empty10": 2.0, "depth12": 70.0, "yes12": 36.0, "no12": 55.0, "empty12": 9.0, "depth14": 57.0, "yes14": 28.0, "no14": 58.5, "empty14": 13.5, "depth16": 41.0, "yes16": 15.0, "no16": 63.0, "empty16": 22.0, "depth18": 43.5, "yes18": 11.5, "no18": 66.5, "empty18": 22.0, "depth20": 39.0, "yes20": 2.5, "no20": 78.0, "empty20": 19.5, "depth22": 43.5, "yes22": 3.0, "no22": 80.5, "empty22": 16.5, "provable": 57.083333, "provable0": 100.0, "provable2": 97.0, "provable4": 98.0, "provable6": 93.0, "provable8": 85.0, "provable10": 70.0, "provable12": 62.0, "provable14": 42.0, "provable16": 19.0, "provable18": 15.0, "provable20": 1.0, "provable22": 3.0, "unprovable": 85.166667, "unprovable0": 100.0, "unprovable2": 100.0, "unprovable4": 100.0, "unprovable6": 97.0, "unprovable8": 95.0, "unprovable10": 84.0, "unprovable12": 78.0, "unprovable14": 72.0, "unprovable16": 63.0, "unprovable18": 72.0, "unprovable20": 77.0, "unprovable22": 84.0, "input": 15189.64}},
+      {"model": "Qwen3.6-27B", "score": 68.708333, "setting": "High effort where supported, 82k output tokens", "tokens": 35108.502083, "link": "https://github.com/halnegheimish/ProloNg/tree/f19c2d839e3d6351f6cc926b5d27073ad3e4553e/preds", "params": 27, "metrics": {"correct": 1649, "missing": 282, "length": 592, "interrupted": 0, "predictFalse": 37.25, "predictTrue": 51.0, "depth0": 99.5, "yes0": 50.5, "no0": 49.5, "empty0": 0.0, "depth2": 99.5, "yes2": 50.5, "no2": 49.5, "empty2": 0.0, "depth4": 96.5, "yes4": 52.0, "no4": 46.5, "empty4": 1.5, "depth6": 86.0, "yes6": 50.5, "no6": 37.5, "empty6": 12.0, "depth8": 83.0, "yes8": 55.0, "no8": 35.0, "empty8": 10.0, "depth10": 75.0, "yes10": 58.5, "no10": 30.0, "empty10": 11.5, "depth12": 65.5, "yes12": 60.5, "no12": 25.0, "empty12": 14.5, "depth14": 59.5, "yes14": 66.0, "no14": 24.0, "empty14": 10.0, "depth16": 48.0, "yes16": 60.5, "no16": 30.5, "empty16": 9.0, "depth18": 45.0, "yes18": 44.5, "no18": 40.5, "empty18": 15.0, "depth20": 32.5, "yes20": 33.0, "no20": 35.5, "empty20": 31.5, "depth22": 34.5, "yes22": 30.5, "no22": 43.5, "empty22": 26.0, "provable": 76.666667, "provable0": 100.0, "provable2": 100.0, "provable4": 100.0, "provable6": 97.0, "provable8": 96.0, "provable10": 92.0, "provable12": 82.0, "provable14": 81.0, "provable16": 63.0, "provable18": 47.0, "provable20": 32.0, "provable22": 30.0, "unprovable": 60.75, "unprovable0": 99.0, "unprovable2": 99.0, "unprovable4": 93.0, "unprovable6": 75.0, "unprovable8": 70.0, "unprovable10": 58.0, "unprovable12": 49.0, "unprovable14": 38.0, "unprovable16": 33.0, "unprovable18": 43.0, "unprovable20": 33.0, "unprovable22": 39.0, "input": 16782.88375}},
+      {"model": "Qwen3.5-27B", "score": 67.25, "setting": "High effort where supported, 82k output tokens", "tokens": 28511.956667, "link": "https://github.com/halnegheimish/ProloNg/tree/f19c2d839e3d6351f6cc926b5d27073ad3e4553e/preds", "params": 27, "metrics": {"correct": 1614, "missing": 379, "length": 425, "interrupted": 0, "predictFalse": 32.75, "predictTrue": 51.458333, "depth0": 99.5, "yes0": 50.5, "no0": 49.5, "empty0": 0.0, "depth2": 100.0, "yes2": 50.0, "no2": 50.0, "empty2": 0.0, "depth4": 100.0, "yes4": 50.0, "no4": 50.0, "empty4": 0.0, "depth6": 97.0, "yes6": 51.5, "no6": 47.5, "empty6": 1.0, "depth8": 92.0, "yes8": 57.5, "no8": 42.0, "empty8": 0.5, "depth10": 75.0, "yes10": 71.0, "no10": 27.5, "empty10": 1.5, "depth12": 64.0, "yes12": 70.5, "no12": 21.0, "empty12": 8.5, "depth14": 56.5, "yes14": 75.0, "no14": 16.0, "empty14": 9.0, "depth16": 35.0, "yes16": 48.0, "no16": 19.0, "empty16": 33.0, "depth18": 32.0, "yes18": 37.5, "no18": 24.0, "empty18": 38.5, "depth20": 29.0, "yes20": 30.5, "no20": 27.5, "empty20": 42.0, "depth22": 27.0, "yes22": 25.5, "no22": 19.0, "empty22": 55.5, "provable": 77.25, "provable0": 100.0, "provable2": 100.0, "provable4": 100.0, "provable6": 99.0, "provable8": 100.0, "provable10": 96.0, "provable12": 89.0, "provable14": 88.0, "provable16": 52.0, "provable18": 39.0, "provable20": 32.0, "provable22": 32.0, "unprovable": 57.25, "unprovable0": 99.0, "unprovable2": 100.0, "unprovable4": 100.0, "unprovable6": 95.0, "unprovable8": 84.0, "unprovable10": 54.0, "unprovable12": 39.0, "unprovable14": 25.0, "unprovable16": 18.0, "unprovable18": 25.0, "unprovable20": 26.0, "unprovable22": 22.0, "input": 16782.88375}},
+      {"model": "Qwen3.5-4B", "score": 54.958333, "setting": "High effort where supported, 64k output tokens", "tokens": 28432.322083, "link": "https://github.com/halnegheimish/ProloNg/tree/f19c2d839e3d6351f6cc926b5d27073ad3e4553e/preds", "params": 4, "metrics": {"correct": 1319, "missing": 663, "length": 787, "interrupted": 0, "predictFalse": 37.541667, "predictTrue": 34.833333, "depth0": 100.0, "yes0": 50.0, "no0": 50.0, "empty0": 0.0, "depth2": 100.0, "yes2": 50.0, "no2": 50.0, "empty2": 0.0, "depth4": 97.5, "yes4": 50.5, "no4": 48.5, "empty4": 1.0, "depth6": 80.5, "yes6": 60.5, "no6": 35.5, "empty6": 4.0, "depth8": 73.5, "yes8": 61.0, "no8": 32.5, "empty8": 6.5, "depth10": 55.0, "yes10": 48.5, "no10": 38.0, "empty10": 13.5, "depth12": 38.0, "yes12": 39.0, "no12": 30.0, "empty12": 31.0, "depth14": 33.5, "yes14": 19.0, "no14": 44.0, "empty14": 37.0, "depth16": 29.5, "yes16": 13.0, "no16": 40.5, "empty16": 46.5, "depth18": 23.5, "yes18": 9.5, "no18": 37.5, "empty18": 53.0, "depth20": 16.0, "yes20": 7.5, "no20": 27.5, "empty20": 65.0, "depth22": 12.5, "yes22": 9.5, "no22": 16.5, "empty22": 74.0, "provable": 53.75, "provable0": 100.0, "provable2": 100.0, "provable4": 99.0, "provable6": 93.0, "provable8": 89.0, "provable10": 61.0, "provable12": 43.0, "provable14": 24.0, "provable16": 13.0, "provable18": 11.0, "provable20": 6.0, "provable22": 6.0, "unprovable": 56.166667, "unprovable0": 100.0, "unprovable2": 100.0, "unprovable4": 96.0, "unprovable6": 68.0, "unprovable8": 58.0, "unprovable10": 49.0, "unprovable12": 33.0, "unprovable14": 43.0, "unprovable16": 46.0, "unprovable18": 36.0, "unprovable20": 26.0, "unprovable22": 19.0, "input": 16782.88375}},
+    ];
+    return checked(rows, 8);
+  },
+};
+export default board;

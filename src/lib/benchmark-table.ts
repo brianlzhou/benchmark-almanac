@@ -1,6 +1,9 @@
 // The rows of the benchmarks table (/benchmarks/). The page renders the first FIRST_ROWS of them, and
 // /benchmarks/rows.json holds the rest, so the page's HTML stays small (src/components/BenchmarkRows.astro).
 import { allSummaries, monthsBetween, AS_OF, onlyOnePaper, type BenchSummary } from './data.ts';
+import { reportedCount } from './card-citations.ts';
+import { measureTablesFor } from './measure-table-data.ts';
+import { isScoredTable } from './measure-tables.ts';
 import { familyOf } from './reigns.ts';
 import { isArena } from './counts.ts';
 import { epochReviewOf, type EpochVerdict } from './epoch-reviews.ts';
@@ -15,8 +18,8 @@ export const FIRST_ROWS = 150;
  */
 export function runBy(s: BenchSummary): '' | 'paper' | 'others' {
   if (onlyOnePaper(s.b.id)) return 'paper';
-  const scored = [s.leaderboardBoard, s.epochBoard, s.viaBoard, s.cardBoard, s.claimBoard, s.systems, s.unlisted, s.cites, s.docCites].some((x) => x.length > 0);
-  return scored ? 'others' : '';
+  const scored = [s.leaderboardBoard, s.epochBoard, s.viaBoard, s.cardBoard, s.claimBoard, s.systems, s.unlisted].some((x) => x.length > 0) || reportedCount(s.cites) + reportedCount(s.docCites) > 0;
+  return scored || measureTablesFor(s.b.id).some(isScoredTable) ? 'others' : '';
 }
 
 // where the newest score came from, for the Last added column's tooltip

@@ -1,9 +1,10 @@
 // Lost in the Middle: How Language Models Use Long Contexts (TACL 2024, arXiv:2307.03172).
 // Reads Table 6 (20-document multi-document QA across five gold-document positions) and merges
-// Closed-Book and Oracle accuracy from Table 1 via throttled paperHtml.
+// Closed-Book and Oracle accuracy from Table 1 and input lengths from Tables 2 and 3.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { paperHtml, PAPER_TERMS } from '../lib/boards/arxiv-throttled.ts';
 import { num, text } from '../lib/html.ts';
+import { paperTables, grid } from '../lib/boards/arxiv-span-tables.ts';
 
 const FEED = 'https://arxiv.org/html/2307.03172';
 
@@ -23,8 +24,34 @@ const board: Leaderboard = {
     closedBook: { name: 'Closed-book baseline', group: 'Reference', unit: '%' },
     oracle: { name: 'Oracle single-document', group: 'Reference', unit: '%' },
   },
+  stats: {
+    inputMean: { name: '20 documents mean input length', unit: 'tokens' },
+    inputStd: { name: '20 documents input length standard deviation', unit: 'tokens' },
+    closedBookInputMean: { name: 'Closed-book mean input length', unit: 'tokens' },
+    closedBookInputStd: { name: 'Closed-book input length standard deviation', unit: 'tokens' },
+    oracleInputMean: { name: 'Oracle mean input length', unit: 'tokens' },
+    oracleInputStd: { name: 'Oracle input length standard deviation', unit: 'tokens' },
+  },
   async fetch(): Promise<LeaderboardRow[]> {
     const html = await paperHtml(FEED);
+    const lengths = paperTables(html).map(grid).filter(t => t[1]?.[1] === 'avg \\pm stdev');
+    const references = lengths.find(t => t[0]?.[1] === 'Closed-Book' && t[0]?.[3] === 'Oracle');
+    const twenty = lengths.find(t => t[0]?.[3] === '20 docs');
+    if (!references || !twenty) throw new Error('Lost in the Middle token tables missing');
+    // Appendix A6 names each pair that uses a common tokenizer.
+    const tokenizers: Record<string, string> = {
+      'MPT-30B-Instruct': 'MPT-30B',
+      'GPT-3.5-Turbo (16K)': 'GPT-3.5-Turbo',
+      'Claude-1.3 (100K)': 'Claude-1.3',
+    };
+    function tokenCounts(table: string[][], model: string, column: number) {
+      const rows = table.slice(2).filter(r => r[0] === (tokenizers[model] ?? model));
+      const pair = rows[0]?.[column]?.match(/^(\d+(?:\.\d+)?)\s*\\pm\s*(\d+(?:\.\d+)?)$/);
+      if (rows.length !== 1 || !pair || table[1]?.[column] !== 'avg \\pm stdev') {
+        throw new Error('Missing input length for ' + model);
+      }
+      return [Number(pair[1]), Number(pair[2])];
+    }
     const figs = [...html.matchAll(/<figure[^>]*class="[^"]*ltx_table[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)].map((m) => m[0]);
     const fig6 = figs.find((f) => /20 total retrieved documents/i.test(f));
     if (!fig6) throw new Error('Lost in the Middle Table 6 missing');
@@ -62,6 +89,9 @@ const board: Leaderboard = {
         }
       });
       if (vals.length !== 5) continue;
+      [metrics.inputMean, metrics.inputStd] = tokenCounts(twenty, rawModel, 3);
+      [metrics.closedBookInputMean, metrics.closedBookInputStd] = tokenCounts(references, rawModel, 1);
+      [metrics.oracleInputMean, metrics.oracleInputStd] = tokenCounts(references, rawModel, 3);
       const ref = refMap.get(rawModel);
       if (ref?.closedBook !== undefined) metrics.closedBook = ref.closedBook;
       if (ref?.oracle !== undefined) metrics.oracle = ref.oracle;

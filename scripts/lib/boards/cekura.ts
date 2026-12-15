@@ -33,6 +33,7 @@ export function cekuraBoard(benchmark:string,kind:string):Leaderboard{
   cleanResponseMedianMs:{name:'Clean median response latency',unit:'ms',better:'lower'},telephoneResponseMedianMs:{name:'Telephone median response latency',unit:'ms',better:'lower'},'noise-10dbResponseMedianMs':{name:'Noise 10 dB median response latency',unit:'ms',better:'lower'},'noise-20dbResponseMedianMs':{name:'Noise 20 dB median response latency',unit:'ms',better:'lower'},reverbResponseMedianMs:{name:'Reverb median response latency',unit:'ms',better:'lower'},dropoutsResponseMedianMs:{name:'Dropouts median response latency',unit:'ms',better:'lower'},
  } : undefined;
  return {benchmark,url,feed:url+' (embedded published results)',terms,...(stats?{stats}:{}),
+ ...(kind==='workflows'?{harnesses:'system' as const,aliases:{'deepseek-v41-flash':'deepseek-v4-1-flash'}}:{}),
  ...(kind==='agent'||kind==='real'?{chart:{title:'Reliability vs. cost per call',x:{key:'cost',label:'Cost per call',unit:'$',better:'lower' as const},y:{key:'score',label:'Pass³',unit:'%',better:'higher' as const}}}:{}),
  async fetch():Promise<LeaderboardRow[]>{
  let rows:LeaderboardRow[]=[];
@@ -53,7 +54,15 @@ export function cekuraBoard(benchmark:string,kind:string):Leaderboard{
   rows=Object.entries(d.models).flatMap(([name,m]:[string,any])=>{const a=rs.filter((r:any)=>r.model===name);if(a.length!==6)return [];return [{model:name,setting:m.status==='ranked'?m.setup?.settings:'reference baseline',score:100*a.reduce((s:number,r:any)=>s+r.overall,0)/a.length,date:d.generatedAt.slice(0,10),metrics:Object.fromEntries(a.flatMap((r:any)=>[[r.condition+'Percent',100*r.overall],[r.condition+'ResponseMedianMs',r.latencyP50Ms]]))}];});
  }else{
   const ts=tables(await fetchText(url));const t=ts.find(t=>t[0]?.some(c=>c.text.includes(kind==='workflows'?'Reliability':'Composite')));if(!t)throw new Error('Cekura table missing');
-  rows=t.slice(1).filter(r=>num(r[1]?.text)!==undefined).map(r=>({model:r[0].text.replace(/^\d+\s+/,''),score:num(r[1].text)!,metrics:Object.fromEntries(r.slice(2).map((c,j)=>[t[0][j+2].text,num(c.text)]).filter((x):x is [string,number]=>typeof x[1]==='number'))}));
+  rows=t.slice(1).filter(r=>num(r[1]?.text)!==undefined).map(r=>{
+   const metrics=Object.fromEntries(r.slice(2).map((c,j)=>[t[0][j+2].text,num(c.text)]).filter((x):x is [string,number]=>typeof x[1]==='number'));
+   if(kind==='workflows'){
+    const spans=[...r[0].html.matchAll(/<span\b[^>]*>([^<]+)<\/span>/g)].map(m=>m[1].trim()).filter(Boolean);
+    const items=/^\d+$/.test(spans[0]??'')?spans.slice(1):spans;
+    if(items.length>=2)return {model:items[1],harness:items[0],score:num(r[1].text)!,metrics};
+   }
+   return {model:r[0].text.replace(/^\d+\s+/,''),score:num(r[1].text)!,metrics};
+  });
  }
  if(!rows.length||rows.some(r=>!Number.isFinite(r.score)))throw new Error('Invalid Cekura rows');return rows;
  }};

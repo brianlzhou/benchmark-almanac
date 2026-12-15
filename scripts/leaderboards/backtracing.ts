@@ -7,6 +7,8 @@ import { checked } from '../lib/boards/arxiv-span-tables.ts';
 const feed = 'https://aclanthology.org/2024.findings-eacl.48.pdf';
 const board: Leaderboard = {
   benchmark: 'backtracing', url: 'https://aclanthology.org/2024.findings-eacl.48/', feed,
+  // Paper cites Wang and Komatsuzaki (2021) GPT-J-6B for the GPTJ rows.
+  aliases: { GPTJ: 'gpt-j-6b' },
   terms: 'ACL Anthology terms apply. https://aclanthology.org/faq/copyright/', static: 'paper',
   headline: 'The paper reports no overall score, so this is the plain mean of top-one accuracy across Lecture, News Article and Conversation.',
   parts: { lecture: 'Lecture top-one accuracy', newsArticle: 'News Article top-one accuracy', conversation: 'Conversation top-one accuracy' },

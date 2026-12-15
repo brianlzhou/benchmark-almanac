@@ -29,9 +29,14 @@ const board: Leaderboard = {
     videoToTextSubjectiveWinRate: { name: 'Video to text subjective win rate', group: 'Project' },
   },
   async fetch() {
-    const rankMonth = `${new Date().getUTCFullYear()}/${String(new Date().getUTCMonth() + 1).padStart(2, '0')}`;
-    const body = await fetchJson<any>(FEED, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ modality: 'MULTIMODAL_MODEL', modelType: 'IMAGE_TEXT_UNDERSTANDING', rankType: 'PRIVATE', rankMonth, limit: 100 }) });
-    const list = body?.data?.modelRankList;
+    let list: any[] | undefined;
+    const now = new Date();
+    for (let back = 0; back < 4; back++) {
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - back, 1));
+      const rankMonth = `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+      const body = await fetchJson<any>(FEED, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ modality: 'MULTIMODAL_MODEL', modelType: 'IMAGE_TEXT_UNDERSTANDING', rankType: 'PRIVATE', rankMonth, limit: 100 }) });
+      if (Array.isArray(body?.data?.modelRankList) && body.data.modelRankList.length > 0) { list = body.data.modelRankList; break; }
+    }
     if (!Array.isArray(list) || list.length < 90) throw new Error(`AGI-Eval image text: expected at least 90 models, got ${list?.length ?? 0}`);
     const names: Record<string, string> = { '图生文客观准确率': 'imageToTextAccuracy', '多图理解': 'multiImageUnderstanding', '字符信息识别': 'characterRecognition', '学科推理': 'academicReasoning', '实体属性识别': 'entityAttributeRecognition', '实体识别': 'entityRecognition', '感知': 'perception', '推理': 'reasoning', '整体属性识别': 'overallAttributeRecognition', '知识储备': 'knowledge', '通用推理': 'generalReasoning', '客观准确率（视频生文）': 'videoToTextAccuracy', '视频生文综合胜率': 'videoToTextWinRate', '主观胜率（图生文）': 'imageToTextSubjectiveWinRate', '图生文综合胜率': 'imageToTextWinRate', '多模理解综合胜率': 'multimodalWinRate', '主观胜率（视频生文）': 'videoToTextSubjectiveWinRate' };
     return list.map((entry: any) => {

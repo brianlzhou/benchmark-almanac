@@ -152,6 +152,16 @@ const ART = {
     `<rect x="39" y="11" width="16" height="18" rx="3" fill="none" stroke="${INK}" stroke-width="1.3"/><line x1="43" x2="51" y1="17" y2="17" stroke="${C1}" stroke-width="1.6" stroke-linecap="round"/><line x1="43" x2="51" y1="22" y2="22" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`,
   contribute:
     `<rect x="12" y="7" width="40" height="26" rx="4" fill="none" stroke="${INK}" stroke-width="1.2" stroke-dasharray="3 2.5"/><path d="M32 14v12M26 20h12" stroke="${C1}" stroke-width="2" stroke-linecap="round"/>`,
+  harnesses:
+    [10, 20, 30]
+      .map(
+        (y, i) =>
+          `<line x1="8" x2="56" y1="${y}" y2="${y}" stroke="${INK}" stroke-width="1" opacity="0.45"/>` +
+          `<line x1="${[16, 22, 12][i]}" x2="${[48, 44, 52][i]}" y1="${y}" y2="${y}" stroke="${[C1, C2, C3][i]}" stroke-width="2" stroke-linecap="round"/>` +
+          `<circle cx="${[16, 22, 12][i]}" cy="${y}" r="2.6" fill="var(--bg)" stroke="${INK}" stroke-width="1.4"/>` +
+          `<circle cx="${[48, 44, 52][i]}" cy="${y}" r="2.8" fill="${[C1, C2, C3][i]}"/>`,
+      )
+      .join(''),
 };
 
 export const PLAYGROUND: NavMenu = {
@@ -198,6 +208,7 @@ export const MORE_MENU: NavMenu = {
 
 /** Previews for nav links that fold into More on mid-size screens (960 to 1259px). */
 export const FOLD_PREVIEWS: Record<string, { line: string; art: string }> = {
+  '/harnesses/': { line: 'Agent harnesses and same-model lifts', art: ART.harnesses },
   '/cards/': { line: 'Launch posts and system cards', art: ART.cards },
   '/insights/': { line: 'How AI evaluation is changing', art: ART.reporting },
   '/playground/': { line: 'Tools to explore the data', art: ART.compare },

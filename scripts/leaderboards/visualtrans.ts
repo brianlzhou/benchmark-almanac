@@ -1,0 +1,58 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'visualtrans',
+  paper: '2508.04043',
+  terms: 'Results from Table 2 of arXiv:2508.04043. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 2 reports overall mean accuracy. The authors use scalar or set exact match according to question format. Phi-4-Multimodal-Instruct and Qwen2.5-VL-7B lack an intermediate-state result.',
+  parts: {
+    fineGrainedSpatial: { name: 'Fine-grained spatial', unit: '%', better: 'higher', group: 'Spatial' },
+    globalSpatial: { name: 'Global spatial', unit: '%', better: 'higher', group: 'Spatial' },
+    spatialMean: { name: 'Spatial mean', unit: '%', better: 'higher', group: 'Spatial' },
+    intermediateState: { name: 'Intermediate state', unit: '%', better: 'higher', group: 'Procedural' },
+    actionCausality: { name: 'Action causality', unit: '%', better: 'higher', group: 'Procedural' },
+    sequencePlanning: { name: 'Sequence planning', unit: '%', better: 'higher', group: 'Procedural' },
+    proceduralMean: { name: 'Procedural mean', unit: '%', better: 'higher', group: 'Procedural' },
+    counting: { name: 'Counting', unit: '%', better: 'higher', group: 'Quantitative' },
+  },
+  blocks: [
+    {
+      anchor: 'Sx4.T2',
+      digest: '3963232bd70c6917c581',
+      rows: [3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      model: 0,
+      score: 9,
+      figureDigest: '5b880de5d58437c1072e',
+      weightRows: {
+        '3': false,
+        '4': false,
+        '5': false,
+        '6': false,
+        '7': false,
+        '9': true,
+        '10': true,
+        '11': true,
+        '12': true,
+        '13': true,
+        '14': true,
+        '15': true,
+        '16': true,
+        '17': true,
+        '18': true,
+        '19': true,
+        '20': true,
+      },
+      metrics: {
+        fineGrainedSpatial: 1,
+        globalSpatial: 2,
+        spatialMean: 3,
+        intermediateState: 4,
+        actionCausality: 5,
+        sequencePlanning: 6,
+        proceduralMean: 7,
+        counting: 8,
+      },
+    },
+  ],
+});

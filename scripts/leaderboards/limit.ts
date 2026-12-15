@@ -8,6 +8,8 @@ const feed = "https://arxiv.org/html/2508.21038";
 const header = ["Model", "Dim", "Recall@2", "Recall@10", "Recall@100"];
 const board: Leaderboard = {
   benchmark: "limit", url: feed, feed, static: 'paper',
+  // Table 5 evaluates Qwen3 Embed up to 4096 dimensions, which uniquely identifies Qwen3-Embedding-8B.
+  aliases: { 'Qwen3 Embed': 'qwen3-embedding-8b' },
   terms: "The authors publish this table under the terms linked at https://arxiv.org/abs/2508.21038." ,
   stats:{recallAt10:{name:'Recall@10',unit:'%',better:'higher'},recallAt100:{name:'Recall@100',unit:'%',better:'higher'}},
   async fetch() {

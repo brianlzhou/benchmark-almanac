@@ -47,11 +47,17 @@ for (const s of all) {
 const runs = [...best.values()];
 
 // every key some run carries, with how many entries have it
+// Some boards use a metric called cost or tokens for a different quantity, such as the entire evaluation.
+const hasCost = runs.some((s) => (s.cost ?? 0) > 0);
+const hasTokens = runs.some((s) => (s.tokens ?? 0) > 0);
 const seen = new Map<string, number>();
 for (const s of runs) {
   if (Number.isFinite(s.cost ?? NaN) && (s.cost ?? 0) > 0) seen.set('cost', (seen.get('cost') ?? 0) + 1);
   if (Number.isFinite(s.tokens ?? NaN) && (s.tokens ?? 0) > 0) seen.set('tokens', (seen.get('tokens') ?? 0) + 1);
-  for (const [k, v] of Object.entries(s.metrics ?? {})) if (Number.isFinite(v) && !SKIP.test(k)) seen.set(k, (seen.get(k) ?? 0) + 1);
+  for (const [k, v] of Object.entries(s.metrics ?? {})) {
+    if ((k === 'cost' && hasCost) || (k === 'tokens' && hasTokens)) continue;
+    if (Number.isFinite(v) && !SKIP.test(k)) seen.set(k, (seen.get(k) ?? 0) + 1);
+  }
 }
 
 const parts = board?.parts ?? {};
@@ -60,26 +66,54 @@ const axes = [board?.chart?.x, board?.chart?.y].filter(Boolean) as { key: string
 const benchMeasures = benchById.get(benchmark)?.measures ?? [];
 // the headline keeps the board's own name for it when the board's chart gives one ("Mean SoS share")
 const headName = axes.find((a) => a.key === 'score')?.label ?? (/^(rating|elo)$/i.test(unit) ? 'Rating' : 'Headline score');
-const measures: Measure[] = [{ key: 'score', name: headName, unit, better, group: 'Headline' }];
+const candidates: Measure[] = [{ key: 'score', name: headName, unit, better, group: 'Headline' }];
 for (const [k, n] of seen) {
-  if (n < 3) continue;
   const p = parts[k];
   const st = stats[k];
   const ax = axes.find((a) => a.key === k);
   const bm = board?.measures?.[k] ? benchMeasures.find((m) => m.id === board.measures![k]) : undefined;
-  if (k === 'cost') measures.push({ key: k, name: 'Cost per task', unit: 'usd', better: 'lower', group: 'Other measures' });
-  else if (k === 'tokens') measures.push({ key: k, name: 'Output tokens per task', unit: 'tokens', better: 'lower', group: 'Other measures' });
-  else if (p) measures.push({ key: k, name: p.name, unit: p.unit ?? unit, better: p.better ?? better, group: 'Parts', note: p.note });
-  else if (st) measures.push({ key: k, name: st.name, unit: st.unit ?? '', better: st.better, group: 'Other measures', note: st.note });
-  else if (bm) measures.push({ key: k, name: bm.name, unit: bm.unit ?? unit, better: bm.better ?? better, group: 'Other measures', note: bm.note });
-  else if (ax) measures.push({ key: k, name: ax.label, unit: ax.unit ?? '', better: ax.better, group: 'Other measures' });
-  else measures.push({ key: k, name: human(k), unit: '', group: 'Not yet labeled' });
+  if (k === 'cost' && hasCost) candidates.push({ key: k, name: 'Cost per task', unit: 'usd', better: 'lower', group: 'Other measures' });
+  else if (k === 'tokens' && hasTokens) candidates.push({ key: k, name: 'Output tokens per task', unit: 'tokens', better: 'lower', group: 'Other measures' });
+  else if (p) candidates.push({ key: k, name: p.name, unit: p.unit ?? unit, better: p.better ?? better, group: 'Parts', note: p.note });
+  else if (st) candidates.push({ key: k, name: st.name, unit: st.unit ?? '', better: st.better, group: 'Other measures', note: st.note });
+  else if (bm) candidates.push({ key: k, name: bm.name, unit: bm.unit ?? unit, better: bm.better ?? better, group: 'Other measures', note: bm.note });
+  else if (ax) candidates.push({ key: k, name: ax.label, unit: ax.unit ?? '', better: ax.better, group: 'Other measures' });
+  else if (n >= 3) candidates.push({ key: k, name: human(k), unit: '', group: 'Not yet labeled' });
 }
 // an unlabeled key whose every value is 0 or 1 is a yes-or-no flag ("insufficient samples"), not a measure
 const flag = (k: string) => runs.every((s) => { const v = s.metrics?.[k]; return v === undefined || v === 0 || v === 1; });
-for (let i = measures.length - 1; i >= 0; i--) if (measures[i].group === 'Not yet labeled' && flag(measures[i].key)) measures.splice(i, 1);
+// The headline and a raw metric can both be called score. Keep a distinct raw scale, and omit exact copies.
+const rawScore = candidates.find((m) => m.key === 'score' && m.group !== 'Headline');
+if (rawScore) {
+  if (runs.some((s) => s.metrics?.score !== undefined && s.metrics.score !== s.value)) {
+    rawScore.key = 'metrics.score';
+    seen.set(rawScore.key, seen.get('score')!);
+  } else candidates.splice(candidates.indexOf(rawScore), 1);
+}
+const labeled = candidates.filter((m) => m.group !== 'Not yet labeled' || !flag(m.key === 'metrics.score' ? 'score' : m.key));
+const count = (m: Measure) => m.key === 'score' ? runs.length : seen.get(m.key) ?? 0;
+// Keep existing unlabeled comparisons. Only add measures with a published label.
+const prior = labeled.filter((m) => count(m) >= 3);
+const available = prior.length >= 3 ? labeled : labeled.filter((m) => m.group !== 'Not yet labeled');
 const ORDER = ['Headline', 'Parts', 'Other measures', 'Not yet labeled'];
+const measures = available.filter((m) => m.key === 'score' || count(m) >= 2);
 measures.sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
+
+function valueOf(s: Score, key: string) {
+  if (key === 'metrics.score') return s.metrics?.score;
+  return key === 'score' ? s.value : key === 'cost' && hasCost ? s.cost : key === 'tokens' && hasTokens ? s.tokens : s.metrics?.[key];
+}
+// A single observation belongs beside the comparisons, outside their rankings.
+const singles = available.flatMap((m) => {
+  if (m.key === 'score' || count(m) !== 1) return [];
+  const run = runs.find((s) => Number.isFinite(valueOf(s, m.key)));
+  if (!run) return [];
+  const x = valueOf(run, m.key)!;
+  const unit = m.unit;
+  const value = unit === '%' ? x + '%' : unit === 'usd' || unit === '$' ? '$' + x
+    : !unit || unit === 'score' || unit === 'count' ? String(x) : x + ' ' + unit;
+  return [{ name: m.name, note: m.note, entry: entryLabel(run), setting: run.setting, value }];
+});
 
 const rows = runs.map((s) => {
   const m = s.model ? modelById.get(s.model) : undefined;
@@ -87,7 +121,7 @@ const rows = runs.map((s) => {
   const color = !m ? 'var(--lab-other)' : s.system ? (tint ? agentTint(m.lab) : 'var(--lab-other)') : labColor(m.lab);
   const v: Record<string, number> = {};
   for (const ms of measures) {
-    const x = ms.key === 'score' ? s.value : ms.key === 'cost' ? s.cost : ms.key === 'tokens' ? s.tokens : s.metrics?.[ms.key];
+    const x = valueOf(s, ms.key);
     if (x !== undefined && x !== null && Number.isFinite(x)) v[ms.key] = x;
   }
   return { n: entryLabel(s), s: s.setting ?? '', lab: m && !s.system ? m.lab : '', c: color, listed: !!m && !s.system, v };
@@ -98,9 +132,10 @@ const options = ORDER.flatMap((g) => {
   const ms = measures.filter((m) => m.group === g);
   return ms.length ? [{ value: `#${g}`, label: g, heading: true }, ...ms.map((m) => ({ value: m.key, label: m.name }))] : [];
 });
-const second = measures.find((m) => m.group !== 'Headline' && m.group !== 'Parts') ?? measures[1];
+const defaults = prior.length >= 3 ? measures.filter((m) => count(m) >= 3) : measures;
+const second = defaults.find((m) => m.group !== 'Headline' && m.group !== 'Parts') ?? defaults[1];
 const search = measures.length > 10;
-const show = measures.length >= 3 && rows.length >= 3;
+const show = measures.length >= 2 && rows.length >= 2;
 const json = JSON.stringify({ measures, rows }).replace(/</g, '\\u003c');
 const nOther = measures.filter((m) => m.group === 'Other measures' || m.group === 'Not yet labeled').length;
 const nParts = measures.filter((m) => m.group === 'Parts').length;
@@ -112,8 +147,8 @@ const what = [
 ].filter(Boolean);
 const listed = what.length > 2 ? `${what.slice(0, -1).join(', ')} and ${what.at(-1)}` : what.join(' and ');
 const intro =
-  `${boardName.charAt(0).toUpperCase()}${boardName.slice(1)} publishes ${measures.length} numbers for each entry: ${listed}. ` +
-  'Rank entries by any one, compare them all in the table, or plot any two. Each row is the entry’s best run on the headline score.' +
+  `${boardName.charAt(0).toUpperCase()}${boardName.slice(1)} reports ${listed}. Some entries may omit a measure. ` +
+  'Choose a measure to rank entries, compare the table columns, or plot two measures. Each row is the entry’s best run on the headline score.' +
   (unlabeled
     ? ` ${unlabeled} ${unlabeled === 1 ? 'measure has' : 'measures have'} no label from the importer yet, so ${unlabeled === 1 ? 'it shows' : 'they show'} the board’s own key and no direction.`
     : '');
@@ -166,14 +201,41 @@ const intro =
   )
 }
 
+{singles.length > 0 && (
+  <details class="msr-single" data-msr-single>
+    <summary>{singles.length === 1 ? 'One measure with a single result' : singles.length + ' measures with a single result'}</summary>
+    <p>Only one entry reports each of these measures. Each value comes from that entry’s best run on the headline score.</p>
+    <table>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Entry</th><th scope="col">Value</th></tr></thead>
+      <tbody>
+        {singles.map((m) => (
+          <tr>
+            <th scope="row">{m.name}{m.note && <small>{m.note}</small>}</th>
+            <td>{m.entry}{m.setting && <small>{m.setting}</small>}</td>
+            <td>{m.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+)}
+
 <script>
+  import { detailedPercent } from '../lib/format.ts';
+
+  // Keep a nonzero rate visible, even in a column whose typical value rounds to a whole percent.
+  const percentLabel = (x: number, text: string) => {
+    const rounded = Number(text);
+    const endpoint = (rounded === 0 || rounded === 100) && rounded !== x;
+    return (detailedPercent(x) ?? (endpoint ? String(x) : text)) + '%';
+  };
   type M = { key: string; name: string; unit: string; better?: 'higher' | 'lower'; group: string; note?: string };
   type R = { n: string; s: string; lab: string; c: string; listed: boolean; v: Record<string, number> };
   const fmt = (x: number, unit: string) => {
     const a = Math.abs(x);
     // three significant digits at most, with no trailing zeros, so a count of 9 reads 9 and not 9.00
     const t = a >= 1000 ? Math.round(x).toLocaleString('en-US') : a === 0 ? '0' : String(+x.toPrecision(a >= 100 ? 4 : 3));
-    return unit === '%' ? `${t}%` : unit === 'usd' || unit === '$' ? `$${t}` : t;
+    return unit === '%' ? percentLabel(x, t) : unit === 'usd' || unit === '$' ? `$${t}` : t;
   };
   // decimals for a measure: none when every value is whole, else enough for its typical size, so a column lines up
   const places = new Map<string, number>();
@@ -187,8 +249,9 @@ const intro =
   };
   const fmtCol = (x: number, m: M, rows: R[]) => {
     const p = placesOf(m, rows);
-    const t = x.toLocaleString('en-US', { minimumFractionDigits: p, maximumFractionDigits: p });
-    return m.unit === '%' ? `${t}%` : m.unit === 'usd' || m.unit === '$' ? `$${t}` : t;
+    const rounded = x.toLocaleString('en-US', { minimumFractionDigits: p, maximumFractionDigits: p });
+    const t = x !== 0 && Number(rounded) === 0 ? String(x) : rounded;
+    return m.unit === '%' ? percentLabel(x, t) : m.unit === 'usd' || m.unit === '$' ? `$${t}` : t;
   };
   // how each unit reads after a measure's name. A count or a plain score needs none, since the name says what it is.
   const UNIT_WORDS: Record<string, string> = {
@@ -241,7 +304,7 @@ const intro =
     const drawTable = () => {
       const sorted = [...rows].sort((a, b) => {
         const x = a.v[sortKey], y = b.v[sortKey];
-        if (x === undefined) return 1;
+        if (x === undefined) return y === undefined ? 0 : 1;
         if (y === undefined) return -1;
         return sortDir * (x - y);
       });
@@ -350,6 +413,14 @@ const intro =
 </script>
 
 <style is:global>
+  .msr-single { margin-top: 24px; font-size: 14px; }
+  .msr-single summary { cursor: pointer; font-weight: 500; }
+  .msr-single p, .msr-single small { display: block; color: var(--ink-3); margin: 6px 0; }
+  .msr-single table { width: 100%; border-collapse: collapse; }
+  .msr-single :is(th, td) { border-bottom: 1px solid var(--line); padding: 8px 4px; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+  .msr-single :is(th, td):last-child { text-align: right; }
+  .msr-single td:last-child { font: 13px var(--mono); }
+  .msr-single + script + section { margin-top: 72px; }
   .msr [hidden] { display: none !important; }
   .msr-ctl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 14px 0 6px; }
   .msr-pick { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-3); }
@@ -362,7 +433,7 @@ const intro =
   @media (max-width: 720px) { .msr + script + section { margin-top: 72px; } }
   .msr-note { font-size: 13px; color: var(--ink-3); margin: 6px 0 12px; min-height: 1.4em; max-width: 72ch; }
   .msr-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .msr-bars li { display: grid; grid-template-columns: 28px minmax(140px, 260px) 1fr 84px; gap: 10px; align-items: center; font-size: 14px; }
+  .msr-bars li { display: grid; grid-template-columns: 28px minmax(140px, 260px) minmax(0, 1fr) minmax(84px, max-content); gap: 10px; align-items: center; font-size: 14px; }
   .msr-rk { font-family: var(--mono); font-size: 12px; color: var(--ink-4); text-align: right; }
   .msr-nm { display: flex; gap: 8px; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .msr-nm i, .msr-table .msr-first i, .msr-legend i { flex: none; width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -370,7 +441,7 @@ const intro =
   .msr-nm.un, .msr-first.un { color: var(--ink-3); }
   .msr-bar { height: 10px; background: var(--panel); border-radius: 3px; overflow: hidden; }
   .msr-bar b { display: block; height: 100%; border-radius: 0 4px 4px 0; }
-  .msr-v { font-family: var(--mono); font-size: 13px; text-align: right; }
+  .msr-v { max-width: 44vw; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; text-align: right; }
   .msr-more { margin-top: 10px; font-size: 13px; background: none; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 10px; color: var(--ink-2); cursor: pointer; }
   .msr-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
   .msr-table { border-collapse: collapse; font-size: 13px; width: max-content; min-width: 100%; }
@@ -379,7 +450,10 @@ const intro =
   .msr-table thead th { position: sticky; top: 0; background: var(--bg); font-weight: 500; vertical-align: bottom; }
   .msr-table thead button { all: unset; cursor: pointer; color: var(--ink-2); max-width: 150px; white-space: normal; display: inline-block; text-align: right; }
   .msr-table .msr-first { text-align: left; position: sticky; left: 0; background: var(--bg); font-weight: 400; }
-  .msr-en { display: inline-flex; gap: 8px; align-items: center; }
+  .msr-en { display: inline-block; max-width: min(260px, 40vw); white-space: normal; overflow-wrap: anywhere; }
+  .msr-en i { margin-right: 8px; }
+  .msr-pick, .msr-pick .dd { min-width: 0; max-width: 100%; }
+  .msr-pick .dd-b { max-width: 100%; }
   .msr-na { color: var(--ink-4); }
   .msr-plot { position: relative; }
   .msr-plot svg { max-width: 100%; height: auto; display: block; }
@@ -395,7 +469,7 @@ const intro =
   .msr-legend { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-3); }
   .msr-legend li { display: inline-flex; gap: 6px; align-items: center; }
   @media (max-width: 640px) {
-    .msr-bars li { grid-template-columns: 22px minmax(90px, 1fr) 70px; }
+    .msr-bars li { grid-template-columns: 22px minmax(68px, 1fr) minmax(70px, max-content); }
     .msr-bar { display: none; }
   }
 </style>

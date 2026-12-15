@@ -16,11 +16,17 @@ const board: Leaderboard = {
     if (!table) throw new Error('Natural Plan Table 2 missing');
     const rows = table.slice(1);
     const names = table[0].slice(1);
+    // Section 3.1 explicitly identifies GPT-4 (gpt-4-turbo-2024-04-09), GPT-3.5 (gpt-3.5-turbo-0125), and GPT-4o (gpt-4o-2024-05-13).
+    const snapshots: Record<string, string> = {
+      'GPT-3.5': 'gpt-3.5-turbo-0125',
+      'GPT-4': 'gpt-4-turbo-2024-04-09',
+      'GPT-4o': 'gpt-4o-2024-05-13',
+    };
     const values = names.map((model, i) => {
       const trip = Number(rows[0][i + 1].replace('%', ''));
       const meeting = Number(rows[1][i + 1].replace('%', ''));
       const calendar = Number(rows[2][i + 1].replace('%', ''));
-      return { model, score: (trip + meeting + calendar) / 3, setting: '5-shot', metrics: { trip, meeting, calendar } , flag: undefined };
+      return { model: snapshots[model] ?? model, score: (trip + meeting + calendar) / 3, setting: '5-shot', metrics: { trip, meeting, calendar } , flag: undefined };
     });
     return checked(values, 5);
   },

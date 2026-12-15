@@ -13,7 +13,7 @@ const INCLUDE = [
   { t: 'The paper or report', d: 'arXiv, OpenReview, a technical report or a launch post.' },
   { t: 'The code and the data', d: 'Links, with their licenses. Say whether the test set is public, held out or partly held out.' },
   { t: 'The scores', d: 'A leaderboard, if there is one, and a file of scores we can read, such as a CSV, JSON or a Hugging Face dataset. If each score has a date, we can chart who held number one.' },
-  { t: 'The evidence', d: 'Links that show which of the four tests it passes, such as a model card that reports it, a leaderboard that runs it, or papers that use it.' },
+  { t: 'The evidence', d: 'Links that show which of the four tests it passes, such as a model card that reports it, a leaderboard or harness comparison that runs it, citation or star counts, a flagship conference award, or papers that use it.' },
   { t: 'What it replaces', d: 'If it’s a new version of a benchmark we already list, say which one and what changed in the tasks or the scoring.' },
 ];
 ---
@@ -38,7 +38,7 @@ const INCLUDE = [
     <section id="tests">
       <h2>What gets cataloged</h2>
       <p>
-        We track {benchmarkCount.toLocaleString('en-US')} benchmarks and {arenaCount} arenas so far. A new one gets in if it passes <b>at least one</b> of these four tests.
+        We track {benchmarkCount.toLocaleString('en-US')} benchmarks and {arenaCount} arenas so far, including harness evaluations tracked on the <a href="/harnesses/">Harnesses page</a>. A new one gets in if it passes <b>at least one</b> of these four tests.
       </p>
       <Criteria />
       <p><b>What stays out:</b> {STAYS_OUT}</p>

@@ -10,8 +10,12 @@ const board: Leaderboard = {
   url: 'https://www.designarena.ai/leaderboard?section=website&board=builder',
   feed: daFeed(BOARD),
   terms: DA_TERMS,
+  harnesses: 'system',
   aliases: DA_ALIASES,
   stats: DA_STATS_BASIC,
-  fetch: () => daRows(BOARD),
+  fetch: async () => (await daRows(BOARD)).map((r) => {
+    const m = r.model.match(/^Aura \((Sonnet 4\.5)\)$/);
+    return m ? { ...r, model: 'Claude ' + m[1], harness: 'Aura' } : r;
+  }),
 };
 export default board;

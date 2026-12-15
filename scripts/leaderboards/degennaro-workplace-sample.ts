@@ -6,6 +6,7 @@ import { tables } from '../lib/html.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 
 const url = 'https://hub.harborframework.com/datasets/doe/degennaro-workplace-sample';
+const feed = `${url}?tab=readme`;
 const tasks = ['aver-yaws-client-message', 'bug-window-orgs-for-jenny', 'crm-followups-past-due', 'hollahan-voided-invoice'];
 function ratio(cell: string) {
   const match = cell.match(/(\d+)\s*(?:\/|of)\s*(\d+)$/);
@@ -13,7 +14,7 @@ function ratio(cell: string) {
   return 100 * Number(match[1]) / Number(match[2]);
 }
 const board: Leaderboard = {
-  benchmark: 'degennaro-workplace-sample', url, feed: url,
+  benchmark: 'degennaro-workplace-sample', url, feed,
   terms: 'The README publishes these results. The underlying tasks require a license. https://hub.harborframework.com/terms',
   parts: Object.fromEntries(tasks.map(t => [t, t])),
   stats: {
@@ -22,7 +23,7 @@ const board: Leaderboard = {
     calls: { name: 'Median tool calls', unit: 'count' }, minutes: { name: 'Median run time', unit: 'minutes', better: 'lower' },
   },
   async fetch() {
-    const all = tables(await fetchText(url)).map(t => t.map(r => r.map(c => c.text)));
+    const all = tables(await fetchText(feed)).map(t => t.map(r => r.map(c => c.text)));
     function table(header: string) {
       const t = all.find(t => t[0].join('|') === header);
       if (!t) throw new Error('Missing workplace table: ' + header);

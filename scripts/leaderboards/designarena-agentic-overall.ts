@@ -7,7 +7,7 @@ const BOARD: DaBoard = { arenaType: 'agents', category: 'overall-agentic' };
 
 const board: Leaderboard = {
   benchmark: 'designarena-agentic-overall',
-  url: 'https://www.designarena.ai/leaderboard',
+  url: 'https://intelligence.ai/leaderboard/code/overall-agentic',
   feed: daFeed(BOARD),
   terms: DA_TERMS,
   aliases: DA_ALIASES,

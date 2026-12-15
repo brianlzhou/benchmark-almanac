@@ -16,6 +16,8 @@ const board: Leaderboard = {
   },
   url: "https://arxiv.org/html/2506.09849",
   feed: FEED,
+  // Paper Table 2 evaluates Meta V-JEPA 2 (Assran et al., 2025) ViT-H checkpoint.
+  aliases: { 'V-JEPA 2-h': 'v-jepa-2' },
   terms: "Public maker-published results. Robots rules checked on 2026-11-08. Scores remain credited to the source.",
   
   async fetch() {

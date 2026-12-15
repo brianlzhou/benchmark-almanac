@@ -1,0 +1,67 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'figurebench-autofigure',
+  paper: '2602.03828',
+  terms: 'Results from Table 4, Table 5 of arXiv:2602.03828. The paper lists CC BY-NC-ND 4.0.',
+  headline:
+    'Table 4 compares AutoFigure with seven different reasoning models. It reports overall ratings and three evaluation dimensions. Table 5 gives additional pairwise comparisons for the open models.',
+  harnesses: 'system',
+  stats: {
+    visualDesign: { name: 'Visual design', unit: 'score', better: 'higher' },
+    communicationEffectiveness: { name: 'Communication effectiveness', unit: 'score', better: 'higher' },
+    contentFidelity: { name: 'Content fidelity', unit: 'score', better: 'higher' },
+    pairwiseAesthetics: { name: 'Pairwise aesthetics', unit: 'score', better: 'higher' },
+    pairwiseExpression: { name: 'Pairwise expression', unit: 'score', better: 'higher' },
+    pairwisePolish: { name: 'Pairwise polish', unit: 'score', better: 'higher' },
+    pairwiseClarity: { name: 'Pairwise clarity', unit: 'score', better: 'higher' },
+    pairwiseFlow: { name: 'Pairwise flow', unit: 'score', better: 'higher' },
+    pairwiseSophistication: { name: 'Pairwise sophistication', unit: 'score', better: 'higher' },
+    pairwiseFidelity: { name: 'Pairwise fidelity', unit: 'score', better: 'higher' },
+    winRate: { name: 'Pairwise win rate', unit: '%', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'A7.T4',
+      digest: 'cb954fd77efaff74635a',
+      rows: [1, 2, 3, 4],
+      model: 1,
+      score: 5,
+      figureDigest: '4959116b04979b70b046',
+      harness: 'AutoFigure',
+      openWeights: false,
+      metrics: { visualDesign: 2, communicationEffectiveness: 3, contentFidelity: 4 },
+    },
+    {
+      anchor: 'A7.T4',
+      digest: 'cb954fd77efaff74635a',
+      rows: [5, 6, 7],
+      model: 1,
+      score: 5,
+      figureDigest: '4959116b04979b70b046',
+      names: { '5': 'Qwen3-VL-235B-A22B-Instruct', '7': 'ERNIE-4.5-VL (size unspecified)' },
+      harness: 'AutoFigure',
+      openWeights: true,
+      metrics: { visualDesign: 2, communicationEffectiveness: 3, contentFidelity: 4 },
+      supplements: [
+        {
+          anchor: 'A7.T5',
+          digest: '2de61d4cdf7fc8b061af',
+          rows: [2, 3, 4],
+          model: 0,
+          metrics: {
+            pairwiseAesthetics: 1,
+            pairwiseExpression: 2,
+            pairwisePolish: 3,
+            pairwiseClarity: 4,
+            pairwiseFlow: 5,
+            pairwiseSophistication: 6,
+            pairwiseFidelity: 7,
+            winRate: 8,
+          },
+          figureDigest: '19eae647d3f3b8a6343c',
+        },
+      ],
+    },
+  ],
+});

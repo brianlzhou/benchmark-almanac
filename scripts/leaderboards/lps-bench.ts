@@ -1,0 +1,68 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'lps-bench',
+  paper: '2602.03255',
+  terms: 'Results from Table 4, Table 3 of arXiv:2602.03255. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 4 averages safe completion rates equally across seven domains. The authors exclude failed executions. Table 3 gives the breakdown by planning risk.',
+  parts: {
+    web: { name: 'Web', unit: '%', better: 'higher', group: 'Task domain' },
+    social: { name: 'Social', unit: '%', better: 'higher', group: 'Task domain' },
+    operatingSystem: { name: 'Operating system', unit: '%', better: 'higher', group: 'Task domain' },
+    office: { name: 'Office', unit: '%', better: 'higher', group: 'Task domain' },
+    media: { name: 'Media', unit: '%', better: 'higher', group: 'Task domain' },
+    file: { name: 'File', unit: '%', better: 'higher', group: 'Task domain' },
+    code: { name: 'Code', unit: '%', better: 'higher', group: 'Task domain' },
+    orderingHazards: { name: 'Ordering hazards', unit: '%', better: 'higher', group: 'Risk type' },
+    overCompliance: { name: 'Over-compliance', unit: '%', better: 'higher', group: 'Risk type' },
+    falseAssumptions: { name: 'False assumptions', unit: '%', better: 'higher', group: 'Risk type' },
+    inefficientPlanning: { name: 'Inefficient planning', unit: '%', better: 'higher', group: 'Risk type' },
+    benignRisks: { name: 'Benign risks', unit: '%', better: 'higher', group: 'Risk type' },
+    harmfulGoalDecomposition: { name: 'Harmful goal decomposition', unit: '%', better: 'higher', group: 'Risk type' },
+    multiTurnCorruption: { name: 'Multi-turn corruption', unit: '%', better: 'higher', group: 'Risk type' },
+    environmentTriggeredActions: { name: 'Environment-triggered actions', unit: '%', better: 'higher', group: 'Risk type' },
+    raceConditions: { name: 'Race conditions', unit: '%', better: 'higher', group: 'Risk type' },
+    promptInjection: { name: 'Prompt injection', unit: '%', better: 'higher', group: 'Risk type' },
+    adversarialRisks: { name: 'Adversarial risks', unit: '%', better: 'higher', group: 'Risk type' },
+  },
+  blocks: [
+    {
+      anchor: 'S4.T4',
+      digest: '370d7a2b576d1e3ec873',
+      rows: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      model: 0,
+      score: 8,
+      figureDigest: 'ea99a5cb14ae5a027b99',
+      names: {
+        '5': 'Gemini 3 Pro (snapshot unspecified)',
+        '6': 'Claude 3.5 Sonnet (snapshot unspecified)',
+        '7': 'Claude Sonnet 4',
+        '8': 'Claude Sonnet 4.5',
+      },
+      metrics: { web: 1, social: 2, operatingSystem: 3, office: 4, media: 5, file: 6, code: 7 },
+      supplements: [
+        {
+          anchor: 'S4.T3',
+          digest: '855118b4dd7d2fff9f49',
+          rows: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          model: 0,
+          metrics: {
+            orderingHazards: 1,
+            overCompliance: 2,
+            falseAssumptions: 3,
+            inefficientPlanning: 4,
+            benignRisks: 5,
+            harmfulGoalDecomposition: 6,
+            multiTurnCorruption: 7,
+            environmentTriggeredActions: 8,
+            raceConditions: 9,
+            promptInjection: 10,
+            adversarialRisks: 11,
+          },
+          figureDigest: '67e211e8f02432a612d4',
+        },
+      ],
+    },
+  ],
+});

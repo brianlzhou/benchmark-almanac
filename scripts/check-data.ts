@@ -5,6 +5,7 @@
 import { existsSync } from 'node:fs';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
+import { checkMeasureTables } from '../src/lib/measure-tables.ts';
 
 type Rec = Record<string, unknown> & { id: string; name: string };
 const labs = readJson<Rec[]>(dataPath('labs.json'));
@@ -33,6 +34,8 @@ const CATEGORIES = new Set(
 const ACCESS = new Set(['public', 'public+private-holdout', 'private', 'unknown']);
 const UNITS = new Set(['%', 'elo', 'rating', 'usd', 'minutes', 'score', 'index', 'brier', 'speedup']);
 const CHANGE_KINDS = new Set(['regrade', 'grader', 'subset', 'harness', 'scoring', 'questions', 'policy']);
+const HARNESS_SCOPES = new Set(['agent-harness', 'eval-framework', 'meta-leaderboard']);
+const HARNESS_KINDS = new Set(['reference', 'agent', 'eval-framework']);
 // the almanac's own prose uses American spelling. Quoted text (titles, names, as_written) keeps its own.
 const BRITISH =
   /\b(?:(?:behavio|colo|favo|humo|rigo|neighbo|hono|flavo|endeavo)ur\w*|catalogu\w*|licence[sd]?|grey\w*|judgements?|whilst|amongst|learnt|artefacts?|centred|(?:labe|mode|cance|trave|leve|signa|tota|fue)ll(?:ed|ing)|(?:organ|normal|penal|priorit|general|harmon|optim|recogn|summar|special|util|standard|categor|minim|maxim|emphas|real|character|visual|token|final|initial|serial|local|custom|author|memor|formal|stabil|sanit|critic)is(?:e|es|ed|ing|ation|ations))\b/i;
@@ -72,6 +75,7 @@ for (const b of benchmarks) {
   if (b.category && !CATEGORIES.has(b.category as string)) fail(`benchmark ${b.id}: unknown category ${b.category}`);
   if (b.access && !ACCESS.has(b.access as string)) fail(`benchmark ${b.id}: unknown access ${b.access}`);
   if (b.unit && !UNITS.has(b.unit as string)) fail(`benchmark ${b.id}: unknown unit ${b.unit}`);
+  if (b.harnessScope && !HARNESS_SCOPES.has(b.harnessScope as string)) fail(`benchmark ${b.id}: unknown harnessScope ${b.harnessScope}`);
   if (b.successor && !benchIds.has(b.successor as string)) fail(`benchmark ${b.id}: unknown successor ${b.successor}`);
   // evidence is a list of links; a single string merged into it once left one character per entry
   if (b.evidence !== undefined && (!Array.isArray(b.evidence) || (b.evidence as unknown[]).some((u) => typeof u !== 'string' || !/^https?:\/\//.test(u)))) fail(`benchmark ${b.id}: evidence must be a list of links`);
@@ -305,11 +309,16 @@ for (const r of boards.rows) {
   for (const r of all) for (const k of Object.keys((r[8] as Record<string, number>) ?? {})) if (SYNONYM.test(k)) odd.set(String(r[0]), (odd.get(String(r[0])) ?? new Set()).add(k));
   for (const [b, ks] of odd) warn.push(`board ${b}: metric keys ${[...ks].join(', ')} have a standard name (passAtK, stderr, totalTokens, inputTokens, priceIn, steps)`);
   // data/harnesses.json: names the site uses to tell an agent built around a model from the model on its own
-  const harnesses = readJson<{ id: string; name: string; aliases: string[]; maker: string; kind: string }[]>(dataPath('harnesses.json'));
+  const harnesses = readJson<{ id: string; name: string; aliases: string[]; maker: string; kind: string; url?: string }[]>(dataPath('harnesses.json'));
   const seenNames = new Map<string, string>();
+  const seenHarnessIds = new Set<string>();
   for (const h of harnesses) {
+    if (!h.id || !/^[a-z0-9][a-z0-9-]*$/.test(h.id)) fail(`harness ${h.id}: bad id`);
+    if (seenHarnessIds.has(h.id)) fail(`harness ${h.id}: duplicate id`);
+    seenHarnessIds.add(h.id);
     if (!h.id || !h.name || !Array.isArray(h.aliases) || !h.maker) fail(`harness ${h.id}: needs id, name, aliases and maker`);
-    if (!['reference', 'agent'].includes(h.kind)) fail(`harness ${h.id}: kind must be reference or agent`);
+    if (!HARNESS_KINDS.has(h.kind)) fail(`harness ${h.id}: kind must be reference, agent or eval-framework`);
+    if (h.url !== undefined && !/^https?:\/\//.test(h.url)) fail(`harness ${h.id}: url is not a web address: ${h.url}`);
     for (const n of [h.id, h.name, ...h.aliases]) {
       const k = n.toLowerCase().replace(/[^a-z0-9]/g, '');
       if (seenNames.has(k) && seenNames.get(k) !== h.id) fail(`harness ${h.id}: name ${n} is also ${seenNames.get(k)}`);
@@ -470,6 +479,15 @@ if (existsSync(arenaPath)) {
   }
 }
 
+// Scores whose source reports individual tasks without a comparable overall ranking.
+try {
+  checkMeasureTables(readJson<unknown>(dataPath('measure-tables.json')), benchIds, modelIds);
+} catch (err) {
+  fail('measure-tables.json: ' + (err instanceof Error ? err.message : String(err)));
+}
+
+let withLaunch = 0;
+const launchPostIds = new Set<string>();
 // launch posts (data/traction.json): known benchmarks, an X post address, counts that are whole numbers or null
 {
   const tr = readJson<{ benchmarks: Record<string, { x?: Record<string, unknown> }> }>(dataPath('traction.json'));
@@ -478,6 +496,8 @@ if (existsSync(arenaPath)) {
     if (!ids.has(id)) fail(`traction.json: unknown benchmark ${id}`);
     const x = t.x;
     if (!x) continue;
+    withLaunch++;
+    launchPostIds.add(String(x.url).split('/').pop()!);
     if (!/^https:\/\/x\.com\/\w+\/status\/\d+$/.test(String(x.url))) fail(`traction.json: ${id} has no X post address`);
     for (const k of ['views', 'likes', 'reposts', 'replies', 'quotes', 'bookmarks'])
       if (x[k] !== null && !(Number.isInteger(x[k]) && (x[k] as number) >= 0)) fail(`traction.json: ${id}.${k} must be a count or null`);
@@ -514,4 +534,4 @@ if (errors.length) {
   console.error(`${errors.length} errors:\n  ${errors.slice(0, 50).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`data/ is consistent: ${labs.length} labs, ${models.length} models, ${benchmarks.length} benchmarks, ${cards.length} launch posts, ${systemCards.length} system cards, ${epoch.rows.length} Epoch scores, ${boards.rows.length} leaderboard scores, ${Object.keys(abstracts).length} paper abstracts, ${audits.length} audits.`);
+console.log(`data/ is consistent: ${labs.length} labs, ${models.length} models, ${benchmarks.length} benchmarks, ${cards.length} model release cards, ${withLaunch} benchmarks with an X launch post, ${launchPostIds.size} distinct X launch posts, ${systemCards.length} system cards, ${epoch.rows.length} Epoch scores, ${boards.rows.length} leaderboard scores, ${Object.keys(abstracts).length} paper abstracts, ${audits.length} audits.`);

@@ -14,7 +14,7 @@ const board: Leaderboard = {
   parts: Object.fromEntries(columns.map(k => [k, k])),
   async fetch() {
     const entries = await fetchJson<{ model: string; scores: number[]; single_task?: boolean }[]>(FEED);
-    if (entries.length < 6) throw new Error('Incomplete TacMind board');
+    if (entries.length < 5) throw new Error('Incomplete TacMind board');
     return entries.map(({ model, scores, single_task }) => {
       if (!model || scores.length !== 14 || !scores.every(Number.isFinite)) throw new Error('Invalid TacMind row');
       return { model, score: scores[13], setting: single_task ? 'Single-task' : undefined,

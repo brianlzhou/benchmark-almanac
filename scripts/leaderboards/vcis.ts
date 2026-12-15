@@ -8,6 +8,15 @@ const board: Leaderboard = {
   url: 'https://www.kaggle.com/benchmarks/fahmiagungmaulana/vcis',
   feed: kaggleFeed('fahmiagungmaulana', 'vcis'),
   terms: KAGGLE_TERMS,
-  fetch: () => kaggleRowsWithBounds('fahmiagungmaulana', 'vcis', "(Overall)", 100),
+  parts: {
+    "planVerification": "Overall plan verification",
+    "stepLevelError": "Step-level error diagnosis",
+    "spatialGrounding": "Spatial grounding verification",
+  },
+  fetch: () => kaggleRowsWithBounds('fahmiagungmaulana', 'vcis', "(Overall)", 100, {
+    "planVerification": { task: "VCIS-Task-1: Overall Plan Verification", scale: 100 },
+    "stepLevelError": { task: "VCIS-Task-3: Step-Level Error Diagnosis", scale: 100 },
+    "spatialGrounding": { task: "VCIS-Task-2: Spatial Grounding Verification", scale: 100 },
+  }),
 };
 export default board;

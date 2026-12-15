@@ -1,9 +1,18 @@
 // AgenticVBench: average video-editing task score in percent from the server-rendered leaderboard. Each model/harness pair remains separate. Retain the published uncertainty, task-family percentages, submitter and submission date. Exclude the human reference.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { num, tables } from '../lib/html.ts';
+import { tables, text } from '../lib/html.ts';
 
-const FEED = "https://agenticvbench.com/leaderboard";
+// The unversioned route now lists the Pro edition with different tasks.
+const FEED = 'https://agenticvbench.com/leaderboard/v1.0';
+const header = '#|Agent|Harness|Avg ↓|Repurpose|Seq|Repair|Assembly|Submitter|Date';
+
+function percent(s: string): number {
+  const m = s.match(/^(\d+(?:\.\d+)?)\s*%$/);
+  if (!m || Number(m[1]) > 100) throw new Error('Invalid AgenticVBench percentage');
+  return Number(m[1]);
+}
+
 // Undated API families do not identify a snapshot. Keep these as unlisted entries.
 const identity = (name: string) => /^(?:GPT[ -]?4o(?:[ -]?mini)?|GPT[ -]?4(?:[ -]?Turbo)?|GPT-3[.-]5(?:-Turbo)?|ChatGPT|Gemini[ -]1[.-]5[ -](?:Pro|Flash)|Gemini[ -]2[.-]5[ -](?:Pro|Flash)|Gemini[ -]2[.-]0[ -]Flash|Claude[ -]?3[.-]5[ -]Sonnet|DeepSeek[ -](?:R1|V3))$/i.test(name) ? `${name} (snapshot unspecified)` : name;
 const board: Leaderboard = {
@@ -15,26 +24,37 @@ const board: Leaderboard = {
     repair: { name: 'Repair', group: 'Task type' },
     assembly: { name: 'Assembly', group: 'Task type' },
   },
-  url: "https://agenticvbench.com/leaderboard",
+  url: FEED,
   feed: FEED,
   terms: "Public results published by the benchmark authors at agenticvbench.com; retain source attribution and follow the upstream terms.",
   stats: { reportedUncertainty: { name: 'Reported uncertainty', unit: '%', note: 'Published uncertainty around the average task score.' } },
-  aliases: {},
-  
   async fetch() {
-    const t = tables(await fetchText(FEED)).find(t => t[0]?.some(c => c.text === 'Harness') && t[0]?.some(c => c.text === 'Repurpose'));
-    if (!t) throw new Error('AgenticVBench table missing');
+    const html = await fetchText(FEED);
+    const title = text(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '');
+    if (!/\bAgenticVBench v1\.0 Video Benchmark\b/.test(title)) throw new Error('Wrong AgenticVBench edition');
+    const matches = tables(html).filter(t => t[0]?.map(c => c.text).join('|') === header);
+    if (matches.length !== 1) throw new Error('AgenticVBench v1.0 table missing or ambiguous');
     const rows: LeaderboardRow[] = [];
-    const submitterColumn = t[0].findIndex(c => c.text === "Submitter");
-    for (const r of t.slice(1)) {
-      const name = r[1]?.text, score = num(r[3]?.text);
-      if (!name || /^human/i.test(name) || score === undefined) continue;
-      const metrics: Record<string, number> = {};
-      for (const [k, i] of [['repurpose', 4], ['sequence', 5], ['repair', 6], ['assembly', 7]] as const) { const v = num(r[i]?.text); if (v !== undefined) metrics[k] = v; }
-      const uncertainty = num(r[3]?.text.split('±')[1]); if (uncertainty !== undefined) metrics.reportedUncertainty = uncertainty;
-      rows.push({ submitter: r[submitterColumn]?.text || undefined, model: identity(name), score, harness: r[2]?.text, date: /^\d{4}-\d{2}-\d{2}$/.test(r[9]?.text) ? r[9].text : undefined, metrics });
+    const seen = new Set<string>();
+    for (const r of matches[0].slice(1)) {
+      const [rank, name, harness, avg, repurpose, sequence, repair, assembly, submitter, date] = r.map(c => c.text);
+      if (rank === '·' && name === 'Human experts reference') continue;
+      const m = avg?.match(/^(\d+(?:\.\d+)?\s*%)\s*±\s*(\d+(?:\.\d+)?)$/);
+      const key = JSON.stringify([name, harness]);
+      if (r.length !== 10 || rank !== String(rows.length + 1) || !name || /^human\b/i.test(name) ||
+          !harness || !submitter || !m || seen.has(key) || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+          !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date)
+        throw new Error('Invalid AgenticVBench v1.0 result');
+      seen.add(key);
+      rows.push({
+        model: identity(name), harness, submitter, date, score: percent(m[1]),
+        metrics: {
+          repurpose: percent(repurpose), sequence: percent(sequence), repair: percent(repair),
+          assembly: percent(assembly), reportedUncertainty: percent(m[2] + '%'),
+        },
+      });
     }
-    if (!rows.length) throw new Error('AgenticVBench scores missing');
+    if (rows.length < 23) throw new Error('Incomplete AgenticVBench v1.0 results');
     return rows;
   },
 };

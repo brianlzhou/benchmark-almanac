@@ -9,6 +9,7 @@ const board: Leaderboard = {
   feed: FEED,
   terms: "The organizers license the results pages under CC BY 4.0. https://talentclef.github.io/talentclef/docs/talentclef-2025/results/task_a_results/ The host has no published robots directives at /robots.txt.",
   harnesses: 'system',
+  aliases: { 'Llama 3.3': 'llama-3-3-70b-instruct' },
   parts: Object.fromEntries(['en-en','es-es','de-de','zh-zh','en-es','en-de','en-zh'].map(pair => ['MAP(' + pair + ')', { name: 'MAP(' + pair + ')', unit: 'score' }])),
   async fetch() {
     const [head,...lines] = (await fetchText(FEED)).trimEnd().split(/\r?\n/);

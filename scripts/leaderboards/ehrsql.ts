@@ -10,6 +10,8 @@ const names=['Answerability F1','Execution precision','Execution recall','Execut
 const parts=Object.fromEntries(databases.flatMap((db,i)=>names.map((n,j)=>['db'+i+'m'+j,db+' '+n])));
 const board:Leaderboard={
   benchmark:'ehrsql',static:'paper',url,feed:url,terms:PAPER_TERMS,parts,
+  // Paper Section 5 and Appendix G explicitly state T5-base is used for the T5 baseline.
+  aliases:{T5:'t5-base'},
   headline:'The paper reports no overall test execution F1. The headline averages the values for MIMIC-III and eICU.',
   async fetch(){
     const ts=paperTables(await paperHtml(url)).map(grid).filter(t=>t[0]?.join('|')==='Model|Valid|Valid|Valid|Valid|Test|Test|Test|Test' &&

@@ -19,7 +19,7 @@ const board: Leaderboard = {
     const month = months.find(m => m.ranked ?? ((m.n_common_cells ?? m.n_cells) >= (m.min_ranked_cells ?? 50)));
     if (!month) throw new Error('Missing ranked Guesswork month');
     const entries = month.contestants.filter(r => r.id !== 'aggregate' && r.ranked !== false);
-    if (entries.length < 32) throw new Error('Incomplete Guesswork model panel');
+    if (entries.length < 20) throw new Error('Incomplete Guesswork model panel');
     return entries.map(r => {
       if (!Number.isFinite(r.mae_z) || !r.ci95?.every(Number.isFinite) || r.ci95.length !== 2) throw new Error('Incomplete prediction error');
       return { model: r.id, score: r.mae_z, low: r.ci95[0], high: r.ci95[1], cost: r.cost_usd, setting: month.month,

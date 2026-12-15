@@ -19,6 +19,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
 import { readScores, writeScores } from './lib/scores.ts';
+import { scoreValues } from './lib/score-precision.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
 import { withoutNonModels } from './lib/not-models.ts';
 import { makeResolver } from './lib/models.ts';
@@ -93,7 +94,7 @@ const finite = (v: unknown, digits = 5) => (typeof v === 'number' && Number.isFi
  * The facts a board gives about one entry beyond its score, or undefined when it gives none. `runDiffers` is true
  * for a matched row, whose date column holds the model's release, so the board's own date goes in `run`.
  */
-function infoOf(r: LeaderboardRow, resolve: ReturnType<typeof makeResolver>, runDiffers: boolean): Info | undefined {
+function infoOf(r: LeaderboardRow, resolve: ReturnType<typeof makeResolver>, runDiffers: boolean, fixed: boolean): Info | undefined {
   const i: Info = {};
   if (clean(r.submitter)) i.submitter = clean(r.submitter);
   if (clean(r.agentOrg)) i.agentOrg = clean(r.agentOrg);
@@ -106,9 +107,9 @@ function infoOf(r: LeaderboardRow, resolve: ReturnType<typeof makeResolver>, run
   if ((finite(r.trials) ?? 0) > 0) i.trials = Math.round(r.trials!);
   // an interval holds the score and has some width: a board's 0 to 0 beside a score of 130, or a low equal to its
   // high, says nothing about uncertainty and drew as a broken range
-  const low = finite(r.low);
-  const high = finite(r.high);
-  const score = finite(r.score);
+  const low = finite(r.low, fixed ? 15 : 5);
+  const high = finite(r.high, fixed ? 15 : 5);
+  const score = finite(r.score, fixed ? 15 : 5);
   const tol = Math.abs(score ?? 0) * 1e-3 + 1e-9;
   if (low !== undefined && high !== undefined && low < high && (score === undefined || (low - tol <= score && score <= high + tol))) Object.assign(i, { low, high });
   if (typeof r.open === 'boolean') i.open = r.open;
@@ -243,9 +244,11 @@ for (const f of files) {
   if (!dry && kept) {
     if (board.host) kept.host = board.host;
     else delete kept.host;
-    // and so is how it makes the headline score
-    if (board.headline) kept.headline = board.headline;
-    else delete kept.headline;
+    // A feed can change its scoring rule. Refresh that explanation only with its results.
+    if (!board.headlineFromFeed) {
+      if (board.headline) kept.headline = board.headline;
+      else delete kept.headline;
+    }
     if (board.static) kept.static = board.static;
     else delete kept.static;
     // and the other sources it reads beside the board
@@ -290,6 +293,7 @@ for (const f of files) {
   const resolve = makeResolver(aliasesOf(board));
   try {
     begin();
+    const pinned = board.archived;
     // people, random guessing and oracles are not models, so no board keeps them (scripts/lib/not-models.ts)
     const raw = withoutNonModels(await board.fetch(), board.notModels);
     {
@@ -306,14 +310,12 @@ for (const f of files) {
       if (!Number.isFinite(r.score)) continue;
       if (r.source && !board.sources?.[r.source]) throw new Error(`row source ${r.source} is not in the board's sources`);
       if (r.date) r.date = day(r.date)!;
-      const cost = typeof r.cost === 'number' && r.cost > 0 ? Number(r.cost.toPrecision(4)) : null;
+      const fixed = board.static === 'paper' && !board.sources;
+      const { score, metrics, cost } = scoreValues(r, fixed, board.exactMetrics);
       const tokens = typeof r.tokens === 'number' && r.tokens > 0 ? Math.round(r.tokens) : null;
-      // two decimals, or four for scores under 10, so a 0-to-1 board keeps 0.602 apart from 0.600
-      const score = Math.abs(r.score) < 10 ? Math.round(r.score * 1e4) / 1e4 : Math.round(r.score * 100) / 100;
-      const metrics = Object.fromEntries(Object.entries(r.metrics ?? {}).filter(([, v]) => Number.isFinite(v)).map(([k, v]) => [k, Number(v.toPrecision(5))]));
       const hit = resolve(r.model, r.date);
       // a matched row's date column holds the model's release, so the board's own date goes in info.run
-      const info = infoOf(r, resolve, !!hit);
+      const info = infoOf(r, resolve, !!hit, fixed);
       const extra: [(Metrics | null)?, Info?] = info ? [Object.keys(metrics).length ? metrics : null, info] : Object.keys(metrics).length ? [metrics] : [];
       if (!hit) {
         unmatched.add(r.model);
@@ -335,6 +337,17 @@ for (const f of files) {
     // rows read from an archived copy of a page that refused the read replace the stored ones only when the copy is
     // newer than they are (scripts/lib/wayback.ts)
     const archived = board.archived;
+    // A retired board can point directly at a fixed capture. Reading that same
+    // capture again verifies the source without overwriting the stored results.
+    // A live site's fallback sets archived during fetch and still uses the guard below.
+    if (pinned && archived === pinned && board.feed === pinned.url && kept?.archived?.url === pinned.url &&
+        kept.retrieved === pinned.date && kept.archived.date === pinned.date && !kept.failed && (rows.length || others.length)) {
+      const sameRows = (a: Row[], b: Row[]) => {
+        const keys = (items: Row[]) => items.map((r) => JSON.stringify(r)).sort();
+        return JSON.stringify(keys(a)) === JSON.stringify(keys(b.filter((r) => r[0] === board.benchmark)));
+      };
+      if (sameRows(rows, store.rows) && sameRows(others, store.others ?? [])) continue;
+    }
     if (archived && kept?.retrieved && archived.date <= kept.retrieved)
       throw new Error(`the site refused the read, and its newest Wayback Machine capture (${archived.date}) is no newer than the stored rows`);
     if (!rows.length && !others.length) throw new Error('no rows');

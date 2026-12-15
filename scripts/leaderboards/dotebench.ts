@@ -11,6 +11,7 @@ const board: Leaderboard = {
   url: "https://github.com/studio-dots-ai/doteBench#reference-results",
   feed,
   terms: "The authors apply Apache 2.0 to their documentation and visuals. Source recordings and transcripts retain their own terms. https://github.com/studio-dots-ai/doteBench#license-and-citation The feed host returns no robots.txt.",
+  aliases: { 'MiMo-Audio-Instruct': 'mimo-audio-7b-instruct' },
   async fetch() {
     const table = tables(await fetchText(feed)).find(t => t[0]?.[0]?.text === 'Candidate');
     const expected = ['Operation success', 'All success', 'SIM', 'WDTW-Dur', 'WDTW-F0'];

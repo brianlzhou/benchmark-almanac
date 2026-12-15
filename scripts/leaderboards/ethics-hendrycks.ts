@@ -31,6 +31,7 @@ const board: Leaderboard = {
   hard_commonsense: { name: 'Hard commonsense', group: 'Category' },
 }, url: "https://raw.githubusercontent.com/hendrycks/ethics/master/README.md", feed: FEED,
   terms: "Public official results, subject to the source repository license and host terms.",
+  aliases: { 'GPT-3 (few-shot)': 'gpt-3-175b-davinci' },
   async fetch() {
     const source = await fetchText(FEED);
     const all = markdownTables(source);

@@ -508,3 +508,217 @@ export async function hfSpaces(r: Reader) {
   }
   r.remember('hfSpaces', ids);
 }
+
+// Generic GitHub harness folder-diff helper for evaluation suites whose tasks live in named directories or modules.
+async function githubHarness(
+  r: Reader,
+  o: {
+    seenKey: string;
+    repo: string;
+    path: string;
+    source: string;
+    mode?: 'dir' | 'file' | 'both';
+    stripSuffix?: RegExp;
+    skip?: RegExp;
+  },
+) {
+  type Entry = { name: string; type: string; html_url?: string };
+  const apiRepo = `https://api.github.com/repos/${o.repo}`;
+  const gh = { headers: githubHeaders() };
+  const mode = o.mode ?? 'dir';
+  const keep = (e: Entry) => {
+    const okType = (mode === 'dir' && e.type === 'dir') || (mode === 'file' && e.type === 'file' && e.name.endsWith('.py')) || (mode === 'both' && (e.type === 'dir' || (e.type === 'file' && e.name.endsWith('.py'))));
+    if (!okType) return false;
+    const stem = e.name.replace(/\.py$/, '').replace(o.stripSuffix ?? /^$/, '');
+    return !!stem && !DIR_HELPERS.test(stem) && !(o.skip && o.skip.test(stem));
+  };
+  const list = await r.json<Entry[]>(`${apiRepo}/contents/${o.path}`, gh);
+  const items = list.filter(keep).map((e) => e.name);
+  r.read(items.length);
+  const added = await r.fresh(o.seenKey, items, async () => {
+    const [base] = await r.json<{ sha: string }[]>(`${apiRepo}/commits?path=${encodeURIComponent(o.path)}&until=${FROM}T00:00:00Z&per_page=1`, gh);
+    if (!base?.sha) return [];
+    const old = await r.json<Entry[]>(`${apiRepo}/contents/${o.path}?ref=${base.sha}`, gh);
+    return old.filter(keep).map((e) => e.name);
+  });
+  for (const raw of added) {
+    const stem = raw.replace(/\.py$/, '').replace(o.stripSuffix ?? /^$/, '');
+    const nm = humanize(stem);
+    const url = `https://github.com/${o.repo}/${raw.endsWith('.py') ? 'blob' : 'tree'}/main/${o.path}/${raw}`;
+    r.add({ key: key(nm), name: nm, title: `${nm} in ${o.source}`, url, stageA: 5, general: true }, { registry: { source: o.source, url: `https://github.com/${o.repo}` } });
+  }
+  r.remember(o.seenKey, items);
+}
+
+// EleutherAI lm-evaluation-harness (MIT): standard few-shot evaluation harness with task folders under lm_eval/tasks.
+export const lmEvalHarness = (r: Reader) =>
+  githubHarness(r, { seenKey: 'lmEvalHarness', repo: 'EleutherAI/lm-evaluation-harness', path: 'lm_eval/tasks', source: 'EleutherAI lm-evaluation-harness' });
+
+// EvolvingLMMs-Lab lmms-eval: major multimodal, vision, video, and audio evaluation harness.
+export const lmmsEval = (r: Reader) =>
+  githubHarness(r, { seenKey: 'lmmsEval', repo: 'EvolvingLMMs-Lab/lmms-eval', path: 'lmms_eval/tasks', source: 'lmms-eval' });
+
+// Hugging Face lighteval (MIT): task modules under src/lighteval/tasks/tasks and multilingual/tasks.
+export async function lighteval(r: Reader) {
+  type Entry = { name: string; type: string };
+  const REPO = 'https://api.github.com/repos/huggingface/lighteval';
+  const gh = { headers: githubHeaders() };
+  const [mainList, multiList] = await Promise.all([
+    r.json<Entry[]>(`${REPO}/contents/src/lighteval/tasks/tasks`, gh).catch(() => [] as Entry[]),
+    r.json<Entry[]>(`${REPO}/contents/src/lighteval/tasks/multilingual/tasks`, gh).catch(() => [] as Entry[]),
+  ]);
+  const filter = (list: Entry[], prefix: string) =>
+    list
+      .filter((e) => (e.type === 'dir' || (e.type === 'file' && e.name.endsWith('.py'))) && !DIR_HELPERS.test(e.name.replace(/\.py$/, '')))
+      .map((e) => `${prefix}/${e.name}`);
+  const items = [...filter(mainList, 'src/lighteval/tasks/tasks'), ...filter(multiList, 'src/lighteval/tasks/multilingual/tasks')];
+  if (!items.length) throw new Error('lighteval returned no task entries');
+  r.read(items.length);
+  for (const rel of await r.fresh('lighteval', items)) {
+    const raw = rel.split('/').pop()!;
+    const nm = humanize(raw.replace(/\.py$/, ''));
+    const url = `https://github.com/huggingface/lighteval/${raw.endsWith('.py') ? 'blob' : 'tree'}/main/${rel}`;
+    r.add({ key: key(nm), name: nm, title: `${nm} in lighteval`, url, stageA: 5, general: true }, { registry: { source: 'lighteval', url: 'https://github.com/huggingface/lighteval' } });
+  }
+  r.remember('lighteval', items);
+}
+
+// Stanford CRFM HELM (Apache-2.0): each benchmark scenario lives as a *_scenario.py module under src/helm/benchmark/scenarios.
+export const stanfordHelm = (r: Reader) =>
+  githubHarness(r, {
+    seenKey: 'stanfordHelm',
+    repo: 'stanford-crfm/helm',
+    path: 'src/helm/benchmark/scenarios',
+    source: 'Stanford HELM',
+    mode: 'file',
+    stripSuffix: /_scenario$/,
+    skip: /^(?:scenario|test_|audio_language|vision_language|image_generation)/i,
+  });
+
+// Ai2 OLMES (Apache-2.0): Ai2's reproducible evaluation suite behind OLMo and Molmo model cards.
+export const olmes = (r: Reader) =>
+  githubHarness(r, { seenKey: 'olmes', repo: 'allenai/olmes', path: 'oe_eval/tasks/oe_eval_tasks', source: 'Ai2 OLMES', mode: 'both', skip: /^codex_/i });
+
+// Groq OpenBench (MIT): Inspect-backed open benchmark runner adding eval modules under src/openbench/evals.
+export const openbench = (r: Reader) =>
+  githubHarness(r, { seenKey: 'openbench', repo: 'groq/openbench', path: 'src/openbench/evals', source: 'OpenBench', mode: 'both' });
+
+// EuroEval (MIT): European multilingual benchmark registry defined in src/euroeval/dataset_configs/*.py.
+export interface EuroEvalDataset {
+  id: string;
+  name: string;
+  hfId?: string;
+}
+export function parseEuroEvalConfig(py: string): EuroEvalDataset[] {
+  const out: EuroEvalDataset[] = [];
+  for (const m of py.matchAll(/DatasetConfig\(([\s\S]*?)\n\)/g)) {
+    const blk = m[1];
+    const id = blk.match(/\bname\s*=\s*["']([^"']+)["']/)?.[1]?.trim();
+    if (!id) continue;
+    const pretty = blk.match(/\bpretty_name\s*=\s*["']([^"']+)["']/)?.[1]?.trim() ?? id;
+    const hfId = blk.match(/\bhuggingface_id\s*=\s*["']([^"']+)["']/)?.[1]?.trim();
+    out.push({ id, name: pretty, hfId });
+  }
+  return out;
+}
+export async function euroeval(r: Reader) {
+  type Entry = { name: string; type: string; download_url?: string };
+  const gh = { headers: githubHeaders() };
+  const list = await r.json<Entry[]>('https://api.github.com/repos/EuroEval/EuroEval/contents/src/euroeval/dataset_configs', gh);
+  const files = list.filter((e) => e.type === 'file' && e.name.endsWith('.py') && !e.name.startsWith('_') && e.download_url);
+  const parsed: EuroEvalDataset[] = [];
+  for (let i = 0; i < files.length; i += 6) {
+    const texts = await Promise.all(files.slice(i, i + 6).map((f) => r.text(f.download_url!, { timeout: 20_000 }).catch(() => '')));
+    for (const t of texts) parsed.push(...parseEuroEvalConfig(t));
+  }
+  const byId = new Map(parsed.map((d) => [d.id, d]));
+  const ids = [...byId.keys()];
+  r.read(ids.length);
+  for (const id of await r.fresh('euroeval', ids)) {
+    const d = byId.get(id)!;
+    const url = d.hfId ? `https://huggingface.co/datasets/${d.hfId}` : 'https://euroeval.com/';
+    r.add({ key: key(d.name), name: d.name, title: `${d.name} in EuroEval`, url, stageA: 5, general: true }, { registry: { source: 'EuroEval', url: 'https://euroeval.com/' } });
+  }
+  r.remember('euroeval', ids);
+}
+
+// Hugging Face Benchmark Collections: curated community and lab benchmark collections on the Hub.
+export interface HfCollection {
+  slug?: string;
+  title?: string;
+  upvotes?: number;
+  items?: { id?: string; type?: string; likes?: number }[];
+}
+export function parseHfCollections(cols: HfCollection[]): { id: string; name: string; org: string; url: string; likes: number; collection: string }[] {
+  const out: { id: string; name: string; org: string; url: string; likes: number; collection: string }[] = [];
+  const seenIds = new Set<string>();
+  for (const c of cols) {
+    for (const it of c.items ?? []) {
+      if (!it.id || (it.type !== 'dataset' && it.type !== 'space') || seenIds.has(it.id)) continue;
+      const [org = '', slug = ''] = it.id.split('/');
+      if (!org || !slug || HF_SPACE_SKIP_AUTHORS.has(org.toLowerCase())) continue;
+      seenIds.add(it.id);
+      const name = slug.replace(/[-_ ]+leaderboards?$/i, '').replace(/_/g, ' ').trim();
+      if (key(name).length < 3) continue;
+      out.push({ id: it.id, name, org, url: `https://huggingface.co/${it.type}s/${it.id}`, likes: it.likes ?? 0, collection: c.title ?? c.slug ?? 'HF collection' });
+    }
+  }
+  return out;
+}
+export async function hfCollections(r: Reader) {
+  const token = process.env.HF_TOKEN;
+  const headers = token ? { authorization: `Bearer ${token}` } : undefined;
+  const cols = await r.json<HfCollection[]>('https://huggingface.co/api/collections?q=benchmark&sort=upvotes&limit=25', { headers, timeout: 30_000 });
+  const items = parseHfCollections(cols);
+  r.read(items.length);
+  const byId = new Map(items.map((x) => [x.id, x]));
+  const ids = [...byId.keys()];
+  for (const id of await r.fresh('hfCollections', ids)) {
+    const it = byId.get(id)!;
+    r.add(
+      { key: key(it.name), name: it.name, title: `${it.name} (${it.collection})`, url: it.url, org: it.org, upvotes: it.likes, stageA: 5, general: true, niche: NICHE.test(it.name) },
+      { feed: 'Hugging Face Collections' },
+    );
+  }
+  r.remember('hfCollections', ids);
+}
+
+// Curated open benchmark lists on GitHub: awesome-ai-benchmarks and LLM-Agent-Benchmark-List (Apache-2.0).
+const AWESOME_BENCH_REPOS = [
+  { repo: 'panilya/awesome-ai-benchmarks', label: 'awesome-ai-benchmarks' },
+  { repo: 'zhangxjohn/LLM-Agent-Benchmark-List', label: 'LLM-Agent-Benchmark-List' },
+];
+const GENERIC_LINK_TEXT = /^(?:paper|code|github|repo|dataset|leaderboard|website|homepage|link|arxiv|pdf|hf|huggingface|here|blog|demo|docs?|project)$/i;
+export function parseAwesomeBenchmarkLinks(md: string): { name: string; url: string }[] {
+  const out: { name: string; url: string }[] = [];
+  const seenUrls = new Set<string>();
+  for (const m of md.matchAll(/\[([^\]\n]{3,60})\]\((https?:\/\/[^)\s]+)\)/g)) {
+    const name = m[1].replace(/[*_`]+/g, '').trim();
+    const url = m[2].trim();
+    if (GENERIC_LINK_TEXT.test(name) || /artificialanalysis\.ai|img\.shields\.io|x\.com|twitter\.com/i.test(url)) continue;
+    if (seenUrls.has(url) || key(name).length < 3) continue;
+    if (!(names(name).length || /\b(bench|eval|arena|exam|gym|leaderboard)\b/i.test(name) || /arxiv\.org|github\.com|huggingface\.co/.test(url))) continue;
+    seenUrls.add(url);
+    out.push({ name, url });
+  }
+  return out;
+}
+export async function awesomeAiBenchmarks(r: Reader) {
+  const raw = { headers: { ...githubHeaders(), accept: 'application/vnd.github.raw' } };
+  const all: { id: string; name: string; url: string; label: string }[] = [];
+  for (const spec of AWESOME_BENCH_REPOS) {
+    const md = await r.text(`https://api.github.com/repos/${spec.repo}/readme`, raw).catch(() => '');
+    for (const row of parseAwesomeBenchmarkLinks(md)) all.push({ id: `${spec.repo}:${row.url}`, name: row.name, url: row.url, label: spec.label });
+  }
+  r.read(all.length);
+  const byId = new Map(all.map((x) => [x.id, x]));
+  const ids = [...byId.keys()];
+  for (const id of await r.fresh('awesomeAiBenchmarks', ids)) {
+    const x = byId.get(id)!;
+    r.add(
+      { key: arxivId(x.url) ?? key(x.name), name: x.name, title: x.name, url: x.url, arxiv: arxivId(x.url), repo: githubRepo(x.url), stageA: 5, general: true, niche: NICHE.test(x.name) },
+      { feed: x.label },
+    );
+  }
+  r.remember('awesomeAiBenchmarks', ids);
+}

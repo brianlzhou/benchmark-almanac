@@ -42,7 +42,8 @@ interface PhailConfig {
 }
 interface PhailChartModel {
   runs: number;
-  leaderboard: { value: number; low: number; high: number; margin: number } | null;
+  leaderboard?: { value: number; low: number; high: number; margin: number } | null;
+  success?: { value: number[]; low: number[]; high: number[]; margin?: number[] };
   speed: { value: number[]; low: number[]; high: number[] };
 }
 
@@ -73,15 +74,18 @@ const board: Leaderboard = {
       const label = cleanName(m.label);
       if (/teleop|human/i.test(label) || /teleop|human/i.test(m.name)) continue;
       const d = data.models[m.name];
-      if (!d?.leaderboard || !Number.isFinite(d.leaderboard.value)) continue;
-      const score = d.leaderboard.value;
-      const ciLow = Number(d.leaderboard.low.toFixed(2));
-      const ciHigh = Number(d.leaderboard.high.toFixed(2));
+      const score = d?.leaderboard?.value ?? d?.success?.value?.[at];
+      const rawLow = d?.leaderboard?.low ?? d?.success?.low?.[at];
+      const rawHigh = d?.leaderboard?.high ?? d?.success?.high?.[at];
+      if (!d || score === undefined || !Number.isFinite(score)) continue;
+      const ciLow = rawLow !== undefined && Number.isFinite(rawLow) ? Number(rawLow.toFixed(2)) : undefined;
+      const ciHigh = rawHigh !== undefined && Number.isFinite(rawHigh) ? Number(rawHigh.toFixed(2)) : undefined;
       rows.push({
         model: label,
         score,
+        ...(ciLow !== undefined && ciHigh !== undefined && ciLow < ciHigh ? { low: ciLow, high: ciHigh } : {}),
         metrics: {
-          ...(ciLow < ciHigh ? { ciLow, ciHigh } : {}),
+          ...(ciLow !== undefined && ciHigh !== undefined && ciLow < ciHigh ? { ciLow, ciHigh } : {}),
           speed: d.speed.value[at],
           speedLow: d.speed.low[at],
           speedHigh: d.speed.high[at],

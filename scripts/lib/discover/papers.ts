@@ -697,3 +697,78 @@ export async function openreview(r: Reader) {
   }
   r.remember('openreview', ids);
 }
+
+// alphaXiv public v3 feed (robots.txt allows /): surfaces trending, upvoted, and discussed arXiv papers with
+// community votes, author organizations, and linked GitHub repositories.
+export interface AlphaxivPaper {
+  universal_paper_id?: string;
+  title?: string;
+  abstract?: string;
+  first_publication_date?: string;
+  publication_date?: string;
+  github_url?: string | null;
+  github_stars?: number | null;
+  organization_info?: { name?: string }[] | null;
+  metrics?: { public_total_votes?: number; total_votes?: number } | null;
+  withdrawn?: boolean;
+}
+export function parseAlphaxivFeed(papers: AlphaxivPaper[]): {
+  arxiv: string;
+  title: string;
+  abstract: string;
+  date: string;
+  votes: number;
+  repo?: string;
+  stars?: number;
+  org?: string;
+}[] {
+  const out: { arxiv: string; title: string; abstract: string; date: string; votes: number; repo?: string; stars?: number; org?: string }[] = [];
+  const seenIds = new Set<string>();
+  for (const p of papers) {
+    const arxiv = p.universal_paper_id?.trim() ?? '';
+    const title = (p.title ?? '').replace(/\s+/g, ' ').trim();
+    if (!arxiv || !title || p.withdrawn || seenIds.has(arxiv)) continue;
+    seenIds.add(arxiv);
+    const abstract = (p.abstract ?? '').replace(/\s+/g, ' ').trim();
+    const date = (p.first_publication_date ?? p.publication_date ?? '').slice(0, 10);
+    const votes = p.metrics?.public_total_votes ?? p.metrics?.total_votes ?? 0;
+    const repo = githubRepo(p.github_url ?? '') ?? githubRepo((abstract.match(/https?:\/\/github\.com\/[\w.-]+\/[\w.-]+/) ?? [])[0]?.replace(/[.)]+$/, '') ?? '');
+    const org = (p.organization_info ?? []).map((o) => o.name?.trim()).find(Boolean);
+    out.push({ arxiv, title, abstract, date, votes, repo, stars: p.github_stars ?? undefined, org });
+  }
+  return out;
+}
+export async function alphaxiv(r: Reader) {
+  const urls = [
+    'https://api.alphaxiv.org/papers/v3/feed?sort=Hot&interval=7+Days&pageNum=0&pageSize=100',
+    'https://api.alphaxiv.org/papers/v3/feed?sort=Likes&interval=7+Days&pageNum=0&pageSize=100',
+  ];
+  const pages = await Promise.all(urls.map((u) => r.json<{ papers?: AlphaxivPaper[] }>(u, { timeout: 30_000 }).catch(() => ({ papers: [] as AlphaxivPaper[] }))));
+  const parsed = parseAlphaxivFeed(pages.flatMap((p) => p.papers ?? []));
+  r.read(parsed.length);
+  for (const p of parsed) {
+    noteAudit({ key: `https://arxiv.org/abs/${p.arxiv}`, title: p.title, text: p.abstract, url: `https://arxiv.org/abs/${p.arxiv}`, source: 'alphaXiv', date: p.date });
+    const hasLink = !!(p.repo || ARTIFACT_LINK.test(p.abstract));
+    const a = hfPaperStageA(p.title, p.abstract, p.votes, hasLink);
+    if (a < 5) continue;
+    const name = paperName(p.title, p.abstract);
+    r.add(
+      {
+        key: p.arxiv,
+        name,
+        introduced: name !== p.title,
+        title: p.title,
+        url: `https://www.alphaxiv.org/abs/${p.arxiv}`,
+        arxiv: p.arxiv,
+        org: p.org,
+        repo: p.repo,
+        upvotes: p.votes,
+        stars: p.stars,
+        stageA: a,
+        general: WIDE_GENERAL.test(`${p.title} ${p.abstract}`),
+        niche: NICHE.test(`${p.title} ${p.abstract}`),
+      },
+      { feed: 'alphaXiv' },
+    );
+  }
+}

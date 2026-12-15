@@ -7,7 +7,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 
-const feed = 'https://joelniklaus-harness-leaderboard.hf.space/api/index';
+const feed = 'https://harness-hub-harness-leaderboard.hf.space/api/index';
 type Stats = { overall: number, overall_ci: number[], macro: number, ci: number[], complete: boolean,
   n_trials: number, n_scored: number, n_infra: number, cost_per_trial: number, tokens_per_trial: number,
   calls_per_trial: number, agent_s_per_trial: number, pass_any3: number, pass_all3: number,
@@ -16,8 +16,8 @@ type Index = { leaderboard: Record<string, { stages: { full: { efforts: Record<s
   config: { models: Record<string, { display: string }>, harnesses: Record<string, { display: string, vendor: string }>,
     benchmarks: Record<string, { display: string }>, attempts: { full: number } } };
 const board: Leaderboard = {
-  benchmark: 'harness-leaderboard', url: 'https://huggingface.co/spaces/joelniklaus/harness-leaderboard', feed,
-  terms: 'The Hugging Face Space declares Apache 2.0. https://huggingface.co/spaces/joelniklaus/harness-leaderboard/blob/main/README.md',
+  benchmark: 'harness-leaderboard', url: 'https://huggingface.co/spaces/harness-hub/harness-leaderboard', feed,
+  terms: 'The Hugging Face Space declares Apache 2.0. https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md',
   harnesses: 'system',
   stats: {
     overallIndex: { name: 'Overall index', unit: 'index', better: 'higher', note: 'The board’s default ranking, which combines the resolve rate with cost.' },

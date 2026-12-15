@@ -1,0 +1,266 @@
+import { createHash } from 'node:crypto';
+import { publishedArxiv, publishedRows } from '../lib/boards/published-arxiv.ts';
+import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import type { Leaderboard } from './types.ts';
+
+// Include the model list, protocol notes and captions in the source check.
+const source: Parameters<typeof publishedArxiv>[0] = {
+  benchmark: 'marvel-avr',
+  paper: '2404.13591',
+  terms:
+    'Results from Table 2, Table 3, Table 4, Table 5, Table 6, Table 7, Table 10, Table 8, Table 9 of arXiv:2404.13591. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Tables 2 and 7 give AVR question accuracy for MARVEL. The authors exclude Gemini refusals on 7% of cases in Table 2. Tables 3 to 6 and 8 to 10 report pattern, perception, input and prompt comparisons.',
+  aliases: {
+    'LLaVA-1.5 (Vicuna-13B)': 'llava-v1-5-13b',
+    'BLIP-2 (FlanT5 XXL -11B)': 'blip2-flan-t5-xxl',
+    'Gemini Pro Vision': 'gemini-1-0-pro-vision',
+  },
+  parts: {
+    temporalMovement: { name: 'Temporal Movement', unit: '%', better: 'higher', group: 'Pattern' },
+    spatialRelationship: { name: 'Spatial Relationship', unit: '%', better: 'higher', group: 'Pattern' },
+    quantities: { name: 'Quantities', unit: '%', better: 'higher', group: 'Pattern' },
+    mathematical: { name: 'Mathematical', unit: '%', better: 'higher', group: 'Pattern' },
+    '2DGeometry': { name: '2D-Geometry', unit: '%', better: 'higher', group: 'Pattern' },
+    '3DGeometry': { name: '3D-Geometry', unit: '%', better: 'higher', group: 'Pattern' },
+    sequence: { name: 'Sequence', unit: '%', better: 'higher', group: 'Task format' },
+    twoRow: { name: 'Two-row', unit: '%', better: 'higher', group: 'Task format' },
+    matrix: { name: 'Matrix', unit: '%', better: 'higher', group: 'Task format' },
+    group: { name: 'Group', unit: '%', better: 'higher', group: 'Task format' },
+    reassembling: { name: 'Reassembling', unit: '%', better: 'higher', group: 'Task format' },
+  },
+  stats: {
+    fineGrainedPerception: { name: 'Fine-grained perception', unit: '%', better: 'higher' },
+    allCoarsePerception: { name: 'All coarse perception', unit: '%', better: 'higher' },
+    allPerception: { name: 'All perception', unit: '%', better: 'higher' },
+    allPerceptionAndAVR: { name: 'All perception and AVR', unit: '%', better: 'higher' },
+    location: { name: 'Location', unit: '%', better: 'higher' },
+    color: { name: 'Color', unit: '%', better: 'higher' },
+    shape: { name: 'Shape', unit: '%', better: 'higher' },
+    quantity: { name: 'Quantity', unit: '%', better: 'higher' },
+    comparison: { name: 'Comparison', unit: '%', better: 'higher' },
+    aVROn95Puzzles: { name: 'AVR on 95 puzzles', unit: '%', better: 'higher' },
+    aVRWithTextOn95Puzzles: { name: 'AVR with text on 95 puzzles', unit: '%', better: 'higher' },
+    oneShotAblationSamePattern: { name: 'One-shot ablation, same pattern', unit: '%', better: 'higher' },
+    oneShotAblationOtherPattern: { name: 'One-shot ablation, other pattern', unit: '%', better: 'higher' },
+    twoShotAblationSequence: { name: 'Two-shot ablation, sequence', unit: '%', better: 'higher' },
+    twoShotAblationMixedFormats: { name: 'Two-shot ablation, mixed formats', unit: '%', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'S5.T2',
+      digest: 'a0502b6e29bc782d0804',
+      rows: [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      model: 1,
+      score: 2,
+      figureDigest: 'dd4025c451ec58315d6d',
+      names: {
+        '3': 'Qwen-VL (7B)',
+        '4': 'Fuyu-8B',
+        '5': 'BLIP-2 (FlanT5 XXL -11B)',
+        '6': 'InstructBLIP (Vicuna-13B)',
+        '7': 'LLaVA-1.5 (Vicuna-13B)',
+        '8': 'GPT-4V',
+        '9': 'Gemini Pro Vision',
+        '10': 'Claude 3 Sonnet',
+        '11': 'Claude 3 Opus',
+      },
+      setting: 'Zero-shot',
+      settings: { '9': 'Zero-shot, refusals excluded' },
+      weightRows: { '3': true, '4': true, '5': true, '6': true, '7': true, '8': false, '9': false, '10': false, '11': false },
+      parameterCounts: { '3': 7, '4': 8 },
+      metrics: { fineGrainedPerception: 3, allCoarsePerception: 4, allPerception: 5, allPerceptionAndAVR: 6 },
+      supplements: [
+        {
+          anchor: 'A2.T3',
+          digest: '168ac505480f0839775c',
+          rows: [2, 3, 4, 5, 6, 7, 8, 9, 10],
+          model: 1,
+          metrics: {
+            temporalMovement: 2,
+            spatialRelationship: 3,
+            quantities: 4,
+            mathematical: 5,
+            '2DGeometry': 6,
+            '3DGeometry': 7,
+          },
+          transpose: true,
+          labels: {
+            'Qwen-VL (7B)': 'Qwen-VL',
+            'Fuyu (8B)': 'Fuyu †',
+            'BLIP-2 (FlanT5 XXL -11B)': 'Blip-2 †',
+            'InstructBLIP (Vicuna-13B)': 'InstructBLIP †',
+            'LLaVA-1.5 (Vicuna-13B)': 'LLaVA-1.5',
+            'GPT-4V': 'GPT-4V',
+            'Gemini-pro-vision *': 'Gemini †',
+            'Claude3 (Sonnet)': 'Claude3 (Sonnet) †',
+            'Claude3 (Opus)': 'Claude3 (Opus)',
+          },
+          figureDigest: 'bac2ee8d6bfb25536a66',
+        },
+        {
+          anchor: 'A2.T4',
+          digest: '75c54970eb497bde7d19',
+          rows: [2, 3, 4, 5, 6, 7, 8, 9, 10],
+          model: 1,
+          metrics: { sequence: 2, twoRow: 3, matrix: 4, group: 5, reassembling: 6 },
+          transpose: true,
+          labels: {
+            'Qwen-VL (7B)': 'Qwen-VL',
+            'Fuyu (8B)': 'Fuyu †',
+            'BLIP-2 (FlanT5 XXL -11B)': 'Blip-2 †',
+            'InstructBLIP (Vicuna-13B)': 'InstructBLIP †',
+            'LLaVA-1.5 (Vicuna-13B)': 'LLaVA-1.5',
+            'GPT-4V': 'GPT-4V',
+            'Gemini-pro-vision *': 'Gemini †',
+            'Claude3 (Sonnet)': 'Claude3 (Sonnet) †',
+            'Claude3 (Opus)': 'Claude3 (Opus)',
+          },
+          figureDigest: 'c4b16af5a0f63343b229',
+        },
+        {
+          anchor: 'A3.T5',
+          digest: '362f7c35ef1a05015ad2',
+          rows: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+          model: 0,
+          metrics: { location: 1, color: 2, shape: 3, quantity: 4, comparison: 5 },
+          transpose: true,
+          labels: {
+            'Qwen-VL (7B)': 'Qwen-VL',
+            'Fuyu (8B)': 'Fuyu',
+            'BLIP-2 (FlanT5 XXL -11B)': 'Blip2',
+            'InstructBLIP (Vicuna-13B)': 'InstructBLIP',
+            'LLaVA-1.5 (Vicuna-13B)': 'LLaVA-1.5',
+            'GPT-4V': 'GPT-4V',
+            'Gemini-pro-vision *': 'Gemini',
+            'Claude3 (Sonnet)': 'Claude3 (Sonnet)*',
+            'Claude3 (Opus)': 'Claude3 (Opus)',
+          },
+          figureDigest: '80a696419e0faa7bc932',
+        },
+        {
+          anchor: 'A4.T6',
+          digest: '8dcaa25538b0c1ff3cc8',
+          rows: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+          model: 1,
+          metrics: { aVROn95Puzzles: 2, aVRWithTextOn95Puzzles: 3 },
+          transpose: true,
+          labels: {
+            'Qwen-VL (7B)': 'Qwen-VL',
+            'Fuyu (8B)': 'Fuyu',
+            'BLIP-2 (FlanT5 XXL -11B)': 'Blip-2',
+            'InstructBLIP (Vicuna-13B)': 'InstructBLIP',
+            'LLaVA-1.5 (Vicuna-13B)': 'LLaVA-1.5',
+            'GPT-4V': 'GPT-4V',
+            'Gemini-pro-vision *': 'Gemini',
+            'Claude3 (Sonnet)': 'Claude3 (Sonnet)',
+            'Claude3 (Opus)': 'Claude3 (Opus)',
+          },
+          figureDigest: '52d4885fa948cd92f065',
+        },
+      ],
+    },
+    {
+      anchor: 'A5.T7',
+      digest: '2373c0b6e5373c06e330',
+      rows: [1, 2, 3, 4],
+      model: 0,
+      score: 2,
+      figureDigest: 'be5a449bc6012e40e8c1',
+      names: { '1': 'Gemini Pro Vision', '2': 'GPT-4V', '3': 'Claude 3 Sonnet', '4': 'Claude 3 Opus' },
+      setting: 'One-shot, chain of thought',
+      openWeights: false,
+      supplements: [
+        {
+          anchor: 'A5.T10',
+          digest: '8a5ae6851029ff4135c7',
+          rows: [1, 2, 3, 4],
+          model: 1,
+          metrics: {
+            temporalMovement: 2,
+            spatialRelationship: 3,
+            quantities: 4,
+            mathematical: 5,
+            '2DGeometry': 6,
+            '3DGeometry': 7,
+          },
+          transpose: true,
+          labels: {
+            Gemini: 'Gemini',
+            'GPT-4V': 'GPT-4V',
+            'Claude3 (sonnet)': 'Claude3 (Sonnet)',
+            'Claude3 (Opus)': 'Claude3 (Opus)',
+          },
+          figureDigest: '70d95e9bd2b317c2beda',
+        },
+        {
+          anchor: 'A5.T8',
+          digest: 'f2a083cedcd1f534c78b',
+          rows: [1, 2, 3, 4],
+          model: 0,
+          metrics: { oneShotAblationSamePattern: 1, oneShotAblationOtherPattern: 2 },
+          figureDigest: '3b4317da8edb2f45543a',
+        },
+      ],
+    },
+    {
+      anchor: 'A5.T7',
+      digest: '2373c0b6e5373c06e330',
+      rows: [1, 2, 3, 4],
+      model: 0,
+      score: 3,
+      figureDigest: 'be5a449bc6012e40e8c1',
+      names: { '1': 'Gemini Pro Vision', '2': 'GPT-4V', '3': 'Claude 3 Sonnet', '4': 'Claude 3 Opus' },
+      setting: 'Two-shot, chain of thought',
+      openWeights: false,
+      supplements: [
+        {
+          anchor: 'A5.T10',
+          digest: '8a5ae6851029ff4135c7',
+          rows: [5, 6, 7, 8],
+          model: 1,
+          metrics: {
+            temporalMovement: 2,
+            spatialRelationship: 3,
+            quantities: 4,
+            mathematical: 5,
+            '2DGeometry': 6,
+            '3DGeometry': 7,
+          },
+          transpose: true,
+          labels: {
+            Gemini: 'Gemini',
+            'GPT-4V': 'GPT-4V',
+            'Claude3 (sonnet)': 'Claude3 (Sonnet)',
+            'Claude3 (Opus)': 'Claude3 (Opus)',
+          },
+          figureDigest: '70d95e9bd2b317c2beda',
+        },
+        {
+          anchor: 'A5.T9',
+          digest: '91e7187aec24e41efe70',
+          rows: [1, 2, 3, 4],
+          model: 0,
+          metrics: { twoShotAblationSequence: 1, twoShotAblationMixedFormats: 2 },
+          figureDigest: '848217617d00a1270502',
+        },
+      ],
+    },
+  ],
+};
+const paper = publishedArxiv(source);
+const board: Leaderboard = {
+  ...paper,
+  async fetch() {
+    const html = await paperHtml(paper.feed);
+    if (
+      createHash('sha256').update(html).digest('hex') !== '36a640f3b26a09902f26c8515ba2a4d1411170b006c1332a14a49c8b65f77c31'
+    )
+      throw Error('The paper changed. Review the model labels, settings and results.');
+    const rows = publishedRows(html, source.blocks);
+    if (rows.length !== 17) throw Error('Unexpected paper row count');
+
+    return rows;
+  },
+};
+export default board;

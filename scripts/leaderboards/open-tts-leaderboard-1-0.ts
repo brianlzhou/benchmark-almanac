@@ -31,9 +31,9 @@ export function ttsRelease(benchmark:string,version:string,langCount:number,data
      board.parts={};
      for(const clone of [false,true]){
        if(rows.length) await new Promise(resolve=>setTimeout(resolve,1100));
-       // The callback takes every input in order. On 2026-11-23 the Space added an eighth, "Highlight models", and a
-       // call without it ends in an error event, so this sends it empty.
-       const res=await fetch(feed,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({data:[version,'',35.3,46,languages.slice(0,langCount),datasets.slice(0,datasetCount),clone,[]]}),signal:AbortSignal.timeout(60000)});
+       // The callback takes every input in order. On 2026-11-23 the Space added an eighth ("Highlight models") and in
+       // Dec 2026 added sample_seed (State, 0) and category ("all") while lowering the top_n slider max from 46 to 45.
+       const res=await fetch(feed,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({data:[version,'',35.3,45,languages.slice(0,langCount),datasets.slice(0,datasetCount),clone,[],0,'all']}),signal:AbortSignal.timeout(60000)});
        if(!res.ok) throw new Error('TTS table callback failed: '+res.status);
        const {event_id}=await res.json();
        if(!/^[a-f\d]+$/.test(event_id)) throw new Error('Missing TTS event');
@@ -55,8 +55,8 @@ export function ttsRelease(benchmark:string,version:string,langCount:number,data
            if(typeof r[i]==='number' && k!=='Rank' && ![score,size].includes(i)) metrics[key]=r[i] as number;
          });
          metrics.languagesScored=parseInt(String(r[coverage]));
-         // the Space marks recently added models with a "NEW" badge inside the model cell, before any footnote mark
-         rows.push({model:text(String(r[model])).replace(/\s+NEW(?=\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]*$)/,''),score:r[score] as number,setting:clone?'Voice cloning':'Without voice cloning',
+         // the Space marks recently added or Pareto-frontier models with badges and trailing superscript footnote marks
+         rows.push({model:text(String(r[model])).replace(/(?:\s+(?:NEW|PARETO))+(?=\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]*$)/g,'').replace(/\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]+$/,'').trim(),score:r[score] as number,setting:clone?'Voice cloning':'Without voice cloning',
            link:String(r[model]).match(/href="([^"]+)"/)?.[1],params:typeof r[size]==='number'?r[size] as number:undefined,
            license:text(String(r[license]??'')),metrics});
        }

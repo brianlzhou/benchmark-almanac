@@ -29,7 +29,16 @@ board.fetch = async () => (await readRows()).map(r => {
   return ambiguous ? {...r, model: `${r.model} (snapshot unspecified)`} : r;
 });
 
-export default withOpenVlm(board, {
+const combined = withOpenVlm(board, {
   label: 'AI2D',
   pick: (e) => e.AI2D?.Overall,
 });
+
+// The registry gives these two OpenCompass labels one model ID. Keep the published
+// CoT suffix as a setting. The plain label makes no claim about the prompting mode.
+const readCombined = combined.fetch.bind(combined);
+combined.fetch = async () => (await readCombined()).map((r) => {
+  if (r.source !== 'opencompass' || !/^InternVL2-8B-MPO-CoT$/i.test(r.model) || r.setting === 'CoT') return r;
+  return { ...r, setting: r.setting ? r.setting + ' / CoT' : 'CoT' };
+});
+export default combined;

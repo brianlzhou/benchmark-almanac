@@ -1,0 +1,55 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'muma-tom',
+  paper: '2408.12574',
+  terms: 'Results from Table 3 of arXiv:2408.12574. The paper lists CC BY 4.0.',
+  headline:
+    'Table 3 reports accuracy over all MuMA-ToM questions. Models that accept video received the full videos, and the others every twentieth frame. SimToM, BIP-ALM and both LIMP configurations report the results of complete systems. SimToM combines Gemini 1.5 Pro visual extraction with GPT-4o.',
+  parts: {
+    beliefInference: { name: 'Belief inference', unit: '%', better: 'higher', group: 'Question type' },
+    socialGoalInference: { name: 'Social goal inference', unit: '%', better: 'higher', group: 'Question type' },
+    beliefOfGoalInference: { name: 'Belief of goal inference', unit: '%', better: 'higher', group: 'Question type' },
+  },
+  blocks: [
+    {
+      anchor: 'Sx9.T3',
+      digest: 'a32b7632a949e98541f8',
+      rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+      model: 0,
+      score: 4,
+      figureDigest: 'b03e808a3dd9c3cb0a0f',
+      parameterCounts: { 1: 34, 2: 34, 3: 13, 4: 13, 11: 8, 12: 8, 13: 26, 14: 26, 15: 7, 16: 7, 17: 7 },
+      names: {
+        '2': 'Llava 1.6 34B',
+        '4': 'Llava 1.6 13B',
+        '6': 'Gemini 1.5 Flash (snapshot unspecified)',
+        '8': 'Gemini 1.5 Pro (snapshot unspecified)',
+        '10': 'GPT-4o (snapshot unspecified)',
+        '12': 'InternVL 2 8B',
+        '14': 'InternVL 2 26B',
+        '16': 'VideoLlama 2 7B',
+      },
+      settings: {
+        '1': 'Direct answer',
+        '2': 'Chain of thought',
+        '3': 'Direct answer',
+        '4': 'Chain of thought',
+        '5': 'Direct answer',
+        '6': 'Chain of thought',
+        '7': 'Direct answer',
+        '8': 'Chain of thought',
+        '9': 'Direct answer',
+        '10': 'Chain of thought',
+        '11': 'Direct answer',
+        '12': 'Chain of thought',
+        '13': 'Direct answer',
+        '14': 'Chain of thought',
+        '15': 'Direct answer',
+        '16': 'Chain of thought',
+        '17': 'Direct answer',
+      },
+      metrics: { beliefInference: 1, socialGoalInference: 2, beliefOfGoalInference: 3 },
+    },
+  ],
+});

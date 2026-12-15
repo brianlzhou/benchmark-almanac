@@ -8,6 +8,19 @@ const board: Leaderboard = {
   url: 'https://www.kaggle.com/benchmarks/alfaxadeyembe/socrates',
   feed: kaggleFeed('alfaxadeyembe', 'socrates'),
   terms: KAGGLE_TERMS,
-  fetch: () => kaggleRows('alfaxadeyembe', 'socrates', "(Overall)", 1),
+  parts: {
+    "socratesSocialCueInterpretation": "Social Cue Interpretation",
+    "socratesNegotiationAndCommonGround": "Negotiation and Common Ground",
+    "socratesTheoryOfMind": "Theory of Mind",
+    "socratesSocialRisk": "Social Risk",
+    "socratesCooperation": "Cooperation",
+  },
+  fetch: () => kaggleRows('alfaxadeyembe', 'socrates', "(Overall)", 1, {
+    "socratesSocialCueInterpretation": { task: "SOCRATES Social Cue Interpretation", scale: 1 },
+    "socratesNegotiationAndCommonGround": { task: "SOCRATES Negotiation and Common Ground", scale: 1 },
+    "socratesTheoryOfMind": { task: "SOCRATES Theory of Mind", scale: 1 },
+    "socratesSocialRisk": { task: "SOCRATES Social Risk", scale: 1 },
+    "socratesCooperation": { task: "SOCRATES Cooperation", scale: 1 },
+  }),
 };
 export default board;

@@ -1,0 +1,106 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'aesthetic-4k',
+  paper: '2503.18352',
+  terms:
+    'Results from Table 4, Table 3, Table 7, Table 8, Table 6 of arXiv:2503.18352. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'The GLCM score measures texture richness. Tables 3 and 4 evaluate all 2,781 examples in Aesthetic-Eval at 2048 × 2048. Tables 6 to 8 report a 195-image subset at 4096 × 4096. The subset appears only as secondary metrics.',
+  stats: {
+    compressionRatio: { name: 'Compression ratio', unit: 'score', better: 'lower' },
+    fID: { name: 'FID', unit: 'score', better: 'lower' },
+    cLIPScore: { name: 'CLIPScore', unit: 'score', better: 'higher' },
+    aesthetics: { name: 'Aesthetics', unit: 'score', better: 'higher' },
+    '4KSubsetCLIPScore': { name: '4K subset · CLIPScore', unit: 'score', better: 'higher' },
+    '4KSubsetAesthetics': { name: '4K subset · Aesthetics', unit: 'score', better: 'higher' },
+    '4KSubsetGLCMScore': { name: '4K subset · GLCM score', unit: 'score', better: 'higher' },
+    '4KSubsetCompressionRatio': { name: '4K subset · Compression ratio', unit: 'score', better: 'lower' },
+  },
+  blocks: [
+    {
+      anchor: 'S4.T4',
+      digest: '909bf0b68828b3f30ee3',
+      rows: [1, 2],
+      model: 0,
+      score: 1,
+      figureDigest: 'feafb1a94f50c3dd199b',
+      metrics: { compressionRatio: 2 },
+      supplements: [
+        {
+          anchor: 'S4.T3',
+          digest: '050557a8ae47de2c2074',
+          rows: [1, 2],
+          model: 0,
+          metrics: { fID: 1, cLIPScore: 2, aesthetics: 3 },
+          figureDigest: 'c63c7cb703174e8a82dc',
+        },
+        {
+          anchor: 'S4.T7',
+          digest: '58ae20f383540f7b7aed',
+          rows: [1, 3],
+          model: 0,
+          metrics: { '4KSubsetCLIPScore': 1, '4KSubsetAesthetics': 2 },
+          labels: { 'SD3-F16@2048': 'SD3-F16@4096', 'SD3-F16-WLF@2048': 'SD3-F16-WLF@4096' },
+          figureDigest: '1d46ec39b6148e6347bc',
+        },
+        {
+          anchor: 'S4.T8',
+          digest: 'd9bcadf00f455d3fee12',
+          rows: [1, 3],
+          model: 0,
+          metrics: { '4KSubsetGLCMScore': 1, '4KSubsetCompressionRatio': 2 },
+          labels: { 'SD3-F16@2048': 'SD3-F16@4096', 'SD3-F16-WLF@2048': 'SD3-F16-WLF@4096' },
+          figureDigest: 'ef9eb0663b0a1914865a',
+        },
+      ],
+    },
+    {
+      anchor: 'S4.T4',
+      digest: '909bf0b68828b3f30ee3',
+      rows: [3],
+      model: 0,
+      score: 1,
+      figureDigest: 'feafb1a94f50c3dd199b',
+      metrics: { compressionRatio: 2 },
+      supplements: [
+        {
+          anchor: 'S4.T3',
+          digest: '050557a8ae47de2c2074',
+          rows: [3],
+          model: 0,
+          metrics: { fID: 1, cLIPScore: 2, aesthetics: 3 },
+          figureDigest: 'c63c7cb703174e8a82dc',
+        },
+        {
+          anchor: 'S4.T6',
+          digest: '992a24e20dbca15a6a1e',
+          rows: [4],
+          model: 1,
+          metrics: { '4KSubsetCLIPScore': 2, '4KSubsetAesthetics': 3 },
+          labels: { 'Flux-F16@2048': 'Flux-F16@4096' },
+          figureDigest: 'b3349540151e7917e2e2',
+        },
+      ],
+    },
+    {
+      anchor: 'S4.T4',
+      digest: '909bf0b68828b3f30ee3',
+      rows: [4],
+      model: 0,
+      score: 1,
+      figureDigest: 'feafb1a94f50c3dd199b',
+      metrics: { compressionRatio: 2 },
+      supplements: [
+        {
+          anchor: 'S4.T3',
+          digest: '050557a8ae47de2c2074',
+          rows: [4],
+          model: 0,
+          metrics: { fID: 1, cLIPScore: 2, aesthetics: 3 },
+          figureDigest: 'c63c7cb703174e8a82dc',
+        },
+      ],
+    },
+  ],
+});

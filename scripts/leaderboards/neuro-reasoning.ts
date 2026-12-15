@@ -9,6 +9,7 @@ const feed = 'https://raw.githubusercontent.com/Dwin2/neuro-reasoning/HEAD/docs/
 const board: Leaderboard = {
   benchmark: 'neuro-reasoning', url: 'https://github.com/Dwin2/neuro-reasoning/blob/HEAD/docs/RESULTS.md', feed,
   terms: 'The author publishes the results on GitHub under https://docs.github.com/en/site-policy/github-terms/github-terms-of-service.',
+  aliases: { 'Llama-3.2-3B-Instruct': 'llama-3-2-3b', 'Qwen2.5-0.5B-Instruct': 'qwen2-5-0-5b', 'Qwen2.5-1.5B-Instruct': 'qwen2-5-1-5b' },
   parts: { filter_design: 'Filter design', power: 'Power', split_hygiene: 'Split hygiene', epoch_rejection: 'Epoch rejection', pipeline_order: 'Pipeline order' },
   stats: { formatOK: { name: 'Format OK', unit: '%', better: 'higher' } },
   async fetch() {

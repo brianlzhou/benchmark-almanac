@@ -7,7 +7,7 @@ const BOARD: DaBoard = { arenaType: 'agents', category: 'agon_code_video' };
 
 const board: Leaderboard = {
   benchmark: 'designarena-code-to-video',
-  url: 'https://www.designarena.ai/leaderboard?section=art&board=agon_code_video',
+  url: 'https://intelligence.ai/leaderboard/code/code-to-video',
   feed: daFeed(BOARD),
   terms: DA_TERMS,
   aliases: DA_ALIASES,

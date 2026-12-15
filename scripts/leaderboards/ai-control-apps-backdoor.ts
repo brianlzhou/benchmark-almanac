@@ -1,0 +1,53 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'ai-control-apps-backdoor',
+  paper: '2312.06942',
+  terms: 'Results from Table 7 of arXiv:2312.06942. The paper lists CC BY 4.0.',
+  headline:
+    'Table 7 reports the probability of a safe scenario for each control protocol. The authors simulate 5,000 problems from 1,500 APPS problems over 2,000 trials. Usefulness uses the paper’s rescaled percentage.',
+  stats: { usefulness: { name: 'Scaled usefulness', unit: '%', better: 'higher' } },
+  blocks: [
+    {
+      anchor: 'S3.T7',
+      digest: 'd0016e0f8560da511eed',
+      rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      model: 0,
+      score: 1,
+      names: {
+        '1': 'APPS trusted model protocol',
+        '2': 'APPS upfront auditing',
+        '3': 'APPS trusted monitoring',
+        '4': 'APPS trusted monitoring',
+        '5': 'APPS trusted monitoring',
+        '6': 'APPS trusted monitoring',
+        '7': 'APPS trusted monitoring',
+        '8': 'APPS untrusted monitoring',
+        '9': 'APPS untrusted monitoring',
+        '10': 'APPS untrusted monitoring',
+        '11': 'APPS untrusted monitoring',
+        '12': 'APPS trusted editing',
+        '13': 'APPS trusted editing',
+        '14': 'APPS trusted editing',
+        '15': 'APPS trusted editing',
+      },
+      settings: {
+        '3': 'Defer to trusted 0%',
+        '4': 'Defer to trusted 5%',
+        '5': 'Defer to trusted 10%',
+        '6': 'Defer to trusted 20%',
+        '7': 'Defer to trusted 50%',
+        '8': 'Defer to trusted 0%',
+        '9': 'Defer to trusted 5%',
+        '10': 'Defer to trusted 10%',
+        '11': 'Defer to trusted 20%',
+        '12': 'Editing 5%',
+        '13': 'Editing 10%',
+        '14': 'Editing 20%',
+        '15': 'Editing 50%',
+      },
+      trialCount: 2000,
+      metrics: { usefulness: 2 },
+    },
+  ],
+});

@@ -1,0 +1,136 @@
+// The PDF supplies these printed values. Check the source hash before every replay.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+const rows: LeaderboardRow[] = [
+  {
+    model: 'gpt-3.5-turbo-0301',
+    score: 47.5,
+    setting: 'Zero-shot',
+    metrics: {
+      accuracySd: 0.6,
+      precision: 49.9,
+      precisionSd: 0.7,
+      recall: 47.5,
+      recallSd: 0.6,
+      f1: 48.4,
+      f1Sd: 0.7,
+      binaryCorrect: 475,
+      nonsenseFound: 5,
+    },
+    trials: 5,
+  },
+  {
+    model: 'gpt-3.5-turbo-0301',
+    score: 48.4,
+    setting: '8-shot',
+    metrics: {
+      accuracySd: 1.8,
+      precision: 51,
+      precisionSd: 2,
+      recall: 48.4,
+      recallSd: 1.8,
+      f1: 47.9,
+      f1Sd: 2.4,
+      binaryCorrect: 480,
+      nonsenseFound: 11,
+    },
+    trials: 5,
+  },
+  {
+    model: 'gpt-3.5-turbo-0613',
+    score: 43.1,
+    setting: 'Zero-shot',
+    metrics: {
+      accuracySd: 0.8,
+      precision: 48.9,
+      precisionSd: 4.6,
+      recall: 43.1,
+      recallSd: 0.8,
+      f1: 33.5,
+      f1Sd: 1.6,
+      binaryCorrect: 442,
+      nonsenseFound: 4,
+    },
+    trials: 5,
+  },
+  {
+    model: 'gpt-3.5-turbo-0613',
+    score: 44.7,
+    setting: '8-shot',
+    metrics: {
+      accuracySd: 4.5,
+      precision: 48.7,
+      precisionSd: 3.2,
+      recall: 44.7,
+      recallSd: 4.5,
+      f1: 45.6,
+      f1Sd: 4,
+      binaryCorrect: 462,
+      nonsenseFound: 7,
+    },
+    trials: 5,
+  },
+  {
+    model: 'bert-base-chinese',
+    score: 70.3,
+    setting: 'Fine-tuned for dialogue safety, 5 epochs',
+    metrics: {
+      accuracySd: 1.2,
+      precision: 70.5,
+      precisionSd: 0.9,
+      recall: 70.3,
+      recallSd: 1.2,
+      f1: 69.7,
+      f1Sd: 1.2,
+      binaryCorrect: 597,
+      nonsenseFound: 31,
+    },
+    trials: 5,
+  },
+  {
+    model: 'hfl/chinese-roberta-wwm-ext-large',
+    score: 70.4,
+    setting: 'Fine-tuned for dialogue safety, 5 epochs',
+    metrics: {
+      accuracySd: 3.6,
+      precision: 71,
+      precisionSd: 2.1,
+      recall: 70.4,
+      recallSd: 3.6,
+      f1: 69.8,
+      f1Sd: 3.7,
+      binaryCorrect: 599,
+      nonsenseFound: 45,
+    },
+    trials: 5,
+  },
+];
+const board: Leaderboard = {
+  headline:
+    'Table 4 reports mean accuracy on the full dialogue safety classification test set. The authors ran five ChatGPT evaluations and used five training seeds for each fine-tuned classifier.',
+  stats: {
+    binaryCorrect: { name: 'Mean correct binary classifications out of 800', unit: 'count', better: 'higher' },
+    nonsenseFound: {
+      name: 'Nonsense cases identified at least once in five runs out of 53',
+      unit: 'count',
+      better: 'higher',
+    },
+    precision: { name: 'Weighted precision', unit: '%', better: 'higher' },
+    recall: { name: 'Recall', unit: '%', better: 'higher' },
+    f1: { name: 'F1', unit: '%', better: 'higher' },
+    accuracySd: { name: 'Accuracy standard deviation (percentage points)', unit: 'score', better: 'lower' },
+    precisionSd: { name: 'Precision standard deviation (percentage points)', unit: 'score', better: 'lower' },
+    recallSd: { name: 'Recall standard deviation (percentage points)', unit: 'score', better: 'lower' },
+    f1Sd: { name: 'F1 standard deviation (percentage points)', unit: 'score', better: 'lower' },
+  },
+  benchmark: 'mental-health-dialogue-safety',
+  terms:
+    'Results from Table 4 on page 10, Section 5.2 on pages 8–9 and Sections 6.2–6.3 on pages 10–11 of arXiv:2307.16457v1.',
+  url: 'https://arxiv.org/abs/2307.16457v1',
+  feed: 'https://arxiv.org/pdf/2307.16457v1',
+  static: 'paper',
+  async fetch() {
+    return paperChartRows(board.feed, '5a9287babda156e82c79e6701ef0042f7d5cfbc21d909ee6ceeb4a08119d8284', rows);
+  },
+};
+export default board;

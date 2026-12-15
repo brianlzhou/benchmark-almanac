@@ -1,0 +1,68 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'miroeval',
+  paper: '2603.28407',
+  terms: 'Results from Table 3 of arXiv:2603.28407. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 3 reports overall performance for ten research systems with complete text and multimodal scores. Each modality also has synthesis, factuality and process scores. Text-only runs lack an overall result.',
+  harnesses: 'system',
+  parts: { textOnly: { name: 'Text only' }, multimodal: { name: 'Multimodal' } },
+  stats: {
+    textSynthesis: { name: 'Text synthesis', unit: 'score', better: 'higher' },
+    textFactuality: { name: 'Text factuality', unit: 'score', better: 'higher' },
+    textProcess: { name: 'Text process', unit: 'score', better: 'higher' },
+    multimodalSynthesis: { name: 'Multimodal synthesis', unit: 'score', better: 'higher' },
+    multimodalFactuality: { name: 'Multimodal factuality', unit: 'score', better: 'higher' },
+    multimodalProcess: { name: 'Multimodal process', unit: 'score', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'S4.T3',
+      digest: '49e23aa2eed75fc6dfd1',
+      rows: [4, 5, 6, 7, 8, 9, 10, 11],
+      model: 0,
+      score: 9,
+      figureDigest: '79ca10c98fbf203d8ee8',
+      names: {
+        '4': 'Unspecified backend (Grok Deep Research)',
+        '6': 'Unspecified backend (Manus-1.6-Max Wide Research)',
+        '7': 'Unspecified backend (ChatGLM Agent)',
+        '11': 'Unspecified backend (OpenAI Deep Research)',
+        '5': 'Qwen 3.5 Plus (snapshot unspecified)',
+        '8': 'MiniMax M2.5',
+        '9': 'Claude Opus 4.6',
+        '10': 'Gemini 3.1 Pro (snapshot unspecified)',
+      },
+      harness: 0,
+      metrics: {
+        textOnly: 4,
+        multimodal: 8,
+        textSynthesis: 1,
+        textFactuality: 2,
+        textProcess: 3,
+        multimodalSynthesis: 5,
+        multimodalFactuality: 6,
+        multimodalProcess: 7,
+      },
+    },
+    {
+      anchor: 'S4.T3',
+      digest: '49e23aa2eed75fc6dfd1',
+      rows: [13, 14],
+      model: 0,
+      score: 9,
+      figureDigest: '79ca10c98fbf203d8ee8',
+      metrics: {
+        textOnly: 4,
+        multimodal: 8,
+        textSynthesis: 1,
+        textFactuality: 2,
+        textProcess: 3,
+        multimodalSynthesis: 5,
+        multimodalFactuality: 6,
+        multimodalProcess: 7,
+      },
+    },
+  ],
+});

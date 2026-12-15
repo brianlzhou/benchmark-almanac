@@ -54,6 +54,7 @@ const NAV: { id: string; label: string; links: { href: string; label: string; fo
       { href: '/benchmarks/', label: 'Benchmarks' },
       { href: '/arenas/', label: 'Arenas' },
       { href: '/indexes/', label: 'Indexes' },
+      { href: '/harnesses/', label: 'Harnesses', fold: 'menu' },
     ],
   },
   {
@@ -227,7 +228,7 @@ const foldMenuOn = FOLDS.some((n) => n.fold === 'menu' && current(n.href));
           <div>
             <h2>Explore</h2>
             <ul>
-              {[...NAV_LINKS.filter((n) => !n.fold), { href: '/categories/', label: 'Categories' }, { href: '/makers/', label: 'Makers' }, { href: '/cards/', label: 'Model cards' }, { href: '/insights/', label: 'Insights' }, { href: '/playground/', label: 'Playground' }, { href: '/compare/', label: 'Compare models' }, { href: '/build/', label: 'Build your own index' }, { href: '/progress/', label: 'Progress over time' }, { href: '/time-machine/', label: 'Time machine' }, { href: '/new/', label: 'New this month' }, { href: '/left-out/', label: 'What we left out' }, { href: '/views/', label: 'Views' }, { href: '/audits/', label: 'Audits' }, { href: '/contribute/', label: 'Contribute' }]
+              {[...NAV_LINKS.filter((n) => !n.fold), { href: '/harnesses/', label: 'Harnesses' }, { href: '/categories/', label: 'Categories' }, { href: '/makers/', label: 'Makers' }, { href: '/cards/', label: 'Model cards' }, { href: '/insights/', label: 'Insights' }, { href: '/playground/', label: 'Playground' }, { href: '/compare/', label: 'Compare models' }, { href: '/build/', label: 'Build your own index' }, { href: '/progress/', label: 'Progress over time' }, { href: '/time-machine/', label: 'Time machine' }, { href: '/new/', label: 'New this month' }, { href: '/left-out/', label: 'What we left out' }, { href: '/views/', label: 'Views' }, { href: '/audits/', label: 'Audits' }, { href: '/contribute/', label: 'Contribute' }]
                 .filter((n, i, xs) => xs.findIndex((y) => y.href === n.href) === i)
                 .map((n) => (
                   <li><a href={n.href}>{n.label}</a></li>

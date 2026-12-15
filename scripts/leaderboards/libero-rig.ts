@@ -1,0 +1,57 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'libero-rig',
+  paper: '2610.18843',
+  terms: 'Results from Table 2 of arXiv:2610.18843. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 2 gives mean perturbed success across the eleven axes, averaged over the conditions for each axis. Eight models have all four suites. Table 16 identifies the checkpoints.',
+  parts: {
+    cameraOrientation: { name: 'Camera orientation' },
+    cameraPosition: { name: 'Camera position' },
+    fieldOfView: { name: 'Field of view' },
+    wristMount: { name: 'Wrist mount' },
+    frameRotation: { name: 'Frame rotation' },
+    gainError: { name: 'Gain error' },
+    controlFrequency: { name: 'Control frequency' },
+    proprioceptionNoise: { name: 'Proprioception noise' },
+    basePose: { name: 'Base pose' },
+    tableHeight: { name: 'Table height' },
+    gripperPads: { name: 'Gripper pads' },
+  },
+  stats: { nominal: { name: 'Unperturbed success', unit: '%', better: 'higher' } },
+  blocks: [
+    {
+      anchor: 'S3.T2',
+      digest: '5057e1df8088add68b1b',
+      rows: [2, 3, 4, 5, 6, 7, 8, 9],
+      model: 0,
+      score: [13, 100],
+      figureDigest: '525f7f922c755c9c6ed7',
+      names: {
+        '2': 'openpi pi05_libero',
+        '3': 'nvidia/Cosmos-Policy-LIBERO-Predict2-2B',
+        '4': 'Sylvest/openvla-7b-oft-finetuned-libero-plus-mixdata',
+        '5': 'moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10',
+        '6': 'openpi pi0_libero',
+        '7': '2toINF/X-VLA-Libero',
+        '8': 'allenai/MolmoAct-7B-D-LIBERO-{Spatial,Object,Goal,Long}-0812',
+        '9': 'declare-lab/nora-long-finetuned-libero-{spatial,object,goal,10}',
+      },
+      metrics: {
+        cameraOrientation: [2, 100],
+        cameraPosition: [3, 100],
+        fieldOfView: [4, 100],
+        wristMount: [5, 100],
+        frameRotation: [6, 100],
+        gainError: [7, 100],
+        controlFrequency: [8, 100],
+        proprioceptionNoise: [9, 100],
+        basePose: [10, 100],
+        tableHeight: [11, 100],
+        gripperPads: [12, 100],
+        nominal: [1, 100],
+      },
+    },
+  ],
+});

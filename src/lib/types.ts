@@ -93,6 +93,8 @@ export interface Benchmark {
   confidence?: Confidence;
   /** Epoch Difficulty Index: on the same scale as the Epoch Capabilities Index. */
   edi?: number;
+  /** When a benchmark specifically evaluates or compares agent harnesses, eval frameworks or meta-leaderboards. */
+  harnessScope?: 'agent-harness' | 'eval-framework' | 'meta-leaderboard';
   epoch?: { epoch_name: string; random?: number; ceiling?: number; runs?: 'epoch' | 'external'; in_eci?: boolean };
 }
 
@@ -241,15 +243,17 @@ export interface ScoreInfo {
   source?: string;
 }
 
-/** A harness or agent in data/harnesses.json. */
+/** A harness, agent or evaluation framework in data/harnesses.json. */
+export type HarnessKind = 'reference' | 'agent' | 'eval-framework';
+
 export interface Harness {
   id: string;
   name: string;
   aliases: string[];
   /** A lab id when a lab makes it, otherwise the maker's name. */
   maker: string;
-  /** 'reference': a neutral harness, so a run in it is the model on its own. 'agent': an agent or product. */
-  kind: 'reference' | 'agent';
+  /** 'reference': a neutral scaffold, so a run in it is the model on its own. 'agent': an agent or product. 'eval-framework': a benchmark runner or evaluation framework. */
+  kind: HarnessKind;
   url?: string;
 }
 

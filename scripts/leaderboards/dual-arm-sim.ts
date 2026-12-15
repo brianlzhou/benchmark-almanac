@@ -50,10 +50,15 @@ const board: Leaderboard = {
   aliases: MICRO1_ALIASES,
   async fetch() {
     const [rows, html] = await Promise.all([micro1Data(PAGE, 'dual-arm-sim'), fetchText(PAGE)]);
-    const dm = /\bD\s*=\s*\{"models":/.exec(html);
+    let chartSrc = html;
+    if (!/\bD\s*=\s*\{"models":/.test(chartSrc)) {
+      const jsPath = html.match(/<script[^>]+src="([^"]*\/dual-arm\/dual-arm-charts\.js)"/)?.[1];
+      if (jsPath) chartSrc = await fetchText(new URL(jsPath, PAGE).href);
+    }
+    const dm = /\bD\s*=\s*\{"models":/.exec(chartSrc);
     const byName = new Map<string, DualArmModel>();
     if (dm) {
-      const data = jsonAt<{ models: DualArmModel[] }>(html, dm.index + dm[0].indexOf('{'));
+      const data = jsonAt<{ models: DualArmModel[] }>(chartSrc, dm.index + dm[0].indexOf('{'));
       for (const m of data.models) if (!m.vla && m.name) byName.set(m.name.trim(), m);
     }
     const out: LeaderboardRow[] = rows.map((row) => {

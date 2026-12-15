@@ -1,23 +1,36 @@
-// FQuAD evaluates French extractive question answering.
-// The headline is test-set F1 from Table 11 of the benchmark paper. Exact match stays in metrics.
+// The original FQuAD test has 2,189 questions. The next revision tests 5,594.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import { numberCell, paperHtml, PAPER_TERMS } from '../lib/boards/arxiv-throttled.ts';
 import { paperTables, grid, checked } from '../lib/boards/arxiv-span-tables.ts';
 
-const FEED = 'https://arxiv.org/html/2002.06071';
+const feed = 'https://arxiv.org/html/2002.06071v1';
+function percentage(text: string) {
+  const n = numberCell(text);
+  if (n < 0 || n > 100) throw new Error('Invalid FQuAD percentage');
+  return n;
+}
+
+export function originalFquad(html: string): LeaderboardRow[] {
+  const matches = paperTables(html).map(grid).filter(t =>
+    t[1]?.join('|') === '||FQuAD-test|FQuAD-test|SQuAD-dev-fr|SQuAD-dev-fr' &&
+    t[2]?.join('|') === 'Model|Training data|F1|EM|F1|EM');
+  if (matches.length !== 1 || matches[0].length !== 8 || matches[0][3][0] !== 'Human Performance') {
+    throw new Error('Expected FQuAD v1 Table 8');
+  }
+  const training = ['FQuAD', 'SQuAD-fr-train', 'FQuAD + SQuAD-fr-train', 'FQuAD'];
+  return checked(matches[0].slice(4).map((r, i) => {
+    const [model, data, f1, em] = r;
+    if (r.length !== 6 || model !== (i < 3 ? 'CamemBERTQA' : 'FlauBERT LARGE') || data !== training[i]) {
+      throw new Error('FQuAD v1 model or training set changed');
+    }
+    // The last two numbers are for a separate translated SQuAD evaluation.
+    return { model, setting: 'Trained on ' + data, score: percentage(f1), metrics: { exactMatch: percentage(em) } };
+  }), 4);
+}
+
 const board: Leaderboard = {
-  stats: { exactMatch: { name: 'Exact match', unit: '%', better: 'higher' }, devF1: { name: 'Development F1', unit: '%', better: 'higher' }, devExactMatch: { name: 'Development exact match', unit: '%', better: 'higher' } },
-  benchmark: 'fquad', static: 'paper',
-  url: 'https://arxiv.org/abs/2002.06071', feed: FEED,
-  terms: 'The authors publish the paper under the arXiv terms of use. https://arxiv.org/abs/2002.06071',
-  async fetch(): Promise<LeaderboardRow[]> {
-    const tables = paperTables(await paperHtml(FEED)).map(grid);
-    const table = tables.find((t) => t[0]?.[1] === 'FQuAD1.1-test' && t[1]?.[1] === 'F1');
-    if (!table) throw new Error('FQuAD results table missing');
-    const rows = table.slice(2).filter((row) => row[0] !== 'Human Perf.').map((row) => ({
-      model: row[0], score: Number(row[1]), metrics: { exactMatch: Number(row[2]), devF1: Number(row[3]), devExactMatch: Number(row[4]) },
-    }));
-    return checked(rows, 5);
-  },
+  benchmark: 'fquad', static: 'paper', url: feed + '#S7.T8', feed, terms: PAPER_TERMS,
+  stats: { exactMatch: { name: 'Test exact match', unit: '%', better: 'higher' } },
+  async fetch() { return originalFquad(await paperHtml(feed)); },
 };
 export default board;

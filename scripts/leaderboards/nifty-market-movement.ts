@@ -7,6 +7,8 @@ import { checked, grid, flatPaperTables } from '../lib/boards/arxiv-span-tables.
 const feed = 'https://arxiv.org/html/2405.09747';
 const board: Leaderboard = {
   benchmark: 'nifty-market-movement', url: feed, feed, static: 'paper',
+  // Tables 5 and 6 evaluate base experts Llama-2-7b-chat and Meta-Llama-3-8B-Instruct alongside LoRA fine-tunes.
+  aliases: { 'Llama-2-7b chat': 'llama-2-chat-7b', 'Llama-3-8B Instruct': 'llama-3-8b' },
   terms: 'Paper and license details at https://arxiv.org/abs/2405.09747.',
   stats: { f1: { name: 'F1 score', unit: 'score', better: 'higher', note: 'Stored from 0 to 1.' }, precision: { name: 'Precision', unit: 'score', better: 'higher', note: 'Stored from 0 to 1.' }, recall: { name: 'Recall', unit: 'score', better: 'higher', note: 'Stored from 0 to 1.' } },
   async fetch() {

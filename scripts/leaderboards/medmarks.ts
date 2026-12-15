@@ -48,8 +48,9 @@ const VERIFIABLE_PARTS: [string, string][] = [
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const camel = (s: string) => s.replace(/[-_]+([a-z0-9])/gi, (_, c: string) => c.toUpperCase());
 
-const parts: Record<string, string> = {
+const parts: NonNullable<Leaderboard['parts']> = {
   openEndedWinRate: 'Open-ended win rate',
+  medrbenchFreeTurn: { name: 'MedRBench FT', group: 'Open-ended', unit: '%', better: 'higher' },
   ...Object.fromEntries(VERIFIABLE_PARTS.map(([col, label]) => [camel(col), label])),
 };
 
@@ -76,13 +77,23 @@ const board: Leaderboard = {
     const meta = JSON.parse(modelsText) as Record<string, ModelMeta>;
 
     const openEndedById = new Map<string, number>();
+    const freeTurnById = new Map<string, number>();
     for (const r of recs) {
       if (r.subset !== 'open-ended') continue;
       const wr = Number(r.win_rate);
       if (r.model_id && Number.isFinite(wr)) openEndedById.set(r.model_id, r2(wr * 100));
+      const raw = r['medrbench-free_turn']?.trim();
+      if (!r.model_id || !raw) continue;
+      const fraction = Number(raw);
+      if (!Number.isFinite(fraction) || fraction < 0 || fraction > 1 || freeTurnById.has(r.model_id)) {
+        throw new Error('Invalid or repeated MedRBench FT configuration');
+      }
+      // Medmarks shows the component as a percentage. Keep the source precision until sync.
+      freeTurnById.set(r.model_id, fraction * 100);
     }
 
     const rows: LeaderboardRow[] = [];
+    const matchedFreeTurn = new Set<string>();
     for (const r of recs) {
       if (r.subset !== 'verifiable') continue;
       const id = r.model_id?.trim();
@@ -109,6 +120,12 @@ const board: Leaderboard = {
       const metrics: Record<string, number> = {};
       const oe = openEndedById.get(id);
       if (oe !== undefined) metrics.openEndedWinRate = oe;
+      const freeTurn = freeTurnById.get(id);
+      if (freeTurn !== undefined) {
+        if (matchedFreeTurn.has(id)) throw new Error('Ambiguous MedRBench FT configuration');
+        metrics.medrbenchFreeTurn = freeTurn;
+        matchedFreeTurn.add(id);
+      }
       for (const [col] of VERIFIABLE_PARTS) {
         const val = Number(r[col]);
         if (r[col] !== '' && Number.isFinite(val)) metrics[camel(col)] = r2(val * 100);
@@ -124,6 +141,7 @@ const board: Leaderboard = {
       });
     }
 
+    if (matchedFreeTurn.size !== freeTurnById.size) throw new Error('Unmatched MedRBench FT configuration');
     if (rows.length < 50) throw new Error(`Expected at least 50 Medmarks rows, got ${rows.length}`);
     return rows;
   },

@@ -28,6 +28,17 @@ const board: Leaderboard = {
   },
   terms: 'The benchmark is public and the article provides its reported result arrays. Results are credited to Parallel Web Systems.',
   headline: 'Answer accuracy on the blended WISER-Fresh and WISER-Atomic test set',
-  fetch: async () => (await readResults(await fetchText(FEED))).map((r): LeaderboardRow => ({ model: r.label, score: r.y, cost: r.x / 1000, metrics: { cpm: r.x } })),
+  harnesses: 'system',
+  aliases: { 'sonnet 4': 'claude-sonnet-4' },
+  fetch: async () => (await readResults(await fetchText(FEED))).map((r): LeaderboardRow => {
+    const match = /^(.*\S)\s+(?:w\/|\/)\s+(.+)$/.exec(r.label);
+    return {
+      model: match ? match[1] : r.label,
+      harness: match ? match[2] : undefined,
+      score: r.y,
+      cost: r.x / 1000,
+      metrics: { cpm: r.x },
+    };
+  }),
 };
 export default board;

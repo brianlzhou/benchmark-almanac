@@ -21,4 +21,5 @@ export const LOCAL_BOARDS: Record<string, string> = {
   'storycloze-2018': 'competitions.codalab.org: the connection never opens',
   'finsbd-2021': 'competitions.codalab.org: the connection never opens',
   triviaqa: 'competitions.codalab.org: the connection never opens',
+  'deepglobe-2018-satellite-image-understanding-challenge': 'competitions.codalab.org: the connection never opens',
 };

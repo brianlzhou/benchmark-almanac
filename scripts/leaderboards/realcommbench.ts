@@ -13,18 +13,25 @@ const board: Leaderboard = {
   async fetch() {
     const source = tables(await fetchText(feed)).map(grid);
     const zero = source.find(t => t[0].join('|') === 'Detector|Digital|Call|ΔEER (pp)');
-    const adapt = source.find(t => t[0].join('|') === 'Detector|Domain|F|A|T|A+T');
-    if (!zero || !adapt) throw new Error('Missing RealComm detector or adaptation table');
+    const adaptLegacy = source.find(t => t[0].join('|') === 'Detector|Domain|F|A|T|A+T');
+    const adaptTeffic = source.find(t => t[0][0] === 'Training setting' && t[0][1] === 'RealCommBench');
+    if (!zero || (!adaptLegacy && !adaptTeffic)) throw new Error('Missing RealComm detector or adaptation table');
     const rows: LeaderboardRow[] = zero.slice(1).map(([model, digital, call, delta]) => ({model,
       setting: 'Zero-shot', score: numberCell(call), metrics: {digitalEER: numberCell(digital), increase: numberCell(delta.replace(/^\+/, ''))}}));
-    const settings = ['Frozen baseline', 'Simulated augmentation', 'Real-call adaptation', 'Simulated augmentation and real-call adaptation'];
-    for (const [model, domain, ...call] of adapt.slice(1)) {
-      if (domain !== 'Call') continue;
-      const digital = adapt.find(r => r[0] === model && r[1] === 'Digital');
-      if (!digital || call.length !== 4) throw new Error('Missing adaptation domain for ' + model);
-      settings.forEach((setting, i) => rows.push({model, setting, score: numberCell(call[i]), trials: 1, metrics: {digitalEER: numberCell(digital[i+2])}}));
+    if (adaptLegacy) {
+      const settings = ['Frozen baseline', 'Simulated augmentation', 'Real-call adaptation', 'Simulated augmentation and real-call adaptation'];
+      for (const [model, domain, ...call] of adaptLegacy.slice(1)) {
+        if (domain !== 'Call') continue;
+        const digital = adaptLegacy.find(r => r[0] === model && r[1] === 'Digital');
+        if (!digital || call.length !== 4) throw new Error('Missing adaptation domain for ' + model);
+        settings.forEach((setting, i) => rows.push({model, setting, score: numberCell(call[i]), trials: 1, metrics: {digitalEER: numberCell(digital[i+2])}}));
+      }
+      return checked(rows, 17);
     }
-    return checked(rows, 17);
+    for (const [setting, rcb] of adaptTeffic!.slice(1)) {
+      rows.push({model: 'Teffic-Audio', setting, score: numberCell(rcb), trials: 1});
+    }
+    return checked(rows, 10);
   },
 };
 export default board;

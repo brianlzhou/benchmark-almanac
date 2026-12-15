@@ -57,7 +57,7 @@ export default {
     const url = new URL(script,feed);
     await new Promise(resolve => setTimeout(resolve,1000));
     const entry = await fetchText(url.href);
-    const asset = entry.match(/"\/src\/frontend\/csv\/faroese_understanding\.csv"[^}]{0,120}?import\(\x60([^\x60]+)\x60\)/)?.[1];
+    const asset = entry.match(/\/csv\/faroese_understanding\.csv"[^}]{0,120}?import\(\x60([^\x60]+)\x60\)/)?.[1];
     if (!asset) throw new Error('Missing Faroese CSV module');
     await new Promise(resolve => setTimeout(resolve,1000));
     const module = await fetchText(new URL(asset,url).href);

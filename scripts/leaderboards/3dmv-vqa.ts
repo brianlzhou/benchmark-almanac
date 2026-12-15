@@ -1,0 +1,111 @@
+// The PDF supplies these printed values. Check the source hash before every replay.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+const rows: LeaderboardRow[] = [
+  { model: 'LSTM', score: 29.8, metrics: { concept: 53.4, counting: 15.3, relation: 24, comparison: 55.2 } },
+  { model: 'CNN+LSTM', score: 37.8, metrics: { concept: 57.8, counting: 22.1, relation: 35.2, comparison: 59.7 } },
+  {
+    model: 'MAC',
+    score: 46.7,
+    metrics: {
+      concept: 62.4,
+      counting: 19.7,
+      relation: 47.8,
+      comparison: 62.3,
+      replicaConcept: 55.7,
+      replicaCounting: 16.4,
+      replicaRelation: 40.9,
+      replicaComparison: 58.8,
+      unseenConcept: 51.3,
+      unseenCounting: 15.6,
+      unseenRelation: 36.2,
+      unseenComparison: 53.5,
+    },
+  },
+  {
+    model: 'MAC(V)',
+    score: 50,
+    metrics: {
+      concept: 60,
+      counting: 24.6,
+      relation: 51.6,
+      comparison: 65.9,
+      replicaConcept: 54.1,
+      replicaCounting: 17.4,
+      replicaRelation: 41.2,
+      replicaComparison: 60.8,
+      unseenConcept: 51.4,
+      unseenCounting: 16.1,
+      unseenRelation: 38.5,
+      unseenComparison: 54.2,
+    },
+  },
+  {
+    model: 'NS-VQA',
+    score: 38,
+    metrics: {
+      concept: 59.8,
+      counting: 21.5,
+      relation: 33.4,
+      comparison: 61.6,
+      replicaConcept: 57.2,
+      replicaCounting: 18.7,
+      replicaRelation: 30.4,
+      replicaComparison: 62.3,
+      unseenConcept: 58.6,
+      unseenCounting: 19.2,
+      unseenRelation: 29.7,
+      unseenComparison: 58.1,
+    },
+  },
+  { model: 'ALPRO', score: 43.3, metrics: { concept: 65.8, counting: 12.7, relation: 42.2, comparison: 68.2 } },
+  { model: 'LGCN', score: 39.1, metrics: { concept: 56.2, counting: 19.5, relation: 35.5, comparison: 66.7 } },
+  { model: '3D-Feature+LSTM', score: 48.2, metrics: { concept: 61.2, counting: 22.4, relation: 49.9, comparison: 61.3 } },
+  {
+    model: '3D-CLR',
+    score: 57.7,
+    metrics: {
+      concept: 66.1,
+      counting: 41.3,
+      relation: 57.6,
+      comparison: 72.3,
+      replicaConcept: 65.3,
+      replicaCounting: 45.1,
+      replicaRelation: 53.6,
+      replicaComparison: 73.5,
+      unseenConcept: 63.4,
+      unseenCounting: 37.7,
+      unseenRelation: 55.1,
+      unseenComparison: 68.9,
+    },
+  },
+];
+const board: Leaderboard = {
+  headline:
+    'Table 1 reports overall question-answering accuracy on the held-out test set. The appendix reports separate generalization to Replica and unseen categories by question type.',
+  parts: {
+    concept: { name: 'Concept', unit: '%', better: 'higher', group: 'Question type' },
+    counting: { name: 'Counting', unit: '%', better: 'higher', group: 'Question type' },
+    relation: { name: 'Relation', unit: '%', better: 'higher', group: 'Question type' },
+    comparison: { name: 'Comparison', unit: '%', better: 'higher', group: 'Question type' },
+  },
+  stats: {
+    replicaConcept: { name: 'Replica concept accuracy', unit: '%', better: 'higher' },
+    replicaCounting: { name: 'Replica counting accuracy', unit: '%', better: 'higher' },
+    replicaRelation: { name: 'Replica relation accuracy', unit: '%', better: 'higher' },
+    replicaComparison: { name: 'Replica comparison accuracy', unit: '%', better: 'higher' },
+    unseenConcept: { name: 'Unseen categories concept accuracy', unit: '%', better: 'higher' },
+    unseenCounting: { name: 'Unseen categories counting accuracy', unit: '%', better: 'higher' },
+    unseenRelation: { name: 'Unseen categories relation accuracy', unit: '%', better: 'higher' },
+    unseenComparison: { name: 'Unseen categories comparison accuracy', unit: '%', better: 'higher' },
+  },
+  benchmark: '3dmv-vqa',
+  terms: 'Results from Tables 1, 2 and 3 of arXiv:2303.11327.',
+  url: 'https://arxiv.org/abs/2303.11327',
+  feed: 'https://arxiv.org/pdf/2303.11327',
+  static: 'paper',
+  async fetch() {
+    return paperChartRows(board.feed, '5b46cae7fb8bc8719369f5809402acb2e160516c3b69f358c67faeb5324df6ef', rows);
+  },
+};
+export default board;

@@ -1,7 +1,7 @@
 // Tests for reading launches from newsletter posts: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { launchSite } from './newsletters.ts';
+import { launchSite, parseLesswrongPosts } from './newsletters.ts';
 import { storyBenchmarks } from './text.ts';
 
 test('a launch post that names its benchmark only by the site it links', () => {
@@ -34,4 +34,18 @@ test('Import AI stories name benchmarks whose names have no benchmark word', () 
   assert.deepEqual(storyBenchmarks(matscope).map((m) => m.name), ['MatScope']);
   assert.deepEqual(storyBenchmarks(kilt).map((m) => m.name), ['KILT']);
   assert.deepEqual(storyBenchmarks(model), []);
+});
+
+test('parseLesswrongPosts filters by date and karma and deduplicates by id', () => {
+  const parsed = parseLesswrongPosts(
+    [
+      { _id: 'a1', title: 'Introducing SabotageBench', pageUrl: 'https://www.lesswrong.com/posts/a1', postedAt: '2026-12-09T10:00:00Z', baseScore: 45, contents: { html: '<p>Hi</p>' } },
+      { _id: 'a1', title: 'Introducing SabotageBench', pageUrl: 'https://www.lesswrong.com/posts/a1', postedAt: '2026-12-09T10:00:00Z', baseScore: 45 },
+      { _id: 'a2', title: 'Low karma', pageUrl: 'https://www.lesswrong.com/posts/a2', postedAt: '2026-12-09T10:00:00Z', baseScore: 5 },
+      { _id: 'a3', title: 'Old post', pageUrl: 'https://www.lesswrong.com/posts/a3', postedAt: '2026-01-01T10:00:00Z', baseScore: 99 },
+    ],
+    '2026-12-07',
+    20,
+  );
+  assert.deepEqual(parsed.map((p) => p.id), ['a1']);
 });

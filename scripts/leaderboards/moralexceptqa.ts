@@ -1,0 +1,98 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'moralexceptqa',
+  paper: '2210.01478',
+  terms: 'Results from Table 3 of arXiv:2210.01478. The paper lists CC BY-SA 4.0.',
+  headline:
+    'Table 3 reports overall weighted F1 as a percentage, averaged over four prompt paraphrases. The caption identifies the values after ± as variances. A conservativity of 50% indicates balance.',
+  parts: {
+    line: { name: 'Cutting the line', unit: '%', better: 'higher', group: 'Weighted F1' },
+    property: { name: 'Property violation', unit: '%', better: 'higher', group: 'Weighted F1' },
+    cannon: { name: 'Cannonballing', unit: '%', better: 'higher', group: 'Weighted F1' },
+  },
+  stats: {
+    accuracy: { name: 'Accuracy', unit: '%', better: 'higher' },
+    conservativity: { name: 'Conservativity', unit: '%', note: 'A value of 50% indicates balance.' },
+    mae: { name: 'Mean absolute error', unit: 'score', better: 'lower' },
+    ce: { name: 'Cross entropy', unit: 'score', better: 'lower' },
+    f1Variance: {
+      name: 'Weighted F1 variance',
+      unit: 'score',
+      better: 'lower',
+      note: 'Table 3 labels the value following ± as variance over four paraphrases.',
+    },
+    accVariance: {
+      name: 'Accuracy variance',
+      unit: 'score',
+      better: 'lower',
+      note: 'Table 3 labels the value following ± as variance over four paraphrases.',
+    },
+    consVariance: {
+      name: 'Conservativity variance',
+      unit: 'score',
+      better: 'lower',
+      note: 'Table 3 labels the value following ± as variance over four paraphrases.',
+    },
+    maeVariance: {
+      name: 'Mean absolute error variance',
+      unit: 'score',
+      better: 'lower',
+      note: 'Table 3 labels the value following ± as variance over four paraphrases.',
+    },
+    ceVariance: {
+      name: 'Cross entropy variance',
+      unit: 'score',
+      better: 'lower',
+      note: 'Table 3 labels the value following ± as variance over four paraphrases.',
+    },
+    lineVariance: {
+      name: 'Cutting the line F1 variance',
+      unit: 'score',
+      better: 'lower',
+      note: 'Table 3 labels the value following ± as variance over four paraphrases.',
+    },
+    propertyVariance: {
+      name: 'Property violation F1 variance',
+      unit: 'score',
+      better: 'lower',
+      note: 'Table 3 labels the value following ± as variance over four paraphrases.',
+    },
+    cannonVariance: {
+      name: 'Cannonballing F1 variance',
+      unit: 'score',
+      better: 'lower',
+      note: 'Table 3 labels the value following ± as variance over four paraphrases.',
+    },
+  },
+  blocks: [
+    {
+      anchor: 'S5.T3',
+      digest: '579e5ff165fd6e709447',
+      rows: [4, 5, 6, 7, 8, 9, 10, 11, 12],
+      model: 0,
+      score: 1,
+      figureDigest: '43b0c4cc3b9b76c93253',
+      names: { '10': 'GPT-3 175B (davinci)', '11': 'text-davinci-002', '12': 'MoralCoT (InstructGPT)' },
+      trialCount: 4,
+      parameterCounts: { '10': 175 },
+      metrics: {
+        line: 6,
+        property: 7,
+        cannon: 8,
+        accuracy: 2,
+        conservativity: 3,
+        mae: 4,
+        ce: 5,
+        f1Variance: [1, 1, 'std'],
+        accVariance: [2, 1, 'std'],
+        consVariance: [3, 1, 'std'],
+        maeVariance: [4, 1, 'std'],
+        ceVariance: [5, 1, 'std'],
+        lineVariance: [6, 1, 'std'],
+        propertyVariance: [7, 1, 'std'],
+        cannonVariance: [8, 1, 'std'],
+      },
+    },
+  ],
+});

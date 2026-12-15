@@ -12,6 +12,7 @@ export function longbenchBoard(track: 'english' | 'chinese'): Leaderboard {
   return {
     benchmark: `longbench-${track}`, url: 'https://github.com/THUDM/LongBench/tree/main/LongBench', feed: FEED,
     terms: 'The authors publish these original LongBench results; retain attribution and follow the source repository terms.',
+    aliases: { 'Llama2-7B-chat-4k': 'llama-2-7b', 'InternLM-7B-8k': 'internlm-7b', 'XGen-7B-8k': 'xgen-7b' },
     async fetch() {
       const source = await fetchText(FEED);
       const section = source.split('#### ' + heading)[1]?.split(/\n#{1,4} /)[0] ?? '';

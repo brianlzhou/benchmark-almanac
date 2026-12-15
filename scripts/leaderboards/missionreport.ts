@@ -57,13 +57,18 @@ const board: Leaderboard = {
       fetchText(PAGE),
     ]);
     const bestMap = new Map(bestRows.map((r) => [r.model, r.score]));
-    const reportAt = html.indexOf('MODELS=[{n:');
+    let reportSrc = html;
+    if (!reportSrc.includes('MODELS=[{n:')) {
+      const jsPath = html.match(/<script[^>]+src="([^"]*\/mission-report\/mrb\.js)"/)?.[1];
+      if (jsPath) reportSrc = await fetchText(new URL(jsPath, PAGE).href);
+    }
+    const reportAt = reportSrc.indexOf('MODELS=[{n:');
     let models: ReportModel[] = [];
     let famModel: number[][] = [];
     let penN: number[] = [];
     if (reportAt >= 0) {
-      const end = html.indexOf('</script>', reportAt);
-      const script = html.slice(reportAt, end > reportAt ? end : undefined).replace(/:\.(\d)/g, ':0.$1');
+      const end = reportSrc.indexOf('</script>', reportAt);
+      const script = reportSrc.slice(reportAt, end > reportAt ? end : undefined).replace(/:\.(\d)/g, ':0.$1');
       models = jsLiteral<ReportModel[]>(script, script.indexOf('['));
       const fmAt = script.indexOf('FAM_MODEL=');
       if (fmAt >= 0) famModel = jsLiteral<number[][]>(script, script.indexOf('[', fmAt));

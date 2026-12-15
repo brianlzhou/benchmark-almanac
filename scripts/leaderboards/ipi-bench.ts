@@ -44,7 +44,7 @@ const board: Leaderboard = {
     for (const match of figure.matchAll(/<div class="lbd-row" role="row">([\s\S]*?)<\/div>/g)) {
       const tr = match[1];
       const model = text(tr.match(/<span role="rowheader"[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? '');
-      const values = [...tr.matchAll(/<span role="cell" class="lbd-num(?: strong)?">([\d.]+)%<span class="lbd-pm">±(?:<!-- -->)?([\d.]+)/g)];
+      const values = [...tr.matchAll(/<span role="cell" class="lbd-num(?: strong)?">([\d.]+)(?:<!-- -->)?%<span class="lbd-pm">±(?:<!-- -->)?([\d.]+)/g)];
       if (!model || values.length !== 3) throw new Error('IPI Bench invalid headline row');
       const score = Number(values[0][1]);
       const margin = Number(values[0][2]);

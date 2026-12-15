@@ -23,13 +23,13 @@ interface TwinEnvRecord {
   cost: number;
 }
 
-const LAYER_KEYS: Record<string, string> = {
-  'E1 System (12)': 'e1System',
-  'E2 Software Stack (24)': 'e2SoftwareStack',
-  'E3 Execution Context (43)': 'e3ExecutionContext',
-  'E4 Boundary (36)': 'e4Boundary',
-  'E5 State (2)': 'e5State',
-};
+const LAYER_PREFIXES: [string, string][] = [
+  ['E1 System', 'e1System'],
+  ['E2 Software Stack', 'e2SoftwareStack'],
+  ['E3 Execution Context', 'e3ExecutionContext'],
+  ['E4 Boundary', 'e4Boundary'],
+  ['E5 State', 'e5State'],
+];
 
 const board: Leaderboard = {
   benchmark: 'twinenv-bench',
@@ -133,7 +133,7 @@ const board: Leaderboard = {
 
     const rows: LeaderboardRow[] = [];
     for (const group of byKey.values()) {
-      const main = group.find((r) => r.scope === 'All 117 tasks');
+      const main = group.find((r) => /^All \d+ tasks$/i.test(r.scope));
       if (!main || !Number.isFinite(main.target1)) continue;
 
       const metrics: Record<string, number> = {
@@ -149,7 +149,7 @@ const board: Leaderboard = {
         latency: main.time_s,
       };
       for (const layerRec of group) {
-        const lk = LAYER_KEYS[layerRec.scope];
+        const lk = LAYER_PREFIXES.find(([prefix]) => layerRec.scope.startsWith(prefix))?.[1];
         if (lk && Number.isFinite(layerRec.target1)) {
           metrics[lk] = layerRec.target1;
         }

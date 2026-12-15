@@ -1,0 +1,67 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'astromembench',
+  paper: '2611.16590',
+  terms: 'Results from Table 9 of arXiv:2611.16590. The paper lists the arXiv.org perpetual non-exclusive license.',
+  headline:
+    'Table 9 reports the mean score across 2,240 instances with 95% confidence intervals. Each memory system uses GLM-5.3-Flash at low effort, as specified in Table 5.',
+  harnesses: 'system',
+  stats: {
+    fullScore: { name: 'Full-score rate', unit: '%', better: 'higher' },
+    gain: { name: 'Headroom-normalized gain', unit: '%', better: 'higher' },
+    runTokens: { name: 'Input and output tokens across all runs', unit: 'millions', better: 'lower' },
+    efficiency: { name: 'Score efficiency', unit: 'score', better: 'higher' },
+  },
+  blocks: [
+    {
+      anchor: 'S5.T9',
+      digest: '2e69f9c2af30c1b94f60',
+      rows: [2, 3, 4, 5, 6, 7],
+      model: 0,
+      score: 1,
+      figureDigest: 'e5d9f41703f7f907574f',
+      names: {
+        '2': 'GLM-5.3-Flash',
+        '3': 'GLM-5.3-Flash',
+        '4': 'GLM-5.3-Flash',
+        '5': 'GLM-5.3-Flash',
+        '6': 'GLM-5.3-Flash',
+        '7': 'GLM-5.3-Flash',
+      },
+      setting: 'Same session, 128K, low',
+      low: [1, 1, 'lower'],
+      high: [1, 1, 'upper'],
+      harnessNames: { '2': 'Pi', '3': 'Pi + RAG', '4': 'Pi + Mem0', '5': 'Pi + CoM', '6': 'Pi + LightMem', '7': 'SpaceMind' },
+      metrics: { fullScore: 2, gain: 3, runTokens: 4, efficiency: 5 },
+    },
+    {
+      anchor: 'S5.T9',
+      digest: '2e69f9c2af30c1b94f60',
+      rows: [9, 10, 11, 12, 13, 14],
+      model: 0,
+      score: 1,
+      figureDigest: 'e5d9f41703f7f907574f',
+      names: {
+        '9': 'GLM-5.3-Flash',
+        '10': 'GLM-5.3-Flash',
+        '11': 'GLM-5.3-Flash',
+        '12': 'GLM-5.3-Flash',
+        '13': 'GLM-5.3-Flash',
+        '14': 'GLM-5.3-Flash',
+      },
+      setting: 'New session, 262K, low',
+      low: [1, 1, 'lower'],
+      high: [1, 1, 'upper'],
+      harnessNames: {
+        '9': 'Pi',
+        '10': 'Pi + RAG',
+        '11': 'Pi + Mem0',
+        '12': 'Pi + CoM',
+        '13': 'Pi + LightMem',
+        '14': 'SpaceMind',
+      },
+      metrics: { fullScore: 2, gain: 3, runTokens: 4, efficiency: 5 },
+    },
+  ],
+});

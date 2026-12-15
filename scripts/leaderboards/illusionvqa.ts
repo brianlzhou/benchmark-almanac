@@ -1,0 +1,163 @@
+import type { Leaderboard } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
+
+// Section 4 and Tables 1 and 3. The Total row of Table 1 and matching Accuracy rows of Table 3 cover the two tasks.
+const rows: PaperComponents[] = [
+  {
+    model: 'InstructBLIP',
+    metrics: { comprehension: 34.25, softLocalization: 24.3 },
+    setting: '0-shot · default generation settings',
+    link: 'https://arxiv.org/html/2403.15952#S5.T1',
+  },
+  {
+    model: 'LLaVA-1.5',
+    metrics: {
+      comprehension: 40.0,
+      softLocalization: 24.8,
+      impossibleObject: 43.28,
+      realScene: 42.19,
+      size: 19.57,
+      hidden: 42.22,
+      deceptiveDesign: 43.24,
+      angleIllusion: 38.46,
+      color: 26.09,
+      editedScene: 61.9,
+      upsideDown: 71.43,
+      positiveNegativeSpace: 42.86,
+      circleSpiral: 0.0,
+      miscellaneous: 42.11,
+    },
+    setting: '0-shot · default generation settings',
+    link: 'https://arxiv.org/html/2403.15952#S5.T1',
+  },
+  {
+    model: 'CogVLM',
+    metrics: {
+      comprehension: 38.16,
+      softLocalization: 28.0,
+      impossibleObject: 44.03,
+      realScene: 34.38,
+      size: 13.04,
+      hidden: 42.22,
+      deceptiveDesign: 45.95,
+      angleIllusion: 30.77,
+      color: 30.43,
+      editedScene: 42.86,
+      upsideDown: 71.43,
+      positiveNegativeSpace: 71.43,
+      circleSpiral: 16.67,
+      miscellaneous: 42.11,
+    },
+    setting: '0-shot · default generation settings',
+    link: 'https://arxiv.org/html/2403.15952#S5.T1',
+  },
+  {
+    model: 'Gemini 1.0 Pro',
+    metrics: { comprehension: 51.26, softLocalization: 43.5, apiSeconds: 3.82 },
+    setting: '0-shot · default generation settings',
+    link: 'https://arxiv.org/html/2403.15952#S5.T1',
+  },
+  {
+    model: 'GPT4V',
+    metrics: {
+      comprehension: 58.85,
+      softLocalization: 40.0,
+      impossibleObject: 55.22,
+      realScene: 57.81,
+      size: 58.7,
+      hidden: 51.11,
+      deceptiveDesign: 70.27,
+      angleIllusion: 69.23,
+      color: 69.57,
+      editedScene: 71.43,
+      upsideDown: 71.43,
+      positiveNegativeSpace: 57.14,
+      circleSpiral: 50.0,
+      miscellaneous: 42.11,
+      apiSeconds: 1.81,
+    },
+    setting: '0-shot · default generation settings',
+    link: 'https://arxiv.org/html/2403.15952#S5.T1',
+  },
+  {
+    model: 'Gemini 1.0 Pro',
+    metrics: {
+      comprehension: 52.87,
+      softLocalization: 41.8,
+      impossibleObject: 56.72,
+      realScene: 46.88,
+      size: 52.17,
+      hidden: 48.89,
+      deceptiveDesign: 67.56,
+      angleIllusion: 50.0,
+      color: 17.39,
+      editedScene: 66.67,
+      upsideDown: 57.14,
+      positiveNegativeSpace: 71.43,
+      circleSpiral: 33.33,
+      miscellaneous: 57.89,
+      apiSeconds: 4.59,
+    },
+    setting: '4-shot · default generation settings',
+    link: 'https://arxiv.org/html/2403.15952#S5.T1',
+  },
+  {
+    model: 'GPT4V',
+    metrics: { comprehension: 62.99, softLocalization: 46.0, apiSeconds: 3.27 },
+    setting: '4-shot · default generation settings',
+    link: 'https://arxiv.org/html/2403.15952#S5.T1',
+  },
+];
+
+const board: Leaderboard = {
+  benchmark: 'illusionvqa',
+  url: 'https://arxiv.org/abs/2403.15952',
+  feed: 'https://arxiv.org/html/2403.15952',
+  terms: 'Results from arXiv:2403.15952.',
+  static: 'paper',
+  headline:
+    'We average accuracies for 435 comprehension and 1,000 soft-localization questions, giving the two tasks equal weight within each shot setting.',
+  parts: {
+    comprehension: { name: 'Comprehension', unit: '%', better: 'higher', group: 'Task' },
+    softLocalization: { name: 'Soft localization', unit: '%', better: 'higher', group: 'Task' },
+    impossibleObject: {
+      name: 'Impossible Object',
+      unit: '%',
+      better: 'higher',
+      group: 'Comprehension categories',
+    },
+    realScene: { name: 'Real-Scene', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    size: { name: 'Size', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    hidden: { name: 'Hidden', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    deceptiveDesign: { name: 'Deceptive Design', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    angleIllusion: { name: 'Angle Illusion', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    color: { name: 'Color', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    editedScene: { name: 'Edited-Scene', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    upsideDown: { name: 'Upside-Down', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    positiveNegativeSpace: {
+      name: 'Pos.-Neg. Space',
+      unit: '%',
+      better: 'higher',
+      group: 'Comprehension categories',
+    },
+    circleSpiral: { name: 'Circle-Spiral', unit: '%', better: 'higher', group: 'Comprehension categories' },
+    miscellaneous: { name: 'Miscellaneous', unit: '%', better: 'higher', group: 'Comprehension categories' },
+  },
+  stats: {
+    apiSeconds: {
+      name: 'Mean API response time',
+      unit: 'seconds',
+      better: 'lower',
+      note: 'Includes image upload and API delays. The paper reports the same average across tasks.',
+    },
+  },
+  async fetch() {
+    return paperChartRows(
+      board.feed,
+      'cb09298f1602460e72e4a42d8198b41f61ba08bc40a74d99a05a1efa30e8764d',
+      completePaperScores(rows, { kind: 'mean', keys: ['comprehension', 'softLocalization'] }),
+    );
+  },
+};
+export default board;

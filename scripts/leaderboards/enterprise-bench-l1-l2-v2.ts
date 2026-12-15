@@ -4,6 +4,7 @@
 import type { Leaderboard } from './types.ts';
 import { harborMetricKey } from './enterprise-bench-l1-l2.ts';
 import { fetchText } from '../lib/util.ts';
+import { jsonAt, nextFlight } from '../lib/html.ts';
 
 const url = 'https://hub.harborframework.com/datasets/Enterprise-Bench/l1-l2-bench-v2?tab=leaderboard';
 interface Entry {
@@ -29,23 +30,21 @@ const board: Leaderboard = {
     latency: { name: 'Average trial duration', unit: 'seconds', better: 'lower' },
   },
   async fetch() {
-    const response = await fetchText(url, {
-      method: 'POST',
-      headers: { 'next-action': '40d4165d2db225603adb98bf66cbe6fee358edb2d4', 'content-type': 'text/plain;charset=UTF-8', accept: 'text/x-component' },
-      body: JSON.stringify(['bd336a14-38ba-4d1d-bf1d-84a80f711420']),
-    });
-    const line = response.split('\n').find(s => s.startsWith('1:{'));
-    if (!line) throw new Error('Harbor leaderboard response missing');
-    const data = JSON.parse(line.slice(2));
-    if (data.title !== 'Enterprise-Bench / L1-L2 Bench v2' || data.rows?.length < 2) throw new Error('Enterprise-Bench leaderboard changed');
-    return (data.rows as Entry[]).map(row => {
+    const flight = nextFlight(await fetchText(url));
+    const anchor = flight.indexOf('"Enterprise-Bench / L1-L2 Bench v2"');
+    if (anchor < 0) throw new Error('Enterprise-Bench leaderboard changed');
+    const rowsAt = flight.indexOf('"rows":[', anchor);
+    if (rowsAt < 0) throw new Error('Enterprise-Bench leaderboard rows missing');
+    const rawRows = jsonAt<Entry[]>(flight, rowsAt + '"rows":'.length);
+    if (!Array.isArray(rawRows) || rawRows.length < 2) throw new Error('Enterprise-Bench leaderboard changed');
+    return rawRows.map(row => {
       const { accuracy, n_trials, total_cost_usd, ...other } = row.metrics;
       if (!row.metadata.model_display_name || !Number.isFinite(accuracy) || !Number.isFinite(n_trials)) throw new Error('Incomplete Enterprise-Bench row');
       const outTok = typeof other.output_tokens === 'number' && Number.isFinite(other.output_tokens) ? other.output_tokens : undefined;
       return { model: row.metadata.model_display_name, score: accuracy, harness: row.metadata.agent_display_name,
         agentOrg: row.metadata.agent_org_display_name, trials: n_trials, cost: total_cost_usd,
         tokens: n_trials > 0 && outTok !== undefined ? outTok / n_trials : undefined,
-        date: row.created_at.slice(0, 10), link: url.split('?')[0] + '/latest/leaderboards/main/rows/' + row.id,
+        date: row.created_at.replace(/^\$D/, '').slice(0, 10), link: url.split('?')[0] + '/latest/leaderboards/main/rows/' + row.id,
         metrics: Object.fromEntries(Object.entries(other).filter((e): e is [string, number] => typeof e[1] === 'number').map(([key, value]) => [harborMetricKey(key), value])) };
     });
   },

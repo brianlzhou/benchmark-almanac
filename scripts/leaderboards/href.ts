@@ -1,0 +1,51 @@
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'href',
+  paper: '2412.15524',
+  terms: 'Results from Table 5 of arXiv:2412.15524. The paper lists CC BY 4.0.',
+  headline: 'Table 5 reports expected win rate on all 4,258 HREF evaluation prompts against Llama-3.1-405B-Instruct-FP8.',
+  aliases: { 'Mistral-Large-Instruct-2407': 'mistral-large-2-jul-2024', 'Llama-2-13b-chat-hf': 'llama-2-chat-13b' },
+  parts: {
+    brainstorm: { name: 'Brainstorm', unit: '%', better: 'higher', group: 'General' },
+    openQA: { name: 'Open QA', unit: '%', better: 'higher', group: 'General' },
+    closedQA: { name: 'Closed QA', unit: '%', better: 'higher', group: 'General' },
+    extraction: { name: 'Extraction', unit: '%', better: 'higher', group: 'General' },
+    generation: { name: 'Generation', unit: '%', better: 'higher', group: 'General' },
+    rewriting: { name: 'Rewriting', unit: '%', better: 'higher', group: 'General' },
+    summarization: { name: 'Summarization', unit: '%', better: 'higher', group: 'General' },
+    classification: { name: 'Classification', unit: '%', better: 'higher', group: 'General' },
+    factCheckingAndAttributedQA: { name: 'Fact checking and attributed QA', unit: '%', better: 'higher', group: 'Science' },
+    multiDocumentSynthesis: { name: 'Multi-document synthesis', unit: '%', better: 'higher', group: 'Science' },
+    reasoningOverNumericalData: { name: 'Reasoning over numerical data', unit: '%', better: 'higher', group: 'Science' },
+  },
+  stats: { rank: { name: 'Published rank', unit: 'count', better: 'lower' } },
+  blocks: [
+    {
+      anchor: 'S4.T5',
+      digest: 'b665139a8cffe1aaa844',
+      rows: [
+        2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32,
+        33, 34, 35, 36, 37, 38,
+      ],
+      model: 1,
+      score: 13,
+      figureDigest: 'a0086680aa8b1d3d2dd1',
+      setting: 'Composite judge, Llama-3.1-70B-Instruct',
+      metrics: {
+        brainstorm: 2,
+        openQA: 3,
+        closedQA: 4,
+        extraction: 5,
+        generation: 6,
+        rewriting: 7,
+        summarization: 8,
+        classification: 9,
+        factCheckingAndAttributedQA: 10,
+        multiDocumentSynthesis: 11,
+        reasoningOverNumericalData: 12,
+        rank: 0,
+      },
+    },
+  ],
+});

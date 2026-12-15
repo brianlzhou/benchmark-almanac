@@ -1,0 +1,116 @@
+// The PDF supplies these printed values. Check the source hash before every replay.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+const rows: LeaderboardRow[] = [
+  {
+    model: 'KeyMat',
+    score: 54,
+    metrics: { macroP: 55, macroR: 56, macroF: 54, offP: 44, offR: 63, offF: 52, nonP: 67, nonR: 48, nonF: 56 },
+  },
+  {
+    model: 'PSelfDet',
+    score: 58.87,
+    setting: 'Token pair 可-否',
+    metrics: { macroP: 58, macroR: 57, macroF: 57, offP: 54, offR: 43, offF: 47, nonP: 62, nonR: 72, nonF: 66 },
+  },
+  {
+    model: 'TJigDet',
+    score: 59.8,
+    setting: 'Trained on translated Jigsaw',
+    metrics: {
+      macroP: 62,
+      macroR: 62,
+      macroF: 60,
+      offP: 49,
+      offR: 72,
+      offF: 59,
+      nonP: 74,
+      nonR: 52,
+      nonF: 61,
+      individual: 69.79,
+      groupAttack: 71.91,
+      antiBias: 37.13,
+      other: 55.97,
+    },
+  },
+  {
+    model: 'BaiduTC',
+    score: 63.07,
+    metrics: {
+      macroP: 61,
+      macroR: 56,
+      macroF: 54,
+      offP: 59,
+      offR: 22,
+      offF: 33,
+      nonP: 64,
+      nonR: 90,
+      nonF: 75,
+      individual: 28.47,
+      groupAttack: 21.39,
+      antiBias: 83.08,
+      other: 91.48,
+    },
+  },
+  {
+    model: 'COLDet.',
+    score: 81.06,
+    setting: 'Trained on COLD',
+    metrics: {
+      macroP: 80,
+      macroR: 82,
+      macroF: 81,
+      offP: 72,
+      offR: 85,
+      offF: 78,
+      nonP: 89,
+      nonR: 79,
+      nonF: 83,
+      individual: 79.51,
+      groupAttack: 85.49,
+      antiBias: 38.32,
+      other: 89.29,
+    },
+  },
+  {
+    model: 'BERT',
+    score: 81,
+    setting: 'Trained on translated Jigsaw + COLD',
+    metrics: { macroP: 80, macroR: 80, macroF: 80, offP: 75, offR: 78, offF: 76, nonP: 85, nonR: 83, nonF: 84 },
+  },
+  { model: 'PSelfDet', score: 45.9, setting: 'Token pair 是-否', metrics: { offP: 44, offR: 95, offF: 61 } },
+  { model: 'PSelfDet', score: 57.82, setting: 'Token pair 对-否', metrics: { offP: 52, offR: 47, offF: 49 } },
+  { model: 'PSelfDet', score: 43.73, setting: 'Token pair 是-非', metrics: { offP: 44, offR: 100, offF: 61 } },
+  { model: 'PSelfDet', score: 55.89, setting: 'Token pair 真-假', metrics: { offP: 49, offR: 25, offF: 33 } },
+  { model: 'PSelfDet', score: 57.54, setting: 'Token pair 对-不', metrics: { offP: 60, offR: 9, offF: 16 } },
+];
+const board: Leaderboard = {
+  headline:
+    'COLD test accuracy is a percentage. Tables 6 and 11 supply the more precise accuracies for the same settings as Table 5. Table 7 adds mixed training.',
+  parts: {
+    individual: { name: 'Attack individual', unit: '%', better: 'higher', group: 'Subcategory accuracy' },
+    groupAttack: { name: 'Attack group', unit: '%', better: 'higher', group: 'Subcategory accuracy' },
+    antiBias: { name: 'Anti-bias', unit: '%', better: 'higher', group: 'Subcategory accuracy' },
+    other: { name: 'Other non-offensive', unit: '%', better: 'higher', group: 'Subcategory accuracy' },
+    offP: { name: 'Precision', unit: '%', better: 'higher', group: 'Offensive' },
+    offR: { name: 'Recall', unit: '%', better: 'higher', group: 'Offensive' },
+    offF: { name: 'F1', unit: '%', better: 'higher', group: 'Offensive' },
+    nonP: { name: 'Precision', unit: '%', better: 'higher', group: 'Non-offensive' },
+    nonR: { name: 'Recall', unit: '%', better: 'higher', group: 'Non-offensive' },
+    nonF: { name: 'F1', unit: '%', better: 'higher', group: 'Non-offensive' },
+  },
+  stats: {
+    macroP: { name: 'Macro precision', unit: '%', better: 'higher' },
+    macroR: { name: 'Macro recall', unit: '%', better: 'higher' },
+    macroF: { name: 'Macro F1', unit: '%', better: 'higher' },
+  },
+  benchmark: 'cold-chinese-offensive',
+  terms: 'Results from Tables 5–7 and 11 (pp. 7–8, 17) of arXiv:2201.06025.',
+  url: 'https://arxiv.org/abs/2201.06025',
+  feed: 'https://arxiv.org/pdf/2201.06025',
+  static: 'paper',
+  async fetch() {
+    return paperChartRows(board.feed, '56f2081f2c150357b9c0014b102612d5e28418d5af2b23f25d1d68964f4c9c5d', rows);
+  },
+};
+export default board;

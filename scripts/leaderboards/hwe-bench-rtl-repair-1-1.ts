@@ -32,11 +32,13 @@ const board: Leaderboard = {
     const {benchmark,models} = JSON.parse(await fetchText(this.feed));
     const repos: {id:string,name:string,cases:number}[] = benchmark.repos;
     if (benchmark.version !== 'v1.1' || benchmark.total !== 417 || repos.length !== 6 || models.length < 7) throw new Error('HWE-Bench version or coverage changed');
-    return models.map((m: {name:string,effort?:string,agent:string,group:string,overall:number,costs:number,tokens:{input:number,cached:number,output:number},precision:number,resolved:Record<string,number>}) => {
-      const metrics: Record<string,number> = {precision:m.precision*100,inputTokensTotal:m.tokens.input,cachedTokensTotal:m.tokens.cached,outputTokensTotal:m.tokens.output};
+    return models.map((m: {name:string,effort?:string,agent:string,group:string,overall:number,costs:number|null,tokens:{input:number,cached:number|null,output:number},precision:number,resolved:Record<string,number>}) => {
+      const metrics: Record<string,number> = {precision:m.precision*100,inputTokensTotal:m.tokens.input,outputTokensTotal:m.tokens.output};
+      if (typeof m.tokens.cached === 'number' && Number.isFinite(m.tokens.cached)) metrics.cachedTokensTotal = m.tokens.cached;
       for (const r of repos) metrics[r.id] = 100*m.resolved[r.id]/r.cases;
       if (!m.name || !Number.isFinite(m.overall) || !Object.values(metrics).every(Number.isFinite)) throw new Error('Incomplete HWE-Bench result');
-      return {model:m.name,score:100*m.overall/benchmark.total,cost:m.costs,tokens:m.tokens.output/benchmark.total,open:m.group==='open-source',harness:m.agent,setting:m.effort,metrics};
+      const cost = typeof m.costs === 'number' && Number.isFinite(m.costs) ? m.costs : undefined;
+      return {model:m.name,score:100*m.overall/benchmark.total,...(cost !== undefined ? { cost } : {}),tokens:m.tokens.output/benchmark.total,open:m.group==='open-source',harness:m.agent,setting:m.effort,metrics};
     });
   },
 };

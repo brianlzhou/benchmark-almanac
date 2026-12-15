@@ -55,7 +55,34 @@ const board: Leaderboard = {
 
  async fetch(): Promise<LeaderboardRow[]> {
   const result = await (async (): Promise<LeaderboardRow[]> => {
-return parseCsv(await fetchText(FEED)).filter(r=>r.Models&&num(r['Image-Overall'])!==undefined).map(r=>({model:text(r.Models),score:num(r['Image-Overall'])!,date:r.Date,params:num(r['Model Size(B)']),metrics:Object.fromEntries(Object.entries(r).filter(([k])=>!['Rank','Date','Models','Image-Overall','Model Size(B)'].includes(k)).map(([k,v])=>[k,num(v)]).filter((p):p is [string,number]=>typeof p[1]==='number'))}));
+    const normDate = (d: string | undefined) => {
+      const s = d?.trim() ?? '';
+      if (/^\d{4}-\d\d-\d\d$/.test(s)) return s;
+      if (/^\d{2}-\d\d-\d\d$/.test(s)) return `20${s}`;
+      return undefined;
+    };
+    const skip = new Set(['Rank', 'Date', 'Models', 'Name', 'URL', 'Image-Overall', 'Image-V2 (36)', 'Image (37)', 'Model Size(B)', 'Size(B)']);
+    return parseCsv(await fetchText(FEED))
+      .map((r): LeaderboardRow | null => {
+        const model = text(r.Name ?? r.Models ?? '');
+        const score = num(r['Image-V2 (36)'] ?? r['Image-Overall']);
+        if (!model || score === undefined) return null;
+        const link = r.URL && /^https?:\/\/\S+$/.test(r.URL.trim()) ? r.URL.trim() : undefined;
+        return {
+          model,
+          score,
+          date: normDate(r.Date),
+          ...(link ? { link } : {}),
+          params: num(r['Size(B)'] ?? r['Model Size(B)']),
+          metrics: Object.fromEntries(
+            Object.entries(r)
+              .filter(([k]) => !skip.has(k))
+              .map(([k, v]) => [k, num(v)])
+              .filter((p): p is [string, number] => typeof p[1] === 'number'),
+          ),
+        };
+      })
+      .filter((r): r is LeaderboardRow => r !== null);
   })();
   // Undated families have multiple snapshots in the registry; keep these entries unlisted.
   return result.map(r => ({...r, model: !r.date && /^(?:gpt[- ]?4o|gpt[- ]?4(?:[- ]turbo)?|gemini[- ]?1[.]5[- ]?(?:pro|flash)|gemini[- ]?2[.]5[- ]?pro|claude[- ]?3[.]5[- ]?sonnet|deepseek[- ]?(?:v3|r1))$/i.test(r.model) ? `${r.model} (snapshot unspecified)` : r.model}));

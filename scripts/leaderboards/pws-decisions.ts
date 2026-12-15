@@ -26,6 +26,8 @@ const board: Leaderboard = {
   url: URL,
   feed: FEED,
   terms: TERMS,
+  harnesses: 'system',
+  aliases: { 'jev-1.14.0': 'jev-1-14-0' },
   parts: {
     publicAccuracy: { name: 'Public Set Accuracy', unit: '%' },
     wholeAccuracy: { name: 'Whole Set Accuracy', unit: '%' },
@@ -41,8 +43,10 @@ const board: Leaderboard = {
     return data.results.map((result) => {
       const low = result.whole.t95_interval_percent[0];
       const high = result.whole.t95_interval_percent[1];
+      const useModel = result.model === 'gpt-6-luna' || result.model === 'jev-1.14.0';
       return {
-        model: result.label,
+        model: useModel ? result.model : result.label,
+        harness: result.model === 'gpt-6-luna' ? result.label : undefined,
         score: result.whole.mean_accuracy_percent,
         setting: 'whole set',
         date: result.evaluated_dates_pacific[0],

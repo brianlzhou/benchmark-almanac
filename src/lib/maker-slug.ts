@@ -36,7 +36,7 @@ export interface MakerPart {
 }
 
 const HOLD = '⁣';
-const KEEP_AND = /\b(Science|Sciences|Finance|Arts|Engineering|Research|Information) and (Technology|Economics|Engineering|Sciences?|Design|Development)\b/g;
+const KEEP_AND = /\b(Science|Sciences|Finance|Arts|Engineering|Research|Information) and (Technology|Economics|Engineering|Sciences?|Design|Development|Artificial Intelligence Laboratory)\b/g;
 
 /** The maker field as parts, each with its lab when it has one, and the separator that came before it. */
 export function makerPartsWith(org: string, labByName: Map<string, string>): MakerPart[] {

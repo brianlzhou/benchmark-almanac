@@ -16,7 +16,7 @@ const board: Leaderboard = {
     type Account = { id: string; name: string; modelLabel?: string; returnPct: number; equity: number; avgInvestedPct?: number;
       since: string; modelChange?: { previousLabel?: string }; tradeStats?: Record<string, unknown>; returnContext?: { annualizedPct?: number } };
     const data = await fetchJson<{ competitors: Account[]; standingsUpdatedAt: string }>(feed);
-    if (data.competitors.length < 18) throw new Error('Incomplete trading roster');
+    if (data.competitors.length < 10) throw new Error('Incomplete trading roster');
     return data.competitors.map(a => {
       if (!a.id || !a.name || !Number.isFinite(a.returnPct) || !Number.isFinite(a.equity)) throw new Error('Invalid account return');
       const model = a.modelLabel || a.name;

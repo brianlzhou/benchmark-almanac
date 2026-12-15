@@ -1,9 +1,15 @@
 // Loads data/ once per build, checks every cross-reference, and derives the summaries pages use.
 // A broken reference (a card naming a model that is not in models.json) fails the build.
 
+import { citationsByBenchmark, type CardCitation } from './card-citations.ts';
+import { measureTablesFor } from './measure-table-data.ts';
+import { matchesCatalogPaper, taskScoreSource } from './measure-tables.ts';
+import { isHeadlineScore, normUnit } from './score-units.ts';
+export { isPercent, normUnit } from './score-units.ts';
 import labsJson from '../../data/labs.json';
 import modelsJson from '../../data/models.json';
-import benchmarksJson from '../../data/benchmarks.json';
+// check-data validates the catalog. Reading the JSON as text keeps TypeScript from inferring a type for every record.
+import benchmarksText from '../../data/benchmarks.json?raw';
 import resourcesJson from '../../data/resources.json';
 import cardsJson from '../../data/cards.json';
 import systemCardsJson from '../../data/system-cards.json';
@@ -20,7 +26,7 @@ import { areaOf } from './taxonomy.ts';
 
 export const labs = labsJson as Lab[];
 export const models = modelsJson as Model[];
-export const benchmarks = benchmarksJson as Benchmark[];
+export const benchmarks: Benchmark[] = JSON.parse(benchmarksText);
 export const resources = resourcesJson as Resource[];
 /** Launch posts: the headline results a lab chose to show for a release. */
 export const cards = (cardsJson as Card[]).map((c) => ({ ...c, kind: 'launch' as const })).sort((a, b) => a.date.localeCompare(b.date));
@@ -175,20 +181,6 @@ export function monthsBetween(a: string, b: string): number {
   return (by - ay) * 12 + (bm - am);
 }
 
-// ---- scores ---------------------------------------------------------------------------------------
-const PCT_UNIT = /^\s*(%|f1|anls ?%|anls x100|% win|accuracy|pass@1|percent|)\s*$/i;
-export const isPercent = (unit: string | null | undefined) => PCT_UNIT.test(unit ?? '');
-
-/** Card units come as written ("Elo", "score/10", "ANLS %"). Fold them to the units the registry uses. */
-export function normUnit(u: string | null | undefined): string {
-  if (isPercent(u)) return '%';
-  const s = (u ?? '').toLowerCase();
-  if (s.includes('elo')) return 'elo';
-  if (s === 'usd' || s === '$') return 'usd';
-  if (s === 'index') return 'index';
-  return 'score';
-}
-
 // ---- harnesses ------------------------------------------------------------------------------------
 /** Harnesses and agents we know by name (data/harnesses.json). */
 export const harnesses = harnessesJson as Harness[];
@@ -222,7 +214,7 @@ export function entryKind(benchmark: string, model: string, harness: string | nu
   const m = modelById.get(model);
   if (m && [m.name, m.id, ...(m.aliases ?? []), m.epoch ?? ''].some((n) => n && hkey(n) === hkey(h))) return 'model';
   const known = harnessOf(h);
-  if (known?.kind === 'reference') return 'model';
+  if (known?.kind === 'reference' || known?.kind === 'eval-framework') return 'model';
   const maker = known?.maker ?? (info?.agentOrg ? labByKey.get(hkey(info.agentOrg)) : undefined);
   return maker && maker === m?.lab ? 'lab' : 'agent';
 }
@@ -416,9 +408,7 @@ function effortOf(text: string | undefined): string | null {
  */
 export const cardScores: Score[] = [...cards, ...systemCards].flatMap((c) =>
   c.results
-    .filter((r) => !r.measure)
-    .filter((r) => r.score !== null && normUnit(r.unit) === (benchById.get(r.benchmark)?.unit ?? '%'))
-    .filter((r) => normUnit(r.unit) !== '%' || ((r.score as number) >= 0 && (r.score as number) <= 100))
+    .filter((r) => isHeadlineScore(r.score, r.unit, r.measure, benchById.get(r.benchmark)?.unit))
     .map((r) => ({
       benchmark: r.benchmark,
       model: c.model,
@@ -506,49 +496,26 @@ export function boardUpdates(id: string): BoardUpdates | undefined {
   return { kind: board.static === 'paper' && !board.sources ? 'paper' : 'daily', last: board.retrieved, days };
 }
 
-// A board URL and a benchmark link name the same source when they match after the scheme, "www" and a .pdf or .html
-// ending, share an arXiv id or a proceedings paper's hash, share a GitHub repository, or one is a page inside the other.
-const linkKey = (u: string) =>
-  u.split('#')[0].split('?')[0].replace(/^https?:\/\/(www\.)?/, '').replace(/\.(pdf|html?)$/i, '').replace(/\/+$/, '').toLowerCase();
-const paperId = (u: string) => u.match(/(\d{4}\.\d{4,5})/)?.[1] ?? u.match(/\b([0-9a-f]{32})\b/)?.[1];
-const ghRepo = (u: string) => linkKey(u).match(/^(?:raw\.githubusercontent\.com|github\.com)\/([^/]+\/[^/]+)/)?.[1];
-function sameSource(a: string, b: string): boolean {
-  const [ka, kb] = [linkKey(a), linkKey(b)];
-  if (!ka || !kb) return false;
-  if (ka === kb || ka.startsWith(`${kb}/`) || kb.startsWith(`${ka}/`)) return true;
-  const [xa, xb] = [paperId(a), paperId(b)];
-  if (xa && xa === xb) return true;
-  const [ra, rb] = [ghRepo(a), ghRepo(b)];
-  return !!ra && ra === rb;
-}
-
 /**
- * A benchmark that only one paper's results table scores: its board is that fixed table with no other source, and no
- * launch post, system card or Epoch AI row reports it. `makers` is true when the table's link is one of the
- * benchmark's own (its paper, repository or project page). False means we can't tell from the links: often the same
- * paper at a later venue, sometimes another group's. Benchmark pages say so and /benchmarks/ filters on it. It goes
- * away by itself once a lab, another board or Epoch AI scores the benchmark.
+ * A single paper reports results, with no other recorded source. Attribute the results
+ * to the benchmark authors only if the citation identifies the catalog paper.
  */
 export function onlyOnePaper(id: string): { makers: boolean } | undefined {
   const board = LEADERBOARDS[id];
-  if (board?.static !== 'paper' || board.sources) return undefined;
-  if (!(lbByBench.get(id)?.length || sysByBench.get(id)?.length || unlistedByBench.get(id)?.length)) return undefined;
+  if (board && (board.static !== 'paper' || board.sources)) return undefined;
+  const task = taskScoreSource(measureTablesFor(id), board);
+  if (task === 'other') return undefined;
+  const overall = lbByBench.get(id)?.length || sysByBench.get(id)?.length || unlistedByBench.get(id)?.length;
+  const source = overall && board ? board.url : task?.paper;
+  if (!source) return undefined;
   if (citesByBench.get(id)?.length || docCitesByBench.get(id)?.length) return undefined;
   if (epochByBench.get(id)?.length || viaByBench.get(id)?.length || claimsByBench.get(id)?.length) return undefined;
-  // the records' evidence list (the paper, its later venues, the repo) isn't in the Benchmark type, which pages don't need
-  const b = benchById.get(id) as (Benchmark & { evidence?: unknown[] }) | undefined;
-  const own = [...Object.values(b?.links ?? {}), ...(b?.evidence ?? [])].filter((u): u is string => typeof u === 'string');
-  return { makers: own.some((u) => sameSource(board.url, u)) };
+  const paper = benchById.get(id)?.links?.paper;
+  return { makers: matchesCatalogPaper(source, paper) };
 }
 
-const citesByBench = groupBy(
-  cards.flatMap((c) => c.results.map((r) => ({ card: c, result: r }))),
-  (x) => x.result.benchmark,
-);
-const docCitesByBench = groupBy(
-  systemCards.flatMap((c) => c.results.map((r) => ({ card: c, result: r }))),
-  (x) => x.result.benchmark,
-);
+const citesByBench = citationsByBenchmark(cards);
+const docCitesByBench = citationsByBenchmark(systemCards);
 
 export const eciByModel = new Map(
   epoch.eci.filter((e) => e.eci !== null).map((e) => [e.model, { eci: e.eci!, low: e.low, high: e.high }]),
@@ -599,9 +566,9 @@ export interface BenchSummary {
   b: Benchmark;
   area: string;
   /** Launch posts that list it: the headline results labs chose to show. */
-  cites: { card: Card; score: number | null; asWritten?: string }[];
+  cites: CardCitation[];
   /** System cards, model cards and technical reports that report it. */
-  docCites: { card: Card; score: number | null; asWritten?: string; section?: string }[];
+  docCites: CardCitation[];
   /** Labs whose system cards report it. */
   docLabs: string[];
   labs: string[];
@@ -660,17 +627,8 @@ export function benchSummary(id: string): BenchSummary {
   const b = benchById.get(id);
   if (!b) throw new Error(`unknown benchmark ${id}`);
 
-  const cites = (citesByBench.get(id) ?? []).map(({ card, result }) => ({
-    card,
-    score: result.score,
-    asWritten: result.as_written,
-  }));
-  const docCites = (docCitesByBench.get(id) ?? []).map(({ card, result }) => ({
-    card,
-    score: result.score,
-    asWritten: result.as_written,
-    section: result.section,
-  }));
+  const cites = citesByBench.get(id) ?? [];
+  const docCites = docCitesByBench.get(id) ?? [];
   const labOrder = [...new Set(cites.map((c) => c.card.lab))];
   const first = cites[0]?.card.date;
   const last = cites.at(-1)?.card.date;
@@ -759,7 +717,11 @@ export function benchSummary(id: string): BenchSummary {
   let lastAdded: BenchSummary['lastAdded'];
   for (const x of [...(lbByBench.get(id) ?? []), ...(epochByBench.get(id) ?? []), ...(viaByBench.get(id) ?? []), ...(claimsByBench.get(id) ?? []), ...(cardScoresByBench.get(id) ?? [])])
     if (x.date && x.date <= AS_OF && (!lastAdded || x.date > lastAdded.date)) lastAdded = { date: x.date, model: x.model, source: x.source };
-  for (const c of [...cites, ...docCites]) if (!lastAdded || c.card.date > lastAdded.date) lastAdded = { date: c.card.date, model: c.card.model, source: 'card' };
+  for (const c of [...cites, ...docCites]) {
+    if (c.results.some((r) => r.score !== null) && (!lastAdded || c.card.date > lastAdded.date)) {
+      lastAdded = { date: c.card.date, model: c.card.model, source: 'card' };
+    }
+  }
   const refreshed = [
     ...(lbByBench.get(id)?.length && LEADERBOARDS[id]?.retrieved ? [LEADERBOARDS[id].retrieved] : []),
     ...(epochByBench.get(id)?.length || viaByBench.get(id)?.length || claimsByBench.get(id)?.length ? [epoch.retrieved] : []),
@@ -802,7 +764,7 @@ export function benchSummary(id: string): BenchSummary {
 
 export const allSummaries = () => benchmarks.map((b) => benchSummary(b.id));
 
-/** The table filter for how recently a model got a score: every window it falls in, "quiet" after a year, "none" with no scores. */
+/** The table filter for how recently a model got a score: every window it falls in, "quiet" after a year, "none" without a dated overall score. */
 export function addedWindows(s: BenchSummary): string {
   if (!s.lastAdded) return 'none';
   const m = monthsBetween(s.lastAdded.date, AS_OF);
@@ -817,7 +779,7 @@ export function addedOptions(rows: BenchSummary[]) {
     { value: '6m', label: 'New model within 6 months', count: n('6m') },
     { value: '12m', label: 'New model within a year', count: n('12m') },
     { value: 'quiet', label: 'Quiet for a year or more', count: n('quiet') },
-    { value: 'none', label: 'No scores yet', count: n('none') },
+    { value: 'none', label: 'No dated overall score', count: n('none') },
   ].filter((o) => o.value === '' || o.count);
 }
 

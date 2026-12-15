@@ -2,6 +2,7 @@
 // The official leaderboard page publishes the mean task score out of 100, count above human SOTA,
 // best agent result count, and area breakdowns.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { tables, num } from '../lib/html.ts';
 import { fetchText } from '../lib/util.ts';
 
 const URL = 'https://fantastic-ml.com/leaderboard/';
@@ -25,6 +26,8 @@ const board: Leaderboard = {
   terms: 'FantasticML publishes its public leaderboard HTML at fantastic-ml.com/leaderboard/. Results are credited to the FantasticML authors.',
   notModels: /^Human SOTA$/i,
   parts: {
+    multiAgentRl: { name: 'Multi-Agent RL', unit: 'score', better: 'higher' },
+    realTimeActionChunking: { name: 'Real-Time Action Chunking', unit: 'score', better: 'higher' },
     languageModels: { name: 'Language Models', unit: 'score', better: 'higher' },
     roboticsRl: { name: 'Robotics and Reinforcement Learning', unit: 'score', better: 'higher' },
     mlSystems: { name: 'ML Systems and Efficiency', unit: 'score', better: 'higher' },
@@ -60,6 +63,7 @@ const board: Leaderboard = {
       }
     }
 
+    const taskTable = tables(html).find(t => t[0]?.[0]?.text === 'Task' && t[0][1]?.text === 'Human SOTA');
     const rankTable = html.match(/<table class="rank">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/);
     if (!rankTable) throw new Error('Could not find FantasticML rank table');
 
@@ -77,6 +81,15 @@ const board: Leaderboard = {
       const metrics: Record<string, number> = { ...(areaMap.get(model) ?? {}) };
       const aboveMatch = (tds[3] ?? '').match(/^(\d+)\s+of\s+\d+/);
       if (aboveMatch) metrics.aboveSota = Number.parseInt(aboveMatch[1], 10);
+      const column = taskTable?.[0].findIndex(c => c.text === model) ?? -1;
+      if (taskTable && column >= 3) {
+        for (const row of taskTable.slice(1)) {
+          const value = num(row[column]?.text);
+          if (value === undefined) continue;
+          if (row[0]?.text === 'Multi-Agent RL') metrics.multiAgentRl = value;
+          if (row[0]?.text === 'Real-Time Action Chunking') metrics.realTimeActionChunking = value;
+        }
+      }
       const bestMatch = (tds[4] ?? '').match(/^(\d+)$/);
       if (bestMatch) metrics.bestAgentResult = Number.parseInt(bestMatch[1], 10);
 

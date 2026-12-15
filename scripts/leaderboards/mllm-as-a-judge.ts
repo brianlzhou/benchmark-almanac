@@ -33,6 +33,7 @@ const board: Leaderboard = {
     'LLaVA-1.5-13b': 'llava-v1-5-13b',
   },
   stats: {
+    reportedModelSize: { name: 'Model size in the source table', unit: 'billions', note: 'The catalog reports 33B for the entry named LLaVA-1.6-7b.' },
     pairWithTie: { name: 'Pair Comparison (with ties)', unit: '%', better: 'higher' },
     scorePearson: { name: 'Scoring Evaluation (Pearson)', unit: 'score', better: 'higher' },
     batchEditDist: { name: 'Batch Ranking (edit distance)', unit: 'score', better: 'lower' },
@@ -44,6 +45,15 @@ const board: Leaderboard = {
     const full = tbls.find((t) => t.length >= 40 && t.some((r) => r.some((c) => c.text.includes('Qwen-vl-chat'))));
     if (!full) throw new Error('MLLM-as-a-Judge full evaluation table not found');
 
+    const catalog = tbls.find(t => t[0]?.[1]?.text === 'Model Size');
+    const sizes = new Map<string, number>();
+    for (const row of catalog?.slice(1) ?? []) {
+      const size = row[1]?.text.match(/^(\d+(?:\.\d+)?)b$/i);
+      const key = row[0]?.text.toLowerCase();
+      if (!key || !size) continue;
+      if (sizes.has(key)) throw new Error('Duplicate MLLM size label');
+      sizes.set(key, Number(size[1]));
+    }
     type Acc = { pairWoTie?: number; pairWTie?: number; scorePearson?: number; batchEditDist?: number; setting?: string };
     const byModel = new Map<string, Acc>();
     let section = '';
@@ -77,6 +87,8 @@ const board: Leaderboard = {
       if (acc.pairWoTie === undefined) continue;
       const model = k.split('|')[0];
       const metrics: Record<string, number> = {};
+      const size = sizes.get(model.toLowerCase());
+      if (size !== undefined) metrics.reportedModelSize = size;
       if (acc.pairWTie !== undefined) metrics.pairWithTie = acc.pairWTie;
       if (acc.scorePearson !== undefined) metrics.scorePearson = acc.scorePearson;
       if (acc.batchEditDist !== undefined) metrics.batchEditDist = acc.batchEditDist;

@@ -14,6 +14,7 @@ interface BugHuntRun {
   effort?: string;
   date?: string;
   n_runs?: number;
+  open_weights?: boolean;
   fixed: number;
   repo1_fixed?: number | null;
   repo2_fixed?: number | null;
@@ -98,6 +99,7 @@ const board: Leaderboard = {
       rows.push({
         model: r.model.trim(),
         score: r.fixed,
+        ...(typeof r.open_weights === 'boolean' ? { open: r.open_weights } : {}),
         ...(setting ? { setting } : {}),
         ...(harness ? { harness } : {}),
         ...(date ? { date } : {}),

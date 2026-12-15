@@ -10,6 +10,7 @@ const feed = 'https://www.sota2.com/research/sota/document-question-answering-on
 const board: Leaderboard = {
   benchmark: 'slidevqa', url: feed, feed, host: 'SOTA2',
   terms: 'SOTA2 publishes this leaderboard at ' + feed + '.',
+  aliases: { 'Eagle-2.5': 'eagle2-5-8b', 'Qwen2.5-3B-AWQ': 'qwen2-5-vl-3b' },
   parts: {f1:'F1', accuracy:'Accuracy'},
   async fetch() {
     const table = tables(await fetchText(feed)).find(t => t[0].map(c => c.text).join('|') === 'Method|Links|EM|F1|Accuracy');
