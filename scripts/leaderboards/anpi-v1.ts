@@ -59,10 +59,15 @@ export default {
         metrics[d + 'Auc'] = valid(m.dom_auc[d]);
         metrics[d + 'Top1'] = valid(m.dom_t1[d], 100);
       }
-      const settings = [m.kind === 'base' ? 'base' : 'post-trained', 'zero reasoning tokens reported'];
+      // The v1 runner and table builder select the tuned Preview endpoint. The Base label comes from calibration.
+      const ripple = m.name === 'Ripple 65B Base';
+      if (ripple) check(m.kind === 'base' && m.access === 'open' && m.n_ok === 954 &&
+        !m.template_bypass && score === 0.609 && m.top1_pct === 21.17);
+      const kind = ripple ? 'post-trained (source label Ripple 65B Base)' : m.kind === 'base' ? 'base' : 'post-trained';
+      const settings = [kind, 'zero reasoning tokens reported'];
       if (m.template_bypass) settings.push('without chat template');
       if (m.n_ok < 954) settings.push(m.n_ok + '/954 rankings');
-      return { model: m.name, score, low, high, open: m.access === 'open', setting: settings.join(', '), metrics };
+      return { model: ripple ? 'ricursiveai/ripple-65b-preview' : m.name, score, low, high, open: m.access === 'open', setting: settings.join(', '), metrics };
     });
   },
 } satisfies Leaderboard;

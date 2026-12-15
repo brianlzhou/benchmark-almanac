@@ -66,6 +66,9 @@ export default {
       check(m.name && m.model_id && m.provider && ['open','closed'].includes(m.access));
       if (m.name === 'Nemotron 3 Nano Base') check(m.model_id === 'nvidia/nemotron-3-nano-30b-a3b');
       if (m.name === 'Nemotron 3 Super Base') check(m.model_id === 'nvidia/nemotron-3-super-120b-a12b');
+      // The display label says Base. The published endpoint serves Ricursive's instruction-tuned Preview model.
+      const ripple = m.name === 'Ripple 65B Base';
+      if (ripple) check(m.model_id === 'ricursiveai/ripple-65b-preview' && m.provider === 'openrouter');
       check(m.n_total === 500 && Number.isInteger(m.n_ok) && m.n_ok > 0 && m.n_ok <= 500);
       check(Number.isInteger(m.n_scored_blanks) && m.n_scored_blanks > 0 && m.n_scored_blanks <= 4694);
       check(m.x_dual === m.x_dual_t1 && Number.isFinite(m.v1_auc) && m.v1_auc >= 0 && m.v1_auc <= 1);
@@ -81,7 +84,7 @@ export default {
       if (m.floor) settings.push('floor estimate');
       if (m.template_bypass) settings.push('without chat template');
       if (m.n_pos_rtok) settings.push('reasoning tokens on ' + m.n_pos_rtok + ' response');
-      return { model: m.name, score: Number(value.toFixed(1)), setting: settings.join(', '), open: m.access === 'open',
+      return { model: ripple ? m.model_id : m.name, score: Number(value.toFixed(1)), setting: settings.join(', '), open: m.access === 'open',
         low: Number((value - half).toFixed(1)), high: Number((value + half).toFixed(1)), metrics };
     });
   },
