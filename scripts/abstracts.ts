@@ -19,7 +19,7 @@
 import { existsSync } from 'node:fs';
 import { dataPath, readJson, writeJson, fetchText, fetchJson, today } from './lib/util.ts';
 import { text as htmlText } from './lib/html.ts';
-import { aclAbstract, permitsAclReuse } from './lib/acl-abstract.ts';
+import { aclAbstract, permitsAclReuse, renderAclAbstract } from './lib/acl-abstract.ts';
 import { renderArxivAbstract } from './lib/arxiv-spellings.ts';
 import { reviewedPapers, excludedPapers } from './lib/abstract-reviews.ts';
 import { paperLocation, type PaperLocation } from './lib/paper-location.ts';
@@ -110,7 +110,7 @@ async function readAcl(id: string): Promise<Paper | string> {
   if (!permitsAclReuse(id, html)) return 'no verified reuse license from this publisher';
   const paper = aclAbstract(html);
   if (!paper) return 'no abstract at the source';
-  return { title: clean(plain(paper.title)), abstract: clean(plain(paper.abstract)), license: 'CC BY 4.0' };
+  return { title: clean(plain(paper.title)), abstract: renderAclAbstract(id, clean(plain(paper.abstract))), license: 'CC BY 4.0' };
 }
 
 /** A Creative Commons license that allows any reuse with credit: CC0 or CC BY, by URL. */
