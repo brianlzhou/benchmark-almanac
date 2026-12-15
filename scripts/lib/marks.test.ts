@@ -305,10 +305,12 @@ test('live ENTITY_MARKS covers 100% of data/products.json and all branded data/h
   assert.equal(resolveEntityMark({ harness: 'metr-react', name: 'METR ReAct' }, ctx).entityId, 'metr');
   assert.equal(resolveEntityMark({ harness: 'deepagents', name: 'DeepAgents' }, ctx).entityId, 'langchain');
 
-  // harnessOnly guard: Pi resolves as harness/system, never as bare unlisted model name
+  // harnessOnly guard: Pi and Instinct never match bare unlisted model names (guards instinct-next-edit)
   assert.equal(resolveEntityMark({ harness: 'pi', name: 'Pi' }, ctx).entityId, 'pi');
   assert.equal(resolveEntityMark({ system: 'Pi' }, ctx).entityId, 'pi');
   assert.equal(resolveEntityMark({ name: 'Pi' }, ctx).source, 'initial');
+  assert.equal(resolveEntityMark({ product: 'instinct', name: 'Instinct' }, ctx).entityId, 'instinct');
+  assert.equal(resolveEntityMark({ name: 'Instinct' }, ctx).source, 'initial');
 
   // Bare "Muse" on non-personal-agent boards never false-matches Meta AI, while product="meta-muse" does
   assert.equal(resolveEntityMark({ name: 'mUSE' }, ctx).source, 'initial');
@@ -435,7 +437,9 @@ test('resolveEntityHref routes products, harnesses, systems and Setting harnesse
   // Unlisted product rows on product boards (PersonalAgentEval, etc.) -> /products/<id>/
   assert.equal(resolveEntityHref({ product: 'chatgpt-dots', name: 'ChatGPT Dots' }, ctx), '/products/chatgpt-dots/');
   assert.equal(resolveEntityHref({ name: 'Claude Duet' }, ctx), '/products/claude-duet/');
-  assert.equal(resolveEntityHref({ name: 'Instinct' }, ctx), '/products/instinct/');
+  assert.equal(resolveEntityHref({ product: 'instinct', name: 'Instinct' }, ctx), '/products/instinct/');
+  // Bare "Instinct" without a resolved product id does not link (guards Continue.dev's next-edit model on instinct-next-edit)
+  assert.equal(resolveEntityHref({ name: 'Instinct' }, ctx), undefined);
 
   // Undisclosed harness row -> /harnesses/<id>/
   assert.equal(resolveEntityHref({ name: 'Undisclosed', harness: 'OpenHands' }, ctx), '/harnesses/openhands/');
@@ -444,6 +448,9 @@ test('resolveEntityHref routes products, harnesses, systems and Setting harnesse
   assert.equal(resolveEntityHref({ harness: 'Codex' }, ctx), '/harnesses/codex/');
   assert.equal(resolveEntityHref({ harness: 'Antigravity CLI' }, ctx), '/harnesses/antigravity/');
   assert.equal(resolveEntityHref({ harness: 'Terminus 2' }, ctx), '/harnesses/terminus-2/');
+  assert.equal(resolveEntityHref({ system: 'GenericAgent', harness: 'GenericAgent', benchmark: 'miniwob-plus-plus' }, ctx), '/harnesses/agentlab-genericagent/');
+  assert.equal(resolveEntityHref({ harness: 'GenericAgent', benchmark: 'webarena-pro' }, ctx), '/harnesses/agentlab-genericagent/');
+  assert.equal(resolveEntityHref({ system: 'GenericAgent', harness: 'GenericAgent', benchmark: 'claw-swe-bench' }, ctx), '/harnesses/genericagent/');
 
   // Unbranded scaffold and Kaggle competitor guard -> undefined
   assert.equal(resolveEntityHref({ system: 'NexAU-AHE', harness: 'NexAU-AHE' }, ctx), undefined);

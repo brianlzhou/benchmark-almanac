@@ -84,10 +84,35 @@ export function buildHarnessIndex(list: readonly Harness[]): Map<string, Harness
   return index;
 }
 
-export const resolveHarness = (raw: string | null | undefined, index: ReadonlyMap<string, Harness>): Harness | undefined => {
+/** Strip a single trailing semver/calver suffix (` 2.1.306`, ` (v2.1.309)`, `@1.0.98`, `-rc.5`, `+build`) without touching qualifiers like `(routing)` or `(mock)`. */
+export function stripTrailingSemver(raw: string): string {
+  return raw
+    .trim()
+    .replace(/\s*\(v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?\)$|@v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$|\s+v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/i, '')
+    .trim();
+}
+
+/** Boards where bare "GenericAgent" refers to ServiceNow Research's AgentLab GenericAgent rather than lsdefine/GenericAgent. */
+export const AGENTLAB_GENERICAGENT_BOARDS: ReadonlySet<string> = new Set(['miniwob-plus-plus', 'webarena-pro']);
+
+export function resolveHarness<T>(
+  raw: string | null | undefined,
+  index: ReadonlyMap<string, T>,
+  opts?: { benchmark?: string },
+): T | undefined {
   const trimmed = raw?.trim();
-  return trimmed ? index.get(harnessKey(trimmed)) : undefined;
-};
+  if (!trimmed) return undefined;
+  const k = harnessKey(trimmed);
+  if (k === 'genericagent' && opts?.benchmark && AGENTLAB_GENERICAGENT_BOARDS.has(opts.benchmark)) {
+    const agentlab = index.get('agentlabgenericagent');
+    if (agentlab) return agentlab;
+  }
+  const exact = index.get(k);
+  if (exact) return exact;
+  const stripped = stripTrailingSemver(trimmed);
+  if (!stripped || stripped === trimmed) return undefined;
+  return index.get(harnessKey(stripped));
+}
 
 /**
  * Normalizes a row's setting so same-model harness comparisons stay apples to apples.
@@ -190,7 +215,7 @@ export function computeSameModelHarnessLifts(input: HarnessEvalInput, options: L
     const isSystemBoard = board?.harnesses === 'system';
     if (systemBoardsOnly && !isSystemBoard) continue;
 
-    const canon = resolveHarness(rawH, harnessIndex);
+    const canon = resolveHarness(rawH, harnessIndex, { benchmark: r.benchmark });
     if (canonicalOnly && !canon) continue;
 
     const hId = canon ? `canon:${canon.id}` : `raw:${harnessKey(rawH)}`;
@@ -345,7 +370,7 @@ export function computeAllHarnessEvals(input: HarnessEvalInput): HarnessEvalReco
     if (r.model) a.models.add(r.model);
     const rawH = r.harness?.trim();
     if (rawH) {
-      const canon = resolveHarness(rawH, harnessIndex);
+      const canon = resolveHarness(rawH, harnessIndex, { benchmark: r.benchmark });
       if (canon) {
         a.distinctKeys.add(`c:${canon.id}`);
         a.canonical.set(canon.id, canon);
@@ -519,7 +544,7 @@ export function computeHarnessScorecard(input: HarnessEvalInput): HarnessScoreca
     const b = benchById.get(r.benchmark);
     if (!b || !Number.isFinite(r.value)) continue;
     const rawH = r.harness?.trim();
-    const canon = resolveHarness(rawH, harnessIndex);
+    const canon = resolveHarness(rawH, harnessIndex, { benchmark: r.benchmark });
     const hk = canon ? `c:${canon.id}` : rawH ? `r:${harnessKey(rawH)}` : '';
 
     if (hk) {

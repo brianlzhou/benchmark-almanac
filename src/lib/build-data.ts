@@ -9,6 +9,7 @@ import { COLOR_MARKS, MONO_MARKS } from './marks.ts';
 import { featuredIds } from './routes.ts';
 import type { Benchmark, Score } from './types.ts';
 import { isCapabilityEval } from './eval-kind.ts';
+import { isModelRankableBenchmark } from './entry-kind.ts';
 import { isComposite } from './facets.ts';
 import type { Payload, Preset } from './build-index.ts';
 
@@ -37,8 +38,9 @@ export function buildPayload(): Payload {
   const labBy = group(cardScores);
   const best = (by: Map<string, Score[]>, b: Benchmark) => bestPerModel(by.get(b.id) ?? [], b);
 
-  // benchmarks: enough models from one source, and a unit an index can use (a cost per task is not a skill)
+  // benchmarks: model-rankable, enough models from one source, and a unit an index can use (a cost per task is not a skill)
   const picked = benchmarks
+    .filter((b) => isModelRankableBenchmark(b))
     .map((b) => ({ b, ind: best(indBy, b), lab: best(labBy, b) }))
     .filter((x) => (x.b.unit ?? '%') !== 'usd' && (x.ind.length >= MIN_MODELS || x.lab.length >= MIN_MODELS));
 

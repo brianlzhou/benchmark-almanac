@@ -1,11 +1,11 @@
 // Shared, pure score-entry and benchmark-subject classifier used by both the Astro site (src/lib/data.ts,
 // src/lib/eval-kind.ts) and the SQLite export (scripts/build-db.ts). Imports no JSON or Vite modules so plain
 // Node scripts and unit tests execute the exact same rules as the site build.
-import { DEDICATED_HARNESS_BENCHMARKS, buildHarnessIndex, harnessKey } from './harness-analytics.ts';
+import { DEDICATED_HARNESS_BENCHMARKS, buildHarnessIndex, harnessKey, resolveHarness, stripTrailingSemver } from './harness-analytics.ts';
 import { PRODUCT_MODEL_IDS, resolveProduct, type BoardPolicy, type ProductIndex } from './product-analytics.ts';
 import type { Benchmark, Harness, Lab, Model, Product, ScoreInfo } from './types.ts';
 
-export { buildHarnessIndex, harnessKey as hkey };
+export { buildHarnessIndex, harnessKey as hkey, resolveHarness, stripTrailingSemver };
 
 /**
  * Whether a lab's own agent, run on the lab's own model (Claude Code with a Claude model), counts as the model's
@@ -110,7 +110,7 @@ export function classifyEntryKind(
   // A submission named after its own model ("GPT-4" on GPT-4) is the model on its own.
   const m = ctx.modelById.get(model);
   if (m && [m.name, m.id, ...(m.aliases ?? []), m.epoch ?? ''].some((n) => n && harnessKey(n) === hk)) return 'model';
-  const known = ctx.harnessByKey.get(hk);
+  const known = resolveHarness(h, ctx.harnessByKey, { benchmark });
   if (known?.kind === 'reference' || known?.kind === 'eval-framework') return 'model';
   const maker = known?.maker ?? (info?.agentOrg ? ctx.labByKey.get(harnessKey(info.agentOrg)) : undefined);
   return maker && maker === m?.lab ? 'lab' : 'agent';

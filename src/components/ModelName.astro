@@ -6,6 +6,7 @@
 // with paired [agent] + [model] marks and independent links for both sides. A blend lists its models.
 import EntryMarks from './EntryMarks.astro';
 import { modelById } from '../lib/data.ts';
+import { isNamedAggregate } from '../lib/board-entries.ts';
 import { blendLabsOf, productMatchesLab, resolveSiteEntityHref } from '../lib/entity-marks-runtime.ts';
 import { featuredIds } from '../lib/routes.ts';
 
@@ -28,12 +29,21 @@ interface Props {
   verified?: string;
   /** True on Kaggle competition boards so competitor handles never match brand marks. */
   kaggleCompetition?: boolean;
+  /** Optional benchmark id used to disambiguate homonymous harness names (e.g. GenericAgent). */
+  benchmark?: string | null;
 }
-const { id, setting, link = true, size = 16, name, system, product, harness, models, verified, kaggleCompetition = false } = Astro.props;
+const { id, setting, link = true, size = 16, name, system, product, harness, models, verified, kaggleCompetition = false, benchmark } = Astro.props;
 const m = modelById.get(id);
 const unlisted = !m && !!name;
-const blendItems =
+const sys = system && system !== 'Several models' ? system : undefined;
+const namedAggregate = isNamedAggregate({ model: m ? id : '', name, system: sys, models });
+const blendNames =
   models && models.length > 1
+    ? models.map((x) => (x.startsWith('~') ? x.slice(1) : (modelById.get(x)?.name ?? x)))
+    : undefined;
+const hasMultiModel = Boolean(blendNames && blendNames.length > 1);
+const blendItems =
+  !namedAggregate && models && models.length > 1
     ? models.map((x) => {
         const raw = x.startsWith('~');
         return {
@@ -43,26 +53,29 @@ const blendItems =
       })
     : undefined;
 const blend = blendItems ? blendItems.map((x) => x.label).join(' + ') : undefined;
-const sys = system && system !== 'Several models' ? system : undefined;
-const sysHref = link && sys ? resolveSiteEntityHref({ product, system: sys, harness }) : undefined;
-const modelHref = link && !blend && featuredIds.has(id) ? `/models/${id}/` : undefined;
-const unlistedHref = link && !sys && !blend && !m ? resolveSiteEntityHref({ product, name, harness, kaggleCompetition }) : undefined;
-const composite = !!(sys || blend);
+const sysHref = link && sys ? resolveSiteEntityHref({ product, system: sys, harness, benchmark }) : undefined;
+const modelHref = link && !hasMultiModel && featuredIds.has(id) ? `/models/${id}/` : undefined;
+const unlistedHref = link && !sys && !hasMultiModel && !m ? resolveSiteEntityHref({ product, name, harness, kaggleCompetition, benchmark }) : undefined;
+const composite = !!(sys || hasMultiModel);
 const wholeHref = composite ? undefined : (modelHref ?? unlistedHref);
 const extra = [m?.version, setting && setting !== 'unknown' ? setting : null].filter(Boolean).join(', ');
 const Tag = wholeHref ? 'a' : 'span';
 const router = !!m?.router;
-const title = unlisted
-  ? unlistedHref
-    ? `${name}: view ${unlistedHref.startsWith('/products/') ? 'hosted product' : 'harness'} page`
-    : `${name}: not in our model list`
-  : router
-    ? `${m!.name} routes each request among other models. It is a system, not one trained model.`
-    : sys
-      ? `${sys}, an agent built around ${blend ?? m?.name ?? id}. Its score is not the model's own.`
-      : blend
-        ? `Uses several models: ${blend}`
-        : undefined;
+const title = namedAggregate
+  ? `${sys} (${name!.trim()}): ${blendNames!.join(', ')}`
+  : unlisted
+    ? unlistedHref
+      ? `${name}: view ${unlistedHref.startsWith('/products/') ? 'hosted product' : 'harness'} page`
+      : sys
+        ? `${sys} on ${name}`
+        : `${name}: not in our model list`
+    : router
+      ? `${m!.name} routes each request among other models. It is a system, not one trained model.`
+      : sys
+        ? `${sys}, an agent built around ${blend ?? m?.name ?? id}. Its score is not the model's own.`
+        : blend
+          ? `Uses several models: ${blend}`
+          : undefined;
 const blendLabs = blendLabsOf(models);
 // In composite entries (no outer <a>), pair mark clicks match their respective harness/product and model links.
 const blendMarkHrefs = (() => {
@@ -79,7 +92,7 @@ const blendMarkHrefs = (() => {
   return out;
 })();
 const markPrimaryHref = composite ? (sys ? sysHref : blendMarkHrefs[0]) : undefined;
-const markSecondaryHref = composite ? (sys ? (blend ? blendMarkHrefs[0] : modelHref) : blendMarkHrefs[1]) : undefined;
+const markSecondaryHref = composite ? (sys ? (hasMultiModel ? blendMarkHrefs[0] : modelHref) : blendMarkHrefs[1]) : undefined;
 ---
 
 <Tag class:list={['mn', { unlisted, sys: composite }]} href={wholeHref} title={title}>
@@ -90,10 +103,10 @@ const markSecondaryHref = composite ? (sys ? (blend ? blendMarkHrefs[0] : modelH
     modelLab={m?.lab}
     modelLabel={m?.name}
     productMatchesModelLab={productMatchesLab(product, m?.lab)}
-    isBlend={!!blend}
+    isBlend={hasMultiModel}
     blendLabs={blendLabs}
     name={name}
-    label={blend ?? m?.name ?? name ?? id}
+    label={namedAggregate ? `${sys} (${name!.trim()})` : (blend ?? m?.name ?? name ?? id)}
     kaggleCompetition={kaggleCompetition}
     size={size}
     primaryHref={markPrimaryHref}
@@ -101,10 +114,12 @@ const markSecondaryHref = composite ? (sys ? (blend ? blendMarkHrefs[0] : modelH
   />
   <span class="mn-t">
     {sys && (sysHref ? <a class="mn-s mn-a" href={sysHref}>{sys}</a> : <span class="mn-s">{sys}</span>)}
-    {sys && <span class="mn-p">{blend ? ' ' : ' + '}</span>}
+    {sys && <span class="mn-p">{blend || namedAggregate ? ' ' : ' + '}</span>}
     {
       blendItems ? (
         <>{sys && <span class="mn-p">(</span>}{blendItems.map((it, idx) => (<>{idx > 0 && <span class="mn-p"> + </span>}{it.href ? <a class="mn-n mn-a" href={it.href}>{it.label}</a> : <span class="mn-n">{it.label}</span>}</>))}{sys && <span class="mn-p">)</span>}</>
+      ) : namedAggregate ? (
+        <><span class="mn-p">(</span><span class="mn-n">{name!.trim()}</span><span class="mn-p">)</span></>
       ) : composite && modelHref ? (
         <a class="mn-n mn-a" href={modelHref}>{m?.name ?? name ?? id}</a>
       ) : (

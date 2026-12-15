@@ -14,6 +14,8 @@ import {
   isIsolatedEntryKind,
   isModelRankableBenchmark,
   isProductOnlyBenchmark,
+  resolveHarness,
+  stripTrailingSemver,
   type EntryKindContext,
 } from '../../src/lib/entry-kind.ts';
 import { DEDICATED_HARNESS_BENCHMARKS } from '../../src/lib/harness-analytics.ts';
@@ -156,6 +158,20 @@ test('classifyEntryKind isolates blends, product-only, PRODUCT_MODEL_IDS, hosted
   assert.equal(isIsolatedEntryKind('unlisted'), true);
   assert.equal(isIsolatedEntry(CTX, 'sys-bench', 'claude-opus-4-1', 'Claude Code'), false);
   assert.equal(isIsolatedEntry(CTX, 'sys-bench', 'gpt-5', 'Arca'), true);
+
+  // Trailing semver fallback strips versions only when exact lookup misses, never arbitrary qualifiers
+  assert.equal(stripTrailingSemver('Claude Code (v2.1.309)'), 'Claude Code');
+  assert.equal(stripTrailingSemver('claude-code@1.0.98'), 'claude-code');
+  assert.equal(stripTrailingSemver('Codex CLI 0.166.0-rc.1'), 'Codex CLI');
+  assert.equal(stripTrailingSemver('Claude Code (routing)'), 'Claude Code (routing)');
+  assert.equal(stripTrailingSemver('OpenHands (mock)'), 'OpenHands (mock)');
+  assert.equal(resolveHarness('Claude Code (v2.1.309)', CTX.harnessByKey)?.id, 'claude-code');
+  assert.equal(resolveHarness('claude-code@1.0.98', CTX.harnessByKey)?.id, 'claude-code');
+  assert.equal(resolveHarness('Inspect AI 0.3.268', CTX.harnessByKey)?.id, 'inspect-ai');
+  assert.equal(resolveHarness('Claude Code (routing)', CTX.harnessByKey), undefined);
+  assert.equal(classifyEntryKind(CTX, 'sys-bench', 'claude-opus-4-1', 'Claude Code (v2.1.309)'), 'lab');
+  assert.equal(classifyEntryKind(CTX, 'sys-bench', 'claude-opus-4-1', 'Claude Code (routing)'), 'agent');
+  assert.equal(classifyEntryKind(CTX, 'sys-bench', 'gpt-5', 'Inspect AI 0.3.268'), 'model');
 });
 
 test('real SQLite schema and views exclude product-only, dedicated-harness, system-only and isolated rows while keeping underlying tables', () => {
@@ -251,10 +267,28 @@ test('real SQLite schema and views exclude product-only, dedicated-harness, syst
   assert.equal(count("select count(*) as n from scores where benchmark = 'prod-only-bench' and entry_kind <> 'product'"), 0);
   assert.equal(count("select count(*) as n from benchmarks where id = 'scoped-harness-bench' and harness_scope = 'agent-harness' and eval_subject = 'harness'"), 1);
   assert.equal(count("select count(*) as n from benchmarks where id = ? and harness_scope is null and eval_subject = 'harness'", DEDICATED_SET_ID), 1);
-  // Product and harness views stay populated
+  // Product and harness views stay populated and aligned with directory rules
   assert.ok(count('select count(*) as n from product_scores') >= 4);
   assert.ok(count('select count(*) as n from product_evals') >= 3);
   assert.ok(count('select count(*) as n from harness_evals') >= 1);
+  // Dedicated harness benchmarks (including unscored) appear in harness_evals with board_policy='dedicated'
+  insBench.run('unscored-dedicated-harness', 'Unscored Dedicated Harness', 'agents', '2026-02', '%', 'higher', 'eval-framework', null, 'harness');
+  assert.equal(count("select count(*) as n from benchmarks b where b.eval_subject = 'harness' and not exists (select 1 from harness_evals he where he.benchmark = b.id)"), 0);
+  const unscoredH = db.prepare("select board_policy, rows from harness_evals where benchmark = 'unscored-dedicated-harness'").get() as { board_policy: string; rows: number };
+  assert.equal(unscoredH.board_policy, 'dedicated');
+  assert.equal(unscoredH.rows, 0);
+  // Explicit product-only benchmarks (including unscored) appear in product_evals, distinct from inferred all-product boards
+  insBench.run('unscored-prod-only', 'Unscored Product Only', 'work', '2026-02', '%', 'higher', null, 'product-only', 'product');
+  assert.equal(count("select count(*) as n from benchmarks b where b.product_scope = 'product-only' and not exists (select 1 from product_evals pe where pe.benchmark = b.id)"), 0);
+  const unscoredP = db.prepare("select product_scope, explicit_scope, scope_source, products, rows from product_evals where benchmark = 'unscored-prod-only'").get() as Record<string, unknown>;
+  assert.equal(unscoredP.product_scope, 'product-only');
+  assert.equal(unscoredP.explicit_scope, 'product-only');
+  assert.equal(unscoredP.scope_source, 'explicit');
+  assert.equal(unscoredP.rows, 0);
+  const inferredP = db.prepare("select product_scope, explicit_scope, scope_source from product_evals where benchmark = 'daloopa-financial-retrieval'").get() as Record<string, unknown>;
+  assert.equal(inferredP.product_scope, 'all-product');
+  assert.equal(inferredP.explicit_scope, null);
+  assert.equal(inferredP.scope_source, 'inferred');
   // Updated example queries referencing model_scores execute cleanly and return expected rows
   for (const id of ['most-scored', 'claims', 'leaders']) {
     const ex = EXAMPLES.find((e) => e.id === id)!;

@@ -39,12 +39,16 @@ const helpedCount = lifts.filter((l) => l.lift > 0).length;
 const hurtCount = lifts.filter((l) => l.lift < 0).length;
 const showLiftFilter = helpedCount > 0 && hurtCount > 0;
 
-const productOnlyCount = benchRows.filter((r) => r.scope === 'product-only').length;
+const explicitProductOnlyCount = benchRows.filter((r) => r.scope === 'product-only' && r.scopeSource === 'explicit').length;
+const inferredProductOnlyCount = benchRows.filter((r) => r.scope === 'product-only' && r.scopeSource === 'inferred').length;
 const mixedCount = benchRows.filter((r) => r.scope === 'mixed').length;
 const hasApproxDate = benchRows.some((r) => r.runDate && r.runDateApprox) || (!!sc.latestRunDate && sc.latestRunDateApprox);
 
+const scopeKeyOf = (r: (typeof benchRows)[number]) =>
+  r.scope === 'mixed' ? 'mixed' : r.scopeSource === 'explicit' ? 'product-only' : 'all-product';
 const SCOPE_LABEL: Record<string, string> = {
   'product-only': 'Product-only',
+  'all-product': 'All-product board',
   mixed: 'Mixed',
 };
 
@@ -73,7 +77,7 @@ const liftCaption = (() => {
 const benchCaption = (() => {
   if (!benchRows.length) return `No official leaderboard scores are matched to ${p.name} yet.`;
   const parts = [
-    `${p.name} has verified scores across ${benchRows.length} ${benchRows.length === 1 ? 'benchmark' : 'benchmarks'} (${productOnlyCount} product-only, ${mixedCount} mixed with raw models)`,
+    `${p.name} has verified scores across ${benchRows.length} ${benchRows.length === 1 ? 'benchmark' : 'benchmarks'} (${[explicitProductOnlyCount ? `${explicitProductOnlyCount} product-only` : '', inferredProductOnlyCount ? `${inferredProductOnlyCount} all-product` : '', `${mixedCount} mixed with raw models`].filter(Boolean).join(', ')})`,
   ];
   if (sc.wins > 0) parts.push(`holding #1 among tracked products on ${sc.wins}`);
   return `${parts.join(', ')}. Each row shows the product's best score on that board.`;
@@ -265,7 +269,7 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
                         </a>
                         {r.runCount > 1 && <div class="dp-sub muted">Best of {r.runCount} scored runs</div>}
                       </td>
-                      <td class="muted nowrap">{SCOPE_LABEL[r.scope] ?? r.scope}</td>
+                      <td class="muted nowrap">{SCOPE_LABEL[scopeKeyOf(r)] ?? r.scope}</td>
                       <td>
                         {r.modelId ? (
                           <ModelName id={r.modelId} setting={r.setting} size={15} />

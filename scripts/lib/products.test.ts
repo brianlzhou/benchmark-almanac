@@ -185,6 +185,16 @@ test('real data/products.json has zero empty stubs, covers personal-agent kind, 
   // Ensure bare "claude" harness on coding CLI boards is not credited to Claude.ai web app, while Daloopa IS
   assert.equal(productForRow(idx, { benchmark: 'ts-bench-v1', model: 'glm-4-6', harness: 'claude' }, lb.boards['ts-bench-v1']), undefined);
   assert.equal(productForRow(idx, { benchmark: 'daloopa-financial-retrieval', model: 'claude-opus-4-1', harness: 'Claude' }, lb.boards['daloopa-financial-retrieval'])?.id, 'claude-ai');
+  // Ensure Continue.dev's Instinct next-edit model is not credited to Instinct personal agent, while personal-agent-bench-micro1 IS
+  assert.equal(productForRow(idx, { benchmark: 'instinct-next-edit', model: '', name: 'Instinct', harness: null }, lb.boards['instinct-next-edit']), undefined);
+  assert.equal(productForRow(idx, { benchmark: 'personal-agent-bench-micro1', model: '', name: 'Instinct', harness: null }, lb.boards['personal-agent-bench-micro1'])?.id, 'instinct');
+  // Ensure DRI German election chatbot audit resolves bare consumer chatbot harnesses (including Copilot -> Microsoft Copilot)
+  const driBoard = lb.boards['dri-german-federal-election-chatbot-audit-2025'];
+  assert.equal(productForRow(idx, { benchmark: 'dri-german-federal-election-chatbot-audit-2025', model: '', name: 'Copilot (DRI audit, February 2025)', harness: 'Copilot' }, driBoard)?.id, 'microsoft-copilot');
+  assert.equal(productForRow(idx, { benchmark: 'dri-german-federal-election-chatbot-audit-2025', model: '', name: 'Grok (DRI audit, February 2025)', harness: 'Grok' }, driBoard)?.id, 'grok-app');
+  assert.equal(productForRow(idx, { benchmark: 'dri-german-federal-election-chatbot-audit-2025', model: '', name: 'Gemini (DRI audit, February 2025)', harness: 'Gemini' }, driBoard)?.id, 'gemini-app');
+  assert.equal(productForRow(idx, { benchmark: 'dri-german-federal-election-chatbot-audit-2025', model: '', name: 'ChatGPT Turbo (DRI audit, February 2025)', harness: 'ChatGPT Turbo' }, driBoard)?.id, 'chatgpt');
+  assert.equal(productForRow(idx, { benchmark: 'dri-german-federal-election-chatbot-audit-2025', model: '', name: 'Perplexity (DRI audit, February 2025)', harness: 'Perplexity' }, driBoard)?.id, 'perplexity');
 
   // Product-only benchmarks and dedicated harness benchmarks must stay cleanly disjoint
   const prodOnlyIds = new Set(benchmarks.filter((b) => b.productScope === 'product-only').map((b) => b.id));

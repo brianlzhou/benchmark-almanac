@@ -24,8 +24,11 @@ const lifts = productVsApiLifts();
 const trend = productTrendByYear();
 
 const totalProductRuns = activeProducts.reduce((sum, p) => sum + p.entryCount, 0);
-const productOnlyCount = evals.filter((e) => e.scope === 'product-only').length;
+const explicitProductOnlyCount = evals.filter((e) => e.scope === 'product-only' && e.scopeSource === 'explicit').length;
+const inferredProductOnlyCount = evals.filter((e) => e.scope === 'product-only' && e.scopeSource === 'inferred').length;
 const mixedCount = evals.filter((e) => e.scope === 'mixed').length;
+const scopeKeyOf = (e: (typeof evals)[number]) =>
+  e.scope === 'mixed' ? 'mixed' : e.scopeSource === 'explicit' ? 'product-only' : 'all-product';
 
 // Growth chart geometry (two equal panels: stacked product-only vs mixed counts on left, catalog share on right)
 const years = trend.annual.filter((y) => Number(y.year) >= 2022);
@@ -92,13 +95,16 @@ const areaOptions: Option[] = [
 ];
 const scopeOptions: Option[] = [
   { value: '', label: 'All scopes' },
-  { value: 'product-only', label: 'Product-only board', count: productOnlyCount },
+  { value: 'product-only', label: 'Product-only eval (tagged)', count: explicitProductOnlyCount },
+  { value: 'all-product', label: 'All-product board (observed)', count: inferredProductOnlyCount },
   { value: 'mixed', label: 'Mixed with raw models', count: mixedCount },
 ];
+const noBoardCount = evals.filter((e) => e.boardKind === 'none').length;
 const boardOptions: Option[] = [
   { value: '', label: 'Any board' },
   { value: 'live', label: 'Live leaderboard', count: evals.filter((e) => e.boardKind === 'live').length },
   { value: 'paper', label: 'Paper table', count: evals.filter((e) => e.boardKind === 'paper').length },
+  ...(noBoardCount > 0 ? [{ value: 'none', label: 'No board yet', count: noBoardCount }] : []),
 ];
 const pcountOptions: Option[] = [
   { value: '', label: 'Any product count' },
@@ -108,7 +114,13 @@ const pcountOptions: Option[] = [
 
 const SCOPE_LABEL: Record<string, string> = {
   'product-only': 'Product-only',
+  'all-product': 'All-product board',
   mixed: 'Mixed',
+};
+const SCOPE_TITLE: Record<string, string> = {
+  'product-only': 'Explicitly tagged product-only in the benchmark catalog and isolated from raw-model rankings',
+  'all-product': 'Untagged benchmark where every observed scored row mapped to a canonical product (includes fixed hybrid scaffolds)',
+  mixed: 'Scores hosted AI products alongside raw-model rows',
 };
 const BOARD_LABEL: Record<string, string> = {
   live: 'Live',
@@ -131,7 +143,7 @@ const shortDate = (iso: string | null) => {
 <Base
   title="Products"
   searchTitle="Hosted AI products, product benchmarks and product-vs-API lifts"
-  description={`${activeProducts.length} hosted AI products tracked across ${evals.length} benchmarks (${productOnlyCount} product-only and ${mixedCount} mixed with raw models), isolated from raw model ranks.`}
+  description={`${activeProducts.length} hosted AI products tracked across ${evals.length} benchmarks (${explicitProductOnlyCount} tagged product-only evals, ${inferredProductOnlyCount} all-product boards and ${mixedCount} mixed with raw models), isolated from raw model ranks.`}
 >
   <div class="page px">
     <header class="head">
@@ -141,7 +153,9 @@ const shortDate = (iso: string | null) => {
       </p>
       <div class="facts">
         <span><b>{activeProducts.length}</b> tracked hosted products</span>
-        <span><b>{evals.length.toLocaleString('en-US')}</b> product-evaluating benchmarks ({productOnlyCount} product-only, {mixedCount} mixed)</span>
+        <span title={`${explicitProductOnlyCount} explicitly tagged product-only in the catalog, ${inferredProductOnlyCount} untagged boards where every observed scored row mapped to a canonical product (including fixed hybrid scaffolds), ${mixedCount} mixed with raw models`}>
+          <b>{evals.length.toLocaleString('en-US')}</b> product-evaluating benchmarks ({explicitProductOnlyCount} product-only evals, {inferredProductOnlyCount} all-product boards, {mixedCount} mixed)
+        </span>
         <span><b>{totalProductRuns.toLocaleString('en-US')}</b> scored product runs</span>
         <span><b>{lifts.length}</b> paired product-vs-API comparisons</span>
         <span>Scores refreshed <b>{humanDate(AS_OF)}</b></span>
@@ -153,7 +167,7 @@ const shortDate = (iso: string | null) => {
         <h2>How fast are product benchmarks growing?</h2>
         <p>
           {y2023 && yLatest
-            ? `Benchmarks scoring hosted AI products rose from ${y2023.productEvals} in ${y2023.year} (${y2023.sharePct.toFixed(1)}% of releases) to ${y2025 ? `${y2025.productEvals} in ${y2025.year} and ` : ''}${yLatest.productEvals} in ${yLatest.year} (${yLatest.productOnly} product-only and ${yLatest.mixed} mixed with raw API models).`
+            ? `Benchmarks scoring hosted AI products rose from ${y2023.productEvals} in ${y2023.year} (${y2023.sharePct.toFixed(1)}% of releases) to ${y2025 ? `${y2025.productEvals} in ${y2025.year} and ` : ''}${yLatest.productEvals} in ${yLatest.year} (${yLatest.explicitProductOnly} tagged product-only evals, ${yLatest.inferredProductOnly} all-product boards and ${yLatest.mixed} mixed with raw API models).`
             : 'Annual counts and catalog share of benchmarks that score hosted AI products.'}
         </p>
       </div>
@@ -162,7 +176,8 @@ const shortDate = (iso: string | null) => {
           <figcaption class="px-cap">
             Product-evaluating benchmarks released each year
             <span class="px-leg">
-              <span><i class="sw sw-only"></i>Product-only</span>
+              <span><i class="sw sw-only"></i>Product-only (tagged)</span>
+              <span><i class="sw sw-inf"></i>All-product boards</span>
               <span><i class="sw sw-mix"></i>Mixed with models</span>
             </span>
           </figcaption>
@@ -184,17 +199,20 @@ const shortDate = (iso: string | null) => {
               const yBase = PAD.t + PLOT_H;
               const yMixTop = yCount(y.mixed);
               const hMix = Math.max(y.mixed > 0 ? 2 : 0, yBase - yMixTop);
+              const yInfTop = yCount(y.mixed + y.inferredProductOnly);
+              const hInf = Math.max(y.inferredProductOnly > 0 ? 2 : 0, yMixTop - yInfTop);
               const yAllTop = yCount(y.productEvals);
-              const hOnly = Math.max(y.productOnly > 0 ? 2 : 0, yMixTop - yAllTop);
+              const hOnly = Math.max(y.explicitProductOnly > 0 ? 2 : 0, yInfTop - yAllTop);
               return (
                 <g
                   class="px-bar"
                   tabindex="0"
                   data-tv={`${y.productEvals} benchmarks`}
                   data-tn={`${y.year} product benchmarks`}
-                  data-ts={`${y.productOnly} product-only, ${y.mixed} mixed with raw models (${y.sharePct.toFixed(1)}% of ${y.totalBenchmarks.toLocaleString('en-US')} releases)`}
+                  data-ts={`${y.explicitProductOnly} tagged product-only, ${y.inferredProductOnly} all-product boards, ${y.mixed} mixed with raw models (${y.sharePct.toFixed(1)}% of ${y.totalBenchmarks.toLocaleString('en-US')} releases)`}
                 >
                   {hMix > 0 && <rect x={cx - bw / 2} y={yMixTop} width={bw} height={hMix} rx="1.5" fill="var(--lab-anthropic)" opacity="0.65" />}
+                  {hInf > 0 && <rect x={cx - bw / 2} y={yInfTop} width={bw} height={hInf} rx="1.5" fill="var(--lab-openai)" opacity="0.45" />}
                   {hOnly > 0 && <rect x={cx - bw / 2} y={yAllTop} width={bw} height={hOnly} rx="1.5" fill="var(--lab-openai)" />}
                   {y.productEvals > 0 && <text x={cx} y={yAllTop - 7} text-anchor="middle" class="px-vl">{y.productEvals}</text>}
                   <text x={cx} y={CHART_H - 10} text-anchor="middle" class="px-xk">{y.year}</text>
@@ -430,7 +448,7 @@ const shortDate = (iso: string | null) => {
       <div class="sh">
         <h2>Every benchmark that evaluates hosted products</h2>
         <p>
-          Includes product-only evaluations (personal agents, app builders, consumer safety tests) and mixed boards that score hosted products beside raw API models.
+          Includes explicitly tagged product-only evaluations (personal agents, app builders, consumer safety tests), untagged all-product boards where every observed scored row mapped to a canonical product (including fixed hybrid scaffolds such as CursorBench), and mixed boards that score hosted products beside raw API models.
         </p>
       </div>
       <div class="filters" data-filter="products">
@@ -460,10 +478,11 @@ const shortDate = (iso: string | null) => {
               const areaName = AREA_BY_ID.get(e.area)?.name ?? e.area;
               const preview = e.productNames.slice(0, 3).join(', ');
               const searchWords = [e.org, areaName, ...e.productNames].join(' ').toLowerCase();
+              const scopeKey = scopeKeyOf(e);
               return (
                 <tr
                   data-area={e.area}
-                  data-scope={e.scope}
+                  data-scope={scopeKey}
                   data-board={e.boardKind}
                   data-pcount={pcountTokens(e.distinctProducts)}
                   data-text={searchWords}
@@ -480,7 +499,7 @@ const shortDate = (iso: string | null) => {
                     )}
                   </td>
                   <td class="muted nowrap">{areaName}</td>
-                  <td class="muted nowrap">{SCOPE_LABEL[e.scope]}</td>
+                  <td class="muted nowrap" title={SCOPE_TITLE[scopeKey]}>{SCOPE_LABEL[scopeKey]}</td>
                   <td class="muted nowrap">{BOARD_LABEL[e.boardKind]}</td>
                   <td class="r num" data-v={e.distinctProducts}>{e.distinctProducts || ''}</td>
                   <td class="r num muted" data-v={e.modelCount}>{e.modelCount || ''}</td>
@@ -610,6 +629,10 @@ const shortDate = (iso: string | null) => {
   }
   .sw-only {
     background: var(--lab-openai);
+  }
+  .sw-inf {
+    background: var(--lab-openai);
+    opacity: 0.45;
   }
   .sw-mix {
     background: var(--lab-anthropic);

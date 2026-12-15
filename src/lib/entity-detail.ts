@@ -83,6 +83,7 @@ export interface ProductBenchmarkRow {
   benchmarkName: string;
   area: string;
   scope: 'product-only' | 'mixed';
+  scopeSource: 'explicit' | 'inferred';
   unit: string;
   better: 'higher' | 'lower';
   score: number;
@@ -222,7 +223,9 @@ function buildAllProductDetails(): Map<string, ProductDetail> {
       better === 'lower' ? x[1].best.value - y[1].best.value : y[1].best.value - x[1].best.value,
     );
     const of = sorted.length;
-    const scope = productEvalById(bid)?.scope ?? b.productScope ?? 'mixed';
+    const pe = productEvalById(bid);
+    const scope = pe?.scope ?? b.productScope ?? 'mixed';
+    const scopeSource: 'explicit' | 'inferred' = pe?.scopeSource ?? (b.productScope ? 'explicit' : 'inferred');
     const area = areaOf(b.category);
     const unit = b.unit ?? '%';
 
@@ -253,6 +256,7 @@ function buildAllProductDetails(): Map<string, ProductDetail> {
         benchmarkName: b.name,
         area,
         scope,
+        scopeSource,
         unit,
         better,
         score: best.value,
@@ -328,7 +332,7 @@ function buildAllHarnessDetails(): Map<string, HarnessDetail> {
     if (!Number.isFinite(r.value)) continue;
     const b = benchById.get(r.benchmark);
     if (!b) continue;
-    const canon = resolveHarness(r.harness, harnessIndex);
+    const canon = resolveHarness(r.harness, harnessIndex, { benchmark: b.id });
     if (!canon) continue;
     const better: 'higher' | 'lower' = b.better === 'lower' ? 'lower' : 'higher';
 

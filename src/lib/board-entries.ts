@@ -1,0 +1,72 @@
+// Pure helpers for deduplicating and labeling official leaderboard entries, shared by src/lib/data.ts,
+// src/components/ModelName.astro, and Node unit tests (no JSON or Vite imports).
+import { hkey, isDedicatedHarnessBenchmark } from './entry-kind.ts';
+import type { Benchmark, Score } from './types.ts';
+
+/** Minimum pooled model count at which a named unlisted entry keeps its summary name (e.g. "Five-model average"). */
+export const NAMED_AGGREGATE_MIN_MODELS = 4;
+
+/** True when an unlisted entry represents a named multi-model aggregate run under a single harness or system. */
+export function isNamedAggregate(s: {
+  model?: string | null;
+  name?: string | null;
+  system?: string | null;
+  models?: readonly string[] | null;
+}): boolean {
+  const sys = s.system && s.system !== 'Several models' ? s.system.trim() : undefined;
+  return !s.model && Boolean(s.name?.trim()) && Boolean(sys) && (s.models?.length ?? 0) >= NAMED_AGGREGATE_MIN_MODELS;
+}
+
+/**
+ * Harness label to attach as `system` on a dedicated harness benchmark so lab-native agents, reference
+ * scaffolds, and unlisted pooled aggregates stay visible and distinct on the `Every entry` view.
+ * Returns undefined when the row has no usable harness or when the harness repeats one of `ownNames`.
+ */
+export function dedicatedHarnessSystem(
+  benchmark: Pick<Benchmark, 'id' | 'harnessScope'> | undefined,
+  harness: string | null | undefined,
+  ownNames: readonly (string | null | undefined)[],
+): string | undefined {
+  if (!isDedicatedHarnessBenchmark(benchmark)) return undefined;
+  const h = harness?.trim();
+  if (!h || h.toLowerCase() === 'unknown') return undefined;
+  const hk = hkey(h);
+  if (!hk) return undefined;
+  if (ownNames.some((n) => n && hkey(n) === hk)) return undefined;
+  return h;
+}
+
+/**
+ * Deduplication key for `bestPerModel`. On regular boards, only explicit `system` rows keep their harness and
+ * blend model list in the key. On dedicated harness boards (unless `byModel` is set for the per-model `Models`
+ * and `Standard harness` tabs), distinct harnesses stay apart for tracked models and unlisted aggregates alike.
+ */
+export function entryDedupKey(
+  s: Pick<Score, 'model' | 'name' | 'system' | 'harness' | 'info'>,
+  benchmark: Pick<Benchmark, 'id' | 'harnessScope'>,
+  opts?: { byModel?: boolean },
+): string {
+  const base = s.model || `~${s.name}`;
+  if (opts?.byModel) return base;
+  const hRaw = isDedicatedHarnessBenchmark(benchmark) ? (s.system ?? s.harness?.trim() ?? '') : (s.system ?? '');
+  const h = hRaw.toLowerCase() === 'unknown' ? '' : hRaw;
+  if (!h) return base;
+  return `${base}|${h}|${(s.info?.models ?? []).join('+')}`;
+}
+
+/** Format a leaderboard entry label ("Arca + GPT-6 Astra", "ZCode (Five-model average)", or the model). */
+export function formatEntryLabel(
+  s: Pick<Score, 'model' | 'name' | 'system' | 'info'>,
+  nameOf: (id: string) => string,
+): string {
+  const own = s.model ? nameOf(s.model) : (s.name ?? '');
+  const sys = s.system && s.system !== 'Several models' ? s.system : undefined;
+  if (s.info?.models && s.info.models.length > 1) {
+    if (isNamedAggregate({ model: s.model, name: s.name, system: sys, models: s.info.models })) {
+      return `${sys} (${s.name!.trim()})`;
+    }
+    const blend = s.info.models.map(nameOf).join(' + ');
+    return sys ? `${sys} (${blend})` : blend;
+  }
+  return sys ? `${sys} + ${own}` : own;
+}

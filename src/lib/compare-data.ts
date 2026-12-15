@@ -5,6 +5,7 @@
 import { benchmarks, labs, modelById, eciByModel, cards, systemCards, benchSummary, featuredModels, measureScores, AS_OF } from './data.ts';
 import { areaOf } from './taxonomy.ts';
 import { isInternalEval } from './eval-kind.ts';
+import { isModelRankableBenchmark } from './entry-kind.ts';
 import { labColor } from './palette.ts';
 import { COLOR_MARKS, MONO_MARKS } from './marks.ts';
 import { FRONTIER } from './reporting-view.ts';
@@ -27,8 +28,8 @@ function build() {
   }
   const rowsBy = new Map<string, FileRow[]>();
   for (const b of benchmarks) {
-    // a cost per task is not a skill, as on /build/
-    if ((b.unit ?? '%') === 'usd') continue;
+    // skip product-only and dedicated harness benchmarks; a cost per task is not a skill, as on /build/
+    if (!isModelRankableBenchmark(b) || (b.unit ?? '%') === 'usd') continue;
     const s = benchSummary(b.id);
     const sign = b.better === 'lower' ? -1 : 1;
     // independent: the benchmark's own leaderboard, Epoch AI's own runs, and boards we don't read that Epoch
@@ -76,7 +77,8 @@ function build() {
   const benchOf = new Map(benchmarks.map((b) => [b.id, b]));
   for (const [key, xs] of byMeasure) {
     const [bid, mid] = key.split('~');
-    const b = benchOf.get(bid)!;
+    const b = benchOf.get(bid);
+    if (!b || !isModelRankableBenchmark(b)) continue;
     const m = b.measures!.find((x) => x.id === mid)!;
     const unit = m.unit ?? b.unit ?? '%';
     if (unit === 'usd') continue;

@@ -325,22 +325,29 @@ where rn = 1`,
   },
   {
     name: 'harness_evals',
-    doc: 'Benchmarks whose official leaderboard evaluates or compares harnesses and agent systems.',
+    doc: 'Every benchmark in the Harnesses directory: all dedicated harness evaluations (benchmarks.eval_subject = harness, including those without a leaderboard yet) plus official leaderboards that compare multiple harnesses or an agent against a standalone model.',
     sql: `select b.id as benchmark, b.name as benchmark_name, b.area, b.released,
-  case when bo.harnesses = 'system' then 'system' else 'multi-harness' end as board_policy,
+  case
+    when b.eval_subject = 'harness' then 'dedicated'
+    when bo.harnesses = 'system' then 'system'
+    else 'multi-harness'
+  end as board_policy,
   bo.paper,
   count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) as harnesses,
   count(distinct s.harness_id) as canonical_harnesses,
   count(distinct case when s.model is not null and s.model <> '' then s.model end) as models,
-  count(*) as rows
-from scores s
-join benchmarks b on b.id = s.benchmark
-join boards bo on bo.benchmark = s.benchmark
-where s.source = 'leaderboard'
+  count(s.id) as rows
+from benchmarks b
+left join boards bo on bo.benchmark = b.id
+left join scores s on s.benchmark = b.id and s.source = 'leaderboard'
+where b.eval_subject = 'harness' or bo.benchmark is not null
 group by b.id
-having (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) >= 2)
-  or count(distinct s.harness_id) >= 2
-  or (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) = 1 and sum(case when (s.harness is null or trim(s.harness) = '') and s.model is not null and s.model <> '' then 1 else 0 end) > 0)`,
+having b.eval_subject = 'harness'
+  or (bo.benchmark is not null and (
+    (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) >= 2)
+    or count(distinct s.harness_id) >= 2
+    or (bo.harnesses = 'system' and count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end) = 1 and sum(case when (s.harness is null or trim(s.harness) = '') and s.model is not null and s.model <> '' then 1 else 0 end) > 0)
+  ))`,
   },
   {
     name: 'product_scores',
@@ -355,19 +362,22 @@ where s.source = 'leaderboard' and s.product_id is not null`,
   },
   {
     name: 'product_evals',
-    doc: 'Benchmarks that evaluate at least one canonical hosted AI product, with product and model counts.',
+    doc: 'Every benchmark in the Products directory: all explicitly tagged product-scope benchmarks (including those with no matched product rows yet) plus boards scoring at least one canonical hosted product. explicit_scope preserves benchmarks.product_scope, scope_source is explicit or inferred, and product_scope distinguishes tagged product-only from inferred all-product boards and mixed boards.',
     sql: `select b.id as benchmark, b.name as benchmark_name, b.area, b.released,
-  coalesce(b.product_scope, case when count(distinct case when s.product_id is null and s.model is not null and s.model <> '' then s.model end) = 0 then 'product-only' else 'mixed' end) as product_scope,
+  coalesce(b.product_scope, case when count(distinct case when s.id is not null and s.product_id is null and s.model is not null and s.model <> '' then s.model end) = 0 then 'all-product' else 'mixed' end) as product_scope,
+  b.product_scope as explicit_scope,
+  case when b.product_scope is not null then 'explicit' else 'inferred' end as scope_source,
   count(distinct s.product_id) as products,
-  count(distinct case when s.product_id is null and s.model is not null and s.model <> '' then s.model end) as models,
-  count(*) as rows,
+  count(distinct case when s.id is not null and s.product_id is null and s.model is not null and s.model <> '' then s.model end) as models,
+  count(s.id) as rows,
   bo.paper
-from scores s
-join benchmarks b on b.id = s.benchmark
-join boards bo on bo.benchmark = s.benchmark
-where s.source = 'leaderboard'
+from benchmarks b
+left join boards bo on bo.benchmark = b.id
+left join scores s on s.benchmark = b.id and s.source = 'leaderboard'
+where b.product_scope is not null
+  or exists (select 1 from scores ps where ps.benchmark = b.id and ps.source = 'leaderboard' and ps.product_id is not null)
 group by b.id
-having count(distinct s.product_id) >= 1`,
+having count(distinct s.product_id) >= 1 or b.product_scope is not null`,
   },
   {
     name: 'gym_benchmarks',
