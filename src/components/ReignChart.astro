@@ -9,7 +9,7 @@
 // Versions of one test share a row: each version holds the strip from its release until the next one
 // comes out, a dark tick marks each hand-over, and the version names sit under the strip. A button under
 // the name opens one row per version, with the full history of each.
-import { fixedSource } from '../lib/fixed-sources.ts';
+import { fixedSource, namedSource } from '../lib/fixed-sources.ts';
 import type { ReignRow } from '../lib/reigns.ts';
 import { reignDays, clockStop } from '../lib/reigns.ts';
 import LabMark from './LabMark.astro';
@@ -132,9 +132,10 @@ function shape(r: ReignRow, until = '9999-12-31', version?: string): Part[] {
     const top = steps.at(-1)!;
     const m = Math.max(1, Math.round(reignDays({ start: x.start, end }) / 30.4));
     // a board a third party runs goes by its runner's name
-    const host = top.from === 'leaderboard' ? LEADERBOARDS[r.benchmark]?.host : undefined;
-    const fixed = top.from === 'leaderboard' && fixedSource(r.benchmark, LEADERBOARDS[r.benchmark]);
-    const origin = top.from && r.source !== top.from ? ` ${host ? `From ${host}’s leaderboard` : fixed ? `From the benchmark’s ${fixed}` : ORIGIN[top.from]}.` : '';
+    const board = top.from === 'leaderboard' ? LEADERBOARDS[r.benchmark] : undefined;
+    const fixed = fixedSource(r.benchmark, board);
+    const named = namedSource(board?.host, fixed);
+    const origin = top.from && r.source !== top.from ? ` ${named ? `From ${named.title}` : fixed ? `From the benchmark’s ${fixed}` : ORIGIN[top.from]}.` : '';
     return {
       d,
       fill: labColor(x.lab),

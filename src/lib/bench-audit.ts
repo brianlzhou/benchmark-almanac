@@ -7,7 +7,7 @@
 // auditOf() runs once per benchmark page, so everything shared is computed once on first use, and each call only
 // reads the benchmark's own summary (memoized in data.ts) and a few small maps.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { citationLabel, fixedSource } from './fixed-sources.ts';
+import { citationLabel, fixedSource, namedSource } from './fixed-sources.ts';
 import { reportedCount } from './card-citations.ts';
 import { isScoredTable } from './measure-tables.ts';
 import { measureTablesFor } from './measure-table-data.ts';
@@ -382,8 +382,9 @@ export function auditOf(id: string): BenchAudit {
   const taskTables = measures.filter(isScoredTable).length;
   const descriptiveOnly = measures.length > 0 && !taskTables;
   const fixed = fixedSource(id, board);
+  const attributed = namedSource(board?.host, fixed);
   const sources = [
-    official && `${fixed ? `the benchmark’s ${fixed}` : 'the official leaderboard'} (${count(official, 'entry', 'entries')})`,
+    official && `${attributed ? attributed.title : fixed ? `the benchmark’s ${fixed}` : 'the official leaderboard'} (${count(official, 'entry', 'entries')})`,
     s.epochBoard.length && `Epoch AI’s runs (${count(s.epochBoard.length, 'model')})`,
     s.viaBoard.length && `boards Epoch AI copied (${count(s.viaBoard.length, 'model')})`,
     taskTables && count(taskTables, 'task table'),

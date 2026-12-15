@@ -1,7 +1,7 @@
 ---
 // A benchmark's scores over time: every score from its leaderboard, Epoch AI's runs, boards and claims Epoch AI
 // collected, and lab cards, the best score so far, and the reference lines that matter for that benchmark.
-import { fixedSource, fixedTitle } from '../lib/fixed-sources.ts';
+import { fixedSource, fixedTitle, namedSource } from '../lib/fixed-sources.ts';
 import type { BenchSummary, EntryView, FrontierPoint } from '../lib/data.ts';
 import { epochScores, collectedScores, cardScores, leaderboardScores, SATURATED, LEADERBOARDS, inEntryView } from '../lib/data.ts';
 import TimeScatter, { type Pt } from './TimeScatter.astro';
@@ -48,18 +48,18 @@ const ownFrontier = (): FrontierPoint[] => {
   return out;
 };
 const frontier = entries === 'same' ? ownFrontier() : s.frontier.filter((p) => points.some((q) => q.model === p.model));
-const host = LEADERBOARDS[b.id]?.host;
 const fixed = fixedSource(b.id, LEADERBOARDS[b.id]);
+const named = namedSource(LEADERBOARDS[b.id]?.host, fixed);
 // other sources whose runs the board adds, such as Kaggle Benchmarks, named beside it
 const alsoNames = Object.values(LEADERBOARDS[b.id]?.sources ?? {}).map((o) => o.name);
 const also = alsoNames.length ? ` (with ${alsoNames.join(' and ')} runs)` : '';
 // a copied board and a collected claim both come through Epoch AI; the legend tells them apart
 const credit = sourcesCredit(
   points.map((p) => ({ source: p.source === 'collected' && p.via !== 'board' ? 'claim' : p.source })),
-  { ...SOURCE_CREDIT, leaderboard: `${host ? `${host}’s leaderboard` : fixed ? fixedTitle(b.name, fixed) : `official ${b.name} leaderboard`}${also}`, collected: `other boards, via ${EPOCH_CREDIT}` },
+  { ...SOURCE_CREDIT, leaderboard: `${named ? named.title : fixed ? fixedTitle(b.name, fixed) : `official ${b.name} leaderboard`}${also}`, collected: `other boards, via ${EPOCH_CREDIT}` },
 );
 const kinds = [
-  points.some((p) => p.source === 'leaderboard') && `${host ? `${host}’s leaderboard` : fixed ? `the benchmark’s ${fixed}` : 'the official leaderboard'}${also}`,
+  points.some((p) => p.source === 'leaderboard') && `${named ? named.title : fixed ? `the benchmark’s ${fixed}` : 'the official leaderboard'}${also}`,
   points.some((p) => p.source === 'epoch') && 'Epoch AI’s own runs',
   points.some((p) => p.source === 'collected') && 'boards and claims Epoch AI collected',
   points.some((p) => p.source === 'card') && 'labs’ model cards',
@@ -86,6 +86,6 @@ const counts = `Every dated score we have, one mark each, from ${kinds.length < 
   refs={refs}
   marks={b.refreshes}
   better={b.better}
-  sourceNote={host ? { leaderboard: `On ${host}’s leaderboard` } : fixed ? { leaderboard: `In the benchmark’s ${fixed}` } : {}}
+  sourceNote={named ? { leaderboard: `${named.preposition === 'in' ? 'In' : 'On'} ${named.title}` } : fixed ? { leaderboard: `In the benchmark’s ${fixed}` } : {}}
 />
 </ChartDownload>
