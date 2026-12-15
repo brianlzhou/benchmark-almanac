@@ -132688,6 +132688,83 @@
     "added": "2026-11-01"
   },
   {
+    "id": "frontierharness-eval-v1",
+    "name": "FrontierHarness Eval v1.0",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Nine coding agents run Kimi K3 on the same 30 terminal tasks. The leaderboard compares the pass rate of 12 configurations.",
+    "org": "Runta",
+    "released": "2026-09-01",
+    "links": {
+      "leaderboard": "https://frontierharness.org/leaderboard/v1.0/",
+      "site": "https://runta.com/blog/introducing-frontierharness-eval",
+      "repo": "https://github.com/frontier-harness-eval/eval"
+    },
+    "access": "public",
+    "note": "Runta selected 21 tasks from Terminal-Bench and nine from DeepSWE. Each configuration gets one attempt on each task. The cost figure measures cost per pass.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://runta.com/blog/introducing-frontierharness-eval",
+      "https://frontierharness.org/leaderboard/eval-data.json",
+      "https://runta.com/blog/introducing-frontierharness-eval-v1-1/"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "FrontierHarness v1.0"
+    ],
+    "family": "frontierharness-eval",
+    "version": "1.0",
+    "successor": "frontierharness-eval-v1-1",
+    "harnessScope": "agent-harness"
+  },
+  {
+    "id": "frontierharness-eval-v1-1",
+    "name": "FrontierHarness Eval v1.1",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents attempt the same 62 terminal tasks with each of five models. Verifiers check whether each attempt succeeds.",
+    "org": "Runta",
+    "released": "2026-11-17",
+    "links": {
+      "leaderboard": "https://frontierharness.org/leaderboard/v1.1/",
+      "site": "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
+      "repo": "https://github.com/frontier-harness-eval/eval/tree/release/v1.1"
+    },
+    "access": "public",
+    "note": "Runta tests 22 harness configurations on 45 Terminal-Bench 2.1 tasks and 17 Terminal-Bench 4 tasks in Harbor. Each model gets four attempts per task. Each five-model average covers 1,240 attempts.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/frontier-harness-eval/eval/release/v1.1/README.md",
+      "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
+      "https://frontierharness.org/leaderboard/v1.1/",
+      "https://frontierharness.org/api/live",
+      "https://frontierharness.org/js/live.js",
+      "https://github.com/frontier-harness-eval/eval/tree/release/v1.1#full-results"
+    ],
+    "added": "2026-12-15",
+    "aliases": [
+      "FrontierHarness Eval",
+      "FrontierHarness v1.1"
+    ],
+    "family": "frontierharness-eval",
+    "version": "1.1",
+    "harnessScope": "agent-harness",
+    "gymScope": "built-on",
+    "envId": "harbor"
+  },
+  {
     "id": "frontiermath",
     "name": "FrontierMath",
     "category": "math",
@@ -355755,6 +355832,38 @@
       "https://www.vals.ai/updates"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "vals-harness-benchmark",
+    "name": "Vals Harness Benchmark",
+    "aliases": [
+      "Harness Benchmark (Vals AI)",
+      "Vals AI Harness Benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Three coding models run 155 tasks in their native harness, OpenCode and Pi at medium reasoning effort. Vals averages the five benchmark scores with equal weights.",
+    "org": "Vals AI",
+    "released": "2026-12",
+    "links": {
+      "leaderboard": "https://www.vals.ai/benchmarks/harness-benchmark",
+      "site": "https://www.vals.ai/benchmarks/harness-benchmark"
+    },
+    "access": "private",
+    "note": "Vals selected subsets from five benchmarks. ProgramBench counts a task as almost resolved when at least 95% of hidden tests pass. Each result belongs to a model and harness pair.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean benchmark score",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.vals.ai/benchmarks/harness-benchmark",
+      "https://www.vals.ai/_astro/benchmark_view_harness_benchmark.Dg4foYGk.json"
+    ],
+    "added": "2026-12-15",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "vals-index-v1",
