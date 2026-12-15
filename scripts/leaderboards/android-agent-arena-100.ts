@@ -8,6 +8,7 @@ const groups = ['Easy', 'Medium', 'Hard', 'Operation', 'Inf. Query'];
 
 const board: Leaderboard = {
   benchmark: "android-agent-arena-100",
+  harnesses: 'system',
   url: "https://yxchai.com/Android-Agent-Arena/",
   feed: FEED,
   terms: "The authors license the project website under CC BY-SA 4.0. https://yxchai.com/Android-Agent-Arena/ The robots.txt URL serves HTML.",
@@ -32,7 +33,9 @@ const board: Leaderboard = {
         metrics['sr' + group] = values[index + 2];
         metrics['esar' + group] = values[index + 7];
       }
-      return { model: names.at(-1)!, harness: names.length > 1 ? names[0] : undefined,
+      const raw = names.at(-1)!;
+      const model = raw === 'GUI-OWL' && size === '7B' ? 'GUI-Owl-7B' : raw;
+      return { model, harness: names.length > 1 ? names[0] : undefined,
         params: /^\d+B$/.test(size) ? parseInt(size) : undefined, score: values[0], metrics };
     });
     if (rows.length < 10) throw new Error('Expected ten agent configurations');

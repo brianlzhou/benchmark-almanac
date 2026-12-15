@@ -268,7 +268,7 @@ const rows: LeaderboardRow[] = [
       ru_media: 0.0,
       ru_multi: 0.0,
     },
-    harness: 'UI-TARS',
+    harness: 'UI-TARS', agentOrg: 'ByteDance',
     setting: 'Matched languages, 15 screenshots or 30 turns, T=1, top_p=0.9, Chinese reasoning enabled',
     params: 7,
     open: true,
@@ -383,6 +383,9 @@ const board: Leaderboard = {
   headline:
     'The paper averages success across five matched languages on 171 shared tasks, excluding 31 advanced-app tasks and the separate safety test.',
   harnesses: 'system',
+  // Section 5.1 names the ByteDance checkpoint. Keep Gemini unlisted because Google
+  // redirected the March endpoint on May 6 and the paper gives no evaluation date.
+  aliases: { 'UI-TARS 7B DPO': 'ui-tars-7b' },
   parts: {
     en: { name: 'English', unit: '%', better: 'higher', group: 'Language' },
     zh: { name: 'Chinese', unit: '%', better: 'higher', group: 'Language' },
