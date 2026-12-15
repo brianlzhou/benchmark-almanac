@@ -281,3 +281,25 @@ test('Proof News carries a zero into the named ChatGPT row without recording a n
   assert.deepEqual(updateLedger(history, a, b, day).rows, []);
   assert.deepEqual(history.rows[1], [id, '~ChatGPT Web', others[0][2], null, first]);
 });
+
+test('WebBench product and agent annotations keep dated measurements on the same source', () => {
+  const id = 'webbench-halluminate', feed = 'https://webbench.ai/assets/index-BZfRa_LN.js';
+  const boards = { [id]: { url: feed, feed } };
+  const model = 'openai-cua', assist = 'Human-in-the-loop';
+  const sample: Row = [id, model, assist, null, 76.47, '2025-01-23', null, null,
+    { read: 79.02, write: 70.71 }, { run: '2025-05-11' }];
+  const other: Row = [id, 'Skyvern 2.0', 'Autonomous', null, 64.4, '2025-05-30'];
+  const changed: Row = [...sample], named: Row = [...other];
+  changed[3] = 'OpenAI Operator';
+  named[3] = 'Skyvern';
+  const snap = (r: Row, o: Row) => snapshot({ boards, rows: [r], others: [o] }, [{ id: model }]);
+  const start = snap(sample, other), end = snap(changed, named);
+  const history = ledger([id, model, assist, null, first]);
+  assert.deepEqual(updateLedger(history, start, end, day).rows, []);
+  assert.deepEqual(history.rows[1], [id, model, assist, 'OpenAI Operator', first]);
+  for (const [column, value] of [[4, 76], [8, { read: 79, write: 70.71 }], [9, { run: '2025-05-12' }]] as const) {
+    const next: Row = [...changed];
+    next[column] = value;
+    assert.deepEqual(newPosts(start, snap(next, named), new Set()).rows, [key(changed)]);
+  }
+});

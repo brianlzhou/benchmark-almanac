@@ -229,3 +229,28 @@ test('Board aliases require the exact product, board and harness on an unlisted 
   const scoped = products.find(p => p.id === 'autopresent-powerpoint')!;
   assert.throws(() => buildProductIndex([scoped, { ...scoped, id: 'other' }]), /Duplicate board product alias/);
 });
+
+test('WebBench credits Operator separately and never pairs Copilot against Autonomous', () => {
+  const id = 'webbench-halluminate', model = 'openai-cua';
+  const products = readJson<Product[]>(dataPath('products.json'));
+  const index = buildProductIndex(products);
+  const cloud = { benchmark: id, model: '', name: 'Browser Use Cloud' };
+  assert.equal(productForRow(index, cloud)?.id, 'browser-use-cloud');
+  assert.equal(productForRow(index, { ...cloud, benchmark: 'webgames' }), undefined);
+  assert.equal(productForRow(index, { benchmark: id, model: '', name: 'Browser Use' }), undefined);
+  const inputs = {
+    models: readJson<Model[]>(dataPath('models.json')), labs: readJson<Lab[]>(dataPath('labs.json')),
+    benchmarks: readJson<Benchmark[]>(dataPath('benchmarks.json')), products, boards: { [id]: {} },
+    rows: [
+      { benchmark: id, model, unit: '%', source: 'leaderboard' as const, setting: 'Autonomous', value: 59.8 },
+      { benchmark: id, model, unit: '%', source: 'leaderboard' as const, setting: 'Human-in-the-loop', harness: 'OpenAI Operator', value: 76.47 },
+    ],
+    areaOf: () => 'Computer use',
+  };
+  assert.equal(productForRow(index, inputs.rows[0]), undefined);
+  assert.equal(productForRow(index, inputs.rows[1])?.id, 'operator');
+  assert.deepEqual(computeProductVsApiLifts(inputs), []);
+  const control = structuredClone(inputs.rows);
+  control[0].setting = control[1].setting;
+  assert.equal(computeProductVsApiLifts({ ...inputs, rows: control }).length, 1);
+});
