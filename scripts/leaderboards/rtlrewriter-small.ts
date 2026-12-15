@@ -12,6 +12,7 @@ const stats = Object.fromEntries([
   ...Array.from({length: 14}, (_, i) => ['case' + (i + 1) + ' cells', 'Cell count, test case ' + (i + 1)]),
 ].map(([key, value]) => [key, typeof value === 'string' ? {name: value, unit: 'count', better: 'lower'} : value]));
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'rtlrewriter-small', feed, url: feed, static: 'paper',
   parts: Object.fromEntries(Array.from({length: 14}, (_, i) => ['case' + (i + 1), 'case' + (i + 1) + ' wires'])),
   stats,

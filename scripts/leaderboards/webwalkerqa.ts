@@ -6,6 +6,7 @@ import { num, text } from '../lib/html.ts';
 const FEED = "https://arxiv.org/html/2501.07572";
 import { paperTables, paperModel } from '../lib/boards/arxiv-nested-tables.ts';
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: "webwalkerqa", static: 'paper',
   url: "https://tongyi-agent.github.io/blog/introducing-tongyi-deep-research/",
   feed: FEED,

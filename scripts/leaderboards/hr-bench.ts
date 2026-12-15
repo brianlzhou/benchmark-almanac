@@ -7,6 +7,7 @@ import { markdownTables } from '../lib/boards/github-markdown.ts';
 
 const FEED = "https://raw.githubusercontent.com/DreamMr/HR-Bench/HEAD/README.md";
 const board: Leaderboard = {
+  harnesses: 'system',
  benchmark: "hr-bench",
  parts: {
    accuracy4K: { name: '4K', group: 'Split' },

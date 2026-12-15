@@ -8,6 +8,7 @@ import { paperTables, grid, checked } from '../lib/boards/arxiv-span-tables.ts';
 const feed = 'https://arxiv.org/html/2511.04898';
 const games = ['Freeway', 'Snake', 'Overcooked'];
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['Reactive (thinking off)', 'Planning (thinking on)', 'Reactive (V3)', 'Reactive (R1)', 'Planning (R1)'],
   benchmark: 'real-time-reasoning-gym', url: feed, feed, static: 'paper',
   terms: 'The authors publish their results under the license linked at https://arxiv.org/abs/2511.04898.',
   parts: Object.fromEntries(games.map(game => [game, game])),

@@ -21,11 +21,16 @@ const board: Leaderboard = {
       questions.add(r.Question);
       models.set(r.Model,answers);
     }
-    if (models.size < 5 || questions.size < 5) throw new Error('Missing models or claims');
+    const services = ['GPT 4', 'Perplexity', 'Bing Microsoft CoPilot', 'MetaAI', 'AI Overview'];
+    if (models.size !== services.length || questions.size !== 5 || !services.every(s => models.has(s))) {
+      throw new Error('Review Proof News services or claims');
+    }
     return [...models].map(([model,answers]) => {
       if (answers.size !== questions.size) throw new Error('Missing fact checks for ' + model);
       const ratings = [...answers.values()];
-      return { model, trials: answers.size, score: 100 * ratings.filter(r => r.debunk).length / answers.size,
+      // The article identifies free ChatGPT. The CSV label does not identify a GPT-4 snapshot.
+      const entry = model === 'GPT 4' ? { model: 'ChatGPT Web', setting: 'Free service (source label GPT 4)' } : { model };
+      return { ...entry, trials: answers.size, score: 100 * ratings.filter(r => r.debunk).length / answers.size,
         metrics: { refusal: 100 * ratings.filter(r => r.refusal).length / answers.size } };
     });
   },

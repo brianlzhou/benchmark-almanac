@@ -11,6 +11,7 @@ import { num, tables, text } from '../lib/html.ts';
 const PAGE = 'https://nyu-mll.github.io/quality/';
 
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'quality',
   parts: {
     hardAccuracy: { name: 'Hard', group: 'Difficulty' },

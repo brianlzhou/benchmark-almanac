@@ -36,6 +36,7 @@ function norm(player: string): { model: string; setting?: string; harness?: stri
 }
 
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'llm-chess',
   url: `${PAGE}#leaderboard`,
   feed: `${PAGE}data.js (results CSV, elo)`,

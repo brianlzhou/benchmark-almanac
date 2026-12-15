@@ -7,6 +7,7 @@ import { chartRows } from '../lib/boards/transcribed-chart.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 const feed = 'https://raw.githubusercontent.com/YYgroup/AutoCFD/HEAD/assets/baseline-bar.png';
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['AutoCFD'],
   benchmark:'autocfd-incompressible-flow',static:'paper',url:'https://github.com/YYgroup/AutoCFD',feed,
   terms:'The authors publish this comparison figure and credit the work to the AutoCFD team. https://github.com/YYgroup/AutoCFD',
   stats:{passAt1:{name:'Pass at 1',unit:'%',better:'higher'},steps:{name:'Steps',unit:'count',better:'lower'},totalTokens:{name:'Total tokens',unit:'tokens'}},

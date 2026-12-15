@@ -21,6 +21,7 @@ const name = (c: Cell) =>
     .replace(/\s+New$/, '');
 
 const board: Leaderboard = {
+  harnesses: 'system', reference: ['Fixed Context'],
   benchmark: 'prophet-arena',
   url: URL,
   feed: `${URL} (leaderboard table, Arena score)`,

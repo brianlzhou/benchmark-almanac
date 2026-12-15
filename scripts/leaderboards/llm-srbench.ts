@@ -15,6 +15,7 @@ for (const group of groups) {
 }
 
 const board: Leaderboard = {
+  harnesses: 'system',
   benchmark: 'llm-srbench', url: feed, feed, static: 'paper', parts,
   aliases: { 'Llama-3.1-8B-Instruct': 'llama-3-1-8b' },
   terms: 'The paper lists its license at https://arxiv.org/abs/2504.10415.',
