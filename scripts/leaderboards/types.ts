@@ -53,6 +53,8 @@ export interface LeaderboardRow {
    * costs compare within one board only.
    */
   cost?: number;
+  /** Keep the digits the source publishes for this cost, including cents on three-digit totals. */
+  preserveCostPrecision?: true;
   /** Average output tokens for one task, when the board reports it. */
   tokens?: number;
   /**
@@ -71,6 +73,8 @@ export interface LeaderboardRow {
  * test. Pages credit it and name it on each of its rows (scripts/lib/boards/kaggle.ts).
  */
 export interface BoardSource {
+  /** Publication day of a fixed table. Importing its rows later does not make them new posts. */
+  published?: string;
   /** Its name, as pages show it: "Kaggle Benchmarks". */
   name: string;
   /** The page people read. */

@@ -1,5 +1,6 @@
 // Terminal-Bench 2.1 (announced 2026-05-06): a separate registry package with its own "main" board.
 // Includes the published pass@k, run token totals and reward hacks for each run.
+import { withTerminalComparison } from '../lib/boards/terminal-bench-comparison.ts';
 import { makeTerminalBench, TERMINAL_BENCH_STATS } from '../lib/boards/terminal-bench.ts';
 
 const board = makeTerminalBench({
@@ -12,4 +13,4 @@ const board = makeTerminalBench({
 });
 const { ci95: _ci95, successes: _successes, ...terminalBench21Stats } = TERMINAL_BENCH_STATS;
 board.stats = terminalBench21Stats;
-export default board;
+export default withTerminalComparison(board);

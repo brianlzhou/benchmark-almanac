@@ -8,6 +8,7 @@
 //   - A lab's own number counts from the day of its document (launch post, system card, technical report).
 //   - A score from a leaderboard or Epoch AI counts from its model's release, and never before the benchmark opened.
 //     That is how the sync dates them, so a model a board tested months later shows up early.
+//   - A fixed table published separately counts from its publication day, regardless of when we imported it.
 //   - From data/scores/first-seen.json's `since` day on, a board score we saw appear later than that counts from
 //     the day we first saw it. Scores we had on `since`, scores that came with a board we just started reading,
 //     and scores of a model we just added keep the release-day rule.
@@ -15,7 +16,7 @@
 //     with today, so the time machine names the same leaders the benchmark pages and /leaders/ do. Reign rows use
 //     the release-day rule only.
 import firstSeenJson from '../../data/scores/first-seen.json';
-import { benchById, benchmarks, models, cards, eciByModel, leaderboardScores, epochScores, viaBoardScores, cardScores, collectedClaims, bestPerModel } from './data.ts';
+import { LEADERBOARDS, benchById, benchmarks, models, cards, eciByModel, leaderboardScores, epochScores, viaBoardScores, cardScores, collectedClaims, bestPerModel } from './data.ts';
 import { reignRow, originsOf, type Origin, type Source, type ReignRow } from './reigns.ts';
 import type { Benchmark, Score } from './types.ts';
 
@@ -45,7 +46,8 @@ export function knownFrom(s: Score): string | null {
   let d = s.date ?? null;
   if (d && d < opens) d = opens;
   if (s.source === 'leaderboard') {
-    const seen = firstSeen.get(key(s.benchmark, s.model || `~${s.name}`, s.setting, s.harness));
+    const published = s.info?.source && LEADERBOARDS[s.benchmark]?.sources?.[s.info.source]?.published;
+    const seen = published || firstSeen.get(key(s.benchmark, s.model || `~${s.name}`, s.setting, s.harness));
     if (seen && (!d || seen > d)) d = seen;
   }
   return d;

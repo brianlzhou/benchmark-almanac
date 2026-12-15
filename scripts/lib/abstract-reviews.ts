@@ -1,6 +1,8 @@
 // Paper-specific exceptions. A change of paper requires a fresh identity check.
 // These papers introduce the task under a different title or describe several related tasks.
 export const reviewedPapers: Readonly<Record<string, string>> = {
+  'healthcare-escalation-bench': 'arXiv:2610.21270',
+  'conala': 'arXiv:1805.08949',
   'humanevo': 'arXiv:2406.06918',
   'confaide': 'arXiv:2310.17884',
   'confaide-tier-1': 'arXiv:2310.17884',
@@ -202,6 +204,7 @@ export const reviewedPapers: Readonly<Record<string, string>> = {
   'tiquad': 'ACL 2023.acl-long.661',
   'told-br': 'arXiv:2010.04543',
   'toxibenchcn': 'arXiv:2505.24341',
+  'transcoder': 'arXiv:2006.03511',
   'turku-paraphrase-corpus': 'arXiv:2103.13103',
   'uk-aisi-fraud-cybercrime-eval': 'arXiv:2602.21831',
   'unhealthy-comments-corpus': 'arXiv:2010.07410',
@@ -227,6 +230,7 @@ export const reviewedPapers: Readonly<Record<string, string>> = {
 
 // These references failed the scope or text check despite matching a name.
 export const excludedPapers: Readonly<Record<string, string>> = {
+  'sareval-axis-spatial': 'doi:10.3390/rs18010082',
   'asian-language-treebank': 'ACL L16-1249',
   'dia-harm': 'ACL 2026.acl-long.144',
   'ecom-bench': 'ACL 2025.emnlp-industry.19',

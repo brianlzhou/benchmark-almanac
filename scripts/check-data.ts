@@ -296,6 +296,13 @@ for (const r of boards.rows) {
 
 // the info column (scripts/sync-leaderboards.ts): what a board says about an entry beyond its score
 {
+  for (const [id, board] of Object.entries(boards.boards)) {
+    for (const [key, source] of Object.entries((board as { sources?: Record<string, { published?: string }> }).sources ?? {})) {
+      const d = source.published;
+      if (d !== undefined && (!/^\d{4}-\d\d-\d\d$/.test(d) || !Number.isFinite(Date.parse(d)) || new Date(d).toISOString().slice(0, 10) !== d))
+        fail(`board ${id}: source ${key} has an invalid publication day`);
+    }
+  }
   const INFO_KEYS = new Set(['submitter', 'agentOrg', 'verified', 'models', 'run', 'link', 'trials', 'low', 'high', 'open', 'license', 'params', 'source']);
   const all = [...boards.rows, ...((boards as { others?: unknown[][] }).others ?? [])];
   for (const r of all) {
