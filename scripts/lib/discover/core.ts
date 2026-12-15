@@ -437,6 +437,8 @@ export function papersForCatalog(pending: Iterable<PaperFind> = paperFinds.value
 // ---- readers ---------------------------------------------------------------------------------------
 const UA = 'benchmark-almanac (+https://github.com/brianlzhou/benchmark-almanac)';
 export interface FetchOptions {
+  /** For externally suggested links, reject redirects to destinations we did not check. */
+  redirect?: RequestRedirect;
   method?: string;
   headers?: Record<string, string>;
   body?: string;
@@ -474,6 +476,7 @@ export function makeReader(id: string, signal: AbortSignal) {
       try {
         const res = await fetch(url, {
           method: o.method,
+          redirect: o.redirect,
           body: o.body,
           headers: { 'user-agent': UA, ...(o.headers ?? {}) },
           signal: AbortSignal.any([signal, AbortSignal.timeout(o.timeout ?? 45_000)]),
