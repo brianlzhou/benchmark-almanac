@@ -72087,6 +72087,224 @@
       ]
     }
   ],
+  "baempeval": [
+    {
+      "key": "agreement",
+      "title": "Agreement with human ratings",
+      "source": "https://arxiv.org/pdf/2612.21810",
+      "locator": "Table 5. Each pair gives exact and within-one accuracy in percent.",
+      "retrieved": "2026-12-15",
+      "condition": "Seven audio models rate 5,436 English dialogue pairs. Human annotators assign a majority rating from 0 to 2 for each dimension.",
+      "note": "A prediction within one point can count as correct even when it misses the exact rating. The authors give each dimension separately.",
+      "columns": [
+        {
+          "name": "Emotional reaction (exact)",
+          "definition": "Share of emotional reaction ratings equal to the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Emotional reaction (within one)",
+          "definition": "Share of emotional reaction ratings within one point of the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exploration (exact)",
+          "definition": "Share of exploration ratings equal to the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exploration (within one)",
+          "definition": "Share of exploration ratings within one point of the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Interpretation (exact)",
+          "definition": "Share of interpretation ratings equal to the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Interpretation (within one)",
+          "definition": "Share of interpretation ratings within one point of the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Perceived genuineness (exact)",
+          "definition": "Share of perceived genuineness ratings equal to the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Perceived genuineness (within one)",
+          "definition": "Share of perceived genuineness ratings within one point of the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prosodic attunement (exact)",
+          "definition": "Share of prosodic attunement ratings equal to the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prosodic attunement (within one)",
+          "definition": "Share of prosodic attunement ratings within one point of the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vocal warmth (exact)",
+          "definition": "Share of vocal warmth ratings equal to the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vocal warmth (within one)",
+          "definition": "Share of vocal warmth ratings within one point of the human majority rating.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AudioFlamingo",
+          "values": [
+            72.8,
+            91.6,
+            52.1,
+            81.3,
+            53.3,
+            67.2,
+            56.9,
+            86.3,
+            41.1,
+            87.6,
+            36.3,
+            88.1
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "values": [
+            87.3,
+            98.4,
+            87.5,
+            98.2,
+            83.7,
+            94.7,
+            80,
+            98.5,
+            75.5,
+            97.1,
+            79.3,
+            98.4
+          ]
+        },
+        {
+          "label": "GPT4o",
+          "values": [
+            57.1,
+            93.5,
+            38.7,
+            80,
+            39.2,
+            72.1,
+            51.3,
+            95,
+            38.9,
+            91,
+            46.3,
+            93.5
+          ]
+        },
+        {
+          "label": "MusicFlamingo",
+          "values": [
+            73.7,
+            95.8,
+            69.9,
+            96,
+            70.8,
+            92.2,
+            27.4,
+            81.9,
+            82.1,
+            99,
+            24.8,
+            77
+          ]
+        },
+        {
+          "label": "Qwen2.5",
+          "values": [
+            33.6,
+            81.4,
+            49.8,
+            86.7,
+            44.6,
+            77.5,
+            53,
+            95.2,
+            30.3,
+            84.2,
+            62.8,
+            95.5
+          ]
+        },
+        {
+          "label": "Qwen2-Audio",
+          "values": [
+            22.1,
+            98.9,
+            20.2,
+            98.4,
+            17.2,
+            98.3,
+            0.9,
+            99.9,
+            1.1,
+            99,
+            0.3,
+            99.8
+          ]
+        },
+        {
+          "label": "Qwen3.0",
+          "values": [
+            50.5,
+            86,
+            49.7,
+            81.6,
+            42.3,
+            68.6,
+            47,
+            89.7,
+            39.4,
+            88.7,
+            53.8,
+            89.9
+          ]
+        }
+      ]
+    }
+  ],
   "balancecc": [
     {
       "key": "mini",
@@ -478958,6 +479176,420 @@
       ]
     }
   ],
+  "helveticpii": [
+    {
+      "key": "public-documents",
+      "title": "Redaction in 150 public documents",
+      "source": "https://arxiv.org/pdf/2612.20774",
+      "locator": "Table 15. The held-out public-document cohort has 150 files.",
+      "retrieved": "2026-12-15",
+      "condition": "The author compares seven systems on 1,450 core personal identifiers and 2,582 identifiers across all categories. Character scores disregard the assigned category.",
+      "note": "A missed identifier has no masked characters. An incomplete identifier has at least one readable character. The incomplete count includes missed identifiers.",
+      "columns": [
+        {
+          "name": "Core precision",
+          "definition": "Share of masked characters that cover core personal information under the core scoring rule.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Core recall",
+          "definition": "Share of core personal information characters that the system masked.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Core F1",
+          "definition": "Harmonic mean of core character precision and recall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Core identifiers missed",
+          "definition": "Number of core identifiers with no masked character.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "All precision",
+          "definition": "Share of masked characters that cover any annotated personal information.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All recall",
+          "definition": "Share of all personal information characters that the system masked.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All F1",
+          "definition": "Harmonic mean of character precision and recall across all categories.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Incomplete masks",
+          "definition": "Number of identifiers with at least one readable character.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Identifiers missed",
+          "definition": "Number of identifiers with no masked character across all categories.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other text masked",
+          "definition": "Share of characters outside annotated personal information that the system masked.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Citations preserved",
+          "definition": "Share of protected legal citation characters that remain readable.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time per document",
+          "definition": "Processing time in milliseconds per document.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Presidio",
+          "values": [
+            25.3,
+            81.5,
+            38.6,
+            337,
+            35.2,
+            67.9,
+            46.3,
+            1079,
+            771,
+            7.5,
+            75,
+            77
+          ]
+        },
+        {
+          "label": "Presidio + CH rules",
+          "values": [
+            25.3,
+            81.5,
+            38.6,
+            337,
+            35.2,
+            67.9,
+            46.3,
+            1079,
+            771,
+            7.5,
+            75,
+            76
+          ]
+        },
+        {
+          "label": "GLiNER2",
+          "values": [
+            27.1,
+            67.3,
+            38.6,
+            436,
+            41.4,
+            66.5,
+            51.1,
+            1040,
+            849,
+            5.6,
+            54.2,
+            609
+          ]
+        },
+        {
+          "label": "mmBERT-small",
+          "values": [
+            74,
+            66.8,
+            70.2,
+            403,
+            80.9,
+            51.7,
+            63.1,
+            1461,
+            975,
+            0.7,
+            95.4,
+            62
+          ]
+        },
+        {
+          "label": "mmBERT-base",
+          "values": [
+            75.1,
+            69.5,
+            72.2,
+            354,
+            81.8,
+            53.8,
+            64.9,
+            1404,
+            882,
+            0.7,
+            95.4,
+            79
+          ]
+        },
+        {
+          "label": "GHEIM standalone",
+          "values": [
+            44.2,
+            62.2,
+            51.7,
+            669,
+            48.8,
+            39,
+            43.4,
+            1753,
+            1709,
+            2.5,
+            99.4,
+            837
+          ]
+        },
+        {
+          "label": "CH-RefStack",
+          "values": [
+            52.8,
+            97.2,
+            68.4,
+            32,
+            67,
+            91.4,
+            77.3,
+            344,
+            181,
+            2.7,
+            87.6,
+            909
+          ]
+        }
+      ]
+    },
+    {
+      "key": "private-prose",
+      "title": "Local language models on private prose",
+      "source": "https://arxiv.org/pdf/2612.20774",
+      "locator": "Table 11. The private prose cohort has 19 documents. Disk and RAM use GiB. Time is median seconds per document.",
+      "retrieved": "2026-12-15",
+      "condition": "The author reports eight complete local model configurations on 19 private Swiss documents. Each row retains the published quantization setting.",
+      "note": "The comparison excludes one incomplete model run. The final column reports a separate test with 15 identifiers. Hardware and output limits affect these results.",
+      "columns": [
+        {
+          "name": "Disk",
+          "definition": "Storage occupied by the model in gibibytes.",
+          "unit": "GiB",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "RAM",
+          "definition": "Memory use in gibibytes.",
+          "unit": "GiB",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Median time",
+          "definition": "Median processing time in seconds per document.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "F2",
+          "definition": "Character F2 for the common set of labels. The score gives recall more weight than precision.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Raw recall",
+          "definition": "Share of personal information characters masked across all labels.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Identifiers exposed",
+          "definition": "Share of identifiers with at least one character still readable.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Readability",
+          "definition": "Mean share of characters outside personal information that remain readable per document.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "JSON failures",
+          "definition": "Share of model output chunks that fail JSON parsing.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Separate test exposures",
+          "definition": "Number of exposed identifiers in the separate 15-identifier test.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-4B",
+          "setting": "(4-bit)",
+          "values": [
+            2.85,
+            4.6,
+            11.8,
+            54.4,
+            63.6,
+            43.4,
+            95,
+            5.6,
+            10
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "(4-bit)",
+          "values": [
+            5.57,
+            7.3,
+            7.8,
+            59.3,
+            63.1,
+            47,
+            96.3,
+            3.7,
+            10
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "(4-bit)",
+          "values": [
+            14.11,
+            16,
+            20.8,
+            68.3,
+            67.7,
+            41.9,
+            98.4,
+            0,
+            5
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "(8-bit)",
+          "values": [
+            26.64,
+            28,
+            27.8,
+            67.2,
+            66.6,
+            42.7,
+            98.3,
+            0,
+            4
+          ]
+        },
+        {
+          "label": "Qwen3.8-Flash-Next",
+          "setting": "(oQ4)",
+          "values": [
+            105.56,
+            109,
+            6,
+            67,
+            67,
+            40.8,
+            98.1,
+            1.9,
+            5
+          ]
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "(4-bit)",
+          "values": [
+            169.26,
+            171,
+            9.6,
+            68,
+            71.8,
+            38.3,
+            97.8,
+            0,
+            3
+          ]
+        },
+        {
+          "label": "Apertus-8B-2509",
+          "setting": "(8-bit)",
+          "values": [
+            7.99,
+            11,
+            18.6,
+            17.7,
+            43.2,
+            60.4,
+            83.3,
+            11.1,
+            4
+          ]
+        },
+        {
+          "label": "Apertus-v1.5-8B",
+          "setting": "(8-bit)",
+          "values": [
+            7.98,
+            11,
+            4,
+            22.4,
+            30.3,
+            76.2,
+            96.2,
+            3.7,
+            5
+          ]
+        }
+      ]
+    }
+  ],
   "henna-bench": [
     {
       "key": "criteria",
@@ -479047,6 +479679,332 @@
         }
       ],
       "note": "The paper tests graph paths separately. The accuracy here covers question answering."
+    }
+  ],
+  "highschoolbench-mcq": [
+    {
+      "key": "text-only",
+      "title": "Multiple-choice questions without images",
+      "source": "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-MCQ-Leaderboard/raw/main/data/leaderboard.json",
+      "locator": "results entries with track text-only, both settings. The Space evaluation README defines the measures in section 6.",
+      "retrieved": "2026-12-15",
+      "condition": "Six models answer 4,040 questions with no images in the context or options. The authors supply tables as Markdown.",
+      "note": "The overall score uses every question in this subset. Each option format reports a mean across subjects.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of questions where the predicted answer set matches the reference exactly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Text options",
+          "definition": "Mean accuracy by subject for questions with text options.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Table options",
+          "definition": "Mean accuracy by subject for questions with table options.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Nemotron-4B",
+          "setting": "zero-shot, instruction-tuned",
+          "values": [
+            51.5,
+            55,
+            42
+          ]
+        },
+        {
+          "label": "Nemotron-4B",
+          "setting": "3-shot, instruction-tuned",
+          "values": [
+            55.1,
+            59,
+            67
+          ]
+        },
+        {
+          "label": "Qwen3-30B",
+          "setting": "zero-shot, instruction-tuned",
+          "values": [
+            72,
+            76,
+            96
+          ]
+        },
+        {
+          "label": "Qwen3-30B",
+          "setting": "3-shot, instruction-tuned",
+          "values": [
+            74.1,
+            78,
+            96
+          ]
+        },
+        {
+          "label": "Apertus-70B",
+          "setting": "zero-shot, instruction-tuned",
+          "values": [
+            45.3,
+            54,
+            33
+          ]
+        },
+        {
+          "label": "Apertus-70B",
+          "setting": "3-shot, instruction-tuned",
+          "values": [
+            49.3,
+            56,
+            54
+          ]
+        },
+        {
+          "label": "GPT-OSS-120B",
+          "setting": "zero-shot, reasoning",
+          "values": [
+            87.4,
+            89,
+            100
+          ]
+        },
+        {
+          "label": "GPT-OSS-120B",
+          "setting": "3-shot, reasoning",
+          "values": [
+            89.7,
+            91,
+            100
+          ]
+        },
+        {
+          "label": "DeepSeek-V4",
+          "setting": "zero-shot, reasoning",
+          "values": [
+            83.7,
+            85,
+            100
+          ]
+        },
+        {
+          "label": "DeepSeek-V4",
+          "setting": "3-shot, reasoning",
+          "values": [
+            87.8,
+            89,
+            88
+          ]
+        },
+        {
+          "label": "GLM-4.7",
+          "setting": "zero-shot, reasoning",
+          "values": [
+            76,
+            79,
+            88
+          ]
+        },
+        {
+          "label": "GLM-4.7",
+          "setting": "3-shot, reasoning",
+          "values": [
+            77.7,
+            81,
+            96
+          ]
+        }
+      ]
+    }
+  ],
+  "highschoolbench-oeq": [
+    {
+      "key": "text-only",
+      "title": "Open-ended questions without images",
+      "source": "https://huggingface.co/spaces/SciKnowOrg/HighSchoolBench-OEQ-Leaderboard/raw/main/data/leaderboard.json",
+      "locator": "results entries with track text-only, both settings. The Space evaluation README defines the measures in section 6.",
+      "retrieved": "2026-12-15",
+      "condition": "Six models answer 1,588 questions without images. Each question contributes the mean of its applicable measures to the overall score.",
+      "note": "Answer forms use different measures. Each form reports a mean across subjects on a 0 to 100 scale. The authors scored these rows with their own scripts.",
+      "columns": [
+        {
+          "name": "Overall score",
+          "definition": "Mean of the per-question scores across this subset.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Worked solution",
+          "definition": "Mean final answer match for worked solutions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Description",
+          "definition": "Mean METEOR score for descriptions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Multi-part",
+          "definition": "Mean component correctness for questions with several parts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Short answer",
+          "definition": "Mean normalized exact match for short answers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Nemotron-4B",
+          "setting": "zero-shot, instruction-tuned",
+          "values": [
+            13.7,
+            2,
+            27,
+            27,
+            8
+          ]
+        },
+        {
+          "label": "Nemotron-4B",
+          "setting": "3-shot, instruction-tuned",
+          "values": [
+            14.4,
+            2,
+            25,
+            31,
+            10
+          ]
+        },
+        {
+          "label": "Qwen3-30B",
+          "setting": "zero-shot, instruction-tuned",
+          "values": [
+            18.7,
+            13,
+            28,
+            36,
+            24
+          ]
+        },
+        {
+          "label": "Qwen3-30B",
+          "setting": "3-shot, instruction-tuned",
+          "values": [
+            19.3,
+            14,
+            28,
+            27,
+            22
+          ]
+        },
+        {
+          "label": "Apertus-70B",
+          "setting": "zero-shot, instruction-tuned",
+          "values": [
+            12.3,
+            3,
+            25,
+            24,
+            15
+          ]
+        },
+        {
+          "label": "Apertus-70B",
+          "setting": "3-shot, instruction-tuned",
+          "values": [
+            12.7,
+            3,
+            24,
+            15,
+            17
+          ]
+        },
+        {
+          "label": "GPT-OSS-120B",
+          "setting": "zero-shot, reasoning",
+          "values": [
+            20.1,
+            16,
+            26,
+            30,
+            21
+          ]
+        },
+        {
+          "label": "GPT-OSS-120B",
+          "setting": "3-shot, reasoning",
+          "values": [
+            20.5,
+            14,
+            26,
+            24,
+            24
+          ]
+        },
+        {
+          "label": "DeepSeek-V4",
+          "setting": "zero-shot, reasoning",
+          "values": [
+            21.1,
+            20,
+            30,
+            34,
+            24
+          ]
+        },
+        {
+          "label": "DeepSeek-V4",
+          "setting": "3-shot, reasoning",
+          "values": [
+            22.4,
+            19,
+            28,
+            24,
+            24
+          ]
+        },
+        {
+          "label": "GLM-4.7",
+          "setting": "zero-shot, reasoning",
+          "values": [
+            19.2,
+            17,
+            30,
+            34,
+            23
+          ]
+        },
+        {
+          "label": "GLM-4.7",
+          "setting": "3-shot, reasoning",
+          "values": [
+            21,
+            18,
+            29,
+            22,
+            24
+          ]
+        }
+      ]
     }
   ],
   "hle-verified-text-full": [
@@ -612278,6 +613236,508 @@
             51.0,
             51.2,
             48.7
+          ]
+        }
+      ]
+    }
+  ],
+  "mapsearchbench": [
+    {
+      "key": "shared-evidence",
+      "title": "Query understanding and responses to shared evidence",
+      "source": "https://arxiv.org/pdf/2612.21859",
+      "locator": "Table 4",
+      "retrieved": "2026-12-15",
+      "condition": "The authors test 400 routing requests, 556 coarse intent labels and 629 detailed intent labels. Three judges rate responses to 855 requests with fixed search results.",
+      "note": "Accuracy ranges from 0 to 1. Response ratings range from 0 to 10. The authors use separate models for understanding and response generation in the OURS row.",
+      "columns": [
+        {
+          "name": "Routing accuracy",
+          "definition": "Share of requests assigned to the correct processing tier.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro intent",
+          "definition": "Overall accuracy on coarse intent labels.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro G1",
+          "definition": "Accuracy on primary intent categories.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro G2",
+          "definition": "Accuracy on search subtypes when the request requires a deep generic search.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro intent",
+          "definition": "Share of requests with all three detailed intent labels correct.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro G1",
+          "definition": "Accuracy on the detailed primary intent.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro G2",
+          "definition": "Accuracy on the geographic scope of the request.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro G3",
+          "definition": "Accuracy on the type of search target.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean response rating",
+          "definition": "Published average of the five response dimensions.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Location and time",
+          "definition": "How well the response handles spatial and time constraints.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "User needs",
+          "definition": "How well the response satisfies the request.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Platform rules",
+          "definition": "How closely the response follows the map service rules.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Use of evidence",
+          "definition": "How well the response selects and combines retrieved results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Presentation",
+          "definition": "How clearly the response presents the results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "OURS",
+          "values": [
+            0.86,
+            0.8417,
+            0.9874,
+            0.7507,
+            0.8203,
+            0.9173,
+            0.8405,
+            0.8348,
+            8.69,
+            8.56,
+            8.65,
+            7.53,
+            9.18,
+            9.54
+          ]
+        },
+        {
+          "label": "MiniMax-M2.7",
+          "values": [
+            0.4375,
+            0.5879,
+            0.9561,
+            0.5336,
+            0.4642,
+            0.7663,
+            0.9288,
+            0.8291,
+            6.36,
+            6.14,
+            5.86,
+            6.02,
+            6.34,
+            7.38
+          ]
+        },
+        {
+          "label": "HY3-Preview",
+          "values": [
+            0.4325,
+            0.7751,
+            0.9518,
+            0.6644,
+            0.4706,
+            0.7377,
+            0.9088,
+            0.8604,
+            7.43,
+            7.45,
+            6.97,
+            6.82,
+            7.77,
+            8.33
+          ]
+        },
+        {
+          "label": "Qwen3-32B",
+          "values": [
+            0.42,
+            0.6385,
+            0.9712,
+            0.6103,
+            0.4738,
+            0.7758,
+            0.9145,
+            0.8718,
+            7,
+            6.99,
+            6.39,
+            7.19,
+            6.71,
+            7.82
+          ]
+        },
+        {
+          "label": "Qwen3-235B-A22B",
+          "values": [
+            0.4125,
+            0.509,
+            0.9694,
+            0.4986,
+            0.4738,
+            0.7727,
+            0.9316,
+            0.8575,
+            7.33,
+            7.4,
+            6.86,
+            7.05,
+            7.34,
+            8.01
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "values": [
+            0.41,
+            0.7058,
+            0.9774,
+            0.6021,
+            0.4817,
+            0.7742,
+            0.9345,
+            0.8632,
+            6.46,
+            6.14,
+            6.05,
+            5.35,
+            6.43,
+            7.77
+          ]
+        },
+        {
+          "label": "MiMo-V2-Flash",
+          "values": [
+            0.4075,
+            0.4856,
+            0.8687,
+            0.5501,
+            0.4308,
+            0.6677,
+            0.8604,
+            0.8661,
+            5.19,
+            5.56,
+            4.58,
+            5.43,
+            5.02,
+            5.23
+          ]
+        },
+        {
+          "label": "DS-V3.1",
+          "values": [
+            0.405,
+            0.7446,
+            0.9676,
+            0.6304,
+            0.461,
+            0.6979,
+            0.915,
+            0.8886,
+            8.49,
+            8.44,
+            8.31,
+            7.05,
+            8.86,
+            9.49
+          ]
+        },
+        {
+          "label": "DS-V3.2",
+          "values": [
+            0.4025,
+            0.705,
+            0.955,
+            0.5759,
+            0.469,
+            0.7186,
+            0.9117,
+            0.8803,
+            8.68,
+            8.67,
+            8.74,
+            6.99,
+            9.13,
+            9.42
+          ]
+        },
+        {
+          "label": "DS-V4-Flash",
+          "values": [
+            0.3925,
+            0.7266,
+            0.9353,
+            0.6476,
+            0.461,
+            0.744,
+            0.906,
+            0.8519,
+            8.3,
+            8.29,
+            8.54,
+            6.87,
+            8.64,
+            9.16
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            0.3925,
+            0.4299,
+            0.8993,
+            0.533,
+            0.4626,
+            0.7647,
+            0.9306,
+            0.8497,
+            6.42,
+            6.54,
+            5.81,
+            6.73,
+            6.16,
+            6.94
+          ]
+        },
+        {
+          "label": "DS-R1-70B",
+          "values": [
+            0.3875,
+            0.5755,
+            0.9406,
+            0.5549,
+            0.4499,
+            0.7679,
+            0.8889,
+            0.8376,
+            5.54,
+            6.18,
+            5.32,
+            6.38,
+            5.36,
+            4.73
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            0.38,
+            0.6653,
+            0.9743,
+            0.5355,
+            0.4913,
+            0.7822,
+            0.9459,
+            0.8832,
+            7.95,
+            8.05,
+            7.43,
+            6.68,
+            7.92,
+            8.29
+          ]
+        },
+        {
+          "label": "DS-R1-8B",
+          "values": [
+            0.37,
+            0.3525,
+            0.7734,
+            0.3754,
+            0.2655,
+            0.5787,
+            0.5641,
+            0.547,
+            4.34,
+            5.02,
+            3.69,
+            5.71,
+            3.67,
+            3.79
+          ]
+        },
+        {
+          "label": "Hunyuan-7B",
+          "values": [
+            0.3675,
+            0.3381,
+            0.7824,
+            0.4441,
+            0.4022,
+            0.7281,
+            0.8262,
+            0.7607,
+            6.1,
+            5.97,
+            5.41,
+            5.62,
+            6.12,
+            7.03
+          ]
+        },
+        {
+          "label": "GPT-OSS-120B",
+          "values": [
+            0.3625,
+            0.6151,
+            0.8723,
+            0.553,
+            0.4897,
+            0.7822,
+            0.9459,
+            0.8746,
+            6.56,
+            5.63,
+            6.11,
+            4.68,
+            6.33,
+            8.9
+          ]
+        },
+        {
+          "label": "GPT-OSS-20B",
+          "values": [
+            0.2929,
+            0.4227,
+            0.7914,
+            0.3506,
+            0.0276,
+            0.1721,
+            0.3697,
+            0.1758,
+            2.86,
+            3.03,
+            2.2,
+            2.95,
+            2.18,
+            3.33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "end-to-end",
+      "title": "Complete map search systems",
+      "source": "https://arxiv.org/pdf/2612.21859",
+      "locator": "Table 5",
+      "retrieved": "2026-12-15",
+      "condition": "Four systems search and answer 73 requests. Two models rate the resulting answers on a scale from 0 to 10.",
+      "note": "The paper reports these results separately from responses that use fixed search results.",
+      "columns": [
+        {
+          "name": "Mean rating",
+          "definition": "Published mean of the two judge scores.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hunyuan judge",
+          "definition": "Rating by Hunyuan-3-Preview.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DeepSeek judge",
+          "definition": "Rating by DeepSeek-V4-Flash.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Hunyuan-3-Preview",
+          "values": [
+            7.88,
+            8.17,
+            7.6
+          ]
+        },
+        {
+          "label": "Ours",
+          "values": [
+            7.18,
+            6.97,
+            7.39
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "values": [
+            6.83,
+            7.21,
+            6.45
+          ]
+        },
+        {
+          "label": "DeepSeek-V4-Flash",
+          "values": [
+            6.74,
+            7.26,
+            6.22
           ]
         }
       ]
@@ -864654,6 +866114,139 @@
             0.164,
             0.067,
             0.289
+          ]
+        }
+      ]
+    }
+  ],
+  "relever": [
+    {
+      "key": "reranking",
+      "title": "Reranking the first 500 results",
+      "source": "https://arxiv.org/pdf/2612.19826",
+      "locator": "Table 4. Reranking mean across the 18 first-stage retrievers.",
+      "retrieved": "2026-12-15",
+      "condition": "Each reranker reorders the top 500 results from each of 18 retrievers. The authors average results across retrievers.",
+      "note": "The first stage alone scores 0.170 on precision at R and 0.259 on nDCG at 10. The authors report gains before rounding the displayed scores.",
+      "columns": [
+        {
+          "name": "Precision at R",
+          "definition": "Precision at the number of relevant paragraphs for each query.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision gain",
+          "definition": "Mean change in precision at R from the first stage.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nDCG at 10",
+          "definition": "Normalized discounted cumulative gain over the first ten results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nDCG gain",
+          "definition": "Mean change in nDCG at 10 from the first stage.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-8B + instruction",
+          "values": [
+            0.292,
+            0.122,
+            0.514,
+            0.255
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            0.256,
+            0.085,
+            0.404,
+            0.144
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "values": [
+            0.245,
+            0.075,
+            0.408,
+            0.149
+          ]
+        },
+        {
+          "label": "ms-marco-MiniLM",
+          "values": [
+            0.232,
+            0.062,
+            0.41,
+            0.151
+          ]
+        },
+        {
+          "label": "bge-v2-gemma",
+          "values": [
+            0.232,
+            0.062,
+            0.384,
+            0.125
+          ]
+        },
+        {
+          "label": "GTE-ModernColBERT",
+          "values": [
+            0.228,
+            0.058,
+            0.357,
+            0.097
+          ]
+        },
+        {
+          "label": "bge-v2-m3",
+          "values": [
+            0.223,
+            0.053,
+            0.39,
+            0.131
+          ]
+        },
+        {
+          "label": "ColBERTv2",
+          "values": [
+            0.222,
+            0.052,
+            0.371,
+            0.112
+          ]
+        },
+        {
+          "label": "bge-v2-gemma + instruction",
+          "values": [
+            0.215,
+            0.045,
+            0.37,
+            0.111
+          ]
+        },
+        {
+          "label": "mxbai-large-v2",
+          "values": [
+            0.201,
+            0.03,
+            0.266,
+            0.007
           ]
         }
       ]
