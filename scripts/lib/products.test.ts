@@ -206,3 +206,26 @@ test('real data/products.json has zero empty stubs, covers personal-agent kind, 
   assert.ok(prodOnlyIds.size >= 50, `expected >= 50 product-only benchmarks, got ${prodOnlyIds.size}`);
   assert.ok(dedicatedHarnessIds.size >= 40, `expected >= 40 dedicated harness benchmarks, got ${dedicatedHarnessIds.size}`);
 });
+
+test('Board aliases require the exact product, board and harness on an unlisted row', () => {
+  const products = readJson<Product[]>(dataPath('products.json'));
+  const idx = buildProductIndex(products);
+  const board = { url: 'https://example.com' };
+  const match = (benchmark: string, name: string, harness: string | null = null, model = '') =>
+    productForRow(idx, { benchmark, name, harness, model }, board)?.id;
+  assert.equal(match('slidebench-org', 'AutoPresent', 'AutoPresent'), 'autopresent-powerpoint');
+  assert.equal(match('slidesgen-bench', 'AutoPresent', 'AutoPresent'), undefined);
+  assert.equal(match('slidebench-org', 'AutoPresent', 'Other'), undefined);
+  assert.equal(match('slidebench-org', 'AutoPresent', 'AutoPresent', 'other-model'), undefined);
+  assert.equal(match('cozzo-ai-receptionist-round-5', 'Millis', 'Millis'), 'millis-ai');
+  assert.equal(match('cozzo-ai-receptionist-round-5', 'Millis'), undefined);
+  assert.equal(match('ai-forensics-selected-moderation-api', 'Gemini'), 'gemini-app');
+  assert.equal(match('unrelated', 'Gemini'), undefined);
+  for (const product of products) {
+    for (const alias of product.boardAliases ?? []) {
+      assert.equal(match(alias.benchmark, alias.name, alias.harness), product.id, JSON.stringify(alias));
+    }
+  }
+  const scoped = products.find(p => p.id === 'autopresent-powerpoint')!;
+  assert.throws(() => buildProductIndex([scoped, { ...scoped, id: 'other' }]), /Duplicate board product alias/);
+});
