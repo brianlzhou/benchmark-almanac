@@ -15,6 +15,7 @@ const FEED = `${SHEET}/export?format=csv&gid=0`;
 
 const board: Leaderboard = {
   benchmark: 'androidworld',
+  harnesses: 'system',
   url: `${SHEET}/edit?gid=0`,
   feed: FEED,
   terms: 'Public Google Sheet read through its CSV export; docs.google.com robots.txt allows /spreadsheet paths and the sheet states no terms.',
