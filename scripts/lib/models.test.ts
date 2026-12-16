@@ -89,3 +89,16 @@ test('English Whisper keeps its owner and its checkpoint separate', () => {
   assert.notEqual(resolve('nova-2')?.id, 'deepgram-nova-2');
   assert.notEqual(resolve('amazon/nova-2')?.id, 'deepgram-nova-2');
 });
+
+test('Deep Research retains its publisher before model matching strips prefixes', () => {
+  for (const name of [
+    'Anthropic Deep Research', 'Google Deep Research', 'Google DeepMind Deep Research',
+    'Meta DeepResearch', 'xAI Deep Research', 'google/deep-research', 'vendor/deep-research (high)',
+    'google_deep_research_high', 'vendor/Anthropic Deep Research',
+  ]) assert.equal(resolve(name), null, name);
+  for (const name of ['OpenAI Deep Research', 'openai/deep-research', 'Deep Research', 'o3-deep-research']) {
+    assert.equal(resolve(name)?.id, 'deep-research', name);
+  }
+  assert.equal(resolve('OpenAI o4-mini Deep Research')?.id, 'o4-mini-deep-research');
+  assert.equal(resolve('Anthropic Claude Opus 4')?.id, 'claude-opus-4');
+});
