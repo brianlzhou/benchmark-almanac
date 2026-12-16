@@ -179,6 +179,9 @@ const STATUS: Record<string, string> = { 'in use': 'In use', fading: 'Fading', d
 const WHY: Record<string, string> = { saturated: 'after it saturated', replaced: 'for a newer version', other: 'before it saturated' };
 const succ = b.successor ? benchById.get(b.successor) : undefined;
 const gap = untested(b.id);
+const caisExam = taskTables.find(t => t.key === 'cais-hle' || t.key === 'cais-hle-diamond');
+const scaleExam = caisExam?.key === 'cais-hle' && s.shownSource === 'leaderboard' &&
+  LEADERBOARDS[b.id]?.url === 'https://labs.scale.com/leaderboard/humanitys_last_exam';
 const official = LEADERBOARDS[b.id];
 const isKaggle = isKaggleCompetitionBoard(official);
 // other sources whose runs of the same open test the board adds, such as Kaggle Benchmarks (scripts/lib/boards/kaggle.ts)
@@ -313,17 +316,17 @@ const views = entryViews.length > 1 ? entryViews : [{ key: 'every', label: '', s
 // Leader credit elsewhere keeps the one-source rule.
 const poolSize = (v: (typeof pools)[number]) => (v.pool === 'headline' ? views[0].scores.length : v.board.length);
 const openable = pools.filter((v) => v.pool !== 'all');
-// newer models that only their labs have numbers for: said under the switch while it shows independent runs, so a
+// newer models absent from the independent ranking: said under the switch while it shows independent runs, so a
 // board that stopped adding models never looks like the whole story
 const newer = pools.some((v) => v.pool === 'all') ? newerClaims(b.id) : { models: [] };
 const newerNote = (() => {
   const xs = newer.models;
   if (!xs.length || !newer.last) return '';
-  const who = s.boardSource === 'epoch' ? 'Epoch AI' : named ? named.title : fixed ? `The benchmark’s ${fixed}` : 'The official leaderboard';
+  const who = scaleExam ? 'Scale' : s.boardSource === 'epoch' ? 'Epoch AI' : named ? named.title : fixed ? `The benchmark’s ${fixed}` : 'The official leaderboard';
   const lastM = modelById.get(newer.last.model);
   const lastDate = lastM?.released ? longMonthYear(lastM.released) : '';
   const top = xs[0];
-  return `${who} hasn’t scored a model released after ${lastM?.name ?? newer.last.model}${lastDate ? ` (${lastDate})` : ''}. Labs report their own numbers for ${xs.length === 1 ? 'one newer model' : `${xs.length} newer models`}${xs.length > 1 ? ', such as' : ':'} ${modelById.get(top.model)?.name ?? top.model} at ${fmt(top.value, unit)}.`;
+  return `${who} lists no model released after ${lastM?.name ?? newer.last.model}${lastDate ? ` (${lastDate})` : ''}. Labs report their own numbers for ${xs.length === 1 ? 'one newer model' : `${xs.length} newer models`}${xs.length > 1 ? ', such as' : ':'} ${modelById.get(top.model)?.name ?? top.model} at ${fmt(top.value, unit)}.`;
 })();
 const defaultPool = poolOn ? [...(openable.length ? openable : pools)].sort((a, c) => poolSize(c) - poolSize(a))[0].pool : 'headline';
 // the source views whose bars have intervals: each gets the error bars switch while it shows
@@ -589,6 +592,13 @@ const cite = {
               </div>
             )
           }
+          {caisExam && (
+            <p class="pool-note">
+              CAIS reports <a href={'#results-' + caisExam.key}>{caisExam.rows.length} {caisExam.key === 'cais-hle' ? 'results without tools' : 'HLE-Diamond results'}</a> separately.
+              Some runs used Opus 5 when Fable refused a question.
+              {scaleExam && <> Scale also publishes <a href="https://labs.scale.com/leaderboard/humanitys_last_exam_text_only">results for text-only questions</a>.</>}
+            </p>
+          )}
           {newerNote && (
             <p class="pool-note" data-pool-note>
               {newerNote} <button type="button" class="pool-to" data-pool-to="all">Include claimed scores</button>
@@ -855,7 +865,7 @@ const cite = {
       )
     }
 
-    {taskTables.length > 0 && <MeasureTables tables={taskTables} hasOverall={s.shown.length > 0} />}
+    {taskTables.length > 0 && <MeasureTables tables={taskTables} hasOverall={s.shown.length > 0} compact={!!caisExam} />}
 
     {
       separateTasks.length > 0 && (
@@ -942,7 +952,7 @@ const cite = {
                   ) : s.boardSource === 'collected' ? (
                     `Best score per model from ${viaName}, as Epoch AI copied it, drawn dotted as reruns. We don’t read that board ourselves yet. Where a model ran with several settings, we keep its best.`
                   ) : s.boardSource === 'claim' ? (
-                    'Best score per model from claims Epoch AI collected out of labs’ reports and papers. Nobody independent has run this benchmark, so these show what was claimed, not who leads. Bars are striped for that reason.'
+                    'Best score per model from claims Epoch AI collected out of labs’ reports and papers. We have no independent ranking for this benchmark. Bars are striped for that reason.'
                   ) : (
                     <>
                       Best score per model as labs report them in their own cards, drawn striped. Labs pick their own settings, so these compare less cleanly than independent runs.
@@ -1017,16 +1027,18 @@ const cite = {
             {gap && (
               <div class="gap">
                 <p>
-                  The newest model with a score here came out in {longMonthYear(gap.last)}, and nobody has {s.boardSource === 'card' ? 'reported' : 'tested'} a newer one. Among the {gap.top} highest-ranked models on the capability index, these have no score yet:
+                  The newest model in this ranking came out in {longMonthYear(gap.last)}.
+                  {' '}{scaleExam ? 'Scale’s leaderboard' : 'This ranking'} omits {gap.missing.length} of the top {gap.top} models on the capability index.
                 </p>
                 <ul>
-                  {gap.newer.slice(0, SHOW).map((m) => (
+                  {gap.missing.slice(0, SHOW).map((m) => (
                     <li>
                       <ModelName id={m} size={15} />
                     </li>
                   ))}
                   {gap.missing.length > SHOW && <li class="more-n">and {gap.missing.length - SHOW} more</li>}
                 </ul>
+                {scaleExam && caisExam && <p class="claimed">The <a href={'#results-' + caisExam.key}>CAIS results without tools</a> use a separate protocol. They do not affect Scale’s ranking.</p>}
                 {gap.claimed.length > 0 && <p class="claimed">{gap.claimed.length === 1 ? 'One of them reports a score in its own model card' : `${gap.claimed.length} of them report scores in their own model cards`}. We plot lab claims in the charts below.</p>}
               </div>
             )}

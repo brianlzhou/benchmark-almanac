@@ -5,14 +5,15 @@ import { featuredIds } from '../lib/routes.ts';
 interface Props {
   tables: MeasureTable[];
   hasOverall: boolean;
+  compact?: boolean;
 }
-const { tables, hasOverall } = Astro.props;
+const { tables, hasOverall, compact } = Astro.props;
 const scored = tables.some(isScoredTable);
 ---
 
 <section id="measure-tables" class="mt" aria-labelledby="measure-tables-title">
   <div class="sh">
-    <h2 id="measure-tables-title">{scored ? 'Scores by task' : 'Descriptive results'}</h2>
+    <h2 id="measure-tables-title">{compact ? 'Separate results by setting' : scored ? 'Scores by task' : 'Descriptive results'}</h2>
     <p>
       {scored
         ? (hasOverall ? 'These results cover separate tasks or settings.' : 'The sources report separate results. We have no overall score.')
@@ -21,12 +22,13 @@ const scored = tables.some(isScoredTable);
     </p>
   </div>
   {tables.map((table, i) => (
-    <details class="study" id={'study-' + table.key} open={i === 0}>
+    <details class="study" id={'study-' + table.key} open={!compact && i === 0}>
       <summary>
         {table.title}
         <span class="muted">{table.rows.length} {table.rows.length === 1 ? 'result' : 'results'} · {table.columns.length} {table.columns.length === 1 ? 'measure' : 'measures'}</span>
       </summary>
-      <div class="context">
+      <!-- A fragment inside the disclosure opens it even with scripts disabled. -->
+      <div class="context" id={compact ? 'results-' + table.key : undefined}>
         <p>{table.condition} {table.note}</p>
         <div class="citation"><a href={table.source}>{table.locator}</a><time datetime={table.retrieved}>Read {table.retrieved}</time></div>
       </div>
@@ -82,6 +84,7 @@ const scored = tables.some(isScoredTable);
   .study:last-child { border-block-end: 1px solid var(--grid); }
   summary { padding: 16px 0; cursor: pointer; font-weight: 550; }
   summary span { margin-left: 8px; font-size: 13px; font-weight: 400; white-space: nowrap; }
+  .context[id] { scroll-margin-top: 9rem; }
   .context { display: flex; gap: 10px 32px; justify-content: space-between; flex-wrap: wrap; align-items: baseline; margin-bottom: 20px; }
   .context p { flex: 1 1 32em; margin: 0; max-width: 78ch; font-size: 14px; color: var(--ink-2); }
   .context a { font-size: 14px; }
