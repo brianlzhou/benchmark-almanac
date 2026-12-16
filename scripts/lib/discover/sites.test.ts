@@ -317,3 +317,17 @@ test('FAR.AI’s study keeps its audit text without relaunching the benchmark', 
   assert.match(study.text, /ImpossibleBench/);
   assert.deepEqual(pageFinds('<title>FieldBench | FAR.AI</title><main>Introducing FieldBench</main>', url).names, ['FieldBench']);
 });
+
+test('review directories, localized copies and developer guides leave room for original releases', () => {
+  for (const url of [
+    'https://epoch.ai/benchmarks/reviews?x=1', 'https://www.dualentry.com/benchmarks/',
+    'https://www.convex.dev/components/convex-evalbench',
+    'https://www.convex.dev/typescript/advanced/type-operators-manipulation/typescript-index-signature',
+    'https://dubovskylabs.com/sk/baa-benchmark/', 'https://dubovskylabs.com/sk/gta-benchmark/index.html',
+  ]) assert.equal(pageRank(url), 0, url);
+  for (const url of [
+    'https://epoch.ai/benchmarks/reviews/arc-agi', 'https://www.dualentry.com/benchmark',
+    'https://www.convex.dev/llm-leaderboard', 'https://dubovskylabs.com/gta-benchmark/',
+    'https://dubovskylabs.com/sk/new-benchmark/', 'https://other.example/benchmarks/reviews',
+  ]) assert.ok(pageRank(url) > 0, url);
+});
