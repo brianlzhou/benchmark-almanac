@@ -184,6 +184,19 @@ for (const [id, field] of [['decision-index', 'balanced_skill'], ['decision-inde
     'https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json (scores.' + field + ')',
     ['~Nemotron-3.5-Decision-8B', null, null], ['nemotron-3-5-decision-8b', 'NVFP4', null]]);
 }
+// The same RPent submission now includes its team name.
+corrections.push(['robodojo', 'https://robodojo-benchmark.com/data/leaderboard.generated.json (sim, average score)',
+  ['~HarnessVLA', null, null], ['~RPent-HarnessVLA', null, null]]);
+// Miðeind already linked the October checkpoint. Its two settings are separate runs.
+const flash = 'deepseek-v4-1-flash', october = 'deepseek-v4-1-flash-1017';
+for (const part of ['case-government', 'gec', 'generative-quality', 'idioms', 'popular-culture', 'terminology']) {
+  for (const effort of ['off', 'on']) {
+    corrections.push(['mideind-icelandic-' + part, 'https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json',
+      [flash, effort, null], [october, effort, null]]);
+  }
+}
+corrections.push(['deepfinance', 'https://www.juliusresearch.ai/blog/deep-finance (chart aria-labels: mean rubric score, cost per task, tokens per task)',
+  [flash, 'max', 'OpenCode 1.19.3'], [october, 'max', 'OpenCode 1.19.3']]);
 const correctedBoards = new Set(corrections.map(([id]) => id));
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
@@ -194,8 +207,26 @@ function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
     if (!prev.entries.get(old) || !cur.entries.get(key)) continue;
     const a = prev.annotated.get(old), b = cur.annotated.get(key);
     if (!a || !b || !Number.isFinite(a[4]) || a[4] !== b[4] || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9))) continue;
-    // For a named entry the date is the run date. The matched row moves it into info.run.
-    if (before[0].startsWith('~') && !after[0].startsWith('~')) {
+    if (after[0] === october) {
+      if (a[5] !== '2026-09-09' || b[5] !== '2026-10-17' ||
+          prev.released.get(a[1]) !== a[5] || cur.released.get(b[1]) !== b[5]) continue;
+      if (id === 'deepfinance') {
+        // Only this chart entry lost the launch date and changed identity together.
+        if (cur.boards[id].url !== 'https://www.juliusresearch.ai/' || a[4] !== 27.3 ||
+            !isDeepStrictEqual(a.slice(6), [0.13, null, { ciLow: 23.6, ciHigh: 31.3, totalTokens: 3930000 }, { run: '2026-11-05' }]) ||
+            b.length !== 9) continue;
+      } else {
+        const info = a[9] as Info | undefined;
+        if (cur.boards[id].url !== 'https://mideind-icelandic-llm-leaderboard.static.hf.space/' ||
+            info?.run !== '2026-10-19' || info.link !== 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017' ||
+            !isDeepStrictEqual(a[9], b[9])) continue;
+      }
+    } else if (id === 'robodojo') {
+      if (cur.boards[id].url !== 'https://robodojo-benchmark.com/leaderboard' || a[4] !== 76.85 ||
+          a[5] !== null || Object.keys(a[8] ?? {}).length !== 15 || !isDeepStrictEqual(a[9], { submitter: 'RPent Team' }) ||
+          !isDeepStrictEqual(a.slice(4), b.slice(4))) continue;
+    } else if (before[0].startsWith('~') && !after[0].startsWith('~')) {
+      // For a named entry the date is the run date. The matched row moves it into info.run.
       if (!cur.catalog.has(after[0])) continue;
       const info = a[9] as Info | undefined;
       if (info?.run && info.run !== a[5]) continue;
