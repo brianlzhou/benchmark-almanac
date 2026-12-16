@@ -2,6 +2,9 @@
 // The site’s AI citation policy does not clearly cover this catalog’s scheduled imports.
 export function pausedHost(host: string): boolean {
   const h = host.toLowerCase().replace(/\.+$/, '');
+  // Mana restricts automated collection, including the public RP Bench page.
+  // https://mana.land/main/legal/terms (Service Content, November 3, 2026)
+  if (h === 'mana.land' || h.endsWith('.mana.land')) return true;
   // Cekura licenses benchmark results under CC BY 4.0. Its service terms
   // separately restrict automated collection (https://www.cekura.ai/terms-of-service, §§3, 7).
   if (h === 'cekura.ai' || h.endsWith('.cekura.ai')) return true;

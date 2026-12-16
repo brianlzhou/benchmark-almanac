@@ -530,6 +530,11 @@ const lbByBench = groupBy(leaderboardScores, (s) => s.benchmark);
 const sysByBench = groupBy(systemScores, (s) => s.benchmark);
 const unlistedByBench = groupBy(unlistedScores, (s) => s.benchmark);
 const productByBench = groupBy(productScores, (s) => s.benchmark);
+
+/** Eligible whole-benchmark runs in the same order as the official board, before picking the best per entry. */
+export function leaderboardRunsFor(id: string): Score[] {
+  return [...(lbByBench.get(id) ?? []), ...(sysByBench.get(id) ?? []), ...(unlistedByBench.get(id) ?? [])];
+}
 const cardScoresByBench = groupBy(cardScores, (s) => s.benchmark);
 
 /**

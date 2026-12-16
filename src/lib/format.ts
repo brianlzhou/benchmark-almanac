@@ -69,6 +69,12 @@ export function score(value: number, unit = '%'): string {
   return `${value < 10 ? value.toFixed(2) : value.toFixed(1)}${UNIT_SUFFIX[unit] ?? ''}`;
 }
 
+// Rounding to cents can erase the difference between prompts on the same model.
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 12 });
+export function boardCost(value: number | null | undefined): string | undefined {
+  return value != null && Number.isFinite(value) && value >= 0 ? dollars.format(value) : undefined;
+}
+
 /** Score without its unit sign, for dense columns. */
 export function scoreBare(value: number, unit = '%'): string {
   return unit === '%' ? pct(value) : score(value, unit);

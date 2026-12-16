@@ -70,3 +70,32 @@ export function formatEntryLabel(
   }
   return sys ? `${sys} + ${own}` : own;
 }
+
+/** Runs for a disclosure when a best-per-entry ranking would hide distinct settings.
+ * The caller has already selected the entry view. The effort table covers tracked models only.
+ * A chart table covers a run only when one axis actually shows the headline score. */
+export function settingRuns(
+  runs: Score[],
+  benchmark: Pick<Benchmark, 'id' | 'harnessScope' | 'better' | 'unit'>,
+  options: { byModel: boolean; effort: boolean; chartScores: Score[] },
+): Score[] {
+  const rows = runs.filter(r => r.source === 'leaderboard' && r.benchmark === benchmark.id &&
+    r.unit === (benchmark.unit ?? '%') && !r.measure && Number.isFinite(r.value) && (!options.effort || !r.model));
+  if (rows.length < 2) return [];
+  const covered = new Set(options.chartScores);
+  const entries = Map.groupBy(rows, r => entryDedupKey(r, benchmark, options));
+  const clean = (s?: string | null) => s && s !== 'unknown' ? s.trim() : '';
+  const hidden = [...entries.values()].filter(group => group.length > 1 && group.some(r => !covered.has(r)) &&
+    new Set(group.map(r => JSON.stringify([clean(r.setting), clean(r.harness)]))).size > 1);
+  if (!hidden.length) return [];
+  // Keep small comparisons together. On longer boards, singleton scores are already in the ranking.
+  const selected = rows.length <= 10 && !options.effort && !covered.size ? rows : hidden.flat();
+  const sign = benchmark.better === 'lower' ? -1 : 1;
+  return selected.sort((a, b) => sign * (b.value - a.value));
+}
+
+/** Board costs are USD per task unless the board supplies a full-run denominator. */
+export function boardCostLabel(benchmark: string, per?: 'task' | 'run'): string {
+  if (per === 'run') return 'Cost per run';
+  return benchmark === 'customer-support-tickets-anthropic' ? 'Cost per ticket' : 'Cost per task';
+}
