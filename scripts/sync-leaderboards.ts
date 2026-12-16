@@ -13,7 +13,8 @@
 // to data/models.json (or to an importer) takes effect without fetching anything.
 // With --dry and SYNC_DUMP=<file>, each board's full rows, others and harness declarations are appended to that
 // file as one JSON line, so a change to an importer can be compared with the rows it gave before.
-import { readdirSync, existsSync, writeFileSync, appendFileSync } from 'node:fs';
+import { refreshBoardTables } from './lib/board-tables.ts';
+import { readdirSync, readFileSync, existsSync, writeFileSync, appendFileSync } from 'node:fs';
 import { begin, observe, review, type Flag } from './lib/feed-fields.ts';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -128,6 +129,8 @@ const benchmarks = new Set(readJson<{ id: string }[]>(dataPath('benchmarks.json'
 // the field watch: every body an importer fetches is noted, and fields of a kind the rows don't store are flagged for
 // review in data/scores/field-review.json. data/field-decisions.json holds the fields a person already reviewed.
 bodyHooks.push(observe);
+const tablesPath = dataPath('measure-tables.json');
+let tablesInput: string | undefined, tablesOutput: string | undefined;
 const fieldsPath = dataPath('scores', 'feed-fields.json');
 const reviewPath = dataPath('scores', 'field-review.json');
 const decisionsPath = dataPath('field-decisions.json');
@@ -320,7 +323,14 @@ for (const f of files) {
     begin();
     const pinned = board.archived;
     // people, random guessing and oracles are not models, so no board keeps them (scripts/lib/not-models.ts)
-    const raw = withoutNonModels(await board.fetch(), board.notModels);
+    const snapshot = await board.fetchWithTables?.((name) => resolve(name)?.id, today());
+    const raw = withoutNonModels(snapshot?.rows ?? await board.fetch(), board.notModels);
+    // Components have their own scope. Validate the whole capture before changing either output.
+    let nextTables: string | undefined;
+    if (snapshot) {
+      tablesInput ??= readFileSync(tablesPath, 'utf8');
+      nextTables = refreshBoardTables(tablesOutput ?? tablesInput, snapshot.tables, benchmarks, new Set(released.keys()));
+    }
     {
       const watched = review(raw, feedFields[board.benchmark], new Set(Object.keys(decided[board.benchmark] ?? {})));
       if (watched.fields.length) feedFields[board.benchmark] = watched.fields;
@@ -355,7 +365,7 @@ for (const f of files) {
     console.log(`  ${board.benchmark}: ${raw.length} rows, ${rows.length} matched${unmatched.size ? `, unmatched: ${[...unmatched].slice(0, 12).join(' | ')}` : ''}`);
     if (dry) {
       if (process.env.SYNC_DUMP)
-        appendFileSync(process.env.SYNC_DUMP, JSON.stringify({ board: board.benchmark, reference: board.reference, harnesses: board.harnesses, verified: board.verified, parts: partsOf(board, [...rows, ...others]), rows, others }) + '\n');
+        appendFileSync(process.env.SYNC_DUMP, JSON.stringify({ board: board.benchmark, reference: board.reference, harnesses: board.harnesses, verified: board.verified, parts: partsOf(board, [...rows, ...others]), rows, others, tables: snapshot?.tables }) + '\n');
       for (const r of rows.sort((a, b) => b[4] - a[4]).slice(0, 8)) console.log(`      ${r[4]}  ${r[1]}${r[2] ? ` (${r[2]})` : ''}${r[3] ? ` [${r[3]}]` : ''}${r[9] ? `  ${JSON.stringify(r[9]).slice(0, 160)}` : ''}`);
       continue;
     }
@@ -394,6 +404,7 @@ for (const f of files) {
     const stats = statsOf(board, [...rows, ...others], parts);
     const measures = measuresOf(board, [...rows, ...others]);
     store.boards[board.benchmark] = { url: board.url, feed: archived && !directCapture ? `${board.feed}, read from the Wayback Machine capture of ${archived.date} (${archived.url}) because the site refused the sync's read` : board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: archived?.date ?? today(), ...(archived ? { archived } : {}), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
+    if (nextTables !== undefined) tablesOutput = nextTables;
     if (store.unread) delete store.unread[board.benchmark];
   } catch (e) {
     failed++;
@@ -419,6 +430,10 @@ if (unknown.length) {
 if (only?.length && only.every((id) => paused.has(id))) process.exit(0);
 
 if (!dry) {
+  if (tablesOutput !== undefined && tablesOutput !== tablesInput) {
+    if (readFileSync(tablesPath, 'utf8') !== tablesInput) throw new Error('Measure tables changed during sync');
+    writeFileSync(tablesPath, tablesOutput);
+  }
   // on a full run, a board whose importer file is gone loses its rows
   if (!only)
     for (const id of Object.keys(store.boards))
