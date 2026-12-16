@@ -7,6 +7,23 @@ import type { Benchmark, Harness, HarnessKind, Lab, Model, Resource, ScoreInfo }
 export type HarnessEvalScope = 'harness-bench' | 'multi-harness' | 'agent-vs-model';
 export type { BoardKind } from './board-updates.ts';
 
+/** A benchmark's reference setup describes its protocol. It adds no participant or score. */
+export function checkReferenceHarness(
+  b: { id: string; referenceHarness?: unknown; evidence?: unknown; harnessScope?: unknown; productScope?: unknown },
+  referenceIds: ReadonlySet<string>,
+): void {
+  const ref = b.referenceHarness;
+  if (ref === undefined) return;
+  if (b.harnessScope || b.productScope === 'product-only' || DEDICATED_HARNESS_BENCHMARKS.has(b.id))
+    throw new Error(b.id + ' must evaluate models to name a reference harness');
+  if (!ref || typeof ref !== 'object' || Array.isArray(ref) || !('id' in ref) ||
+      typeof ref.id !== 'string' || !referenceIds.has(ref.id))
+    throw new Error(b.id + ' needs a registered reference harness');
+  if (!('source' in ref) || typeof ref.source !== 'string' || !URL.canParse(ref.source) ||
+      new URL(ref.source).protocol !== 'https:' || !Array.isArray(b.evidence) || !b.evidence.includes(ref.source))
+    throw new Error(b.id + ' needs a reference harness source in its evidence');
+}
+
 /** Minimal board metadata needed by harness analytics (matches data.ts Board and leaderboards.json). */
 export interface HarnessBoardMeta extends BoardRead {
   harnesses?: 'system';

@@ -302,7 +302,10 @@ for (const p of products) {
 }
 
 const putComparison = insert('harness_comparisons');
+const putReference = insert('reference_harnesses');
 for (const b of benchmarks) {
+  const ref = b.referenceHarness;
+  if (ref) putReference({ benchmark: b.id, harness_id: ref.id, source: ref.source });
   for (const id of b.descriptiveHarnesses ?? []) putComparison({ benchmark: b.id, harness_id: id });
 }
 
@@ -399,6 +402,7 @@ if (process.argv.includes('--check')) {
     ['benchmarks.harness_scope count', countOf('select count(*) as n from benchmarks where harness_scope is not null'), expectedHarnessScope],
     ['benchmarks.eval_subject=product count', countOf("select count(*) as n from benchmarks where eval_subject = 'product'"), expectedProductOnly],
     ['benchmarks.eval_subject=harness count', countOf("select count(*) as n from benchmarks where eval_subject = 'harness'"), expectedDedicatedHarness],
+    ['invalid reference harness', countOf("select count(*) as n from reference_harnesses r left join harnesses h on h.id = r.harness_id left join benchmarks b on b.id = r.benchmark where h.id is null or h.kind <> 'reference' or b.id is null or b.eval_subject <> 'model' or r.source is null"), 0],
     ['invalid comparison participant', countOf('select count(*) as n from harness_comparisons c left join harnesses h on h.id = c.harness_id left join benchmarks b on b.id = c.benchmark where h.id is null or b.id is null'), 0],
     ['scored comparison in harness_evals', countOf("select count(*) as n from harness_evals where board_policy = 'comparison' and (rows > 0 or models > 0 or canonical_harnesses < 2)"), 0],
     ['omitted eval_subject=harness in harness_evals', countOf("select count(*) as n from benchmarks b where b.eval_subject = 'harness' and not exists (select 1 from harness_evals he where he.benchmark = b.id)"), 0],

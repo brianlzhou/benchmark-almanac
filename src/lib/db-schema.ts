@@ -193,6 +193,15 @@ export const TABLES: Table[] = [
     ],
   },
   {
+    name: 'reference_harnesses',
+    doc: 'Default harness in a benchmark protocol. Use scores.harness_id for the harness on a particular run.',
+    cols: [
+      c('benchmark', 'TEXT', 'Benchmark id (benchmarks.id).'),
+      c('harness_id', 'TEXT', 'Reference harness id (harnesses.id).'),
+      c('source', 'TEXT', 'Source documenting the reference setup.'),
+    ],
+  },
+  {
     name: 'harness_comparisons',
     doc: 'One participant in a descriptive harness comparison. Join measure_results by benchmark for the published comparisons. No participant receives an individual score.',
     cols: [
