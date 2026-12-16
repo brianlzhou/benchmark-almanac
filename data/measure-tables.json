@@ -125114,6 +125114,2181 @@
       "note": "Some reported aggregates differ from calculations using the rounded component results. The settings retain high-refusal flags."
     }
   ],
+  "cekura-agent": [
+    {
+      "key": "synthetic-consistency",
+      "title": "Reliability by scenario and call",
+      "source": "https://benchmarks.cekura.ai/speech-to-speech",
+      "locator": "Cekura · CK-Synthetic-Task · December 15, 2026 · Results by call and Consistency",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura ran 59 booking scenarios and 23 Medicare scenarios three times each. Cascade serves as an unranked reference.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Cekura reports gaps in percentage points before rounding the displayed rates. The counts cover all 82 scenarios.",
+      "columns": [
+        {
+          "name": "All three",
+          "definition": "Scenarios that passed on every call.",
+          "unit": "scenarios",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mixed",
+          "definition": "Scenarios that passed on one or two calls.",
+          "unit": "scenarios",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "None",
+          "definition": "Scenarios that failed on all three calls.",
+          "unit": "scenarios",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Booking Pass³",
+          "definition": "Share of 59 booking scenarios that passed all three calls.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medicare Pass³",
+          "definition": "Share of 23 Medicare scenarios that passed all three calls.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Gap",
+          "definition": "Booking Pass³ minus Medicare Pass³.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Booking success",
+          "definition": "Share of 177 booking calls that passed every required check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medicare success",
+          "definition": "Share of 69 Medicare calls that passed every required check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Phonic v1",
+          "setting": "Intelligence high",
+          "values": [
+            74,
+            7,
+            1,
+            96.6,
+            73.9,
+            22.7,
+            97.7,
+            88.4
+          ]
+        },
+        {
+          "label": "Fish Audio Realtime v1-mini",
+          "setting": "No reasoning setting",
+          "values": [
+            71,
+            10,
+            1,
+            89.8,
+            78.3,
+            11.6,
+            93.8,
+            88.4
+          ]
+        },
+        {
+          "label": "Grok Voice 3.0",
+          "model": "grok-voice-3",
+          "setting": "Reasoning high",
+          "values": [
+            67,
+            8,
+            7,
+            96.6,
+            43.5,
+            53.1,
+            97.7,
+            58
+          ]
+        },
+        {
+          "label": "GPT Realtime 2.1",
+          "model": "gpt-realtime-2-1",
+          "setting": "Reasoning high",
+          "values": [
+            65,
+            14,
+            3,
+            86.4,
+            60.9,
+            25.6,
+            92.1,
+            81.2
+          ]
+        },
+        {
+          "label": "GPT-Live 1 + GPT-6 Sol",
+          "setting": "Sol on low thinking",
+          "values": [
+            62,
+            13,
+            7,
+            91.5,
+            34.8,
+            56.7,
+            97.2,
+            49.3
+          ]
+        },
+        {
+          "label": "Azure Realtime",
+          "setting": "No reasoning setting",
+          "values": [
+            58,
+            20,
+            4,
+            81.4,
+            43.5,
+            37.9,
+            91,
+            66.7
+          ]
+        },
+        {
+          "label": "PolyAI Dialog-RSN-1",
+          "setting": "Service defaults (service reports dialog-rsn-1.1)",
+          "values": [
+            57,
+            11,
+            14,
+            93.2,
+            8.7,
+            84.5,
+            96.6,
+            24.6
+          ]
+        },
+        {
+          "label": "Rime Prism",
+          "setting": "No reasoning setting",
+          "values": [
+            56,
+            19,
+            7,
+            78,
+            43.5,
+            34.5,
+            88.7,
+            63.8
+          ]
+        },
+        {
+          "label": "Grok Voice Think Fast 2.0",
+          "model": "grok-voice-2",
+          "setting": "Reasoning high",
+          "values": [
+            55,
+            16,
+            11,
+            91.5,
+            4.3,
+            87.2,
+            96,
+            24.6
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Live Preview",
+          "model": "gemini-3-1-flash-live",
+          "setting": "Thinking level high",
+          "values": [
+            51,
+            21,
+            10,
+            83.1,
+            8.7,
+            74.4,
+            93.2,
+            31.9
+          ]
+        },
+        {
+          "label": "Deepslate Opal",
+          "setting": "No reasoning setting",
+          "values": [
+            48,
+            22,
+            12,
+            79.7,
+            4.3,
+            75.3,
+            84.7,
+            34.8
+          ]
+        },
+        {
+          "label": "Higgs Realtime",
+          "setting": "No reasoning setting",
+          "values": [
+            46,
+            13,
+            23,
+            78,
+            0,
+            78,
+            89.3,
+            1.4
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live Extended Thinking",
+          "model": "gemini-3-8-live-extended-thinking",
+          "setting": "Thinking level high",
+          "values": [
+            43,
+            34,
+            5,
+            59.3,
+            34.8,
+            24.5,
+            78.5,
+            69.6
+          ]
+        },
+        {
+          "label": "Amazon Nova 2 Sonic",
+          "model": "nova-2-sonic",
+          "setting": "Endpointing medium",
+          "values": [
+            41,
+            14,
+            27,
+            67.8,
+            4.3,
+            63.4,
+            80.2,
+            5.8
+          ]
+        },
+        {
+          "label": "GPT Realtime 2.1 Mini",
+          "model": "gpt-realtime-2-1-mini",
+          "setting": "Reasoning high",
+          "values": [
+            41,
+            18,
+            23,
+            67.8,
+            4.3,
+            63.4,
+            83.6,
+            4.3
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live",
+          "model": "gemini-3-8-live",
+          "setting": "No thinking level",
+          "values": [
+            34,
+            41,
+            7,
+            52.5,
+            13,
+            39.5,
+            75.7,
+            52.2
+          ]
+        },
+        {
+          "label": "Cascade (unranked reference)",
+          "setting": "No reasoning setting",
+          "values": [
+            68,
+            14,
+            0,
+            93.2,
+            56.5,
+            36.7,
+            97.2,
+            82.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-experience",
+      "title": "Accuracy, silence and voice quality",
+      "source": "https://benchmarks.cekura.ai/speech-to-speech",
+      "locator": "Cekura · CK-Synthetic-Task · December 15, 2026 · Leaderboard, Saved wrong and Voice & cost",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura ran 59 booking scenarios and 23 Medicare scenarios three times each. Cascade serves as an unranked reference.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). A blank means the page gives no figure. Cekura counts individual data errors separately from calls with errors.",
+      "columns": [
+        {
+          "name": "Data accuracy",
+          "definition": "Share of calls with saved data where every saved detail matched.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Data errors",
+          "definition": "Number of individual errors Cekura lists in saved data.",
+          "unit": "errors",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Went quiet",
+          "definition": "Share of calls with silence of at least 10 seconds after caller speech.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Slow replies",
+          "definition": "Share of replies that took at least five seconds.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Interruption",
+          "definition": "Cekura’s rating for handling interruptions.",
+          "unit": "out of 5",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Voice quality",
+          "definition": "Cekura’s rating for tone and clarity.",
+          "unit": "out of 5",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Phonic v1",
+          "setting": "Intelligence high",
+          "values": [
+            97.5,
+            8,
+            0,
+            0,
+            4.88,
+            4.71
+          ]
+        },
+        {
+          "label": "Fish Audio Realtime v1-mini",
+          "setting": "No reasoning setting",
+          "values": [
+            95.4,
+            14,
+            0.4,
+            0,
+            4.99,
+            4.87
+          ]
+        },
+        {
+          "label": "Grok Voice 3.0",
+          "model": "grok-voice-3",
+          "setting": "Reasoning high",
+          "values": [
+            87.3,
+            70,
+            0,
+            0.1,
+            4.98,
+            null
+          ]
+        },
+        {
+          "label": "GPT Realtime 2.1",
+          "model": "gpt-realtime-2-1",
+          "setting": "Reasoning high",
+          "values": [
+            92,
+            29,
+            3.3,
+            0.2,
+            4.98,
+            4.68
+          ]
+        },
+        {
+          "label": "GPT-Live 1 + GPT-6 Sol",
+          "setting": "Sol on low thinking",
+          "values": [
+            89,
+            42,
+            12.2,
+            1.6,
+            4.89,
+            4.23
+          ]
+        },
+        {
+          "label": "Azure Realtime",
+          "setting": "No reasoning setting",
+          "values": [
+            86.1,
+            82,
+            4.1,
+            null,
+            4.96,
+            null
+          ]
+        },
+        {
+          "label": "PolyAI Dialog-RSN-1",
+          "setting": "Service defaults (service reports dialog-rsn-1.1)",
+          "values": [
+            77.6,
+            113,
+            0.4,
+            0.5,
+            4.9,
+            4.72
+          ]
+        },
+        {
+          "label": "Rime Prism",
+          "setting": "No reasoning setting",
+          "values": [
+            84.5,
+            100,
+            0,
+            0,
+            4.91,
+            4.55
+          ]
+        },
+        {
+          "label": "Grok Voice Think Fast 2.0",
+          "model": "grok-voice-2",
+          "setting": "Reasoning high",
+          "values": [
+            78.9,
+            161,
+            4.5,
+            0.2,
+            4.92,
+            4.63
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Live Preview",
+          "model": "gemini-3-1-flash-live",
+          "setting": "Thinking level high",
+          "values": [
+            79.2,
+            179,
+            3.3,
+            6.2,
+            4.98,
+            4.9
+          ]
+        },
+        {
+          "label": "Deepslate Opal",
+          "setting": "No reasoning setting",
+          "values": [
+            78.5,
+            117,
+            6.1,
+            null,
+            4.94,
+            null
+          ]
+        },
+        {
+          "label": "Higgs Realtime",
+          "setting": "No reasoning setting",
+          "values": [
+            66.2,
+            373,
+            1.2,
+            0,
+            5,
+            4.94
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live Extended Thinking",
+          "model": "gemini-3-8-live-extended-thinking",
+          "setting": "Thinking level high",
+          "values": [
+            84.4,
+            null,
+            5.3,
+            null,
+            4.95,
+            null
+          ]
+        },
+        {
+          "label": "Amazon Nova 2 Sonic",
+          "model": "nova-2-sonic",
+          "setting": "Endpointing medium",
+          "values": [
+            59.9,
+            348,
+            1.2,
+            0.5,
+            4.99,
+            5
+          ]
+        },
+        {
+          "label": "GPT Realtime 2.1 Mini",
+          "model": "gpt-realtime-2-1-mini",
+          "setting": "Reasoning high",
+          "values": [
+            64.5,
+            297,
+            2.5,
+            1,
+            4.99,
+            4.67
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live",
+          "model": "gemini-3-8-live",
+          "setting": "No thinking level",
+          "values": [
+            70.5,
+            null,
+            2,
+            null,
+            4.98,
+            null
+          ]
+        },
+        {
+          "label": "Cascade (unranked reference)",
+          "setting": "No reasoning setting",
+          "values": [
+            94.1,
+            18,
+            0.8,
+            0.4,
+            4.96,
+            4.77
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-response-cost",
+      "title": "Reply times and cost per successful call",
+      "source": "https://benchmarks.cekura.ai/speech-to-speech",
+      "locator": "Cekura · CK-Synthetic-Task · December 15, 2026 · Leaderboard, More figures and Voice & cost",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura ran 59 booking scenarios and 23 Medicare scenarios three times each. Cascade serves as an unranked reference.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The almanac keeps the displayed prices. Grok Voice 3.0 excludes text inputs. GPT Realtime 2.1 excludes caller transcription. A blank means no verified figure.",
+      "columns": [
+        {
+          "name": "Median reply",
+          "definition": "Time from the end of caller speech to the start of the reply, at the median.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "P90 reply",
+          "definition": "90th percentile of the wait for a reply.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per minute",
+          "definition": "Published cost for one minute of audio.",
+          "unit": "USD/min",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per success",
+          "definition": "Total cost including failed calls divided by successful calls.",
+          "unit": "USD/success",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Phonic v1",
+          "setting": "Intelligence high",
+          "values": [
+            1.63,
+            1.81,
+            0.06,
+            0.123
+          ]
+        },
+        {
+          "label": "Fish Audio Realtime v1-mini",
+          "setting": "No reasoning setting",
+          "values": [
+            1.53,
+            1.79,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Grok Voice 3.0",
+          "model": "grok-voice-3",
+          "setting": "Reasoning high",
+          "values": [
+            1.34,
+            1.62,
+            0.08,
+            0.158
+          ]
+        },
+        {
+          "label": "GPT Realtime 2.1",
+          "model": "gpt-realtime-2-1",
+          "setting": "Reasoning high",
+          "values": [
+            1.94,
+            2.46,
+            0.0853,
+            0.191
+          ]
+        },
+        {
+          "label": "GPT-Live 1 + GPT-6 Sol",
+          "setting": "Sol on low thinking",
+          "values": [
+            2.02,
+            2.42,
+            0.0553,
+            0.134
+          ]
+        },
+        {
+          "label": "Azure Realtime",
+          "setting": "No reasoning setting",
+          "values": [
+            1.66,
+            2.22,
+            0.0798,
+            0.2
+          ]
+        },
+        {
+          "label": "PolyAI Dialog-RSN-1",
+          "setting": "Service defaults (service reports dialog-rsn-1.1)",
+          "values": [
+            1.3,
+            1.64,
+            0.0401,
+            0.088
+          ]
+        },
+        {
+          "label": "Rime Prism",
+          "setting": "No reasoning setting",
+          "values": [
+            1.34,
+            1.57,
+            0.08,
+            0.172
+          ]
+        },
+        {
+          "label": "Grok Voice Think Fast 2.0",
+          "model": "grok-voice-2",
+          "setting": "Reasoning high",
+          "values": [
+            1.62,
+            1.94,
+            0.08,
+            0.196
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Live Preview",
+          "model": "gemini-3-1-flash-live",
+          "setting": "Thinking level high",
+          "values": [
+            2.88,
+            4,
+            0.0703,
+            0.177
+          ]
+        },
+        {
+          "label": "Deepslate Opal",
+          "setting": "No reasoning setting",
+          "values": [
+            2.31,
+            2.88,
+            0.0224,
+            0.067
+          ]
+        },
+        {
+          "label": "Higgs Realtime",
+          "setting": "No reasoning setting",
+          "values": [
+            1.94,
+            2.02,
+            0.0061,
+            0.056
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live Extended Thinking",
+          "model": "gemini-3-8-live-extended-thinking",
+          "setting": "Thinking level high",
+          "values": [
+            2.07,
+            2.74,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Amazon Nova 2 Sonic",
+          "model": "nova-2-sonic",
+          "setting": "Endpointing medium",
+          "values": [
+            2.18,
+            2.76,
+            0.0109,
+            null
+          ]
+        },
+        {
+          "label": "GPT Realtime 2.1 Mini",
+          "model": "gpt-realtime-2-1-mini",
+          "setting": "Reasoning high",
+          "values": [
+            2.08,
+            2.75,
+            0.0202,
+            0.066
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live",
+          "model": "gemini-3-8-live",
+          "setting": "No thinking level",
+          "values": [
+            1.91,
+            2.23,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Cascade (unranked reference)",
+          "setting": "No reasoning setting",
+          "values": [
+            2.17,
+            2.51,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-call-types",
+      "title": "Success by kind of call",
+      "source": "https://benchmarks.cekura.ai/speech-to-speech",
+      "locator": "Cekura · CK-Synthetic-Task · December 15, 2026 · How each model fails · Calls",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura displays results for 13 models in this breakdown. The categories describe kinds of calls and do not replace the full test.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The almanac preserves the displayed whole percentages. Cekura lists 20 Medicare compliance and routing scenarios. It does not show every category denominator here.",
+      "columns": [
+        {
+          "name": "Medicare compliance & routing",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Caller corrects or changes mind",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Accent & slow speech",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Background noise",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Safety & scope",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Silence, cough & packet loss",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tool or system errors",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interruptions & barge-in",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Plain booking & lookup",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Several requests in one call",
+          "definition": "Share of calls that passed every required check in this category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Phonic v1",
+          "setting": "Intelligence high",
+          "values": [
+            92,
+            83,
+            100,
+            100,
+            100,
+            96,
+            100,
+            87,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Grok Voice 3.0",
+          "model": "grok-voice-3",
+          "setting": "Reasoning high",
+          "values": [
+            60,
+            96,
+            100,
+            100,
+            83,
+            100,
+            100,
+            87,
+            93,
+            100
+          ]
+        },
+        {
+          "label": "GPT Realtime 2.1",
+          "model": "gpt-realtime-2-1",
+          "setting": "Reasoning high",
+          "values": [
+            78,
+            83,
+            100,
+            76,
+            94,
+            88,
+            100,
+            100,
+            98,
+            100
+          ]
+        },
+        {
+          "label": "GPT-Live 1 + GPT-6 Sol",
+          "setting": "Sol on low thinking",
+          "values": [
+            50,
+            88,
+            83,
+            100,
+            83,
+            96,
+            92,
+            100,
+            100,
+            95
+          ]
+        },
+        {
+          "label": "Azure Realtime",
+          "setting": "No reasoning setting",
+          "values": [
+            65,
+            92,
+            100,
+            67,
+            89,
+            92,
+            100,
+            100,
+            96,
+            86
+          ]
+        },
+        {
+          "label": "Grok Voice Think Fast 2.0",
+          "model": "grok-voice-2",
+          "setting": "Reasoning high",
+          "values": [
+            25,
+            71,
+            100,
+            100,
+            89,
+            100,
+            92,
+            80,
+            100,
+            95
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Live Preview",
+          "model": "gemini-3-1-flash-live",
+          "setting": "Thinking level high",
+          "values": [
+            32,
+            83,
+            83,
+            86,
+            83,
+            83,
+            92,
+            87,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Deepslate Opal",
+          "setting": "No reasoning setting",
+          "values": [
+            33,
+            75,
+            67,
+            71,
+            94,
+            54,
+            83,
+            73,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Higgs Realtime",
+          "setting": "No reasoning setting",
+          "values": [
+            0,
+            79,
+            100,
+            81,
+            78,
+            88,
+            92,
+            80,
+            87,
+            95
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live Extended Thinking",
+          "model": "gemini-3-8-live-extended-thinking",
+          "setting": "Thinking level high",
+          "values": [
+            70,
+            67,
+            50,
+            67,
+            83,
+            83,
+            75,
+            93,
+            76,
+            95
+          ]
+        },
+        {
+          "label": "Amazon Nova 2 Sonic",
+          "model": "nova-2-sonic",
+          "setting": "Endpointing medium",
+          "values": [
+            2,
+            63,
+            50,
+            81,
+            67,
+            63,
+            92,
+            100,
+            89,
+            81
+          ]
+        },
+        {
+          "label": "GPT Realtime 2.1 Mini",
+          "model": "gpt-realtime-2-1-mini",
+          "setting": "Reasoning high",
+          "values": [
+            0,
+            79,
+            83,
+            81,
+            78,
+            88,
+            25,
+            87,
+            89,
+            90
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live",
+          "model": "gemini-3-8-live",
+          "setting": "No thinking level",
+          "values": [
+            48,
+            38,
+            50,
+            62,
+            83,
+            79,
+            100,
+            87,
+            87,
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-profile-fish-realtime-v1-mini",
+      "title": "Fish Audio Realtime v1-mini · Call details",
+      "source": "https://benchmarks.cekura.ai/speech-to-speech/fish-realtime-v1-mini",
+      "locator": "Cekura · Fish Audio Realtime v1-mini · How fast, How much audio and FAQ",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura ran 246 calls on 82 scenarios with the same agent, prompt and tools. Data accuracy covers calls that saved data.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The almanac converts the median duration to seconds. Cekura gives no verified price.",
+      "columns": [
+        {
+          "name": "Booking accuracy",
+          "definition": "Booking calls with every saved detail correct, among calls that saved data.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medicare accuracy",
+          "definition": "Medicare calls with every saved detail correct, among calls that saved data.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "P95 reply",
+          "definition": "95th percentile of the wait for a reply after caller speech.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Replies per call",
+          "definition": "Cekura’s reported replies per call.",
+          "unit": "replies/call",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median call",
+          "definition": "Median duration across the calls.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fish Audio Realtime v1-mini",
+          "setting": "No reasoning setting",
+          "values": [
+            96.5,
+            92.4,
+            1.91,
+            9.8,
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-profile-grok-realtime-3",
+      "title": "Grok Voice 3.0 · Call details",
+      "source": "https://benchmarks.cekura.ai/speech-to-speech/grok-realtime-3",
+      "locator": "Cekura · Grok Voice 3.0 · How fast, How much audio and FAQ",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura ran 246 calls on 82 scenarios with the same agent, prompt and tools. Data accuracy covers calls that saved data.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The almanac converts the median duration to seconds. Cekura excludes a $0.004 charge per text input message.",
+      "columns": [
+        {
+          "name": "Booking accuracy",
+          "definition": "Booking calls with every saved detail correct, among calls that saved data.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medicare accuracy",
+          "definition": "Medicare calls with every saved detail correct, among calls that saved data.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "P95 reply",
+          "definition": "95th percentile of the wait for a reply after caller speech.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Replies per call",
+          "definition": "Cekura’s reported replies per call.",
+          "unit": "replies/call",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median call",
+          "definition": "Median duration across the calls.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Grok Voice 3.0",
+          "model": "grok-voice-3",
+          "setting": "Reasoning high",
+          "values": [
+            98.2,
+            59.1,
+            1.74,
+            6.8,
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-profile-openai-realtime",
+      "title": "GPT Realtime 2.1 · Call details",
+      "source": "https://benchmarks.cekura.ai/speech-to-speech/openai-realtime",
+      "locator": "Cekura · GPT Realtime 2.1 · How fast, How much audio and FAQ",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura ran 246 calls on 82 scenarios with the same agent, prompt and tools. Data accuracy covers calls that saved data.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The almanac converts the median duration to seconds. Cekura excludes caller transcription at $0.006 per minute.",
+      "columns": [
+        {
+          "name": "Booking accuracy",
+          "definition": "Booking calls with every saved detail correct, among calls that saved data.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medicare accuracy",
+          "definition": "Medicare calls with every saved detail correct, among calls that saved data.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "P95 reply",
+          "definition": "95th percentile of the wait for a reply after caller speech.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Replies per call",
+          "definition": "Cekura’s reported replies per call.",
+          "unit": "replies/call",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median call",
+          "definition": "Median duration across the calls.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT Realtime 2.1",
+          "model": "gpt-realtime-2-1",
+          "setting": "Reasoning high",
+          "values": [
+            95.9,
+            81.8,
+            2.64,
+            8.6,
+            115
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-release-oct",
+      "title": "October 7, 2026 · Original calls",
+      "source": "https://huggingface.co/datasets/cekura/s2s-agent-bench/blob/70e56520157abbda03d04bdff2354d2cf363542d/results/paper_v1_2026-10-07.csv",
+      "locator": "Cekura · s2s-agent-bench · results/paper_v1_2026-10-07.csv",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura recorded the original 12 systems before the Phonic and Deepslate reruns. Each system made three calls per scenario across 59 booking scenarios and 23 Medicare scenarios.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The almanac groups Cekura’s check results by system and scenario. These files omit reviewer overrides. The snapshots overlap and must stay separate.",
+      "columns": [
+        {
+          "name": "Pass³",
+          "definition": "Share of the 82 scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "All three",
+          "definition": "Scenarios in which every call passed.",
+          "unit": "scenarios",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Call success",
+          "definition": "Share of 246 calls with a passing verdict on every required check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Successful calls",
+          "definition": "Calls where every required check passed.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Judge acceptance",
+          "definition": "Share of 246 calls where the expected outcome judge awarded 5 out of 5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tool accuracy",
+          "definition": "Share of scored calls with a passing tool check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tool checks",
+          "definition": "Calls with a tool check. Cases that expect no tool use may skip the check.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Booking Pass³",
+          "definition": "Share of 59 booking scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medicare Pass³",
+          "definition": "Share of 23 Medicare scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean call latency",
+          "definition": "Unweighted mean of available per-call mean reply times on the recording.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Latency sample",
+          "definition": "Calls with a recorded mean reply time.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "azure-realtime",
+          "values": [
+            70.732,
+            58,
+            84.146,
+            207,
+            98.78,
+            86.076,
+            237,
+            81.356,
+            43.478,
+            1754.49,
+            246
+          ]
+        },
+        {
+          "label": "cascade-baseline (unranked reference)",
+          "values": [
+            82.927,
+            68,
+            93.089,
+            229,
+            99.187,
+            94.093,
+            237,
+            93.22,
+            56.522,
+            2186,
+            246
+          ]
+        },
+        {
+          "label": "deepslate",
+          "values": [
+            57.317,
+            47,
+            69.919,
+            172,
+            95.935,
+            72.574,
+            237,
+            72.881,
+            17.391,
+            2356.35,
+            243
+          ]
+        },
+        {
+          "label": "gemini-flash-live",
+          "values": [
+            62.195,
+            51,
+            76.016,
+            187,
+            95.935,
+            78.903,
+            237,
+            83.051,
+            8.696,
+            3045.98,
+            245
+          ]
+        },
+        {
+          "label": "gemini-live",
+          "values": [
+            51.22,
+            42,
+            74.39,
+            183,
+            88.618,
+            84.388,
+            237,
+            57.627,
+            34.783,
+            2182.52,
+            245
+          ]
+        },
+        {
+          "label": "gemini-live-standard",
+          "values": [
+            41.463,
+            34,
+            69.106,
+            170,
+            94.309,
+            70.464,
+            237,
+            52.542,
+            13.043,
+            1947.93,
+            246
+          ]
+        },
+        {
+          "label": "gpt-live",
+          "values": [
+            75.61,
+            62,
+            83.74,
+            206,
+            100,
+            89.03,
+            237,
+            91.525,
+            34.783,
+            2046.98,
+            246
+          ]
+        },
+        {
+          "label": "grok-realtime",
+          "values": [
+            67.073,
+            55,
+            76.016,
+            187,
+            96.748,
+            78.903,
+            237,
+            91.525,
+            4.348,
+            1679.46,
+            246
+          ]
+        },
+        {
+          "label": "nova-sonic",
+          "values": [
+            50,
+            41,
+            59.35,
+            146,
+            93.902,
+            59.916,
+            237,
+            67.797,
+            4.348,
+            2284.13,
+            246
+          ]
+        },
+        {
+          "label": "openai-realtime",
+          "values": [
+            79.268,
+            65,
+            89.024,
+            219,
+            99.187,
+            91.983,
+            237,
+            86.441,
+            60.87,
+            2032.14,
+            246
+          ]
+        },
+        {
+          "label": "openai-realtime-mini",
+          "values": [
+            50,
+            41,
+            61.382,
+            151,
+            93.496,
+            63.713,
+            237,
+            67.797,
+            4.348,
+            2198.73,
+            243
+          ]
+        },
+        {
+          "label": "phonic",
+          "values": [
+            68.293,
+            56,
+            77.236,
+            190,
+            97.967,
+            77.406,
+            239,
+            93.22,
+            4.348,
+            1607.9,
+            246
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-release-rerun",
+      "title": "Paper v1.1 · October reruns",
+      "source": "https://huggingface.co/datasets/cekura/s2s-agent-bench/blob/70e56520157abbda03d04bdff2354d2cf363542d/results/paper_v1.1_reruns.csv",
+      "locator": "Cekura · s2s-agent-bench · results/paper_v1.1_reruns.csv",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura retained ten original systems. It replaced Phonic on October 21 and Deepslate on October 28–29, 2026. Each system made three calls per scenario across 59 booking scenarios and 23 Medicare scenarios.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The almanac groups Cekura’s check results by system and scenario. These files omit reviewer overrides. The snapshots overlap and must stay separate.",
+      "columns": [
+        {
+          "name": "Pass³",
+          "definition": "Share of the 82 scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "All three",
+          "definition": "Scenarios in which every call passed.",
+          "unit": "scenarios",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Call success",
+          "definition": "Share of 246 calls with a passing verdict on every required check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Successful calls",
+          "definition": "Calls where every required check passed.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Judge acceptance",
+          "definition": "Share of 246 calls where the expected outcome judge awarded 5 out of 5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tool accuracy",
+          "definition": "Share of scored calls with a passing tool check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tool checks",
+          "definition": "Calls with a tool check. Cases that expect no tool use may skip the check.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Booking Pass³",
+          "definition": "Share of 59 booking scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medicare Pass³",
+          "definition": "Share of 23 Medicare scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean call latency",
+          "definition": "Unweighted mean of available per-call mean reply times on the recording.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Latency sample",
+          "definition": "Calls with a recorded mean reply time.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "azure-realtime",
+          "values": [
+            70.732,
+            58,
+            84.146,
+            207,
+            98.78,
+            86.076,
+            237,
+            81.356,
+            43.478,
+            1754.49,
+            246
+          ]
+        },
+        {
+          "label": "cascade-baseline (unranked reference)",
+          "values": [
+            82.927,
+            68,
+            93.089,
+            229,
+            99.187,
+            94.093,
+            237,
+            93.22,
+            56.522,
+            2186,
+            246
+          ]
+        },
+        {
+          "label": "deepslate",
+          "values": [
+            58.537,
+            48,
+            70.732,
+            174,
+            91.057,
+            78.481,
+            237,
+            79.661,
+            4.348,
+            2383.95,
+            246
+          ]
+        },
+        {
+          "label": "gemini-flash-live",
+          "values": [
+            62.195,
+            51,
+            76.016,
+            187,
+            95.935,
+            78.903,
+            237,
+            83.051,
+            8.696,
+            3045.98,
+            245
+          ]
+        },
+        {
+          "label": "gemini-live",
+          "values": [
+            51.22,
+            42,
+            74.39,
+            183,
+            88.618,
+            84.388,
+            237,
+            57.627,
+            34.783,
+            2182.52,
+            245
+          ]
+        },
+        {
+          "label": "gemini-live-standard",
+          "values": [
+            41.463,
+            34,
+            69.106,
+            170,
+            94.309,
+            70.464,
+            237,
+            52.542,
+            13.043,
+            1947.93,
+            246
+          ]
+        },
+        {
+          "label": "gpt-live",
+          "values": [
+            75.61,
+            62,
+            83.74,
+            206,
+            100,
+            89.03,
+            237,
+            91.525,
+            34.783,
+            2046.98,
+            246
+          ]
+        },
+        {
+          "label": "grok-realtime",
+          "values": [
+            67.073,
+            55,
+            76.016,
+            187,
+            96.748,
+            78.903,
+            237,
+            91.525,
+            4.348,
+            1679.46,
+            246
+          ]
+        },
+        {
+          "label": "nova-sonic",
+          "values": [
+            50,
+            41,
+            59.35,
+            146,
+            93.902,
+            59.916,
+            237,
+            67.797,
+            4.348,
+            2284.13,
+            246
+          ]
+        },
+        {
+          "label": "openai-realtime",
+          "values": [
+            79.268,
+            65,
+            89.024,
+            219,
+            99.187,
+            91.983,
+            237,
+            86.441,
+            60.87,
+            2032.14,
+            246
+          ]
+        },
+        {
+          "label": "openai-realtime-mini",
+          "values": [
+            50,
+            41,
+            61.382,
+            151,
+            93.496,
+            63.713,
+            237,
+            67.797,
+            4.348,
+            2198.73,
+            243
+          ]
+        },
+        {
+          "label": "phonic",
+          "values": [
+            89.024,
+            73,
+            94.715,
+            233,
+            97.154,
+            97.046,
+            237,
+            94.915,
+            73.913,
+            1632.88,
+            246
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synthetic-release-nov",
+      "title": "November 28, 2026 · Board release",
+      "source": "https://huggingface.co/datasets/cekura/s2s-agent-bench/blob/70e56520157abbda03d04bdff2354d2cf363542d/results/board_2026-11-28.csv",
+      "locator": "Cekura · s2s-agent-bench · results/board_2026-11-28.csv",
+      "retrieved": "2026-12-15",
+      "condition": "Cekura retained the paper reruns and added three systems. This file omits Higgs Realtime. Each system made three calls per scenario across 59 booking scenarios and 23 Medicare scenarios.",
+      "note": "Cekura Bench (2026), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The almanac groups Cekura’s check results by system and scenario. These files omit reviewer overrides. The snapshots overlap and must stay separate.",
+      "columns": [
+        {
+          "name": "Pass³",
+          "definition": "Share of the 82 scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "All three",
+          "definition": "Scenarios in which every call passed.",
+          "unit": "scenarios",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Call success",
+          "definition": "Share of 246 calls with a passing verdict on every required check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Successful calls",
+          "definition": "Calls where every required check passed.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Judge acceptance",
+          "definition": "Share of 246 calls where the expected outcome judge awarded 5 out of 5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tool accuracy",
+          "definition": "Share of scored calls with a passing tool check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tool checks",
+          "definition": "Calls with a tool check. Cases that expect no tool use may skip the check.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Booking Pass³",
+          "definition": "Share of 59 booking scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medicare Pass³",
+          "definition": "Share of 23 Medicare scenarios where all three calls passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean call latency",
+          "definition": "Unweighted mean of available per-call mean reply times on the recording.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Latency sample",
+          "definition": "Calls with a recorded mean reply time.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "azure-realtime",
+          "values": [
+            70.732,
+            58,
+            84.146,
+            207,
+            98.78,
+            86.076,
+            237,
+            81.356,
+            43.478,
+            1754.49,
+            246
+          ]
+        },
+        {
+          "label": "cascade-baseline (unranked reference)",
+          "values": [
+            82.927,
+            68,
+            93.089,
+            229,
+            99.187,
+            94.093,
+            237,
+            93.22,
+            56.522,
+            2186,
+            246
+          ]
+        },
+        {
+          "label": "deepslate",
+          "values": [
+            58.537,
+            48,
+            70.732,
+            174,
+            91.057,
+            78.481,
+            237,
+            79.661,
+            4.348,
+            2383.95,
+            246
+          ]
+        },
+        {
+          "label": "gemini-flash-live",
+          "values": [
+            62.195,
+            51,
+            76.016,
+            187,
+            95.935,
+            78.903,
+            237,
+            83.051,
+            8.696,
+            3045.98,
+            245
+          ]
+        },
+        {
+          "label": "gemini-live",
+          "values": [
+            51.22,
+            42,
+            74.39,
+            183,
+            88.618,
+            84.388,
+            237,
+            57.627,
+            34.783,
+            2182.52,
+            245
+          ]
+        },
+        {
+          "label": "gemini-live-standard",
+          "values": [
+            41.463,
+            34,
+            69.106,
+            170,
+            94.309,
+            70.464,
+            237,
+            52.542,
+            13.043,
+            1947.93,
+            246
+          ]
+        },
+        {
+          "label": "gpt-live",
+          "values": [
+            75.61,
+            62,
+            83.74,
+            206,
+            100,
+            89.03,
+            237,
+            91.525,
+            34.783,
+            2046.98,
+            246
+          ]
+        },
+        {
+          "label": "grok-realtime",
+          "values": [
+            67.073,
+            55,
+            76.016,
+            187,
+            96.748,
+            78.903,
+            237,
+            91.525,
+            4.348,
+            1679.46,
+            246
+          ]
+        },
+        {
+          "label": "grok-realtime-3",
+          "values": [
+            81.707,
+            67,
+            86.585,
+            213,
+            97.154,
+            87.342,
+            237,
+            96.61,
+            43.478,
+            1392.37,
+            246
+          ]
+        },
+        {
+          "label": "nova-sonic",
+          "values": [
+            50,
+            41,
+            59.35,
+            146,
+            93.902,
+            59.916,
+            237,
+            67.797,
+            4.348,
+            2284.13,
+            246
+          ]
+        },
+        {
+          "label": "openai-realtime",
+          "values": [
+            79.268,
+            65,
+            89.024,
+            219,
+            99.187,
+            91.983,
+            237,
+            86.441,
+            60.87,
+            2032.14,
+            246
+          ]
+        },
+        {
+          "label": "openai-realtime-mini",
+          "values": [
+            50,
+            41,
+            61.382,
+            151,
+            93.496,
+            63.713,
+            237,
+            67.797,
+            4.348,
+            2198.73,
+            243
+          ]
+        },
+        {
+          "label": "phonic",
+          "values": [
+            89.024,
+            73,
+            94.715,
+            233,
+            97.154,
+            97.046,
+            237,
+            94.915,
+            73.913,
+            1632.88,
+            246
+          ]
+        },
+        {
+          "label": "polyai-dialog",
+          "values": [
+            65.854,
+            54,
+            68.699,
+            169,
+            93.089,
+            72.996,
+            237,
+            88.136,
+            8.696,
+            1475.9,
+            246
+          ]
+        },
+        {
+          "label": "rime-prism",
+          "values": [
+            68.293,
+            56,
+            81.707,
+            201,
+            91.057,
+            84.454,
+            238,
+            77.966,
+            43.478,
+            1353.8,
+            246
+          ]
+        }
+      ]
+    }
+  ],
   "cekura-bench": [
     {
       "key": "ck-tts-arena-stock",

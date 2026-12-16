@@ -2,6 +2,9 @@
 // The site’s AI citation policy does not clearly cover this catalog’s scheduled imports.
 export function pausedHost(host: string): boolean {
   const h = host.toLowerCase().replace(/\.+$/, '');
+  // Cekura licenses benchmark results under CC BY 4.0. Its service terms
+  // separately restrict automated collection (https://www.cekura.ai/terms-of-service, §§3, 7).
+  if (h === 'cekura.ai' || h.endsWith('.cekura.ai')) return true;
   // RRC /robots.txt disallows / for our reader (checked 2026-12-15).
   if (h === 'rrc.cvc.uab.es') return true;
   // The TTS readers resolve this one Supabase project from the site’s assets.
@@ -17,6 +20,9 @@ export function pausedURL(url?: string): boolean {
 }
 
 export function pausedBoard(board?: { url?: string; feed?: string }): boolean {
+  // This reader cites the Cekura board but only reads the independent GitHub release.
+  if (board?.url === 'https://benchmarks.cekura.ai/red-team' &&
+      board.feed === 'https://raw.githubusercontent.com/cekura-ai/cekura-bench/main/results/red-team/voice-2026-11-27/results.json') return false;
   // MapText 2024 cites the competition page. Its reader only downloads the Zenodo archive.
   if (board?.url === 'https://rrc.cvc.uab.es/?ch=28&com=evaluation' &&
       board.feed === 'https://zenodo.org/records/11549943/files/evaluations.tar.bz2?download=1') return false;
