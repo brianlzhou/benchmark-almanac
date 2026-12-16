@@ -1,6 +1,9 @@
 // Paper-specific exceptions. A change of paper requires a fresh identity check.
 // These papers introduce the task under a different title or describe several related tasks.
 export const reviewedPapers: Readonly<Record<string, string>> = {
+  'findabench': 'arXiv:2401.02982v3',
+  'findabench-six-task': 'arXiv:2401.02982v4',
+  'terravis-evaluator-comparison': 'arXiv:2610.02959v2',
   'scorpion': 'arXiv:2612.23242',
   'speech-anti-spoofing-arena': 'arXiv:2612.23279',
   'echo-of-dysarthria': 'arXiv:2612.23279',
