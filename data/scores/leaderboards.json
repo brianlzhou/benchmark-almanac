@@ -496731,44 +496731,277 @@
       }
     },
     "mmenterprise-bench": {
-      "url": "https://github.com/mlvlab/MMEnterprise-Bench",
-      "feed": "https://raw.githubusercontent.com/mlvlab/MMEnterprise-Bench/main/README.md",
-      "terms": "Public official results, subject to the source repository license and host terms.",
+      "url": "https://huggingface.co/spaces/MMEnterprise-Bench/leaderboard",
+      "feed": "https://huggingface.co/datasets/MMEnterprise-Bench/leaderboard-results/raw/main/results.jsonl",
+      "terms": "The MMEnterprise-Bench authors publish the moderated results under MIT and the baseline counts under CC BY 4.0.",
       "retrieved": "2026-12-16",
-      "rows": 20,
+      "rows": 60,
       "unmatched": [],
       "parts": {
-        "Extr.": {
+        "tasks.Extraction": {
           "name": "Extraction",
-          "group": "Task type"
+          "group": "Task type",
+          "note": "268 questions."
         },
-        "Attr.": {
+        "tasks.Attribution": {
           "name": "Attribution",
-          "group": "Task type"
+          "group": "Task type",
+          "note": "80 questions."
         },
-        "Comp.": {
+        "tasks.Computation": {
           "name": "Computation",
-          "group": "Task type"
+          "group": "Task type",
+          "note": "310 questions."
         },
-        "Cmpr.": {
+        "tasks.Comparison": {
           "name": "Comparison",
-          "group": "Task type"
+          "group": "Task type",
+          "note": "212 questions."
         },
-        "Interp.": {
+        "tasks.Interpretation": {
           "name": "Interpretation",
-          "group": "Task type"
+          "group": "Task type",
+          "note": "232 questions."
         },
-        "Cross": {
+        "tasks.Cross-source": {
           "name": "Cross-source",
-          "group": "Task type"
+          "group": "Task type",
+          "note": "212 questions."
         },
-        "Temp.": {
+        "tasks.Temporal": {
           "name": "Temporal",
-          "group": "Task type"
+          "group": "Task type",
+          "note": "212 questions."
         },
-        "Unans.": {
+        "tasks.Unanswerability": {
           "name": "Unanswerability",
-          "group": "Task type"
+          "group": "Task type",
+          "note": "87 questions."
+        },
+        "categories.ER": {
+          "name": "Evidence Reasoning",
+          "group": "Category",
+          "note": "1,102 questions."
+        },
+        "categories.CR": {
+          "name": "Conflict Resolution",
+          "group": "Category",
+          "note": "424 questions."
+        },
+        "categories.UNS": {
+          "name": "Unanswerability",
+          "group": "Category",
+          "note": "87 questions."
+        },
+        "answerability.answerable": {
+          "name": "Answerable",
+          "group": "Answerability",
+          "note": "1,526 questions."
+        },
+        "answerability.unanswerable": {
+          "name": "Unanswerable",
+          "group": "Answerability",
+          "note": "87 questions."
+        }
+      },
+      "stats": {
+        "reported": {
+          "name": "Accuracy in the data file",
+          "unit": "%",
+          "note": "The source file rounds to two decimals. The leaderboard uses counts to avoid rounding twice."
+        },
+        "correct": {
+          "name": "Correct answers",
+          "unit": "count",
+          "better": "higher"
+        },
+        "questions": {
+          "name": "Questions",
+          "unit": "count"
+        },
+        "missing": {
+          "name": "Missing predictions",
+          "unit": "count",
+          "better": "lower",
+          "note": "Includes inputs the model could not process. These count as incorrect."
+        },
+        "graded": {
+          "name": "Graded answers",
+          "unit": "count"
+        },
+        "unsupported": {
+          "name": "Inputs over the context limit",
+          "unit": "count",
+          "better": "lower"
+        },
+        "tasks.Extraction.reported": {
+          "name": "Task type · Extraction in the data file",
+          "unit": "%"
+        },
+        "tasks.Extraction.correct": {
+          "name": "Task type · Extraction correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks.Extraction.n": {
+          "name": "Task type · Extraction questions",
+          "unit": "count"
+        },
+        "tasks.Attribution.reported": {
+          "name": "Task type · Attribution in the data file",
+          "unit": "%"
+        },
+        "tasks.Attribution.correct": {
+          "name": "Task type · Attribution correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks.Attribution.n": {
+          "name": "Task type · Attribution questions",
+          "unit": "count"
+        },
+        "tasks.Computation.reported": {
+          "name": "Task type · Computation in the data file",
+          "unit": "%"
+        },
+        "tasks.Computation.correct": {
+          "name": "Task type · Computation correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks.Computation.n": {
+          "name": "Task type · Computation questions",
+          "unit": "count"
+        },
+        "tasks.Comparison.reported": {
+          "name": "Task type · Comparison in the data file",
+          "unit": "%"
+        },
+        "tasks.Comparison.correct": {
+          "name": "Task type · Comparison correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks.Comparison.n": {
+          "name": "Task type · Comparison questions",
+          "unit": "count"
+        },
+        "tasks.Interpretation.reported": {
+          "name": "Task type · Interpretation in the data file",
+          "unit": "%"
+        },
+        "tasks.Interpretation.correct": {
+          "name": "Task type · Interpretation correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks.Interpretation.n": {
+          "name": "Task type · Interpretation questions",
+          "unit": "count"
+        },
+        "tasks.Cross-source.reported": {
+          "name": "Task type · Cross-source in the data file",
+          "unit": "%"
+        },
+        "tasks.Cross-source.correct": {
+          "name": "Task type · Cross-source correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks.Cross-source.n": {
+          "name": "Task type · Cross-source questions",
+          "unit": "count"
+        },
+        "tasks.Temporal.reported": {
+          "name": "Task type · Temporal in the data file",
+          "unit": "%"
+        },
+        "tasks.Temporal.correct": {
+          "name": "Task type · Temporal correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks.Temporal.n": {
+          "name": "Task type · Temporal questions",
+          "unit": "count"
+        },
+        "tasks.Unanswerability.reported": {
+          "name": "Task type · Unanswerability in the data file",
+          "unit": "%"
+        },
+        "tasks.Unanswerability.correct": {
+          "name": "Task type · Unanswerability correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks.Unanswerability.n": {
+          "name": "Task type · Unanswerability questions",
+          "unit": "count"
+        },
+        "categories.ER.reported": {
+          "name": "Category · Evidence Reasoning in the data file",
+          "unit": "%"
+        },
+        "categories.ER.correct": {
+          "name": "Category · Evidence Reasoning correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "categories.ER.n": {
+          "name": "Category · Evidence Reasoning questions",
+          "unit": "count"
+        },
+        "categories.CR.reported": {
+          "name": "Category · Conflict Resolution in the data file",
+          "unit": "%"
+        },
+        "categories.CR.correct": {
+          "name": "Category · Conflict Resolution correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "categories.CR.n": {
+          "name": "Category · Conflict Resolution questions",
+          "unit": "count"
+        },
+        "categories.UNS.reported": {
+          "name": "Category · Unanswerability in the data file",
+          "unit": "%"
+        },
+        "categories.UNS.correct": {
+          "name": "Category · Unanswerability correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "categories.UNS.n": {
+          "name": "Category · Unanswerability questions",
+          "unit": "count"
+        },
+        "answerability.answerable.reported": {
+          "name": "Answerability · Answerable in the data file",
+          "unit": "%"
+        },
+        "answerability.answerable.correct": {
+          "name": "Answerability · Answerable correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "answerability.answerable.n": {
+          "name": "Answerability · Answerable questions",
+          "unit": "count"
+        },
+        "answerability.unanswerable.reported": {
+          "name": "Answerability · Unanswerable in the data file",
+          "unit": "%"
+        },
+        "answerability.unanswerable.correct": {
+          "name": "Answerability · Unanswerable correct",
+          "unit": "count",
+          "better": "higher"
+        },
+        "answerability.unanswerable.n": {
+          "name": "Answerability · Unanswerable questions",
+          "unit": "count"
         }
       }
     },
