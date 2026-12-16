@@ -232131,6 +232131,206 @@
         }
       }
     },
+    "emulated-autoresearch-bench-v1-1": {
+      "url": "https://www.autoresearch-bench.com/leaderboard",
+      "feed": "https://www.autoresearch-bench.com/api/fleet/v1.2",
+      "terms": "Emulated publishes these aggregate results and supporting runs in its public leaderboard feed.",
+      "headline": "Emulated normalizes each run against the best submission per task. It averages runs within each task, then averages the tasks equally. The v1.1 references are provisional.",
+      "retrieved": "2026-12-16",
+      "rows": 8,
+      "unmatched": [],
+      "chart": {
+        "title": "Performance and effort",
+        "x": {
+          "key": "cost",
+          "label": "API cost per run",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Mean normalized score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "note": "Each run covers one task. Emulated excludes missing costs and gives each task with a reported cost equal weight."
+      },
+      "harnesses": "system",
+      "parts": {
+        "cherimoya-triton-training": {
+          "name": "Triton training-kernel speedup",
+          "group": "Optimization"
+        },
+        "circuit-tracer-speedup": {
+          "name": "Attribution graph speedup on Qwen3-4B",
+          "group": "Optimization"
+        },
+        "dbscan-speedup": {
+          "name": "DBSCAN clustering speedup",
+          "group": "Optimization"
+        },
+        "hutter-prize-compression": {
+          "name": "enwik8 compression",
+          "group": "Optimization"
+        },
+        "qwen-multi-token-prediction-speedup": {
+          "name": "Exact speculative decoding speedup",
+          "group": "Optimization"
+        },
+        "triplexer-inverse-design": {
+          "name": "Silicon triplexer inverse design",
+          "group": "Optimization"
+        },
+        "ca1-realtime-position-decoding": {
+          "name": "Real-time CA1 position decoding",
+          "group": "Scientific ML"
+        },
+        "calcium-source-extraction": {
+          "name": "Calcium imaging source extraction",
+          "group": "Scientific ML"
+        },
+        "cell-instance-segmentation": {
+          "name": "Cell instance segmentation",
+          "group": "Scientific ML"
+        },
+        "ecg-digitization": {
+          "name": "ECG image digitization",
+          "group": "Scientific ML"
+        },
+        "glass-melt-structure": {
+          "name": "Glass and melt structure from scattering",
+          "group": "Scientific ML"
+        },
+        "manifold-representation": {
+          "name": "Sparse additive representation learning",
+          "group": "Scientific ML"
+        },
+        "strong-lensing-convergence": {
+          "name": "Dark-matter substructure from strong gravitational lensing",
+          "group": "Scientific ML"
+        },
+        "terrain-generation": {
+          "name": "Terrain generation",
+          "group": "Scientific ML"
+        },
+        "cell-labeling-computer-use": {
+          "name": "Cell labeling through computer use",
+          "group": "LLM training"
+        },
+        "math-post-training": {
+          "name": "Post-training for competition mathematics",
+          "group": "LLM training"
+        },
+        "ml-workflow-repair-post-training": {
+          "name": "Post-training a terminal agent for ML workflow repair",
+          "group": "LLM training"
+        },
+        "neiss-injury-coding": {
+          "name": "NEISS injury coding",
+          "group": "LLM training"
+        },
+        "polyglot-tooling-post-training": {
+          "name": "Post-training a terminal agent for build-tooling failures",
+          "group": "LLM training"
+        },
+        "posthog-company-onboarding": {
+          "name": "PostHog company onboarding",
+          "group": "LLM training"
+        },
+        "craftax": {
+          "name": "Craftax policy training",
+          "group": "Reinforcement learning"
+        },
+        "neural-mmo-3": {
+          "name": "Neural MMO 3 policy training",
+          "group": "Reinforcement learning"
+        }
+      },
+      "stats": {
+        "rank": {
+          "name": "Rank",
+          "unit": "count",
+          "better": "lower",
+          "note": "Emulated ranks the entries before it rounds their scores."
+        },
+        "tasks": {
+          "name": "Tasks with runs",
+          "unit": "count"
+        },
+        "cost": {
+          "name": "API cost per run",
+          "unit": "usd",
+          "better": "lower",
+          "note": "The board uses provider list prices. It averages available costs within each task and then across tasks."
+        },
+        "costRuns": {
+          "name": "Runs with API costs",
+          "unit": "count"
+        },
+        "costTasks": {
+          "name": "Tasks with API costs",
+          "unit": "count"
+        },
+        "tokens": {
+          "name": "Output tokens per run",
+          "unit": "tokens",
+          "better": "lower",
+          "note": "Each harness reports its own usage. Tasks with usage data count equally."
+        },
+        "tokenRuns": {
+          "name": "Runs with output token counts",
+          "unit": "count"
+        },
+        "tokenTasks": {
+          "name": "Tasks with output token counts",
+          "unit": "count"
+        },
+        "steps": {
+          "name": "Steps per run",
+          "unit": "count",
+          "better": "lower",
+          "note": "The board averages steps within each task and then across tasks."
+        },
+        "stepRuns": {
+          "name": "Runs with step counts",
+          "unit": "count"
+        },
+        "stepTasks": {
+          "name": "Tasks with step counts",
+          "unit": "count"
+        },
+        "bestAt1h": {
+          "name": "Best score by hour 1",
+          "unit": "score",
+          "better": "higher",
+          "note": "The time chart tracks each run’s best normalized submission so far. The ranking uses the result that each task selects."
+        },
+        "bestAt3h": {
+          "name": "Best score by hour 3",
+          "unit": "score",
+          "better": "higher",
+          "note": "The time chart tracks each run’s best normalized submission so far. The ranking uses the result that each task selects."
+        },
+        "bestAt6h": {
+          "name": "Best score by hour 6",
+          "unit": "score",
+          "better": "higher",
+          "note": "The time chart tracks each run’s best normalized submission so far. The ranking uses the result that each task selects."
+        },
+        "bestAt9h": {
+          "name": "Best score by hour 9",
+          "unit": "score",
+          "better": "higher",
+          "note": "The time chart tracks each run’s best normalized submission so far. The ranking uses the result that each task selects."
+        },
+        "bestAt12h": {
+          "name": "Best score by hour 12",
+          "unit": "score",
+          "better": "higher",
+          "note": "The time chart tracks each run’s best normalized submission so far. The ranking uses the result that each task selects."
+        }
+      }
+    },
     "enact": {
       "url": "https://enact-embodied-cognition.github.io/",
       "feed": "https://enact-embodied-cognition.github.io/",
