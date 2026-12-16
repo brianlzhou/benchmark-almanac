@@ -12,6 +12,7 @@ import { leaderRows } from '../../lib/leaders.ts';
 import { effortView, usd, costUnit } from '../../lib/effort.ts';
 import { citationRows } from '../../lib/card-citations.ts';
 import { measureOf } from '../../lib/data.ts';
+import { boardCostLabel, settingRuns } from '../../lib/board-entries.ts';
 import type { EntryView } from '../../lib/data.ts';
 import EffortChart from '../../components/EffortChart.astro';
 import { untested } from '../../lib/coverage.ts';
@@ -37,13 +38,13 @@ import LinkIcon from '../../components/LinkIcon.astro';
 import { makerParts, makerId, makers } from '../../lib/makers.ts';
 import { isArena } from '../../lib/counts.ts';
 import { familyOf } from '../../lib/reigns.ts';
-import { benchmarks, harnessById, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardScores, systemScores, unlistedScores, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
+import { benchmarks, harnessById, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardRunsFor, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
 import { poolViews, aheadElsewhere, firstPast, newerClaims } from '../../lib/pools.ts';
 import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
 import { AREA_BY_ID, CATEGORY_NAMES, SUB_BY_ID, LEVEL_BY_ID, SCORING_BY_ID, FORMAT_BY_ID, SECTION_NAMES, RANKED_BY_PEOPLE_OR_MATCHES } from '../../lib/taxonomy.ts';
 import { leaderLine, lifeLine, setAsOf } from '../../lib/findings.ts';
-import { monthYear, fullDate, humanDate, longMonthYear, proseDates, score as fmt, count, repoName, hostname, shortNum, detailedPercent } from '../../lib/format.ts';
+import { monthYear, fullDate, humanDate, longMonthYear, proseDates, score as fmt, boardCost, count, repoName, hostname, shortNum, detailedPercent } from '../../lib/format.ts';
 import githubJson from '../../../data/github.json';
 import ClaimTable from '../../components/ClaimTable.astro';
 import ArenaCategories from '../../components/ArenaCategories.astro';
@@ -102,10 +103,9 @@ const issues = issuesByBenchmark.get(b.id) ?? [];
 // a chart the official leaderboard draws from more than its headline score (scripts/leaderboards/types.ts)
 const boardChart = LEADERBOARDS[b.id]?.chart;
 const frontierNote = boardChart?.frontier === false ? '' : 'The line joins the runs that no other run beats on both measures.';
-const boardRunsFor = (view: EntryView) =>
+const boardRunsFor = (scores: Score[]) =>
   boardChart
-  ? [...leaderboardScores, ...systemScores, ...unlistedScores]
-      .filter((r) => r.benchmark === b.id && inEntryView(r, view))
+  ? scores
       .map((r) => {
         const at = (k: string) => (k === 'score' ? r.value : k === 'cost' ? (r.cost ?? undefined) : k === 'tokens' ? (r.tokens ?? undefined) : r.metrics?.[k]);
         return { r, x: at(boardChart.x.key), y: at(boardChart.y.key) };
@@ -201,7 +201,6 @@ const SHOW = 4;
 const effort = effortView(b.id);
 const runLabel = (r: { label: string; setting: string | null }) => `${r.label}${r.setting ? ` at ${r.setting}` : ''}`;
 const costRatio = (k: number) => (Math.round(k) <= 2 ? 'about half the cost' : `${Math.round(k)} times cheaper`);
-const effortRuns = effort ? [...effort.all].sort((x, y) => y.value - x.value) : [];
 // The reign chart starts in 2023, or at the release month for a benchmark that came out later
 const opened = b.released ? `${b.released.slice(0, 7)}-01` : '';
 const reignFrom = opened > '2023-01-01' ? opened : '2023-01-01';
@@ -333,11 +332,21 @@ const wkPools = [...(views.some((v) => hasIv(v.scores)) ? ['headline'] : []), ..
 const sameBest = s.sameHarness?.[0];
 const prodBest = hasProductsTab ? s.productBoard[0] : undefined;
 // every chart of the official board follows the Entries switch: one render per view, shown by CSS
-const effortViews = views.map((v) => {
+const officialRuns = leaderboardRunsFor(b.id);
+const runViews = views.map((v) => {
   const e = v.key === 'every' ? effort : effortView(b.id, v.key as EntryView);
-  return { key: v.key, effort: e, effortRuns: e ? [...e.all].sort((x, y) => y.value - x.value) : [] };
+  const scores = officialRuns.filter(r => inEntryView(r, v.key as EntryView));
+  const runs = boardRunsFor(scores);
+  const chartShowsScores = runs.length >= 4 && (boardChart?.x.key === 'score' || boardChart?.y.key === 'score');
+  const settings = settingRuns(scores, b, {
+    byModel: v.key === 'models' || v.key === 'same',
+    effort: !!e,
+    chartScores: chartShowsScores ? runs.map(p => p.r) : [],
+  });
+  const hasCost = settings.some(r => boardCost(r.cost) !== undefined);
+  return { key: v.key, effort: e, effortRuns: e ? [...e.all].sort((x, y) => sign * (y.value - x.value)) : [],
+    runs, settings, hasCost };
 });
-const boardChartViews = views.map((v) => ({ key: v.key, runs: boardRunsFor(v.key as EntryView) }));
 const cat = b.category ?? 'other';
 const catName = CATEGORY_NAMES[cat] ?? area.name;
 // more in this category: one row per test (a family's newest version), in use first, then the most reported
@@ -905,7 +914,7 @@ const cite = {
                 <p>
                   {s.shownSource === 'leaderboard' ? (
                     <>
-                      Best score per {shownWhat === 'entries' ? 'entry' : 'model'} from {named ? <a href={official?.url}>{named.title}</a> : fixed ? <>the benchmark's <a href={official?.url}>{fixed}</a></> : <>the benchmark's <a href={official?.url}>own leaderboard</a></>}{alsoRuns.length > 0 && <>{' '}and the runs of the same open test on {alsoRuns.map((o, i) => <>{i ? ' and ' : ''}<a href={o.url}>{o.name}</a></>)}</>}{updates?.kind === 'stopped' ? `, last read on ${humanDate(official?.retrieved)}. ${updates.failing ? 'We can’t read it now' : 'We haven’t read it since'}, so newer models may be missing. ` : <>, read on <span data-volatile>{humanDate(official?.retrieved)}</span>. </>}{fixed && (!named || fixed === 'report') && !alsoRuns.length && (fixed === 'report' ? 'This report doesn’t add newer models. ' : 'A paper’s table doesn’t add newer models. ')}{alsoRuns.length > 0 && 'Point at a bar to see which source ran it. '}{official?.headline && `${official.headline} `}{dedicatedHarness ? 'Where a harness-and-model pair ran with several settings, we keep its best.' : s.systems.length ? 'Where a model ran on its own with several settings, we keep its best.' : 'Where a model ran with several settings or harnesses, we keep its best.'}{effort && ' Every run is in the next chart.'}
+                      Best score per {shownWhat === 'entries' ? 'entry' : 'model'} from {named ? <a href={official?.url}>{named.title}</a> : fixed ? <>the benchmark's <a href={official?.url}>{fixed}</a></> : <>the benchmark's <a href={official?.url}>own leaderboard</a></>}{alsoRuns.length > 0 && <>{' '}and the runs of the same open test on {alsoRuns.map((o, i) => <>{i ? ' and ' : ''}<a href={o.url}>{o.name}</a></>)}</>}{updates?.kind === 'stopped' ? `, last read on ${humanDate(official?.retrieved)}. ${updates.failing ? 'We can’t read it now' : 'We haven’t read it since'}, so newer models may be missing. ` : <>, read on <span data-volatile>{humanDate(official?.retrieved)}</span>. </>}{fixed && (!named || fixed === 'report') && !alsoRuns.length && (fixed === 'report' ? 'This report doesn’t add newer models. ' : 'A paper’s table doesn’t add newer models. ')}{alsoRuns.length > 0 && 'Point at a bar to see which source ran it. '}{official?.headline && `${official.headline} `}{dedicatedHarness ? 'Where a harness-and-model pair ran with several settings, we keep its best.' : s.systems.length ? 'Where a model ran on its own with several settings, we keep its best.' : 'Where a model ran with several settings or harnesses, we keep its best.'}
                       <span class="ent-every">
                         {productOnly
                           ? ' This benchmark evaluates hosted AI products only. Entries never count toward raw-model leaders, lab reigns or model pages.'
@@ -1154,6 +1163,45 @@ const cite = {
       )
     }
 
+    {runViews.map(({ key, settings, hasCost, effort }) => settings.length > 0 && (
+      <details class={`run-settings ent-${key}`}>
+        <summary>Scores by setting <span class="muted">{count(settings.length, 'run')}{effort && ' from unlisted entries'}</span></summary>
+        <div class="run-list" role="region" aria-label="Scores by setting" tabindex={settings.length > 10 ? 0 : undefined}>
+          <table class="t">
+            <caption>Results from <a href={official?.url}>{boardIs}</a></caption>
+            <thead>
+              <tr>
+                <th scope="col">Entry and setting</th>
+                <th scope="col" class="r">Score {sign < 0 && <span class="direction">Lower is better</span>}</th>
+                {hasCost && <th scope="col" class="r">{boardCostLabel(b.id, official?.costPer)} (USD)</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {settings.map((r) => {
+                const harness = !r.system && r.harness && r.harness !== 'unknown' ? r.harness : null;
+                const href = harness ? resolveSiteEntityHref({ harness, benchmark: b.id }) : undefined;
+                const setting = r.setting && r.setting !== 'unknown' ? r.setting : null;
+                return (
+                  <tr>
+                    <th scope="row">
+                      <ModelName id={r.model} name={r.name} system={r.system} product={r.product} harness={r.harness} models={r.info?.models} kaggleCompetition={isKaggle} benchmark={b.id} />
+                      <span class="run-context muted">
+                        {setting ?? (!harness ? 'Setting not specified' : '')}{setting && harness && ', '}
+                        {harness && (href ? <a href={href}>{harness}</a> : harness)}
+                        {alsoRuns.length > 0 && ` (${sourceLabel(r)})`}
+                      </span>
+                    </th>
+                    <td class="r">{fmt(r.value, unit)}</td>
+                    {hasCost && <td class="r">{boardCost(r.cost) ?? <span class="muted">Not reported</span>}</td>}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    ))}
+
     <HarnessNote id={b.id} />
     <ProductNote id={b.id} />
     <GymNote id={b.id} />
@@ -1164,7 +1212,7 @@ const cite = {
     {official && <BoardMeasures benchmark={b.id} unit={unit} better={b.better ?? 'higher'} boardName={boardIs} />}
 
     {
-      boardChart && boardChartViews.map(({ key, runs: boardChartRuns }) => boardChartRuns.length >= 4 && (
+      boardChart && runViews.map(({ key, runs: boardChartRuns }) => boardChartRuns.length >= 4 && (
         <section class={`views ent-${key}`}>
           <div class="sh-row">
             <div class="sh">
@@ -1219,7 +1267,7 @@ const cite = {
     }
 
     {
-      effortViews.map(({ key, effort, effortRuns }) => effort && (
+      runViews.map(({ key, effort, effortRuns }) => effort && (
         <section class={`views ent-${key}`}>
           <div class="sh-row">
             <div class="sh">
@@ -1553,6 +1601,20 @@ const cite = {
 </Base>
 
 <style>
+  .run-settings { border-block: 1px solid var(--grid); }
+  .run-settings summary { cursor: pointer; padding: 14px 0; font-weight: 550; }
+  .run-settings summary span { margin-left: 8px; font-size: 13px; font-weight: 400; }
+  .run-list[tabindex] { max-height: 65vh; overflow-y: auto; }
+  .run-list[tabindex] thead { position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  .run-settings caption { text-align: left; margin-bottom: 12px; font-size: 13px; color: var(--ink-3); }
+  .run-settings table { table-layout: fixed; }
+  .run-settings .r { width: 21%; }
+  .run-settings th:nth-child(3) { width: 26%; }
+  .run-settings :is(th, td) { white-space: normal; overflow-wrap: anywhere; padding-inline: 4px; }
+  .run-settings th[scope="row"] { color: var(--ink); padding-block: 10px; border-top: 1px solid var(--grid); }
+  .run-settings :global(.mn) { max-width: 100%; font-size: 14px; color: var(--ink); }
+  .run-settings :global(.mn-t) { white-space: normal; }
+  .run-context, .direction { display: block; font-weight: 400; margin-top: 3px; }
   .suite-scores {
     margin-block: 40px;
   }

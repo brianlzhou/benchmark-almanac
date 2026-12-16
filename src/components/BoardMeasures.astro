@@ -6,9 +6,11 @@
 // Measures come with a name, unit and direction from the importer (`parts`, `stats`, `chart` axes, `measures`). A
 // measure the importer stored without one shows a name made from its key and no direction.
 import { openBookPart, type PartOnly } from '../lib/score-eligibility.ts';
-import { LEADERBOARDS, leaderboardScores, systemScores, unlistedScores, partOnlyScores, modelById, entryLabel, benchById, labById } from '../lib/data.ts';
+import { LEADERBOARDS, leaderboardRunsFor, partOnlyScores, modelById, entryLabel, benchById, labById } from '../lib/data.ts';
+import { boardCostLabel } from '../lib/board-entries.ts';
 import Dropdown from './Dropdown.astro';
 import { labColor, agentTint } from '../lib/palette.ts';
+import { boardCost } from '../lib/format.ts';
 import type { Score } from '../lib/types.ts';
 
 interface Props {
@@ -39,7 +41,7 @@ const human = (k: string) => {
 };
 
 // each entry's best run on the headline score
-const all: Score[] = [...leaderboardScores, ...systemScores, ...unlistedScores].filter((s) => s.benchmark === benchmark);
+const all = leaderboardRunsFor(benchmark);
 const best = new Map<string, Score>();
 for (const s of all) {
   const k = entryLabel(s);
@@ -76,7 +78,7 @@ for (const [k, n] of seen) {
   const st = stats[k];
   const ax = axes.find((a) => a.key === k);
   const bm = board?.measures?.[k] ? benchMeasures.find((m) => m.id === board.measures![k]) : undefined;
-  if (k === 'cost' && hasCost) candidates.push({ key: k, name: 'Cost per task', unit: 'usd', better: 'lower', group: 'Other measures' });
+  if (k === 'cost' && hasCost) candidates.push({ key: k, name: boardCostLabel(benchmark, board?.costPer), unit: 'usd', better: 'lower', group: 'Other measures' });
   else if (k === 'tokens' && hasTokens) candidates.push({ key: k, name: 'Output tokens per task', unit: 'tokens', better: 'lower', group: 'Other measures' });
   else if (p) candidates.push({ key: k, name: p.name, unit: p.unit ?? unit, better: p.better ?? better, group: 'Parts', note: p.note });
   else if (st) candidates.push({ key: k, name: st.name, unit: st.unit ?? '', better: st.better, group: 'Other measures', note: st.note });
@@ -115,7 +117,8 @@ const singles = available.flatMap((m) => {
   if (!run) return [];
   const x = valueOf(run, m.key)!;
   const unit = m.unit;
-  const value = unit === '%' ? x + '%' : unit === 'usd' || unit === '$' ? '$' + x
+  const value = m.key === 'cost' && hasCost ? boardCost(x)
+    : unit === '%' ? x + '%' : unit === 'usd' || unit === '$' ? '$' + x
     : !unit || unit === 'score' || unit === 'count' ? String(x) : x + ' ' + unit;
   return [{ name: m.name, note: m.note, entry: entryLabel(run), setting: run.setting, value }];
 });
@@ -155,7 +158,7 @@ const what = [
 ].filter(Boolean);
 const listed = what.length > 2 ? `${what.slice(0, -1).join(', ')} and ${what.at(-1)}` : what.join(' and ');
 const intro =
-  `${boardName.charAt(0).toUpperCase()}${boardName.slice(1)} reports ${listed}. Some entries may omit a measure. ` +
+  `${boardName.charAt(0).toUpperCase()}${boardName.slice(1)} lists ${listed}. Some entries may omit a measure. ` +
   'Choose a measure to rank entries, compare the table columns, or plot two measures.' +
   (partial.length ? ' Open-book results stand on their own. A dash marks a missing or void result.' :
     ' Each row is the entry’s best run on the headline score.') +
@@ -232,7 +235,7 @@ const intro =
 
 <script>
   import { sharedRanks } from '../lib/score-eligibility.ts';
-  import { detailedPercent } from '../lib/format.ts';
+  import { boardCost, detailedPercent } from '../lib/format.ts';
 
   // Keep a nonzero rate visible, even in a column whose typical value rounds to a whole percent.
   const percentLabel = (x: number, text: string) => {
@@ -259,6 +262,7 @@ const intro =
     return p;
   };
   const fmtCol = (x: number, m: M, rows: R[]) => {
+    if (m.key === 'cost' && m.unit === 'usd') return boardCost(x) ?? '–';
     const p = placesOf(m, rows);
     const rounded = x.toLocaleString('en-US', { minimumFractionDigits: p, maximumFractionDigits: p });
     const t = x !== 0 && Number(rounded) === 0 ? String(x) : rounded;
