@@ -1,5 +1,53 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchArxivHtml, firstNum, guardSnapshot, isRefRow, parseLtxTables, round } from '../lib/boards/np-ax4-tables.ts';
+import { fetchArxivHtml, guardSnapshot, parseLtxTables, round } from '../lib/boards/np-ax4-tables.ts';
+
+function coefficient(cell: string) {
+  if (!/^-?\d+(?:\.\d+)?$/.test(cell) || Math.abs(Number(cell)) > 1) throw new Error('Invalid Beyond Value coefficient');
+  return Number(cell);
+}
+
+export function beyondValueRows(html: string): LeaderboardRow[] {
+  const tables = parseLtxTables(html);
+  function read(caption: RegExp, expected: string[]) {
+    const matches = tables.filter((t) => caption.test(t.caption));
+    if (matches.length !== 1) throw new Error('Missing or duplicate Beyond Value table');
+    const [header, ...rows] = matches[0].rows;
+    if (JSON.stringify(header) !== JSON.stringify(expected) || rows.length !== 12 ||
+        rows.some((r) => r.length !== header.length || !r[1]) || new Set(rows.map((r) => r[1])).size !== 12)
+      throw new Error('Beyond Value table changed');
+    return rows;
+  }
+  const stable = read(/Table\s+1\b.*stability/i,
+    ['Family', 'LLM', 'r stab , T = 0', 'ρ stab , T = 0', 'r stab , T = 0.7', 'ρ stab , T = 0.7']);
+  const alignment = read(/Table\s+2\b.*Human-LLM structural alignment/i,
+    ['Family', 'LLM', 'ϕ T = 0', 'ρ T = 0', 'ϕ T = 0.7', 'ρ T = 0.7', 'Note']);
+  // Table 1 reports two different stability measures. Table 2's rho measures agreement with humans.
+  const byName = new Map(stable.map((r) => [r[1], r.slice(2).map(coefficient)]));
+  const rows: LeaderboardRow[] = [];
+  for (const [, raw, phi0, rho0, phi07, rho07, note] of alignment) {
+    const stability = byName.get(raw);
+    if (!stability) throw new Error('No Beyond Value stability for ' + raw);
+    if (raw === 'Qwen3-32B' || raw === 'Qwen3-8B') {
+      if ([phi0, rho0, phi07, rho07].every((s) => s === '-') && note.startsWith('Degenerate')) continue;
+      throw new Error('Review changed Qwen alignment');
+    }
+    const [stabilityT0, rankStabilityT0, stabilityT07, rankStabilityT07] = stability;
+    const degenerate = raw === 'Gemini-3-Flash-Preview';
+    if (degenerate && !(phi0 === '-' && rho0 === '-' && note.startsWith('Degenerate')))
+      throw new Error('Review changed Gemini alignment');
+    rows.push({
+      model: guardSnapshot(raw), score: round(coefficient(phi07) * 100, 1),
+      metrics: {
+        ...(!degenerate ? { phiT0: round(coefficient(phi0) * 100, 1) } : {}),
+        rsaT07: coefficient(rho07),
+        ...(!degenerate ? { rsaT0: coefficient(rho0) } : {}),
+        stabilityT07, stabilityT0, rankStabilityT07, rankStabilityT0,
+      },
+    });
+  }
+  if (rows.length !== 10) throw new Error('Review changed Beyond Value model coverage');
+  return rows;
+}
 
 const board: Leaderboard = {
   benchmark: 'beyond-value-benchmarks',
@@ -14,47 +62,11 @@ const board: Leaderboard = {
     rsaT0: { name: 'RSA Spearman rho (T = 0)', unit: 'score', better: 'higher' },
     stabilityT07: { name: 'Replicate stability Pearson r (T = 0.7)', unit: 'score', better: 'higher' },
     stabilityT0: { name: 'Replicate stability Pearson r (T = 0)', unit: 'score', better: 'higher' },
+    rankStabilityT07: { name: 'Replicate rank stability Spearman rho (T = 0.7)', unit: 'score', better: 'higher' },
+    rankStabilityT0: { name: 'Replicate rank stability Spearman rho (T = 0)', unit: 'score', better: 'higher' },
   },
-  async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchArxivHtml('2606.21939');
-    const tables = parseLtxTables(html);
-    const t2 = tables.find((t) => /Table\s+2\b/i.test(t.caption) && /Human-LLM structural alignment/i.test(t.caption));
-    if (!t2) throw new Error('Beyond Value Benchmarks Table 2 not found');
-    const t1 = tables.find((t) => /Table\s+1\b/i.test(t.caption) && /stability/i.test(t.caption));
-    const stabMap = new Map<string, { t0?: number; t07?: number }>();
-    if (t1) {
-      for (const r of t1.rows) {
-        const m = r[1]?.trim() ?? '';
-        const t0 = firstNum(r[2]);
-        const t07 = firstNum(r[4]);
-        if (m && !isRefRow(m) && (t0 !== undefined || t07 !== undefined)) {
-          stabMap.set(m, { t0, t07 });
-        }
-      }
-    }
-    const rows: LeaderboardRow[] = [];
-    for (const r of t2.rows) {
-      const raw = r[1]?.trim() ?? '';
-      if (!raw || raw === 'LLM' || isRefRow(raw)) continue;
-      const phi07 = firstNum(r[4]);
-      if (phi07 === undefined) continue;
-      const phi0 = firstNum(r[2]);
-      const rho0 = firstNum(r[3]);
-      const rho07 = firstNum(r[5]);
-      const stab = stabMap.get(raw);
-      rows.push({
-        model: guardSnapshot(raw),
-        score: round(phi07 * 100, 1),
-        metrics: {
-          ...(phi0 !== undefined ? { phiT0: round(phi0 * 100, 1) } : {}),
-          ...(rho07 !== undefined ? { rsaT07: rho07 } : {}),
-          ...(rho0 !== undefined ? { rsaT0: rho0 } : {}),
-          ...(stab?.t07 !== undefined ? { stabilityT07: stab.t07 } : {}),
-          ...(stab?.t0 !== undefined ? { stabilityT0: stab.t0 } : {}),
-        },
-      });
-    }
-    return rows;
+  async fetch() {
+    return beyondValueRows(await fetchArxivHtml('2606.21939'));
   },
 };
 
