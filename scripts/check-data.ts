@@ -7,8 +7,9 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
+import { checkReferenceHarness } from '../src/lib/harness-analytics.ts';
 import { PRODUCT_KINDS } from '../src/lib/types.ts';
-import { checkHarnessComparison, checkMeasureTables } from '../src/lib/measure-tables.ts';
+import { checkHarnessComparison, checkMeasureTables, parseMeasureTables } from '../src/lib/measure-tables.ts';
 import type { CardResult, Product } from '../src/lib/types.ts';
 
 type Rec = Record<string, unknown> & { id: string; name: string };
@@ -349,6 +350,14 @@ for (const r of boards.rows) {
     }
   }
 
+  const referenceIds = new Set(harnesses.filter((h) => h.kind === 'reference').map((h) => h.id));
+  for (const b of benchmarks) {
+    try {
+      checkReferenceHarness(b, referenceIds);
+    } catch (err) {
+      fail(err instanceof Error ? err.message : String(err));
+    }
+  }
   for (const card of [...cards, ...systemCards]) {
     for (const result of card.results) {
       if (result.mixedHarnesses !== undefined && (result.mixedHarnesses !== true || result.harnessId !== undefined)) {
@@ -594,7 +603,7 @@ if (existsSync(arenaPath)) {
 
 // Scores whose source reports individual tasks without a comparable overall ranking.
 try {
-  const tables = readJson<unknown>(dataPath('measure-tables.json'));
+  const tables = parseMeasureTables(readFileSync(dataPath('measure-tables.json'), 'utf8'));
   checkMeasureTables(tables, benchIds, modelIds);
   for (const b of benchmarks) checkHarnessComparison(b, tables, seenHarnessIds, !!boards.boards[b.id]);
 } catch (err) {

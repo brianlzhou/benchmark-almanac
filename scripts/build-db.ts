@@ -16,7 +16,7 @@ import { ROOT, dataPath, readJson } from './lib/util.ts';
 import { voidHeadline } from '../src/lib/score-eligibility.ts';
 import { readScores } from './lib/scores.ts';
 import { boardKindOf } from '../src/lib/board-updates.ts';
-import { checkMeasureTables } from '../src/lib/measure-tables.ts';
+import { checkMeasureTables, parseMeasureTables } from '../src/lib/measure-tables.ts';
 import { isHeadlineScore, normUnit } from '../src/lib/score-units.ts';
 import { TABLES, VIEWS, EXAMPLES, CREDIT_LINE, HOW_TO_CREDIT, LICENSE_NOTE, DATES_NOTE, SITE_URL, citation } from '../src/lib/db-schema.ts';
 import { buildProductIndex, productForRow } from '../src/lib/product-analytics.ts';
@@ -40,7 +40,7 @@ type Json = Record<string, any>;
 const labs = readJson<Json[]>(dataPath('labs.json'));
 const models = readJson<Json[]>(dataPath('models.json'));
 const benchmarks = readJson<Json[]>(dataPath('benchmarks.json'));
-const measureTables = readJson<unknown>(dataPath('measure-tables.json'));
+const measureTables = parseMeasureTables(readFileSync(dataPath('measure-tables.json'), 'utf8'));
 checkMeasureTables(measureTables, new Set(benchmarks.map((b) => b.id)), new Set(models.map((m) => m.id)));
 const launch = readJson<Json[]>(dataPath('cards.json'));
 const docs = readJson<Json[]>(dataPath('system-cards.json'));
@@ -302,7 +302,10 @@ for (const p of products) {
 }
 
 const putComparison = insert('harness_comparisons');
+const putReference = insert('reference_harnesses');
 for (const b of benchmarks) {
+  const ref = b.referenceHarness;
+  if (ref) putReference({ benchmark: b.id, harness_id: ref.id, source: ref.source });
   for (const id of b.descriptiveHarnesses ?? []) putComparison({ benchmark: b.id, harness_id: id });
 }
 
@@ -399,6 +402,7 @@ if (process.argv.includes('--check')) {
     ['benchmarks.harness_scope count', countOf('select count(*) as n from benchmarks where harness_scope is not null'), expectedHarnessScope],
     ['benchmarks.eval_subject=product count', countOf("select count(*) as n from benchmarks where eval_subject = 'product'"), expectedProductOnly],
     ['benchmarks.eval_subject=harness count', countOf("select count(*) as n from benchmarks where eval_subject = 'harness'"), expectedDedicatedHarness],
+    ['invalid reference harness', countOf("select count(*) as n from reference_harnesses r left join harnesses h on h.id = r.harness_id left join benchmarks b on b.id = r.benchmark where h.id is null or h.kind <> 'reference' or b.id is null or b.eval_subject <> 'model' or r.source is null"), 0],
     ['invalid comparison participant', countOf('select count(*) as n from harness_comparisons c left join harnesses h on h.id = c.harness_id left join benchmarks b on b.id = c.benchmark where h.id is null or b.id is null'), 0],
     ['scored comparison in harness_evals', countOf("select count(*) as n from harness_evals where board_policy = 'comparison' and (rows > 0 or models > 0 or canonical_harnesses < 2)"), 0],
     ['omitted eval_subject=harness in harness_evals', countOf("select count(*) as n from benchmarks b where b.eval_subject = 'harness' and not exists (select 1 from harness_evals he where he.benchmark = b.id)"), 0],

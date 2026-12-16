@@ -23,6 +23,7 @@ const { id } = Astro.params;
 const detail = harnessDetail(id!)!;
 const { harness: h, scorecard: sc, makerHasLabPage, linkedProducts, lifts, benchmarks: benchRows, peers } = detail;
 
+const protocols = benchmarks.filter((b) => b.referenceHarness?.id === h.id);
 const reports = benchmarks.filter((b) => b.descriptiveHarnesses?.includes(h.id));
 const labResults = harnessReports.get(h.id) ?? [];
 const kindLabel = HARNESS_KIND_LABEL[h.kind] ?? h.kind;
@@ -61,6 +62,7 @@ const fmtSigned = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(
 
 const lede = (() => {
   if (sc.benchmarksCovered === 0) {
+    if (protocols.length) return `${sc.makerName} provides ${h.name} as the reference harness for ${protocols.map((b) => b.name).join(', ')}.`;
     if (labResults.length) return `${sc.makerName} makes ${h.name}. Labs report ${labResults.length} ${labResults.length === 1 ? 'result' : 'results'} using this harness.`;
     if (reports.length) return `${sc.makerName} makes ${h.name}. ${reports.length === 1 ? 'One report includes' : reports.length + ' reports include'} this harness in a comparison.`;
     return `${h.name} is a canonical ${kindLabel.toLowerCase()} from ${sc.makerName} in the Benchmark Almanac harness registry.`;
@@ -100,7 +102,7 @@ const benchCaption = (() => {
 })();
 
 const trail = [{ href: '/harnesses/', label: 'Harnesses' }];
-const metaDescription = (reports.length || labResults.length) && !sc.benchmarksCovered ? lede : `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): evaluated across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} (${sc.entries.toLocaleString('en-US')} entries)${sc.avgLiftVsOther !== null ? `, averaging ${fmtSigned(sc.avgLiftVsOther)} same-model lift` : ''}.`;
+const metaDescription = (protocols.length || reports.length || labResults.length) && !sc.benchmarksCovered ? lede : `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): evaluated across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} (${sc.entries.toLocaleString('en-US')} entries)${sc.avgLiftVsOther !== null ? `, averaging ${fmtSigned(sc.avgLiftVsOther)} same-model lift` : ''}.`;
 ---
 
 <Base
@@ -137,9 +139,10 @@ const metaDescription = (reports.length || labResults.length) && !sc.benchmarksC
           )
         }
         <span>Kind <b>{kindLabel}</b></span>
+        {protocols.length > 0 && <a href="#protocols"><b>{protocols.length}</b> {protocols.length === 1 ? 'benchmark protocol' : 'benchmark protocols'}</a>}
         {reports.length > 0 && <a href="#comparisons"><b>{reports.length}</b> {reports.length === 1 ? 'descriptive comparison' : 'descriptive comparisons'}</a>}
         {labResults.length > 0 && <a href="#lab-results"><b>{labResults.length}</b> {labResults.length === 1 ? 'lab result' : 'lab results'}</a>}
-        {(sc.entries > 0 || (!reports.length && !labResults.length)) && (
+        {(sc.entries > 0 || (!protocols.length && !reports.length && !labResults.length)) && (
           <>
             <span><b>{sc.benchmarksCovered}</b> {sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} {reports.length ? 'with scores' : 'covered'}</span>
             <span><b>{sc.entries.toLocaleString('en-US')}</b> {labResults.length ? 'leaderboard' : 'scored'} {sc.entries === 1 ? 'entry' : 'entries'}</span>
@@ -266,6 +269,23 @@ const metaDescription = (reports.length || labResults.length) && !sc.benchmarksC
       )
     }
 
+    {protocols.length > 0 && (
+      <section id="protocols">
+        <div class="sh">
+          <h2>Reference harness for model evaluations</h2>
+          <p>These benchmarks specify {h.name} as the default setup. Individual runs can use other settings.</p>
+        </div>
+        <ul>
+          {protocols.map((b) => (
+            <li>
+              <a href={`/benchmarks/${b.id}/#reference-harness`}>{b.name}</a>
+              {' · '}<a href={b.referenceHarness!.source}>Source</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {reports.length > 0 && (
       <section id="comparisons">
         <div class="sh">
@@ -320,7 +340,7 @@ const metaDescription = (reports.length || labResults.length) && !sc.benchmarksC
       </section>
     )}
 
-    {(benchRows.length > 0 || (!reports.length && !labResults.length)) && (
+    {(benchRows.length > 0 || (!protocols.length && !reports.length && !labResults.length)) && (
     <section id="benchmarks">
       <div class="sh">
         <h2>{labResults.length ? 'Leaderboard results for' : reports.length ? 'Benchmarks with scores for' : 'Every benchmark evaluated with'} {h.name}</h2>

@@ -10,6 +10,7 @@ import { TABLES, VIEWS } from '../../src/lib/db-schema.ts';
 import {
   DEDICATED_HARNESS_BENCHMARKS,
   buildHarnessIndex,
+  checkReferenceHarness,
   classifyBenchmarkHarnessEval,
   computeAllHarnessEvals,
   computeEvalFrameworksAndMetaBoards,
@@ -321,6 +322,28 @@ test('db-schema exposes harnesses table, harness_evals view and harness columns'
   assert.ok(harnessEvalsView, 'missing harness_evals view in db-schema');
   assert.ok(harnessEvalsView.sql.includes('from benchmarks'));
   assert.ok(harnessEvalsView.sql.includes('left join scores'));
+});
+
+test('reference protocols have evidence and do not create a scored run or comparison', () => {
+  const input = synthInput();
+  const ids = new Set(input.harnesses.filter((h) => h.kind === 'reference').map((h) => h.id));
+  const source = 'https://example.org/protocol';
+  const referenceHarness = { id: 'terminus-2', source };
+  const record = { id: 'protocol', name: 'Protocol', referenceHarness, evidence: [source] };
+  checkReferenceHarness(record, ids);
+  checkReferenceHarness({ id: 'unlinked' }, ids);
+  for (const bad of [null, [], 'terminus-2', {}, { id: 'unknown', source }, { id: 'codex', source }])
+    assert.throws(() => checkReferenceHarness({ ...record, referenceHarness: bad }, ids), /registered reference/);
+  for (const url of ['', 'http://example.org', 'javascript:bad', 'about:blank', 'https://'])
+    assert.throws(() => checkReferenceHarness({ ...record, evidence: [url], referenceHarness: { ...referenceHarness, source: url } }, ids), /source/);
+  assert.throws(() => checkReferenceHarness({ ...record, evidence: [] }, ids), /source/);
+  for (const other of [{ harnessScope: 'agent-harness' }, { productScope: 'product-only' }, { id: 'harness-bench' }])
+    assert.throws(() => checkReferenceHarness({ ...record, ...other }, ids), /evaluate models/);
+  const withRef = { ...input, benchmarks: [...input.benchmarks, record] };
+  assert.deepEqual(computeAllHarnessEvals(withRef), computeAllHarnessEvals(input));
+  assert.deepEqual(computeHarnessScorecard(withRef), computeHarnessScorecard(input));
+  assert.deepEqual(computeSameModelHarnessLifts(withRef), computeSameModelHarnessLifts(input));
+  assert.deepEqual(TABLES.find((t) => t.name === 'reference_harnesses')?.cols.map((c) => c.name), ['benchmark', 'harness_id', 'source']);
 });
 
 test('a descriptive comparison identifies both harnesses without inventing results or paired model lifts', () => {

@@ -66334,6 +66334,31 @@
     "added": "2026-12-07"
   },
   {
+    "id": "managed-agent-tasks-anthropic",
+    "name": "Claude Managed Agents task set",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "expert",
+    "format": "agent-task",
+    "scoring": "model-judged",
+    "access": "private",
+    "metric": "Attempts passing all checks",
+    "description": "Claude Managed Agents runs 79 scripted tasks across eight areas, including memory and coordination between agents. The test supplies the tool responses. Claude Sonnet 4.6 grades each checklist.",
+    "note": "Anthropic ran each task five times per model on October 7, 2026. Haiku 5.5 used medium effort. Each model used its own platform defaults for thinking. Costs cover tokens only.",
+    "evidence": [
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#upgrade-the-model",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs"
+    ],
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "org": "Anthropic",
+    "added": "2026-12-16",
+    "links": {
+      "site": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#upgrade-the-model"
+    }
+  },
+  {
     "id": "claw-eval",
     "name": "Claw-Eval",
     "category": "tool-use",
@@ -87512,6 +87537,37 @@
     "added": "2026-11-01"
   },
   {
+    "id": "customer-support-tickets-anthropic",
+    "name": "Customer support tickets (Anthropic)",
+    "aliases": [
+      "Support-desk prompt-audit evaluation"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "format": "agent-task",
+    "scoring": "verified",
+    "released": "2026-08-08",
+    "access": "private",
+    "metric": "Tickets resolved correctly",
+    "description": "Anthropic tested six system prompts on 44 support tickets. A deterministic grader checked the decisions. The prompts included conflicting refund rules and extra verification steps.",
+    "note": "The prompt audit compares two generations of the Opus and Sonnet models. A separate prompt search used 30 tickets for development and reserved 14 for testing.",
+    "evidence": [
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#audit-prompts-against-the-current-model",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs",
+      "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "https://claude.dev/blog/automating-eval-design-and-hillclimbing/"
+    ],
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "org": "Anthropic",
+    "added": "2026-12-16",
+    "links": {
+      "site": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#audit-prompts-against-the-current-model"
+    }
+  },
+  {
     "id": "cutcraft-benchmark",
     "name": "CutCraft Benchmark",
     "aliases": [
@@ -91233,6 +91289,34 @@
     "added": "2026-11-19"
   },
   {
+    "id": "data-file-questions-anthropic",
+    "name": "Data-file questions (Anthropic)",
+    "aliases": [
+      "Data-file question set (Anthropic)"
+    ],
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "university",
+    "format": "short-answer",
+    "scoring": "verified",
+    "access": "unknown",
+    "metric": "Exact answer accuracy",
+    "description": "Anthropic asked 25 questions about 1,862 public sales records. The questions require sums, filtered counts and group totals. A grader checks answers against results from pandas.",
+    "note": "Anthropic ran each setup three times with thinking and prompt caching off. The chart rounds the in-prompt result to seven answers. Reference 15 gives 26.7% across the three runs.",
+    "evidence": [
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#keep-data-files-out-of-the-prompt",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs"
+    ],
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "org": "Anthropic",
+    "added": "2026-12-16",
+    "links": {
+      "site": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#keep-data-files-out-of-the-prompt"
+    }
+  },
+  {
     "id": "dataambigbench",
     "name": "DataAmbigBench",
     "category": "knowledge-qa",
@@ -93267,12 +93351,17 @@
       "https://github.com/atlanai/decision-bench/blob/main/CITATION.cff",
       "https://github.com/atlanai/decision-bench/blob/main/data/SOURCES.md",
       "https://github.com/atlanai/decision-bench/blob/main/docs/viewer-scoring.md",
-      "https://decisionbench.ai/protocol.txt"
+      "https://decisionbench.ai/protocol.txt",
+      "https://decisionbench.ai/viewer.json"
     ],
     "added": "2026-12-16",
     "unit": "%",
     "better": "higher",
-    "confidence": "verified"
+    "confidence": "verified",
+    "referenceHarness": {
+      "id": "decision-bench-atlan-0-3-0",
+      "source": "https://decisionbench.ai/viewer.json"
+    }
   },
   {
     "id": "decision-index",
@@ -94178,6 +94267,35 @@
       "https://jack-clark.net/2018/05/29/import-ai-96-seeing-heartbeats-with-deepphys-better-synthetic-images-via-sagan-and-spotting-pedestrians-via-a-trans-european-dataset/"
     ],
     "added": "2026-12-07"
+  },
+  {
+    "id": "deepgram-nova-3-speech-evaluation",
+    "name": "Deepgram Nova-3 speech evaluation",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Deepgram compared streaming and prerecorded transcription on 2,703 audio files covering 81.69 hours. Separate tests measured multilingual preferences and recognition of key terms.",
+    "org": "Deepgram",
+    "released": "2025-02",
+    "links": {
+      "site": "https://deepgram.com/blog/introducing-nova-3-speech-to-text-api"
+    },
+    "access": "unknown",
+    "note": "Deepgram reports median word error rates for each mode. Its February 2025 release gives no download link for the audio. The price comparison quotes streaming rates at launch.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://deepgram.com/blog/introducing-nova-3-speech-to-text-api",
+      "https://cdn.sanity.io/images/zf5tfwjf/production/c4bd62c88842941887e8a8fadafb0ffc31c716e2-2092x1776.png?q=75&auto=format&w=3840&fit=max",
+      "https://cdn.sanity.io/images/zf5tfwjf/production/1370bc74108075571fd48cdbc56b997e9e7ead43-1652x1260.png?q=75&auto=format&w=3840&fit=max",
+      "https://cdn.sanity.io/images/zf5tfwjf/production/3a078846a6d3eae53c940910d4993ecea237c912-3124x1776.png?q=75&auto=format&w=3840&fit=max",
+      "https://cdn.sanity.io/images/zf5tfwjf/production/6e5d39084814c200e2afd10b11707e2df6799510-3124x1776.png?q=75&auto=format&w=3840&fit=max",
+      "https://cdn.sanity.io/images/zf5tfwjf/production/19a541daca9511d74c10c4ff2654ad2db3088cdc-2614x1776.png?q=75&auto=format&w=3840&fit=max"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "deepgram-voice-ai-benchmarks",
@@ -136606,6 +136724,36 @@
     "metric": "Computational accuracy across 2,400 translations"
   },
   {
+    "id": "g2-cx-ai-agent-evaluations",
+    "name": "G2 Customer Experience AI Agent Evaluations",
+    "aliases": [
+      "G2 CX AI Agent Evaluations"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Customer support products chat with simulated buyers in a software marketplace. They use 38 business tools to complete 50 tasks under a shared policy.",
+    "org": "G2",
+    "links": {
+      "site": "https://ai.g2.com/evaluations/categories/customer-experience/methodology",
+      "leaderboard": "https://ai.g2.com/evaluations/categories/customer-experience?metric=all&view=leaderboard"
+    },
+    "access": "private",
+    "note": "G2 averages task points over comparable runs, with 250 available points. It checks the final system state and reports model judgments of response quality separately. This test uses text chat.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://ai.g2.com/evaluations/categories/customer-experience/methodology",
+      "https://ai.g2.com/build-notes/elevenlabs-tops-g2-s-cx-ai-agent-leaderboard",
+      "https://ai.g2.com/evaluations/categories/customer-experience?metric=all&view=leaderboard"
+    ],
+    "added": "2026-12-16",
+    "productScope": "product-only"
+  },
+  {
     "id": "g2-voice-ai-agent-platform-evaluations",
     "name": "G2 Voice AI Agent Platform Evaluations",
     "aliases": [
@@ -173213,6 +173361,32 @@
       "https://huggingface.co/datasets/isosci/isosci"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "issue-triage-anthropic",
+    "name": "Issue triage (Anthropic)",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "university",
+    "format": "agent-task",
+    "scoring": "verified",
+    "access": "unknown",
+    "metric": "Correct issue labels",
+    "description": "An agent classifies 20 real bug reports with screenshots from a public repository. Anthropic checks its choices against labels that people assigned to the reports.",
+    "note": "Claude Sonnet 5 gave answers in three formats. Anthropic found that run-to-run variation could explain the differences in accuracy. The costs and output token counts cover all 20 issues.",
+    "evidence": [
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#set-budgets-and-output-caps",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#trim-input-and-context-tokens",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs"
+    ],
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "org": "Anthropic",
+    "added": "2026-12-16",
+    "links": {
+      "site": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#set-budgets-and-output-caps"
+    }
   },
   {
     "id": "issuebench-writing-bias",
@@ -225367,24 +225541,30 @@
     "category": "economic-work",
     "subcategory": "work-company",
     "level": "expert",
-    "scoring": "verified",
+    "scoring": "model-judged",
     "format": "short-answer",
-    "description": "Enterprise agents answer 1,613 questions over workplace documents, chats and figures that change over time. They must resolve conflicting versions and say when evidence is not enough.",
+    "description": "Models answer 1,613 questions about 30 simulated workplaces. They must reconcile conflicting documents, messages and images and recognize when the records lack an answer.",
     "org": "MLV Lab (mlvlab)",
     "released": "2026-10",
     "links": {
       "paper": "https://arxiv.org/abs/2610.27911",
       "repo": "https://github.com/mlvlab/MMEnterprise-Bench",
-      "site": "https://mlvlab.github.io/MMEnterprise-Bench/"
+      "site": "https://mlvlab.github.io/MMEnterprise-Bench/",
+      "leaderboard": "https://huggingface.co/spaces/MMEnterprise-Bench/leaderboard",
+      "dataset": "https://huggingface.co/datasets/MMEnterprise-Bench/MMEnterprise-Bench"
     },
     "access": "public",
-    "note": "It had 32 Hugging Face paper upvotes and 16 GitHub stars.",
+    "note": "The authors compare two Qwen3-VL retrievers with 10, 50 or 100 records per question. GPT-5.6 Luna grades the answers. Missing predictions and inputs over the context limit count as incorrect.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/papers/2610.27911",
-      "https://arxiv.org/abs/2610.27911"
+      "https://arxiv.org/abs/2610.27911",
+      "https://huggingface.co/spaces/MMEnterprise-Bench/leaderboard",
+      "https://huggingface.co/datasets/MMEnterprise-Bench/MMEnterprise-Bench",
+      "https://huggingface.co/datasets/MMEnterprise-Bench/baselines",
+      "https://github.com/mlvlab/MMEnterprise-Bench/blob/main/EVALUATION.md"
     ],
     "added": "2026-11-01"
   },
@@ -248340,7 +248520,11 @@
     "added": "2026-12-16",
     "unit": "%",
     "better": "higher",
-    "confidence": "verified"
+    "confidence": "verified",
+    "referenceHarness": {
+      "id": "octavius-workforce-agents",
+      "source": "https://octavius.ai/benchmarks"
+    }
   },
   {
     "id": "octobench",
@@ -268377,6 +268561,35 @@
       "https://app.primeintellect.ai/dashboard/environments/oso/pico-dsl-v0/evals"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "picovoice-speech-to-text-benchmark",
+    "name": "Picovoice Speech-to-Text Benchmark",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Speech recognition engines transcribe recordings in nine languages. Picovoice reports word or character errors by language and tests punctuation separately for streaming engines.",
+    "org": "Picovoice",
+    "released": "2018-08",
+    "links": {
+      "repo": "https://github.com/Picovoice/speech-to-text-benchmark",
+      "leaderboard": "https://github.com/Picovoice/speech-to-text-benchmark#results"
+    },
+    "access": "public",
+    "note": "The English tests also measure processing time, model size, memory use and the delay before a word appears. Each language and mode has its own comparison. The framework is public. Datasets and engines have separate access requirements.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L401",
+      "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/engine.py",
+      "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/results.py",
+      "https://github.com/Picovoice/speech-to-text-benchmark/blob/e808d53df2f8b315701b8d402db7fcb9206c2509/README.md#L169",
+      "https://github.com/Picovoice/speech-to-text-benchmark/commit/e808d53df2f8b315701b8d402db7fcb9206c2509"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "picq",

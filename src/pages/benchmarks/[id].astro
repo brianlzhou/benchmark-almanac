@@ -95,6 +95,7 @@ const measureSection = launchRows.some(({ result }) => result.measure && result.
 const launch = launchOf(b.id);
 const epochReview = epochReviewOf(b.id);
 const harnessEval = harnessEvalById(b.id);
+const referenceHarness = b.referenceHarness && harnessById.get(b.referenceHarness.id);
 const productEval = productEvalById(b.id);
 const gymLink = gymForBenchmark(b.id);
 const issues = issuesByBenchmark.get(b.id) ?? [];
@@ -699,6 +700,15 @@ const cite = {
                 <dt>Harnesses</dt>
                 <dd>
                   <a class="mk" href="/harnesses/">{harnessEval.distinctHarnesses > 0 ? `${harnessEval.distinctHarnesses} ${harnessEval.distinctHarnesses === 1 ? 'harness' : 'harnesses'} compared` : 'Dedicated harness evaluation'}</a>{harnessEval.maxCanonicalSpread !== null && harnessEval.maxCanonicalSpread >= 1 ? <span class="muted">, up to {Math.round(harnessEval.maxCanonicalSpread * 10) / 10} pp same-model spread</span> : harnessEval.maxSameModelSpread !== null && harnessEval.maxSameModelSpread >= 1 ? <span class="muted">, up to {Math.round(harnessEval.maxSameModelSpread * 10) / 10} pp same-model spread</span> : null}
+                </dd>
+              </div>
+            )}
+            {referenceHarness && b.referenceHarness && (
+              <div id="reference-harness">
+                <dt>Reference harness</dt>
+                <dd>
+                  <a href={`/harnesses/${referenceHarness.id}/#protocols`}>{referenceHarness.name}</a>
+                  {' · '}<a class="muted" href={b.referenceHarness.source}>Source</a>
                 </dd>
               </div>
             )}

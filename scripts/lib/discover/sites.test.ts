@@ -331,3 +331,27 @@ test('review directories, localized copies and developer guides leave room for o
     'https://dubovskylabs.com/sk/new-benchmark/', 'https://other.example/benchmarks/reviews',
   ]) assert.ok(pageRank(url) > 0, url);
 });
+
+test('reviewed result articles leave audit evidence and allow other launches', () => {
+  const reviewed = [
+    ["https://ai.g2.com/build-notes/elevenlabs-tops-g2-s-cx-ai-agent-leaderboard", "ElevenLabs Tops G2's CX AI Agent Leaderboard"],
+    ["https://www.glean.com/blog/2025-search-tool-benchmark-key-metrics-to-evaluate-accuracy-and-speed", "Enterprise search tool benchmark: metrics and test datasets"],
+    ["https://deepgram.com/blog/speech-to-text-benchmarks", "Speech-to-text API benchmarks: Accuracy, speed, and cost compared"],
+    ["https://www.dualentry.com/blog/qwen4-max-falls-short-of-top-accounting-ai-rankings", "Qwen4-Max Falls Short of Top Accounting AI Rankings"],
+  ];
+  const copy = 'We evaluated the benchmark on 100 tasks. This audit found a scoring error.';
+  for (const [url, title] of reviewed) {
+    const page = '<title>' + title + '</title><main>' + copy + '</main>';
+    const article = pageFinds(page, url + '/?utm_source=feed');
+    assert.deepEqual(article.names, []);
+    assert.equal(article.introduced, false);
+    assert.equal(article.title, title);
+    assert.ok(article.text.includes('scoring error'));
+    const launch = '<title>NewSpeechBench</title><main>Today we are releasing NewSpeechBench, a benchmark of audio models.</main>';
+    assert.deepEqual(pageFinds(launch, url).names, ['NewSpeechBench']);
+  }
+  const guide = '<title>' + reviewed[2][1] + ' | Deepgram</title><main>' + copy + '</main>';
+  assert.deepEqual(pageFinds(guide, reviewed[2][0]).names, []);
+  assert.ok(pageFinds(guide, reviewed[2][0] + '-new').names.length);
+  assert.ok(pageFinds(guide, reviewed[2][0].replace('deepgram.com', 'example.org')).names.length);
+});
