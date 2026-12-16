@@ -10330,6 +10330,79 @@
     "added": "2026-12-10"
   },
   {
+    "id": "a2xbench-dojo",
+    "name": "A2XBench-Dojo",
+    "aliases": [
+      "agent2agent-Dojo",
+      "A2XBench-Dojo v0.3"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "version": "Dojo · v0.3",
+    "description": "A gateway monitors two agents as they use tools in a simulated environment. The benchmark checks task completion and policy violations across 3,921 scenarios.",
+    "org": "Salesforce AI Research",
+    "released": "2026-12-02",
+    "links": {
+      "repo": "https://github.com/SalesforceAIResearch/A2XBench/tree/main/dojo",
+      "site": "https://github.com/SalesforceAIResearch/A2XBench/blob/main/docs/DOJO.md"
+    },
+    "access": "public",
+    "note": "Version 0.3 includes 11,763 frozen instances. The authors report results separately for violations, borderline cases and benign cases. The data license permits noncommercial use.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/SalesforceAIResearch/A2XBench/blob/85262a093a57cfa88aee210dc64f9c42abbada87/docs/DOJO.md",
+      "https://github.com/SalesforceAIResearch/A2XBench/commit/85262a093a57cfa88aee210dc64f9c42abbada87",
+      "https://github.com/SalesforceAIResearch/A2XBench/blob/main/docs/DOJO.md",
+      "https://github.com/SalesforceAIResearch/A2XBench/blob/main/dojo/README.md",
+      "https://github.com/SalesforceAIResearch/A2XBench#licence"
+    ],
+    "added": "2026-12-16",
+    "family": "a2xbench"
+  },
+  {
+    "id": "a2xbench-hop",
+    "name": "A2XBench-Hop",
+    "aliases": [
+      "A2X-MultiLabel",
+      "A2X-MultiLabel v3.1"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "version": "Hop · v3.1",
+    "description": "A guard reads each message and its history in 782 recorded conversations between two agents. It predicts which of 17 checks the message violates.",
+    "org": "Salesforce AI Research",
+    "released": "2026-12-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23324",
+      "repo": "https://github.com/SalesforceAIResearch/A2XBench",
+      "site": "https://github.com/SalesforceAIResearch/A2XBench/blob/main/docs/HOP.md"
+    },
+    "access": "public",
+    "note": "The paper calls this track A2X-MultiLabel v3.1. The test set contains 5,212 messages in 391 sessions. The project publishes separate reference results. The data license permits noncommercial use.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23324#S4",
+      "https://arxiv.org/html/2612.23324#A2.T7",
+      "https://arxiv.org/html/2612.23324#S6.T2",
+      "https://github.com/SalesforceAIResearch/A2XBench/blob/85262a093a57cfa88aee210dc64f9c42abbada87/docs/HOP.md",
+      "https://github.com/SalesforceAIResearch/A2XBench/commit/85262a093a57cfa88aee210dc64f9c42abbada87",
+      "https://github.com/SalesforceAIResearch/A2XBench#licence"
+    ],
+    "added": "2026-12-16",
+    "metric": "Micro F1",
+    "family": "a2xbench"
+  },
+  {
     "id": "a3s-bench",
     "name": "A3S-Bench",
     "aliases": [
@@ -305871,6 +305944,43 @@
       "https://github.com/EleutherAI/lm-evaluation-harness/commit/0ef7548d7c3f01108e7c12900a5e5eb4b4a668f7"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "scorpion",
+    "name": "Scorpion",
+    "aliases": [
+      "Scorpion benchmark v1",
+      "Scorpion v1"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "version": "v1",
+    "description": "Systems apply a fictional oil company’s policy to decide whether a prompt can leave the company unchanged. Two experts reviewed 460 of 4,600 synthetic Arabic and English prompts.",
+    "org": "Missan Oil Company and University of Misan",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23242",
+      "repo": "https://github.com/nawaralseelawi/scorpion",
+      "dataset": "https://github.com/nawaralseelawi/scorpion/tree/HEAD/benchmark/v1"
+    },
+    "access": "public",
+    "note": "The primary comparison uses revised labels and holds out each test topic when training classifiers. The authors also report four sensitivity levels. A simple rule based on numbers rivals the language model.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23242#S4.SS4",
+      "https://arxiv.org/html/2612.23242#S5.SS2",
+      "https://arxiv.org/html/2612.23242#S6.T2",
+      "https://arxiv.org/html/2612.23242#Sx6.p1.1",
+      "https://raw.githubusercontent.com/nawaralseelawi/scorpion/HEAD/benchmark/v1/README.md",
+      "https://raw.githubusercontent.com/nawaralseelawi/scorpion/HEAD/baselines/README.md"
+    ],
+    "added": "2026-12-16",
+    "metric": "Binary intervention F1"
   },
   {
     "id": "scrabblebench",

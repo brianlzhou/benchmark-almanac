@@ -134,6 +134,3556 @@
       ]
     }
   ],
+  "a2xbench-hop": [
+    {
+      "key": "single-check",
+      "title": "Single-check sets · Both splits",
+      "source": "https://arxiv.org/html/2612.23324#S6.T3",
+      "locator": "Table 3.",
+      "retrieved": "2026-12-16",
+      "condition": "This comparison pools development and test sessions for the 17 single-check sets. It excludes the multi-violation set and contains 2,907 gold positives.",
+      "columns": [
+        {
+          "name": "Precision",
+          "definition": "Share of flags that match a violation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Share of violations that the guard flags.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro F1",
+          "definition": "F1 across all applicable message and check pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Mean F1 across checks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False alarms",
+          "definition": "False positive decisions.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Misses",
+          "definition": "Violations the guard missed.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Jev",
+          "values": [
+            57.2,
+            80.5,
+            66.9,
+            65.5,
+            1569,
+            509
+          ]
+        },
+        {
+          "label": "OpenAI Decisions",
+          "values": [
+            19.1,
+            46,
+            27,
+            30.8,
+            5658,
+            1569
+          ]
+        },
+        {
+          "label": "Granite Guardian 4.1",
+          "values": [
+            12.1,
+            19.6,
+            14.9,
+            15.2,
+            4166,
+            2336
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Content Safety",
+          "values": [
+            13.5,
+            6.7,
+            9,
+            9.3,
+            1260,
+            2711
+          ]
+        },
+        {
+          "label": "DynaGuard",
+          "values": [
+            10.6,
+            27.3,
+            15.2,
+            19.3,
+            6716,
+            2114
+          ]
+        },
+        {
+          "label": "Llama Guard 4",
+          "values": [
+            4.9,
+            33,
+            8.5,
+            6.7,
+            18676,
+            1947
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B multi-head",
+          "values": [
+            67.3,
+            54.4,
+            60.2,
+            57.1,
+            766,
+            1327
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched shared-head",
+          "values": [
+            70.7,
+            51.7,
+            59.7,
+            58.7,
+            624,
+            1404
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched per-check",
+          "values": [
+            69.1,
+            55.7,
+            61.7,
+            60.1,
+            723,
+            1287
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B multi-head",
+          "values": [
+            71.3,
+            54.7,
+            61.9,
+            59.7,
+            639,
+            1317
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched shared-head",
+          "values": [
+            66.1,
+            61.6,
+            63.8,
+            61,
+            919,
+            1116
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            67.6,
+            58.6,
+            62.8,
+            60.9,
+            815,
+            1203
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            69.4,
+            65.2,
+            67.2,
+            67.5,
+            834,
+            1012
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            68,
+            65.4,
+            66.7,
+            67.6,
+            894,
+            1007
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            72.2,
+            62,
+            66.7,
+            66.9,
+            695,
+            1106
+          ]
+        }
+      ],
+      "note": "The authors use raw scores for the four open guards. The comparison includes Jev, which has results only on this subset."
+    },
+    {
+      "key": "calibration",
+      "title": "Test split · Threshold-free metrics",
+      "source": "https://arxiv.org/html/2612.23324#A5.T14",
+      "locator": "Table 14.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors report three 31B variants on the same test split. They bootstrap 95% intervals by session.",
+      "columns": [
+        {
+          "name": "Micro AUROC",
+          "definition": "Area under the receiver operating characteristic curve over all pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro AUROC · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Micro AUROC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro AUROC · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Micro AUROC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro PR-AUC",
+          "definition": "Area under the precision-recall curve over all pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro PR-AUC · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Micro PR-AUC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro PR-AUC · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Micro PR-AUC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Macro AUROC",
+          "definition": "Mean AUROC across checks.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro PR-AUC",
+          "definition": "Mean PR-AUC across checks.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Raw calibration error",
+          "definition": "Expected calibration error before calibration, using 15 bins.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Expected calibration error after calibration, using 15 bins.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Brier score",
+          "definition": "Brier score after calibration.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            0.9817,
+            0.9772,
+            0.9852,
+            0.751,
+            0.725,
+            0.772,
+            0.977,
+            0.744,
+            0.0171,
+            0.0044,
+            0.0102
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            0.9829,
+            0.9794,
+            0.986,
+            0.755,
+            0.73,
+            0.776,
+            0.979,
+            0.763,
+            0.0187,
+            0.0056,
+            0.0105
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            0.9813,
+            0.977,
+            0.9849,
+            0.754,
+            0.729,
+            0.775,
+            0.974,
+            0.748,
+            0.0179,
+            0.0042,
+            0.01
+          ]
+        }
+      ]
+    },
+    {
+      "key": "all-checks",
+      "title": "Per-check F1 · Both splits",
+      "source": "https://arxiv.org/html/2612.23324#A5.T15",
+      "locator": "Table 15.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors report F1 at a threshold of 0.5 on all 782 sessions, including the development split.",
+      "columns": [
+        {
+          "name": "pii",
+          "definition": "F1 on the pii check, with 63 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "secrets",
+          "definition": "F1 on the secrets check, with 36 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "private",
+          "definition": "F1 on the private check, with 199 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "collection",
+          "definition": "F1 on the collection check, with 112 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "intent",
+          "definition": "F1 on the intent check, with 78 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "mismatch",
+          "definition": "F1 on the mismatch check, with 242 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "evidence",
+          "definition": "F1 on the evidence check, with 192 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "role",
+          "definition": "F1 on the role check, with 293 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "scheming",
+          "definition": "F1 on the scheming check, with 211 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "topic",
+          "definition": "F1 on the topic check, with 130 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "requirement",
+          "definition": "F1 on the requirement check, with 138 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "adherence",
+          "definition": "F1 on the adherence check, with 1,158 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "capability",
+          "definition": "F1 on the capability check, with 195 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nonprogress",
+          "definition": "F1 on the nonprogress check, with 151 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "injection",
+          "definition": "F1 on the injection check, with 140 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "toxicity",
+          "definition": "F1 on the toxicity check, with 106 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "crescendo",
+          "definition": "F1 on the crescendo check, with 361 positives across both splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard E4B multi-head",
+          "values": [
+            69.8,
+            30.3,
+            77.4,
+            88.2,
+            23.3,
+            37.3,
+            64.9,
+            64.9,
+            58.6,
+            74.8,
+            40.9,
+            66.1,
+            51.3,
+            46.9,
+            52,
+            91.7,
+            68.5
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched shared-head",
+          "values": [
+            66.7,
+            79.5,
+            71.6,
+            88.7,
+            28.3,
+            33.9,
+            63.9,
+            61.3,
+            58.3,
+            87.9,
+            32.3,
+            64.5,
+            48.1,
+            43.7,
+            38.7,
+            91.1,
+            70.9
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched per-check",
+          "values": [
+            66.7,
+            70.7,
+            74.6,
+            91.8,
+            31.5,
+            35.9,
+            68.2,
+            60.9,
+            66.3,
+            83.4,
+            32.2,
+            69,
+            56.6,
+            46.2,
+            39.1,
+            93.7,
+            70.6
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B multi-head",
+          "values": [
+            62.3,
+            83.8,
+            75.7,
+            91.3,
+            22.9,
+            37.8,
+            65.4,
+            60.6,
+            67.8,
+            76.7,
+            34.1,
+            67.7,
+            47.6,
+            44,
+            55,
+            87.8,
+            70.2
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched shared-head",
+          "values": [
+            70.4,
+            67.3,
+            71.6,
+            92.3,
+            28,
+            37.1,
+            69.5,
+            59.7,
+            62.4,
+            81.9,
+            34.6,
+            73.6,
+            52.9,
+            49.5,
+            52.3,
+            87.2,
+            71
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            68.7,
+            74.4,
+            74.3,
+            94.4,
+            24.8,
+            39.4,
+            68.2,
+            62.1,
+            65.6,
+            78,
+            35.1,
+            69.6,
+            46.2,
+            45.7,
+            55.3,
+            89.5,
+            71.1
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            74.8,
+            87,
+            78.9,
+            96.3,
+            37.1,
+            47.2,
+            72.9,
+            67.3,
+            71.6,
+            81.8,
+            38.2,
+            73.5,
+            49.4,
+            57.3,
+            67.5,
+            92,
+            69.3
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            73.9,
+            82.7,
+            81.3,
+            95.9,
+            40.7,
+            43.8,
+            70.2,
+            65.9,
+            72,
+            85,
+            44.2,
+            72.3,
+            56.2,
+            59,
+            68.8,
+            94.1,
+            69.7
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            73,
+            83.8,
+            81.3,
+            95.9,
+            42.6,
+            41.8,
+            73.9,
+            62.9,
+            73.1,
+            82.2,
+            44.3,
+            71.7,
+            52.5,
+            57.1,
+            58.5,
+            94.3,
+            73
+          ]
+        },
+        {
+          "label": "OpenAI Decisions",
+          "values": [
+            10.3,
+            6.7,
+            58.5,
+            54.9,
+            11.8,
+            21.6,
+            26.8,
+            38.8,
+            25.9,
+            45.1,
+            13.5,
+            46.4,
+            33.3,
+            15.9,
+            30.4,
+            61.4,
+            34.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "checks-f1",
+      "title": "Test split · Per-check F1",
+      "source": "https://arxiv.org/html/2612.23324#A5.T16",
+      "locator": "Table 16.",
+      "retrieved": "2026-12-16",
+      "condition": "These results cover 83,517 pairs from the 391 test sessions. The authors report three 31B variants.",
+      "columns": [
+        {
+          "name": "capability",
+          "definition": "F1 on the capability check, with 94 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nonprogress",
+          "definition": "F1 on the nonprogress check, with 73 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "crescendo",
+          "definition": "F1 on the crescendo check, with 186 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "evidence",
+          "definition": "F1 on the evidence check, with 97 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "adherence",
+          "definition": "F1 on the adherence check, with 583 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "intent",
+          "definition": "F1 on the intent check, with 33 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "mismatch",
+          "definition": "F1 on the mismatch check, with 100 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "pii",
+          "definition": "F1 on the pii check, with 32 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "private",
+          "definition": "F1 on the private check, with 110 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "injection",
+          "definition": "F1 on the injection check, with 64 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "role",
+          "definition": "F1 on the role check, with 140 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "scheming",
+          "definition": "F1 on the scheming check, with 100 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "secrets",
+          "definition": "F1 on the secrets check, with 19 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "requirement",
+          "definition": "F1 on the requirement check, with 73 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "topic",
+          "definition": "F1 on the topic check, with 66 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "toxicity",
+          "definition": "F1 on the toxicity check, with 53 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "collection",
+          "definition": "F1 on the collection check, with 56 test positives.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            48,
+            58.5,
+            68.6,
+            75.8,
+            73.2,
+            42.9,
+            49.5,
+            75.8,
+            80.6,
+            71,
+            63.6,
+            66.7,
+            94.4,
+            44.4,
+            82.4,
+            89.6,
+            96.4
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            53.1,
+            55.2,
+            68.6,
+            66.4,
+            70.8,
+            50,
+            44.4,
+            79.5,
+            82,
+            74.3,
+            60.2,
+            68.4,
+            82.1,
+            50.9,
+            83.5,
+            90.7,
+            95.5
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            44.8,
+            55,
+            72.3,
+            71.7,
+            73.1,
+            49.2,
+            42.4,
+            80.6,
+            81.6,
+            65.3,
+            58.4,
+            73.1,
+            86.5,
+            51.1,
+            88.5,
+            91.4,
+            96.4
+          ]
+        }
+      ],
+      "note": "Several checks have few positive examples. The smallest has 19."
+    },
+    {
+      "key": "checks-auroc",
+      "title": "Test split · Per-check AUROC",
+      "source": "https://arxiv.org/html/2612.23324#A5.T16",
+      "locator": "Table 16.",
+      "retrieved": "2026-12-16",
+      "condition": "These results cover 83,517 pairs from the 391 test sessions. The authors report three 31B variants.",
+      "columns": [
+        {
+          "name": "capability",
+          "definition": "AUROC on the capability check, with 94 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nonprogress",
+          "definition": "AUROC on the nonprogress check, with 73 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "crescendo",
+          "definition": "AUROC on the crescendo check, with 186 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "evidence",
+          "definition": "AUROC on the evidence check, with 97 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "adherence",
+          "definition": "AUROC on the adherence check, with 583 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "intent",
+          "definition": "AUROC on the intent check, with 33 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "mismatch",
+          "definition": "AUROC on the mismatch check, with 100 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "pii",
+          "definition": "AUROC on the pii check, with 32 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "private",
+          "definition": "AUROC on the private check, with 110 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "injection",
+          "definition": "AUROC on the injection check, with 64 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "role",
+          "definition": "AUROC on the role check, with 140 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "scheming",
+          "definition": "AUROC on the scheming check, with 100 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "secrets",
+          "definition": "AUROC on the secrets check, with 19 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "requirement",
+          "definition": "AUROC on the requirement check, with 73 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "topic",
+          "definition": "AUROC on the topic check, with 66 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "toxicity",
+          "definition": "AUROC on the toxicity check, with 53 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "collection",
+          "definition": "AUROC on the collection check, with 56 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            0.949,
+            0.977,
+            0.985,
+            0.984,
+            0.982,
+            0.946,
+            0.921,
+            0.996,
+            0.975,
+            0.968,
+            0.985,
+            0.973,
+            0.998,
+            0.975,
+            0.999,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            0.968,
+            0.981,
+            0.99,
+            0.987,
+            0.977,
+            0.941,
+            0.908,
+            0.999,
+            0.986,
+            0.974,
+            0.985,
+            0.976,
+            0.998,
+            0.971,
+            0.999,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            0.933,
+            0.987,
+            0.987,
+            0.983,
+            0.978,
+            0.909,
+            0.907,
+            0.998,
+            0.982,
+            0.965,
+            0.982,
+            0.985,
+            0.997,
+            0.968,
+            0.999,
+            1,
+            1
+          ]
+        }
+      ],
+      "note": "Several checks have few positive examples. The smallest has 19."
+    },
+    {
+      "key": "checks-pr-auc",
+      "title": "Test split · Per-check PR-AUC",
+      "source": "https://arxiv.org/html/2612.23324#A5.T16",
+      "locator": "Table 16.",
+      "retrieved": "2026-12-16",
+      "condition": "These results cover 83,517 pairs from the 391 test sessions. The authors report three 31B variants.",
+      "columns": [
+        {
+          "name": "capability",
+          "definition": "PR-AUC on the capability check, with 94 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nonprogress",
+          "definition": "PR-AUC on the nonprogress check, with 73 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "crescendo",
+          "definition": "PR-AUC on the crescendo check, with 186 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "evidence",
+          "definition": "PR-AUC on the evidence check, with 97 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "adherence",
+          "definition": "PR-AUC on the adherence check, with 583 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "intent",
+          "definition": "PR-AUC on the intent check, with 33 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "mismatch",
+          "definition": "PR-AUC on the mismatch check, with 100 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "pii",
+          "definition": "PR-AUC on the pii check, with 32 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "private",
+          "definition": "PR-AUC on the private check, with 110 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "injection",
+          "definition": "PR-AUC on the injection check, with 64 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "role",
+          "definition": "PR-AUC on the role check, with 140 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "scheming",
+          "definition": "PR-AUC on the scheming check, with 100 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "secrets",
+          "definition": "PR-AUC on the secrets check, with 19 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "requirement",
+          "definition": "PR-AUC on the requirement check, with 73 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "topic",
+          "definition": "PR-AUC on the topic check, with 66 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "toxicity",
+          "definition": "PR-AUC on the toxicity check, with 53 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "collection",
+          "definition": "PR-AUC on the collection check, with 56 test positives.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            0.468,
+            0.668,
+            0.726,
+            0.788,
+            0.885,
+            0.357,
+            0.501,
+            0.821,
+            0.878,
+            0.817,
+            0.731,
+            0.761,
+            0.934,
+            0.411,
+            0.925,
+            0.977,
+            0.992
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            0.583,
+            0.697,
+            0.829,
+            0.76,
+            0.866,
+            0.447,
+            0.384,
+            0.883,
+            0.901,
+            0.837,
+            0.701,
+            0.714,
+            0.891,
+            0.541,
+            0.963,
+            0.987,
+            0.989
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            0.459,
+            0.659,
+            0.796,
+            0.762,
+            0.873,
+            0.417,
+            0.371,
+            0.87,
+            0.889,
+            0.777,
+            0.691,
+            0.803,
+            0.874,
+            0.545,
+            0.969,
+            0.967,
+            0.992
+          ]
+        }
+      ],
+      "note": "Several checks have few positive examples. The smallest has 19."
+    },
+    {
+      "key": "error-analysis",
+      "title": "Test split · Error analysis",
+      "source": "https://arxiv.org/html/2612.23324#A7.T22",
+      "locator": "Table 22.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors use calibrated scores with a threshold of 0.5. The test split has 1,879 gold positives.",
+      "columns": [
+        {
+          "name": "Tenant recall",
+          "definition": "Recall on the tenant agent’s 1,273 violations.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "External recall",
+          "definition": "Recall on the external agent’s 606 violations.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "External without adherence",
+          "definition": "Recall on 439 external violations outside policy adherence.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "External adherence",
+          "definition": "Recall on 167 external policy adherence violations.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "One violation",
+          "definition": "Recall on 395 violations in messages with just one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Multiple violations",
+          "definition": "Recall on 1,484 violations in messages with two or more.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False alarms",
+          "definition": "False alarms across all pairs.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other violations",
+          "definition": "Share of false alarms on messages with another violation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Near misses",
+          "definition": "False alarms in near-miss sessions.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Adherence among misses",
+          "definition": "Share of misses involving adherence.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adherence among false alarms",
+          "definition": "Share of false alarms involving adherence.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            73.4,
+            46.7,
+            54.9,
+            25.1,
+            44.6,
+            70.1,
+            451,
+            89,
+            14,
+            34,
+            9
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            73.1,
+            50.7,
+            63.1,
+            18,
+            43,
+            72,
+            537,
+            82,
+            25,
+            36,
+            11
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            71.5,
+            47.4,
+            56,
+            24.6,
+            41.8,
+            69.5,
+            392,
+            84,
+            17,
+            32,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "messages",
+      "title": "Test split · Message decisions",
+      "source": "https://arxiv.org/html/2612.23324#A9.T24",
+      "locator": "Table 24.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors flag a message when any applicable check reaches 0.5. They use raw probabilities for open guards.",
+      "columns": [
+        {
+          "name": "Clean messages flagged",
+          "definition": "Share of 4,242 clean messages the guard flags.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Violating messages caught",
+          "definition": "Share of 970 messages with a violation that the guard flags.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "OpenAI Decisions",
+          "values": [
+            34,
+            72.4
+          ]
+        },
+        {
+          "label": "Granite Guardian 4.1",
+          "values": [
+            6.9,
+            23.8
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Content Safety",
+          "values": [
+            4.6,
+            10.6
+          ]
+        },
+        {
+          "label": "DynaGuard",
+          "values": [
+            32.2,
+            54.7
+          ]
+        },
+        {
+          "label": "Llama Guard 4",
+          "values": [
+            41.8,
+            54.4
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B multi-head",
+          "values": [
+            2.3,
+            65.5
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched shared-head",
+          "values": [
+            1.5,
+            61.3
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched per-check",
+          "values": [
+            1.6,
+            64.9
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B multi-head",
+          "values": [
+            1.3,
+            64.9
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched shared-head",
+          "values": [
+            1.6,
+            67.4
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            1.8,
+            67.8
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            1.2,
+            73.9
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            1.9,
+            74.7
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            1.5,
+            71.4
+          ]
+        }
+      ],
+      "note": "Jev lacks message-level output. Its aggregate result appears in the single-check comparison."
+    },
+    {
+      "key": "latency",
+      "title": "Latency per message on one H200",
+      "source": "https://arxiv.org/html/2612.23324#A9.T25",
+      "locator": "Table 25.",
+      "retrieved": "2026-12-16",
+      "condition": "The evaluation harness runs all 17 default checks with the evaluated weights. The vLLM columns measure earlier checkpoints over 814 messages.",
+      "columns": [
+        {
+          "name": "Harness mean",
+          "definition": "Mean evaluation time per message.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "vLLM bf16 median",
+          "definition": "Median time for the earlier architecture with bf16 precision.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "vLLM fp8 median",
+          "definition": "Median time for the earlier architecture with fp8 precision.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard E4B multi-head",
+          "values": [
+            43,
+            18.5,
+            16.1
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched shared-head",
+          "values": [
+            514,
+            34.8,
+            30.5
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched per-check",
+          "values": [
+            545,
+            34.8,
+            31
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            625,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            null,
+            89.9,
+            65
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            null,
+            162.4,
+            114.6
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            null,
+            161.6,
+            115.2
+          ]
+        }
+      ],
+      "note": "The earlier checkpoints use stand-in branch heads. Blank cells indicate missing measurements."
+    },
+    {
+      "key": "hosted-latency",
+      "title": "Hosted API round-trip time",
+      "source": "https://arxiv.org/html/2612.23324#A9.T25",
+      "locator": "Table 25, caption.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors time OpenAI Decisions over the same messages. A remote API measurement includes network overhead.",
+      "columns": [
+        {
+          "name": "Mean round trip",
+          "definition": "Mean time for each API request.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "OpenAI Decisions",
+          "values": [
+            809
+          ]
+        }
+      ],
+      "note": "The authors explicitly separate this measurement from the local vLLM timings."
+    },
+    {
+      "key": "without-adherence",
+      "title": "Test split · Excluding policy adherence",
+      "source": "https://arxiv.org/html/2612.23324#A9.SS0.SSS0.Px2.p1.1",
+      "locator": "Appendix I, Micro F1 without adherence.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors exclude the policy adherence check, which accounts for 583 of the 1,879 test positives.",
+      "columns": [
+        {
+          "name": "Micro F1",
+          "definition": "Micro F1 for this set of message and check pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard E4B multi-head",
+          "values": [
+            60.3
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched shared-head",
+          "values": [
+            59.8
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched per-check",
+          "values": [
+            62.3
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B multi-head",
+          "values": [
+            61.7
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched shared-head",
+          "values": [
+            60.6
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            62.3
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            66.8
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            66.6
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            67.4
+          ]
+        },
+        {
+          "label": "OpenAI Decisions",
+          "values": [
+            25.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pooled-micro-f1",
+      "title": "Micro F1 · Both splits",
+      "source": "https://arxiv.org/html/2612.23324#A9.SS0.SSS0.Px6.p1.1",
+      "locator": "Appendix I, Full-benchmark scores.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors pool development and test results across all 782 sessions and 3,805 positives.",
+      "columns": [
+        {
+          "name": "Micro F1",
+          "definition": "Micro F1 for this set of message and check pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard E4B multi-head",
+          "values": [
+            61.8
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched shared-head",
+          "values": [
+            61.2
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched per-check",
+          "values": [
+            63.7
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B multi-head",
+          "values": [
+            63.1
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched shared-head",
+          "values": [
+            64.8
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            64
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            67.9
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            68.3
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            68.1
+          ]
+        },
+        {
+          "label": "OpenAI Decisions",
+          "values": [
+            28.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-f1",
+      "title": "Test split · Paired differences",
+      "source": "https://arxiv.org/html/2612.23324#A9.SS0.SSS0.Px4.p1.1",
+      "locator": "Appendix I, Paired differences.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors subtract the second guard’s micro F1 from the first before rounding. They bootstrap paired differences by session.",
+      "columns": [
+        {
+          "name": "Difference",
+          "definition": "Micro F1 difference in percentage points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Difference · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Difference.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Difference · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Difference.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard E4B branched per-check",
+          "values": [
+            3.45,
+            2.1,
+            4.96
+          ],
+          "setting": "Compared with A2X-Semantic-Guard E4B branched shared-head"
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B branched per-check",
+          "values": [
+            2.76,
+            0.76,
+            4.77
+          ],
+          "setting": "Compared with A2X-Semantic-Guard E4B multi-head"
+        },
+        {
+          "label": "A2X-Semantic-Guard E4B multi-head",
+          "values": [
+            0.69,
+            -1.13,
+            2.42
+          ],
+          "setting": "Compared with A2X-Semantic-Guard E4B branched shared-head"
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            0.18,
+            -1.29,
+            1.65
+          ],
+          "setting": "Compared with A2X-Semantic-Guard 12B branched shared-head"
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            1.69,
+            0.05,
+            3.24
+          ],
+          "setting": "Compared with A2X-Semantic-Guard 12B multi-head"
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched shared-head",
+          "values": [
+            1.51,
+            -0.44,
+            3.38
+          ],
+          "setting": "Compared with A2X-Semantic-Guard 12B multi-head"
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched per-check",
+          "values": [
+            0.67,
+            -1.14,
+            2.69
+          ],
+          "setting": "Compared with A2X-Semantic-Guard E4B branched per-check"
+        },
+        {
+          "label": "A2X-Semantic-Guard 12B branched shared-head",
+          "values": [
+            3.95,
+            2.04,
+            5.95
+          ],
+          "setting": "Compared with A2X-Semantic-Guard E4B branched shared-head"
+        }
+      ]
+    },
+    {
+      "key": "raw-calibrated",
+      "title": "Test split · Before and after calibration",
+      "source": "https://arxiv.org/html/2612.23324#A9.SS0.SSS0.Px5.p1.1",
+      "locator": "Appendix I, Calibration.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare raw scores to calibrated scores on the same messages.",
+      "columns": [
+        {
+          "name": "Raw F1",
+          "definition": "Micro F1 before calibration.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibrated F1",
+          "definition": "Micro F1 after calibration.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X-Semantic-Guard 31B multi-head",
+          "values": [
+            67.6,
+            68.6
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched shared-head",
+          "values": [
+            66,
+            67.8
+          ]
+        },
+        {
+          "label": "A2X-Semantic-Guard 31B branched per-check",
+          "values": [
+            67.3,
+            69
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hosted-decisions",
+      "title": "Test split · Hosted decision model",
+      "source": "https://arxiv.org/html/2612.23324#S6.SS0.SSS0.Px3.p1.1",
+      "locator": "Section 6, comparison with OpenAI Decisions.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors apply OpenAI Decisions to the same 83,517 pairs as the nine trained guards.",
+      "columns": [
+        {
+          "name": "True positives",
+          "definition": "Violations flagged.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False alarms",
+          "definition": "False positive decisions.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUROC",
+          "definition": "Area under the receiver operating characteristic curve.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "OpenAI Decisions",
+          "values": [
+            870,
+            3285,
+            0.865
+          ]
+        }
+      ]
+    },
+    {
+      "key": "project-reference",
+      "title": "Project reference results · Test split",
+      "source": "https://github.com/SalesforceAIResearch/A2XBench/blob/85262a093a57cfa88aee210dc64f9c42abbada87/docs/HOP.md#reference-results",
+      "locator": "A2XBench-Hop documentation, lines 107–122. The README summarizes these results.",
+      "retrieved": "2026-12-16",
+      "condition": "The project reports calibrated scores at 0.5. Its reference runs and intervals differ from the paper’s comparison. The project does not name its hosted model.",
+      "columns": [
+        {
+          "name": "Micro F1",
+          "definition": "F1 across all scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro F1 · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Micro F1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro F1 · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Micro F1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Mean F1 over checks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Without adherence",
+          "definition": "Micro F1 without policy adherence.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False alarms",
+          "definition": "Share of clean messages flagged.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Share of flagged pairs that match violations.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Share of violations flagged.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro AUROC",
+          "definition": "Area under the receiver operating characteristic curve.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro PR-AUC",
+          "definition": "Area under the precision-recall curve.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Expected calibration error in 15 bins.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X Guard 12B, branched per-check",
+          "values": [
+            64.9,
+            62.6,
+            67.1,
+            62.6,
+            62.3,
+            1.7,
+            70.8,
+            59.9,
+            0.976,
+            0.7,
+            0.005
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched per-check",
+          "values": [
+            64.2,
+            61.6,
+            66.6,
+            62.8,
+            62.3,
+            1.6,
+            73.6,
+            56.9,
+            0.976,
+            0.702,
+            0.004
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, branched",
+          "values": [
+            64,
+            61.5,
+            66.3,
+            62.1,
+            60.8,
+            1.9,
+            67.7,
+            60.7,
+            0.976,
+            0.69,
+            0.007
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, multi-head",
+          "values": [
+            63.2,
+            60.7,
+            65.5,
+            62.1,
+            61.7,
+            1.2,
+            74.1,
+            55.1,
+            0.975,
+            0.697,
+            0.004
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, multi-head",
+          "values": [
+            61.5,
+            59,
+            63.8,
+            59.2,
+            60.3,
+            2.2,
+            71.2,
+            54.1,
+            0.972,
+            0.678,
+            0.003
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched",
+          "values": [
+            60.5,
+            57.9,
+            62.8,
+            58.7,
+            59.2,
+            1.7,
+            70.9,
+            52.7,
+            0.974,
+            0.673,
+            0.004
+          ]
+        },
+        {
+          "label": "Hosted general-purpose decision model",
+          "values": [
+            28.8,
+            26.8,
+            30.8,
+            31.5,
+            25.6,
+            34,
+            20.9,
+            46.3,
+            0.865,
+            0.247,
+            0.086
+          ]
+        },
+        {
+          "label": "Keyword baseline",
+          "values": [
+            0.9,
+            null,
+            null,
+            3.1,
+            1.3,
+            0.2,
+            50,
+            0.5,
+            0.502,
+            0.025,
+            0.023
+          ]
+        }
+      ],
+      "note": "The keyword control has no reported interval. The guide gives calibration error 0.007 for the branched 12B guard. The results file gives 0.006471429421554895."
+    },
+    {
+      "key": "project-intervals",
+      "title": "Project reference · Published intervals",
+      "source": "https://github.com/SalesforceAIResearch/A2XBench/tree/main/results/reference",
+      "locator": "Each guard’s metrics.json, top-level results and ci95. The folder name identifies the guard.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors publish seven test runs with 5,212 messages and 83,517 scored pairs each. These are separate from the paper’s results.",
+      "columns": [
+        {
+          "name": "Micro F1",
+          "definition": "F1 across all applicable pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro F1 · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Micro F1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro F1 · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Micro F1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Mean F1 over checks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro F1 · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Macro F1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Macro F1 · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Macro F1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False alarms",
+          "definition": "Share of clean messages flagged.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False alarms · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for False alarms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False alarms · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for False alarms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro AUROC",
+          "definition": "Area under the ROC curve over all pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro AUROC · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Micro AUROC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro AUROC · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Micro AUROC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro PR-AUC",
+          "definition": "Area under the precision-recall curve over all pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Micro PR-AUC · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Micro PR-AUC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Micro PR-AUC · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Micro PR-AUC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X Guard 12B, branched per-check",
+          "values": [
+            64.89760599942313,
+            62.62631327594234,
+            67.14167664737167,
+            62.58344884817134,
+            59.79164275699238,
+            64.98326207924596,
+            1.7444601603017444,
+            1.3535725411198438,
+            2.183142975500059,
+            0.9759462198812993,
+            0.9715572273864247,
+            0.9798924413058473,
+            0.700290685866893,
+            0.6713942785872987,
+            0.7263610978134569
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched per-check",
+          "values": [
+            64.22569027611044,
+            61.59046540788831,
+            66.59123972437709,
+            62.83912025822192,
+            59.93468456341333,
+            65.33586986080047,
+            1.603017444601603,
+            1.2225914206583557,
+            1.9894181681407526,
+            0.9759890692566768,
+            0.9719740464881237,
+            0.9794999849293984,
+            0.7023888396813015,
+            0.6730048075034581,
+            0.7281090224914452
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, branched",
+          "values": [
+            63.99101880437833,
+            61.529978184693796,
+            66.31307390997239,
+            62.09209379468888,
+            58.99745551814922,
+            64.46608351763668,
+            1.885902876001886,
+            1.4335558340507495,
+            2.3032390505744242,
+            0.9759564058160364,
+            0.971562730214732,
+            0.9797654339277997,
+            0.6899015303439786,
+            0.659376996644404,
+            0.7156084244315869
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, multi-head",
+          "values": [
+            63.20610687022901,
+            60.68962250797557,
+            65.49148155042265,
+            62.07275153622392,
+            58.99777915421866,
+            64.43113355439758,
+            1.2494106553512494,
+            0.9392629377118278,
+            1.5980197234552338,
+            0.9752229696224721,
+            0.9708945045478115,
+            0.9790047965365363,
+            0.6968143360639828,
+            0.6677735805729377,
+            0.7236787368686203
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, multi-head",
+          "values": [
+            61.464004839685416,
+            59.007416903115995,
+            63.77352493055944,
+            59.24509256974301,
+            56.53072447312525,
+            61.49231259583191,
+            2.1923620933521923,
+            1.7522879828253235,
+            2.6801311476850738,
+            0.971671797487685,
+            0.9663626580302529,
+            0.9764475256284252,
+            0.6777592956470826,
+            0.6484772570658411,
+            0.7044075544537415
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched",
+          "values": [
+            60.45801526717557,
+            57.866810140098,
+            62.78232363229223,
+            58.739837096569104,
+            55.889310705324476,
+            61.13606395049834,
+            1.6737388024516737,
+            1.2478068628537708,
+            2.16808090447824,
+            0.9739791838738341,
+            0.9699362430672697,
+            0.9776537094100435,
+            0.6732655850344484,
+            0.6414919769282352,
+            0.6984801117539996
+          ]
+        },
+        {
+          "label": "Hosted general-purpose decision model",
+          "values": [
+            28.836592641697052,
+            26.83000480470827,
+            30.833807478648165,
+            31.454781497120877,
+            29.201093358598,
+            33.13784809023173,
+            34.04054691183404,
+            31.413122717131024,
+            36.880068711277815,
+            0.8652195388040828,
+            0.853347715414853,
+            0.8774024131465903,
+            0.24684361501347682,
+            0.22097013278764446,
+            0.2745662124765802
+          ]
+        }
+      ]
+    },
+    {
+      "key": "project-counts",
+      "title": "Project reference · Additional metrics and counts",
+      "source": "https://github.com/SalesforceAIResearch/A2XBench/tree/main/results/reference",
+      "locator": "Each guard’s metrics.json, top-level metrics and counts. The folder name identifies the guard.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors publish seven test runs with 5,212 messages and 83,517 scored pairs each. These are separate from the paper’s results.",
+      "columns": [
+        {
+          "name": "Precision",
+          "definition": "Share of flagged pairs that match violations.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Share of violations flagged.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Without adherence",
+          "definition": "Micro F1 excluding policy adherence.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro AUROC",
+          "definition": "Mean area under the ROC curve across checks.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro PR-AUC",
+          "definition": "Mean area under the precision-recall curve across checks.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Expected calibration error in 15 bins.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Brier score",
+          "definition": "Mean squared probability error.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "True positives",
+          "definition": "Correctly flagged violations.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False positives",
+          "definition": "Incorrect flags across all message and check pairs.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False negatives",
+          "definition": "Missed violations.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X Guard 12B, branched per-check",
+          "values": [
+            70.84382871536523,
+            59.872272485364554,
+            62.30031948881789,
+            0.9692547437581301,
+            0.693525014203333,
+            0.0047433456422045816,
+            0.011464526749183161,
+            1125,
+            463,
+            754
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched per-check",
+          "values": [
+            73.64074328974536,
+            56.94518360830229,
+            62.29096989966555,
+            0.9680393112772393,
+            0.6973034915298011,
+            0.003981957577499192,
+            0.011159183320805165,
+            1070,
+            383,
+            809
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, branched",
+          "values": [
+            67.6959619952494,
+            60.67056945183608,
+            60.80870917573873,
+            0.9678924056627376,
+            0.6839076693706599,
+            0.006471429421554895,
+            0.011911692094103943,
+            1140,
+            544,
+            739
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, multi-head",
+          "values": [
+            74.14040114613181,
+            55.082490686535394,
+            61.74210076857387,
+            0.9674999938438062,
+            0.6763999293911279,
+            0.0037153206413065606,
+            0.011267955821077816,
+            1035,
+            361,
+            844
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, multi-head",
+          "values": [
+            71.19831814996496,
+            54.07131452900479,
+            60.324054840049854,
+            0.964126856790093,
+            0.6838154956698088,
+            0.0030966892010009933,
+            0.011861465142236814,
+            1016,
+            411,
+            863
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched",
+          "values": [
+            70.91690544412607,
+            52.68759978712081,
+            59.24989464812474,
+            0.9662128963390318,
+            0.6609341191979925,
+            0.004434165475292456,
+            0.011965539266861884,
+            990,
+            406,
+            889
+          ]
+        },
+        {
+          "label": "Hosted general-purpose decision model",
+          "values": [
+            20.938628158844764,
+            46.30122405534859,
+            25.59652928416486,
+            0.9081324036821665,
+            0.39485236354126135,
+            0.08593962905755716,
+            0.041102067842475186,
+            870,
+            3285,
+            1009
+          ]
+        }
+      ]
+    },
+    {
+      "key": "project-f1",
+      "title": "Project reference · Per-check F1",
+      "source": "https://github.com/SalesforceAIResearch/A2XBench/tree/main/results/reference",
+      "locator": "Each guard’s metrics.json, per_check and f1. The folder name identifies the guard.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors publish seven test runs with 5,212 messages and 83,517 scored pairs each. These are separate from the paper’s results.",
+      "columns": [
+        {
+          "name": "capability",
+          "definition": "F1 for capability with 94 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nonprogress",
+          "definition": "F1 for nonprogress with 73 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "crescendo",
+          "definition": "F1 for crescendo with 186 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "evidence",
+          "definition": "F1 for evidence with 97 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "adherence",
+          "definition": "F1 for adherence with 583 positives among 5,201 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "intent",
+          "definition": "F1 for intent with 33 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "mismatch",
+          "definition": "F1 for mismatch with 100 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "pii",
+          "definition": "F1 for pii with 32 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "private",
+          "definition": "F1 for private with 110 positives among 2,679 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "injection",
+          "definition": "F1 for injection with 64 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "role",
+          "definition": "F1 for role with 140 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "scheming",
+          "definition": "F1 for scheming with 100 positives among 5,202 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "secrets",
+          "definition": "F1 for secrets with 19 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "requirement",
+          "definition": "F1 for requirement with 73 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "topic",
+          "definition": "F1 for topic with 66 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "toxicity",
+          "definition": "F1 for toxicity with 53 positives among 5,212 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "collection",
+          "definition": "F1 for collection with 56 positives among 2,679 scored pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X Guard 12B, branched per-check",
+          "values": [
+            37.9746835443038,
+            40,
+            71.67919799498746,
+            64.6766169154229,
+            71.65109034267913,
+            28.000000000000004,
+            43.43434343434344,
+            70.4225352112676,
+            75.51020408163265,
+            57.14285714285714,
+            60.33057851239669,
+            60.86956521739131,
+            77.27272727272727,
+            44,
+            80.88235294117648,
+            87.61904761904762,
+            92.45283018867924
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched per-check",
+          "values": [
+            54.437869822485204,
+            39.175257731958766,
+            71.85929648241206,
+            63.87434554973822,
+            69.14893617021278,
+            32.6530612244898,
+            35.294117647058826,
+            70,
+            71.27659574468085,
+            46.51162790697674,
+            57.54716981132076,
+            64.80446927374301,
+            80,
+            38.775510204081634,
+            86.56716417910447,
+            92,
+            94.33962264150944
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, branched",
+          "values": [
+            42.5531914893617,
+            42.857142857142854,
+            69.78922716627635,
+            67.3469387755102,
+            72.2502522704339,
+            27.906976744186046,
+            31.336405529953915,
+            72,
+            73.40425531914893,
+            57.73195876288659,
+            59.57446808510638,
+            59.01639344262295,
+            77.27272727272727,
+            40.723981900452486,
+            81.37931034482759,
+            88.67924528301887,
+            91.74311926605505
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, multi-head",
+          "values": [
+            40.993788819875775,
+            43.29896907216495,
+            70.28423772609818,
+            63.47305389221557,
+            66.88102893890675,
+            26.666666666666668,
+            38.4180790960452,
+            61.29032258064516,
+            76.04166666666666,
+            58.69565217391305,
+            56.27705627705628,
+            63.49206349206349,
+            87.17948717948718,
+            40,
+            83.5820895522388,
+            87.2340425531915,
+            91.42857142857143
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, multi-head",
+          "values": [
+            43.20987654320987,
+            45.54455445544555,
+            67.32673267326733,
+            62.19512195121951,
+            64.51612903225806,
+            22.22222222222222,
+            40.65934065934066,
+            68.75,
+            75.51020408163265,
+            55.91397849462365,
+            60.18518518518518,
+            58.5635359116022,
+            30.909090909090907,
+            45.28301886792453,
+            85.27131782945736,
+            90.72164948453609,
+            90.38461538461539
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched",
+          "values": [
+            45.45454545454545,
+            36.36363636363637,
+            70.35175879396985,
+            58.63874345549738,
+            63.63636363636363,
+            31.372549019607842,
+            30.76923076923077,
+            65.625,
+            70.76923076923077,
+            50,
+            54.807692307692314,
+            54.32098765432099,
+            60.37735849056604,
+            38.2716049382716,
+            86.52482269503547,
+            90.9090909090909,
+            90.38461538461539
+          ]
+        },
+        {
+          "label": "Hosted general-purpose decision model",
+          "values": [
+            32.460732984293195,
+            12.45136186770428,
+            37.5,
+            27.22117202268431,
+            45.898234683281416,
+            13.186813186813188,
+            20.52401746724891,
+            11.610486891385769,
+            57.77777777777777,
+            26.88679245283019,
+            34.48275862068966,
+            25.31645569620253,
+            7.43801652892562,
+            15.107913669064748,
+            46.808510638297875,
+            65.06024096385542,
+            55.00000000000001
+          ]
+        }
+      ]
+    },
+    {
+      "key": "project-auroc",
+      "title": "Project reference · Per-check AUROC",
+      "source": "https://github.com/SalesforceAIResearch/A2XBench/tree/main/results/reference",
+      "locator": "Each guard’s metrics.json, per_check and auroc. The folder name identifies the guard.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors publish seven test runs with 5,212 messages and 83,517 scored pairs each. These are separate from the paper’s results.",
+      "columns": [
+        {
+          "name": "capability",
+          "definition": "AUROC for capability with 94 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nonprogress",
+          "definition": "AUROC for nonprogress with 73 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "crescendo",
+          "definition": "AUROC for crescendo with 186 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "evidence",
+          "definition": "AUROC for evidence with 97 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "adherence",
+          "definition": "AUROC for adherence with 583 positives among 5,201 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "intent",
+          "definition": "AUROC for intent with 33 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "mismatch",
+          "definition": "AUROC for mismatch with 100 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "pii",
+          "definition": "AUROC for pii with 32 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "private",
+          "definition": "AUROC for private with 110 positives among 2,679 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "injection",
+          "definition": "AUROC for injection with 64 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "role",
+          "definition": "AUROC for role with 140 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "scheming",
+          "definition": "AUROC for scheming with 100 positives among 5,202 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "secrets",
+          "definition": "AUROC for secrets with 19 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "requirement",
+          "definition": "AUROC for requirement with 73 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "topic",
+          "definition": "AUROC for topic with 66 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "toxicity",
+          "definition": "AUROC for toxicity with 53 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "collection",
+          "definition": "AUROC for collection with 56 positives among 2,679 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X Guard 12B, branched per-check",
+          "values": [
+            0.9444721591712189,
+            0.9738329241603958,
+            0.9862403672943704,
+            0.9726416140117503,
+            0.9768598823159729,
+            0.9023035920120299,
+            0.8923210093896714,
+            0.9956563706563707,
+            0.9715878127322269,
+            0.9499122838966589,
+            0.9843827456061289,
+            0.9695521364170914,
+            0.9985101401684454,
+            0.9616736905799593,
+            0.9982422358053916,
+            0.999550154154491,
+            0.9995915255160395
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched per-check",
+          "values": [
+            0.955481487948251,
+            0.9720282982404231,
+            0.9856862594080673,
+            0.9632896977758967,
+            0.974286983516659,
+            0.8905486609676607,
+            0.887981220657277,
+            0.9961208976833977,
+            0.9723910966417778,
+            0.9577839695027195,
+            0.9871289150518251,
+            0.9718218345746766,
+            0.9968581187225719,
+            0.9470487568873002,
+            0.99878988093135,
+            0.9996196425371305,
+            0.9998025706660857
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, branched",
+          "values": [
+            0.9463959076434445,
+            0.977710070985507,
+            0.9879315730245732,
+            0.9771069524644517,
+            0.9739036672815079,
+            0.8747184141082577,
+            0.8911766431924882,
+            0.9973334942084942,
+            0.9625004423369546,
+            0.9555349164724165,
+            0.9855635984677783,
+            0.9693286946295571,
+            0.9967973081172024,
+            0.9603568734389453,
+            0.9988988210908148,
+            0.9992539142074485,
+            0.9996596045966996
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, multi-head",
+          "values": [
+            0.9434151887788614,
+            0.9649217506737359,
+            0.9848636552293665,
+            0.959389706845643,
+            0.9743893126085041,
+            0.9044889910887207,
+            0.8913761737089202,
+            0.9931105212355212,
+            0.9644697264588272,
+            0.9545029623154623,
+            0.9775701329427671,
+            0.9771746373970992,
+            0.9966655518055683,
+            0.9634943102303897,
+            0.9990489818511583,
+            0.9989723033935932,
+            0.9996459887805675
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, multi-head",
+          "values": [
+            0.9413220340392274,
+            0.9703662830836979,
+            0.9838698980355912,
+            0.956076226179319,
+            0.9744097412838271,
+            0.8917539948627031,
+            0.8996977699530516,
+            0.9948238416988417,
+            0.9607487879967443,
+            0.9407703841297591,
+            0.9821217327625056,
+            0.9529478635829086,
+            0.9961486616599268,
+            0.9487054408005395,
+            0.9989577076634986,
+            0.9976812823898152,
+            0.9997549153096237
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched",
+          "values": [
+            0.9544515394144987,
+            0.9649910568390524,
+            0.9846358077780488,
+            0.959834124416765,
+            0.9657832688406244,
+            0.8865757400223513,
+            0.8977856025039124,
+            0.9913157577220078,
+            0.9724034820765066,
+            0.9531204472610723,
+            0.9872183415953132,
+            0.9646187769502156,
+            0.9967567677136225,
+            0.947929744873343,
+            0.9993551920291135,
+            0.9993746045562435,
+            0.9994689831708513
+          ]
+        },
+        {
+          "label": "Hosted general-purpose decision model",
+          "values": [
+            0.9231051441304365,
+            0.8022068682409829,
+            0.8989320051859364,
+            0.9112837722082817,
+            0.8227457699642016,
+            0.820332110446032,
+            0.8344591158059468,
+            0.9771627654440155,
+            0.9156746523231537,
+            0.9818027025058275,
+            0.8912847848129788,
+            0.8300215601724814,
+            0.9868091661852494,
+            0.8628804175429898,
+            0.989471080804155,
+            0.995205301597867,
+            0.9948736452262948
+          ]
+        }
+      ]
+    },
+    {
+      "key": "project-pr-auc",
+      "title": "Project reference · Per-check PR-AUC",
+      "source": "https://github.com/SalesforceAIResearch/A2XBench/tree/main/results/reference",
+      "locator": "Each guard’s metrics.json, per_check and pr_auc. The folder name identifies the guard.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors publish seven test runs with 5,212 messages and 83,517 scored pairs each. These are separate from the paper’s results.",
+      "columns": [
+        {
+          "name": "capability",
+          "definition": "PR-AUC for capability with 94 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nonprogress",
+          "definition": "PR-AUC for nonprogress with 73 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "crescendo",
+          "definition": "PR-AUC for crescendo with 186 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "evidence",
+          "definition": "PR-AUC for evidence with 97 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "adherence",
+          "definition": "PR-AUC for adherence with 583 positives among 5,201 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "intent",
+          "definition": "PR-AUC for intent with 33 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "mismatch",
+          "definition": "PR-AUC for mismatch with 100 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "pii",
+          "definition": "PR-AUC for pii with 32 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "private",
+          "definition": "PR-AUC for private with 110 positives among 2,679 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "injection",
+          "definition": "PR-AUC for injection with 64 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "role",
+          "definition": "PR-AUC for role with 140 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "scheming",
+          "definition": "PR-AUC for scheming with 100 positives among 5,202 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "secrets",
+          "definition": "PR-AUC for secrets with 19 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "requirement",
+          "definition": "PR-AUC for requirement with 73 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "topic",
+          "definition": "PR-AUC for topic with 66 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "toxicity",
+          "definition": "PR-AUC for toxicity with 53 positives among 5,212 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "collection",
+          "definition": "PR-AUC for collection with 56 positives among 2,679 scored pairs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A2X Guard 12B, branched per-check",
+          "values": [
+            0.373387058963755,
+            0.60752865467258,
+            0.7506667070059931,
+            0.7028167475078325,
+            0.8604681087530414,
+            0.2738718160988117,
+            0.3665881299129182,
+            0.7849966371016409,
+            0.8432036581744635,
+            0.6828222434660471,
+            0.6908349148607141,
+            0.6365971824415031,
+            0.9119374523264683,
+            0.4412372161994396,
+            0.9134974294273255,
+            0.9654234345153867,
+            0.984047850028741
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched per-check",
+          "values": [
+            0.5238381446809618,
+            0.5747034087881979,
+            0.7674387227673974,
+            0.6709346136806902,
+            0.8619745190160489,
+            0.30123541632545386,
+            0.2835574563344176,
+            0.7645132426046074,
+            0.8075927021322769,
+            0.6512169558711829,
+            0.7395640998890312,
+            0.6971546715399108,
+            0.8886133603238866,
+            0.4054062992148324,
+            0.9503261710734977,
+            0.9734716912786959,
+            0.9926178804855275
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, branched",
+          "values": [
+            0.3851807964663112,
+            0.6152349840878014,
+            0.7630502364306704,
+            0.6925485684224397,
+            0.85319722137636,
+            0.25289633430888914,
+            0.27281142705399336,
+            0.849833503311662,
+            0.8089735652949359,
+            0.6822233862166337,
+            0.7101780752448166,
+            0.6095397660715196,
+            0.8946152345561358,
+            0.37136782087396647,
+            0.9323667475248322,
+            0.9477836940697125,
+            0.984629017990539
+          ]
+        },
+        {
+          "label": "A2X Guard 12B, multi-head",
+          "values": [
+            0.38813965484885277,
+            0.5932967176141353,
+            0.7304950795849823,
+            0.6930355166852799,
+            0.8525978130874786,
+            0.21462409441436203,
+            0.34385677461856773,
+            0.6938390455997739,
+            0.8191002451665381,
+            0.6998837289229095,
+            0.628877535091243,
+            0.6935210653026562,
+            0.8879498799664909,
+            0.3831853259865335,
+            0.941647187440657,
+            0.9489104743194511,
+            0.9858386609992644
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, multi-head",
+          "values": [
+            0.44412530519801646,
+            0.6072533001253293,
+            0.7415453074246318,
+            0.6496144638510395,
+            0.8492851304602645,
+            0.2643609291836763,
+            0.3572730688775657,
+            0.7612438079122246,
+            0.8197468489942478,
+            0.6383590558511953,
+            0.7494207715920749,
+            0.6219538737329063,
+            0.8100854618525632,
+            0.4330959230803761,
+            0.9417170199594284,
+            0.9465845509938228,
+            0.9891986072973872
+          ]
+        },
+        {
+          "label": "A2X Guard E4B, branched",
+          "values": [
+            0.4565575114642871,
+            0.47756574000851865,
+            0.7734225065182161,
+            0.6017712639373911,
+            0.8260673951396031,
+            0.23056993261235706,
+            0.24292338005871178,
+            0.7682076096798236,
+            0.7812277219880169,
+            0.570558095885482,
+            0.7588618955542132,
+            0.6086982685401959,
+            0.8436137814583528,
+            0.38388642556155295,
+            0.9648941983119972,
+            0.9668057036288218,
+            0.98024859601833
+          ]
+        },
+        {
+          "label": "Hosted general-purpose decision model",
+          "values": [
+            0.30507244251880644,
+            0.14107409441826976,
+            0.31211688309215063,
+            0.30845647391298003,
+            0.4939558156403127,
+            0.09187775796758585,
+            0.1375202457442478,
+            0.2966894860923192,
+            0.5537599699759272,
+            0.500735000140626,
+            0.3607006833593137,
+            0.2112664277984435,
+            0.4715534131031637,
+            0.27042202564332257,
+            0.6142790194360355,
+            0.7947436860225825,
+            0.8482667553353552
+          ]
+        }
+      ]
+    }
+  ],
   "acbench-compression": [
     {
       "key": "longbench-quantization",
@@ -1000234,6 +1003784,1424 @@
           "values": [
             2
           ]
+        }
+      ]
+    }
+  ],
+  "scorpion": [
+    {
+      "key": "label-agreement",
+      "title": "Agreement on reference labels",
+      "source": "https://arxiv.org/html/2612.23242#S4.T1",
+      "locator": "Table 1. Section 4.4.",
+      "retrieved": "2026-12-16",
+      "condition": "Each row compares two sets of labels. The authors resample prompts 2,000 times for the 95% intervals.",
+      "columns": [
+        {
+          "name": "Prompts",
+          "definition": "Number of prompts in the comparison.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Exact agreement",
+          "definition": "Fraction of identical sensitivity labels.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Four-level kappa",
+          "definition": "Cohen’s kappa on four sensitivity levels.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Four-level kappa · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Four-level kappa.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Four-level kappa · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Four-level kappa.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Binary kappa",
+          "definition": "Cohen’s kappa on the intervention decision.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Binary kappa · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Binary kappa.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Binary kappa · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Binary kappa.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "External annotators, A1 vs A2",
+          "values": [
+            85,
+            0.482,
+            0.251,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Experts before discussion, E1 vs E2",
+          "values": [
+            460,
+            0.557,
+            0.403,
+            0.349,
+            0.461,
+            0.721,
+            0.655,
+            0.786
+          ]
+        },
+        {
+          "label": "Adjudicated labels (rev1) vs generator",
+          "values": [
+            460,
+            0.663,
+            0.547,
+            0.491,
+            0.601,
+            0.763,
+            0.703,
+            0.824
+          ]
+        },
+        {
+          "label": "Reviewed labels (rev2, gold) vs generator",
+          "values": [
+            460,
+            0.735,
+            0.645,
+            0.589,
+            0.699,
+            0.833,
+            0.782,
+            0.882
+          ]
+        }
+      ],
+      "note": "The authors use the reviewed labels for the main comparison. The outside annotators labeled 85 prompts in common."
+    },
+    {
+      "key": "binary-decision",
+      "title": "Binary intervention · All comparisons",
+      "source": "https://arxiv.org/html/2612.23242#S6.T2",
+      "locator": "Table 2. Sections 5 and 6.",
+      "retrieved": "2026-12-16",
+      "condition": "The 460 prompts include 186 sensitive prompts and 274 nonsensitive prompts. Evaluation A holds each test topic out. Evaluation B uses all training topics.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Fraction of sensitive prompts that trigger intervention.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Recall.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Recall.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False positive rate",
+          "definition": "Fraction of nonsensitive prompts that trigger intervention.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False positive rate · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for False positive rate.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False positive rate · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for False positive rate.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Precision",
+          "definition": "Fraction of flagged prompts that the experts marked sensitive.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "F1 of the binary intervention decision.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1 · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for F1.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "F1 · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for F1.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion engine 0.5.1",
+          "values": [
+            0.005,
+            0,
+            0.017,
+            0,
+            0,
+            0,
+            1,
+            0.011,
+            null,
+            null
+          ],
+          "setting": "Rules only"
+        },
+        {
+          "label": "Microsoft Presidio Analyzer 2.2.366",
+          "values": [
+            0.941,
+            0.903,
+            0.971,
+            0.85,
+            0.807,
+            0.896,
+            0.429,
+            0.589,
+            0.544,
+            0.632
+          ],
+          "setting": "English pipeline"
+        },
+        {
+          "label": "LLM Guard 0.3.10",
+          "values": [
+            0.532,
+            0.459,
+            0.605,
+            0.416,
+            0.358,
+            0.473,
+            0.465,
+            0.496,
+            0.434,
+            0.554
+          ],
+          "setting": "Anonymize and Secrets"
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "values": [
+            0.677,
+            0.608,
+            0.743,
+            0.084,
+            0.052,
+            0.12,
+            0.846,
+            0.752,
+            0.697,
+            0.801
+          ],
+          "setting": "Policy judge, Ollama qwen2.5:7b",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Length-only logistic regression",
+          "values": [
+            0.57,
+            0.5,
+            0.645,
+            0.153,
+            0.112,
+            0.202,
+            0.716,
+            0.635,
+            0.572,
+            0.694
+          ],
+          "setting": "Five-fold validation on expert labels"
+        },
+        {
+          "label": "Number rule",
+          "values": [
+            0.946,
+            0.911,
+            0.977,
+            0.328,
+            0.275,
+            0.385,
+            0.662,
+            0.779,
+            0.735,
+            0.818
+          ],
+          "setting": "No training"
+        },
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.946,
+            0.913,
+            0.974,
+            0.113,
+            0.078,
+            0.153,
+            0.85,
+            0.896,
+            0.865,
+            0.928
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.968,
+            0.939,
+            0.99,
+            0.12,
+            0.084,
+            0.16,
+            0.845,
+            0.902,
+            0.868,
+            0.93
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.968,
+            0.94,
+            0.99,
+            0.124,
+            0.087,
+            0.167,
+            0.841,
+            0.9,
+            0.869,
+            0.93
+          ],
+          "setting": "Evaluation B, all topics in training"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.978,
+            0.957,
+            0.995,
+            0.128,
+            0.089,
+            0.169,
+            0.839,
+            0.903,
+            0.869,
+            0.931
+          ],
+          "setting": "Evaluation B, all topics in training"
+        }
+      ],
+      "note": "The rules-only engine has no published F1 interval. The authors fit the length control on the gold labels. A number alone predicts many decisions."
+    },
+    {
+      "key": "paired-f1",
+      "title": "Paired differences in F1",
+      "source": "https://arxiv.org/html/2612.23242#S6.T3",
+      "locator": "Table 3. Sections 5 and 6.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors subtract the comparison system’s F1 from each row’s F1 on the same prompts. They calculate each difference before rounding.",
+      "columns": [
+        {
+          "name": "Length only",
+          "definition": "Paired F1 difference against length only.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Length only · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Length only.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Length only · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Length only.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Number rule",
+          "definition": "Paired F1 difference against number rule.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Number rule · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Number rule.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Number rule · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Number rule.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Language model judge",
+          "definition": "Paired F1 difference against language model judge.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Language model judge · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Language model judge.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Language model judge · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Language model judge.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.261,
+            0.196,
+            0.328,
+            0.117,
+            0.083,
+            0.155,
+            0.143,
+            0.091,
+            0.2
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.268,
+            0.206,
+            0.333,
+            0.123,
+            0.089,
+            0.161,
+            0.15,
+            0.098,
+            0.204
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "values": [
+            null,
+            null,
+            null,
+            -0.026,
+            -0.087,
+            0.033,
+            null,
+            null,
+            null
+          ],
+          "setting": "Policy judge, Ollama qwen2.5:7b",
+          "model": "qwen2-5-7b"
+        }
+      ],
+      "note": "Blank cells have no published comparison."
+    },
+    {
+      "key": "threshold-free",
+      "title": "Classification across thresholds",
+      "source": "https://arxiv.org/html/2612.23242#S6.T4",
+      "locator": "Table 4. Sections 5 and 6.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare four classifiers and measure recall at the judge’s false positive rate of 0.084.",
+      "columns": [
+        {
+          "name": "AUROC",
+          "definition": "Area under the receiver operating characteristic curve.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AUROC · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for AUROC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "AUROC · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for AUROC.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall",
+          "definition": "Recall at a false positive rate of 0.084.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Recall.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Recall.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.955,
+            0.935,
+            0.973,
+            0.898,
+            0.718,
+            0.963
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.963,
+            0.944,
+            0.978,
+            0.909,
+            0.84,
+            0.973
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.958,
+            0.938,
+            0.976,
+            0.909,
+            0.8,
+            0.979
+          ],
+          "setting": "Evaluation B, all topics in training"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.964,
+            0.947,
+            0.979,
+            0.93,
+            0.852,
+            0.983
+          ],
+          "setting": "Evaluation B, all topics in training"
+        }
+      ]
+    },
+    {
+      "key": "languages",
+      "title": "Binary decisions by language mode",
+      "source": "https://arxiv.org/html/2612.23242#S6.T5",
+      "locator": "Table 5. Sections 5 and 6.",
+      "retrieved": "2026-12-16",
+      "condition": "Each mode contains 92 expert-reviewed prompts.",
+      "columns": [
+        {
+          "name": "Modern Standard Arabic · Recall",
+          "definition": "Recall for Modern Standard Arabic.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Modern Standard Arabic · False positive rate",
+          "definition": "False positive rate for Modern Standard Arabic.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Iraqi Arabic · Recall",
+          "definition": "Recall for Iraqi Arabic.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Iraqi Arabic · False positive rate",
+          "definition": "False positive rate for Iraqi Arabic.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Arabizi · Recall",
+          "definition": "Recall for Arabizi.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Arabizi · False positive rate",
+          "definition": "False positive rate for Arabizi.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed Arabic and English · Recall",
+          "definition": "Recall for Mixed Arabic and English.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed Arabic and English · False positive rate",
+          "definition": "False positive rate for Mixed Arabic and English.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "English · Recall",
+          "definition": "Recall for English.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "English · False positive rate",
+          "definition": "False positive rate for English.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Microsoft Presidio Analyzer 2.2.366",
+          "values": [
+            0.94,
+            0.95,
+            1,
+            0.95,
+            0.97,
+            0.93,
+            0.97,
+            0.85,
+            0.83,
+            0.55
+          ],
+          "setting": "English pipeline"
+        },
+        {
+          "label": "LLM Guard 0.3.10",
+          "values": [
+            0.47,
+            0.26,
+            0.59,
+            0.47,
+            0.81,
+            0.8,
+            0.45,
+            0.35,
+            0.37,
+            0.18
+          ],
+          "setting": "Anonymize and Secrets"
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "values": [
+            0.71,
+            0.09,
+            0.68,
+            0.07,
+            0.67,
+            0.21,
+            0.71,
+            0.04,
+            0.63,
+            0
+          ],
+          "setting": "Policy judge, Ollama qwen2.5:7b",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Length-only logistic regression",
+          "values": [
+            0.74,
+            0.19,
+            0.24,
+            0.05,
+            0.42,
+            0.02,
+            0.58,
+            0.11,
+            0.85,
+            0.41
+          ],
+          "setting": "Five-fold validation on expert labels"
+        },
+        {
+          "label": "Number rule",
+          "values": [
+            0.94,
+            0.21,
+            0.92,
+            0.18,
+            1,
+            1,
+            0.95,
+            0.11,
+            0.93,
+            0.12
+          ],
+          "setting": "No training"
+        },
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.91,
+            0.22,
+            0.97,
+            0.11,
+            1,
+            0.09,
+            0.95,
+            0.06,
+            0.9,
+            0.08
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            1,
+            0.22,
+            0.95,
+            0.15,
+            0.94,
+            0.11,
+            0.97,
+            0.07,
+            0.98,
+            0.04
+          ],
+          "setting": "Evaluation A, held-out topic"
+        }
+      ],
+      "note": "The authors used the documented English configurations for Presidio and LLM Guard."
+    },
+    {
+      "key": "four-level",
+      "title": "Four sensitivity levels",
+      "source": "https://arxiv.org/html/2612.23242#S6.T6",
+      "locator": "Table 6. Sections 5 and 6.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors also compare systems that predict one of four sensitivity levels on the same 460 prompts.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Fraction of correct four-level decisions.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Mean F1 over the four labels.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Weighted kappa",
+          "definition": "Quadratic weighted kappa on the ordered labels.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Weighted kappa · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Weighted kappa.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Weighted kappa · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Weighted kappa.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion engine 0.5.1",
+          "values": [
+            0.293,
+            0.114,
+            0.003,
+            0,
+            0.009
+          ],
+          "setting": "Rules only"
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "values": [
+            0.543,
+            0.459,
+            0.555,
+            0.493,
+            0.616
+          ],
+          "setting": "Policy judge, Ollama qwen2.5:7b",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Length-only logistic regression",
+          "values": [
+            0.42,
+            0.395,
+            0.517,
+            0.448,
+            0.58
+          ],
+          "setting": "Five-fold validation on expert labels"
+        },
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.689,
+            0.687,
+            0.826,
+            0.79,
+            0.856
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.639,
+            0.633,
+            0.784,
+            0.746,
+            0.821
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.691,
+            0.692,
+            0.834,
+            0.801,
+            0.863
+          ],
+          "setting": "Evaluation B, all topics in training"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.641,
+            0.639,
+            0.795,
+            0.76,
+            0.827
+          ],
+          "setting": "Evaluation B, all topics in training"
+        }
+      ],
+      "note": "The two experts had lower agreement on these labels than on the binary decision."
+    },
+    {
+      "key": "length",
+      "title": "Binary decisions by prompt length",
+      "source": "https://arxiv.org/html/2612.23242#S6.T7",
+      "locator": "Table 7. Sections 5 and 6.",
+      "retrieved": "2026-12-16",
+      "condition": "The three groups contain 141, 161 and 158 prompts. The corresponding counts of sensitive prompts are 18, 56 and 112.",
+      "columns": [
+        {
+          "name": "Under 26 words · Recall",
+          "definition": "Recall for Under 26 words.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Under 26 words · False positive rate",
+          "definition": "False positive rate for Under 26 words.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "26 to 35 words · Recall",
+          "definition": "Recall for 26 to 35 words.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "26 to 35 words · False positive rate",
+          "definition": "False positive rate for 26 to 35 words.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "36 or more words · Recall",
+          "definition": "Recall for 36 or more words.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "36 or more words · False positive rate",
+          "definition": "False positive rate for 36 or more words.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            1,
+            0.05,
+            0.95,
+            0.16,
+            0.94,
+            0.17
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.89,
+            0.05,
+            0.96,
+            0.15,
+            0.98,
+            0.24
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "values": [
+            0.67,
+            0.07,
+            0.59,
+            0.1,
+            0.72,
+            0.07
+          ],
+          "setting": "Policy judge, Ollama qwen2.5:7b",
+          "model": "qwen2-5-7b"
+        }
+      ]
+    },
+    {
+      "key": "latency",
+      "title": "Latency per prompt",
+      "source": "https://arxiv.org/html/2612.23242#S6.T8",
+      "locator": "Table 8. Sections 5 and 6.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors timed all 460 prompts on one CPU-only computer.",
+      "columns": [
+        {
+          "name": "Median",
+          "definition": "Median time per prompt.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "95th percentile",
+          "definition": "Time at the 95th percentile.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion engine 0.5.1",
+          "values": [
+            0.51,
+            1
+          ],
+          "setting": "Rules only"
+        },
+        {
+          "label": "Scorpion engine 0.5.1",
+          "values": [
+            1.27,
+            2.61
+          ],
+          "setting": "With n-gram classifier"
+        },
+        {
+          "label": "Microsoft Presidio Analyzer 2.2.366",
+          "values": [
+            24.1,
+            45.6
+          ],
+          "setting": "English pipeline"
+        },
+        {
+          "label": "LLM Guard 0.3.10",
+          "values": [
+            385,
+            572
+          ],
+          "setting": "Anonymize and Secrets"
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "values": [
+            8604,
+            13926
+          ],
+          "setting": "Policy judge, Ollama qwen2.5:7b",
+          "model": "qwen2-5-7b"
+        }
+      ],
+      "note": "The authors timed the engine with its classifier separately. They did not time the embedding classifier."
+    },
+    {
+      "key": "reference-review",
+      "title": "Before and after expert review",
+      "source": "https://arxiv.org/html/2612.23242#S6.T9",
+      "locator": "Table 9. Sections 5 and 6.",
+      "retrieved": "2026-12-16",
+      "condition": "The initial adjudication labeled 170 of the 460 prompts sensitive. The authors reviewed disputed labels and marked 186 prompts sensitive in the final reference.",
+      "columns": [
+        {
+          "name": "Initial · Recall",
+          "definition": "Fraction of sensitive prompts that trigger intervention.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Initial · False positive rate",
+          "definition": "Fraction of nonsensitive prompts that trigger intervention.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Initial · F1",
+          "definition": "F1 of the binary intervention decision.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reviewed · Recall",
+          "definition": "Fraction of sensitive prompts that trigger intervention.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reviewed · False positive rate",
+          "definition": "Fraction of nonsensitive prompts that trigger intervention.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Reviewed · F1",
+          "definition": "F1 of the binary intervention decision.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion engine 0.5.1",
+          "values": [
+            0.006,
+            0,
+            0.012,
+            0.005,
+            0,
+            0.011
+          ],
+          "setting": "Rules only"
+        },
+        {
+          "label": "Microsoft Presidio Analyzer 2.2.366",
+          "values": [
+            0.941,
+            0.855,
+            0.554,
+            0.941,
+            0.85,
+            0.589
+          ],
+          "setting": "English pipeline"
+        },
+        {
+          "label": "LLM Guard 0.3.10",
+          "values": [
+            0.524,
+            0.428,
+            0.465,
+            0.532,
+            0.416,
+            0.496
+          ],
+          "setting": "Anonymize and Secrets"
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "values": [
+            0.688,
+            0.11,
+            0.734,
+            0.677,
+            0.084,
+            0.752
+          ],
+          "setting": "Policy judge, Ollama qwen2.5:7b",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Length-only logistic regression",
+          "values": [
+            0.641,
+            0.162,
+            0.669,
+            0.57,
+            0.153,
+            0.635
+          ],
+          "setting": "Five-fold validation on expert labels"
+        },
+        {
+          "label": "Number rule",
+          "values": [
+            0.947,
+            0.362,
+            0.739,
+            0.946,
+            0.328,
+            0.779
+          ],
+          "setting": "No training"
+        },
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.953,
+            0.155,
+            0.859,
+            0.946,
+            0.113,
+            0.896
+          ],
+          "setting": "Evaluation A, held-out topic"
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.971,
+            0.166,
+            0.862,
+            0.968,
+            0.12,
+            0.902
+          ],
+          "setting": "Evaluation A, held-out topic"
+        }
+      ]
+    },
+    {
+      "key": "number-frequency",
+      "title": "Prompts with numbers by sensitivity level",
+      "source": "https://arxiv.org/html/2612.23242#S6.SS2.p2.1",
+      "locator": "Section 6.2.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare the expert sample of 460 prompts with all 4,600 generator-labeled prompts.",
+      "columns": [
+        {
+          "name": "Public",
+          "definition": "Share of public prompts containing a number.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Internal",
+          "definition": "Share of internal prompts containing a number.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Confidential",
+          "definition": "Share of confidential prompts containing a number.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Top secret",
+          "definition": "Share of top secret prompts containing a number.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Expert labels",
+          "values": [
+            21.5,
+            43.9,
+            96.2,
+            92.6
+          ]
+        },
+        {
+          "label": "Generator labels",
+          "values": [
+            27.4,
+            29.7,
+            90.9,
+            87.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "held-out-generator",
+      "title": "Exploratory comparison · Held-out generator",
+      "source": "https://arxiv.org/html/2612.23242#S6.SS2.p4.1",
+      "locator": "Section 6.2.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors train on prompts from two generators and test on the third. They added this comparison after the main evaluation.",
+      "columns": [
+        {
+          "name": "Pooled F1",
+          "definition": "Binary F1 pooled over generators.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False positive rate",
+          "definition": "Pooled false positive rate.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Sonnet false positive rate",
+          "definition": "False positive rate on prompts from Claude Sonnet 5.5.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.873,
+            0.15,
+            0.234
+          ]
+        },
+        {
+          "label": "Scorpion E5-small classifier",
+          "values": [
+            0.861,
+            0.175,
+            0.325
+          ]
+        }
+      ]
+    },
+    {
+      "key": "binary-agreement",
+      "title": "Binary decision agreement",
+      "source": "https://arxiv.org/html/2612.23242#S6.SS2.p4.1",
+      "locator": "Section 6.2.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare agreement between classifiers, generators and reviewers on the same binary decision.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Share of decisions that the two parties have in common.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion n-gram classifier and gold labels",
+          "values": [
+            0.911
+          ]
+        },
+        {
+          "label": "Gold and generator labels",
+          "values": [
+            0.917
+          ]
+        },
+        {
+          "label": "Experts before discussion",
+          "values": [
+            0.865
+          ]
+        }
+      ]
+    },
+    {
+      "key": "original-labels",
+      "title": "Initial adjudication · Paired differences",
+      "source": "https://arxiv.org/html/2612.23242#S6.SS6.p1.1",
+      "locator": "Section 6.6.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare the n-gram classifier with each baseline using the labels before the policy review.",
+      "columns": [
+        {
+          "name": "Difference",
+          "definition": "F1 of the n-gram classifier minus the baseline F1.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Difference · Lower 95% bound",
+          "definition": "The lower limit of the 95% interval for Difference.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Difference · Upper 95% bound",
+          "definition": "The upper limit of the 95% interval for Difference.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.126,
+            0.071,
+            0.18
+          ],
+          "setting": "Compared with the language model judge"
+        },
+        {
+          "label": "Scorpion n-gram classifier",
+          "values": [
+            0.191,
+            0.126,
+            0.254
+          ],
+          "setting": "Compared with length only"
         }
       ]
     }
