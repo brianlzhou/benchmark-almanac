@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT, dataPath, readJson } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
+import { boardKindOf } from '../src/lib/board-updates.ts';
 import { checkMeasureTables } from '../src/lib/measure-tables.ts';
 import { isHeadlineScore, normUnit } from '../src/lib/score-units.ts';
 import { TABLES, VIEWS, EXAMPLES, CREDIT_LINE, HOW_TO_CREDIT, LICENSE_NOTE, DATES_NOTE, SITE_URL, citation } from '../src/lib/db-schema.ts';
@@ -168,6 +169,7 @@ for (const [id, x] of Object.entries<Json>(lb.boards)) {
     host: x.host,
     headline: x.headline,
     paper: x.static === 'paper' ? 1 : 0,
+    update_status: boardKindOf(x, lb.retrieved),
     terms: x.terms,
     license: info.license,
     noncommercial: info.nc ? 1 : 0,
@@ -296,6 +298,11 @@ for (const p of products) {
   });
 }
 
+const putComparison = insert('harness_comparisons');
+for (const b of benchmarks) {
+  for (const id of b.descriptiveHarnesses ?? []) putComparison({ benchmark: b.id, harness_id: id });
+}
+
 const putGym = insert('gyms');
 for (const g of gyms) {
   putGym({
@@ -389,6 +396,8 @@ if (process.argv.includes('--check')) {
     ['benchmarks.harness_scope count', countOf('select count(*) as n from benchmarks where harness_scope is not null'), expectedHarnessScope],
     ['benchmarks.eval_subject=product count', countOf("select count(*) as n from benchmarks where eval_subject = 'product'"), expectedProductOnly],
     ['benchmarks.eval_subject=harness count', countOf("select count(*) as n from benchmarks where eval_subject = 'harness'"), expectedDedicatedHarness],
+    ['invalid comparison participant', countOf('select count(*) as n from harness_comparisons c left join harnesses h on h.id = c.harness_id left join benchmarks b on b.id = c.benchmark where h.id is null or b.id is null'), 0],
+    ['scored comparison in harness_evals', countOf("select count(*) as n from harness_evals where board_policy = 'comparison' and (rows > 0 or models > 0 or canonical_harnesses < 2)"), 0],
     ['omitted eval_subject=harness in harness_evals', countOf("select count(*) as n from benchmarks b where b.eval_subject = 'harness' and not exists (select 1 from harness_evals he where he.benchmark = b.id)"), 0],
     ['omitted product_scope=product-only in product_evals', countOf("select count(*) as n from benchmarks b where b.product_scope = 'product-only' and not exists (select 1 from product_evals pe where pe.benchmark = b.id)"), 0],
     ['inferred product-only label in product_evals', countOf("select count(*) as n from product_evals where product_scope = 'product-only' and scope_source <> 'explicit'"), 0],

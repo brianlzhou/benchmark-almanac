@@ -1,15 +1,14 @@
 // Pure analytics for harness evaluations, canonical agent harnesses and same-model harness lifts.
 // Keeps zero Vite or JSON imports so Node tests (scripts/lib/harnesses.test.ts) and CLI exports can import it
 // directly alongside Astro pages (via src/lib/harnesses.ts).
+import { boardKindOf, type BoardKind, type BoardRead } from './board-updates.ts';
 import type { Benchmark, Harness, HarnessKind, Lab, Model, Resource, ScoreInfo } from './types.ts';
 
 export type HarnessEvalScope = 'harness-bench' | 'multi-harness' | 'agent-vs-model';
-export type BoardKind = 'live' | 'paper' | 'none';
+export type { BoardKind } from './board-updates.ts';
 
 /** Minimal board metadata needed by harness analytics (matches data.ts Board and leaderboards.json). */
-export interface HarnessBoardMeta {
-  url?: string;
-  static?: 'paper';
+export interface HarnessBoardMeta extends BoardRead {
   harnesses?: 'system';
   reference?: string[];
   rows?: number;
@@ -315,11 +314,11 @@ export interface HarnessEvalRecord {
   unit: string;
   better: 'higher' | 'lower';
   scope: HarnessEvalScope;
-  boardKind: BoardKind;
+  boardKind: BoardKind | 'comparison';
   isSystemBoard: boolean;
-  /** Distinct normalized harnesses observed on this benchmark's board. */
+  /** Distinct normalized harnesses on the board or named in its comparison. */
   distinctHarnesses: number;
-  /** Canonical harnesses from data/harnesses.json observed on this board. */
+  /** Canonical harnesses from data/harnesses.json on the board or named in its comparison. */
   canonicalHarnesses: { id: string; name: string; kind: HarnessKind }[];
   /** Reference harnesses declared by the board importer. */
   referenceHarnesses: string[];
@@ -370,6 +369,19 @@ export function computeAllHarnessEvals(input: HarnessEvalInput): HarnessEvalReco
     hasStandalone: boolean;
   }
   const agg = new Map<string, BoardAgg>();
+  // A published comparison can identify the participants without giving them individual scores.
+  // Keep these links out of the scorecard and the same-model calculations, which consume only rows.
+  const byId = new Map(input.harnesses.map((h) => [h.id, h]));
+  for (const b of input.benchmarks) {
+    if (b.harnessScope !== 'agent-harness' || !b.descriptiveHarnesses?.length) continue;
+    const canonical = new Map<string, Harness>();
+    for (const id of b.descriptiveHarnesses) {
+      const h = byId.get(id);
+      if (h) canonical.set(id, h);
+    }
+    const distinctKeys = new Set([...canonical.keys()].map((id) => `c:${id}`));
+    agg.set(b.id, { distinctKeys, canonical, entries: 0, models: new Set(), hasStandalone: false });
+  }
   for (const r of input.rows) {
     let a = agg.get(r.benchmark);
     if (!a) {
@@ -423,7 +435,7 @@ export function computeAllHarnessEvals(input: HarnessEvalInput): HarnessEvalReco
 
     const bAllLifts = liftsByBench.get(b.id) ?? [];
     const bCanonLifts = canonLiftsByBench.get(b.id) ?? [];
-    const boardKind: BoardKind = !board ? 'none' : board.static === 'paper' ? 'paper' : 'live';
+    const boardKind = b.descriptiveHarnesses?.length ? 'comparison' : boardKindOf(board, input.asOf);
     const topLift = bCanonLifts.find((l) => l.spread > 0) ?? bAllLifts.find((l) => l.spread > 0) ?? null;
 
     out.push({

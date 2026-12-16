@@ -702,6 +702,16 @@ const cite = {
                 </dd>
               </div>
             )}
+            {b.descriptiveHarnesses?.length && harnessEval && (
+              <div>
+                <dt>Participants</dt>
+                <dd>
+                  {harnessEval.canonicalHarnesses.map((h, i) => (
+                    <>{i > 0 && ', '}<a href={`/harnesses/${h.id}/#comparisons`}>{h.name}</a></>
+                  ))}
+                </dd>
+              </div>
+            )}
             {productEval && (
               <div>
                 <dt>Hosted products</dt>

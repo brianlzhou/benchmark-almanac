@@ -2,6 +2,7 @@
 // Scans all score rows once per build so generating every product and harness page stays fast.
 import {
   LEADERBOARDS,
+  LEADERBOARDS_RETRIEVED,
   benchById,
   harnesses,
   labPages,
@@ -11,6 +12,7 @@ import {
   systemScores,
   unlistedScores,
 } from './data.ts';
+import { boardKindOf, type BoardKind } from './board-updates.ts';
 import { areaOf } from './taxonomy.ts';
 import {
   buildProductIndex,
@@ -25,7 +27,6 @@ import {
   buildHarnessIndex,
   resolveHarness,
   settingGroupKey,
-  type BoardKind,
   type HarnessScorecardRow,
 } from './harness-analytics.ts';
 import { harnessScorecard } from './harnesses.ts';
@@ -363,7 +364,7 @@ function buildAllHarnessDetails(): Map<string, HarnessDetail> {
     const b = benchById.get(bid)!;
     const better: 'higher' | 'lower' = b.better === 'lower' ? 'lower' : 'higher';
     const board = LEADERBOARDS[bid];
-    const boardKind: BoardKind = !board ? 'none' : board.static === 'paper' ? 'paper' : 'live';
+    const boardKind = boardKindOf(board, LEADERBOARDS_RETRIEVED);
     const area = areaOf(b.category);
     const unit = b.unit ?? '%';
 

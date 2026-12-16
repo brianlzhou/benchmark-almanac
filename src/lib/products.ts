@@ -1,8 +1,8 @@
 // Hosted AI product evaluations, product scorecards and product-vs-raw-API lifts.
 // Computes live from data/ via the pure helpers in src/lib/product-analytics.ts and caches results per build.
 import {
-  AS_OF,
   LEADERBOARDS,
+  LEADERBOARDS_RETRIEVED,
   benchmarks,
   labs,
   leaderboardScores,
@@ -40,7 +40,7 @@ function getInput(): ProductEvalInput {
       boards: LEADERBOARDS,
       rows: [...leaderboardScores, ...systemScores, ...unlistedScores],
       areaOf,
-      asOf: AS_OF,
+      asOf: LEADERBOARDS_RETRIEVED ?? undefined,
     };
   }
   return cachedInput;

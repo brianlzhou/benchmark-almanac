@@ -95,6 +95,8 @@ export interface Benchmark {
   edi?: number;
   /** When a benchmark specifically evaluates or compares agent harnesses, eval frameworks or meta-leaderboards. */
   harnessScope?: 'agent-harness' | 'eval-framework' | 'meta-leaderboard';
+  /** Canonical participants in descriptive harness reports without individual leaderboard scores. */
+  descriptiveHarnesses?: string[];
   /** When a benchmark scores hosted AI products ('product-only') or both hosted products and raw models ('mixed'). */
   productScope?: 'product-only' | 'mixed';
   /** Underlying interactive RL gym or environment id in data/gyms.json, when the benchmark runs inside or pairs with one. */

@@ -29,6 +29,23 @@ export interface MeasureTable {
 }
 export type MeasureTables = Record<string, MeasureTable[]>;
 
+// A comparison names participants without assigning an individual score to either harness.
+export function checkHarnessComparison(
+  benchmark: { id: string; descriptiveHarnesses?: unknown; harnessScope?: unknown },
+  tables: MeasureTables, harnessIds: ReadonlySet<string>, hasBoard: boolean,
+): void {
+  const { id, descriptiveHarnesses: ids } = benchmark;
+  if (ids === undefined) return;
+  if (hasBoard || benchmark.harnessScope !== 'agent-harness' || !tables[id]?.length ||
+      !tables[id].every((t) => t.descriptive && t.rows.every((r) => !r.model))) {
+    throw new Error(id + ' needs a descriptive harness comparison without individual scores');
+  }
+  if (!Array.isArray(ids) || ids.length < 2 || new Set(ids).size !== ids.length ||
+      ids.some((h) => typeof h !== 'string' || !harnessIds.has(h))) {
+    throw new Error(id + ' needs at least two distinct registered harness IDs');
+  }
+}
+
 export function isScoredTable(table: MeasureTable): boolean {
   return table.columns.some((column) => column.kind === 'score');
 }
