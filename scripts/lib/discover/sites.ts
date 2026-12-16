@@ -368,6 +368,11 @@ export function pageRank(url: string): number {
   const path = p.split('?')[0];
   if (host === '21st.dev' && /^\/@[^/]+\/(?:templates|components)(?:\/|$)/i.test(path)) return 0;
   if (host === 'atlas.village.dev' && /^\/models(?:\/|$)/.test(path)) return 0;
+  // The two makers document how to review or choose benchmarks. These pages do not launch one.
+  if (host === 'epoch.ai' && /^\/data\/benchmark-reviews-documentation\/methodology(?:\/v\d+\.\d+)?\/?$/.test(path)) return 0;
+  if (host === 'agent-compass.mintlify.app' && /^\/en\/user_guide\/modules\/benchmarks\/overview\/?$/.test(path)) return 0;
+  // These URLs describe single checkpoints, including a task titled “Terminal Suite Audit”.
+  if (host === 'agenticrl-bench.env-lab.ai' && /^\/tasks\/evaluation-checkpoint_selection-[a-z0-9-]+\/?$/.test(path)) return 0;
   if (host === 'note.com' && noteAuthor(path)) return 1;
   const slug = p.split('/').filter(Boolean).pop() ?? '';
   // a page under /benchmarks/ or /leaderboard/ counts like one whose own name says so (vals.ai/benchmarks/a2j)
@@ -398,6 +403,11 @@ export function pageFinds(html: string, url: string): { names: string[]; introdu
     const about = description(html);
     if (/\bon the public Speko [\w-]+ benchmark:/i.test(about) && !/\b(?:introducing|new protocol|revised scoring)\b/i.test(head))
       return { names: [], introduced: false, title: head, text };
+  }
+  // This study varies the conditions of ImpossibleBench. Keep the text for audit detection.
+  if (host === 'far.ai' && path.replace(/\/$/, '') === '/blog/missing-link-evaluation-awareness-behavior' &&
+      head === 'The Missing Link Between Evaluation Awareness and Behavior') {
+    return { names: [], introduced: false, title: head, text };
   }
   // The title of a Village leaderboard includes the track, often after a colon.
   if (host === 'atlas.village.dev' && /^\/benchmarks\/[^/]+\/?$/.test(path) && /\s+leaderboard$/i.test(head)) {

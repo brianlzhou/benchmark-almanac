@@ -293,3 +293,27 @@ test('a Speko single-model result needs both the detail path and the result desc
   assert.deepEqual(pageFinds(title, path + '/example').names, ['Example STT Benchmark']);
   assert.deepEqual(pageFinds('<title>Introducing Example STT Benchmark</title>' + meta, path + '/example').names, ['Example STT Benchmark']);
 });
+
+test('methodology, a benchmark chooser and AgenticRL-Bench checkpoint pages leave the discovery budget for launches', () => {
+  const epoch = 'https://epoch.ai/data/benchmark-reviews-documentation/methodology';
+  const guide = 'https://agent-compass.mintlify.app/en/user_guide/modules/benchmarks/';
+  const origin = 'https://agenticrl-bench.env-lab.ai';
+  for (const url of [epoch, epoch + '/v1.0', epoch + '/v1.1/?from=menu', guide + 'overview',
+    origin + '/tasks/evaluation-checkpoint_selection-sql-eval-audit-release',
+    origin + '/tasks/evaluation-checkpoint_selection-terminal-suite-audit']) assert.equal(pageRank(url), 0, url);
+  for (const url of ['https://epoch.ai/benchmarks/arc-agi-3/review', 'https://epoch.ai/benchmarks/epoch-bench',
+    guide + 'swebench-pro-verified', origin + '/leaderboard', origin + '/blog/agentic-rl-bench',
+    origin + '/tasks/new-benchmark-release', 'https://elsewhere.example/data/benchmark-reviews-documentation/methodology/v1.0',
+    'https://other.example/tasks/evaluation-checkpoint_selection-terminal-suite-audit']) assert.ok(pageRank(url) > 0, url);
+});
+
+test('FAR.AI’s study keeps its audit text without relaunching the benchmark', () => {
+  const title = 'The Missing Link Between Evaluation Awareness and Behavior';
+  const url = 'https://www.far.ai/blog/missing-link-evaluation-awareness-behavior';
+  const html = '<title>' + title + ' | FAR.AI</title><main>We compare 17 models on ImpossibleBench.</main>';
+  const study = pageFinds(html, url);
+  assert.deepEqual(study.names, []);
+  assert.equal(study.title, title);
+  assert.match(study.text, /ImpossibleBench/);
+  assert.deepEqual(pageFinds('<title>FieldBench | FAR.AI</title><main>Introducing FieldBench</main>', url).names, ['FieldBench']);
+});
