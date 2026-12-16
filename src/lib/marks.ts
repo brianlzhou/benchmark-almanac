@@ -18,6 +18,7 @@ export interface EntityMarkSpec {
 
 // Product, personal-agent and harness marks in public/marks/ (populated from consolidated manifests).
 export const ENTITY_MARKS: readonly EntityMarkSpec[] = [
+  {"id":"360-ai-search","name":"360 AI Search","kind":"color","file":"360-ai-search-color.svg","aliases":[],"rounded":true},
   {"id":"ada-support","name":"Ada","kind":"mono","file":"ada-support.svg","aliases":[]},
   {"id":"adobe-podcast-enhance-speech","name":"Adobe Podcast Enhance Speech","kind":"color","file":"adobe-podcast-enhance-speech-color.svg","aliases":[]},
   {"id":"agent-e","name":"Agent-E","kind":"mono","file":"agent-e.svg","aliases":["Emergence AI"]},
@@ -43,6 +44,7 @@ export const ENTITY_MARKS: readonly EntityMarkSpec[] = [
   {"id":"autogen","name":"AutoGen","kind":"color","file":"autogen-color.svg","aliases":["AutoGen Magentic-one","AutoGen Round Robin","AutoGen Swarm","Microsoft AutoGen"]},
   {"id":"autogpt","name":"AutoGPT","kind":"color","file":"autogpt-color.svg","aliases":[],"rounded":true},
   {"id":"autopresent-powerpoint","name":"AutoPresent for PowerPoint","kind":"color","file":"autopresent-powerpoint-color.svg","aliases":[],"rounded":true},
+  {"id":"baidu-wenxiaoyan","name":"Wenxiaoyan","kind":"color","file":"baidu-wenxiaoyan-color.svg","aliases":[]},
   {"id":"base44","name":"Base44","kind":"color","file":"base44-color.svg","aliases":["Base44 by Wix"],"rounded":true},
   {"id":"baz-review","name":"Baz","kind":"mono","file":"baz-review.svg","aliases":[]},
   {"id":"beautiful-ai","name":"Beautiful.ai","kind":"color","file":"beautiful-ai-color.svg","aliases":[],"rounded":true},
@@ -56,6 +58,7 @@ export const ENTITY_MARKS: readonly EntityMarkSpec[] = [
   {"id":"browsergym","name":"BrowserGym","kind":"color","file":"browsergym-color.svg","aliases":["ServiceNow BrowserGym"],"rounded":true},
   {"id":"canva","name":"Canva","kind":"color","file":"canva-color.svg","aliases":[],"rounded":true},
   {"id":"cashcat-pro","name":"Cashcat Pro","kind":"color","file":"cashcat-pro-color.svg","aliases":[]},
+  {"id":"cellcog-max","name":"CellCog Max","kind":"color","file":"cellcog-max-color.svg","aliases":[],"rounded":true},
   {"id":"character-ai","name":"Character.AI","kind":"color","file":"character-ai-color.svg","aliases":["Character.AI application"],"rounded":true},
   {"id":"claude","name":"Claude","kind":"color","file":"claude-color.svg","aliases":["claude-ai","Claude Web","Claude Web App","Claude Desktop","Claude desktop app","Claude application","Claude (Excel)","Claude for Excel","Claude.ai (SharePoint)","Claude.ai (SharePoint + Vertesia index)","claude-cowork","Cowork","claude-duet","claude-research","Anthropic Research","claude-tag","claude-computer-use"]},
   {"id":"claude-code","name":"Claude Code","kind":"color","file":"claude-code-color.svg","aliases":["Claude Code CLI","Claude CLI","Claude Code 2.1.280","Claude Code 2.1.318","Claude Code 2.1.220","Claude Code 2.1.150","Claude Code 2.1.119","Claude Code 2.1.118"]},
@@ -119,6 +122,7 @@ export const ENTITY_MARKS: readonly EntityMarkSpec[] = [
   {"id":"grok","name":"Grok","kind":"mono","file":"grok.svg","aliases":["grok-app","Grok Web & Bot","Grok Web App","grok-deepsearch","Grok DeeperSearch","Grok-4 Deep Research","Grok-4 Heavy Deep Research","SuperGrok Expert","SuperGrok Expert (product; model unspecified)"]},
   {"id":"grok-bot","name":"Grok Bot","kind":"mono","file":"grok-bot.svg","aliases":[]},
   {"id":"gru","name":"Gru","kind":"mono","file":"gru.svg","aliases":["Gru.ai"]},
+  {"id":"hailuo-ai","name":"Hailuo AI","kind":"color","file":"hailuo-ai-color.svg","aliases":[]},
   {"id":"hal","name":"HAL","kind":"color","file":"hal-color.svg","aliases":["HAL Generalist Agent","Holistic Agent Leaderboard"],"rounded":true},
   {"id":"harbor","name":"Harbor","kind":"color","file":"harbor-color.svg","aliases":["Harbor agent","Harbor Framework"],"rounded":true},
   {"id":"hark","name":"Hark","kind":"mono","file":"hark.svg","aliases":["Hark Pro","Hark Handoff"]},
@@ -127,6 +131,8 @@ export const ENTITY_MARKS: readonly EntityMarkSpec[] = [
   {"id":"hermes-agent","name":"Hermes Agent","kind":"mono","file":"hermes-agent.svg","aliases":[]},
   {"id":"hey-momo","name":"Hey Momo","kind":"color","file":"hey-momo-color.svg","aliases":[],"rounded":true},
   {"id":"heygen-liveavatar","name":"HeyGen LiveAvatar","kind":"color","file":"heygen-liveavatar-color.svg","aliases":[]},
+  {"id":"huawei-codearts-snap","name":"Huawei CodeArts Snap","kind":"color","file":"huawei-codearts-snap-color.svg","aliases":[]},
+  {"id":"iflycode","name":"iFlyCode","kind":"color","file":"iflycode-color.svg","aliases":[],"rounded":true},
   {"id":"infini-ai-deep-research","name":"Infini-AI DeepResearch","kind":"color","file":"infini-ai-deep-research-color.svg","aliases":[]},
   {"id":"inspect-ai","name":"Inspect AI","kind":"mono","file":"inspect-ai.svg","aliases":["Inspect","Inspect Evals","Inspect ReAct","AISI Inspect","UK AISI Inspect"]},
   {"id":"instinct","name":"Instinct","kind":"mono","file":"instinct.svg","aliases":[],"harnessOnly":true},
@@ -180,6 +186,7 @@ export const ENTITY_MARKS: readonly EntityMarkSpec[] = [
   {"id":"nimble-search","name":"Nimble Search","kind":"color","file":"nimble-search-color.svg","aliases":[]},
   {"id":"nod","name":"Nod","kind":"color","file":"nod-color.svg","aliases":[]},
   {"id":"notebooklm","name":"NotebookLM","kind":"mono","file":"notebooklm.svg","aliases":["Google NotebookLM"]},
+  {"id":"octen-deep-research","name":"Octen Deep Research","kind":"color","file":"octen-deep-research-color.svg","aliases":[]},
   {"id":"ollama","name":"Ollama","kind":"mono","file":"ollama.svg","aliases":[]},
   {"id":"open-duet","name":"OpenDuet","kind":"color","file":"open-duet-color.svg","aliases":["OpenBot"],"rounded":true},
   {"id":"openclaw","name":"OpenClaw","kind":"color","file":"openclaw-color.svg","aliases":["OpenClaw v3.2.6","OpenClaw vv2026.6.11"]},
