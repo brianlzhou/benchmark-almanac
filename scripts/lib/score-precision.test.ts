@@ -37,3 +37,13 @@ test('a live board can keep published cents on whole-run costs without changing 
   assert.deepEqual(scoreValues({ ...row, preserveCostPrecision: true }, false), { score: 35.03, cost: 380.23, metrics: { value: 0.59612 } });
   assert.equal(scoreValues({ ...row, preserveCostPrecision: true, cost: NaN }, false).cost, null);
 });
+
+test('an exact live score preserves distinct published values without changing costs or metrics', () => {
+  const a = { model: 'A', score: 16.123, metrics: { other: 32.12863 }, cost: 380.23 };
+  const b = { ...a, model: 'B', score: 16.124 };
+  assert.equal(scoreValues(a, false).score, scoreValues(b, false).score);
+  for (const row of [a, b]) {
+    assert.deepEqual(scoreValues({ ...row, preserveScorePrecision: true }, false),
+      { score: row.score, metrics: { other: 32.129 }, cost: 380.2 });
+  }
+});

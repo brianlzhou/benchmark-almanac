@@ -4,7 +4,7 @@ import type { LeaderboardRow } from '../leaderboards/types.ts';
  * decimal place. Remove floating-point noise from scaling a fraction to percent.
  * Live feeds keep the established rounding for frequently changing estimates. */
 export function scoreValues(row: LeaderboardRow, fixed: boolean, exactMetrics: readonly string[] = []) {
-  const score = fixed
+  const score = fixed || row.preserveScorePrecision
     ? Number(row.score.toPrecision(15))
     : Math.abs(row.score) < 10
       ? Math.round(row.score * 1e4) / 1e4
