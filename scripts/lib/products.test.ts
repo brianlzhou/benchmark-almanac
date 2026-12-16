@@ -226,6 +226,12 @@ test('Board aliases require the exact product, board and harness on an unlisted 
   assert.equal(match('cozzo-ai-receptionist-round-5', 'Millis'), undefined);
   assert.equal(match('ai-forensics-selected-moderation-api', 'Gemini'), 'gemini-app');
   assert.equal(match('unrelated', 'Gemini'), undefined);
+  assert.equal(match('superclue-deepresearch', 'Deep Research(Plus)'), 'openai-deep-research');
+  assert.equal(match('superclue-deepresearch', 'Deep Research(Pro) [Google]'), 'gemini-deep-research');
+  assert.equal(match('superclue-deepresearch', 'Deep Research(Pro) [Perplexity AI]'), 'perplexity');
+  assert.equal(match('superclue-deepresearch', 'Deep Research(Pro)'), undefined);
+  assert.equal(match('unrelated', 'Deep Research(Plus)'), undefined);
+  assert.equal(match('unrelated', 'Deep Research(Pro) [Google]'), undefined);
   for (const product of products) {
     for (const alias of product.boardAliases ?? []) {
       assert.equal(match(alias.benchmark, alias.name, alias.harness), product.id, JSON.stringify(alias));

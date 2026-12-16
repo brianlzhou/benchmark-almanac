@@ -65,6 +65,7 @@ function keysOf(s: Scores) {
   const entries = new Map<string, Info | null>();
   const blends = new Map<string, BoardRow>();
   const annotated = new Map<string, BoardRow>();
+  const researchRows: BoardRow[] = [];
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
   // post count, including when --backfill replays the import from git.
@@ -75,6 +76,7 @@ function keysOf(s: Scores) {
     // Duplicate keys have no unique predecessor. The unlisted row stores the run date in its date column.
     const facts = entry.startsWith('~') ? { ...info, run: r[5] as string | undefined } : info;
     if (r[0] === 'anpi-v3' || r[0] === 'robomme' || correctedBoards.has(r[0])) annotated.set(k, r);
+    if (k === researchKey) researchRows.push(r);
     if (info.models) blends.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
   }
@@ -84,7 +86,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -135,7 +137,7 @@ const credits = new Map([
 // Reviewed corrections to existing rows. A different feed, metric, setting or
 // participant is a new observation. Never infer a rename from equal scores alone.
 type Identity = [entry: string, setting: string | null, harness: string | null];
-const corrections: [board: string, feed: string, before: Identity, after: Identity][] = [];
+const corrections: [board: string, feed: string, before: Identity, after: Identity, score?: number][] = [];
 for (const size of [3, 7, 32, 72]) {
   for (const harness of [null, 'Ego3D-VLM']) {
     corrections.push(['ego3d-bench', 'https://arxiv.org/html/2509.06266',
@@ -197,16 +199,81 @@ for (const part of ['case-government', 'gec', 'generative-quality', 'idioms', 'p
 }
 corrections.push(['deepfinance', 'https://www.juliusresearch.ai/blog/deep-finance (chart aria-labels: mean rubric score, cost per task, tokens per task)',
   [flash, 'max', 'OpenCode 1.19.3'], [october, 'max', 'OpenCode 1.19.3']]);
-const correctedBoards = new Set(corrections.map(([id]) => id));
+// These SuperCLUE tables predate some of the releases chosen by a bare model name.
+// Scope each correction to the published round, total and original setting.
+const workbook = (folder: string, month: string) =>
+  'https://www.superclueai.com/data/' + folder + '/' + encodeURIComponent(month) + '.xlsx';
+const fact = workbook('specialized_list/Fact', '2025年4月');
+const hard = 'https://www.cluebenchmarks.com/superclue_2024 (SuperCLUE-Hard成绩 table in the PDF)';
+const deepSearch = workbook('agent_list/DeepSearch', '2025年11月');
+const webCoding = workbook('specialized_list/WebCoding', '2025年12月');
+corrections.push(
+  ['superclue-fact', fact, ['deepseek-r1-may-2025', null, null], ['deepseek-r1', null, null], 86.02],
+  ['superclue-fact', fact, ['gemini-2-5-pro-jun-2025', null, null], ['gemini-2-5-pro-mar-2025', null, null], 84.95],
+  ['superclue-fact', fact, ['~Claude 3.7 Sonnet(Extended)', null, null], ['claude-3-7-sonnet', 'Extended', null], 84.23],
+  ['superclue-hard', hard, ['gemini-2-0-flash-feb-2025', null, null], ['gemini-2-0-flash-dec-2024', null, null], 55.5],
+  ['superclue-hard', hard, ['deepseek-v3-mar-2025', null, null], ['deepseek-v3', null, null], 54.8],
+  ['superclue-hard', hard, ['~Claude 3.5 Sonnet(20241022)', null, null], ['claude-3-5-sonnet-october-2024', null, null], 54.6],
+  ['superclue-v', workbook('multimodal_list/V', '2024年10月'),
+    ['~GPT-4-Turbo-0409', 'API', null], ['gpt-4-turbo-apr-2024', 'API', null], 65.93],
+  ['superclue-cpif', workbook('specialized_list/CPIF', '2025年11月'),
+    ['hunyuan-t1', null, null], ['hunyuan-t1', '20250822', null], 66.15],
+  ['superclue-deepsearch', deepSearch, ['qwen3-max', '模型 / 网页', null], ['qwen3-max', 'Thinking Preview / 模型 / 网页', null], 59.05],
+  ['superclue-deepsearch', deepSearch, ['deepseek-v3-2-exp', '模型 / 网页 / 深度搜索+联网', null],
+    ['deepseek-v3-2-exp', 'thinking / 模型 / 网页 / 深度搜索+联网', null], 37.14],
+  ['superclue-faith', workbook('specialized_list/Faith', '2025年12月'),
+    ['deepseek-v3-2', 'API', null], ['deepseek-v3-2', 'thinking / API', null], 79.51],
+  ['superclue-mkt', workbook('specialized_list/Mkt', '2026年1月'),
+    ['deepseek-v3-2', 'API', null], ['deepseek-v3-2', 'thinking / API', null], 85.74],
+  ['superclue-vlr', workbook('multimodal_list/VLR', '2025年5月'),
+    ['claude-3-7-sonnet', 'API', null], ['claude-3-7-sonnet', 'reasoning / API', null], 52.19],
+  ['superclue-webcoding', webCoding, ['claude-opus-4-5', 'API', null], ['claude-opus-4-5', 'reasoning / API', null], 69.8],
+  ['superclue-webcoding', webCoding, ['deepseek-v3-2', 'API', null], ['deepseek-v3-2', 'thinking / API', null], 64.37],
+  ['superclue-webcoding', webCoding, ['gpt-5-2', 'API', null], ['gpt-5-2', 'high / API', null], 65.25],
+);
+const research = 'superclue-deepresearch';
+const researchName = 'Deep Research(Pro)';
+const researchKey = rowKey(research, '~' + researchName, '网页', null);
+const correctedBoards = new Set([...corrections.map(([id]) => id), research]);
+
+// The June workbook lists two publishers under one name. The old join copied the
+// last publisher's cell on each sheet to both rows. Only the complete pair proves
+// this correction. Its shared old key cannot supply a first day for either product.
+function publisherMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>) {
+  const source = cur.boards[research];
+  if (source?.feed !== workbook('agent_list/DeepResearch', '2025年6月') ||
+      source.url !== 'https://www.superclueai.com/agent/DeepResearch' || !sameSource(prev.boards[research], source) ||
+      prev.researchRows.length !== 2 || cur.entries.has(researchKey)) return;
+  const keys: string[] = [];
+  for (const [publisher, total, part1, part2, part3, part4] of [
+    ['Google', 64.8, 27.27, 98.22, 46.21, 92.74],
+    ['Perplexity AI', 62.26, 36.36, 78.67, 74.64, 64.82],
+  ] as const) {
+    const label = researchName + ' [' + publisher + ']';
+    const key = rowKey(research, '~' + label, '网页', null);
+    if (prev.entries.has(key) || !cur.entries.get(key)) return;
+    const main = { part1, part2, part3, part4 };
+    const old = [research, researchName, '网页', null, total, null, null, null,
+      { ...main, part5: 27.27, part6: 78.67, part7: 46.21, part8: 64.82 }];
+    const next = [research, label, '网页', null, total, null, null, null,
+      { ...main, part5: part1, part6: part2, part7: part3, part8: part4 }];
+    if (!prev.researchRows.some(row => isDeepStrictEqual(row, old)) || !isDeepStrictEqual(cur.annotated.get(key), next)) return;
+    keys.push(key);
+  }
+  for (const key of keys) moved.set(key, researchKey);
+}
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
-  for (const [id, feed, before, after] of corrections) {
+  publisherMoves(prev, cur, moved);
+  for (const [id, feed, before, after, score] of corrections) {
     if (cur.boards[id]?.feed !== feed || !sameSource(prev.boards[id], cur.boards[id])) continue;
     const old = rowKey(id, ...before), key = rowKey(id, ...after);
     if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key)) continue;
     if (!prev.entries.get(old) || !cur.entries.get(key)) continue;
     const a = prev.annotated.get(old), b = cur.annotated.get(key);
     if (!a || !b || !Number.isFinite(a[4]) || a[4] !== b[4] || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9))) continue;
+    if (score !== undefined && (a[4] !== score || !cur.released.get(b[1]) || b[5] !== cur.released.get(b[1]) ||
+        (!before[0].startsWith('~') && a[5] !== prev.released.get(a[1])))) continue;
     if (after[0] === october) {
       if (a[5] !== '2026-09-09' || b[5] !== '2026-10-17' ||
           prev.released.get(a[1]) !== a[5] || cur.released.get(b[1]) !== b[5]) continue;
@@ -392,6 +459,7 @@ export function updateLedger(ledger: Ledger, prev: Snapshot, cur: Snapshot, day:
     ledger.rows.push([b, entry, setting || null, harness || null, first]);
   };
   for (const [key, old] of moved) {
+    if (prev.entries.get(old) === null) continue; // No unique first day for a duplicate label.
     const first = known.get(old)?.[4];
     const dest = known.get(key);
     if (!first || (dest && dest[4] <= first)) continue;

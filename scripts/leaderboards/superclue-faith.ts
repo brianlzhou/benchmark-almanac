@@ -2,7 +2,7 @@
 // The importer reads the results workbook published by SuperCLUE.
 import { workbookBoard } from './agentclue.ts';
 
-export default workbookBoard({
+export const config = {
   benchmark: "superclue-faith",
   url: "https://www.superclueai.com/specialized/Faith",
   feed: "https://www.superclueai.com/data/specialized_list/Faith/2025%E5%B9%B412%E6%9C%88.xlsx",
@@ -12,5 +12,10 @@ export default workbookBoard({
   score: "总分",
   minimum: 10,
   parts: [],
+  qualifiers: {
+    'DeepSeek-V3.2-Thinking': 'thinking',
+  },
   settings: ["使用方式"],
-});
+};
+
+export default workbookBoard(config);
