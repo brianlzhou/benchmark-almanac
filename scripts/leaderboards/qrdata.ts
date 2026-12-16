@@ -1,12 +1,11 @@
-import { createHash } from 'node:crypto';
 import { publishedArxiv, publishedRows } from '../lib/boards/published-arxiv.ts';
-import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticle } from '../lib/boards/checked-arxiv-article.ts';
 import type { Leaderboard } from './types.ts';
 
 // Include the model list, protocol notes and captions in the source check.
 const source: Parameters<typeof publishedArxiv>[0] = {
   benchmark: 'qrdata',
-  paper: '2402.17644',
+  paper: '2402.17644v2',
   terms:
     'Results from Table 2, Table 4 of arXiv:2402.17644. The paper lists CC BY-NC-SA 4.0. Section 4 gives two 33B scores and execution success rates. Table 7 breaks down 50 sampled errors.',
   headline:
@@ -203,15 +202,11 @@ const paper = publishedArxiv(source);
 const board: Leaderboard = {
   ...paper,
   async fetch() {
-    const html = await paperHtml(paper.feed);
-    if (
-      createHash('sha256').update(html).digest('hex') !== 'c2e886333ba9b46bc2916bb70ef8341bd5885e458108813a921a9d14bba4bc0d'
-    )
-      throw Error('The paper changed. Review the model labels, settings and results.');
+    const html = await checkedArticle(paper.feed, '4b9f65e5ef922c4dd79253e39fdae75eee1bacf97b1308ff4ac9cbd59c6bd66a');
     const rows = publishedRows(html, source.blocks);
     if (rows.length !== 24) throw Error('Unexpected paper row count');
 
-    // Additional printed values in the cited tables or prose, guarded by the paper hash.
+    // Additional printed values in the cited tables or prose, guarded by the article hash.
     const extra: Record<number, Record<string, number>> = {
       '11': { executionRate: 73 },
       '12': { executionRate: 89 },

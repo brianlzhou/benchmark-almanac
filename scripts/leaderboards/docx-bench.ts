@@ -6,6 +6,7 @@ import { fetchText } from '../lib/util.ts';
 const PAGE = 'https://hub.harborframework.com/orgs/vespperhq/datasets/docx-bench';
 const HASH = 'ee10a492f247d1943847790c21203f80ec9b4c394d8245331a87d821d2fc755c';
 const HEAD = '#|Model|Agent|Effort|Pass Rate|Mean Rubric|Cost / Task|Cost / Pass|Latency (p50 / p90)|Mean Input Tokens (Cache)|Submitted|Timeouts';
+const TIMEOUTS_FIRST = HEAD.replace('Submitted|Timeouts', 'Timeouts|Submitted');
 const PREFIX = '/orgs/vespperhq/datasets/docx-bench/latest/leaderboards/baselines/entries/';
 interface RecordRow {
   id: string;
@@ -48,7 +49,11 @@ export function parseHarbor(page: string): LeaderboardRow[] {
   requireField(visible.includes('919 real-world Word (.docx) document-engineering tasks across 8 tracks and 6 modes.'), 'task scope changed');
   const all = tables(page);
   const [header, ...body] = all[0] ?? [];
-  requireField(all.length === 1 && header?.map(c => c.text).join('|') === HEAD, 'table headings changed');
+  const names = header?.map(c => c.text) ?? [];
+  const headings = names.join('|');
+  requireField(all.length === 1 && (headings === HEAD || headings === TIMEOUTS_FIRST), 'table headings changed');
+  const submitted = names.indexOf('Submitted');
+  const timeouts = names.indexOf('Timeouts');
   const count = visible.match(/\b(\d+) entries · Updated\b/);
   requireField(count && body.length === Number(count[1]) && body.length === view.rows.length && body.length >= 3, 'incomplete result set');
   const ids = new Set<string>();
@@ -69,7 +74,7 @@ export function parseHarbor(page: string): LeaderboardRow[] {
     requireField(!settings.has(key), 'repeated model, harness and effort');
     settings.add(key);
     const date = row.created_at.match(/^\$D(\d{4}-\d{2}-\d{2})T/)?.[1];
-    requireField(date && new Date(date).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }) === r[10], 'submission date mismatch');
+    requireField(date && new Date(date).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }) === r[submitted], 'submission date mismatch');
     const m = row.metrics;
     const metrics: Record<string, number> = {};
     const setting = effort === '—' ? undefined : effort;
@@ -94,7 +99,7 @@ export function parseHarbor(page: string): LeaderboardRow[] {
     metrics.inputTokensM = number(m.mean_input_tokens_m, 'input tokens', Infinity);
     metrics.cache = number(Number(tokens[2]), 'cache');
     metrics.timeouts = number(m.timeouts, 'timeouts', 919);
-    requireField(Number.isInteger(metrics.timeouts) && String(metrics.timeouts) === r[11], 'timeout mismatch');
+    requireField(Number.isInteger(metrics.timeouts) && String(metrics.timeouts) === r[timeouts], 'timeout mismatch');
     return { model, harness, ...(setting ? { setting } : {}), score, date, link: new URL(link, PAGE).href, cost, ...(Object.keys(metrics).length ? { metrics } : {}) };
   });
 }

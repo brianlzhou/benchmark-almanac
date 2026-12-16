@@ -1,14 +1,11 @@
-// Leipzig Benchmark (100 research-level math problems). math.sciencebench.ai/benchmarks is a server-rendered
-// page with dated snapshot tables for several problem sets. The Leipzig section's current "Model scores"
-// table (the September 2026 re-run) has the columns Model Name | Effort | Web Search | Code Execution |
-// Failures | Correct Answer, one attempt per model on all 100 problems; Correct Answer is the score. The
-// effort and the tools a run had make up the setting ("max, web search, code"), since one model can appear
-// with and without tools. Older snapshot tables on the page are earlier stages and are not read.
+// The default page follows the newest snapshot, including narrower repeated-run experiments.
+// The authors' September 28 snapshot preserves the 100-problem comparison and its full table.
+// Report each setup separately. Solver attempts may include retries and reused answers.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { tables, num } from '../lib/html.ts';
 
-const URL = 'https://math.sciencebench.ai/benchmarks';
+const URL = 'https://math.sciencebench.ai/benchmarks/2026-09-28';
 const parseTok = (s: string) => {
   const m = s.match(/([\d.]+)\s*([KMB])/i);
   if (!m) return undefined;
@@ -18,8 +15,8 @@ const parseTok = (s: string) => {
 
 const board: Leaderboard = {
   benchmark: 'leipzig-benchmark',
-  url: 'https://math.science-bench.ai/benchmarks',
-  feed: `${URL} (Leipzig "Model scores" table, Correct Answer)`,
+  url: URL,
+  feed: URL,
   terms: 'Server-rendered public page; the site serves no robots.txt (404) and publishes no terms.',
   stats: {
     failures: { name: 'Failures', unit: 'count', better: 'lower', note: 'Runs that returned no answer due to an API error or timeout.' },
@@ -32,7 +29,10 @@ const board: Leaderboard = {
     const rawTable = tables(rawHtml).find((rows) => rows[0]?.some((c) => c.text.startsWith('Effort')) && rows[0]?.some((c) => c.text === 'Correct Answer'));
     const html = rawHtml.replace(/<span\b[^>]*role="tooltip"[^>]*>[\s\S]*?<\/span>/g, '');
     const t = tables(html).find((rows) => rows[0]?.some((c) => c.text === 'Effort') && rows[0]?.some((c) => c.text === 'Correct Answer'));
-    if (!t) throw new Error('Leipzig model scores table not found');
+    if (!rawHtml.includes('<title>ScienceBench · Leipzig Benchmark results, September 28, 2026</title>') ||
+        !rawHtml.includes('Share of the 100 research-level problems that each model answered correctly.') ||
+        t?.length !== 21 || rawTable?.length !== t.length ||
+        t[0].map(c => c.text).join('|') !== 'Model Name|Effort|Web Search|Code Execution|Failures|Correct Answer|Tokens') throw new Error('Leipzig model scores table not found');
     const h = t[0].map((c) => c.text);
     const [iModel, iEffort, iWeb, iCode, iFail, iScore, iTokens] = ['Model Name', 'Effort', 'Web Search', 'Code Execution', 'Failures', 'Correct Answer', 'Tokens'].map((k) => h.indexOf(k));
     return t.slice(1).map((r, idx) => {

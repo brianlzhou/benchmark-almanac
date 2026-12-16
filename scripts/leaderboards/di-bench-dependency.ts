@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Tables 3 and 7 on pages 6 and 12. Appendix D.5 on page 15 provides the model versions.
@@ -49,7 +49,7 @@ const rows: PaperComponents[] = [
       jsLargeF1: 41.3,
       jsLargeFR: 2.7,
     },
-    link: 'https://arxiv.org/html/2501.13699#S5.T3',
+    link: 'https://arxiv.org/html/2501.13699v1#S5.T3',
   },
   {
     model: 'GPT-4o (2024-08-06)',
@@ -96,7 +96,7 @@ const rows: PaperComponents[] = [
       jsLargeF1: 24.2,
       jsLargeFR: 2.0,
     },
-    link: 'https://arxiv.org/html/2501.13699#S5.T3',
+    link: 'https://arxiv.org/html/2501.13699v1#S5.T3',
   },
   {
     model: 'GPT-4o mini (2024-07-18)',
@@ -143,7 +143,7 @@ const rows: PaperComponents[] = [
       jsLargeF1: 23.1,
       jsLargeFR: 3.5,
     },
-    link: 'https://arxiv.org/html/2501.13699#A2.T7',
+    link: 'https://arxiv.org/html/2501.13699v1#A2.T7',
   },
   {
     model: 'GPT-4o mini (2024-07-18)',
@@ -190,14 +190,14 @@ const rows: PaperComponents[] = [
       jsLargeF1: 15.7,
       jsLargeFR: 0.0,
     },
-    link: 'https://arxiv.org/html/2501.13699#A2.T7',
+    link: 'https://arxiv.org/html/2501.13699v1#A2.T7',
   },
 ];
 
 const board: Leaderboard = {
   benchmark: 'di-bench-dependency',
-  url: 'https://arxiv.org/abs/2501.13699',
-  feed: 'https://arxiv.org/html/2501.13699',
+  url: 'https://arxiv.org/abs/2501.13699v1',
+  feed: 'https://arxiv.org/html/2501.13699v1',
   terms: 'Results from arXiv:2501.13699.',
   static: 'paper',
   headline:
@@ -248,9 +248,9 @@ const board: Leaderboard = {
     jsLargeFR: { name: 'JavaScript · large · Fake rate', unit: '%', better: 'lower' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '1d970f7c2619595dd1307cd5f33adfe8215227eafbdcca2089a32ea277e1668f',
+      '5c30d8ebffa04fb2efa5098a1dbaff8b15a9e8b44fb9f36ed7e5d9070d0d2af3',
       completePaperScores(rows, {
         kind: 'mean',
         keys: ['pyRegular', 'pyLarge', 'rustRegular', 'rustLarge', 'csRegular', 'csLarge', 'jsRegular', 'jsLarge'],
