@@ -2,7 +2,7 @@
 // Loads data/gyms.json and joins live GitHub stars and linked benchmarks per build.
 import gymsJson from '../../data/gyms.json';
 import githubJson from '../../data/github.json';
-import { LEADERBOARDS, benchmarks } from './data.ts';
+import { LEADERBOARDS, LEADERBOARDS_RETRIEVED, benchmarks } from './data.ts';
 import { areaOf } from './taxonomy.ts';
 import type { Gym } from './types.ts';
 import {
@@ -30,6 +30,7 @@ export function allGymRows(): GymRow[] {
       gyms,
       benchmarks,
       boards: LEADERBOARDS,
+      asOf: LEADERBOARDS_RETRIEVED ?? undefined,
       github: githubJson as unknown as Record<string, GymRepoMeta>,
       areaOf,
     });

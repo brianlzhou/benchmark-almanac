@@ -1,7 +1,7 @@
 // Loads data/ once per build, checks every cross-reference, and derives the summaries pages use.
 // A broken reference (a card naming a model that is not in models.json) fails the build.
 
-import { pausedBoard } from './source-pauses.ts';
+import { boardKindOf, daysSinceRead } from './board-updates.ts';
 import { fixedSource, namedSource } from './fixed-sources.ts';
 import { citationsByBenchmark, type CardCitation } from './card-citations.ts';
 import { measureTablesFor } from './measure-table-data.ts';
@@ -527,15 +527,15 @@ export interface BoardUpdates {
   /** For 'stopped': true when reads fail, false when a local board wasn't read. */
   failing?: boolean;
 }
-export const STOPPED_AFTER = 7;
+export { STOPPED_AFTER } from './board-updates.ts';
 export function boardUpdates(id: string): BoardUpdates | undefined {
   const board = LEADERBOARDS[id];
   if (!board?.retrieved || !(lbByBench.get(id)?.length || sysByBench.get(id)?.length || unlistedByBench.get(id)?.length)) return undefined;
-  const days = lb.retrieved ? Math.max(0, Math.round((Date.parse(lb.retrieved) - Date.parse(board.retrieved)) / 86_400_000)) : 0;
-  if (pausedBoard(board)) return { kind: 'stopped', last: board.retrieved, days };
-  if ((board.failed || board.local) && days >= STOPPED_AFTER) return { kind: 'stopped', last: board.retrieved, days, failing: !!board.failed };
-  // a fixed table beside a live source still gains models from that source
-  return { kind: board.static === 'paper' && !board.sources ? 'paper' : 'daily', last: board.retrieved, days };
+  const days = daysSinceRead(board, lb.retrieved);
+  const kind = boardKindOf(board, lb.retrieved);
+  if (kind === 'paused') return { kind: 'stopped', last: board.retrieved, days };
+  if (kind === 'stopped') return { kind, last: board.retrieved, days, failing: !!board.failed };
+  return { kind: kind === 'paper' ? 'paper' : 'daily', last: board.retrieved, days };
 }
 
 /**

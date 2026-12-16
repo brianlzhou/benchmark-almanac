@@ -89,7 +89,12 @@ const benchCaption = (() => {
   if (!benchRows.length) return `No official leaderboard rows are matched to ${h.name} yet.`;
   const liveCount = benchRows.filter((r) => r.boardKind === 'live').length;
   const fixedCount = benchRows.filter((r) => r.boardKind === 'paper').length;
-  return `${benchRows.length} ${benchRows.length === 1 ? 'benchmark' : 'benchmarks'} with verified runs in ${h.name} (${liveCount} live, ${fixedCount} fixed), showing the best model scored in this harness on each board.`;
+  const pausedCount = benchRows.filter((r) => r.boardKind === 'paused').length;
+  const stoppedCount = benchRows.filter((r) => r.boardKind === 'stopped').length;
+  const counts = [`${liveCount} live`, `${fixedCount} fixed`];
+  if (pausedCount) counts.push(`${pausedCount} paused`);
+  if (stoppedCount) counts.push(`${stoppedCount} stopped`);
+  return `${benchRows.length} ${benchRows.length === 1 ? 'benchmark' : 'benchmarks'} with verified runs in ${h.name} (${counts.join(', ')}), showing the best model scored in this harness on each board.`;
 })();
 
 const trail = [{ href: '/harnesses/', label: 'Harnesses' }];

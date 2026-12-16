@@ -83,10 +83,14 @@ const areaOptions: Option[] = [
   { value: '', label: 'All areas' },
   ...areaCounts.map(({ a, n }) => ({ value: a.id, label: a.name, count: n })),
 ];
+const pausedCount = evals.filter((e) => e.boardKind === 'paused').length;
+const stoppedCount = evals.filter((e) => e.boardKind === 'stopped').length;
 const boardOptions: Option[] = [
   { value: '', label: 'Any board' },
   { value: 'live', label: 'Live leaderboard', count: evals.filter((e) => e.boardKind === 'live').length },
   { value: 'paper', label: 'Fixed table', count: evals.filter((e) => e.boardKind === 'paper').length },
+  ...(pausedCount ? [{ value: 'paused', label: 'Updates paused', count: pausedCount }] : []),
+  ...(stoppedCount ? [{ value: 'stopped', label: 'Updates stopped', count: stoppedCount }] : []),
   { value: 'comparison', label: 'Descriptive comparison', count: evals.filter((e) => e.boardKind === 'comparison').length },
   { value: 'none', label: 'No board yet', count: evals.filter((e) => e.boardKind === 'none').length },
 ];

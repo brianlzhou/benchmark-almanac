@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT, dataPath, readJson } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
+import { boardKindOf } from '../src/lib/board-updates.ts';
 import { checkMeasureTables } from '../src/lib/measure-tables.ts';
 import { isHeadlineScore, normUnit } from '../src/lib/score-units.ts';
 import { TABLES, VIEWS, EXAMPLES, CREDIT_LINE, HOW_TO_CREDIT, LICENSE_NOTE, DATES_NOTE, SITE_URL, citation } from '../src/lib/db-schema.ts';
@@ -168,6 +169,7 @@ for (const [id, x] of Object.entries<Json>(lb.boards)) {
     host: x.host,
     headline: x.headline,
     paper: x.static === 'paper' ? 1 : 0,
+    update_status: boardKindOf(x, lb.retrieved),
     terms: x.terms,
     license: info.license,
     noncommercial: info.nc ? 1 : 0,

@@ -1,3 +1,4 @@
+import type { BoardKind } from './board-updates.ts';
 import { otherCitations, reportSources } from './fixed-citations.ts';
 
 type Board = { static?: 'paper'; url: string };
@@ -27,7 +28,9 @@ export function citationLabel(id: string, url: string): 'Paper' | 'Report' | 'Me
   return reportSources.get(id) === url ? 'Report' : 'Paper';
 }
 
-export function boardLabel(id: string, kind: 'live' | 'paper' | 'none', board?: Board): string {
+export function boardLabel(id: string, kind: BoardKind, board?: Board): string {
+  if (kind === 'paused') return 'Paused';
+  if (kind === 'stopped') return 'Stopped';
   if (kind === 'paper') return fixedSource(id, board) === 'report' ? 'Report' : 'Paper';
   return kind === 'live' ? 'Live' : 'No board';
 }

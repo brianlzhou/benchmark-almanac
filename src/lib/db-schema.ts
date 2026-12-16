@@ -127,6 +127,7 @@ export const TABLES: Table[] = [
       c('chart', 'TEXT', 'The board’s own chart, as JSON.'),
       c('parts', 'TEXT', 'The parts of the benchmark the board scores on their own, as JSON: metric key to name, group and unit. Each row keeps its part scores in scores.metrics under these keys.'),
       c('last_failed', 'TEXT', 'The day reading it last failed, if it did.'),
+      c('update_status', 'TEXT', 'live includes fixed tables with an active additional feed. paper means a fixed table. paused means we suspended reads. stopped means a failed or local reader has gone at least seven days without an update.'),
     ],
   },
   {
@@ -347,7 +348,8 @@ where rn = 1`,
   coalesce(hc.participants, count(distinct case when s.harness is not null and trim(s.harness) <> '' then coalesce(s.harness_id, lower(trim(s.harness))) end)) as harnesses,
   coalesce(hc.participants, count(distinct s.harness_id)) as canonical_harnesses,
   count(distinct case when s.model is not null and s.model <> '' then s.model end) as models,
-  count(s.id) as rows
+  count(s.id) as rows,
+  bo.update_status
 from benchmarks b
 left join boards bo on bo.benchmark = b.id
 left join scores s on s.benchmark = b.id and s.source = 'leaderboard'
@@ -382,7 +384,7 @@ where s.source = 'leaderboard' and s.product_id is not null`,
   count(distinct s.product_id) as products,
   count(distinct case when s.id is not null and s.product_id is null and s.model is not null and s.model <> '' then s.model end) as models,
   count(s.id) as rows,
-  bo.paper
+  bo.paper, bo.update_status
 from benchmarks b
 left join boards bo on bo.benchmark = b.id
 left join scores s on s.benchmark = b.id and s.source = 'leaderboard'
@@ -396,7 +398,7 @@ having count(distinct s.product_id) >= 1 or b.product_scope is not null`,
     doc: 'Cataloged benchmarks linked to an underlying interactive RL gym or environment.',
     sql: `select g.id as gym_id, g.name as gym_name, g.kind as gym_kind, g.domain as gym_domain, g.reward,
   b.id as benchmark_id, b.name as benchmark_name, coalesce(b.gym_scope, 'built-on') as gym_scope,
-  b.area, b.released, case when bo.benchmark is not null then 1 else 0 end as has_board
+  b.area, b.released, case when bo.benchmark is not null then 1 else 0 end as has_board, bo.update_status
 from benchmarks b
 join gyms g on g.id = b.env_id
 left join boards bo on bo.benchmark = b.id`,
