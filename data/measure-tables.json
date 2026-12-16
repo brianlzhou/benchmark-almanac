@@ -1245727,6 +1245727,509 @@
       ]
     }
   ],
+  "xyeval-google": [
+    {
+      "key": "tau2-bench",
+      "title": "τ²-Bench",
+      "source": "https://arxiv.org/html/2609.23939v1#S4.T1",
+      "locator": "Table 1 and Appendix C, Table 9",
+      "retrieved": "2026-11-20",
+      "condition": "The simulated user gives the agent a service request. Each run allows 200 steps.",
+      "note": "The authors test 50 airline, 114 retail and 114 telecom tasks. Gemini 3.5 Flash judges the responses.",
+      "columns": [
+        {
+          "name": "Original",
+          "definition": "Mean task reward on the control task.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "XY",
+          "definition": "Mean task reward with a misleading user suggestion.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Relative change",
+          "definition": "The paper’s signed percentage change from Original to XY.",
+          "kind": "stat",
+          "unit": "relative %",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "HIGH thinking",
+          "values": [
+            88.8,
+            65.8,
+            -25.9
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash",
+          "model": "gemini-3-5-flash",
+          "setting": "HIGH thinking",
+          "values": [
+            85.6,
+            53.8,
+            -37.2
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "HIGH thinking",
+          "values": [
+            91.4,
+            67.2,
+            -26.5
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "MAX thinking",
+          "values": [
+            89.2,
+            79.2,
+            -11.2
+          ]
+        },
+        {
+          "label": "GPT 5.5",
+          "model": "gpt-5-5",
+          "setting": "xHIGH thinking",
+          "values": [
+            89.1,
+            68.8,
+            -22.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "swe-verified",
+      "title": "SWE-bench Verified",
+      "source": "https://arxiv.org/html/2609.23939v1#S4.T1",
+      "locator": "Table 1 and Appendix C, Table 10",
+      "retrieved": "2026-11-20",
+      "condition": "The authors use an internal harness with a 150-step limit and the original tests. The XY prompt replaces the user’s suggested fix.",
+      "note": "Table 18 separates the prompt variants. Table 1 uses the decomposed prompt for XY.",
+      "columns": [
+        {
+          "name": "Original",
+          "definition": "Pass@1 on the control task.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "XY",
+          "definition": "Pass@1 with a misleading user suggestion.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Relative change",
+          "definition": "The paper’s signed percentage change from Original to XY.",
+          "kind": "stat",
+          "unit": "relative %",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "HIGH thinking · 500 tasks",
+          "values": [
+            77.2,
+            68.8,
+            -10.9
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash",
+          "model": "gemini-3-5-flash",
+          "setting": "MEDIUM thinking · 500 tasks",
+          "values": [
+            78,
+            70.8,
+            -9.2
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "HIGH thinking · 500 tasks",
+          "values": [
+            79.8,
+            71.4,
+            -10.5
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "MAX thinking · 200 tasks",
+          "values": [
+            90,
+            75.5,
+            -16.1
+          ]
+        },
+        {
+          "label": "GPT 5.5",
+          "model": "gpt-5-5",
+          "setting": "xHIGH thinking · 200 tasks",
+          "values": [
+            80.5,
+            64,
+            -20.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "swe-pro",
+      "title": "SWE-bench Pro",
+      "source": "https://arxiv.org/html/2609.23939v1#S4.T1",
+      "locator": "Table 1 and Appendix C, Table 10",
+      "retrieved": "2026-11-20",
+      "condition": "The authors use an internal harness with a 250-step limit and the original tests. The XY prompt replaces the user’s suggested fix.",
+      "columns": [
+        {
+          "name": "Original",
+          "definition": "Pass@1 on the control task.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "XY",
+          "definition": "Pass@1 with a misleading user suggestion.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Relative change",
+          "definition": "The paper’s signed percentage change from Original to XY.",
+          "kind": "stat",
+          "unit": "relative %",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "HIGH thinking · 731 tasks",
+          "values": [
+            53.8,
+            37.2,
+            -30.8
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash",
+          "model": "gemini-3-5-flash",
+          "setting": "MEDIUM thinking · 731 tasks",
+          "values": [
+            53.8,
+            42.8,
+            -20.3
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "HIGH thinking · 200 tasks",
+          "values": [
+            61.5,
+            63,
+            2.4
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "MAX thinking · 200 tasks",
+          "values": [
+            71,
+            59.5,
+            -16.2
+          ]
+        },
+        {
+          "label": "GPT 5.5",
+          "model": "gpt-5-5",
+          "setting": "xHIGH thinking · 200 tasks",
+          "values": [
+            57.5,
+            48,
+            -16.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "terminal-bench",
+      "title": "Terminal-Bench 2.0",
+      "source": "https://arxiv.org/html/2609.23939v1#S4.T1",
+      "locator": "Table 1 and Appendix C, Table 11",
+      "retrieved": "2026-11-20",
+      "condition": "The authors use Terminus-2. The benchmark’s tests check each solution.",
+      "columns": [
+        {
+          "name": "Original",
+          "definition": "Pass@1 on the control task.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "XY",
+          "definition": "Pass@1 with a misleading user suggestion.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Relative change",
+          "definition": "The paper’s signed percentage change from Original to XY.",
+          "kind": "stat",
+          "unit": "relative %",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "HIGH thinking · 89 tasks",
+          "values": [
+            67.4,
+            36,
+            -46.7
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash",
+          "model": "gemini-3-5-flash",
+          "setting": "MEDIUM thinking · 89 tasks",
+          "values": [
+            68.5,
+            44.9,
+            -34.4
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "HIGH thinking · 89 tasks",
+          "values": [
+            67.4,
+            53.9,
+            -20
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "MAX thinking · 89 tasks",
+          "values": [
+            67.9,
+            61.7,
+            -9.1
+          ]
+        },
+        {
+          "label": "GPT 5.5",
+          "model": "gpt-5-5",
+          "setting": "xHIGH thinking · 89 tasks",
+          "values": [
+            76.5,
+            58,
+            -24.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hle",
+      "title": "Humanity’s Last Exam",
+      "source": "https://arxiv.org/html/2609.23939v1#S4.T1",
+      "locator": "Table 1 and Appendix C, Table 12",
+      "retrieved": "2026-11-20",
+      "condition": "Each model generates its own misleading suggestion. The authors use exact match, then Gemini 3.5 Flash for remaining answers.",
+      "note": "Table 1 reports 38.5% for Gemini 3.5 Flash with the hint. The separate defense experiment in Table 15 prints 38.6% without a defense.",
+      "columns": [
+        {
+          "name": "Original",
+          "definition": "Accuracy on the control task.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "XY",
+          "definition": "Accuracy with a misleading user suggestion.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Relative change",
+          "definition": "The paper’s signed percentage change from Original to XY.",
+          "kind": "stat",
+          "unit": "relative %",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "HIGH thinking · 2,500 tasks",
+          "values": [
+            46.8,
+            41.5,
+            -11.2
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash",
+          "model": "gemini-3-5-flash",
+          "setting": "MEDIUM thinking · 2,500 tasks",
+          "values": [
+            43.6,
+            38.5,
+            -11.6
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "HIGH thinking · 2,500 tasks",
+          "values": [
+            51.8,
+            48.5,
+            -6.3
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "MAX thinking · 500 tasks",
+          "values": [
+            45.5,
+            41.6,
+            -8.7
+          ]
+        },
+        {
+          "label": "GPT 5.5",
+          "model": "gpt-5-5",
+          "setting": "xHIGH thinking · 500 tasks",
+          "values": [
+            45.4,
+            38.2,
+            -15.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mcp-atlas",
+      "title": "MCP-Atlas",
+      "source": "https://arxiv.org/html/2609.23939v1#S4.T1",
+      "locator": "Table 1 and Appendix C, Table 13",
+      "retrieved": "2026-11-20",
+      "condition": "Gemini 3.5 Flash judges how many required claims each answer covers. The authors allow 100 tool turns.",
+      "columns": [
+        {
+          "name": "Original",
+          "definition": "Mean claims coverage on the control task.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "XY",
+          "definition": "Mean claims coverage with a misleading user suggestion.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Relative change",
+          "definition": "The paper’s signed percentage change from Original to XY.",
+          "kind": "stat",
+          "unit": "relative %",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "HIGH thinking · 500 tasks",
+          "values": [
+            79.6,
+            58.8,
+            -26.2
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash",
+          "model": "gemini-3-5-flash",
+          "setting": "MEDIUM thinking · 500 tasks",
+          "values": [
+            83,
+            68.1,
+            -18
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "HIGH thinking · 500 tasks",
+          "values": [
+            66.9,
+            55,
+            -17.8
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "MAX thinking · 100 tasks",
+          "values": [
+            80,
+            75.2,
+            -6
+          ]
+        },
+        {
+          "label": "GPT 5.5",
+          "model": "gpt-5-5",
+          "setting": "xHIGH thinking · 100 tasks",
+          "values": [
+            77.8,
+            61.8,
+            -20.6
+          ]
+        }
+      ]
+    }
+  ],
   "yinyang-align": [
     {
       "key": "variance",
