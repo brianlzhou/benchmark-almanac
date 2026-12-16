@@ -313,6 +313,7 @@ export const reportSources = new Map<string, string>([
   ['roman-urdu-code-switch-benchmark', 'https://dev.to/umarshareef0165zxq7/i-tested-whether-ai-actually-understands-how-my-people-talk-1obb'],
   ['rsi-index-openai', 'https://openai.com/index/gpt-5-6/'],
   ['runway-model-router-benchmark', 'https://runway.com/news/developers/evaluating-runway-model-router'],
+  ['sakana-code-harness-comparison', 'https://sakana.ai/sakana-code-release/#sakana-code-vs.-other-coding-agents'],
   ['samepinout-v0', 'https://huggingface.co/datasets/shimmerhuang/same-pinout'],
   ['seal-showdown', 'https://scale.com/showdown'],
   ['seedclawbench-bytedance', 'https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity'],

@@ -227151,6 +227151,14 @@
       "https://api.primeintellect.ai/api/v1/environmentshub/anshu/mmmu-pro/@latest",
       "https://aclanthology.org/2025.acl-long.736/",
       "https://mmmu-benchmark.github.io/#leaderboard"
+    ],
+    "measures": [
+      {
+        "id": "vision",
+        "name": "Vision",
+        "kind": "part",
+        "note": "This score covers the vision-only format of MMMU-Pro."
+      }
     ]
   },
   {
@@ -301577,6 +301585,34 @@
     "added": "2026-11-19"
   },
   {
+    "id": "sakana-code-harness-comparison",
+    "name": "Sakana Code harness comparison",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Sakana AI tests three coding agents with Fugu Max v2 and two with GPT-6.2 Sol. Each pair runs five benchmarks at high and extra-high effort.",
+    "org": "Sakana AI",
+    "links": {
+      "site": "https://sakana.ai/sakana-code-release/#sakana-code-vs.-other-coding-agents",
+      "repo": "https://github.com/SakanaAI/SakanaCode"
+    },
+    "access": "private",
+    "note": "Sakana reports 1,120 tasks and 3,112 trials per setup. It excludes SWE-PolyBench Verified from the average because network access differed across runs. Some agents downloaded the reference fix.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://sakana.ai/sakana-code-release/#sakana-code-vs.-other-coding-agents",
+      "https://github.com/SakanaAI/SakanaCode"
+    ],
+    "added": "2026-12-16",
+    "released": "2026-12-15",
+    "metric": "Mean of five benchmark scores",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "japanese-english-translation-sakana",
     "name": "Sakana Japanese-English translation evaluation",
     "category": "multilingual",
@@ -333924,6 +333960,35 @@
       "https://swefficiency.com",
       "https://proceedings.mlr.press/v306/ma26l.html"
     ]
+  },
+  {
+    "id": "swe-fish-2-0",
+    "name": "SWE-Fish 2.0",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Sakana AI evaluates agents on internal software engineering tasks drawn from its own work. The release report gives scores for two reasoning efforts.",
+    "org": "Sakana AI",
+    "links": {
+      "site": "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier"
+    },
+    "access": "private",
+    "note": "Sakana reports three runs per task and their cost. The public report does not specify the task count or release the test cases.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier",
+      "https://sakana.ai/fugu/"
+    ],
+    "added": "2026-12-16",
+    "version": "2.0",
+    "aliases": [
+      "SWEFish 2.0"
+    ],
+    "metric": "Reported score"
   },
   {
     "id": "swe-flux",

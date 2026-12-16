@@ -29,6 +29,25 @@ export interface MeasureTable {
 }
 export type MeasureTables = Record<string, MeasureTable[]>;
 
+/** JSON.parse keeps only the last value when two branches add the same benchmark.
+ * Inspect keys in the original text before validating the resulting tables. */
+export function parseMeasureTables(source: string): unknown {
+  const data: unknown = JSON.parse(source);
+  const benchmarks = new Set<string>();
+  let depth = 0;
+  // Tokenize whole strings so quoted braces, colons and escaped quotes in a label are harmless.
+  for (const token of source.matchAll(/("(?:[^"\\]|\\.)*")\s*(:)?|[{}\[\]]/g)) {
+    if (token[1] === undefined) {
+      depth += token[0] === '{' || token[0] === '[' ? 1 : -1;
+    } else if (depth === 1 && token[2]) {
+      const id: string = JSON.parse(token[1]);
+      if (benchmarks.has(id)) throw new Error('Duplicate benchmark in measure-tables.json: ' + id);
+      benchmarks.add(id);
+    }
+  }
+  return data;
+}
+
 // A comparison names participants without assigning an individual score to either harness.
 export function checkHarnessComparison(
   benchmark: { id: string; descriptiveHarnesses?: unknown; harnessScope?: unknown },
