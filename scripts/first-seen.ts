@@ -25,7 +25,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today } from './lib/util.ts';
-import { exactModelResolver, type CatalogModel } from './lib/models.ts';
+import { exactModelResolver, rematchedParticipants, type CatalogModel } from './lib/models.ts';
 import { ROWS_DIR, STORE_FILE, readScores, readScoresAt } from './lib/scores.ts';
 
 type BoardRow = [string, string, string | null, string | null, ...unknown[]];
@@ -63,6 +63,7 @@ const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encodi
 /** Every row's key and each board's row count in one version of the scores file. */
 function keysOf(s: Scores) {
   const entries = new Map<string, Info | null>();
+  const blends = new Map<string, BoardRow>();
   const annotated = new Map<string, BoardRow>();
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
@@ -74,6 +75,7 @@ function keysOf(s: Scores) {
     // Duplicate keys have no unique predecessor. The unlisted row stores the run date in its date column.
     const facts = entry.startsWith('~') ? { ...info, run: r[5] as string | undefined } : info;
     if (r[0] === 'anpi-v3' || r[0] === 'robomme' || correctedBoards.has(r[0])) annotated.set(k, r);
+    if (info.models) blends.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
   }
   for (const r of s.rows) collect(r, r[1]);
@@ -82,7 +84,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, annotated, perBoard, boards: s.boards };
+  return { entries, blends, annotated, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -92,7 +94,8 @@ export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardA
     const id = aliases[board]?.[name];
     return id && catalog.has(id) ? { id } : exact(name);
   }
-  return { ...keysOf(scores), catalog, resolve };
+  const released = new Map(models.map(m => [m.id, m.released]));
+  return { ...keysOf(scores), catalog, resolve, released };
 }
 type Snapshot = ReturnType<typeof snapshot>;
 
@@ -250,6 +253,19 @@ function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
   }
 }
 
+// A blend can resolve the primary label in both the row key and the participant
+// list. Require the identical observation for that additional change.
+function sameBlend(prev: Snapshot, cur: Snapshot, old: string, key: string) {
+  const a = prev.blends.get(old), b = cur.blends.get(key);
+  if (!a || !b || a[2] !== b[2] || a[3] !== b[3] || !Number.isFinite(a[4]) || a[4] !== b[4] ||
+      b[5] !== (cur.released.get(b[1]) ?? a[5] ?? null) || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9))) return false;
+  const info = a[9] as Info;
+  if (!info.models || (info.run && info.run !== a[5]) || (a[5] != null &&
+      (typeof a[5] !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(a[5])))) return false;
+  const models = rematchedParticipants(info.models, a[1], b[1], cur.catalog);
+  return !!models && isDeepStrictEqual({ ...info, models, ...(a[5] ? { run: a[5] } : {}) }, b[9]);
+}
+
 /** A score can change on a rolling leaderboard. Use the source, run and model identity, never the score. */
 function rematches(prev: Snapshot, cur: Snapshot) {
   const moved = new Map<string, string>();
@@ -275,8 +291,10 @@ function rematches(prev: Snapshot, cur: Snapshot) {
     if (!before || !sameSource(a, b) || before.source !== after.source) continue;
     if (before.source && !sameSource(a.sources?.[before.source], b.sources?.[before.source])) continue;
     if ((before.run ?? null) !== (after.run ?? null) || before.link !== after.link ||
-        before.submitter !== after.submitter || before.agentOrg !== after.agentOrg ||
-        JSON.stringify(before.models) !== JSON.stringify(after.models)) continue;
+        before.submitter !== after.submitter || before.agentOrg !== after.agentOrg) continue;
+    if (before.models?.includes(entry)) {
+      if (hit.setting || prior?.setting || !sameBlend(prev, cur, old, key)) continue;
+    } else if (!isDeepStrictEqual(before.models, after.models)) continue;
     moved.set(key, old);
   }
   annotationMoves(prev, cur, moved, candidates);

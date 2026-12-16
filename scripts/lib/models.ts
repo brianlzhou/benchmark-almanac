@@ -66,6 +66,15 @@ export function exactModelResolver(models: CatalogModel[]) {
   };
 }
 
+// Only the stored primary label can change. Keep the order and all other
+// participants. A duplicate would collapse two roles into the same model.
+export function rematchedParticipants(models: string[], name: string, id: string, catalog: { has(id: string): boolean }) {
+  const label = '~' + name;
+  if (models.length < 2 || !models.includes(label)) return;
+  const next = models.map(m => m === label ? id : m);
+  if (new Set(next).size === next.length && next.every(m => catalog.has(m))) return next;
+}
+
 export function makeResolver(extra: Record<string, string> = {}) {
   const models = readJson<Model[]>(dataPath('models.json'));
   const byKey = new Map<string, Model[]>();

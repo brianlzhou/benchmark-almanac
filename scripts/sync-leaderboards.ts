@@ -23,7 +23,7 @@ import { scoreValues } from './lib/score-precision.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
 import { withoutNonModels } from './lib/not-models.ts';
-import { makeResolver } from './lib/models.ts';
+import { exactModelResolver, makeResolver, rematchedParticipants, type CatalogModel } from './lib/models.ts';
 import type { BoardPart, BoardSource, Leaderboard, LeaderboardRow } from './leaderboards/types.ts';
 
 // a board's parts as stored: each declared part the rows actually score, written out in full
@@ -134,7 +134,9 @@ const decisionsPath = dataPath('field-decisions.json');
 const feedFields: Record<string, string[]> = existsSync(fieldsPath) ? readJson<{ boards: Record<string, string[]> }>(fieldsPath).boards : {};
 const fieldReview: Record<string, Flag[]> = existsSync(reviewPath) ? readJson<{ boards: Record<string, Flag[]> }>(reviewPath).boards : {};
 const decided: Record<string, Record<string, unknown>> = existsSync(decisionsPath) ? readJson<{ boards: Record<string, Record<string, unknown>> }>(decisionsPath).boards : {};
-const released = new Map(readJson<{ id: string; released?: string }[]>(dataPath('models.json')).map((m) => [m.id, m.released]));
+const models = readJson<CatalogModel[]>(dataPath('models.json'));
+const released = new Map(models.map(m => [m.id, m.released]));
+const exact = rematch ? exactModelResolver(models) : undefined;
 // names that mean one model on one board only, from reviews that read the board's own page (data/board-aliases.json)
 const boardAliases: Record<string, Record<string, string>> = existsSync(dataPath('board-aliases.json')) ? readJson<{ boards: Record<string, Record<string, string>> }>(dataPath('board-aliases.json')).boards : {};
 const aliasesOf = (board: Leaderboard) => ({ ...(boardAliases[board.benchmark] ?? {}), ...(board.aliases ?? {}) });
@@ -195,6 +197,18 @@ function rematchBoard(board: Leaderboard) {
     }
     const [, , setting, harness, score, date, cost, tokens, metrics, info] = o;
     const i: Info = { ...(info ?? {}), ...(date && FULL_DATE.test(date) ? { run: date } : {}) };
+    if (i.models?.includes('~' + o[1])) {
+      const alias = boardAliases[board.benchmark]?.[o[1]];
+      const identity = alias && released.has(alias) ? { id: alias } : exact?.(o[1]);
+      const team = rematchedParticipants(i.models, o[1], hit.id, released);
+      // A fuzzy match or conflicting run date cannot establish the same team.
+      if (!team || !identity || identity.id !== hit.id || identity.setting || hit.setting ||
+          (info?.run && info.run !== date) || (date && !FULL_DATE.test(date))) {
+        left.push(o);
+        continue;
+      }
+      i.models = team;
+    }
     const extra = Object.keys(i).length ? [metrics ?? null, i] : metrics ? [metrics] : [];
     moved.push([board.benchmark, hit.id, settingOf(setting, hit), harness, score, released.get(hit.id) ?? date ?? null, cost ?? null, tokens ?? null, ...extra] as Row);
   }
