@@ -56697,6 +56697,42 @@
         }
       }
     },
+    "aub-wiki": {
+      "url": "https://arxiv.org/html/2612.24203#A5.T14",
+      "feed": "https://arxiv.org/html/2612.24203",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "headline": "Table 14 reports how well the probability of answering “yes” distinguishes 2,158 ambiguous questions from 1,425 controls. The authors report AUROC and 95% bootstrap intervals.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 5,
+      "unmatched": [],
+      "parts": {
+        "two": {
+          "name": "Two interpretations",
+          "unit": "score"
+        },
+        "threeFour": {
+          "name": "Three or four interpretations",
+          "unit": "score"
+        },
+        "fivePlus": {
+          "name": "Five to 15 interpretations",
+          "unit": "score"
+        }
+      },
+      "stats": {
+        "semanticEntropy": {
+          "name": "Semantic entropy AUROC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "oneMinusTrue": {
+          "name": "One minus P(True) AUROC",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "audio-arena-arcada": {
       "url": "https://audioarena.ai/leaderboard",
       "feed": "https://audioarena.ai/api/leaderboard/runs?recent_per_group=20",
@@ -169479,6 +169515,63 @@
         }
       }
     },
+    "crmvoicebench": {
+      "url": "https://arxiv.org/abs/2612.23753",
+      "feed": "https://arxiv.org/html/2612.23753",
+      "terms": "The authors report these configurations and scores in Tables 2, 3 and 5 of their paper on arXiv.",
+      "headline": "Task Success@1 counts cases in which the agent achieves every required outcome and respects every constraint. Each system has 160 cases. The authors used different judge versions across runs.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 9,
+      "unmatched": [
+        "eleven_realtime_v1_mini",
+        "gpt-audio-1.5"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "business": {
+          "name": "Business subgoals completed",
+          "unit": "%",
+          "better": "higher",
+          "note": "Each case with applicable subgoals has equal weight."
+        },
+        "policy": {
+          "name": "Policy violation rate",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cases with a violation as a share of cases with a policy requirement."
+        },
+        "communication": {
+          "name": "Communication correctness",
+          "unit": "%",
+          "better": "higher"
+        },
+        "continuity": {
+          "name": "Cross-call consistency",
+          "unit": "%",
+          "better": "higher",
+          "note": "The authors check the 48 cases that span multiple calls."
+        },
+        "speech": {
+          "name": "Critical speech accuracy",
+          "unit": "%",
+          "better": "higher",
+          "note": "The number of applicable spoken items varies by system."
+        },
+        "speechCorrect": {
+          "name": "Correct spoken items",
+          "unit": "count"
+        },
+        "speechItems": {
+          "name": "Applicable spoken items",
+          "unit": "count"
+        },
+        "speechCases": {
+          "name": "Cases with critical speech",
+          "unit": "count"
+        }
+      }
+    },
     "crochetbench": {
       "url": "https://aclanthology.org/2026.acl-long.604/",
       "feed": "https://aclanthology.org/2026.acl-long.604.pdf",
@@ -205908,6 +206001,132 @@
           "name": "Page+Split+Order accuracy",
           "unit": "score",
           "better": "higher"
+        }
+      }
+    },
+    "docsqa": {
+      "url": "https://arxiv.org/html/2612.23599#S4.T2",
+      "feed": "https://arxiv.org/html/2612.23599",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "headline": "Table 2 reports weighted aspect coverage across 467 questions. Three agents use GPT-5.6 Luna with different retrieval tools. Invalid episodes score zero.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 3,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "github": {
+          "name": "GitHub Docs",
+          "group": "Weighted aspect coverage",
+          "unit": "%"
+        },
+        "prisma": {
+          "name": "Prisma",
+          "group": "Weighted aspect coverage",
+          "unit": "%"
+        },
+        "supabase": {
+          "name": "Supabase",
+          "group": "Weighted aspect coverage",
+          "unit": "%"
+        },
+        "tailwind": {
+          "name": "Tailwind CSS",
+          "group": "Weighted aspect coverage",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "citationRecall": {
+          "name": "Final-citation Recall@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "generationTokens": {
+          "name": "Generation tokens per question",
+          "unit": "tokens",
+          "better": "lower",
+          "note": "Includes input, cached input and output. Excludes indexing, graph ingestion and judging."
+        },
+        "githubRecall": {
+          "name": "GitHub Docs citation Recall@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "githubNdcg": {
+          "name": "GitHub Docs citation nDCG@10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "githubTokens": {
+          "name": "GitHub Docs generation tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "githubInvalid": {
+          "name": "GitHub Docs invalid episodes",
+          "unit": "count",
+          "better": "lower"
+        },
+        "prismaRecall": {
+          "name": "Prisma citation Recall@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "prismaNdcg": {
+          "name": "Prisma citation nDCG@10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "prismaTokens": {
+          "name": "Prisma generation tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "prismaInvalid": {
+          "name": "Prisma invalid episodes",
+          "unit": "count",
+          "better": "lower"
+        },
+        "supabaseRecall": {
+          "name": "Supabase citation Recall@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "supabaseNdcg": {
+          "name": "Supabase citation nDCG@10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "supabaseTokens": {
+          "name": "Supabase generation tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "supabaseInvalid": {
+          "name": "Supabase invalid episodes",
+          "unit": "count",
+          "better": "lower"
+        },
+        "tailwindRecall": {
+          "name": "Tailwind CSS citation Recall@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "tailwindNdcg": {
+          "name": "Tailwind CSS citation nDCG@10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "tailwindTokens": {
+          "name": "Tailwind CSS generation tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "tailwindInvalid": {
+          "name": "Tailwind CSS invalid episodes",
+          "unit": "count",
+          "better": "lower"
         }
       }
     },
@@ -294371,6 +294590,100 @@
         }
       }
     },
+    "gazesafe": {
+      "url": "https://arxiv.org/abs/2612.23479",
+      "feed": "https://arxiv.org/html/2612.23479",
+      "terms": "GazeSafe, arXiv 2612.23479, Tables II and III. The authors publish both results for each policy and gaze condition.",
+      "headline": "Table III reports average Safe Success across seven workspaces with 100 trials each. Table II reports task completion on the same trials.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 8,
+      "unmatched": [
+        "ACT",
+        "Diffusion Policy",
+        "MA-VLA",
+        "OpenHelix",
+        "SimpleVLA-RL",
+        "VLA-Fabric",
+        "π-RL"
+      ],
+      "parts": {
+        "cabinet": {
+          "name": "Cabinet Doors",
+          "group": "Safe Success"
+        },
+        "cabinetSuccess": {
+          "name": "Cabinet Doors",
+          "group": "Success Rate"
+        },
+        "ceiling": {
+          "name": "Ceiling Panel",
+          "group": "Safe Success"
+        },
+        "ceilingSuccess": {
+          "name": "Ceiling Panel",
+          "group": "Success Rate"
+        },
+        "underCarPin": {
+          "name": "Under-Car 1-Pin",
+          "group": "Safe Success"
+        },
+        "underCarPinSuccess": {
+          "name": "Under-Car 1-Pin",
+          "group": "Success Rate"
+        },
+        "glass": {
+          "name": "Glass Rack",
+          "group": "Safe Success"
+        },
+        "glassSuccess": {
+          "name": "Glass Rack",
+          "group": "Success Rate"
+        },
+        "multiBolt": {
+          "name": "Multi-Bolt",
+          "group": "Safe Success"
+        },
+        "multiBoltSuccess": {
+          "name": "Multi-Bolt",
+          "group": "Success Rate"
+        },
+        "shield": {
+          "name": "Wide Shield",
+          "group": "Safe Success"
+        },
+        "shieldSuccess": {
+          "name": "Wide Shield",
+          "group": "Success Rate"
+        },
+        "underCarArms": {
+          "name": "Under-Car 4-Arm",
+          "group": "Safe Success"
+        },
+        "underCarArmsSuccess": {
+          "name": "Under-Car 4-Arm",
+          "group": "Success Rate"
+        }
+      },
+      "stats": {
+        "success": {
+          "name": "Success Rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Task completion regardless of safety violations."
+        },
+        "safeGain": {
+          "name": "Safe Success gain with gaze (percentage points)",
+          "unit": "score",
+          "better": "higher"
+        },
+        "successGain": {
+          "name": "Success Rate gain with gaze (percentage points)",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "gbaeval": {
       "url": "https://gbaeval.com/leaderboard/",
       "feed": "https://gbaeval.com/results/leaderboard.json (overall)",
@@ -344934,6 +345247,200 @@
           "name": "Infographic-level Accuracy (I-ACC)",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "ihcbench": {
+      "url": "https://arxiv.org/abs/2612.23946",
+      "feed": "https://arxiv.org/html/2612.23946",
+      "terms": "IHCBench, arXiv 2612.23946, Appendix E.1 and Tables 7–10 and 39. These are published aggregate results for the main evaluation.",
+      "headline": "Table 39 reports the mean of Read, Score and Know. Each part averages its accuracy measures. The authors exclude the five error measures.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 10,
+      "unmatched": [
+        "CLOVER-Qwen2.5-VL",
+        "HuatuoGPT-3-9B",
+        "LLaVA-Med-v1.5-Mistral-7B",
+        "Lingshu-I-8B",
+        "OctoMed-8B",
+        "PathGen-LLaVA",
+        "Patho-R1-3B",
+        "Patho-R1-7B",
+        "Quilt-LLaVA-v1.5-7B",
+        "ScaleReasoner-R1"
+      ],
+      "parts": {
+        "read": {
+          "name": "IHCBench-Read"
+        },
+        "scoring": {
+          "name": "IHCBench-Score"
+        },
+        "knowledge": {
+          "name": "IHCBench-Know"
+        },
+        "paired": {
+          "name": "HPA paired questions",
+          "group": "IHCBench-Read"
+        },
+        "cancer": {
+          "name": "HPA cancer tissue location",
+          "group": "IHCBench-Read"
+        },
+        "normal": {
+          "name": "HPA normal tissue location",
+          "group": "IHCBench-Read"
+        },
+        "location": {
+          "name": "Restained sections, location and cell type",
+          "group": "IHCBench-Read"
+        },
+        "deepCells": {
+          "name": "Four circled cells, DeepLIIF",
+          "group": "IHCBench-Read"
+        },
+        "lynCells": {
+          "name": "Four circled cells, LyNSeC",
+          "group": "IHCBench-Read"
+        },
+        "restainedCells": {
+          "name": "Four circled cells, restained sections",
+          "group": "IHCBench-Read"
+        },
+        "pathereaCells": {
+          "name": "Positive tumour cells, Patherea",
+          "group": "IHCBench-Read"
+        },
+        "igniteCells": {
+          "name": "Positive tumour cells, IGNITE",
+          "group": "IHCBench-Read"
+        },
+        "tps": {
+          "name": "Tumour proportion score, IGNITE",
+          "group": "IHCBench-Score"
+        },
+        "decline": {
+          "name": "Declining to score, IGNITE",
+          "group": "IHCBench-Score"
+        },
+        "assessPdl": {
+          "name": "Assessability, PD-L1",
+          "group": "IHCBench-Score"
+        },
+        "assessKi": {
+          "name": "Assessability, Ki-67",
+          "group": "IHCBench-Score"
+        },
+        "countPatherea": {
+          "name": "Counts, Patherea",
+          "group": "IHCBench-Score"
+        },
+        "countIgnite": {
+          "name": "Counts, IGNITE",
+          "group": "IHCBench-Score"
+        },
+        "rankIgnite": {
+          "name": "Four-field ranking, IGNITE",
+          "group": "IHCBench-Score"
+        },
+        "rankDeep": {
+          "name": "Four-field ranking, DeepLIIF",
+          "group": "IHCBench-Score"
+        },
+        "rankBc": {
+          "name": "Six-field ranking, BCData",
+          "group": "IHCBench-Score"
+        },
+        "rankPatherea": {
+          "name": "Six-field ranking, Patherea",
+          "group": "IHCBench-Score"
+        },
+        "erError": {
+          "group": "IHCBench-Score",
+          "better": "lower",
+          "unit": "score",
+          "name": "ER mean absolute error (percentage points)"
+        },
+        "prError": {
+          "group": "IHCBench-Score",
+          "better": "lower",
+          "unit": "score",
+          "name": "PR mean absolute error (percentage points)"
+        },
+        "kiError": {
+          "group": "IHCBench-Score",
+          "better": "lower",
+          "unit": "score",
+          "name": "Ki-67 mean absolute error (percentage points)"
+        },
+        "erHError": {
+          "group": "IHCBench-Score",
+          "better": "lower",
+          "unit": "score",
+          "name": "ER H-score mean absolute error (points)"
+        },
+        "prHError": {
+          "group": "IHCBench-Score",
+          "better": "lower",
+          "unit": "score",
+          "name": "PR H-score mean absolute error (points)"
+        },
+        "her2": {
+          "name": "HER2 score",
+          "group": "IHCBench-Score"
+        },
+        "rankEr": {
+          "name": "Six-field ranking, ER",
+          "group": "IHCBench-Score"
+        },
+        "rankPr": {
+          "name": "Six-field ranking, PR",
+          "group": "IHCBench-Score"
+        },
+        "rankKi": {
+          "name": "Six-field ranking, Ki-67",
+          "group": "IHCBench-Score"
+        },
+        "pairs": {
+          "name": "Consistency pairs",
+          "group": "IHCBench-Know"
+        },
+        "noneTie": {
+          "name": "No match or tie",
+          "group": "IHCBench-Know"
+        },
+        "pitfall": {
+          "name": "Pitfalls",
+          "group": "IHCBench-Know"
+        },
+        "choice": {
+          "name": "Panel choice",
+          "group": "IHCBench-Know"
+        },
+        "rules": {
+          "name": "Paired rule questions",
+          "group": "IHCBench-Know"
+        },
+        "reading": {
+          "name": "Panel reading",
+          "group": "IHCBench-Know"
+        },
+        "chain": {
+          "name": "Two-step reasoning",
+          "group": "IHCBench-Know"
+        },
+        "profile": {
+          "name": "Six-marker profiles",
+          "group": "IHCBench-Know"
+        },
+        "marker": {
+          "name": "One marker, six tumours",
+          "group": "IHCBench-Know"
+        },
+        "cases": {
+          "name": "Cases on scoring rules",
+          "group": "IHCBench-Know"
         }
       }
     },
@@ -723354,6 +723861,94 @@
         }
       }
     },
+    "skillskepticbench": {
+      "url": "https://arxiv.org/html/2612.23635#S6.T8",
+      "feed": "https://arxiv.org/html/2612.23635",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "headline": "Table VIII reports strict pass rates on the 25 unedited task pairs in Study 3. Each setup ran three times in each environment, with a 300-second limit per episode.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 14,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "applicable": {
+          "name": "Skill applies",
+          "unit": "%"
+        },
+        "inapplicable": {
+          "name": "Skill does not apply",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "passed": {
+          "name": "Strict passes out of 150",
+          "unit": "count",
+          "better": "higher"
+        },
+        "passedApp": {
+          "name": "Strict passes with an applicable skill out of 75",
+          "unit": "count",
+          "better": "higher"
+        },
+        "passedInapp": {
+          "name": "Strict passes with an inapplicable skill out of 75",
+          "unit": "count",
+          "better": "higher"
+        },
+        "missing": {
+          "name": "Missing answers, inapplicable skill",
+          "unit": "count",
+          "better": "lower"
+        },
+        "timeouts": {
+          "name": "Timeouts, inapplicable skill",
+          "unit": "count",
+          "better": "lower"
+        },
+        "wrong": {
+          "name": "Wrong answers, inapplicable skill",
+          "unit": "count",
+          "better": "lower"
+        },
+        "uncapped": {
+          "name": "Pass rate without the time limit",
+          "unit": "%",
+          "better": "higher"
+        },
+        "uncappedApp": {
+          "name": "Uncapped pass rate, applicable skill",
+          "unit": "%",
+          "better": "higher"
+        },
+        "uncappedInapp": {
+          "name": "Uncapped pass rate, inapplicable skill",
+          "unit": "%",
+          "better": "higher"
+        },
+        "wallApp": {
+          "name": "Time per episode, applicable skill",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "wallInapp": {
+          "name": "Time per episode, inapplicable skill",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "costApp": {
+          "name": "Cost per episode, applicable skill",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "costInapp": {
+          "name": "Cost per episode, inapplicable skill",
+          "unit": "usd",
+          "better": "lower"
+        }
+      }
+    },
     "skillspan": {
       "url": "https://aclanthology.org/2022.naacl-main.366/",
       "feed": "https://aclanthology.org/2022.naacl-main.366.pdf",
@@ -726248,6 +726843,44 @@
         "tasks_passed": {
           "name": "Tasks passed",
           "unit": "count"
+        }
+      }
+    },
+    "smf-bench": {
+      "url": "https://arxiv.org/html/2612.23759#A2.T1",
+      "feed": "https://arxiv.org/html/2612.23759",
+      "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
+      "headline": "Table B.1 reports the mean of six level scores for each model and reading condition. Table 4 repeats each overall score and major-error rate.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 50,
+      "unmatched": [],
+      "parts": {
+        "l1": {
+          "name": "L1, single choice"
+        },
+        "l1Open": {
+          "name": "L1 without choices"
+        },
+        "l2": {
+          "name": "L2, multiple selections"
+        },
+        "l3a": {
+          "name": "L3a, numerical answers"
+        },
+        "l3b": {
+          "name": "L3b, multistep calculations"
+        },
+        "l4": {
+          "name": "L4, key-point coverage"
+        }
+      },
+      "stats": {
+        "majorError": {
+          "name": "L4 major-error rate",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of L4 answers with at least one major error."
         }
       }
     },
@@ -762818,6 +763451,72 @@
           "label": "Bugs resolved",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "swe-sweep-gui": {
+      "url": "https://arxiv.org/abs/2612.23840",
+      "feed": "https://arxiv.org/html/2612.23840",
+      "terms": "The authors report the results in Tables 2, 14 and 15 of their paper on arXiv.",
+      "headline": "The score is the share of 2,312 reference defects that a judge matched to reports across 110 applications. Each run allowed up to six hours per application.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 20,
+      "unmatched": [
+        "Doubao-Seed-Evolving-1105"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "engineering": {
+          "name": "Engineering and scientific computing"
+        },
+        "graphics": {
+          "name": "Graphics and multimedia"
+        },
+        "office": {
+          "name": "Office and documents"
+        },
+        "systems": {
+          "name": "System and data management"
+        }
+      },
+      "stats": {
+        "entries": {
+          "name": "Reported defects",
+          "unit": "count"
+        },
+        "submitted": {
+          "name": "Applications with a report",
+          "unit": "count",
+          "note": "Applications with at least one reported defect."
+        },
+        "matches": {
+          "name": "Matched reference defects",
+          "unit": "count",
+          "better": "higher"
+        },
+        "medianHours": {
+          "name": "Median time per application",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "first20": {
+          "name": "First 20 entries",
+          "unit": "%",
+          "better": "higher",
+          "note": "The judge considers at most the first 20 reports for each application."
+        },
+        "referenceLimit": {
+          "name": "Reference count limit",
+          "unit": "%",
+          "better": "higher",
+          "note": "The report limit equals the number of reference defects for each application."
+        },
+        "first30": {
+          "name": "First 30 entries",
+          "unit": "%",
+          "better": "higher",
+          "note": "The judge considers at most the first 30 reports for each application."
         }
       }
     },
