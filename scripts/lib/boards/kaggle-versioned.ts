@@ -52,7 +52,8 @@ type Spec = {
   slug: string;
   headline?: string;
 } & (
-  | { kind: 'fraction' | 'percentage-points' | 'ladder'; tasks: Task[] }
+  | { kind: 'fraction'; tasks: Task[]; preserveScorePrecision?: true }
+  | { kind: 'percentage-points' | 'ladder'; tasks: Task[] }
   | { kind: 'pass-rate'; count: number; taskDigest: string }
 );
 
@@ -132,6 +133,7 @@ function score(spec: Spec, cells: Cell[]): Omit<LeaderboardRow, 'model'> | undef
   if (total === undefined) return;
   same(total, values.reduce((a, b) => a + b, 0) / values.length);
   const row: Omit<LeaderboardRow, 'model'> = { score: total * 100, date };
+  if (spec.kind === 'fraction' && spec.preserveScorePrecision) row.preserveScorePrecision = true;
   if (ordered.length > 1) {
     row.metrics = Object.fromEntries(spec.tasks.map((t, i) => [t.key!, values[i] * 100]));
   } else {
