@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import deepfinance from './leaderboards/deepfinance.ts';
 import { rematchedParticipants } from './lib/models.ts';
 import { newPosts, rowKey, snapshot, updateLedger, type Ledger } from './first-seen.ts';
 
@@ -398,5 +399,100 @@ test('Decision Index dates follow only the unchanged NVIDIA NVFP4 release on eac
     assert.deepEqual(check('BF16'), []);
     assert.deepEqual(check('NVFP4', score + 1), []);
     assert.deepEqual(check('NVFP4', score, 'other'), []);
+  }
+});
+
+const flash = 'deepseek-v4-1-flash', october = 'deepseek-v4-1-flash-1017', december = 'deepseek-v4-1-flash-1214';
+const checkpoints = [{ id: flash, released: '2026-09-09' }, { id: october, released: '2026-10-17' },
+  { id: december, released: '2026-12-14' }];
+
+test('DeepFinance leaves every chart run undated, including additions after launch', async t => {
+  const html = Array.from({ length: 15 }, (_, i) =>
+    '<g aria-label="DeepSeek ' + i + ' (max), DeepSeek: 27.3% mean rubric score, 95% CI 23.6 to 31.3, $0.13 per task"></g>').join('');
+  t.mock.method(globalThis, 'fetch', async () => new Response(html));
+  const runs = await deepfinance.fetch();
+  assert.equal(runs.length, 15);
+  assert.ok(runs.every(r => r.date === undefined && r.score === 27.3 && r.cost === 0.13));
+});
+
+test('only the exact October DeepFinance result can shed the old chart date during a rename', () => {
+  const id = 'deepfinance', harness = 'OpenCode 1.19.3';
+  const facts = { url: deepfinance.url, feed: deepfinance.feed };
+  const snap = (rows: Row[], src = facts, models = checkpoints) => snapshot({ boards: { [id]: src }, rows }, models);
+  const metrics = { ciLow: 23.6, ciHigh: 31.3, totalTokens: 3930000 };
+  const a: Row = [id, flash, 'max', harness, 27.3, '2026-09-09', 0.13, null, metrics, { run: '2026-11-05' }];
+  const b: Row = [id, october, 'max', harness, 27.3, '2026-10-17', 0.13, null, metrics];
+  const c: Row = [id, december, 'max', harness, 34.9, '2026-12-14', 0.24, null, { ciLow: 31.3, ciHigh: 38.9, totalTokens: 5470000 }];
+  const start = snap([a]), end = snap([b, c]);
+  const state = ledger([id, flash, 'max', harness, first]);
+  assert.deepEqual(updateLedger(state, start, end, day).rows, [key(c)]);
+  assert.deepEqual(state.rows, [[id, flash, 'max', harness, first], [id, october, 'max', harness, first],
+    [id, december, 'max', harness, day]]);
+  const empty = ledger();
+  updateLedger(empty, start, snap([b]), day);
+  assert.deepEqual(empty, ledger());
+  for (const src of [{ ...facts, url: 'different' }, { ...facts, feed: 'different' }]) {
+    assert.deepEqual(posts(snap([a], src), snap([b], src)), [key(b)]);
+    assert.deepEqual(posts(start, snap([b], src)), [key(b)]);
+  }
+  for (const info of [undefined, { run: first }, { run: '2026-11-05', submitter: 'Other' }]) {
+    const prior: Row = [...a];
+    prior[9] = info;
+    assert.deepEqual(posts(snap([prior]), snap([b])), [key(b)]);
+  }
+  const changes: [number, unknown][] = [[1, december], [2, 'high'], [3, 'Other'], [4, 27], [5, day], [6, 0.14], [7, 3],
+    [8, { ...metrics, totalTokens: 3930001 }], [9, { run: first }], [9, { run: '2026-11-05' }]];
+  for (const [i, value] of changes) {
+    const next: Row = [...b];
+    next[i] = value;
+    assert.deepEqual(posts(start, snap([next])), [key(next)]);
+  }
+  assert.deepEqual(posts(snap([a, a]), snap([b])), [key(b)]);
+  assert.deepEqual(posts(start, snap([a, b])), [key(b)]);
+  assert.deepEqual(posts(start, snap([b, b])), [key(b)]);
+  assert.deepEqual(posts(start, snap([b], facts, [{ id: october, released: day }])), [key(b)]);
+});
+
+test('Miðeind keeps the dated October checkpoint separate from later Flash runs for each setting', () => {
+  const facts = { url: 'https://mideind-icelandic-llm-leaderboard.static.hf.space/',
+    feed: 'https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json' };
+  const info = { link: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017', run: '2026-10-19' };
+  for (const part of ['case-government', 'gec', 'generative-quality', 'idioms', 'popular-culture', 'terminology']) {
+    const id = 'mideind-icelandic-' + part;
+    const snap = (rows: Row[]) => snapshot({ boards: { [id]: facts }, rows }, checkpoints);
+    for (const effort of ['off', 'on']) {
+      const a: Row = [id, flash, effort, null, 48.43, '2026-09-09', null, null, { completion: 34.661 }, info];
+      const b: Row = [...a];
+      b[1] = october;
+      b[5] = '2026-10-17';
+      const start = snap([a]);
+      assert.deepEqual(posts(start, snap([b])), []);
+      for (const details of [{ ...info, run: day }, { ...info, link: 'other' }]) {
+        const changed: Row = [...b];
+        changed[9] = details;
+        assert.deepEqual(posts(start, snap([changed])), [key(b)]);
+      }
+      b[1] = december;
+      b[5] = '2026-12-14';
+      assert.deepEqual(posts(start, snap([b])), [key(b)]);
+    }
+  }
+});
+
+test('RoboDojo carries the RPent team date only for its unchanged HarnessVLA submission', () => {
+  const id = 'robodojo', src = { url: 'https://robodojo-benchmark.com/leaderboard',
+    feed: 'https://robodojo-benchmark.com/data/leaderboard.generated.json (sim, average score)' };
+  const metrics = Object.fromEntries(Array.from({ length: 15 }, (_, i) => ['metric' + i, i]));
+  const a: Row = [id, 'HarnessVLA', null, null, 76.85, null, null, null, metrics, { submitter: 'RPent Team' }];
+  const b: Row = [...a];
+  b[1] = 'RPent-HarnessVLA';
+  const start = view([], [a], src);
+  const state = ledger([id, '~HarnessVLA', null, null, first]);
+  assert.deepEqual(updateLedger(state, start, view([], [b], src), day).rows, []);
+  assert.deepEqual(state.rows.at(-1), [id, '~RPent-HarnessVLA', null, null, first]);
+  for (const [i, v] of [[4, 77], [5, day], [8, { ...metrics, metric1: 90 }], [9, { submitter: 'Other' }]] as const) {
+    const other: Row = [...b];
+    other[i] = v;
+    assert.deepEqual(posts(start, view([], [other], src)), [rawKey(b)]);
   }
 });

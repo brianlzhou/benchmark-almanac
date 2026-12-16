@@ -43,7 +43,8 @@ const board: Leaderboard = {
       if (!m) continue;
       const [, model, effort, score, lo, hi, cost, tok, mult] = m;
       const id = `${model}|${effort}`;
-      const row = runs.get(id) ?? { model, setting: effort, score: Number(score), date: '2026-11-05', harness: HARNESS.find(([re]) => re.test(model))?.[1], metrics: { ciLow: Number(lo), ciHigh: Number(hi) } };
+      // November 5 is the launch date. The chart gives no per-run date for later additions.
+      const row = runs.get(id) ?? { model, setting: effort, score: Number(score), harness: HARNESS.find(([re]) => re.test(model))?.[1], metrics: { ciLow: Number(lo), ciHigh: Number(hi) } };
       if (cost) row.cost = Number(cost);
       if (tok) row.metrics.totalTokens = Number(tok) * (mult === 'M' ? 1e6 : 1e3);
       runs.set(id, row);
