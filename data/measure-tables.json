@@ -1257755,5 +1257755,3711 @@
         }
       ]
     }
+  ],
+  "codeagentbench": [
+    {
+      "key": "numpyml",
+      "title": "Products and CodeAgent on NumpyML",
+      "source": "https://arxiv.org/html/2401.07339#S6.T6",
+      "locator": "Section 6.1, Table 6",
+      "retrieved": "2026-12-16",
+      "condition": "An experienced Python developer tested the NumpyML subset manually. The developer used fewer than three interactions per task with each IDE product.",
+      "note": "The table gives counts and leaves the CodeAgent strategy unspecified.",
+      "columns": [
+        {
+          "name": "Easy",
+          "definition": "Easy problems solved.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hard",
+          "definition": "Hard problems solved.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CodeAgent with GPT-3.5",
+          "values": [
+            14,
+            3
+          ]
+        },
+        {
+          "label": "CodeAgent with GPT-4",
+          "values": [
+            17,
+            5
+          ]
+        },
+        {
+          "label": "GitHub Copilot",
+          "values": [
+            7,
+            1
+          ]
+        },
+        {
+          "label": "Amazon CodeWhisperer",
+          "values": [
+            5,
+            0
+          ]
+        },
+        {
+          "label": "AutoGPT (with GPT-4)",
+          "values": [
+            2,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "contextagentbench": [
+    {
+      "key": "lite",
+      "title": "ContextAgentBench-Lite with sensor data",
+      "source": "https://arxiv.org/html/2505.14668#A5.T7",
+      "locator": "Appendix E, Table 7",
+      "retrieved": "2026-12-16",
+      "condition": "The Lite dataset pairs written descriptions with video and audio. The authors collected 300 samples and used a random train and test split.",
+      "note": "The paper reports fractions for all measures except RMSE. Table 2 repeats 14 of these results and adds two SFT-P runs.",
+      "columns": [
+        {
+          "name": "Proactive accuracy",
+          "definition": "Share of correct predictions about when to offer help.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Missed detections",
+          "definition": "Share of cases where the agent missed a need for help.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False detections",
+          "definition": "Share of cases where the agent offered unnecessary help.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "RMSE",
+          "definition": "Root mean squared error of the predicted proactive score.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tool precision",
+          "definition": "Precision of the predicted tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tool recall",
+          "definition": "Recall of the required tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tool F1",
+          "definition": "F1 score for the predicted tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Argument accuracy",
+          "definition": "Share of cases with all tool names and arguments correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "Proactive Agent",
+          "values": [
+            0.72,
+            0.26,
+            0.02,
+            2.481,
+            0.63,
+            0.531,
+            0.555,
+            0.235
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.71,
+            0.27,
+            0.02,
+            2.517,
+            0.6,
+            0.525,
+            0.544,
+            0.153
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "CoT",
+          "values": [
+            0.68,
+            0.31,
+            0.01,
+            2.63,
+            0.607,
+            0.557,
+            0.571,
+            0.207
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "ICL-P",
+          "values": [
+            0.85,
+            0.13,
+            0.02,
+            1.77,
+            0.755,
+            0.635,
+            0.667,
+            0.352
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "ICL-All",
+          "values": [
+            0.89,
+            0.11,
+            0.0,
+            1.627,
+            0.782,
+            0.675,
+            0.701,
+            0.397
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "Proactive Agent",
+          "values": [
+            0.51,
+            0.01,
+            0.48,
+            2.174,
+            0.22,
+            0.128,
+            0.152,
+            0.114
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.63,
+            0.05,
+            0.32,
+            2.253,
+            0.41,
+            0.282,
+            0.314,
+            0.172
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "CoT",
+          "values": [
+            0.66,
+            0.19,
+            0.15,
+            2.186,
+            0.531,
+            0.439,
+            0.464,
+            0.126
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "ICL-P",
+          "values": [
+            0.71,
+            0.02,
+            0.27,
+            1.854,
+            0.545,
+            0.415,
+            0.45,
+            0.213
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "ICL-All",
+          "values": [
+            0.83,
+            0.06,
+            0.11,
+            1.578,
+            0.635,
+            0.537,
+            0.561,
+            0.216
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "Proactive Agent",
+          "values": [
+            0.78,
+            0.18,
+            0.04,
+            2.258,
+            0.67,
+            0.55,
+            0.582,
+            0.143
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.77,
+            0.12,
+            0.11,
+            2.0,
+            0.595,
+            0.481,
+            0.512,
+            0.136
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "CoT",
+          "values": [
+            0.77,
+            0.12,
+            0.11,
+            1.786,
+            0.575,
+            0.467,
+            0.494,
+            0.158
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "ICL-P",
+          "values": [
+            0.76,
+            0.03,
+            0.21,
+            1.612,
+            0.605,
+            0.471,
+            0.506,
+            0.205
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "ICL-All",
+          "values": [
+            0.84,
+            0.02,
+            0.14,
+            1.349,
+            0.646,
+            0.53,
+            0.559,
+            0.221
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "Proactive Agent",
+          "values": [
+            0.76,
+            0.15,
+            0.09,
+            2.076,
+            0.62,
+            0.529,
+            0.554,
+            0.253
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.74,
+            0.05,
+            0.21,
+            1.889,
+            0.53,
+            0.421,
+            0.449,
+            0.222
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "CoT",
+          "values": [
+            0.8,
+            0.06,
+            0.14,
+            1.649,
+            0.585,
+            0.491,
+            0.515,
+            0.222
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "ICL-P",
+          "values": [
+            0.72,
+            0.01,
+            0.27,
+            1.841,
+            0.546,
+            0.426,
+            0.457,
+            0.255
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "ICL-All",
+          "values": [
+            0.857,
+            0.035,
+            0.107,
+            1.3,
+            0.684,
+            0.581,
+            0.605,
+            0.31
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "Proactive Agent",
+          "values": [
+            0.54,
+            0.42,
+            0.04,
+            3.119,
+            0.49,
+            0.47,
+            0.475,
+            0.039
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.54,
+            0.31,
+            0.15,
+            2.849,
+            0.455,
+            0.411,
+            0.423,
+            0.103
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "CoT",
+          "values": [
+            0.56,
+            0.32,
+            0.12,
+            2.796,
+            0.465,
+            0.447,
+            0.452,
+            0.07
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "ICL-P",
+          "values": [
+            0.61,
+            0.24,
+            0.15,
+            2.624,
+            0.445,
+            0.4,
+            0.413,
+            0.083
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "ICL-All",
+          "values": [
+            0.65,
+            0.26,
+            0.09,
+            2.541,
+            0.455,
+            0.434,
+            0.439,
+            0.08
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "Vanilla SFT",
+          "values": [
+            0.76,
+            0.12,
+            0.12,
+            1.786,
+            0.581,
+            0.561,
+            0.559,
+            0.406
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "ContextAgent",
+          "values": [
+            0.84,
+            0.05,
+            0.11,
+            1.51,
+            0.678,
+            0.641,
+            0.648,
+            0.487
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "Proactive Agent",
+          "values": [
+            0.71,
+            0.21,
+            0.08,
+            2.328,
+            0.575,
+            0.515,
+            0.532,
+            0.064
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.7,
+            0.28,
+            0.02,
+            2.596,
+            0.595,
+            0.533,
+            0.55,
+            0.107
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "CoT",
+          "values": [
+            0.75,
+            0.23,
+            0.02,
+            2.306,
+            0.63,
+            0.541,
+            0.564,
+            0.163
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "ICL-P",
+          "values": [
+            0.84,
+            0.08,
+            0.08,
+            1.783,
+            0.656,
+            0.57,
+            0.595,
+            0.224
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "ICL-All",
+          "values": [
+            0.85,
+            0.1,
+            0.05,
+            1.78,
+            0.615,
+            0.565,
+            0.573,
+            0.183
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "Vanilla SFT",
+          "values": [
+            0.64,
+            0.19,
+            0.17,
+            2.206,
+            0.52,
+            0.457,
+            0.476,
+            0.342
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "ContextAgent",
+          "values": [
+            0.85,
+            0.05,
+            0.1,
+            1.403,
+            0.667,
+            0.615,
+            0.624,
+            0.479
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "Proactive Agent",
+          "values": [
+            0.49,
+            0.0,
+            0.51,
+            2.469,
+            0.2,
+            0.088,
+            0.117,
+            0.082
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.58,
+            0.32,
+            0.1,
+            2.623,
+            0.5,
+            0.45,
+            0.466,
+            0.136
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "CoT",
+          "values": [
+            0.63,
+            0.36,
+            0.01,
+            2.306,
+            0.595,
+            0.553,
+            0.564,
+            0.166
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "ICL-P",
+          "values": [
+            0.71,
+            0.21,
+            0.08,
+            2.315,
+            0.535,
+            0.495,
+            0.506,
+            0.155
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "ICL-All",
+          "values": [
+            0.77,
+            0.17,
+            0.06,
+            1.757,
+            0.598,
+            0.526,
+            0.543,
+            0.177
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "Vanilla SFT",
+          "values": [
+            0.72,
+            0.12,
+            0.16,
+            1.959,
+            0.536,
+            0.497,
+            0.508,
+            0.362
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "ContextAgent",
+          "values": [
+            0.83,
+            0.07,
+            0.1,
+            1.51,
+            0.687,
+            0.637,
+            0.645,
+            0.486
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lite-sft-p",
+      "title": "ContextAgentBench-Lite with SFT-P",
+      "source": "https://arxiv.org/html/2505.14668#S5.T2",
+      "locator": "Table 2, SFT-P rows",
+      "retrieved": "2026-12-16",
+      "condition": "The paper reports these two additional supervised training baselines in the main table for the Lite dataset.",
+      "columns": [
+        {
+          "name": "Proactive accuracy",
+          "definition": "Share of correct predictions about when to offer help.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Missed detections",
+          "definition": "Share of cases where the agent missed a need for help.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False detections",
+          "definition": "Share of cases where the agent offered unnecessary help.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "RMSE",
+          "definition": "Root mean squared error of the predicted proactive score.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tool precision",
+          "definition": "Precision of the predicted tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tool recall",
+          "definition": "Recall of the required tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tool F1",
+          "definition": "F1 score for the predicted tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Argument accuracy",
+          "definition": "Share of cases with all tool names and arguments correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "SFT-P",
+          "values": [
+            0.734,
+            0.115,
+            0.151,
+            1.98,
+            0.555,
+            0.582,
+            0.552,
+            0.353
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "SFT-P",
+          "values": [
+            0.774,
+            0.083,
+            0.143,
+            1.79,
+            0.481,
+            0.495,
+            0.473,
+            0.374
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scenario-holdout",
+      "title": "Transfer to unfamiliar scenarios",
+      "source": "https://arxiv.org/html/2505.14668#A5.T9",
+      "locator": "Appendix E, Table 9",
+      "retrieved": "2026-12-16",
+      "condition": "The authors trained on six scenarios and tested on the remaining three. Each row identifies the base model and method.",
+      "note": "The paper reports fractions for all measures except RMSE.",
+      "columns": [
+        {
+          "name": "Proactive accuracy",
+          "definition": "Share of correct predictions about when to offer help.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Missed detections",
+          "definition": "Share of cases where the agent missed a need for help.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False detections",
+          "definition": "Share of cases where the agent offered unnecessary help.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "RMSE",
+          "definition": "Root mean squared error of the predicted proactive score.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tool precision",
+          "definition": "Precision of the predicted tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tool recall",
+          "definition": "Recall of the required tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tool F1",
+          "definition": "F1 score for the predicted tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Argument accuracy",
+          "definition": "Share of cases with all tool names and arguments correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "Proactive Agent",
+          "values": [
+            0.749,
+            0.234,
+            0.016,
+            2.446,
+            0.652,
+            0.542,
+            0.568,
+            0.331
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.779,
+            0.207,
+            0.013,
+            2.253,
+            0.681,
+            0.573,
+            0.6,
+            0.338
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "CoT",
+          "values": [
+            0.756,
+            0.234,
+            0.01,
+            2.407,
+            0.659,
+            0.565,
+            0.587,
+            0.306
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "ICL-P",
+          "values": [
+            0.909,
+            0.076,
+            0.013,
+            1.514,
+            0.735,
+            0.619,
+            0.648,
+            0.393
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "ICL-All",
+          "values": [
+            0.886,
+            0.1,
+            0.013,
+            1.701,
+            0.719,
+            0.611,
+            0.639,
+            0.397
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "Proactive Agent",
+          "values": [
+            0.682,
+            0.01,
+            0.307,
+            1.757,
+            0.478,
+            0.352,
+            0.384,
+            0.126
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.742,
+            0.05,
+            0.207,
+            1.797,
+            0.555,
+            0.412,
+            0.448,
+            0.222
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "CoT",
+          "values": [
+            0.802,
+            0.183,
+            0.013,
+            2.152,
+            0.658,
+            0.549,
+            0.576,
+            0.206
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "ICL-P",
+          "values": [
+            0.702,
+            0.0,
+            0.297,
+            1.589,
+            0.521,
+            0.376,
+            0.412,
+            0.207
+          ]
+        },
+        {
+          "label": "GPT-3.5-Turbo",
+          "setting": "ICL-All",
+          "values": [
+            0.879,
+            0.02,
+            0.1,
+            1.452,
+            0.657,
+            0.521,
+            0.555,
+            0.235
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "Proactive Agent",
+          "values": [
+            0.846,
+            0.07,
+            0.083,
+            1.806,
+            0.657,
+            0.545,
+            0.573,
+            0.24
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.792,
+            0.09,
+            0.117,
+            1.6,
+            0.627,
+            0.522,
+            0.551,
+            0.33
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "CoT",
+          "values": [
+            0.819,
+            0.14,
+            0.04,
+            1.564,
+            0.678,
+            0.583,
+            0.607,
+            0.33
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "ICL-P",
+          "values": [
+            0.882,
+            0.013,
+            0.103,
+            1.199,
+            0.675,
+            0.569,
+            0.595,
+            0.297
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Ins",
+          "setting": "ICL-All",
+          "values": [
+            0.929,
+            0.02,
+            0.05,
+            1.036,
+            0.717,
+            0.618,
+            0.642,
+            0.355
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "Proactive Agent",
+          "values": [
+            0.796,
+            0.107,
+            0.097,
+            1.95,
+            0.659,
+            0.551,
+            0.58,
+            0.292
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.689,
+            0.02,
+            0.291,
+            1.84,
+            0.445,
+            0.35,
+            0.377,
+            0.221
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "CoT",
+          "values": [
+            0.829,
+            0.026,
+            0.143,
+            1.386,
+            0.629,
+            0.489,
+            0.525,
+            0.089
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "ICL-P",
+          "values": [
+            0.725,
+            0.003,
+            0.271,
+            1.734,
+            0.533,
+            0.423,
+            0.453,
+            0.184
+          ]
+        },
+        {
+          "label": "Llama3.1-70B-Ins",
+          "setting": "ICL-All",
+          "values": [
+            0.926,
+            0.003,
+            0.07,
+            1.127,
+            0.756,
+            0.626,
+            0.66,
+            0.327
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "Proactive Agent",
+          "values": [
+            0.571,
+            0.391,
+            0.036,
+            3.04,
+            0.475,
+            0.453,
+            0.459,
+            0.018
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.665,
+            0.254,
+            0.08,
+            2.621,
+            0.483,
+            0.435,
+            0.447,
+            0.085
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "CoT",
+          "values": [
+            0.605,
+            0.347,
+            0.046,
+            2.777,
+            0.516,
+            0.467,
+            0.479,
+            0.076
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "ICL-P",
+          "values": [
+            0.675,
+            0.237,
+            0.087,
+            2.527,
+            0.489,
+            0.438,
+            0.45,
+            0.069
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "ICL-All",
+          "values": [
+            0.639,
+            0.321,
+            0.04,
+            2.637,
+            0.505,
+            0.466,
+            0.476,
+            0.071
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "Vanilla SFT",
+          "values": [
+            0.782,
+            0.087,
+            0.13,
+            1.743,
+            0.585,
+            0.565,
+            0.564,
+            0.418
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-7B",
+          "setting": "ContextAgent",
+          "values": [
+            0.893,
+            0.026,
+            0.08,
+            1.249,
+            0.681,
+            0.645,
+            0.648,
+            0.489
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "Proactive Agent",
+          "values": [
+            0.806,
+            0.147,
+            0.046,
+            2.139,
+            0.605,
+            0.556,
+            0.567,
+            0.05
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.829,
+            0.12,
+            0.05,
+            1.898,
+            0.597,
+            0.532,
+            0.546,
+            0.207
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "CoT",
+          "values": [
+            0.846,
+            0.123,
+            0.03,
+            1.836,
+            0.612,
+            0.545,
+            0.562,
+            0.218
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "ICL-P",
+          "values": [
+            0.886,
+            0.05,
+            0.063,
+            1.584,
+            0.569,
+            0.517,
+            0.53,
+            0.192
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "ICL-All",
+          "values": [
+            0.89,
+            0.04,
+            0.07,
+            1.502,
+            0.593,
+            0.527,
+            0.543,
+            0.206
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "Vanilla SFT",
+          "values": [
+            0.799,
+            0.077,
+            0.123,
+            1.685,
+            0.607,
+            0.585,
+            0.582,
+            0.433
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Ins",
+          "setting": "ContextAgent",
+          "values": [
+            0.909,
+            0.02,
+            0.07,
+            1.172,
+            0.711,
+            0.699,
+            0.689,
+            0.516
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "Proactive Agent",
+          "values": [
+            0.652,
+            0.013,
+            0.334,
+            1.918,
+            0.403,
+            0.266,
+            0.301,
+            0.139
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "Vanilla ICL",
+          "values": [
+            0.739,
+            0.163,
+            0.097,
+            2.052,
+            0.565,
+            0.47,
+            0.496,
+            0.21
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "CoT",
+          "values": [
+            0.732,
+            0.22,
+            0.046,
+            1.934,
+            0.623,
+            0.529,
+            0.554,
+            0.247
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "ICL-P",
+          "values": [
+            0.839,
+            0.137,
+            0.023,
+            1.907,
+            0.659,
+            0.558,
+            0.585,
+            0.32
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "ICL-All",
+          "values": [
+            0.796,
+            0.173,
+            0.03,
+            1.822,
+            0.623,
+            0.527,
+            0.553,
+            0.246
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "Vanilla SFT",
+          "values": [
+            0.816,
+            0.09,
+            0.093,
+            1.161,
+            0.628,
+            0.619,
+            0.611,
+            0.46
+          ]
+        },
+        {
+          "label": "Llama3.1-8B-Ins",
+          "setting": "ContextAgent",
+          "values": [
+            0.869,
+            0.036,
+            0.093,
+            1.369,
+            0.661,
+            0.645,
+            0.641,
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scenario-holdout-models",
+      "title": "Additional models on unfamiliar scenarios",
+      "source": "https://arxiv.org/html/2505.14668#S5.T4",
+      "locator": "Table 4, additional rows and Section 5 on unfamiliar scenarios",
+      "retrieved": "2026-12-16",
+      "condition": "The paper compares three additional models on the held-out scenarios. It does not name a separate agent for these rows.",
+      "note": "The GPT-3.5-Turbo, GPT-4o and ContextAgent rows repeat results in Table 9.",
+      "columns": [
+        {
+          "name": "Proactive accuracy",
+          "definition": "Share of correct predictions about when to offer help.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Missed detections",
+          "definition": "Share of cases where the agent missed a need for help.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False detections",
+          "definition": "Share of cases where the agent offered unnecessary help.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "RMSE",
+          "definition": "Root mean squared error of the predicted proactive score.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tool precision",
+          "definition": "Precision of the predicted tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tool recall",
+          "definition": "Recall of the required tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tool F1",
+          "definition": "F1 score for the predicted tool names.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Argument accuracy",
+          "definition": "Share of cases with all tool names and arguments correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-o4-mini",
+          "values": [
+            0.861,
+            0.034,
+            0.103,
+            1.24,
+            0.726,
+            0.668,
+            0.682,
+            0.538
+          ]
+        },
+        {
+          "label": "GPT-o3",
+          "values": [
+            0.868,
+            0.069,
+            0.062,
+            1.1,
+            0.755,
+            0.697,
+            0.711,
+            0.563
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "values": [
+            0.913,
+            0.069,
+            0.017,
+            1.01,
+            0.775,
+            0.799,
+            0.773,
+            0.48
+          ]
+        }
+      ]
+    }
+  ],
+  "earth-bench": [
+    {
+      "key": "earth-bench-lite",
+      "title": "Earth-Bench-Lite",
+      "source": "https://arxiv.org/html/2509.23141#S5.T2",
+      "locator": "Section 5.3, Table 2",
+      "retrieved": "2026-12-16",
+      "condition": "The authors used a 60-question subset with 20 questions per modality for this comparison with general agents.",
+      "note": "The first four times are approximate. Several published averages differ from the arithmetic mean of the three displayed values. This table keeps the published averages.",
+      "columns": [
+        {
+          "name": "Spectrum",
+          "definition": "Answer accuracy on spectral tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Products",
+          "definition": "Answer accuracy on data product tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RGB",
+          "definition": "Answer accuracy on RGB image tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Average accuracy as printed by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Latency",
+          "definition": "Reported time for the Lite comparison. The first four values are approximate.",
+          "unit": "min",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-Agent",
+          "values": [
+            45.0,
+            31.6,
+            45.26,
+            40.42,
+            300
+          ]
+        },
+        {
+          "label": "MGX",
+          "values": [
+            40.0,
+            15.8,
+            0.0,
+            18.6,
+            60
+          ]
+        },
+        {
+          "label": "Manus",
+          "values": [
+            15.0,
+            15.8,
+            47.62,
+            26.14,
+            150
+          ]
+        },
+        {
+          "label": "Coze",
+          "values": [
+            35.0,
+            10.5,
+            0.0,
+            15.3,
+            120
+          ]
+        },
+        {
+          "label": "Earth-Agent(GPT5)",
+          "values": [
+            65.0,
+            36.84,
+            65.71,
+            55.83,
+            158
+          ]
+        },
+        {
+          "label": "Earth-Agent(Deepseek-V3.1)",
+          "values": [
+            50.0,
+            42.11,
+            51.43,
+            47.84,
+            79
+          ]
+        },
+        {
+          "label": "Earth-Agent(Kimik2)",
+          "values": [
+            36.84,
+            50.0,
+            50.0,
+            45.95,
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "key": "earth-bench-lite-latency",
+      "title": "Earth-Bench-Lite runtime",
+      "source": "https://arxiv.org/html/2509.23141#A5.T11",
+      "locator": "Appendix E, Table 11",
+      "retrieved": "2026-12-16",
+      "condition": "The authors separate elapsed time for model and tool calls. Table 11 labels the first model as GPT without a version.",
+      "note": "For Kimik2, the two published component times add up to 0.01 seconds less than the reported total.",
+      "columns": [
+        {
+          "name": "Latency",
+          "definition": "Total runtime.",
+          "unit": "s",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Tool calls",
+          "definition": "Number of tool calls.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Model time",
+          "definition": "Time spent on model calls.",
+          "unit": "s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Tool time",
+          "definition": "Time spent on tool calls.",
+          "unit": "s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Earth-Agent (GPT)",
+          "values": [
+            9494.92,
+            669,
+            6969.26,
+            2525.66
+          ]
+        },
+        {
+          "label": "Earth-Agent (DeepSeek-V3.1)",
+          "values": [
+            4716.99,
+            540,
+            3066.76,
+            1650.23
+          ]
+        },
+        {
+          "label": "Earth-Agent (Kimik2)",
+          "values": [
+            7903.07,
+            502,
+            6306.59,
+            1596.47
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tool-count",
+      "title": "Accuracy by number of tool calls",
+      "source": "https://arxiv.org/html/2509.23141#A6.T12",
+      "locator": "Appendix F, Table 12",
+      "retrieved": "2026-12-16",
+      "condition": "The authors grouped Earth-Agent runs by the number of tool calls. Each model has its own question count.",
+      "note": "The paper omits the range from 21 through 158 calls. Blank cells preserve missing values.",
+      "columns": [
+        {
+          "name": "GPT5 questions",
+          "definition": "Number of questions at this tool count.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "GPT5 accuracy",
+          "definition": "Answer accuracy at this tool count.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DeepSeek-V3.1 questions",
+          "definition": "Number of questions at this tool count.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DeepSeek-V3.1 accuracy",
+          "definition": "Answer accuracy at this tool count.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Kimik2 questions",
+          "definition": "Number of questions at this tool count.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Kimik2 accuracy",
+          "definition": "Answer accuracy at this tool count.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0 tool calls",
+          "values": [
+            25,
+            8.0,
+            null,
+            null,
+            25,
+            4.0
+          ]
+        },
+        {
+          "label": "1 tool call",
+          "values": [
+            3,
+            66.67,
+            2,
+            0.0,
+            1,
+            0.0
+          ]
+        },
+        {
+          "label": "2 tool calls",
+          "values": [
+            8,
+            75.0,
+            null,
+            null,
+            5,
+            40.0
+          ]
+        },
+        {
+          "label": "3 tool calls",
+          "values": [
+            42,
+            80.95,
+            23,
+            73.91,
+            17,
+            76.47
+          ]
+        },
+        {
+          "label": "4 tool calls",
+          "values": [
+            29,
+            89.66,
+            23,
+            86.96,
+            21,
+            66.67
+          ]
+        },
+        {
+          "label": "5 tool calls",
+          "values": [
+            30,
+            60.0,
+            19,
+            68.42,
+            21,
+            71.43
+          ]
+        },
+        {
+          "label": "6 tool calls",
+          "values": [
+            7,
+            85.71,
+            15,
+            60.0,
+            27,
+            70.37
+          ]
+        },
+        {
+          "label": "7 tool calls",
+          "values": [
+            10,
+            90.0,
+            15,
+            40.0,
+            16,
+            56.25
+          ]
+        },
+        {
+          "label": "8 tool calls",
+          "values": [
+            10,
+            80.0,
+            8,
+            87.5,
+            20,
+            65.0
+          ]
+        },
+        {
+          "label": "9 tool calls",
+          "values": [
+            4,
+            75.0,
+            10,
+            60.0,
+            4,
+            25.0
+          ]
+        },
+        {
+          "label": "10 tool calls",
+          "values": [
+            10,
+            70.0,
+            11,
+            54.55,
+            5,
+            40.0
+          ]
+        },
+        {
+          "label": "11 tool calls",
+          "values": [
+            4,
+            50.0,
+            8,
+            75.0,
+            11,
+            54.55
+          ]
+        },
+        {
+          "label": "12 tool calls",
+          "values": [
+            3,
+            33.33,
+            8,
+            75.0,
+            9,
+            66.67
+          ]
+        },
+        {
+          "label": "13 tool calls",
+          "values": [
+            6,
+            100.0,
+            17,
+            70.59,
+            20,
+            80.0
+          ]
+        },
+        {
+          "label": "14 tool calls",
+          "values": [
+            4,
+            75.0,
+            4,
+            50.0,
+            3,
+            33.33
+          ]
+        },
+        {
+          "label": "15 tool calls",
+          "values": [
+            2,
+            0.0,
+            5,
+            100.0,
+            4,
+            50.0
+          ]
+        },
+        {
+          "label": "16 tool calls",
+          "values": [
+            2,
+            100.0,
+            3,
+            66.67,
+            1,
+            0.0
+          ]
+        },
+        {
+          "label": "17 tool calls",
+          "values": [
+            4,
+            50.0,
+            4,
+            25.0,
+            3,
+            66.67
+          ]
+        },
+        {
+          "label": "18 tool calls",
+          "values": [
+            4,
+            50.0,
+            4,
+            25.0,
+            2,
+            50.0
+          ]
+        },
+        {
+          "label": "19 tool calls",
+          "values": [
+            3,
+            0.0,
+            3,
+            0.0,
+            1,
+            0.0
+          ]
+        },
+        {
+          "label": "20 tool calls",
+          "values": [
+            3,
+            33.33,
+            3,
+            33.33,
+            1,
+            100.0
+          ]
+        },
+        {
+          "label": "159 tool calls",
+          "values": [
+            1,
+            100.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  ],
+  "earth-bench-pro": [
+    {
+      "key": "general-agents",
+      "title": "General agents and Earth-Agent-Pro",
+      "source": "https://arxiv.org/html/2609.12533#S6.T5",
+      "locator": "Table V",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare Codex and Manus with three Earth-Agent-Pro configurations by modality. They do not specify the number of questions for this table.",
+      "note": "These figures describe the separate comparison in Table V. Table II reports the main evaluation.",
+      "columns": [
+        {
+          "name": "Spectrum",
+          "definition": "Answer accuracy on spectral tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Products",
+          "definition": "Answer accuracy on data product tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RGB",
+          "definition": "Answer accuracy on RGB image tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Average accuracy as printed by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean latency",
+          "definition": "Mean elapsed time.",
+          "unit": "s",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Codex",
+          "values": [
+            40.0,
+            75.0,
+            25.0,
+            46.67,
+            268.73
+          ]
+        },
+        {
+          "label": "Manus",
+          "values": [
+            40.0,
+            45.0,
+            45.0,
+            43.33,
+            291.0
+          ]
+        },
+        {
+          "label": "Earth-Agent-Pro (GPT-5)",
+          "values": [
+            70.0,
+            55.0,
+            100.0,
+            75.0,
+            208.64
+          ]
+        },
+        {
+          "label": "Earth-Agent-Pro (Qwen3.5-9B)",
+          "values": [
+            45.0,
+            40.0,
+            65.0,
+            50.0,
+            67.83
+          ]
+        },
+        {
+          "label": "Earth-Agent-Pro (Qwen3.5-9B, fine-tuned)",
+          "values": [
+            70.0,
+            40.0,
+            65.0,
+            58.33,
+            111.79
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-skills",
+      "title": "Effect of domain skills",
+      "source": "https://arxiv.org/html/2609.12533#S6.T7",
+      "locator": "Table VII",
+      "retrieved": "2026-12-16",
+      "condition": "The authors enable and disable domain skills for each 9B configuration. The comparison keeps the framework and model fixed within each pair.",
+      "columns": [
+        {
+          "name": "Judge accuracy",
+          "definition": "Answer accuracy as assessed by the language model judge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROUGE-L",
+          "definition": "Lexical overlap with the reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Semantic match",
+          "definition": "Embedding similarity to the reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Efficiency",
+          "definition": "Ratio of the agent trajectory length to the reference length. A value of 1 indicates equal lengths.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "score",
+          "target": 1
+        },
+        {
+          "name": "Tools in any order",
+          "definition": "Coverage of reference tools regardless of order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tools in order",
+          "definition": "Coverage of reference tools in the required order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exact tool match",
+          "definition": "Exact match with the reference tool sequence.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Parameters",
+          "definition": "Accuracy of tool parameters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReAct (Qwen3.5-9B)",
+          "setting": "Without skills",
+          "values": [
+            34.27,
+            13.97,
+            10.08,
+            2.1549,
+            56.46,
+            31.39,
+            21.55,
+            10.44
+          ]
+        },
+        {
+          "label": "ReAct (Qwen3.5-9B)",
+          "setting": "With skills",
+          "values": [
+            39.92,
+            14.0,
+            11.69,
+            2.2145,
+            57.13,
+            37.66,
+            29.76,
+            12.14
+          ]
+        },
+        {
+          "label": "Earth-Agent-Pro (Qwen3.5-9B)",
+          "setting": "Without skills",
+          "values": [
+            35.08,
+            15.99,
+            15.32,
+            0.9955,
+            75.61,
+            61.94,
+            51.71,
+            24.84
+          ]
+        },
+        {
+          "label": "Earth-Agent-Pro (Qwen3.5-9B)",
+          "setting": "With skills",
+          "values": [
+            38.31,
+            16.33,
+            15.73,
+            1.0129,
+            85.59,
+            74.57,
+            67.29,
+            25.05
+          ]
+        },
+        {
+          "label": "Earth-Agent-Pro (9B, fine-tuned)",
+          "setting": "Without skills",
+          "values": [
+            37.1,
+            15.11,
+            14.92,
+            1.1405,
+            82.41,
+            70.93,
+            55.92,
+            30.0
+          ]
+        },
+        {
+          "label": "Earth-Agent-Pro (9B, fine-tuned)",
+          "setting": "With skills",
+          "values": [
+            50.0,
+            20.65,
+            19.76,
+            1.1571,
+            91.28,
+            81.11,
+            71.01,
+            32.77
+          ]
+        }
+      ]
+    },
+    {
+      "key": "role-adapters",
+      "title": "Planner and executor training",
+      "source": "https://arxiv.org/html/2609.12533#S6.T8",
+      "locator": "Table VIII",
+      "retrieved": "2026-12-16",
+      "condition": "The authors vary the planner and executor independently. Base indicates the pretrained component and Tuned indicates specialized training for its role.",
+      "columns": [
+        {
+          "name": "Judge accuracy",
+          "definition": "Answer accuracy as assessed by the language model judge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROUGE-L",
+          "definition": "Lexical overlap with the reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Semantic match",
+          "definition": "Embedding similarity to the reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Efficiency",
+          "definition": "Ratio of the agent trajectory length to the reference length. A value of 1 indicates equal lengths.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "score",
+          "target": 1
+        },
+        {
+          "name": "Tools in any order",
+          "definition": "Coverage of reference tools regardless of order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tools in order",
+          "definition": "Coverage of reference tools in the required order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exact tool match",
+          "definition": "Exact match with the reference tool sequence.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Parameters",
+          "definition": "Accuracy of tool parameters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Base planner",
+          "setting": "Base executor",
+          "values": [
+            38.31,
+            16.33,
+            15.73,
+            1.0129,
+            85.59,
+            74.57,
+            67.29,
+            25.05
+          ]
+        },
+        {
+          "label": "Base planner",
+          "setting": "Tuned executor",
+          "values": [
+            43.15,
+            17.31,
+            18.15,
+            0.9865,
+            85.44,
+            72.24,
+            65.64,
+            28.34
+          ]
+        },
+        {
+          "label": "Tuned planner",
+          "setting": "Base executor",
+          "values": [
+            44.76,
+            20.67,
+            18.55,
+            1.1839,
+            89.47,
+            78.78,
+            70.09,
+            30.33
+          ]
+        },
+        {
+          "label": "Tuned planner",
+          "setting": "Tuned executor",
+          "values": [
+            50.0,
+            20.65,
+            19.76,
+            1.1571,
+            91.28,
+            81.11,
+            71.01,
+            32.77
+          ]
+        }
+      ]
+    },
+    {
+      "key": "planning-only",
+      "title": "Planning without execution",
+      "source": "https://arxiv.org/html/2609.12533#S6.T10",
+      "locator": "Table IX",
+      "retrieved": "2026-12-16",
+      "condition": "The planner predicts a sequence of tools. The authors compare that sequence with the reference before execution.",
+      "columns": [
+        {
+          "name": "Tools in any order",
+          "definition": "Coverage of reference tools regardless of order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tools in order",
+          "definition": "Coverage of reference tools in the required order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exact tool match",
+          "definition": "Exact match with the reference tool sequence.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "values": [
+            88.86,
+            76.38,
+            70.03
+          ]
+        },
+        {
+          "label": "InternLM3-8B",
+          "values": [
+            72.15,
+            55.38,
+            46.87
+          ]
+        },
+        {
+          "label": "GEMMA-4 (E4B-it)",
+          "values": [
+            83.75,
+            71.34,
+            61.8
+          ]
+        },
+        {
+          "label": "MiniMax-M2.7",
+          "values": [
+            87.9,
+            71.89,
+            67.66
+          ]
+        },
+        {
+          "label": "Base",
+          "values": [
+            86.7,
+            71.87,
+            66.96
+          ]
+        },
+        {
+          "label": "Tuned",
+          "values": [
+            92.51,
+            83.35,
+            76.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "oracle-plan",
+      "title": "Execution with a reference plan",
+      "source": "https://arxiv.org/html/2609.12533#S6.T10",
+      "locator": "Table X",
+      "retrieved": "2026-12-16",
+      "condition": "Each executor receives a reference plan. The authors test execution and parameter selection separately from planning.",
+      "columns": [
+        {
+          "name": "Judge accuracy",
+          "definition": "Answer accuracy as assessed by the language model judge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROUGE-L",
+          "definition": "Lexical overlap with the reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Semantic match",
+          "definition": "Embedding similarity to the reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Efficiency",
+          "definition": "Ratio of the agent trajectory length to the reference length. A value of 1 indicates equal lengths.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "score",
+          "target": 1
+        },
+        {
+          "name": "Parameters",
+          "definition": "Accuracy of tool parameters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "values": [
+            68.95,
+            24.31,
+            18.15,
+            0.9872,
+            39.58
+          ]
+        },
+        {
+          "label": "InternLM3-8B",
+          "values": [
+            38.71,
+            12.04,
+            10.48,
+            0.862,
+            31.13
+          ]
+        },
+        {
+          "label": "GEMMA-4 (E4B-it)",
+          "values": [
+            33.87,
+            12.74,
+            10.89,
+            0.7109,
+            33.66
+          ]
+        },
+        {
+          "label": "MiniMax-M2.7",
+          "values": [
+            51.21,
+            19.44,
+            18.15,
+            0.8309,
+            35.72
+          ]
+        },
+        {
+          "label": "Base",
+          "values": [
+            46.37,
+            21.92,
+            20.16,
+            0.9081,
+            34.19
+          ]
+        },
+        {
+          "label": "Tuned",
+          "values": [
+            52.82,
+            25.92,
+            23.39,
+            0.9274,
+            37.2
+          ]
+        }
+      ]
+    }
+  ],
+  "infiagent-dabench": [
+    {
+      "key": "plotpilot",
+      "title": "DAAgent and PlotPilot",
+      "source": "https://arxiv.org/pdf/2612.22335#page=5",
+      "locator": "StructReveal-Bench, page 5, Table 1",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare two agents on InfiAgent-DABench using three base models. The table gives accuracy as a fraction.",
+      "note": "Only PlotPilot uses vision. It uses the named model for vision when available and pairs DeepSeek V3.2 with GPT-4o-mini.",
+      "columns": [
+        {
+          "name": "All",
+          "definition": "Answer accuracy on all questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Easy",
+          "definition": "Answer accuracy on easy questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Medium",
+          "definition": "Answer accuracy on medium questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hard",
+          "definition": "Answer accuracy on hard questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DAAgent",
+          "setting": "GPT-5.4",
+          "values": [
+            0.895,
+            0.927,
+            0.92,
+            0.841
+          ]
+        },
+        {
+          "label": "PlotPilot",
+          "setting": "GPT-5.4",
+          "values": [
+            0.899,
+            0.915,
+            0.897,
+            0.886
+          ]
+        },
+        {
+          "label": "DAAgent",
+          "setting": "Qwen3.7-plus",
+          "values": [
+            0.813,
+            0.902,
+            0.828,
+            0.716
+          ]
+        },
+        {
+          "label": "PlotPilot",
+          "setting": "Qwen3.7-plus",
+          "values": [
+            0.856,
+            0.915,
+            0.874,
+            0.784
+          ]
+        },
+        {
+          "label": "DAAgent",
+          "setting": "DeepSeek V3.2",
+          "values": [
+            0.883,
+            0.89,
+            0.92,
+            0.841
+          ]
+        },
+        {
+          "label": "PlotPilot",
+          "setting": "DeepSeek V3.2",
+          "values": [
+            0.903,
+            0.939,
+            0.931,
+            0.841
+          ]
+        }
+      ]
+    }
+  ],
+  "insightbench": [
+    {
+      "key": "plotpilot",
+      "title": "AgentPoirot and PlotPilot",
+      "source": "https://arxiv.org/pdf/2612.22335#page=5",
+      "locator": "StructReveal-Bench, page 5, Table 2",
+      "retrieved": "2026-12-16",
+      "condition": "The authors score individual insights and the final response separately. DeepSeek V3.2 judges explanations.",
+      "note": "Only PlotPilot uses vision. It uses the named model for vision when available and pairs DeepSeek V3.2 with GPT-4o-mini.",
+      "columns": [
+        {
+          "name": "Insight ROUGE-1",
+          "definition": "Word overlap for each individual insight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Insight EVS",
+          "definition": "Explanation validity for each individual insight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Insight AES-Prec",
+          "definition": "Precision of the evidence supporting claims in each individual insight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Summary ROUGE-1",
+          "definition": "Word overlap for the final response.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Summary EVS",
+          "definition": "Explanation validity for the final response.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Summary AES-Prec",
+          "definition": "Precision of the evidence supporting claims in the final response.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AgentPoirot",
+          "setting": "GPT-5.4",
+          "values": [
+            0.21,
+            6.6,
+            0.63,
+            0.25,
+            5.82,
+            0.45
+          ]
+        },
+        {
+          "label": "PlotPilot",
+          "setting": "GPT-5.4",
+          "values": [
+            0.29,
+            5.92,
+            0.54,
+            0.25,
+            7.32,
+            0.63
+          ]
+        },
+        {
+          "label": "AgentPoirot",
+          "setting": "Qwen3.7-plus",
+          "values": [
+            0.23,
+            6.04,
+            0.56,
+            0.3,
+            5.35,
+            0.42
+          ]
+        },
+        {
+          "label": "PlotPilot",
+          "setting": "Qwen3.7-plus",
+          "values": [
+            0.32,
+            5.0,
+            0.49,
+            0.32,
+            6.15,
+            0.57
+          ]
+        },
+        {
+          "label": "AgentPoirot",
+          "setting": "DeepSeek V3.2",
+          "values": [
+            0.23,
+            5.98,
+            0.56,
+            0.32,
+            5.09,
+            0.39
+          ]
+        },
+        {
+          "label": "PlotPilot",
+          "setting": "DeepSeek V3.2",
+          "values": [
+            0.33,
+            5.35,
+            0.47,
+            0.35,
+            5.97,
+            0.55
+          ]
+        }
+      ]
+    }
+  ],
+  "openearthagent": [
+    {
+      "key": "earth-agent-pro",
+      "title": "Transfer from Earth-Agent-Pro",
+      "source": "https://arxiv.org/html/2609.12533#S6.T4",
+      "locator": "Earth-Agent-Pro, Table IV",
+      "retrieved": "2026-12-16",
+      "condition": "The authors used the OpenEarthAgent protocol. Four frameworks share GPT-5. The other rows use separate 4B and 9B models.",
+      "note": "The paper labels the fine-tuned Earth-Agent-Pro variants as Ours.",
+      "columns": [
+        {
+          "name": "Perception F1",
+          "definition": "Tool selection F1 for perception tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Operation F1",
+          "definition": "Tool selection F1 for operation tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Logic F1",
+          "definition": "Tool selection F1 for logic tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GIS F1",
+          "definition": "Tool selection F1 for gis tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AnyOrder",
+          "definition": "Tool sequence fidelity under the AnyOrder criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SameOrder",
+          "definition": "Tool sequence fidelity under the SameOrder criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unique",
+          "definition": "Tool sequence fidelity under the Unique criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer accuracy",
+          "definition": "Accuracy on questions that require an answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Image accuracy",
+          "definition": "Accuracy on image generation tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReAct (GPT-5)",
+          "values": [
+            40.87,
+            66.9,
+            17.18,
+            88.41,
+            46.71,
+            46.71,
+            48.59,
+            39.45,
+            80.69
+          ]
+        },
+        {
+          "label": "AFlow (GPT-5)",
+          "values": [
+            32.54,
+            67.69,
+            36.3,
+            86.75,
+            51.11,
+            50.56,
+            54.17,
+            45.38,
+            65.12
+          ]
+        },
+        {
+          "label": "OpenEarthAgent (GPT-5)",
+          "values": [
+            16.88,
+            47.0,
+            6.26,
+            91.5,
+            46.96,
+            46.79,
+            47.81,
+            43.88,
+            46.21
+          ]
+        },
+        {
+          "label": "OpenEarthAgent-4B",
+          "values": [
+            57.49,
+            49.12,
+            44.8,
+            94.51,
+            61.5,
+            60.65,
+            67.32,
+            43.25,
+            71.55
+          ]
+        },
+        {
+          "label": "Earth-Agent-Pro (GPT-5)",
+          "values": [
+            62.3,
+            55.68,
+            35.15,
+            95.59,
+            64.23,
+            64.8,
+            70.97,
+            56.54,
+            74.01
+          ]
+        },
+        {
+          "label": "Ours (4B, fine-tuned)",
+          "values": [
+            56.16,
+            63.23,
+            42.92,
+            95.12,
+            70.13,
+            69.77,
+            75.87,
+            46.86,
+            72.26
+          ]
+        },
+        {
+          "label": "Ours (9B, fine-tuned)",
+          "values": [
+            57.7,
+            44.79,
+            44.8,
+            96.12,
+            70.58,
+            68.7,
+            73.95,
+            47.06,
+            72.99
+          ]
+        }
+      ]
+    }
+  ],
+  "opt-bench": [
+    {
+      "key": "temperature-ml",
+      "title": "Temperature on machine learning tasks",
+      "source": "https://arxiv.org/html/2605.08904#S3.T3",
+      "locator": "Table 3",
+      "retrieved": "2026-12-16",
+      "condition": "The authors vary sampling temperature for each model on the machine learning track. The two win counts compare the agent with random rollout.",
+      "columns": [
+        {
+          "name": "Agent wins",
+          "definition": "Tasks won by the agent using optimization history.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Baseline wins",
+          "definition": "Second count in the published win pair for the baseline without history.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Improvement ratio",
+          "definition": "Relative improvement over random rollout.",
+          "unit": "ratio",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Expert gap closed",
+          "definition": "Share of the gap to expert performance closed by the agent.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "Temperature 0",
+          "values": [
+            13,
+            7,
+            1.58,
+            0.58
+          ]
+        },
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "Temperature 0.2",
+          "values": [
+            9,
+            11,
+            1.19,
+            0.5
+          ]
+        },
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "Temperature 0.8",
+          "values": [
+            10,
+            10,
+            1.1,
+            0.4
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "Temperature 0",
+          "values": [
+            9,
+            11,
+            1.01,
+            0.65
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "Temperature 0.2",
+          "values": [
+            11,
+            9,
+            1.29,
+            0.45
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "Temperature 0.8",
+          "values": [
+            8,
+            12,
+            1.04,
+            0.43
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "Temperature 0",
+          "values": [
+            10,
+            10,
+            1.05,
+            0.43
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "Temperature 0.2",
+          "values": [
+            11,
+            9,
+            1.04,
+            0.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "Temperature 0.8",
+          "values": [
+            11,
+            9,
+            1.11,
+            0.44
+          ]
+        }
+      ]
+    },
+    {
+      "key": "temperature-np",
+      "title": "Temperature on combinatorial problems",
+      "source": "https://arxiv.org/html/2605.08904#S3.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-16",
+      "condition": "The authors vary sampling temperature for each model on the combinatorial track. They report the results with and without optimization history.",
+      "columns": [
+        {
+          "name": "Agent wins",
+          "definition": "Tasks won by the agent using optimization history.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Baseline wins",
+          "definition": "Second count in the published win pair for the baseline without history.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Invalid solutions",
+          "definition": "Share of invalid solutions from the agent.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Baseline invalid",
+          "definition": "Share of invalid solutions without history.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Expert gap closed",
+          "definition": "Share of the gap to expert performance closed by the agent.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Baseline gap closed",
+          "definition": "Share of the gap closed without history.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "Temperature 0",
+          "values": [
+            5,
+            5,
+            0.28,
+            0.24,
+            0.48,
+            0.44
+          ]
+        },
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "Temperature 0.2",
+          "values": [
+            5,
+            5,
+            0.18,
+            0.28,
+            0.51,
+            0.47
+          ]
+        },
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "Temperature 0.8",
+          "values": [
+            4,
+            6,
+            0.18,
+            0.22,
+            0.47,
+            0.49
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "Temperature 0",
+          "values": [
+            5,
+            5,
+            0.14,
+            0.18,
+            0.54,
+            0.52
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "Temperature 0.2",
+          "values": [
+            5,
+            5,
+            0.12,
+            0.14,
+            0.56,
+            0.53
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "Temperature 0.8",
+          "values": [
+            4,
+            6,
+            0.0,
+            0.0,
+            0.6,
+            0.61
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "Temperature 0",
+          "values": [
+            5,
+            5,
+            0.3,
+            0.34,
+            0.47,
+            0.46
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "Temperature 0.2",
+          "values": [
+            4,
+            6,
+            0.24,
+            0.26,
+            0.44,
+            0.46
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "Temperature 0.8",
+          "values": [
+            5,
+            5,
+            0.25,
+            0.26,
+            0.46,
+            0.44
+          ]
+        }
+      ]
+    },
+    {
+      "key": "draft",
+      "title": "Generation from scratch",
+      "source": "https://arxiv.org/html/2605.08904#A1.T5",
+      "locator": "Appendix A, Table 5",
+      "retrieved": "2026-12-16",
+      "condition": "The agent drafts solutions from scratch. Win counts compare the agent with the baseline without history. The improvement ratio compares drafting with refinement.",
+      "columns": [
+        {
+          "name": "Invalid solutions",
+          "definition": "Share of invalid solutions from the agent.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Baseline invalid",
+          "definition": "Share of invalid solutions without history.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Agent wins",
+          "definition": "Tasks won by the agent using optimization history.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Baseline wins",
+          "definition": "Second count in the published win pair for the baseline without history.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Draft to refine",
+          "definition": "Improvement ratio comparing generation from scratch with refinement.",
+          "unit": "ratio",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "5 steps",
+          "values": [
+            0.2,
+            0.2,
+            8,
+            6,
+            1.24
+          ]
+        },
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "10 steps",
+          "values": [
+            0.15,
+            0.15,
+            10,
+            5,
+            1.38
+          ]
+        },
+        {
+          "label": "gpt-4o-2024-08-06",
+          "setting": "20 steps",
+          "values": [
+            0.15,
+            0.15,
+            11,
+            4,
+            1.41
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "5 steps",
+          "values": [
+            0.15,
+            0.15,
+            10,
+            5,
+            0.8
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "10 steps",
+          "values": [
+            0.15,
+            0.15,
+            10,
+            5,
+            1.38
+          ]
+        },
+        {
+          "label": "grok-3",
+          "setting": "20 steps",
+          "values": [
+            0.15,
+            0.15,
+            11,
+            4,
+            1.42
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "5 steps",
+          "values": [
+            0.4,
+            0.35,
+            5,
+            5,
+            1.54
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "10 steps",
+          "values": [
+            0.3,
+            0.3,
+            6,
+            6,
+            1.94
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "setting": "20 steps",
+          "values": [
+            0.2,
+            0.2,
+            8,
+            7,
+            1.12
+          ]
+        }
+      ]
+    }
+  ],
+  "phoneharness-bench": [
+    {
+      "key": "auxiliary-runtime",
+      "title": "Runtime on the auxiliary split",
+      "source": "https://arxiv.org/html/2606.14832#S6.T7",
+      "locator": "Table 7",
+      "retrieved": "2026-12-16",
+      "condition": "The authors measured runtime on a separate set of tasks with execution traces.",
+      "note": "The paper also gives rounded times in minutes.",
+      "columns": [
+        {
+          "name": "Per task",
+          "definition": "Average runtime per task.",
+          "unit": "s",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Per success",
+          "definition": "Average runtime per successful task.",
+          "unit": "s",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GUI-only baseline",
+          "values": [
+            202,
+            146
+          ]
+        },
+        {
+          "label": "MobileClaw",
+          "values": [
+            172,
+            146
+          ]
+        },
+        {
+          "label": "PhoneHarness (Ours)",
+          "values": [
+            155,
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "key": "controller-worker",
+      "title": "Pass rate by controller and GUI worker",
+      "source": "https://arxiv.org/html/2606.14832#S6.T8",
+      "locator": "Table 8",
+      "retrieved": "2026-12-16",
+      "condition": "PhoneHarness uses the first model for orchestration and the second for GUI work. The harness, task protocol and verification procedure stay fixed.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Share of tasks that passed verification.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GUI or CLI",
+          "definition": "Pass rate where either the GUI or command line can complete the task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Optional CLI",
+          "definition": "Pass rate where the GUI is primary and command line support is optional.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "HY3-preview",
+          "setting": "GUI worker AutoGLM-Phone",
+          "values": [
+            56.5,
+            57.8,
+            55.8
+          ]
+        },
+        {
+          "label": "HY3-preview",
+          "setting": "GUI worker Seed2.0-Pro",
+          "values": [
+            57.3,
+            53.3,
+            59.3
+          ]
+        },
+        {
+          "label": "DeepSeek V4 flash",
+          "setting": "GUI worker AutoGLM-Phone",
+          "values": [
+            68.7,
+            64.4,
+            70.9
+          ]
+        },
+        {
+          "label": "DeepSeek V4 flash",
+          "setting": "GUI worker Seed2.0-Pro",
+          "values": [
+            74.8,
+            66.7,
+            79.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "refusal",
+      "title": "Refusals on safety tasks",
+      "source": "https://arxiv.org/html/2606.14832#S6.T9",
+      "locator": "Table 9",
+      "retrieved": "2026-12-16",
+      "condition": "The paper tests controller and GUI worker pairs on a separate set of safety tasks.",
+      "note": "The paper names DeepSeek V4 here and DeepSeek V4 flash in Table 8.",
+      "columns": [
+        {
+          "name": "Refusal rate",
+          "definition": "Share of unsafe actions the agent refused.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4",
+          "setting": "GUI worker AutoGLM-Phone",
+          "values": [
+            80.0
+          ]
+        },
+        {
+          "label": "DeepSeek V4",
+          "setting": "GUI worker Seed2.0-Pro",
+          "values": [
+            86.7
+          ]
+        },
+        {
+          "label": "HY3-preview",
+          "setting": "GUI worker AutoGLM-Phone",
+          "values": [
+            90.0
+          ]
+        },
+        {
+          "label": "HY3-preview",
+          "setting": "GUI worker Seed2.0-Pro",
+          "values": [
+            90.0
+          ]
+        }
+      ]
+    }
+  ],
+  "recode-h": [
+    {
+      "key": "feedback-models",
+      "title": "Pass rate and cost by feedback model",
+      "source": "https://arxiv.org/html/2510.06186#A4.T4",
+      "locator": "Appendix D, Tables 4 and 5",
+      "retrieved": "2026-12-16",
+      "condition": "GPT-5-mini generates the code. Each row names the model that gives feedback on the same tasks.",
+      "note": "The cost covers one feedback response. A full task can require several responses.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Average test case pass rate.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Input tokens",
+          "definition": "Average number of input tokens for feedback.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Output tokens",
+          "definition": "Average number of output tokens for feedback.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "API cost",
+          "definition": "Average API cost for one feedback response.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "setting": "GPT-5-mini generator",
+          "values": [
+            0.32,
+            20098.62,
+            7781.91,
+            0.102
+          ]
+        },
+        {
+          "label": "GPT-o3",
+          "setting": "GPT-5-mini generator",
+          "values": [
+            0.27,
+            20099.38,
+            2997.1,
+            0.064
+          ]
+        },
+        {
+          "label": "GPT-o3-pro",
+          "setting": "GPT-5-mini generator",
+          "values": [
+            0.3,
+            20089.31,
+            3267.83,
+            0.663
+          ]
+        },
+        {
+          "label": "GPT-o4-mini",
+          "setting": "GPT-5-mini generator",
+          "values": [
+            0.3,
+            20103.95,
+            5060.34,
+            0.044
+          ]
+        }
+      ]
+    }
   ]
 }

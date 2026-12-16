@@ -5,11 +5,16 @@ import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
 import { checked, grid, paperTables } from '../lib/boards/arxiv-span-tables.ts';
 
 const feed = 'https://arxiv.org/html/2608.03206';
+// Appendix C, Table 7 identifies the eight gateways as prompt profiles of the same image.
+// Keep the paper's labels visible without linking those profiles to standalone agents.
+const profiles = new Set([
+  'openclaw', 'ironclaw', 'picoclaw', 'zeroclaw', 'hermesclaw', 'copaw', 'nemoclaw', 'openclaw-rl', 'openclaw-rl-rft',
+]);
 const axes = ['\\DeltaSolve', 'Resp', 'Help', 'Gagné', 'Rosen.'];
 const board: Leaderboard = {
   benchmark: 'educlaw-bench', feed, url: feed, static: 'paper', harnesses: 'system',
   terms: 'The paper and its terms are available at https://arxiv.org/abs/2608.03206.',
-  headline: 'The paper reports five separate axes. The headline is the change in learner solve rate, in percentage points.',
+  headline: 'The headline is the change in learner solve rate in percentage points. Eight Claw adapters use different prompt profiles in one program. Appendix C describes the shared claw-bridge image.',
   aliases: { 'Solar-pro3': 'solar-pro-3', 'Codex-gpt5.5': 'gpt-5-5', 'Qwen3-4B-Thinking': 'qwen3-4b-thinking-2507' },
   parts: { responsiveness: { name: 'Responsiveness', unit: '%' }, helpfulness: { name: 'Helpfulness', unit: 'score' },
     gagne: { name: 'Gagné', unit: 'score' }, rosenshine: { name: 'Rosenshine', unit: 'score' } },
@@ -22,6 +27,7 @@ const board: Leaderboard = {
     function add(model: string, harness: string, setting: string, trials: number, cells: string[]) {
       if (cells.length !== 5 || cells.some(c => !/^[+-]?\d+(?:\.\d+)?$/.test(c))) throw new Error('Unexpected tutor result');
       const [score, responsiveness, helpfulness, gagne, rosenshine] = cells.map(Number);
+      if (profiles.has(harness)) harness = `claw-bridge profile (${harness})`;
       rows.push({ model, harness, setting, trials, score, metrics: { responsiveness, helpfulness, gagne, rosenshine } });
     }
     for (const [harness, ...cells] of baseline.slice(3)) {
