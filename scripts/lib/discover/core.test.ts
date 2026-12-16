@@ -98,3 +98,16 @@ test('Stage B promotes benchmark launches with dedicated sites or strong tractio
   assert.ok(stageB(cand({ name: 'TinkerEval', url: 'https://thinkingmachines.ai/tinker/evals/foo', upvotes: 0 })) >= 9);
   assert.ok(stageB(cand({ name: 'PrimeEval', url: 'https://app.primeintellect.ai/dashboard/environments/org/eval', upvotes: 0 })) >= 9);
 });
+
+test('a reviewed LightEval file only clears the matching registry entry', () => {
+  const url = 'https://github.com/huggingface/lighteval/blob/main/src/lighteval/tasks/tasks/arithmetic.py';
+  const entry = { name: 'Arithmetic', url };
+  assert.match(knownFind(entry) ?? '', /^left-out:/);
+  assert.equal(knownFind({ name: entry.name }), undefined);
+  assert.equal(knownFind({ ...entry, url: url.replace('/tasks/tasks/', '/tasks/multilingual/tasks/') }), undefined);
+  assert.equal(knownFind({ ...entry, name: 'Arithmetic 2027' }), undefined);
+  assert.equal(knownFind({ ...entry, arxiv: '2612.99999', introduced: true }), undefined);
+  assert.equal(knownFind({ ...entry, feeds: ['arXiv'] }), undefined);
+  assert.equal(knownFind({ ...entry, curated: [{ source: 'Collection', url }] }), undefined);
+  assert.equal(knownFind({ ...entry, registries: [{ source: 'Other registry', url }] }), undefined);
+});
