@@ -57659,28 +57659,33 @@
     "id": "cekura-agent",
     "name": "Cekura Agent Performance",
     "aliases": [
-      "Cekura Bench: Speech-to-Speech"
+      "Cekura Bench: Speech-to-Speech",
+      "CK-Synthetic-Task"
     ],
     "category": "audio-video",
     "subcategory": "audio-understanding",
     "level": "everyday",
     "scoring": "model-judged",
     "format": "agent-task",
-    "description": "Scenario reliability across three repeated calls (Pass³).",
+    "description": "Cekura runs 82 simulated caller scenarios three times each. Pass³ counts scenarios where all three calls pass every required check.",
     "org": "Cekura",
     "released": "2026-07",
     "links": {
       "paper": "https://www.cekura.ai/blogs/benchmarking-language-models-for-real-world-voice-agent-performance-with-cekura#speech-to-speech-model-results",
-      "leaderboard": "https://benchmarks.cekura.ai/speech-to-speech"
+      "leaderboard": "https://benchmarks.cekura.ai/speech-to-speech",
+      "repo": "https://github.com/cekura-ai/cekura-bench",
+      "dataset": "https://huggingface.co/datasets/cekura/s2s-agent-bench"
     },
-    "access": "public+private-holdout",
-    "note": "Separate task board. No combined Cekura score exists. Costs use their explicitly named units.",
+    "access": "public",
+    "note": "The 59 booking and 23 Medicare scenarios are public. Cekura keeps the judge prompt private. Success rate counts calls. Cascade is an unranked reference.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://benchmarks.cekura.ai/speech-to-speech",
-      "https://fireworks.ai/specialized-intelligence-index/benchmarks/voice-agents/cekura-bench-speech-to-speech"
+      "https://fireworks.ai/specialized-intelligence-index/benchmarks/voice-agents/cekura-bench-speech-to-speech",
+      "https://huggingface.co/datasets/cekura/s2s-agent-bench",
+      "https://benchmarks.cekura.ai/about"
     ],
     "added": "2026-11-10"
   },
@@ -57751,22 +57756,28 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "agent-task",
-    "description": "Real caller reliability across three repeated calls (Pass³).",
+    "description": "Cekura replays 70 recorded caller scenarios three times each. Pass³ counts scenarios where all three calls score at least 80 out of 100.",
     "org": "Cekura",
     "released": "2026-07",
     "links": {
       "paper": "https://benchmarks.cekura.ai/speech-to-speech/real-calls/methodology",
-      "leaderboard": "https://benchmarks.cekura.ai/speech-to-speech/real-calls"
+      "leaderboard": "https://benchmarks.cekura.ai/speech-to-speech/real-calls",
+      "repo": "https://github.com/cekura-ai/cekura-bench/tree/main/s2s-human-bench"
     },
     "access": "public+private-holdout",
-    "note": "Separate task board. No combined Cekura score exists. Costs use their explicitly named units.",
+    "note": "Cekura ranks speech models by Elo. The almanac shows Pass³ across 35 banking and 35 healthcare scenarios. The export also includes voice platforms and a Cascade reference.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://benchmarks.cekura.ai/speech-to-speech/real-calls"
+      "https://benchmarks.cekura.ai/speech-to-speech/real-calls",
+      "https://github.com/cekura-ai/cekura-bench/blob/e03fc42b3cdba6b1ff3cbd4cc03cc9f127004cf3/s2s-human-bench/README.md",
+      "https://benchmarks.cekura.ai/about"
     ],
-    "added": "2026-11-10"
+    "added": "2026-11-10",
+    "aliases": [
+      "Real Human Calls (CK-Task)"
+    ]
   },
   {
     "id": "cekura-stt",

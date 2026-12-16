@@ -66,3 +66,25 @@ test('RoboColosseum pauses both API tracks and keeps the public landing page', a
   await assert.rejects(robocolosseum.fetch(), /paused/);
   assert.equal(net.mock.callCount(), 0);
 });
+
+test('Cekura pauses direct service reads but keeps independently hosted releases', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  assert.ok(pausedURL('https://BENCHMARKS.CEKURA.AI.:443/speech-to-speech'));
+  assert.ok(pausedURL('https://www.cekura.ai/'));
+  assert.ok(!pausedURL('https://cekura.ai.example.org/'));
+  assert.ok(!pausedURL('https://huggingface.co/datasets/cekura/s2s-agent-bench'));
+  for (const id of [
+    'cekura-agent', 'cekura-real', 'cekura-production', 'cekura-stt', 'cekura-tts',
+    'cekura-turn', 'cekura-voice-agent-workflows', 'ck-eq', 'ck-sts-index', 'ck-tts-index',
+  ]) {
+    const board = (await import('../leaderboards/' + id + '.ts')).default;
+    assert.ok(pausedBoard(board), id);
+    await assert.rejects(board.fetch(), /paused/);
+  }
+  const release = (await import('../leaderboards/cekura-red-team.ts')).default;
+  assert.ok(pausedURL(release.url));
+  assert.ok(!pausedURL(release.feed));
+  assert.ok(!pausedBoard(release));
+  assert.ok(pausedBoard({ ...release, feed: release.url }));
+  assert.equal(net.mock.callCount(), 0);
+});
