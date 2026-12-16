@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { citationsByBenchmark, citationRows, reportedCount } from '../../src/lib/card-citations.ts';
+import { citationsByBenchmark, citationRows, reportAdditions, reportedCount } from '../../src/lib/card-citations.ts';
 import type { Card } from '../../src/lib/types.ts';
 
 const report: Card = {
@@ -38,4 +38,19 @@ test('zero counts as a reported score and a mention alone does not', () => {
   assert.equal(reportedCount(byId.get('a')!), 3);
   assert.equal(reportedCount(byId.get('b')!), 0);
   assert.equal(reportedCount([]), 0);
+});
+
+test('a shared benchmark keeps its full breakdown but adds no new benchmark', () => {
+  const headline = { benchmark: 'a', score: 70, unit: '%' };
+  const { shown, extraIds } = reportAdditions([headline], report.results);
+  assert.deepEqual(shown, report.results);
+  assert.deepEqual([...extraIds], ['b']);
+  assert.deepEqual(reportAdditions(report.results, [headline]), { shown: [headline], extraIds: new Set() });
+});
+
+test('repeated headlines stay folded and a new benchmark counts once across measures', () => {
+  const launch = [report.results[1]];
+  const { shown, extraIds } = reportAdditions(launch, report.results);
+  assert.deepEqual(shown, [report.results[0], report.results[2]]);
+  assert.deepEqual([...extraIds], ['a']);
 });
