@@ -114135,6 +114135,56 @@
     "added": "2026-12-10"
   },
   {
+    "id": "emotion-dair-ai",
+    "name": "Emotion (DAIR.AI)",
+    "aliases": [
+      "DAIR.AI Emotion",
+      "EmotionClassification",
+      "Emotion Classification (MTEB v1)"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models classify 2,000 English tweets by the emotion they express. The six labels are sadness, joy, love, anger, fear and surprise.",
+    "org": "Elvis Saravia and colleagues",
+    "released": "2020-07-13",
+    "links": {
+      "paper": "https://aclanthology.org/D18-1404/",
+      "dataset": "https://huggingface.co/datasets/dair-ai/emotion",
+      "repo": "https://github.com/dair-ai/emotion_dataset",
+      "leaderboard": "https://leaderboard.mteb.org/tasks/EmotionClassification"
+    },
+    "access": "public",
+    "note": "The leaderboard uses the original MTEB split. MTEB later removed 11 test messages for leakage and three for conflicting labels. The CARER paper describes the collection method and evaluates other label sets. The authors limit dataset use to education and research.",
+    "metric": "Accuracy",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/dair-ai/emotion/raw/main/README.md",
+      "https://raw.githubusercontent.com/dair-ai/emotion_dataset/HEAD/README.md",
+      "https://github.com/huggingface/datasets/blob/e2096cff5528da44f7029478ab4364e8a2ac2d37/datasets/emotion/emotion.py",
+      "https://github.com/huggingface/datasets/blob/a2a7f1375834fe0322625dc86e7734329bf77509/datasets/emotion/emotion.py",
+      "https://raw.githubusercontent.com/huggingface/datasets/e2096cff5528da44f7029478ab4364e8a2ac2d37/datasets/emotion/dataset_infos.json",
+      "https://raw.githubusercontent.com/huggingface/datasets/a2a7f1375834fe0322625dc86e7734329bf77509/datasets/emotion/dataset_infos.json",
+      "https://aclanthology.org/D18-1404/",
+      "https://github.com/huggingface/lighteval/blob/main/src/lighteval/tasks/tasks/custom_task_classification_grammar_task.py",
+      "https://github.com/embeddings-benchmark/mteb/blob/6cab5fc195e79b11e32771783bb649bb0cef02dd/mteb/tasks/classification/eng/emotion_classification.py",
+      "https://huggingface.co/datasets/mteb/emotion/raw/4f58c6b202a23cf9a4da393831edf4f9183cad37/create_dataset.py",
+      "https://mteb-leaderboard-backend.hf.space/v1/tasks/EmotionClassification/scores",
+      "https://huggingface.co/datasets/mteb/emotion/raw/4f58c6b202a23cf9a4da393831edf4f9183cad37/README.md",
+      "https://huggingface.co/datasets/mteb/emotion/raw/13535ec7ed83ac3920c40db3c3fd4133af55cc06/README.md",
+      "https://github.com/embeddings-benchmark/mteb/pull/2900",
+      "https://gist.github.com/AlexeyVatolin/9bcbb01c07135eb65edc05d623fc4a2b",
+      "https://aclanthology.org/2023.eacl-main.148.pdf",
+      "https://arxiv.org/pdf/2209.11055",
+      "https://huggingface.co/datasets/SetFit/emotion/raw/6c362e04d016f6b6a9377e85c3b944140f0b96c9/create_dataset.py"
+    ],
+    "added": "2026-12-16"
+  },
+  {
     "id": "emotional-attachment-eval-google",
     "name": "Emotional Attachment evaluation",
     "aliases": [
@@ -164592,6 +164642,43 @@
       "https://arxiv.org/abs/2606.28556"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "imdb-contrast-sets",
+    "name": "IMDb Contrast Sets",
+    "aliases": [
+      "IMDb Contrast Set",
+      "IMDb Sentiment Analysis Contrast Sets"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Researchers edited movie reviews to reverse their sentiment. Models classify each review as positive or negative. The test contains 488 pairs of original and edited reviews.",
+    "org": "Matt Gardner and colleagues",
+    "released": "2020-11",
+    "links": {
+      "paper": "https://aclanthology.org/2020.findings-emnlp.117/",
+      "repo": "https://github.com/allenai/contrast-sets/tree/main/IMDb",
+      "dataset": "https://github.com/allenai/contrast-sets/tree/main/IMDb/data"
+    },
+    "access": "public",
+    "note": "The authors also released 100 validation pairs. They report human accuracy on a sample. The model results use expert edits to the reviews that Kaushik and colleagues selected.",
+    "metric": "Accuracy on edited reviews",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2020.findings-emnlp.117/",
+      "https://aclanthology.org/2020.findings-emnlp.117.pdf",
+      "https://raw.githubusercontent.com/allenai/contrast-sets/main/IMDb/README.md",
+      "https://raw.githubusercontent.com/allenai/contrast-sets/main/README.md",
+      "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/scenarios/imdb_scenario.py",
+      "https://github.com/huggingface/lighteval/blob/main/src/lighteval/tasks/tasks/imdb.py",
+      "https://huggingface.co/datasets/lighteval/IMDB_helm/raw/main/README.md"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "imdb-pt",

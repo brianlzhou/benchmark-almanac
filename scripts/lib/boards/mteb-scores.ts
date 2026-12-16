@@ -80,6 +80,7 @@ interface TaskOptions {
   unit: '%' | 'score';
   headline: string;
   minRows: number;
+  preserveScorePrecision?: boolean;
   splits?: string[];
   subsets?: string[];
   /** A second, explicitly named evaluation of the same task, not another independent task. */
@@ -126,7 +127,9 @@ export function mtebTask(spec: TaskOptions): Leaderboard {
       if (cells.length > 1) cells.forEach(({ key }, i) => { metrics[key] = values[i] * scale; });
       if (typeof r.trainedOn === 'boolean') metrics.trainedOn = Number(r.trainedOn);
       const mode = spec.zeroShot ? (zeroShot ? 'Zero-shot' : 'Classification probe') : undefined;
-      rows.push(entry(r.model, r.score * scale, metrics, [mode, setting(r.model)].filter(Boolean).join(', ') || undefined));
+      const row = entry(r.model, r.score * scale, metrics, [mode, setting(r.model)].filter(Boolean).join(', ') || undefined);
+      if (spec.preserveScorePrecision) row.preserveScorePrecision = true;
+      rows.push(row);
     }
     return verifyRows(rows, minimum, name);
   }

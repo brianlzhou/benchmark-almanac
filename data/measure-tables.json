@@ -366035,6 +366035,419 @@
       ]
     }
   ],
+  "emotion-dair-ai": [
+    {
+      "key": "mteb-paper",
+      "title": "MTEB embedding models in the 2023 paper",
+      "locator": "MTEB Table 11, page 2034. Section 3.2 and Tables 2 and 10 describe the setup.",
+      "source": "https://aclanthology.org/2023.eacl-main.148.pdf#page=21",
+      "condition": "The researchers fit a logistic regression classifier to each model’s embeddings. They allow up to 100 iterations. The original Emotion test contains 2,000 messages.",
+      "retrieved": "2026-12-16",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of messages the classifier labels correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Glove",
+          "values": [
+            36.93
+          ]
+        },
+        {
+          "label": "Komninos",
+          "values": [
+            33.18
+          ]
+        },
+        {
+          "label": "BERT",
+          "values": [
+            35.28
+          ],
+          "model": "bert-base"
+        },
+        {
+          "label": "SimCSE-BERT-unsup",
+          "values": [
+            42.22
+          ]
+        },
+        {
+          "label": "SimCSE-BERT-sup",
+          "values": [
+            44.81
+          ]
+        },
+        {
+          "label": "coCondenser-msmarco",
+          "values": [
+            41.91
+          ]
+        },
+        {
+          "label": "Contriever",
+          "values": [
+            44.77
+          ]
+        },
+        {
+          "label": "SPECTER",
+          "values": [
+            24.82
+          ]
+        },
+        {
+          "label": "LaBSE",
+          "values": [
+            37.22
+          ],
+          "model": "labse"
+        },
+        {
+          "label": "LASER2",
+          "values": [
+            24.83
+          ]
+        },
+        {
+          "label": "MiniLM-L6",
+          "values": [
+            38.43
+          ]
+        },
+        {
+          "label": "MiniLM-L12",
+          "values": [
+            41.17
+          ]
+        },
+        {
+          "label": "MiniLM-L12-multilingual",
+          "values": [
+            42.37
+          ]
+        },
+        {
+          "label": "MPNet",
+          "values": [
+            39.73
+          ]
+        },
+        {
+          "label": "MPNet-multilingual",
+          "values": [
+            45.84
+          ]
+        },
+        {
+          "label": "Ada Similarity",
+          "values": [
+            50.32
+          ]
+        },
+        {
+          "label": "SGPT-125M-nli",
+          "values": [
+            42.23
+          ]
+        },
+        {
+          "label": "SGPT-5.8B-nli",
+          "values": [
+            49.92
+          ]
+        },
+        {
+          "label": "SGPT-125M-msmarco",
+          "values": [
+            39.08
+          ]
+        },
+        {
+          "label": "SGPT-1.3B-msmarco",
+          "values": [
+            46.39
+          ]
+        },
+        {
+          "label": "SGPT-2.7B-msmarco",
+          "values": [
+            49.21
+          ]
+        },
+        {
+          "label": "SGPT-5.8B-msmarco",
+          "values": [
+            49.66
+          ]
+        },
+        {
+          "label": "SGPT-BLOOM-7.1B-msmarco",
+          "values": [
+            44.87
+          ]
+        },
+        {
+          "label": "GTR-Base",
+          "values": [
+            42.2
+          ],
+          "model": "gtr-t5-base"
+        },
+        {
+          "label": "GTR-Large",
+          "values": [
+            46.32
+          ],
+          "model": "gtr-t5-large"
+        },
+        {
+          "label": "GTR-XL",
+          "values": [
+            45.55
+          ]
+        },
+        {
+          "label": "GTR-XXL",
+          "values": [
+            43.19
+          ]
+        },
+        {
+          "label": "ST5-Base",
+          "values": [
+            51.36
+          ]
+        },
+        {
+          "label": "ST5-Large",
+          "values": [
+            51.73
+          ]
+        },
+        {
+          "label": "ST5-XL",
+          "values": [
+            51.95
+          ]
+        },
+        {
+          "label": "ST5-XXL",
+          "values": [
+            48.57
+          ]
+        }
+      ],
+      "note": "These published results predate the corrected split. The live leaderboard can include later runs."
+    },
+    {
+      "key": "setfit-8",
+      "title": "SetFit study · 8 examples per emotion",
+      "locator": "SetFit Table 2, page 6. Table 6 identifies the metric.",
+      "source": "https://arxiv.org/pdf/2209.11055#page=6",
+      "condition": "The authors draw 8 labeled examples per emotion. Each method uses the same ten random training splits. The table gives the published mean and standard deviation.",
+      "retrieved": "2026-12-16",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of correctly labeled test messages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Standard deviation",
+          "definition": "Variation in accuracy across the ten training splits.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FineTune (RoBERTa large)",
+          "values": [
+            28.7,
+            6.8
+          ]
+        },
+        {
+          "label": "PERFECT",
+          "values": [
+            29.8,
+            5.7
+          ]
+        },
+        {
+          "label": "ADAPET",
+          "values": [
+            46.2,
+            3.7
+          ]
+        },
+        {
+          "label": "T-Few 3B",
+          "values": [
+            57.4,
+            1.8
+          ]
+        },
+        {
+          "label": "SetFit MPNet",
+          "values": [
+            48.8,
+            4.5
+          ]
+        }
+      ],
+      "note": "The SetFit dataset card flags possible overlap between training and test messages."
+    },
+    {
+      "key": "setfit-64",
+      "title": "SetFit study · 64 examples per emotion",
+      "locator": "SetFit Table 2, page 6. Table 6 identifies the metric.",
+      "source": "https://arxiv.org/pdf/2209.11055#page=6",
+      "condition": "The authors draw 64 labeled examples per emotion. Each method uses the same ten random training splits. The table gives the published mean and standard deviation.",
+      "retrieved": "2026-12-16",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of correctly labeled test messages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Standard deviation",
+          "definition": "Variation in accuracy across the ten training splits.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FineTune (RoBERTa large)",
+          "values": [
+            65,
+            17.2
+          ]
+        },
+        {
+          "label": "PERFECT",
+          "values": [
+            61.7,
+            2.7
+          ]
+        },
+        {
+          "label": "ADAPET",
+          "values": [
+            72,
+            2.2
+          ]
+        },
+        {
+          "label": "T-Few 3B",
+          "values": [
+            70.9,
+            1.1
+          ]
+        },
+        {
+          "label": "SetFit MPNet",
+          "values": [
+            76.2,
+            1.3
+          ]
+        }
+      ],
+      "note": "The SetFit dataset card flags possible overlap between training and test messages."
+    },
+    {
+      "key": "setfit-full",
+      "title": "SetFit study · full training set",
+      "locator": "SetFit Table 2, page 6. Table 6 identifies the metric.",
+      "source": "https://arxiv.org/pdf/2209.11055#page=6",
+      "condition": "The authors use the full training set for this baseline. They report one accuracy value.",
+      "retrieved": "2026-12-16",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of correctly labeled test messages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FineTune (RoBERTa large)",
+          "values": [
+            92.6
+          ]
+        }
+      ],
+      "note": "The SetFit dataset card flags possible overlap between training and test messages."
+    },
+    {
+      "key": "cleaned",
+      "title": "MTEB before and after cleaning",
+      "locator": "MTEB pull request 2900, both classification comparisons, EmotionClassification test row",
+      "source": "https://gist.github.com/AlexeyVatolin/9bcbb01c07135eb65edc05d623fc4a2b",
+      "condition": "The original split has 2,000 test messages. The corrected split has 1,986. MTEB removed 11 test messages for leakage and three for conflicting labels.",
+      "retrieved": "2026-12-16",
+      "columns": [
+        {
+          "name": "Original accuracy",
+          "definition": "Test accuracy on the original split.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Corrected accuracy",
+          "definition": "Test accuracy on the cleaned split.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Relative change",
+          "definition": "Published percentage change relative to original accuracy.",
+          "unit": "percent change",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "intfloat/multilingual-e5-small",
+          "values": [
+            40.7,
+            39.003,
+            -4.17
+          ],
+          "model": "multilingual-e5-small"
+        },
+        {
+          "label": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "values": [
+            42.32,
+            39.6979,
+            -6.2
+          ]
+        }
+      ],
+      "note": "The author of the cleaning report ran these comparisons. The live leaderboard shows the original version."
+    }
+  ],
   "emphassess": [
     {
       "key": "language-1",
@@ -545536,6 +545949,50 @@
           ]
         }
       ]
+    }
+  ],
+  "imdb-contrast-sets": [
+    {
+      "key": "human",
+      "title": "Human reference on sampled pairs",
+      "locator": "Gardner et al., Table 3 and Section 4.4, page 1314",
+      "source": "https://aclanthology.org/2020.findings-emnlp.117.pdf#page=8",
+      "condition": "The authors tested each other on at least 100 original reviews and their edits. The reviewers did not write the edits.",
+      "retrieved": "2026-12-16",
+      "columns": [
+        {
+          "name": "Original accuracy",
+          "definition": "Correct labels for the original reviews in the sample.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Edited accuracy",
+          "definition": "Correct labels for the edited reviews in the sample.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Change",
+          "definition": "Edited accuracy minus original accuracy.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human reviewers",
+          "values": [
+            94.3,
+            93.9,
+            -0.4
+          ]
+        }
+      ],
+      "descriptive": true
     }
   ],
   "in3": [

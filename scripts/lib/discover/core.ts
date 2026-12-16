@@ -90,10 +90,18 @@ for (const b of registry) {
 // finds someone already checked and left out (data/reviewed.json, shown on the New page) do not come back to the queue.
 // A left-out name often carries a gloss, "BedBench (Where Do Vision Language Models Fail at 3D Reasoning?)", or lists
 // several names, "Ada-LEval, CIBench (OpenCompass)": each name and a paper title in the parentheses count on their own.
+// Scope a reviewed LightEval adapter to its module. A generic file stem such as
+// "arithmetic" can also be the name of an unrelated paper or a new task.
+const reviewedLightEval = new Map<string, string>();
 const reviewedPath = dataPath('reviewed.json');
 if (existsSync(reviewedPath)) {
   const reviewed = readJson<{ rejected?: { name: string; url?: string }[] }>(reviewedPath);
   for (const r of reviewed.rejected ?? []) {
+    const file = /^LightEval module ([\w-]+\.py)$/.exec(r.name)?.[1];
+    if (file && r.url === 'https://github.com/huggingface/lighteval/blob/main/src/lighteval/tasks/tasks/' + file) {
+      reviewedLightEval.set(r.url, key(file.slice(0, -3)));
+      continue;
+    }
     const m = r.name.match(/^(.*?)\s*\((.+)\)\s*$/);
     const outer = m ? m[1] : r.name;
     const names = [r.name, outer, ...(outer.includes(',') ? outer.split(/\s*,\s*/) : [])];
@@ -142,7 +150,7 @@ function otherWithSameName(c: { introduced?: boolean; arxiv?: string; repo?: str
   if (first(c.org) && first(c.org) === first(b.org)) return false;
   return !!(o1 && o2 && !o1.includes(o2) && !o2.includes(o1));
 }
-type Lookup = { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
+type Lookup = Pick<Partial<Candidate>, 'feeds' | 'curated' | 'registries' | 'site'> & { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
 /** Every record (or left-out mark) a find's name matches. */
 function namedIds(name: string): string[] {
   const id = knownId(name);
@@ -161,6 +169,9 @@ export function knownFind(c: Lookup): string | undefined {
       return b && catalogPaper(b) === ax;
     }) ?? paper;
   }
+  if (c.url && !ax && !c.introduced && !c.org && !c.repo && !c.site &&
+      !c.feeds?.length && !c.curated?.length && !c.registries?.some((r) => r.source !== 'lighteval') &&
+      reviewedLightEval.get(c.url) === key(c.name)) return 'left-out:' + key(c.url);
   // known when any record with the name is this test: a left-out mark, or a record it does not differ from
   return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(c, id)));
 }

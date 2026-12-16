@@ -7,6 +7,7 @@ export const reviewedPapers: Readonly<Record<string, string>> = {
   'agenteval-agentgym': 'arXiv:2406.04151',
   'robocoliseum': 'arXiv:2601.02078',
   'system-one-eval': 'arXiv:2612.22646',
+  'imdb-contrast-sets': 'ACL 2020.findings-emnlp.117',
   'healthcare-escalation-bench': 'arXiv:2610.21270',
   'conala': 'arXiv:1805.08949',
   'humanevo': 'arXiv:2406.06918',
@@ -237,6 +238,8 @@ export const reviewedPapers: Readonly<Record<string, string>> = {
 // These references failed the scope or text check despite matching a name.
 export const excludedPapers: Readonly<Record<string, string>> = {
   'sareval-axis-spatial': 'doi:10.3390/rs18010082',
+  // CARER describes the collection method but uses a different emotion label set.
+  'emotion-dair-ai': 'ACL D18-1404',
   'asian-language-treebank': 'ACL L16-1249',
   'dia-harm': 'ACL 2026.acl-long.144',
   'ecom-bench': 'ACL 2025.emnlp-industry.19',
