@@ -4,6 +4,7 @@ import { pausedBoard, pausedURL } from '../../src/lib/source-pauses.ts';
 import { fetchBytes, fetchJson, fetchText } from './util.ts';
 import docvqa from '../leaderboards/docvqa.ts';
 import robocolosseum from '../leaderboards/robocolosseum.ts';
+import mana from '../leaderboards/mana-rp-bench.ts';
 import dude from '../leaderboards/dude.ts';
 import archive from '../leaderboards/icdar-maptext-2024.ts';
 import maptext from '../leaderboards/icdar-maptext-2025.ts';
@@ -27,6 +28,17 @@ test('the shared readers stop before a request to a paused source', async (t) =>
   for (const read of [fetchText, fetchJson, fetchBytes, reader.text, reader.json, reader.bytes, reader.request]) {
     await assert.rejects(read(url), /paused/);
   }
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('Mana RP Bench retains its snapshot without a new request', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  assert.ok(pausedBoard(mana));
+  assert.ok(pausedURL('https://www.Mana.Land.:443/docs/rp-bench'));
+  assert.ok(!pausedURL('https://mana.land.example.org/'));
+  assert.ok(!pausedURL('https://notmana.land/'));
+  await assert.rejects(mana.fetch(), /paused/);
+  await assert.rejects(makeReader('test', new AbortController().signal).text(mana.url), /paused/);
   assert.equal(net.mock.callCount(), 0);
 });
 
