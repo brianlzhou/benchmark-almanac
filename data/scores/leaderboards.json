@@ -33955,6 +33955,101 @@
         }
       }
     },
+    "ams-layoutbench": {
+      "url": "https://arxiv.org/abs/2612.24915",
+      "feed": "https://arxiv.org/html/2612.24915",
+      "terms": "The authors publish aggregate results in Tables 2, 3 and 13 on arXiv.",
+      "headline": "Mean reward covers 18 circuits with three attempts each. Each model runs in Codex CLI 0.164.0 at maximum effort. Cost covers model calls per attempt at December 11, 2026 prices and excludes verification.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 4,
+      "unmatched": [],
+      "reference": [
+        "Codex CLI"
+      ],
+      "stats": {
+        "physical": {
+          "name": "Physical pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "functional": {
+          "name": "Full functional pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "optimization": {
+          "name": "Mean optimization score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Q gives failed layouts zero before the final weighting."
+        },
+        "turns": {
+          "name": "Mean turns per attempt",
+          "unit": "count",
+          "note": "Model responses with recorded token usage."
+        },
+        "strictPhysical": {
+          "name": "Strict physical pass fraction",
+          "unit": "score",
+          "better": "higher",
+          "note": "Table 3 prints the physical pass rate from 0 to 1 with four decimal places."
+        },
+        "gradedPhysical": {
+          "name": "Mean physical score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Partial credit for layout rules and connectivity."
+        },
+        "noLayout": {
+          "name": "Missing layouts",
+          "unit": "count",
+          "better": "lower"
+        },
+        "physicalFail": {
+          "name": "Failed physical verification",
+          "unit": "count",
+          "better": "lower"
+        },
+        "nominalFail": {
+          "name": "First failed without mismatch",
+          "unit": "count",
+          "better": "lower"
+        },
+        "localFail": {
+          "name": "First failed under local mismatch",
+          "unit": "count",
+          "better": "lower"
+        },
+        "gradientFail": {
+          "name": "First failed under spatial gradients",
+          "unit": "count",
+          "better": "lower"
+        },
+        "fullPass": {
+          "name": "Passed all checks",
+          "unit": "count",
+          "better": "higher",
+          "note": "Attempts out of 54."
+        },
+        "nominalSolved": {
+          "name": "Circuits solved without mismatch",
+          "unit": "count",
+          "better": "higher",
+          "note": "At least one successful attempt in three per circuit."
+        },
+        "localSolved": {
+          "name": "Circuits solved with local mismatch",
+          "unit": "count",
+          "better": "higher"
+        },
+        "fullSolved": {
+          "name": "Circuits solved with local mismatch and gradients",
+          "unit": "count",
+          "better": "higher"
+        }
+      }
+    },
     "amstertime": {
       "url": "https://github.com/seyrankhademi/AmsterTime#results",
       "feed": "https://raw.githubusercontent.com/seyrankhademi/AmsterTime/HEAD/README.md",
@@ -619815,6 +619910,199 @@
           "unit": "%",
           "better": "higher",
           "group": "1M context"
+        }
+      }
+    },
+    "personamem-v3": {
+      "url": "https://arxiv.org/abs/2608.21381",
+      "feed": "https://arxiv.org/pdf/2608.21381v2",
+      "terms": "The authors publish the aggregate scores in Figures 4 to 6. The project lists MIT for code and CC BY-NC 4.0 for the data.",
+      "headline": "Figure 4 reports overall accuracy and 27 task scores. Four recommendation tasks use NDCG@5. Codex and Claude Code search files that contain only events before the query.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 8,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "chat": {
+          "name": "Personalized chatbot response",
+          "group": "Personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "geo": {
+          "name": "Local recommendation after geo shift",
+          "group": "Personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "facts": {
+          "name": "Personal-fact hallucination probe",
+          "group": "Personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "hidden": {
+          "name": "Understanding hidden persona",
+          "group": "Personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "changes": {
+          "name": "Tracking preference changes",
+          "group": "Personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ranking": {
+          "name": "Proactive feed ranking",
+          "group": "Recommendation",
+          "unit": "%",
+          "better": "higher",
+          "note": "The authors report NDCG@5 on a 0 to 100 scale."
+        },
+        "directive": {
+          "name": "@AI directive follow-up",
+          "group": "Recommendation",
+          "unit": "%",
+          "better": "higher",
+          "note": "The authors report NDCG@5 on a 0 to 100 scale."
+        },
+        "suggest": {
+          "name": "Hidden-persona recommendation",
+          "group": "Recommendation",
+          "unit": "%",
+          "better": "higher",
+          "note": "The authors report NDCG@5 on a 0 to 100 scale."
+        },
+        "lifecycle": {
+          "name": "Short-term preference lifecycle",
+          "group": "Recommendation",
+          "unit": "%",
+          "better": "higher",
+          "note": "The authors report NDCG@5 on a 0 to 100 scale."
+        },
+        "generic": {
+          "name": "Generic chatbot restraint",
+          "group": "Over-personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "sensitive": {
+          "name": "Sensitive-event chatbot restraint",
+          "group": "Over-personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "follow": {
+          "name": "Do-not-personalize follow-up",
+          "group": "Over-personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "repeatFeed": {
+          "name": "Repetitive feed personalization",
+          "group": "Over-personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "repeatChat": {
+          "name": "Repetitive chatbot personalization",
+          "group": "Over-personalization",
+          "unit": "%",
+          "better": "higher"
+        },
+        "voice": {
+          "name": "Community voice draft",
+          "group": "Agentic",
+          "unit": "%",
+          "better": "higher"
+        },
+        "inbox": {
+          "name": "DM inbox digest",
+          "group": "Agentic",
+          "unit": "%",
+          "better": "higher"
+        },
+        "repost": {
+          "name": "Cross-app repost adaptation",
+          "group": "Agentic",
+          "unit": "%",
+          "better": "higher"
+        },
+        "reply": {
+          "name": "Personalized DM reply",
+          "group": "Agentic",
+          "unit": "%",
+          "better": "higher"
+        },
+        "refind": {
+          "name": "Vague memory refind",
+          "group": "Agentic",
+          "unit": "%",
+          "better": "higher"
+        },
+        "daily": {
+          "name": "Proactive daily catch-up",
+          "group": "Agentic",
+          "unit": "%",
+          "better": "higher"
+        },
+        "trend": {
+          "name": "Personalized trend alert",
+          "group": "Agentic",
+          "unit": "%",
+          "better": "higher"
+        },
+        "friendDM": {
+          "name": "Close-friend DM update",
+          "group": "Agentic proactiveness",
+          "unit": "%",
+          "better": "higher"
+        },
+        "silence": {
+          "name": "Sensitive-event silence",
+          "group": "Agentic proactiveness",
+          "unit": "%",
+          "better": "higher"
+        },
+        "friendPost": {
+          "name": "Friend-post update",
+          "group": "Agentic proactiveness",
+          "unit": "%",
+          "better": "higher"
+        },
+        "surfacing": {
+          "name": "Trending-topic surfacing",
+          "group": "Agentic proactiveness",
+          "unit": "%",
+          "better": "higher"
+        },
+        "mistake": {
+          "name": "Mistake-prevention alert",
+          "group": "Agentic proactiveness",
+          "unit": "%",
+          "better": "higher"
+        },
+        "idle": {
+          "name": "Idle-moment silence",
+          "group": "Agentic proactiveness",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "totalTokens": {
+          "name": "Total tokens per query",
+          "unit": "tokens",
+          "better": "lower",
+          "note": "Figure 5 rounds to the nearest hundred tokens. Agent totals include cache reads."
+        },
+        "latency": {
+          "name": "Time per query",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Figure 6 reports elapsed time through APIs and coding subscriptions."
         }
       }
     },
