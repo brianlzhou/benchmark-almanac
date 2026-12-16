@@ -11,6 +11,7 @@
 // Each issue carries a hidden marker with the task id. A rerun finds its issues by that marker: it never opens
 // a second issue for a task, never reopens a closed one, and closes an open one whose gap has been filled.
 import { dataPath, readJson } from './lib/util.ts';
+import { voidHeadline } from '../src/lib/score-eligibility.ts';
 import { readScores } from './lib/scores.ts';
 import { openTasks, issueOf, type AuditFind, type Find, type Task, type TaskBoard, type TaskGroup, type UnreadBoard } from '../src/lib/tasks.ts';
 import type { Benchmark, Model } from '../src/lib/types.ts';
@@ -42,7 +43,11 @@ const add = (model: string | undefined | null, bench: string) => {
   scores.set(model, (scores.get(model) ?? 0) + 1);
   (benchesOf.get(model) ?? benchesOf.set(model, new Set()).get(model)!).add(bench);
 };
-for (const r of [...epoch.rows, ...lb.rows]) add(r[1] as string, r[0] as string);
+for (const r of epoch.rows) add(r[1] as string, r[0] as string);
+for (const r of lb.rows) {
+  const info = r[9] as { verified?: boolean; models?: string[] } | undefined;
+  if (!voidHeadline(r[0] as string, info?.verified) && (info?.models?.length ?? 0) < 2) add(r[1] as string, r[0] as string);
+}
 for (const d of docs) for (const r of d.results) add(d.model, r.benchmark);
 const eci = new Set(epoch.eci.filter((e) => e.eci !== null).map((e) => e.model));
 const launched = new Set(cards.map((c) => c.model));

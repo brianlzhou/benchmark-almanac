@@ -144,7 +144,7 @@ export const TABLES: Table[] = [
       c('from_source', 'TEXT', 'For a collected score: the source Epoch AI names.'),
       c('independent', 'INTEGER', '1 for a leaderboard run, an Epoch AI run, or a board Epoch AI copied.'),
       c('claim', 'INTEGER', '1 for a lab’s own number or a claim Epoch AI collected.'),
-      c('site_hidden', 'INTEGER', '1 for an Epoch AI copy of a board we read directly. The site leaves these out.'),
+      c('site_hidden', 'INTEGER', '1 for a void headline result or an Epoch AI copy of a board we read directly. The site excludes these from headline rankings.'),
       c('setting', 'TEXT', 'Effort level, tools or another way of running the whole benchmark.'),
       c('harness', 'TEXT', 'Agent, scaffold or harness, when the source names one.'),
       c('harness_id', 'TEXT', 'Canonical harness id (harnesses.id), when the harness is in data/harnesses.json.'),
@@ -311,7 +311,7 @@ export interface View {
 export const VIEWS: View[] = [
   {
     name: 'model_scores',
-    doc: 'Model-rankable scores on tracked models (model and maker-lab-agent runs on benchmarks whose primary subject is models), leaving out product-only and dedicated harness benchmarks, third-party agents, hosted products, blends and site-hidden copies.',
+    doc: 'Model-rankable scores on tracked models (model and maker-lab-agent runs on benchmarks whose primary subject is models), leaving out product-only and dedicated harness benchmarks, third-party agents, hosted products, blends, void results and site-hidden copies.',
     sql: `select s.benchmark, b.name as benchmark_name, b.area, s.model, m.name as model_name, m.lab, l.name as lab_name,
   m.released, s.source, s.independent, s.claim, s.value, s.unit, b.better, s.setting, s.harness, s.date, s.cost, s.tokens, s.card
 from scores s

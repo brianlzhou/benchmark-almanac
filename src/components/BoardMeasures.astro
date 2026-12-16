@@ -1,11 +1,12 @@
 ---
 // Every number a benchmark's board publishes for each entry, not only the headline score: the parts, the other
-// measures (a lie rate, an agent preference, a broken-promise rate), cost and tokens. One row per entry, its best run
-// on the board's headline score, so every measure in a row comes from the same run. Three views over the same rows:
+// measures (a lie rate, an agent preference, a broken-promise rate), cost and tokens. Each entry uses its best
+// headline run or, on SamePinout, its independently valid open-book run. Three views over the same rows:
 // rank entries by any one measure, compare them all in a sortable table, or plot any two against each other.
 // Measures come with a name, unit and direction from the importer (`parts`, `stats`, `chart` axes, `measures`). A
 // measure the importer stored without one shows a name made from its key and no direction.
-import { LEADERBOARDS, leaderboardScores, systemScores, unlistedScores, modelById, entryLabel, benchById, labById } from '../lib/data.ts';
+import { openBookPart, type PartOnly } from '../lib/score-eligibility.ts';
+import { LEADERBOARDS, leaderboardScores, systemScores, unlistedScores, partOnlyScores, modelById, entryLabel, benchById, labById } from '../lib/data.ts';
 import Dropdown from './Dropdown.astro';
 import { labColor, agentTint } from '../lib/palette.ts';
 import type { Score } from '../lib/types.ts';
@@ -22,6 +23,7 @@ const { benchmark, unit, better, boardName } = Astro.props;
 const board = LEADERBOARDS[benchmark];
 
 interface Measure {
+  shared?: boolean;
   key: string;
   name: string;
   unit: string;
@@ -44,7 +46,9 @@ for (const s of all) {
   const had = best.get(k);
   if (!had || (better === 'lower' ? s.value < had.value : s.value > had.value)) best.set(k, s);
 }
-const runs = [...best.values()];
+// A separately valid open-book run can have no eligible headline at all.
+const partial = partOnlyScores.filter(s => s.benchmark === benchmark && !best.has(entryLabel(s)));
+const runs: (Score | PartOnly)[] = [...best.values(), ...partial];
 
 // every key some run carries, with how many entries have it
 // Some boards use a metric called cost or tokens for a different quantity, such as the entire evaluation.
@@ -91,15 +95,16 @@ if (rawScore) {
   } else candidates.splice(candidates.indexOf(rawScore), 1);
 }
 const labeled = candidates.filter((m) => m.group !== 'Not yet labeled' || !flag(m.key === 'metrics.score' ? 'score' : m.key));
-const count = (m: Measure) => m.key === 'score' ? runs.length : seen.get(m.key) ?? 0;
+const count = (m: Measure) => m.key === 'score' ? best.size : seen.get(m.key) ?? 0;
 // Keep existing unlabeled comparisons. Only add measures with a published label.
 const prior = labeled.filter((m) => count(m) >= 3);
 const available = prior.length >= 3 ? labeled : labeled.filter((m) => m.group !== 'Not yet labeled');
 const ORDER = ['Headline', 'Parts', 'Other measures', 'Not yet labeled'];
 const measures = available.filter((m) => m.key === 'score' || count(m) >= 2);
+for (const m of measures) if (openBookPart(benchmark, m.key)) m.shared = true;
 measures.sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
 
-function valueOf(s: Score, key: string) {
+function valueOf(s: Score | PartOnly, key: string) {
   if (key === 'metrics.score') return s.metrics?.score;
   return key === 'score' ? s.value : key === 'cost' && hasCost ? s.cost : key === 'tokens' && hasTokens ? s.tokens : s.metrics?.[key];
 }
@@ -124,7 +129,10 @@ const rows = runs.map((s) => {
     const x = valueOf(s, ms.key);
     if (x !== undefined && x !== null && Number.isFinite(x)) v[ms.key] = x;
   }
-  return { n: entryLabel(s), s: s.setting ?? '', lab: m && !s.system ? m.lab : '', c: color, listed: !!m && !s.system, v };
+  // A row with both settings also powers the open-book chart. Use its channel as the shared label.
+  const setting = benchmark === 'samepinout-v0' && s.metrics?.openJudgeAcc !== undefined && s.value !== undefined
+    ? s.setting?.replace(/^closed-book,? ?/, '') : s.setting;
+  return { n: entryLabel(s), s: setting ?? '', lab: m && !s.system ? m.lab : '', c: color, listed: !!m && !s.system, v };
 });
 const labs = [...new Set(rows.flatMap((r) => (r.lab ? [r.lab] : [])))].map((id) => ({ id, name: labById.get(id)?.name ?? id }));
 // the dropdowns list measures under their group's title
@@ -148,7 +156,9 @@ const what = [
 const listed = what.length > 2 ? `${what.slice(0, -1).join(', ')} and ${what.at(-1)}` : what.join(' and ');
 const intro =
   `${boardName.charAt(0).toUpperCase()}${boardName.slice(1)} reports ${listed}. Some entries may omit a measure. ` +
-  'Choose a measure to rank entries, compare the table columns, or plot two measures. Each row is the entry’s best run on the headline score.' +
+  'Choose a measure to rank entries, compare the table columns, or plot two measures.' +
+  (partial.length ? ' Open-book results stand on their own. A dash marks a missing or void result.' :
+    ' Each row is the entry’s best run on the headline score.') +
   (unlabeled
     ? ` ${unlabeled} ${unlabeled === 1 ? 'measure has' : 'measures have'} no label from the importer yet, so ${unlabeled === 1 ? 'it shows' : 'they show'} the board’s own key and no direction.`
     : '');
@@ -221,6 +231,7 @@ const intro =
 )}
 
 <script>
+  import { sharedRanks } from '../lib/score-eligibility.ts';
   import { detailedPercent } from '../lib/format.ts';
 
   // Keep a nonzero rate visible, even in a column whose typical value rounds to a whole percent.
@@ -229,7 +240,7 @@ const intro =
     const endpoint = (rounded === 0 || rounded === 100) && rounded !== x;
     return (detailedPercent(x) ?? (endpoint ? String(x) : text)) + '%';
   };
-  type M = { key: string; name: string; unit: string; better?: 'higher' | 'lower'; group: string; note?: string };
+  type M = { shared?: boolean; key: string; name: string; unit: string; better?: 'higher' | 'lower'; group: string; note?: string };
   type R = { n: string; s: string; lab: string; c: string; listed: boolean; v: Record<string, number> };
   const fmt = (x: number, unit: string) => {
     const a = Math.abs(x);
@@ -285,11 +296,12 @@ const intro =
       const lo = Math.min(0, ...vals);
       const hi = Math.max(...vals);
       const span = hi - lo || 1;
+      const ranks = m.shared ? sharedRanks(vals) : undefined;
       const top = showAll ? have : have.slice(0, 15);
       q<HTMLOListElement>('[data-msr-bars]').innerHTML = top
         .map((r, i) => {
           const w = Math.max(1.5, ((r.v[m.key] - lo) / span) * 100);
-          return `<li><span class="msr-rk">${i + 1}</span><span class="msr-nm${r.listed ? '' : ' un'}" title="${r.n}${r.s ? ` (${r.s})` : ''}"><i style="background:${r.c}"></i>${r.n}${r.s ? `<em>${r.s}</em>` : ''}</span><span class="msr-bar"><b style="width:${w}%;background:${r.c}"></b></span><span class="msr-v">${fmtCol(r.v[m.key], m, rows)}</span></li>`;
+          return `<li><span class="msr-rk">${ranks?.[i] ?? i + 1}</span><span class="msr-nm${r.listed ? '' : ' un'}" title="${r.n}${r.s ? ` (${r.s})` : ''}"><i style="background:${r.c}"></i>${r.n}${r.s ? `<em>${r.s}</em>` : ''}</span><span class="msr-bar"><b style="width:${w}%;background:${r.c}"></b></span><span class="msr-v">${fmtCol(r.v[m.key], m, rows)}</span></li>`;
         })
         .join('');
       const more = q<HTMLButtonElement>('[data-msr-more]');
