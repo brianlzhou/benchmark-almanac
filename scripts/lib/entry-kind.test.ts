@@ -8,6 +8,7 @@ import {
   benchmarkEvalSubject,
   buildHarnessIndex,
   buildLabIndex,
+  classifyCardResult,
   classifyEntryKind,
   classifyNamedEntryKind,
   isDedicatedHarnessBenchmark,
@@ -94,6 +95,36 @@ const CTX: EntryKindContext = {
   harnessByKey: buildHarnessIndex(HARNESSES),
   labByKey: buildLabIndex(LABS),
 };
+
+test('a lab can name a third-party agent regardless of the independent board policy', () => {
+  for (const benchmark of ['plain-bench', 'sys-bench', 'missing-board']) {
+    const entry = classifyCardResult(CTX, 'gpt-5', { benchmark, harnessId: 'claude-code' });
+    assert.deepEqual(entry, { kind: 'agent', harness: 'Claude Code' });
+    assert.equal(isIsolatedEntryKind(entry.kind), true);
+    assert.deepEqual(classifyCardResult(CTX, 'gpt-5', { benchmark }), { kind: 'model', harness: null });
+  }
+  assert.equal(classifyEntryKind(CTX, 'plain-bench', 'gpt-5', 'Claude Code'), 'model');
+});
+
+test('a pooled card result names no single harness and never enters model rankings', () => {
+  const result = { benchmark: 'plain-bench', mixedHarnesses: true as const };
+  const entry = classifyCardResult(CTX, 'gpt-5', result);
+  assert.deepEqual(entry, { kind: 'agent', harness: 'Multiple harnesses' });
+  assert.ok(isIsolatedEntryKind(entry.kind));
+  assert.throws(() => classifyCardResult(CTX, 'gpt-5', { ...result, harnessId: 'codex' }), /Multiple harnesses/);
+  assert.equal(classifyCardResult(CTX, 'deep-research', result).kind, 'product');
+});
+
+test('card attribution preserves maker, reference and product distinctions', () => {
+  const run = (harnessId: string, benchmark = 'plain-bench') => classifyCardResult(CTX, 'gpt-5', { benchmark, harnessId });
+  assert.equal(run('codex').kind, 'lab');
+  assert.equal(run('terminus-2').kind, 'model');
+  assert.equal(run('inspect-ai').kind, 'model');
+  assert.equal(run('claude-code', 'prod-only-bench').kind, 'product');
+  assert.equal(classifyCardResult(CTX, 'deep-research', { benchmark: 'plain-bench', harnessId: 'codex' }).kind, 'product');
+  assert.throws(() => run('Claude Code'), /Unknown card harness/);
+  assert.throws(() => run('no-such-harness'), /Unknown card harness/);
+});
 
 test('benchmark subject helpers separate model, product-only and dedicated harness benchmarks', () => {
   assert.equal(isProductOnlyBenchmark(CTX.benchById.get('prod-only-bench')), true);

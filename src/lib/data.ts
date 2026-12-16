@@ -25,13 +25,14 @@ const leaderboardRowTexts = import.meta.glob<string>('../../data/scores/rows/*.j
 import harnessesJson from '../../data/harnesses.json';
 import productsJson from '../../data/products.json';
 import intervalsJson from '../../data/intervals.json';
-import type { Benchmark, Card, Harness, Lab, Model, Product, Resource, Score, ScoreInfo } from './types.ts';
+import type { Benchmark, Card, CardResult, Harness, Lab, Model, Product, Resource, Score, ScoreInfo } from './types.ts';
 import { areaOf } from './taxonomy.ts';
 import { buildProductIndex, observedProductDate, productForRow, resolveProduct } from './product-analytics.ts';
 import {
   LAB_AGENT_IS_MODEL,
   buildHarnessIndex,
   buildLabIndex,
+  classifyCardResult,
   classifyEntryKind,
   hkey,
   isDedicatedHarnessBenchmark,
@@ -205,6 +206,7 @@ export function monthsBetween(a: string, b: string): number {
 // ---- harnesses ------------------------------------------------------------------------------------
 /** Harnesses and agents we know by name (data/harnesses.json). */
 export const harnesses = harnessesJson as Harness[];
+export const harnessById = new Map(harnesses.map((h) => [h.id, h]));
 export const products = productsJson as Product[];
 const productIndex = buildProductIndex(products);
 export const productById = productIndex.byId;
@@ -216,6 +218,20 @@ const labByKey = buildLabIndex(labs);
 const entryKindCtx: EntryKindContext = { benchById, modelById, boards: lb.boards, productIndex, harnessByKey, labByKey };
 
 export { LAB_AGENT_IS_MODEL, type EntryKind };
+
+export function isModelCardResult(model: string, r: CardResult): boolean {
+  return isModelRankableBenchmark(benchById.get(r.benchmark)) &&
+    !isIsolatedEntryKind(classifyCardResult(entryKindCtx, model, r).kind);
+}
+
+// Keep the source document and its units, even for secondary measures. A claim
+// never contributes to the counts or paired comparisons on a harness leaderboard.
+export const harnessReports = Map.groupBy(
+  [...cards, ...systemCards].flatMap(card => card.results.flatMap(result =>
+    result.harnessId && result.score !== null ? [{ card, result }] : [],
+  )).sort((a, b) => b.card.date.localeCompare(a.card.date)),
+  ({ result }) => result.harnessId!,
+);
 
 export function entryKind(benchmark: string, model: string, harness: string | null | undefined, info?: ScoreInfo): EntryKind {
   return classifyEntryKind(entryKindCtx, benchmark, model, harness, info);
@@ -452,19 +468,18 @@ function effortOf(text: string | undefined): string | null {
  */
 export const cardScores: Score[] = [...cards, ...systemCards].flatMap((c) =>
   c.results
-    .filter((r) => isHeadlineScore(r.score, r.unit, r.measure, benchById.get(r.benchmark)?.unit))
+    .filter((r) => isHeadlineScore(r.score, r.unit, r.measure, benchById.get(r.benchmark)?.unit) && isModelCardResult(c.model, r))
     .map((r) => ({
       benchmark: r.benchmark,
       model: c.model,
       value: r.score as number,
       unit: normUnit(r.unit),
       setting: effortOf(r.as_written),
-      harness: null,
+      harness: r.harnessId ? harnessById.get(r.harnessId)!.name : null,
       date: c.date,
       source: 'card' as const,
       card: c.id,
-    }))
-    .filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness)),
+    })),
 );
 
 /** A benchmark's other measures (Benchmark.measures), by id. */
@@ -480,10 +495,10 @@ export const measureScores: Score[] = [
     c.results.flatMap((r): Score[] => {
       const m = measureOf(r.benchmark, r.measure);
       const unit = m?.unit ?? benchById.get(r.benchmark)?.unit ?? '%';
-      if (!m || r.score === null || normUnit(r.unit) !== unit) return [];
-      return [{ benchmark: r.benchmark, model: c.model, value: r.score, unit, setting: effortOf(r.as_written), harness: null, date: c.date, source: 'card', card: c.id, measure: m.id }];
+      if (!m || r.score === null || normUnit(r.unit) !== unit || !isModelCardResult(c.model, r)) return [];
+      return [{ benchmark: r.benchmark, model: c.model, value: r.score, unit, setting: effortOf(r.as_written), harness: r.harnessId ? harnessById.get(r.harnessId)!.name : null, date: c.date, source: 'card', card: c.id, measure: m.id }];
     }),
-  ).filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness)),
+  ),
   ...leaderboardScores.flatMap((s): Score[] => {
     const cols = lb.boards[s.benchmark]?.measures;
     if (!cols || !s.metrics) return [];

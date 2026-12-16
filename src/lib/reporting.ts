@@ -4,7 +4,7 @@
 // settings report it. reporting-view.ts and reporting-graphics.ts draw the year views from this, and bump() and
 // spread() below feed the two charts that cover every year.
 
-import { cards, systemCards, labById, modelById, benchmarks, benchById, labPages, normUnit, AS_OF, models, eciByModel } from './data.ts';
+import { cards, systemCards, harnessById, labById, modelById, benchmarks, benchById, labPages, normUnit, AS_OF, models, eciByModel } from './data.ts';
 import { featuredIds } from './routes.ts';
 import { makerParts } from './makers.ts';
 import { COLOR_MARKS, MONO_MARKS } from './marks.ts';
@@ -131,7 +131,8 @@ export function reportingData(): RData {
         const bi = bench(r.benchmark);
         // a number on another measure carries its name, so "75.8 (Score)" never reads as the headline
         const mName = r.measure ? benchById.get(r.benchmark)?.measures?.find((m) => m.id === r.measure)?.name : undefined;
-        const s = r.score == null ? null : `${fmtScore(r.score, normUnit(r.unit))}${mName ? ` (${mName})` : ''}`;
+        const context = [mName, r.mixedHarnesses ? 'Multiple harnesses' : r.harnessId && harnessById.get(r.harnessId)?.name].filter(Boolean).join(', ');
+        const s = r.score == null ? null : `${fmtScore(r.score, normUnit(r.unit))}${context ? ` (${context})` : ''}`;
         if (!seen.has(bi) || (seen.get(bi) == null && s != null)) seen.set(bi, s);
       }
     if (!seen.size) continue;

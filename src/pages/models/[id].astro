@@ -8,7 +8,7 @@ import Base from '../../layouts/Base.astro';
 import ModelCard from '../../components/ModelCard.astro';
 import LabMark from '../../components/LabMark.astro';
 import TimeScatter, { type Pt } from '../../components/TimeScatter.astro';
-import { featuredModels, modelSummary, models, eciByModel, cards, systemCards, measureOf, benchById, sourceLabel, isClaim, systemScores, leaderboardScores, entryLabel } from '../../lib/data.ts';
+import { featuredModels, modelSummary, models, eciByModel, cards, systemCards, harnessById, measureOf, benchById, sourceLabel, isClaim, systemScores, leaderboardScores, entryLabel } from '../../lib/data.ts';
 import { AREAS, areaOf, SECTION_NAMES, SECTION_ORDER } from '../../lib/taxonomy.ts';
 import { modelLine } from '../../lib/findings.ts';
 import { fullDate, score as fmt, shortNum, humanDate } from '../../lib/format.ts';
@@ -276,7 +276,8 @@ const metaDescription = `${finding === m.name ? `${m.name}${ms.lab ? ` from ${ms
                 {c.results.map((r) => (
                   <li>
                     <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{r.as_written ?? r.benchmark}{r.measure && ` · ${measureOf(r.benchmark, r.measure)?.name ?? r.measure}`}</a>
-                    {r.score !== null && <span class="sc">{shortNum(r.score)}</span>}
+                    {r.mixedHarnesses ? <span class="muted">Multiple harnesses</span> : r.harnessId && <a href={`/harnesses/${r.harnessId}/#lab-results`}>{harnessById.get(r.harnessId)?.name}</a>}
+                    {r.score !== null && <span class="sc">{r.harnessId || r.mixedHarnesses ? r.score : shortNum(r.score)}</span>}
                   </li>
                 ))}
               </ul>
@@ -309,7 +310,8 @@ const metaDescription = `${finding === m.name ? `${m.name}${ms.lab ? ` from ${ms
                     {rs.map((r) => (
                       <li>
                         <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{benchById.get(r.benchmark)?.name ?? r.benchmark}{r.measure && ` · ${measureOf(r.benchmark, r.measure)?.name ?? r.measure}`}</a>
-                        {r.score !== null && <span class="sc">{shortNum(r.score)}</span>}
+                        {r.mixedHarnesses ? <span class="muted">Multiple harnesses</span> : r.harnessId && <a href={`/harnesses/${r.harnessId}/#lab-results`}>{harnessById.get(r.harnessId)?.name}</a>}
+                        {r.score !== null && <span class="sc">{r.harnessId || r.mixedHarnesses ? r.score : shortNum(r.score)}</span>}
                       </li>
                     ))}
                   </ul>

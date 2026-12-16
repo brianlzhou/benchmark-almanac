@@ -144,6 +144,10 @@ export interface Resource {
 
 export interface CardResult {
   benchmark: string;
+  /** Canonical harness named for this specific run in the lab document. */
+  harnessId?: string;
+  /** The document pools runs or lists more than one possible harness for a single number. */
+  mixedHarnesses?: true;
   score: number | null;
   unit: string | null;
   as_written?: string;

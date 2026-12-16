@@ -37,7 +37,7 @@ import LinkIcon from '../../components/LinkIcon.astro';
 import { makerParts, makerId, makers } from '../../lib/makers.ts';
 import { isArena } from '../../lib/counts.ts';
 import { familyOf } from '../../lib/reigns.ts';
-import { benchmarks, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardScores, systemScores, unlistedScores, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
+import { benchmarks, harnessById, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardScores, systemScores, unlistedScores, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
 import { poolViews, aheadElsewhere, firstPast, newerClaims } from '../../lib/pools.ts';
 import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
@@ -1364,8 +1364,11 @@ const cite = {
                         {measureOf(b.id, result.measure)?.name ?? (result.score === null ? '' : b.metric ?? 'Overall')}
                       </td>
                     )}
-                    <td class="r">{result.score !== null ? shortNum(result.score) + (result.measure && result.unit === '%' ? '%' : '') : ''}</td>
-                    <td class="muted">{result.as_written}</td>
+                    <td class="r">{result.score !== null ? (result.harnessId || result.mixedHarnesses ? String(result.score) : shortNum(result.score)) + (result.measure && result.unit === '%' ? '%' : '') : ''}</td>
+                    <td class="muted">
+                      {result.as_written}
+                      {result.mixedHarnesses ? <div>Multiple harnesses</div> : result.harnessId && <div><a href={`/harnesses/${result.harnessId}/#lab-results`}>{harnessById.get(result.harnessId)?.name}</a></div>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -1409,8 +1412,11 @@ const cite = {
                         {measureOf(b.id, result.measure)?.name ?? (result.score === null ? '' : b.metric ?? 'Overall')}
                       </td>
                     )}
-                    <td class="r">{result.score !== null ? shortNum(result.score) + (result.measure && result.unit === '%' ? '%' : '') : ''}</td>
-                    <td class="muted">{result.as_written}</td>
+                    <td class="r">{result.score !== null ? (result.harnessId || result.mixedHarnesses ? String(result.score) : shortNum(result.score)) + (result.measure && result.unit === '%' ? '%' : '') : ''}</td>
+                    <td class="muted">
+                      {result.as_written}
+                      {result.mixedHarnesses ? <div>Multiple harnesses</div> : result.harnessId && <div><a href={`/harnesses/${result.harnessId}/#lab-results`}>{harnessById.get(result.harnessId)?.name}</a></div>}
+                    </td>
                     <td class="muted nowrap">{result.section ? (SECTION_NAMES[result.section] ?? result.section) : ''}</td>
                   </tr>
                 ))}
