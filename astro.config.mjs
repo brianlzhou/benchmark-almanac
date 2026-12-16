@@ -120,6 +120,8 @@ export default defineConfig({
     '/benchmarks/programbench-tests-passed/': '/benchmarks/programbench/',
     '/benchmarks/kradleverse/': '/benchmarks/kradlebench/',
     '/benchmarks/tumtraffic-videoqa/': '/benchmarks/tumtraf-videoqa/',
+    '/benchmarks/csbench-systems/': '/benchmarks/csbench-system-construction/',
+    '/benchmarks/rvcbench/': '/benchmarks/rvcbench-2026/',
     '/reporting': '/insights/reporting/',
     '/makers/ai4bharat-at-iit-madras/': '/makers/ai4bharat/',
     '/makers/artificial-intelligence-laboratory/': '/makers/mit-csail/',
