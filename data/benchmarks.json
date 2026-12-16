@@ -10820,6 +10820,38 @@
     "added": "2026-11-01"
   },
   {
+    "id": "aa-omniscience-decision",
+    "name": "AA-Omniscience-Decision",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-short",
+    "level": "expert",
+    "org": "Artificial Analysis",
+    "description": "Models assign probabilities to four answers and an option to decline on 500 private knowledge questions. The Decision Score accounts for confidence and correctness.",
+    "note": "Google reports Decision Scores without a version. Version 1.1 varies how the option to decline reads. The original short-answer AA-Omniscience uses a different score.",
+    "links": {
+      "site": "https://artificialanalysis.ai/methodology/decision-index#aa-omniscience-decision-v1-1"
+    },
+    "unit": "score",
+    "metric": "Decision Score",
+    "access": "private",
+    "better": "higher",
+    "added": "2026-12-16",
+    "confidence": "verified",
+    "evidence": [
+      "https://artificialanalysis.ai/articles/artificial-analysis-decision-index",
+      "https://artificialanalysis.ai/methodology/decision-index#aa-omniscience-decision-v1-1",
+      "https://artificialanalysis.ai/methodology/decision-index#decision-score",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__table__light_.width-1200.format-webp.webp"
+    ],
+    "aliases": [
+      "AA-Omniscience Decision"
+    ],
+    "format": "multiple-choice",
+    "scoring": "verified",
+    "released": "2026-10"
+  },
+  {
     "id": "aa-robotics",
     "name": "AA-Robotics",
     "aliases": [
@@ -32594,7 +32626,42 @@
     "evidence": [
       "https://artificialanalysis.ai/articles/artificial-analysis-decision-index"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "family": "aa-decision-index",
+    "successor": "aa-decision-index-2-1"
+  },
+  {
+    "id": "aa-decision-index-2-1",
+    "name": "Artificial Analysis Decision Index v2.1",
+    "category": "other",
+    "subcategory": "other-indices",
+    "level": "everyday",
+    "org": "Artificial Analysis",
+    "description": "Five evaluations score the probabilities models give their answers. A sixth checks consistency when a question changes form. The index weights all six scores.",
+    "note": "Version 2.1 revises AA-Symmetry. Version 1.0 gave four evaluations equal weight. Liquid AI and Microsoft name version 2.1 in their release posts.",
+    "links": {
+      "site": "https://artificialanalysis.ai/methodology/decision-index#artificial-analysis-decision-index"
+    },
+    "unit": "index",
+    "metric": "Weighted index",
+    "access": "private",
+    "better": "higher",
+    "added": "2026-12-16",
+    "confidence": "verified",
+    "evidence": [
+      "https://artificialanalysis.ai/methodology/decision-index",
+      "https://artificialanalysis.ai/methodology/decision-index#version-history",
+      "https://www.liquid.ai/blog/d1-2",
+      "https://commandline.microsoft.com/microsoft-decision-model-ga/"
+    ],
+    "aliases": [
+      "AA Decision Index v2.1"
+    ],
+    "version": "2.1",
+    "family": "aa-decision-index",
+    "format": "prediction",
+    "scoring": "verified",
+    "released": "2026-11"
   },
   {
     "id": "aa-image-arena",
@@ -50942,7 +51009,17 @@
       "https://huggingface.co/datasets/mteb/BRIGHT",
       "https://iclr.cc/virtual/2025/poster/27702"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "listwise-ndcg-10",
+        "name": "Listwise nDCG@10",
+        "kind": "metric",
+        "note": "Google gives the listwise retrieval score without a percent sign.",
+        "unit": "score",
+        "better": "higher"
+      }
+    ]
   },
   {
     "id": "bright-pro",
@@ -117466,7 +117543,17 @@
       "https://amazonkddcup.github.io/",
       "https://github.com/embeddings-benchmark/mteb/blob/6cab5fc195e79b11e32771783bb649bb0cef02dd/mteb/tasks/reranking/multilingual/esci_reranking.py"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "measures": [
+      {
+        "id": "macro-f1",
+        "name": "Macro-F1",
+        "kind": "metric",
+        "note": "Google reports Macro-F1 as a percentage. Its release does not identify a language or split.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ]
   },
   {
     "id": "escola",
@@ -170999,6 +171086,66 @@
     "evidence": [
       "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf"
     ]
+  },
+  {
+    "id": "internal-ascend-kernel-bench",
+    "name": "Internal-Ascend-Kernel-Bench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "level": "expert",
+    "org": "DeepSeek",
+    "description": "Models write complex kernels for Ascend 950DT accelerators. DeepSeek measures the share that pass on the first try.",
+    "note": "The chart also gives geometric mean speedup relative to DeepSeek V4.1 Flash 1017. DeepSeek gives no task count or grading procedure.",
+    "links": {
+      "site": "https://api-docs.deepseek.com/news/news261214/"
+    },
+    "unit": "%",
+    "metric": "Pass@1",
+    "access": "private",
+    "better": "higher",
+    "added": "2026-12-16",
+    "confidence": "verified",
+    "evidence": [
+      "https://api-docs.deepseek.com/news/news261214/",
+      "https://api-docs.deepseek.com/img/v4.1_261214_rsi_bench_en.png"
+    ],
+    "measures": [
+      {
+        "id": "speedup-vs-1017",
+        "name": "Geometric mean speedup vs. 1017",
+        "kind": "metric",
+        "note": "DeepSeek V4.1 Flash 1017 sets the baseline at 1×.",
+        "unit": "speedup",
+        "better": "higher"
+      }
+    ],
+    "format": "code",
+    "released": "2026-12-14"
+  },
+  {
+    "id": "internal-rsi-infra-bench",
+    "name": "Internal-RSI-Infra-Bench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "org": "DeepSeek",
+    "description": "DeepSeek tests whether models can build training infrastructure and agent harnesses. Tasks also cover distributed computing, fault tolerance and troubleshooting.",
+    "note": "DeepSeek reports pass@1 for three models. It gives no task count or grading procedure. The separate RSI-Infra Bench Preview reports a speedup index.",
+    "links": {
+      "site": "https://api-docs.deepseek.com/news/news261214/"
+    },
+    "unit": "%",
+    "metric": "Pass@1",
+    "access": "private",
+    "better": "higher",
+    "added": "2026-12-16",
+    "confidence": "verified",
+    "evidence": [
+      "https://api-docs.deepseek.com/news/news261214/",
+      "https://api-docs.deepseek.com/img/v4.1_261214_rsi_bench_en.png"
+    ],
+    "format": "code",
+    "released": "2026-12-14"
   },
   {
     "id": "internbootcamp",
@@ -258463,7 +258610,17 @@
       "https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf"
     ],
     "envId": "osworld",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "measures": [
+      {
+        "id": "unspecified-criterion",
+        "name": "Unspecified scoring rule",
+        "kind": "metric",
+        "note": "DeepSeek names the 82 offline tasks but does not say whether it counts completed tasks or partial credit.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ]
   },
   {
     "id": "osworld-g",
@@ -345646,6 +345803,30 @@
     ]
   },
   {
+    "id": "thu-researchmath",
+    "name": "THU-ResearchMath",
+    "category": "math",
+    "subcategory": "math-research",
+    "level": "frontier",
+    "org": "Tsinghua University",
+    "description": "Tsinghua University tests models on 65 research-level math problems. DeepSeek reports scores for six models.",
+    "note": "The test is private. DeepSeek gives no unit, answer format, grading method or release date for the test.",
+    "links": {
+      "site": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
+    "unit": "score",
+    "metric": "Reported score",
+    "access": "private",
+    "better": "higher",
+    "added": "2026-12-16",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+      "https://api-docs.deepseek.com/news/news261214/",
+      "https://api-docs.deepseek.com/img/v4.1_261214_benchmark_table_en.png"
+    ]
+  },
+  {
     "id": "thunder-konubench",
     "name": "Thunder-KoNUBench",
     "category": "multilingual",
@@ -366984,6 +367165,16 @@
       "https://github.com/MME-Benchmarks/Video-MME-v2",
       "https://arxiv.org/abs/2604.05015",
       "https://openaccess.thecvf.com/content/CVPR2025/html/Fu_Video-MME_The_First-Ever_Comprehensive_Evaluation_Benchmark_of_Multi-modal_LLMs_in_CVPR_2025_paper.html"
+    ],
+    "measures": [
+      {
+        "id": "no-subtitles",
+        "name": "No subtitles",
+        "kind": "part",
+        "note": "Accuracy on the videos without subtitles.",
+        "unit": "%",
+        "better": "higher"
+      }
     ]
   },
   {
