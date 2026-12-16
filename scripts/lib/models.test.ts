@@ -75,3 +75,17 @@ test('a name that carries a setting resolves to the model at that setting', () =
   // the plain name still means the model with no setting
   assert.equal(resolve('GLM-5.3')?.setting, undefined);
 });
+
+test('English Whisper keeps its owner and its checkpoint separate', () => {
+  for (const size of ['tiny', 'base', 'small', 'medium']) {
+    const name = 'whisper-' + size;
+    assert.equal(resolve(name + '.en')?.id, name + '-en');
+    assert.equal(resolve('openai/' + name + '.en')?.id, name + '-en');
+    assert.equal(resolve('openai/' + name)?.id, name);
+    assert.equal(resolve('another-owner/' + name + '.en'), null);
+    assert.equal(resolve('another-owner/' + name + '.en (high)'), null);
+  }
+  assert.equal(resolve('Deepgram Nova-2')?.id, 'deepgram-nova-2');
+  assert.notEqual(resolve('nova-2')?.id, 'deepgram-nova-2');
+  assert.notEqual(resolve('amazon/nova-2')?.id, 'deepgram-nova-2');
+});

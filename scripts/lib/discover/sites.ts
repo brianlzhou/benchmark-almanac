@@ -389,6 +389,15 @@ export function pageRank(url: string): number {
 
 const description = (html: string) => decode((html.match(/<meta[^>]+(?:name="description"|property="og:description")[^>]+content="([^"]+)"/i) ?? [])[1] ?? '');
 
+// These guides and result posts use benchmark titles. Keep their text for audit discovery.
+// Limit each decision to the reviewed host, path and complete article title.
+const reviewedArticles = new Map([
+  ['ai.g2.com/build-notes/elevenlabs-tops-g2-s-cx-ai-agent-leaderboard', "ElevenLabs Tops G2's CX AI Agent Leaderboard"],
+  ['glean.com/blog/2025-search-tool-benchmark-key-metrics-to-evaluate-accuracy-and-speed', 'Enterprise search tool benchmark: metrics and test datasets'],
+  ['deepgram.com/blog/speech-to-text-benchmarks', 'Speech-to-text API benchmarks: Accuracy, speed, and cost compared'],
+  ['dualentry.com/blog/qwen4-max-falls-short-of-top-accounting-ai-rankings', 'Qwen4-Max Falls Short of Top Accounting AI Rankings'],
+]);
+
 /** What one page launches, if anything: the names it introduces, or a benchmark its title names. */
 export function pageFinds(html: string, url: string): { names: string[]; introduced: boolean; title: string; text: string } {
   const title = decode(
@@ -402,9 +411,12 @@ export function pageFinds(html: string, url: string): { names: string[]; introdu
   const head = title.split(/\s+[|·•›»–—-]\s+/)[0].trim();
   // (a heading runs into the paragraph under it once tags are gone: "Introducing AutoCAD Bench A 50-task benchmark")
   const clean = (n: string) => n.replace(LEAD_WORDS, '').replace(PAGE_SUFFIX, '').replace(/\s+(?:A|An|The)$/, '').trim();
-  // Speko publishes an individual result page under the board for each model.
   const path = pathOf(url).split('?')[0];
   const host = path ? new URL(url).hostname.replace(/^www\./, '') : '';
+  const reviewed = reviewedArticles.get(host + path.replace(/\/$/, ''));
+  if (reviewed && title.replace(/’/g, "'").replace(/\s+\|\s+(?:G2 AI|Deepgram)$/, '') === reviewed)
+    return { names: [], introduced: false, title: head, text };
+  // Speko publishes an individual result page under the board for each model.
   if (host === 'speko.com' && /^\/benchmarks\/(?:llm|stt|tts|s2s)\/[^/]+\/?$/.test(path)) {
     const about = description(html);
     if (/\bon the public Speko [\w-]+ benchmark:/i.test(about) && !/\b(?:introducing|new protocol|revised scoring)\b/i.test(head))

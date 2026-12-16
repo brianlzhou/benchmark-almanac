@@ -314809,6 +314809,305 @@
       ]
     }
   ],
+  "deepgram-nova-3-speech-evaluation": [
+    {
+      "key": "streaming-wer",
+      "title": "Streaming transcription",
+      "source": "https://cdn.sanity.io/images/zf5tfwjf/production/3a078846a6d3eae53c940910d4993ecea237c912-3124x1776.png?q=75&auto=format&w=3840&fit=max",
+      "locator": "Deepgram, February 12, 2025. Figure 3 · Streaming Word Error Rate (WER) comparison between voice AI models.",
+      "retrieved": "2026-12-16",
+      "condition": "Deepgram evaluated streaming audio. Its report describes 2,703 recordings that cover 81.69 hours.",
+      "columns": [
+        {
+          "name": "Median WER",
+          "definition": "Median word error rate. Each error rate counts word edits per 100 reference words.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Deepgram Nova-3",
+          "values": [
+            6.84
+          ],
+          "model": "deepgram-nova-3"
+        },
+        {
+          "label": "Deepgram Nova-2",
+          "values": [
+            9.09
+          ],
+          "model": "deepgram-nova-2"
+        },
+        {
+          "label": "Azure Standard",
+          "values": [
+            14.68
+          ]
+        },
+        {
+          "label": "AWS Transcribe",
+          "values": [
+            14.92
+          ]
+        },
+        {
+          "label": "Rev AI",
+          "values": [
+            16.52
+          ]
+        },
+        {
+          "label": "Assembly AI Universal-2",
+          "values": [
+            18.18
+          ]
+        },
+        {
+          "label": "Google V2",
+          "values": [
+            22.22
+          ]
+        }
+      ],
+      "note": "The text names 14.92% as the lowest competing error rate. Figure 3 prints 14.68% for Azure and 14.92% for AWS. This table follows the figure."
+    },
+    {
+      "key": "batch-wer",
+      "title": "Prerecorded transcription",
+      "source": "https://cdn.sanity.io/images/zf5tfwjf/production/6e5d39084814c200e2afd10b11707e2df6799510-3124x1776.png?q=75&auto=format&w=3840&fit=max",
+      "locator": "Deepgram, February 12, 2025. Figure 4 · Batch Word Error Rate (WER) comparison between voice AI models.",
+      "retrieved": "2026-12-16",
+      "condition": "Deepgram evaluated prerecorded audio in batch mode. The report gives no version for Whisper.",
+      "columns": [
+        {
+          "name": "Median WER",
+          "definition": "Median word error rate. Each error rate counts word edits per 100 reference words.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Deepgram Nova-3",
+          "values": [
+            5.26
+          ],
+          "model": "deepgram-nova-3"
+        },
+        {
+          "label": "Deepgram Nova-2",
+          "values": [
+            5.88
+          ],
+          "model": "deepgram-nova-2"
+        },
+        {
+          "label": "Azure Standard",
+          "values": [
+            10
+          ]
+        },
+        {
+          "label": "AWS Transcribe",
+          "values": [
+            12.9
+          ]
+        },
+        {
+          "label": "Assembly AI Universal-2",
+          "values": [
+            13.28
+          ]
+        },
+        {
+          "label": "Google (tele)",
+          "values": [
+            14.29
+          ]
+        },
+        {
+          "label": "OpenAI Whisper",
+          "values": [
+            17.65
+          ]
+        },
+        {
+          "label": "Rev AI",
+          "values": [
+            20
+          ]
+        },
+        {
+          "label": "Google (long)",
+          "values": [
+            22.22
+          ]
+        },
+        {
+          "label": "Google (short)",
+          "values": [
+            44.12
+          ]
+        }
+      ]
+    },
+    {
+      "key": "multilingual-preference",
+      "title": "Multilingual transcript preference",
+      "source": "https://cdn.sanity.io/images/zf5tfwjf/production/c4bd62c88842941887e8a8fadafb0ffc31c716e2-2092x1776.png?q=75&auto=format&w=3840&fit=max",
+      "locator": "Deepgram, February 12, 2025. Figure 1 · Customer preferences for multilingual audio.",
+      "retrieved": "2026-12-16",
+      "condition": "Deepgram asked users to compare transcripts of more than 200 audio samples. Each column shows the share who preferred that engine for one language pair.",
+      "columns": [
+        {
+          "name": "English / French",
+          "definition": "Share of preferences for this engine on English / French audio.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish / Portuguese",
+          "definition": "Share of preferences for this engine on Spanish / Portuguese audio.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "English / Portuguese",
+          "definition": "Share of preferences for this engine on English / Portuguese audio.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "English / German",
+          "definition": "Share of preferences for this engine on English / German audio.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "English / Spanish",
+          "definition": "Share of preferences for this engine on English / Spanish audio.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Deepgram",
+          "values": [
+            92,
+            85,
+            83,
+            71,
+            62
+          ]
+        },
+        {
+          "label": "Whisper",
+          "values": [
+            8,
+            15,
+            17,
+            29,
+            38
+          ]
+        }
+      ],
+      "note": "The report mentions seven languages. This figure gives five pairs and identifies neither the Whisper checkpoint nor the sample count per pair."
+    },
+    {
+      "key": "keyterm-recognition",
+      "title": "Key term recognition",
+      "source": "https://cdn.sanity.io/images/zf5tfwjf/production/1370bc74108075571fd48cdbc56b997e9e7ead43-1652x1260.png?q=75&auto=format&w=3840&fit=max",
+      "locator": "Deepgram, February 12, 2025. Figure 2 · Word Recognition Rate (WRR) between Nova-2 and Nova-3 with Keyterm Prompting.",
+      "retrieved": "2026-12-16",
+      "condition": "Deepgram compared Nova-2 with Nova-3 using Keyterm Prompting. Only the Nova-3 label specifies prompting.",
+      "columns": [
+        {
+          "name": "Recognition",
+          "definition": "Share of key terms the engine recognized correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Deepgram Nova-2",
+          "values": [
+            44
+          ],
+          "model": "deepgram-nova-2"
+        },
+        {
+          "label": "Deepgram Nova-3",
+          "values": [
+            90
+          ],
+          "model": "deepgram-nova-3",
+          "setting": "Keyterm Prompting"
+        }
+      ]
+    },
+    {
+      "key": "streaming-price",
+      "title": "Streaming prices in February 2025",
+      "source": "https://cdn.sanity.io/images/zf5tfwjf/production/19a541daca9511d74c10c4ff2654ad2db3088cdc-2614x1776.png?q=75&auto=format&w=3840&fit=max",
+      "locator": "Deepgram, February 12, 2025. Figure 5 · Streaming audio transcription pricing.",
+      "retrieved": "2026-12-16",
+      "condition": "Deepgram listed the price for one minute of streaming audio when it released Nova-3. The rates can change.",
+      "columns": [
+        {
+          "name": "Streaming rate",
+          "definition": "Posted US dollars per minute of streaming audio.",
+          "unit": "USD/min",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Deepgram Nova-3",
+          "values": [
+            0.0077
+          ],
+          "model": "deepgram-nova-3"
+        },
+        {
+          "label": "Assembly AI Universal-2",
+          "values": [
+            0.0078
+          ]
+        },
+        {
+          "label": "Azure Standard",
+          "values": [
+            0.016
+          ]
+        },
+        {
+          "label": "Google V2",
+          "values": [
+            0.016
+          ]
+        },
+        {
+          "label": "AWS Transcribe",
+          "values": [
+            0.024
+          ]
+        }
+      ]
+    }
+  ],
   "deepmatcher": [
     {
       "key": "structured",
@@ -907337,6 +907636,3385 @@
             90.9,
             90.6,
             90.6
+          ]
+        }
+      ]
+    }
+  ],
+  "picovoice-speech-to-text-benchmark": [
+    {
+      "key": "en-batch-wer",
+      "title": "English · Batch Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L409-L420",
+      "locator": "Results, English, Batch Engines Word Error Rate, lines 409–420.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared English batch transcripts against the references for each dataset.",
+      "note": "The source labels one row Whisper Large V3. The results file stores those values under WHISPER_LARGE, which the engine code maps to large-v1. The checkpoint remains uncertain.",
+      "columns": [
+        {
+          "name": "LibriSpeech test-clean",
+          "definition": "Word error rate on LibriSpeech test-clean.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "LibriSpeech test-other",
+          "definition": "Word error rate on LibriSpeech test-other.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TED-LIUM",
+          "definition": "Word error rate on TED-LIUM.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            2.3,
+            4.6,
+            4,
+            6.4,
+            4.3
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            2.9,
+            6,
+            4.6,
+            8.4,
+            5.5
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            5.3,
+            10.5,
+            5.5,
+            14.3,
+            8.9
+          ]
+        },
+        {
+          "label": "IBM Watson Speech-to-Text",
+          "values": [
+            10.9,
+            26.2,
+            11.7,
+            39.4,
+            22
+          ]
+        },
+        {
+          "label": "Whisper Large V3",
+          "values": [
+            3.7,
+            5.4,
+            4.6,
+            9,
+            5.7
+          ]
+        },
+        {
+          "label": "Whisper Medium",
+          "model": "whisper-medium-en",
+          "values": [
+            3.3,
+            6.2,
+            4.6,
+            10.2,
+            6.1
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small-en",
+          "values": [
+            3.3,
+            7.2,
+            4.8,
+            12.7,
+            7
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base-en",
+          "values": [
+            4.3,
+            10.4,
+            5.4,
+            17.9,
+            9.5
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny-en",
+          "values": [
+            5.9,
+            13.8,
+            6.6,
+            24.4,
+            12.7
+          ]
+        },
+        {
+          "label": "Picovoice Leopard",
+          "values": [
+            5.1,
+            11.1,
+            6.4,
+            16.1,
+            9.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "en-stream-wer",
+      "title": "English · Streaming Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L427-L440",
+      "locator": "Results, English, Streaming Engines Word Error Rate, lines 427–440.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared English streaming transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "LibriSpeech test-clean",
+          "definition": "Word error rate on LibriSpeech test-clean.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "LibriSpeech test-other",
+          "definition": "Word error rate on LibriSpeech test-other.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TED-LIUM",
+          "definition": "Word error rate on TED-LIUM.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            2.5,
+            5.1,
+            5.2,
+            8.2,
+            5.3
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            3.4,
+            6.7,
+            4.5,
+            9,
+            5.9
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            5.3,
+            10.6,
+            5.5,
+            14.4,
+            9
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            3.4,
+            7.8,
+            4.9,
+            15,
+            7.8
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Tiny",
+          "values": [
+            12.7,
+            23.3,
+            16,
+            37.5,
+            22.4
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Base",
+          "values": [
+            11.9,
+            19.9,
+            14.2,
+            33.2,
+            19.8
+          ]
+        },
+        {
+          "label": "Vosk Small",
+          "values": [
+            9.9,
+            21,
+            10.7,
+            32.1,
+            18.4
+          ]
+        },
+        {
+          "label": "Vosk Large",
+          "values": [
+            5.4,
+            12.7,
+            6.6,
+            21.4,
+            11.5
+          ]
+        },
+        {
+          "label": "Moonshine Tiny",
+          "values": [
+            11.8,
+            28.7,
+            12.5,
+            42.4,
+            23.9
+          ]
+        },
+        {
+          "label": "Moonshine Small",
+          "values": [
+            7,
+            15,
+            6.9,
+            24.8,
+            13.4
+          ]
+        },
+        {
+          "label": "Moonshine Medium",
+          "values": [
+            5.9,
+            11.4,
+            6.5,
+            18.7,
+            10.6
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            3.3,
+            7.9,
+            5.1,
+            14.4,
+            7.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "en-stream-per",
+      "title": "English · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L446-L457",
+      "locator": "Results, English, Streaming Engines Punctuation Error Rate, lines 446–457.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared English streaming transcripts against the references for each dataset. This test counts periods and question marks.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            8.1,
+            27.4,
+            23.5,
+            19.7
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            6.2,
+            21.5,
+            28.6,
+            18.8
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            20.5,
+            45.3,
+            43,
+            36.3
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            20.5,
+            26.7,
+            27.6,
+            24.9
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Tiny",
+          "values": [
+            41.2,
+            57.9,
+            62.1,
+            53.7
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Base",
+          "values": [
+            43.2,
+            56.4,
+            62.8,
+            54.1
+          ]
+        },
+        {
+          "label": "Moonshine Tiny",
+          "values": [
+            21,
+            46.5,
+            59.1,
+            42.2
+          ]
+        },
+        {
+          "label": "Moonshine Small",
+          "values": [
+            30.5,
+            45.3,
+            59.5,
+            45.1
+          ]
+        },
+        {
+          "label": "Moonshine Medium",
+          "values": [
+            32.3,
+            46.1,
+            55.4,
+            44.6
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            4.8,
+            14.8,
+            17.9,
+            12.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "en-cpu-size",
+      "title": "English · Core-Hour & Model Size",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L467-L482",
+      "locator": "Results, English, Core-Hour & Model Size, lines 467–482.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice used Ubuntu 22.04 on an AMD Ryzen 9 5900X with 64 GB of RAM. Ten cores processed all of LibriSpeech test-clean. This test excludes Whisper Large.",
+      "columns": [
+        {
+          "name": "Core-Hours",
+          "definition": "CPU time per 100 hours of recorded speech.",
+          "unit": "core-hours",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Model Size / MB",
+          "definition": "Total size of the acoustic and language models.",
+          "unit": "MB",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Whisper Medium",
+          "model": "whisper-medium-en",
+          "values": [
+            152.2,
+            1457
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small-en",
+          "values": [
+            98.8,
+            462
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base-en",
+          "values": [
+            32.3,
+            139
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny-en",
+          "values": [
+            15.8,
+            73
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Base",
+          "values": [
+            166.8,
+            139
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Tiny",
+          "values": [
+            76.7,
+            73
+          ]
+        },
+        {
+          "label": "Vosk Large",
+          "values": [
+            33.6,
+            2733
+          ]
+        },
+        {
+          "label": "Vosk Small",
+          "values": [
+            11.7,
+            68
+          ]
+        },
+        {
+          "label": "Moonshine Streaming Tiny",
+          "values": [
+            103,
+            49
+          ]
+        },
+        {
+          "label": "Moonshine Streaming Small",
+          "values": [
+            222,
+            158
+          ]
+        },
+        {
+          "label": "Moonshine Streaming Medium",
+          "values": [
+            336,
+            290
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            243,
+            2210
+          ]
+        },
+        {
+          "label": "Picovoice Leopard",
+          "values": [
+            2.6,
+            37
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            8.7,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "key": "en-latency",
+      "title": "English · Word Emission Latency",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L494-L507",
+      "locator": "Results, English, Word Emission Latency, lines 494–507.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice sampled 100 files at random from LibriSpeech test-clean for this streaming test.",
+      "columns": [
+        {
+          "name": "Latency (ms)",
+          "definition": "Mean delay between the end of a spoken word and its transcription.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Azure Speech-to-Text Real-time",
+          "values": [
+            520
+          ]
+        },
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            290
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            830
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            450
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Tiny",
+          "values": [
+            1240
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Base",
+          "values": [
+            1240
+          ]
+        },
+        {
+          "label": "Vosk Small",
+          "values": [
+            920
+          ]
+        },
+        {
+          "label": "Vosk Large",
+          "values": [
+            2000
+          ]
+        },
+        {
+          "label": "Moonshine Tiny",
+          "values": [
+            780
+          ]
+        },
+        {
+          "label": "Moonshine Small",
+          "values": [
+            650
+          ]
+        },
+        {
+          "label": "Moonshine Medium",
+          "values": [
+            640
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            560
+          ]
+        }
+      ]
+    },
+    {
+      "key": "en-memory",
+      "title": "English · Peak Memory Usage",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L517-L527",
+      "locator": "Results, English, Peak Memory Usage, lines 517–527.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice used Ubuntu 22.04 on an AMD Ryzen 9 5900X with 64 GB of RAM. The table covers streaming engines that run locally.",
+      "columns": [
+        {
+          "name": "Peak Memory Usage (MB)",
+          "definition": "Maximum RAM the engine used during transcription.",
+          "unit": "MB",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            5060
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Tiny",
+          "values": [
+            150
+          ]
+        },
+        {
+          "label": "Whisper.cpp Streaming Base",
+          "values": [
+            240
+          ]
+        },
+        {
+          "label": "Vosk Small",
+          "values": [
+            165
+          ]
+        },
+        {
+          "label": "Vosk Large",
+          "values": [
+            7200
+          ]
+        },
+        {
+          "label": "Moonshine Tiny",
+          "values": [
+            295
+          ]
+        },
+        {
+          "label": "Moonshine Small",
+          "values": [
+            640
+          ]
+        },
+        {
+          "label": "Moonshine Medium",
+          "values": [
+            1085
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fr-batch-wer",
+      "title": "French · Batch Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L537-L547",
+      "locator": "Results, French, Batch Engines Word Error Rate, lines 537–547.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared French batch transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Word error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            6,
+            4.4,
+            8.6,
+            6.3
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            11.1,
+            9,
+            11.8,
+            10.6
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            14.3,
+            14.2,
+            15.1,
+            14.5
+          ]
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            9.3,
+            4.6,
+            10.9,
+            8.3
+          ]
+        },
+        {
+          "label": "Whisper Medium",
+          "model": "whisper-medium",
+          "values": [
+            13.1,
+            8.6,
+            12.1,
+            11.3
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "values": [
+            19.2,
+            13.5,
+            15.3,
+            16
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base",
+          "values": [
+            35.4,
+            24.4,
+            23.3,
+            27.7
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny",
+          "values": [
+            49.8,
+            36.2,
+            32.1,
+            39.4
+          ]
+        },
+        {
+          "label": "Picovoice Leopard",
+          "values": [
+            15.9,
+            19.2,
+            17.5,
+            17.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fr-stream-wer",
+      "title": "French · Streaming Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L553-L559",
+      "locator": "Results, French, Streaming Engines Word Error Rate, lines 553–559.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared French streaming transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Word error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            9.7,
+            7.7,
+            10.7,
+            9.4
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            11.5,
+            8.9,
+            13.1,
+            11.2
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            15,
+            14.5,
+            15.3,
+            14.9
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            11.3,
+            8,
+            11.4,
+            10.2
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            10.6,
+            7.5,
+            11.1,
+            9.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fr-stream-per",
+      "title": "French · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L565-L571",
+      "locator": "Results, French, Streaming Engines Punctuation Error Rate, lines 565–571.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared French streaming transcripts against the references for each dataset. This test counts periods and question marks.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            8.1,
+            20.2,
+            23.7,
+            17.3
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            7.6,
+            20.1,
+            31.2,
+            19.6
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            26.5,
+            22.7,
+            28.4,
+            25.9
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            20.2,
+            30.6,
+            28.2,
+            26.3
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            5.2,
+            17.2,
+            30.4,
+            17.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "de-batch-wer",
+      "title": "German · Batch Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L580-L590",
+      "locator": "Results, German, Batch Engines Word Error Rate, lines 580–590.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared German batch transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Word error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            5.3,
+            2.9,
+            14.6,
+            7.6
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            6.9,
+            5.4,
+            13.1,
+            8.5
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            9.2,
+            13.9,
+            17.2,
+            13.4
+          ]
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            5.3,
+            4.4,
+            12.5,
+            7.4
+          ]
+        },
+        {
+          "label": "Whisper Medium",
+          "model": "whisper-medium",
+          "values": [
+            8.3,
+            7.6,
+            13.5,
+            9.8
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "values": [
+            13.8,
+            11.2,
+            16.2,
+            13.7
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base",
+          "values": [
+            26.9,
+            19.8,
+            24,
+            23.6
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny",
+          "values": [
+            39.5,
+            28.6,
+            33,
+            33.7
+          ]
+        },
+        {
+          "label": "Picovoice Leopard",
+          "values": [
+            8.2,
+            11.6,
+            23.6,
+            14.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "de-stream-wer",
+      "title": "German · Streaming Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L596-L602",
+      "locator": "Results, German, Streaming Engines Word Error Rate, lines 596–602.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared German streaming transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Word error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            6.1,
+            6.5,
+            11.6,
+            8.1
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            6.4,
+            5.1,
+            13.4,
+            8.3
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            9.4,
+            14,
+            17.5,
+            13.6
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            10.2,
+            9,
+            14.3,
+            11.2
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            7.3,
+            7.6,
+            13.3,
+            9.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "de-stream-per",
+      "title": "German · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L608-L614",
+      "locator": "Results, German, Streaming Engines Punctuation Error Rate, lines 608–614.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared German streaming transcripts against the references for each dataset. This test counts periods and question marks.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            3.6,
+            23.4,
+            20.1,
+            15.7
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            5.7,
+            29.3,
+            28.6,
+            21.2
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            16.4,
+            27.5,
+            28.5,
+            24.1
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            17.2,
+            26.1,
+            31,
+            24.8
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            2.1,
+            24.9,
+            25.1,
+            17.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "it-batch-wer",
+      "title": "Italian · Batch Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L622-L632",
+      "locator": "Results, Italian, Batch Engines Word Error Rate, lines 622–632.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Italian batch transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Word error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            4.1,
+            9.1,
+            16.1,
+            9.8
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            5.8,
+            14,
+            17.8,
+            12.5
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            5.5,
+            19.6,
+            18.7,
+            14.6
+          ]
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            4.9,
+            8.8,
+            21.8,
+            11.8
+          ]
+        },
+        {
+          "label": "Whisper Medium",
+          "model": "whisper-medium",
+          "values": [
+            8.7,
+            14.9,
+            19.3,
+            14.3
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "values": [
+            15.4,
+            20.6,
+            22.7,
+            19.6
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base",
+          "values": [
+            32.3,
+            31.6,
+            31.6,
+            31.8
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny",
+          "values": [
+            48.1,
+            43.3,
+            43.5,
+            45
+          ]
+        },
+        {
+          "label": "Picovoice Leopard",
+          "values": [
+            13,
+            27.7,
+            22.2,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "key": "it-stream-wer",
+      "title": "Italian · Streaming Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L638-L644",
+      "locator": "Results, Italian, Streaming Engines Word Error Rate, lines 638–644.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Italian streaming transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Word error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            4.9,
+            10.8,
+            20.7,
+            12.1
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            5.9,
+            14.2,
+            19.4,
+            13.2
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            5.7,
+            20.1,
+            18.8,
+            14.9
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            8.4,
+            18.5,
+            23.5,
+            16.8
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            7.7,
+            13.2,
+            17.7,
+            12.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "it-stream-per",
+      "title": "Italian · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L650-L656",
+      "locator": "Results, Italian, Streaming Engines Punctuation Error Rate, lines 650–656.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Italian streaming transcripts against the references for each dataset. This test counts periods and question marks.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            4.2,
+            27.7,
+            34.7,
+            22.2
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            6.1,
+            28.6,
+            41.6,
+            25.4
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            27.3,
+            23.3,
+            45,
+            31.9
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            23.9,
+            23.2,
+            42.3,
+            29.8
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            2.6,
+            25,
+            47.4,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "es-batch-wer",
+      "title": "Spanish · Batch Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L664-L674",
+      "locator": "Results, Spanish, Batch Engines Word Error Rate, lines 664–674.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Spanish batch transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Word error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            3.9,
+            3.3,
+            8.7,
+            5.3
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            6.3,
+            5.8,
+            9.4,
+            7.2
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            6.6,
+            9.2,
+            11.6,
+            9.1
+          ]
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            4,
+            2.9,
+            9.7,
+            5.5
+          ]
+        },
+        {
+          "label": "Whisper Medium",
+          "model": "whisper-medium",
+          "values": [
+            6.2,
+            4.8,
+            9.7,
+            6.9
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "values": [
+            9.8,
+            7.7,
+            11.4,
+            9.6
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base",
+          "values": [
+            20.2,
+            13,
+            15.3,
+            16.2
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny",
+          "values": [
+            33.3,
+            20.6,
+            22.7,
+            25.5
+          ]
+        },
+        {
+          "label": "Picovoice Leopard",
+          "values": [
+            7.6,
+            14.9,
+            14.1,
+            12.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "es-stream-wer",
+      "title": "Spanish · Streaming Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L680-L686",
+      "locator": "Results, Spanish, Streaming Engines Word Error Rate, lines 680–686.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Spanish streaming transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Word error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            5.2,
+            4.8,
+            8.7,
+            6.2
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            6.4,
+            6.1,
+            9.4,
+            7.3
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            6.6,
+            9.2,
+            11.6,
+            9.1
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            7.2,
+            5.4,
+            8.5,
+            7
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            7.5,
+            5.5,
+            9.8,
+            7.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "es-stream-per",
+      "title": "Spanish · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L692-L698",
+      "locator": "Results, Spanish, Streaming Engines Punctuation Error Rate, lines 692–698.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Spanish streaming transcripts against the references for each dataset. This test counts periods and question marks.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            6.3,
+            18.7,
+            25,
+            16.7
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            4.4,
+            18.6,
+            27.3,
+            16.8
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            58.7,
+            45,
+            41.9,
+            48.5
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            19.2,
+            20,
+            32,
+            23.7
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            3.1,
+            18.5,
+            35.5,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pt-batch-wer",
+      "title": "Portuguese · Batch Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L708-L718",
+      "locator": "Results, Portuguese, Batch Engines Word Error Rate, lines 708–718.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Portuguese batch transcripts against the references for each dataset. Amazon, Azure and Google used Brazilian Portuguese.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            5.4,
+            7.8,
+            6.6
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            7.4,
+            9,
+            8.2
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            8.8,
+            14.2,
+            11.5
+          ]
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            5.9,
+            5.4,
+            5.7
+          ]
+        },
+        {
+          "label": "Whisper Medium",
+          "model": "whisper-medium",
+          "values": [
+            9.6,
+            8.1,
+            8.9
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "values": [
+            15.6,
+            13,
+            14.3
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base",
+          "values": [
+            31.2,
+            22.7,
+            27
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny",
+          "values": [
+            47.7,
+            34.6,
+            41.2
+          ]
+        },
+        {
+          "label": "Picovoice Leopard",
+          "values": [
+            17.1,
+            20,
+            18.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pt-stream-wer",
+      "title": "Portuguese · Streaming Engines Word Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L724-L730",
+      "locator": "Results, Portuguese, Streaming Engines Word Error Rate, lines 724–730.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Portuguese streaming transcripts against the references for each dataset. Amazon, Azure and Google used Brazilian Portuguese.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Word error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            6.2,
+            9.4,
+            7.8
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            7.5,
+            8.7,
+            8.1
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            9,
+            14,
+            11.5
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            10.2,
+            8.3,
+            9.3
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            8.1,
+            10.3,
+            9.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pt-stream-per",
+      "title": "Portuguese · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L736-L742",
+      "locator": "Results, Portuguese, Streaming Engines Punctuation Error Rate, lines 736–742.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Portuguese streaming transcripts against the references for each dataset. This test counts periods and question marks. Amazon, Azure and Google used Brazilian Portuguese.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            10,
+            28.8,
+            19.4
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            13.6,
+            28.2,
+            20.9
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            30.9,
+            31.7,
+            31.3
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 ASR Streaming",
+          "values": [
+            38.8,
+            39.2,
+            39
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            7.7,
+            24.4,
+            16.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ko-stream-cer",
+      "title": "Korean · Streaming Engines Character Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L750-L756",
+      "locator": "Results, Korean, Streaming Engines Character Error Rate, lines 750–756.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Korean streaming transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Character error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Zeroth Korean",
+          "definition": "Character error rate on Zeroth Korean.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Pansori",
+          "definition": "Character error rate on Pansori.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            14.8,
+            13.3,
+            12.1,
+            13.4
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            8.1,
+            8.6,
+            5.1,
+            7.3
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            32,
+            33.7,
+            13.5,
+            26.4
+          ]
+        },
+        {
+          "label": "Vosk Small",
+          "values": [
+            39,
+            12.7,
+            40.7,
+            30.8
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            7,
+            3.7,
+            6.5,
+            5.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ko-stream-per",
+      "title": "Korean · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L762-L767",
+      "locator": "Results, Korean, Streaming Engines Punctuation Error Rate, lines 762–767.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Korean streaming transcripts against the references for each dataset. This test counts periods and question marks.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            6.5,
+            9.4,
+            8
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real Time",
+          "values": [
+            11.7,
+            11.6,
+            11.7
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            12.1,
+            9.3,
+            10.7
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            12.5,
+            2.9,
+            7.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ja-stream-cer",
+      "title": "Japanese · Streaming Engines Character Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L775-L782",
+      "locator": "Results, Japanese, Streaming Engines Character Error Rate, lines 775–782.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Japanese streaming transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Character error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "JSUT Basic",
+          "definition": "Character error rate on JSUT Basic.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Character error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            23.2,
+            10,
+            10.7,
+            14.6
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real-time",
+          "values": [
+            16.6,
+            7.6,
+            6.2,
+            10.1
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            20.1,
+            9.3,
+            8.6,
+            12.7
+          ]
+        },
+        {
+          "label": "Vosk Streaming Large",
+          "values": [
+            23.6,
+            7.1,
+            17.5,
+            16.1
+          ]
+        },
+        {
+          "label": "Vosk Streaming Small",
+          "values": [
+            31.1,
+            11,
+            21.4,
+            21.2
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            14.1,
+            8.6,
+            7.8,
+            10.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ja-stream-per",
+      "title": "Japanese · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L788-L793",
+      "locator": "Results, Japanese, Streaming Engines Punctuation Error Rate, lines 788–793.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Japanese streaming transcripts against the references for each dataset. This test counts periods and question marks.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            20.7,
+            5.5,
+            13.1
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real-time",
+          "values": [
+            23.7,
+            20,
+            21.9
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            28.6,
+            22.3,
+            25.5
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            26.3,
+            2.6,
+            14.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zh-stream-cer",
+      "title": "Mandarin · Streaming Engines Character Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L801-L809",
+      "locator": "Results, Mandarin, Streaming Engines Character Error Rate, lines 801–809.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Mandarin streaming transcripts against the references for each dataset.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Character error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AISHELL-2 iOS",
+          "definition": "Character error rate on AISHELL-2 iOS.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Character error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "SpeechIO",
+          "definition": "Character error rate on SpeechIO.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            16.4,
+            7.6,
+            7.7,
+            9.7,
+            10.4
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real-time",
+          "values": [
+            10.5,
+            5.4,
+            5.2,
+            9.2,
+            7.6
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            17.1,
+            8.9,
+            9,
+            20.7,
+            13.9
+          ]
+        },
+        {
+          "label": "Vosk Streaming Large",
+          "values": [
+            16.3,
+            5.4,
+            5.6,
+            15,
+            10.6
+          ]
+        },
+        {
+          "label": "Vosk Streaming Small",
+          "values": [
+            29.5,
+            10.4,
+            13.4,
+            25.2,
+            19.6
+          ]
+        },
+        {
+          "label": "Paraformer Streaming",
+          "values": [
+            16.4,
+            6.2,
+            6.7,
+            5.3,
+            8.7
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            10.1,
+            5.5,
+            6,
+            7,
+            7.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zh-stream-per",
+      "title": "Mandarin · Streaming Engines Punctuation Error Rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/README.md#L815-L820",
+      "locator": "Results, Mandarin, Streaming Engines Punctuation Error Rate, lines 815–820.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice compared Mandarin streaming transcripts against the references for each dataset. This test counts periods and question marks.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "Picovoice’s published average across the datasets in this table.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe Streaming",
+          "values": [
+            5.1,
+            23.9,
+            14.5
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text Real-time",
+          "values": [
+            3.1,
+            22.2,
+            12.7
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text Streaming",
+          "values": [
+            1.7,
+            17.2,
+            9.5
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            5.2,
+            30.3,
+            17.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "en-batch-per",
+      "title": "English · Batch punctuation error rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/results.py#L710-L801",
+      "locator": "PER_EN in results.py, lines 710–801.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice lists errors for periods and question marks by dataset in its results file. These are the batch engines.",
+      "note": "The project displays only streaming punctuation results in its README. The batch entries have no published average.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            3.8,
+            11.9,
+            19.1
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            5.5,
+            18.8,
+            23.2
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            21.3,
+            43.8,
+            45.7
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "values": [
+            12.2,
+            15.4,
+            24.7
+          ],
+          "model": "whisper-tiny-en"
+        },
+        {
+          "label": "Whisper Base",
+          "values": [
+            9.7,
+            14.2,
+            23.7
+          ],
+          "model": "whisper-base-en"
+        },
+        {
+          "label": "Whisper Small",
+          "values": [
+            10.8,
+            12.2,
+            22.5
+          ],
+          "model": "whisper-small-en"
+        },
+        {
+          "label": "Whisper Medium",
+          "values": [
+            10.4,
+            10.2,
+            21.7
+          ],
+          "model": "whisper-medium-en"
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            10.2,
+            11.1,
+            21.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fr-batch-per",
+      "title": "French · Batch punctuation error rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/results.py#L803-L869",
+      "locator": "PER_FR in results.py, lines 803–869.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice lists errors for periods and question marks by dataset in its results file. These are the batch engines.",
+      "note": "The project displays only streaming punctuation results in its README. The batch entries have no published average.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            11.2,
+            11.8,
+            33.1
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            6.2,
+            12.5,
+            25.8
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            26.6,
+            24.5,
+            30.7
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "values": [
+            15,
+            27.3,
+            31.5
+          ],
+          "model": "whisper-tiny"
+        },
+        {
+          "label": "Whisper Base",
+          "values": [
+            10.9,
+            18.5,
+            26.8
+          ],
+          "model": "whisper-base"
+        },
+        {
+          "label": "Whisper Small",
+          "values": [
+            10.2,
+            13.4,
+            25
+          ],
+          "model": "whisper-small"
+        },
+        {
+          "label": "Whisper Medium",
+          "values": [
+            8.7,
+            11.1,
+            22.8
+          ],
+          "model": "whisper-medium"
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            10.8,
+            9.4,
+            23.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "es-batch-per",
+      "title": "Spanish · Batch punctuation error rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/results.py#L871-L937",
+      "locator": "PER_ES in results.py, lines 871–937.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice lists errors for periods and question marks by dataset in its results file. These are the batch engines.",
+      "note": "The project displays only streaming punctuation results in its README. The batch entries have no published average.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            5.6,
+            15.2,
+            32.7
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            3.9,
+            13.6,
+            26.9
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            58.7,
+            45,
+            42.3
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "values": [
+            18.9,
+            17.6,
+            33.3
+          ],
+          "model": "whisper-tiny"
+        },
+        {
+          "label": "Whisper Base",
+          "values": [
+            16.9,
+            15,
+            32.2
+          ],
+          "model": "whisper-base"
+        },
+        {
+          "label": "Whisper Small",
+          "values": [
+            10.9,
+            12.1,
+            29.8
+          ],
+          "model": "whisper-small"
+        },
+        {
+          "label": "Whisper Medium",
+          "values": [
+            14.4,
+            15.1,
+            26.7
+          ],
+          "model": "whisper-medium"
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            6.1,
+            9.2,
+            26.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "de-batch-per",
+      "title": "German · Batch punctuation error rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/results.py#L939-L1005",
+      "locator": "PER_DE in results.py, lines 939–1005.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice lists errors for periods and question marks by dataset in its results file. These are the batch engines.",
+      "note": "The project displays only streaming punctuation results in its README. The batch entries have no published average.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            3.1,
+            14.5,
+            24.3
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            8.3,
+            19.4,
+            30.2
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            15.9,
+            26.9,
+            29.4
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "values": [
+            9.3,
+            22,
+            30
+          ],
+          "model": "whisper-tiny"
+        },
+        {
+          "label": "Whisper Base",
+          "values": [
+            5.8,
+            14.9,
+            25.6
+          ],
+          "model": "whisper-base"
+        },
+        {
+          "label": "Whisper Small",
+          "values": [
+            3.7,
+            11.5,
+            22.6
+          ],
+          "model": "whisper-small"
+        },
+        {
+          "label": "Whisper Medium",
+          "values": [
+            3.4,
+            10.2,
+            21.3
+          ],
+          "model": "whisper-medium"
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            6.5,
+            15.3,
+            20.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "it-batch-per",
+      "title": "Italian · Batch punctuation error rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/results.py#L1007-L1073",
+      "locator": "PER_IT in results.py, lines 1007–1073.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice lists errors for periods and question marks by dataset in its results file. These are the batch engines.",
+      "note": "The project displays only streaming punctuation results in its README. The batch entries have no published average.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VoxPopuli",
+          "definition": "Punctuation error rate on VoxPopuli.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            6.5,
+            63.4,
+            46.4
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            3.5,
+            16.3,
+            26.9
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            27.9,
+            25.5,
+            46.9
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "values": [
+            27.4,
+            26.3,
+            45.3
+          ],
+          "model": "whisper-tiny"
+        },
+        {
+          "label": "Whisper Base",
+          "values": [
+            19.8,
+            18.2,
+            45.7
+          ],
+          "model": "whisper-base"
+        },
+        {
+          "label": "Whisper Small",
+          "values": [
+            10.8,
+            12.9,
+            39
+          ],
+          "model": "whisper-small"
+        },
+        {
+          "label": "Whisper Medium",
+          "values": [
+            15,
+            12.5,
+            39.5
+          ],
+          "model": "whisper-medium"
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            11.9,
+            12.2,
+            36.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pt-batch-per",
+      "title": "Portuguese · Batch punctuation error rate",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/results.py#L1075-L1128",
+      "locator": "PER_PT in results.py, lines 1075–1128.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice lists errors for periods and question marks by dataset in its results file. These are the batch engines. Amazon, Azure and Google used Brazilian Portuguese.",
+      "note": "The project displays only streaming punctuation results in its README. The batch entries have no published average.",
+      "columns": [
+        {
+          "name": "CommonVoice",
+          "definition": "Punctuation error rate on CommonVoice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fleurs",
+          "definition": "Punctuation error rate on Fleurs.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Amazon Transcribe",
+          "values": [
+            15.8,
+            23.2
+          ]
+        },
+        {
+          "label": "Azure Speech-to-Text",
+          "values": [
+            11.9,
+            19.4
+          ]
+        },
+        {
+          "label": "Google Speech-to-Text",
+          "values": [
+            31.3,
+            32.1
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "values": [
+            22.2,
+            22.7
+          ],
+          "model": "whisper-tiny"
+        },
+        {
+          "label": "Whisper Base",
+          "values": [
+            15.4,
+            16.9
+          ],
+          "model": "whisper-base"
+        },
+        {
+          "label": "Whisper Small",
+          "values": [
+            11.6,
+            13.9
+          ],
+          "model": "whisper-small"
+        },
+        {
+          "label": "Whisper Medium",
+          "values": [
+            11.8,
+            12.8
+          ],
+          "model": "whisper-medium"
+        },
+        {
+          "label": "Whisper Large",
+          "values": [
+            9.2,
+            16.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "batch-memory",
+      "title": "Batch memory use",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/ace2db4cc04b53379a90a5468ab26abe7f49043c/results.py#L49-L60",
+      "locator": "MEMORY_USAGE in results.py, lines 49–60.",
+      "retrieved": "2026-12-16",
+      "condition": "Picovoice lists one local batch engine in its memory results. The README shows the streaming engines separately.",
+      "columns": [
+        {
+          "name": "Peak RAM",
+          "definition": "Maximum RAM during transcription.",
+          "unit": "MB",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Picovoice Leopard",
+          "values": [
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "key": "historical-2018-common-voice",
+      "title": "August 2018 · Common Voice",
+      "source": "https://github.com/Picovoice/speech-to-text-benchmark/blob/e808d53df2f8b315701b8d402db7fcb9206c2509/README.md#L169-L182",
+      "locator": "Initial README, Results, lines 169–182. Data and Metrics, lines 40–67.",
+      "retrieved": "2026-12-16",
+      "condition": "The original test used about 2.5 hours of Common Voice audio. Each clip had at least two upvotes and no downvotes.",
+      "note": "The table reports word error as a fraction. DeepSpeech lacked official Raspberry Pi support. Blank cells mark unavailable measurements.",
+      "columns": [
+        {
+          "name": "WER",
+          "definition": "Word edits divided by the reference word count.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Laptop",
+          "definition": "CPU processing time divided by audio duration on Laptop.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Raspberry Pi 3",
+          "definition": "CPU processing time divided by audio duration on Raspberry Pi 3.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Raspberry Pi Zero",
+          "definition": "CPU processing time divided by audio duration on Raspberry Pi Zero.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Heap memory",
+          "definition": "Amount of heap memory used.",
+          "unit": "MB",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mozilla DeepSpeech",
+          "values": [
+            0.38,
+            2.9,
+            null,
+            null,
+            1966
+          ]
+        },
+        {
+          "label": "Mozilla DeepSpeech with LM",
+          "values": [
+            0.3,
+            2.99,
+            null,
+            null,
+            2230
+          ]
+        },
+        {
+          "label": "Picovoice Cheetah",
+          "values": [
+            0.32,
+            0.03,
+            0.25,
+            1.8,
+            5.6
+          ]
+        },
+        {
+          "label": "PocketSphinx",
+          "values": [
+            0.55,
+            0.32,
+            1.87,
+            2.04,
+            97.8
           ]
         }
       ]

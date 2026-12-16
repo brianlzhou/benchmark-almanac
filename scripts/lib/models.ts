@@ -117,6 +117,10 @@ export function makeResolver(extra: Record<string, string> = {}) {
     if (!key(raw)) return null;
     const direct = extraKeys.get(key(raw));
     if (direct) return { id: direct };
+    // Other Hub accounts publish different weights under the same Whisper .en filenames.
+    // Keep full board aliases above, then require the correct owner before dropping a namespace.
+    const englishWhisper = raw.trim().match(/^([^/]+)\/(?:openai[\s_-]+)?whisper[\s_-]+(?:tiny|base|small|medium)[\s_.-]+en(?:\W|$)/i);
+    if (englishWhisper && englishWhisper[1].toLowerCase() !== 'openai') return null;
     const named = withSetting.get(key(raw)) ?? withSetting.get(key(raw.trim().replace(/^[\w.-]+\//, '')));
     if (named) return { ...named };
     let name = raw.trim().replace(/^[\w.-]+\//, ''); // vendor prefix: "anthropic/claude-..."
