@@ -16,7 +16,12 @@ const board: Leaderboard = {
   url: 'https://arena.ai/leaderboard/code/webdev',
   feed: arenaFeed('webdev', '*'),
   terms: ARENA_TERMS,
-  aliases: ARENA_ALIASES,
+  // These dates name separate checkpoints. Without exact aliases the resolver strips both date suffixes.
+  aliases: {
+    ...ARENA_ALIASES,
+    'DeepSeek-V4.1-Flash-20261017': 'deepseek-v4-1-flash-1017',
+    'DeepSeek-V4.1-Flash-20261214': 'deepseek-v4-1-flash-1214',
+  },
   fetch: () => arenaRowsByCategory('webdev', { skip: ['image_to_webdev'] }),
 };
 export default board;
