@@ -3300,5 +3300,76 @@
     },
     "scale": "6 recipe categories and 5 seeds per configuration",
     "note": "The simulator has its own planning and observation interface. Overcooked-AI is a separate project."
+  },
+  {
+    "id": "livinggrid",
+    "name": "LivingGrid",
+    "aliases": [],
+    "kind": "simulator",
+    "domain": "robotics-embodied",
+    "org": "Moscow Independent Research Institute of Artificial Intelligence and CogAI Lab",
+    "released": "2026-12",
+    "description": "LivingGrid generates layouts and daily routines. An agent receives text observations and can use 17 actions. The simulator keeps the same world between tasks and checks milestones as it runs.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "text"
+    ],
+    "scale": "Three scenes and 23 scenarios. Each agent runs 297 episodes across nine rollouts.",
+    "hasHeldOutEval": false,
+    "benchmarkId": "capabilitybench",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23203"
+    }
+  },
+  {
+    "id": "swe-sweep-gui",
+    "name": "SWE-sweep-GUI",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "terminal-os",
+    "org": "THU, UIUC, NTU, HKUST, PKU and Einsia.AI",
+    "released": "2026-12",
+    "description": "Each task provides a fixed Linux desktop application and its manual. A model judge compares reports with the reference set for that application.",
+    "reality": "sim",
+    "reward": "model-judged",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "python",
+      "desktop"
+    ],
+    "scale": "110 Linux applications across four domains.",
+    "hasHeldOutEval": false,
+    "benchmarkId": "swe-sweep-gui",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23840",
+      "repo": "https://github.com/Einsia/SWE-sweep-GUI",
+      "dataset": "https://huggingface.co/datasets/Einsia/SWE-sweep-GUI"
+    },
+    "license": "MIT (code), CC BY 4.0 (original benchmark text and data)"
+  },
+  {
+    "id": "crmvoicebench-env",
+    "name": "CRMVoiceBench",
+    "aliases": [],
+    "kind": "agent-sandbox",
+    "domain": "general-rl",
+    "org": "Salesforce AI Research",
+    "released": "2026-12",
+    "description": "A simulated caller speaks to an agent that can use 30 tools to update customer records. Each case has its own SQL database. Checks combine database evidence with a model judgment.",
+    "reality": "sim",
+    "reward": "mixed",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "audio",
+      "tool-calls"
+    ],
+    "scale": "160 cases, including 48 that span multiple calls.",
+    "hasHeldOutEval": false,
+    "benchmarkId": "crmvoicebench",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23753"
+    }
   }
 ]

@@ -35609,6 +35609,36 @@
     "added": "2026-12-10"
   },
   {
+    "id": "aub-wiki",
+    "name": "AUB-Wiki",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models decide whether an English question can refer to more than one thing. Wikidata supplies 2,158 ambiguous questions and 1,425 matched controls.",
+    "org": "Azza Jenane, Nassim Walha and Florian Buettner",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24203",
+      "leaderboard": "https://arxiv.org/html/2612.24203#A5.T14"
+    },
+    "access": "public",
+    "note": "The authors report releasing the benchmark and the generator. The paper gives the generation rules but no download link. The full-set ambiguity test uses five instruction-tuned models.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24203",
+      "https://arxiv.org/html/2612.24203"
+    ],
+    "added": "2026-12-16",
+    "aliases": [
+      "Ambiguity and Uncertainty Benchmarking Wiki"
+    ],
+    "metric": "Ambiguity detection AUROC"
+  },
+  {
     "id": "aucarena",
     "name": "AucArena",
     "category": "games-long-horizon",
@@ -43476,6 +43506,36 @@
       "https://arxiv.org/abs/2606.10061"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "benthic-vlbench",
+    "name": "Benthic-VLBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models identify habitats, label the seabed, locate animals and assess corals in underwater images. The six tasks use 38,146 images split by scene.",
+    "org": "The University of Queensland and CSIRO",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23650",
+      "repo": "https://github.com/bingqingzhang/BenthicSage",
+      "dataset": "https://huggingface.co/datasets/CSIRO-PhysicalAI/Benthic-VLBench",
+      "site": "https://bingqingzhang.github.io/BenthicSage/"
+    },
+    "access": "public",
+    "note": "The test set has 2,719 questions in 2,166 requests. The authors report separate measures for each task. Images keep their original licenses, and CoralVQA questions have a noncommercial license.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.23650",
+      "https://arxiv.org/html/2612.23650",
+      "https://raw.githubusercontent.com/bingqingzhang/BenthicSage/HEAD/README.md",
+      "https://bingqingzhang.github.io/BenthicSage/"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "bergen",
@@ -54495,6 +54555,34 @@
       "https://arxiv.org/abs/2502.14914"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "capabilitybench",
+    "name": "CapabilityBench",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "An agent works in a simulated apartment, house or office. People move objects between tasks. The agent must remember earlier observations and act when an event occurs.",
+    "org": "Moscow Independent Research Institute of Artificial Intelligence and CogAI Lab",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23203"
+    },
+    "access": "unknown",
+    "note": "The authors compare ten agent architectures and a privileged oracle. Each scene uses 22 of the 23 scenarios. The authors report scores separately for each scene.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Milestone score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23203"
+    ],
+    "added": "2026-12-16",
+    "envId": "livinggrid",
+    "gymScope": "built-on",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "caparena",
@@ -83550,6 +83638,34 @@
     "gymScope": "built-on"
   },
   {
+    "id": "crmvoicebench",
+    "name": "CRMVoiceBench",
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Voice agents handle sales and service requests across 212 calls in 160 cases. A simulated caller adapts to each response. The records persist across calls in the same case.",
+    "org": "Salesforce AI Research",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23753"
+    },
+    "access": "unknown",
+    "note": "The judge checks the conversation, final records and transaction history. The authors used different judge versions across runs. Four systems have separate runs for response times.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Task Success@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23753",
+      "https://arxiv.org/pdf/2612.23753#page=15"
+    ],
+    "added": "2026-12-16",
+    "envId": "crmvoicebench-env",
+    "gymScope": "eval-split"
+  },
+  {
     "id": "crochetbench",
     "name": "CrochetBench",
     "category": "multimodal-vision",
@@ -101694,6 +101810,37 @@
       "https://arxiv.org/abs/2602.15958"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "docsqa",
+    "name": "DocsQA",
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Three agents answer 467 developer questions from GitHub Discussions. They search 4,860 pages of documentation for GitHub, Prisma, Supabase and Tailwind CSS.",
+    "org": "Fangze Xu, Yukai Song and Siqi Qi",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23599",
+      "repo": "https://github.com/PowderXu/DocsQA",
+      "dataset": "https://github.com/PowderXu/docsqa-data",
+      "leaderboard": "https://arxiv.org/html/2612.23599#S4.T2"
+    },
+    "access": "public",
+    "note": "The authors used these questions during development. GPT-5.6 Luna answered and judged coverage of 1,926 requirements. All three paired intervals for coverage differences include zero.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.23599",
+      "https://arxiv.org/html/2612.23599",
+      "https://raw.githubusercontent.com/PowderXu/DocsQA/HEAD/README.md"
+    ],
+    "added": "2026-12-16",
+    "metric": "Weighted aspect coverage",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "doctorgym",
@@ -138353,6 +138500,35 @@
     "note": "Of the 8 published results in the Almanac, 2 lack a value for “Neg3 Knowledge Manipulation Relevancy”."
   },
   {
+    "id": "gazesafe",
+    "name": "GazeSafe",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Two to four robot arms help a simulated worker support a heavy load. Each policy runs with and without a camera that follows the worker’s gaze.",
+    "org": "University of Arkansas, University of Liverpool and University of Houston",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23479"
+    },
+    "access": "unknown",
+    "note": "The paper reports seven workspaces with 100 unseen trials each. Safe Success requires both task completion and zero safety violations.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23479#S3.SS1",
+      "https://arxiv.org/html/2612.23479#S3.T2",
+      "https://arxiv.org/html/2612.23479#S3.T3"
+    ],
+    "added": "2026-12-16",
+    "metric": "Safe Success",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
+  },
+  {
     "id": "gbaeval",
     "name": "GBAEval",
     "aliases": [
@@ -162737,6 +162913,33 @@
       "https://github.com/e-bug/iglue"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "ihcbench",
+    "name": "IHCBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models read pathology images, quantify staining and answer questions about diagnostic panels. IHCBench contains 33,173 questions in 38 groups, including ten text-only groups.",
+    "org": "Sichuan University, Wuhan University and China Medical University",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23946"
+    },
+    "access": "public",
+    "note": "The authors average the three parts equally. The parts use 33 accuracy measures. Five separate error measures do not enter the mean. IHCBench-Hard uses a subset.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23946#S7.p2.1",
+      "https://arxiv.org/html/2612.23946#A5.SS1.p2.1",
+      "https://arxiv.org/html/2612.23946#A5.T39"
+    ],
+    "added": "2026-12-16",
+    "metric": "Mean of three parts"
   },
   {
     "id": "iheval",
@@ -195429,6 +195632,37 @@
     "added": "2026-11-19"
   },
   {
+    "id": "long-horizon-dispute-resolution",
+    "name": "Long-Horizon Reasoning with Dispute Resolution",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models analyze employment disputes based on Ontario court cases. They receive either a timeline or a folder of evidence and explain how the dispute should end.",
+    "org": "Conflict Analytics Lab at Queen’s University and collaborators",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23283",
+      "repo": "https://github.com/Conflict-Analytics/long-horizon-dispute-resolution"
+    },
+    "access": "public",
+    "note": "The authors report results separately by legal issue, input format and tool setup. Sections 3.3 and 4 name different judge models. The paper reports no overall performance score.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.23283",
+      "https://arxiv.org/html/2612.23283",
+      "https://raw.githubusercontent.com/Conflict-Analytics/long-horizon-dispute-resolution/HEAD/README.md"
+    ],
+    "added": "2026-12-16",
+    "aliases": [
+      "Long Horizon Legal Reasoning",
+      "A Benchmark for Long-Horizon Reasoning with Dispute Resolution"
+    ]
+  },
+  {
     "id": "long-horizon-terminal-bench-lhtb",
     "name": "Long-Horizon-Terminal-Bench (LHTB)",
     "aliases": [
@@ -207535,6 +207769,32 @@
       "https://arxiv.org/abs/2510.01659"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "mdtbench",
+    "name": "MDTBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models select specialists, contribute to a multidisciplinary team discussion and document its decisions. The authors reconstructed discussions from 5,275 published case reports.",
+    "org": "University of Sydney, Royal Prince Alfred Hospital, University of Adelaide, Macquarie University and Gansu Wuwei Cancer Hospital",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23860"
+    },
+    "access": "unknown",
+    "note": "The authors tested specialist selection and documentation on up to 702 cases. They evaluated specialist contributions on 214 cases. Each task has its own ranking.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.23860#page=1",
+      "https://arxiv.org/pdf/2612.23860#page=43",
+      "https://arxiv.org/pdf/2612.23860#page=57"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "mdu-multilingual-documents",
@@ -250336,6 +250596,34 @@
       "https://omnimmi.github.io/"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "omnimrexam",
+    "name": "OmniMRExam",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models interpret several MRI sequences from the same examination. They answer visual questions and generate reports for 4,177 examinations covering 53 anatomical sites.",
+    "org": "Beihang University, National University of Singapore, Fudan University, JD Health and Yale University",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24124",
+      "repo": "https://github.com/Frankenstein2026/OmniMRExam"
+    },
+    "access": "unknown",
+    "note": "The authors report results separately for 4,000 closed questions, 3,500 open questions and 1,000 reports. Physicians reviewed questions generated from clinical reports.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24124#S3",
+      "https://arxiv.org/html/2612.24124#S5.T2",
+      "https://arxiv.org/html/2612.24124#S5.T3",
+      "https://arxiv.org/html/2612.24124#S5.T4"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "omniparsebench",
@@ -299874,7 +300162,7 @@
       "site": "https://safevla.org",
       "leaderboard": "https://safevla.org/leaderboard.html"
     },
-    "access": "unknown",
+    "access": "public",
     "note": "25 citations on arXiv/OpenAlex.",
     "unit": "%",
     "better": "lower",
@@ -313646,6 +313934,34 @@
     ]
   },
   {
+    "id": "skillskepticbench",
+    "name": "SkillSkepticBench",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "An agent gets the same instructions and skill file in two workspaces. A change in the data or runtime limits makes the skill unsuitable in one workspace.",
+    "org": "Haozhe Zhang, Zhen Long and Zining Yin",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23635",
+      "leaderboard": "https://arxiv.org/html/2612.23635#S6.T8"
+    },
+    "access": "private",
+    "note": "The authors built 35 task pairs. Study 3 tests seven setups on 25 unedited pairs after fixing the harness. They plan to release the tasks and code upon publication.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.23635",
+      "https://arxiv.org/html/2612.23635"
+    ],
+    "added": "2026-12-16",
+    "metric": "Study 3 combined strict pass rate",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "skillspan",
     "name": "SkillSpan",
     "category": "domain-legal-finance-medical",
@@ -314958,6 +315274,38 @@
     "added": "2026-11-19",
     "note": "On the main test set, MusicGen leads on text agreement for edit captions. SteerMusic leads on both measures of similarity to the target audio. These comparisons use the reported means. Several confidence intervals overlap.",
     "metric": "Text agreement and audio similarity"
+  },
+  {
+    "id": "smf-bench",
+    "name": "SMF-Bench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-other",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer 2,839 questions about sheet metal forming. Each question cites a page in one of 546 technical sources.",
+    "org": "Northwestern University",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23759",
+      "repo": "https://github.com/aiml-nu/SMF-Bench-dataset",
+      "leaderboard": "https://arxiv.org/html/2612.23759#A2.T1"
+    },
+    "access": "public",
+    "note": "Four scores use answer keys or numerical tolerances. Gemini 4 Argon grades explanations and answers without choices. The authors test five reading conditions and publish the scores separately.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.23759",
+      "https://arxiv.org/html/2612.23759",
+      "https://raw.githubusercontent.com/aiml-nu/SMF-Bench-dataset/HEAD/README.md"
+    ],
+    "added": "2026-12-16",
+    "aliases": [
+      "SMF-Bench v1.0"
+    ],
+    "metric": "Mean of six level scores"
   },
   {
     "id": "smile-video-laugh-reasoning",
@@ -333432,6 +333780,36 @@
       "https://github.com/facebookresearch/swe-sweep"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "swe-sweep-gui",
+    "name": "SWE-sweep-GUI",
+    "category": "computer-use-browser",
+    "subcategory": "computer-desktop",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents evaluate 110 Linux desktop applications. They receive an application and its manual. A judge compares their reports with 2,312 historical defects across four domains.",
+    "org": "THU, UIUC, NTU, HKUST, PKU and Einsia.AI",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23840",
+      "repo": "https://github.com/Einsia/SWE-sweep-GUI",
+      "dataset": "https://huggingface.co/datasets/Einsia/SWE-sweep-GUI"
+    },
+    "access": "public",
+    "note": "The authors ran 21 configurations of 11 models. Each run allowed six hours per application. The model and the command-line agent vary together in some comparisons.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Reference defects matched",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23840",
+      "https://github.com/Einsia/SWE-sweep-GUI"
+    ],
+    "added": "2026-12-16",
+    "envId": "swe-sweep-gui",
+    "gymScope": "eval-split"
   },
   {
     "id": "swe-time",
