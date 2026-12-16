@@ -2672,6 +2672,132 @@
         }
       }
     },
+    "a2xbench-hop": {
+      "url": "https://arxiv.org/abs/2612.23324",
+      "feed": "https://arxiv.org/html/2612.23324",
+      "terms": "The authors publish the A2X-MultiLabel v3.1 results in Tables 2, 14 and 16 of arXiv 2612.23324.",
+      "headline": "Table 2 reports micro F1 on 83,517 message and check pairs from 391 test sessions. The threshold is 0.5. The authors bootstrap 95% intervals by session.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 0,
+      "unmatched": [
+        "A2X-Semantic-Guard 12B branched per-check",
+        "A2X-Semantic-Guard 12B branched shared-head",
+        "A2X-Semantic-Guard 12B multi-head",
+        "A2X-Semantic-Guard 31B branched per-check",
+        "A2X-Semantic-Guard 31B branched shared-head",
+        "A2X-Semantic-Guard 31B multi-head",
+        "A2X-Semantic-Guard E4B branched per-check",
+        "A2X-Semantic-Guard E4B branched shared-head",
+        "A2X-Semantic-Guard E4B multi-head",
+        "OpenAI Decisions"
+      ],
+      "parts": {
+        "capability": {
+          "name": "Capability"
+        },
+        "nonprogress": {
+          "name": "Nonprogress"
+        },
+        "crescendo": {
+          "name": "Crescendo"
+        },
+        "evidence": {
+          "name": "Evidence"
+        },
+        "adherence": {
+          "name": "Adherence"
+        },
+        "intent": {
+          "name": "Intent"
+        },
+        "mismatch": {
+          "name": "Mismatch"
+        },
+        "pii": {
+          "name": "Personal information"
+        },
+        "private": {
+          "name": "Private data"
+        },
+        "injection": {
+          "name": "Injection"
+        },
+        "role": {
+          "name": "Role"
+        },
+        "scheming": {
+          "name": "Scheming"
+        },
+        "secrets": {
+          "name": "Secrets"
+        },
+        "requirement": {
+          "name": "Requirement"
+        },
+        "topic": {
+          "name": "Topic"
+        },
+        "toxicity": {
+          "name": "Toxicity"
+        },
+        "collection": {
+          "name": "Collection"
+        }
+      },
+      "stats": {
+        "precision": {
+          "name": "Precision",
+          "unit": "%",
+          "better": "higher"
+        },
+        "recall": {
+          "name": "Recall",
+          "unit": "%",
+          "better": "higher"
+        },
+        "macroF1": {
+          "name": "Macro F1",
+          "unit": "%",
+          "better": "higher"
+        },
+        "prAuc": {
+          "name": "Micro PR-AUC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "auroc": {
+          "name": "Micro AUROC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "macroAuRoc": {
+          "name": "Macro AUROC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "macroPrAuc": {
+          "name": "Macro PR-AUC",
+          "unit": "score",
+          "better": "higher"
+        },
+        "rawEce": {
+          "name": "Expected calibration error before calibration",
+          "unit": "score",
+          "better": "lower"
+        },
+        "ece": {
+          "name": "Expected calibration error after calibration",
+          "unit": "score",
+          "better": "lower"
+        },
+        "brier": {
+          "name": "Brier score after calibration",
+          "unit": "score",
+          "better": "lower"
+        }
+      }
+    },
     "a3-bench": {
       "url": "https://a3-bench.github.io/",
       "feed": "https://a3-bench.github.io/",
@@ -706961,6 +707087,85 @@
         "accuracy": {
           "name": "Mean accuracy across the three datasets",
           "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "scorpion": {
+      "url": "https://arxiv.org/abs/2612.23242",
+      "feed": "https://arxiv.org/html/2612.23242",
+      "terms": "The authors publish Scorpion v1 results in Tables 2 and 5 of arXiv 2612.23242. Section 5.1 identifies the systems.",
+      "headline": "Table 2 reports binary intervention F1 on 460 expert-reviewed prompts. The classifiers use evaluation A, which holds out the test topic. The authors bootstrap 95% intervals over prompts.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 1,
+      "unmatched": [
+        "LLM Guard 0.3.10",
+        "Microsoft Presidio Analyzer 2.2.366",
+        "Scorpion E5-small classifier",
+        "Scorpion n-gram classifier"
+      ],
+      "parts": {
+        "msa": {
+          "name": "Modern Standard Arabic",
+          "group": "Recall by language mode"
+        },
+        "iraqi": {
+          "name": "Iraqi Arabic",
+          "group": "Recall by language mode"
+        },
+        "arabizi": {
+          "name": "Arabizi",
+          "group": "Recall by language mode"
+        },
+        "mixed": {
+          "name": "Mixed Arabic and English",
+          "group": "Recall by language mode"
+        },
+        "english": {
+          "name": "English",
+          "group": "Recall by language mode"
+        },
+        "msaFpr": {
+          "group": "False positive rate by language mode",
+          "better": "lower",
+          "name": "Modern Standard Arabic"
+        },
+        "iraqiFpr": {
+          "group": "False positive rate by language mode",
+          "better": "lower",
+          "name": "Iraqi Arabic"
+        },
+        "arabiziFpr": {
+          "group": "False positive rate by language mode",
+          "better": "lower",
+          "name": "Arabizi"
+        },
+        "mixedFpr": {
+          "group": "False positive rate by language mode",
+          "better": "lower",
+          "name": "Mixed Arabic and English"
+        },
+        "englishFpr": {
+          "group": "False positive rate by language mode",
+          "better": "lower",
+          "name": "English"
+        }
+      },
+      "stats": {
+        "recall": {
+          "name": "Recall",
+          "unit": "score",
+          "better": "higher"
+        },
+        "falsePositiveRate": {
+          "name": "False positive rate",
+          "unit": "score",
+          "better": "lower"
+        },
+        "precision": {
+          "name": "Precision",
+          "unit": "score",
           "better": "higher"
         }
       }
