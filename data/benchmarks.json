@@ -40603,6 +40603,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "banglageo",
+    "name": "BanglaGeo",
+    "category": "multimodal-vision",
+    "subcategory": "vision-math",
+    "level": "school",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "BanglaGeo contains 9,693 Bangla geometry problems from school textbooks and exercises that the authors adapted. The VisGeo subset includes 1,114 problems with diagrams.",
+    "org": "Bangladesh University of Engineering and Technology, TU Dortmund University and Research Center Trustworthy Data Science and Security",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24448"
+    },
+    "access": "private",
+    "note": "The study samples 100 problems per text task and 87 diagram problems. Both reasoning prompts request answers in English. The authors plan to release the dataset after acceptance.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24448",
+      "https://arxiv.org/pdf/2612.24448"
+    ],
+    "added": "2026-12-16",
+    "aliases": [
+      "Beyond the Diagram: Probing VLMs on Bangla Geometry"
+    ]
+  },
+  {
     "id": "banglanlg",
     "name": "BanglaNLG",
     "category": "multilingual",
@@ -324054,6 +324082,36 @@
     "metric": "Completion under policy"
   },
   {
+    "id": "stabench",
+    "name": "STABench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict the full set of actions in the next segment of a surgical video. The test gives them eight frames and the history of four earlier segments.",
+    "org": "University of Edinburgh, University of Cambridge, University of Strathclyde and collaborators",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24762",
+      "repo": "https://github.com/vios-s/STABench"
+    },
+    "access": "public",
+    "note": "The authors report the two procedures separately. One has 4,193 examples and the other has 2,927. The repository includes annotations and scoring code. The two source datasets supply video frames under their own licenses.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24762",
+      "https://arxiv.org/html/2612.24762",
+      "https://raw.githubusercontent.com/vios-s/STABench/HEAD/README.md"
+    ],
+    "added": "2026-12-16",
+    "aliases": [
+      "Surgical Action Triplet Anticipation"
+    ]
+  },
+  {
     "id": "stabilitybench",
     "name": "StabilityBench",
     "aliases": [
@@ -338430,6 +338488,31 @@
       "https://www.kaggle.com/kernels/scriptcontent/355495419/download"
     ],
     "added": "2026-11-29"
+  },
+  {
+    "id": "tangram-dgu",
+    "name": "Tangram-DGU",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models arrange seven tangram pieces to make a shape, complete a design or repair a misplaced piece. Three more tasks test whether models can name and match the parts.",
+    "org": "University of Technology Sydney and Canva Research",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24433"
+    },
+    "access": "private",
+    "note": "The authors derive six tasks from KiloGram. They run six open models on all examples. GPT-5.6 Sol and Fable-5 use fixed samples of 1,000 per task. The authors offer the code and data on request pending acceptance.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24433",
+      "https://arxiv.org/html/2612.24433"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "taod2c-bench",
@@ -366846,6 +366929,42 @@
     "added": "2026-12-10"
   },
   {
+    "id": "video2reportbench",
+    "name": "Video2ReportBench",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents turn a collection of educational videos into an illustrated guide. They connect ideas across lessons and cite the original videos.",
+    "org": "Singapore Management University, The Chinese University of Hong Kong, Shenzhen, and Harbin Institute of Technology",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.21700",
+      "repo": "https://github.com/chrisx599/EVA",
+      "site": "https://liang-zhengyang.github.io/eva/",
+      "leaderboard": "https://arxiv.org/html/2612.21700#S5.SS2.SSS0.Px1.tab1"
+    },
+    "access": "unknown",
+    "note": "The study uses 50 of 240 collections. EVA uses one model for memory and writing. Three other systems search transcripts only. The authors share code and nine example lists. They do not specify how to access all 50 study collections.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.21700",
+      "https://arxiv.org/html/2612.21700",
+      "https://huggingface.co/papers/2612.21700",
+      "https://liang-zhengyang.github.io/eva/",
+      "https://raw.githubusercontent.com/chrisx599/EVA/HEAD/README.md",
+      "https://raw.githubusercontent.com/chrisx599/EVA/HEAD/docs/experiments/README.md",
+      "https://liang-zhengyang.github.io/eva/video-lists.html",
+      "https://liang-zhengyang.github.io/eva/assets/connecting-the-dots.pdf"
+    ],
+    "added": "2026-12-16",
+    "metric": "Reports published across 50 requests",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "video2robot-embodied",
     "name": "Video2Robot Embodied",
     "category": "robotics-embodied",
@@ -380033,6 +380152,36 @@
       "https://huggingface.co/nickprock/bert-italian-finetuned-ner/raw/main/README.md"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "wikipdf-vqa",
+    "name": "WikiPDF-VQA",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models answer 376 questions about tables in Wikipedia articles. Each article appears as a PDF with 11 versions per question. Edits test whether the model reports what the document shows.",
+    "org": "Amazon",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24622",
+      "repo": "https://github.com/kenanemirak/wikipdf-vqa",
+      "site": "https://kenanemirak.github.io/wikipdf-vqa/"
+    },
+    "access": "public",
+    "note": "The authors score random articles and popular articles separately. Each set has a mean for nine edits that excludes the original document and the blank cell. Rebuilding a PDF can change its text.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24622",
+      "https://arxiv.org/html/2612.24622",
+      "https://kenanemirak.github.io/wikipdf-vqa/",
+      "https://raw.githubusercontent.com/kenanemirak/wikipdf-vqa/HEAD/README.md",
+      "https://raw.githubusercontent.com/kenanemirak/wikipdf-vqa/HEAD/EVALUATION.md"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "wikispeedia",
