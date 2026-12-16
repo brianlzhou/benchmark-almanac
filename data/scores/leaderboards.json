@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-15",
+  "retrieved": "2026-12-16",
   "rowsIn": "data/scores/rows/<first character of the board id>.json",
   "boards": {
     "100-longbench": {
@@ -2928,7 +2928,7 @@
       "url": "https://www.kaggle.com/benchmarks/artificial-analysis/aa-lcr",
       "feed": "https://www.kaggle.com/api/v1/benchmarks/artificial-analysis/aa-lcr/leaderboard",
       "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply.",
-      "retrieved": "2026-12-15",
+      "retrieved": "2026-12-16",
       "rows": 18,
       "unmatched": [],
       "parts": {
@@ -113831,11 +113831,11 @@
       }
     },
     "chcatext": {
-      "url": "https://arxiv.org/html/2304.14662",
+      "url": "https://arxiv.org/abs/2304.14662",
       "feed": "https://arxiv.org/html/2304.14662",
       "terms": "Paper and license at https://arxiv.org/abs/2304.14662",
       "static": "paper",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-16",
       "rows": 0,
       "unmatched": [
         "RBT3",
@@ -296131,11 +296131,11 @@
       }
     },
     "gen-bench-dynamic-scheduling": {
-      "url": "https://arxiv.org/html/2508.01724",
+      "url": "https://arxiv.org/abs/2508.01724",
       "feed": "https://arxiv.org/html/2508.01724",
       "terms": "Paper and license at https://arxiv.org/abs/2508.01724",
       "static": "paper",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-16",
       "rows": 5,
       "unmatched": [
         "DAN",
@@ -632736,10 +632736,51 @@
       "url": "https://pretrainbench.org/",
       "feed": "https://pretrainbench.org/data/benchmarks-v3.json",
       "terms": "PreTrainBench publishes its run and benchmark JSON feeds publicly on pretrainbench.org and GitHub. Results are credited to PreTrainBench.",
-      "retrieved": "2026-12-15",
+      "retrieved": "2026-12-16",
       "rows": 10,
       "unmatched": [],
       "stats": {
+        "trainedParamsB": {
+          "name": "Mean trained model parameters",
+          "unit": "billions",
+          "note": "The size of the models the agent trained across scored standard seeds."
+        },
+        "tokensTrainedB": {
+          "name": "Mean tokens trained on",
+          "unit": "billions",
+          "note": "The number of tokens used for training across scored standard seeds."
+        },
+        "contaminationPct": {
+          "name": "Mean benchmark contamination",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of benchmark text found in the training data, averaged over scored seeds."
+        },
+        "gpuHours": {
+          "name": "Mean GPU budget",
+          "unit": "hours",
+          "note": "Allocated GPU hours per scored seed."
+        },
+        "testBpb": {
+          "name": "Test BPB (standard mix)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "testBpbUnweighted": {
+          "name": "Test BPB (unweighted)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "bestScore": {
+          "name": "Best seed score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "bestTestBpb": {
+          "name": "Best seed test BPB",
+          "unit": "score",
+          "better": "lower"
+        },
         "seed2Score": {
           "name": "Benchmark score (seed 2)",
           "unit": "%",
@@ -632757,6 +632798,11 @@
         },
         "seed2AgentUsd": {
           "name": "Agent inference cost (seed 2)",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "seed2ModelUsd": {
+          "name": "Model cost (seed 2)",
           "unit": "usd",
           "better": "lower"
         },
@@ -632801,6 +632847,11 @@
           "unit": "usd",
           "better": "lower"
         },
+        "seed3ModelUsd": {
+          "name": "Model cost (seed 3)",
+          "unit": "usd",
+          "better": "lower"
+        },
         "seed3FinalRunUsd": {
           "name": "Final training run cost (seed 3)",
           "unit": "usd",
@@ -632842,6 +632893,11 @@
           "unit": "usd",
           "better": "lower"
         },
+        "seed1ModelUsd": {
+          "name": "Model cost (seed 1)",
+          "unit": "usd",
+          "better": "lower"
+        },
         "seed1FinalRunUsd": {
           "name": "Final training run cost (seed 1)",
           "unit": "usd",
@@ -632862,47 +632918,6 @@
         "seed1TokensPreparedB": {
           "name": "Tokens prepared (seed 1)",
           "unit": "billions"
-        },
-        "trainedParamsB": {
-          "name": "Mean trained model parameters",
-          "unit": "billions",
-          "note": "The size of the models the agent trained across scored standard seeds."
-        },
-        "tokensTrainedB": {
-          "name": "Mean tokens trained on",
-          "unit": "billions",
-          "note": "The number of tokens used for training across scored standard seeds."
-        },
-        "contaminationPct": {
-          "name": "Mean benchmark contamination",
-          "unit": "%",
-          "better": "lower",
-          "note": "Share of benchmark text found in the training data, averaged over scored seeds."
-        },
-        "gpuHours": {
-          "name": "Mean GPU budget",
-          "unit": "hours",
-          "note": "Allocated GPU hours per scored seed."
-        },
-        "testBpb": {
-          "name": "Test BPB (standard mix)",
-          "unit": "score",
-          "better": "lower"
-        },
-        "testBpbUnweighted": {
-          "name": "Test BPB (unweighted)",
-          "unit": "score",
-          "better": "lower"
-        },
-        "bestScore": {
-          "name": "Best seed score",
-          "unit": "%",
-          "better": "higher"
-        },
-        "bestTestBpb": {
-          "name": "Best seed test BPB",
-          "unit": "score",
-          "better": "lower"
         }
       }
     },
