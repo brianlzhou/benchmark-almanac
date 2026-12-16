@@ -166,6 +166,14 @@ for (const [id, name, version] of [
     ['~gemma-4-31B-it-self-hosted', `task version ${version}`, 'Epoch'],
     ['gemma-4-31b-it', `self-hosted, task version ${version}`, 'Epoch']]);
 }
+for (const [entry, setting, harness] of [
+  ['openai-cua', 'Human-in-the-loop', 'OpenAI Operator'],
+  ['~Skyvern 2.0', 'Autonomous', 'Skyvern'],
+  ['~Skyvern 2.0 on Browserbase', 'Autonomous', 'Skyvern'],
+]) {
+  corrections.push(['webbench-halluminate', 'https://webbench.ai/assets/index-BZfRa_LN.js',
+    [entry, setting, null], [entry, setting, harness]]);
+}
 const correctedBoards = new Set(corrections.map(([id]) => id));
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {

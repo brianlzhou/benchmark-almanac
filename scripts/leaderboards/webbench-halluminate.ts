@@ -1,37 +1,49 @@
-// WebBench publishes overall success for autonomous and human-assisted agent configurations. Read and write scores remain metrics. Agent product names stay unlisted when the underlying model is unspecified.
+// WebBench has two task sets. Read the source's assignment to Autonomous or Copilot
+// independently of the participant name. The two sets cannot establish a product lift.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { jsLiteral } from '../lib/html.ts';
+import { check, checked, guard } from '../lib/boards/companion-paper.ts';
 
-const FEED = "https://webbench.ai/assets/index-BZfRa_LN.js";
+const FEED = 'https://webbench.ai/assets/index-BZfRa_LN.js';
+type Result = { id: string; model: string; organization: string; score: number; category: string; date: string };
+
+// Both reviewed arrays come from a content-addressed asset. A changed grouping needs review.
+export function parse(source: string) {
+  const groups = [...source.matchAll(/\b(nC|rC)=(\[\{id:.*?\}\])/g)];
+  check(groups.length === 2 && groups[0][1] === 'nC' && groups[1][1] === 'rC', 'WebBench arrays');
+  check(source.includes('l=s(nC),a=s(rC)') &&
+    source.includes('o==="main"?w.jsx(pf,{data:l}):w.jsx(pf,{data:a})'), 'WebBench tab mapping');
+  const rows: LeaderboardRow[] = [];
+  for (const [i, match] of groups.entries()) {
+    const block = match[2];
+    guard('WebBench ' + match[1], block, i === 0
+      ? 'cccd8a818118256cd8466a71dd10e555f5ce9c74edb008feafdf8cf7956e5499'
+      : 'f32504ed7de2cb532decd0cfdf4353928bbb126000080effe476cef0823d995f');
+    const results = jsLiteral<Result[]>(block.replace(/!0/g, 'true').replace(/!1/g, 'false'), 0);
+    const setting = i === 0 ? 'Autonomous' : 'Human-in-the-loop';
+    for (const overall of results.filter(r => r.category === 'overall')) {
+      const { model, score, date } = overall;
+      const detail = results.filter(r => r.model === model && r.category !== 'overall');
+      const metrics = Object.fromEntries(detail.map(r => [r.category, r.score]));
+      check(detail.length === 2 && Number.isFinite(metrics.read) && Number.isFinite(metrics.write), 'WebBench task types');
+      const harness = model === 'OpenAI Operator' ? 'OpenAI Operator'
+        : model === 'Skyvern 2.0' || model === 'Skyvern 2.0 on Browserbase' ? 'Skyvern' : undefined;
+      rows.push({ model, score, date, setting, harness, metrics });
+    }
+  }
+  return checked(rows, 8);
+}
 const board: Leaderboard = {
-  benchmark: "webbench-halluminate",
+  benchmark: 'webbench-halluminate',
   parts: {
     read: { name: 'Read', group: 'Task type' },
     write: { name: 'Write', group: 'Task type' },
   },
-  url: "https://webbench.ai/assets/index-BZfRa_LN.js",
+  url: FEED,
   feed: FEED,
-  terms: "The public source permits automated reading under robots.txt, subject to its license and attribution requirements.",
-  async fetch(): Promise<LeaderboardRow[]> {
-    const rows: LeaderboardRow[] = await (async (): Promise<LeaderboardRow[]> => {
-
-const s=await fetchText(FEED);const objects=[...s.matchAll(/\{id:"[^"]+",model:"[^"]+",organization:"[^"]+",score:[^{}]+?\}/g)].map(m=>jsLiteral(m[0].replace(/!0/g,'true').replace(/!1/g,'false'),0) as any);
-const unique=[...new Map(objects.map(r=>[r.id,r])).values()];
-return unique.filter(r=>r.category==='overall').map(r=>({model:r.model,score:r.score,date:r.date,setting:/Convergence|Rtrvr|Operator/.test(r.model)?'Human-in-the-loop':'Autonomous',metrics:Object.fromEntries(unique.filter(x=>x.model===r.model&&x.category!=='overall').map(x=>[x.category,x.score]))}));
-
-    })();
-    if (!rows.length) throw new Error('No whole-benchmark scores found');
-    const seen = new Set<string>();
-    for (const r of rows) {
-      if (!r.model || !Number.isFinite(r.score)) throw new Error('Invalid model or score');
-      if (r.score < 0 || r.score > 100) throw new Error('Score outside percent range');
-      if (/^(?:gpt[- ]?4o|gpt[- ]?4(?:[- ]turbo)?|gemini[- ]?1[.]5[- ]?(?:pro|flash)|gemini[- ]?2[.]5[- ]?pro|claude[- ]?3[.]5[- ]?sonnet|deepseek[- ]?(?:v3|r1))$/i.test(r.model)) r.model += ' (snapshot unspecified)';
-      const key = JSON.stringify([r.model, r.setting, r.harness]);
-      if (seen.has(key)) throw new Error('Duplicate model configuration: ' + key);
-      seen.add(key);
-    }
-    return rows;
-  },
+  terms: 'The public source permits automated reading under robots.txt, subject to its license and attribution requirements.',
+  headline: 'WebBench reports separate success rates for the Autonomous and Copilot task sets. The Copilot runs include human assistance.',
+  async fetch() { return parse(await fetchText(FEED)); },
 };
 export default board;

@@ -366,6 +366,8 @@ export function computeProductVsApiLifts(input: ProductEvalInput): ProductVsApiL
   for (const [, { score: ps, product }] of prodBest) {
     const raw = rawBest.get(`${ps.benchmark}||${ps.model}`);
     if (!raw) continue;
+    // WebBench uses separate Autonomous and Copilot tasks. Human help changes the test.
+    if (ps.benchmark === 'webbench-halluminate' && ps.setting !== raw.setting) continue;
     const b = benchById.get(ps.benchmark)!;
     const m = modelById.get(ps.model);
     const unit = b.unit ?? '%';
