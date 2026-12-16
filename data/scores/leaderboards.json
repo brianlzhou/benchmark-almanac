@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-15",
+  "retrieved": "2026-12-16",
   "rowsIn": "data/scores/rows/<first character of the board id>.json",
   "boards": {
     "100-longbench": {
@@ -215204,6 +215204,166 @@
         }
       }
     },
+    "dubovsky-bungalow": {
+      "url": "https://dubovskylabs.com/bungalow-benchmark/",
+      "feed": "https://dubovskylabs.com/data/bungalow-benchmark.json",
+      "terms": "Dubovsky Labs links this public JSON from its Bungalow results page.",
+      "headline": "Marek Dubovsky ranks the final renders by visual quality. First place is best. The separate GPT-6 Astra High refinement has no rank.",
+      "retrieved": "2026-12-16",
+      "rows": 2,
+      "unmatched": [],
+      "stats": {
+        "followUpRecords": {
+          "name": "Published follow-up records",
+          "unit": "count",
+          "note": "Both ranked results used multiple prompts. A zero means that the author published no individual follow-up records."
+        },
+        "preview": {
+          "name": "Working 3D preview",
+          "unit": "count",
+          "note": "We encode “Working 3D preview” as 1. The preview does not determine rank."
+        },
+        "blendBytes": {
+          "name": "Original Blender file size in bytes",
+          "unit": "count"
+        }
+      }
+    },
+    "dubovsky-open-world": {
+      "url": "https://dubovskylabs.com/gta-benchmark/",
+      "feed": "https://dubovskylabs.com/data/gta-benchmark.json",
+      "terms": "Dubovsky Labs links this public JSON from its Open-world results page.",
+      "headline": "Marek Dubovsky ranks the final games by how well they meet the brief, playability and bugs. First place is best. The author allows follow-up prompts.",
+      "retrieved": "2026-12-16",
+      "rows": 23,
+      "unmatched": [
+        "Qwen 3.6 27B ThinkingCap"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "playable": {
+          "name": "Playable",
+          "unit": "count",
+          "better": "higher",
+          "note": "We encode the author’s “Playable” as 1 and “Unplayable” as 0."
+        },
+        "followUpRecords": {
+          "name": "Published follow-up records",
+          "unit": "count",
+          "note": "An entry can group several messages. Zero means no records appear under the result."
+        },
+        "corrections": {
+          "name": "Corrections in the notes",
+          "unit": "count",
+          "note": "The author can describe corrections even when the page lists no individual follow-up records."
+        },
+        "userPrompts": {
+          "name": "User prompts including the first",
+          "unit": "count"
+        },
+        "messages": {
+          "name": "Messages including administration",
+          "unit": "count"
+        },
+        "changeRequests": {
+          "name": "Follow-ups requesting changes",
+          "unit": "count"
+        },
+        "reportCount": {
+          "name": "Follow-ups in the report",
+          "unit": "count",
+          "note": "The DeepSeek report gives 25. The published notes contain 26 records."
+        },
+        "compactions": {
+          "name": "Context compactions",
+          "unit": "count"
+        },
+        "firstSeconds": {
+          "name": "Time after the first prompt",
+          "unit": "seconds",
+          "note": "The Gemini 4 Neon time excludes the browser wait."
+        },
+        "approxFirst": {
+          "name": "Approximate time after the first prompt",
+          "unit": "seconds"
+        },
+        "firstActive": {
+          "name": "Active time after the first prompt",
+          "unit": "seconds"
+        },
+        "activeSeconds": {
+          "name": "Active project time",
+          "unit": "seconds",
+          "note": "Includes the original run and follow-up work. GPT-6.3 Astra excludes report preparation."
+        },
+        "elapsedSeconds": {
+          "name": "Elapsed project time",
+          "unit": "seconds"
+        },
+        "phaseActive": {
+          "name": "Initial phase active time",
+          "unit": "seconds",
+          "note": "The author includes follow-up work on Claude Fable 5.2."
+        },
+        "phaseElapsed": {
+          "name": "Initial phase elapsed time",
+          "unit": "seconds",
+          "note": "The author includes follow-up work on Claude Fable 5.2."
+        },
+        "reportedSeconds": {
+          "name": "Time with unspecified scope",
+          "unit": "seconds"
+        },
+        "firstCost": {
+          "name": "Estimated first output cost",
+          "unit": "usd"
+        },
+        "projectCost": {
+          "name": "Estimated project API cost",
+          "unit": "usd",
+          "note": "Gemini covers the main model only. GPT-6.3 Astra excludes report preparation."
+        },
+        "reportedCost": {
+          "name": "Other reported cost",
+          "unit": "usd",
+          "note": "The author does not give a consistent scope for these figures."
+        },
+        "costMin": {
+          "name": "Project cost estimate, low",
+          "unit": "usd"
+        },
+        "costMax": {
+          "name": "Project cost estimate, high",
+          "unit": "usd"
+        },
+        "totalTokens": {
+          "name": "Tokens processed during development",
+          "unit": "tokens"
+        },
+        "tokensMin": {
+          "name": "Processed token estimate, low",
+          "unit": "tokens"
+        },
+        "tokensMax": {
+          "name": "Processed token estimate, high",
+          "unit": "tokens"
+        },
+        "context": {
+          "name": "Reported context size",
+          "unit": "tokens"
+        },
+        "weightGB": {
+          "name": "Reference weight size",
+          "unit": "gb",
+          "note": "The author reports reference artifacts and estimates separately from total memory use."
+        },
+        "contextGB": {
+          "name": "Cache or state at 100K tokens",
+          "unit": "gb",
+          "note": "The author estimates memory for one sequence in the reference runtime."
+        }
+      }
+    },
     "duc-2004": {
       "url": "https://github.com/sebastianruder/NLP-progress",
       "feed": "https://raw.githubusercontent.com/sebastianruder/NLP-progress/master/english/summarization.md",
@@ -223300,9 +223460,9 @@
       "url": "https://www.kaggle.com/benchmarks/briankam1001/efm-aec-bim-engineering-audit",
       "feed": "https://www.kaggle.com/api/v1/benchmarks/briankam1001/efm-aec-bim-engineering-audit/leaderboard",
       "terms": "Kaggle's documented public leaderboard download endpoint; Kaggle's terms of use apply.",
-      "headline": "The score covers the three Kaggle tasks at 2,048 pixels and requires a numeric result for each task.",
-      "retrieved": "2026-12-15",
-      "rows": 12,
+      "headline": "Kaggle averages four scores. Retrofit design gets one score for the final answer and one for intermediate work. Each entry needs all four numeric results.",
+      "retrieved": "2026-12-16",
+      "rows": 13,
       "unmatched": [],
       "parts": {
         "permit": {
@@ -223310,7 +223470,11 @@
           "group": "Task"
         },
         "retrofit": {
-          "name": "Retrofit design",
+          "name": "Retrofit design · final answer",
+          "group": "Task"
+        },
+        "intermediate": {
+          "name": "Retrofit design · intermediate credit",
           "group": "Task"
         },
         "plan": {
