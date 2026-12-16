@@ -177,6 +177,13 @@ for (const [entry, setting, harness] of [
   corrections.push(['webbench-halluminate', 'https://webbench.ai/assets/index-BZfRa_LN.js',
     [entry, setting, null], [entry, setting, harness]]);
 }
+// The same JEV observations now identify the NVFP4 precision from the source model URL.
+// The BF16 checkpoint has no predecessor. Both boards must retain their own score field.
+for (const [id, field] of [['decision-index', 'balanced_skill'], ['decision-index-v0-3', 'public_skill']]) {
+  corrections.push([id,
+    'https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json (scores.' + field + ')',
+    ['~Nemotron-3.5-Decision-8B', null, null], ['nemotron-3-5-decision-8b', 'NVFP4', null]]);
+}
 const correctedBoards = new Set(corrections.map(([id]) => id));
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {

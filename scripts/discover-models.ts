@@ -15,7 +15,7 @@ import { readScores } from './lib/scores.ts';
 import { FROM, TODAY, makeReader } from './lib/discover/core.ts';
 import { HF_ORGS } from './lib/discover/labs.ts';
 import { makeResolver } from './lib/models.ts';
-import { hfLabs, hfTrending, ainewsModels, blueskyModels, labSites, boardNames, modelKey, modelScore, type ModelFind, type ModelReader, type Found, type ModelSource } from './lib/discover/models.ts';
+import { hfLabs, hfTrending, ainewsModels, blueskyModels, labSites, boardNames, modelKey, modelScore, newsLabelOnly, type ModelFind, type ModelReader, type Found, type ModelSource } from './lib/discover/models.ts';
 
 interface Store {
   updated: string | null;
@@ -126,7 +126,7 @@ for (const [id, spec] of Object.entries(READERS)) {
 }
 
 const items = [...finds.values()]
-  .filter((f) => !dismissed.has(f.key) && !known(f.name) && f.last >= daysAgo(21))
+  .filter((f) => !dismissed.has(f.key) && !newsLabelOnly(f) && !known(f.name) && f.last >= daysAgo(21))
   .map((f) => ((f.score = modelScore(f)), f))
   .filter((f) => f.score >= 3)
   .sort((a, b) => b.score - a.score || b.last.localeCompare(a.last) || a.name.localeCompare(b.name));

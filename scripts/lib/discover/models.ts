@@ -133,6 +133,14 @@ const MODEL_NAME = /\b([A-Z][\w.+’'-]*(?:[ ](?:[A-Z][\w.+-]*|v?\d[\w.+-]*)){0,
 const NOT_NAME = /^(?:The|This|That|These|Those|Our|We|In|On|At|For|With|And|But|Today|Yesterday|A|An|It|Its|They|Their|Section|Table|Figure|Fig|Import AI|Part|Episode|Issue|Day|Week|Version|Series|Round|Season|Phase|Step|Level|Top|CVE|ISO|COVID|Python|Windows|iOS|Android|macOS)\b|^(?:NVIDIA |AMD |Google )?(?:[HB]\d{3}|GB\d{3}|MI\d{3}[A-Z]?|A100|TPU ?v?\d+\w*|Blackwell|Hopper|Rubin)\b|^(?:Q[1-4]|FY)\d*\b/;
 // labels that carry a number but name no model: sizes ("A52B"), quantizations ("IQ2_XXS", "GB 4-bit") and licenses
 const LABEL = /^(?:A?\d+(?:\.\d+)?[BKMT]|I?Q\d\w*)$|\d-bit\b|^(?:Apache|CC[- ]BY|GPL|LGPL|AGPL|BSD|MPL)\b/;
+// Release announcements can name a license or a benchmark alongside the model.
+// Exact phrases leave other video models, editions and license-like names alone.
+const NON_MODEL_PHRASES = new Set(['Open-source Apache 2.0', 'OpenMDW 1.1', 'AA-Video-T2V v2.1', 'AA-Video-I2V v2.1']);
+
+/** Retire old news-only mentions too. Independent evidence still warrants review. */
+export const newsLabelOnly = ({ name, sources }: Pick<ModelFind, 'name' | 'sources'>) =>
+  NON_MODEL_PHRASES.has(name) && sources.length > 0 && sources.every((s) => s.kind === 'ainews');
+
 const LEAD_VERB = /^(?:Introducing|Releasing|Announcing|Launching|Meet|New|Open-sourcing)\s+/;
 
 // the maker in press wording: "Google DeepMind introduced Genie 4", "MiniMaxAI released MiniMax-M3.1-Flash"
@@ -163,7 +171,7 @@ export function modelMentions(text: string): Mention[] {
         .replace(/[.,:;!?-]+$/, '')
         .trim();
       if (!/\d/.test(n) || /^\d/.test(n) || n.length < 3 || n.length > 40) continue;
-      if (NOT_NAME.test(n) || LABEL.test(n) || isRepack(n) || names(n).length) continue;
+      if (NOT_NAME.test(n) || LABEL.test(n) || NON_MODEL_PHRASES.has(n) || isRepack(n) || names(n).length) continue;
       if (!out.has(n)) out.set(n, { name: n, org: org ?? maker(sentence, n) });
     }
   }

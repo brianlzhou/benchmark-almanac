@@ -1,7 +1,7 @@
 // Tests for the model discovery helpers: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { modelMentions, modelNames, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, pageTitles, postsOf, type ModelFind } from './models.ts';
+import { modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, pageTitles, postsOf, type ModelFind } from './models.ts';
 
 test("a lab's launch post names its model", () => {
   const lead = 'Today we are introducing our second model generation with Inkling 2 Small. It is a Mixture-of-Experts model with 594B total parameters.';
@@ -91,4 +91,24 @@ test("a feed's own words stand in for a page that refuses scripts", () => {
   assert.equal(post.url, 'https://openai.com/index/introducing-gpt-6-3-astra');
   assert.equal(post.date, '2026-12-11');
   assert.deepEqual(launchedModels(pageTitles('', post.title), `${post.title}. ${post.summary}`), ['GPT-6.3 Astra']);
+});
+
+test('licenses and versioned AA video boards in release prose leave the actual models', () => {
+  assert.deepEqual(modelNames('They released Sky 2, a video model, under OpenMDW 1.1.'), ['Sky 2']);
+  assert.deepEqual(modelNames('Open-source Apache 2.0 release of Sakana Code and the Fugu Max v2 multi-model orchestration router.'), ['Fugu Max v2']);
+  assert.deepEqual(modelNames('The lab released PixVerse V7, a model ranked on AA-Video-T2V v2.1 and AA-Video-I2V v2.1.'), ['PixVerse V7']);
+  assert.deepEqual(modelNames('They released AA-VideoGen v2.1, a video model.'), ['AA-VideoGen v2.1']);
+  assert.deepEqual(modelNames('They released OpenMDW-8B, a model.'), ['OpenMDW-8B']);
+});
+
+test('only exact phrases backed solely by AINews retire from the existing queue', () => {
+  const article = { kind: 'ainews' as const, source: 'AINews', url: 'https://latent.space/news/' };
+  const board = { kind: 'boards' as const, source: 'Leaderboard', url: '/benchmarks/some-board/' };
+  for (const name of ['Open-source Apache 2.0', 'OpenMDW 1.1', 'AA-Video-T2V v2.1', 'AA-Video-I2V v2.1']) {
+    assert.equal(newsLabelOnly({ name, sources: [article] }), true);
+    assert.equal(newsLabelOnly({ name, sources: [article, board] }), false);
+    assert.equal(newsLabelOnly({ name, sources: [] }), false);
+    assert.equal(newsLabelOnly({ name: name + ' Preview', sources: [article] }), false);
+  }
+  assert.equal(newsLabelOnly({ name: 'AA-Video-I2V v2.2', sources: [article] }), false);
 });

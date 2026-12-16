@@ -2,14 +2,14 @@
 // Reads scores.public_skill (matching v03.pub) from data/index.json on the makers' static Hugging Face Space,
 // keeping the five public area skill scores in parts and technique rows attributed via harness as in decision-index.ts.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { decisionCheckpoint, type DecisionEntry } from '../lib/boards/jev-decision.ts';
 import { fetchJson } from '../lib/util.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 
 const FEED = 'https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json';
 
-interface Entry {
-  name: string;
-  meta?: { kind?: string; served_params?: number };
+interface Entry extends DecisionEntry {
+  meta?: DecisionEntry['meta'] & { served_params?: number };
   scores?: { public_skill?: number };
   v03?: { pub?: number };
   categories?: { id: string; skill?: number }[];
@@ -35,9 +35,11 @@ const board: Leaderboard = {
     const data = await fetchJson<{ models: Entry[] }>(FEED);
     if (!Array.isArray(data?.models)) throw new Error('Decision Index v0.3 models missing');
     const rows: LeaderboardRow[] = [];
+    const precisions = new Set<string>();
     for (const m of data.models) {
       const score = m.scores?.public_skill ?? m.v03?.pub;
       if (!m.name || typeof score !== 'number' || !Number.isFinite(score)) continue;
+      const checkpoint = decisionCheckpoint(m, precisions);
       const metrics: Record<string, number> = {};
       if (typeof m.latency?.median === 'number' && m.latency.median > 0) metrics.latency = m.latency.median / 1000;
       if (typeof m.calibration?.ece === 'number') metrics.ece = Number((m.calibration.ece * 100).toFixed(4));
@@ -60,7 +62,7 @@ const board: Leaderboard = {
         });
       } else {
         rows.push({
-          model: m.name.trim(),
+          ...(checkpoint ?? { model: m.name.trim() }),
           score,
           ...(params === undefined ? {} : { params }),
           metrics,

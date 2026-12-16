@@ -93157,7 +93157,7 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "prediction",
-    "description": "Decision models read a state and a typed question and return a decision. The index weights private same-skill sets and new-domain sets, equated on 21 base models.",
+    "description": "Models assign probabilities to the options for each question. The Full score weights private tests of familiar skills at 60% and private tests in new domains at 40%.",
     "org": "Hugging Face community (apolinario, multimodalart)",
     "released": "2026-09",
     "links": {
@@ -93168,15 +93168,19 @@
       "leaderboard": "https://huggingface.co/spaces/multimodalart/jev-decision-index"
     },
     "access": "public+private-holdout",
-    "note": "Tracks reproductions of TypeSafe's Jev decision model. Version 0.4.1 board lists 248 entries. A separate vision board exists.",
+    "note": "The maintainers calibrate both private scores against base models on the public scale. They report the public index separately. A separate board covers vision.",
     "unit": "index",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/datasets/multimodalart/decision-index-leaderboard",
-      "https://huggingface.co/spaces/multimodalart/jev-decision-index"
+      "https://huggingface.co/spaces/multimodalart/jev-decision-index",
+      "https://github.com/apolinario/decision-index",
+      "https://huggingface.co/spaces/multimodalart/jev-decision-index/blob/bc93d1d519daa7151ea620382197a748a0c63481/data/index.json"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "metric": "Full score",
+    "version": "0.4.1"
   },
   {
     "id": "decision-index-v0-3",
@@ -93190,25 +93194,31 @@
     "level": "university",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Decision models return probabilities over labeled options in public tasks covering knowledge, language, retrieval, tools, and arts. A chance-corrected weighted aggregate combines the task scores.",
-    "org": "Hugging Face Decision Index community",
+    "description": "The public index combines 37 benchmarks across five areas. It adjusts scores for chance and counts unanswered requests as wrong.",
+    "org": "Hugging Face community (apolinario, multimodalart)",
     "released": "2026-10",
     "links": {
       "paper": "https://multimodalart-jev-decision-index.static.hf.space/methodology.html#v03",
       "repo": "https://github.com/apolinario/decision-index",
-      "site": "https://huggingface.co/ibm-granite/granite-switch-4.1-30b"
+      "site": "https://huggingface.co/spaces/multimodalart/jev-decision-index",
+      "leaderboard": "https://huggingface.co/spaces/multimodalart/jev-decision-index",
+      "dataset": "https://huggingface.co/datasets/multimodalart/decision-index-leaderboard"
     },
     "access": "public",
-    "note": "This is the public v0.3 component. The full Decision Index uses separate private tests, so its scores are not interchangeable. RouterBench and SGD appear as diagnostics but do not count toward this aggregate. Release month remains unconfirmed.",
+    "note": "The public suite uses 501 text-only multiple-choice questions from Humanity’s Last Exam. Five other tests have diagnostic results only. They are ARC-Easy, ARC-Challenge, MMLU, RouterBench and SGD.",
     "unit": "index",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/ibm-granite/granite-switch-4.1-30b",
       "https://huggingface.co/ibm-granite/granite-switch-4.1-8b",
-      "https://github.com/apolinario/decision-index"
+      "https://github.com/apolinario/decision-index",
+      "https://github.com/apolinario/decision-index/commit/62d2f51de34a2de64906345b6bc3e98e27ff55c7",
+      "https://huggingface.co/spaces/multimodalart/jev-decision-index/blob/bc93d1d519daa7151ea620382197a748a0c63481/data/index.json"
     ],
-    "added": "2026-11-15"
+    "added": "2026-11-15",
+    "metric": "Public index",
+    "version": "0.3"
   },
   {
     "id": "decision-index-vision",
@@ -155353,7 +155363,7 @@
     "level": "everyday",
     "scoring": "preference",
     "format": "open-ended",
-    "description": "Video and image generation models produce clips from shared prompts and compete in blind human pairwise voting. Scored by Elo rating.",
+    "description": "Voters compare anonymous video clips made from the same prompt. Higgsfield uses their choices to calculate Elo ratings.",
     "org": "Higgsfield AI",
     "released": "2026-12",
     "links": {
@@ -155361,15 +155371,17 @@
       "leaderboard": "https://higgsfield.ai/arena"
     },
     "access": "public",
-    "note": "Live human-preference arena ranking frontier text-to-video, image-to-video, and image generation models.",
+    "note": "The Almanac reads the video ranking. Higgsfield quotes generation prices in credits. The resolution and clip duration can differ between models.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://higgsfield.ai/arena",
-      "https://news.smol.ai/issues/26-12-08-google-deepmind-nano-banana-3/"
+      "https://news.smol.ai/issues/26-12-08-google-deepmind-nano-banana-3/",
+      "https://fnf-api-gw.higgsfield.ai/fnf-arena/leaderboard?category=video"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Human preference Elo"
   },
   {
     "id": "high-stakes-factuality-openai",

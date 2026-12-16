@@ -9,13 +9,13 @@
 // is kept as metrics.latency in seconds, for the board's "Median latency vs Decision Index" chart, and its
 // calibration.ece (expected calibration error) as metrics.ece in points, as the calibration chart shows it.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { decisionCheckpoint, type DecisionEntry } from '../lib/boards/jev-decision.ts';
 import { fetchJson } from '../lib/util.ts';
 
 const FEED = 'https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json';
 
-interface Entry {
-  name: string;
-  meta?: { kind?: string; served_params?: number; params_estimated?: boolean; params_from_name?: boolean; trained_bytes?: number };
+interface Entry extends DecisionEntry {
+  meta?: DecisionEntry['meta'] & { served_params?: number; params_estimated?: boolean; params_from_name?: boolean; trained_bytes?: number };
   completed?: number;
   coverage?: number;
   pending?: number;
@@ -114,9 +114,11 @@ const board: Leaderboard = {
     const { models, benchmarks } = await fetchJson<{ models: Entry[]; benchmarks: Record<string, { short: string }> }>(FEED);
     const skipMetric = /^(?:index:rank_|index:parts:public$|area:[^:]+:(?:n|pending)$|benchmarks:[^:]+:random$|results:[^:]+:(?:answered|errors|jev|requests|unsupported|wrong_rows)$)/;
     const rows: LeaderboardRow[] = [];
+    const precisions = new Set<string>();
     for (const m of models) {
       const score = m.scores?.balanced_skill;
       if (!m.name || typeof score !== 'number') continue;
+      const checkpoint = decisionCheckpoint(m, precisions);
       const metrics: Record<string, number> = {};
       if (typeof m.latency?.median === 'number' && m.latency.median > 0) metrics.latency = m.latency.median / 1000;
       if (typeof m.calibration?.ece === 'number') metrics.ece = m.calibration.ece * 100;
@@ -141,7 +143,7 @@ const board: Leaderboard = {
       // "Decider chat · Gemma-4-31B": an inference technique run on a stock model, kept like a harness
       const parts = m.meta?.kind === 'inference technique' ? m.name.split(' · ') : [];
       if (parts.length === 2) rows.push({ model: parts[1].replace(/\s*\([^)]*\)$/, '').trim(), harness: parts[0].trim(), score, ...extra });
-      else rows.push({ model: m.name.trim(), score, ...extra });
+      else rows.push({ ...(checkpoint ?? { model: m.name.trim() }), score, ...extra });
     }
     if (!rows.length) throw new Error('no scored models in the Decision Index');
     return rows;
