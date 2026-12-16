@@ -33,6 +33,7 @@ const board: Leaderboard = {
     const pdf = await pdfText(feed);
     const bleu = panel(pdf,'Figure 3: Context-aware MT performance');
     const chrf = panel(pdf,'Figure C.3: chrF++ scores');
+    if (bleu.size !== 24 || chrf.size !== 24) throw new Error('Alexandria heatmap configurations changed');
     const parts: Record<string,BoardPart> = {};
     const rows = [...bleu].map(([label,scores])=>{
       const metrics = {...scores};
@@ -45,8 +46,10 @@ const board: Leaderboard = {
         metrics['chrF++ '+key] = other[key];
       }
       const [model,thinking] = label.split('_');
+      // Only the calculated mean uses the historical two decimals. Keep every printed heatmap value.
+      const mean = Object.values(scores).reduce((a,b)=>a+b,0) / 26;
       return {model,setting:'Context-aware'+(thinking?', thinking '+thinking:''),metrics,
-        score:Object.values(scores).reduce((a,b)=>a+b,0)/26};
+        score:Math.round(mean * 100) / 100};
     });
     board.parts = parts;
     return checked(rows,24);

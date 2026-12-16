@@ -1,7 +1,60 @@
-import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText, parseHtmlTables, num } from '../lib/boards/np-cr-tables.ts';
+import type { Leaderboard, LeaderboardRow, BoardStat } from './types.ts';
+import { fetchText, parseHtmlTables } from '../lib/boards/np-cr-tables.ts';
 
 const URL = 'https://3d-grand.github.io';
+const splits = ['random', 'popular', 'adversarial'] as const;
+const header = ['3D-POPE', 'Model', 'Precision', 'Recall', 'F1 Score', 'Accuracy', 'Yes (%)'];
+const stats: Record<string, BoardStat> = {
+  meanF1: { name: 'Mean F1 score across splits', unit: '%', better: 'higher' },
+};
+for (const split of splits) {
+  const name = split[0].toUpperCase() + split.slice(1);
+  stats[split + 'Precision'] = { name: name + ' split precision', unit: '%', better: 'higher' };
+  stats[split + 'Recall'] = { name: name + ' split recall', unit: '%', better: 'higher' };
+  stats[split + 'F1'] = { name: name + ' split F1', unit: '%', better: 'higher' };
+  stats[split + 'Yes'] = { name: name + ' split yes rate', unit: '%' };
+}
+
+export function popeRows(html: string): LeaderboardRow[] {
+  // Dataset and its row spans appear in HTML comments on the published page.
+  const visible = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  const matches = parseHtmlTables(visible).filter((t) => t[0]?.[0] === '3D-POPE');
+  if (matches.length !== 1 || JSON.stringify(matches[0][0]) !== JSON.stringify(header))
+    throw new Error('3d-pope: check the visible table and its columns');
+
+  const metricsByModel = new Map<string, Record<string, number>>();
+  const seen = new Set<string>();
+  let split: typeof splits[number] | undefined;
+  for (const row of matches[0].slice(1)) {
+    if (row.length === 7) {
+      split = splits.find((key) => row[0].toLowerCase() === key);
+      if (!split || seen.has(split)) throw new Error('3d-pope: missing or duplicate split');
+      seen.add(split);
+    }
+    if (!split || (row.length !== 6 && row.length !== 7)) throw new Error('3d-pope: unexpected row');
+    const [label, ...cells] = row.slice(-6);
+    if (label === 'Random Baseline') continue;
+    const model = label === 'Ours zero-shot (Grounding)' ? '3D-GRAND (zero-shot Grounding)' : label;
+    const metrics = metricsByModel.get(model) ?? {};
+    if (!label || Object.hasOwn(metrics, split)) throw new Error('3d-pope: missing or duplicate model');
+    if (cells.some((s) => !/^\d+(?:\.\d+)?$/.test(s) || Number(s) > 100)) throw new Error('3d-pope: invalid percentage');
+    const [precision, recall, f1, accuracy, yes] = cells.map(Number);
+    metrics[split] = accuracy;
+    metrics[split + 'Precision'] = precision;
+    metrics[split + 'Recall'] = recall;
+    metrics[split + 'F1'] = f1;
+    metrics[split + 'Yes'] = yes;
+    metricsByModel.set(model, metrics);
+  }
+
+  if (metricsByModel.size !== 4) throw new Error('3d-pope: review changed model list');
+  return [...metricsByModel].map(([model, metrics]) => {
+    if (splits.some((s) => !Object.hasOwn(metrics, s))) throw new Error('3d-pope: incomplete split coverage');
+    const mean = (suffix: string) => Math.round((splits.reduce((sum, s) => sum + metrics[s + suffix], 0) / 3) * 100) / 100;
+    metrics.meanF1 = mean('F1');
+    return { model, score: mean(''), metrics };
+  });
+}
 
 export default {
   benchmark: '3d-pope',
@@ -15,58 +68,8 @@ export default {
     popular: 'Popular split accuracy',
     adversarial: 'Adversarial split accuracy',
   },
-  stats: {
-    meanF1: { name: 'Mean F1 score across splits', unit: '%', better: 'higher' },
-  },
-  async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchText(URL);
-    const tbl = parseHtmlTables(html).find(
-      (t) => /3D-POPE/i.test(t[0]?.[1] ?? '') && /F1 Score/i.test(t[0]?.[5] ?? ''),
-    );
-    if (!tbl) throw new Error('3d-pope: evaluation table not found');
-
-    let split: 'random' | 'popular' | 'adversarial' | '' = '';
-    const byModel = new Map<string, { acc: Record<string, number>; f1: number[] }>();
-    for (const r of tbl.slice(1)) {
-      let model = '';
-      let f1Idx = -1;
-      let accIdx = -1;
-      if (r.length >= 8) {
-        if (/Random/i.test(r[1])) split = 'random';
-        else if (/Popular/i.test(r[1])) split = 'popular';
-        else if (/Adversarial/i.test(r[1])) split = 'adversarial';
-        model = r[2]; f1Idx = 5; accIdx = 6;
-      } else if (r.length === 7) {
-        if (/Random/i.test(r[0])) split = 'random';
-        else if (/Popular/i.test(r[0])) split = 'popular';
-        else if (/Adversarial/i.test(r[0])) split = 'adversarial';
-        model = r[1]; f1Idx = 4; accIdx = 5;
-      } else if (r.length === 6) {
-        model = r[0]; f1Idx = 3; accIdx = 4;
-      }
-      model = model.trim();
-      if (!split || !model || /Random Baseline/i.test(model)) continue;
-      if (/^Ours\b/i.test(model)) model = '3D-GRAND (zero-shot Grounding)';
-      const f1 = num(r[f1Idx]);
-      const acc = num(r[accIdx]);
-      if (acc === undefined) continue;
-      let rec = byModel.get(model);
-      if (!rec) { rec = { acc: {}, f1: [] }; byModel.set(model, rec); }
-      rec.acc[split] = acc;
-      if (f1 !== undefined) rec.f1.push(f1);
-    }
-
-    const rows: LeaderboardRow[] = [];
-    for (const [model, rec] of byModel) {
-      if (rec.acc.random === undefined || rec.acc.popular === undefined || rec.acc.adversarial === undefined) continue;
-      const meanAcc = Math.round(((rec.acc.random + rec.acc.popular + rec.acc.adversarial) / 3) * 100) / 100;
-      const metrics: Record<string, number> = { ...rec.acc };
-      if (rec.f1.length === 3) {
-        metrics.meanF1 = Math.round((rec.f1.reduce((a, b) => a + b, 0) / 3) * 100) / 100;
-      }
-      rows.push({ model, score: meanAcc, metrics });
-    }
-    if (rows.length < 4) throw new Error(`3d-pope: expected 4 rows, got ${rows.length}`);
-    return rows;
+  stats,
+  async fetch() {
+    return popeRows(await fetchText(URL));
   },
 } satisfies Leaderboard;
