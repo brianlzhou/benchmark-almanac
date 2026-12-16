@@ -29604,6 +29604,42 @@
     "added": "2026-12-10"
   },
   {
+    "id": "ara-df-2026",
+    "name": "ArA-DF-2026",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Detectors classify genuine and synthetic Arabic speech. One track tests unfamiliar dialects. The second tests unfamiliar recording conditions and audio channels.",
+    "org": "ArabicSpeech",
+    "released": "2026",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/ArabicSpeech/ArA-DF-2026"
+    },
+    "access": "public",
+    "note": "The organizers released the test labels after the challenge. The Arena reports separate equal error rates for 144,210 clips on Track 1 and 127,746 on Track 2.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "added": "2026-12-16",
+    "evidence": [
+      "https://huggingface.co/datasets/ArabicSpeech/ArA-DF-2026",
+      "https://huggingface.co/datasets/ArabicSpeech/ArA-DF-2026/raw/main/README.md",
+      "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest/raw/main/CHANGELOG.yaml",
+      "https://speechantispoofingbenchmarks-speechantispoofingarena.hf.space/",
+      "https://arxiv.org/html/2612.23279"
+    ],
+    "changes": [
+      {
+        "date": "2026-08-04",
+        "kind": "policy",
+        "text": "The organizers released the gold labels for both tracks after the challenge.",
+        "url": "https://huggingface.co/datasets/ArabicSpeech/ArA-DF-2026/raw/main/README.md"
+      }
+    ]
+  },
+  {
     "id": "arabculture",
     "name": "ArabCulture",
     "aliases": [
@@ -64384,6 +64420,38 @@
       "https://arxiv.org/abs/2507.19399"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "circuitnet-n14",
+    "name": "CircuitNet-N14",
+    "aliases": [
+      "CircuitNet 2.0"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict routing congestion, voltage drop and timing for 14 nm chip layouts. CircuitNet supplies the input features and target maps.",
+    "org": "CircuitNet Team",
+    "released": "2023-06-14",
+    "links": {
+      "site": "https://circuitnet.github.io/",
+      "repo": "https://github.com/circuitnet/CircuitNet",
+      "dataset": "https://huggingface.co/datasets/CircuitNet/CircuitNet",
+      "paper": "https://openreview.net/forum?id=nMFSUjxMIl"
+    },
+    "access": "public",
+    "note": "LeakAudit compares six ways to split 3,818 samples from five designs. Its results cover congestion and design rule violations on that subset.",
+    "unit": "score",
+    "confidence": "verified",
+    "added": "2026-12-16",
+    "evidence": [
+      "https://circuitnet.github.io/",
+      "https://raw.githubusercontent.com/circuitnet/CircuitNet/HEAD/README.md",
+      "https://huggingface.co/api/datasets/CircuitNet/CircuitNet",
+      "https://arxiv.org/abs/2612.23670"
+    ]
   },
   {
     "id": "circuitreason-1k",
@@ -108043,6 +108111,36 @@
       "https://arxiv.org/abs/2510.22758"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "echo-of-dysarthria",
+    "name": "EchoOfDysarthria",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Detectors distinguish genuine speech from synthetic speech modeled on people with dysarthria. The test covers English, Russian and Chinese.",
+    "org": "lab260",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23279",
+      "leaderboard": "https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena"
+    },
+    "access": "private",
+    "note": "The Arena maintainers run the private evaluation. They pool 30,627 genuine clips and 105,600 synthetic clips. The paper also reports separate speech quality measures by language.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "added": "2026-12-16",
+    "evidence": [
+      "https://arxiv.org/abs/2612.23279",
+      "https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena",
+      "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest/raw/main/CHANGELOG.yaml",
+      "https://speechantispoofingbenchmarks-speechantispoofingarena.hf.space/",
+      "https://arxiv.org/html/2612.23279"
+    ],
+    "metric": "Equal error rate"
   },
   {
     "id": "echr-binary-violation-classification",
@@ -198022,6 +198120,41 @@
       "https://github.com/Xinyi-0724/Judge-R1"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "lrlspoof",
+    "name": "LRLspoof",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Detectors identify synthetic speech in 66 languages. All 1,304,455 clips come from speech generators.",
+    "org": "Kirill Borodin and colleagues",
+    "released": "2026-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.02364",
+      "dataset": "https://huggingface.co/datasets/lab260/LRLspoof",
+      "leaderboard": "https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena"
+    },
+    "access": "public",
+    "note": "The Arena sets each detector’s threshold on DeepVoice. The original paper measures rejection at a threshold from six other datasets. Higher rejection and lower acceptance are better.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "added": "2026-12-16",
+    "evidence": [
+      "https://arxiv.org/abs/2603.02364",
+      "https://huggingface.co/datasets/lab260/LRLspoof",
+      "https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena",
+      "https://speechantispoofingbenchmarks-speechantispoofingarena.hf.space/",
+      "https://huggingface.co/datasets/lab260/LRLspoof/raw/main/README.md",
+      "https://arxiv.org/html/2612.23279"
+    ],
+    "aliases": [
+      "Low-Resource Language Spoofing Corpus"
+    ],
+    "metric": "False acceptance at the DeepVoice threshold"
   },
   {
     "id": "lrs-vqa",
@@ -297292,6 +297425,40 @@
     ]
   },
   {
+    "id": "ruasd",
+    "name": "RuASD",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Detectors classify Russian speech from eight recording collections and 37 synthetic voice systems. RuASD-Hard tests robustness to noise, echo and compression.",
+    "org": "Ksenia Lysikova, Kirill Borodin and Grach Mkrtchian",
+    "released": "2026-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.02374",
+      "dataset": "https://huggingface.co/datasets/lab260/RuASD"
+    },
+    "access": "public",
+    "note": "The Arena reports separate equal error rates for 375,363 clean clips and 209,990 altered clips. The original paper also reports 35 individual conditions.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "added": "2026-12-16",
+    "evidence": [
+      "https://arxiv.org/abs/2604.02374",
+      "https://huggingface.co/datasets/lab260/RuASD",
+      "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/RuASD-Hard",
+      "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest/raw/main/CHANGELOG.yaml",
+      "https://speechantispoofingbenchmarks-speechantispoofingarena.hf.space/",
+      "https://arxiv.org/html/2612.23279"
+    ],
+    "aliases": [
+      "Russian Anti-Spoofing Dataset",
+      "RuASD-Hard"
+    ]
+  },
+  {
     "id": "rubberduckbench",
     "name": "RubberDuckBench",
     "category": "coding",
@@ -320635,6 +320802,50 @@
       "https://artificialanalysis.ai/speech-to-speech/arena"
     ],
     "added": "2026-11-12"
+  },
+  {
+    "id": "speech-anti-spoofing-arena",
+    "name": "Speech Anti-Spoofing Arena",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Speech detectors distinguish genuine audio from generated speech. The Arena tracks error rates across languages, recording conditions and synthesis methods.",
+    "org": "lab260 and BitmanagerAI",
+    "released": "2026-05-29",
+    "links": {
+      "leaderboard": "https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena",
+      "paper": "https://arxiv.org/abs/2612.23279",
+      "repo": "https://github.com/lab260ai/speech_spoof_bench",
+      "dataset": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest"
+    },
+    "access": "public+private-holdout",
+    "note": "The Arena ranks published detectors separately from unpublished systems. It omits frozen datasets and training overlaps. Two synthetic-only datasets use false acceptance instead of equal error rate.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "added": "2026-12-16",
+    "evidence": [
+      "https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena",
+      "https://arxiv.org/abs/2612.23279",
+      "https://github.com/lab260ai/speech_spoof_bench",
+      "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest",
+      "https://speechantispoofingbenchmarks-speechantispoofingarena.hf.space/",
+      "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest/raw/main/CHANGELOG.yaml",
+      "https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena/raw/main/ranking.py",
+      "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest/raw/main/manifest.yaml",
+      "https://arxiv.org/html/2612.23279"
+    ],
+    "metric": "Mean error across eligible datasets",
+    "changes": [
+      {
+        "date": "2026-06-21",
+        "kind": "scoring",
+        "text": "Ranking version 4 removes frozen datasets from the mean and the coverage used for tiers.",
+        "url": "https://huggingface.co/datasets/SpeechAntiSpoofingBenchmarks/arena-manifest/raw/main/CHANGELOG.yaml"
+      }
+    ]
   },
   {
     "id": "speecharena",

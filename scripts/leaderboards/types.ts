@@ -53,6 +53,8 @@ export interface LeaderboardRow {
    * costs compare within one board only.
    */
   cost?: number;
+  /** Keep a live board's published score precision when rounding can collapse nearby values. */
+  preserveScorePrecision?: true;
   /** Keep the digits the source publishes for this cost, including cents on three-digit totals. */
   preserveCostPrecision?: true;
   /** Average output tokens for one task, when the board reports it. */

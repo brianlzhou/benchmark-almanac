@@ -1256,5 +1256,29 @@
         "numbers": "The mean rate fell from 57% to 52% when models learned they were under evaluation. It reached 35% when the evaluator named the behavior under study. An explicit rule reduced it to 7%."
       }
     ]
+  },
+  {
+    "id": "wu-leakaudit-2026-12-15",
+    "title": "LeakAudit: Auditing ML-for-EDA Benchmarks for Stage Leakage, Duplicate Leakage, and Tool-Noise Floors",
+    "author": "Jeffery Wu",
+    "people": [
+      "Jeffery Wu"
+    ],
+    "date": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.23670",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "circuitnet-n14",
+        "problems": [
+          "contamination"
+        ],
+        "status": "open",
+        "fixes": [],
+        "summary": "Wu tested five CircuitNet-N14 designs. A random split put identical placement maps in training and testing. Using routing features to claim placement-stage performance also gives predictors information from a later stage.",
+        "numbers": "The 3,818 samples had 1,484 distinct inputs. Under a random five-fold split, 87.5% had a training duplicate. A nearest-neighbor model scored 0.921 for congestion map similarity. Grouping identical inputs reduced that score to 0.378.",
+        "quote": "A nearest-neighbor memorizer reaches a congestion structural similarity of 0.921, against 0.378 when duplicates are kept together."
+      }
+    ]
   }
 ]
