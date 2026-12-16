@@ -1,6 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkHarnessComparison, checkMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
+import { checkHarnessComparison, checkMeasureTables, parseMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
+
+test('a second benchmark key cannot hide an earlier set of tables', () => {
+  const source = String.raw`{"demo":[{"key":"a"}], "d\u0065mo": [{"key":"b"}]}`;
+  assert.throws(() => parseMeasureTables(source), /Duplicate benchmark.*demo/);
+  assert.throws(() => parseMeasureTables('{"demo":[], "other":[], "demo":[]}'), /Duplicate benchmark/);
+  assert.throws(() => parseMeasureTables('{"demo": [}'), SyntaxError);
+  const table = { key: 'a', title: '}{ "demo": [ ]', rows: [{ label: 'A' }, { label: 'B' }] };
+  const data = { demo: [table], another: [table] };
+  assert.deepEqual(parseMeasureTables(JSON.stringify(data, null, 2)), data);
+});
 
 const ok: MeasureTables = {
   demo: [{
