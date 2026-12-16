@@ -9,14 +9,14 @@ import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
 import { PRODUCT_KINDS } from '../src/lib/types.ts';
 import { checkHarnessComparison, checkMeasureTables } from '../src/lib/measure-tables.ts';
-import type { Product } from '../src/lib/types.ts';
+import type { CardResult, Product } from '../src/lib/types.ts';
 
 type Rec = Record<string, unknown> & { id: string; name: string };
 const labs = readJson<Rec[]>(dataPath('labs.json'));
 const models = readJson<Rec[]>(dataPath('models.json'));
 const benchmarks = readJson<Rec[]>(dataPath('benchmarks.json'));
-const cards = readJson<(Rec & { lab: string; model: string; date: string; results: { benchmark: string }[] })[]>(dataPath('cards.json'));
-const systemCards = readJson<{ id: string; lab: string; model: string; date: string; doc: string; release?: string | null; results: { benchmark: string; section: string }[] }[]>(dataPath('system-cards.json'));
+const cards = readJson<(Rec & { lab: string; model: string; date: string; results: CardResult[] })[]>(dataPath('cards.json'));
+const systemCards = readJson<{ id: string; lab: string; model: string; date: string; doc: string; release?: string | null; results: (CardResult & { section: string })[] }[]>(dataPath('system-cards.json'));
 const epoch = readJson<{ rows: [string, string, ...unknown[]][]; eci: { model: string }[] }>(dataPath('scores', 'epoch.json'));
 const boards = readScores();
 const seenHarnessIds = new Set<string>();
@@ -181,9 +181,9 @@ for (const d of systemCards) {
   const seen = new Set<string>();
   for (const r of d.results) {
     if (!benchIds.has(r.benchmark)) fail(`system card ${d.id}: unknown benchmark ${r.benchmark}`);
-    // one result per benchmark and measure: a document may give a pass rate and a partial-credit score
-    const rk = `${r.benchmark}|${(r as { measure?: string }).measure ?? ''}`;
-    if (seen.has(rk)) fail(`system card ${d.id}: two results for ${r.benchmark}${(r as { measure?: string }).measure ? ` (${(r as { measure?: string }).measure})` : ''}`);
+    // The same measure can have separate runs under different harnesses.
+    const rk = JSON.stringify([r.benchmark, r.measure, r.harnessId, r.mixedHarnesses]);
+    if (seen.has(rk)) fail(`system card ${d.id}: two results for ${r.benchmark}${r.measure ? ` (${r.measure})` : ''}${r.harnessId ? ` in ${r.harnessId}` : ''}`);
     seen.add(rk);
     if (!SECTIONS.has(r.section)) fail(`system card ${d.id}: unknown section ${r.section}`);
   }
@@ -346,6 +346,16 @@ for (const r of boards.rows) {
       const k = n.toLowerCase().replace(/[^a-z0-9]/g, '');
       if (seenNames.has(k) && seenNames.get(k) !== h.id) fail(`harness ${h.id}: name ${n} is also ${seenNames.get(k)}`);
       seenNames.set(k, h.id);
+    }
+  }
+
+  for (const card of [...cards, ...systemCards]) {
+    for (const result of card.results) {
+      if (result.mixedHarnesses !== undefined && (result.mixedHarnesses !== true || result.harnessId !== undefined)) {
+        fail(`card ${card.id}: ${result.benchmark} needs either one harnessId or mixedHarnesses: true`);
+      }
+      if (result.harnessId === undefined) continue;
+      if (!seenHarnessIds.has(result.harnessId)) fail(`card ${card.id}: ${result.benchmark} has unknown harnessId ${result.harnessId}`);
     }
   }
 

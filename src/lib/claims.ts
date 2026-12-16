@@ -3,7 +3,7 @@
 // side is compared, as the site ranks every model at its best setting. Most gaps come from setup, and the pages
 // say so: a different harness, effort level, number of attempts or task subset.
 
-import { cards, systemCards, benchById, leaderboardScores, epochScores, measureScores, measureOf, bestPerModel, normUnit, modelById } from './data.ts';
+import { cards, systemCards, isModelCardResult, benchById, leaderboardScores, epochScores, measureScores, measureOf, bestPerModel, normUnit, modelById } from './data.ts';
 import type { Card, Score } from './types.ts';
 import { score as fmt } from './format.ts';
 import notesJson from '../../data/claim-notes.json';
@@ -40,7 +40,7 @@ const claims = new Map<string, ClaimPair['claim']>();
 for (const card of [...cards, ...systemCards]) {
   for (const r of card.results) {
     const b = benchById.get(r.benchmark);
-    if (!b || r.score === null) continue;
+    if (!b || !isModelCardResult(card.model, r) || r.score === null) continue;
     const m = measureOf(r.benchmark, r.measure);
     if (r.measure && !m) continue;
     const unit = m?.unit ?? b.unit ?? '%';

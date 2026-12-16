@@ -3,7 +3,7 @@
 // Node scripts and unit tests execute the exact same rules as the site build.
 import { DEDICATED_HARNESS_BENCHMARKS, buildHarnessIndex, harnessKey, resolveHarness, stripTrailingSemver } from './harness-analytics.ts';
 import { PRODUCT_MODEL_IDS, resolveProduct, type BoardPolicy, type ProductIndex } from './product-analytics.ts';
-import type { Benchmark, Harness, Lab, Model, Product, ScoreInfo } from './types.ts';
+import type { Benchmark, CardResult, Harness, Lab, Model, Product, ScoreInfo } from './types.ts';
 
 export { buildHarnessIndex, harnessKey as hkey, resolveHarness, stripTrailingSemver };
 
@@ -20,7 +20,7 @@ export const LAB_AGENT_IS_MODEL = true;
  * as `product` on every source and board.
  * - `model`: the model on its own, in the board's reference harness, a neutral one, or none named.
  * - `lab`: the model in its own maker's agent (Claude Code with a Claude model).
- * - `agent`: an agent or product someone else built around the model ("Arca" for Arca + GPT-6 Astra).
+ * - `agent`: a result across harnesses, or an agent someone else built around the model ("Arca" for Arca + GPT-6 Astra).
  * - `product`: a hosted consumer or enterprise AI product (ChatGPT, Claude.ai, Gemini App, Harvey), or any row on a product-only benchmark, never folded into raw model ranks.
  * - `blend`: an entry that uses several models.
  */
@@ -79,7 +79,7 @@ export interface EntryKindContext {
   modelById: ReadonlyMap<string, Pick<Model, 'id' | 'name' | 'aliases' | 'epoch' | 'lab'>>;
   boards: Readonly<Record<string, Pick<BoardPolicy, 'harnesses' | 'reference'> | undefined>>;
   productIndex: ProductIndex;
-  harnessByKey: ReadonlyMap<string, Pick<Harness, 'id' | 'kind' | 'maker'>>;
+  harnessByKey: ReadonlyMap<string, Pick<Harness, 'id' | 'name' | 'kind' | 'maker'>>;
   labByKey: ReadonlyMap<string, string>;
 }
 
@@ -126,6 +126,29 @@ export function classifyEntryKind(
   if (known?.kind === 'reference' || known?.kind === 'eval-framework') return 'model';
   const maker = known?.maker ?? (info?.agentOrg ? ctx.labByKey.get(harnessKey(info.agentOrg)) : undefined);
   return maker && maker === m?.lab ? 'lab' : 'agent';
+}
+
+/**
+ * A lab can choose a different harness from the independent leaderboard. Use only
+ * an explicit registry id here. A name in the benchmark title is not attribution.
+ */
+export function classifyCardResult(
+  ctx: EntryKindContext,
+  model: string,
+  { benchmark, harnessId, mixedHarnesses }: Pick<CardResult, 'benchmark' | 'harnessId' | 'mixedHarnesses'>,
+): { kind: EntryKind; harness: string | null } {
+  if (mixedHarnesses) {
+    if (harnessId !== undefined) throw new Error(`Multiple harnesses and one harness id for ${benchmark}`);
+    const product = classifyEntryKind(ctx, benchmark, model, null) === 'product';
+    return { kind: product ? 'product' : 'agent', harness: 'Multiple harnesses' };
+  }
+  if (harnessId === undefined) return { kind: classifyEntryKind(ctx, benchmark, model, null), harness: null };
+  const h = ctx.harnessByKey.get(harnessKey(harnessId));
+  if (!h || h.id !== harnessId) throw new Error(`Unknown card harness ${harnessId} for ${benchmark}`);
+  const harness = h.name;
+  if (classifyEntryKind(ctx, benchmark, model, harness) === 'product') return { kind: 'product', harness };
+  if (h.kind !== 'agent') return { kind: 'model', harness };
+  return { kind: h.maker && h.maker === ctx.modelById.get(model)?.lab ? 'lab' : 'agent', harness };
 }
 
 /** True when an entry kind must stay out of raw-model ranks, model pages, lab credit and leadership reigns. */

@@ -4,7 +4,7 @@
 // read side by side. Labs choose which benchmarks to report and how to run them, so this index shows what labs
 // claim. It is not an independent measurement. The methodology page (pages/methodology.astro) explains it.
 
-import { cards, systemCards, benchById, eciByModel } from './data.ts';
+import { cards, systemCards, isModelCardResult, benchById, eciByModel } from './data.ts';
 import { areaOf } from './taxonomy.ts';
 import { fitIrt, thetaIntervals, predict, pearson, spearman, type Obs } from './irt.ts';
 
@@ -46,7 +46,7 @@ for (const doc of [...cards, ...systemCards]) {
   for (const r of doc.results) {
     const b = benchById.get(r.benchmark);
     // a number on another measure (a partial-credit score, one part) isn't the headline the site ranks
-    if (!b || r.score === null || r.measure || !PCT.test(r.unit ?? '')) continue;
+    if (!b || !isModelCardResult(doc.model, r) || r.score === null || r.measure || !PCT.test(r.unit ?? '')) continue;
     if ((b.unit ?? '%') !== '%' || b.better === 'lower' || LEFT_OUT_CATEGORIES.has(b.category ?? 'other')) continue;
     if (r.section && !SECTIONS.has(r.section)) continue;
     if (r.score < 0 || r.score > 100) continue;

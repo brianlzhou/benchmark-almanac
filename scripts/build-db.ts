@@ -24,6 +24,7 @@ import {
   benchmarkEvalSubject,
   buildHarnessIndex,
   buildLabIndex,
+  classifyCardResult,
   classifyEntryKind,
   classifyNamedEntryKind,
   isDedicatedHarnessBenchmark,
@@ -231,14 +232,15 @@ for (const [kind, list] of [['launch', launch], ['system-card', docs]] as const)
   for (const d of list) {
     putCard({ ...d, kind });
     for (const r of d.results as Json[]) {
-      putResult({ card: d.id, ...r });
+      const { kind: entryKind, harness } = classifyCardResult(entryKindCtx, d.model, { benchmark: r.benchmark, harnessId: r.harnessId, mixedHarnesses: r.mixedHarnesses });
+      putResult({ card: d.id, ...r, harness_id: r.harnessId ?? null, mixed_harnesses: Number(!!r.mixedHarnesses) });
       const b = benchById.get(r.benchmark);
       if (!b || !isHeadlineScore(r.score, r.unit, r.measure, b.unit)) continue;
       const u = normUnit(r.unit);
-      const prod = productForRow(productIndex, { benchmark: r.benchmark, model: d.model, harness: null }, lb.boards[r.benchmark]);
+      const prod = productForRow(productIndex, { benchmark: r.benchmark, model: d.model, harness }, lb.boards[r.benchmark]);
       putScore({
-        benchmark: r.benchmark, model: d.model, entry_kind: classifyEntryKind(entryKindCtx, r.benchmark, d.model, null), source: 'card', independent: 0, claim: 1, site_hidden: 0,
-        setting: effortOf(r.as_written), product_id: prod?.id ?? null, value: r.score, unit: u, date: d.date, card: d.id, noncommercial: 0,
+        benchmark: r.benchmark, model: d.model, entry_kind: entryKind, source: 'card', independent: 0, claim: 1, site_hidden: 0,
+        setting: effortOf(r.as_written), harness, harness_id: r.harnessId ?? null, product_id: prod?.id ?? null, value: r.score, unit: u, date: d.date, card: d.id, noncommercial: 0,
       });
       counts.card++;
     }
@@ -352,7 +354,7 @@ db.exec('commit');
 
 for (const [t, cols] of [
   ['scores', ['benchmark', 'model', 'entry_kind', 'harness_id', 'product_id']],
-  ['card_results', ['benchmark', 'card']],
+  ['card_results', ['benchmark', 'card', 'harness_id']],
   ['measure_results', ['benchmark']],
   ['cards', ['model', 'lab']],
   ['models', ['lab']],
