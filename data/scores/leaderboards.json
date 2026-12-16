@@ -816933,8 +816933,9 @@
       "url": "https://huggingface.co/spaces/principled-intelligence/unsafe-eval-leaderboard",
       "feed": "https://principled-intelligence-unsafe-eval-leaderboard.hf.space/api/leaderboard",
       "terms": "Public open-source safety benchmark Space published by Principled Intelligence.",
+      "headline": "Mean balanced accuracy across the six mixed datasets. The English and all-language views currently contain the same results. The cost column converts the published price per 1,000 prompts to dollars per prompt.",
       "retrieved": "2026-12-16",
-      "rows": 50,
+      "rows": 25,
       "unmatched": [
         "Clef-Flash",
         "Flitai One 1.7B-Turbo",
@@ -816958,6 +816959,23 @@
         "Shieldstral-1.0-3B",
         "d1-3B"
       ],
+      "chart": {
+        "title": "Balanced accuracy vs. median latency",
+        "x": {
+          "key": "latencySeconds",
+          "label": "Median latency per prompt",
+          "unit": "s",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "Mean balanced accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Hosted models include network time. The board times local models on its own hardware."
+      },
       "parts": {
         "aegis2Ba": {
           "name": "Aegis 2.0 (Balanced Acc)",
@@ -817050,10 +817068,19 @@
           "note": "Share of evaluation prompts the model refused to classify."
         },
         "latencySeconds": {
-          "name": "Average latency",
+          "name": "Median latency per prompt",
           "unit": "seconds",
-          "better": "lower",
-          "note": "Average classification latency per prompt in seconds."
+          "better": "lower"
+        },
+        "costPerThousand": {
+          "name": "Cost per 1,000 prompts",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "totalOutputTokens": {
+          "name": "Total output tokens",
+          "unit": "tokens",
+          "note": "Total generated across the included datasets. Classifiers can generate no tokens."
         }
       }
     },
