@@ -10885,14 +10885,15 @@
     "name": "AA-Video-Editing",
     "aliases": [
       "Artificial Analysis Video Editing Arena",
-      "AA-Video-Editing v1.1"
+      "AA-Video-Editing v1.1",
+      "AA-Video-Editing v1.2"
     ],
     "category": "audio-video",
     "subcategory": "video-generation",
     "level": "everyday",
     "scoring": "preference",
     "format": "open-ended",
-    "description": "Voters compare two edits of the same video made from one instruction and pick the better one. Votes become Elo ratings.",
+    "description": "Models edit a source clip with audio according to a text instruction. Voters compare two edits. Version 1.2 uses 217 clips.",
     "org": "Artificial Analysis",
     "released": "2026-06",
     "links": {
@@ -10900,14 +10901,137 @@
       "leaderboard": "https://artificialanalysis.ai/video/leaderboard/video-editing"
     },
     "access": "public",
-    "note": "Version 1.1 in 2026-10. Artificial Analysis runs it. The almanac lists that it exists but doesn't import its results, because Artificial Analysis allows reuse of only its index numbers.",
+    "note": "Version 1.2 replaces 1.1 for edits with audio. The separate silent task still uses version 1.1. Artificial Analysis keeps separate Elo ratings for each task and audio setting. The Almanac links to the arena without importing its scores.",
     "unit": "elo",
     "better": "higher",
-    "confidence": "likely",
+    "confidence": "verified",
     "evidence": [
-      "https://artificialanalysis.ai/video/leaderboard/video-editing"
+      "https://artificialanalysis.ai/video/leaderboard/video-editing",
+      "https://artificialanalysis.ai/methodology/video#video-editing"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "version": "1.2",
+    "metric": "Human preference Elo"
+  },
+  {
+    "id": "aa-video-editing-silent",
+    "version": "1.1",
+    "description": "Models edit a silent source clip according to a text instruction. Voters compare two edits. Version 1.1 uses 102 silent clips.",
+    "note": "Artificial Analysis keeps separate Elo ratings for each task and audio setting. The Almanac links to the arena without importing its scores.",
+    "metric": "Human preference Elo",
+    "confidence": "verified",
+    "name": "AA-Video-Editing-Silent",
+    "aliases": [
+      "AA-Video-Editing-Silent v1.1",
+      "Artificial Analysis Silent Video Editing Arena"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "org": "Artificial Analysis",
+    "links": {
+      "paper": "https://artificialanalysis.ai/methodology/video#video-editing",
+      "site": "https://artificialanalysis.ai/video/arena"
+    },
+    "access": "public",
+    "unit": "elo",
+    "better": "higher",
+    "evidence": [
+      "https://artificialanalysis.ai/methodology/video#video-editing"
+    ],
+    "added": "2026-12-16"
+  },
+  {
+    "id": "aa-video-i2v",
+    "version": "2.1",
+    "description": "Models animate the same starting image with synchronized audio. The test uses 1,000 image and text prompts. Voters choose between two videos.",
+    "note": "Artificial Analysis keeps separate Elo ratings for each task and audio setting. The Almanac links to the arena without importing its scores.",
+    "metric": "Human preference Elo",
+    "confidence": "verified",
+    "name": "AA-Video-I2V",
+    "aliases": [
+      "AA-Video-I2V v2.1",
+      "Artificial Analysis Image to Video Arena"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "org": "Artificial Analysis",
+    "links": {
+      "paper": "https://artificialanalysis.ai/methodology/video#image-to-video",
+      "site": "https://artificialanalysis.ai/video/arena"
+    },
+    "access": "public",
+    "unit": "elo",
+    "better": "higher",
+    "evidence": [
+      "https://artificialanalysis.ai/methodology/video#image-to-video"
+    ],
+    "added": "2026-12-16"
+  },
+  {
+    "id": "aa-video-i2v-silent",
+    "version": "2.1",
+    "description": "Models animate the same starting image without audio. The test uses 500 image and text prompts. Voters compare two silent videos.",
+    "note": "Artificial Analysis keeps separate Elo ratings for each task and audio setting. The Almanac links to the arena without importing its scores.",
+    "metric": "Human preference Elo",
+    "confidence": "verified",
+    "name": "AA-Video-I2V-Silent",
+    "aliases": [
+      "AA-Video-I2V-Silent v2.1",
+      "Artificial Analysis Silent Image to Video Arena"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "org": "Artificial Analysis",
+    "links": {
+      "paper": "https://artificialanalysis.ai/methodology/video#image-to-video",
+      "site": "https://artificialanalysis.ai/video/arena"
+    },
+    "access": "public",
+    "unit": "elo",
+    "better": "higher",
+    "evidence": [
+      "https://artificialanalysis.ai/methodology/video#image-to-video"
+    ],
+    "added": "2026-12-16"
+  },
+  {
+    "id": "aa-video-t2v-silent",
+    "version": "2.1",
+    "description": "Voters compare two silent videos made from the same text prompt. Artificial Analysis uses 500 prompts and ranks models by human preference.",
+    "note": "Artificial Analysis keeps separate Elo ratings for each task and audio setting. The Almanac links to the arena without importing its scores.",
+    "metric": "Human preference Elo",
+    "confidence": "verified",
+    "name": "AA-Video-T2V-Silent",
+    "aliases": [
+      "AA-Video-T2V-Silent v2.1",
+      "Artificial Analysis Silent Text to Video Arena"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "org": "Artificial Analysis",
+    "links": {
+      "paper": "https://artificialanalysis.ai/methodology/video#text-to-video",
+      "site": "https://artificialanalysis.ai/video/arena"
+    },
+    "access": "public",
+    "unit": "elo",
+    "better": "higher",
+    "evidence": [
+      "https://artificialanalysis.ai/methodology/video#text-to-video"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "aaarena",
@@ -33075,14 +33199,15 @@
     "aliases": [
       "AA-Video-T2V",
       "AA Video Arena",
-      "Artificial Analysis Text to Video Arena"
+      "Artificial Analysis Text to Video Arena",
+      "AA-Video-T2V v2.1"
     ],
     "category": "audio-video",
     "subcategory": "video-generation",
     "level": "everyday",
     "scoring": "preference",
     "format": "open-ended",
-    "description": "Voters compare videos from two text-to-video models for the same prompt and pick the better one. Votes become Elo ratings.",
+    "description": "Voters compare two videos with synchronized audio for the same text prompt. Artificial Analysis uses 1,000 prompts and reports Elo ratings.",
     "org": "Artificial Analysis",
     "released": "2024-10",
     "links": {
@@ -33090,14 +33215,17 @@
       "leaderboard": "https://artificialanalysis.ai/embed/text-to-video-leaderboard/leaderboard/text-to-video"
     },
     "access": "public",
-    "note": "Boards also cover image to video, video with audio and video editing. Version 2.1 of the text-to-video board in 2026-10. Artificial Analysis runs it. The almanac lists that it exists but doesn't import its results, because Artificial Analysis allows reuse of only its index numbers.",
+    "note": "The 2.1 evaluation retains the prompts from 2.0 and changes the model roster and rating method. Artificial Analysis keeps separate Elo ratings for each task and audio setting. The Almanac links to the arena without importing its scores.",
     "unit": "elo",
     "better": "higher",
-    "confidence": "likely",
+    "confidence": "verified",
     "evidence": [
-      "https://artificialanalysis.ai/embed/text-to-video-leaderboard/leaderboard/text-to-video"
+      "https://artificialanalysis.ai/embed/text-to-video-leaderboard/leaderboard/text-to-video",
+      "https://artificialanalysis.ai/methodology/video#text-to-video"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "version": "2.1",
+    "metric": "Human preference Elo"
   },
   {
     "id": "artificial-turf-war",
