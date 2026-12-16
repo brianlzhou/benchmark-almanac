@@ -1,4 +1,5 @@
 ---
+import { reportAdditions } from '../lib/card-citations.ts';
 import { qlink } from '../lib/qlink.ts';
 import Base from '../layouts/Base.astro';
 import AreaShare from '../components/AreaShare.astro';
@@ -47,16 +48,14 @@ for (const d of systemCards) {
 }
 // the longer documents published with each launch post, and what they add to its headline results
 const docsFor = (c: (typeof cards)[number]) => {
-  const head = new Set(c.results.map((r) => r.benchmark));
   return systemCards
     .filter((d) => d.release === c.id)
     .map((d) => {
-      const extra = d.results.filter((r) => !head.has(r.benchmark));
-      const bySec = new Map<string, typeof extra>();
-      for (const r of extra) bySec.set(r.section ?? 'other', [...(bySec.get(r.section ?? 'other') ?? []), r]);
+      const { shown, extraIds } = reportAdditions(c.results, d.results);
+      const bySec = new Map<string, typeof shown>();
+      for (const r of shown) bySec.set(r.section ?? 'other', [...(bySec.get(r.section ?? 'other') ?? []), r]);
       const rank = (k: string) => (SECTION_ORDER.includes(k) ? SECTION_ORDER.indexOf(k) : 99);
       const diff = docDiff.get(d.id)!;
-      const extraIds = new Set(extra.map((r) => r.benchmark));
       const fresh = [...extraIds].filter((id) => diff.added.has(id)).length;
       return { d, extra: extraIds.size, fresh, diff, groups: [...bySec.entries()].sort(([a], [b]) => rank(a) - rank(b)) };
     });
@@ -68,7 +67,7 @@ const docsFor = (c: (typeof cards)[number]) => {
     <header class="head">
       <h1>Model cards</h1>
       <p class="lede">
-        We've read {cards.length} launch posts{systemCards.length > 0 && ` and ${systemCards.length} system cards`} from {docLabs} labs, with the newest one posted on {newest}. Each post shows the benchmarks it headlines and what changed since that lab's last one.{systemCards.length > 0 && ' System cards, model cards and technical reports can be found under their launch post.'}
+        We've read {cards.length} launch posts{systemCards.length > 0 && ` and ${systemCards.length} system cards`} from {docLabs} labs, with the newest one posted on {newest}. Each post shows the benchmarks it headlines and what changed since that lab's last one.{systemCards.length > 0 && ' Expand a system card, model card or technical report to see additional benchmarks and results by measure.'}
       </p>
       <p class="key">
         <span class="new-dot" aria-hidden="true"></span>
@@ -129,7 +128,7 @@ const docsFor = (c: (typeof cards)[number]) => {
                           <summary>
                             <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
                             <span>
-                              {d.model !== c.model && `${modelById.get(d.model)?.name ?? d.model}: `}Its {d.doc ?? 'system card'} adds {extra} {extra === 1 ? 'evaluation' : 'evaluations'}
+                              {d.model !== c.model && `${modelById.get(d.model)?.name ?? d.model}: `}Its {d.doc ?? 'system card'}{extra > 0 && ` adds ${extra} ${extra === 1 ? 'benchmark' : 'benchmarks'}`}
                             </span>
                             {fresh > 0 && <span class="fresh">{fresh} new</span>}
                             {diff.dropped.length > 0 && <span class="muted">{diff.dropped.length} dropped</span>}
