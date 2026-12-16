@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import type { Score } from '../../src/lib/types.ts';
+import { boardCost } from '../../src/lib/format.ts';
 import {
+  boardCostLabel,
+  settingRuns,
   dedicatedHarnessSystem,
   entryDedupKey,
   formatEntryLabel,
@@ -75,4 +79,63 @@ test('formatEntryLabel and isNamedAggregate label pooled aggregates with their h
   assert.equal(formatEntryLabel({ model: 'kimi-k3', system: 'Kimi Code' }, nameOf), 'Kimi Code + Kimi K3');
   // Unlisted aggregate without system falls back to joined models
   assert.equal(formatEntryLabel({ model: '', name: 'Five-model average', info: { models: FIVE.slice(0, 2) } }, nameOf), 'GLM-5.3 + GLM-5.3 Flash');
+});
+
+const options = { byModel: false, effort: false, chartScores: [] as Score[] };
+const run = (setting: string | null, value: number, fields: Partial<Score> = {}): Score =>
+  ({ benchmark: REG.id, source: 'leaderboard', unit: '%', model: 'm', setting, value, ...fields });
+
+test('show only whole-benchmark scores when distinct settings would be hidden', () => {
+  const a = run('Original', 86), b = run('Audited', 96), single = run('Original', 89, { model: 'other' });
+  const rows = [a, b, single];
+  for (const extra of [run('Original', 72), run('Audited', 75, { source: 'card' }), run('Audited', 83, { unit: 'rating' }),
+    run('Audited', 99, { measure: 'detail' }), run('Audited', NaN), run('Audited', 72, { benchmark: 'another' })]) {
+    assert.deepEqual(settingRuns([a, extra], REG, options), []);
+  }
+  assert.deepEqual(settingRuns([a], REG, options), []);
+  assert.deepEqual(settingRuns([run(null, 6), run('unknown', 7)], REG, options), []);
+  assert.deepEqual(settingRuns([single, a], REG, options), []);
+  assert.deepEqual(settingRuns(rows, REG, options), [b, single, a]);
+  assert.deepEqual(settingRuns(rows, { ...REG, better: 'lower' }, options), rows.toSorted((x, y) => x.value - y.value));
+  assert.deepEqual(rows, [a, b, single]);
+});
+
+test('effort and score tables suppress duplicates, including mixed unlisted entries', () => {
+  const a = run('low', 42), b = run('high', 44);
+  const x = run('A', 60, { model: '', name: 'X' }), y = run('B', 70, { model: '', name: 'X' });
+  const other = run('A', 50, { model: '', name: 'Other' });
+  const tracked = [a, b];
+  assert.deepEqual(settingRuns(tracked, REG, { ...options, effort: true }), []);
+  assert.deepEqual(settingRuns(tracked, REG, { ...options, chartScores: tracked }), []);
+  assert.deepEqual(settingRuns(tracked, REG, { ...options, chartScores: [a] }), [b, a]);
+  assert.deepEqual(settingRuns([x, other], REG, options), []);
+  assert.deepEqual(settingRuns([...tracked, x, other, y], REG, { ...options, effort: true }), [y, x]);
+  assert.deepEqual(settingRuns([...tracked, x, y], REG, { ...options, effort: true, chartScores: [x, y] }), []);
+  assert.deepEqual(settingRuns([...tracked, x, y], REG, { ...options, chartScores: tracked }), [y, x]);
+});
+
+test('a dedicated harness and a standalone product remain separate entries', () => {
+  const a = run('A', 40, { benchmark: FH.id, harness: 'Alpha', system: 'Alpha' });
+  const b = run('B', 42, { benchmark: FH.id, harness: 'Beta', system: 'Beta' });
+  assert.deepEqual(settingRuns([a, b], FH, options), []);
+  assert.deepEqual(settingRuns([a, b], FH, { ...options, byModel: true }), [b, a]);
+  const product = run('A', 75, { product: 'chatgpt', system: 'ChatGPT' });
+  assert.deepEqual(settingRuns([product, run('B', 74)], REG, options), []);
+  const expanded = { ...product, setting: 'B', value: 88 };
+  assert.deepEqual(settingRuns([product, expanded], REG, options), [expanded, product]);
+});
+
+test('large boards include every run from each repeated entry, without unrelated singletons', () => {
+  const entries = Array.from({ length: 12 }, (_, i) => run('low', i, { model: 'model-' + i }));
+  const higher = { ...entries[2], setting: 'high', value: 6 };
+  assert.deepEqual(settingRuns([...entries, higher], REG, options), [higher, entries[2]]);
+});
+
+test('costs preserve cents and fractions of a cent and state what they buy', () => {
+  assert.equal(boardCostLabel('customer-support-tickets-anthropic'), 'Cost per ticket');
+  assert.equal(boardCostLabel('issue-triage-anthropic', 'run'), 'Cost per run');
+  assert.equal(boardCostLabel('other'), 'Cost per task');
+  assert.deepEqual([0.0343, 0.0293, 0.4, 1.4, 5.01, 0, 0.000013, 143.28].map(boardCost),
+    ['$0.0343', '$0.0293', '$0.40', '$1.40', '$5.01', '$0.00', '$0.000013', '$143.28']);
+  assert.deepEqual([null, undefined, NaN, -1, Infinity].map(boardCost), Array(5).fill(undefined));
 });
