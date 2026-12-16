@@ -153484,6 +153484,1739 @@
       "note": "The paper prints signed slack for each design. Values closer to zero indicate smaller timing violations."
     }
   ],
+  "chores": [
+    {
+      "key": "chores-s",
+      "title": "Chores-S · Four household tasks",
+      "source": "https://arxiv.org/html/2312.02976v2#S6.T3",
+      "locator": "SPOC, Table 3, Chores-S rows. PDF page 7.",
+      "retrieved": "2026-12-16",
+      "condition": "Chores-S uses 15 object categories. The tasks cover navigation, pickup, fetching and room visits. The simulator provides ground-truth detections only in the last row.",
+      "columns": [
+        {
+          "name": "ObjNav success",
+          "definition": "Success rate for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav SEL",
+          "definition": "Success weighted by episode length for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav rooms",
+          "definition": "Rooms visited on object navigation episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PickUp success",
+          "definition": "Success rate for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp SEL",
+          "definition": "Success weighted by episode length for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp rooms",
+          "definition": "Rooms visited on object pickup episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fetch success",
+          "definition": "Success rate for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch SEL",
+          "definition": "Success weighted by episode length for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch rooms",
+          "definition": "Rooms visited on fetching episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "RoomVisit success",
+          "definition": "Success rate for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit SEL",
+          "definition": "Success weighted by episode length for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit rooms",
+          "definition": "Rooms visited on room visits episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean success",
+          "definition": "Average success across the tasks as printed by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbSigLIP",
+          "setting": "Single-task reinforcement learning",
+          "values": [
+            36.5,
+            24.5,
+            42.2,
+            71.9,
+            52.9,
+            30.3,
+            0.0,
+            0.0,
+            50.5,
+            16.5,
+            11.9,
+            44.6,
+            31.2
+          ]
+        },
+        {
+          "label": "SPOC-1-task",
+          "setting": "Single-task imitation learning",
+          "values": [
+            57.0,
+            46.2,
+            51.5,
+            84.2,
+            81.0,
+            30.3,
+            15.1,
+            12.6,
+            48.1,
+            43.7,
+            40.4,
+            81.2,
+            50.0
+          ]
+        },
+        {
+          "label": "SPOC",
+          "setting": "Multi-task imitation learning",
+          "values": [
+            55.0,
+            42.2,
+            56.3,
+            90.1,
+            86.9,
+            30.3,
+            14.0,
+            10.5,
+            49.3,
+            40.5,
+            35.7,
+            81.1,
+            49.9
+          ]
+        },
+        {
+          "label": "SPOC with target boxes",
+          "setting": "Multi-task imitation learning",
+          "values": [
+            85.0,
+            61.4,
+            58.7,
+            91.2,
+            87.9,
+            30.3,
+            47.3,
+            35.6,
+            61.6,
+            36.7,
+            33.7,
+            79.3,
+            65.0
+          ]
+        }
+      ],
+      "note": "SEL measures success weighted by episode length. Room coverage describes exploration. The authors report mean success across the four tasks."
+    },
+    {
+      "key": "chores-l",
+      "title": "Chores-L · Four household tasks",
+      "source": "https://arxiv.org/html/2312.02976v2#S6.T3",
+      "locator": "SPOC, Table 3, Chores-L rows. PDF page 7.",
+      "retrieved": "2026-12-16",
+      "condition": "Chores-L uses all 863 object categories. The tasks cover navigation, pickup, fetching and room visits. The simulator provides ground-truth detections only in the last row.",
+      "columns": [
+        {
+          "name": "ObjNav success",
+          "definition": "Success rate for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav SEL",
+          "definition": "Success weighted by episode length for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav rooms",
+          "definition": "Rooms visited on object navigation episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PickUp success",
+          "definition": "Success rate for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp SEL",
+          "definition": "Success weighted by episode length for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp rooms",
+          "definition": "Rooms visited on object pickup episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fetch success",
+          "definition": "Success rate for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch SEL",
+          "definition": "Success weighted by episode length for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch rooms",
+          "definition": "Rooms visited on fetching episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "RoomVisit success",
+          "definition": "Success rate for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit SEL",
+          "definition": "Success weighted by episode length for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit rooms",
+          "definition": "Rooms visited on room visits episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean success",
+          "definition": "Average success across the tasks as printed by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC",
+          "setting": "Multi-task imitation learning",
+          "values": [
+            33.7,
+            25.1,
+            53.7,
+            75.1,
+            69.1,
+            31.5,
+            10.6,
+            8.1,
+            42.9,
+            35.0,
+            33.2,
+            77.8,
+            38.6
+          ]
+        },
+        {
+          "label": "SPOC with target boxes",
+          "setting": "Multi-task imitation learning",
+          "values": [
+            83.9,
+            58.0,
+            64.0,
+            78.0,
+            75.7,
+            31.5,
+            48.6,
+            38.3,
+            60.0,
+            42.0,
+            39.1,
+            83.1,
+            63.1
+          ]
+        }
+      ],
+      "note": "SEL measures success weighted by episode length. Room coverage describes exploration. The authors report mean success across the four tasks."
+    },
+    {
+      "key": "chores-architecture",
+      "title": "Chores-S · Architectures",
+      "source": "https://arxiv.org/html/2312.02976v2#S6.T4",
+      "locator": "SPOC, Table 4, first two rows. PDF page 7.",
+      "retrieved": "2026-12-16",
+      "condition": "Chores-S uses 15 object categories. All variants use SigLIP for images and text.",
+      "columns": [
+        {
+          "name": "ObjNav success",
+          "definition": "Success rate for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav SEL",
+          "definition": "Success weighted by episode length for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav rooms",
+          "definition": "Rooms visited on object navigation episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PickUp success",
+          "definition": "Success rate for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp SEL",
+          "definition": "Success weighted by episode length for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp rooms",
+          "definition": "Rooms visited on object pickup episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fetch success",
+          "definition": "Success rate for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch SEL",
+          "definition": "Success weighted by episode length for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch rooms",
+          "definition": "Rooms visited on fetching episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "RoomVisit success",
+          "definition": "Success rate for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit SEL",
+          "definition": "Success weighted by episode length for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit rooms",
+          "definition": "Rooms visited on room visits episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean success",
+          "definition": "Average success across the tasks as printed by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC",
+          "setting": "Transformer encoder and GRU",
+          "values": [
+            44.7,
+            33.8,
+            47.7,
+            84.8,
+            81.4,
+            30.3,
+            10.5,
+            9.0,
+            41.8,
+            34.5,
+            31.8,
+            72.6,
+            43.6
+          ]
+        },
+        {
+          "label": "SPOC",
+          "setting": "Non-transformer encoder and transformer decoder",
+          "values": [
+            42.5,
+            36.8,
+            49.2,
+            81.9,
+            77.8,
+            30.3,
+            14.5,
+            12.9,
+            46.3,
+            41.5,
+            36.7,
+            82.4,
+            45.1
+          ]
+        }
+      ],
+      "note": "The final reference row repeats multitask SPOC from Table 3, with a transformer encoder and decoder, SigLIP and a 100-step training window."
+    },
+    {
+      "key": "chores-vision",
+      "title": "Chores-S · Image encoders",
+      "source": "https://arxiv.org/html/2312.02976v2#S6.T5",
+      "locator": "SPOC, Table 5, first two rows. PDF page 7.",
+      "retrieved": "2026-12-16",
+      "condition": "Chores-S uses 15 object categories. The authors change the visual encoder.",
+      "columns": [
+        {
+          "name": "ObjNav success",
+          "definition": "Success rate for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav SEL",
+          "definition": "Success weighted by episode length for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav rooms",
+          "definition": "Rooms visited on object navigation episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PickUp success",
+          "definition": "Success rate for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp SEL",
+          "definition": "Success weighted by episode length for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp rooms",
+          "definition": "Rooms visited on object pickup episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fetch success",
+          "definition": "Success rate for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch SEL",
+          "definition": "Success weighted by episode length for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch rooms",
+          "definition": "Rooms visited on fetching episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "RoomVisit success",
+          "definition": "Success rate for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit SEL",
+          "definition": "Success weighted by episode length for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit rooms",
+          "definition": "Rooms visited on room visits episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean success",
+          "definition": "Average success across the tasks as printed by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC",
+          "setting": "CLIP-RN50",
+          "values": [
+            19.6,
+            12.1,
+            44.1,
+            64.1,
+            60.2,
+            30.5,
+            1.8,
+            0.8,
+            43.4,
+            21.0,
+            19.5,
+            62.6,
+            26.6
+          ]
+        },
+        {
+          "label": "SPOC",
+          "setting": "DINOv2-ViT-S/14",
+          "values": [
+            47.5,
+            32.7,
+            53.1,
+            87.7,
+            84.2,
+            30.3,
+            9.9,
+            7.8,
+            44.7,
+            34.0,
+            31.3,
+            77.5,
+            44.8
+          ]
+        }
+      ],
+      "note": "The final reference row repeats multitask SPOC from Table 3, with a transformer encoder and decoder, SigLIP and a 100-step training window."
+    },
+    {
+      "key": "chores-context",
+      "title": "Chores-S · Training context",
+      "source": "https://arxiv.org/html/2312.02976v2#S7.T6",
+      "locator": "SPOC, Table 6, first two rows. PDF page 7.",
+      "retrieved": "2026-12-16",
+      "condition": "Chores-S uses 15 object categories. During evaluation the agent sees all previous observations.",
+      "columns": [
+        {
+          "name": "ObjNav success",
+          "definition": "Success rate for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav SEL",
+          "definition": "Success weighted by episode length for object navigation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav rooms",
+          "definition": "Rooms visited on object navigation episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PickUp success",
+          "definition": "Success rate for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp SEL",
+          "definition": "Success weighted by episode length for object pickup.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PickUp rooms",
+          "definition": "Rooms visited on object pickup episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fetch success",
+          "definition": "Success rate for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch SEL",
+          "definition": "Success weighted by episode length for fetching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fetch rooms",
+          "definition": "Rooms visited on fetching episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "RoomVisit success",
+          "definition": "Success rate for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit SEL",
+          "definition": "Success weighted by episode length for room visits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomVisit rooms",
+          "definition": "Rooms visited on room visits episodes as a percentage of all rooms.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean success",
+          "definition": "Average success across the tasks as printed by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC",
+          "setting": "10-step training window",
+          "values": [
+            34.0,
+            27.5,
+            46.3,
+            56.7,
+            53.1,
+            30.3,
+            2.3,
+            2.1,
+            50.6,
+            18.0,
+            16.0,
+            56.1,
+            27.8
+          ]
+        },
+        {
+          "label": "SPOC",
+          "setting": "50-step training window",
+          "values": [
+            40.5,
+            30.6,
+            48.4,
+            87.1,
+            83.5,
+            30.3,
+            4.1,
+            3.8,
+            37.7,
+            28.0,
+            25.2,
+            70.3,
+            39.9
+          ]
+        }
+      ],
+      "note": "The final reference row repeats multitask SPOC from Table 3, with a transformer encoder and decoder, SigLIP and a 100-step training window."
+    },
+    {
+      "key": "chores-scale",
+      "title": "Chores-S · Training data and planner",
+      "source": "https://arxiv.org/html/2312.02976v2#S7.T7",
+      "locator": "SPOC, Table 7a–c, object navigation. PDF page 7.",
+      "retrieved": "2026-12-16",
+      "condition": "Chores-S uses 15 object categories. Panels a, b and c vary the episode count, house count and expert planner separately.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SEL",
+          "definition": "Success weighted by the ratio of optimal steps to actual steps. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rooms",
+          "definition": "Percentage of rooms visited.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC-1-task",
+          "setting": "1,000 training episodes",
+          "values": [
+            19.0,
+            14.3,
+            47.6
+          ]
+        },
+        {
+          "label": "SPOC-1-task",
+          "setting": "10,000 training episodes",
+          "values": [
+            39.0,
+            31.1,
+            52.9
+          ]
+        },
+        {
+          "label": "SPOC-1-task",
+          "setting": "100 houses · 100,000 training episodes",
+          "values": [
+            43.5,
+            35.2,
+            53.6
+          ]
+        },
+        {
+          "label": "SPOC-1-task",
+          "setting": "Exploration expert",
+          "values": [
+            46.5,
+            27.9,
+            47.7
+          ]
+        }
+      ],
+      "note": "Table 3 gives the shared reference of 57% success with 100,000 training episodes across 10,000 houses using the shortest-path expert."
+    },
+    {
+      "key": "episodes",
+      "title": "Evaluation and training coverage",
+      "source": "https://arxiv.org/html/2312.02976v2#A2.T14",
+      "locator": "SPOC, Table 14. PDF page 20.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors give counts per task. The small split has 15 object categories and the large split has 863.",
+      "columns": [
+        {
+          "name": "Houses",
+          "definition": "Distinct evaluation houses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Episodes",
+          "definition": "Evaluation episodes in this task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Training houses",
+          "definition": "Training houses in thousands. The authors round these counts.",
+          "unit": "thousands",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Training episodes",
+          "definition": "Training episodes in thousands. The authors round these counts.",
+          "unit": "thousands",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Training frames",
+          "definition": "Training frames in millions. The authors round these counts.",
+          "unit": "millions",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ObjNav",
+          "setting": "Chores-S",
+          "values": [
+            200,
+            200,
+            10,
+            99,
+            5
+          ]
+        },
+        {
+          "label": "PickUp",
+          "setting": "Chores-S",
+          "values": [
+            171,
+            171,
+            8,
+            65,
+            3
+          ]
+        },
+        {
+          "label": "Fetch",
+          "setting": "Chores-S",
+          "values": [
+            172,
+            172,
+            13,
+            114,
+            12
+          ]
+        },
+        {
+          "label": "RoomVisit",
+          "setting": "Chores-S",
+          "values": [
+            200,
+            200,
+            9,
+            94,
+            20
+          ]
+        },
+        {
+          "label": "ObjNav",
+          "setting": "Chores-L",
+          "values": [
+            216,
+            216,
+            10,
+            99,
+            6
+          ]
+        },
+        {
+          "label": "PickUp",
+          "setting": "Chores-L",
+          "values": [
+            173,
+            173,
+            10,
+            92,
+            4
+          ]
+        },
+        {
+          "label": "Fetch",
+          "setting": "Chores-L",
+          "values": [
+            179,
+            179,
+            9,
+            85,
+            9
+          ]
+        },
+        {
+          "label": "RoomVisit",
+          "setting": "Chores-L",
+          "values": [
+            200,
+            200,
+            9,
+            94,
+            20
+          ]
+        }
+      ],
+      "note": "One house can occur in more than one task. The training counts use the units and precision of the original table."
+    },
+    {
+      "key": "unseen",
+      "title": "Unseen objects in evaluation houses",
+      "source": "https://arxiv.org/html/2312.02976v2#A2.T16",
+      "locator": "SPOC, Table 16. PDF page 20.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors count object assets in evaluation houses that do not appear in training.",
+      "columns": [
+        {
+          "name": "Unseen assets",
+          "definition": "Number of unseen assets in the evaluation houses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Unseen share",
+          "definition": "Percentage of assets that were unseen.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Houses",
+          "definition": "Distinct evaluation houses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Chores-S",
+          "setting": "Evaluation houses",
+          "values": [
+            1746,
+            24.0,
+            727
+          ]
+        },
+        {
+          "label": "Chores-L",
+          "setting": "Evaluation houses",
+          "values": [
+            1740,
+            24.2,
+            737
+          ]
+        }
+      ]
+    },
+    {
+      "key": "poliformer-text",
+      "title": "Chores-S · Text goals",
+      "source": "https://arxiv.org/html/2406.20083v1#S4.T1.st1",
+      "locator": "PoliFormer, Table 1a, object navigation. PDF page 7.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors test the Stretch RE-1 robot in 200 episodes across 200 Chores-S scenes. The robot has 600 steps to stop within two meters of a visible target.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SEL",
+          "definition": "Success weighted by the ratio of optimal steps to actual steps. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC*",
+          "setting": "RGB and text",
+          "values": [
+            60.0,
+            30.5
+          ]
+        },
+        {
+          "label": "PoliFormer",
+          "setting": "RGB and text",
+          "values": [
+            85.5,
+            61.2
+          ]
+        }
+      ],
+      "note": "For object navigation, the PoliFormer authors train SPOC* on 2.3 million expert trajectories and compare it with SPOC trained on 100,000. PoliFormer learns by reinforcement. The simulator supplies any target boxes. Table 3 of the SPOC paper gives the repeated baselines."
+    },
+    {
+      "key": "poliformer-box",
+      "title": "Chores-S · Simulator boxes",
+      "source": "https://arxiv.org/html/2406.20083v1#S4.T1.st1",
+      "locator": "PoliFormer, Table 1a, object navigation. PDF page 7.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors test the Stretch RE-1 robot in 200 episodes across 200 Chores-S scenes. The robot has 600 steps to stop within two meters of a visible target.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SEL",
+          "definition": "Success weighted by the ratio of optimal steps to actual steps. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PoliFormer",
+          "setting": "RGB, text and target box",
+          "values": [
+            95.5,
+            71.4
+          ]
+        },
+        {
+          "label": "PoliFormer",
+          "setting": "RGB and target box",
+          "values": [
+            92.0,
+            73.9
+          ]
+        }
+      ],
+      "note": "For object navigation, the PoliFormer authors train SPOC* on 2.3 million expert trajectories and compare it with SPOC trained on 100,000. PoliFormer learns by reinforcement. The simulator supplies any target boxes. Table 3 of the SPOC paper gives the repeated baselines."
+    },
+    {
+      "key": "poliformer-repeated",
+      "title": "Chores-S · Repeated evaluation",
+      "source": "https://arxiv.org/html/2406.20083v1#A4.p1.1",
+      "locator": "PoliFormer, Appendix D, performance variance. PDF page 21.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors repeat the evaluation on the same 200 episodes 16 times. They vary test-time augmentation and action sampling.",
+      "columns": [
+        {
+          "name": "Mean success",
+          "definition": "Mean success percentage over 16 repetitions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SD",
+          "definition": "Standard deviation across repetitions.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PoliFormer",
+          "setting": "16 repetitions",
+          "values": [
+            82.5,
+            1.897
+          ]
+        },
+        {
+          "label": "SPOC*",
+          "setting": "16 repetitions",
+          "values": [
+            56.7,
+            2.697
+          ]
+        }
+      ],
+      "note": "The authors give these means separately from the individual Table 1a results. The paragraph does not specify the input setting."
+    },
+    {
+      "key": "poliformer-tiers-text",
+      "title": "Chores-S · Difficulty by path length · text",
+      "source": "https://arxiv.org/html/2406.20083v1#A4.T4.st1",
+      "locator": "PoliFormer, Table 4, Stretch RE-1 simulation. PDF page 22.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors construct three evaluation sets with 2,000 episodes each. They define difficulty using the path length of an expert planner.",
+      "columns": [
+        {
+          "name": "Easy success",
+          "definition": "Success for expert paths of one to three meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Easy SEL",
+          "definition": "Success weighted by episode length for expert paths of one to three meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Regular success",
+          "definition": "Success for expert paths of over three meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Regular SEL",
+          "definition": "Success weighted by episode length for expert paths of over three meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hard success",
+          "definition": "Success for expert paths of over ten meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hard SEL",
+          "definition": "Success weighted by episode length for expert paths of over ten meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC",
+          "setting": "RGB and text",
+          "values": [
+            62.9,
+            40.5,
+            48.2,
+            38.9,
+            34.1,
+            27.4
+          ]
+        },
+        {
+          "label": "SPOC*",
+          "setting": "RGB and text",
+          "values": [
+            69.7,
+            43.3,
+            53.5,
+            34.3,
+            31.0,
+            19.6
+          ]
+        },
+        {
+          "label": "PoliFormer",
+          "setting": "RGB and text",
+          "values": [
+            89.0,
+            62.1,
+            82.6,
+            71.8,
+            72.3,
+            62.8
+          ]
+        }
+      ],
+      "note": "For object navigation, the PoliFormer authors train SPOC* on 2.3 million expert trajectories and compare it with SPOC trained on 100,000. PoliFormer learns by reinforcement. The simulator supplies any target boxes. The paper gives no upper bound for regular paths. These sets differ from the 200 original episodes."
+    },
+    {
+      "key": "poliformer-tiers-boxes",
+      "title": "Chores-S · Difficulty by path length · boxes",
+      "source": "https://arxiv.org/html/2406.20083v1#A4.T4.st1",
+      "locator": "PoliFormer, Table 4, Stretch RE-1 simulation. PDF page 22.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors construct three evaluation sets with 2,000 episodes each. They define difficulty using the path length of an expert planner.",
+      "columns": [
+        {
+          "name": "Easy success",
+          "definition": "Success for expert paths of one to three meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Easy SEL",
+          "definition": "Success weighted by episode length for expert paths of one to three meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Regular success",
+          "definition": "Success for expert paths of over three meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Regular SEL",
+          "definition": "Success weighted by episode length for expert paths of over three meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hard success",
+          "definition": "Success for expert paths of over ten meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hard SEL",
+          "definition": "Success weighted by episode length for expert paths of over ten meters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC",
+          "setting": "RGB, text and target box",
+          "values": [
+            90.3,
+            67.7,
+            78.7,
+            62.6,
+            70.6,
+            52.5
+          ]
+        },
+        {
+          "label": "PoliFormer",
+          "setting": "RGB, text and target box",
+          "values": [
+            98.1,
+            86.5,
+            90.4,
+            79.6,
+            86.0,
+            75.0
+          ]
+        },
+        {
+          "label": "PoliFormer",
+          "setting": "RGB and target box",
+          "values": [
+            97.1,
+            83.2,
+            91.9,
+            79.8,
+            87.6,
+            75.0
+          ]
+        }
+      ],
+      "note": "For object navigation, the PoliFormer authors train SPOC* on 2.3 million expert trajectories and compare it with SPOC trained on 100,000. PoliFormer learns by reinforcement. The simulator supplies any target boxes. The paper gives no upper bound for regular paths. These sets differ from the 200 original episodes."
+    }
+  ],
+  "choresnav": [
+    {
+      "key": "instructions",
+      "title": "Navigation by instruction type",
+      "source": "https://arxiv.org/html/2312.02976v2#S7.T8",
+      "locator": "SPOC, Table 8 and Section 7.1. PDF page 8.",
+      "retrieved": "2026-12-16",
+      "condition": "SPOC follows seven types of navigation instructions. The small split covers 15 object categories. The large split covers 863.",
+      "columns": [
+        {
+          "name": "ObjNav success",
+          "definition": "Success rate when the instruction specifies the object type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNav rooms",
+          "definition": "Percentage of rooms visited when the instruction specifies the object type.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ObjNavRoom success",
+          "definition": "Success rate when the instruction specifies the object and room.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNavRoom rooms",
+          "definition": "Percentage of rooms visited when the instruction specifies the object and room.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ObjNavRelAttr success",
+          "definition": "Success rate when the instruction specifies the relative attribute.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNavRelAttr rooms",
+          "definition": "Percentage of rooms visited when the instruction specifies the relative attribute.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ObjNavAfford success",
+          "definition": "Success rate when the instruction specifies the object function.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNavAfford rooms",
+          "definition": "Percentage of rooms visited when the instruction specifies the object function.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ObjNavLocalRef success",
+          "definition": "Success rate when the instruction specifies the local reference.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNavLocalRef rooms",
+          "definition": "Percentage of rooms visited when the instruction specifies the local reference.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ObjNavDesc success",
+          "definition": "Success rate when the instruction specifies the object description.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ObjNavDesc rooms",
+          "definition": "Percentage of rooms visited when the instruction specifies the object description.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "RoomNav success",
+          "definition": "Success rate when the instruction specifies the room type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RoomNav rooms",
+          "definition": "Percentage of rooms visited when the instruction specifies the room type.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean success",
+          "definition": "Average success across the tasks as printed by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SPOC",
+          "setting": "ChoresNav-S",
+          "values": [
+            57.5,
+            55.7,
+            50.3,
+            54.6,
+            54.6,
+            62.2,
+            62.4,
+            53.0,
+            45.1,
+            51.5,
+            30.6,
+            49.9,
+            74.5,
+            48.1,
+            53.6
+          ]
+        },
+        {
+          "label": "SPOC",
+          "setting": "ChoresNav-L",
+          "values": [
+            38.7,
+            53.4,
+            54.2,
+            55.7,
+            38.5,
+            56.0,
+            43.5,
+            48.0,
+            44.5,
+            58.7,
+            30.5,
+            56.8,
+            67.5,
+            49.9,
+            45.3
+          ]
+        }
+      ],
+      "note": "The authors report the mean success rate across tasks. The room coverage columns describe exploration."
+    },
+    {
+      "key": "episodes",
+      "title": "Evaluation and training coverage",
+      "source": "https://arxiv.org/html/2312.02976v2#A2.T15",
+      "locator": "SPOC, Table 15. PDF page 20.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors give counts per task. The small split has 15 object categories and the large split has 863.",
+      "columns": [
+        {
+          "name": "Houses",
+          "definition": "Distinct evaluation houses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Episodes",
+          "definition": "Evaluation episodes in this task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Training houses",
+          "definition": "Training houses in thousands. The authors round these counts.",
+          "unit": "thousands",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Training episodes",
+          "definition": "Training episodes in thousands. The authors round these counts.",
+          "unit": "thousands",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Training frames",
+          "definition": "Training frames in millions. The authors round these counts.",
+          "unit": "millions",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ObjNav",
+          "setting": "ChoresNav-S",
+          "values": [
+            200,
+            200,
+            10,
+            99,
+            5
+          ]
+        },
+        {
+          "label": "ObjNavRoom",
+          "setting": "ChoresNav-S",
+          "values": [
+            181,
+            181,
+            2,
+            21,
+            1
+          ]
+        },
+        {
+          "label": "ObjNavRelAttr",
+          "setting": "ChoresNav-S",
+          "values": [
+            194,
+            194,
+            1,
+            13,
+            1
+          ]
+        },
+        {
+          "label": "ObjNavAfford",
+          "setting": "ChoresNav-S",
+          "values": [
+            197,
+            197,
+            2,
+            23,
+            1
+          ]
+        },
+        {
+          "label": "ObjNavLocalRef",
+          "setting": "ChoresNav-S",
+          "values": [
+            142,
+            142,
+            2,
+            19,
+            2
+          ]
+        },
+        {
+          "label": "ObjNavDesc",
+          "setting": "ChoresNav-S",
+          "values": [
+            144,
+            144,
+            1,
+            13,
+            1
+          ]
+        },
+        {
+          "label": "RoomNav",
+          "setting": "ChoresNav-S",
+          "values": [
+            200,
+            200,
+            2,
+            22,
+            1
+          ]
+        },
+        {
+          "label": "ObjNav",
+          "setting": "ChoresNav-L",
+          "values": [
+            216,
+            216,
+            10,
+            99,
+            6
+          ]
+        },
+        {
+          "label": "ObjNavRoom",
+          "setting": "ChoresNav-L",
+          "values": [
+            156,
+            156,
+            10,
+            93,
+            6
+          ]
+        },
+        {
+          "label": "ObjNavRelAttr",
+          "setting": "ChoresNav-L",
+          "values": [
+            217,
+            217,
+            9,
+            91,
+            8
+          ]
+        },
+        {
+          "label": "ObjNavAfford",
+          "setting": "ChoresNav-L",
+          "values": [
+            228,
+            228,
+            10,
+            99,
+            5
+          ]
+        },
+        {
+          "label": "ObjNavLocalRef",
+          "setting": "ChoresNav-L",
+          "values": [
+            254,
+            254,
+            9,
+            92,
+            7
+          ]
+        },
+        {
+          "label": "ObjNavDesc",
+          "setting": "ChoresNav-L",
+          "values": [
+            268,
+            268,
+            10,
+            95,
+            6
+          ]
+        },
+        {
+          "label": "RoomNav",
+          "setting": "ChoresNav-L",
+          "values": [
+            200,
+            200,
+            9,
+            87,
+            5
+          ]
+        }
+      ],
+      "note": "One house can occur in more than one task. The training counts use the units and precision of the original table."
+    },
+    {
+      "key": "unseen",
+      "title": "Unseen objects in evaluation houses",
+      "source": "https://arxiv.org/html/2312.02976v2#A2.T16",
+      "locator": "SPOC, Table 16. PDF page 20.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors count object assets in evaluation houses that do not appear in training.",
+      "columns": [
+        {
+          "name": "Unseen assets",
+          "definition": "Number of unseen assets in the evaluation houses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Unseen share",
+          "definition": "Percentage of assets that were unseen.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Houses",
+          "definition": "Distinct evaluation houses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ChoresNav-S",
+          "setting": "Evaluation houses",
+          "values": [
+            2129,
+            23.5,
+            1209
+          ]
+        },
+        {
+          "label": "ChoresNav-L",
+          "setting": "Evaluation houses",
+          "values": [
+            2079,
+            22.1,
+            1413
+          ]
+        }
+      ]
+    }
+  ],
   "circuitnet-n14": [
     {
       "key": "trees-0",
@@ -307239,9 +308972,9 @@
     {
       "key": "human",
       "title": "Story generation · Human comparisons",
-      "source": "https://arxiv.org/pdf/2408.05346#page=8",
+      "source": "https://arxiv.org/html/2408.05346v3#S5.T5",
       "retrieved": "2026-12-13",
-      "locator": "Table 5, PDF page 8",
+      "locator": "Table 5, including the sign-test column. PDF page 8.",
       "condition": "Human evaluators compare agentic and direct prompting for GPT-4o on five criteria.",
       "columns": [
         {
@@ -307264,6 +308997,13 @@
           "unit": "%",
           "kind": "stat",
           "better": null
+        },
+        {
+          "name": "Sign test",
+          "definition": "Reported two-sided sign-test p-value for the human comparison. The test excludes ties.",
+          "unit": "p-value",
+          "better": null,
+          "kind": "stat"
         }
       ],
       "rows": [
@@ -307272,7 +309012,8 @@
           "values": [
             74,
             11,
-            15
+            15,
+            1.29e-12
           ],
           "setting": "Informativeness"
         },
@@ -307281,7 +309022,8 @@
           "values": [
             73,
             11,
-            16
+            16,
+            2.25e-12
           ],
           "setting": "Clarity and Coherence"
         },
@@ -307290,7 +309032,8 @@
           "values": [
             59,
             15,
-            26
+            26,
+            2.55e-07
           ],
           "setting": "Visualization Quality"
         },
@@ -307299,7 +309042,8 @@
           "values": [
             75,
             12,
-            13
+            13,
+            2.71e-12
           ],
           "setting": "Narrative Quality"
         },
@@ -307308,7 +309052,8 @@
           "values": [
             75,
             11,
-            14
+            14,
+            7.37e-13
           ],
           "setting": "Factual Correctness"
         }
@@ -662396,6 +664141,663 @@
       ]
     }
   ],
+  "locomujoco-whole-body-control": [
+    {
+      "key": "lafan",
+      "title": "LAFAN1 · Simulated motion tracking",
+      "source": "https://arxiv.org/html/2611.26293v2#A8.T5",
+      "locator": "Whole-Body Control, Table 5 and Appendix H.4. PDF pages 22 and 24.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors train one policy per robot on all 40 LAFAN1 clips for 153 million steps. Each trained policy replays the same clips once without noise or randomization.",
+      "columns": [
+        {
+          "name": "Return",
+          "definition": "Mean simulated return divided by the maximum possible return.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Return SD",
+          "definition": "Standard deviation of normalized return across three seeds.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Frames completed",
+          "definition": "Mean share of frames completed across three seeds.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Failures 1",
+          "definition": "Number of clips that ended early in the first reported run out of 40 clips.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Failures 2",
+          "definition": "Number of clips that ended early in the second reported run out of 40 clips.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Failures 3",
+          "definition": "Number of clips that ended early in the third reported run out of 40 clips.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SuperMimic",
+          "setting": "AgiBot X2 Ultra",
+          "values": [
+            0.776,
+            0.004,
+            99.7,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "SuperMimic",
+          "setting": "Unitree G1",
+          "values": [
+            0.674,
+            0.02,
+            99.1,
+            2,
+            0,
+            1
+          ]
+        }
+      ],
+      "note": "The authors test reproduction of training motions in simulation. The three failure counts follow the seed order in Table 5. The paper gives no held-out return here."
+    },
+    {
+      "key": "bones",
+      "title": "BONES-SEED · Simulated motion tracking",
+      "source": "https://arxiv.org/html/2611.26293v2#A8.SS4.SSS0.Px4.p1.1",
+      "locator": "Whole-Body Control, Appendix H.4, hardware run paragraph. Figure 11 identifies the robot. PDF page 24.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors train a separate SuperMimic policy on all BONES-SEED clips for 456 million steps. They report clip completion in simulation.",
+      "columns": [
+        {
+          "name": "Clips completed",
+          "definition": "Share of the BONES-SEED clips that the policy completes in simulation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SuperMimic",
+          "setting": "AgiBot X2 Ultra · BONES-SEED",
+          "values": [
+            99.9
+          ]
+        }
+      ],
+      "note": "This rate counts clips. Table 5 counts frames on LAFAN1. The 43-second hardware demonstration has no reported percentage."
+    },
+    {
+      "key": "sim-3-a",
+      "title": "Throughput · Velocity with full self-collision",
+      "source": "https://arxiv.org/html/2611.26293v2#A7.T3",
+      "locator": "Whole-Body Control, Table 3, block A. PDF page 17. Appendix G gives the hardware and software versions.",
+      "retrieved": "2026-12-16",
+      "condition": "The G1 tracks velocity with full self-collision in the mjlab task. The authors use a single RTX 4090 GPU and an Intel Core i9-13900KF processor.",
+      "columns": [
+        {
+          "name": "1",
+          "definition": "Environment steps per second with 1 environment.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8",
+          "definition": "Environment steps per second with 8 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1,024",
+          "definition": "Environment steps per second with 1,024 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "4,096",
+          "definition": "Environment steps per second with 4,096 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8,192",
+          "definition": "Environment steps per second with 8,192 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "mjlab",
+          "setting": "MjWarp",
+          "values": [
+            212,
+            null,
+            135764,
+            314703,
+            393183
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MjWarp",
+          "values": [
+            402,
+            null,
+            185070,
+            338543,
+            377642
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MJX",
+          "values": [
+            148,
+            null,
+            10649,
+            7870,
+            7574
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MuJoCo (CPU)",
+          "values": [
+            1126,
+            8296,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "note": "These measurements describe the simulator. Compare implementations only within the same block. A blank indicates an unmeasured configuration."
+    },
+    {
+      "key": "sim-3-b",
+      "title": "Throughput · Velocity with foot contacts",
+      "source": "https://arxiv.org/html/2611.26293v2#A7.T3",
+      "locator": "Whole-Body Control, Table 3, block B. PDF page 17. Appendix G gives the hardware and software versions.",
+      "retrieved": "2026-12-16",
+      "condition": "The G1 tracks velocity with foot–floor contacts only in the mjlab task. The authors use a single RTX 4090 GPU and an Intel Core i9-13900KF processor.",
+      "columns": [
+        {
+          "name": "1",
+          "definition": "Environment steps per second with 1 environment.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8",
+          "definition": "Environment steps per second with 8 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1,024",
+          "definition": "Environment steps per second with 1,024 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "4,096",
+          "definition": "Environment steps per second with 4,096 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8,192",
+          "definition": "Environment steps per second with 8,192 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "mjlab",
+          "setting": "MjWarp",
+          "values": [
+            213,
+            null,
+            138262,
+            322327,
+            403180
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MjWarp",
+          "values": [
+            406,
+            null,
+            190612,
+            352790,
+            394745
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MJX",
+          "values": [
+            172,
+            null,
+            52684,
+            68343,
+            71557
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MuJoCo (CPU)",
+          "values": [
+            1142,
+            8623,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "note": "These measurements describe the simulator. Compare implementations only within the same block. A blank indicates an unmeasured configuration."
+    },
+    {
+      "key": "sim-3-c",
+      "title": "Throughput · Joystick",
+      "source": "https://arxiv.org/html/2611.26293v2#A7.T3",
+      "locator": "Whole-Body Control, Table 3, block C. PDF page 17. Appendix G gives the hardware and software versions.",
+      "retrieved": "2026-12-16",
+      "condition": "The G1 runs the MuJoCo Playground joystick task. The authors use a single RTX 4090 GPU and an Intel Core i9-13900KF processor.",
+      "columns": [
+        {
+          "name": "1",
+          "definition": "Environment steps per second with 1 environment.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8",
+          "definition": "Environment steps per second with 8 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1,024",
+          "definition": "Environment steps per second with 1,024 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "4,096",
+          "definition": "Environment steps per second with 4,096 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8,192",
+          "definition": "Environment steps per second with 8,192 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Playground",
+          "setting": "MjWarp",
+          "values": [
+            553,
+            null,
+            307697,
+            582519,
+            654222
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MjWarp",
+          "values": [
+            580,
+            null,
+            323233,
+            644162,
+            727907
+          ]
+        },
+        {
+          "label": "Playground",
+          "setting": "MJX",
+          "values": [
+            267,
+            null,
+            128130,
+            198491,
+            217588
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MJX",
+          "values": [
+            271,
+            null,
+            130834,
+            201070,
+            220322
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MuJoCo (CPU)",
+          "values": [
+            1957,
+            14263,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "note": "These measurements describe the simulator. Compare implementations only within the same block. A blank indicates an unmeasured configuration."
+    },
+    {
+      "key": "sim-3-d",
+      "title": "Throughput · Legacy G1",
+      "source": "https://arxiv.org/html/2611.26293v2#A7.T3",
+      "locator": "Whole-Body Control, Table 3, block D. PDF page 17. Appendix G gives the hardware and software versions.",
+      "retrieved": "2026-12-16",
+      "condition": "The legacy G1 runs a separate task with settings tuned for MJX at 100 Hz. The authors use a single RTX 4090 GPU and an Intel Core i9-13900KF processor.",
+      "columns": [
+        {
+          "name": "1",
+          "definition": "Environment steps per second with 1 environment.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8",
+          "definition": "Environment steps per second with 8 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1,024",
+          "definition": "Environment steps per second with 1,024 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "4,096",
+          "definition": "Environment steps per second with 4,096 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8,192",
+          "definition": "Environment steps per second with 8,192 parallel environments.",
+          "unit": "steps/s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MjWarp",
+          "values": [
+            710,
+            null,
+            427123,
+            786875,
+            831463
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MJX",
+          "values": [
+            385,
+            null,
+            232238,
+            341540,
+            325174
+          ]
+        }
+      ],
+      "note": "These measurements describe the simulator. Compare implementations only within the same block. A blank indicates an unmeasured configuration."
+    },
+    {
+      "key": "sim-4-a",
+      "title": "Memory · Velocity with full self-collision",
+      "source": "https://arxiv.org/html/2611.26293v2#A7.T4",
+      "locator": "Whole-Body Control, Table 4, block A. PDF page 18. Appendix G gives the hardware and software versions.",
+      "retrieved": "2026-12-16",
+      "condition": "The G1 tracks velocity with full self-collision in the mjlab task. The authors use a single RTX 4090 GPU and an Intel Core i9-13900KF processor.",
+      "columns": [
+        {
+          "name": "1,024",
+          "definition": "Peak GPU memory including the CUDA context with 1,024 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "4,096",
+          "definition": "Peak GPU memory including the CUDA context with 4,096 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8,192",
+          "definition": "Peak GPU memory including the CUDA context with 8,192 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "mjlab",
+          "setting": "MjWarp",
+          "values": [
+            0.71,
+            1.19,
+            1.82
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MjWarp",
+          "values": [
+            0.98,
+            1.84,
+            3.06
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MJX",
+          "values": [
+            2.6,
+            8.6,
+            16.6
+          ]
+        }
+      ],
+      "note": "These measurements describe the simulator. Compare implementations only within the same block. A blank indicates an unmeasured configuration."
+    },
+    {
+      "key": "sim-4-b",
+      "title": "Memory · Velocity with foot contacts",
+      "source": "https://arxiv.org/html/2611.26293v2#A7.T4",
+      "locator": "Whole-Body Control, Table 4, block B. PDF page 18. Appendix G gives the hardware and software versions.",
+      "retrieved": "2026-12-16",
+      "condition": "The G1 tracks velocity with foot–floor contacts only in the mjlab task. The authors use a single RTX 4090 GPU and an Intel Core i9-13900KF processor.",
+      "columns": [
+        {
+          "name": "1,024",
+          "definition": "Peak GPU memory including the CUDA context with 1,024 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "4,096",
+          "definition": "Peak GPU memory including the CUDA context with 4,096 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8,192",
+          "definition": "Peak GPU memory including the CUDA context with 8,192 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "mjlab",
+          "setting": "MjWarp",
+          "values": [
+            0.68,
+            1.1,
+            1.6
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MjWarp",
+          "values": [
+            0.98,
+            1.84,
+            2.94
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MJX",
+          "values": [
+            0.71,
+            1.46,
+            2.59
+          ]
+        }
+      ],
+      "note": "These measurements describe the simulator. Compare implementations only within the same block. A blank indicates an unmeasured configuration."
+    },
+    {
+      "key": "sim-4-c",
+      "title": "Memory · Joystick",
+      "source": "https://arxiv.org/html/2611.26293v2#A7.T4",
+      "locator": "Whole-Body Control, Table 4, block C. PDF page 18. Appendix G gives the hardware and software versions.",
+      "retrieved": "2026-12-16",
+      "condition": "The G1 runs the MuJoCo Playground joystick task. The authors use a single RTX 4090 GPU and an Intel Core i9-13900KF processor.",
+      "columns": [
+        {
+          "name": "1,024",
+          "definition": "Peak GPU memory including the CUDA context with 1,024 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "4,096",
+          "definition": "Peak GPU memory including the CUDA context with 4,096 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "8,192",
+          "definition": "Peak GPU memory including the CUDA context with 8,192 parallel environments.",
+          "unit": "GiB",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Playground",
+          "setting": "MjWarp",
+          "values": [
+            0.87,
+            1.75,
+            2.99
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MjWarp",
+          "values": [
+            0.87,
+            1.25,
+            1.96
+          ]
+        },
+        {
+          "label": "Playground",
+          "setting": "MJX",
+          "values": [
+            0.7,
+            1.45,
+            2.48
+          ]
+        },
+        {
+          "label": "LocoMuJoCo",
+          "setting": "MJX",
+          "values": [
+            0.7,
+            0.95,
+            1.45
+          ]
+        }
+      ],
+      "note": "These measurements describe the simulator. Compare implementations only within the same block. A blank indicates an unmeasured configuration."
+    }
+  ],
   "logicbench": [
     {
       "key": "multiple-choice-propositional-logic",
@@ -929773,6 +932175,558 @@
             3.94
           ],
           "setting": "OC"
+        }
+      ]
+    }
+  ],
+  "procthor": [
+    {
+      "key": "objectnav-rgb",
+      "title": "LoCoBot · Images and text",
+      "source": "https://arxiv.org/html/2406.20083v1#S4.T1.st2",
+      "locator": "PoliFormer, Table 1b, ProcTHOR-10k validation column. PDF page 7. Section 4 and Appendix C define the evaluation.",
+      "retrieved": "2026-12-16",
+      "condition": "LoCoBot attempts 1,500 object navigation tasks in 150 ProcTHOR-10k validation scenes. The robot must stop within one meter of a visible goal in 500 steps. Both systems use color images and text instructions.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by the ratio of shortest path length to actual path length. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SGC",
+          "setting": "RGB and text",
+          "values": [
+            70.8,
+            48.6
+          ]
+        },
+        {
+          "label": "PoliFormer",
+          "setting": "RGB and text",
+          "values": [
+            82.4,
+            58.5
+          ]
+        }
+      ],
+      "note": "The authors also cite the EmbCLIP baselines. The separate codebook table gives the original results with more precision."
+    },
+    {
+      "key": "objectnav-boxes",
+      "title": "LoCoBot · Simulator boxes",
+      "source": "https://arxiv.org/html/2406.20083v1#S4.T1.st2",
+      "locator": "PoliFormer, Table 1b, ProcTHOR-10k validation column. PDF page 7. Section 4 and Appendix C define the evaluation.",
+      "retrieved": "2026-12-16",
+      "condition": "LoCoBot attempts 1,500 object navigation tasks in 150 ProcTHOR-10k validation scenes. The robot must stop within one meter of a visible goal in 500 steps. The simulator supplies the target bounding box when the target is visible.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by the ratio of shortest path length to actual path length. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PoliFormer",
+          "setting": "RGB, text and target box",
+          "values": [
+            90.4,
+            66.6
+          ]
+        },
+        {
+          "label": "PoliFormer",
+          "setting": "RGB and target box",
+          "values": [
+            87.4,
+            56.2
+          ]
+        }
+      ],
+      "note": "The target box gives the agent extra information. Compare the two input settings separately from the text-only goal."
+    },
+    {
+      "key": "objectnav-architecture",
+      "title": "LoCoBot · Architecture changes",
+      "source": "https://arxiv.org/html/2406.20083v1#S4.T2.st1",
+      "locator": "PoliFormer, Table 2a, ProcTHOR-10k validation. PDF page 8. Section 4.3.",
+      "retrieved": "2026-12-16",
+      "condition": "LoCoBot attempts 1,500 object navigation tasks in 150 ProcTHOR-10k validation scenes. The robot must stop within one meter of a visible goal in 500 steps. The authors change the visual backbone, encoder and decoder.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DINOv2 (ViTs)",
+          "setting": "1x CNN encoder · 1x GRU decoder",
+          "values": [
+            73.1
+          ]
+        },
+        {
+          "label": "DINOv2 (ViTs)",
+          "setting": "3x Tx encoder · 3x GRU decoder",
+          "values": [
+            73.6
+          ]
+        },
+        {
+          "label": "DINOv2 (ViTs)",
+          "setting": "3x Tx encoder · 1x Tx decoder",
+          "values": [
+            77.2
+          ]
+        },
+        {
+          "label": "DINOv2 (ViTs)",
+          "setting": "3x Tx encoder · 3x Tx decoder",
+          "values": [
+            80.4
+          ]
+        }
+      ],
+      "note": "Tx means transformer. The first and last settings repeat the 67.7 and 82.4 results in Table 1b."
+    },
+    {
+      "key": "codebook-clip",
+      "title": "EmbCLIP · Frozen visual encoder",
+      "source": "https://arxiv.org/html/2311.04193v2#S4.T1",
+      "locator": "Selective Visual Representations, Table 1, ProcTHOR-10k validation rows. PDF page 5.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors evaluate object navigation on ProcTHOR-10k validation scenes. The authors select among five checkpoints from 415 to 435 million steps using ArchitecTHOR validation performance.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Episode length",
+          "definition": "Mean episode length in steps.",
+          "unit": "steps",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Curvature",
+          "definition": "Mean path curvature across steps. Smaller values indicate smoother paths.",
+          "unit": "curvature",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by the ratio of shortest path length to actual path length. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SEL",
+          "definition": "Success weighted by the ratio of optimal steps to actual steps. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbCLIP",
+          "setting": "Frozen CLIP encoder",
+          "values": [
+            67.7,
+            182.0,
+            0.58,
+            49.0,
+            36.0
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "Frozen CLIP encoder",
+          "values": [
+            73.72,
+            136.0,
+            0.23,
+            48.37,
+            43.69
+          ]
+        }
+      ],
+      "note": "PoliFormer calls these rows ProcTHOR and EmbCodebook. Table 6 of the codebook paper repeats three measures for both rows."
+    },
+    {
+      "key": "codebook-dino",
+      "title": "DINOv2 · Visual features",
+      "source": "https://arxiv.org/html/2311.04193v2#S4.T4.fig2.1",
+      "locator": "Selective Visual Representations, Table 4, ProcTHOR-10k validation rows. PDF page 8.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors evaluate object navigation on ProcTHOR-10k validation scenes. The authors compare a DINOv2 baseline with a version that uses their codebook.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Episode length",
+          "definition": "Mean episode length in steps.",
+          "unit": "steps",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Curvature",
+          "definition": "Mean path curvature across steps. Smaller values indicate smoother paths.",
+          "unit": "curvature",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by the ratio of shortest path length to actual path length. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SEL",
+          "definition": "Success weighted by the ratio of optimal steps to actual steps. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DINOv2",
+          "setting": "DINOv2 features",
+          "values": [
+            74.25,
+            151.0,
+            0.24,
+            49.53,
+            43.2
+          ]
+        },
+        {
+          "label": "DINOv2 with codebook",
+          "setting": "DINOv2 features",
+          "values": [
+            76.31,
+            129.0,
+            0.12,
+            50.26,
+            44.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "codebook-bottleneck",
+      "title": "Representation methods · 210 million steps",
+      "source": "https://arxiv.org/html/2311.04193v2#A1.T5",
+      "locator": "Selective Visual Representations, Table 5, ProcTHOR-10k validation rows. PDF page 16.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors evaluate object navigation on ProcTHOR-10k validation scenes. The authors compare four ways to represent the task after 210 million training steps.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Episode length",
+          "definition": "Mean episode length in steps.",
+          "unit": "steps",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by the ratio of shortest path length to actual path length. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbCLIP",
+          "setting": "210 million training steps",
+          "values": [
+            63.43,
+            133.0,
+            45.98
+          ]
+        },
+        {
+          "label": "EmbCLIP-AE",
+          "setting": "210 million training steps",
+          "values": [
+            59.35,
+            145.0,
+            42.14
+          ]
+        },
+        {
+          "label": "EmbCLIP-SelfAttn",
+          "setting": "210 million training steps",
+          "values": [
+            56.5,
+            126.0,
+            44.02
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "210 million training steps",
+          "values": [
+            72.49,
+            134.0,
+            49.37
+          ]
+        }
+      ]
+    },
+    {
+      "key": "codebook-finetune",
+      "title": "CLIP ResNet · End-to-end tuning",
+      "source": "https://arxiv.org/html/2311.04193v2#A1.T6",
+      "locator": "Selective Visual Representations, Table 6, ProcTHOR-10k validation rows. PDF page 17.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors evaluate object navigation on ProcTHOR-10k validation scenes. The authors fine-tune the visual encoder for an additional 30 million steps.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Episode length",
+          "definition": "Mean episode length in steps.",
+          "unit": "steps",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by the ratio of shortest path length to actual path length. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbCLIP",
+          "setting": "End-to-end tuning · 30 million extra steps",
+          "values": [
+            74.37,
+            138.0,
+            52.46
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "End-to-end tuning · 30 million extra steps",
+          "values": [
+            79.38,
+            120.0,
+            52.67
+          ]
+        }
+      ],
+      "note": "Appendix A.5 describes 420 million steps before tuning. Table 1 reports the same frozen controls but describes checkpoint selection over a range."
+    },
+    {
+      "key": "codebook-dropout",
+      "title": "Codebook dropout · 150 million steps",
+      "source": "https://arxiv.org/html/2311.04193v2#A1.T7",
+      "locator": "Selective Visual Representations, Table 7, ProcTHOR-10k validation rows. PDF page 18.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors evaluate object navigation on ProcTHOR-10k validation scenes. The authors evaluate the effect of dropout after 150 million training steps.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Episode length",
+          "definition": "Mean episode length in steps.",
+          "unit": "steps",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by the ratio of shortest path length to actual path length. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbCLIP",
+          "setting": "150 million training steps",
+          "values": [
+            59.35,
+            115.0,
+            45.27
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook without Dropout",
+          "setting": "150 million training steps",
+          "values": [
+            62.52,
+            126.0,
+            45.46
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "150 million training steps",
+          "values": [
+            71.39,
+            147.0,
+            47.46
+          ]
+        }
+      ]
+    },
+    {
+      "key": "codebook-settings",
+      "title": "Codebook settings · 300 million steps",
+      "source": "https://arxiv.org/html/2311.04193v2#A1.T9",
+      "locator": "Selective Visual Representations, Table 9, ProcTHOR-10k validation rows. PDF page 19.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors evaluate object navigation on ProcTHOR-10k validation scenes. The authors vary the codebook size, indexing method and use of the goal after 300 million training steps.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Percentage of episodes in which the agent reaches the goal within the step limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Episode length",
+          "definition": "Mean episode length in steps.",
+          "unit": "steps",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by the ratio of shortest path length to actual path length. The ratio cannot exceed one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "Softmax · 1024 × 10 · With goal",
+          "values": [
+            72.56,
+            119.0,
+            48.88
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "Softmax · 256 × 10 · With goal",
+          "values": [
+            73.4,
+            124.0,
+            49.84
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "Softmax · 256 × 10 · Without goal",
+          "values": [
+            65.31,
+            134.0,
+            43.62
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "Top-1 gating · 256 × 10 · With goal",
+          "values": [
+            38.06,
+            110.0,
+            29.39
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "Top-8 gating · 256 × 10 · With goal",
+          "values": [
+            68.22,
+            160.0,
+            45.86
+          ]
+        },
+        {
+          "label": "EmbCLIP-Codebook",
+          "setting": "Top-32 gating · 256 × 10 · With goal",
+          "values": [
+            73.27,
+            138.0,
+            48.5
+          ]
+        },
+        {
+          "label": "EmbCLIP",
+          "setting": "No codebook",
+          "values": [
+            59.81,
+            176.0,
+            43.91
+          ]
         }
       ]
     }
