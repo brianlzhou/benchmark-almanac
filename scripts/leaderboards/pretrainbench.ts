@@ -23,7 +23,7 @@ interface Run {
   ablation?: boolean;
   seed?: number;
   agent?: { model?: string; scaffold?: string; reasoning?: string };
-  cost?: { gpu_usd?: number; cpu_ram_usd?: number; agent_usd?: number; final_run_usd?: number };
+  cost?: { gpu_usd?: number; cpu_ram_usd?: number; agent_usd?: number; model_usd?: number; final_run_usd?: number };
   model?: { params_b?: number; compute_params_b?: number };
   training?: { tokens_trained_b?: number; tokens_prepared_b?: number };
   score?: { test_bpb?: number; domains?: Record<string, number>; contamination_pct?: number };
@@ -60,6 +60,7 @@ const seedMeasures: [string, string, 'usd' | 'billions', (r: Run) => number | un
   ['GpuUsd', 'GPU cost', 'usd', r => r.cost?.gpu_usd],
   ['CpuRamUsd', 'CPU and RAM cost', 'usd', r => r.cost?.cpu_ram_usd],
   ['AgentUsd', 'Agent inference cost', 'usd', r => r.cost?.agent_usd],
+  ['ModelUsd', 'Model cost', 'usd', r => r.cost?.model_usd],
   ['FinalRunUsd', 'Final training run cost', 'usd', r => r.cost?.final_run_usd],
   ['TrainedParamsB', 'Trained model parameters', 'billions', r => r.model?.params_b],
   ['ComputeParamsB', 'Parameters in matrix multiplies', 'billions', r => r.model?.compute_params_b],

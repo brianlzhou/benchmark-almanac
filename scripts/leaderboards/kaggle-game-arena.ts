@@ -37,13 +37,20 @@ interface Row {
 
 /** One row per model from a Kaggle Benchmarks leaderboard, scored by the named task ("Score"), times `scale`,
  * with the score's confidence interval and any `extra` tasks as metrics (metrics key -> task). */
-export async function kaggleRows(owner: string, slug: string, task = 'Score', scale = 1, extra: Record<string, KaggleMetric> = {}): Promise<LeaderboardRow[]> {
+export async function kaggleRows(owner: string, slug: string, task: string | readonly string[] = 'Score', scale = 1, extra: Record<string, KaggleMetric> = {}): Promise<LeaderboardRow[]> {
   const { rows } = await fetchJson<{ rows: Row[] }>(kaggleFeed(owner, slug));
   const out: LeaderboardRow[] = [];
   for (const r of rows) {
-    const res = r.taskResults.find((t) => t.benchmarkTaskName === task)?.result;
+    // A board can rename its overall column. Accept only an explicit, unambiguous alias.
+    const aliases = typeof task === 'string' ? undefined : task;
+    const matches = r.taskResults.filter(t => aliases ? aliases.includes(t.benchmarkTaskName ?? '') : t.benchmarkTaskName === task);
+    if (aliases && (matches.length !== 1 || new Set(r.taskResults.map(t => t.benchmarkTaskName)).size !== r.taskResults.length)) {
+      throw new Error(slug + ': missing overall or duplicate task');
+    }
+    const res = matches[0]?.result;
     const num = res?.numericResultNullable ?? res?.numericResult;
     const value = num?.value;
+    if (aliases && !Number.isFinite(value)) throw new Error(slug + ': missing overall score');
     if (value == null) continue;
     const metrics: Record<string, number> = {};
     const uneven = num?.hasUnevenConfidenceInterval ? num.unevenConfidenceInterval : undefined;

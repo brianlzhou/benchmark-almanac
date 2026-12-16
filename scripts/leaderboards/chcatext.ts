@@ -1,4 +1,22 @@
-// ChCatExt tests Chinese financial catalog extraction from announcements.
-// The headline is overall F1 in percent, with heading and text precision, recall, and F1 as metrics.
-// This importer reads Table 3 of the benchmark paper.
-import type {Leaderboard} from './types.ts';import {paperTables} from '../lib/boards/arxiv-nested-tables.ts';import {checked} from '../lib/boards/arxiv-span-tables.ts';const URL='https://arxiv.org/html/2304.14662';const board:Leaderboard={benchmark:'chcatext',static:'paper',url:URL,feed:URL,terms:'The authors publish the paper publicly at https://arxiv.org/abs/2304.14662.',async fetch(){const t=await paperTables(URL).then(x=>x[6]);if(!t)throw new Error('ChCatExt Table 3 missing');const out=t.slice(2).map(r=>({model:r[0].text,score:Number(r[9].text),metrics:{headingP:Number(r[1].text),headingR:Number(r[2].text),headingF1:Number(r[3].text),textP:Number(r[4].text),textR:Number(r[5].text),textF1:Number(r[6].text),overallP:Number(r[7].text),overallR:Number(r[8].text)}}));return checked(out,5)}};export default board;
+// Section 5.1 uses RBT3 and reports five-seed means. Table 3 changes the
+// extraction method or encoder, and the constraints row ablates TRACER.
+import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
+
+export default publishedArxiv({
+  benchmark: 'chcatext',
+  paper: '2304.14662',
+  terms: 'Paper and license at https://arxiv.org/abs/2304.14662',
+  parts: {
+    headingP: 'Heading precision', headingR: 'Heading recall', headingF1: 'Heading F1',
+    textP: 'Text precision', textR: 'Text recall', textF1: 'Text F1',
+    overallP: 'Overall precision', overallR: 'Overall recall',
+  },
+  blocks: [{
+    anchor: 'S5.T3', digest: 'af0e8951fc170f5583fe', figureDigest: '198eb8b36716c7b4dcdf',
+    rows: [2, 3, 4, 5, 6], model: 0, score: 9, trialCount: 5,
+    names: { 2: 'RBT3', 3: 'RBT3', 4: 'RBT3', 5: 'RBT3', 6: 'WikiBert' },
+    harnessNames: { 2: 'Pipeline', 3: 'Tagging', 4: 'TRACER', 5: 'TRACER', 6: 'TRACER' },
+    settings: { 5: 'Without constraints' },
+    metrics: { headingP: 1, headingR: 2, headingF1: 3, textP: 4, textR: 5, textF1: 6, overallP: 7, overallR: 8 },
+  }],
+});
