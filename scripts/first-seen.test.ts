@@ -379,3 +379,24 @@ test('a stored participant rematch preserves order and requires distinct catalog
     ['~Learner', '~Player'], ['~Learner', 'unknown'], ['~Learner preview', 'player']])
     assert.equal(rematch(list), undefined);
 });
+
+test('Decision Index dates follow only the unchanged NVIDIA NVFP4 release on each feed', () => {
+  const name = 'Nemotron-3.5-Decision-8B', model = 'nemotron-3-5-decision-8b';
+  for (const [id, field, score] of [['decision-index', 'balanced_skill', 56.53], ['decision-index-v0-3', 'public_skill', 70.61]] as const) {
+    const feed = 'https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json (scores.' + field + ')';
+    const boards = { [id]: { url: 'index', feed } };
+    const row: Row = [id, name, null, null, score, null, null, null, { latency: 0.0183 }, { params: 8.49 }];
+    const start = snapshot({ boards, rows: [], others: [row] }, []);
+    const check = (setting: string, value = Number(score), url = 'index') => {
+      const next: Row = [id, model, setting, null, value, '2026-12-15', ...row.slice(6)];
+      const end = snapshot({ boards: { [id]: { url, feed } }, rows: [next] }, [{ id: model }]);
+      const history = ledger([id, '~' + name, null, null, '2026-12-16']);
+      updateLedger(history, start, end, '2026-12-17');
+      return history.rows.slice(1);
+    };
+    assert.deepEqual(check('NVFP4'), [[id, model, 'NVFP4', null, '2026-12-16']]);
+    assert.deepEqual(check('BF16'), []);
+    assert.deepEqual(check('NVFP4', score + 1), []);
+    assert.deepEqual(check('NVFP4', score, 'other'), []);
+  }
+});
