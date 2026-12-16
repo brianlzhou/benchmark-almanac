@@ -145838,6 +145838,106 @@
       "retrieved": "2026-12-10"
     }
   ],
+  "chartography": [
+    {
+      "key": "anthropic-managed",
+      "title": "Chart reading on Claude Managed Agents",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Advisor strategy table and reference 13",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic tested all 100 charts with tools and Claude Sonnet 4.6 as judge. The published leaderboard and model cards use other protocols.",
+      "note": "In August, Opus 5 answered two charts per Fable run and four advisor calls. September and October used new settings. Blank costs lack exact prices.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Reported score",
+          "unit": "points",
+          "definition": "Pooled score using the Claude Sonnet 4.6 judge.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per chart",
+          "unit": "USD",
+          "definition": "Token cost per chart with the shared prompt cached. Sandbox time is excluded.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Runs",
+          "unit": "count",
+          "definition": "Number of complete runs that contributed to the score.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            49,
+            0.16,
+            2
+          ],
+          "setting": "August, low effort"
+        },
+        {
+          "label": "Claude Fable 5.1 with Opus 5 fallback",
+          "values": [
+            62.5,
+            0.15,
+            2
+          ],
+          "setting": "August, low effort"
+        },
+        {
+          "label": "Claude Fable 5.1 with Opus 5 fallback",
+          "values": [
+            67.5,
+            null,
+            2
+          ],
+          "setting": "August, medium effort"
+        },
+        {
+          "label": "Claude Opus 5 with Fable 5.1 advisor",
+          "values": [
+            65,
+            0.47,
+            2
+          ],
+          "setting": "August, low effort"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            68.7,
+            null,
+            3
+          ],
+          "setting": "September, low effort"
+        },
+        {
+          "label": "Claude Opus 5.5 with Fable 5.1 advisor",
+          "values": [
+            61.7,
+            null,
+            3
+          ],
+          "setting": "September, low effort"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            80,
+            null,
+            3
+          ],
+          "setting": "October, high effort"
+        }
+      ]
+    }
+  ],
   "chikhapo": [
     {
       "key": "accuracy-0",
@@ -286296,6 +286396,148 @@
       "note": "In the oracle condition, the models only revise responses that the benchmark identifies as wrong."
     }
   ],
+  "critpt": [
+    {
+      "key": "anthropic-opus-55-time",
+      "title": "Claude Opus 5.5 with a timing prompt and clock",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Show the model elapsed time, accessible chart labels and references 21 and 23",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic modified 70 CritPt problems and used private reference solutions. Claude Opus 4.6 graded four attempts per problem on a 100-point scale. Anthropic ran the test on September 24, 2026.",
+      "note": "These results apply only to the internal adaptation. Anthropic says the scores do not compare with published CritPt results. Each timed setup uses its own untimed baseline. Low effort uses the single agent at medium effort. Blank cells identify the baselines.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Partial credit",
+          "unit": "points",
+          "definition": "Mean score for the tested configuration.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per task",
+          "unit": "USD",
+          "definition": "Average token cost per task at list prices.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time ratio",
+          "unit": "ratio",
+          "definition": "Median of paired task times divided by the comparison time. A value of one means equal times.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time ratio lower limit",
+          "unit": "ratio",
+          "definition": "Lower end of the published 95% interval for the time ratio.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time ratio upper limit",
+          "unit": "ratio",
+          "definition": "Upper end of the published 95% interval for the time ratio.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score change",
+          "unit": "points",
+          "definition": "Difference in mean score from the corresponding baseline.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score lower limit",
+          "unit": "points",
+          "definition": "Lower end of the published 95% interval for the difference.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score upper limit",
+          "unit": "points",
+          "definition": "Upper end of the published 95% interval for the difference.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            91.4,
+            0.147,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "setting": "Single agent, medium effort"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            88.4,
+            0.145,
+            0.93,
+            0.9,
+            0.97,
+            -3,
+            -5.6,
+            -0.4
+          ],
+          "setting": "Single agent, medium effort with timing prompt and clock"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            89.7,
+            0.158,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "setting": "Team, medium effort"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            88.8,
+            0.162,
+            0.98,
+            0.92,
+            1.02,
+            -0.9,
+            -3.7,
+            1.8
+          ],
+          "setting": "Team, medium effort with timing prompt and clock"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            77.4,
+            0.095,
+            0.53,
+            0.47,
+            0.63,
+            -14,
+            -19.3,
+            -9.1
+          ],
+          "setting": "Single agent, low effort"
+        }
+      ]
+    }
+  ],
   "crmvoicebench": [
     {
       "key": "families",
@@ -294619,6 +294861,315 @@
             12.37,
             1.3
           ]
+        }
+      ]
+    }
+  ],
+  "customer-support-tickets-anthropic": [
+    {
+      "key": "six-prompts-opus-55",
+      "title": "Prompt audit for the move to Claude Opus 5.5",
+      "source": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "locator": "Figure 3, numeric chart labels",
+      "retrieved": "2026-12-16",
+      "condition": "Each result averages six prompts that Anthropic adapted from the same prompt. Each variant adds one pattern from an older setup.",
+      "note": "This later comparison uses Opus 5.5. The guide’s earlier migration used Opus 5. The later chart does not specify a ticket split.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Decision accuracy",
+          "unit": "%",
+          "definition": "Share of correct ticket decisions.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per ticket",
+          "unit": "US cents",
+          "definition": "Token cost per support ticket.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.8",
+          "values": [
+            88.1,
+            2.45
+          ],
+          "setting": "Original prompts"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            90,
+            2.02
+          ],
+          "setting": "Same prompts"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            92,
+            1.83
+          ],
+          "setting": "Audited prompts"
+        }
+      ]
+    },
+    {
+      "key": "fourteen-held-out",
+      "title": "Decisions on 14 held-out support tickets",
+      "source": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+      "locator": "Examples, Hillclimbing for cost reduction, after Figure 8",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic reserved 14 of 44 tickets for testing. The other 30 informed the prompt and model choices.",
+      "note": "Anthropic changed the prompt, model and effort together. It gives only an approximate cost ratio for the test tickets.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Decision accuracy",
+          "unit": "%",
+          "definition": "Share of correct ticket decisions.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.8",
+          "values": [
+            78.6
+          ],
+          "setting": "High effort, original prompt"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            90.5
+          ],
+          "setting": "Low effort, improved prompt"
+        }
+      ]
+    },
+    {
+      "key": "thirty-development",
+      "title": "Development accuracy during the prompt search",
+      "source": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+      "locator": "Figure 8 and accompanying text",
+      "retrieved": "2026-12-16",
+      "condition": "These results cover the 30 tickets that informed the search. Anthropic evaluated the chosen setup on 14 different tickets.",
+      "note": "The cost labels for Sonnet 5 are approximate. This account names Opus 5.5 for the intermediate step.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Decision accuracy",
+          "unit": "%",
+          "definition": "Share of correct ticket decisions.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per ticket",
+          "unit": "US cents",
+          "definition": "Token cost per support ticket.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.8",
+          "values": [
+            74.4,
+            4.6
+          ],
+          "setting": "High effort, original prompt"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            87.8,
+            1.9
+          ],
+          "setting": "Low effort, audited prompt"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            88.9,
+            null
+          ],
+          "setting": "Low effort, audited prompt"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            98.9,
+            null
+          ],
+          "setting": "Low effort, improved prompt"
+        }
+      ]
+    },
+    {
+      "key": "development-opus-five",
+      "title": "Earlier development step with Claude Opus 5",
+      "source": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "locator": "Figure 6 and the paragraph immediately before it",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic reports a separate development result with Opus 5 at low effort and an audited prompt.",
+      "note": "This step belongs to the earlier account of the search. Its intermediate model differs from Opus 5.5 in the later example.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Decision accuracy",
+          "unit": "%",
+          "definition": "Share of correct ticket decisions.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per ticket",
+          "unit": "US cents",
+          "definition": "Token cost per support ticket.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            98.9,
+            2.6
+          ],
+          "setting": "Low effort, audited prompt"
+        }
+      ]
+    },
+    {
+      "key": "prompt-pattern-effects",
+      "title": "Effect of auditing each prompt pattern",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Audit prompts against the current model, bar labels and reference 14",
+      "retrieved": "2026-12-16",
+      "condition": "The two model migrations each cover 44 tickets. Each prompt contains just one legacy instruction or setting.",
+      "note": "Each number compares the audited prompt to the earlier prompt on the same model. Anthropic treats differences under about five points as within run variation.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Accuracy change",
+          "unit": "points",
+          "definition": "Accuracy after the audit minus accuracy before it, in percentage points.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost change",
+          "unit": "US cents",
+          "definition": "Change in cents per ticket after the audit. Negative values mean savings.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            -2.3,
+            -1.43
+          ],
+          "setting": "Verify twice before submitting"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            -2.3,
+            -0.44
+          ],
+          "setting": "Verify twice before submitting"
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            6.8,
+            -1.19
+          ],
+          "setting": "Be maximally thorough"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            1.1,
+            -0.12
+          ],
+          "setting": "Be maximally thorough"
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            0,
+            -0.53
+          ],
+          "setting": "Mandatory six-step procedure"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            2.3,
+            -0.72
+          ],
+          "setting": "Mandatory six-step procedure"
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            9.1,
+            -0.31
+          ],
+          "setting": "Hand-rolled scratchpad reasoning"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            -5.7,
+            -0.23
+          ],
+          "setting": "Hand-rolled scratchpad reasoning"
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            6.8,
+            0.2
+          ],
+          "setting": "Contradictory rules"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            13.6,
+            0.01
+          ],
+          "setting": "Contradictory rules"
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            11.4,
+            0.31
+          ],
+          "setting": "Retired thinking setting"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            1.1,
+            0.1
+          ],
+          "setting": "Retired thinking setting"
         }
       ]
     }
@@ -315850,6 +316401,243 @@
             88
           ],
           "setting": "Category extension training"
+        }
+      ]
+    }
+  ],
+  "deepresearch-bench-ii": [
+    {
+      "key": "anthropic-44",
+      "title": "Results on 44 common research tasks",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Reference 7, scores and costs on the 44 tasks alone",
+      "retrieved": "2026-12-16",
+      "condition": "On November 3, 2026, Anthropic compared three runs of each configuration. Claude Opus 4.6 judged reports on 44 tasks that all settings completed.",
+      "note": "The guide also gives prices for larger samples. These rows pair each score with its 44-task cost. The official leaderboard uses a different judge.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Rubric score",
+          "unit": "%",
+          "definition": "Mean percentage of rubric credit across the same 44 tasks.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per task",
+          "unit": "USD",
+          "definition": "Average cost of model tokens on the 44 graded tasks alone, at list prices.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            57.2,
+            1.13
+          ],
+          "setting": "High effort"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            59.6,
+            1.68
+          ],
+          "setting": "Medium effort"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            60.2,
+            3.85
+          ],
+          "setting": "Low effort"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            62.1,
+            4.77
+          ],
+          "setting": "Medium effort"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            62.5,
+            6.1
+          ],
+          "setting": "High effort"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            54.5,
+            1.5
+          ],
+          "setting": "Low effort, pre-release"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            55,
+            2.2
+          ],
+          "setting": "Medium effort, pre-release"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            57.7,
+            4.86
+          ],
+          "setting": "High effort, pre-release"
+        }
+      ]
+    },
+    {
+      "key": "anthropic-44-differences",
+      "title": "Paired differences on the same 44 tasks",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Reference 7, task-by-task differences with 95% intervals",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic calculated each difference before rounding the individual results. The comparisons use the November 3 runs.",
+      "note": "The Fable 5.2 runs used a pre-release model. A negative difference favors the second configuration.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Difference",
+          "unit": "points",
+          "definition": "Difference in rubric percentage points, first setup minus second.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower limit",
+          "unit": "points",
+          "definition": "Lower end of the 95% interval for the paired difference.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper limit",
+          "unit": "points",
+          "definition": "Upper end of the 95% interval for the paired difference.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            2.3,
+            1.3,
+            3.3
+          ],
+          "setting": "High versus low"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            2.4,
+            1,
+            3.8
+          ],
+          "setting": "Medium versus Sonnet 5.5 high"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            2.8,
+            1.4,
+            4.3
+          ],
+          "setting": "High versus Opus 5.5 medium"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            5.2,
+            4,
+            6.5
+          ],
+          "setting": "High versus Sonnet 5.5 high"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            1.9,
+            0.6,
+            3.1
+          ],
+          "setting": "Medium versus low"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            3.3,
+            1.7,
+            4.9
+          ],
+          "setting": "High versus low"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            0.6,
+            -0.6,
+            1.8
+          ],
+          "setting": "Medium versus low"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            0.5,
+            -1.2,
+            2.2
+          ],
+          "setting": "High versus Sonnet 5.5 high"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            -1.9,
+            -3.6,
+            -0.2
+          ],
+          "setting": "High versus Opus 5.5 medium"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            -5.8,
+            -8,
+            -3.5
+          ],
+          "setting": "Low versus Fable 5.1 low"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            -7,
+            -9.3,
+            -4.8
+          ],
+          "setting": "Medium versus Fable 5.1 medium"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            -4.7,
+            -6.4,
+            -3.1
+          ],
+          "setting": "High versus Fable 5.1 high"
         }
       ]
     }
@@ -344618,6 +345406,148 @@
         }
       ],
       "note": "The paper gives one recall column here. It does not split this measure between user files and the sandbox."
+    }
+  ],
+  "draco": [
+    {
+      "key": "anthropic-opus-55-time",
+      "title": "Claude Opus 5.5 with a timing prompt and clock",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Show the model elapsed time, accessible chart labels and references 21 and 21",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic tested all 100 research tasks with three attempts per task. Claude Opus 5 graded the reports on a 100-point scale. Anthropic ran the test on September 24, 2026.",
+      "note": "The timing prompt asks the model to finish promptly. The agent also sees elapsed time on each request. Each timed setup uses its own untimed baseline. Low effort uses the single agent at medium effort. Blank cells identify the baselines.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Rubric score",
+          "unit": "points",
+          "definition": "Mean score for the tested configuration.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per task",
+          "unit": "USD",
+          "definition": "Average token cost per task at list prices.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time ratio",
+          "unit": "ratio",
+          "definition": "Median of paired task times divided by the comparison time. A value of one means equal times.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time ratio lower limit",
+          "unit": "ratio",
+          "definition": "Lower end of the published 95% interval for the time ratio.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time ratio upper limit",
+          "unit": "ratio",
+          "definition": "Upper end of the published 95% interval for the time ratio.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score change",
+          "unit": "points",
+          "definition": "Difference in mean score from the corresponding baseline.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score lower limit",
+          "unit": "points",
+          "definition": "Lower end of the published 95% interval for the difference.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score upper limit",
+          "unit": "points",
+          "definition": "Upper end of the published 95% interval for the difference.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            80.7,
+            1.13,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "setting": "Single agent, medium effort"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            76.6,
+            0.44,
+            0.53,
+            0.5,
+            0.55,
+            -4.1,
+            -5.2,
+            -2.9
+          ],
+          "setting": "Single agent, medium effort with timing prompt and clock"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            77.4,
+            0.45,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "setting": "Team, medium effort"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            75.8,
+            0.34,
+            0.83,
+            0.81,
+            0.87,
+            -1.6,
+            -2.8,
+            -0.3
+          ],
+          "setting": "Team, medium effort with timing prompt and clock"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            67.4,
+            0.11,
+            0.16,
+            0.14,
+            0.18,
+            -13.3,
+            -15.6,
+            -11.1
+          ],
+          "setting": "Single agent, low effort"
+        }
+      ]
     }
   ],
   "drbenchmark": [
@@ -534514,6 +535444,148 @@
       "note": "The paper labels the agent Okanagan without a base model in this table. Significance marks refer to comparisons with the original prompts."
     }
   ],
+  "humanitys-last-exam": [
+    {
+      "key": "anthropic-opus-55-time",
+      "title": "Claude Opus 5.5 with a timing prompt and clock",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Show the model elapsed time, accessible chart labels and references 21 and 22",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic scored 493 of the first 500 questions, including images. It used three attempts per question and Claude Opus 5 as judge. Anthropic ran the test on September 24, 2026.",
+      "note": "This sample differs from full HLE. Timing and cost ratios cover 492 questions for the single agent and 491 for the team. Each timed setup uses its own untimed baseline. Low effort uses the single agent at medium effort. Blank cells identify the baselines.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Accuracy",
+          "unit": "%",
+          "definition": "Mean score for the tested configuration.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per task",
+          "unit": "USD",
+          "definition": "Average token cost per task at list prices.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time ratio",
+          "unit": "ratio",
+          "definition": "Median of paired task times divided by the comparison time. A value of one means equal times.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time ratio lower limit",
+          "unit": "ratio",
+          "definition": "Lower end of the published 95% interval for the time ratio.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time ratio upper limit",
+          "unit": "ratio",
+          "definition": "Upper end of the published 95% interval for the time ratio.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score change",
+          "unit": "points",
+          "definition": "Difference in mean score from the corresponding baseline.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score lower limit",
+          "unit": "points",
+          "definition": "Lower end of the published 95% interval for the difference.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score upper limit",
+          "unit": "points",
+          "definition": "Upper end of the published 95% interval for the difference.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            58.8,
+            0.107,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "setting": "Single agent, medium effort"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            57.9,
+            0.068,
+            0.86,
+            0.84,
+            0.88,
+            -0.9,
+            -2.5,
+            0.7
+          ],
+          "setting": "Single agent, medium effort with timing prompt and clock"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            58.1,
+            0.088,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "setting": "Team, medium effort"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            58.2,
+            0.073,
+            0.97,
+            0.96,
+            0.99,
+            0.1,
+            -1.2,
+            1.6
+          ],
+          "setting": "Team, medium effort with timing prompt and clock"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            55.4,
+            0.046,
+            0.7,
+            0.68,
+            0.74,
+            -3.4,
+            -5.7,
+            -1.1
+          ],
+          "setting": "Single agent, low effort"
+        }
+      ]
+    }
+  ],
   "humanpcr": [
     {
       "key": "accuracy",
@@ -624985,6 +626057,76 @@
           "values": [
             77.98
           ]
+        }
+      ]
+    }
+  ],
+  "legalbench": [
+    {
+      "key": "anthropic-optimization-cost",
+      "title": "Cost per run and change in score",
+      "source": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "locator": "Figure 7, printed values and 95% intervals",
+      "retrieved": "2026-12-16",
+      "condition": "Legal classification. Anthropic used Claude Opus 5.5 as its baseline. Anthropic used prompt caching, low effort and batch processing.",
+      "note": "The chart gives changes relative to the original setup. Costs cover the complete run. The source does not report absolute scores here.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Original cost",
+          "unit": "USD",
+          "definition": "Cost per run before the changes.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Revised cost",
+          "unit": "USD",
+          "definition": "Cost per run after the changes.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost change",
+          "unit": "percent change",
+          "definition": "Change in cost as a percentage of the original cost.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score change",
+          "unit": "percentage points",
+          "definition": "Change in the score from the baseline.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower limit",
+          "unit": "percentage points",
+          "definition": "Lower end of the 95% interval for the change.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper limit",
+          "unit": "percentage points",
+          "definition": "Upper end of the 95% interval for the change.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5 baseline",
+          "values": [
+            38.46,
+            12.74,
+            -66.9,
+            -0.8,
+            -1.3,
+            -0.3
+          ],
+          "setting": "Legal classification"
         }
       ]
     }
@@ -828379,6 +829521,76 @@
         }
       ],
       "note": "Table 11 gives 790.59% for Japanese CodeGen-Mono 2.7B at pass@10. The cell stays blank."
+    }
+  ],
+  "officeqa-pro": [
+    {
+      "key": "anthropic-optimization-cost",
+      "title": "Cost per run and change in score",
+      "source": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "locator": "Figure 7, printed values and 95% intervals",
+      "retrieved": "2026-12-16",
+      "condition": "Document questions. Anthropic used Claude Opus 5.5 as its baseline. Anthropic trimmed the source documents and processed requests in batches.",
+      "note": "The chart gives changes relative to the original setup. Costs cover the complete run. The source does not report absolute scores here.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Original cost",
+          "unit": "USD",
+          "definition": "Cost per run before the changes.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Revised cost",
+          "unit": "USD",
+          "definition": "Cost per run after the changes.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost change",
+          "unit": "percent change",
+          "definition": "Change in cost as a percentage of the original cost.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score change",
+          "unit": "percentage points",
+          "definition": "Change in the score from the baseline.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower limit",
+          "unit": "percentage points",
+          "definition": "Lower end of the 95% interval for the change.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper limit",
+          "unit": "percentage points",
+          "definition": "Upper end of the 95% interval for the change.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5 baseline",
+          "values": [
+            252.14,
+            71.26,
+            -71.7,
+            1.5,
+            -4,
+            7
+          ],
+          "setting": "Document questions"
+        }
+      ]
     }
   ],
   "okapi-truthfulqa": [
@@ -1111437,6 +1112649,76 @@
       ]
     }
   ],
+  "swe-bench-verified": [
+    {
+      "key": "anthropic-optimization-cost",
+      "title": "Cost per run and change in score",
+      "source": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "locator": "Figure 7, printed values and 95% intervals",
+      "retrieved": "2026-12-16",
+      "condition": "Software engineering. Anthropic used Claude Opus 5.5 as its baseline. Anthropic used medium effort and shortened the requested responses.",
+      "note": "The chart gives changes relative to the original setup. Costs cover the complete run. The source does not report absolute scores here.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Original cost",
+          "unit": "USD",
+          "definition": "Cost per run before the changes.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Revised cost",
+          "unit": "USD",
+          "definition": "Cost per run after the changes.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost change",
+          "unit": "percent change",
+          "definition": "Change in cost as a percentage of the original cost.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score change",
+          "unit": "percentage points",
+          "definition": "Change in the score from the baseline.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower limit",
+          "unit": "percentage points",
+          "definition": "Lower end of the 95% interval for the change.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper limit",
+          "unit": "percentage points",
+          "definition": "Upper end of the 95% interval for the change.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5 baseline",
+          "values": [
+            14.42,
+            10.92,
+            -24.3,
+            1.1,
+            -2.6,
+            4.8
+          ],
+          "setting": "Software engineering"
+        }
+      ]
+    }
+  ],
   "swe-fish-2-0": [
     {
       "key": "fugu-max-v2",
@@ -1131222,6 +1132504,254 @@
             0.042,
             0.1
           ]
+        }
+      ]
+    }
+  ],
+  "tau2-bench": [
+    {
+      "key": "anthropic-optimization-cost",
+      "title": "Cost per run and change in score",
+      "source": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "locator": "Figure 7, printed values and 95% intervals",
+      "retrieved": "2026-12-16",
+      "condition": "Retail only. Anthropic used Claude Opus 5.5 as its baseline. Anthropic cached part of the prompt.",
+      "note": "The chart gives changes relative to the original setup. Costs cover the complete run. The source does not report absolute scores here.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Original cost",
+          "unit": "USD",
+          "definition": "Cost per run before the changes.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Revised cost",
+          "unit": "USD",
+          "definition": "Cost per run after the changes.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost change",
+          "unit": "percent change",
+          "definition": "Change in cost as a percentage of the original cost.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Score change",
+          "unit": "percentage points",
+          "definition": "Change in the score from the baseline.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower limit",
+          "unit": "percentage points",
+          "definition": "Lower end of the 95% interval for the change.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper limit",
+          "unit": "percentage points",
+          "definition": "Upper end of the 95% interval for the change.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5 baseline",
+          "values": [
+            48.68,
+            13.2,
+            -72.9,
+            2.6,
+            -2.1,
+            7.3
+          ],
+          "setting": "Retail only"
+        }
+      ]
+    },
+    {
+      "key": "anthropic-retail-cache",
+      "title": "Prompt caching on all 114 retail tasks",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Reference 24, caching pair",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic compared three runs of each setup on September 8, 2026. Claude Haiku 4.5 simulated the customer. Claude Sonnet 5 judged the dialogue.",
+      "note": "Anthropic found the difference in pass rates within the spread of repeated runs. The other domains have no weight in these figures.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Pass rate",
+          "unit": "%",
+          "definition": "Share of tasks passed for the stated condition.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per task",
+          "unit": "USD",
+          "definition": "Agent and simulated user tokens at list prices. The judge is excluded.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Runs",
+          "unit": "count",
+          "definition": "Number of runs behind the result.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            79.2,
+            0.223,
+            3
+          ],
+          "setting": "Default effort, caching off"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            76,
+            0.062,
+            3
+          ],
+          "setting": "Default effort, caching on"
+        }
+      ]
+    },
+    {
+      "key": "anthropic-retail-search",
+      "title": "Prompt search on 57 held-out retail tasks",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "locator": "Reference 24 and the chart under Automate the search with the Claude API skill",
+      "retrieved": "2026-12-16",
+      "condition": "Anthropic split 114 retail tasks into two equal sets on September 6, 2026. These results cover the 57 reserved tasks. Caching stayed on.",
+      "note": "A selection run can overstate the gain. The first search retained the lookup edit after the gain disappeared. The second search kept no changes.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Pass rate",
+          "unit": "%",
+          "definition": "Share of tasks passed for the stated condition.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per task",
+          "unit": "USD",
+          "definition": "Agent and simulated user tokens at list prices. The judge is excluded.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Runs",
+          "unit": "count",
+          "definition": "Number of runs behind the result.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            76,
+            0.142,
+            3
+          ],
+          "setting": "First search, original setup"
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            77.2,
+            null,
+            2
+          ],
+          "setting": "First search, low effort during selection"
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            77.8,
+            0.119,
+            3
+          ],
+          "setting": "First search, low effort at confirmation"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            75.4,
+            0.055,
+            2
+          ],
+          "setting": "First search, low effort during selection"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            79.8,
+            null,
+            2
+          ],
+          "setting": "First search, lookup edit during selection"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            71.9,
+            null,
+            1
+          ],
+          "setting": "First search, rejected transfer edit"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            74.3,
+            0.055,
+            3
+          ],
+          "setting": "First search, final lookup edit at confirmation"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            79.5,
+            0.062,
+            3
+          ],
+          "setting": "Second search, original setup"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            79.8,
+            null,
+            2
+          ],
+          "setting": "Second search, accuracy edit during selection"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            73.7,
+            null,
+            3
+          ],
+          "setting": "Second search, accuracy edit at confirmation"
         }
       ]
     }

@@ -66334,6 +66334,31 @@
     "added": "2026-12-07"
   },
   {
+    "id": "managed-agent-tasks-anthropic",
+    "name": "Claude Managed Agents task set",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "expert",
+    "format": "agent-task",
+    "scoring": "model-judged",
+    "access": "private",
+    "metric": "Attempts passing all checks",
+    "description": "Claude Managed Agents runs 79 scripted tasks across eight areas, including memory and coordination between agents. The test supplies the tool responses. Claude Sonnet 4.6 grades each checklist.",
+    "note": "Anthropic ran each task five times per model on October 7, 2026. Haiku 5.5 used medium effort. Each model used its own platform defaults for thinking. Costs cover tokens only.",
+    "evidence": [
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#upgrade-the-model",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs"
+    ],
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "org": "Anthropic",
+    "added": "2026-12-16",
+    "links": {
+      "site": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#upgrade-the-model"
+    }
+  },
+  {
     "id": "claw-eval",
     "name": "Claw-Eval",
     "category": "tool-use",
@@ -87512,6 +87537,37 @@
     "added": "2026-11-01"
   },
   {
+    "id": "customer-support-tickets-anthropic",
+    "name": "Customer support tickets (Anthropic)",
+    "aliases": [
+      "Support-desk prompt-audit evaluation"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "format": "agent-task",
+    "scoring": "verified",
+    "released": "2026-08-08",
+    "access": "private",
+    "metric": "Tickets resolved correctly",
+    "description": "Anthropic tested six system prompts on 44 support tickets. A deterministic grader checked the decisions. The prompts included conflicting refund rules and extra verification steps.",
+    "note": "The prompt audit compares two generations of the Opus and Sonnet models. A separate prompt search used 30 tickets for development and reserved 14 for testing.",
+    "evidence": [
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#audit-prompts-against-the-current-model",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs",
+      "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform",
+      "https://claude.dev/blog/automating-eval-design-and-hillclimbing/"
+    ],
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "org": "Anthropic",
+    "added": "2026-12-16",
+    "links": {
+      "site": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#audit-prompts-against-the-current-model"
+    }
+  },
+  {
     "id": "cutcraft-benchmark",
     "name": "CutCraft Benchmark",
     "aliases": [
@@ -91231,6 +91287,34 @@
       "https://raw.githubusercontent.com/exmergo/dex/main/benchmarks/data-eng-bench/experiments/2026-08-10__22-19-47__dex_claude_sonnet_5/results.tsv"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "data-file-questions-anthropic",
+    "name": "Data-file questions (Anthropic)",
+    "aliases": [
+      "Data-file question set (Anthropic)"
+    ],
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "university",
+    "format": "short-answer",
+    "scoring": "verified",
+    "access": "unknown",
+    "metric": "Exact answer accuracy",
+    "description": "Anthropic asked 25 questions about 1,862 public sales records. The questions require sums, filtered counts and group totals. A grader checks answers against results from pandas.",
+    "note": "Anthropic ran each setup three times with thinking and prompt caching off. The chart rounds the in-prompt result to seven answers. Reference 15 gives 26.7% across the three runs.",
+    "evidence": [
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#keep-data-files-out-of-the-prompt",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs"
+    ],
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "org": "Anthropic",
+    "added": "2026-12-16",
+    "links": {
+      "site": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#keep-data-files-out-of-the-prompt"
+    }
   },
   {
     "id": "dataambigbench",
@@ -173272,6 +173356,32 @@
       "https://huggingface.co/datasets/isosci/isosci"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "issue-triage-anthropic",
+    "name": "Issue triage (Anthropic)",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "university",
+    "format": "agent-task",
+    "scoring": "verified",
+    "access": "unknown",
+    "metric": "Correct issue labels",
+    "description": "An agent classifies 20 real bug reports with screenshots from a public repository. Anthropic checks its choices against labels that people assigned to the reports.",
+    "note": "Claude Sonnet 5 gave answers in three formats. Anthropic found that run-to-run variation could explain the differences in accuracy. The costs and output token counts cover all 20 issues.",
+    "evidence": [
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#set-budgets-and-output-caps",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#trim-input-and-context-tokens",
+      "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs"
+    ],
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "org": "Anthropic",
+    "added": "2026-12-16",
+    "links": {
+      "site": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#set-budgets-and-output-caps"
+    }
   },
   {
     "id": "issuebench-writing-bias",
