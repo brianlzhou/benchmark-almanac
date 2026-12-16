@@ -34,7 +34,9 @@ export default {
       const [name, setting] = info[3].split(' / ');
       if (!setting) throw new Error('Missing WANDR system setting');
       const [softPrecision, softRecall, score, hardPrecision, hardRecall, hardF1] = values.map(v => 100 * numberCell(v));
-      return { model: name === '—' ? system : name, harness: system + ' — ' + info[2], setting, score,
+      // Table 3 calls Gemini's hosted product "Deep Research", which is also an OpenAI model ID.
+      const model = system === 'Gemini' && name === 'Deep Research' ? 'Gemini Deep Research' : name === '—' ? system : name;
+      return { model, harness: system + ' — ' + info[2], setting, score,
         cost: numberCell(usage[2]), ...(usage[6] === '–' ? {} : { tokens: numberCell(usage[6]) * 1000 }),
         metrics: { completed: numberCell(count), softPrecision, softRecall, hardPrecision, hardRecall, hardF1,
           medianLatency: numberCell(usage[3]) * 60, p90Latency: numberCell(usage[4]) * 60,

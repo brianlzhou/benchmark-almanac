@@ -121,6 +121,11 @@ export function makeResolver(extra: Record<string, string> = {}) {
     // Keep full board aliases above, then require the correct owner before dropping a namespace.
     const englishWhisper = raw.trim().match(/^([^/]+)\/(?:openai[\s_-]+)?whisper[\s_-]+(?:tiny|base|small|medium)[\s_.-]+en(?:\W|$)/i);
     if (englishWhisper && englishWhisper[1].toLowerCase() !== 'openai') return null;
+    // Stripping a publisher from "Anthropic Deep Research" or "google/deep-research"
+    // would credit OpenAI's product with a different publisher's result.
+    const productName = raw.trim().replace(/^[\w.-]+\//, '').replace(MAKER, '');
+    if (/^deep[\s_-]*research(?:$|[\s_(-])/i.test(productName) && productName !== raw.trim()
+      && !/^openai[\s_/-]+deep[\s_-]*research/i.test(raw.trim())) return null;
     const named = withSetting.get(key(raw)) ?? withSetting.get(key(raw.trim().replace(/^[\w.-]+\//, '')));
     if (named) return { ...named };
     let name = raw.trim().replace(/^[\w.-]+\//, ''); // vendor prefix: "anthropic/claude-..."
