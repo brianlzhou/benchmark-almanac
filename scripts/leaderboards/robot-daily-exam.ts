@@ -198,6 +198,19 @@ export default {
       const label=JSON.stringify([model,harness]);
       check(id && model && harness && !seen.has(id) && !labels.has(label));seen.add(id);labels.add(label);
       check(Object.keys(b.results[id]).length===6 && ex.modelCosts[id].label===id);
+      // December 16: only day 1 is published for this new model, in both modes.
+      // Keep every complete result. Never average partial days or infer token usage.
+      if(id==='gpt-6.3-astra' && !Object.hasOwn(ex.totalOutputTokens,id)) {
+        check(model==='GPT-6.3 Astra' && harness==='Codex');
+        for(const scene of scenes) for(const mode of modes) {
+          const day=b.results[id][scene][mode];
+          check(day.score.length===10 && day.done.length===10);
+          check(Number.isFinite(day.score[0]) && day.score[0]>=0 && day.score[0]<=100);
+          check(Number.isInteger(day.done[0]) && day.done[0]>=0 && day.done[0]<=10);
+          check(day.score.slice(1).every(x=>x===null) && day.done.slice(1).every(x=>x===null));
+        }
+        continue;
+      }
       for(const mode of modes) {
         const daily=scenes.map(s=>b.results[id][s][mode]);
         const metrics:Record<string,number>={completed:0};
@@ -230,6 +243,7 @@ export default {
         rows.push(row);
       }
     }
+    check(rows.length>=30);
     return rows;
   },
 } satisfies Leaderboard;

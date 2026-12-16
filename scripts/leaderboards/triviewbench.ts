@@ -2,7 +2,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { guardSnapshot, isRefRow } from '../lib/boards/np-ax4-tables.ts';
 
-const project = 'https://lamda-nesy.github.io/TriViewBench/';
+const project = 'https://njuagent.github.io/TriViewBench/';
 const url = project + 'leaderboard.html';
 const feed = project + 'scores.js';
 const levels = [3031, 3447, 3465, 4231]; // Question counts from Table 7 of arXiv 2606.26029.

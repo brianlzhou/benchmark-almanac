@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // §3.2 Figure 3, §3.3 metrics, §9.4 Table 7 (S9.T7) Spot and Stretch CSR. Tables 2 and 8 provide secondary comparisons.
@@ -164,8 +164,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'lhpr-vln',
-  url: 'https://arxiv.org/abs/2412.09082',
-  feed: 'https://arxiv.org/html/2412.09082',
+  url: 'https://arxiv.org/abs/2412.09082v3',
+  feed: 'https://arxiv.org/html/2412.09082v3',
   terms: 'Results from arXiv:2412.09082.',
   static: 'paper',
   headline:
@@ -195,9 +195,9 @@ const board: Leaderboard = {
     longCGT: { name: '3–4 subtasks · ground-truth weighted CSR', unit: '%', better: 'higher' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '26a92402b99583c4b0c10ff907fca2f1eaae56db24633ae0916ac488d567bfbe',
+      '201f0e64aa262984e1f8270134ae201ea07e5df8d768a1b53f7250ce157ac2e9',
       completePaperScores(rows, { kind: 'mean', keys: ['spot', 'stretch'] }),
     );
   },

@@ -2,7 +2,7 @@
 // Wang et al., arXiv:2607.24241v2, Tables 7–9, supply the component scores.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 
 const details: LeaderboardRow[] = [
   {
@@ -214,9 +214,9 @@ const board: Leaderboard = {
     ) {
       throw new Error('Review FilmBench ranking columns or roster');
     }
-    const paper = await paperChartRows(
-      'https://arxiv.org/html/2607.24241',
-      'eaabd9bd1f8f52809ba09a8537fa04b8e996c0c92e2580a53e76831d2e1e8ab0',
+    const paper = await checkedArticleRows(
+      'https://arxiv.org/html/2607.24241v2',
+      'f89f0712871159553127fcd84ca090e8e5813aec521b9f9ce168e9824f3a102a',
       details,
     );
     const full = new Map(paper.map((r) => [r.model, r]));
