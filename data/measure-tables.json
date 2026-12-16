@@ -58774,6 +58774,79 @@
       ]
     }
   ],
+  "annealbench": [
+    {
+      "key": "latency",
+      "title": "Time to process a 16-second clip",
+      "source": "https://arxiv.org/pdf/2612.24835v1#page=14",
+      "locator": "Figure 7, page 14",
+      "retrieved": "2026-12-16",
+      "condition": "The methods return different outputs. Anneal produces hand positions, camera motion and action labels. WiLoR returns hand positions alone.",
+      "columns": [
+        {
+          "name": "Seconds",
+          "definition": "Time in seconds when the authors report seconds.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Minutes",
+          "definition": "Time in minutes when the authors report minutes.",
+          "unit": "minutes",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Relative time",
+          "definition": "Published time multiple relative to Anneal.",
+          "unit": "times",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Anneal",
+          "values": [
+            6.7,
+            null,
+            null
+          ],
+          "setting": "One model"
+        },
+        {
+          "label": "WiLoR",
+          "values": [
+            27,
+            null,
+            4
+          ],
+          "setting": "Hand detection only"
+        },
+        {
+          "label": "Multiple models",
+          "values": [
+            null,
+            8,
+            null
+          ],
+          "setting": "Approximate time"
+        },
+        {
+          "label": "Vision-language labeling and a hand model",
+          "values": [
+            null,
+            10.5,
+            94
+          ],
+          "setting": "Two passes"
+        }
+      ],
+      "note": "The authors give the chained pipeline time as approximately eight minutes. They do not report the time for GPT-6.3 Astra in this figure.",
+      "descriptive": true
+    }
+  ],
   "anycapeval": [
     {
       "key": "image-captions",
@@ -781578,6 +781651,4726 @@
       ]
     }
   ],
+  "navmoments": [
+    {
+      "key": "tasks-real",
+      "title": "All reasoning settings on recorded walks",
+      "source": "https://arxiv.org/html/2612.25045#S7.T12",
+      "locator": "Table S12",
+      "retrieved": "2026-12-16",
+      "condition": "The same six tasks cover 6,245 questions on recorded walks.",
+      "columns": [
+        {
+          "name": "Draw",
+          "definition": "Drawn paths that pass the evaluator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Judge",
+          "definition": "Correct judgments of whether a robot can take a path.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Frontiers",
+          "definition": "Mean F1 for selecting visible frontiers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Goal",
+          "definition": "Correct next frontiers toward the goal.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Step",
+          "definition": "Correct current steps in the plan.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Departure",
+          "definition": "Balanced accuracy for remaining on a plan or leaving it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Blind floor",
+          "values": [
+            32.2,
+            64,
+            32.1,
+            51.6,
+            58.3,
+            50
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            55.2,
+            75,
+            58.4,
+            77.8,
+            81.5,
+            74.2
+          ],
+          "setting": "low",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            63.7,
+            77.4,
+            61.3,
+            79.5,
+            85.9,
+            78.2
+          ],
+          "setting": "medium",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            68.7,
+            80.2,
+            63.3,
+            80,
+            91.8,
+            83.9
+          ],
+          "setting": "high",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            69.7,
+            82.1,
+            64.9,
+            81.4,
+            93.6,
+            85.7
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            50.6,
+            74.1,
+            56,
+            74.2,
+            78.1,
+            72.2
+          ],
+          "setting": "low",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            58.5,
+            76.1,
+            59.1,
+            74.1,
+            79.5,
+            74.7
+          ],
+          "setting": "medium",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            64.4,
+            79.3,
+            60.6,
+            75.6,
+            85.9,
+            78.8
+          ],
+          "setting": "high",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            68.6,
+            81,
+            60.9,
+            76.2,
+            89.6,
+            83.9
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            18.6,
+            54.4,
+            35.9,
+            55.3,
+            29.9,
+            42.2
+          ],
+          "setting": "none",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            31.1,
+            63.5,
+            36.1,
+            59.2,
+            44,
+            48
+          ],
+          "setting": "low",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            38.1,
+            66,
+            36.3,
+            61.5,
+            46.8,
+            50.1
+          ],
+          "setting": "medium",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            41.7,
+            70.3,
+            37,
+            60.5,
+            47.8,
+            53.2
+          ],
+          "setting": "high",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            43.4,
+            72.3,
+            37.3,
+            61.6,
+            48.6,
+            51.8
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            69.9,
+            83.7,
+            69.2,
+            83.6,
+            91.5,
+            83.6
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            37.9,
+            71.8,
+            52.8,
+            72.1,
+            54.6,
+            62.3
+          ],
+          "setting": "low",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            46.5,
+            73.5,
+            58.2,
+            74.8,
+            61.9,
+            67.3
+          ],
+          "setting": "medium",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            45.8,
+            75.3,
+            58.7,
+            75.6,
+            63.5,
+            71.7
+          ],
+          "setting": "high",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            50.7,
+            78.1,
+            62.3,
+            76.9,
+            74.4,
+            77.6
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            34.2,
+            65.1,
+            48.8,
+            64.3,
+            42.7,
+            45.1
+          ],
+          "setting": "low",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            36.3,
+            65.6,
+            49.3,
+            65,
+            44.5,
+            44.2
+          ],
+          "setting": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            43.3,
+            71.7,
+            55.7,
+            69.5,
+            51.6,
+            54.9
+          ],
+          "setting": "high",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            49.9,
+            74.9,
+            58.1,
+            70,
+            57.3,
+            67.8
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            29,
+            57.5,
+            45.6,
+            53.5,
+            39.1,
+            49.6
+          ],
+          "setting": "low",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            30.1,
+            58.4,
+            46.3,
+            59.6,
+            41.5,
+            49.4
+          ],
+          "setting": "medium",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            34.4,
+            58,
+            47.5,
+            61.2,
+            41.8,
+            50.8
+          ],
+          "setting": "high",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            37.5,
+            64.1,
+            47.7,
+            63.8,
+            42.4,
+            51.5
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            73.6,
+            85.4,
+            58,
+            83.5,
+            89.7,
+            79.4
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            33.5,
+            66.9,
+            44.1,
+            69.7,
+            41,
+            46
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            34.5,
+            65.6,
+            37.7,
+            66.9,
+            57.2,
+            55.6
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            32.3,
+            65.6,
+            35.6,
+            66.5,
+            59.4,
+            51.2
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            7.5,
+            59.5,
+            39,
+            61.6,
+            39,
+            32.1
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            13,
+            61.3,
+            33.7,
+            56.2,
+            29.9,
+            39.5
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            21.4,
+            58.4,
+            37.3,
+            61.8,
+            38.6,
+            25
+          ],
+          "setting": "low",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            35.4,
+            69.1,
+            44.8,
+            63.8,
+            44.3,
+            45.7
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            21.8,
+            57.6,
+            40.2,
+            58.8,
+            38.4,
+            27.1
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            9.7,
+            60.5,
+            28.7,
+            48.2,
+            29.5,
+            33.5
+          ],
+          "setting": "adaptive"
+        }
+      ],
+      "note": "The blind floor uses no images. A blank effort means the provider chose the default or offered no setting."
+    },
+    {
+      "key": "tasks-sim",
+      "title": "All reasoning settings on simulated walks",
+      "source": "https://arxiv.org/html/2612.25045#S7.T12",
+      "locator": "Table S12",
+      "retrieved": "2026-12-16",
+      "condition": "The same six tasks cover 4,158 questions in simulated environments.",
+      "columns": [
+        {
+          "name": "Draw",
+          "definition": "Drawn paths that pass the evaluator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Judge",
+          "definition": "Correct judgments of whether a robot can take a path.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Frontiers",
+          "definition": "Mean F1 for selecting visible frontiers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Goal",
+          "definition": "Correct next frontiers toward the goal.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Step",
+          "definition": "Correct current steps in the plan.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Departure",
+          "definition": "Balanced accuracy for remaining on a plan or leaving it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Blind floor",
+          "values": [
+            4.8,
+            50,
+            43.3,
+            55,
+            39.7,
+            50
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            49.1,
+            85.6,
+            58.2,
+            92.5,
+            51.7,
+            74.2
+          ],
+          "setting": "low",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            56.1,
+            89.1,
+            61.2,
+            95,
+            54.9,
+            76.6
+          ],
+          "setting": "medium",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            59.4,
+            90.4,
+            62.9,
+            95.6,
+            57.9,
+            75.7
+          ],
+          "setting": "high",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            62,
+            90,
+            64.2,
+            96.6,
+            60,
+            76.9
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            44.3,
+            77.3,
+            56.1,
+            90.8,
+            50.7,
+            72.2
+          ],
+          "setting": "low",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            53,
+            86.2,
+            58.8,
+            92.8,
+            53.4,
+            74.4
+          ],
+          "setting": "medium",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            58.5,
+            88.6,
+            59.4,
+            94.4,
+            54.7,
+            72.3
+          ],
+          "setting": "high",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            60.4,
+            87.6,
+            59.8,
+            94.8,
+            57.9,
+            74.3
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            8.2,
+            53.7,
+            33,
+            59.1,
+            39.2,
+            50.8
+          ],
+          "setting": "none",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            27.8,
+            57.4,
+            31.2,
+            69.1,
+            38.4,
+            54.6
+          ],
+          "setting": "low",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            42.8,
+            60.3,
+            29.3,
+            70.8,
+            39,
+            52.2
+          ],
+          "setting": "medium",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            44.7,
+            64.6,
+            27.1,
+            73.4,
+            38.6,
+            54
+          ],
+          "setting": "high",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            47.6,
+            62.9,
+            26.1,
+            71.3,
+            41.2,
+            54.2
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            59.7,
+            87.3,
+            59.3,
+            96.3,
+            70.2,
+            77.9
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            19.7,
+            62.2,
+            50.4,
+            85.9,
+            56.7,
+            69.4
+          ],
+          "setting": "low",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            41.7,
+            76.6,
+            54.1,
+            90.2,
+            56.7,
+            68.5
+          ],
+          "setting": "medium",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            43.2,
+            75.5,
+            53.4,
+            90.8,
+            57.8,
+            70.9
+          ],
+          "setting": "high",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            48.8,
+            76.2,
+            55.3,
+            93.6,
+            59.3,
+            72.9
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            24.3,
+            53.9,
+            38.8,
+            76.7,
+            49.1,
+            57.2
+          ],
+          "setting": "low",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            29.2,
+            55,
+            39.7,
+            77.3,
+            49.3,
+            58.1
+          ],
+          "setting": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            34.9,
+            66.6,
+            43.4,
+            84.1,
+            50.6,
+            61
+          ],
+          "setting": "high",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            46.7,
+            67.2,
+            42.4,
+            88.6,
+            50.7,
+            62.7
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            14.9,
+            53.3,
+            34.9,
+            59.4,
+            36.3,
+            47.9
+          ],
+          "setting": "low",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            25.6,
+            56.3,
+            34.8,
+            66.9,
+            37.6,
+            51.9
+          ],
+          "setting": "medium",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            27.6,
+            57,
+            35.5,
+            70.8,
+            37.2,
+            50.4
+          ],
+          "setting": "high",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            32.3,
+            61.8,
+            31.6,
+            74.7,
+            37.1,
+            52
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            56.9,
+            91.7,
+            48,
+            95.6,
+            79.4,
+            78.2
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            35.8,
+            51.1,
+            29.4,
+            81.3,
+            37,
+            54.8
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            25.2,
+            52.4,
+            29.3,
+            80.8,
+            39.7,
+            59.8
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            34.1,
+            55,
+            28.4,
+            79.1,
+            39.8,
+            58.6
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            0.9,
+            55,
+            38.2,
+            67.3,
+            29.6,
+            45
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            1.5,
+            52.2,
+            40,
+            57.7,
+            28.6,
+            45.6
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            11.5,
+            52.8,
+            33.4,
+            67.7,
+            37.6,
+            38.1
+          ],
+          "setting": "low",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            39.9,
+            54.4,
+            35.7,
+            73.4,
+            41.3,
+            48.3
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            7.1,
+            51.5,
+            34.1,
+            66.6,
+            25,
+            31.5
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            1.2,
+            50,
+            37.3,
+            54.5,
+            17.2,
+            29.2
+          ],
+          "setting": "adaptive"
+        }
+      ],
+      "note": "The blind floor uses no images. A blank effort means the provider chose the default or offered no setting."
+    },
+    {
+      "key": "human-subset",
+      "title": "People and models on matched questions",
+      "source": "https://arxiv.org/html/2612.25045#S4.T3",
+      "locator": "Table 3",
+      "retrieved": "2026-12-16",
+      "condition": "Three people and the best model for each task answer the same stratified sample from recorded walks.",
+      "columns": [
+        {
+          "name": "Questions",
+          "definition": "Number of questions in the matched sample.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "People",
+          "definition": "Mean score for the three people.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Best model",
+          "definition": "Score for the highest-scoring model on this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Blind floor",
+          "definition": "Score without images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Draw a path",
+          "values": [
+            120,
+            87.5,
+            62.5,
+            23.3
+          ]
+        },
+        {
+          "label": "Judge a path",
+          "values": [
+            90,
+            96.7,
+            85.6,
+            71.1
+          ]
+        },
+        {
+          "label": "Visual frontiers",
+          "values": [
+            80,
+            79.5,
+            67.9,
+            28.7
+          ]
+        },
+        {
+          "label": "Frontier to goal",
+          "values": [
+            80,
+            94.6,
+            90,
+            46.3
+          ]
+        },
+        {
+          "label": "Which step",
+          "values": [
+            90,
+            99.6,
+            92.2,
+            70
+          ]
+        },
+        {
+          "label": "Left the plan?",
+          "values": [
+            120,
+            98.1,
+            83.3,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "key": "run-failures",
+      "title": "Unparseable replies and request failures",
+      "source": "https://arxiv.org/html/2612.25045#S5.T3",
+      "locator": "Table S3",
+      "retrieved": "2026-12-16",
+      "condition": "Counts cover recorded and simulated questions together. The authors score unparseable replies as wrong and exclude failed requests.",
+      "columns": [
+        {
+          "name": "Output cap",
+          "definition": "Limit set by the authors, in tokens. A blank leaves the provider’s limit in place.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Unparseable",
+          "definition": "Number of replies that the evaluator could not parse.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Failed",
+          "definition": "Requests that ended without an answer.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra xhigh",
+          "values": [
+            null,
+            1,
+            0
+          ],
+          "setting": "Temperature default, coordinates pixels"
+        },
+        {
+          "label": "GPT-6.1 Sol xhigh",
+          "values": [
+            null,
+            0,
+            0
+          ],
+          "setting": "Temperature default, coordinates pixels"
+        },
+        {
+          "label": "GPT-6 Luna xhigh",
+          "values": [
+            null,
+            0,
+            0
+          ],
+          "setting": "Temperature default, coordinates pixels"
+        },
+        {
+          "label": "Claude Fable 5.2 xhigh",
+          "values": [
+            null,
+            0,
+            1
+          ],
+          "setting": "Temperature default, coordinates pixels"
+        },
+        {
+          "label": "Claude Opus 5.5 xhigh",
+          "values": [
+            null,
+            0,
+            0
+          ],
+          "setting": "Temperature default, coordinates pixels"
+        },
+        {
+          "label": "Claude Sonnet 5.5 xhigh",
+          "values": [
+            null,
+            1,
+            0
+          ],
+          "setting": "Temperature default, coordinates pixels"
+        },
+        {
+          "label": "Claude Haiku 5.5 xhigh",
+          "values": [
+            null,
+            0,
+            0
+          ],
+          "setting": "Temperature default, coordinates pixels"
+        },
+        {
+          "label": "Gemini 4 Argon high",
+          "values": [
+            null,
+            0,
+            0
+          ],
+          "setting": "Temperature default, coordinates 0-1000"
+        },
+        {
+          "label": "Kimi K3 max",
+          "values": [
+            null,
+            38,
+            0
+          ],
+          "setting": "Temperature default, coordinates pixels"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            null,
+            2,
+            0
+          ],
+          "setting": "Temperature 1, coordinates pixels"
+        },
+        {
+          "label": "Qwen3.8 Flash Next max",
+          "values": [
+            null,
+            0,
+            0
+          ],
+          "setting": "Temperature 1, coordinates pixels"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            81920,
+            5,
+            0
+          ],
+          "setting": "Temperature 1, coordinates pixels"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            null,
+            1,
+            0
+          ],
+          "setting": "Temperature default, coordinates 0-1000"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash max",
+          "values": [
+            81920,
+            0,
+            0
+          ],
+          "setting": "Temperature 1, coordinates pixels"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            81920,
+            13,
+            8
+          ],
+          "setting": "Temperature 1, coordinates 0-1000"
+        },
+        {
+          "label": "Cosmos3 Super adaptive",
+          "values": [
+            null,
+            11,
+            2
+          ],
+          "setting": "Temperature 0.7, coordinates 0-1000"
+        }
+      ]
+    },
+    {
+      "key": "robot-pairs",
+      "title": "Path judgments for two robots",
+      "source": "https://arxiv.org/html/2612.25045#S6.T4",
+      "locator": "Table S4",
+      "retrieved": "2026-12-16",
+      "condition": "Each of 514 pairs shows the same path to a wheeled robot and a quadruped. The correct answer differs in 144 pairs.",
+      "columns": [
+        {
+          "name": "Different answers, both correct",
+          "definition": "Share of pairs with two correct judgments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Different answers, changed",
+          "definition": "Share of pairs where the answer changed across robots.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Different answers, reversed",
+          "definition": "Share that allowed only the wheeled robot, an impossible combination.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Same answer, both correct",
+          "definition": "Share of pairs with two correct judgments.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Same answer, changed",
+          "definition": "Share of pairs where the answer changed across robots.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Same answer, reversed",
+          "definition": "Share that allowed only the wheeled robot, an impossible combination.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Gap",
+          "definition": "Difference in the rate of changing the answer between the two sets.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Low",
+          "definition": "Lower limit of the 95% bootstrap interval for the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "High",
+          "definition": "Upper limit of the 95% bootstrap interval for the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            83.3,
+            83.3,
+            0,
+            66.2,
+            24.3,
+            4.9,
+            59,
+            46.8,
+            69.5
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            80.6,
+            81.3,
+            0.7,
+            67.3,
+            20.5,
+            2.7,
+            60.7,
+            47.4,
+            73
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            47.2,
+            48.6,
+            1.4,
+            60.5,
+            23.2,
+            5.7,
+            25.4,
+            16.6,
+            35.4
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            70.1,
+            70.1,
+            0,
+            75.9,
+            14.3,
+            3.5,
+            55.8,
+            44,
+            69.7
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            61.8,
+            62.5,
+            0.7,
+            70,
+            14.3,
+            3.2,
+            48.2,
+            37.5,
+            63
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            61.8,
+            63.2,
+            1.4,
+            64.1,
+            17.6,
+            3.2,
+            45.6,
+            34.1,
+            60.1
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            50.7,
+            50.7,
+            0,
+            50.8,
+            18.1,
+            4.1,
+            32.6,
+            21.9,
+            45.5
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            66,
+            66,
+            0,
+            80.3,
+            12.2,
+            2.4,
+            53.8,
+            44.4,
+            67.6
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            41.7,
+            43,
+            0.7,
+            53.8,
+            22.8,
+            4.4,
+            20.2,
+            9.2,
+            33.1
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            39.6,
+            41.7,
+            2.1,
+            48.4,
+            31.9,
+            5.4,
+            9.8,
+            -1.3,
+            22.9
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            47.9,
+            51.4,
+            3.5,
+            47.3,
+            31.6,
+            6.5,
+            19.8,
+            10.8,
+            33.8
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            47.2,
+            50,
+            2.8,
+            36.5,
+            36.2,
+            6.2,
+            13.8,
+            4.7,
+            24.4
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            27.8,
+            28.5,
+            0.7,
+            48.9,
+            23.2,
+            1.1,
+            5.2,
+            -4.3,
+            14.2
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            46.5,
+            48.6,
+            2.1,
+            55.9,
+            23.8,
+            5.9,
+            24.8,
+            14.6,
+            36.5
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            38.2,
+            41,
+            2.8,
+            41.6,
+            24.3,
+            7,
+            16.6,
+            3.4,
+            35
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            22.9,
+            22.9,
+            0,
+            52.7,
+            14.9,
+            4.1,
+            8.1,
+            -0.7,
+            19.5
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    },
+    {
+      "key": "ahead-egowalk",
+      "title": "Incorrect choices straight ahead on 334 EgoWalk questions",
+      "source": "https://arxiv.org/html/2612.25045#S7.T5",
+      "locator": "Table S5",
+      "retrieved": "2026-12-16",
+      "condition": "Each question has at least three candidates. The correct frontier is away from the center.",
+      "columns": [
+        {
+          "name": "Wrong",
+          "definition": "Number of incorrect frontier choices.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Ahead",
+          "definition": "Share of errors that selected the frontier straight ahead.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Random",
+          "definition": "Expected share of errors straight ahead under a random choice.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Excess",
+          "definition": "Difference between observed and expected shares, in points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Low",
+          "definition": "Lower limit of the 95% bootstrap interval for the difference.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "High",
+          "definition": "Upper limit of the 95% bootstrap interval for the difference.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            68,
+            47.1,
+            40,
+            7,
+            -5.5,
+            20.2
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            97,
+            47.4,
+            40.1,
+            7.4,
+            -3,
+            17.3
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            197,
+            64,
+            41.9,
+            22,
+            15.7,
+            27.6
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            75,
+            52,
+            40.8,
+            11.2,
+            0.3,
+            22.8
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            115,
+            46.1,
+            41.1,
+            5,
+            -4.3,
+            14.6
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            152,
+            50.7,
+            41,
+            9.7,
+            1.3,
+            17.7
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            159,
+            45.9,
+            41.2,
+            4.7,
+            -1.6,
+            11
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            79,
+            49.4,
+            40.1,
+            9.2,
+            -3.7,
+            22.6
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            142,
+            64.1,
+            41.1,
+            23,
+            16.4,
+            29.4
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            157,
+            51.6,
+            42.1,
+            9.5,
+            2.4,
+            16.9
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            165,
+            57,
+            42.2,
+            14.7,
+            7.8,
+            20.9
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            201,
+            65.2,
+            41.7,
+            23.4,
+            15.2,
+            31.1
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            211,
+            55.5,
+            40.8,
+            14.7,
+            6.8,
+            20.8
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            172,
+            58.1,
+            41.5,
+            16.6,
+            10.2,
+            23.7
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            203,
+            61.1,
+            42.1,
+            19,
+            12.5,
+            25.4
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            215,
+            45.1,
+            42.1,
+            3,
+            -2.5,
+            8.7
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    },
+    {
+      "key": "ahead-sim",
+      "title": "Incorrect choices straight ahead on 232 simulated questions",
+      "source": "https://arxiv.org/html/2612.25045#S7.T5",
+      "locator": "Table S5",
+      "retrieved": "2026-12-16",
+      "condition": "Each question has at least three candidates. The correct frontier is away from the center.",
+      "columns": [
+        {
+          "name": "Wrong",
+          "definition": "Number of incorrect frontier choices.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Ahead",
+          "definition": "Share of errors that selected the frontier straight ahead.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Random",
+          "definition": "Expected share of errors straight ahead under a random choice.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Excess",
+          "definition": "Difference between observed and expected shares, in points.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Low",
+          "definition": "Lower limit of the 95% bootstrap interval for the difference.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "High",
+          "definition": "Upper limit of the 95% bootstrap interval for the difference.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            13,
+            69.2,
+            36.2,
+            33.1,
+            4.7,
+            59.4
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            13,
+            92.3,
+            40.9,
+            51.4,
+            31,
+            65.8
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            93,
+            47.3,
+            36.5,
+            10.8,
+            0.1,
+            20.6
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            8,
+            87.5,
+            34.8,
+            52.7,
+            25,
+            71
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            18,
+            50,
+            34.6,
+            15.4,
+            -6.9,
+            37.9
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            34,
+            61.8,
+            39.2,
+            22.6,
+            5.6,
+            38.6
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            70,
+            51.4,
+            36.4,
+            15.1,
+            3.4,
+            27
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            11,
+            27.3,
+            35.2,
+            -7.9,
+            -35.3,
+            23.3
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            60,
+            50,
+            37.8,
+            12.3,
+            -0.1,
+            24.6
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            56,
+            51.8,
+            36.7,
+            15.1,
+            1.5,
+            27.7
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            65,
+            46.2,
+            36.4,
+            9.8,
+            -2.3,
+            21.2
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            95,
+            61.1,
+            38.6,
+            22.5,
+            12.6,
+            31.6
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            130,
+            54.6,
+            37.7,
+            16.9,
+            8.6,
+            25.5
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            89,
+            50.6,
+            37.8,
+            12.8,
+            1.5,
+            23.4
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            101,
+            52.5,
+            37.7,
+            14.8,
+            4.8,
+            24.7
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            128,
+            39.8,
+            37.9,
+            2,
+            -5.9,
+            10.4
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    },
+    {
+      "key": "route-position",
+      "title": "Positions along a route",
+      "source": "https://arxiv.org/html/2612.25045#S7.T6",
+      "locator": "Table S6",
+      "retrieved": "2026-12-16",
+      "condition": "These questions use recorded walks. Each model locates its step or identifies a departure from the plan.",
+      "columns": [
+        {
+          "name": "Before",
+          "definition": "Accuracy just before a turn on 355 questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Midway",
+          "definition": "Accuracy midway through a step on 419 questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "After",
+          "definition": "Accuracy just after a turn on 212 questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Too late",
+          "definition": "Replies naming a later step than the current one.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Last step",
+          "definition": "Replies naming the last step before the walk reaches it.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Says left",
+          "definition": "Departures the model detected.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Correct departure",
+          "definition": "Departures the model located at the correct step.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Earlier",
+          "definition": "Departures placed earlier than the actual step.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Later",
+          "definition": "Departures placed later than the actual step.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "On plan",
+          "definition": "Walks still following the plan that the model recognized.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            91.5,
+            92.4,
+            99.5,
+            6.4,
+            3.2,
+            84.8,
+            77.8,
+            5.3,
+            1.6,
+            93.6
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            84.8,
+            89.5,
+            97.6,
+            10.4,
+            7.3,
+            83.7,
+            75.8,
+            5.2,
+            2.7,
+            92
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            25.4,
+            55.6,
+            73.6,
+            51.2,
+            49.4,
+            37.8,
+            26.7,
+            5.2,
+            5.9,
+            76.8
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            90.1,
+            88.8,
+            99.1,
+            8.5,
+            5.9,
+            78.6,
+            72.4,
+            5.9,
+            0.4,
+            94.8
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            64.8,
+            74.9,
+            89.6,
+            25.6,
+            17.9,
+            75.8,
+            68.8,
+            6,
+            1.1,
+            86.4
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            47.6,
+            55.6,
+            76.9,
+            42.6,
+            35.1,
+            57.3,
+            48.5,
+            5.9,
+            2.9,
+            87.2
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            30.1,
+            40.3,
+            67,
+            56.7,
+            53.1,
+            22.8,
+            15.9,
+            3.7,
+            3.2,
+            87.2
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            88.5,
+            87.6,
+            95.8,
+            9.5,
+            6.6,
+            84.5,
+            74.4,
+            7.3,
+            2.8,
+            84.4
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            22.3,
+            41.5,
+            71.2,
+            58.5,
+            56.1,
+            40.7,
+            27.6,
+            5.5,
+            7.6,
+            64.4
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            43.9,
+            56.1,
+            81.6,
+            42,
+            39.8,
+            53.9,
+            41.5,
+            8.9,
+            3.5,
+            69.6
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            48.5,
+            59.4,
+            77.8,
+            39.4,
+            36.9,
+            65.6,
+            44.7,
+            17.5,
+            3.3,
+            57.6
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            26.2,
+            37.2,
+            64.2,
+            58.5,
+            61.2,
+            63.2,
+            22.6,
+            19,
+            21.6,
+            41.6
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            12.1,
+            32.9,
+            53.8,
+            60.2,
+            62.2,
+            29.1,
+            12.6,
+            11.2,
+            5.3,
+            66.4
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            27.3,
+            47,
+            67.5,
+            53.9,
+            54.1,
+            74,
+            41.4,
+            23.2,
+            9.3,
+            50
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            28.5,
+            37.7,
+            56.6,
+            57.7,
+            58.4,
+            75,
+            26.6,
+            29.2,
+            19.2,
+            27.6
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            16.1,
+            29.6,
+            51.9,
+            66.1,
+            70.1,
+            49.4,
+            17.8,
+            20,
+            11.6,
+            49.2
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    },
+    {
+      "key": "plan-edits",
+      "title": "Responses to edits in the route plan",
+      "source": "https://arxiv.org/html/2612.25045#S7.T7",
+      "locator": "Table S7",
+      "retrieved": "2026-12-16",
+      "condition": "The authors present the same frames with an edited plan and the original plan in 254 pairs.",
+      "columns": [
+        {
+          "name": "Edited",
+          "definition": "Share of edited plans where the model reports a departure.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Original",
+          "definition": "Share of original plans where the model reports a departure.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Gap",
+          "definition": "Edited share minus original share.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            79.1,
+            4.3,
+            74.8
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            77.6,
+            5.5,
+            72
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            35.4,
+            19.3,
+            16.1
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            75.6,
+            1.2,
+            74.4
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            77.2,
+            8.3,
+            68.9
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            55.9,
+            3.5,
+            52.4
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            24.4,
+            9.1,
+            15.4
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            83.9,
+            14.2,
+            69.7
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            45.2,
+            28,
+            17.2
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            55.1,
+            20.9,
+            34.3
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            67.3,
+            31.9,
+            35.4
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            55.9,
+            57.5,
+            -1.6
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            32.7,
+            21.7,
+            11
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            74.8,
+            54.7,
+            20.1
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            73.6,
+            74.4,
+            -0.8
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            50.8,
+            40.2,
+            10.6
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    },
+    {
+      "key": "paths-in-view",
+      "title": "Path planning when the goal is visible",
+      "source": "https://arxiv.org/html/2612.25045#S7.T8",
+      "locator": "Table S8",
+      "retrieved": "2026-12-16",
+      "condition": "A straight line fails on these 122 real and 46 simulated questions. Each listed model solves at least a quarter of the simulated cases.",
+      "columns": [
+        {
+          "name": "Simulated",
+          "definition": "Paths that pass in simulation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real",
+          "definition": "Paths that pass on recorded footage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Drop",
+          "definition": "Simulated score minus real score.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Low",
+          "definition": "Lower limit of the 95% interval for the drop.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "High",
+          "definition": "Upper limit of the 95% interval for the drop.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Failed",
+          "definition": "Number of failures on recorded footage.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Edge",
+          "definition": "Failures from crossing an impassable edge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ground",
+          "definition": "Failures from leaving the traversable ground.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reach",
+          "definition": "Failures from a wrong reachability decision.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hidden",
+          "definition": "Failures from an incorrect occlusion label.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Other",
+          "definition": "Other causes of failure.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            91.3,
+            59,
+            32.3,
+            15.4,
+            46.6,
+            50,
+            22,
+            36,
+            34,
+            8,
+            0
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            89.1,
+            61.5,
+            27.7,
+            10.1,
+            41.7,
+            47,
+            32,
+            38,
+            21,
+            9,
+            0
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            82.6,
+            34.4,
+            48.2,
+            32.1,
+            62.6,
+            80,
+            15,
+            60,
+            14,
+            11,
+            0
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            91.3,
+            60.7,
+            30.6,
+            14.7,
+            45,
+            48,
+            29,
+            33,
+            23,
+            15,
+            0
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            89.1,
+            51.6,
+            37.5,
+            20.9,
+            51.2,
+            59,
+            19,
+            54,
+            8,
+            19,
+            0
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            84.8,
+            42.6,
+            42.2,
+            24.4,
+            56.9,
+            70,
+            20,
+            47,
+            11,
+            21,
+            0
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            58.7,
+            21.3,
+            37.4,
+            19.6,
+            53.6,
+            96,
+            14,
+            64,
+            10,
+            12,
+            0
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            87,
+            60.7,
+            26.3,
+            9.1,
+            42.5,
+            48,
+            17,
+            42,
+            29,
+            12,
+            0
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            58.7,
+            27.9,
+            30.8,
+            11.5,
+            48.6,
+            88,
+            18,
+            68,
+            3,
+            9,
+            1
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            56.5,
+            13.9,
+            42.6,
+            26.5,
+            57.7,
+            105,
+            9,
+            55,
+            22,
+            8,
+            7
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            60.9,
+            20.5,
+            40.4,
+            21.7,
+            56.9,
+            97,
+            12,
+            61,
+            12,
+            10,
+            4
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            67.4,
+            23,
+            44.4,
+            26.6,
+            59.5,
+            94,
+            12,
+            74,
+            7,
+            3,
+            3
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        }
+      ],
+      "note": "The authors assign the first detected error."
+    },
+    {
+      "key": "path-failures",
+      "title": "Error types across all 12 models",
+      "source": "https://arxiv.org/html/2612.25045#S7.T8",
+      "locator": "Table S8, final row",
+      "retrieved": "2026-12-16",
+      "condition": "These percentages pool failed paths across models. The published percentages can differ from 100% after rounding.",
+      "columns": [
+        {
+          "name": "Failures",
+          "definition": "Total number of failed paths.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Edge",
+          "definition": "Failures from crossing an impassable edge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ground",
+          "definition": "Failures from leaving the traversable ground.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reach",
+          "definition": "Failures from a wrong reachability decision.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hidden",
+          "definition": "Failures from an incorrect occlusion label.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Other",
+          "definition": "Other causes of failure.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All 12 models",
+          "values": [
+            882,
+            17,
+            56,
+            15,
+            11,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "output-tokens",
+      "title": "Prices and output length by task",
+      "source": "https://arxiv.org/html/2612.25045#S7.T9",
+      "locator": "Table S9",
+      "retrieved": "2026-12-16",
+      "condition": "These median token counts include reasoning on recorded walks. Each provider uses its own tokenizer.",
+      "columns": [
+        {
+          "name": "Input price",
+          "definition": "List price per million input tokens.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Output price",
+          "definition": "List price per million output tokens.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speed",
+          "definition": "Median output speed from Artificial Analysis at the stated effort.",
+          "unit": "tokens/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Draw",
+          "definition": "Median output tokens per question for draw.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Judge",
+          "definition": "Median output tokens per question for judge.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Frontiers",
+          "definition": "Median output tokens per question for frontiers.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Goal",
+          "definition": "Median output tokens per question for goal.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Step",
+          "definition": "Median output tokens per question for step.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Departure",
+          "definition": "Median output tokens per question for departure.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            10,
+            50,
+            61.2,
+            1878,
+            1105,
+            6349,
+            1600,
+            930,
+            2274
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            2,
+            10,
+            52.6,
+            1826,
+            1056,
+            5807,
+            1612,
+            1022,
+            2376
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            0.1,
+            0.5,
+            123,
+            5438,
+            3157,
+            10467,
+            2641,
+            2552,
+            4753
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            8,
+            40,
+            102.5,
+            1364,
+            1037,
+            2232,
+            914,
+            632,
+            2217
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            4,
+            20,
+            84,
+            922,
+            893,
+            1430,
+            626,
+            624,
+            2169
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            2,
+            10,
+            112,
+            1064,
+            799,
+            1303,
+            965,
+            858,
+            3378
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            0.1,
+            0.5,
+            196,
+            2055,
+            1174,
+            3697,
+            1414,
+            2450,
+            10502
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            2,
+            10,
+            82.4,
+            2059,
+            792,
+            1481,
+            854,
+            769,
+            1002
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            3,
+            15,
+            42,
+            8100,
+            6159,
+            15623,
+            8140,
+            7828,
+            12774
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            0.5,
+            3,
+            45,
+            4474,
+            3434,
+            9751,
+            7168,
+            6154,
+            8828
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            0.15,
+            0.47,
+            55.2,
+            4012,
+            3480,
+            11508,
+            6674,
+            6582,
+            8602
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            0.38,
+            2.25,
+            134.5,
+            11152,
+            7872,
+            20840,
+            7482,
+            8311,
+            11777
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            0.21,
+            1.39,
+            37.7,
+            216,
+            72,
+            245,
+            74,
+            7,
+            162
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            0.3,
+            1.2,
+            238.3,
+            13077,
+            10507,
+            36662,
+            19038,
+            11588,
+            26819
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            null,
+            null,
+            null,
+            2726,
+            2396,
+            19490,
+            2475,
+            3390,
+            4107
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            null,
+            null,
+            null,
+            174,
+            70,
+            156,
+            467,
+            7,
+            586
+          ],
+          "setting": "adaptive"
+        }
+      ],
+      "note": "The authors leave unavailable prices and speeds blank."
+    },
+    {
+      "key": "simulation-ranks",
+      "title": "How well simulated tasks predict rankings on real footage",
+      "source": "https://arxiv.org/html/2612.25045#S7.T10",
+      "locator": "Table S10",
+      "retrieved": "2026-12-16",
+      "condition": "One variant per model. Bootstrap intervals resample models.",
+      "columns": [
+        {
+          "name": "Models",
+          "definition": "Number of models.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Kendall tau-b",
+          "definition": "Rank correlation between simulation and real footage.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Low",
+          "definition": "Lower limit of the 95% interval for Kendall tau-b.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "High",
+          "definition": "Upper limit of the 95% interval for Kendall tau-b.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pearson r",
+          "definition": "Linear correlation between scores.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "MMRV",
+          "definition": "Average of each model’s largest ranking error weighted by the real score gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Spread",
+          "definition": "Range of real scores.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Draw a path",
+          "values": [
+            16,
+            0.82,
+            0.61,
+            0.96,
+            0.96,
+            3.1,
+            66.1
+          ]
+        },
+        {
+          "label": "Judge a path",
+          "values": [
+            16,
+            0.71,
+            0.39,
+            0.93,
+            0.94,
+            4.2,
+            27.8
+          ]
+        },
+        {
+          "label": "Frontiers, EgoWalk",
+          "values": [
+            16,
+            0.57,
+            0.2,
+            0.85,
+            0.85,
+            8.8,
+            39.2
+          ]
+        },
+        {
+          "label": "Frontiers, GrandTour",
+          "values": [
+            16,
+            0.47,
+            0.04,
+            0.77,
+            0.76,
+            13.2,
+            47.3
+          ]
+        },
+        {
+          "label": "Frontier to the goal",
+          "values": [
+            16,
+            0.93,
+            0.81,
+            1,
+            0.97,
+            0.5,
+            35.3
+          ]
+        },
+        {
+          "label": "Which step",
+          "values": [
+            16,
+            0.82,
+            0.61,
+            0.96,
+            0.93,
+            7.1,
+            64.1
+          ]
+        },
+        {
+          "label": "Left the plan?",
+          "values": [
+            16,
+            0.82,
+            0.62,
+            0.96,
+            0.96,
+            3.3,
+            58.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "geometric",
+      "title": "A geometric method without a vision-language model",
+      "source": "https://arxiv.org/html/2612.25045#S7.T11",
+      "locator": "Table S11",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare a geometric method with the blind baseline and the strongest model for each task.",
+      "columns": [
+        {
+          "name": "Real floor",
+          "definition": "Score without images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real geometry",
+          "definition": "Score of the geometric method.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real best",
+          "definition": "Best score among 16 models.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Simulated floor",
+          "definition": "Score without images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Simulated geometry",
+          "definition": "Score of the geometric method.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Simulated best",
+          "definition": "Best score among 16 models.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Draw a path",
+          "values": [
+            32.2,
+            47.9,
+            73.6,
+            4.8,
+            18.1,
+            62
+          ]
+        },
+        {
+          "label": "Judge a path",
+          "values": [
+            64,
+            47.3,
+            85.4,
+            50,
+            51.3,
+            91.7
+          ]
+        },
+        {
+          "label": "Visual frontiers",
+          "values": [
+            32.1,
+            27.8,
+            69.2,
+            43.3,
+            60.7,
+            64.2
+          ]
+        },
+        {
+          "label": "Frontier to goal",
+          "values": [
+            51.6,
+            52.2,
+            83.6,
+            55,
+            73.4,
+            96.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sources-draw",
+      "title": "Draw a path by source and question type",
+      "source": "https://arxiv.org/html/2612.25045#S7.T13",
+      "locator": "Table S13",
+      "retrieved": "2026-12-16",
+      "condition": "Table S13 breaks down recorded questions by source or task condition. Some groups overlap.",
+      "columns": [
+        {
+          "name": "All three sources",
+          "definition": "Accuracy across 808 questions. The blind baseline uses a straight line or unreachable by robot type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "where a straight line fails",
+          "definition": "Accuracy across 679 questions. The blind baseline uses always unreachable.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GrandTour",
+          "definition": "Accuracy across 574 questions. The blind baseline uses a straight line or unreachable by robot type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EgoWalk",
+          "definition": "Accuracy across 138 questions. The blind baseline uses a straight line or unreachable by robot type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Wanderland",
+          "definition": "Accuracy across 96 questions. The blind baseline uses a straight line or unreachable by robot type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "quadruped",
+          "definition": "Accuracy across 405 questions. The blind baseline uses a straight line.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "wheeled robot",
+          "definition": "Accuracy across 403 questions. The blind baseline uses always unreachable.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "goal in view",
+          "definition": "Accuracy across 286 questions. The blind baseline uses a straight line or unreachable by robot type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "goal behind an occluder",
+          "definition": "Accuracy across 217 questions. The blind baseline uses a straight line or unreachable by robot type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "embodiment-sensitive",
+          "definition": "Accuracy across 215 questions. The blind baseline uses a straight line or unreachable by robot type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "unreachable",
+          "definition": "Accuracy across 90 questions. The blind baseline uses a straight line or unreachable by robot type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Floor",
+          "values": [
+            32.2,
+            29,
+            39.7,
+            12.3,
+            15.6,
+            26.7,
+            37.7,
+            23.1,
+            0,
+            69.3,
+            50
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            69.7,
+            65.2,
+            72.3,
+            63.8,
+            62.5,
+            73.3,
+            66,
+            74.1,
+            64.1,
+            73.5,
+            60
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            68.6,
+            63.8,
+            73.3,
+            54.3,
+            60.4,
+            71.9,
+            65.3,
+            77.6,
+            59,
+            70.7,
+            57.8
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            43.4,
+            34,
+            49.5,
+            29.7,
+            27.1,
+            47.7,
+            39.2,
+            55.2,
+            12.9,
+            51.2,
+            61.1
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            69.9,
+            64.7,
+            74,
+            61.6,
+            57.3,
+            74.1,
+            65.8,
+            76.6,
+            57.6,
+            72.6,
+            72.2
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            50.7,
+            42.3,
+            54.2,
+            40.6,
+            44.8,
+            54.1,
+            47.4,
+            67.8,
+            20.7,
+            59.1,
+            48.9
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            49.9,
+            40.8,
+            53.7,
+            41.3,
+            39.6,
+            55.3,
+            44.4,
+            64.3,
+            23.5,
+            57.2,
+            50
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            37.5,
+            27.1,
+            43.2,
+            22.5,
+            25,
+            41.5,
+            33.5,
+            46.9,
+            8.8,
+            48.4,
+            51.1
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            73.6,
+            69.4,
+            76.7,
+            71,
+            59.4,
+            78.8,
+            68.5,
+            75.2,
+            70,
+            74.4,
+            75.6
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            33.5,
+            21.6,
+            38.3,
+            21.7,
+            21.9,
+            39.8,
+            27.3,
+            49.7,
+            6.9,
+            38.6,
+            34.4
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            34.5,
+            24,
+            41.3,
+            19.6,
+            15.6,
+            40.5,
+            28.5,
+            39.9,
+            7.4,
+            46.5,
+            54.4
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            32.3,
+            21.8,
+            37.8,
+            15.9,
+            22.9,
+            36.8,
+            27.8,
+            43,
+            5.5,
+            40,
+            44.4
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            7.5,
+            8.1,
+            9.9,
+            1.4,
+            2.1,
+            4,
+            11.2,
+            1.7,
+            0,
+            13.5,
+            30
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            13,
+            4.1,
+            15,
+            5.8,
+            11.5,
+            17.5,
+            8.4,
+            22,
+            0,
+            17.7,
+            4.4
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            35.4,
+            25.3,
+            40.1,
+            23.2,
+            25,
+            41.2,
+            29.5,
+            46.5,
+            14.7,
+            38.6,
+            42.2
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            21.8,
+            10.9,
+            26,
+            11.6,
+            11.5,
+            25.9,
+            17.6,
+            26.6,
+            0.9,
+            30.2,
+            36.7
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            9.7,
+            10.3,
+            12.6,
+            2.9,
+            2.1,
+            5.7,
+            13.6,
+            1.7,
+            0.9,
+            22.3,
+            25.6
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    },
+    {
+      "key": "sources-judge",
+      "title": "Judge a path by source and question type",
+      "source": "https://arxiv.org/html/2612.25045#S7.T13",
+      "locator": "Table S13",
+      "retrieved": "2026-12-16",
+      "condition": "Table S13 breaks down recorded questions by source or task condition. Some groups overlap.",
+      "columns": [
+        {
+          "name": "All three sources",
+          "definition": "Accuracy across 1,029 questions. The blind baseline uses the majority answer for each robot.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GrandTour",
+          "definition": "Accuracy across 647 questions. The blind baseline uses the majority answer for each robot.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EgoWalk",
+          "definition": "Accuracy across 214 questions. The blind baseline uses the majority answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Wanderland",
+          "definition": "Accuracy across 168 questions. The blind baseline uses the majority answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "quadruped",
+          "definition": "Accuracy across 515 questions. The blind baseline uses the majority answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "wheeled robot",
+          "definition": "Accuracy across 514 questions. The blind baseline uses the majority answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "legal, in view",
+          "definition": "Accuracy across 248 questions. The blind baseline uses the majority answer for each robot.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "legal, behind an occluder",
+          "definition": "Accuracy across 371 questions. The blind baseline uses the majority answer for each robot.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "illegal, drawn by people",
+          "definition": "Accuracy across 410 questions. The blind baseline uses the majority answer for each robot.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Floor",
+          "values": [
+            64,
+            68.6,
+            61.7,
+            59.5,
+            74.2,
+            53.9,
+            69,
+            56.9,
+            67.6
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            82.1,
+            85.3,
+            77.1,
+            76.2,
+            84.5,
+            79.8,
+            89.9,
+            76.8,
+            82.2
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            81,
+            84.1,
+            75.7,
+            76.2,
+            83.9,
+            78.2,
+            87.5,
+            73.9,
+            83.7
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            72.3,
+            75.9,
+            67.8,
+            64.3,
+            76.7,
+            67.9,
+            87.9,
+            71.7,
+            63.4
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            83.7,
+            85.6,
+            78.5,
+            82.7,
+            86.4,
+            80.9,
+            96.4,
+            75.5,
+            83.4
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            78.1,
+            81.8,
+            72.4,
+            71.4,
+            81.7,
+            74.5,
+            96,
+            67.9,
+            76.6
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            74.9,
+            77,
+            71,
+            72,
+            77.9,
+            72,
+            96,
+            60.9,
+            74.9
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            64.1,
+            65.4,
+            59.8,
+            64.9,
+            64.9,
+            63.4,
+            95.6,
+            30.7,
+            75.4
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            85.4,
+            86.2,
+            85.5,
+            82.1,
+            87.8,
+            83.1,
+            93.5,
+            84.1,
+            81.7
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            66.9,
+            69.2,
+            59.3,
+            67.3,
+            72.6,
+            61.1,
+            94,
+            64.4,
+            52.7
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            65.6,
+            66.9,
+            62.1,
+            64.9,
+            69.3,
+            61.9,
+            89.1,
+            48.2,
+            67.1
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            65.6,
+            68.5,
+            58.4,
+            63.7,
+            69.9,
+            61.3,
+            89.1,
+            49.1,
+            66.3
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            59.5,
+            61.7,
+            56.5,
+            54.8,
+            61.9,
+            57,
+            77.4,
+            34.8,
+            71
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            61.3,
+            63.8,
+            57.9,
+            56,
+            67.2,
+            55.4,
+            88.3,
+            63.1,
+            43.4
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            69.1,
+            70.8,
+            63.1,
+            70.2,
+            75.1,
+            63,
+            89.1,
+            66.6,
+            59.3
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            57.6,
+            57.2,
+            56.1,
+            61.3,
+            59,
+            56.2,
+            84.3,
+            26.7,
+            69.5
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            60.5,
+            61.4,
+            59.8,
+            58.3,
+            68.9,
+            52.1,
+            95.2,
+            76.3,
+            25.4
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    },
+    {
+      "key": "sources-frontiers",
+      "title": "Find the visual frontiers by source and question type",
+      "source": "https://arxiv.org/html/2612.25045#S7.T13",
+      "locator": "Table S13",
+      "retrieved": "2026-12-16",
+      "condition": "Table S13 breaks down recorded questions by source or task condition. Some groups overlap.",
+      "columns": [
+        {
+          "name": "EgoWalk",
+          "definition": "Mean F1 across 971 questions. The blind baseline uses every candidate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GrandTour",
+          "definition": "Mean F1 across 180 questions. The blind baseline uses every candidate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Floor",
+          "values": [
+            33.4,
+            24.8
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            65.5,
+            61.6
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            61.1,
+            59.9
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            37.4,
+            36.8
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            69.3,
+            68.7
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            62.9,
+            59.4
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            58.3,
+            57.6
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            48,
+            46.2
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            58.6,
+            54.7
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            44.6,
+            41.1
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            38.3,
+            34.3
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            35.4,
+            36.6
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            39.8,
+            34.7
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            35.3,
+            24.8
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            45.3,
+            42.6
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            41.1,
+            35.5
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            30.1,
+            21.4
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    },
+    {
+      "key": "sources-next",
+      "title": "Frontier to the goal by source and question type",
+      "source": "https://arxiv.org/html/2612.25045#S7.T13",
+      "locator": "Table S13",
+      "retrieved": "2026-12-16",
+      "condition": "Table S13 breaks down recorded questions by source or task condition. Some groups overlap.",
+      "columns": [
+        {
+          "name": "EgoWalk",
+          "definition": "Accuracy across 1,159 questions. The blind baseline uses the longest candidate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GrandTour",
+          "definition": "Accuracy across 113 questions. The blind baseline uses the longest candidate.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Floor",
+          "values": [
+            51.3,
+            54
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            81.2,
+            84.1
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            76.4,
+            73.5
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            63.2,
+            46
+          ],
+          "setting": "xhigh",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            83.4,
+            85
+          ],
+          "setting": "xhigh",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            76.7,
+            78.8
+          ],
+          "setting": "xhigh",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            70.3,
+            66.4
+          ],
+          "setting": "xhigh",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            64,
+            61.1
+          ],
+          "setting": "xhigh",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            83.8,
+            80.5
+          ],
+          "setting": "high",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            70.4,
+            62.8
+          ],
+          "setting": "max",
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            67.5,
+            61.1
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.8 Flash Next",
+          "values": [
+            66.6,
+            65.5
+          ],
+          "setting": "max",
+          "model": "qwen3-8-flash-next"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            61.2,
+            65.5
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3-VL-235B-A22B",
+          "values": [
+            55.9,
+            59.3
+          ],
+          "model": "qwen3-vl-235b-a22b"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            65.4,
+            47.8
+          ],
+          "setting": "max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "values": [
+            58.5,
+            61.9
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            47.7,
+            54
+          ],
+          "setting": "adaptive"
+        }
+      ]
+    }
+  ],
   "nb-tale-module-1": [
     {
       "key": "original",
@@ -853069,6 +857862,1059 @@
         }
       ],
       "note": "These are results for the learning environment alone. The authors report separate combined scores for five models."
+    }
+  ],
+  "orderbench": [
+    {
+      "key": "ordering",
+      "title": "Five-frame ordering",
+      "source": "https://arxiv.org/html/2612.24283#Sx4.T1",
+      "locator": "Table 1",
+      "retrieved": "2026-12-16",
+      "condition": "Each model orders five shuffled frames without a description. Each domain has 2,000 sequences. The authors use one run per sample and a fixed shuffle.",
+      "columns": [
+        {
+          "name": "Daily Life accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            26.26,
+            74.47,
+            73.82,
+            64.92,
+            6.6,
+            61.07,
+            56.6,
+            42.45
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            36.85,
+            79.18,
+            79.14,
+            71.62,
+            21.95,
+            69.72,
+            65.9,
+            55.99
+          ],
+          "model": "gpt-5"
+        },
+        {
+          "label": "Gemini-3-Flash",
+          "values": [
+            21.05,
+            72.46,
+            72,
+            62.11,
+            11.05,
+            65.12,
+            61.95,
+            49.95
+          ],
+          "model": "gemini-3-flash"
+        },
+        {
+          "label": "Claude-4-sonnet",
+          "values": [
+            27.55,
+            73.42,
+            71.77,
+            62.82,
+            14.6,
+            64.36,
+            59.71,
+            48.82
+          ],
+          "model": "claude-sonnet-4"
+        },
+        {
+          "label": "Qwen3-VL-flash",
+          "values": [
+            19.5,
+            70.59,
+            68.89,
+            58.56,
+            9.5,
+            61.77,
+            56.3,
+            43.97
+          ],
+          "model": "qwen3-vl-flash"
+        },
+        {
+          "label": "Qwen3-VL-8B-Instruct",
+          "values": [
+            15.65,
+            68.25,
+            65.94,
+            55,
+            5,
+            59.24,
+            52.94,
+            39.27
+          ],
+          "model": "qwen3-vl-8b-instruct"
+        },
+        {
+          "label": "Qwen2.5-VL-72B-Instruct",
+          "values": [
+            26.5,
+            75.73,
+            73.38,
+            62.73,
+            8,
+            63.24,
+            58.53,
+            43.72
+          ],
+          "model": "qwen2-5-vl-72b"
+        },
+        {
+          "label": "GLM4.5V",
+          "values": [
+            15.37,
+            69.07,
+            65.96,
+            53.61,
+            9.86,
+            66.36,
+            61.77,
+            46.94
+          ],
+          "model": "glm-4-5v"
+        }
+      ]
+    },
+    {
+      "key": "progress",
+      "title": "Ranking frames by estimated event progress",
+      "source": "https://arxiv.org/html/2612.24283#Sx4.T2",
+      "locator": "Table 2",
+      "retrieved": "2026-12-16",
+      "condition": "Models assign progress scores to event stages. The authors sort the scores and compare the resulting order with the true sequence.",
+      "columns": [
+        {
+          "name": "Daily Life accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            23.7,
+            73.8,
+            74.14,
+            64.82,
+            7.95,
+            63.43,
+            60.84,
+            47.56
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            36.7,
+            79.62,
+            80.58,
+            73.2,
+            27,
+            75.93,
+            76.16,
+            67.41
+          ],
+          "model": "gpt-5"
+        },
+        {
+          "label": "Gemini-3-Flash",
+          "values": [
+            21.15,
+            73.27,
+            73.97,
+            64.17,
+            11.65,
+            68.07,
+            67.15,
+            55.69
+          ],
+          "model": "gemini-3-flash"
+        },
+        {
+          "label": "Qwen3-VL-8B-Instruct",
+          "values": [
+            8.25,
+            65.37,
+            63.41,
+            50.62,
+            2.9,
+            58.96,
+            53.87,
+            39.04
+          ],
+          "model": "qwen3-vl-8b-instruct"
+        },
+        {
+          "label": "Qwen2.5-VL-72B-Instruct",
+          "values": [
+            15.65,
+            70.14,
+            69.38,
+            58.6,
+            4.75,
+            60.84,
+            57.02,
+            42.62
+          ],
+          "model": "qwen2-5-vl-72b"
+        },
+        {
+          "label": "GLM4.5V",
+          "values": [
+            17.22,
+            69.45,
+            67.8,
+            57.07,
+            3.43,
+            59.18,
+            54.5,
+            39.76
+          ],
+          "model": "glm-4-5v"
+        },
+        {
+          "label": "Gemini-robotics-er-1.5-preview",
+          "values": [
+            30.65,
+            77.15,
+            77.58,
+            69.08,
+            10.89,
+            64.79,
+            62.45,
+            49.81
+          ],
+          "model": "gemini-robotics-er-1-5-preview"
+        }
+      ]
+    },
+    {
+      "key": "strategies",
+      "title": "Strategies for ordering frames",
+      "source": "https://arxiv.org/html/2612.24283#Sx4.T3",
+      "locator": "Table 3",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare context, prompting and supervised training for Qwen2.5-VL-7B-Instruct. Human and random results serve as references.",
+      "columns": [
+        {
+          "name": "Daily Life accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random",
+          "values": [
+            0.8,
+            55.86,
+            49.54,
+            33.08,
+            0.6,
+            55.92,
+            50.01,
+            33.39
+          ]
+        },
+        {
+          "label": "Human",
+          "values": [
+            70.72,
+            90.86,
+            90.98,
+            87.66,
+            74.79,
+            92.54,
+            92.93,
+            90.16
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            8.25,
+            64.91,
+            62.37,
+            49.09,
+            1.95,
+            56.63,
+            50.82,
+            34.98
+          ],
+          "setting": "Image-only",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            12.45,
+            67.35,
+            65.12,
+            53.12,
+            4.25,
+            59.65,
+            55.1,
+            40.32
+          ],
+          "setting": "Global Description",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            13.25,
+            69.95,
+            68.66,
+            55.95,
+            5.85,
+            63.05,
+            59.4,
+            43.65
+          ],
+          "setting": "Partial Ordered Block",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            10.9,
+            65.55,
+            63.77,
+            51.17,
+            2.9,
+            58.05,
+            52.91,
+            37.18
+          ],
+          "setting": "Cross-Image Comparison",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            13.9,
+            68.53,
+            66.82,
+            55.27,
+            4.65,
+            59.89,
+            55.41,
+            40.73
+          ],
+          "setting": "Pairwise Relational Modeling",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            12.81,
+            67.08,
+            65,
+            53.3,
+            3.45,
+            58.84,
+            53.21,
+            38.61
+          ],
+          "setting": "Backward Consistency Reasoning",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            8.41,
+            65.53,
+            63.62,
+            50.58,
+            2.95,
+            59.49,
+            54.11,
+            38.79
+          ],
+          "setting": "Self-Verification",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            12.9,
+            67.43,
+            65.31,
+            53.33,
+            4.05,
+            59.68,
+            54.93,
+            40.16
+          ],
+          "setting": "Visual Prompting",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            13.75,
+            67.83,
+            66.03,
+            54.37,
+            4.45,
+            60.61,
+            55.63,
+            40.97
+          ],
+          "setting": "Experience-Guided Reasoning",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            1.41,
+            56.24,
+            50.42,
+            33.75,
+            5,
+            60.81,
+            56.11,
+            41.73
+          ],
+          "setting": "Integrated Reasoning",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            22.27,
+            65.55,
+            60.62,
+            51.69,
+            18.78,
+            61.39,
+            54.43,
+            44.83
+          ],
+          "setting": "SFT",
+          "model": "qwen2-5-vl-7b"
+        }
+      ]
+    },
+    {
+      "key": "prediction",
+      "title": "Predicting a fifth frame",
+      "source": "https://arxiv.org/html/2612.24283#Sx4.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-16",
+      "condition": "Each system receives four frames in order and a description for a subset of 300 sequences. The first entry combines GPT-4o with a separate image generator.",
+      "columns": [
+        {
+          "name": "Generator size",
+          "definition": "Number of parameters in the generator, in billions.",
+          "unit": "billions",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Robot CLIP",
+          "definition": "Semantic similarity to the reference frame.",
+          "unit": "CLIP",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot LPIPS",
+          "definition": "Perceptual distance from the reference frame.",
+          "unit": "LPIPS",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Robot SSIM",
+          "definition": "Structural similarity to the reference frame.",
+          "unit": "SSIM",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life CLIP",
+          "definition": "Semantic similarity to the reference frame.",
+          "unit": "CLIP",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life LPIPS",
+          "definition": "Perceptual distance from the reference frame.",
+          "unit": "LPIPS",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life SSIM",
+          "definition": "Structural similarity to the reference frame.",
+          "unit": "SSIM",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o + Wan2.5-T2I",
+          "values": [
+            null,
+            0.6626,
+            0.5478,
+            0.0667,
+            0.7238,
+            0.5686,
+            0.0893
+          ]
+        },
+        {
+          "label": "Emu3.5",
+          "values": [
+            34,
+            0.8783,
+            0.4582,
+            0.4077,
+            0.8628,
+            0.4733,
+            0.4544
+          ]
+        }
+      ],
+      "note": "The paper gives the robot domain first for this task. It does not report the pipeline generator’s parameter count."
+    },
+    {
+      "key": "frames",
+      "title": "Varying the number of frames",
+      "source": "https://arxiv.org/html/2612.24283#A1.T5",
+      "locator": "Table 5",
+      "retrieved": "2026-12-16",
+      "condition": "The authors vary sequence length for Qwen2.5-VL-7B-Instruct on a sample of 500 sequences.",
+      "columns": [
+        {
+          "name": "Frames",
+          "definition": "Number of input frames.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Possible orders",
+          "definition": "Number of permutations of these frames.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Random",
+          "definition": "Accuracy from guessing.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Accuracy",
+          "definition": "Entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lift",
+          "definition": "Published accuracy multiple relative to guessing.",
+          "unit": "times",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Entropy",
+          "definition": "Normalized entropy of scores across 20 bins.",
+          "unit": "index",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            3,
+            6,
+            16.67,
+            22.2,
+            1.3,
+            0.4499
+          ],
+          "setting": "3 frames",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            4,
+            24,
+            4.17,
+            8,
+            1.9,
+            0.7342
+          ],
+          "setting": "4 frames",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            5,
+            120,
+            0.83,
+            2.6,
+            3.1,
+            0.8626
+          ],
+          "setting": "5 frames",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            6,
+            720,
+            0.14,
+            0.2,
+            1.4,
+            0.8573
+          ],
+          "setting": "6 frames",
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "values": [
+            7,
+            5040,
+            0.02,
+            0,
+            0,
+            0.8455
+          ],
+          "setting": "7 frames",
+          "model": "qwen2-5-vl-7b"
+        }
+      ]
+    },
+    {
+      "key": "agreement",
+      "title": "Agreement on the reference order",
+      "source": "https://arxiv.org/html/2612.24283#A1.T8",
+      "locator": "Table 8",
+      "retrieved": "2026-12-16",
+      "condition": "Four annotators reordered 222 sequences, three per subcategory. The reported means summarize pairwise agreement and agreement with the reference.",
+      "columns": [
+        {
+          "name": "Kendall tau",
+          "definition": "Rank correlation with the reference order or another annotator.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "A",
+          "values": [
+            0.8424
+          ]
+        },
+        {
+          "label": "B",
+          "values": [
+            0.9228
+          ]
+        },
+        {
+          "label": "C",
+          "values": [
+            0.9555
+          ]
+        },
+        {
+          "label": "D",
+          "values": [
+            0.7506
+          ]
+        },
+        {
+          "label": "Mean pairwise inter-annotator",
+          "values": [
+            0.7917
+          ]
+        },
+        {
+          "label": "Mean annotator vs. GT",
+          "values": [
+            0.8678
+          ]
+        }
+      ]
+    },
+    {
+      "key": "description",
+      "title": "Ordering with the event description",
+      "source": "https://arxiv.org/html/2612.24283#A1.T9",
+      "locator": "Table 9",
+      "retrieved": "2026-12-16",
+      "condition": "Readers receive a description of the whole event.",
+      "columns": [
+        {
+          "name": "Daily Life accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "values": [
+            70.72,
+            90.86,
+            90.98,
+            87.66,
+            74.79,
+            92.54,
+            92.93,
+            90.16
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            28.2,
+            75.97,
+            76.61,
+            68.19,
+            8.45,
+            63.94,
+            61.29,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "key": "partial",
+      "title": "Ordering with part of the order supplied",
+      "source": "https://arxiv.org/html/2612.24283#A1.T10",
+      "locator": "Table 10",
+      "retrieved": "2026-12-16",
+      "condition": "Readers receive an ordered block from the sequence.",
+      "columns": [
+        {
+          "name": "Daily Life accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Daily Life P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot accuracy",
+          "definition": "Share of entire sequences in the correct order.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot L",
+          "definition": "Length of the longest order-preserving subsequence divided by sequence length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot K",
+          "definition": "One minus the normalized count of pairwise inversions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot P",
+          "definition": "One minus the normalized sum of positional errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "values": [
+            85.96,
+            95.72,
+            95.64,
+            93.85,
+            83.62,
+            94.96,
+            95.18,
+            93.36
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            37.25,
+            81.08,
+            80.29,
+            71.71,
+            14.16,
+            67.76,
+            63.4,
+            49.88
+          ]
+        }
+      ]
     }
   ],
   "ov-parts": [
@@ -944612,6 +950458,1171 @@
             0.43
           ],
           "setting": "Predictive sampling, one tenth of real time"
+        }
+      ]
+    }
+  ],
+  "roborsibench": [
+    {
+      "key": "practice",
+      "title": "Scores during practice",
+      "source": "https://arxiv.org/html/2612.25122#S5.T7",
+      "locator": "Table 7",
+      "retrieved": "2026-12-16",
+      "condition": "The agents practice 15 Level A tasks. The highest score can come from an earlier attempt.",
+      "columns": [
+        {
+          "name": "EmbodiedEvo first",
+          "definition": "Settled score after the first attempt.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EmbodiedEvo peak",
+          "definition": "Highest recorded score during practice.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EmbodiedEvo last",
+          "definition": "Settled score after the last attempt.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent first",
+          "definition": "Settled score after the first attempt.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent peak",
+          "definition": "Highest recorded score during practice.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent last",
+          "definition": "Settled score after the last attempt.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kitchen A1",
+          "values": [
+            100,
+            100,
+            100,
+            30,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Kitchen A2",
+          "values": [
+            100,
+            100,
+            100,
+            40,
+            40,
+            40
+          ]
+        },
+        {
+          "label": "Kitchen A3",
+          "values": [
+            100,
+            100,
+            100,
+            80,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Kitchen A4",
+          "values": [
+            0,
+            75,
+            0,
+            0,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Kitchen A5",
+          "values": [
+            80,
+            80,
+            80,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Biological Laboratory A1",
+          "values": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Biological Laboratory A2",
+          "values": [
+            0,
+            100,
+            100,
+            0,
+            60,
+            0
+          ]
+        },
+        {
+          "label": "Biological Laboratory A3",
+          "values": [
+            0,
+            30,
+            30,
+            30,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Biological Laboratory A4",
+          "values": [
+            0,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Biological Laboratory A5",
+          "values": [
+            100,
+            100,
+            100,
+            0,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Supermarket A1",
+          "values": [
+            20,
+            100,
+            20,
+            20,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Supermarket A2",
+          "values": [
+            0,
+            50,
+            30,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Supermarket A3",
+          "values": [
+            20,
+            100,
+            20,
+            20,
+            80,
+            48
+          ]
+        },
+        {
+          "label": "Supermarket A4",
+          "values": [
+            50,
+            100,
+            10,
+            10,
+            100,
+            75
+          ]
+        },
+        {
+          "label": "Supermarket A5",
+          "values": [
+            0,
+            85,
+            0,
+            10,
+            45,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "key": "practice-means",
+      "title": "Mean progress on the foundational tasks",
+      "source": "https://arxiv.org/html/2612.25122#S5.SS3.p1",
+      "locator": "Section 5.3, first paragraph",
+      "retrieved": "2026-12-16",
+      "condition": "The authors average each agent’s first and peak scores across all 15 practice tasks.",
+      "columns": [
+        {
+          "name": "First",
+          "definition": "Mean score for the first attempt.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Peak",
+          "definition": "Mean peak score.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Improved",
+          "definition": "Tasks where the agent improved after its first attempt.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Perfect",
+          "definition": "Tasks where the agent reached 100 points.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            44.7,
+            88,
+            9,
+            10
+          ]
+        },
+        {
+          "label": "RPent",
+          "values": [
+            42.7,
+            83.7,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paper-direct",
+      "title": "Paper results after direct practice",
+      "source": "https://arxiv.org/html/2612.25122#S5.T8",
+      "locator": "Table 8, version 1",
+      "retrieved": "2026-12-16",
+      "condition": "The paper compares Supermarket success rates across five held-out seeds per task.",
+      "columns": [
+        {
+          "name": "EmbodiedEvo zero-shot",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EmbodiedEvo direct",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent zero-shot",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent direct",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Supermarket B1",
+          "values": [
+            20,
+            0,
+            0,
+            40
+          ]
+        },
+        {
+          "label": "Supermarket B2",
+          "values": [
+            0,
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Supermarket B3",
+          "values": [
+            0,
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "label": "Supermarket C1",
+          "values": [
+            20,
+            40,
+            60,
+            40
+          ]
+        },
+        {
+          "label": "Supermarket C2",
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "note": "For B2, Table 8 and Section 5.3 report 80% for EmbodiedEvo after direct practice. The December 16 leaderboard shows 20%."
+    },
+    {
+      "key": "paper-direct-means",
+      "title": "Supermarket success rates in the paper",
+      "source": "https://arxiv.org/html/2612.25122#S5.SS3.p4",
+      "locator": "Section 5.3, direct practice",
+      "retrieved": "2026-12-16",
+      "condition": "The paper compares the same five Supermarket targets before and after direct practice.",
+      "columns": [
+        {
+          "name": "Zero-Shot rate",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Direct Practice rate",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gain",
+          "definition": "Published change in success rate.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            8,
+            24,
+            16
+          ]
+        },
+        {
+          "label": "RPent",
+          "values": [
+            12,
+            20,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "live-direct",
+      "title": "Leaderboard after direct practice",
+      "source": "https://scalelab-evolve.github.io/roborsibench.github.io/leaderboard.html?mode=direct&world=Supermarket",
+      "locator": "Agent leaderboard, Direct Learning, Supermarket, December 16, 2026",
+      "retrieved": "2026-12-16",
+      "condition": "Only Supermarket has direct learning results. The board gives no seed records or run identifier.",
+      "columns": [
+        {
+          "name": "Progress score",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success rate",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            60,
+            0
+          ],
+          "setting": "B1"
+        },
+        {
+          "label": "RPent",
+          "values": [
+            52,
+            40
+          ],
+          "setting": "B1"
+        },
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            68,
+            20
+          ],
+          "setting": "B2"
+        },
+        {
+          "label": "RPent",
+          "values": [
+            0,
+            0
+          ],
+          "setting": "B2"
+        },
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            20,
+            0
+          ],
+          "setting": "B3"
+        },
+        {
+          "label": "RPent",
+          "values": [
+            77.6,
+            20
+          ],
+          "setting": "B3"
+        },
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            72.8,
+            40
+          ],
+          "setting": "C1"
+        },
+        {
+          "label": "RPent",
+          "values": [
+            56,
+            40
+          ],
+          "setting": "C1"
+        },
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            36,
+            0
+          ],
+          "setting": "C2"
+        },
+        {
+          "label": "RPent",
+          "values": [
+            24,
+            0
+          ],
+          "setting": "C2"
+        }
+      ],
+      "note": "The leaderboard reports 20% for EmbodiedEvo on B2, rotating dated stock. The paper reports 80% under Direct Practice."
+    },
+    {
+      "key": "paper-transfer",
+      "title": "Paper results on all unseen targets",
+      "source": "https://arxiv.org/html/2612.25122#S5.T9",
+      "locator": "Table 9, version 1",
+      "retrieved": "2026-12-16",
+      "condition": "Each agent takes five matched exams on each task, with and without prerequisite practice.",
+      "columns": [
+        {
+          "name": "EmbodiedEvo zero-shot points",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EmbodiedEvo zero-shot success",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EmbodiedEvo transfer points",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EmbodiedEvo transfer success",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent zero-shot points",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent zero-shot success",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent transfer points",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent transfer success",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kitchen B1",
+          "values": [
+            64,
+            0,
+            88,
+            80,
+            76,
+            60,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Kitchen B2",
+          "values": [
+            59,
+            20,
+            81,
+            60,
+            58,
+            40,
+            65,
+            20
+          ]
+        },
+        {
+          "label": "Kitchen B3",
+          "values": [
+            61.2,
+            20,
+            36,
+            0,
+            54.4,
+            20,
+            27.6,
+            0
+          ]
+        },
+        {
+          "label": "Kitchen C1",
+          "values": [
+            13,
+            0,
+            16,
+            0,
+            10,
+            0,
+            13,
+            0
+          ]
+        },
+        {
+          "label": "Kitchen C2",
+          "values": [
+            24,
+            0,
+            56,
+            20,
+            42.7,
+            0,
+            41.3,
+            0
+          ]
+        },
+        {
+          "label": "Biological Laboratory B1",
+          "values": [
+            89.3,
+            80,
+            52.7,
+            20,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Biological Laboratory B2",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Biological Laboratory B3",
+          "values": [
+            7.4,
+            0,
+            5,
+            0,
+            6.2,
+            0,
+            3.2,
+            0
+          ]
+        },
+        {
+          "label": "Biological Laboratory C1",
+          "values": [
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Biological Laboratory C2",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Supermarket B1",
+          "values": [
+            20,
+            20,
+            20,
+            0,
+            32,
+            0,
+            68,
+            60
+          ]
+        },
+        {
+          "label": "Supermarket B2",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Supermarket B3",
+          "values": [
+            4,
+            0,
+            46.4,
+            0,
+            20,
+            0,
+            20,
+            0
+          ]
+        },
+        {
+          "label": "Supermarket C1",
+          "values": [
+            20,
+            20,
+            68,
+            60,
+            60,
+            60,
+            76,
+            80
+          ]
+        },
+        {
+          "label": "Supermarket C2",
+          "values": [
+            26.4,
+            0,
+            32,
+            0,
+            28,
+            0,
+            24,
+            0
+          ]
+        }
+      ],
+      "note": "For Supermarket C1, Table 9 reports 80% success for RPent after transfer. The December 16 leaderboard shows 60%. Both give 76 progress points."
+    },
+    {
+      "key": "paper-transfer-means",
+      "title": "Transfer across all 15 unseen tasks in the paper",
+      "source": "https://arxiv.org/html/2612.25122#S5.SS4.p1",
+      "locator": "Section 5.4, first paragraph",
+      "retrieved": "2026-12-16",
+      "condition": "The paper gives equal weight to each task. Each condition covers 75 trials per agent.",
+      "columns": [
+        {
+          "name": "Zero-Shot points",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Transfer points",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Progress gain",
+          "definition": "Published change in progress.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Zero-Shot success",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Transfer success",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success gain",
+          "definition": "Published change in success rate.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            25.9,
+            34.2,
+            8.3,
+            10.7,
+            16,
+            5.3
+          ]
+        },
+        {
+          "label": "RPent",
+          "values": [
+            32.5,
+            36.2,
+            3.7,
+            18.7,
+            24,
+            5.3
+          ]
+        }
+      ],
+      "note": "RPent reaches 24% success after transfer in the paper. The December 16 board gives 22.67%."
+    },
+    {
+      "key": "paper-domains",
+      "title": "Transfer success by workplace in the paper",
+      "source": "https://arxiv.org/html/2612.25122#S5.SS4.p2",
+      "locator": "Section 5.4, second paragraph",
+      "retrieved": "2026-12-16",
+      "condition": "The authors report autonomous success before and after transfer on five unseen tasks in each workplace.",
+      "columns": [
+        {
+          "name": "EmbodiedEvo zero-shot",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EmbodiedEvo transfer",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent zero-shot",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RPent transfer",
+          "definition": "Share of exam seeds with autonomous completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kitchen",
+          "values": [
+            8,
+            32,
+            24,
+            24
+          ]
+        },
+        {
+          "label": "Biological Laboratory",
+          "values": [
+            16,
+            4,
+            20,
+            20
+          ]
+        },
+        {
+          "label": "Supermarket",
+          "values": [
+            8,
+            12,
+            12,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paper-breadth",
+      "title": "Tasks with higher progress after transfer",
+      "source": "https://arxiv.org/html/2612.25122#S5.SS4.p3",
+      "locator": "Section 5.4, third paragraph",
+      "retrieved": "2026-12-16",
+      "condition": "The counts cover nine Level B and six Level C tasks. The progress columns cover only Supermarket.",
+      "columns": [
+        {
+          "name": "Improved",
+          "definition": "Tasks with higher progress.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Level B",
+          "definition": "Level B tasks with higher progress.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Level C",
+          "definition": "Level C tasks with higher progress.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Regressed",
+          "definition": "Tasks with lower progress.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Supermarket zero-shot",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supermarket transfer",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gain",
+          "definition": "Change in Supermarket progress.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            8,
+            3,
+            5,
+            3,
+            14.1,
+            33.3,
+            19.2
+          ]
+        },
+        {
+          "label": "RPent",
+          "values": [
+            6,
+            4,
+            2,
+            4,
+            28,
+            37.6,
+            9.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inventory",
+      "title": "EmbodiedEvo on Supermarket B3",
+      "source": "https://arxiv.org/html/2612.25122#S5.T10",
+      "locator": "Table 10",
+      "retrieved": "2026-12-16",
+      "condition": "The agent scans inventory in five matched exams. The verifier awards partial progress even if the agent stops short of completion.",
+      "columns": [
+        {
+          "name": "Seed 2234",
+          "definition": "Settled progress for this exam seed.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seed 2235",
+          "definition": "Settled progress for this exam seed.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seed 2236",
+          "definition": "Settled progress for this exam seed.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seed 2237",
+          "definition": "Settled progress for this exam seed.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seed 2238",
+          "definition": "Settled progress for this exam seed.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean points",
+          "definition": "Mean settled progress on the exam.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Successes",
+          "definition": "Number of autonomous completions.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Trials",
+          "definition": "Number of exam seeds.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            4,
+            0,
+            5
+          ],
+          "setting": "Zero-Shot"
+        },
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            0,
+            5
+          ],
+          "setting": "Direct Practice"
+        },
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            20,
+            20,
+            72,
+            48,
+            72,
+            46.4,
+            0,
+            5
+          ],
+          "setting": "DAG Transfer"
+        }
+      ]
+    },
+    {
+      "key": "inventory-gain",
+      "title": "How practice affects inventory scanning",
+      "source": "https://arxiv.org/html/2612.25122#S5.SS5.p3",
+      "locator": "Section 5.5, Supermarket B3",
+      "retrieved": "2026-12-16",
+      "condition": "The paper divides the transfer gain by the direct-practice gain. Both compare with zero-shot progress.",
+      "columns": [
+        {
+          "name": "Direct gain",
+          "definition": "Gain after practice on B3.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Transfer gain",
+          "definition": "Gain after practice on prerequisite tasks.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Skill transfer rate",
+          "definition": "Ratio of transfer gain to direct gain.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EmbodiedEvo",
+          "values": [
+            16,
+            42.4,
+            2.65
+          ]
         }
       ]
     }
@@ -1103537,6 +1110548,872 @@
             12.5,
             24.05,
             25.26
+          ]
+        }
+      ]
+    }
+  ],
+  "touch-in-the-loop": [
+    {
+      "key": "feedback",
+      "title": "Tactile feedback during execution and prediction",
+      "source": "https://arxiv.org/html/2612.13532#S5.T4.fig1",
+      "locator": "Table 3",
+      "retrieved": "2026-12-16",
+      "condition": "The authors turn the interaction state module (SIM) and the action correction module (CRAC) on and off for four tasks.",
+      "columns": [
+        {
+          "name": "Gear assembly",
+          "definition": "Share of successful gear assemblies.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vase wiping",
+          "definition": "Mean progress on wiping a vase.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Brush writing",
+          "definition": "Mean progress on a brush stroke.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bottle uprighting",
+          "definition": "Share of bottles set upright.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean",
+          "definition": "Published mean for these four tasks.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "(a)",
+          "values": [
+            40,
+            53,
+            20,
+            50,
+            40.75
+          ],
+          "setting": "No SIM, CRAC off"
+        },
+        {
+          "label": "(b)",
+          "values": [
+            75,
+            69,
+            23,
+            60,
+            56.75
+          ],
+          "setting": "Streaming SIM, CRAC off"
+        },
+        {
+          "label": "(c)",
+          "values": [
+            50,
+            55,
+            17,
+            45,
+            41.75
+          ],
+          "setting": "No SIM, CRAC on"
+        },
+        {
+          "label": "(d)",
+          "values": [
+            40,
+            42,
+            27,
+            40,
+            37.25
+          ],
+          "setting": "Fixed SIM, CRAC on"
+        },
+        {
+          "label": "Full model",
+          "values": [
+            85,
+            85,
+            52,
+            60,
+            70.5
+          ],
+          "setting": "Streaming SIM, CRAC on"
+        }
+      ]
+    },
+    {
+      "key": "motion",
+      "title": "Movement and touch prediction",
+      "source": "https://arxiv.org/html/2612.13532#S5.T4.fig2",
+      "locator": "Table 4",
+      "retrieved": "2026-12-16",
+      "condition": "Both settings use action correction. The authors average runs on gear assembly and vase wiping.",
+      "columns": [
+        {
+          "name": "Boundary jump",
+          "definition": "Displacement at a chunk boundary.",
+          "unit": "mm",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "RMS jerk",
+          "definition": "Root mean square of the rate of change of acceleration.",
+          "unit": "mm/s³",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tactile MAE",
+          "definition": "Mean absolute error of predicted touch.",
+          "unit": "error",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tactile SSIM",
+          "definition": "Structural similarity of predicted touch.",
+          "unit": "SSIM",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "w/o SIM",
+          "values": [
+            5.391,
+            47380.54,
+            0.03433,
+            0.81866
+          ]
+        },
+        {
+          "label": "Full model",
+          "values": [
+            1.079,
+            6411.76,
+            0.02602,
+            0.89147
+          ]
+        }
+      ]
+    },
+    {
+      "key": "robustness-gear",
+      "title": "Gear assembly under changed conditions",
+      "source": "https://arxiv.org/html/2612.13532#S5.T5",
+      "locator": "Table 5",
+      "retrieved": "2026-12-16",
+      "condition": "The authors measure success on gear assembly. The experiment changes one condition at a time.",
+      "columns": [
+        {
+          "name": "Standard",
+          "definition": "Original task score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Contact",
+          "definition": "Contact perturbation during execution.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Visual",
+          "definition": "Visual perturbation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New objects",
+          "definition": "Evaluation with unseen objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Position",
+          "definition": "Evaluation at new positions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            40,
+            15,
+            30,
+            25,
+            30
+          ]
+        },
+        {
+          "label": "T-Rex",
+          "values": [
+            45,
+            15,
+            40,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "N₀-TWAM",
+          "values": [
+            35,
+            0,
+            35,
+            30,
+            25
+          ]
+        },
+        {
+          "label": "TouchCompass without recovery data",
+          "values": [
+            70,
+            45,
+            60,
+            60,
+            50
+          ]
+        },
+        {
+          "label": "TouchCompass",
+          "values": [
+            85,
+            50,
+            80,
+            75,
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "key": "robustness-vase",
+      "title": "Vase wiping under changed conditions",
+      "source": "https://arxiv.org/html/2612.13532#S5.T5",
+      "locator": "Table 5",
+      "retrieved": "2026-12-16",
+      "condition": "The authors measure partial credit for the length wiped. The experiment changes one condition at a time.",
+      "columns": [
+        {
+          "name": "Standard",
+          "definition": "Original task score.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Contact",
+          "definition": "Contact perturbation during execution.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Visual",
+          "definition": "Visual perturbation.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New objects",
+          "definition": "Evaluation with unseen objects.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Position",
+          "definition": "Evaluation at new positions.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            29,
+            10,
+            26,
+            25,
+            25
+          ]
+        },
+        {
+          "label": "T-Rex",
+          "values": [
+            43,
+            16,
+            37,
+            29,
+            28
+          ]
+        },
+        {
+          "label": "N₀-TWAM",
+          "values": [
+            67,
+            25,
+            60,
+            54,
+            54
+          ]
+        },
+        {
+          "label": "TouchCompass without recovery data",
+          "values": [
+            72,
+            35,
+            66,
+            62,
+            60
+          ]
+        },
+        {
+          "label": "TouchCompass",
+          "values": [
+            85,
+            58,
+            77,
+            70,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "key": "training",
+      "title": "Training controls for the interaction state module",
+      "source": "https://arxiv.org/html/2612.13532#A4.T9.fig1",
+      "locator": "Table 8",
+      "retrieved": "2026-12-16",
+      "condition": "All four training conditions keep action correction active.",
+      "columns": [
+        {
+          "name": "Gear assembly",
+          "definition": "Share of successful gear assemblies.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vase wiping",
+          "definition": "Mean progress on wiping a vase.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Brush writing",
+          "definition": "Mean progress on a brush stroke.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bottle uprighting",
+          "definition": "Share of bottles set upright.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean",
+          "definition": "Published mean for these four tasks.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "w/o Stage III",
+          "values": [
+            45,
+            51,
+            16,
+            45,
+            39.25
+          ]
+        },
+        {
+          "label": "Training-matched w/o SIM",
+          "values": [
+            50,
+            58,
+            19,
+            45,
+            43
+          ]
+        },
+        {
+          "label": "SIM disabled at inference",
+          "values": [
+            50,
+            55,
+            17,
+            45,
+            41.75
+          ]
+        },
+        {
+          "label": "Full model",
+          "values": [
+            85,
+            85,
+            52,
+            60,
+            70.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "training-motion",
+      "title": "Motion under the training controls",
+      "source": "https://arxiv.org/html/2612.13532#A4.T9.fig2",
+      "locator": "Table 9",
+      "retrieved": "2026-12-16",
+      "condition": "Each setting keeps action correction active. The authors give equal weight to gear assembly and vase wiping.",
+      "columns": [
+        {
+          "name": "Boundary jump",
+          "definition": "Displacement at a chunk boundary.",
+          "unit": "mm",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "RMS jerk",
+          "definition": "Root mean square of the rate of change of acceleration.",
+          "unit": "mm/s³",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tactile MAE",
+          "definition": "Mean absolute error of predicted touch.",
+          "unit": "error",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tactile SSIM",
+          "definition": "Structural similarity of predicted touch.",
+          "unit": "SSIM",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "w/o Stage III",
+          "values": [
+            6.437,
+            62921.5,
+            0.03739,
+            0.79827
+          ]
+        },
+        {
+          "label": "Training-matched w/o SIM",
+          "values": [
+            5.604,
+            49361.03,
+            0.03397,
+            0.82518
+          ]
+        },
+        {
+          "label": "SIM disabled at inference",
+          "values": [
+            5.391,
+            47380.54,
+            0.03433,
+            0.81866
+          ]
+        },
+        {
+          "label": "Full model",
+          "values": [
+            1.079,
+            6411.76,
+            0.02602,
+            0.89147
+          ]
+        }
+      ]
+    },
+    {
+      "key": "touch-source",
+      "title": "Predicted and observed touch",
+      "source": "https://arxiv.org/html/2612.13532#A4.T11.fig1",
+      "locator": "Table 10",
+      "retrieved": "2026-12-16",
+      "condition": "One experiment removes future touch prediction during training. Another masks observed touch at inference.",
+      "columns": [
+        {
+          "name": "Gear assembly",
+          "definition": "Share of successful gear assemblies.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vase wiping",
+          "definition": "Mean progress on wiping a vase.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Brush writing",
+          "definition": "Mean progress on a brush stroke.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bottle uprighting",
+          "definition": "Share of bottles set upright.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean",
+          "definition": "Published mean for these four tasks.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "w/o future touch prediction",
+          "values": [
+            30,
+            48,
+            29,
+            30,
+            34.25
+          ]
+        },
+        {
+          "label": "w/o observed touch",
+          "values": [
+            35,
+            42,
+            15,
+            50,
+            35.5
+          ]
+        },
+        {
+          "label": "Full model",
+          "values": [
+            85,
+            85,
+            52,
+            60,
+            70.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "update-rate",
+      "title": "Update frequency in gear assembly",
+      "source": "https://arxiv.org/html/2612.13532#A4.T11.fig2",
+      "locator": "Table 11",
+      "retrieved": "2026-12-16",
+      "condition": "Only the streaming settings use periodic updates.",
+      "columns": [
+        {
+          "name": "Interval",
+          "definition": "Frames between updates.",
+          "unit": "frames",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Period",
+          "definition": "Time between updates.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Effective states",
+          "definition": "Average number of distinct states consumed per chunk.",
+          "unit": "states",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gear assembly",
+          "definition": "Share of successful gear assemblies.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "w/o SIM",
+          "values": [
+            null,
+            null,
+            0,
+            50
+          ]
+        },
+        {
+          "label": "Initial feedback only",
+          "values": [
+            null,
+            null,
+            1,
+            40
+          ]
+        },
+        {
+          "label": "Streaming",
+          "values": [
+            2,
+            67,
+            5,
+            80
+          ],
+          "setting": "2 frames"
+        },
+        {
+          "label": "Streaming",
+          "values": [
+            4,
+            133,
+            5,
+            85
+          ],
+          "setting": "4 frames"
+        },
+        {
+          "label": "Streaming",
+          "values": [
+            8,
+            267,
+            4,
+            75
+          ],
+          "setting": "8 frames"
+        },
+        {
+          "label": "Streaming",
+          "values": [
+            16,
+            533,
+            2,
+            75
+          ],
+          "setting": "16 frames"
+        }
+      ]
+    },
+    {
+      "key": "uncertainty",
+      "title": "Task scores and confidence intervals",
+      "source": "https://arxiv.org/html/2612.13532#A4.T12",
+      "locator": "Table 12",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare 20 independent trials per task and method. They use Wilson intervals for binary outcomes and bootstrap intervals for progress.",
+      "columns": [
+        {
+          "name": "TouchCompass",
+          "definition": "Task score on the 100-point scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TouchCompass low",
+          "definition": "Lower 95% confidence limit.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TouchCompass high",
+          "definition": "Upper 95% confidence limit.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "N₀-TWAM",
+          "definition": "Task score on the 100-point scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "N₀-TWAM low",
+          "definition": "Lower 95% confidence limit.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "N₀-TWAM high",
+          "definition": "Upper 95% confidence limit.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Difference",
+          "definition": "TouchCompass minus N₀-TWAM.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adjusted p",
+          "definition": "The Holm correction covers eight tests.",
+          "unit": "p-value",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gear assembly",
+          "values": [
+            85,
+            63.96,
+            94.76,
+            35,
+            18.12,
+            56.71,
+            50,
+            0.0245
+          ]
+        },
+        {
+          "label": "Cucumber peeling",
+          "values": [
+            83,
+            74,
+            91,
+            59,
+            47,
+            71,
+            24,
+            0.0349
+          ]
+        },
+        {
+          "label": "Vase wiping",
+          "values": [
+            85,
+            76,
+            93,
+            67,
+            55,
+            78,
+            18,
+            0.1372
+          ]
+        },
+        {
+          "label": "Fruit grasping",
+          "values": [
+            70,
+            48.1,
+            85.45,
+            50,
+            29.93,
+            70.07,
+            20,
+            0.9608
+          ]
+        },
+        {
+          "label": "USB insertion",
+          "values": [
+            75,
+            53.13,
+            88.81,
+            55,
+            34.21,
+            74.18,
+            20,
+            0.9608
+          ]
+        },
+        {
+          "label": "Brush writing",
+          "values": [
+            52,
+            39,
+            65,
+            25,
+            15,
+            36,
+            27,
+            0.0349
+          ]
+        },
+        {
+          "label": "Bottle uprighting",
+          "values": [
+            60,
+            38.66,
+            78.12,
+            65,
+            43.29,
+            81.88,
+            -5,
+            1
+          ]
+        },
+        {
+          "label": "Snap-fit assembly",
+          "values": [
+            80,
+            58.4,
+            91.93,
+            50,
+            29.93,
+            70.07,
+            30,
+            0.3834
           ]
         }
       ]

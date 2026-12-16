@@ -36637,6 +36637,69 @@
         "ynie/xlnet-large-cased-snli_mnli_fever_anli_R1_R2_R3-nli"
       ]
     },
+    "annealbench": {
+      "url": "https://arxiv.org/abs/2612.24835",
+      "feed": "https://arxiv.org/html/2612.24835",
+      "terms": "The authors report action language results in Table 4 on arXiv.",
+      "headline": "The total covers 49 clips. MiniMax-M3 checks the hand descriptions against the video. Table 4 reports the total out of 100 and eight scores from 0 to 1.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 1,
+      "unmatched": [
+        "Anneal",
+        "Cosmos 3 Base"
+      ],
+      "parts": {
+        "lock": {
+          "name": "Avoiding stale labels",
+          "group": "Timing",
+          "note": "Weight 25%.",
+          "unit": "score"
+        },
+        "marked": {
+          "name": "Marked transitions",
+          "group": "Timing",
+          "note": "Weight 15%.",
+          "unit": "score"
+        },
+        "missed": {
+          "name": "Detection of missing transitions",
+          "group": "Timing",
+          "note": "Weight 10%.",
+          "unit": "score"
+        },
+        "coverage": {
+          "name": "Coverage",
+          "group": "Grounding",
+          "note": "Weight 15%.",
+          "unit": "score"
+        },
+        "state": {
+          "name": "State consistency",
+          "group": "Grounding",
+          "note": "Weight 15%.",
+          "unit": "score"
+        },
+        "specificity": {
+          "name": "Description specificity",
+          "group": "Grounding",
+          "note": "Weight 12%.",
+          "unit": "score"
+        },
+        "entities": {
+          "name": "Entity grounding",
+          "group": "Grounding",
+          "note": "Weight 5%.",
+          "unit": "score"
+        },
+        "structure": {
+          "name": "Structural validity",
+          "group": "Syntax",
+          "note": "Weight 3%.",
+          "unit": "score"
+        }
+      }
+    },
     "anomalyxl": {
       "url": "https://arxiv.org/html/2608.03391",
       "feed": "https://arxiv.org/html/2608.03391",
@@ -541246,6 +541309,150 @@
         }
       }
     },
+    "navmoments": {
+      "url": "https://arxiv.org/abs/2612.25045",
+      "feed": "https://arxiv.org/html/2612.25045",
+      "terms": "The authors publish scores in Table 4 and task details in Tables S3, S9 and S12 on arXiv.",
+      "headline": "Table 4 gives the mean across six tasks on real footage. Simulated tasks have separate scores. Cost and writing time are estimates per answer.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 16,
+      "unmatched": [],
+      "parts": {
+        "draw": {
+          "name": "Draw a path",
+          "group": "Real footage",
+          "unit": "%"
+        },
+        "judge": {
+          "name": "Judge a path",
+          "group": "Real footage",
+          "unit": "%"
+        },
+        "frontiers": {
+          "name": "Visual frontiers, F1",
+          "group": "Real footage",
+          "unit": "%"
+        },
+        "goal": {
+          "name": "Frontier to goal",
+          "group": "Real footage",
+          "unit": "%"
+        },
+        "step": {
+          "name": "Which step",
+          "group": "Real footage",
+          "unit": "%"
+        },
+        "plan": {
+          "name": "Left the plan, balanced accuracy",
+          "group": "Real footage",
+          "unit": "%"
+        },
+        "drawSim": {
+          "name": "Draw a path",
+          "group": "Simulation",
+          "unit": "%"
+        },
+        "judgeSim": {
+          "name": "Judge a path",
+          "group": "Simulation",
+          "unit": "%"
+        },
+        "frontiersSim": {
+          "name": "Visual frontiers, F1",
+          "group": "Simulation",
+          "unit": "%"
+        },
+        "goalSim": {
+          "name": "Frontier to goal",
+          "group": "Simulation",
+          "unit": "%"
+        },
+        "stepSim": {
+          "name": "Which step",
+          "group": "Simulation",
+          "unit": "%"
+        },
+        "planSim": {
+          "name": "Left the plan, balanced accuracy",
+          "group": "Simulation",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "scoreChange": {
+          "name": "Score change from xhigh in points",
+          "unit": "score",
+          "better": "higher"
+        },
+        "median": {
+          "name": "Estimated median writing time",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "latencyChange": {
+          "name": "Percent change in writing time from xhigh",
+          "unit": "score",
+          "better": "lower",
+          "note": "Relative change in percent, with negative values for faster answers."
+        },
+        "maximum": {
+          "name": "Estimated time for the slowest task",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "inputPrice": {
+          "name": "Input list price",
+          "unit": "usd-per-mtok"
+        },
+        "outputPrice": {
+          "name": "Output list price",
+          "unit": "usd-per-mtok"
+        },
+        "speed": {
+          "name": "Median output speed",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        "drawTokens": {
+          "name": "Median output tokens for drawing a path",
+          "unit": "tokens"
+        },
+        "judgeTokens": {
+          "name": "Median output tokens for judging a path",
+          "unit": "tokens"
+        },
+        "frontierTokens": {
+          "name": "Median output tokens for visual frontiers",
+          "unit": "tokens"
+        },
+        "goalTokens": {
+          "name": "Median output tokens for frontier to goal",
+          "unit": "tokens"
+        },
+        "stepTokens": {
+          "name": "Median output tokens for step identification",
+          "unit": "tokens"
+        },
+        "planTokens": {
+          "name": "Median output tokens for plan departure",
+          "unit": "tokens"
+        },
+        "unparseable": {
+          "name": "Unparseable replies",
+          "unit": "count",
+          "better": "lower",
+          "note": "Counts both real and simulated questions. These count as wrong."
+        },
+        "failed": {
+          "name": "Failed requests",
+          "unit": "count",
+          "better": "lower",
+          "note": "Counts both real and simulated questions. The authors exclude these requests."
+        }
+      }
+    },
     "navsim": {
       "url": "https://arxiv.org/abs/2406.15349",
       "feed": "https://arxiv.org/html/2406.15349",
@@ -678790,6 +678997,168 @@
         }
       }
     },
+    "roborsibench": {
+      "url": "https://scalelab-evolve.github.io/roborsibench.github.io/leaderboard.html",
+      "feed": "https://scalelab-evolve.github.io/roborsibench.github.io/ui/exhibition.js",
+      "terms": "The project publishes task results and the ranking formula in the script for its public leaderboard.",
+      "headline": "The leaderboard ranks agents by mean progress across all 15 unseen targets. Zero-Shot starts without practice. DAG Transfer permits practice on prerequisite tasks only.",
+      "retrieved": "2026-12-16",
+      "rows": 0,
+      "unmatched": [
+        "EmbodiedEvo",
+        "RPent"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "kitchenB1": {
+          "name": "Kitchen B1",
+          "group": "Mean progress"
+        },
+        "kitchenB1SR": {
+          "name": "Kitchen B1",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "kitchenB2": {
+          "name": "Kitchen B2",
+          "group": "Mean progress"
+        },
+        "kitchenB2SR": {
+          "name": "Kitchen B2",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "kitchenB3": {
+          "name": "Kitchen B3",
+          "group": "Mean progress"
+        },
+        "kitchenB3SR": {
+          "name": "Kitchen B3",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "kitchenC1": {
+          "name": "Kitchen C1",
+          "group": "Mean progress"
+        },
+        "kitchenC1SR": {
+          "name": "Kitchen C1",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "kitchenC2": {
+          "name": "Kitchen C2",
+          "group": "Mean progress"
+        },
+        "kitchenC2SR": {
+          "name": "Kitchen C2",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "labB1": {
+          "name": "Biological Laboratory B1",
+          "group": "Mean progress"
+        },
+        "labB1SR": {
+          "name": "Biological Laboratory B1",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "labB2": {
+          "name": "Biological Laboratory B2",
+          "group": "Mean progress"
+        },
+        "labB2SR": {
+          "name": "Biological Laboratory B2",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "labB3": {
+          "name": "Biological Laboratory B3",
+          "group": "Mean progress"
+        },
+        "labB3SR": {
+          "name": "Biological Laboratory B3",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "labC1": {
+          "name": "Biological Laboratory C1",
+          "group": "Mean progress"
+        },
+        "labC1SR": {
+          "name": "Biological Laboratory C1",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "labC2": {
+          "name": "Biological Laboratory C2",
+          "group": "Mean progress"
+        },
+        "labC2SR": {
+          "name": "Biological Laboratory C2",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "marketB1": {
+          "name": "Supermarket B1",
+          "group": "Mean progress"
+        },
+        "marketB1SR": {
+          "name": "Supermarket B1",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "marketB2": {
+          "name": "Supermarket B2",
+          "group": "Mean progress"
+        },
+        "marketB2SR": {
+          "name": "Supermarket B2",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "marketB3": {
+          "name": "Supermarket B3",
+          "group": "Mean progress"
+        },
+        "marketB3SR": {
+          "name": "Supermarket B3",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "marketC1": {
+          "name": "Supermarket C1",
+          "group": "Mean progress"
+        },
+        "marketC1SR": {
+          "name": "Supermarket C1",
+          "group": "Success rate",
+          "unit": "%"
+        },
+        "marketC2": {
+          "name": "Supermarket C2",
+          "group": "Mean progress"
+        },
+        "marketC2SR": {
+          "name": "Supermarket C2",
+          "group": "Success rate",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "success": {
+          "name": "Autonomous success rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "gain": {
+          "name": "Progress gain over Zero-Shot in points",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "roboshadow": {
       "url": "https://arxiv.org/abs/2612.09980",
       "feed": "https://arxiv.org/html/2612.09980",
@@ -793274,6 +793643,64 @@
           "name": "Wiki flag",
           "unit": "count",
           "note": "1 for auxiliary Wikipedia training data, 0 otherwise."
+        }
+      }
+    },
+    "touch-in-the-loop": {
+      "url": "https://arxiv.org/abs/2612.13532",
+      "feed": "https://arxiv.org/html/2612.13532",
+      "terms": "The authors publish the eight-task comparison in Table 2 on arXiv.",
+      "headline": "Table 2 gives each task equal weight across 20 trials per task. Five tasks use success rates. Three use partial credit on a 100-point scale.",
+      "static": "paper",
+      "retrieved": "2026-12-16",
+      "rows": 1,
+      "unmatched": [
+        "Dream-Tac",
+        "Fast-WAM",
+        "LingBot-VA",
+        "N₀-TWAM",
+        "RDP",
+        "T-Rex",
+        "TouchCompass",
+        "π0.5 + tactile"
+      ],
+      "parts": {
+        "gear": {
+          "name": "Gear assembly",
+          "unit": "%",
+          "group": "Success rate"
+        },
+        "cucumber": {
+          "name": "Cucumber peeling",
+          "group": "Progress"
+        },
+        "vase": {
+          "name": "Vase wiping",
+          "group": "Progress"
+        },
+        "fruit": {
+          "name": "Fruit grasping",
+          "unit": "%",
+          "group": "Success rate"
+        },
+        "usb": {
+          "name": "USB insertion",
+          "unit": "%",
+          "group": "Success rate"
+        },
+        "brush": {
+          "name": "Brush writing",
+          "group": "Progress"
+        },
+        "bottle": {
+          "name": "Bottle uprighting",
+          "unit": "%",
+          "group": "Success rate"
+        },
+        "snap": {
+          "name": "Snap-fit assembly",
+          "unit": "%",
+          "group": "Success rate"
         }
       }
     },
