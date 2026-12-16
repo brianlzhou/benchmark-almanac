@@ -22,6 +22,12 @@ const board: Leaderboard = {
   feed: 'https://www.cluebenchmarks.com/superclue_2024 (SuperCLUE-Hard成绩 table in the PDF)',
   terms: 'SuperCLUE publishes the annual report PDF without a stated reuse license. Results are credited to the SuperCLUE team.',
   static: 'paper',
+  // The December 2024 table on page 32 predates the February Flash and March V3 releases.
+  aliases: {
+    'Claude 3.5 Sonnet(20241022)': 'claude-3-5-sonnet-october-2024',
+    'Gemini-2.0-Flash-Exp': 'gemini-2-0-flash-dec-2024',
+    'DeepSeek-V3': 'deepseek-v3',
+  },
   fetch: async () => scores.map(([model, score]) => ({ model, score } as LeaderboardRow)),
 };
 export default board;

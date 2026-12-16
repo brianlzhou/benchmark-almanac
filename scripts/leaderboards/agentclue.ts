@@ -14,9 +14,13 @@ interface WorkbookBoard {
   minimum: number;
   parts: string[];
   settings?: string[];
+  /** Report qualifiers for exact labels in this feed only. Do not carry them to a newer round. */
+  qualifiers?: Record<string, string | { score: number; setting: string; model?: string; date?: string }>;
+  /** Detail label to summary label, only within the specified workbook. */
+  detailAliases?: Record<string, string>;
   aliases?: Record<string, string>;
   scale?: number;
-  details?: { sheet: string; model: string; parts: string[] }[];
+  details?: { sheet: string; group?: string; model: string; parts: string[] }[];
   roundFolder?: string;
   harness?: string;
   fixedHarness?: string;
@@ -120,7 +124,7 @@ export function workbookBoard(config: WorkbookBoard, load = loadWorkbook): Leade
     return [key, name] as const;
   });
   const main = fields(config.parts);
-  const details = (config.details ?? []).map(detail => ({ ...detail, fields: fields(detail.parts, detail.sheet) }));
+  const details = (config.details ?? []).map(detail => ({ ...detail, fields: fields(detail.parts, detail.group ?? detail.sheet) }));
   const metricLabels: Record<string, BoardStat> = {
     latency: { name: 'Average time per question', unit: 'seconds', better: 'lower' },
     costPerTaskCny: { name: 'Average cost per question', unit: 'cny', better: 'lower' },
@@ -173,11 +177,17 @@ export function workbookBoard(config: WorkbookBoard, load = loadWorkbook): Leade
           if (config.model === '底层模型' && /^(Auto|默认|未知|未披露|未公开|-)$/.test(model)) row.model = row.harness;
           if (config.harness === '产品' || config.harness === '产品名称') row.agentOrg = get('机构') || undefined;
         }
-        const effort = model.match(/[（(](max|high|medium|low|thinking|non-thinking)[）)]$/i)?.[1];
-        if (effort && !settings.includes(effort)) settings.unshift(effort);
-        if (settings.length) row.setting = settings.join(' / ');
         const date = publicationDate(get('评测日期') || get('测评日期') || get('测评发布日期') || get('发布日期'), current);
         if (date) row.date = date;
+        const effort = model.match(/[（(](max|high|medium|low|thinking|non-thinking)[）)]$/i)?.[1];
+        const qualifier = current === feed && config.qualifiers && Object.hasOwn(config.qualifiers, model)
+          ? config.qualifiers[model] : undefined;
+        const match = typeof qualifier === 'object' && qualifier.score === score &&
+          (!qualifier.date || qualifier.date === date) ? qualifier : undefined;
+        if (match?.model) row.model = match.model;
+        const mode = effort ?? (typeof qualifier === 'string' ? qualifier : match?.setting);
+        if (mode && !settings.includes(mode)) settings.unshift(mode);
+        if (settings.length) row.setting = settings.join(' / ');
         for (const [key, field] of [...main, ...Object.entries(config.metrics ?? {})]) {
           const cell = get(field);
           const range = key === 'costPerTaskCny' && /^(\d+(?:\.\d+)?)\s*[~～–-]\s*(\d+(?:\.\d+)?)$/.exec(cell);
@@ -210,8 +220,10 @@ export function workbookBoard(config: WorkbookBoard, load = loadWorkbook): Leade
           if (!head.includes(field)) throw new Error(`${detail.sheet}: missing ${field}`);
         }
         for (const cells of table.slice(start + 1)) {
-          const model = cells[head.indexOf(detail.model)]?.trim();
-          if (!model) continue;
+          const label = cells[head.indexOf(detail.model)]?.trim();
+          if (!label) continue;
+          const model = current === feed && config.detailAliases && Object.hasOwn(config.detailAliases, label)
+            ? config.detailAliases[label] : label;
           for (const row of rows.filter(row => row.model === model)) {
             for (const [key, field] of detail.fields) {
               const value = numberCell(cells[head.indexOf(field)]?.trim() ?? '');

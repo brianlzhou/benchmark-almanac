@@ -12,10 +12,14 @@ const common = {
   settings: ['赛道', '使用方式', '具体使用版本'],
   parts: ['人文社科', '工程技术', '自然科学'],
 };
-function track(name: string, model: string, minimum: number, load = loadWorkbook) {
+export function track(name: string, model: string, minimum: number, load = loadWorkbook) {
   return workbookBoard({
     ...common, sheet: name + '赛道-按任务类型划分', model, minimum,
-    details: [{ sheet: name + '赛道-按难度等级划分', model, parts: ['level1', 'level2', 'level3'] }],
+    qualifiers: name === '模型' ? {
+      'Qwen3-Max-Thinking-Preview': 'Thinking Preview',
+      'DeepSeek-V3.2-Exp-Thinking': 'thinking',
+    } : undefined,
+    details: [{ sheet: name + '赛道-按难度等级划分', group: '按难度等级划分', model, parts: ['level1', 'level2', 'level3'] }],
   }, load);
 }
 const board: Leaderboard = {
