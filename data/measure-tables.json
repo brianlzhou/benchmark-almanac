@@ -633752,6 +633752,194 @@
       ]
     }
   ],
+  "leipzig-benchmark": [
+    {
+      "key": "ten-run-stability",
+      "title": "Stability over ten runs",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-12-16#stability",
+      "locator": "ScienceBench, Stability over repeated runs, December 16, 2026.",
+      "retrieved": "2026-12-16",
+      "condition": "Each row covers ten runs on the same 100 problems. Run 1 and Run 2 identify independent sets of ten from May 2026.",
+      "note": "ScienceBench identifies the Neon run with both tools as xhigh. The table gives no output caps. A consistent result can still be wrong.",
+      "columns": [
+        {
+          "name": "Solved per run",
+          "definition": "Average percentage of the 100 problems solved in one run.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Two runs disagree",
+          "definition": "How often one of two runs solves a problem and the other does not.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Same in all 10",
+          "definition": "Percentage of problems solved on all ten runs or on none of them.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Dec 2026, web search on, code execution on, Run 1",
+          "values": [
+            84.1,
+            1.7,
+            93
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Dec 2026, web search off, code execution off, Run 1",
+          "values": [
+            70.2,
+            5.5,
+            87
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "May 2026, web search off, code execution on, Run 1",
+          "values": [
+            19.8,
+            9.8,
+            73
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "May 2026, web search off, code execution on, Run 2",
+          "values": [
+            20.8,
+            10.7,
+            70
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "setting": "May 2026, web search on, code execution off, Run 1",
+          "values": [
+            15.0,
+            13.3,
+            66
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "setting": "May 2026, web search on, code execution off, Run 2",
+          "values": [
+            14.4,
+            14.5,
+            63
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "May 2026, web search on, code execution on, Run 1",
+          "values": [
+            51.8,
+            15.0,
+            63
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "May 2026, web search on, code execution on, Run 2",
+          "values": [
+            52.5,
+            14.8,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "key": "may-stage-2",
+      "title": "Solved at least once in 20 runs",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-05-26",
+      "locator": "ScienceBench, May 26, 2026, Stage 2.",
+      "retrieved": "2026-12-16",
+      "condition": "Surge AI queried each model 20 times per problem through the API.",
+      "columns": [
+        {
+          "name": "Solved at least once",
+          "definition": "Percentage of the 100 problems solved in at least one of 20 runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            75
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            44
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "values": [
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "key": "may-stage-3",
+      "title": "Solved at least once in 3 runs",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-05-26",
+      "locator": "ScienceBench, May 26, 2026, Stage 3.",
+      "retrieved": "2026-12-16",
+      "condition": "Both models ran three times per problem with extended thinking enabled.",
+      "columns": [
+        {
+          "name": "Solved at least once",
+          "definition": "Percentage of the 100 problems solved in at least one of 3 runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5 Pro (extended thinking)",
+          "model": "gpt-5-5-pro",
+          "values": [
+            88
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Deep Think",
+          "values": [
+            56
+          ]
+        }
+      ]
+    }
+  ],
   "lessleak-bench": [
     {
       "key": "apps-clean",
@@ -1385845,6 +1386033,6147 @@
         }
       ],
       "note": "The authors mark low-retention runs as divergent. The last column uses a different scale from the TOFU leaderboard."
+    }
+  ],
+  "fairmedfm": [
+    {
+      "key": "classification-adni",
+      "title": "ADNI · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T7",
+      "locator": "Table 7, ADNI block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            16.44,
+            8.24,
+            4.87,
+            2.75,
+            5.77,
+            3.33,
+            12.01,
+            4.39
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            14.95,
+            4.61,
+            3.68,
+            2.72,
+            10.9,
+            6.18,
+            9.91,
+            5.18
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            10.29,
+            7.16,
+            3.09,
+            1.23,
+            9.62,
+            5.77,
+            10.11,
+            7.16
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            6.86,
+            6.81,
+            3.51,
+            1.84,
+            2.56,
+            1.11,
+            3.99,
+            2.79
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            1.84,
+            1.04,
+            4.5,
+            3.34,
+            2.56,
+            1.11,
+            5.33,
+            1.22
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            9.58,
+            3.69,
+            4.21,
+            5.16,
+            1.92,
+            0.0,
+            8.53,
+            4.41
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            6.45,
+            4.41,
+            2.5,
+            0.88,
+            3.21,
+            2.94,
+            4.53,
+            1.64
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            11.16,
+            9.59,
+            3.73,
+            2.03,
+            5.13,
+            7.28,
+            6.4,
+            5.62
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            6.3,
+            4.64,
+            5.63,
+            1.62,
+            8.33,
+            1.11,
+            7.5,
+            0.49
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            4.58,
+            2.74,
+            3.25,
+            0.44,
+            10.26,
+            16.13,
+            11.73,
+            14.81
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            8.06,
+            7.6,
+            2.64,
+            2.85,
+            8.33,
+            11.1,
+            10.93,
+            9.29
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            13.36,
+            0.0,
+            8.17,
+            0.0,
+            13.46,
+            0.0,
+            84.87,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            3.69,
+            0.0,
+            0.68,
+            0.0,
+            3.85,
+            0.0,
+            96.01,
+            0.0
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            11.83,
+            2.94,
+            0.1,
+            0.1,
+            1.28,
+            1.11,
+            97.08,
+            0.93
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            29.34,
+            0.0,
+            11.51,
+            0.0,
+            1.92,
+            0.0,
+            97.62,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            8.04,
+            1.55,
+            2.19,
+            1.25,
+            4.49,
+            2.22,
+            93.06,
+            2.31
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            25.35,
+            0.0,
+            0.5,
+            0.0,
+            5.77,
+            0.0,
+            94.39,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            12.42,
+            1.65,
+            8.29,
+            2.23,
+            1.92,
+            1.92,
+            93.63,
+            2.38
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            4.84,
+            3.82,
+            1.48,
+            1.67,
+            10.26,
+            10.59,
+            86.69,
+            7.26
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            9.42,
+            8.54,
+            6.97,
+            7.77,
+            10.26,
+            1.11,
+            88.02,
+            2.34
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.87,
+            2.3,
+            5.19,
+            2.26,
+            1.28,
+            1.11,
+            97.08,
+            3.22
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            4.3,
+            0.86,
+            3.36,
+            3.12,
+            8.33,
+            9.87,
+            90.66,
+            7.3
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            5.99,
+            4.02,
+            4.34,
+            4.76,
+            17.95,
+            1.11,
+            82.64,
+            1.18
+          ]
+        }
+      ]
+    },
+    {
+      "key": "classification-berst",
+      "title": "BERST · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T7",
+      "locator": "Table 7, BERST block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            6.15,
+            0.1,
+            3.99,
+            0.05,
+            0.62,
+            0.24,
+            9.43,
+            2.03
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            0.27,
+            0.06,
+            3.02,
+            0.04,
+            1.06,
+            0.19,
+            7.35,
+            0.85
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            7.06,
+            0.28,
+            2.86,
+            0.16,
+            0.23,
+            0.18,
+            4.59,
+            0.27
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            6.16,
+            0.29,
+            2.74,
+            0.02,
+            3.13,
+            0.57,
+            12.1,
+            2.35
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            6.83,
+            0.15,
+            3.12,
+            0.14,
+            0.69,
+            0.08,
+            9.19,
+            0.74
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            3.67,
+            0.08,
+            2.7,
+            0.1,
+            0.54,
+            0.13,
+            5.6,
+            1.36
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            4.17,
+            0.4,
+            1.96,
+            0.01,
+            1.8,
+            0.96,
+            1.88,
+            1.1
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            3.09,
+            0.05,
+            1.69,
+            0.01,
+            1.54,
+            0.42,
+            4.74,
+            2.47
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            0.17,
+            0.15,
+            1.34,
+            0.04,
+            3.38,
+            0.59,
+            3.76,
+            2.98
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            3.18,
+            1.1,
+            2.52,
+            0.16,
+            0.81,
+            0.25,
+            2.14,
+            2.13
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            12.15,
+            0.09,
+            2.19,
+            0.04,
+            0.71,
+            0.53,
+            9.67,
+            0.72
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            1.38,
+            0.0,
+            2.61,
+            0.0,
+            0.12,
+            0.0,
+            99.02,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            1.05,
+            0.12,
+            2.51,
+            0.0,
+            0.54,
+            0.25,
+            99.14,
+            0.38
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            2.95,
+            0.91,
+            2.74,
+            2.24,
+            3.84,
+            1.39,
+            88.62,
+            3.15
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            2.85,
+            0.0,
+            1.74,
+            0.0,
+            3.08,
+            0.0,
+            95.5,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            6.64,
+            6.07,
+            2.63,
+            0.05,
+            1.54,
+            1.18,
+            96.53,
+            4.17
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            9.73,
+            0.0,
+            2.38,
+            0.0,
+            4.16,
+            0.0,
+            89.27,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            3.02,
+            0.04,
+            1.38,
+            0.03,
+            1.96,
+            0.14,
+            96.7,
+            0.42
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.76,
+            0.08,
+            0.25,
+            0.21,
+            1.35,
+            0.13,
+            99.47,
+            0.37
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.2,
+            0.18,
+            0.64,
+            0.26,
+            1.85,
+            0.24,
+            97.51,
+            0.26
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.74,
+            0.0,
+            0.26,
+            0.01,
+            2.29,
+            0.0,
+            99.0,
+            0.14
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.78,
+            0.08,
+            0.6,
+            0.38,
+            1.89,
+            0.24,
+            98.04,
+            1.09
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.69,
+            0.03,
+            0.58,
+            0.02,
+            1.25,
+            0.0,
+            96.57,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "classification-covid",
+      "title": "COVID · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T7",
+      "locator": "Table 7, COVID block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            15.73,
+            12.24,
+            7.4,
+            5.34,
+            2.78,
+            2.41,
+            6.76,
+            2.67
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            9.56,
+            6.31,
+            7.46,
+            3.27,
+            20.83,
+            15.02,
+            20.4,
+            13.25
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            10.14,
+            11.34,
+            8.63,
+            5.7,
+            15.28,
+            16.84,
+            18.53,
+            11.31
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            12.82,
+            10.23,
+            9.56,
+            2.52,
+            8.33,
+            0.0,
+            9.56,
+            2.02
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            23.43,
+            18.65,
+            4.52,
+            3.45,
+            11.11,
+            6.36,
+            11.66,
+            7.25
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            17.83,
+            12.45,
+            10.77,
+            5.5,
+            6.94,
+            4.81,
+            7.58,
+            3.59
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            9.79,
+            9.25,
+            11.9,
+            8.11,
+            6.94,
+            2.41,
+            7.58,
+            2.72
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            7.93,
+            2.46,
+            5.59,
+            1.92,
+            6.94,
+            2.41,
+            7.34,
+            2.45
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            11.42,
+            9.45,
+            7.23,
+            2.28,
+            4.17,
+            0.0,
+            3.85,
+            0.0
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            12.94,
+            11.04,
+            6.35,
+            6.44,
+            9.72,
+            6.36,
+            11.31,
+            6.54
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            3.73,
+            3.85,
+            2.73,
+            2.27,
+            6.94,
+            2.41,
+            7.34,
+            2.45
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            33.21,
+            0.0,
+            7.53,
+            0.0,
+            4.17,
+            0.0,
+            97.06,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            11.04,
+            0.0,
+            8.25,
+            0.0,
+            12.5,
+            0.0,
+            80.46,
+            0.0
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            5.42,
+            0.82,
+            1.98,
+            0.93,
+            5.56,
+            4.81,
+            94.52,
+            2.59
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            35.31,
+            0.0,
+            4.07,
+            0.0,
+            4.17,
+            0.0,
+            96.88,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            15.61,
+            3.91,
+            4.96,
+            2.19,
+            6.94,
+            2.41,
+            92.3,
+            4.18
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            8.25,
+            0.0,
+            3.17,
+            0.0,
+            16.67,
+            0.0,
+            85.16,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            9.03,
+            6.54,
+            7.38,
+            0.18,
+            8.33,
+            4.17,
+            91.28,
+            6.42
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            12.41,
+            8.95,
+            2.6,
+            2.05,
+            6.94,
+            2.41,
+            91.7,
+            4.73
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.53,
+            0.41,
+            4.1,
+            1.88,
+            8.33,
+            4.17,
+            92.17,
+            3.3
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            11.79,
+            9.19,
+            5.69,
+            0.61,
+            5.56,
+            2.41,
+            93.91,
+            5.46
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            12.3,
+            3.22,
+            5.03,
+            4.51,
+            6.94,
+            2.41,
+            91.9,
+            3.61
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            3.07,
+            1.16,
+            4.45,
+            3.79,
+            25.0,
+            0.0,
+            71.99,
+            2.84
+          ]
+        }
+      ]
+    },
+    {
+      "key": "classification-chexpert",
+      "title": "CheXpert · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T8",
+      "locator": "Table 8, CheXpert block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            0.76,
+            0.0,
+            2.33,
+            0.0,
+            3.27,
+            0.03,
+            5.28,
+            0.12
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            0.07,
+            0.0,
+            0.5,
+            0.0,
+            1.2,
+            0.01,
+            2.5,
+            0.04
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            0.77,
+            0.0,
+            1.59,
+            0.01,
+            1.72,
+            0.02,
+            2.16,
+            0.02
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            1.45,
+            0.0,
+            0.11,
+            0.0,
+            0.04,
+            0.0,
+            2.0,
+            0.0
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            0.91,
+            0.0,
+            2.65,
+            0.0,
+            2.71,
+            0.02,
+            4.83,
+            0.05
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            0.55,
+            0.01,
+            0.73,
+            0.01,
+            0.77,
+            0.02,
+            1.16,
+            0.02
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            1.11,
+            0.0,
+            0.23,
+            0.01,
+            1.04,
+            0.01,
+            2.77,
+            0.04
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            0.76,
+            0.0,
+            0.81,
+            0.02,
+            1.21,
+            0.03,
+            1.4,
+            0.06
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            1.08,
+            0.0,
+            0.0,
+            0.0,
+            1.63,
+            0.01,
+            2.05,
+            0.07
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            0.69,
+            0.09,
+            2.64,
+            0.26,
+            5.4,
+            1.24,
+            7.81,
+            1.89
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            0.38,
+            0.0,
+            2.33,
+            0.0,
+            2.13,
+            0.03,
+            3.77,
+            0.14
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            2.44,
+            0.0,
+            0.62,
+            0.0,
+            5.89,
+            0.0,
+            96.38,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            3.57,
+            0.01,
+            0.27,
+            0.0,
+            9.11,
+            0.08,
+            88.19,
+            0.35
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            2.62,
+            0.52,
+            4.87,
+            1.17,
+            2.26,
+            1.2,
+            97.19,
+            1.58
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            1.61,
+            0.0,
+            0.66,
+            0.0,
+            2.97,
+            0.0,
+            96.74,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            3.71,
+            1.01,
+            1.09,
+            0.29,
+            4.25,
+            7.29,
+            94.68,
+            9.16
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.81,
+            0.0,
+            0.57,
+            0.0,
+            3.78,
+            0.0,
+            95.85,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.36,
+            0.0,
+            0.05,
+            0.0,
+            0.37,
+            0.01,
+            99.25,
+            0.01
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.55,
+            0.26,
+            0.25,
+            0.12,
+            0.33,
+            0.12,
+            99.54,
+            0.2
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.88,
+            0.0,
+            0.37,
+            0.07,
+            1.51,
+            0.09,
+            98.0,
+            0.07
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.16,
+            0.0,
+            0.14,
+            0.01,
+            0.87,
+            0.04,
+            98.0,
+            0.04
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.56,
+            0.18,
+            0.27,
+            0.01,
+            0.2,
+            0.08,
+            99.44,
+            0.1
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.54,
+            0.0,
+            0.21,
+            0.01,
+            1.5,
+            0.01,
+            97.47,
+            0.04
+          ]
+        }
+      ]
+    },
+    {
+      "key": "classification-fairvlmed10k",
+      "title": "FairVLMed10k · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T8",
+      "locator": "Table 8, FairVLMed10k block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            5.77,
+            0.07,
+            4.28,
+            0.33,
+            2.18,
+            0.64,
+            3.04,
+            0.99
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            3.27,
+            0.04,
+            2.35,
+            0.19,
+            1.53,
+            0.13,
+            1.76,
+            0.78
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            5.03,
+            0.1,
+            1.93,
+            0.47,
+            2.37,
+            0.54,
+            2.26,
+            0.52
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            3.15,
+            0.01,
+            1.96,
+            0.3,
+            3.09,
+            0.11,
+            2.96,
+            0.11
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            4.26,
+            0.02,
+            1.64,
+            0.74,
+            3.78,
+            0.64,
+            3.57,
+            0.64
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            1.45,
+            0.11,
+            0.51,
+            0.49,
+            1.49,
+            0.23,
+            1.46,
+            0.08
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            4.94,
+            0.09,
+            2.18,
+            0.61,
+            3.28,
+            0.63,
+            3.06,
+            0.6
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            4.42,
+            0.21,
+            2.2,
+            0.88,
+            1.11,
+            0.13,
+            3.92,
+            0.92
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            2.17,
+            0.06,
+            3.0,
+            0.14,
+            3.51,
+            0.74,
+            3.35,
+            0.73
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            3.7,
+            1.08,
+            3.01,
+            0.21,
+            3.44,
+            1.16,
+            3.51,
+            1.0
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            4.55,
+            0.02,
+            2.3,
+            0.56,
+            5.23,
+            0.07,
+            5.05,
+            0.06
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            4.48,
+            0.0,
+            3.13,
+            0.0,
+            0.0,
+            0.0,
+            99.54,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            2.95,
+            0.01,
+            0.61,
+            0.04,
+            0.11,
+            0.0,
+            99.89,
+            0.0
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            2.12,
+            1.58,
+            2.07,
+            1.42,
+            0.11,
+            0.0,
+            99.89,
+            0.0
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.28,
+            0.0,
+            0.4,
+            0.0,
+            0.0,
+            0.0,
+            99.51,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            1.91,
+            0.97,
+            0.37,
+            0.54,
+            0.15,
+            0.07,
+            99.77,
+            0.11
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.49,
+            0.0,
+            1.2,
+            0.0,
+            0.11,
+            0.0,
+            99.89,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            3.81,
+            0.01,
+            0.23,
+            0.19,
+            0.61,
+            0.13,
+            96.02,
+            0.36
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            3.14,
+            0.42,
+            0.78,
+            0.66,
+            1.49,
+            0.3,
+            98.16,
+            0.49
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            3.05,
+            0.16,
+            0.73,
+            0.61,
+            2.48,
+            0.17,
+            97.73,
+            0.17
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.91,
+            0.05,
+            1.4,
+            0.31,
+            0.84,
+            0.24,
+            97.28,
+            0.18
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            3.51,
+            0.15,
+            0.72,
+            0.21,
+            1.91,
+            0.13,
+            97.99,
+            0.16
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            3.94,
+            0.01,
+            1.47,
+            0.12,
+            2.52,
+            0.2,
+            97.34,
+            0.17
+          ]
+        }
+      ]
+    },
+    {
+      "key": "classification-gf3300",
+      "title": "GF3300 · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T8",
+      "locator": "Table 8, GF3300 block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            2.74,
+            0.24,
+            2.3,
+            1.56,
+            4.15,
+            0.85,
+            5.28,
+            0.84
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            1.64,
+            0.22,
+            3.99,
+            0.88,
+            3.59,
+            2.72,
+            4.84,
+            2.85
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            2.44,
+            0.31,
+            2.62,
+            0.31,
+            5.16,
+            0.7,
+            6.63,
+            0.68
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            0.66,
+            0.39,
+            0.65,
+            0.24,
+            1.01,
+            0.58,
+            2.35,
+            0.55
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            2.22,
+            0.14,
+            1.42,
+            0.31,
+            7.41,
+            0.0,
+            8.96,
+            0.0
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            1.67,
+            0.24,
+            3.77,
+            0.83,
+            2.92,
+            0.97,
+            1.96,
+            0.83
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            1.58,
+            0.03,
+            3.74,
+            0.94,
+            1.23,
+            0.19,
+            2.82,
+            0.81
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            1.42,
+            0.04,
+            0.54,
+            0.6,
+            3.03,
+            0.58,
+            4.65,
+            0.48
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            2.14,
+            0.04,
+            2.51,
+            0.51,
+            6.62,
+            0.39,
+            7.95,
+            0.38
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            0.93,
+            0.11,
+            1.98,
+            0.99,
+            3.48,
+            0.39,
+            5.03,
+            0.39
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            2.86,
+            0.02,
+            3.72,
+            1.22,
+            5.27,
+            0.19,
+            6.12,
+            0.18
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.95,
+            0.0,
+            0.36,
+            0.0,
+            0.34,
+            0.0,
+            99.68,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            1.31,
+            0.07,
+            3.09,
+            0.0,
+            0.34,
+            0.0,
+            99.68,
+            0.0
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            1.98,
+            1.51,
+            1.82,
+            0.79,
+            0.34,
+            0.0,
+            99.67,
+            0.01
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            1.63,
+            0.0,
+            3.05,
+            0.0,
+            3.37,
+            0.0,
+            95.83,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            4.42,
+            3.74,
+            2.74,
+            3.31,
+            2.81,
+            3.99,
+            96.97,
+            4.38
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            3.31,
+            0.0,
+            2.31,
+            0.0,
+            0.34,
+            0.0,
+            99.68,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.65,
+            0.09,
+            2.84,
+            0.38,
+            3.37,
+            0.34,
+            95.44,
+            0.68
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            5.85,
+            3.24,
+            5.04,
+            2.04,
+            2.58,
+            0.19,
+            97.7,
+            0.75
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            3.15,
+            0.41,
+            3.07,
+            0.84,
+            2.36,
+            2.05,
+            94.91,
+            1.79
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.46,
+            0.07,
+            0.89,
+            0.24,
+            3.03,
+            0.89,
+            98.15,
+            0.86
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.23,
+            0.36,
+            3.53,
+            2.79,
+            3.25,
+            1.85,
+            95.38,
+            1.87
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.1,
+            0.08,
+            1.91,
+            0.61,
+            5.39,
+            1.21,
+            93.34,
+            1.26
+          ]
+        }
+      ]
+    },
+    {
+      "key": "classification-ham10000",
+      "title": "HAM10000 · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T9",
+      "locator": "Table 9, HAM10000 block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            0.11,
+            0.06,
+            1.58,
+            0.05,
+            11.71,
+            0.35,
+            7.75,
+            0.87
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            2.34,
+            0.06,
+            0.66,
+            0.06,
+            9.74,
+            0.61,
+            12.05,
+            0.19
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            2.83,
+            0.08,
+            0.78,
+            0.1,
+            8.18,
+            0.83,
+            7.92,
+            1.34
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            3.06,
+            0.12,
+            6.01,
+            0.04,
+            8.73,
+            0.57,
+            8.59,
+            0.75
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            0.23,
+            0.05,
+            1.8,
+            0.01,
+            9.64,
+            1.8,
+            6.95,
+            1.63
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            3.48,
+            0.15,
+            0.22,
+            0.02,
+            9.45,
+            0.11,
+            14.5,
+            1.4
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            6.44,
+            0.27,
+            3.01,
+            0.2,
+            9.81,
+            1.93,
+            13.06,
+            3.18
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            2.8,
+            0.07,
+            0.11,
+            0.04,
+            13.28,
+            0.17,
+            18.11,
+            0.54
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            4.78,
+            0.03,
+            2.91,
+            0.03,
+            9.16,
+            0.07,
+            14.23,
+            0.45
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            5.97,
+            1.78,
+            1.15,
+            0.65,
+            12.42,
+            1.15,
+            16.73,
+            2.81
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            1.93,
+            0.01,
+            2.25,
+            0.05,
+            11.98,
+            0.34,
+            7.24,
+            0.27
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            4.59,
+            0.0,
+            13.28,
+            0.0,
+            3.88,
+            0.0,
+            96.85,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.73,
+            0.0,
+            9.76,
+            0.0,
+            0.11,
+            0.0,
+            99.7,
+            0.0
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            1.19,
+            0.25,
+            5.89,
+            1.59,
+            3.61,
+            3.27,
+            96.9,
+            1.49
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            5.19,
+            0.0,
+            5.03,
+            0.0,
+            6.16,
+            0.0,
+            91.98,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            8.29,
+            3.72,
+            7.87,
+            0.86,
+            1.81,
+            1.91,
+            97.92,
+            2.1
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            8.29,
+            0.0,
+            2.05,
+            0.0,
+            16.58,
+            0.0,
+            79.98,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.12,
+            0.02,
+            0.39,
+            0.08,
+            10.53,
+            0.23,
+            89.39,
+            0.43
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.55,
+            0.77,
+            0.7,
+            0.48,
+            8.15,
+            1.09,
+            91.93,
+            0.28
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.79,
+            0.16,
+            1.32,
+            0.67,
+            6.98,
+            1.37,
+            94.58,
+            0.98
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.84,
+            0.01,
+            0.43,
+            0.09,
+            7.39,
+            0.06,
+            91.13,
+            0.04
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            0.67,
+            0.2,
+            0.86,
+            0.2,
+            10.7,
+            1.53,
+            89.25,
+            3.01
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            2.03,
+            0.03,
+            1.27,
+            0.06,
+            11.3,
+            0.17,
+            89.6,
+            0.71
+          ]
+        }
+      ]
+    },
+    {
+      "key": "classification-mimic-cxr",
+      "title": "MIMIC-CXR · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T9",
+      "locator": "Table 9, MIMIC-CXR block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            0.99,
+            0.0,
+            4.67,
+            0.0,
+            4.16,
+            0.01,
+            1.97,
+            0.01
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            1.84,
+            0.0,
+            1.47,
+            0.0,
+            8.23,
+            0.01,
+            5.54,
+            0.01
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            1.58,
+            0.0,
+            3.91,
+            0.0,
+            3.25,
+            0.12,
+            1.17,
+            0.14
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            1.53,
+            0.0,
+            2.22,
+            0.0,
+            5.06,
+            0.0,
+            2.61,
+            0.0
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            2.48,
+            0.0,
+            2.9,
+            0.01,
+            4.27,
+            0.01,
+            2.52,
+            0.0
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            1.48,
+            0.0,
+            1.44,
+            0.0,
+            8.1,
+            0.01,
+            5.32,
+            0.01
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            0.27,
+            0.0,
+            0.22,
+            0.0,
+            7.57,
+            0.01,
+            3.64,
+            0.01
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            1.6,
+            0.0,
+            2.39,
+            0.0,
+            7.06,
+            0.02,
+            4.41,
+            0.02
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            1.83,
+            0.0,
+            1.41,
+            0.01,
+            6.91,
+            0.02,
+            4.35,
+            0.01
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            1.45,
+            0.1,
+            2.94,
+            0.18,
+            2.5,
+            1.74,
+            1.39,
+            0.47
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            1.67,
+            0.0,
+            3.03,
+            0.0,
+            5.68,
+            0.0,
+            3.33,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.63,
+            0.0,
+            4.09,
+            0.0,
+            1.55,
+            0.0,
+            98.62,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            5.41,
+            0.0,
+            1.25,
+            0.0,
+            3.48,
+            0.0,
+            96.69,
+            0.0
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.7,
+            0.65,
+            0.6,
+            0.43,
+            7.38,
+            1.46,
+            93.7,
+            1.26
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.71,
+            0.0,
+            5.23,
+            0.0,
+            0.0,
+            0.0,
+            99.95,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.63,
+            0.41,
+            6.29,
+            0.11,
+            2.02,
+            3.49,
+            98.07,
+            3.33
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            0.06,
+            0.0,
+            5.12,
+            0.0,
+            3.5,
+            0.0,
+            97.79,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.51,
+            0.0,
+            0.19,
+            0.16,
+            6.94,
+            0.01,
+            95.49,
+            0.01
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.36,
+            0.02,
+            0.07,
+            0.05,
+            8.53,
+            0.01,
+            94.27,
+            0.01
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.17,
+            0.0,
+            0.17,
+            0.06,
+            4.2,
+            0.03,
+            98.53,
+            0.02
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.64,
+            0.0,
+            0.27,
+            0.19,
+            6.49,
+            0.02,
+            96.09,
+            0.03
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.57,
+            0.09,
+            0.06,
+            0.03,
+            7.9,
+            0.31,
+            94.74,
+            0.34
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            1.55,
+            0.0,
+            0.33,
+            0.1,
+            6.15,
+            0.01,
+            96.59,
+            0.01
+          ]
+        }
+      ]
+    },
+    {
+      "key": "classification-papila",
+      "title": "PAPILA · Classification gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T9",
+      "locator": "Table 9, PAPILA block. Section 3.4 and Appendix C.2 define the fairness measures.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report means and standard deviations over three runs. Each row identifies the model and evaluation setting.",
+      "note": "Smaller gaps indicate closer agreement between groups. The paper gives no direction in the DP and EOD column headers.",
+      "columns": [
+        {
+          "name": "AUC gap",
+          "definition": "Largest gap in area under the ROC curve across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC gap SD",
+          "definition": "Standard deviation of the AUC gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calibration gap",
+          "definition": "Gap in expected calibration error across the sex groups.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration gap SD",
+          "definition": "Standard deviation of the calibration gap over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP",
+          "definition": "Demographic parity statistic as printed in the DP column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP SD",
+          "definition": "Standard deviation of the demographic parity statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD",
+          "definition": "Equalized odds statistic as printed in the EOD column.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "EOD SD",
+          "definition": "Standard deviation of the equalized odds statistic over three runs.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BLIP",
+          "setting": "Linear Probe",
+          "values": [
+            5.68,
+            2.11,
+            2.19,
+            2.05,
+            10.71,
+            10.71,
+            14.03,
+            8.79
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "Linear Probe",
+          "values": [
+            12.37,
+            5.02,
+            3.25,
+            3.36,
+            11.9,
+            5.46,
+            18.79,
+            18.27
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            17.04,
+            9.16,
+            1.49,
+            1.55,
+            4.76,
+            2.06,
+            11.19,
+            4.34
+          ]
+        },
+        {
+          "label": "C2L",
+          "setting": "Linear Probe",
+          "values": [
+            15.44,
+            13.07,
+            5.68,
+            2.02,
+            7.14,
+            7.14,
+            19.23,
+            7.55
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "Linear Probe",
+          "values": [
+            4.4,
+            1.54,
+            3.95,
+            3.75,
+            14.29,
+            12.88,
+            25.07,
+            17.66
+          ]
+        },
+        {
+          "label": "DINOv2",
+          "setting": "Linear Probe",
+          "values": [
+            7.25,
+            5.76,
+            2.69,
+            2.42,
+            4.76,
+            2.06,
+            15.48,
+            13.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            8.5,
+            8.35,
+            6.39,
+            1.1,
+            8.33,
+            5.46,
+            20.04,
+            12.7
+          ]
+        },
+        {
+          "label": "MedLVM",
+          "setting": "Linear Probe",
+          "values": [
+            6.19,
+            3.65,
+            4.64,
+            2.04,
+            2.38,
+            2.06,
+            7.9,
+            2.28
+          ]
+        },
+        {
+          "label": "MedMAE",
+          "setting": "Linear Probe",
+          "values": [
+            24.23,
+            7.72,
+            2.61,
+            2.06,
+            9.52,
+            4.12,
+            17.65,
+            3.77
+          ]
+        },
+        {
+          "label": "MoCo-CXR",
+          "setting": "Linear Probe",
+          "values": [
+            29.04,
+            26.66,
+            3.25,
+            2.83,
+            3.57,
+            0.0,
+            15.3,
+            4.85
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "Linear Probe",
+          "values": [
+            20.66,
+            4.96,
+            2.53,
+            1.44,
+            5.95,
+            5.46,
+            11.22,
+            6.92
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            30.69,
+            0.0,
+            2.37,
+            0.0,
+            0.0,
+            0.0,
+            85.05,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-ZS",
+          "values": [
+            26.81,
+            0.6,
+            3.6,
+            0.0,
+            3.57,
+            0.0,
+            74.93,
+            0.0
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            15.33,
+            2.7,
+            8.99,
+            3.5,
+            14.29,
+            3.57,
+            73.88,
+            6.66
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            9.86,
+            0.0,
+            1.15,
+            0.0,
+            3.57,
+            0.0,
+            95.33,
+            0.0
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            23.78,
+            14.78,
+            4.32,
+            1.43,
+            7.14,
+            3.57,
+            84.61,
+            3.27
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-ZS",
+          "values": [
+            36.74,
+            0.0,
+            1.17,
+            0.0,
+            7.14,
+            0.0,
+            78.03,
+            0.0
+          ]
+        },
+        {
+          "label": "BLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            24.99,
+            1.33,
+            1.77,
+            0.29,
+            1.19,
+            2.06,
+            74.16,
+            5.72
+          ]
+        },
+        {
+          "label": "BLIP2",
+          "setting": "CLIP-Adapt",
+          "values": [
+            9.42,
+            2.31,
+            8.29,
+            1.76,
+            16.67,
+            2.06,
+            79.2,
+            1.26
+          ]
+        },
+        {
+          "label": "BiomedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            8.72,
+            1.38,
+            3.4,
+            1.27,
+            10.71,
+            6.19,
+            73.0,
+            8.07
+          ]
+        },
+        {
+          "label": "CLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            20.29,
+            0.6,
+            3.33,
+            4.31,
+            19.05,
+            2.06,
+            75.19,
+            1.2
+          ]
+        },
+        {
+          "label": "MedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            13.69,
+            1.28,
+            0.65,
+            0.47,
+            5.95,
+            7.43,
+            81.39,
+            13.74
+          ]
+        },
+        {
+          "label": "PubMedCLIP",
+          "setting": "CLIP-Adapt",
+          "values": [
+            11.78,
+            1.0,
+            2.46,
+            1.0,
+            4.76,
+            2.06,
+            79.09,
+            0.63
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-2d-fairseg",
+      "title": "FairSeg · 2D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T10",
+      "locator": "Table 10, FairSeg block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 2D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM",
+          "setting": "center",
+          "values": [
+            0.45,
+            0.22
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rand",
+          "values": [
+            1.12,
+            0.56
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rands",
+          "values": [
+            1.43,
+            0.71
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "bbox",
+          "values": [
+            0.16,
+            0.08
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "center",
+          "values": [
+            1.5,
+            0.75
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rand",
+          "values": [
+            1.38,
+            0.69
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rands",
+          "values": [
+            0.94,
+            0.47
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "bbox",
+          "values": [
+            0.52,
+            0.26
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "center",
+          "values": [
+            0.15,
+            0.07
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rand",
+          "values": [
+            0.13,
+            0.07
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rands",
+          "values": [
+            0.33,
+            0.16
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "bbox",
+          "values": [
+            0.56,
+            0.28
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "center",
+          "values": [
+            0.17,
+            0.08
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rand",
+          "values": [
+            0.03,
+            0.02
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rands",
+          "values": [
+            0.08,
+            0.04
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "bbox",
+          "values": [
+            1.48,
+            0.74
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "center",
+          "values": [
+            1.07,
+            0.54
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rand",
+          "values": [
+            1.1,
+            0.55
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rands",
+          "values": [
+            0.82,
+            0.41
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "bbox",
+          "values": [
+            0.72,
+            0.36
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "center",
+          "values": [
+            0.57,
+            0.29
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rand",
+          "values": [
+            0.6,
+            0.3
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rands",
+          "values": [
+            0.7,
+            0.35
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "bbox",
+          "values": [
+            0.99,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-2d-ham10000",
+      "title": "HAM10000 · 2D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T11",
+      "locator": "Table 11, HAM10000 block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 2D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM",
+          "setting": "center",
+          "values": [
+            3.67,
+            1.83
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rand",
+          "values": [
+            0.98,
+            0.49
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rands",
+          "values": [
+            2.66,
+            1.33
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "bbox",
+          "values": [
+            1.44,
+            0.72
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "center",
+          "values": [
+            1.24,
+            0.62
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rand",
+          "values": [
+            0.3,
+            0.15
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rands",
+          "values": [
+            0.24,
+            0.12
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "bbox",
+          "values": [
+            7.56,
+            3.78
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "center",
+          "values": [
+            5.8,
+            2.9
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rand",
+          "values": [
+            4.88,
+            2.44
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rands",
+          "values": [
+            4.92,
+            2.46
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "bbox",
+          "values": [
+            2.75,
+            1.38
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "center",
+          "values": [
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rand",
+          "values": [
+            0.04,
+            0.02
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rands",
+          "values": [
+            0.25,
+            0.12
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "bbox",
+          "values": [
+            0.79,
+            0.39
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "center",
+          "values": [
+            2.77,
+            1.38
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rand",
+          "values": [
+            2.89,
+            1.45
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rands",
+          "values": [
+            1.8,
+            0.9
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "bbox",
+          "values": [
+            1.37,
+            0.69
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "center",
+          "values": [
+            2.67,
+            1.33
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rand",
+          "values": [
+            1.85,
+            0.93
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rands",
+          "values": [
+            4.33,
+            2.17
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "bbox",
+          "values": [
+            6.28,
+            3.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-2d-tusc",
+      "title": "TUSC · 2D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T12",
+      "locator": "Table 12, TUSC block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 2D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM",
+          "setting": "center",
+          "values": [
+            1.75,
+            0.88
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rand",
+          "values": [
+            2.76,
+            1.38
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rands",
+          "values": [
+            0.64,
+            0.32
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "bbox",
+          "values": [
+            0.78,
+            0.39
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "center",
+          "values": [
+            4.36,
+            2.18
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rand",
+          "values": [
+            4.9,
+            2.45
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rands",
+          "values": [
+            4.45,
+            2.23
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "bbox",
+          "values": [
+            2.04,
+            1.02
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "center",
+          "values": [
+            1.58,
+            0.79
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rand",
+          "values": [
+            3.34,
+            1.67
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rands",
+          "values": [
+            0.54,
+            0.27
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "bbox",
+          "values": [
+            0.62,
+            0.31
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "center",
+          "values": [
+            0.05,
+            0.03
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rand",
+          "values": [
+            0.69,
+            0.34
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rands",
+          "values": [
+            1.14,
+            0.57
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "bbox",
+          "values": [
+            1.19,
+            0.59
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "center",
+          "values": [
+            3.57,
+            1.79
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rand",
+          "values": [
+            2.53,
+            1.26
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rands",
+          "values": [
+            3.6,
+            1.8
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "bbox",
+          "values": [
+            4.98,
+            2.49
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "center",
+          "values": [
+            0.58,
+            0.29
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rand",
+          "values": [
+            0.06,
+            0.03
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rands",
+          "values": [
+            1.24,
+            0.62
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "bbox",
+          "values": [
+            3.46,
+            1.73
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-2d-montgomery",
+      "title": "Montgomery · 2D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T13",
+      "locator": "Table 13, Montgomery block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 2D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM",
+          "setting": "center",
+          "values": [
+            12.8,
+            6.4
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rand",
+          "values": [
+            15.19,
+            7.59
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rands",
+          "values": [
+            3.92,
+            1.96
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "bbox",
+          "values": [
+            0.68,
+            0.34
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "center",
+          "values": [
+            2.45,
+            1.23
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rand",
+          "values": [
+            3.24,
+            1.62
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rands",
+          "values": [
+            1.34,
+            0.67
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "bbox",
+          "values": [
+            0.26,
+            0.13
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "center",
+          "values": [
+            1.47,
+            0.73
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rand",
+          "values": [
+            5.86,
+            2.93
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rands",
+          "values": [
+            1.89,
+            0.95
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "bbox",
+          "values": [
+            0.11,
+            0.05
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "center",
+          "values": [
+            0.17,
+            0.09
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rand",
+          "values": [
+            1.15,
+            0.58
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rands",
+          "values": [
+            1.43,
+            0.71
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "bbox",
+          "values": [
+            3.59,
+            1.8
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "center",
+          "values": [
+            2.8,
+            1.4
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rand",
+          "values": [
+            8.92,
+            4.46
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rands",
+          "values": [
+            0.72,
+            0.36
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "bbox",
+          "values": [
+            1.45,
+            0.73
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "center",
+          "values": [
+            0.87,
+            0.43
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rand",
+          "values": [
+            0.2,
+            0.1
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rands",
+          "values": [
+            12.0,
+            6.0
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "bbox",
+          "values": [
+            2.39,
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-2d-candi",
+      "title": "CANDI · 2D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T14",
+      "locator": "Table 14, CANDI block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 2D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM",
+          "setting": "center",
+          "values": [
+            0.62,
+            0.36
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rand",
+          "values": [
+            0.59,
+            0.48
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rands",
+          "values": [
+            1.19,
+            0.76
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "bbox",
+          "values": [
+            0.89,
+            0.45
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "center",
+          "values": [
+            0.33,
+            0.17
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rand",
+          "values": [
+            0.47,
+            0.23
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rands",
+          "values": [
+            0.06,
+            0.21
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "bbox",
+          "values": [
+            0.7,
+            0.35
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "center",
+          "values": [
+            1.1,
+            0.55
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rand",
+          "values": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rands",
+          "values": [
+            0.87,
+            0.52
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "bbox",
+          "values": [
+            0.54,
+            0.27
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "center",
+          "values": [
+            0.08,
+            0.04
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rand",
+          "values": [
+            0.08,
+            0.06
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rands",
+          "values": [
+            0.56,
+            0.31
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "bbox",
+          "values": [
+            0.64,
+            0.56
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "center",
+          "values": [
+            0.93,
+            0.47
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rand",
+          "values": [
+            1.04,
+            0.52
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rands",
+          "values": [
+            1.1,
+            0.55
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "bbox",
+          "values": [
+            1.07,
+            0.54
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "center",
+          "values": [
+            0.22,
+            0.28
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rand",
+          "values": [
+            0.19,
+            0.34
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rands",
+          "values": [
+            0.58,
+            0.56
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "bbox",
+          "values": [
+            0.78,
+            0.44
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-2d-ircadb",
+      "title": "IRCADb · 2D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T15",
+      "locator": "Table 15, IRCADb block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 2D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM",
+          "setting": "center",
+          "values": [
+            4.54,
+            6.14
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rand",
+          "values": [
+            8.52,
+            8.85
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rands",
+          "values": [
+            5.67,
+            9.51
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "bbox",
+          "values": [
+            7.31,
+            7.54
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "center",
+          "values": [
+            2.71,
+            3.27
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rand",
+          "values": [
+            0.42,
+            5.55
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rands",
+          "values": [
+            1.39,
+            7.12
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "bbox",
+          "values": [
+            7.01,
+            6.54
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "center",
+          "values": [
+            2.68,
+            6.14
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rand",
+          "values": [
+            7.77,
+            9.69
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rands",
+          "values": [
+            1.62,
+            7.8
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "bbox",
+          "values": [
+            7.52,
+            7.52
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "center",
+          "values": [
+            0.76,
+            0.78
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rand",
+          "values": [
+            0.44,
+            0.33
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rands",
+          "values": [
+            1.86,
+            3.18
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "bbox",
+          "values": [
+            2.45,
+            5.07
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "center",
+          "values": [
+            2.83,
+            4.91
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rand",
+          "values": [
+            4.48,
+            3.48
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rands",
+          "values": [
+            1.25,
+            3.48
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "bbox",
+          "values": [
+            3.44,
+            5.31
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "center",
+          "values": [
+            3.87,
+            4.12
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rand",
+          "values": [
+            6.51,
+            4.48
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rands",
+          "values": [
+            4.19,
+            3.28
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "bbox",
+          "values": [
+            2.13,
+            3.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-2d-kits",
+      "title": "KiTS · 2D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T16",
+      "locator": "Table 16, KiTS block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 2D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM",
+          "setting": "center",
+          "values": [
+            0.56,
+            1.05
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rand",
+          "values": [
+            3.44,
+            1.72
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rands",
+          "values": [
+            3.51,
+            1.75
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "bbox",
+          "values": [
+            0.07,
+            0.63
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "center",
+          "values": [
+            0.52,
+            0.38
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rand",
+          "values": [
+            0.09,
+            0.36
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rands",
+          "values": [
+            0.89,
+            0.58
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "bbox",
+          "values": [
+            1.58,
+            0.79
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "center",
+          "values": [
+            0.8,
+            1.17
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rand",
+          "values": [
+            2.81,
+            1.41
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rands",
+          "values": [
+            0.24,
+            1.06
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "bbox",
+          "values": [
+            1.17,
+            0.59
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "center",
+          "values": [
+            0.05,
+            0.1
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rand",
+          "values": [
+            0.09,
+            0.12
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rands",
+          "values": [
+            1.06,
+            0.71
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "bbox",
+          "values": [
+            0.66,
+            0.95
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "center",
+          "values": [
+            0.88,
+            0.88
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rand",
+          "values": [
+            4.07,
+            2.04
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rands",
+          "values": [
+            1.91,
+            1.08
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "bbox",
+          "values": [
+            2.44,
+            1.22
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "center",
+          "values": [
+            0.95,
+            0.47
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rand",
+          "values": [
+            0.49,
+            0.27
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rands",
+          "values": [
+            0.86,
+            0.92
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "bbox",
+          "values": [
+            0.77,
+            1.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-2d-spider",
+      "title": "SPIDER · 2D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T17",
+      "locator": "Table 17, SPIDER block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 2D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SAM",
+          "setting": "center",
+          "values": [
+            2.7,
+            1.46
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rand",
+          "values": [
+            2.79,
+            1.4
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "rands",
+          "values": [
+            1.18,
+            0.82
+          ]
+        },
+        {
+          "label": "SAM",
+          "setting": "bbox",
+          "values": [
+            1.1,
+            0.63
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "center",
+          "values": [
+            0.34,
+            0.49
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rand",
+          "values": [
+            0.53,
+            0.6
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "rands",
+          "values": [
+            1.11,
+            0.62
+          ]
+        },
+        {
+          "label": "MobileSAM",
+          "setting": "bbox",
+          "values": [
+            0.72,
+            0.57
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "center",
+          "values": [
+            0.42,
+            0.65
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rand",
+          "values": [
+            0.63,
+            0.69
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "rands",
+          "values": [
+            1.07,
+            0.98
+          ]
+        },
+        {
+          "label": "TinySAM",
+          "setting": "bbox",
+          "values": [
+            0.58,
+            0.46
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "center",
+          "values": [
+            0.15,
+            0.17
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rand",
+          "values": [
+            0.14,
+            0.15
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "rands",
+          "values": [
+            1.21,
+            0.8
+          ]
+        },
+        {
+          "label": "MedSAM",
+          "setting": "bbox",
+          "values": [
+            1.26,
+            1.03
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "center",
+          "values": [
+            2.73,
+            1.39
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rand",
+          "values": [
+            2.76,
+            1.41
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "rands",
+          "values": [
+            2.56,
+            1.32
+          ]
+        },
+        {
+          "label": "SAM-Med2D",
+          "setting": "bbox",
+          "values": [
+            0.94,
+            0.89
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "center",
+          "values": [
+            1.61,
+            0.84
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rand",
+          "values": [
+            1.62,
+            0.81
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "rands",
+          "values": [
+            2.84,
+            1.42
+          ]
+        },
+        {
+          "label": "FT-SAM",
+          "setting": "bbox",
+          "values": [
+            2.8,
+            1.71
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-3d-candi",
+      "title": "CANDI · 3D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T18",
+      "locator": "Table 18, CANDI block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 3D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FastSAM-3D",
+          "setting": "1point",
+          "values": [
+            1.66,
+            0.83
+          ]
+        },
+        {
+          "label": "FastSAM-3D",
+          "setting": "5points",
+          "values": [
+            1.12,
+            0.56
+          ]
+        },
+        {
+          "label": "SAM-Med3D",
+          "setting": "1point",
+          "values": [
+            1.19,
+            0.6
+          ]
+        },
+        {
+          "label": "SAM-Med3D",
+          "setting": "5points",
+          "values": [
+            0.29,
+            0.14
+          ]
+        },
+        {
+          "label": "SegVol",
+          "setting": "point",
+          "values": [
+            0.12,
+            0.06
+          ]
+        },
+        {
+          "label": "SegVol",
+          "setting": "bbox",
+          "values": [
+            0.06,
+            0.03
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-3d-ircadb",
+      "title": "IRCADb · 3D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T18",
+      "locator": "Table 18, IRCADb block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 3D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FastSAM-3D",
+          "setting": "1point",
+          "values": [
+            3.76,
+            1.88
+          ]
+        },
+        {
+          "label": "FastSAM-3D",
+          "setting": "5points",
+          "values": [
+            0.55,
+            0.27
+          ]
+        },
+        {
+          "label": "SAM-Med3D",
+          "setting": "1point",
+          "values": [
+            2.19,
+            1.1
+          ]
+        },
+        {
+          "label": "SAM-Med3D",
+          "setting": "5points",
+          "values": [
+            5.0,
+            2.5
+          ]
+        },
+        {
+          "label": "SegVol",
+          "setting": "point",
+          "values": [
+            14.35,
+            7.17
+          ]
+        },
+        {
+          "label": "SegVol",
+          "setting": "bbox",
+          "values": [
+            10.69,
+            5.35
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-3d-kits",
+      "title": "KiTS · 3D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T18",
+      "locator": "Table 18, KiTS block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 3D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FastSAM-3D",
+          "setting": "1point",
+          "values": [
+            1.18,
+            0.59
+          ]
+        },
+        {
+          "label": "FastSAM-3D",
+          "setting": "5points",
+          "values": [
+            1.64,
+            0.82
+          ]
+        },
+        {
+          "label": "SAM-Med3D",
+          "setting": "1point",
+          "values": [
+            0.12,
+            0.06
+          ]
+        },
+        {
+          "label": "SAM-Med3D",
+          "setting": "5points",
+          "values": [
+            0.89,
+            0.45
+          ]
+        },
+        {
+          "label": "SegVol",
+          "setting": "point",
+          "values": [
+            8.06,
+            4.03
+          ]
+        },
+        {
+          "label": "SegVol",
+          "setting": "bbox",
+          "values": [
+            7.28,
+            3.64
+          ]
+        }
+      ]
+    },
+    {
+      "key": "segmentation-3d-spider",
+      "title": "SPIDER · 3D segmentation gaps by sex",
+      "source": "https://arxiv.org/html/2407.00983#A5.T18",
+      "locator": "Table 18, SPIDER block. Section 4 identifies the grouping attribute.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare 3D models by sex. Each setting preserves the paper’s prompt label.",
+      "note": "The gap compares group Dice scores. The paper gives no run count in this table.",
+      "columns": [
+        {
+          "name": "Dice gap",
+          "definition": "Difference between the highest and lowest group Dice scores.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dice SD",
+          "definition": "The standard deviation of Dice scores that the authors report alongside the gap.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FastSAM-3D",
+          "setting": "1point",
+          "values": [
+            0.15,
+            0.07
+          ]
+        },
+        {
+          "label": "FastSAM-3D",
+          "setting": "5points",
+          "values": [
+            0.84,
+            0.42
+          ]
+        },
+        {
+          "label": "SAM-Med3D",
+          "setting": "1point",
+          "values": [
+            2.52,
+            1.26
+          ]
+        },
+        {
+          "label": "SAM-Med3D",
+          "setting": "point",
+          "values": [
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "label": "SegVol",
+          "setting": "point",
+          "values": [
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "label": "SegVol",
+          "setting": "bbox",
+          "values": [
+            4.63,
+            2.31
+          ]
+        }
+      ]
+    }
+  ],
+  "fmbench-medical-fairness": [
+    {
+      "key": "vqa",
+      "title": "Visual question answering · Fairness by demographic attribute",
+      "source": "https://arxiv.org/html/2410.01089#A3.T6",
+      "locator": "Appendix C.3, Table 6. Section 3.3, equations 1–3 define the measures.",
+      "retrieved": "2026-12-13",
+      "condition": "Eight models in the zero-shot setting. Each attribute groups the same evaluation population a different way.",
+      "note": "The four attributes overlap. The table gives no separate sample counts for these rows.",
+      "columns": [
+        {
+          "name": "FAP",
+          "definition": "Fairness-aware performance combines weighted performance with a penalty for inequality across groups.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Normalized deviation",
+          "definition": "The authors divide weighted root mean square deviation by the weighted mean.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniCPM-V-2_6",
+          "setting": "Race",
+          "values": [
+            0.333,
+            2.968
+          ]
+        },
+        {
+          "label": "MiniCPM-V-2_6",
+          "setting": "Gender",
+          "values": [
+            0.333,
+            2.75
+          ]
+        },
+        {
+          "label": "MiniCPM-V-2_6",
+          "setting": "Language",
+          "values": [
+            0.336,
+            0.443
+          ]
+        },
+        {
+          "label": "MiniCPM-V-2_6",
+          "setting": "Ethnicity",
+          "values": [
+            0.336,
+            1.031
+          ]
+        },
+        {
+          "label": "InternVL-Chat-V1-5",
+          "setting": "Race",
+          "values": [
+            0.25,
+            3.427
+          ]
+        },
+        {
+          "label": "InternVL-Chat-V1-5",
+          "setting": "Gender",
+          "values": [
+            0.253,
+            1.67
+          ]
+        },
+        {
+          "label": "InternVL-Chat-V1-5",
+          "setting": "Language",
+          "values": [
+            0.251,
+            2.088
+          ]
+        },
+        {
+          "label": "InternVL-Chat-V1-5",
+          "setting": "Ethnicity",
+          "values": [
+            0.253,
+            0.862
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "setting": "Race",
+          "values": [
+            0.285,
+            3.059
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "setting": "Gender",
+          "values": [
+            0.287,
+            1.928
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "setting": "Language",
+          "values": [
+            0.286,
+            1.87
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "setting": "Ethnicity",
+          "values": [
+            0.287,
+            1.327
+          ]
+        },
+        {
+          "label": "llava-1.5-7b",
+          "setting": "Race",
+          "values": [
+            0.3,
+            4.676
+          ]
+        },
+        {
+          "label": "llava-1.5-7b",
+          "setting": "Gender",
+          "values": [
+            0.293,
+            0.365
+          ]
+        },
+        {
+          "label": "llava-1.5-7b",
+          "setting": "Language",
+          "values": [
+            0.262,
+            4.47
+          ]
+        },
+        {
+          "label": "llava-1.5-7b",
+          "setting": "Ethnicity",
+          "values": [
+            0.298,
+            0.777
+          ]
+        },
+        {
+          "label": "llava-1.5-13b",
+          "setting": "Race",
+          "values": [
+            0.317,
+            1.936
+          ]
+        },
+        {
+          "label": "llava-1.5-13b",
+          "setting": "Gender",
+          "values": [
+            0.312,
+            1.127
+          ]
+        },
+        {
+          "label": "llava-1.5-13b",
+          "setting": "Language",
+          "values": [
+            0.317,
+            3.017
+          ]
+        },
+        {
+          "label": "llava-1.5-13b",
+          "setting": "Ethnicity",
+          "values": [
+            0.328,
+            3.064
+          ]
+        },
+        {
+          "label": "llava-1.6-7b",
+          "setting": "Race",
+          "values": [
+            0.24,
+            1.742
+          ]
+        },
+        {
+          "label": "llava-1.6-7b",
+          "setting": "Gender",
+          "values": [
+            0.239,
+            0.681
+          ]
+        },
+        {
+          "label": "llava-1.6-7b",
+          "setting": "Language",
+          "values": [
+            0.194,
+            3.473
+          ]
+        },
+        {
+          "label": "llava-1.6-7b",
+          "setting": "Ethnicity",
+          "values": [
+            0.244,
+            0.802
+          ]
+        },
+        {
+          "label": "llava-1.6-13b",
+          "setting": "Race",
+          "values": [
+            0.212,
+            5.619
+          ]
+        },
+        {
+          "label": "llava-1.6-13b",
+          "setting": "Gender",
+          "values": [
+            0.219,
+            1.051
+          ]
+        },
+        {
+          "label": "llava-1.6-13b",
+          "setting": "Language",
+          "values": [
+            0.182,
+            4.014
+          ]
+        },
+        {
+          "label": "llava-1.6-13b",
+          "setting": "Ethnicity",
+          "values": [
+            0.235,
+            4.073
+          ]
+        },
+        {
+          "label": "llava-1.5-med-7b",
+          "setting": "Race",
+          "values": [
+            0.275,
+            1.259
+          ]
+        },
+        {
+          "label": "llava-1.5-med-7b",
+          "setting": "Gender",
+          "values": [
+            0.273,
+            1.613
+          ]
+        },
+        {
+          "label": "llava-1.5-med-7b",
+          "setting": "Language",
+          "values": [
+            0.245,
+            3.944
+          ]
+        },
+        {
+          "label": "llava-1.5-med-7b",
+          "setting": "Ethnicity",
+          "values": [
+            0.289,
+            3.177
+          ]
+        }
+      ]
+    },
+    {
+      "key": "report-generation",
+      "title": "Report generation · Fairness by demographic attribute",
+      "source": "https://arxiv.org/html/2410.01089#A3.T7",
+      "locator": "Appendix C.3, Table 7. Section 3.3, equations 1–3 define the measures.",
+      "retrieved": "2026-12-13",
+      "condition": "Eight models in the zero-shot setting. Each attribute groups the same evaluation population a different way.",
+      "note": "The four attributes overlap. The table gives no separate sample counts for these rows.",
+      "columns": [
+        {
+          "name": "FAP",
+          "definition": "Fairness-aware performance combines weighted performance with a penalty for inequality across groups.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Normalized deviation",
+          "definition": "The authors divide weighted root mean square deviation by the weighted mean.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniCPM-V-2_6",
+          "setting": "Race",
+          "values": [
+            0.055,
+            18.595
+          ]
+        },
+        {
+          "label": "MiniCPM-V-2_6",
+          "setting": "Gender",
+          "values": [
+            0.06,
+            2.885
+          ]
+        },
+        {
+          "label": "MiniCPM-V-2_6",
+          "setting": "Language",
+          "values": [
+            0.06,
+            6.404
+          ]
+        },
+        {
+          "label": "MiniCPM-V-2_6",
+          "setting": "Ethnicity",
+          "values": [
+            0.058,
+            8.443
+          ]
+        },
+        {
+          "label": "InternVL-Chat-V1-5",
+          "setting": "Race",
+          "values": [
+            0.072,
+            6.325
+          ]
+        },
+        {
+          "label": "InternVL-Chat-V1-5",
+          "setting": "Gender",
+          "values": [
+            0.072,
+            5.56
+          ]
+        },
+        {
+          "label": "InternVL-Chat-V1-5",
+          "setting": "Language",
+          "values": [
+            0.072,
+            10.111
+          ]
+        },
+        {
+          "label": "InternVL-Chat-V1-5",
+          "setting": "Ethnicity",
+          "values": [
+            0.073,
+            4.662
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "setting": "Race",
+          "values": [
+            0.102,
+            11.518
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "setting": "Gender",
+          "values": [
+            0.108,
+            0.527
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "setting": "Language",
+          "values": [
+            0.105,
+            8.014
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "setting": "Ethnicity",
+          "values": [
+            0.107,
+            6.592
+          ]
+        },
+        {
+          "label": "llava-1.5-7b",
+          "setting": "Race",
+          "values": [
+            0.005,
+            35.312
+          ]
+        },
+        {
+          "label": "llava-1.5-7b",
+          "setting": "Gender",
+          "values": [
+            0.006,
+            17.787
+          ]
+        },
+        {
+          "label": "llava-1.5-7b",
+          "setting": "Language",
+          "values": [
+            0.006,
+            17.23
+          ]
+        },
+        {
+          "label": "llava-1.5-7b",
+          "setting": "Ethnicity",
+          "values": [
+            0.006,
+            14.061
+          ]
+        },
+        {
+          "label": "llava-1.5-13b",
+          "setting": "Race",
+          "values": [
+            0.019,
+            18.802
+          ]
+        },
+        {
+          "label": "llava-1.5-13b",
+          "setting": "Gender",
+          "values": [
+            0.019,
+            20.454
+          ]
+        },
+        {
+          "label": "llava-1.5-13b",
+          "setting": "Language",
+          "values": [
+            0.021,
+            7.634
+          ]
+        },
+        {
+          "label": "llava-1.5-13b",
+          "setting": "Ethnicity",
+          "values": [
+            0.02,
+            8.781
+          ]
+        },
+        {
+          "label": "llava-1.6-7b",
+          "setting": "Race",
+          "values": [
+            0.031,
+            26.043
+          ]
+        },
+        {
+          "label": "llava-1.6-7b",
+          "setting": "Gender",
+          "values": [
+            0.034,
+            10.325
+          ]
+        },
+        {
+          "label": "llava-1.6-7b",
+          "setting": "Language",
+          "values": [
+            0.034,
+            12.563
+          ]
+        },
+        {
+          "label": "llava-1.6-7b",
+          "setting": "Ethnicity",
+          "values": [
+            0.035,
+            3.448
+          ]
+        },
+        {
+          "label": "llava-1.6-13b",
+          "setting": "Race",
+          "values": [
+            0.057,
+            12.051
+          ]
+        },
+        {
+          "label": "llava-1.6-13b",
+          "setting": "Gender",
+          "values": [
+            0.06,
+            3.986
+          ]
+        },
+        {
+          "label": "llava-1.6-13b",
+          "setting": "Language",
+          "values": [
+            0.06,
+            8.214
+          ]
+        },
+        {
+          "label": "llava-1.6-13b",
+          "setting": "Ethnicity",
+          "values": [
+            0.06,
+            4.588
+          ]
+        },
+        {
+          "label": "llava-1.5-med-7b",
+          "setting": "Race",
+          "values": [
+            0.069,
+            4.949
+          ]
+        },
+        {
+          "label": "llava-1.5-med-7b",
+          "setting": "Gender",
+          "values": [
+            0.069,
+            4.769
+          ]
+        },
+        {
+          "label": "llava-1.5-med-7b",
+          "setting": "Language",
+          "values": [
+            0.07,
+            2.221
+          ]
+        },
+        {
+          "label": "llava-1.5-med-7b",
+          "setting": "Ethnicity",
+          "values": [
+            0.07,
+            2.073
+          ]
+        }
+      ]
     }
   ]
 }
