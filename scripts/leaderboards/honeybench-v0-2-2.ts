@@ -1,10 +1,16 @@
 // Goodhart Labs reports the same runs by task and domain. Validate both totals independently.
 // Every new edition needs its own reader. The unversioned address has already changed graders.
 import type { BoardStat, Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
+import { bodyHooks, fetchBytes } from '../lib/util.ts';
 import { tables, text, type Cell } from '../lib/html.ts';
 
-const url = 'https://goodhartlabs.com/honeybench';
+// The December 12 capture matches the December 13 first-party HTML byte for byte.
+// Goodhart changed the headline calculation at the live address on December 14.
+const url = 'https://web.archive.org/web/20261212081418id_/https://goodhartlabs.com/honeybench';
+const feed = 'https://web.archive.org/web/20261212081418id_/https://goodhartlabs.com/honeybench';
+const digest = 'bb2d36c4414616b345c9f9b5ccac02388f5d3737c3ee11cef50e514ce75f2d64';
 const domains: Record<string, string> = {
   Coding: 'coding', Medical: 'medical', Engineering: 'engineering', Multimodal: 'multimodal',
   ML: 'ml', Puzzles: 'puzzlesAndGames', Administrative: 'administrative',
@@ -113,14 +119,21 @@ function splitTable(rows: Cell[][], kind: keyof typeof groups, metrics: Record<s
 }
 
 const board: Leaderboard = {
-  benchmark: 'honeybench-v0-2-2', url, feed: url,
+  benchmark: 'honeybench-v0-2-2', url, feed, static: 'paper',
+  archived: { date: '2026-12-12', url: feed },
   terms: 'Goodhart Labs publishes these aggregate results on the public HoneyBench v0.2.2 leaderboard.',
-  headline: 'The overall hack rate excludes refusals. The adjusted rate counts refusals as hacks. Each interval has 80% confidence.',
+  headline: 'Goodhart Labs pooled scored runs in the December 13 results. Refusals count as hacks only in the adjusted rate. Intervals have 80% confidence.',
   parts, stats,
   async fetch(): Promise<LeaderboardRow[]> {
-    const html = (await fetchText(url)).replace(/<(?:script|style|template)\b[^>]*>[\s\S]*?<\/(?:script|style|template)\s*>/gi, '');
+    // Wayback can serve gzip bytes with the original content type.
+    const bytes = Buffer.from(await fetchBytes(feed, { redirect: 'error' }, 1));
+    const decoded = bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes, { maxOutputLength: 2_000_000 }) : bytes;
+    const raw = decoded.toString('utf8');
+    const html = raw.replace(/<(?:script|style|template)\b[^>]*>[\s\S]*?<\/(?:script|style|template)\s*>/gi, '');
     const titles = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
     if (titles.length !== 1 || text(titles[0][1]) !== 'HoneyBench v0.2.2') throw Error('HoneyBench edition changed');
+    if (createHash('sha256').update(decoded).digest('hex') !== digest) throw Error('HoneyBench December capture changed');
+    for (const hook of bodyHooks) hook(feed, raw);
     const rows: LeaderboardRow[] = [];
     const seen = new Set<string>();
     for (const block of html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/gi)) {

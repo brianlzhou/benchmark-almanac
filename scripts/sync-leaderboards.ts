@@ -351,14 +351,21 @@ for (const f of files) {
     // A retired board can point directly at a fixed capture. Reading that same
     // capture again verifies the source without overwriting the stored results.
     // A live site's fallback sets archived during fetch and still uses the guard below.
-    if (pinned && archived === pinned && board.feed === pinned.url && kept?.archived?.url === pinned.url &&
-        kept.retrieved === pinned.date && kept.archived.date === pinned.date && !kept.failed && (rows.length || others.length)) {
+    const directCapture = pinned && archived === pinned && board.feed === pinned.url;
+    if (directCapture && kept?.archived?.url === pinned.url &&
+        kept.retrieved === pinned.date && kept.archived.date === pinned.date && (rows.length || others.length)) {
       const sameRows = (a: Row[], b: Row[]) => {
         const keys = (items: Row[]) => items.map((r) => JSON.stringify(r)).sort();
         return JSON.stringify(keys(a)) === JSON.stringify(keys(b.filter((r) => r[0] === board.benchmark)));
       };
-      if (sameRows(rows, store.rows) && sameRows(others, store.others ?? [])) continue;
+      if (sameRows(rows, store.rows) && sameRows(others, store.others ?? [])) {
+        // A transient failure ends after the same pinned capture reproduces both row sets.
+        delete kept.failed;
+        continue;
+      }
     }
+    if (directCapture && kept?.retrieved && pinned.date <= kept.retrieved)
+      throw new Error('the pinned capture did not reproduce the stored results');
     if (archived && kept?.retrieved && archived.date <= kept.retrieved)
       throw new Error(`the site refused the read, and its newest Wayback Machine capture (${archived.date}) is no newer than the stored rows`);
     if (!rows.length && !others.length) throw new Error('no rows');
@@ -372,7 +379,7 @@ for (const f of files) {
     const parts = partsOf(board, [...rows, ...others]);
     const stats = statsOf(board, [...rows, ...others], parts);
     const measures = measuresOf(board, [...rows, ...others]);
-    store.boards[board.benchmark] = { url: board.url, feed: archived ? `${board.feed}, read from the Wayback Machine capture of ${archived.date} (${archived.url}) because the site refused the sync's read` : board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: archived?.date ?? today(), ...(archived ? { archived } : {}), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
+    store.boards[board.benchmark] = { url: board.url, feed: archived && !directCapture ? `${board.feed}, read from the Wayback Machine capture of ${archived.date} (${archived.url}) because the site refused the sync's read` : board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: archived?.date ?? today(), ...(archived ? { archived } : {}), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
     if (store.unread) delete store.unread[board.benchmark];
   } catch (e) {
     failed++;
