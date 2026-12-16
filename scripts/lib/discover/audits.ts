@@ -55,8 +55,15 @@ const GENERIC = new Set(['math', 'arc', 'race', 'piqa', 'drop', 'boolq', 'copa',
 /** Cataloged benchmarks a text names: Bench-style names, and names without a benchmark word (MMLU, GSM8K, GPQA). */
 export function benchmarksIn(text: string): string[] {
   const out = new Set<string>();
+  // Name matching drops spaces and a trailing “Benchmark”. Both “Not a” and “Not A Benchmark”
+  // would then name the music benchmark NOTA. EDA can also mean electronic design automation.
+  const chipDesign = /\b(?:electronic design automation|ML[- ]for[- ]EDA)\b/i.test(text);
+  const auditId = (name: string) => {
+    if (/^not a(?: benchmark)?$/i.test(name) || (chipDesign && /^EDA(?: Benchmark)?$/i.test(name))) return undefined;
+    return knownId(name);
+  };
   for (const n of [...names(text), ...phraseNames(text)]) {
-    const id = knownId(n);
+    const id = auditId(n);
     if (id) out.add(id);
   }
   const toks = text.split(/[\s,;:()"“”[\]/]+/).map((t) => t.replace(/[.'’]+$/, '').replace(/[’']s$/, ''));
@@ -68,7 +75,7 @@ export function benchmarksIn(text: string): string[] {
       // one word must look like a name: two capitals or a digit (MMLU, GSM8K, HumanEval)
       if (n === 1 && !/^[A-Z][\w.+-]*(?:[A-Z]|\d)/.test(g)) continue;
       if (GENERIC.has(key(g))) continue;
-      const id = knownId(g);
+      const id = auditId(g);
       if (id) {
         out.add(id);
         i += n - 1;

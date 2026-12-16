@@ -368,6 +368,12 @@ export function pageRank(url: string): number {
   const path = p.split('?')[0];
   if (host === '21st.dev' && /^\/@[^/]+\/(?:templates|components)(?:\/|$)/i.test(path)) return 0;
   if (host === 'atlas.village.dev' && /^\/models(?:\/|$)/.test(path)) return 0;
+  // Directories and developer guides can mention dozens of benchmarks. Keep checking their individual releases.
+  if (host === 'epoch.ai' && /^\/benchmarks\/reviews\/?$/.test(path)) return 0;
+  if (host === 'dualentry.com' && /^\/benchmarks\/?$/.test(path)) return 0;
+  if (host === 'convex.dev' && (path.startsWith('/typescript/advanced/type-operators-manipulation/') || /^\/components\/convex-evalbench\/?$/.test(path))) return 0;
+  // Both languages use the same public results file. Discover the English page once.
+  if (host === 'dubovskylabs.com' && /^\/sk\/(?:baa|gta)-benchmark(?:\/index\.html|\/)?$/.test(path)) return 0;
   // The two makers document how to review or choose benchmarks. These pages do not launch one.
   if (host === 'epoch.ai' && /^\/data\/benchmark-reviews-documentation\/methodology(?:\/v\d+\.\d+)?\/?$/.test(path)) return 0;
   if (host === 'agent-compass.mintlify.app' && /^\/en\/user_guide\/modules\/benchmarks\/overview\/?$/.test(path)) return 0;

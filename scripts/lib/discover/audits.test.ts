@@ -53,3 +53,14 @@ test('the longest cataloged name wins, and names without a benchmark word count'
   assert.deepEqual(benchmarksIn("Xeophon's audit found AutomationBench forcing prose request bodies, and OfficeQA Pro v2's grader rejects valid answers.").sort(), ['automationbench', 'officeqa-pro-v2']);
   assert.ok(benchmarksIn('errors in the MMLU benchmark and in MMLU-Redux').includes('mmlu'));
 });
+
+test('audit titles distinguish the NOTA and EDA benchmarks from unrelated phrases', () => {
+  assert.deepEqual(benchmarksIn('Sensitivity Is Not a Topic'), []);
+  assert.deepEqual(benchmarksIn('Not A Benchmark'), []);
+  assert.deepEqual(benchmarksIn('LeakAudit: Auditing ML-for-EDA Benchmarks. We find contamination in EDA.'), []);
+  assert.deepEqual(benchmarksIn('Electronic design automation (EDA) has data leakage.'), []);
+  assert.deepEqual(benchmarksIn('Electronic design automation and the EDA Benchmark'), []);
+  assert.deepEqual(benchmarksIn('We audit the NOTA music notation dataset.'), ['nota-music-notation']);
+  assert.deepEqual(benchmarksIn('An audit of Entity Deduction Arena (EDA).'), ['entity-deduction-arena']);
+  assert.deepEqual(benchmarksIn('In electronic design automation, we also tried Entity Deduction Arena.'), ['entity-deduction-arena']);
+});
