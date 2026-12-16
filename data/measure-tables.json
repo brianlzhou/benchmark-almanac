@@ -633752,6 +633752,194 @@
       ]
     }
   ],
+  "leipzig-benchmark": [
+    {
+      "key": "ten-run-stability",
+      "title": "Stability over ten runs",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-12-16#stability",
+      "locator": "ScienceBench, Stability over repeated runs, December 16, 2026.",
+      "retrieved": "2026-12-16",
+      "condition": "Each row covers ten runs on the same 100 problems. Run 1 and Run 2 identify independent sets of ten from May 2026.",
+      "note": "ScienceBench identifies the Neon run with both tools as xhigh. The table gives no output caps. A consistent result can still be wrong.",
+      "columns": [
+        {
+          "name": "Solved per run",
+          "definition": "Average percentage of the 100 problems solved in one run.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Two runs disagree",
+          "definition": "How often one of two runs solves a problem and the other does not.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Same in all 10",
+          "definition": "Percentage of problems solved on all ten runs or on none of them.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Dec 2026, web search on, code execution on, Run 1",
+          "values": [
+            84.1,
+            1.7,
+            93
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Dec 2026, web search off, code execution off, Run 1",
+          "values": [
+            70.2,
+            5.5,
+            87
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "May 2026, web search off, code execution on, Run 1",
+          "values": [
+            19.8,
+            9.8,
+            73
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "May 2026, web search off, code execution on, Run 2",
+          "values": [
+            20.8,
+            10.7,
+            70
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "setting": "May 2026, web search on, code execution off, Run 1",
+          "values": [
+            15.0,
+            13.3,
+            66
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "setting": "May 2026, web search on, code execution off, Run 2",
+          "values": [
+            14.4,
+            14.5,
+            63
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "May 2026, web search on, code execution on, Run 1",
+          "values": [
+            51.8,
+            15.0,
+            63
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "May 2026, web search on, code execution on, Run 2",
+          "values": [
+            52.5,
+            14.8,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "key": "may-stage-2",
+      "title": "Solved at least once in 20 runs",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-05-26",
+      "locator": "ScienceBench, May 26, 2026, Stage 2.",
+      "retrieved": "2026-12-16",
+      "condition": "Surge AI queried each model 20 times per problem through the API.",
+      "columns": [
+        {
+          "name": "Solved at least once",
+          "definition": "Percentage of the 100 problems solved in at least one of 20 runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            75
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            44
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "values": [
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "key": "may-stage-3",
+      "title": "Solved at least once in 3 runs",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-05-26",
+      "locator": "ScienceBench, May 26, 2026, Stage 3.",
+      "retrieved": "2026-12-16",
+      "condition": "Both models ran three times per problem with extended thinking enabled.",
+      "columns": [
+        {
+          "name": "Solved at least once",
+          "definition": "Percentage of the 100 problems solved in at least one of 3 runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5 Pro (extended thinking)",
+          "model": "gpt-5-5-pro",
+          "values": [
+            88
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Deep Think",
+          "values": [
+            56
+          ]
+        }
+      ]
+    }
+  ],
   "lessleak-bench": [
     {
       "key": "apps-clean",
