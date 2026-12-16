@@ -315555,6 +315555,43 @@
       ]
     }
   ],
+  "deepswe": [
+    {
+      "key": "fugu-max-v2",
+      "title": "Fugu Max v2 on DeepSWE",
+      "source": "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier",
+      "locator": "Sakana AI release report, Benchmark details, DeepSWE row and notes",
+      "retrieved": "2026-12-16",
+      "condition": "Sakana reports the mean across three runs per task. It calculated costs from token use. Sakana used mini-swe-agent for agentic benchmarks.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Sakana AI’s DeepSWE result for this reasoning effort.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Cost in US dollars per task at the prices in the release report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "high",
+          "values": [
+            85,
+            0.56
+          ]
+        }
+      ]
+    }
+  ],
   "demon-multimodal": [
     {
       "key": "core",
@@ -748301,6 +748338,43 @@
       ]
     }
   ],
+  "mmmu-pro": [
+    {
+      "key": "fugu-max-v2",
+      "title": "Fugu Max v2 on MMMU-Pro (Vision)",
+      "source": "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier",
+      "locator": "Sakana AI release report, Benchmark details, MMMU-Pro (Vision) row and notes",
+      "retrieved": "2026-12-16",
+      "condition": "Sakana reports the mean across three runs per task. It calculated costs from token use. This score covers the Vision format only.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Sakana AI’s MMMU-Pro (Vision) result for this reasoning effort.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Cost in US dollars per task at the prices in the release report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "high",
+          "values": [
+            89,
+            0.03
+          ]
+        }
+      ]
+    }
+  ],
   "mmscan": [
     {
       "key": "iou25",
@@ -1013344,6 +1013418,116 @@
       ]
     }
   ],
+  "sakana-code-harness-comparison": [
+    {
+      "key": "polybench-isolated",
+      "title": "SWE-PolyBench Verified with network isolation",
+      "locator": "Sakana Code vs. Other Coding Agents, Harness comparison details, reference column and notes",
+      "source": "https://sakana.ai/sakana-code-release/#sakana-code-vs.-other-coding-agents",
+      "retrieved": "2026-12-16",
+      "condition": "Sakana ran these four configurations with network isolation. Network access differed across configurations, so the authors excluded this task from the headline average.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Reference result outside the five-benchmark comparison.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pi + Fugu Max v2",
+          "setting": "xhigh",
+          "values": [
+            62
+          ]
+        },
+        {
+          "label": "Pi + Fugu Max v2",
+          "setting": "high",
+          "values": [
+            58.1
+          ]
+        },
+        {
+          "label": "Sakana Code + GPT-6.2 Sol",
+          "setting": "xhigh",
+          "values": [
+            61.3
+          ]
+        },
+        {
+          "label": "Sakana Code + GPT-6.2 Sol",
+          "setting": "high",
+          "values": [
+            57.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "polybench-network",
+      "title": "SWE-PolyBench Verified without network isolation",
+      "locator": "Sakana Code vs. Other Coding Agents, Harness comparison details, reference column and notes",
+      "source": "https://sakana.ai/sakana-code-release/#sakana-code-vs.-other-coding-agents",
+      "retrieved": "2026-12-16",
+      "condition": "These six runs allowed network access. Sakana reports that some agents downloaded the reference fix. The authors excluded this task from the headline average.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Reference result outside the five-benchmark comparison.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sakana Code + Fugu Max v2",
+          "setting": "xhigh",
+          "values": [
+            59.5
+          ]
+        },
+        {
+          "label": "Sakana Code + Fugu Max v2",
+          "setting": "high",
+          "values": [
+            57.5
+          ]
+        },
+        {
+          "label": "Codex + Fugu Max v2",
+          "setting": "xhigh",
+          "values": [
+            60.2
+          ]
+        },
+        {
+          "label": "Codex + Fugu Max v2",
+          "setting": "high",
+          "values": [
+            59
+          ]
+        },
+        {
+          "label": "Codex + GPT-6.2 Sol",
+          "setting": "xhigh",
+          "values": [
+            62
+          ]
+        },
+        {
+          "label": "Codex + GPT-6.2 Sol",
+          "setting": "high",
+          "values": [
+            58.6
+          ]
+        }
+      ]
+    }
+  ],
   "sam-audio-judge-evaluation-meta": [
     {
       "key": "speech",
@@ -1107424,6 +1107608,52 @@
       ]
     }
   ],
+  "swe-atlas": [
+    {
+      "key": "fugu-max-v2",
+      "title": "Fugu Max v2 on SWE-Atlas-QnA",
+      "source": "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier",
+      "locator": "Sakana AI release report, Benchmark details, SWE-Atlas-QnA row and notes",
+      "retrieved": "2026-12-16",
+      "condition": "Sakana reports the mean across three runs per task. It calculated costs from token use. Sakana used mini-swe-agent for agentic benchmarks.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Sakana AI’s SWE-Atlas-QnA result for this reasoning effort.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Cost in US dollars per task at the prices in the release report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "xhigh",
+          "values": [
+            76.9,
+            0.89
+          ]
+        },
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "high",
+          "values": [
+            76.1,
+            0.46
+          ]
+        }
+      ]
+    }
+  ],
   "swe-bench-cl": [
     {
       "key": "cursor-sympy",
@@ -1107561,6 +1107791,52 @@
             0.26,
             13,
             50
+          ]
+        }
+      ]
+    }
+  ],
+  "swe-fish-2-0": [
+    {
+      "key": "fugu-max-v2",
+      "title": "Fugu Max v2 on SWE-Fish 2.0",
+      "source": "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier",
+      "locator": "Sakana AI release report, Benchmark details, SWE-Fish 2.0 row and notes",
+      "retrieved": "2026-12-16",
+      "condition": "Sakana reports the mean across three runs per task. It calculated costs from token use. Sakana used mini-swe-agent for agentic benchmarks.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Sakana AI’s SWE-Fish 2.0 result for this reasoning effort.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Cost in US dollars per task at the prices in the release report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "xhigh",
+          "values": [
+            80.2,
+            0.29
+          ]
+        },
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "high",
+          "values": [
+            76.7,
+            0.16
           ]
         }
       ]
@@ -1127309,6 +1127585,43 @@
       ]
     }
   ],
+  "tau3-banking": [
+    {
+      "key": "fugu-max-v2",
+      "title": "Fugu Max v2 on Tau3-Banking",
+      "source": "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier",
+      "locator": "Sakana AI release report, Benchmark details, Tau3-Banking row and notes",
+      "retrieved": "2026-12-16",
+      "condition": "Sakana reports the mean across three runs per task. It calculated costs from token use. The report does not identify the banking grader version.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Sakana AI’s Tau3-Banking result for this reasoning effort.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Cost in US dollars per task at the prices in the release report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "high",
+          "values": [
+            52.9,
+            0.27
+          ]
+        }
+      ]
+    }
+  ],
   "tc-bench": [
     {
       "key": "transition-0",
@@ -1130002,6 +1130315,89 @@
           "values": [
             0.8,
             0.91
+          ]
+        }
+      ]
+    }
+  ],
+  "terminal-bench-4-0": [
+    {
+      "key": "fugu-max-v2",
+      "title": "Fugu Max v2 on Terminal-Bench 4.0",
+      "source": "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier",
+      "locator": "Sakana AI release report, Benchmark details, Terminal-Bench 4.0 row and notes",
+      "retrieved": "2026-12-16",
+      "condition": "Sakana reports the mean across three runs per task. It calculated costs from token use. Sakana used mini-swe-agent for agentic benchmarks.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Sakana AI’s Terminal-Bench 4.0 result for this reasoning effort.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Cost in US dollars per task at the prices in the release report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "xhigh",
+          "values": [
+            72.2,
+            1.53
+          ]
+        },
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "high",
+          "values": [
+            67.7,
+            0.82
+          ]
+        }
+      ]
+    }
+  ],
+  "terminal-bench-science": [
+    {
+      "key": "fugu-max-v2",
+      "title": "Fugu Max v2 on Terminal-Bench-Science 0.1",
+      "source": "https://sakana.ai/sakana-code-release/#pushing-the-cost-performance-pareto-frontier",
+      "locator": "Sakana AI release report, Benchmark details, Terminal-Bench-Science 0.1 row and notes",
+      "retrieved": "2026-12-16",
+      "condition": "Sakana reports the mean across three runs per task. It calculated costs from token use. Sakana used mini-swe-agent for agentic benchmarks.",
+      "columns": [
+        {
+          "name": "Reported score",
+          "definition": "Sakana AI’s Terminal-Bench-Science 0.1 result for this reasoning effort.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Cost in US dollars per task at the prices in the release report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fugu Max v2",
+          "model": "fugu-max-v2",
+          "setting": "high",
+          "values": [
+            69,
+            1.48
           ]
         }
       ]
