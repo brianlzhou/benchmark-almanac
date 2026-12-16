@@ -17681,16 +17681,59 @@
       "dataset": "https://huggingface.co/datasets/EigentAI/agenticrl-bench"
     },
     "access": "public",
-    "note": "Kaggle publishes scores for 6 distinct model versions.",
+    "note": "Kaggle lists eight models. Eigent publishes a separate ranking for its own agent configurations.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://www.kaggle.com/benchmarks/eigent/agenticrl-bench/versions/1",
       "https://agenticrl-bench.env-lab.ai/blog/agentic-rl-bench",
-      "https://www.kaggle.com/api/v1/benchmarks/eigent/agenticrl-bench/leaderboard"
+      "https://www.kaggle.com/api/v1/benchmarks/eigent/agenticrl-bench/leaderboard",
+      "https://agenticrl-bench.env-lab.ai/leaderboard",
+      "https://agenticrl-bench.env-lab.ai/changelog"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "family": "agenticrl-bench",
+    "version": "Kaggle results"
+  },
+  {
+    "id": "agenticrl-bench-v1-1",
+    "name": "AgenticRL-Bench v1.1",
+    "family": "agenticrl-bench",
+    "version": "1.1",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "The Environment Lab at Eigent AI",
+    "released": "2026-12-02",
+    "added": "2026-12-15",
+    "access": "public",
+    "metric": "Pass@1 on verifiable tasks",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "description": "Agents work on reinforcement learning infrastructure. The verifiable track counts solved attempts on 19 tasks. Each agent gets three attempts per task.",
+    "note": "Version 1.1 corrected grading on four tasks. The authors report no changes to earlier scores. A separate Elo rating covers three open-ended tasks.",
+    "links": {
+      "site": "https://agenticrl-bench.env-lab.ai/blog/agentic-rl-bench",
+      "repo": "https://github.com/eigent-ai/agenticrl-bench",
+      "leaderboard": "https://agenticrl-bench.env-lab.ai/leaderboard"
+    },
+    "evidence": [
+      "https://agenticrl-bench.env-lab.ai/leaderboard",
+      "https://agenticrl-bench.env-lab.ai/changelog",
+      "https://agenticrl-bench.env-lab.ai/blog/agentic-rl-bench"
+    ],
+    "changes": [
+      {
+        "date": "2026-12-02",
+        "kind": "grader",
+        "text": "The authors corrected four tasks and clarified two points. They report that previously published scores stayed the same.",
+        "url": "https://agenticrl-bench.env-lab.ai/changelog"
+      }
+    ]
   },
   {
     "id": "agenticsts",
@@ -110633,7 +110676,7 @@
       "dataset": "https://huggingface.co/datasets/utsavirlab/EgoShift"
     },
     "access": "public",
-    "note": "The authors rank 36 configurations by direction accuracy. They also score identity and visibility separately. The paper treats the identity task as a provisional control.",
+    "note": "The authors rank 36 configurations by direction accuracy. Identity remains a provisional control. The authors excluded the earlier build with a 72.3% shortcut rate.",
     "unit": "%",
     "better": "higher",
     "metric": "Task-specific scores",
@@ -110644,7 +110687,8 @@
       "https://github.com/UTSA-VIRLab/EgoShift#leaderboard",
       "https://huggingface.co/datasets/utsavirlab/EgoShift",
       "https://arxiv.org/pdf/2612.20218#page=13",
-      "https://arxiv.org/pdf/2612.20218#page=15"
+      "https://arxiv.org/pdf/2612.20218#page=15",
+      "https://arxiv.org/html/2612.20218v1#S3.SS3"
     ],
     "added": "2026-12-15",
     "envId": "procthor",
@@ -191572,7 +191616,8 @@
       "https://github.com/louisguichard/llm-chess-arena",
       "https://www.reddit.com/r/LocalLLaMA/comments/1mxwwsk/ai_models_playing_chess_not_strong_but_an/"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "Bradley–Terry rating"
   },
   {
     "id": "llm-colosseum",
@@ -191708,7 +191753,7 @@
       "leaderboard": "https://github.com/lechmazur/debate"
     },
     "access": "public",
-    "note": "The author publishes the model comparison in the repository.",
+    "note": "Each matchup contains two debates with the sides reversed. The cost table covers a subset of the ranked configurations.",
     "unit": "rating",
     "better": "higher",
     "confidence": "verified",

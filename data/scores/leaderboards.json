@@ -15347,6 +15347,61 @@
         }
       }
     },
+    "agenticrl-bench-v1-1": {
+      "url": "https://agenticrl-bench.env-lab.ai/leaderboard",
+      "feed": "https://agenticrl-bench.env-lab.ai/leaderboard",
+      "terms": "The Environment Lab at Eigent AI publishes both aggregate rankings on its public leaderboard.",
+      "headline": "Pass@1 counts solved attempts on 19 tasks with three attempts per task. The other track ranks agents on three open-ended tasks. Each Elo interval has 95% confidence.",
+      "retrieved": "2026-12-15",
+      "rows": 8,
+      "unmatched": [],
+      "harnesses": "system",
+      "stats": {
+        "solved": {
+          "name": "Solved attempts",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasksSolved": {
+          "name": "Tasks solved at least once",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks": {
+          "name": "Verifiable tasks",
+          "unit": "count"
+        },
+        "minutes": {
+          "name": "Median agent time",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "verifiableElo": {
+          "name": "Verifiable head-to-head Elo",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "openEndedElo": {
+          "name": "Open-ended head-to-head Elo",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "openEndedWins": {
+          "name": "Open-ended wins",
+          "unit": "count",
+          "better": "higher"
+        },
+        "openEndedLosses": {
+          "name": "Open-ended losses",
+          "unit": "count",
+          "better": "lower"
+        },
+        "openEndedComparisons": {
+          "name": "Open-ended comparisons",
+          "unit": "count"
+        }
+      }
+    },
     "agenticsts": {
       "url": "https://github.com/AlayaLab/AgenticSTS",
       "feed": "https://raw.githubusercontent.com/AlayaLab/AgenticSTS/HEAD/README.md",
@@ -186042,20 +186097,24 @@
       "url": "https://github.com/lechmazur/debate",
       "feed": "https://raw.githubusercontent.com/lechmazur/debate/HEAD/README.md",
       "terms": "The publisher displays results at https://github.com/lechmazur/debate. I could not verify reuse terms. GitHub requests a one-second crawl delay.",
+      "headline": "Lech Mazur ranks debaters by Bradley–Terry rating. Each matchup includes two debates with sides reversed. Cost covers one model’s participation in one debate.",
       "retrieved": "2026-12-15",
-      "rows": 67,
+      "rows": 72,
       "unmatched": [
-        "Baidu Ernie 5.0",
-        "Baidu Ernie 5.1",
         "ByteDance Seed2.0 Pro",
-        "Grok 4.20 0309",
-        "Xiaomi MiMo V2 Pro",
-        "Xiaomi MiMo V2.5 Pro",
-        "Xiaomi MiMo V2.6 Pro"
+        "Grok 4.20 0309"
       ],
       "stats": {
         "matchups": {
           "name": "Matchups",
+          "unit": "count"
+        },
+        "pricedDebates": {
+          "name": "Debates with complete cost data",
+          "unit": "count"
+        },
+        "ratedDebates": {
+          "name": "Rated debates in the cost table",
           "unit": "count"
         }
       }
