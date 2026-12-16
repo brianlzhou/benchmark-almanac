@@ -1,6 +1,7 @@
 // Loads data/ once per build, checks every cross-reference, and derives the summaries pages use.
 // A broken reference (a card naming a model that is not in models.json) fails the build.
 
+import { eligibleRuns } from './score-eligibility.ts';
 import { boardKindOf, daysSinceRead } from './board-updates.ts';
 import { fixedSource, namedSource } from './fixed-sources.ts';
 import { citationsByBenchmark, type CardCitation } from './card-citations.ts';
@@ -279,7 +280,7 @@ function withInterval(value: number, metrics: Record<string, number> | null | un
 }
 
 /** Every run on the official boards that resolves to a model we track, before the split into models and systems. */
-const boardRuns: Score[] = lb.rows.map(([benchmark, model, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
+const { ranked: boardRuns, parts: trackedParts } = eligibleRuns(lb.rows.map(([benchmark, model, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
   const info = withInterval(value, metrics, rowInfo);
   const system = systemOf(benchmark, model, harness, info);
   const board = lb.boards[benchmark];
@@ -301,7 +302,7 @@ const boardRuns: Score[] = lb.rows.map(([benchmark, model, setting, harness, val
     ...(prod ? { product: prod.id, productRunDate: prodObs?.approx ? null : (prodObs?.date ?? null) } : {}),
     source: 'leaderboard' as const,
   };
-});
+}));
 
 /** Official leaderboard scores of models on their own: these count toward leaders, reigns and lab credit. */
 export const leaderboardScores: Score[] = boardRuns.filter((s) => !isIsolatedEntry(s.benchmark, s.model, s.harness, s.info));
@@ -322,7 +323,7 @@ export function entryLabel(s: Pick<Score, 'model' | 'name' | 'system' | 'info'>)
  * Entries on official leaderboards that are not in data/models.json, under the board's own name. Pages show them
  * on their benchmark's board. They never count toward leaders, reigns or lab credit.
  */
-export const unlistedScores: Score[] = (lb.others ?? []).map(([benchmark, name, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
+const { ranked: unlistedScores, parts: namedParts } = eligibleRuns((lb.others ?? []).map(([benchmark, name, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
   const info = withInterval(value, metrics, rowInfo);
   const board = lb.boards[benchmark];
   const system = dedicatedHarnessSystem(benchById.get(benchmark), harness, [name]);
@@ -345,7 +346,11 @@ export const unlistedScores: Score[] = (lb.others ?? []).map(([benchmark, name, 
     ...(prod ? { product: prod.id, productRunDate: prodObs?.approx ? null : (prodObs?.date ?? null) } : {}),
     source: 'leaderboard' as const,
   };
-});
+}));
+export { unlistedScores };
+
+/** Runs that can appear only in the separate measure comparisons. */
+export const partOnlyScores = [...trackedParts, ...namedParts];
 
 /** Every official leaderboard run that evaluates a canonical hosted AI product (from both matched and unlisted rows). */
 export const productScores: Score[] = [...boardRuns, ...unlistedScores].filter((s) => !!s.product);

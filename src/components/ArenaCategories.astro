@@ -52,7 +52,11 @@ const leads = new Map<string, CatView[]>();
 for (const v of ranked) leads.set(v.board[0].model, [...(leads.get(v.board[0].model) ?? []), v]);
 const byLead = [...leads].sort((a, b) => b[1].length - a[1].length);
 const [top, topVs] = byLead[0] ?? [];
-const finding = !top
+const ranksOf = (v: CatView) => (v as Partial<PartView>).ranks;
+const shared = (v: CatView) => ranksOf(v)?.filter(rank => rank === 1).length ?? 1;
+const finding = ranked.some(v => shared(v) > 1)
+  ? 'Models with the same score share a rank.'
+  : !top
   ? ''
   : leads.size === 1
     ? `${nameOf(top)} leads ${ranked.length === 1 ? 'it' : ranked.length === 2 ? 'both' : 'every one of them'}.`
@@ -80,10 +84,15 @@ const METHOD_PHRASE: Record<string, string> = { factuality: 'with factuality wei
 const ARROWS = 'Arrows show how far a model moved from its overall rank among the models we track.';
 // The rows past the top ten wait behind "Show all", since Text alone has about 9,000 of them. Each model's name
 // and mark is rendered once, in a template the script copies from, so the added rows look like the first ten. A
-// row is [the model's place in that template, score as shown, overall rank or 0].
+// row holds the model in that template, score, overall rank or 0, then a shared rank if applicable.
 const restModels = [...new Set(views.flatMap((v) => v.board.slice(TOP).map((x) => x.model)))];
 const at = new Map(restModels.map((id, i) => [id, i]));
-const rest = (v: CatView) => JSON.stringify(v.board.slice(TOP).map((x) => [at.get(x.model), fmt(x.value, unitOf(v)), overallRank.get(x.model) ?? 0])).replace(/</g, '\\u003c');
+const rest = (v: CatView) => JSON.stringify(v.board.slice(TOP).map((x, i) => {
+  const row = [at.get(x.model), fmt(x.value, unitOf(v)), overallRank.get(x.model) ?? 0];
+  const rank = ranksOf(v)?.[TOP + i];
+  if (rank) row.push(rank);
+  return row;
+})).replace(/</g, '\\u003c');
 ---
 
 <section class="views cats" data-cats>
@@ -137,12 +146,14 @@ const rest = (v: CatView) => JSON.stringify(v.board.slice(TOP).map((x) => [at.ge
               {groups.length > 1 && groupName(g) && <h3>{groupName(g)}</h3>}
               {vs.map((v) => {
                 const lead = modelById.get(v.board[0].model);
+                const leaders = shared(v);
                 return (
                   <button type="button" data-cat={v.key} aria-pressed={v.key === first ? 'true' : 'false'}>
                     <span class="cn">{v.name}</span>
                     <span class="cw">
-                      <LabMark lab={lead?.lab} size={13} />
-                      <span>{lead?.name ?? v.board[0].model}</span>
+                      {leaders > 1 ? <span>{leaders} tied for first</span> : (
+                        <><LabMark lab={lead?.lab} size={13} /><span>{lead?.name ?? v.board[0].model}</span></>
+                      )}
                     </span>
                   </button>
                 );
@@ -164,10 +175,11 @@ const rest = (v: CatView) => JSON.stringify(v.board.slice(TOP).map((x) => [at.ge
             <ol>
               {v.board.slice(0, TOP).map((x, i) => {
                 const was = overallRank.get(x.model);
-                const move = was ? was - (i + 1) : 0;
+                const rank = ranksOf(v)?.[i] ?? i + 1;
+                const move = was ? was - rank : 0;
                 return (
                   <li>
-                    <span class="rk num">{i + 1}</span>
+                    <span class="rk num">{rank}</span>
                     <ModelName id={x.model} size={15} />
                     <span class:list={['mv', 'num', { up: move > 0, down: move < 0 }]} title={was ? `Number ${was} overall` : parts ? 'No overall score' : 'No overall rating'}>
                       {move > 0 ? `↑${move}` : move < 0 ? `↓${-move}` : ''}
@@ -211,11 +223,11 @@ const rest = (v: CatView) => JSON.stringify(v.board.slice(TOP).map((x) => [at.ge
           const view = btn.closest<HTMLElement>('[data-cat-view]')!;
           const ol = view.querySelector('ol')!;
           const proto = ol.querySelector('li')!;
-          const rows = JSON.parse(view.querySelector('[data-cat-rest]')!.textContent!) as [number, string, number][];
+          const rows = JSON.parse(view.querySelector('[data-cat-rest]')!.textContent!) as [number, string, number, number?][];
           const start = ol.children.length;
           const frag = document.createDocumentFragment();
-          rows.forEach(([m, score, was], i) => {
-            const rank = start + i + 1;
+          rows.forEach(([m, score, was, sharedRank], i) => {
+            const rank = sharedRank ?? start + i + 1;
             const li = proto.cloneNode(true) as HTMLElement;
             li.querySelector('.rk')!.textContent = String(rank);
             const mark = marks[m];
@@ -225,7 +237,7 @@ const rest = (v: CatView) => JSON.stringify(v.board.slice(TOP).map((x) => [at.ge
             mv.textContent = move > 0 ? `↑${move}` : move < 0 ? `↓${-move}` : '';
             mv.classList.toggle('up', move > 0);
             mv.classList.toggle('down', move < 0);
-            mv.title = was ? `Number ${was} overall` : 'No overall rating';
+            mv.title = was ? `Number ${was} overall` : sharedRank ? 'No overall score' : 'No overall rating';
             li.querySelector('.v')!.textContent = score;
             frag.append(li);
           });

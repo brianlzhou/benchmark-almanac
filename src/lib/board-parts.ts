@@ -2,11 +2,14 @@
 // difficulty level or a user group. The board's importer names them (`parts` in scripts/leaderboards/types.ts), and
 // each row keeps its part scores in `metrics` under those keys. The benchmark page ranks models on each part in the
 // same switch as Arena's categories (src/components/ArenaCategories.astro).
-import { LEADERBOARDS, leaderboardScores, benchById } from './data.ts';
+import { openBookPart, openBookRun, sharedRanks, type PartOnly } from './score-eligibility.ts';
+import { LEADERBOARDS, leaderboardScores, partOnlyScores, benchById } from './data.ts';
 import type { Score } from './types.ts';
 import type { CatView } from './arena-categories.ts';
 
 export interface PartView extends CatView {
+  /** Competition ranks for parts where a shared result must show one position. */
+  ranks?: number[];
   /** One sentence on what the part holds, from the importer. */
   note?: string;
   /** The part's unit, when it isn't the benchmark's. */
@@ -24,22 +27,28 @@ export function boardParts(id: string, better: 'higher' | 'lower' = 'higher'): P
   const parts = LEADERBOARDS[id]?.parts ?? {};
   const cols = LEADERBOARDS[id]?.measures ?? {};
   if (!Object.keys(parts).length && !Object.keys(cols).length) return [];
-  const rows = leaderboardScores.filter((x) => x.benchmark === id && x.metrics);
+  const rows: (Score | PartOnly)[] = leaderboardScores.filter((x) => x.benchmark === id && x.metrics);
+  for (const s of partOnlyScores) if (s.benchmark === id && s.model && !s.system) rows.push(s);
   const groups = [...new Set(Object.values(parts).map((p) => p.group ?? ''))];
   const views: PartView[] = [];
   for (const [key, p] of Object.entries(parts)) {
     const dir = p.better ?? better;
+    const open = openBookPart(id, key);
     // each model's best score on the part, across its runs, as the overall board keeps each model's best run
     const best = new Map<string, Score>();
     for (const x of rows) {
       const v = x.metrics![key];
       if (!Number.isFinite(v)) continue;
       const had = best.get(x.model);
-      if (!had || (dir === 'lower' ? v < had.value : v > had.value)) best.set(x.model, { ...x, value: v });
+      if (!had || (dir === 'lower' ? v < had.value : v > had.value)) {
+        const run = open ? openBookRun(x) : x;
+        if (run) best.set(x.model, { ...run, value: v });
+      }
     }
     if (best.size < 3) continue;
     const board = [...best.values()].sort((a, b) => (dir === 'lower' ? a.value - b.value : b.value - a.value));
-    views.push({ key, name: p.name, group: p.group ?? '', note: p.note, unit: p.unit, better: dir, board, kind: 'part' });
+    const ranks = open ? sharedRanks(board.map(x => x.value)) : undefined;
+    views.push({ key, name: p.name, group: p.group ?? '', note: p.note, unit: p.unit, better: dir, board, kind: 'part', ranks });
   }
   // the board's columns for the benchmark's other measures, such as a partial-credit score beside a pass rate
   const measures = benchById.get(id)?.measures ?? [];
