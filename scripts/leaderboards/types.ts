@@ -1,6 +1,8 @@
 // An importer for one benchmark's official leaderboard: the board its makers publish.
 // Each file in scripts/leaderboards/ (except this one) default-exports a Leaderboard.
 
+import type { MeasureTables } from '../../src/lib/measure-tables.ts';
+
 export interface LeaderboardRow {
   /** The model as the board names it. The sync script maps it to data/models.json. */
   model: string;
@@ -199,6 +201,11 @@ export interface Leaderboard {
    * stored rows when the capture is no newer than they are.
    */
   archived?: { date: string; url: string };
+  /** Other benchmarks' separate, unranked results from the same successful read. */
+  fetchWithTables?(resolve: (name: string) => string | undefined, retrieved: string): Promise<{
+    rows: LeaderboardRow[];
+    tables: MeasureTables;
+  }>;
   fetch(): Promise<LeaderboardRow[]>;
 }
 /** One part of a benchmark that a board scores on its own. */

@@ -7,6 +7,7 @@
 // (as of 2026-11-01) and checked against the data, since the section definitions live in compiled code.
 // The model id carries the reasoning effort ("gemini-4-argon-high"), which is passed as the setting.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { caisExamTables } from '../lib/boards/cais-exams.ts';
 import { fetchText } from '../lib/util.ts';
 
 export const CAIS_PAGE = 'https://dashboard.safe.ai/';
@@ -18,6 +19,7 @@ export interface CaisModel {
   id: string;
   provider: string;
   scores: Record<string, number | null>;
+  scoreNotes?: Record<string, string>;
   model_size?: string;
   isTextOnlyModel?: boolean;
   releaseDate?: string;
@@ -64,7 +66,10 @@ const EFFORT = /-(minimal|low|medium|high|xhigh|max)$/;
  * rounded to one decimal, as the dashboard table shows it.
  */
 export async function caisIndexRows(datasets: string[], flip: string[] = [], skip?: (m: CaisModel) => boolean, keepParts = false): Promise<LeaderboardRow[]> {
-  const models = await caisModels();
+  return indexRows(await caisModels(), datasets, flip, skip, keepParts);
+}
+
+function indexRows(models: CaisModel[], datasets: string[], flip: string[], skip: ((m: CaisModel) => boolean) | undefined, keepParts: boolean) {
   const known = new Set(models.flatMap((m) => Object.keys(m.scores)));
   const missing = datasets.filter((d) => !known.has(d));
   if (missing.length) throw new Error(`dataset ids not in the data: ${missing.join(', ')}`);
@@ -93,5 +98,12 @@ const board: Leaderboard = {
   terms: CAIS_TERMS,
   aliases: CAIS_ALIASES,
   fetch: () => caisIndexRows(['hle', 'textquests'], [], undefined, true),
+  async fetchWithTables(resolve, retrieved) {
+    const models = await caisModels();
+    return {
+      rows: indexRows(models, ['hle', 'textquests'], [], undefined, true),
+      tables: caisExamTables(models, resolve, retrieved),
+    };
+  },
 };
 export default board;

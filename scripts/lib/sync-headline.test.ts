@@ -14,6 +14,8 @@ function fixture(t: TestContext) {
   copy('package.json');
   copy('scripts/sync-leaderboards.ts');
   copy('src/lib/source-pauses.ts');
+  copy('src/lib/measure-tables.ts');
+  copy('scripts/lib/board-tables.ts');
   for (const name of ['util', 'scores', 'models', 'local-boards', 'not-models', 'feed-fields', 'html', 'score-precision']) {
     copy('scripts/lib/' + name + '.ts');
   }
@@ -112,4 +114,38 @@ test('only an exact replay of both row sets clears a pinned capture failure', (t
     assert.deepEqual(replay('restored', 0), board);
     assert.deepEqual(read('rows/f'), shard);
   }
+});
+
+test('one capture refreshes the index and separate tables together, and a failed read replaces neither', (t) => {
+  const { root, put, read } = fixture(t);
+  const table = {
+    key: 'scores', title: 'Separate results', condition: 'Setting A',
+    locator: 'Dashboard', source: 'https://example.org/', retrieved: '2026-01-02',
+    columns: [{ name: 'Accuracy', unit: '%', better: 'higher', kind: 'score', definition: 'Correct answers' }],
+    rows: [{ label: 'Example', values: [3] }],
+  };
+  put('data/measure-tables.json', JSON.stringify({ fixed: [table] }, null, 2));
+  put('scripts/leaderboards/dynamic.ts', `export default {
+    benchmark: 'dynamic',
+    async fetch() { throw new Error('a second read would use a different snapshot'); },
+    async fetchWithTables() {
+      const value = Number(process.env.TEST_VALUE);
+      const table = ${JSON.stringify(table)};
+      table.rows[0].values = [value];
+      return { rows: [{ model: 'Example', score: value / 2 }], tables: { fixed: [table] } };
+    }
+  };`);
+  function run(value: number, ...args: string[]) {
+    const result = spawnSync(process.execPath, ['scripts/sync-leaderboards.ts', '--only', 'dynamic', ...args], {
+      cwd: root, env: { ...process.env, TEST_VALUE: String(value) }, encoding: 'utf8',
+    });
+    assert.equal(result.status, value > 100 ? 1 : 0, result.stdout + result.stderr);
+    const saved = JSON.parse(readFileSync(join(root, 'data/measure-tables.json'), 'utf8'));
+    assert.equal(!!read('leaderboards').boards.dynamic.failed, value > 100);
+    return [read('rows/d').rows[0][4], saved.fixed[0].rows[0].values[0]];
+  }
+  assert.deepEqual(run(8), [4, 8]);
+  assert.deepEqual(run(12, '--dry'), [4, 8]);
+  assert.deepEqual(run(112), [4, 8]);
+  assert.deepEqual(run(12), [6, 12]);
 });
