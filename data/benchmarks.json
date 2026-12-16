@@ -26893,6 +26893,33 @@
     "added": "2026-11-08"
   },
   {
+    "id": "annealbench",
+    "name": "AnnealBench",
+    "category": "audio-video",
+    "subcategory": "video-captioning",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models describe each hand’s actions over time in 49 first-person video clips. A vision-language judge compares each timeline with the visible actions.",
+    "org": "DexGEM Lab, Shanghai Jiao Tong University and Tongji University",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24835",
+      "site": "https://anneal.dex-gem.com/"
+    },
+    "access": "private",
+    "note": "MiniMax-M3 scores eight dimensions. The authors report totals out of 100. They plan to release the scorer without the proprietary reference videos.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Weighted timeline score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24835",
+      "https://anneal.dex-gem.com/"
+    ],
+    "added": "2026-12-16"
+  },
+  {
     "id": "anomalyxl",
     "name": "AnomalyXL",
     "aliases": [
@@ -240964,6 +240991,31 @@
     "added": "2026-11-19"
   },
   {
+    "id": "navmoments",
+    "name": "NavMoments",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models draw paths, judge obstacles and follow a plan using views from a walk. Six tasks compare 6,245 questions on recorded footage with 4,158 in simulation.",
+    "org": "Amazon, New York University and Staer AB",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25045"
+    },
+    "access": "unknown",
+    "note": "Table 4 gives the six-task mean on real footage for 16 settings. Table S12 reports task scores for 36 settings. The authors plan to release the questions and scoring code.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Real footage mean",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25045"
+    ],
+    "added": "2026-12-16"
+  },
+  {
     "id": "navsim",
     "name": "NAVSIM",
     "category": "robotics-embodied",
@@ -257012,6 +257064,38 @@
       "https://huggingface.co/datasets/kabesaml/mus-benchmark-dataset/raw/e951cf546cf9043301b7bb35e5b847a82b25ab32/README.md"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "orderbench",
+    "name": "OrderBench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models order frames, estimate event progress or predict the next frame. The benchmark contains 2,000 everyday sequences and 2,000 robot sequences.",
+    "org": "Central South University, National University of Singapore, North University of China and Nanjing University of Science and Technology",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24283",
+      "site": "https://csu-jpg.github.io/orderbench.github.io/",
+      "repo": "https://github.com/CSU-JPG/OrderBench",
+      "dataset": "https://huggingface.co/datasets/CSU-JPG/OrderBench",
+      "leaderboard": "https://csu-jpg.github.io/orderbench.github.io/#results"
+    },
+    "access": "public",
+    "note": "The authors score each domain and task separately. The prediction experiment uses 300 sequences. The authors limit use of the processed frames and annotations to noncommercial research.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Exact ordering accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24283",
+      "https://csu-jpg.github.io/orderbench.github.io/",
+      "https://github.com/CSU-JPG/OrderBench",
+      "https://huggingface.co/datasets/CSU-JPG/OrderBench"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "ordered-commongen",
@@ -294170,6 +294254,38 @@
       "https://latent.space/p/ainews-lilian-weng-summarizes-35/"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "roborsibench",
+    "name": "RoboRSIBench",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Two agents practice robot tasks in three simulated workplaces. The exam tests whether earlier practice helps them finish 15 new tasks.",
+    "org": "Shanghai Jiao Tong University, Zhejiang University, National University of Singapore, Shenzhen University, University of North Carolina at Chapel Hill and Shanghai AI Laboratory",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25122",
+      "site": "https://scalelab-evolve.github.io/roborsibench.github.io/",
+      "leaderboard": "https://scalelab-evolve.github.io/roborsibench.github.io/leaderboard.html"
+    },
+    "access": "unknown",
+    "note": "The live board and paper disagree on two success rates. On December 16, 2026, Supermarket B2 showed 20% for EmbodiedEvo after direct practice. Table 8 reports 80%. Supermarket C1 showed 60% for RPent after transfer. Table 9 reports 80%.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Mean progress",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25122",
+      "https://scalelab-evolve.github.io/roborsibench.github.io/",
+      "https://scalelab-evolve.github.io/roborsibench.github.io/leaderboard.html"
+    ],
+    "added": "2026-12-16",
+    "envId": "roborsibench",
+    "gymScope": "eval-split",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "roboshadow",
@@ -347795,6 +347911,38 @@
       "https://github.com/google-research-datasets/ToTTo"
     ],
     "added": "2026-11-29"
+  },
+  {
+    "id": "touch-in-the-loop",
+    "name": "Touch in the Loop",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "A real robot uses vision and touch for eight tasks, including gear assembly and cucumber peeling. Each method gets 20 trials per task.",
+    "org": "Beihang University, National University of Singapore, TARS Robotics, Fudan University and Institute of Automation, Chinese Academy of Sciences",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.13532",
+      "site": "https://bl9cksheep.github.io/touch-in-the-loop/",
+      "repo": "https://github.com/bl9cksheep/touch-in-the-loop-code",
+      "dataset": "https://huggingface.co/datasets/bl9cksheep/TouchAtlas",
+      "leaderboard": "https://bl9cksheep.github.io/touch-in-the-loop/#results"
+    },
+    "access": "unknown",
+    "note": "The evaluation uses an xArm7 robot. TouchAtlas contains demonstrations for 105 tasks. The dataset requires acceptance of the publisher’s conditions. The eight-task comparison reports separate training settings for TouchCompass.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Mean task score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.13532",
+      "https://bl9cksheep.github.io/touch-in-the-loop/",
+      "https://github.com/bl9cksheep/touch-in-the-loop-code",
+      "https://huggingface.co/datasets/bl9cksheep/TouchAtlas"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "touchstone",
