@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { rematchedParticipants } from './lib/models.ts';
 import { newPosts, rowKey, snapshot, updateLedger, type Ledger } from './first-seen.ts';
 
 type Scores = Parameters<typeof snapshot>[0];
@@ -321,4 +322,60 @@ test('WebBench product and agent annotations keep dated measurements on the same
     next[column] = value;
     assert.deepEqual(newPosts(start, snap(next, named), new Set()).rows, [key(changed)]);
   }
+});
+
+test('a blend keeps the same participants in order when its primary model resolves', () => {
+  const id = 'rsigames-playbench', setting = 'Frozen rules · Gemini 4 Hydrogen plays';
+  const player = 'gemini-4-hydrogen', learner = 'minimax-m4';
+  const models = [{ id: learner, name: 'MiniMax M4', released: '2026-12-03' }, { id: player, name: 'Gemini 4 Hydrogen' }, { id: 'other', name: 'Other' }];
+  const details = { models: [learner, player], trials: 3 };
+  const a: Row = [id, 'MiniMax M4', setting, null, 18.62, null, null, null, { difference: 12.27 },
+    { ...details, models: ['~MiniMax M4', player] }];
+  const b: Row = [id, learner, setting, null, 18.62, '2026-12-03', null, null, { difference: 12.27 }, details];
+  const src = { url: 'https://arxiv.org/html/2612.17023#S7.T9', feed: 'https://arxiv.org/html/2612.17023' };
+  const start = view([], [a], src, models);
+  const end = view([b], [], src, models);
+  const state = ledger([id, '~MiniMax M4', setting, null, first]);
+  assert.deepEqual(updateLedger(state, start, end, day).rows, []);
+  assert.deepEqual(state.rows.at(-1), [id, learner, setting, null, first]);
+  updateLedger(state, start, end, '2026-12-16');
+  assert.equal(state.rows.length, 2);
+  const empty = ledger();
+  updateLedger(empty, start, end, day);
+  assert.deepEqual(empty, ledger());
+
+  const changed = (i: number, value: unknown): Row => {
+    const row = structuredClone(b);
+    row[i] = value;
+    return row;
+  };
+  const dated = structuredClone(a);
+  dated[5] = first;
+  const withRun = view([], [dated], src, models);
+  assert.deepEqual(posts(withRun, view([changed(9, { ...details, run: first })], [], src, models)), []);
+  assert.deepEqual(posts(withRun, end), [key(b)]);
+  const variants = [
+    changed(2, 'different setting'), changed(3, 'another harness'), changed(4, 18.63), changed(5, first),
+    changed(6, 0.1), changed(7, 100), changed(8, { difference: 12 }),
+    changed(9, { ...details, trials: 4 }), changed(9, { ...details, run: first }),
+    ...[[player, learner], [learner, 'other'], [learner, learner], [learner, player, 'other'],
+      ['~MiniMax M4', player], [learner]].map(models => changed(9, { ...details, models })),
+  ];
+  for (const row of variants) assert.deepEqual(posts(start, view([row], [], src, models)), [key(row)]);
+  for (const facts of [{ ...src, url: 'another' }, { ...src, feed: 'another' }])
+    assert.deepEqual(posts(start, view([b], [], facts, models)), [key(b)]);
+  const ambiguous = [...models, { id: 'duplicate', name: 'MiniMax M4' }];
+  assert.deepEqual(posts(start, view([b], [], src, ambiguous)), [key(b)]);
+  assert.deepEqual(posts(view([], [a, a], src, models), end), [key(b)]);
+  assert.deepEqual(posts(start, view([b, b], [], src, models)), [key(b)]);
+});
+
+test('a stored participant rematch preserves order and requires distinct catalog members', () => {
+  const ids = new Set(['learner', 'player']);
+  const rematch = (list: string[]) => rematchedParticipants(list, 'Learner', 'learner', ids);
+  assert.deepEqual(rematch(['~Learner', 'player']), ['learner', 'player']);
+  assert.deepEqual(rematch(['player', '~Learner']), ['player', 'learner']);
+  for (const list of [['~Learner'], ['~Learner', 'learner'], ['~Learner', '~Learner'],
+    ['~Learner', '~Player'], ['~Learner', 'unknown'], ['~Learner preview', 'player']])
+    assert.equal(rematch(list), undefined);
 });
