@@ -4,6 +4,8 @@ import { pausedBoard, pausedURL } from '../../src/lib/source-pauses.ts';
 import { fetchBytes, fetchJson, fetchText } from './util.ts';
 import docvqa from '../leaderboards/docvqa.ts';
 import robocolosseum from '../leaderboards/robocolosseum.ts';
+import discriminators from '../leaderboards/nist-genai-2024-t2t-discriminators.ts';
+import generators from '../leaderboards/nist-genai-2024-t2t-generators.ts';
 import mana from '../leaderboards/mana-rp-bench.ts';
 import dude from '../leaderboards/dude.ts';
 import archive from '../leaderboards/icdar-maptext-2024.ts';
@@ -39,6 +41,22 @@ test('Mana RP Bench retains its snapshot without a new request', async (t) => {
   assert.ok(!pausedURL('https://notmana.land/'));
   await assert.rejects(mana.fetch(), /paused/);
   await assert.rejects(makeReader('test', new AbortController().signal).text(mana.url), /paused/);
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('both NIST GenAI dashboards pause without affecting the report or other NIST sites', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  for (const board of [discriminators, generators]) {
+    assert.ok(pausedBoard(board));
+    assert.ok(pausedURL(board.feed));
+    await assert.rejects(board.fetch(), /paused/);
+    await assert.rejects(reader.text(board.url), /paused/);
+  }
+  assert.ok(pausedURL('https://MIGAnalytics.NIST.gov.:443/content/'));
+  assert.ok(!pausedURL('https://miganalytics.nist.gov.example.org/'));
+  assert.ok(!pausedURL('https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.700-1.pdf'));
+  assert.ok(!pausedURL('https://ai-challenges.nist.gov/'));
   assert.equal(net.mock.callCount(), 0);
 });
 

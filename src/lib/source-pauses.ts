@@ -8,6 +8,8 @@ export function pausedHost(host: string): boolean {
   // Cekura licenses benchmark results under CC BY 4.0. Its service terms
   // separately restrict automated collection (https://www.cekura.ai/terms-of-service, §§3, 7).
   if (h === 'cekura.ai' || h.endsWith('.cekura.ai')) return true;
+  // The GenAI dashboards share a host that excludes all crawlers (robots.txt, 2026-12-16).
+  if (h === 'miganalytics.nist.gov') return true;
   // RRC /robots.txt disallows / for our reader (checked 2026-12-15).
   if (h === 'rrc.cvc.uab.es') return true;
   // The TTS readers resolve this one Supabase project from the site’s assets.
