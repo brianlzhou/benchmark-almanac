@@ -66,7 +66,7 @@ import { isKaggleCompetitionBoard } from '../../lib/product-analytics.ts';
 import { resolveSiteEntityHref } from '../../lib/entity-marks-runtime.ts';
 import { isDedicatedHarnessEval, isProductOnlyEval } from '../../lib/eval-kind.ts';
 import { gymForBenchmark } from '../../lib/gyms.ts';
-import { launchOf, compact } from '../../lib/traction.ts';
+import { launchOf, compact, benchmarksPerPost } from '../../lib/traction.ts';
 import { claimsForBenchmark, claimStats } from '../../lib/claims.ts';
 import type { ChangeKind } from '../../lib/types.ts';
 import { SITE_NAME, CATALOG_ID } from '../../lib/site.ts';
@@ -94,6 +94,7 @@ const measureSection = launchRows.some(({ result }) => result.measure && result.
   ? '#launch-results'
   : docRows.some(({ result }) => result.measure && result.score !== null) ? '#document-results' : undefined;
 const launch = launchOf(b.id);
+const postBenchmarks = launch ? benchmarksPerPost(launch) : 0;
 const epochReview = epochReviewOf(b.id);
 const harnessEval = harnessEvalById(b.id);
 const referenceHarness = b.referenceHarness && harnessById.get(b.referenceHarness.id);
@@ -673,6 +674,7 @@ const cite = {
                 <dt>Announced on X</dt>
                 <dd>
                   <a class="mk" href={launch.url} title={`${launch.author} on X, ${humanDate(launch.posted)}. Counts read ${humanDate(launch.read)}.`}>{launch.views !== null ? `${compact(launch.views)} views` : `${compact(launch.likes!)} likes`}</a>{launch.views !== null && launch.likes !== null && <span class="muted">, {compact(launch.likes)} likes</span>}
+                  {postBenchmarks > 1 && <span class="muted"> · {postBenchmarks} benchmarks link to this post</span>}
                 </dd>
               </div>
             )}
