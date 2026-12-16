@@ -25497,6 +25497,33 @@
     "added": "2026-11-20"
   },
   {
+    "id": "ams-layoutbench",
+    "name": "AMS-LayoutBench",
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents turn 18 analog and mixed-signal circuits into chip layouts. The verifier checks wiring, geometry and electrical behavior as device properties vary.",
+    "org": "Pipeline Lab, University of Hong Kong and Chinese University of Hong Kong",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24915"
+    },
+    "access": "unknown",
+    "note": "The authors give each model three ten-hour attempts per circuit in Codex CLI 0.164.0. Only the verifier can run the final tests. The paper links the original circuits.",
+    "better": "higher",
+    "unit": "score",
+    "metric": "Mean reward",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24915"
+    ],
+    "added": "2026-12-16",
+    "envId": "harbor",
+    "gymScope": "built-on"
+  },
+  {
     "id": "amsbench",
     "name": "AMSbench",
     "category": "engineering-design",
@@ -90999,6 +91026,36 @@
       "https://raw.githubusercontent.com/exmergo/dex/main/benchmarks/data-eng-bench/experiments/2026-08-10__22-19-47__dex_claude_sonnet_5/results.tsv"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "dataambigbench",
+    "name": "DataAmbigBench",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models answer 1,600 ambiguous questions about tables and documents. The test checks whether they identify missing details and answer each plausible interpretation.",
+    "org": "University of Hawaii and Runergy Alabama",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24662",
+      "repo": "https://github.com/Ruyu-Li/DataAmbigBench"
+    },
+    "access": "public",
+    "note": "The authors score eight subsets separately. Six models cover all eight in the project files. The current DeepSeek-V4-Flash results cover NYC311 only. The earlier edition used NASA POWER in its place.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Accuracy by task",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24662",
+      "https://github.com/Ruyu-Li/DataAmbigBench",
+      "https://raw.githubusercontent.com/Ruyu-Li/DataAmbigBench/main/README.md",
+      "https://raw.githubusercontent.com/Ruyu-Li/DataAmbigBench/main/ICDE2027/results/README.md",
+      "https://raw.githubusercontent.com/Ruyu-Li/DataAmbigBench/e893c1efd19067ec8871c2a3becebd0e672282e7/ICDE2027/results/main/main_evaluation_icde2027.csv"
+    ],
+    "added": "2026-12-16"
   },
   {
     "id": "dataanalyticsbench-plotly",
@@ -265160,7 +265217,79 @@
     "evidence": [
       "https://arxiv.org/abs/2504.14225"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "family": "personamem",
+    "version": "1",
+    "successor": "personamem-v2"
+  },
+  {
+    "id": "personamem-v2",
+    "name": "PersonaMem-v2",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-multi-turn",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models infer personal preferences from simulated chat histories. The test has 5,000 questions in multiple-choice and open-ended formats.",
+    "org": "University of Pennsylvania, MIT, University of Washington, UC Santa Barbara, Meta, University of Southern California, UNC Chapel Hill and Microsoft",
+    "released": "2025-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2512.06688",
+      "repo": "https://github.com/bowen-upenn/PersonaMem-v2",
+      "dataset": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2"
+    },
+    "access": "public",
+    "note": "The authors evaluate histories of 32,000 and 128,000 tokens separately. Three GPT-5-Chat judges grade open-ended answers. Each multiple-choice question has one correct option.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Accuracy by format",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2512.06688",
+      "https://github.com/bowen-upenn/PersonaMem-v2",
+      "https://raw.githubusercontent.com/bowen-upenn/PersonaMem-v2/main/README.md",
+      "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v2"
+    ],
+    "added": "2026-12-16",
+    "family": "personamem",
+    "version": "2",
+    "successor": "personamem-v3"
+  },
+  {
+    "id": "personamem-v3",
+    "name": "PersonaMem-v3",
+    "category": "long-context",
+    "subcategory": "long-learning",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents use earlier activity across six apps to answer questions, rank recommendations and act on a user’s behalf. Some tasks reward staying silent.",
+    "org": "University of Pennsylvania, Meta Recommendation Systems and MIT",
+    "released": "2026-07-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.21381",
+      "repo": "https://github.com/bowen-upenn/PersonaMem-v3",
+      "dataset": "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v3"
+    },
+    "access": "public",
+    "note": "The October 7 revision reports eight configurations. Coding agents search files that stop at the query time. The authors use NDCG@5 for recommendation and a model judge for other tasks.",
+    "better": "higher",
+    "unit": "%",
+    "metric": "Overall accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2608.21381v2",
+      "https://arxiv.org/html/2608.21381",
+      "https://github.com/bowen-upenn/PersonaMem-v3",
+      "https://huggingface.co/datasets/bowen-upenn/PersonaMem-v3",
+      "https://raw.githubusercontent.com/bowen-upenn/PersonaMem-v3/main/README.md",
+      "https://raw.githubusercontent.com/bowen-upenn/PersonaMem-v3/ad80a3b1b322129fb0585ead33b129a87bb4e387/evaluation/memory_builder.py"
+    ],
+    "added": "2026-12-16",
+    "envId": "personamem-v3",
+    "gymScope": "eval-split",
+    "family": "personamem",
+    "version": "3"
   },
   {
     "id": "personarobotbench",
