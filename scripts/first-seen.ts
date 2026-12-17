@@ -77,7 +77,7 @@ function keysOf(s: Scores) {
     const k = rowKey(r[0], entry, r[2], r[3]);
     // Duplicate keys have no unique predecessor. The unlisted row stores the run date in its date column.
     const facts = entry.startsWith('~') ? { ...info, run: r[5] as string | undefined } : info;
-    if (r[0] === 'anpi-v3' || r[0] === 'robomme' || correctedBoards.has(r[0])) annotated.set(k, r);
+    if (r[0] === 'anpi-v3' || r[0] === 'robomme' || r[0] === 'dutch-model-benchmark' || correctedBoards.has(r[0])) annotated.set(k, r);
     if (k === researchKey) researchRows.push(r);
     if (r[0] === 'webdev-arena') webDevRows.push(r);
     if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
@@ -645,6 +645,24 @@ function rematches(prev: Snapshot, cur: Snapshot) {
   return moved;
 }
 
+// These four results were already in the authors' November 2023 table.
+// https://github.com/wietsedv/dumbench/blob/9c37a7d3ab00bf4c60707eb0f1a4d76917989bb6/src/table.json
+// Limit this to the change from the paper to that feed. Later posts and returns count as usual.
+const dutch = 'dutch-model-benchmark';
+const dutchArchive = new Map([
+  [rowKey(dutch, '~RobBERT 2023 base', null, null), 4.5],
+  [rowKey(dutch, '~RobBERT 2023 large', null, null), 18.6],
+  [rowKey(dutch, '~Tik-to-Tok base', null, null), 5.7],
+  [rowKey(dutch, '~Tik-to-Tok large', null, null), 12.3],
+]);
+function oldDutchResult(prev: Snapshot, cur: Snapshot, key: string) {
+  if (!dutchArchive.has(key) || !cur.entries.get(key) ||
+      prev.boards[dutch]?.feed !== 'https://aclanthology.org/2023.emnlp-main.447.pdf' ||
+      cur.boards[dutch]?.feed !== 'https://raw.githubusercontent.com/wietsedv/dumbench/main/src/table.json') return false;
+  const row = cur.annotated.get(key);
+  return row && row[4] === dutchArchive.get(key) && row[5] == null && row[9] == null;
+}
+
 // The December 17 reader groups three CAP task files into one policy. There
 // is no unique earlier key for the combined entry, so never copy a task's date.
 const capKey = rowKey('molmospaces', '~CAP', 'VLM Gemini-ER', null);
@@ -676,6 +694,7 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
   for (const k of cur.entries.keys()) {
     if (prev.entries.has(k) || known.has(k) || moved.has(k)) continue;
     if (k === capKey && regroupedCAP(prev, cur)) continue;
+    if (oldDutchResult(prev, cur, k)) continue;
     const [b, entry] = k.split('\t');
     if (!Object.hasOwn(prev.boards, b)) continue;
     // Kaggle masks withdrawn identities on the closed Feedback Prize board.
