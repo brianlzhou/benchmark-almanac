@@ -622429,6 +622429,25 @@
         }
       }
     },
+    "perfrace": {
+      "url": "https://arxiv.org/html/2611.09218v4#S5.T1",
+      "feed": "https://arxiv.org/html/2611.09218v4",
+      "terms": "Yuhao Tan and colleagues publish the four results in Table 1 of their BOXBOX paper.",
+      "headline": "The authors take the geometric mean of three runs per task, then the harmonic mean across 50 test tasks. Cost covers model calls for one four-hour test run on one task. Harness Evolution excludes training and validation costs.",
+      "static": "paper",
+      "retrieved": "2026-12-17",
+      "rows": 4,
+      "unmatched": [],
+      "harnesses": "system",
+      "stats": {
+        "speedupPerDollar": {
+          "name": "Speedup per dollar",
+          "unit": "score",
+          "better": "higher",
+          "note": "The authors average the ratio of speedup to mean model cost for each task."
+        }
+      }
+    },
     "perg": {
       "url": "https://aclanthology.org/2025.findings-emnlp.870/",
       "feed": "https://aclanthology.org/2025.findings-emnlp.870.pdf",
@@ -802585,6 +802604,54 @@
         "items": {
           "name": "Annotated test statements",
           "unit": "count"
+        }
+      }
+    },
+    "toy-challenge": {
+      "url": "https://github.com/bijiaxihh/Toy-Challenge#main-results",
+      "feed": "https://raw.githubusercontent.com/bijiaxihh/Toy-Challenge/main/README.md",
+      "terms": "The authors publish aggregate results in their public GitHub README. The reader uses the Main Results table and checks the task counts.",
+      "headline": "The authors average three attempts per task and give all 107 tasks equal weight. Each attempt allows 40 rounds.",
+      "retrieved": "2026-12-17",
+      "rows": 21,
+      "unmatched": [
+        "DeepSeek V4.1"
+      ],
+      "parts": {
+        "l1": {
+          "name": "L1 · Perception",
+          "group": "Information use",
+          "note": "26 tasks.",
+          "unit": "%",
+          "better": "higher"
+        },
+        "l2": {
+          "name": "L2 · Control",
+          "group": "Information use",
+          "note": "27 tasks.",
+          "unit": "%",
+          "better": "higher"
+        },
+        "l3": {
+          "name": "L3 · Exploration",
+          "group": "Information acquisition",
+          "note": "27 tasks.",
+          "unit": "%",
+          "better": "higher"
+        },
+        "l4": {
+          "name": "L4 · Induction",
+          "group": "Information acquisition",
+          "note": "27 tasks.",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "medianTokensPerStep": {
+          "name": "Median output tokens per step",
+          "unit": "tokens",
+          "note": "The authors count tokens per interaction round."
         }
       }
     },

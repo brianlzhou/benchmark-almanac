@@ -377679,6 +377679,125 @@
       ]
     }
   ],
+  "edgebench": [
+    {
+      "key": "boxbox-five-tasks",
+      "title": "BOXBOX on five EdgeBench software tasks",
+      "source": "https://arxiv.org/html/2611.09218v4#S5.T4",
+      "locator": "BOXBOX, Table 4, p. 10",
+      "retrieved": "2026-12-17",
+      "condition": "Both methods use GPT-5.6 Luna and start from Terminus-KIRA. Each cell averages three four-hour runs on one task.",
+      "note": "The authors use EdgeBench’s native task scores. Lower values are better for VLIW cycles. The full EdgeBench ranking covers 134 tasks.",
+      "columns": [
+        {
+          "name": "ANN QPS",
+          "definition": "Mean native score for ANN QPS.",
+          "unit": "QPS",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exchange",
+          "definition": "Mean native score for Exchange.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "FFmpeg",
+          "definition": "Mean native score for FFmpeg.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Integer",
+          "definition": "Mean native score for Integer.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "VLIW cycles",
+          "definition": "Mean native score for VLIW cycles.",
+          "unit": "cycles",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "ANN QPS cost",
+          "definition": "Mean cost per run for ANN QPS.",
+          "unit": "usd",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Exchange cost",
+          "definition": "Mean cost per run for Exchange.",
+          "unit": "usd",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "FFmpeg cost",
+          "definition": "Mean cost per run for FFmpeg.",
+          "unit": "usd",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Integer cost",
+          "definition": "Mean cost per run for Integer.",
+          "unit": "usd",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "VLIW cycles cost",
+          "definition": "Mean cost per run for VLIW cycles.",
+          "unit": "usd",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Frozen Harness",
+          "values": [
+            4607,
+            2309,
+            1.181,
+            11.97,
+            2259,
+            7.26,
+            21.93,
+            14.53,
+            30.26,
+            35.08
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "BOXBOX",
+          "values": [
+            5291,
+            2235,
+            1.285,
+            22.47,
+            1969,
+            2.76,
+            7.77,
+            11.67,
+            28.12,
+            16
+          ]
+        }
+      ]
+    }
+  ],
   "editval": [
     {
       "key": "agreement",
@@ -939572,6 +939691,484 @@
       ]
     }
   ],
+  "perfrace": [
+    {
+      "key": "main-test",
+      "title": "Harness comparison on 50 test tasks",
+      "source": "https://arxiv.org/html/2611.09218v4#S5.T1",
+      "locator": "Table 1, p. 8",
+      "retrieved": "2026-12-17",
+      "condition": "All four methods start with Terminus-KIRA and GPT-5.6 Luna at high reasoning effort. Each task has three four-hour runs.",
+      "note": "Harness Evolution excludes offline costs. Including training and validation raises its mean cost to at least $33.73 per test run.",
+      "columns": [
+        {
+          "name": "Speedup@4h",
+          "definition": "The authors take the geometric mean across runs per task and the harmonic mean across tasks.",
+          "unit": "speedup",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean cost per run",
+          "definition": "Model calls for solving a task and optimizing its harness during one test run.",
+          "unit": "usd",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Speedup per dollar",
+          "definition": "The authors average each task’s speedup divided by its mean cost.",
+          "unit": "speedup/USD",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Frozen Harness",
+          "values": [
+            1.442,
+            23.21,
+            0.2143
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Harness Evolution, checkpoint h24",
+          "values": [
+            1.281,
+            24.56,
+            0.1243
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Harness Scaling",
+          "values": [
+            1.539,
+            12.98,
+            0.2872
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "BOXBOX",
+          "values": [
+            1.702,
+            16.41,
+            0.489
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ablations",
+      "title": "Controls on 14 randomly selected test tasks",
+      "source": "https://arxiv.org/html/2611.09218v4#S5.T2",
+      "locator": "Table 2, p. 8, and Section 5.3",
+      "retrieved": "2026-12-17",
+      "condition": "The authors change how BOXBOX starts reviews and which components it can edit. Each run lasts up to four hours.",
+      "note": "This comparison uses the main setup on a subset. Full BOXBOX here refers to the unrestricted method within those 14 tasks.",
+      "columns": [
+        {
+          "name": "Speedup@4h",
+          "definition": "The authors take the geometric mean across runs per task and the harmonic mean across tasks.",
+          "unit": "speedup",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean cost per run",
+          "definition": "Model calls for solving a task and optimizing its harness during one test run.",
+          "unit": "usd",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Speedup per dollar",
+          "definition": "The authors average each task’s speedup divided by its mean cost.",
+          "unit": "speedup/USD",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Scheduled reviews every 30 minutes",
+          "values": [
+            1.508,
+            21.58,
+            0.1338
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "One editable area per agent-triggered review",
+          "values": [
+            1.349,
+            16.07,
+            0.1132
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Full BOXBOX",
+          "values": [
+            1.584,
+            15.07,
+            0.3452
+          ]
+        }
+      ]
+    },
+    {
+      "key": "initial-harness",
+      "title": "Different models and starting harnesses on 14 tasks",
+      "source": "https://arxiv.org/html/2611.09218v4#S5.T3",
+      "locator": "Table 3, p. 10, and Section 5.4",
+      "retrieved": "2026-12-17",
+      "condition": "The authors compare two methods on the same 14 tasks as Table 2.",
+      "note": "Each method starts from Terminus-KIRA for Grok 4.6 and OpenHands for GPT-5.6 Luna.",
+      "columns": [
+        {
+          "name": "Speedup@4h",
+          "definition": "The authors take the geometric mean across runs per task and the harmonic mean across tasks.",
+          "unit": "speedup",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean cost per run",
+          "definition": "Model calls for solving a task and optimizing its harness during one test run.",
+          "unit": "usd",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Speedup per dollar",
+          "definition": "The authors average each task’s speedup divided by its mean cost.",
+          "unit": "speedup/USD",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "Frozen Harness, Terminus-KIRA start",
+          "values": [
+            1.9297,
+            78.63,
+            0.0558
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "BOXBOX, Terminus-KIRA start",
+          "values": [
+            2.1036,
+            56.98,
+            0.1544
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Frozen Harness, OpenHands start",
+          "values": [
+            1.7317,
+            17.48,
+            0.2771
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "BOXBOX, OpenHands start",
+          "values": [
+            1.8701,
+            10.9,
+            0.6141
+          ]
+        }
+      ]
+    },
+    {
+      "key": "two-hours",
+      "title": "Published two-hour results",
+      "source": "https://arxiv.org/html/2611.09218v4#S5.SS2.p3.1",
+      "locator": "Section 5.2, p. 8",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report these intermediate results on the 50 test tasks.",
+      "note": "The paper gives no numerical two-hour label for Harness Evolution.",
+      "columns": [
+        {
+          "name": "Speedup at two hours",
+          "definition": "Best correct speedup after the first half of the four-hour budget.",
+          "unit": "speedup",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Frozen Harness",
+          "values": [
+            1.41
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Harness Scaling",
+          "values": [
+            1.431
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "BOXBOX",
+          "values": [
+            1.53
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evolution",
+      "title": "Harness Evolution during training and validation",
+      "source": "https://arxiv.org/html/2611.09218v4#A1.F6",
+      "locator": "Figure 6, p. 16",
+      "retrieved": "2026-12-17",
+      "condition": "The authors train on 40 tasks and validate the three checkpoints on ten separate tasks.",
+      "note": "The authors select checkpoint h24 for testing.",
+      "columns": [
+        {
+          "name": "Training",
+          "definition": "Aggregate training speedup for the epoch.",
+          "unit": "speedup",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Validation",
+          "definition": "Speedup on the validation tasks at the end of this epoch.",
+          "unit": "speedup",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Epoch 1, h8",
+          "values": [
+            1.086,
+            1.273
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Epoch 2, h16",
+          "values": [
+            1.062,
+            1.244
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Epoch 3, h24",
+          "values": [
+            1.069,
+            1.289
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reviews",
+      "title": "BOXBOX review activity",
+      "source": "https://arxiv.org/html/2611.09218v4#S5.F5",
+      "locator": "Figure 5, p. 9",
+      "retrieved": "2026-12-17",
+      "condition": "The authors examine 150 BOXBOX test runs.",
+      "note": "Review counts include recovery after a fault. Revisions can affect several categories.",
+      "columns": [
+        {
+          "name": "Median reviews",
+          "definition": "Median number of reviews per run.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Three to six reviews",
+          "definition": "Share of runs with three to six reviews.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Review time",
+          "definition": "Median share of the task budget spent on reviews.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Review cost",
+          "definition": "Median share of model cost spent on reviews.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Prompt rules",
+          "definition": "Number of revisions in the prompt rules category.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Skills",
+          "definition": "Number of revisions in the skills category.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tool functionality",
+          "definition": "Number of revisions in the tool functionality category.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Execution logic",
+          "definition": "Number of revisions in the execution logic category.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Fault fixes",
+          "definition": "Number of revisions in the fault fixes category.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "BOXBOX",
+          "values": [
+            5,
+            92,
+            2.1,
+            13.8,
+            266,
+            103,
+            105,
+            29,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "key": "token-prices",
+      "title": "Model rates used in the cost calculation",
+      "source": "https://arxiv.org/html/2611.09218v4#A1.T5",
+      "locator": "Table 5, p. 15",
+      "retrieved": "2026-12-17",
+      "condition": "The paper lists US dollars per million tokens.",
+      "note": "Grok 4.6 uses the total input length, including cached tokens, to select a rate for the request. A listed rate alone establishes no run.",
+      "columns": [
+        {
+          "name": "Uncached input",
+          "definition": "Cost per million uncached input tokens.",
+          "unit": "usd-per-mtok",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cached input",
+          "definition": "Cost per million cached input tokens.",
+          "unit": "usd-per-mtok",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Output",
+          "definition": "Cost per million output tokens.",
+          "unit": "usd-per-mtok",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Paper rate",
+          "values": [
+            1,
+            0.1,
+            6
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Paper rate",
+          "values": [
+            2.5,
+            0.25,
+            15
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "Below 200,000 input tokens",
+          "values": [
+            2,
+            0.5,
+            6
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "At least 200,000 input tokens",
+          "values": [
+            4,
+            1,
+            12
+          ]
+        }
+      ]
+    }
+  ],
   "persobench": [
     {
       "key": "focus-vanilla",
@@ -1431254,6 +1431851,1277 @@
             9.6,
             9.6,
             9.6
+          ]
+        }
+      ]
+    }
+  ],
+  "toy-challenge": [
+    {
+      "key": "level-intervals",
+      "title": "Success rates and 95% confidence intervals",
+      "source": "https://arxiv.org/html/2612.26079v1#A1.T2",
+      "locator": "Appendix A.3, Table A2",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report each model at its highest tested effort. Qwen4-Max uses Default. The other nine models use High.",
+      "note": "Each confidence interval covers one level. The paper gives no overall confidence interval in this table.",
+      "columns": [
+        {
+          "name": "L1",
+          "definition": "Published avg@3 success rate on L1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L1 low",
+          "definition": "Lower limit of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L1 high",
+          "definition": "Upper limit of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L2",
+          "definition": "Published avg@3 success rate on L2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L2 low",
+          "definition": "Lower limit of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L2 high",
+          "definition": "Upper limit of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L3",
+          "definition": "Published avg@3 success rate on L3.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L3 low",
+          "definition": "Lower limit of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L3 high",
+          "definition": "Upper limit of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L4",
+          "definition": "Published avg@3 success rate on L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L4 low",
+          "definition": "Lower limit of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L4 high",
+          "definition": "Upper limit of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "values": [
+            100,
+            100,
+            100,
+            85.2,
+            72.8,
+            96.3,
+            76.5,
+            61.7,
+            90.1,
+            60.5,
+            43.8,
+            76.5
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            94.9,
+            87.2,
+            100,
+            69.1,
+            53.1,
+            82.7,
+            61.7,
+            44.4,
+            77.8,
+            34.6,
+            19.8,
+            50.6
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "High"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            84.6,
+            73.1,
+            94.9,
+            54.3,
+            38.3,
+            70.4,
+            50.6,
+            34.6,
+            67.9,
+            42,
+            27.2,
+            56.8
+          ],
+          "model": "claude-fable-5-2",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            94.9,
+            87.2,
+            100,
+            55.6,
+            39.5,
+            71.6,
+            48.1,
+            32.1,
+            65.4,
+            32.1,
+            18.5,
+            46.9
+          ],
+          "model": "gpt-6-astra",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            82.1,
+            67.9,
+            93.6,
+            50.6,
+            33.3,
+            66.7,
+            45.7,
+            28.4,
+            63,
+            14.8,
+            4.9,
+            27.2
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "High"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            28.2,
+            14.1,
+            43.6,
+            14.8,
+            4.9,
+            27.2,
+            22.2,
+            9.9,
+            37,
+            11.1,
+            2.5,
+            22.2
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "High"
+        },
+        {
+          "label": "Qwen4-Max",
+          "values": [
+            34.6,
+            19.2,
+            51.3,
+            8.6,
+            1.2,
+            18.5,
+            13.6,
+            3.7,
+            25.9,
+            11.1,
+            2.5,
+            22.2
+          ],
+          "model": "qwen4-max",
+          "setting": "Default"
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "values": [
+            25.6,
+            11.5,
+            41,
+            6.2,
+            0,
+            13.6,
+            3.7,
+            0,
+            11.1,
+            4.9,
+            0,
+            12.3
+          ],
+          "model": "kimi-k3-1-pro",
+          "setting": "High"
+        },
+        {
+          "label": "HY4",
+          "values": [
+            25.6,
+            11.5,
+            42.3,
+            4.9,
+            0,
+            12.3,
+            6.2,
+            0,
+            13.6,
+            3.7,
+            0,
+            9.9
+          ],
+          "model": "tencent-hy4",
+          "setting": "High"
+        },
+        {
+          "label": "DeepSeek V4.1",
+          "values": [
+            5.1,
+            0,
+            14.1,
+            1.2,
+            0,
+            4.9,
+            2.5,
+            0,
+            8.6,
+            0,
+            0,
+            0
+          ],
+          "setting": "High"
+        }
+      ]
+    },
+    {
+      "key": "completion-claims",
+      "title": "What happened after a model claimed success",
+      "source": "https://arxiv.org/html/2612.26079v1#A1.T1",
+      "locator": "Appendix A.2, Table A1",
+      "retrieved": "2026-12-17",
+      "condition": "The authors identified 204 first claims of task completion across ten models. The table reports counts by model across the study.",
+      "note": "Note coverage varies by model. The authors caution against comparing raw claim counts across families.",
+      "columns": [
+        {
+          "name": "Note coverage",
+          "definition": "Share of steps with a nonempty note.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Claims",
+          "definition": "First claims that the model had finished a task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Confirmed",
+          "definition": "The environment recorded success within two further steps.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Resumed and succeeded",
+          "definition": "The model acted again and succeeded.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Resumed and failed",
+          "definition": "The model acted again and failed.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Waited and failed",
+          "definition": "The model kept waiting and failed.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Waited and succeeded",
+          "definition": "The model kept waiting and succeeded.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Opus 5.5",
+          "values": [
+            67,
+            54,
+            8,
+            6,
+            20,
+            19,
+            1
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Qwen4-Max",
+          "values": [
+            99,
+            31,
+            1,
+            4,
+            16,
+            10,
+            0
+          ],
+          "model": "qwen4-max"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            62,
+            30,
+            11,
+            6,
+            7,
+            5,
+            1
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "HY4",
+          "values": [
+            97,
+            24,
+            0,
+            1,
+            13,
+            10,
+            0
+          ],
+          "model": "tencent-hy4"
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "values": [
+            95,
+            18,
+            4,
+            1,
+            11,
+            2,
+            0
+          ],
+          "model": "kimi-k3-1-pro"
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "values": [
+            18,
+            11,
+            8,
+            1,
+            1,
+            1,
+            0
+          ],
+          "model": "gpt-6-2-astra"
+        },
+        {
+          "label": "DeepSeek V4.1",
+          "values": [
+            78,
+            11,
+            2,
+            0,
+            5,
+            4,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            10,
+            10,
+            5,
+            2,
+            0,
+            3,
+            0
+          ],
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            21,
+            8,
+            4,
+            2,
+            2,
+            0,
+            0
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            14,
+            7,
+            5,
+            1,
+            1,
+            0,
+            0
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "Total",
+          "values": [
+            null,
+            204,
+            48,
+            24,
+            76,
+            54,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "median-rounds",
+      "title": "Median rounds to solve a task",
+      "source": "https://arxiv.org/pdf/2612.26079v1#page=8",
+      "locator": "Figure 5b, page 8",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report medians on successful runs for the four leading models at High effort.",
+      "note": "Each attempt allows up to 40 interaction rounds.",
+      "columns": [
+        {
+          "name": "L1",
+          "definition": "Median interaction rounds on successful L1 trials.",
+          "unit": "rounds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L2",
+          "definition": "Median interaction rounds on successful L2 trials.",
+          "unit": "rounds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L3",
+          "definition": "Median interaction rounds on successful L3 trials.",
+          "unit": "rounds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L4",
+          "definition": "Median interaction rounds on successful L4 trials.",
+          "unit": "rounds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "values": [
+            12.5,
+            18,
+            18,
+            34
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            14,
+            23,
+            21,
+            35
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "High"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            19,
+            23,
+            28,
+            37
+          ],
+          "model": "claude-fable-5-2",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            14,
+            23,
+            19,
+            37
+          ],
+          "model": "gpt-6-astra",
+          "setting": "High"
+        }
+      ]
+    },
+    {
+      "key": "effort-failures",
+      "title": "Reduction in failures from Low to High effort",
+      "source": "https://arxiv.org/pdf/2612.26079v1#page=9",
+      "locator": "Figure 6b, page 9",
+      "retrieved": "2026-12-17",
+      "condition": "Six models ran at three effort settings. The figure compares High against Low.",
+      "note": "Each value reports the relative reduction in the failure rate for two levels.",
+      "columns": [
+        {
+          "name": "Information use",
+          "definition": "Relative reduction in failures on L1 and L2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Information acquisition",
+          "definition": "Relative reduction in failures on L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "values": [
+            33.3,
+            19
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Low to High"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            37,
+            16.8
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "Low to High"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            43,
+            33.6
+          ],
+          "model": "claude-fable-5-2",
+          "setting": "Low to High"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            20,
+            19.2
+          ],
+          "model": "gpt-6-astra",
+          "setting": "Low to High"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            32.5,
+            11
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Low to High"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            15.5,
+            11.2
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Low to High"
+        },
+        {
+          "label": "Published mean",
+          "values": [
+            30.2,
+            18.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "induction-consistency",
+      "title": "Reliability across three attempts",
+      "source": "https://arxiv.org/pdf/2612.26079v1#page=9",
+      "locator": "Figure 7a and 7b, page 9",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report five models at High effort. The first three columns cover all L4 tasks. Fragility rates cover tasks solved at least once.",
+      "note": "The chart labels one L1 rate and five L4 rates. Blank cells have no printed value. Rounded shares can total 99% or 101%.",
+      "columns": [
+        {
+          "name": "L4 · consistent",
+          "definition": "Share of all 27 L4 tasks with three successes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L4 · fragile",
+          "definition": "Share of all 27 L4 tasks with one or two successes.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "L4 · unsolved",
+          "definition": "Share of all 27 L4 tasks with no successes.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "L1 · fragility rate",
+          "definition": "Among L1 tasks solved at least once, share that failed on another attempt.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "L4 · fragility rate",
+          "definition": "Among L4 tasks solved at least once, share that failed on another attempt.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "values": [
+            37,
+            44,
+            19,
+            0,
+            55
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            15,
+            37,
+            48,
+            null,
+            71
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "High"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            15,
+            56,
+            30,
+            null,
+            79
+          ],
+          "model": "claude-fable-5-2",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            15,
+            41,
+            44,
+            null,
+            73
+          ],
+          "model": "gpt-6-astra",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            7,
+            22,
+            70,
+            null,
+            75
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "High"
+        }
+      ]
+    },
+    {
+      "key": "claim-outcomes",
+      "title": "Completion status and later outcomes",
+      "source": "https://arxiv.org/pdf/2612.26079v1#page=10",
+      "locator": "Figure 8, page 10",
+      "retrieved": "2026-12-17",
+      "condition": "The authors recorded first completion claims across ten models.",
+      "note": "All six percentages use all 204 claims as the denominator. The four later outcomes subdivide premature claims.",
+      "columns": [
+        {
+          "name": "Claims",
+          "definition": "Number of first completion claims.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Confirmed",
+          "definition": "Success within two additional steps.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Premature",
+          "definition": "Task still incomplete after two additional steps.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Resumed and succeeded",
+          "definition": "Share of all claims followed by further actions and success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Resumed and failed",
+          "definition": "Share of all claims followed by further actions and failure.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Waited and failed",
+          "definition": "Share of all claims followed by waiting and failure.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Waited and succeeded",
+          "definition": "Share of all claims followed by waiting and success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All models",
+          "values": [
+            204,
+            23.5,
+            76.5,
+            11.8,
+            37.3,
+            26.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "placement-errors",
+      "title": "Geometry of premature completion claims",
+      "source": "https://arxiv.org/pdf/2612.26079v1#page=10",
+      "locator": "Figure 8a, page 10",
+      "retrieved": "2026-12-17",
+      "condition": "The authors checked a subset of 69 false claims using the simulated scene geometry.",
+      "note": "The nearly seated group combines the first two error categories.",
+      "columns": [
+        {
+          "name": "Audited claims",
+          "definition": "Number of premature claims the authors checked against the scene geometry.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Unseated",
+          "definition": "Share with an aligned part that had not seated.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "At most 10 mm off",
+          "definition": "Share with displacement of at most 10 mm.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Over 10 mm off",
+          "definition": "Share with displacement greater than 10 mm.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Nearly seated",
+          "definition": "Share either unseated or at most 10 mm off.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All audited claims",
+          "values": [
+            69,
+            23,
+            39,
+            38,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "key": "failure-modes",
+      "title": "Causes of failure",
+      "source": "https://arxiv.org/html/2612.26079v1#S6.SS3.p2",
+      "locator": "Section 6.3, page 10",
+      "retrieved": "2026-12-17",
+      "condition": "The authors classified failed trials with complete telemetry.",
+      "note": "The paper reports shares of these failed trials across models.",
+      "columns": [
+        {
+          "name": "Action formatting",
+          "definition": "Share that failed because of the action format.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Environment",
+          "definition": "Share that failed in the environment.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Round limit",
+          "definition": "Share that exhausted all 40 rounds.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All failed trials with telemetry",
+          "values": [
+            0.7,
+            13,
+            86.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "repeat-distributions",
+      "title": "How often each model solved a task",
+      "source": "https://arxiv.org/pdf/2612.26079v1#page=16",
+      "locator": "Appendix A.1, Figure A1, page 16",
+      "retrieved": "2026-12-17",
+      "condition": "The authors group 107 tasks by the number of successes at each effort setting.",
+      "note": "The source leaves smaller segments unlabeled. Blank cells preserve those gaps.",
+      "columns": [
+        {
+          "name": "3 of 3",
+          "definition": "Share of tasks with exactly 3 successes in three attempts.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 of 3",
+          "definition": "Share of tasks with exactly 2 successes in three attempts.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1 of 3",
+          "definition": "Share of tasks with exactly 1 successes in three attempts.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "0 of 3",
+          "definition": "Share of tasks with exactly 0 successes in three attempts.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "values": [
+            58,
+            21,
+            null,
+            12
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Low"
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "values": [
+            61,
+            19,
+            null,
+            12
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Medium"
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "values": [
+            66,
+            16,
+            null,
+            null
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            39,
+            16,
+            13,
+            32
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "Low"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            46,
+            19,
+            13,
+            22
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "Medium"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            49,
+            19,
+            11,
+            21
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "High"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            18,
+            14,
+            16,
+            52
+          ],
+          "model": "claude-fable-5-2",
+          "setting": "Low"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            16,
+            12,
+            27,
+            45
+          ],
+          "model": "claude-fable-5-2",
+          "setting": "Medium"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            36,
+            23,
+            20,
+            21
+          ],
+          "model": "claude-fable-5-2",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            31,
+            18,
+            13,
+            38
+          ],
+          "model": "gpt-6-astra",
+          "setting": "Low"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            37,
+            21,
+            11,
+            31
+          ],
+          "model": "gpt-6-astra",
+          "setting": "Medium"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            41,
+            16,
+            17,
+            26
+          ],
+          "model": "gpt-6-astra",
+          "setting": "High"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            21,
+            null,
+            23,
+            46
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Low"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            24,
+            18,
+            11,
+            47
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Medium"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            36,
+            11,
+            15,
+            38
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "High"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            null,
+            null,
+            null,
+            85
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Low"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            null,
+            null,
+            17,
+            77
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Medium"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            null,
+            11,
+            18,
+            65
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "High"
+        }
+      ]
+    },
+    {
+      "key": "task-counts",
+      "title": "Task counts and timing by level",
+      "source": "https://arxiv.org/html/2612.26079v1#S4.T1",
+      "locator": "Table 1, page 6",
+      "retrieved": "2026-12-17",
+      "condition": "The simulation advances when the agent acts. A fixed clock advances by 0.25 seconds per round.",
+      "note": "The authors report 82.2% of tasks with an action clock and 17.8% with a fixed clock.",
+      "columns": [
+        {
+          "name": "Tasks",
+          "definition": "Number of tasks in the level.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Action clock",
+          "definition": "Tasks that accept one to three actions per round.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fixed clock",
+          "definition": "Tasks that advance by 0.25 seconds per round.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Round limit",
+          "definition": "Maximum interaction rounds allowed on each attempt.",
+          "unit": "rounds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "L1 · Perception",
+          "values": [
+            26,
+            26,
+            0,
+            40
+          ]
+        },
+        {
+          "label": "L2 · Control",
+          "values": [
+            27,
+            25,
+            2,
+            40
+          ]
+        },
+        {
+          "label": "L3 · Exploration",
+          "values": [
+            27,
+            27,
+            0,
+            40
+          ]
+        },
+        {
+          "label": "L4 · Induction",
+          "values": [
+            27,
+            10,
+            17,
+            40
+          ]
+        },
+        {
+          "label": "All levels",
+          "values": [
+            107,
+            88,
+            19,
+            40
           ]
         }
       ]
