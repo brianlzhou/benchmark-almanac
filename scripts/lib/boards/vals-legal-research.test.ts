@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { editions, legalResearchParts, legalResearchRows, type Shard } from './vals-legal-research.ts';
+import { editions, legalAreaPath, legalResearchParts, legalResearchRows, type Shard } from './vals-legal-research.ts';
 
 const v1 = 'legal-research-bench';
 const v2 = 'legal-research-bench-v2';
@@ -44,7 +44,7 @@ function fixture(id: keyof typeof editions) {
   const table = [['Rank', 'Model', 'All-Pass', 'Cost / Test', 'Tokens / Test', 'Duration / Test'].map(cell)];
   const previous: Shard = { rows: [], others: [] };
   function add(key: string, name: string, score: number, stored = true) {
-    const unlinked = name === 'Astra for Law';
+    const unlinked = key === 'openai/gpt-6.2-astra-law';
     const path = '/models/' + key.replace('/', '_');
     names.push(name);
     metadata.models.push(key);
@@ -66,11 +66,63 @@ function fixture(id: keyof typeof editions) {
   add('openai/gpt-6.3-astra', 'GPT-6.3 Astra', 39);
   if (id === v1) add('openai/gpt-6.2-astra-law', 'Astra for Law', 53.85);
   for (let n = table.length; n <= e.floor; n++) add('test/run-' + n, 'Demo ' + n, 30);
-  const read = (target: keyof typeof editions = id, store = previous, other = structuredClone({ metadata, tasks }), page = html()) =>
+  const read = (target: keyof typeof editions = id, store = previous, other = structuredClone({ metadata, tasks }), page = html(), aggregate?: unknown) =>
     legalResearchRows(target, [table], [{ metadata, tasks }, other], store,
-      name => name === dated || name === 'Astra for Law' ? null : { id: name }, page);
+      name => name === dated || name === 'Astra for Law' ? null : { id: name }, page, aggregate);
   return { add, read, metadata, tasks, table, previous, html, example };
 }
+
+test('v1 reads only the same public aggregate named in the preload and chart', () => {
+  const path = '/_astro/benchmark_view_legal_research.abc-123.json';
+  const page = '<link rel="preload" href="' + path + '" as="fetch" crossorigin="anonymous">' +
+    '&quot;benchmarkViewUrl&quot;:[0,&quot;' + path + '&quot;]';
+  const runs = { 'openai/astra-for-law': {} };
+  assert.equal(legalAreaPath(page, {}), undefined);
+  assert.equal(legalAreaPath(page, runs), path);
+  for (const other of ['', page + page, page.replace('abc-', 'bad-'), page.replaceAll(path, 'https://bad.example' + path),
+    page.replaceAll('legal_research.', 'legal_research_v2.')]) assert.throws(() => legalAreaPath(other, runs), /aggregate URL/);
+});
+
+test('v1 joins both Astra for Law heatmap rows by their eight keyed percentages', () => {
+  const f = fixture(v1);
+  const old = 'openai/gpt-6.2-astra-law';
+  const linked = 'openai/astra-for-law';
+  f.add(linked, 'Astra for Law', 58.17, false);
+  const last = f.table.at(-1)!;
+  last[3].text = '$23.73';
+  f.tasks.overall[linked].cost_per_test = 23.73;
+  const other = structuredClone({ metadata: f.metadata, tasks: f.tasks });
+  Object.assign(other.tasks.overall[linked], { provider: 'OpenAI', reasoning_effort: 'max' });
+  const fields = Object.keys(legalResearchParts(v1));
+  const index = (k: string) => f.metadata.models.indexOf(k);
+  const areas = Object.fromEntries(fields.map(field => [field,
+    Object.fromEntries([old, linked].map(k => [k, { accuracy: f.example(index(k))[field] + 0.1 }]))]));
+  const aggregate = { metadata: other.metadata, tasks: { ...structuredClone(other.tasks), ...areas } };
+  const read = () => f.read(v1, f.previous, other, f.html(), aggregate);
+  const result = read();
+  assert.equal(result.length, 108);
+  assert.equal(result[index(old)].link, undefined);
+  assert.equal(result[index(old)].setting, undefined);
+  assert.equal(result.at(-1)?.setting, 'max');
+  assert.equal(result.at(-1)?.link, 'https://www.vals.ai/models/openai_astra-for-law');
+  for (const field of fields) for (const k of [old, linked])
+    assert.equal(result[index(k)].metrics?.[field], f.example(index(k))[field]);
+  assert.throws(() => f.read(v1, f.previous, other), /aggregate revision/);
+  aggregate.tasks.overall[old].latency++;
+  assert.throws(read, /aggregate revision/);
+  aggregate.tasks.overall[old].latency--;
+  areas.health[linked].accuracy++;
+  assert.throws(read, /ambiguous v1 law heatmap/);
+  areas.health[linked].accuracy--;
+  last[3].text = '$2.75';
+  assert.throws(read, /linked law entry/);
+  last[3].text = '$23.73';
+  last[1].html = '<a href="/models/openai_other"></a>';
+  assert.throws(read, /law entry/);
+  last[1].html = '<a href="/models/openai_astra-for-law"></a>';
+  for (const field of fields) areas[field][linked] = areas[field][old];
+  assert.throws(read, /ambiguous v1 law heatmap/);
+});
 
 test('distinct slugs and dataset IDs protect the two All-Pass leaderboards', () => {
   assert.deepEqual([editions[v1].slug, editions[v1].id], ['legal_research_v1', 'legal_research']);

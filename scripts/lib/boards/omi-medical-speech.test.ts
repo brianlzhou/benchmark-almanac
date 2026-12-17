@@ -102,7 +102,7 @@ test('Omi December rejects executable suffixes and malformed, extra or mismatche
 test('Omi readers do not swap editions or request an unreviewed data file', async t => {
   const pages = ['<title>Medical Speech-to-Text Benchmark, December 2026</title>',
     '<div id="board" data-mode="batch" data-set="all" data-metric="wer"></div>',
-    '<script src="/js/bench-data.js?v=2026-12-10a"></script>'].join('');
+    '<script src="/js/bench-data.js?v=2026-12-16c"></script>'].join('');
   let html = pages;
   const urls: string[] = [];
   t.mock.method(globalThis, 'fetch', async (url: string) => {
@@ -112,7 +112,7 @@ test('Omi readers do not swap editions or request an unreviewed data file', asyn
   assert.equal((await december.fetch()).length, 21);
   assert.deepEqual(urls, [december.url, december.feed]);
   await assert.rejects(october.fetch(), /October/);
-  for (html of [archive(), pages.replace('10a', '11a'), pages.replace('"wer"', '"dose"'), pages + pages]) {
+  for (html of [archive(), pages.replace('16c', '10a'), pages.replace('16c', '16d'), pages.replace('"wer"', '"dose"'), pages + pages]) {
     const n = urls.length;
     await assert.rejects(december.fetch(), /edition/);
     assert.equal(urls.length, n + 1);

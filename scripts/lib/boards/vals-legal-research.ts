@@ -48,6 +48,8 @@ const METRICS = {
   turn_metrics: ['tasks_measured', 'avg_turns', 'avg_query_seconds', 'median_query_seconds', 'avg_ttft_seconds', 'output_time_split'],
 };
 const LAW = 'openai/gpt-6.2-astra-law';
+const LINKED_LAW = 'openai/astra-for-law';
+const LAW_NAME = 'Astra for Law';
 const DATED = 'amazon/ergo-1.0-2026-12-11';
 // Dec 9 stored price and Dec 15 displayed price. Keep the historical price
 // only for these verified pairs, never for a different model or edition.
@@ -91,7 +93,33 @@ export function legalResearchParts(benchmark: Benchmark) {
   };
 }
 
-function heatmap(html: string, legacy: boolean, component: string, title: string, labels: Record<string, string>) {
+export function legalAreaPath(html: string, overall?: object) {
+  if (!overall || !Object.hasOwn(overall, LINKED_LAW)) return;
+  const files = [...html.matchAll(/<link rel="preload" href="(\/_astro\/benchmark_view_legal_research\.[\w-]+\.json)" as="fetch" crossorigin="anonymous">/g)];
+  const views = [...html.matchAll(/&quot;benchmarkViewUrl&quot;:\[0,&quot;([^"]*?)&quot;\]/g)];
+  check(files.length === 1 && views.length === 1 && files[0][1] === views[0][1], 'v1 aggregate URL');
+  return files[0][1];
+}
+
+// The heatmap uses the same name twice. Match each row to all eight keyed
+// percentages in the published file. The order of rows carries no identity.
+function lawAreas(aggregate: unknown, chart: Chart) {
+  const data = aggregate as { metadata: Chart['metadata']; tasks: Record<string, Record<string, Run>> };
+  check(isDeepStrictEqual(data?.metadata, chart.metadata) &&
+    isDeepStrictEqual(data?.tasks?.overall, chart.tasks.overall), 'v1 aggregate revision');
+  return [LAW, LINKED_LAW].map(key => {
+    const row: Metrics = {};
+    for (const field of Object.keys(areas)) {
+      const score = data.tasks[field]?.[key]?.accuracy;
+      check(valid(score) && score <= 100, 'v1 law area ' + field);
+      row[field] = Math.round(score);
+    }
+    return { key, row };
+  });
+}
+
+function heatmap(html: string, legacy: boolean, component: string, title: string, labels: Record<string, string>,
+  law?: ReturnType<typeof lawAreas>) {
   const islands = [...html.matchAll(/<astro-island\b([^>]*\bcomponent-export="(?:AreaAllPassHeatmap|CategoryAllPassHeatmap)"[^>]*)>([\s\S]*?)<\/astro-island>/g)]
     .filter(m => m[1].includes('component-export="' + component + '"'));
   const module = legacy ? 'LegalResearchCharts' : 'LegalResearchV2Charts';
@@ -116,7 +144,7 @@ function heatmap(html: string, legacy: boolean, component: string, title: string
     const label = row.match(/^([^"]+)"[^>]*><span class="truncate">([^<]+)<\/span><\/div>/);
     check(label, 'heatmap label');
     const name = text(label[1]);
-    check(name && name === text(label[2]) && !result.has(name), 'heatmap model ' + name);
+    check(name && name === text(label[2]), 'heatmap model ' + name);
     // Read only the visible percentages. Bar widths and colors are presentation.
     const cell = /<div class="[^"]*\btabular-nums\b[^"]*"[^>]*>(100|[1-9]?[0-9])<\/div>/y;
     cell.lastIndex = label[0].length;
@@ -128,14 +156,21 @@ function heatmap(html: string, legacy: boolean, component: string, title: string
     }
     const tail = row.slice(cell.lastIndex);
     check(i === rows.length - 1 ? tail.startsWith('</div></div>') && !tail.includes('tabular-nums') : !tail, 'heatmap width');
-    result.set(name, scores);
+    let identity = name;
+    if (law && name === LAW_NAME) {
+      const hits = law.filter(r => isDeepStrictEqual(r.row, scores));
+      check(hits.length === 1, 'ambiguous v1 law heatmap');
+      identity = hits[0].key;
+    } else if (law) check(name !== LAW && name !== LINKED_LAW, 'v1 law label');
+    check(!result.has(identity), 'heatmap model ' + identity);
+    result.set(identity, scores);
   }
   return result;
 }
 
 /** Both chart copies and the table must belong to the same response. */
 export function legalResearchRows(
-  benchmark: Benchmark, tables: Cell[][][], charts: unknown[], previous: Shard, resolve: Resolve, html: string,
+  benchmark: Benchmark, tables: Cell[][][], charts: unknown[], previous: Shard, resolve: Resolve, html: string, aggregate?: unknown,
 ): LeaderboardRow[] {
   const edition = editions[benchmark];
   const legacy = edition.version === '1';
@@ -158,7 +193,8 @@ export function legalResearchRows(
 
   check(Object.entries(areas).every(([key, name]) => md.tasks[key] === name &&
     md.tasks['weighted_pass__' + key] === name), 'practice area metadata');
-  const area = heatmap(html, legacy, 'AreaAllPassHeatmap', 'Area of Law', areas);
+  const law = legacy && Object.hasOwn(runs, LINKED_LAW) ? lawAreas(aggregate, second) : undefined;
+  const area = heatmap(html, legacy, 'AreaAllPassHeatmap', 'Area of Law', areas, law);
   const category = legacy ? undefined :
     heatmap(html, false, 'CategoryAllPassHeatmap', 'Reasoning Type', { ...reasoning, ...flags });
   check(area.size === count && (!category || category.size === count), 'heatmap coverage');
@@ -190,26 +226,31 @@ export function legalResearchRows(
     check(cells.length === HEADER.length && cells[0].text === String(i + 1), 'row ' + (i + 1));
     const [, cell, headline, price] = cells;
     const links = [...cell.html.matchAll(/\bhref="([^"]*)"/g)].map(m => m[1]);
-    const isLaw = legacy && cell.text === 'Astra for Law';
+    const isLaw = legacy && cell.text === LAW_NAME && links.length === 0;
     check(isLaw ? links.length === 0 : links.length === 1 && /^\/models\/[A-Za-z0-9.-]+_[A-Za-z0-9_.+-]+$/.test(links[0]), 'model link ' + cell.text);
     const link = isLaw ? undefined : 'https://www.vals.ai' + links[0];
     const key = isLaw ? LAW : links[0].slice('/models/'.length).replace('_', '/');
+    const linkedLaw = legacy && key === LINKED_LAW;
+    if (legacy && (cell.text === LAW_NAME || linkedLaw)) check(cell.text === LAW_NAME && (isLaw || linkedLaw), 'law entry');
+    const nameKey = law && (isLaw || linkedLaw) ? key : cell.text;
     check(!key.endsWith('/.') && !key.endsWith('/..'), 'model link ' + key);
     const run = runs[key];
     const other: Detail = second.tasks.overall[key];
-    check(run && other && !seen.has(key) && !names.has(cell.text) && cell.text &&
+    check(run && other && !seen.has(key) && !names.has(nameKey) && cell.text &&
       Object.entries(run).every(([k, v]) => isDeepStrictEqual(Reflect.get(other, k), v)), 'chart join ' + key);
     check(Object.keys(run).length === RUN_FIELDS.length && Object.keys(run).every(k => RUN_FIELDS.includes(k)) &&
       Object.keys(other).every(k => DETAILS.includes(k)),
       'run fields ' + key);
     seen.add(key);
-    names.add(cell.text);
+    names.add(nameKey);
     check(run.harness === null && /^\d{1,3}\.\d{2}%$/.test(headline.text), 'headline ' + key);
     const score = Number(headline.text.slice(0, -1));
     check(valid(run.accuracy) && run.accuracy <= 100 && score <= 100 && Math.abs(run.accuracy - score) < 0.006, 'score ' + key);
     if (key === 'google/gemini-4-carbon') check(score === (legacy ? 55.77 : 63.94), 'edition score');
     if (key === DATED) check(cell.text === 'Ergo 1.0 (12/11/26)', 'dated model');
     if (key === LAW) check(isLaw && score === 53.85, 'unlinked law entry');
+    if (linkedLaw) check(score === 58.17 && price.text === '$23.73' && other.provider === 'OpenAI' &&
+      other.reasoning_effort === 'max', 'linked law entry');
 
     const usd = price.text === '-' ? undefined : Number(price.text.slice(1));
     // Two v1 entries have a dash in the price column despite a non-null chart estimate.
@@ -223,8 +264,8 @@ export function legalResearchRows(
       valid(turns) && turns > 0 && valid(run.latency) && run.latency > 0 && valid(run.stderr) &&
       (run.stderr > 0 || score === 0 || score === 100), 'measurement ' + key);
     // Heatmap rows and columns change order. Join the exact label before stripping a preview date.
-    check(area.has(cell.text) && (!category || category.has(cell.text)), 'heatmap join ' + key);
-    const splits = { ...area.get(cell.text), ...category?.get(cell.text) };
+    check(area.has(nameKey) && (!category || category.has(cell.text)), 'heatmap join ' + key);
+    const splits = { ...area.get(nameKey), ...category?.get(cell.text) };
     if (splitSeed) for (const k of keys) splitSeed.push(JSON.stringify([key, k, splits[k]]));
     const metrics: Metrics = { latency: run.latency };
     if (run.stderr > 0) {
@@ -250,7 +291,7 @@ export function legalResearchRows(
 
     // Short preview months are display annotations. Keep the full Ergo date.
     const model = cell.text.replace(/\s+\(\d\d\/\d\d\)$/, '');
-    const setting = key.endsWith('-thinking') && !/think|reason/i.test(model) ? 'thinking' : undefined;
+    const setting = linkedLaw ? 'max' : key.endsWith('-thinking') && !/think|reason/i.test(model) ? 'thinking' : undefined;
     seed?.push(JSON.stringify([key, cell.text, headline.text, price.text, run.accuracy, run.stderr, run.latency,
       run.cost_per_test, measured, output, turns, other.provider, other.temperature, other.top_p, other.max_output_tokens,
       other.reasoning, other.reasoning_effort, other.compute_effort, other.verbosity]));

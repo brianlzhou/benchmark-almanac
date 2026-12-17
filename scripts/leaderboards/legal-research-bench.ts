@@ -2,10 +2,10 @@
 import type { Leaderboard } from './types.ts';
 import { VALS_ALIASES, valsPage, valsView, VALS_LATENCY_CHART } from './vals-index.ts';
 import { VALS_DETAILS_STATS } from '../lib/boards/vals-details.ts';
-import { editions, legalResearchParts, legalResearchRows, type Shard } from '../lib/boards/vals-legal-research.ts';
+import { editions, legalAreaPath, legalResearchParts, legalResearchRows, type Shard } from '../lib/boards/vals-legal-research.ts';
 import { tables } from '../lib/html.ts';
 import { makeResolver } from '../lib/models.ts';
-import { dataPath, fetchText, readJson } from '../lib/util.ts';
+import { dataPath, fetchJson, fetchText, readJson } from '../lib/util.ts';
 
 export function legalResearchBoard(benchmark: keyof typeof editions): Leaderboard {
   const { slug, version } = editions[benchmark];
@@ -32,10 +32,13 @@ export function legalResearchBoard(benchmark: keyof typeof editions): Leaderboar
       if (props.length !== 2 || props.some(p => p.includes('/_astro/')))
         throw new Error('Legal Research Bench: expected two inline charts');
       const charts = await Promise.all(props.map(p => valsView(p)));
+      // Only the v1 aggregate file keys the two identically named practice rows by model ID.
+      const path = version === '1' && legalAreaPath(html, charts[0]?.tasks?.overall);
+      const aggregate = path ? await fetchJson(new URL(path, url).href, { redirect: 'error' }) : undefined;
       const shard = readJson<Shard>(dataPath('scores', 'rows', 'l.json'));
       const overrides = readJson<{ boards: Record<string, Record<string, string>> }>(dataPath('board-aliases.json'));
       const resolve = makeResolver({ ...overrides.boards[benchmark], ...aliases });
-      return legalResearchRows(benchmark, tables(html), charts, shard, resolve, html);
+      return legalResearchRows(benchmark, tables(html), charts, shard, resolve, html, aggregate);
     },
   };
 }

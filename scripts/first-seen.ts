@@ -320,7 +320,37 @@ function publisherMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string
   for (const key of keys) moved.set(key, researchKey);
 }
 
+// The Preview authors removed M4's approximate price when they added a
+// twentieth model. The relative ranks and fitted score moved with the cohort.
+const infra = 'rsi-infra-bench-preview';
+correctedBoards.add(infra);
+function previewCostChange(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const base = 'https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/leaderboard/';
+  const source = cur.boards[infra];
+  if (source?.url !== base + 'index.html' || source.feed !== source.url || !sameSource(prev.boards[infra], source)) return;
+  const setting = '10 h per task · 272k context';
+  const old = rowKey(infra, 'minimax-m4', setting + ' · Approximate cost from total token use', 'Codex');
+  const key = rowKey(infra, 'minimax-m4', setting, 'Codex');
+  if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key) || !prev.entries.get(old) || !cur.entries.get(key)) return;
+  const a = prev.annotated.get(old), b = cur.annotated.get(key);
+  if (!a || !b || !isDeepStrictEqual(a.slice(4, 8), [22.51, '2026-12-03', 84, null]) ||
+      !isDeepStrictEqual(b.slice(4, 8), [22.50, '2026-12-03', null, null]) ||
+      !isDeepStrictEqual(a[9], { agentOrg: 'OpenAI', link: base + 'm-m4.html', trials: 1 }) || !isDeepStrictEqual(a[9], b[9])) return;
+  const before = a[8] as Record<string, number>;
+  const after = b[8] as Record<string, number>;
+  if (!before || !after || Object.keys(before).length !== 53 || before.rank !== 8 || after.rank !== 9) return;
+  const speeds = { llava: 2.4731, yoco: 1.8195, nanochat: 1.1116, bagel_sft: 1.8143,
+    r3: 1.441, '3dgs': 2.3572, slime_grpo: 2.0916, slime_opd: 1.5223 };
+  const oldRanks = { llavaRank: 10, yocoRank: 9, nanochatRank: 10, bagel_sftRank: 9, r3Rank: 15,
+    '3dgsRank': 9, slime_grpoRank: 9, slime_opdRank: 7 };
+  if (!Object.entries({ ...speeds, ...oldRanks }).every(([field, n]) => before[field] === n)) return;
+  const adjusted = { ...before, rank: 9, llavaRank: 11, yocoRank: 10, bagel_sftRank: 10, r3Rank: 16,
+    '3dgsRank': 10, slime_grpoRank: 10, slime_opdRank: 8 };
+  if (isDeepStrictEqual(after, adjusted)) moved.set(key, old);
+}
+
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  previewCostChange(prev, cur, moved, candidates);
   publisherMoves(prev, cur, moved);
   mazeMoves(prev, cur, moved);
   zeroMoves(prev, cur, moved, candidates);
