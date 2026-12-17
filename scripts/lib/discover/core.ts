@@ -1,5 +1,6 @@
 // Shared parts of the discovery job: the run window, the names already cataloged, Stage A and Stage B,
 // the review store, and the reader handle that each source runs with.
+import { spaceLookup } from '../../../src/lib/hf-spaces.ts';
 import { pausedURL } from '../../../src/lib/source-pauses.ts';
 import { existsSync } from 'node:fs';
 import { paperLocation } from '../paper-location.ts';
@@ -94,9 +95,10 @@ for (const b of registry) {
 // "arithmetic" can also be the name of an unrelated paper or a new task.
 const reviewedLightEval = new Map<string, string>();
 const reviewedPath = dataPath('reviewed.json');
-if (existsSync(reviewedPath)) {
-  const reviewed = readJson<{ rejected?: { name: string; url?: string }[] }>(reviewedPath);
-  for (const r of reviewed.rejected ?? []) {
+const reviewed = existsSync(reviewedPath) ? readJson<{ rejected?: { name: string; url?: string }[] }>(reviewedPath) : {};
+const knownSpace = spaceLookup(registry, reviewed.rejected ?? []);
+if (reviewed.rejected) {
+  for (const r of reviewed.rejected) {
     const file = /^LightEval module ([\w-]+\.py)$/.exec(r.name)?.[1];
     if (file && r.url === 'https://github.com/huggingface/lighteval/blob/main/src/lighteval/tasks/tasks/' + file) {
       reviewedLightEval.set(r.url, key(file.slice(0, -3)));
@@ -150,7 +152,7 @@ function otherWithSameName(c: { introduced?: boolean; arxiv?: string; repo?: str
   if (first(c.org) && first(c.org) === first(b.org)) return false;
   return !!(o1 && o2 && !o1.includes(o2) && !o2.includes(o1));
 }
-type Lookup = Pick<Partial<Candidate>, 'feeds' | 'curated' | 'registries' | 'site'> & { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
+type Lookup = Pick<Partial<Candidate>, 'title' | 'feeds' | 'curated' | 'registries' | 'site'> & { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
 /** Every record (or left-out mark) a find's name matches. */
 function namedIds(name: string): string[] {
   const id = knownId(name);
@@ -173,7 +175,7 @@ export function knownFind(c: Lookup): string | undefined {
       !c.feeds?.length && !c.curated?.length && !c.registries?.some((r) => r.source !== 'lighteval') &&
       reviewedLightEval.get(c.url) === key(c.name)) return 'left-out:' + key(c.url);
   // known when any record with the name is this test: a left-out mark, or a record it does not differ from
-  return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(c, id)));
+  return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(c, id))) ?? knownSpace(c);
 }
 /** The cataloged record a find shares its name with, when the find is a different test. */
 export function sameNameAs(c: Lookup): string | undefined {
