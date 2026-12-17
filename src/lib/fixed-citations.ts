@@ -195,6 +195,7 @@ export const reportSources = new Map<string, string>([
   ['kinetix', 'https://github.com/allenai/vla-evaluation-harness/blob/b78b206ecd327c3e1eb1a082d65845ea89d7f599/leaderboard/benchmarks/kinetix.md'],
   ['ko-online-mind2web', 'https://huggingface.co/KORMo-VL/KORMo-Web-11B'],
   ['koala-test-set', 'https://bair.berkeley.edu/blog/2023/04/03/koala/'],
+  ['kotlin-bench-firebender', 'https://web.archive.org/web/20260719040100/https://firebender.com/blog/kotlin-bench-v2#results'],
   ['kwv-bench-moonshot', 'https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf'],
   ['lab-diligence', 'https://www.harvey.ai/blog/post-training-rlm-agents-for-m-and-a-diligence'],
   ['lab-law-firm-knowledge', 'https://www.harvey.ai/blog/legal-agent-bench-law-firm-knowledge'],
