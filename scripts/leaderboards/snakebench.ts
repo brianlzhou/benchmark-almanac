@@ -10,6 +10,9 @@ import { num, tables } from '../lib/html.ts';
 const URL = 'https://snakebench.com/';
 
 interface ModelStats {
+  wins: number;
+  losses: number;
+  trueskill_mu: number;
   games_played: number;
   total_cost: number;
   ties: number;
@@ -18,11 +21,39 @@ interface ModelStats {
 }
 const STATS = 'https://backend-copy-production-3ef7.up.railway.app/api/stats?simple=true';
 
+// Some aggregate keys end in a space that the HTML renderer trims.
+// Keep the maker prefix and require a unique match with the same on-page results.
+export function snakeStats(stats: Record<string, ModelStats>) {
+  const trimmed = new Map<string, ModelStats | null>();
+  for (const [label, row] of Object.entries(stats)) {
+    const key = label.trim();
+    trimmed.set(key, trimmed.has(key) ? null : row);
+  }
+  return (label: string, metrics: Record<string, number>) => {
+    if (Object.hasOwn(stats, label)) return stats[label];
+    const candidate = trimmed.get(label);
+    if (candidate === undefined) return;
+    if (!candidate || !/^[^:]+:\s*\S/.test(label) ||
+        !Number.isSafeInteger(candidate.wins) || candidate.wins < 0 ||
+        !Number.isSafeInteger(candidate.losses) || candidate.losses < 0 ||
+        !Number.isSafeInteger(candidate.games_played) || candidate.games_played <= 0 ||
+        candidate.wins !== metrics.wins || candidate.losses !== metrics.losses ||
+        !Number.isSafeInteger(candidate.ties) || candidate.ties < 0 ||
+        candidate.wins + candidate.losses + candidate.ties !== candidate.games_played ||
+        !Number.isFinite(candidate.trueskill_mu) || !Number.isFinite(metrics.mu) ||
+        Math.abs(candidate.trueskill_mu - metrics.mu) > 0.000501 ||
+        !Number.isFinite(candidate.elo_rating) || !Number.isFinite(candidate.total_cost) || candidate.total_cost < 0 ||
+        !Number.isFinite(Date.parse(candidate.last_game_time ?? '')))
+      throw new Error('Review SnakeBench aggregate identity for ' + label);
+    return candidate;
+  };
+}
+
 const board: Leaderboard = {
   benchmark: 'snakebench',
   url: URL,
-  feed: `${URL} (server-rendered HTML table, TrueSkill rating)`,
-  terms: 'Server-rendered public page; the site publishes no robots.txt and no terms.',
+  feed: `${URL} (server-rendered HTML table, TrueSkill rating), ${STATS}`,
+  terms: 'SnakeBench publishes the model standings and aggregate game statistics. The reader only uses these public results.',
   aliases: {
     'R1 Distill Llama 70B':'deepseek-r1-distill-llama-70b',
     'Kimi K2 0905':'kimi-k2-sep-2025',
@@ -49,6 +80,7 @@ const board: Leaderboard = {
     const iSigma = head.findIndex((h) => /^±σ|Uncertainty/.test(h));
     const iWin = head.findIndex((h) => /^Win%/.test(h));
     const stats = await fetchJson<{ aggregatedData: Record<string, ModelStats> }>(STATS);
+    const details = snakeStats(stats.aggregatedData);
     const rows: LeaderboardRow[] = [];
     for (const r of t.slice(1)) {
       const name = r[iModel]?.text.replace(/^[^:]+:\s*/, '');
@@ -64,11 +96,11 @@ const board: Leaderboard = {
         const value=num(r[head.indexOf(label)]?.text);
         if(value!==undefined)metrics[label]=value;
       }
-      const detail = stats.aggregatedData[r[iModel]?.text];
       const best = num(r[head.indexOf('Best')]?.text);
       const mu = num(r[iScore]?.attrs.title);
       if (best !== undefined) metrics.bestLength = best;
       if (mu !== undefined) metrics.mu = mu;
+      const detail = details(r[iModel]?.text, metrics);
       if (detail && Number.isFinite(detail.ties)) metrics.ties = detail.ties;
       if (typeof detail?.elo_rating === 'number') metrics.eloRating = detail.elo_rating;
       const trials = detail?.games_played;
