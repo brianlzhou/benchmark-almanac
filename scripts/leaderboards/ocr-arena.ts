@@ -24,7 +24,7 @@ const board: Leaderboard = {
   benchmark: 'ocr-arena',
   url: PAGE,
   feed: `${FEED} (elo)`,
-  terms: 'Public JSON endpoint the leaderboard page itself calls; ocrarena.ai serves no robots.txt and publishes no terms.',
+  terms: 'Automated reads are paused. Section 13 of https://www.ocrarena.ai/terms limits automated collection. The site excludes /api/ in https://www.ocrarena.ai/robots.txt.',
   stats: {
     latency: { name: 'Average latency', unit: 'seconds', better: 'lower' },
     winRate: { name: 'Win rate', unit: '%', better: 'higher' },

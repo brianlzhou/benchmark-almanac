@@ -7,6 +7,9 @@ export function pausedHost(host: string): boolean {
   // Section 5.2(vi) restricts automated downloads from Higgsfield, including the Arena feed.
   // https://higgsfield.ai/terms-of-use-agreement
   if (h === 'higgsfield.ai' || h.endsWith('.higgsfield.ai')) return true;
+  // OCR Arena restricts automated collection (https://www.ocrarena.ai/terms §13).
+  // Its robots.txt also excludes /api/, including the leaderboard feed.
+  if (h === 'ocrarena.ai' || h.endsWith('.ocrarena.ai')) return true;
   // Mana restricts automated collection, including the public RP Bench page.
   // https://mana.land/main/legal/terms (Service Content, November 3, 2026)
   if (h === 'mana.land' || h.endsWith('.mana.land')) return true;
