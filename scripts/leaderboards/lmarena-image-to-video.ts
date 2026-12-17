@@ -24,6 +24,7 @@ const VIDEO_ALIASES: Record<string, string> = {
 const board: Leaderboard = {
   benchmark: 'lmarena-image-to-video',
   stats: { votes: { name: 'Votes', unit: 'count' } },
+  exactMetrics: ['votes'],
   url: 'https://arena.ai/leaderboard',
   feed: arenaFeed('image_to_video'),
   terms: ARENA_TERMS,

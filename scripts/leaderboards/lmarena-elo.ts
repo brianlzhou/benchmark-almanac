@@ -218,8 +218,17 @@ function categoryFor(row: ArenaRow, overall: ArenaRow[], parts: ArenaRow[]): Are
   return possible.length === 1 ? possible[0] : undefined;
 }
 
+/** Keep category ratings at the same two decimals as the overall rating, and votes as exact counts. */
+export function arenaVoteFields(parts: Record<string, string>) {
+  const stats: NonNullable<Leaderboard['stats']> = { votes: { name: 'Votes', unit: 'count' } };
+  for (const [key, name] of Object.entries(parts)) {
+    stats['votes:' + key.slice(4)] = { name: name + ' votes', unit: 'count' };
+  }
+  return { parts, stats, exactMetrics: [...Object.keys(stats), ...Object.keys(parts)] };
+}
+
 /** Join on the publisher's name before resolving catalog aliases. Keep every overall observation. */
-export function arenaCategoryRows(rows: ArenaRow[], skip: string[] = [], views: Record<string, ArenaRow[]> = {}): LeaderboardRow[] {
+export function arenaCategoryRows(rows: ArenaRow[], skip: string[] = [], views: Record<string, ArenaRow[]> = {}, categoryVotes = false): LeaderboardRow[] {
   const overall = rows.filter(r => r.category === 'overall');
   const byName = Map.groupBy(overall, r => r.model_name.trim());
   const categories = new Map<string, Map<string, ArenaRow[]>>();
@@ -237,8 +246,9 @@ export function arenaCategoryRows(rows: ArenaRow[], skip: string[] = [], views: 
     const name = r.model_name.trim();
     for (const [key, parts] of categories.get(name) ?? []) {
       const part = categoryFor(r, byName.get(name)!, parts);
-      if (!part) continue;
+      if (!part || (categoryVotes && part.leaderboard_publish_date !== r.leaderboard_publish_date)) continue;
       const m = row.metrics ??= {};
+      if (categoryVotes && Number.isSafeInteger(part.vote_count) && part.vote_count! >= 0) m[`votes:${key}`] = part.vote_count!;
       m[`cat:${key}`] = Math.round(rating(part)! * 100) / 100;
       for (const [label, value] of Object.entries({ low: part.rating_lower, high: part.rating_upper, variance: part.variance })) {
         if (typeof value === 'number') m[`${label}:${key}`] = value;
@@ -253,12 +263,12 @@ export function arenaCategoryRows(rows: ArenaRow[], skip: string[] = [], views: 
  * ("cat:coding"). `skip` leaves out a category we track as its own arena (Image-to-WebDev). `views` adds the
  * overall ratings of another subset under a key of its own, such as text_factuality as "cat:factuality".
  */
-export async function arenaRowsByCategory(config: string, opts: { skip?: string[]; views?: Record<string, string> } = {}): Promise<LeaderboardRow[]> {
+export async function arenaRowsByCategory(config: string, opts: { skip?: string[]; views?: Record<string, string>; categoryVotes?: boolean } = {}): Promise<LeaderboardRow[]> {
   const usable = (await arenaSubset(config)).filter((r) => r.model_name && Number.isFinite(rating(r)));
   if (!usable.some(r => r.category === 'overall')) throw new Error(`no overall rows in ${config}`);
   const views: Record<string, ArenaRow[]> = {};
   for (const [key, other] of Object.entries(opts.views ?? {})) views[key] = await arenaRaw(other);
-  return arenaCategoryRows(usable, opts.skip, views);
+  return arenaCategoryRows(usable, opts.skip, views, opts.categoryVotes);
 }
 
 const board: Leaderboard = {

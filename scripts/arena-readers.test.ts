@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { arenaCategoryRows, splitName } from './leaderboards/lmarena-elo.ts';
+import { scoreValues } from './lib/score-precision.ts';
+import textImage from './leaderboards/lmarena-text-to-image.ts';
+import editImage from './leaderboards/lmarena-image-edit.ts';
+import textVideo from './leaderboards/lmarena-text-to-video.ts';
+import imageVideo from './leaderboards/lmarena-image-to-video.ts';
+import editVideo from './leaderboards/lmarena-video-edit.ts';
 import code from './leaderboards/code-arena.ts';
 import { makeResolver } from './lib/models.ts';
 import { snapshot, updateLedger, type Ledger } from './first-seen.ts';
@@ -100,4 +106,30 @@ test('another overall observation under the same Arena label does not invent an 
   ledger.rows.push([id, model, null, null, '2026-12-10']);
   updateLedger(ledger, prior, now, '2026-12-16');
   assert.deepEqual(ledger.rows, [[id, model, null, null, '2026-12-10']]);
+});
+
+test('media boards retain six-digit vote counts and category ratings at headline precision', () => {
+  const total = item('overall', 284438, 1438.426);
+  for (const board of [textImage, editImage, textVideo, imageVideo, editVideo]) {
+    const [row] = arenaCategoryRows([total, item('agentic', 123456, 1317.758),
+      { ...item('art', 4, 1026), leaderboard_publish_date: '2025-01-24' }], [], {}, true);
+    const { score, metrics } = scoreValues(row, false, board.exactMetrics);
+    assert.equal(score, 1438.43);
+    assert.equal(metrics.votes, 284438);
+    if (board.parts) {
+      assert.equal(metrics['votes:agentic'], 123456);
+      assert.equal(metrics['cat:agentic'], 1317.76);
+      assert.equal(board.stats?.['votes:agentic'].unit, 'count');
+      assert.equal(metrics['votes:art'], undefined);
+      assert.equal(metrics['cat:art'], undefined);
+    }
+  }
+});
+
+test('unavailable or ambiguous category votes stay absent', () => {
+  const [one] = arenaCategoryRows([large, { ...item('art', 1, 1100), vote_count: null }], [], {}, true);
+  assert.equal(one.metrics?.['cat:art'], 1100);
+  assert.equal(one.metrics?.['votes:art'], undefined);
+  const ambiguous = arenaCategoryRows([large, small, item('art', 71, 1100)], [], {}, true);
+  assert.ok(ambiguous.every(r => r.metrics?.['votes:art'] === undefined && r.metrics?.['cat:art'] === undefined));
 });
