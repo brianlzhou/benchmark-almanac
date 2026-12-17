@@ -1,4 +1,5 @@
 // Registries and hubs: lists where a new entry is a benchmark someone has packaged or chosen to run.
+import { spaceName } from '../../../src/lib/hf-spaces.ts';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -515,7 +516,7 @@ export function parseHfSpaces(spaces: HfSpace[]): ParsedHfSpace[] {
     if (HF_SPACE_SKIP_SLUG.test(slug.replace(/_/g, '-')) || s.id.toLowerCase() === 'huggingface-projects/leaderboard-restart') continue;
     const likes = s.likes ?? 0;
     if (likes < HF_SPACE_MIN_LIKES && !KNOWN_ORGS.test(author)) continue;
-    const rawName = HF_SPACE_GENERIC_SLUG.test(slug) ? author : slug.replace(/[-_ ]+leaderboards?$/i, '');
+    const rawName = HF_SPACE_GENERIC_SLUG.test(slug) ? author : spaceName(slug);
     const name = rawName.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
     if (key(name).length < 3 || HF_SPACE_GENERIC_SLUG.test(name)) continue;
     out.push({ id: s.id, author, name, likes, tags: (s.tags ?? []).join(' '), createdAt: (s.createdAt ?? '').slice(0, 10) });

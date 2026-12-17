@@ -8,6 +8,7 @@ import reviewedJson from '../../data/reviewed.json';
 import { benchmarks, benchById, models, labById } from '../lib/data.ts';
 import { fullDate, monthYear, humanDate } from '../lib/format.ts';
 import { CATEGORY_NAMES } from '../lib/taxonomy.ts';
+import { spaceLookup } from '../lib/hf-spaces.ts';
 import { REPO } from '../lib/criteria.ts';
 
 interface Candidate {
@@ -19,6 +20,7 @@ interface Candidate {
   last: string;
   org?: string;
   repo?: string;
+  site?: string;
   arxiv?: string;
   upvotes?: number;
   stars?: number;
@@ -53,7 +55,8 @@ const nameOf = new Map(benchmarks.map((b) => [b.id, b.name]));
 // a find that shares a cataloged name but is a different test (the scan marks it) counts only another record
 const cataloged = (c: Candidate) => (!!c.arxiv && papers.has(c.arxiv)) || (idsByName.get(key(c.name)) ?? []).some((id) => id !== c.sameNameAs);
 const leftOut = new Set(rv.rejected.map((r) => key(r.name)));
-const open = d.items.filter((c) => !cataloged(c) && !leftOut.has(key(c.name)));
+const knownSpace = spaceLookup(benchmarks, rv.rejected);
+const open = d.items.filter((c) => !cataloged(c) && !leftOut.has(key(c.name)) && !knownSpace(c));
 const top = open.filter((c) => c.decision === 'catalog');
 const watch = open.filter((c) => c.decision === 'watch');
 const FEED: Record<string, string> = { hf: 'Hugging Face papers', 'hf-daily-papers': 'Hugging Face papers', arxiv: 'arXiv', bluesky: 'Bluesky' };
