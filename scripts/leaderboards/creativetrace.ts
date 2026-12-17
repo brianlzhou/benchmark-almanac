@@ -13,7 +13,8 @@ const stats:Record<string,BoardStat>={parsed:{name:'Parsed responses only',unit:
 for(const k of ['untouched','touched']){stats[k+'Lower']={name:k+' lower 95% limit',unit:'%'};stats[k+'Upper']={name:k+' upper 95% limit',unit:'%'}}
 const value=(s:string)=>{if(!/^-?\d+(?:\.\d+)?$/.test(s))throw Error('number '+s);return Number(s)};
 const interval=(s:string)=>{const m=s.match(/^([\d.]+) \[([\d.]+), ([\d.]+)\]$/);if(!m)throw Error('interval');const [score,low,high]=m.slice(1).map(value);return {score,low,high}};
-export default {benchmark:'creativetrace',url:feed+'#A13.T19',feed,static:'paper',terms:PAPER_TERMS,parts,stats,aliases:{'Mistral Large (mistral-large-latest, snapshot unspecified)':'mistral-large-3'},headline:'Table 19 reports core accuracy across 6,490 natural-context test questions. Each of twelve core families contributes in proportion to its item count.',async fetch():Promise<LeaderboardRow[]>{
+// Table 18 uses a rolling Mistral endpoint. Keep its score under the printed label.
+export default {benchmark:'creativetrace',url:feed+'#A13.T19',feed,static:'paper',terms:PAPER_TERMS,parts,stats,headline:'Table 19 reports core accuracy across 6,490 natural-context test questions. Each of twelve core families contributes in proportion to its item count.',async fetch():Promise<LeaderboardRow[]>{
  const article=await checkedArticle(feed,'76b213584ad0a4d88bb3b8b88fa20cdf85a867ecfd1f30ba935032948d7c13a9');const ts=publishedTables(article);
  const get=(a:string,d:string,n:number)=>{const x=ts.filter(t=>t.anchor===a&&t.digest===d&&t.rows.length===n);if(x.length!==1)throw Error('CreativeTrace '+a);return x[0].rows};
  const runs=get('A12.T18','50fef236127008ec5e8f',13),body=get('A13.T19','c913765420b90580acb0',29),alt=get('A13.T20','7fedc78610e77bc75632',13),gap=get('A13.T21','0e2acae96e0e324b81fe',13),lim=get('A13.T24','8918ef312258059cff6e',13);
