@@ -1452824,5 +1452824,1905 @@
         }
       ]
     }
+  ],
+  "arc-challenge": [
+    {
+      "key": "epoch-glam",
+      "title": "ARC-Challenge · GLaM study",
+      "source": "https://proceedings.mlr.press/v162/du22c/du22c.pdf",
+      "locator": "Table 11, page 20, ARC-c row. Tables 12–14 repeat the three results.",
+      "retrieved": "2026-12-17",
+      "condition": "The GLaM study reports test accuracy for the 64B/64E mixture of experts with zero, one and three examples.",
+      "note": "Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLaM (64B/64E) (Zero-shot)",
+          "values": [
+            48
+          ]
+        },
+        {
+          "label": "GLaM (64B/64E) (One-shot)",
+          "values": [
+            50.3
+          ]
+        },
+        {
+          "label": "GLaM (64B/64E) (3-shot)",
+          "values": [
+            52
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-phi-1-5",
+      "title": "ARC-Challenge · Phi-1.5 report",
+      "source": "https://arxiv.org/pdf/2309.05463",
+      "locator": "Table 2, page 4, ARC-Challenge column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Phi-1.5 report uses the LM Evaluation Harness without examples.",
+      "note": "The report prints accuracy as a fraction. These percentages use the same values. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Falcon-rw-1.3B",
+          "setting": "0-shot",
+          "values": [
+            28.2
+          ]
+        },
+        {
+          "label": "phi-1.5-web-only (1.3B)",
+          "setting": "0-shot",
+          "values": [
+            32.9
+          ]
+        },
+        {
+          "label": "phi-1.5-web (1.3B)",
+          "setting": "0-shot",
+          "values": [
+            44.9
+          ]
+        }
+      ]
+    }
+  ],
+  "big-bench-hard": [
+    {
+      "key": "epoch-baichuan-2",
+      "title": "BIG-Bench Hard · Baichuan 2 study",
+      "source": "https://arxiv.org/pdf/2309.10305",
+      "locator": "Table 1, page 3, BBH column. Page 9 describes the evaluation.",
+      "retrieved": "2026-12-17",
+      "condition": "The Baichuan 2 study uses three examples for BIG-Bench Hard.",
+      "note": "Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "BBH score",
+          "definition": "The percentage that the paper reports across BIG-Bench Hard tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Chinese-Alpaca-Plus-13B",
+          "setting": "3-shot",
+          "values": [
+            28.94
+          ]
+        },
+        {
+          "label": "XVERSE-13B",
+          "setting": "3-shot",
+          "values": [
+            38.06
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-yi",
+      "title": "BIG-Bench Hard · Yi study",
+      "source": "https://arxiv.org/pdf/2403.04652",
+      "locator": "Table 4, page 13, AquilaChat2 34B row, BBH columns. Page 12 explains the zero-shot prompts.",
+      "retrieved": "2026-12-17",
+      "condition": "The Yi study compares zero-shot chain of thought with a three-shot prompt for this chat model.",
+      "note": "Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "BBH score",
+          "definition": "The percentage that the paper reports across BIG-Bench Hard tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AquilaChat2 34B",
+          "setting": "0-shot · chain of thought",
+          "values": [
+            20.1
+          ]
+        },
+        {
+          "label": "AquilaChat2 34B",
+          "setting": "3-shot",
+          "values": [
+            34.3
+          ]
+        }
+      ]
+    }
+  ],
+  "boolq": [
+    {
+      "key": "epoch-glam",
+      "title": "BoolQ · development set · GLaM study",
+      "source": "https://proceedings.mlr.press/v162/du22c/du22c.pdf",
+      "locator": "Tables 12–14, pages 21–23, BoolQ row. Table 11 gives example counts for 64B/64E.",
+      "retrieved": "2026-12-17",
+      "condition": "The GLaM study compares four mixtures of experts and four dense models on the development set.",
+      "note": "The authors tuned the few-shot example count. They give the count for 64B/64E only. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "0-shot",
+          "values": [
+            56.6
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "0-shot",
+          "values": [
+            62.7
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "0-shot",
+          "values": [
+            72.2
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "0-shot",
+          "values": [
+            83.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "0-shot",
+          "values": [
+            56.6
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "0-shot",
+          "values": [
+            56.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "0-shot",
+          "values": [
+            73.6
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "0-shot",
+          "values": [
+            78
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "1-shot",
+          "values": [
+            53.6
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "1-shot",
+          "values": [
+            62
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "1-shot",
+          "values": [
+            70.8
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "1-shot",
+          "values": [
+            82.8
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "1-shot",
+          "values": [
+            55.7
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "1-shot",
+          "values": [
+            58.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "1-shot",
+          "values": [
+            76.4
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "1-shot",
+          "values": [
+            77.5
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "few-shot",
+          "values": [
+            53.6
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "few-shot",
+          "values": [
+            62
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "few-shot",
+          "values": [
+            70.5
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "8-shot",
+          "values": [
+            83.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "few-shot",
+          "values": [
+            59.9
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "few-shot",
+          "values": [
+            63.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "few-shot",
+          "values": [
+            76.4
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "few-shot",
+          "values": [
+            80.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-llama",
+      "title": "BoolQ · LLaMA study",
+      "source": "https://arxiv.org/pdf/2302.13971",
+      "locator": "Table 3, page 4, PaLM-cont 62B row, BoolQ column.",
+      "retrieved": "2026-12-17",
+      "condition": "The LLaMA authors report zero-shot results for the PaLM 62B model after continued training.",
+      "note": "Table 31 of the PaLM paper identifies this version by its 1,325 billion training tokens. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PaLM-cont 62B",
+          "setting": "0-shot · 1,325 billion training tokens",
+          "values": [
+            83.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-phi-1-5",
+      "title": "BoolQ · Phi-1.5 report",
+      "source": "https://arxiv.org/pdf/2309.05463",
+      "locator": "Table 2, page 4, BoolQ column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Phi-1.5 report uses the LM Evaluation Harness without examples.",
+      "note": "The report prints accuracy as a fraction. These percentages use the same values. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Falcon-rw-1.3B",
+          "setting": "0-shot",
+          "values": [
+            63.2
+          ]
+        },
+        {
+          "label": "phi-1.5-web-only (1.3B)",
+          "setting": "0-shot",
+          "values": [
+            63.2
+          ]
+        },
+        {
+          "label": "phi-1.5-web (1.3B)",
+          "setting": "0-shot",
+          "values": [
+            72.8
+          ]
+        }
+      ]
+    }
+  ],
+  "commonsenseqa-2-0": [
+    {
+      "key": "epoch-decker",
+      "title": "CommonsenseQA 2.0 · Decker study",
+      "source": "https://arxiv.org/pdf/2305.05921",
+      "locator": "Table 1, page 7, RACo row, CSQA2.0 test column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Decker paper compares RACo with other models on the CommonsenseQA 2.0 test set.",
+      "note": "RACo combines two BERT-base models and T5-3B. Table 1 marks “Single-task Training” with a cross for RACo. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "RACo",
+          "setting": "CSQA 2.0 test",
+          "values": [
+            61.8
+          ]
+        }
+      ]
+    }
+  ],
+  "gsm8k": [
+    {
+      "key": "epoch-baichuan-2",
+      "title": "GSM8K · Baichuan 2 study",
+      "source": "https://arxiv.org/pdf/2309.10305",
+      "locator": "Table 1, page 3, and Table 6, page 11, GSM8K column. Page 9 describes the evaluation.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors used four examples from OpenCompass. Both tables report the same percentages to two decimal places.",
+      "note": "Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Chinese-Alpaca-Plus-13B",
+          "setting": "4-shot",
+          "values": [
+            11.98
+          ]
+        },
+        {
+          "label": "XVERSE-13B",
+          "setting": "4-shot",
+          "values": [
+            18.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-llama",
+      "title": "GSM8K · LLaMA study",
+      "source": "https://arxiv.org/pdf/2302.13971",
+      "locator": "Table 7, page 6, GSM8k column. Section 3.4 cites the Minerva study.",
+      "retrieved": "2026-12-17",
+      "condition": "The LLaMA paper reproduces these scores from the Minerva study. This column excludes majority voting.",
+      "note": "Minerva Table 3 confirms these values. The two reports disagree on the 540B value without voting, so this table omits it. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PaLM 8B",
+          "setting": "Without majority voting",
+          "values": [
+            4.1
+          ]
+        },
+        {
+          "label": "Minerva 8B",
+          "setting": "Without majority voting",
+          "values": [
+            16.2
+          ]
+        },
+        {
+          "label": "Minerva 62B",
+          "setting": "Without majority voting",
+          "values": [
+            52.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-qwen",
+      "title": "GSM8K · Qwen report",
+      "source": "https://arxiv.org/pdf/2309.16609",
+      "locator": "Table 5, page 12, GSM8K, right side of the 0-shot / 8-shot column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Qwen report compares chat models with eight examples. It credits official reports and OpenCompass for baseline results.",
+      "note": "Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "InternLM-Chat 7B (8-shot)",
+          "values": [
+            33
+          ]
+        },
+        {
+          "label": "Baichuan2-Chat 7B (8-shot)",
+          "values": [
+            32.8
+          ]
+        },
+        {
+          "label": "Baichuan2-Chat 13B (8-shot)",
+          "values": [
+            55.3
+          ]
+        },
+        {
+          "label": "LLAMA 2-CHAT 7B (8-shot)",
+          "values": [
+            26.3
+          ]
+        },
+        {
+          "label": "LLAMA 2-CHAT 13B (8-shot)",
+          "values": [
+            37.1
+          ]
+        },
+        {
+          "label": "LLAMA 2-CHAT 70B (8-shot)",
+          "values": [
+            59.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-yi",
+      "title": "GSM8K · Yi study",
+      "source": "https://arxiv.org/pdf/2403.04652",
+      "locator": "Table 3, page 10, GSM8k, and Table 4, page 13, GSM8K. Pages 9 and 12 describe the settings.",
+      "retrieved": "2026-12-17",
+      "condition": "The Yi paper lists Skywork in its base model comparison and AquilaChat2 in its chat model comparison. Zero-shot chat evaluation uses chain of thought.",
+      "note": "Table 3 labels Skywork as 7B. The grouped comparison in Table 2 lists a 13B model separately. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Skywork 7B",
+          "setting": "8-shot · base model comparison",
+          "values": [
+            55.8
+          ]
+        },
+        {
+          "label": "AquilaChat2 34B",
+          "setting": "0-shot · chain of thought",
+          "values": [
+            11.5
+          ]
+        },
+        {
+          "label": "AquilaChat2 34B",
+          "setting": "4-shot",
+          "values": [
+            48.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "helm-classic-v0-4-0-gsm8k",
+      "title": "GSM8K in HELM Classic v0.4.0",
+      "source": "https://storage.googleapis.com/crfm-helm-public/classic/benchmark_output/releases/v0.4.0/groups/gsm.json",
+      "locator": "GSM8K group, Model/adapter rows. Each cell description gives the published mean.",
+      "retrieved": "2026-12-17",
+      "condition": "Stanford scores exact matches after the answer indicator. Each trial evaluates 1,000 instances. Trials use independent samples of in-context examples.",
+      "note": "These 41 results come from HELM Classic. The GSM8K leaderboard also uses HELM Lite. Three models used varying numbers of examples.",
+      "columns": [
+        {
+          "name": "EM",
+          "unit": "fraction",
+          "definition": "Stanford’s reported mean fraction of exact matches across trials.",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Evaluation instances",
+          "unit": "count",
+          "definition": "HELM reports this count per trial in the # eval column.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean examples",
+          "unit": "count",
+          "definition": "HELM reports the mean number of in-context examples in the # train column.",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Trials",
+          "unit": "count",
+          "definition": "The number of evaluation trials that HELM reports in the # trials column.",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Palmyra X (43B)",
+          "setting": "5-shot",
+          "values": [
+            0.633,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "gpt-3.5-turbo-0301",
+          "setting": "5-shot",
+          "values": [
+            0.531,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "Jurassic-2 Jumbo (178B)",
+          "setting": "5-shot",
+          "values": [
+            0.225,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Anthropic-LM v4-s3 (52B)",
+          "setting": "5-shot",
+          "values": [
+            0.171,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "TNLG v2 (530B)",
+          "setting": "5-shot",
+          "values": [
+            0.146,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Cohere Command beta (52.4B)",
+          "setting": "5-shot",
+          "values": [
+            0.138,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Vicuna v1.3 (7B)",
+          "setting": "5-shot",
+          "values": [
+            0.134,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "Jurassic-2 Grande (17B)",
+          "setting": "5-shot",
+          "values": [
+            0.133,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Luminous Supreme (70B)",
+          "setting": "5-shot",
+          "values": [
+            0.112,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Cohere xlarge v20221108 (52.4B)",
+          "setting": "5-shot",
+          "values": [
+            0.1,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "J1-Grande v2 beta (17B)",
+          "setting": "5-shot",
+          "values": [
+            0.096,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Cohere xlarge v20220609 (52.4B)",
+          "setting": "5-shot",
+          "values": [
+            0.07,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Luminous Extended (30B)",
+          "setting": "5-shot",
+          "values": [
+            0.067,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "InstructPalmyra (30B)",
+          "setting": "5-shot",
+          "values": [
+            0.063,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "GLM (130B)",
+          "setting": "5-shot",
+          "values": [
+            0.061,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "J1-Jumbo v1 (178B)",
+          "setting": "5-shot",
+          "values": [
+            0.054,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "J1-Grande v1 (17B)",
+          "setting": "5-shot",
+          "values": [
+            0.054,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "GPT-NeoX (20B)",
+          "setting": "5-shot",
+          "values": [
+            0.053,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Falcon-Instruct (7B)",
+          "setting": "5-shot",
+          "values": [
+            0.052,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "code-cushman-001 (12B)",
+          "setting": "5-shot",
+          "values": [
+            0.049,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Cohere Command beta (6.1B)",
+          "setting": "5-shot",
+          "values": [
+            0.036,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "GPT-J (6B)",
+          "setting": "5-shot",
+          "values": [
+            0.036,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Pythia (12B)",
+          "setting": "5-shot",
+          "values": [
+            0.032,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "Jurassic-2 Large (7.5B)",
+          "setting": "5-shot",
+          "values": [
+            0.03,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Luminous Base (13B)",
+          "setting": "5-shot",
+          "values": [
+            0.026,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "UL2 (20B)",
+          "setting": "Variable example count",
+          "values": [
+            0.024,
+            1000,
+            1.88,
+            3
+          ]
+        },
+        {
+          "label": "T5 (11B)",
+          "setting": "Variable example count",
+          "values": [
+            0.023,
+            1000,
+            1.905,
+            3
+          ]
+        },
+        {
+          "label": "RedPajama-INCITE-Base (7B)",
+          "setting": "5-shot",
+          "values": [
+            0.021,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "TNLG v2 (6.7B)",
+          "setting": "5-shot",
+          "values": [
+            0.018,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Cohere large v20220720 (13.1B)",
+          "setting": "5-shot",
+          "values": [
+            0.018,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Cohere medium v20221108 (6.1B)",
+          "setting": "5-shot",
+          "values": [
+            0.017,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "RedPajama-INCITE-Instruct (7B)",
+          "setting": "5-shot",
+          "values": [
+            0.016,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "Cohere medium v20220720 (6.1B)",
+          "setting": "5-shot",
+          "values": [
+            0.015,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Pythia (6.9B)",
+          "setting": "5-shot",
+          "values": [
+            0.014,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "J1-Large v1 (7.5B)",
+          "setting": "5-shot",
+          "values": [
+            0.014,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "Alpaca (7B)",
+          "setting": "5-shot",
+          "values": [
+            0.012,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "RedPajama-INCITE-Instruct-v1 (3B)",
+          "setting": "5-shot",
+          "values": [
+            0.011,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "RedPajama-INCITE-Base-v1 (3B)",
+          "setting": "5-shot",
+          "values": [
+            0.01,
+            1000,
+            5,
+            1
+          ]
+        },
+        {
+          "label": "Cohere small v20220720 (410M)",
+          "setting": "5-shot",
+          "values": [
+            0.004,
+            1000,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "T0pp (11B)",
+          "setting": "Variable example count",
+          "values": [
+            0,
+            1000,
+            4.927,
+            3
+          ]
+        },
+        {
+          "label": "YaLM (100B)",
+          "setting": "5-shot",
+          "values": [
+            0,
+            1000,
+            5,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "minerva-540b-original",
+      "title": "GSM8K · Minerva 540B study",
+      "source": "https://arxiv.org/pdf/2206.14858",
+      "locator": "Table 3, page 8, Minerva 540B row, GSM8k column. Page 6 describes the prompt.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors use a chain-of-thought prompt without a calculator. This row excludes majority voting.",
+      "note": "The Minerva paper reports 58.8% for this model. Its 68.5% belongs to Minerva 62B with majority voting.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of math problems with the correct answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Minerva 540B",
+          "setting": "Without majority voting",
+          "values": [
+            58.8
+          ]
+        }
+      ]
+    }
+  ],
+  "hellaswag": [
+    {
+      "key": "epoch-phi-1-5",
+      "title": "HellaSwag · Phi-1.5 report",
+      "source": "https://arxiv.org/pdf/2309.05463",
+      "locator": "Table 3, page 4, Hellaswag column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Phi-1.5 report uses the LM Evaluation Harness without examples.",
+      "note": "The report prints accuracy as a fraction. These percentages use the same values. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Falcon-rw-1.3B",
+          "setting": "0-shot",
+          "values": [
+            46.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-unicorn",
+      "title": "HellaSwag · UNICORN study",
+      "source": "https://arxiv.org/pdf/2103.13009",
+      "locator": "Table 6, page 14, UNICORN row, accuracy column. Section 5 also reports this score.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors trained UNICORN on RAINBOW and then on HellaSwag. They report its leaderboard submission.",
+      "note": "The study reports 93.9% for HellaSwag. Its 86.6% measures the WinoGrande learning curve. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "UNICORN",
+          "setting": "RAINBOW multitask training · HellaSwag fine-tuning",
+          "values": [
+            93.9
+          ]
+        }
+      ]
+    }
+  ],
+  "lambada": [
+    {
+      "key": "epoch-glam",
+      "title": "LAMBADA · test set · GLaM study",
+      "source": "https://proceedings.mlr.press/v162/du22c/du22c.pdf",
+      "locator": "Tables 12–14, pages 21–23, Lambada row. Table 11 gives example counts for 64B/64E.",
+      "retrieved": "2026-12-17",
+      "condition": "The GLaM study compares four mixtures of experts and four dense models on the test set.",
+      "note": "The authors tuned the few-shot example count. They give the count for 64B/64E only. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Exact-match accuracy",
+          "definition": "Percentage of test passages where the model supplied the exact final word.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "0-shot",
+          "values": [
+            41.4
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "0-shot",
+          "values": [
+            63.7
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "0-shot",
+          "values": [
+            67.3
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "0-shot",
+          "values": [
+            64.2
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "0-shot",
+          "values": [
+            37.8
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "0-shot",
+          "values": [
+            60.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "0-shot",
+          "values": [
+            69.3
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "0-shot",
+          "values": [
+            70.9
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "1-shot",
+          "values": [
+            36.9
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "1-shot",
+          "values": [
+            57.4
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "1-shot",
+          "values": [
+            64.1
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "1-shot",
+          "values": [
+            80.9
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "1-shot",
+          "values": [
+            21.8
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "1-shot",
+          "values": [
+            52.3
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "1-shot",
+          "values": [
+            64.7
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "1-shot",
+          "values": [
+            68.5
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "few-shot",
+          "values": [
+            36.9
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "few-shot",
+          "values": [
+            64.3
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "few-shot",
+          "values": [
+            79
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "9-shot",
+          "values": [
+            86.6
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "few-shot",
+          "values": [
+            21.8
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "few-shot",
+          "values": [
+            63
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "few-shot",
+          "values": [
+            77.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "few-shot",
+          "values": [
+            84.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-qwen",
+      "title": "LAMBADA · Qwen report",
+      "source": "https://arxiv.org/pdf/2309.16609",
+      "locator": "Table 16, page 39, XVERSE 13B row, LAMBADA column. Page 38 specifies the setting.",
+      "retrieved": "2026-12-17",
+      "condition": "The Qwen report evaluates last-word prediction without examples.",
+      "note": "Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of passages where the model predicted the final word correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "XVERSE 13B",
+          "setting": "0-shot",
+          "values": [
+            48.2
+          ]
+        }
+      ]
+    }
+  ],
+  "mmlu": [
+    {
+      "key": "epoch-baichuan-2",
+      "title": "MMLU · Baichuan 2 study",
+      "source": "https://arxiv.org/pdf/2309.10305",
+      "locator": "Table 1, page 3, MMLU column. Page 9 describes the evaluation.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors describe a five-shot evaluation with the official MMLU implementation.",
+      "note": "The asterisk identifies the ChatGLM result that the authors took from its official website. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ChatGLM 2-6B (base)*",
+          "setting": "5-shot study · official website result",
+          "values": [
+            47.86
+          ]
+        },
+        {
+          "label": "Chinese-Alpaca-Plus-13B",
+          "setting": "5-shot",
+          "values": [
+            43.9
+          ]
+        },
+        {
+          "label": "XVERSE-13B",
+          "setting": "5-shot",
+          "values": [
+            55.21
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-phi-1-5",
+      "title": "MMLU · Phi-1.5 report",
+      "source": "https://arxiv.org/pdf/2309.05463",
+      "locator": "Table 3, page 4, MMLU column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Phi-1.5 report uses the LM Evaluation Harness with 2 examples.",
+      "note": "The report prints accuracy as a fraction. These percentages use the same values. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Falcon-rw-1.3B",
+          "setting": "2-shot",
+          "values": [
+            25.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-yi",
+      "title": "MMLU · Yi study",
+      "source": "https://arxiv.org/pdf/2403.04652",
+      "locator": "Table 4, page 13, AquilaChat2 34B row, MMLU columns.",
+      "retrieved": "2026-12-17",
+      "condition": "The Yi study compares the chat model with zero and five examples.",
+      "note": "Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AquilaChat2 34B",
+          "setting": "0-shot",
+          "values": [
+            65.2
+          ]
+        },
+        {
+          "label": "AquilaChat2 34B",
+          "setting": "5-shot",
+          "values": [
+            66.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "palm-8b-original",
+      "title": "MMLU · PaLM 8B study",
+      "source": "https://arxiv.org/pdf/2204.02311",
+      "locator": "Table 6, page 13, PaLM 8B row, Average column.",
+      "retrieved": "2026-12-17",
+      "condition": "The PaLM authors report five-shot results on the test set of each task.",
+      "note": "The table gives the published average across the MMLU tasks.",
+      "columns": [
+        {
+          "name": "Average accuracy",
+          "definition": "The average test accuracy that the PaLM authors report.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PaLM 8B",
+          "setting": "5-shot",
+          "values": [
+            25.3
+          ]
+        }
+      ]
+    }
+  ],
+  "openbookqa": [
+    {
+      "key": "epoch-phi-1-5",
+      "title": "OpenBookQA · Phi-1.5 report",
+      "source": "https://arxiv.org/pdf/2309.05463",
+      "locator": "Table 3, page 4, OpenbookQA column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Phi-1.5 report uses the LM Evaluation Harness without examples.",
+      "note": "The report prints accuracy as a fraction. These percentages use the same values. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Falcon-rw-1.3B",
+          "setting": "0-shot",
+          "values": [
+            24.4
+          ]
+        }
+      ]
+    }
+  ],
+  "piqa": [
+    {
+      "key": "epoch-glam",
+      "title": "PIQA · development set · GLaM study",
+      "source": "https://proceedings.mlr.press/v162/du22c/du22c.pdf",
+      "locator": "Tables 12–14, pages 21–23, PIQA row. Table 11 gives example counts for 64B/64E.",
+      "retrieved": "2026-12-17",
+      "condition": "The GLaM study compares four mixtures of experts and four dense models on the development set.",
+      "note": "The authors tuned the few-shot example count. They give the count for 64B/64E only. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "0-shot",
+          "values": [
+            70
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "0-shot",
+          "values": [
+            76.9
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "0-shot",
+          "values": [
+            78.6
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "0-shot",
+          "values": [
+            80.4
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "0-shot",
+          "values": [
+            64.4
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "0-shot",
+          "values": [
+            73.6
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "0-shot",
+          "values": [
+            78.2
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "0-shot",
+          "values": [
+            78.5
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "1-shot",
+          "values": [
+            69
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "1-shot",
+          "values": [
+            76
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "1-shot",
+          "values": [
+            78.1
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "1-shot",
+          "values": [
+            81.4
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "1-shot",
+          "values": [
+            63.7
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "1-shot",
+          "values": [
+            73.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "1-shot",
+          "values": [
+            76.3
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "1-shot",
+          "values": [
+            79.5
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 0.1B/64E",
+          "setting": "few-shot",
+          "values": [
+            69
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 1.7B/64E",
+          "setting": "few-shot",
+          "values": [
+            76.1
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 8B/64E",
+          "setting": "few-shot",
+          "values": [
+            78.1
+          ]
+        },
+        {
+          "label": "GLaM (MoE) 64B/64E",
+          "setting": "32-shot",
+          "values": [
+            81.8
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 0.1B",
+          "setting": "few-shot",
+          "values": [
+            64.2
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 1.7B",
+          "setting": "few-shot",
+          "values": [
+            73.1
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 8B",
+          "setting": "few-shot",
+          "values": [
+            77
+          ]
+        },
+        {
+          "label": "GLaM (Dense) 137B",
+          "setting": "few-shot",
+          "values": [
+            80.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-llama",
+      "title": "PIQA · LLaMA study",
+      "source": "https://arxiv.org/pdf/2302.13971",
+      "locator": "Table 3, page 4, PaLM-cont 62B row, PIQA column.",
+      "retrieved": "2026-12-17",
+      "condition": "The LLaMA authors report zero-shot results for the PaLM 62B model after continued training.",
+      "note": "Table 31 of the PaLM paper identifies this version by its 1,325 billion training tokens. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PaLM-cont 62B",
+          "setting": "0-shot · 1,325 billion training tokens",
+          "values": [
+            81.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-phi-1-5",
+      "title": "PIQA · Phi-1.5 report",
+      "source": "https://arxiv.org/pdf/2309.05463",
+      "locator": "Table 3, page 4, PIQA column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Phi-1.5 report uses the LM Evaluation Harness without examples.",
+      "note": "The report prints accuracy as a fraction. These percentages use the same values. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Falcon-rw-1.3B",
+          "setting": "0-shot",
+          "values": [
+            74.7
+          ]
+        }
+      ]
+    }
+  ],
+  "scienceqa": [
+    {
+      "key": "epoch-visionllm-v2",
+      "title": "ScienceQA · image test questions · VisionLLM v2 study",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2024/file/81a60d18e010b27b36cd465c6604b915-Paper-Conference.pdf",
+      "locator": "Table 1, page 7, SQA column with superscript I, both VisionLLM v2 rows and the asterisk note.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors evaluate the image questions in the ScienceQA test set. Their evaluation script selects scienceqa_test_img.jsonl.",
+      "note": "Both models saw ScienceQA training annotations. The asterisks in Table 1 indicate this exposure. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Image test accuracy",
+          "definition": "Percentage of ScienceQA image test questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "VisionLLM v2-Chat",
+          "setting": "Image test questions · training annotations seen",
+          "values": [
+            94.4
+          ]
+        },
+        {
+          "label": "VisionLLM v2",
+          "setting": "Image test questions · training annotations seen",
+          "values": [
+            94.2
+          ]
+        }
+      ]
+    }
+  ],
+  "winogrande": [
+    {
+      "key": "epoch-llama",
+      "title": "WinoGrande · LLaMA study",
+      "source": "https://arxiv.org/pdf/2302.13971",
+      "locator": "Table 3, page 4, PaLM-cont 62B row, WinoGrande column.",
+      "retrieved": "2026-12-17",
+      "condition": "The LLaMA authors report zero-shot results for the PaLM 62B model after continued training.",
+      "note": "Table 31 of the PaLM paper identifies this version by its 1,325 billion training tokens. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PaLM-cont 62B",
+          "setting": "0-shot · 1,325 billion training tokens",
+          "values": [
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-phi-1-5",
+      "title": "WinoGrande · Phi-1.5 report",
+      "source": "https://arxiv.org/pdf/2309.05463",
+      "locator": "Table 2, page 4, WinoGrande column.",
+      "retrieved": "2026-12-17",
+      "condition": "The Phi-1.5 report uses the LM Evaluation Harness without examples.",
+      "note": "The report prints accuracy as a fraction. These percentages use the same values. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions the model answered correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Falcon-rw-1.3B",
+          "setting": "0-shot",
+          "values": [
+            60.7
+          ]
+        },
+        {
+          "label": "phi-1.5-web-only (1.3B)",
+          "setting": "0-shot",
+          "values": [
+            60.4
+          ]
+        },
+        {
+          "label": "phi-1.5-web (1.3B)",
+          "setting": "0-shot",
+          "values": [
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epoch-unicorn",
+      "title": "WinoGrande · UNICORN learning curve",
+      "source": "https://arxiv.org/pdf/2103.13009",
+      "locator": "Table 9, page 14, UNICORN row, AUC column. Section 5 describes training.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors trained UNICORN on five other RAINBOW datasets before varying the WinoGrande training set size.",
+      "note": "This score summarizes the learning curve across training set sizes. Individual accuracy scores use a different measure. Epoch AI lists these entries in its benchmark data under CC BY 4.0.",
+      "columns": [
+        {
+          "name": "Learning curve AUC",
+          "definition": "Area under the curve of accuracy against training set size, expressed as a percentage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "UNICORN",
+          "setting": "Area under the learning curve",
+          "values": [
+            86.6
+          ]
+        }
+      ]
+    }
   ]
 }
