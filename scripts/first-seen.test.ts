@@ -148,6 +148,60 @@ function view(rows: Row[], others: Row[] = [], details: Scores['boards'][string]
 const rawKey = (r: Row) => rowKey(r[0], '~' + r[1], r[2], r[3]);
 const posts = (a: ReturnType<typeof view>, b: ReturnType<typeof view>) => newPosts(a, b, new Set()).rows;
 
+test('MazeBench carries the same run and budget into each edition exactly once', () => {
+  const id = 'maze-bench', legacy = 'maze-bench-1-0';
+  const page = { url: 'https://mazebench.com/leaderboard/ai', feed: 'https://mazebench.com/data/ai-leaderboards.json' };
+  const model = 'muse-spark-1-2';
+  const entry = (run: string, total: number): Row => [id, model, 'ASCII · No tools · $2000 · ' + run,
+    'Muse Code', 0, '2026-08-05', 15.59, 137469, { gemsAvailable: total }, { run: first, link: page.url + '?run=' + run }];
+  const a = entry('old', 75), b = entry('new', 100);
+  const left: Row = [...a], right: Row = [...b];
+  left[0] = legacy;
+  left[2] = 'ASCII · No tools · $2000 · v1.0.2 · old';
+  right[2] = 'ASCII · No tools · $2000 · v1.1.77 · new';
+  const start = snapshot({ boards: { [id]: page }, rows: [a, b] }, [{ id: model }]);
+  const end = (rows: Row[], src = page) => snapshot({ boards: { [id]: src, [legacy]: page }, rows }, [{ id: model }]);
+  const state = ledger([id, model, a[2], a[3], first], [id, model, b[2], b[3], first]);
+  const next = end([left, right]);
+  assert.deepEqual(updateLedger(state, start, next, day), { rows: [], boards: [legacy], mass: [] });
+  assert.deepEqual(state.rows.slice(2), [[legacy, model, left[2], left[3], first], [id, model, right[2], right[3], first]]);
+  updateLedger(state, start, next, day);
+  assert.equal(state.rows.length, 4);
+  assert.deepEqual(posts(start, end([left, right], { ...page, feed: 'other' })), [key(right)]);
+  assert.deepEqual(posts(start, end([left, right, right])), [key(right)]);
+  const unlisted = snapshot({ boards: next.boards, rows: [left], others: [right] }, [{ id: model }]);
+  assert.deepEqual(posts(start, unlisted), [rawKey(right)]);
+  for (const [i, v] of [[2, right[2].replace('$2000', 'All')], [2, right[2].replace('v1.1', 'v1.0')],
+    [3, 'other'], [4, 1], [8, { gemsAvailable: 75 }], [9, { run: day, link: page.url + '?run=new' }]] as const) {
+    const changed: Row = [...right];
+    changed.splice(i, 1, v);
+    assert.deepEqual(posts(start, end([left, changed])), [key(changed)]);
+  }
+});
+
+test('ZeroBench carries a corrected checkpoint only for the original source, score and cost', () => {
+  const id = 'zerobench', url = 'https://zerobench.github.io/';
+  const facts = { url, feed: url + ' (static HTML, official leaderboard table, pass@5)' };
+  const catalog = [{ id: 'reka-edge-2603', released: '2026-03-11' }, { id: 'qvq-72b-preview', released: '2024-12-25' }];
+  const snap = (rows: Row[], others: Row[], src = facts) => snapshot({ boards: { [id]: src }, rows, others }, catalog);
+  for (const setting of [null, 'original release evaluation']) {
+    const a: Row = [id, 'reka-edge-2603', setting, null, 0, '2026-03-11', 5.302, null, { totalTokens: 530 }, { trials: 5 }];
+    const b: Row = [id, 'Reka Edge (2024-02-08 checkpoint)', setting, null, 0, null, 0.00005302, ...a.slice(7)];
+    const c: Row = [id, 'QVQ', setting, null, setting ? 4 : 2, null, 0.001736, null, { totalTokens: 4138 }, { trials: 5 }];
+    const d: Row = [id, 'qvq-72b-preview', setting, null, c[4], '2024-12-25', ...c.slice(6)];
+    const start = snap([a], [c]), end = snap([d], [b]);
+    const state = ledger([id, a[1], setting, null, first], [id, '~QVQ', setting, null, first]);
+    assert.deepEqual(updateLedger(state, start, end, day).rows, []);
+    assert.deepEqual(state.rows.slice(2), [[id, d[1], setting, null, first], [id, '~' + b[1], setting, null, first]]);
+    assert.deepEqual(posts(start, snap([d], [b], { ...facts, url: 'other' })), [key(d), rawKey(b)]);
+    for (const [i, v] of [[4, 1], [6, 0.05302], [8, { totalTokens: 53 }], [9, { trials: 1 }]] as const) {
+      const changed: Row = [...b];
+      changed[i] = v;
+      assert.deepEqual(posts(start, snap([d], [changed])), [rawKey(changed)]);
+    }
+  }
+});
+
 test('ANPI progress can change the score and count without merging provider, effort or template variants', () => {
   const other = sample(579, 'demo', 'tinker');
   for (const [a, b] of [[sample(580), sample(582)], [sample(571), sample(573)],

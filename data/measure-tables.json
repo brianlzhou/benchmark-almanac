@@ -582514,6 +582514,1883 @@
       ]
     }
   ],
+  "intervene": [
+    {
+      "key": "track-2-editors",
+      "title": "Track 2 · Image editing",
+      "source": "https://arxiv.org/html/2612.23933v1#S5.T5",
+      "locator": "INTERVENE v1, Table 5, editor rows. Tables 10 and 18 give settings and intervals. Appendices G, J and K describe scoring.",
+      "retrieved": "2026-12-17",
+      "condition": "DeepSeek V4.1 Flash judged 811 rendering tasks (G1) and 1,452 design tasks (G2) at temperature 0 with a fixed seed. Editors saw the Before image and a prompt. Each editor produced one image per task.",
+      "note": "Track 2 weights G1 and G2 equally. Only GPT Image reports an API cost. The authors used the same 10,000 bootstrap resamples of the 651 projects for all systems.",
+      "columns": [
+        {
+          "name": "Track 2 Edit",
+          "definition": "The authors give equal weight to G1 Edit and G2 Edit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Track 2 Success",
+          "definition": "The authors give equal weight to G1 Success and G2 Success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G1 Goal",
+          "definition": "Mean share of yes answers per task on whether the edit follows the explicit instruction.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G1 Integrity",
+          "definition": "Mean share of yes answers per task about preserving the scene.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G1 Edit",
+          "definition": "Mean of the per-task harmonic means of Goal and Integrity.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G1 Success",
+          "definition": "Share of tasks where the judge answered yes to every checklist question.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G1 Area",
+          "definition": "Median percentage of the photo that changed. The amount of change does not measure quality.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Goal",
+          "definition": "Mean share of yes answers per task on whether the edit meets the planning objective.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G2 Integrity",
+          "definition": "Mean share of yes answers per task about preserving the scene and placing new elements.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G2 Edit",
+          "definition": "Mean of the per-task harmonic means of Goal and Integrity.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G2 Success",
+          "definition": "Share of tasks where the judge answered yes to every checklist question.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G2 Area",
+          "definition": "Median percentage of the photo that changed. The amount of change does not measure quality.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Parameters",
+          "definition": "Table 5 reports the parameter count separately from the editor name.",
+          "unit": "billion",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "API cost",
+          "definition": "Total API cost for the full Track 2 run. A dash indicates local execution.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Edit lower",
+          "definition": "Lower endpoint of the published 95% bootstrap interval for Edit.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Edit upper",
+          "definition": "Upper endpoint of the published 95% bootstrap interval for Edit.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Success lower",
+          "definition": "Lower endpoint of the published 95% bootstrap interval for Success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Success upper",
+          "definition": "Upper endpoint of the published 95% bootstrap interval for Success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT Image 2.6 Sunburst",
+          "setting": "API · high quality · no seed",
+          "values": [
+            92.9,
+            67.7,
+            92.7,
+            97.7,
+            94.1,
+            66.6,
+            37.4,
+            95.7,
+            91.9,
+            91.6,
+            68.9,
+            36.4,
+            null,
+            87.22,
+            92.2,
+            93.5,
+            65.5,
+            69.9
+          ]
+        },
+        {
+          "label": "SenseNova-U1.5",
+          "setting": "Local vLLM-Omni · 50 steps · guidance text 4.0, image 1.0 · task seed",
+          "values": [
+            89.4,
+            60.8,
+            91,
+            96.7,
+            92.7,
+            59.1,
+            27.4,
+            89.6,
+            90.9,
+            86.2,
+            62.5,
+            25.4,
+            17.5,
+            null,
+            88.6,
+            90.3,
+            58.5,
+            63.1
+          ]
+        },
+        {
+          "label": "FLUX.2 klein 4B",
+          "setting": "Local vLLM-Omni · 4 steps · guidance 1.0 (distilled) · task seed",
+          "values": [
+            56.4,
+            32.1,
+            85.4,
+            96.5,
+            88.7,
+            46.2,
+            23.2,
+            23.8,
+            86.5,
+            24.2,
+            18,
+            3.6,
+            8,
+            null,
+            55,
+            57.9,
+            30.1,
+            34.2
+          ]
+        },
+        {
+          "label": "Qwen-Image 2.1 Turbo",
+          "setting": "Local vLLM-Omni · 8 steps · guidance 1.0 · task seed",
+          "values": [
+            48.8,
+            30,
+            87.8,
+            98.1,
+            91.3,
+            55.1,
+            18,
+            6.3,
+            84.2,
+            6.3,
+            4.8,
+            1.3,
+            16.2,
+            null,
+            47.9,
+            49.7,
+            28.1,
+            31.8
+          ]
+        },
+        {
+          "label": "Boogu-Image 0.1 Edit Turbo",
+          "setting": "Local vLLM-Omni · 4 steps · guidance 1.0 · task seed",
+          "values": [
+            48.3,
+            27.4,
+            86.7,
+            97.5,
+            90.1,
+            50.2,
+            19.6,
+            6.4,
+            84.6,
+            6.5,
+            4.5,
+            1,
+            19.1,
+            null,
+            47.5,
+            49.2,
+            25.5,
+            29.2
+          ]
+        },
+        {
+          "label": "LongCat-Image-Edit",
+          "setting": "Local vLLM-Omni · 50 steps · guidance 4.5 · task seed",
+          "values": [
+            47.7,
+            17.7,
+            71.1,
+            95.9,
+            78,
+            24.8,
+            17.1,
+            18.3,
+            81.9,
+            17.4,
+            10.5,
+            10.3,
+            14.6,
+            null,
+            46.4,
+            49.1,
+            15.9,
+            19.5
+          ]
+        },
+        {
+          "label": "Lance 3B",
+          "setting": "Local vLLM-Omni · 30 steps · guidance text 4.0 · task seed",
+          "values": [
+            45.2,
+            10.6,
+            64.6,
+            91.9,
+            71.9,
+            14.1,
+            34.8,
+            21.4,
+            61.5,
+            18.5,
+            7.2,
+            42,
+            7.6,
+            null,
+            43.9,
+            46.6,
+            9.2,
+            12
+          ]
+        },
+        {
+          "label": "OmniGen2",
+          "setting": "Local vLLM-Omni · 50 steps · guidance text 5.0, image 2.0 · task seed",
+          "values": [
+            39.6,
+            9.2,
+            62.4,
+            83.9,
+            63.7,
+            11.1,
+            47.9,
+            17.7,
+            72.1,
+            15.5,
+            7.2,
+            18,
+            7.8,
+            null,
+            38.2,
+            41,
+            7.8,
+            10.5
+          ]
+        },
+        {
+          "label": "BAGEL 7B MoT",
+          "setting": "Local vLLM-Omni · 50 steps · guidance text 4.0, image 2.0 · task seed",
+          "values": [
+            19.2,
+            2.6,
+            27,
+            83,
+            26.8,
+            2.7,
+            10,
+            22.4,
+            42.2,
+            11.6,
+            2.5,
+            70.2,
+            14.7,
+            null,
+            17.9,
+            20.6,
+            1.9,
+            3.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-2-integrity",
+      "title": "Track 2 · Integrity by question type",
+      "source": "https://arxiv.org/html/2612.23933v1#A11.T19",
+      "locator": "INTERVENE v1, Table 19, editor rows. See Table 10 for settings and Appendix G for question types.",
+      "retrieved": "2026-12-17",
+      "condition": "DeepSeek V4.1 Flash judged 811 rendering tasks (G1) and 1,452 design tasks (G2) at temperature 0 with a fixed seed.",
+      "note": "The authors average each question type across tasks. Table 5 pools integrity questions within each task. Only G2 tests placement.",
+      "columns": [
+        {
+          "name": "G1 Unchanged",
+          "definition": "Mean yes rate for preserving unchanged boxes on rendering tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G1 Landmarks",
+          "definition": "Mean yes rate for preserving landmarks on rendering tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G2 Unchanged",
+          "definition": "Mean yes rate for preserving unchanged boxes on design tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G2 Landmarks",
+          "definition": "Mean yes rate for preserving landmarks on design tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "G2 Placement",
+          "definition": "Mean yes rate for placing new elements where they could function on design tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT Image 2.6 Sunburst",
+          "setting": "API · high quality · no seed",
+          "values": [
+            96.8,
+            99.9,
+            86.7,
+            99,
+            97
+          ]
+        },
+        {
+          "label": "SenseNova-U1.5",
+          "setting": "Local vLLM-Omni · 50 steps · guidance text 4.0, image 1.0 · task seed",
+          "values": [
+            95.5,
+            99.6,
+            86.8,
+            98.5,
+            91.7
+          ]
+        },
+        {
+          "label": "FLUX.2 klein 4B",
+          "setting": "Local vLLM-Omni · 4 steps · guidance 1.0 (distilled) · task seed",
+          "values": [
+            95.5,
+            99.1,
+            96.7,
+            98.8,
+            39.2
+          ]
+        },
+        {
+          "label": "Qwen-Image 2.1 Turbo",
+          "setting": "Local vLLM-Omni · 8 steps · guidance 1.0 · task seed",
+          "values": [
+            97.5,
+            99.4,
+            97.9,
+            99.7,
+            21
+          ]
+        },
+        {
+          "label": "Boogu-Image 0.1 Edit Turbo",
+          "setting": "Local vLLM-Omni · 4 steps · guidance 1.0 · task seed",
+          "values": [
+            96.4,
+            99.9,
+            98.4,
+            99.7,
+            21.8
+          ]
+        },
+        {
+          "label": "LongCat-Image-Edit",
+          "setting": "Local vLLM-Omni · 50 steps · guidance 4.5 · task seed",
+          "values": [
+            94.7,
+            98.6,
+            91,
+            97.5,
+            33
+          ]
+        },
+        {
+          "label": "Lance 3B",
+          "setting": "Local vLLM-Omni · 30 steps · guidance text 4.0 · task seed",
+          "values": [
+            90.4,
+            96.3,
+            58.6,
+            84.6,
+            35.5
+          ]
+        },
+        {
+          "label": "OmniGen2",
+          "setting": "Local vLLM-Omni · 50 steps · guidance text 5.0, image 2.0 · task seed",
+          "values": [
+            83.2,
+            86.6,
+            79.6,
+            87,
+            30.1
+          ]
+        },
+        {
+          "label": "BAGEL 7B MoT",
+          "setting": "Local vLLM-Omni · 50 steps · guidance text 4.0, image 2.0 · task seed",
+          "values": [
+            82.4,
+            84.2,
+            41,
+            51.5,
+            33.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-2-controls",
+      "title": "Track 2 · Unranked image controls",
+      "source": "https://arxiv.org/html/2612.23933v1#S5.T5",
+      "locator": "INTERVENE v1, Tables 5 and 19, Identity and Reference rows. Appendix G, Reference row, describes the G2 edit.",
+      "retrieved": "2026-12-17",
+      "condition": "DeepSeek V4.1 Flash judged 811 rendering tasks (G1) and 1,452 design tasks (G2) at temperature 0 with a fixed seed. The authors exclude both controls from the editor ranking.",
+      "note": "For G2, SenseNova-U1.5 used both photos and the project changes to make a reference edit in 50 steps. Table 6 instead uses the unedited After on G2.",
+      "columns": [
+        {
+          "name": "Track 2 Edit",
+          "definition": "The authors give equal weight to G1 Edit and G2 Edit.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track 2 Success",
+          "definition": "The authors give equal weight to G1 Success and G2 Success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G1 Goal",
+          "definition": "Mean share of yes answers per task on whether the edit follows the explicit instruction.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G1 Integrity",
+          "definition": "Mean share of yes answers per task about preserving the scene.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G1 Edit",
+          "definition": "Mean of the per-task harmonic means of Goal and Integrity.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G1 Success",
+          "definition": "Share of tasks where the judge answered yes to every checklist question.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G1 Area",
+          "definition": "Median percentage of the photo that changed. The amount of change does not measure quality.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Goal",
+          "definition": "Mean share of yes answers per task on whether the edit meets the planning objective.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Integrity",
+          "definition": "Mean share of yes answers per task about preserving the scene and placing new elements.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Edit",
+          "definition": "Mean of the per-task harmonic means of Goal and Integrity.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Success",
+          "definition": "Share of tasks where the judge answered yes to every checklist question.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Area",
+          "definition": "Median percentage of the photo that changed. The amount of change does not measure quality.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G1 Unchanged",
+          "definition": "Mean yes rate for preserving unchanged boxes on rendering tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G1 Landmarks",
+          "definition": "Mean yes rate for preserving landmarks on rendering tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Unchanged",
+          "definition": "Mean yes rate for preserving unchanged boxes on design tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Landmarks",
+          "definition": "Mean yes rate for preserving landmarks on design tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "G2 Placement",
+          "definition": "Mean yes rate for placing new elements where they could function on design tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Identity",
+          "setting": "Unchanged Before image for both tasks",
+          "values": [
+            2.9,
+            0.7,
+            2.8,
+            99.9,
+            3.9,
+            0.2,
+            0,
+            1.9,
+            84,
+            2,
+            1.2,
+            0,
+            99.9,
+            99.9,
+            99.2,
+            99.9,
+            15.7
+          ]
+        },
+        {
+          "label": "Reference",
+          "setting": "Real After for G1 · SenseNova-U1.5 with access to the real After for G2",
+          "values": [
+            95.1,
+            79.3,
+            97.4,
+            96.4,
+            96.1,
+            77.9,
+            39.8,
+            96.3,
+            95.3,
+            94.2,
+            80.6,
+            26.4,
+            95,
+            98.8,
+            93,
+            99.2,
+            96.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-2-judge-sensitivity",
+      "title": "Track 2 · Scores under three judges",
+      "source": "https://arxiv.org/html/2612.23933v1#S5.T6",
+      "locator": "INTERVENE v1, Table 6, all four image sets and three judges. See section 5.3 and Appendix J.",
+      "retrieved": "2026-12-17",
+      "condition": "The judges evaluated the same images on all 2,263 tasks with the same prompt and protocol. DeepSeek V4.1 Flash is the official judge.",
+      "note": "Real After uses the unedited After on both tasks. Reference in Table 5 uses an edited image on G2. Scores describe the images under each judge.",
+      "columns": [
+        {
+          "name": "Identity Edit",
+          "definition": "Track 2 Edit for the unedited Before under the named judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Identity Success",
+          "definition": "Track 2 Success for the unedited Before under the named judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Real After Edit",
+          "definition": "Track 2 Edit for the unedited After for both tasks under the named judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Real After Success",
+          "definition": "Track 2 Success for the unedited After for both tasks under the named judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sunburst Edit",
+          "definition": "Track 2 Edit for GPT Image 2.6 Sunburst under the named judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sunburst Success",
+          "definition": "Track 2 Success for GPT Image 2.6 Sunburst under the named judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "LongCat Edit",
+          "definition": "Track 2 Edit for LongCat-Image-Edit under the named judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "LongCat Success",
+          "definition": "Track 2 Success for LongCat-Image-Edit under the named judge.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Official judge",
+          "values": [
+            2.9,
+            0.7,
+            94.3,
+            76.8,
+            92.9,
+            67.7,
+            47.7,
+            17.7
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Flash",
+          "setting": "Alternative judge",
+          "values": [
+            8.9,
+            4.5,
+            91.6,
+            73.4,
+            93.4,
+            74,
+            57.8,
+            32.6
+          ]
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "setting": "Alternative judge",
+          "values": [
+            1.1,
+            0.4,
+            88.7,
+            64,
+            89.8,
+            57.3,
+            44.5,
+            14.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-2-judge-agreement",
+      "title": "Track 2 · Agreement with the official judge",
+      "source": "https://arxiv.org/html/2612.23933v1#A10.T17",
+      "locator": "INTERVENE v1, Appendix J, Table 17, both judges and all four image sets. Table 11 gives the checklist size.",
+      "retrieved": "2026-12-17",
+      "condition": "Each column compares a judge’s answers with DeepSeek V4.1 Flash on all 16,601 checklist questions across 2,263 tasks.",
+      "note": "An unanswered question counts as a disagreement. The authors used the unedited After on both tasks for Real After.",
+      "columns": [
+        {
+          "name": "Identity",
+          "definition": "Share of identical answers on the unedited Before.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Real After",
+          "definition": "Share of identical answers on the unedited After for both tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sunburst",
+          "definition": "Share of identical answers on GPT Image 2.6 Sunburst.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "LongCat",
+          "definition": "Share of identical answers on LongCat-Image-Edit.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiMo V2.6 Flash",
+          "values": [
+            94.1,
+            93.2,
+            92.3,
+            85.2
+          ]
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            98.1,
+            92.2,
+            92,
+            86.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-2-human-agreement",
+      "title": "Track 2 · Agreement with human annotators",
+      "source": "https://arxiv.org/html/2612.23933v1#A12.T21",
+      "locator": "INTERVENE v1, Appendix L, Table 21 and Track 2 judge validation.",
+      "retrieved": "2026-12-17",
+      "condition": "Five annotators answered 200 checklist questions. The authors sampled more questions with judge disagreement and weighted the results back to the benchmark.",
+      "note": "The Human row compares two annotators. The margin is the half-width of a 95% bootstrap interval. The last column uses the human majority.",
+      "columns": [
+        {
+          "name": "Human agreement",
+          "definition": "Mean agreement with a human annotator. For Human, the authors compare pairs of annotators.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "95% margin",
+          "definition": "Published bootstrap interval half-width for agreement with a human annotator.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Human majority",
+          "definition": "Agreement with the majority of the five human annotators.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "values": [
+            84.5,
+            4.9,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash (official)",
+          "values": [
+            84.5,
+            4.3,
+            88.4
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Flash",
+          "values": [
+            81.4,
+            4.5,
+            85
+          ]
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            83.7,
+            4.1,
+            86.2
+          ]
+        },
+        {
+          "label": "Majority of the 3 judges",
+          "values": [
+            84.9,
+            4.4,
+            88.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-1-human-study-models",
+      "title": "Track 1 · Models on the human study subset",
+      "source": "https://arxiv.org/html/2612.23933v1#A12.T20",
+      "locator": "INTERVENE v1, Table 20, subset Exact and both rank columns. Table 3 gives mean F1 for three models. Table 9 lists settings.",
+      "retrieved": "2026-12-17",
+      "condition": "The human study used 300 questions from 300 projects, with 100 questions per task. The authors chose the closest match to full-set performance from 20 candidate samples.",
+      "note": "Table 3 gives mean F1 only for the best, median and lowest-ranked models on this subset. Both rank columns cover 13 models.",
+      "columns": [
+        {
+          "name": "U1 Exact",
+          "definition": "Share of recognition questions answered fully correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U2 Exact",
+          "definition": "Share of attribution questions answered fully correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U3 Exact",
+          "definition": "Share of planning questions answered fully correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean Exact",
+          "definition": "The published unweighted mean of Exact across the three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean F1",
+          "definition": "The published unweighted mean of F1 across the three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Subset rank",
+          "definition": "Position by Exact on the 300-question subset.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full rank",
+          "definition": "Position by Exact on all 3,097 questions.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            69,
+            44,
+            41,
+            51.3,
+            77.7,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            60,
+            39,
+            46,
+            48.3,
+            null,
+            2,
+            2
+          ]
+        },
+        {
+          "label": "Muse Ember",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            60,
+            41,
+            42,
+            47.7,
+            null,
+            3,
+            3
+          ]
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "setting": "local vLLM · template reasoning on · T / top-p / top-k 0.6 / 0.95 / 20 · 32k output cap",
+          "values": [
+            59,
+            35,
+            40,
+            44.7,
+            null,
+            4,
+            6
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            50,
+            37,
+            37,
+            41.3,
+            null,
+            5,
+            4
+          ]
+        },
+        {
+          "label": "Muse Glimmer 30B",
+          "setting": "local vLLM · template reasoning high · T / top-p / top-k 1.0 / 0.95 / 64 · 32k output cap",
+          "values": [
+            50,
+            39,
+            32,
+            40.3,
+            null,
+            6,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            49,
+            31,
+            32,
+            37.3,
+            71.6,
+            7,
+            7
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite",
+          "setting": "API · high effort · T / top-p / top-k 1.0 / 0.95 / – · 32k output cap",
+          "values": [
+            49,
+            30,
+            28,
+            35.7,
+            null,
+            8,
+            9
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "setting": "API · high effort · T / top-p / top-k 1.0 / 0.95 / – · 32k output cap",
+          "values": [
+            49,
+            20,
+            33,
+            34,
+            null,
+            9,
+            8
+          ]
+        },
+        {
+          "label": "MiniMax M3.1 Flash",
+          "setting": "API · high effort · T / top-p / top-k 1.0 / 0.95 / – · 32k output cap",
+          "values": [
+            42,
+            22,
+            26,
+            30,
+            null,
+            10,
+            11
+          ]
+        },
+        {
+          "label": "Qwen3.5 9B",
+          "setting": "local vLLM · template reasoning on · T / top-p / top-k 1.0 / 0.95 / 20 · 32k output cap",
+          "values": [
+            45,
+            19,
+            21,
+            28.3,
+            null,
+            11,
+            10
+          ]
+        },
+        {
+          "label": "Gemma 4 31B",
+          "setting": "API · template reasoning on · T / top-p / top-k 1.0 / 0.95 / 64 · 32k output cap",
+          "values": [
+            35,
+            19,
+            25,
+            26.3,
+            null,
+            12,
+            12
+          ]
+        },
+        {
+          "label": "GLM-4.6V Flash",
+          "setting": "local vLLM · template reasoning on · T / top-p / top-k 0.8 / 0.6 / 2 · 32k output cap",
+          "values": [
+            28,
+            19,
+            26,
+            24.3,
+            60.5,
+            13,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-1-human-study-controls",
+      "title": "Track 1 · Experts and random answers on the subset",
+      "source": "https://arxiv.org/html/2612.23933v1#S5.T3",
+      "locator": "INTERVENE v1, Table 3, Human and Random rows. Appendix L describes the participants and sampling.",
+      "retrieved": "2026-12-17",
+      "condition": "The human study used 300 questions from 300 projects, with 100 questions per task. The authors chose the closest match to full-set performance from 20 candidate samples.",
+      "note": "Sixteen urban design and planning experts participated. One expert answered each question. The two rows provide comparisons outside the model ranking.",
+      "columns": [
+        {
+          "name": "U1 Exact",
+          "definition": "Share of recognition questions answered fully correctly.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U2 Exact",
+          "definition": "Share of attribution questions answered fully correctly.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U3 Exact",
+          "definition": "Share of planning questions answered fully correctly.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean Exact",
+          "definition": "The published unweighted mean of Exact across the three tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean F1",
+          "definition": "The published unweighted mean of F1 across the three tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "setting": "Urban design and planning experts",
+          "values": [
+            45,
+            34,
+            37.3,
+            38.8,
+            70.4
+          ]
+        },
+        {
+          "label": "Random",
+          "setting": "Random answers",
+          "values": [
+            6,
+            0,
+            6,
+            4,
+            22.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-1-input-ablation",
+      "title": "Track 1 · Claude Haiku 5.5 input ablation",
+      "source": "https://arxiv.org/html/2612.23933v1#S5.T4",
+      "locator": "INTERVENE v1, Table 4, five input conditions. See Table 9 and Appendix K, Input ablation.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors varied the photos and brief across 3,097 questions. Claude Haiku 5.5 used high effort, default API sampling and a 32k output cap.",
+      "note": "Dashes mark inapplicable conditions. U3 never uses the After photo. U2 already presents the goals as options. The random comparison appears separately.",
+      "columns": [
+        {
+          "name": "U1 Exact",
+          "definition": "Whole-answer accuracy on recognition questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U1 F1",
+          "definition": "Mean per-question F1 for the boxes selected in recognition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U2 Exact",
+          "definition": "Whole-answer accuracy on attribution questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U2 F1",
+          "definition": "Mean per-question macro F1 over attribution classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U3 Exact",
+          "definition": "Whole-answer accuracy on planning questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U3 F1",
+          "definition": "Mean per-question planning F1 after ignoring acceptable but optional boxes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Full input",
+          "values": [
+            58.4,
+            83.8,
+            35.1,
+            71.8,
+            35.8,
+            67.3
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "No photos",
+          "values": [
+            12.5,
+            12.7,
+            0,
+            15.7,
+            2.2,
+            11.7
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Before only",
+          "values": [
+            19.8,
+            50,
+            1.5,
+            30.7,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "After only",
+          "values": [
+            36.9,
+            70.6,
+            7.5,
+            48.7,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "No brief",
+          "values": [
+            35.4,
+            64.9,
+            null,
+            null,
+            28.9,
+            61.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-1-random",
+      "title": "Track 1 · Random answers on the full benchmark",
+      "source": "https://arxiv.org/html/2612.23933v1#S4.T2",
+      "locator": "INTERVENE v1, Table 2, Random row. Table 4 repeats the six task scores. Section 5.1 and Appendix G define this baseline.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors sampled sets of boxes for recognition and planning and a letter per box for attribution on the full 3,097 questions.",
+      "note": "The authors give each task equal weight. The 300-question human study has its own random comparison.",
+      "columns": [
+        {
+          "name": "U1 None",
+          "definition": "Accuracy on recognition questions with no qualifying boxes.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U1 Group",
+          "definition": "Share of samples with a None question where every recognition answer matches the key.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U1 Exact",
+          "definition": "Whole-answer accuracy on recognition questions.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U1 F1",
+          "definition": "Mean per-question F1 for the boxes selected in recognition.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U2 Change F1",
+          "definition": "Micro F1 across all changed and unchanged boxes.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U2 Exact",
+          "definition": "Whole-answer accuracy on attribution questions.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U2 F1",
+          "definition": "Mean per-question macro F1 over attribution classes.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U3 Precision",
+          "definition": "Mean precision over questions with defined precision.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U3 Recall",
+          "definition": "Mean recall over questions with defined recall.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U3 Exact",
+          "definition": "Whole-answer accuracy on planning questions.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U3 F1",
+          "definition": "Mean per-question planning F1 after ignoring acceptable but optional boxes.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track 1 Exact",
+          "definition": "The published mean Exact across the three tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track 1 F1",
+          "definition": "The published mean F1 across the three tasks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random",
+          "values": [
+            28.2,
+            0,
+            5.8,
+            27.2,
+            67.1,
+            0.1,
+            13.2,
+            36.4,
+            25.9,
+            4.1,
+            23.1,
+            3.3,
+            21.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-1-bootstrap",
+      "title": "Track 1 · Uncertainty by model",
+      "source": "https://arxiv.org/html/2612.23933v1#A11.T18",
+      "locator": "INTERVENE v1, Table 18, first section. Appendix K describes statistical uncertainty. Table 9 lists the model settings.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors used the same 10,000 bootstrap resamples of the 651 projects for all systems.",
+      "note": "The bounds cover the full Track 1 Exact and F1 scores. These are 95% bootstrap intervals, with all three tasks receiving equal weight.",
+      "columns": [
+        {
+          "name": "Exact lower",
+          "definition": "Lower endpoint of the published 95% bootstrap interval for Exact.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Exact upper",
+          "definition": "Upper endpoint of the published 95% bootstrap interval for Exact.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "F1 lower",
+          "definition": "Lower endpoint of the published 95% bootstrap interval for F1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "F1 upper",
+          "definition": "Upper endpoint of the published 95% bootstrap interval for F1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            52.5,
+            57,
+            79.5,
+            81.7
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            46.8,
+            51.3,
+            77.6,
+            79.8
+          ]
+        },
+        {
+          "label": "Muse Ember",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            45.5,
+            49.9,
+            75.4,
+            77.6
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            40.8,
+            45.5,
+            73,
+            75.6
+          ]
+        },
+        {
+          "label": "Muse Glimmer 30B",
+          "setting": "local vLLM · template reasoning high · T / top-p / top-k 1.0 / 0.95 / 64 · 32k output cap",
+          "values": [
+            40.1,
+            44.8,
+            72.6,
+            75.1
+          ]
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "setting": "local vLLM · template reasoning on · T / top-p / top-k 0.6 / 0.95 / 20 · 32k output cap",
+          "values": [
+            39.7,
+            44.2,
+            71.1,
+            73.7
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "API · high effort · default sampling · 32k output cap",
+          "values": [
+            35.7,
+            40,
+            70.7,
+            73.1
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "setting": "API · high effort · T / top-p / top-k 1.0 / 0.95 / – · 32k output cap",
+          "values": [
+            33.1,
+            37.2,
+            68.3,
+            70.7
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite",
+          "setting": "API · high effort · T / top-p / top-k 1.0 / 0.95 / – · 32k output cap",
+          "values": [
+            30.6,
+            34.9,
+            70,
+            72.3
+          ]
+        },
+        {
+          "label": "Qwen3.5 9B",
+          "setting": "local vLLM · template reasoning on · T / top-p / top-k 1.0 / 0.95 / 20 · 32k output cap",
+          "values": [
+            29.8,
+            33.8,
+            66.2,
+            68.7
+          ]
+        },
+        {
+          "label": "MiniMax M3.1 Flash",
+          "setting": "API · high effort · T / top-p / top-k 1.0 / 0.95 / – · 32k output cap",
+          "values": [
+            29.6,
+            33.6,
+            67.5,
+            69.9
+          ]
+        },
+        {
+          "label": "Gemma 4 31B",
+          "setting": "API · template reasoning on · T / top-p / top-k 1.0 / 0.95 / 64 · 32k output cap",
+          "values": [
+            25.2,
+            29.2,
+            65.7,
+            68.1
+          ]
+        },
+        {
+          "label": "GLM-4.6V Flash",
+          "setting": "local vLLM · template reasoning on · T / top-p / top-k 0.8 / 0.6 / 2 · 32k output cap",
+          "values": [
+            23.5,
+            27.4,
+            60.6,
+            63.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-differences",
+      "title": "Paired differences between systems",
+      "source": "https://arxiv.org/html/2612.23933v1#A11.SS0.SSS0.Px1",
+      "locator": "INTERVENE v1, Appendix K, Statistical uncertainty, paragraph accompanying Table 18. Table 5 identifies the leading editor.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors used the same 10,000 bootstrap resamples of the 651 projects for all systems.",
+      "note": "The authors report the first system minus the second. Subtracting rounded scores can give a different result. Reference is an unranked control.",
+      "columns": [
+        {
+          "name": "Difference",
+          "definition": "Difference between the first and second listed systems, as reported in Appendix K.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower",
+          "definition": "Lower endpoint of the 95% paired bootstrap interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper",
+          "definition": "Upper endpoint of the 95% paired bootstrap interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5 vs. GPT-6.1 Sol",
+          "setting": "Track 1 Exact",
+          "values": [
+            5.7,
+            3.8,
+            7.6
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 vs. GPT-6.1 Sol",
+          "setting": "Track 1 F1",
+          "values": [
+            1.9,
+            1,
+            2.9
+          ]
+        },
+        {
+          "label": "GPT Image 2.6 Sunburst vs. SenseNova-U1.5",
+          "setting": "Track 2 Success",
+          "values": [
+            6.9,
+            4.5,
+            9.4
+          ]
+        },
+        {
+          "label": "Reference vs. GPT Image 2.6 Sunburst",
+          "setting": "Track 2 Success",
+          "values": [
+            11.5,
+            8.9,
+            14.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-1-token-limit",
+      "title": "Track 1 · Answers cut off at the token limit",
+      "source": "https://arxiv.org/html/2612.23933v1#A11.SS0.SSS0.Px2",
+      "locator": "INTERVENE v1, Appendix K, Track 1 by task. Table 9 gives the generation settings.",
+      "retrieved": "2026-12-17",
+      "condition": "The models had a combined limit of 32k tokens for reasoning and the answer. A truncated reply without an answer line counted as wrong.",
+      "note": "The authors report this failure for two models. They give the total number of truncated replies only for Qwen3.5 9B.",
+      "columns": [
+        {
+          "name": "Missing answer",
+          "definition": "Truncated replies with no answer line across 3,097 questions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Answer present",
+          "definition": "Truncated replies that already included an answer line.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "All truncated",
+          "definition": "Replies cut off at the output limit, including those with an answer line.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.8 27B",
+          "setting": "local vLLM · template reasoning on · T / top-p / top-k 0.6 / 0.95 / 20 · 32k output cap",
+          "values": [
+            73,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Qwen3.5 9B",
+          "setting": "local vLLM · template reasoning on · T / top-p / top-k 1.0 / 0.95 / 20 · 32k output cap",
+          "values": [
+            6,
+            15,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-2-area-controls",
+      "title": "Track 2 · Changed area controls",
+      "source": "https://arxiv.org/html/2612.23933v1#A11.SS1.SSS0.Px4",
+      "locator": "INTERVENE v1, Appendix K.1, References and checks, first two comparisons.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors measured the share of pixels that changed relative to the Before image across 811 samples.",
+      "note": "The first control uses JPEG quality 75 and a one-pixel shift. The second uses the real After. Area measures the amount of change.",
+      "columns": [
+        {
+          "name": "Median",
+          "definition": "Median share of changed pixels.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Maximum",
+          "definition": "Largest reported share of changed pixels.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "First quartile",
+          "definition": "Lower endpoint of the reported interquartile range.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Third quartile",
+          "definition": "Upper endpoint of the reported interquartile range.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Re-encoded Before",
+          "values": [
+            0,
+            0.3,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Real After",
+          "values": [
+            39.8,
+            null,
+            21.1,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "key": "track-2-color-matching",
+      "title": "Track 2 · Effect of color matching on changed area",
+      "source": "https://arxiv.org/html/2612.23933v1#A11.SS1.SSS0.Px4",
+      "locator": "INTERVENE v1, Appendix K.1, References and checks, G2 results without color matching. Table 10 lists editor settings.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors compared changed area on G2 design tasks with and without color matching.",
+      "note": "For BAGEL and OmniGen2, the authors report the magnitude of the median change. For FLUX.2 klein, they report the means under both conditions.",
+      "columns": [
+        {
+          "name": "Median shift",
+          "definition": "Absolute difference between the two changed-area medians.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean with matching",
+          "definition": "Mean share of changed pixels after color matching.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean without matching",
+          "definition": "Mean share of changed pixels without color matching.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BAGEL 7B MoT",
+          "setting": "Local vLLM-Omni · 50 steps · guidance text 4.0, image 2.0 · task seed",
+          "values": [
+            9.7,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "OmniGen2",
+          "setting": "Local vLLM-Omni · 50 steps · guidance text 5.0, image 2.0 · task seed",
+          "values": [
+            15.9,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "FLUX.2 klein 4B",
+          "setting": "Local vLLM-Omni · 4 steps · guidance 1.0 (distilled) · task seed",
+          "values": [
+            null,
+            6,
+            11.9
+          ]
+        }
+      ]
+    }
+  ],
   "interiornet": [
     {
       "key": "trajectory",
@@ -1377831,6 +1379708,310 @@
       ]
     }
   ],
+  "rsi-exam-1-0": [
+    {
+      "key": "rsi-exam-1-0-domains",
+      "title": "RSI-Exam 1.0 by domain",
+      "source": "https://arxiv.org/pdf/2612.12838v1#page=12",
+      "locator": "Table 2, six domain columns. Table 5 identifies the model, harness and effort for each system.",
+      "retrieved": "2026-12-17",
+      "condition": "Each system had up to 12 hours per task. The verifier ran each submitted method once on hidden inputs.",
+      "note": "The six domains have different numbers of tasks. The full leaderboard uses the published score across all 80 tasks.",
+      "columns": [
+        {
+          "name": "AI models and systems",
+          "definition": "Mean normalized score on 15 tasks in this domain, on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robotics and perception",
+          "definition": "Mean normalized score on 14 tasks in this domain, on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Optimization and search",
+          "definition": "Mean normalized score on 15 tasks in this domain, on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Life sciences and chemistry",
+          "definition": "Mean normalized score on 13 tasks in this domain, on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Physical and engineering sciences",
+          "definition": "Mean normalized score on 15 tasks in this domain, on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Finance, services and software",
+          "definition": "Mean normalized score on 8 tasks in this domain, on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "Codex, max effort",
+          "values": [
+            44.8,
+            50.1,
+            50.9,
+            41.2,
+            58.4,
+            43
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Claude Code, max effort",
+          "values": [
+            42.5,
+            46.6,
+            52.1,
+            40.9,
+            54.2,
+            44.7
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code, max effort",
+          "values": [
+            43.4,
+            42.9,
+            51.3,
+            39.3,
+            52.3,
+            40.6
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Codex, max effort",
+          "values": [
+            36.7,
+            47.7,
+            50.3,
+            41.8,
+            50,
+            43.5
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "Antigravity CLI, high effort",
+          "values": [
+            42.1,
+            42.9,
+            49.4,
+            40,
+            49.7,
+            44.2
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Codex, max effort",
+          "values": [
+            36.2,
+            42.4,
+            49.9,
+            39.6,
+            50.2,
+            39.4
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Antigravity CLI, high effort",
+          "values": [
+            39.3,
+            37,
+            48.3,
+            39.9,
+            48.2,
+            37
+          ]
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "model": "claude-fable-5-1",
+          "setting": "Claude Code, max effort",
+          "values": [
+            36.3,
+            43.3,
+            44.9,
+            35.7,
+            44.8,
+            41.5
+          ]
+        },
+        {
+          "label": "Muse Wonder Full",
+          "model": "muse-wonder-full",
+          "setting": "Muse Code, max effort",
+          "values": [
+            33.4,
+            39,
+            45.1,
+            34.7,
+            42.7,
+            37.5
+          ]
+        },
+        {
+          "label": "Qwen4-Max",
+          "model": "qwen4-max",
+          "setting": "Claude Code, max effort",
+          "values": [
+            31.2,
+            34.3,
+            43.1,
+            32.7,
+            40.9,
+            34.4
+          ]
+        },
+        {
+          "label": "MiniMax M4",
+          "model": "minimax-m4",
+          "setting": "Claude Code, max effort",
+          "values": [
+            30.8,
+            35.1,
+            41.6,
+            32.6,
+            39.7,
+            36.6
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Claude Code, max effort",
+          "values": [
+            32.1,
+            36.3,
+            40.4,
+            31.2,
+            39.2,
+            32.3
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "setting": "Claude Code, max effort",
+          "values": [
+            32.7,
+            34.8,
+            39.8,
+            36.9,
+            37.7,
+            23.9
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "Claude Code, max effort",
+          "values": [
+            28.2,
+            38.1,
+            39.9,
+            31.9,
+            36.3,
+            31.8
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "setting": "Grok Build, xhigh effort",
+          "values": [
+            27.2,
+            31.4,
+            38.5,
+            33.3,
+            34,
+            26.4
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "Claude Code, max effort",
+          "values": [
+            29.1,
+            28.3,
+            38.8,
+            32.2,
+            33.7,
+            29
+          ]
+        },
+        {
+          "label": "Hy4 preview",
+          "model": "tencent-hy4-preview",
+          "setting": "Claude Code, high effort",
+          "values": [
+            21.5,
+            28.6,
+            40.7,
+            32.8,
+            34.3,
+            29.6
+          ]
+        },
+        {
+          "label": "Step 5 Preview",
+          "model": "step-5-preview",
+          "setting": "Claude Code, high effort",
+          "values": [
+            25.3,
+            30.3,
+            34.3,
+            26.2,
+            28.5,
+            23.9
+          ]
+        },
+        {
+          "label": "Doubao-Seed-Evolving",
+          "model": "doubao-seed-evolving-nov-2026",
+          "setting": "Claude Code, max effort",
+          "values": [
+            28.5,
+            22.8,
+            28.9,
+            29.5,
+            27.9,
+            24.7
+          ]
+        }
+      ]
+    }
+  ],
   "internal-rsi-infra-bench": [
     {
       "key": "deepseek-flash-1214-20261214",
@@ -1409316,6 +1411497,253 @@
         }
       ],
       "note": "The models had different training after their shared early stages. The existing Inkling record mentions this Python result alongside the original setting."
+    },
+    {
+      "key": "zerobench-v1-subquestions",
+      "title": "ZeroBench v1 subquestion scores and standard errors",
+      "source": "https://arxiv.org/pdf/2502.09696v3#page=6",
+      "locator": "Table 2, subquestion columns and footnotes. Appendix B.4 lists the model versions. Appendix B.5 gives the access dates.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors evaluated o1 pro through ChatGPT on v1 in January 2025. They did not publish its main-question pass@5.",
+      "note": "The authors first average accuracy within each main question. The correct-answer count alone cannot reproduce this score.",
+      "columns": [
+        {
+          "name": "Subquestion pass@1",
+          "definition": "Mean subquestion accuracy across 100 equally weighted main questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Standard error",
+          "definition": "The paper reports the standard error of mean subquestion accuracy.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Correct answers",
+          "definition": "Number of correct answers out of 334 subquestions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "o1 pro",
+          "values": [
+            22.4,
+            2.48,
+            75
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zerobench-v2-subquestions",
+      "title": "ZeroBench v2 subquestion scores and standard errors",
+      "source": "https://arxiv.org/pdf/2502.09696v3#page=6",
+      "locator": "Table 2, subquestion columns and footnotes. Appendix B.4 lists the model versions. Appendix B.5 gives the access dates.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors evaluated the revised v2 questions in March 2025. The table uses one answer per subquestion.",
+      "note": "The authors first average accuracy within each main question. The correct-answer count alone cannot reproduce this score.",
+      "columns": [
+        {
+          "name": "Subquestion pass@1",
+          "definition": "Mean subquestion accuracy across 100 equally weighted main questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Standard error",
+          "definition": "The paper reports the standard error of mean subquestion accuracy.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Correct answers",
+          "definition": "Number of correct answers out of 334 subquestions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "o1",
+          "model": "o1",
+          "values": [
+            20.21,
+            2.33,
+            68
+          ]
+        },
+        {
+          "label": "Gemini 2 Flash Thinking",
+          "model": "gemini-2-0-flash-thinking-jan-2025",
+          "values": [
+            20.51,
+            2.6,
+            69
+          ]
+        },
+        {
+          "label": "QVQ",
+          "model": "qvq-72b-preview",
+          "values": [
+            20.47,
+            2.38,
+            70
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "model": "gpt-4o-nov-2024",
+          "values": [
+            19.6,
+            2.37,
+            67
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "model": "gpt-4o-mini",
+          "values": [
+            16.58,
+            2.41,
+            54
+          ]
+        },
+        {
+          "label": "Gemini 2 Flash",
+          "model": "gemini-2-0-flash-dec-2024",
+          "values": [
+            23.24,
+            2.85,
+            75
+          ]
+        },
+        {
+          "label": "Gemini 1.5 Pro",
+          "model": "gemini-1-5-pro-sept-2024",
+          "values": [
+            20.88,
+            2.47,
+            74
+          ]
+        },
+        {
+          "label": "Gemini 1.5 Flash",
+          "model": "gemini-1-5-flash-sep-2024",
+          "values": [
+            17.87,
+            2.41,
+            63
+          ]
+        },
+        {
+          "label": "Gemini 1 Pro Vision",
+          "model": "gemini-1-0-pro-vision",
+          "values": [
+            12.36,
+            2.08,
+            46
+          ]
+        },
+        {
+          "label": "Claude 3.5 Sonnet v2",
+          "model": "claude-3-5-sonnet-october-2024",
+          "values": [
+            25.5,
+            2.67,
+            82
+          ]
+        },
+        {
+          "label": "Claude 3.5 Sonnet",
+          "model": "claude-3-5-sonnet",
+          "values": [
+            20.71,
+            2.48,
+            72
+          ]
+        },
+        {
+          "label": "Claude 3 Opus",
+          "model": "claude-3-opus",
+          "values": [
+            15.1,
+            2.16,
+            45
+          ]
+        },
+        {
+          "label": "Claude 3 Sonnet",
+          "model": "claude-3-sonnet",
+          "values": [
+            16.08,
+            2.25,
+            49
+          ]
+        },
+        {
+          "label": "Claude 3 Haiku",
+          "model": "claude-3-haiku",
+          "values": [
+            12.27,
+            2.05,
+            41
+          ]
+        },
+        {
+          "label": "Reka Edge",
+          "setting": "February 2024 checkpoint",
+          "values": [
+            3.74,
+            0.96,
+            13
+          ]
+        },
+        {
+          "label": "Llama 3.2 90B",
+          "model": "llama-3-2-90b",
+          "values": [
+            13.26,
+            1.92,
+            48
+          ]
+        },
+        {
+          "label": "Qwen2-VL-72B-Instruct",
+          "model": "qwen2-vl-72b-instruct",
+          "values": [
+            13,
+            2.32,
+            43
+          ]
+        },
+        {
+          "label": "NVLM-D-72B",
+          "model": "nvlm-d-72b",
+          "values": [
+            14.91,
+            2.36,
+            51
+          ]
+        },
+        {
+          "label": "Pixtral-Large",
+          "model": "pixtral-large",
+          "values": [
+            18.68,
+            2.26,
+            62
+          ]
+        }
+      ]
     }
   ],
   "humanitys-sixth-sense": [

@@ -234,7 +234,64 @@ corrections.push(
 const research = 'superclue-deepresearch';
 const researchName = 'Deep Research(Pro)';
 const researchKey = rowKey(research, '~' + researchName, '网页', null);
-const correctedBoards = new Set([...corrections.map(([id]) => id), research]);
+const maze = 'maze-bench', legacyMaze = 'maze-bench-1-0', zero = 'zerobench';
+const correctedBoards = new Set([...corrections.map(([id]) => id), research, maze, legacyMaze, zero]);
+
+// The edition split added the source version before the run ID. Both editions
+// still use the same manifest. A run can have several distinct budget views.
+function mazeMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>) {
+  const source = prev.boards[maze];
+  if (prev.boards[legacyMaze] || source?.url !== 'https://mazebench.com/leaderboard/ai' ||
+      source.feed !== 'https://mazebench.com/data/ai-leaderboards.json' ||
+      !sameSource(source, cur.boards[maze]) || !sameSource(source, cur.boards[legacyMaze])) return;
+  const unique = new Map<string, string | null>();
+  for (const [key, row] of cur.annotated) {
+    const [board, entry, setting, harness] = row;
+    if ((board !== maze && board !== legacyMaze) || !setting || !cur.entries.get(key) || prev.entries.has(key)) continue;
+    if (key !== rowKey(board, entry, setting, harness) || !prev.catalog.has(entry) || !cur.catalog.has(entry)) continue;
+    const parts = setting.split(' · ');
+    const run = parts.pop()!, version = parts.pop();
+    const total = (row[8] as { gemsAvailable?: number })?.gemsAvailable;
+    const info = row[9] as Info | undefined;
+    if (!run || info?.link !== source.url + '?run=' + encodeURIComponent(run) || !info.run || !version ||
+        (board === maze ? !/^v1\.1\.\d+$/.test(version) || total !== 100 :
+          !/^v1\.0\.\d+$/.test(version) || ![71, 73, 75, 76, 90].includes(total ?? 0))) continue;
+    const old = rowKey(maze, entry, [...parts, run].join(' · '), harness);
+    const prior = prev.annotated.get(old);
+    if (!prior || cur.entries.has(old) || !prev.entries.get(old) || !isDeepStrictEqual(prior.slice(3), row.slice(3))) continue;
+    unique.set(old, unique.has(old) ? null : key);
+  }
+  for (const [old, key] of unique) if (key) moved.set(key, old);
+}
+
+// The ZeroBench paper identifies the checkpoints. Its release table and the
+// current table share three corrections. Only the release used experimental Flash.
+function zeroMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const source = prev.boards[zero];
+  if (source?.url !== 'https://zerobench.github.io/' ||
+      source.feed !== source.url + ' (static HTML, official leaderboard table, pass@5)' ||
+      !sameSource(source, cur.boards[zero])) return;
+  const release = 'original release evaluation';
+  for (const setting of [null, release]) {
+    for (const [from, to, score] of [
+      ['gpt-4o-mar-2025', 'gpt-4o-nov-2024', 0],
+      ['~QVQ', 'qvq-72b-preview', setting ? 4 : 2],
+      ['reka-edge-2603', '~Reka Edge (2024-02-08 checkpoint)', 0],
+      ['gemini-2-0-flash-feb-2025', 'gemini-2-0-flash-dec-2024', 3],
+    ] as const) {
+      if (!setting && from === 'gemini-2-0-flash-feb-2025') continue;
+      const old = rowKey(zero, from, setting, null), key = rowKey(zero, to, setting, null);
+      if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key) || !prev.entries.get(old) || !cur.entries.get(key)) continue;
+      const a = prev.annotated.get(old), b = cur.annotated.get(key);
+      if (!a || !b || a[4] !== score || b[4] !== score || !isDeepStrictEqual(a.slice(7), b.slice(7)) ||
+          !isDeepStrictEqual(a[9], { trials: 5 }) || a[5] !== (from.startsWith('~') ? null : prev.released.get(from)) ||
+          b[5] !== (to.startsWith('~') ? null : cur.released.get(to))) continue;
+      // The prior Reka cost parser dropped the scientific exponent.
+      if (from === 'reka-edge-2603' ? a[6] !== 5.302 || b[6] !== 0.00005302 : a[6] !== b[6]) continue;
+      moved.set(key, old);
+    }
+  }
+}
 
 // The June workbook lists two publishers under one name. The old join copied the
 // last publisher's cell on each sheet to both rows. Only the complete pair proves
@@ -295,6 +352,8 @@ function previewCostChange(prev: Snapshot, cur: Snapshot, moved: Map<string, str
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
   previewCostChange(prev, cur, moved, candidates);
   publisherMoves(prev, cur, moved);
+  mazeMoves(prev, cur, moved);
+  zeroMoves(prev, cur, moved, candidates);
   for (const [id, feed, before, after, score] of corrections) {
     if (cur.boards[id]?.feed !== feed || !sameSource(prev.boards[id], cur.boards[id])) continue;
     const old = rowKey(id, ...before), key = rowKey(id, ...after);

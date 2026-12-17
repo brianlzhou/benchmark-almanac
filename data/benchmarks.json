@@ -483,7 +483,8 @@
       "https://www.embucket.com/blog/gpt-6-3-astra-on-bespokebench",
       "https://www.embucket.com/downloads/bespokebench/edition-02/scores.json",
       "https://www.embucket.com/downloads/bespokebench/edition-02/attempts.csv",
-      "https://www.embucket.com/bespokebench/traces"
+      "https://www.embucket.com/bespokebench/traces",
+      "https://www.embucket.com/blog/bespokebench-clickbench-q29-astra"
     ],
     "added": "2026-12-15",
     "aliases": [
@@ -171855,16 +171856,19 @@
     "org": "INTERVENE authors",
     "released": "2026-12",
     "links": {
-      "dataset": "https://huggingface.co/datasets/moneyzz432/intervene-bench"
+      "dataset": "https://huggingface.co/datasets/moneyzz432/intervene-bench",
+      "paper": "https://arxiv.org/abs/2612.23933v1",
+      "site": "https://intervene-bench.github.io"
     },
     "access": "public",
-    "note": "The authors evaluate understanding and image editing separately on before and after photos from 651 projects.",
+    "note": "The authors evaluated 3,097 understanding questions and 2,263 visualization tasks across 811 photo pairs from 651 projects. The leaderboard covers Track 1. Track 2 reports image edits separately.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/datasets/moneyzz432/intervene-bench",
-      "https://huggingface.co/api/datasets/moneyzz432/intervene-bench/commits/main"
+      "https://huggingface.co/api/datasets/moneyzz432/intervene-bench/commits/main",
+      "https://arxiv.org/html/2612.23933v1"
     ],
     "added": "2026-12-07"
   },
@@ -207068,9 +207072,11 @@
   },
   {
     "id": "maze-bench",
-    "name": "Maze Bench",
+    "name": "MazeBench v1.1",
     "aliases": [
-      "MazeBench"
+      "Maze Bench",
+      "MazeBench",
+      "Maze Bench 1.1"
     ],
     "category": "games-long-horizon",
     "subcategory": "games-puzzles",
@@ -207078,8 +207084,8 @@
     "scoring": "verified",
     "format": "agent-task",
     "description": "Agents explore connected rooms in a 3D puzzle game. Each of the 100 gems contributes one percentage point to the score.",
-    "org": "Jonathan Pappas and the MazeBench team",
-    "released": "2026-05",
+    "org": "Jonathan Pappas and David Pappas",
+    "released": "2026-09",
     "links": {
       "paper": "https://mazebench.com/blog?post=introducing-mazebench",
       "repo": "https://github.com/mazebench/MazeBenchEngine",
@@ -207087,7 +207093,7 @@
       "leaderboard": "https://mazebench.com/leaderboard/ai"
     },
     "access": "public",
-    "note": "At the 200 million token limit, Claude Fable 5.2 collected 22 of 100 gems without Python on November 9, 2026. GPT-6 Astra led with Python at 21 gems on September 7. Its uncapped runs reached 24 without Python and 23 with Python.",
+    "note": "The first recorded v1.1 runs date to September 2026. Compare runs with the same version, tools and budget. Epoch AI uses only ASCII runs without tools at the $2,000 limit. It excludes runs without a published cost.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -207104,9 +207110,66 @@
       "https://mazebench.com/data/ai-leaderboards.33a99b052d60610013d48f13caaf71588bda9b3705d670c6bc5f9d832c8cd794.json",
       "https://mazebench.com/data/ai-leaderboards.3d8918a394e7f5566b50d13b0bf8ff7e4d36e990e0da05233a88b68264273beb.json",
       "https://raw.githubusercontent.com/mazebench/MazeBenchEngine/4af1e99beb13594effc02457540b66a4171fdde3/README.md",
-      "https://api.github.com/repositories/1210839481/commits?path=README.md&per_page=1&page=35"
+      "https://api.github.com/repositories/1210839481/commits?path=README.md&per_page=1&page=35",
+      "https://github.com/mazebench/MazeBenchEngine/blob/main/docs/benchmark-versioning.md",
+      "https://github.com/mazebench/MazeBenchEngine#versions-and-integrity",
+      "https://mazebench.com/ai-leaderboard.js?v=sha-f45484d927c3b66a",
+      "https://epoch.ai/benchmarks/mazebench",
+      "https://github.com/mazebench/MazeBenchBenchmarking/commit/2b950abe21ad1cb6c354a0ab6ebe9eb6e3520056"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "family": "maze-bench",
+    "version": "1.1",
+    "metric": "Share of 100 gems collected"
+  },
+  {
+    "id": "maze-bench-1-0",
+    "name": "MazeBench v1.0",
+    "aliases": [
+      "Maze Bench 1.0"
+    ],
+    "category": "games-long-horizon",
+    "subcategory": "games-puzzles",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents explore connected rooms in a 3D puzzle game and collect gems. The authors grouped runs from their earlier repositories under v1.0.",
+    "org": "Jonathan Pappas and David Pappas",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://mazebench.com/blog?post=introducing-mazebench",
+      "repo": "https://github.com/mazebench/MazeBenchEngine",
+      "site": "https://mazebench.com/",
+      "leaderboard": "https://mazebench.com/leaderboard/ai"
+    },
+    "access": "public",
+    "note": "The leaderboard awards one percentage point per gem against a fixed target of 100. Historical worlds list 71 to 90 gems. Compare runs with the same version, tools and budget.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://mazebench.com/",
+      "https://mazebench.com/blog?post=maze-bench-results",
+      "https://mazebench.com/leaderboard/ai",
+      "https://mazebench.com/data/ai-leaderboards.json",
+      "https://api.primeintellect.ai/api/v1/environmentshub/mazebench/mazebench/versions",
+      "https://mazebench.com/leaderboard-analysis.mjs",
+      "https://mazebench.com/data/ai-leaderboards.e0d9a54522cd38ef3225ee426a2c546eaa0218f9dbb682b4256c0e730f2ddcca.json",
+      "https://mazebench.com/data/ai-leaderboards.15dbea02203f195bf01cf90ca54f098959a3852a5ee2f17711c7df0e1a16d7b2.json",
+      "https://mazebench.com/data/ai-leaderboards.cc9740c072a1da5ed378da660868a69d042bf661800d918031ad73455e1c6507.json",
+      "https://mazebench.com/data/ai-leaderboards.33a99b052d60610013d48f13caaf71588bda9b3705d670c6bc5f9d832c8cd794.json",
+      "https://mazebench.com/data/ai-leaderboards.3d8918a394e7f5566b50d13b0bf8ff7e4d36e990e0da05233a88b68264273beb.json",
+      "https://raw.githubusercontent.com/mazebench/MazeBenchEngine/4af1e99beb13594effc02457540b66a4171fdde3/README.md",
+      "https://api.github.com/repositories/1210839481/commits?path=README.md&per_page=1&page=35",
+      "https://github.com/mazebench/MazeBenchEngine/blob/main/docs/benchmark-versioning.md",
+      "https://github.com/mazebench/MazeBenchEngine#versions-and-integrity",
+      "https://mazebench.com/ai-leaderboard.js?v=sha-f45484d927c3b66a"
+    ],
+    "added": "2026-12-17",
+    "version": "1.0",
+    "family": "maze-bench",
+    "successor": "maze-bench",
+    "metric": "Gems collected against a fixed target of 100"
   },
   {
     "id": "mazeeval",
@@ -298156,10 +298219,10 @@
   },
   {
     "id": "rsi-exam",
-    "name": "RSI-Exam",
+    "name": "RSI-Exam 0.1",
     "aliases": [
       "RSI Exam",
-      "RSI-Exam 0.1"
+      "RSI-Exam"
     ],
     "category": "ai-rnd-rsi",
     "subcategory": "rnd-research",
@@ -298178,16 +298241,87 @@
       "leaderboard": "https://rsi-exam.ai"
     },
     "access": "public+private-holdout",
-    "note": "35 public tasks with grading containers and 53 held back. Runs on Harbor with a sealed network policy. About 190 GitHub stars.",
+    "note": "The authors publish 35 tasks and keep 53 private. They report the mean held-out score on a scale from zero to one. The leaderboard here shows percentages.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/aiming-lab/RSI-Exam",
       "https://rsi-exam.ai",
-      "https://latent.space/p/ainews-here-are-6-clones-of-jev-in/"
+      "https://latent.space/p/ainews-here-are-6-clones-of-jev-in/",
+      "https://arxiv.org/abs/2612.12838",
+      "https://rsi-exam.ai/blog.html"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "family": "rsi-exam",
+    "successor": "rsi-exam-1-0",
+    "measures": [
+      {
+        "id": "public-split",
+        "name": "Public split score",
+        "kind": "part",
+        "note": "Mean score on the 35 public tasks."
+      },
+      {
+        "id": "private-split",
+        "name": "Private split score",
+        "kind": "part",
+        "note": "Mean score on the 53 private tasks."
+      }
+    ],
+    "metric": "Mean held-out normalized score as a percentage"
+  },
+  {
+    "id": "rsi-exam-1-0",
+    "name": "RSI-Exam 1.0",
+    "aliases": [
+      "RSI Exam 1.0"
+    ],
+    "family": "rsi-exam",
+    "version": "1.0",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents have up to 12 hours to improve a working method on visible inputs. A separate verifier runs the result once on hidden inputs.",
+    "org": "AIMING Lab at UNC Chapel Hill and collaborators",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.12838",
+      "repo": "https://github.com/aiming-lab/RSI-Exam",
+      "dataset": "https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0",
+      "site": "https://rsi-exam.ai",
+      "leaderboard": "https://rsi-exam.ai"
+    },
+    "access": "public+private-holdout",
+    "note": "The test covers 80 tasks in six domains. The authors publish 35 tasks and keep 45 private. The starter scores 0, the reference solution scores 60 and the ceiling scores 100. Two tasks use Gemini 3 Flash Preview to grade against a rubric.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean normalized score on hidden inputs",
+    "confidence": "verified",
+    "evidence": [
+      "https://rsi-exam.ai/",
+      "https://rsi-exam.ai/blog.html",
+      "https://arxiv.org/abs/2612.12838",
+      "https://github.com/aiming-lab/RSI-Exam",
+      "https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0"
+    ],
+    "added": "2026-12-17",
+    "measures": [
+      {
+        "id": "public-split",
+        "name": "Public split score",
+        "kind": "part",
+        "note": "Mean score on the 35 public tasks."
+      },
+      {
+        "id": "private-split",
+        "name": "Private split score",
+        "kind": "part",
+        "note": "Mean score on the 45 private tasks."
+      }
+    ]
   },
   {
     "id": "rsi-inference-bench",
@@ -389333,7 +389467,7 @@
     "level": "university",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "100 hand-made visual questions that all frontier models originally failed. Scored by exact answer, pass@1 and pass@5.",
+    "description": "Models answer 100 multi-step visual reasoning questions. The authors report how often at least one of five responses gives the correct answer.",
     "org": "University of Cambridge and others",
     "released": "2025-02",
     "changes": [
@@ -389341,6 +389475,12 @@
         "date": "2025-03",
         "kind": "questions",
         "text": "The maintainers revised questions after post-release review. Results should identify the question revision used for evaluation.",
+        "url": "https://zerobench.github.io"
+      },
+      {
+        "date": "2025-12",
+        "kind": "questions",
+        "text": "The authors clarified two main questions and three subquestions in v3. They also kept v2 available.",
         "url": "https://zerobench.github.io"
       },
       {
@@ -389358,14 +389498,36 @@
       "site": "https://zerobench.github.io"
     },
     "access": "public",
-    "note": "Point releases keep scores comparable: v2 (2025-03) revised questions, v3 (2025-12) clarified two questions and three subquestions. A 2026-08 grading fix raised mean pass@5 by 0.79 points. Published at ICML 2026.",
+    "note": "The authors also score 334 subquestions that test intermediate steps. Some external reports allow tools. The official board keeps its results separate from external reports and release evaluations.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://zerobench.github.io",
       "https://github.com/jonathan-roberts1/zerobench",
-      "https://proceedings.mlr.press/v306/roberts26a.html"
+      "https://proceedings.mlr.press/v306/roberts26a.html",
+      "https://arxiv.org/pdf/2502.09696v3"
+    ],
+    "metric": "Main-question pass@5",
+    "measures": [
+      {
+        "id": "pass-1",
+        "name": "Main-question pass@1",
+        "kind": "metric",
+        "note": "The board marks whether the estimate uses one response or the mean of five responses per question."
+      },
+      {
+        "id": "pass-5-strict",
+        "name": "Main-question pass^5",
+        "kind": "metric",
+        "note": "The share of questions that the model answers correctly in all five attempts."
+      },
+      {
+        "id": "subquestion-pass-1",
+        "name": "Subquestion pass@1",
+        "kind": "part",
+        "note": "The authors average subquestion accuracy within each main question and give each main question equal weight."
+      }
     ]
   },
   {
