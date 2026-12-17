@@ -7,6 +7,9 @@ export function pausedHost(host: string): boolean {
   // Section 5.2(vi) restricts automated downloads from Higgsfield, including the Arena feed.
   // https://higgsfield.ai/terms-of-use-agreement
   if (h === 'higgsfield.ai' || h.endsWith('.higgsfield.ai')) return true;
+  // Raycaster's terms restrict automated access and extraction.
+  // https://raycaster.ai/terms-and-conditions (checked 2026-12-17)
+  if (h === 'raycaster.ai' || h.endsWith('.raycaster.ai')) return true;
   // OCR Arena restricts automated collection (https://www.ocrarena.ai/terms §13).
   // Its robots.txt also excludes /api/, including the leaderboard feed.
   if (h === 'ocrarena.ai' || h.endsWith('.ocrarena.ai')) return true;
@@ -29,6 +32,8 @@ export function pausedURL(url?: string): boolean {
   const { hostname, pathname } = new URL(url);
   // See section 3 of https://www.nvidia.com/en-us/about-nvidia/terms-of-service/ for extraction restrictions.
   if (hostname.replace(/\.+$/, '') === 'research.nvidia.com' && /^\/benchmarks\/sol-execbench(?:\/|$)/.test(pathname)) return true;
+  // The public dashboard allows readers. The app excludes /api in robots.txt (2026-12-17).
+  if (hostname.replace(/\.+$/, '') === 'app.primeintellect.ai' && pathname.startsWith('/api')) return true;
   // RoboColosseum allows the website but excludes /api/ in robots.txt (checked 2026-12-15).
   if (hostname.replace(/\.+$/, '') === 'robocolosseum.ai' && pathname.startsWith('/api/')) return true;
   return pausedHost(hostname);
