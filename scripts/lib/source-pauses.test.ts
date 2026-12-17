@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { pausedBoard, pausedURL } from '../../src/lib/source-pauses.ts';
 import { fetchBytes, fetchJson, fetchText } from './util.ts';
+import gpuPuzzles from '../leaderboards/gpu-puzzles.ts';
+import { primeByIdFeed, primeResultsFeed } from './boards/prime-intellect.ts';
+import biopharma from '../leaderboards/biopharma-bench.ts';
 import docvqa from '../leaderboards/docvqa.ts';
 import robocolosseum from '../leaderboards/robocolosseum.ts';
 import discriminators from '../leaderboards/nist-genai-2024-t2t-discriminators.ts';
@@ -23,6 +26,33 @@ test('a pause follows the exact host and its subdomains, including a separate fe
   assert.ok(!pausedBoard());
   for (const url of ['https://notvoicearena.com', 'https://voicearena.com.example.org', 'https://example.org/voicearena.com',
     'https://other.supabase.co/', 'https://github.com/Voice-Arena/Garble-Bench']) assert.ok(!pausedURL(url), url);
+});
+
+test('Prime Intellect excludes the app API but permits dashboard and registry reads', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  assert.ok(pausedBoard(gpuPuzzles));
+  assert.ok(!pausedURL(gpuPuzzles.url));
+  for (const url of ['https://APP.primeintellect.ai./api', gpuPuzzles.feed, primeByIdFeed('a', 'b'), primeResultsFeed('a', 'b')])
+    assert.ok(pausedURL(url), url);
+  for (const url of ['https://api.primeintellect.ai/api/v1/environmentshub/', 'https://app.primeintellect.ai.example.org/api',
+    'https://app.primeintellect.ai/dashboard/environments/']) assert.ok(!pausedURL(url), url);
+  await assert.rejects(gpuPuzzles.fetch(), /paused/);
+  await assert.rejects(reader.text(gpuPuzzles.feed), /paused/);
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('Raycaster pauses imports and discovery without blocking independent dataset hosts', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  assert.ok(pausedBoard(biopharma));
+  assert.ok(pausedURL('https://raycaster.ai/blog/plantoperations-bench-v02'));
+  assert.ok(pausedURL('https://EVAL.Raycaster.ai.:443/benchmarks/biopharma-bench/'));
+  for (const url of ['https://notraycaster.ai/', 'https://raycaster.ai.example.org/',
+    'https://huggingface.co/datasets/raycasterai/biopharma-bench']) assert.ok(!pausedURL(url), url);
+  await assert.rejects(biopharma.fetch(), /paused/);
+  await assert.rejects(reader.text('https://www.raycaster.ai/benchmarks/plantoperations-bench'), /paused/);
+  assert.equal(net.mock.callCount(), 0);
 });
 
 test('OCR Arena stays paused for imports and discovery, including the stored feed label', async (t) => {
