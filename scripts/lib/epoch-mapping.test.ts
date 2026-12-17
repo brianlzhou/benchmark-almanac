@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './epoch-mapping.ts';
+import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './epoch-mapping.ts';
 
 test('Aider experimental Gemini stays unmatched without changing other sources', () => {
   assert.deepEqual(epochModelOverride('Aider polyglot', 'gemini-exp-1206'), { unmatched: 'gemini-exp-1206' });
@@ -84,4 +84,33 @@ test('MazeBench keeps published costs within the stated budget', () => {
   assert.equal(epochSecondaryMetrics('MazeBench', {}), null);
   for (const Cost of ['2000.01', '-1', 'unavailable']) assert.throws(() => epochSecondaryMetrics('MazeBench', { Cost }));
   assert.equal(epochSecondaryMetrics('Other board', { Cost: '12' }), null);
+});
+
+test('only reviewed blank-version claims keep their exact identifiers and stated shot counts', () => {
+  const phi = { Source: 'Textbooks Are All You Need II: phi-1.5 technical report', 'Source link': 'http://arxiv.org/abs/2309.05463',
+    Name: 'GPT-Neo-2.7B', 'Model version': '' };
+  const arc = { ...phi, id: 'recl5dU2L0etusoaO', Shots: '', 'Challenge score': '0.274' };
+  const win = { ...phi, id: 'rec1UadYIFb39uga7', Shots: '0', Accuracy: '0.577' };
+  const mmlu = { Source: 'LLaMA: Open and Efficient Foundation Language Models', 'Source link': 'http://arxiv.org/abs/2302.13971',
+    Name: 'GPT-NeoX 20B', 'Model version': '', Shots: '5', EM: '0.336', id: 'recSr00Py8AW3SFO3' };
+  const match = (r: Record<string, string>, peers = [r]) =>
+    epochNamedClaim('ARC AI2', 'arc_ai2_external.csv', 'Challenge score', r, peers);
+  assert.equal(match(arc)?.version, 'gpt-neo-2.7B');
+  assert.equal(match(arc)?.setting, '0-shot');
+  assert.equal(match(arc)?.harness, 'lm-evaluation-harness');
+  assert.equal(epochNamedClaim('MMLU', 'mmlu_external.csv', 'EM', mmlu, [mmlu])?.harness, null);
+  assert.equal(epochNamedClaim('Winogrande', 'wino_grande_external.csv', 'Accuracy', win, [win])?.setting, '0-shot');
+  assert.equal(epochNamedClaim('MMLU', 'mmlu_external.csv', 'EM', mmlu, [mmlu])?.model, 'gpt-neox-20b');
+  assert.equal(epochNamedClaim('MMLU', 'mmlu_external.csv', 'EM', mmlu, [mmlu])?.setting, '5-shot');
+  const changes: Record<string, string>[] = [{ Source: 'other' }, { id: 'other' }, { 'Source link': '' }, { 'Model version': 'unknown' },
+    { Name: 'GPT-Neo-1.3B' }, { Shots: '5' }, { Notes: 'blend' }, { Agent: 'other' }, { 'Challenge score': ' ' },
+    { 'Challenge score': '0.271' }, { 'Challenge score': '27.4' }, { 'Challenge score': 'NaN' }];
+  for (const change of changes) {
+    assert.equal(match({ ...arc, ...change }), undefined);
+  }
+  assert.equal(match(arc, [arc, { ...arc }]), undefined);
+  assert.equal(match(arc, [arc, { ...arc, id: 'new', 'Model version': 'gpt-neo-2.7B' }]), undefined);
+  assert.equal(epochNamedClaim('ARC-AGI', 'arc_ai2_external.csv', 'Challenge score', arc, [arc]), undefined);
+  assert.equal(epochNamedClaim('ARC AI2', 'arc_ai2_external.csv', 'Easy score', arc, [arc]), undefined);
+  assert.equal(epochNamedClaim('ARC AI2', 'other.csv', 'Challenge score', arc, [arc]), undefined);
 });
