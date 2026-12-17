@@ -368,6 +368,9 @@ export function pageRank(url: string): number {
   const path = p.split('?')[0];
   if (host === '21st.dev' && /^\/@[^/]+\/(?:templates|components)(?:\/|$)/i.test(path)) return 0;
   if (host === 'atlas.village.dev' && /^\/models(?:\/|$)/.test(path)) return 0;
+  // A glossary definition can also look like an audit. Exclude it before either queue sees the page.
+  if (host === 'braintrust.dev' && /^\/encyclopedia(?:\/|$)/i.test(path)) return 0;
+  if (host === 'unipd.it' && /^\/(?:en\/)?corsi-di-laurea(?:\/|$)/i.test(path)) return 0;
   // Directories and developer guides can mention dozens of benchmarks. Keep checking their individual releases.
   if (host === 'epoch.ai' && /^\/benchmarks\/reviews\/?$/.test(path)) return 0;
   if (host === 'dualentry.com' && /^\/benchmarks\/?$/.test(path)) return 0;

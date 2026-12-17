@@ -250,6 +250,17 @@ test('selectFreshEntries filters non-English locales and /docs/ before MAX_PAGES
   assert.equal(hugeRes.fresh.length, 0);
 });
 
+test('skip glossary entries and degree listings only on the reviewed sites', () => {
+  assert.equal(pageRank('https://www.braintrust.dev/encyclopedia/benchmark'), 0);
+  assert.equal(pageRank('https://braintrust.dev/encyclopedia/eval-leakage?source=feed'), 0);
+  assert.equal(pageRank('https://www.unipd.it/corsi-di-laurea/italian-medieval-and-renaissance-studies'), 0);
+  assert.equal(pageRank('https://www.unipd.it/en/corsi-di-laurea/italian-medieval-and-renaissance-studies'), 0);
+  assert.ok(pageRank('https://www.braintrust.dev/evals/bash-agent-evals') > 0);
+  assert.ok(pageRank('https://www.unipd.it/en/news/benchmark-release') > 0);
+  assert.ok(pageRank('https://example.org/encyclopedia/benchmark') > 0);
+  assert.ok(pageRank('https://example.org/corsi-di-laurea/new-benchmark') > 0);
+});
+
 test('community templates and model profiles cannot displace actual benchmark pages', () => {
   assert.equal(pageRank('https://21st.dev/@8b/templates/free-html-gym'), 0);
   assert.equal(pageRank('https://www.21st.dev/@studio/components/score-leaderboard?x=1'), 0);
