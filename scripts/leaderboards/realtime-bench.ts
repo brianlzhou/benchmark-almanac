@@ -44,10 +44,15 @@ const board: Leaderboard = {
       const entries = Object.values(value) as Config[];
       if (!entries.length || !entries.every(c => c?.tasks && c?.entry?.name)) continue;
       configs = value;
-      date = js.slice(Math.max(0, m.index! - 120), m.index).match(/="(\d{4}-\d{2}-\d{2})",[^,=]+=\s*$/)?.[1];
+      date = js.slice(Math.max(0, m.index! - 120), m.index).match(/=\s*["'](\d{4}-\d{2}-\d{2})["']\s*,\s*[\w$]+\s*=\s*$/)?.[1];
       break;
     }
     if (!configs) throw new Error('no configurations in the bundle');
+    // A changed bundle once removed the date from every entry. Keep the previous
+    // capture until the source identifies the snapshot, even if scores match.
+    if (!date || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) {
+      throw new Error('Realtime-Bench snapshot date missing or invalid');
+    }
     const rows: LeaderboardRow[] = [];
     for (const c of Object.values(configs)) {
       // Exclude the incomplete web-only cohort.

@@ -7,6 +7,7 @@ const FEED = "https://benchmarkheaven.com/api/jevbench/latest";
 const identity = (name: string) => /^(?:GPT[ -]?4o(?:[ -]?mini)?|GPT[ -]?4(?:[ -]?Turbo)?|GPT-3[.-]5(?:-Turbo)?|ChatGPT|Gemini[ -]1[.-]5[ -](?:Pro|Flash)|Gemini[ -]2[.-]5[ -](?:Pro|Flash)|Gemini[ -]2[.-]0[ -]Flash|Claude[ -]?3[.-]5[ -]Sonnet|DeepSeek[ -](?:R1|V3))$/i.test(name) ? `${name} (snapshot unspecified)` : name;
 const board: Leaderboard = {
   benchmark: "jevbench",
+  headlineFromFeed: true,
   stats: {
     speed: { name: 'Speed', unit: 'score', better: 'higher' },
     costScore: { name: 'Cost axis score', unit: 'score', better: 'higher' },
@@ -28,9 +29,19 @@ const board: Leaderboard = {
   
   async fetch() {
     const data = await fetchJson<{revision: string; systems: any[]}>(FEED);
+    if (!/^v\d+\.\d+\.\d+$/.test(data.revision)) throw new Error('Missing JevBench release');
     const out: LeaderboardRow[] = [];
+    const seen = new Set<string>();
     for (const r of data.systems) {
       if (typeof r.capability?.score !== 'number') continue;
+      if (!r.key || seen.has(r.key) || !r.measured_in || !r.method_status) throw new Error('Missing or repeated JevBench run');
+      seen.add(r.key);
+      // The catalog resolver removes these qualifiers from the model name. Keep
+      // them in the setting so the two GPT-6 Luna efforts remain distinct.
+      const mode = r.name.match(/\((default medium reasoning effort|low reasoning effort|thinking default|Chutes TEE)\)$/)?.[1];
+      const measured = r.draw?.measured_on;
+      if (measured != null && (!/^\d{4}-\d{2}-\d{2}$/.test(measured) || !Number.isFinite(Date.parse(measured)) ||
+          new Date(measured).toISOString().slice(0, 10) !== measured)) throw new Error('Invalid JevBench measurement day');
       const metrics: Record<string, number> = {};
       for (const [k, v] of Object.entries(r.axes ?? {})) if (typeof v === 'number') metrics[k === 'cost' ? 'costScore' : k] = v;
       if (typeof r.latency?.p50_s_measured === 'number') metrics.latency = r.latency.p50_s_measured;
@@ -44,10 +55,14 @@ const board: Leaderboard = {
       }
       const price = r.price?.usd_per_1000_decisions;
       out.push({model: identity(r.name), score: r.capability.score,
-        date: /^\d{4}-\d{2}-\d{2}$/.test(r.draw?.measured_on ?? '') ? r.draw.measured_on : undefined,
-        setting: [data.revision, r.board, r.capability.eligible ? 'capability ranked' : 'outside capability caps', r.listing, r.price?.kind].filter(Boolean).join('; '), cost: typeof price === 'number' ? price / 1000 : undefined, metrics});
+        date: measured ?? undefined,
+        setting: [mode, 'measured ' + r.measured_in, 'method ' + r.method_status, r.rescored_in && 'rescored ' + r.rescored_in,
+          r.board, r.capability.eligible ? 'capability ranked' : 'outside capability caps', r.listing, r.price?.kind].filter(Boolean).join('; '),
+        cost: typeof price === 'number' ? price / 1000 : undefined, metrics});
     }
     if (!out.length) throw new Error('JevBench current capability results missing');
+    // A leaderboard release can change while all measured runs stay the same.
+    board.headline = 'JevBench ' + data.revision + ' reports the mean of Intelligence and Calibration. Each setting identifies the measurement release and scoring method.';
     return out;
   },
 };
