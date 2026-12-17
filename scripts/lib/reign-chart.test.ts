@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { versionWindows } from '../../src/lib/scale.ts';
+import { releaseDay, versionWindows } from '../../src/lib/scale.ts';
 
 test('a hidden HLE variant does not end the original strip before Diamond', () => {
   const original = { released: '2025-01', firstScore: '2025-01-01' };
@@ -22,7 +22,22 @@ test('a late score leaves a gap and an undated version starts at its first score
     { released: '2024-07-23', firstScore: '2024-09-10' },
     { firstScore: '2025-02-13' },
   ]);
-  assert.equal(windows[0].until, '2024-07-01');
+  assert.equal(windows[0].until, '2024-07-23');
+  assert.ok(windows[1].release < '2024-09-10');
   assert.equal(windows[1].until, '2025-02-13');
   assert.equal(windows[2].release, windows[1].until);
+});
+
+test('LiveBench editions released in the same month have distinct windows', () => {
+  const dates = ['2026-10-14', '2026-10-25', '2026-11-06', '2026-12-16'];
+  const windows = versionWindows(dates.map((released) => ({ released, firstScore: '2026-12-17' })));
+  assert.deepEqual(windows.map(w => w.release), dates);
+  assert.deepEqual(windows.map(w => w.until), [...dates.slice(1), '9999-12-31']);
+  assert.ok(windows.every(w => w.release < w.until));
+});
+
+test('a partial date uses the first day of its known period', () => {
+  assert.equal(releaseDay('2018'), '2018-01-01');
+  assert.equal(releaseDay('2026-07'), '2026-07-01');
+  assert.equal(releaseDay('2024-02-29'), '2024-02-29');
 });

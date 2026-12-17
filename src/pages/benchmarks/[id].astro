@@ -7,6 +7,7 @@ import BarBoard from '../../components/BarBoard.astro';
 import Columns from '../../components/Columns.astro';
 import CardTicks from '../../components/CardTicks.astro';
 import ReignChart from '../../components/ReignChart.astro';
+import { releaseDay } from '../../lib/scale.ts';
 import { reignRow } from '../../lib/reigns.ts';
 import { leaderRows } from '../../lib/leaders.ts';
 import { effortView, usd, costUnit } from '../../lib/effort.ts';
@@ -206,7 +207,7 @@ const effort = effortView(b.id);
 const runLabel = (r: { label: string; setting: string | null }) => `${r.label}${r.setting ? ` at ${r.setting}` : ''}`;
 const costRatio = (k: number) => (Math.round(k) <= 2 ? 'about half the cost' : `${Math.round(k)} times cheaper`);
 // The reign chart starts in 2023, or at the release month for a benchmark that came out later
-const opened = b.released ? `${b.released.slice(0, 7)}-01` : '';
+const opened = b.released ? releaseDay(b.released) : '';
 const reignFrom = opened > '2023-01-01' ? opened : '2023-01-01';
 const reignRows = (['leaderboard', 'epoch', 'collected', 'card'] as const)
   .map((src) => reignRow(b.id, src))

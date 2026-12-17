@@ -17,6 +17,7 @@
 // ARC-AGI-1 past 85%). When testing stopped around the time the next version came out, the stop reads as
 // a replacement.
 import { epochScores, cardScores, leaderboardScores, viaBoardScores, collectedClaims, benchById, benchmarks, benchSummary, modelById, eciByModel, models, AS_OF, SATURATED } from './data.ts';
+import { releaseDay } from './scale.ts';
 import type { Score } from './types.ts';
 
 /** The thresholds a reader can pick for a close-out. The first is the one the clock stops at. */
@@ -164,7 +165,7 @@ export function reignRow(benchmark: string, source: Source): ReignRow | null {
     );
     // Epoch places scores at each model's release date, so a model older than the benchmark would seem to
     // lead before the benchmark existed. Nobody held a top spot until the benchmark came out.
-    const opened = b.released ? `${b.released.slice(0, 7)}-01` : '';
+    const opened = b.released ? releaseDay(b.released) : '';
     const built = build(
       scores.map((s) => ({ date: s.date && s.date < opened ? opened : (s.date ?? ''), value: s.value, model: s.model, from: s.from })),
       b.better === 'lower' ? 'lower' : 'higher',
@@ -182,7 +183,7 @@ export function nextVersion(benchmark: string): { benchmark: string; date: strin
   if (!b?.family || !b.released) return undefined;
   const fam = benchmarks.filter((x) => x.family === b.family && x.released).sort((x, y) => x.released!.localeCompare(y.released!));
   const next = fam[fam.findIndex((x) => x.id === b.id) + 1];
-  return next ? { benchmark: next.id, date: `${next.released!.slice(0, 7)}-01` } : undefined;
+  return next ? { benchmark: next.id, date: releaseDay(next.released!) } : undefined;
 }
 
 /** All versions of a benchmark's family, oldest first. */
