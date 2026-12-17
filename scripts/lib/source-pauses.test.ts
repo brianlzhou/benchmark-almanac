@@ -118,3 +118,19 @@ test('Cekura pauses direct service reads but keeps independently hosted releases
   assert.ok(pausedBoard({ ...release, feed: release.url }));
   assert.equal(net.mock.callCount(), 0);
 });
+
+test('LLM Jokes Arena and SOL-ExecBench keep their snapshots without requests', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  for (const id of ['llm-jokes-arena', 'sol-execbench']) {
+    const board = (await import('../leaderboards/' + id + '.ts')).default;
+    assert.ok(pausedBoard(board));
+    assert.ok(pausedURL(board.feed));
+    await assert.rejects(board.fetch(), /paused/);
+    await assert.rejects(makeReader('test', new AbortController().signal).text(board.url), /paused/);
+  }
+  assert.ok(pausedURL('https://LLM-Jokes-Arena.com./leaderboard'));
+  assert.ok(pausedURL('https://research.NVIDIA.com./benchmarks/sol-execbench/api/leaderboard/collection/1/B200?evaluation_stack_version=v1.1'));
+  for (const url of ['https://llm-jokes-arena.com.example.org/', 'https://research.nvidia.com/benchmarks/sol-execbench-other',
+    'https://research.nvidia.com/benchmarks/other', 'https://github.com/NVIDIA/sol-execbench']) assert.ok(!pausedURL(url));
+  assert.equal(net.mock.callCount(), 0);
+});

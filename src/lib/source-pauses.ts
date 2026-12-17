@@ -2,6 +2,8 @@
 // The site’s AI citation policy does not clearly cover this catalog’s scheduled imports.
 export function pausedHost(host: string): boolean {
   const h = host.toLowerCase().replace(/\.+$/, '');
+  // https://www.llm-jokes-arena.com/terms §3 prohibits automated traffic.
+  if (h === 'llm-jokes-arena.com' || h.endsWith('.llm-jokes-arena.com')) return true;
   // Mana restricts automated collection, including the public RP Bench page.
   // https://mana.land/main/legal/terms (Service Content, November 3, 2026)
   if (h === 'mana.land' || h.endsWith('.mana.land')) return true;
@@ -19,6 +21,8 @@ export function pausedHost(host: string): boolean {
 export function pausedURL(url?: string): boolean {
   if (!url || !URL.canParse(url)) return false;
   const { hostname, pathname } = new URL(url);
+  // See section 3 of https://www.nvidia.com/en-us/about-nvidia/terms-of-service/ for extraction restrictions.
+  if (hostname.replace(/\.+$/, '') === 'research.nvidia.com' && /^\/benchmarks\/sol-execbench(?:\/|$)/.test(pathname)) return true;
   // RoboColosseum allows the website but excludes /api/ in robots.txt (checked 2026-12-15).
   if (hostname.replace(/\.+$/, '') === 'robocolosseum.ai' && pathname.startsWith('/api/')) return true;
   return pausedHost(hostname);

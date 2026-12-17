@@ -28,7 +28,7 @@ const board: Leaderboard = {
   benchmark: 'sol-execbench',
   url: PAGE,
   feed: `${BASE}/{1..4}/B200?evaluation_stack_version=v1.1`,
-  terms: 'NVIDIA Terms of Service restrict automated extraction; research.nvidia.com/robots.txt allows benchmark paths and the repository is Apache-2.0. Imported with credit and link.',
+  terms: 'NVIDIA Research publishes these results. We paused updates while we check permission for automated reads under section 3 of https://www.nvidia.com/en-us/about-nvidia/terms-of-service/.',
   headline: 'NVIDIA ranks four B200 kernel collections separately (L1, L2, Quantization, FlashInfer-Bench), so the headline is each submitter\'s plain mean SOL score across the collections they entered.',
   parts: Object.fromEntries(COLLECTIONS.map((c) => [c.key, { name: c.name, group: 'Collection' }])),
   stats: {

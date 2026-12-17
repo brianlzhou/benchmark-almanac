@@ -21,7 +21,7 @@ const board: Leaderboard = {
   benchmark: 'llm-jokes-arena',
   url: URL,
   feed: URL,
-  terms: 'LLM Jokes Arena publishes this public leaderboard page and explicitly permits crawling and AI indexing in robots.txt.',
+  terms: 'LLM Jokes Arena prohibits automated traffic in section 3 of https://www.llm-jokes-arena.com/terms. We paused updates and kept the last results.',
   aliases: {
     'deepseek-chat-v3.1': 'deepseek-v3-1',
   },
