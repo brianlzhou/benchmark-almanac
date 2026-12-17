@@ -8,6 +8,14 @@ export function epochModelOverride(benchmark: string, version: string): EpochMod
   return undefined;
 }
 
+// The December export shortened Gemma's display name but kept the hosting
+// distinction in its model version. Preserve the separate reasoning setting.
+export function epochSetting(version: string, setting: string | null): string | null {
+  if (!/^gemma-4-31B-it-self-hosted(?:_none|_unknown)?$/.test(version)) return setting;
+  if (!setting) return 'self-hosted';
+  return /^self-hosted(?:,|$)/.test(setting) ? setting : 'self-hosted, ' + setting;
+}
+
 export function epochScoreColumn(benchmark: string, column: string): string {
   if (benchmark === 'METR Time Horizons') return 'Time horizon';
   if (benchmark === 'WeirdML v3') return 'Score';
@@ -17,6 +25,12 @@ export function epochScoreColumn(benchmark: string, column: string): string {
 }
 
 export function epochSecondaryMetrics(benchmark: string, row: Record<string, string>): Record<string, number> | null {
+  if (benchmark === 'MazeBench') {
+    if (!row.Cost?.trim()) return null;
+    const costUSD = Number(row.Cost);
+    if (!Number.isFinite(costUSD) || costUSD < 0 || costUSD > 2000) throw new Error('Check MazeBench budget and cost');
+    return { costUSD };
+  }
   if (benchmark === 'APEX-Agents') {
     const value = Number(row['Pass@1 score']);
     if (!row['Pass@1 score']?.trim()) return null;
@@ -47,6 +61,9 @@ export function epochSecondaryMetrics(benchmark: string, row: Record<string, str
 //     source (checked 2026-11-25). But 69 of its 70 rows equal Mercor's 1.1 board on both Pass@1 and mean score
 //     (Gemini 4 Carbon: 84.2 and 90.4), and none equals a 1.0 result (Gemini 3 Flash: 24.0 on 1.0).
 const EPOCH_RECORD: Record<string, string> = {
+  // All 25 links in the December 17 export identify v1.1 ASCII runs
+  // without tools, using the $2,000 checkpoint rather than the final score.
+  MazeBench: 'maze-bench',
   FrontierCode: 'frontiercode-1-1',
   CursorBench: 'cursorbench-4-1',
   PostTrainBench: 'posttrainbench-1-2',
