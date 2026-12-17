@@ -381859,6 +381859,41 @@
     "added": "2026-11-20"
   },
   {
+    "id": "weirdml-v1",
+    "name": "WeirdML v1",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "family": "weirdml",
+    "version": "v1",
+    "successor": "weirdml",
+    "description": "Models write PyTorch programs for six tasks, including shape recognition, image reconstruction and chess outcome prediction. Each run allows five submissions and four rounds of feedback.",
+    "org": "Håvard Tveit Ihle",
+    "released": "2024-12",
+    "links": {
+      "site": "https://htihle.github.io/weirdml_v1.html",
+      "leaderboard": "https://htihle.github.io/weirdml_v1.html#updated-results"
+    },
+    "access": "public+private-holdout",
+    "note": "The author publishes the prompts. A separate grader checks predictions against test labels. The best test accuracy in each run counts. Each task has at least 15 runs per model, except o1-preview with five. Two incomplete runs appear separately. WeirdML v2 uses 17 tasks.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean accuracy",
+    "confidence": "verified",
+    "added": "2026-12-17",
+    "evidence": [
+      "https://htihle.github.io/weirdml_v1.html",
+      "https://htihle.github.io/weirdml_v1.html#evaluation-setup",
+      "https://htihle.github.io/prompts/task_prompt_shapes_easy.html",
+      "https://htihle.github.io/prompts/system_prompt.html",
+      "https://github.com/htihle/htihle.github.io/commits/main/weirdml.md",
+      "https://github.com/htihle/htihle.github.io/blob/371654ee20e7d74709501f064a7e48bcda43b4ec/weirdml.md",
+      "https://github.com/htihle/htihle.github.io/blob/f0a205d5299cda8cf68df8188e06fdf35f67d1ae/weirdml.md"
+    ]
+  },
+  {
     "id": "weirdml",
     "name": "WeirdML",
     "aliases": [
@@ -381879,7 +381914,7 @@
       "site": "https://htihle.github.io/weirdml_v2.html"
     },
     "access": "public+private-holdout",
-    "note": "This record is WeirdML v2 (17 tasks), launched in June 2025 and run on Epoch AI Benchmarking Hub. v1 (6 tasks, December 2024) is archived. WeirdML v3 replaced v2 in September 2026.",
+    "note": "WeirdML v2 launched with 19 tasks in June 2025. The author removed two image shuffling tasks in November. The current table covers 17 tasks. WeirdML v3 replaced v2 in September 2026.",
     "successor": "weirdml-v3",
     "unit": "%",
     "better": "higher",
@@ -381897,7 +381932,17 @@
       "https://htihle.github.io/weirdml.html",
       "https://htihle.github.io/weirdml_v2.html",
       "https://htihle.github.io/weirdml_v1.html",
-      "https://github.com/htihle/htihle.github.io/commits/main/weirdml_v1.md"
+      "https://github.com/htihle/htihle.github.io/commits/main/weirdml_v1.md",
+      "https://github.com/htihle/htihle.github.io/commit/1cce172c0b919b3c8e7865f57aef5166ff4b85c8",
+      "https://github.com/htihle/htihle.github.io/commit/ab4620daa003b5afa84494848fa9a7382c54c1d4"
+    ],
+    "changes": [
+      {
+        "date": "2025-11-19",
+        "kind": "subset",
+        "text": "The author removed the easy and hard image shuffling tasks, reducing the set from 19 tasks to 17.",
+        "url": "https://github.com/htihle/htihle.github.io/commit/1cce172c0b919b3c8e7865f57aef5166ff4b85c8"
+      }
     ]
   },
   {
