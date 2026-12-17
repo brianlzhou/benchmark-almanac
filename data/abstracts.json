@@ -60848,6 +60848,15 @@
     "license": "CC0 1.0",
     "fetched": "2026-12-11"
   },
+  "sciprogrambench": {
+    "text": "Scientific research rests on software, and coding agents are beginning to write it. Existing benchmarks test isolated functions, scripts, or patches, or they ask for whole programs and check only that the code builds, runs, and matches its interface. For scientific software this is not enough, because a program can run and still return plausible but wrong scientific values. We introduce SciProgramBench, in which an agent rebuilds one of 25 real scientific products from six domains, each a command-line tool, a Python library, or a desktop GUI application. Each run starts from an empty repository and the public documentation, with optional execute-only access to the original. The original release serves as an executable reference, so 32,708 hidden cases over 1,886 capabilities grade program behavior and scientific correctness separately without an LLM judge. Of these cases, 4,825 check science against independent truth. Across 15 models with access to the original, the strongest agent, Claude Opus 5.5, passes 62.8% of cases, and GPT-6 Astra passes 59.0%. As an indicative comparison under different settings, Astra passes 87.7% on the general-purpose programs of ProgramBench. Of the science cases that Opus answers, 16.7% are wrong, and no product is rebuilt in full.",
+    "title": "SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?",
+    "url": "https://arxiv.org/abs/2612.26678",
+    "source": "arxiv",
+    "ref": "arXiv:2612.26678",
+    "license": "CC0 1.0",
+    "fetched": "2026-12-17"
+  },
   "sciq": {
     "text": "We present a novel method for obtaining high-quality, domain-targeted multiple choice questions from crowd workers. Generating these questions can be difficult without trading away originality, relevance or diversity in the answer options. Our method addresses these problems by leveraging a large corpus of domain-specific text and a small set of existing questions. It produces model suggestions for document selection and answer distractor choice which aid the human question generation process. With this method we have assembled SciQ, a dataset of 13.7K multiple choice science exam questions (Dataset available at http://allenai.org/data.html). We demonstrate that the method produces in-domain questions by providing an analysis of this new dataset and by showing that humans cannot distinguish the crowdsourced questions from original questions. When using SciQ as additional training data to existing questions, we observe accuracy improvements on real science exams.",
     "title": "Crowdsourcing Multiple Choice Science Questions",
@@ -69965,6 +69974,15 @@
     "license": "CC0 1.0",
     "fetched": "2026-12-10"
   },
+  "triptych": {
+    "text": "Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation. We introduce Triptych, a repository-level benchmark that annotates each of 130 RTL bugs with three linked references, namely its root-cause statements, a violation-detecting assertion, and positive/negative stimuli. The three references validate one another in co-simulation, and each of them scores a separate task on the bug. In these tasks, the agent must localize the bug, write an assertion that detects it, and generate a stimulus that triggers it. In addition, design-comprehension probes on the six processor and SoC designs that contain the bugs show how well agents comprehend the RTL. In total, Triptych comprises 1,300 task instances over 122,888 lines of RTL. Seven LLM agents with repository-navigation tools localize the buggy module with 83.0% F1 on average but the buggy statements with 54.0%. They reach 61.4% on assertion generation and 46.5% on stimulus generation. Per-bug scores of the three tasks correlate weakly, with mean Spearman coefficients between 0.11 and 0.21. Therefore, for each bug, the score of one task is a weak proxy for the others, and Triptych reports all three.",
+    "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
+    "url": "https://arxiv.org/abs/2612.26821",
+    "source": "arxiv",
+    "ref": "arXiv:2612.26821",
+    "license": "CC0 1.0",
+    "fetched": "2026-12-17"
+  },
   "tritonbench": {
     "text": "Triton, a high-level Python-like language designed for building efficient GPU kernels, is widely adopted in deep learning frameworks due to its portability, flexibility, and accessibility. However, programming and parallel optimization still require considerable trial and error from Triton developers. Despite advances in large language models (LLMs) for conventional code generation, these models struggle to generate accurate, performance-optimized Triton code, as they lack awareness of its specifications and the complexities of GPU programming. More critically, there is an urgent need for systematic evaluations tailored to Triton. In this work, we introduce TritonBench, the first comprehensive benchmark for Triton operator generation. TritonBench features two evaluation channels: a curated set of 184 real-world operators from GitHub and a collection of operators aligned with PyTorch interfaces. Unlike conventional code benchmarks prioritizing functional correctness, TritonBench also profiles efficiency performance on widely deployed GPUs aligned with industry applications. Our study reveals that current state-of-the-art code LLMs struggle to generate efficient Triton operators, highlighting a significant gap in high-performance code generation. TritonBench will be available at https://github.com/thunlp/TritonBench.",
     "title": "TritonBench: Benchmarking Large Language Model Capabilities for Generating Triton Operators",
@@ -77902,5 +77920,14 @@
     "ref": "arXiv:2602.11858",
     "license": "CC0 1.0",
     "fetched": "2026-11-29"
+  },
+  "creativetrace": {
+    "text": "As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it. However, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured. Tracing this process is a problem of credit assignment. In a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated. We present CreativeTrace, to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation. It traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records. The benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants. Answers comprise identifiers, closed labels, sets or structured combinations, scored by exact match rather than by a model judge. Across twelve evaluated LLMs, locating an idea's origin is consistently easier than determining its outcome, a locate-versus-follow gap. In a separate analysis of 303 pairs of naming and advocacy turns in their contexts, Gemini 3.7 Flash and GPT-5.6 Luna return the later advocacy turn when asked for the naming turn in 28.7% and 24.8% of cases, respectively, an error we call the advocacy pull. When the turns belong to different speakers, such errors can misassign credit. Accuracy falls further as the context grows, and the same errors reach the meeting summaries that LLMs write. CreativeTrace provides a foundation for evaluating and building assistants that give credit where credit is due.",
+    "title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
+    "url": "https://arxiv.org/abs/2612.08376",
+    "source": "arxiv",
+    "ref": "arXiv:2612.08376",
+    "license": "CC0 1.0",
+    "fetched": "2026-12-17"
   }
 }

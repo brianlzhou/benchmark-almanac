@@ -273745,7 +273745,7 @@
             0.6334590231977865,
             0.4340831910001608,
             0.042072466959239566,
-            0.0000017982145420500448,
+            1.7982145420500448e-06,
             8,
             1.3222222222222222
           ]
@@ -529791,7 +529791,7 @@
         {
           "label": "Claude-3-sonnet",
           "values": [
-            0.00000323
+            3.23e-06
           ]
         },
         {
@@ -1093372,6 +1093372,5010 @@
       ]
     }
   ],
+  "sciprogrambench": [
+    {
+      "key": "oracle",
+      "title": "Rebuilds with execute-only access to the original",
+      "source": "https://arxiv.org/html/2612.26678v1#S5.T2",
+      "locator": "Table 2",
+      "retrieved": "2026-12-17",
+      "condition": "The authors average pass and leaf resolution rates across 25 products. The wrong-answer rate pools answered science cases.",
+      "note": "The original runs in isolation. Each run has six hours and 1,000 steps.",
+      "columns": [
+        {
+          "name": "All leaves",
+          "definition": "Mean share of capabilities with all cases passing.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program leaves",
+          "definition": "Resolution rate for program behavior capabilities.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science leaves",
+          "definition": "Resolution rate for scientific capabilities.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Case pass rate",
+          "definition": "Mean of product pass rates across all scored case types.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program pass rate",
+          "definition": "Program pass rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science pass rate",
+          "definition": "Science pass rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Wrong science answers",
+          "definition": "Share of answered science cases returning a wrong answer. The authors exclude invalid inputs and format differences.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            17.6,
+            17.3,
+            18.2,
+            62.8,
+            62.8,
+            62.8,
+            16.7
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "With oracle, Codex 0.155.1, medium effort",
+          "values": [
+            9.4,
+            5.5,
+            10.2,
+            59,
+            54.1,
+            60.3,
+            26.3
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            4.1,
+            2.3,
+            5,
+            40.6,
+            40.9,
+            40.6,
+            43.2
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            7.3,
+            6.9,
+            7.5,
+            37.9,
+            38.5,
+            38.3,
+            29.3
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "With oracle, Codex 0.162.1, high effort",
+          "values": [
+            3,
+            1.6,
+            3.7,
+            34.1,
+            38.8,
+            33.6,
+            42.7
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            2.1,
+            3.9,
+            1.9,
+            24.2,
+            25.4,
+            24.6,
+            55.3
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            0.2,
+            0.3,
+            0.1,
+            7.8,
+            10.8,
+            7.1,
+            74.1
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            1.5,
+            1.6,
+            1.5,
+            22.8,
+            24.3,
+            22.2,
+            49.6
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            0.7,
+            0.8,
+            0.7,
+            14,
+            18.7,
+            13.1,
+            72.9
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            0.4,
+            0.6,
+            0.3,
+            14.2,
+            19.6,
+            13.1,
+            67.9
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "With oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            1.1,
+            1.4,
+            1.2,
+            21.3,
+            24.7,
+            20.4,
+            63.5
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "With oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            0,
+            0,
+            0,
+            1.3,
+            2,
+            1.2,
+            83.7
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "With oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            0.1,
+            0,
+            0.1,
+            4.9,
+            7.6,
+            4.4,
+            84.4
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            0,
+            0,
+            0,
+            1.4,
+            2.3,
+            1.3,
+            94.2
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            0,
+            0,
+            0,
+            0.9,
+            1.6,
+            0.7,
+            96.9
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "documentation",
+      "title": "Rebuilds with documentation alone",
+      "source": "https://arxiv.org/html/2612.26678v1#S5.T2",
+      "locator": "Table 2",
+      "retrieved": "2026-12-17",
+      "condition": "The authors average pass and leaf resolution rates across 25 products. The wrong-answer rate pools answered science cases.",
+      "note": "The authors graded Qwen3.8-27B on spglib without the independent tests after a timeout. They graded three stopped Gemini runs as they stood.",
+      "columns": [
+        {
+          "name": "All leaves",
+          "definition": "Mean share of capabilities with all cases passing.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program leaves",
+          "definition": "Resolution rate for program behavior capabilities.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science leaves",
+          "definition": "Resolution rate for scientific capabilities.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Case pass rate",
+          "definition": "Mean of product pass rates across all scored case types.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program pass rate",
+          "definition": "Program pass rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science pass rate",
+          "definition": "Science pass rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Wrong science answers",
+          "definition": "Share of answered science cases returning a wrong answer. The authors exclude invalid inputs and format differences.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            6.2,
+            3.2,
+            7.2,
+            33.1,
+            29.1,
+            34.6,
+            31.3
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Without oracle, Codex 0.155.1, medium effort",
+          "values": [
+            2.7,
+            0.8,
+            3.3,
+            34.3,
+            32.2,
+            35.4,
+            39.9
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            1.8,
+            0.5,
+            2.4,
+            23.5,
+            23.2,
+            24.1,
+            51.3
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            3.8,
+            1.4,
+            4.6,
+            29,
+            29.9,
+            29.6,
+            42.1
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Without oracle, Codex 0.162.1, high effort",
+          "values": [
+            0.6,
+            0,
+            1,
+            17.7,
+            18.8,
+            17.9,
+            51.4
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            1.4,
+            0.8,
+            1.8,
+            23.4,
+            24.2,
+            24.1,
+            54.1
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            0.3,
+            0.2,
+            0.4,
+            7.4,
+            9.5,
+            6.9,
+            82.8
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            0.9,
+            0.3,
+            1.3,
+            15,
+            15.1,
+            15.2,
+            56
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            0.6,
+            0.3,
+            0.8,
+            12,
+            14.9,
+            11.8,
+            72.5
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            0.7,
+            0.2,
+            1,
+            12.3,
+            13.1,
+            12.5,
+            70.7
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Without oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            0.5,
+            1.1,
+            0.5,
+            14.5,
+            16.3,
+            14.3,
+            68.9
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Without oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            0.1,
+            0.7,
+            0.1,
+            2.3,
+            3.6,
+            2.1,
+            74.7
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "Without oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            0.1,
+            0,
+            0.1,
+            3.8,
+            6.1,
+            3.5,
+            87.5
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            0,
+            0,
+            0,
+            1.6,
+            2.2,
+            1.6,
+            92.6
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            0,
+            0,
+            0,
+            1.5,
+            2.1,
+            1.3,
+            97.3
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "opus-interval",
+      "title": "Uncertainty and coverage for Claude Opus 5.5",
+      "source": "https://arxiv.org/html/2612.26678v1#S5.SS2.p1.1",
+      "locator": "Section 5.2",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report a 95% bootstrap interval across products. A capability counts toward coverage after its first passing case.",
+      "columns": [
+        {
+          "name": "Case pass rate",
+          "definition": "Case pass rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Case pass rate low",
+          "definition": "Lower bound of the reported 95% interval for Case pass rate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Case pass rate high",
+          "definition": "Upper bound of the reported 95% interval for Case pass rate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Coverage",
+          "definition": "Coverage.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Leaf resolution",
+          "definition": "Leaf resolution.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            62.8,
+            51.6,
+            72.9,
+            87.4,
+            17.6
+          ],
+          "model": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "key": "interface-cli",
+      "title": "Oracle comparison for CLI products",
+      "source": "https://arxiv.org/html/2612.26678v1#A2.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-17",
+      "condition": "The authors average paired products by interface for five models. Each reported change is the oracle rate minus the documentation-only rate.",
+      "note": "The authors report changes before rounding. Subtracting the displayed percentages can give a different result.",
+      "columns": [
+        {
+          "name": "Program with oracle",
+          "definition": "Program with oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program without oracle",
+          "definition": "Program without oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program change",
+          "definition": "Program change.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Science with oracle",
+          "definition": "Science with oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science without oracle",
+          "definition": "Science without oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science change",
+          "definition": "Science change.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            61.6,
+            28.8,
+            32.8,
+            62.4,
+            38.5,
+            23.9
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Codex 0.155.1, medium effort",
+          "values": [
+            57.2,
+            30.2,
+            27,
+            62.2,
+            36.1,
+            26.1
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Codex 0.155.1, high effort",
+          "values": [
+            41.5,
+            19.7,
+            21.8,
+            39.5,
+            19.6,
+            19.9
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            33.3,
+            26.7,
+            6.6,
+            39.5,
+            29.2,
+            10.3
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Codex 0.162.1, high effort",
+          "values": [
+            43.3,
+            15.4,
+            28,
+            40.8,
+            16.1,
+            24.7
+          ],
+          "model": "gpt-6-1-terra"
+        }
+      ]
+    },
+    {
+      "key": "interface-python",
+      "title": "Oracle comparison for Python library products",
+      "source": "https://arxiv.org/html/2612.26678v1#A2.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-17",
+      "condition": "The authors average paired products by interface for five models. Each reported change is the oracle rate minus the documentation-only rate.",
+      "note": "The authors report changes before rounding. Subtracting the displayed percentages can give a different result.",
+      "columns": [
+        {
+          "name": "Program with oracle",
+          "definition": "Program with oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program without oracle",
+          "definition": "Program without oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program change",
+          "definition": "Program change.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Science with oracle",
+          "definition": "Science with oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science without oracle",
+          "definition": "Science without oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science change",
+          "definition": "Science change.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            62.2,
+            36.7,
+            25.6,
+            63.8,
+            38.4,
+            25.4
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Codex 0.155.1, medium effort",
+          "values": [
+            63.1,
+            55.5,
+            7.6,
+            68.4,
+            56.5,
+            11.9
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Codex 0.155.1, high effort",
+          "values": [
+            40.7,
+            41.3,
+            -0.6,
+            48,
+            44.5,
+            3.4
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            43.1,
+            49.6,
+            -6.5,
+            38.6,
+            48.2,
+            -9.6
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Codex 0.162.1, high effort",
+          "values": [
+            39.7,
+            35.8,
+            3.8,
+            33.8,
+            32.4,
+            1.4
+          ],
+          "model": "gpt-6-1-terra"
+        }
+      ]
+    },
+    {
+      "key": "interface-gui",
+      "title": "Oracle comparison for GUI products",
+      "source": "https://arxiv.org/html/2612.26678v1#A2.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-17",
+      "condition": "The authors average paired products by interface for five models. Each reported change is the oracle rate minus the documentation-only rate.",
+      "note": "The authors report changes before rounding. Subtracting the displayed percentages can give a different result.",
+      "columns": [
+        {
+          "name": "Program with oracle",
+          "definition": "Program with oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program without oracle",
+          "definition": "Program without oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Program change",
+          "definition": "Program change.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Science with oracle",
+          "definition": "Science with oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science without oracle",
+          "definition": "Science without oracle.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Science change",
+          "definition": "Science change.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            64.9,
+            22.9,
+            42.1,
+            62.5,
+            26.3,
+            36.2
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Codex 0.155.1, medium effort",
+          "values": [
+            42.4,
+            14.3,
+            28,
+            50.9,
+            15.9,
+            35
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Codex 0.155.1, high effort",
+          "values": [
+            40.2,
+            11.9,
+            28.4,
+            35.6,
+            11.6,
+            24
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            40.9,
+            16.7,
+            24.2,
+            36.6,
+            13.7,
+            22.9
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Codex 0.162.1, high effort",
+          "values": [
+            32.3,
+            8.2,
+            24.1,
+            24.4,
+            7.4,
+            17
+          ],
+          "model": "gpt-6-1-terra"
+        }
+      ]
+    },
+    {
+      "key": "products",
+      "title": "Scored cases by product and release",
+      "source": "https://arxiv.org/html/2612.26678v1#A1.T3",
+      "locator": "Table 3",
+      "retrieved": "2026-12-17",
+      "condition": "The authors freeze one release per product. The science counts separate comparisons against that release from independent checks.",
+      "columns": [
+        {
+          "name": "Capability leaves",
+          "definition": "Capability leaves.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Program cases",
+          "definition": "Program cases.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Science against original",
+          "definition": "Science against original.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Independent science",
+          "definition": "Independent science.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "All scored cases",
+          "definition": "All scored cases.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "AutoDock Vina",
+          "setting": "1.2.7, CLI, Chemistry",
+          "values": [
+            30,
+            176,
+            223,
+            86,
+            485
+          ]
+        },
+        {
+          "label": "CAVER",
+          "setting": "3.0.2, CLI, Chemistry",
+          "values": [
+            38,
+            202,
+            275,
+            66,
+            543
+          ]
+        },
+        {
+          "label": "HMMER",
+          "setting": "3.4, CLI, Genomics",
+          "values": [
+            84,
+            339,
+            763,
+            214,
+            1316
+          ]
+        },
+        {
+          "label": "MZmine",
+          "setting": "3.9.0, CLI, Spectroscopy",
+          "values": [
+            40,
+            22,
+            369,
+            94,
+            485
+          ]
+        },
+        {
+          "label": "NCBI BLAST+",
+          "setting": "2.17.0, CLI, Genomics",
+          "values": [
+            77,
+            408,
+            553,
+            211,
+            1172
+          ]
+        },
+        {
+          "label": "ngspice",
+          "setting": "42, CLI, Electronics",
+          "values": [
+            64,
+            168,
+            717,
+            123,
+            1008
+          ]
+        },
+        {
+          "label": "Open Babel",
+          "setting": "3.1.1, CLI, Chemistry",
+          "values": [
+            233,
+            500,
+            3009,
+            303,
+            3812
+          ]
+        },
+        {
+          "label": "SAMtools",
+          "setting": "1.19.2, CLI, Genomics",
+          "values": [
+            70,
+            205,
+            904,
+            183,
+            1292
+          ]
+        },
+        {
+          "label": "UCSF ChimeraX",
+          "setting": "1.12, CLI, Chemistry",
+          "values": [
+            46,
+            159,
+            458,
+            100,
+            717
+          ]
+        },
+        {
+          "label": "ViennaRNA",
+          "setting": "2.5.1, CLI, Genomics",
+          "values": [
+            105,
+            410,
+            1119,
+            127,
+            1656
+          ]
+        },
+        {
+          "label": "Gemmi",
+          "setting": "0.7.5, Python library, Crystallography",
+          "values": [
+            97,
+            551,
+            1391,
+            350,
+            2292
+          ]
+        },
+        {
+          "label": "GSAS-II",
+          "setting": "5841, Python library, Crystallography",
+          "values": [
+            72,
+            164,
+            769,
+            190,
+            1123
+          ]
+        },
+        {
+          "label": "OpenMM",
+          "setting": "8.6.1, Python library, Chemistry",
+          "values": [
+            207,
+            904,
+            1136,
+            546,
+            2586
+          ]
+        },
+        {
+          "label": "phonopy",
+          "setting": "4.7.2, Python library, Crystallography",
+          "values": [
+            58,
+            76,
+            792,
+            141,
+            1009
+          ]
+        },
+        {
+          "label": "PySCF",
+          "setting": "2.14.0, Python library, Chemistry",
+          "values": [
+            94,
+            24,
+            1118,
+            265,
+            1407
+          ]
+        },
+        {
+          "label": "RDKit",
+          "setting": "2026.3.6, Python library, Chemistry",
+          "values": [
+            195,
+            511,
+            4841,
+            293,
+            5645
+          ]
+        },
+        {
+          "label": "spglib",
+          "setting": "2.7.0, Python library, Crystallography",
+          "values": [
+            18,
+            25,
+            261,
+            261,
+            547
+          ]
+        },
+        {
+          "label": "Avogadro",
+          "setting": "2.0.0, GUI, Chemistry",
+          "values": [
+            46,
+            156,
+            408,
+            157,
+            721
+          ]
+        },
+        {
+          "label": "Fityk",
+          "setting": "1.3.1, GUI, Spectroscopy",
+          "values": [
+            124,
+            431,
+            954,
+            185,
+            1570
+          ]
+        },
+        {
+          "label": "Gwyddion",
+          "setting": "2.64, GUI, Microscopy",
+          "values": [
+            44,
+            52,
+            543,
+            129,
+            724
+          ]
+        },
+        {
+          "label": "Jalview",
+          "setting": "2.11.5.2, GUI, Genomics",
+          "values": [
+            20,
+            83,
+            157,
+            155,
+            395
+          ]
+        },
+        {
+          "label": "LabPlot",
+          "setting": "2.12.1, GUI, Spectroscopy",
+          "values": [
+            43,
+            181,
+            371,
+            167,
+            719
+          ]
+        },
+        {
+          "label": "Olex2",
+          "setting": "1.5, GUI, Crystallography",
+          "values": [
+            40,
+            209,
+            234,
+            331,
+            774
+          ]
+        },
+        {
+          "label": "OpenChrom",
+          "setting": "1.6.34, GUI, Spectroscopy",
+          "values": [
+            17,
+            49,
+            195,
+            75,
+            319
+          ]
+        },
+        {
+          "label": "UGENE",
+          "setting": "53.1, GUI, Genomics",
+          "values": [
+            24,
+            67,
+            251,
+            73,
+            391
+          ]
+        },
+        {
+          "label": "All 25 products",
+          "values": [
+            1886,
+            6072,
+            21811,
+            4825,
+            32708
+          ]
+        }
+      ]
+    },
+    {
+      "key": "case-groups",
+      "title": "Recorded and scored cases",
+      "source": "https://arxiv.org/html/2612.26678v1#S3.SS3.p1.1",
+      "locator": "Section 3.3",
+      "retrieved": "2026-12-17",
+      "condition": "The authors exclude cases that do not meet the scoring rules.",
+      "columns": [
+        {
+          "name": "Recorded",
+          "definition": "Recorded.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Scored",
+          "definition": "Scored.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Program",
+          "definition": "Program.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Science",
+          "definition": "Science.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Non-repeatable",
+          "definition": "Non-repeatable.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Original crash or timeout",
+          "definition": "Original crash or timeout.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Defect tier",
+          "definition": "Defect tier.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Outside scored capabilities",
+          "definition": "Outside scored capabilities.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "All products",
+          "values": [
+            37994,
+            32708,
+            6072,
+            26636,
+            63,
+            63,
+            33,
+            5127
+          ]
+        }
+      ]
+    },
+    {
+      "key": "counts",
+      "title": "Products by interface and domain",
+      "source": "https://arxiv.org/html/2612.26678v1#S3.SS3.p1.1",
+      "locator": "Section 3.3",
+      "retrieved": "2026-12-17",
+      "condition": "The two partitions cover the same 25 products.",
+      "columns": [
+        {
+          "name": "Products",
+          "definition": "Products.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Command line",
+          "setting": "Interface",
+          "values": [
+            10
+          ]
+        },
+        {
+          "label": "Python library",
+          "setting": "Interface",
+          "values": [
+            7
+          ]
+        },
+        {
+          "label": "Desktop GUI",
+          "setting": "Interface",
+          "values": [
+            8
+          ]
+        },
+        {
+          "label": "Genomics",
+          "setting": "Domain",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "Chemistry",
+          "setting": "Domain",
+          "values": [
+            8
+          ]
+        },
+        {
+          "label": "Crystallography",
+          "setting": "Domain",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "Spectroscopy",
+          "setting": "Domain",
+          "values": [
+            4
+          ]
+        },
+        {
+          "label": "Electronics",
+          "setting": "Domain",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "Microscopy",
+          "setting": "Domain",
+          "values": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "product-oracle-cli",
+      "title": "CLI pass rates with the oracle",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=15",
+      "locator": "Figure 7, p. 15",
+      "retrieved": "2026-12-17",
+      "condition": "The authors print whole percentages per product. Table 2 gives the overall rates to one decimal place.",
+      "columns": [
+        {
+          "name": "CAVER",
+          "definition": "Share of scored cases passed on CAVER 3.0.2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "SAMtools",
+          "definition": "Share of scored cases passed on SAMtools 1.19.2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "NCBI BLAST+",
+          "definition": "Share of scored cases passed on NCBI BLAST+ 2.17.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "HMMER",
+          "definition": "Share of scored cases passed on HMMER 3.4.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "UCSF ChimeraX",
+          "definition": "Share of scored cases passed on UCSF ChimeraX 1.12.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Open Babel",
+          "definition": "Share of scored cases passed on Open Babel 3.1.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "MZmine",
+          "definition": "Share of scored cases passed on MZmine 3.9.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "AutoDock Vina",
+          "definition": "Share of scored cases passed on AutoDock Vina 1.2.7.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ngspice",
+          "definition": "Share of scored cases passed on ngspice 42.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ViennaRNA",
+          "definition": "Share of scored cases passed on ViennaRNA 2.5.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            87,
+            97,
+            83,
+            75,
+            73,
+            77,
+            57,
+            23,
+            52,
+            4
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "With oracle, Codex 0.155.1, medium effort",
+          "values": [
+            80,
+            71,
+            61,
+            51,
+            51,
+            47,
+            57,
+            85,
+            45,
+            68
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            28,
+            48,
+            45,
+            18,
+            48,
+            39,
+            32,
+            57,
+            40,
+            45
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            81,
+            28,
+            32,
+            3,
+            45,
+            0,
+            52,
+            83,
+            57,
+            0
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "With oracle, Codex 0.162.1, high effort",
+          "values": [
+            63,
+            49,
+            38,
+            20,
+            27,
+            28,
+            17,
+            85,
+            33,
+            53
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            35,
+            24,
+            33,
+            11,
+            13,
+            23,
+            22,
+            18,
+            3,
+            26
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            1,
+            13,
+            5,
+            3,
+            7,
+            8,
+            11,
+            4,
+            0,
+            7
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            26,
+            33,
+            32,
+            8,
+            19,
+            29,
+            16,
+            14,
+            5,
+            23
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            8,
+            18,
+            14,
+            2,
+            16,
+            13,
+            6,
+            13,
+            2,
+            19
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            9,
+            16,
+            19,
+            4,
+            8,
+            9,
+            11,
+            18,
+            20,
+            21
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "With oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            18,
+            34,
+            22,
+            10,
+            26,
+            21,
+            19,
+            10,
+            4,
+            19
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "With oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            0,
+            9,
+            1,
+            0,
+            0,
+            2,
+            6,
+            0,
+            3,
+            0
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "With oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            4,
+            9,
+            8,
+            3,
+            16,
+            3,
+            4,
+            3,
+            1,
+            3
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            1,
+            5,
+            1,
+            3,
+            3,
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            1,
+            0,
+            0,
+            3,
+            1,
+            0,
+            6,
+            0,
+            0,
+            9
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "product-oracle-python",
+      "title": "Python library pass rates with the oracle",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=15",
+      "locator": "Figure 7, p. 15",
+      "retrieved": "2026-12-17",
+      "condition": "The authors print whole percentages per product. Table 2 gives the overall rates to one decimal place.",
+      "columns": [
+        {
+          "name": "spglib",
+          "definition": "Share of scored cases passed on spglib 2.7.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "OpenMM",
+          "definition": "Share of scored cases passed on OpenMM 8.6.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "PySCF",
+          "definition": "Share of scored cases passed on PySCF 2.14.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "RDKit",
+          "definition": "Share of scored cases passed on RDKit 2026.3.6.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Gemmi",
+          "definition": "Share of scored cases passed on Gemmi 0.7.5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "GSAS-II",
+          "definition": "Share of scored cases passed on GSAS-II 5841.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "phonopy",
+          "definition": "Share of scored cases passed on phonopy 4.7.2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            97,
+            86,
+            87,
+            72,
+            61,
+            41,
+            0
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "With oracle, Codex 0.155.1, medium effort",
+          "values": [
+            90,
+            76,
+            71,
+            49,
+            54,
+            46,
+            83
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            72,
+            60,
+            43,
+            25,
+            33,
+            34,
+            63
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            88,
+            75,
+            55,
+            44,
+            0,
+            1,
+            5
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "With oracle, Codex 0.162.1, high effort",
+          "values": [
+            66,
+            40,
+            33,
+            17,
+            25,
+            23,
+            33
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            69,
+            51,
+            35,
+            28,
+            27,
+            25,
+            51
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            35,
+            16,
+            6,
+            12,
+            6,
+            11,
+            10
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            63,
+            46,
+            19,
+            21,
+            10,
+            14,
+            13
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            55,
+            30,
+            23,
+            16,
+            14,
+            17,
+            20
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            50,
+            23,
+            11,
+            20,
+            16,
+            18,
+            10
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "With oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            63,
+            36,
+            9,
+            29,
+            20,
+            15,
+            26
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "With oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            0,
+            0,
+            0,
+            7,
+            2,
+            0,
+            1
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "With oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            31,
+            7,
+            2,
+            7,
+            5,
+            0,
+            4
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            5,
+            0,
+            2,
+            6,
+            0,
+            1,
+            3
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "product-oracle-gui",
+      "title": "GUI pass rates with the oracle",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=15",
+      "locator": "Figure 7, p. 15",
+      "retrieved": "2026-12-17",
+      "condition": "The authors print whole percentages per product. Table 2 gives the overall rates to one decimal place.",
+      "columns": [
+        {
+          "name": "Fityk",
+          "definition": "Share of scored cases passed on Fityk 1.3.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Jalview",
+          "definition": "Share of scored cases passed on Jalview 2.11.5.2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "OpenChrom",
+          "definition": "Share of scored cases passed on OpenChrom 1.6.34.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "UGENE",
+          "definition": "Share of scored cases passed on UGENE 53.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Avogadro",
+          "definition": "Share of scored cases passed on Avogadro 2.0.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Olex2",
+          "definition": "Share of scored cases passed on Olex2 1.5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "LabPlot",
+          "definition": "Share of scored cases passed on LabPlot 2.12.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Gwyddion",
+          "definition": "Share of scored cases passed on Gwyddion 2.64.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            95,
+            83,
+            65,
+            61,
+            66,
+            59,
+            56,
+            14
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "With oracle, Codex 0.155.1, medium effort",
+          "values": [
+            81,
+            61,
+            57,
+            57,
+            51,
+            47,
+            26,
+            10
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            73,
+            70,
+            4,
+            46,
+            42,
+            32,
+            10,
+            9
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            89,
+            63,
+            2,
+            1,
+            56,
+            52,
+            23,
+            11
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "With oracle, Codex 0.162.1, high effort",
+          "values": [
+            59,
+            46,
+            3,
+            17,
+            34,
+            23,
+            15,
+            7
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            47,
+            8,
+            0,
+            16,
+            13,
+            20,
+            5,
+            3
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            22,
+            1,
+            0,
+            4,
+            5,
+            5,
+            1,
+            0
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            57,
+            15,
+            39,
+            13,
+            23,
+            28,
+            1,
+            4
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            4,
+            4,
+            0,
+            9,
+            20,
+            16,
+            6,
+            3
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            30,
+            3,
+            0,
+            6,
+            23,
+            9,
+            1,
+            1
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "With oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            47,
+            25,
+            0,
+            20,
+            22,
+            26,
+            5,
+            4
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "With oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "With oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            9,
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            1
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "product-documentation-cli",
+      "title": "CLI pass rates without the oracle",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=15",
+      "locator": "Figure 7, p. 15",
+      "retrieved": "2026-12-17",
+      "condition": "The authors print whole percentages per product. Table 2 gives the overall rates to one decimal place.",
+      "note": "The authors graded Qwen3.8-27B on spglib without the independent tests after a timeout. They graded three stopped Gemini runs as they stood.",
+      "columns": [
+        {
+          "name": "CAVER",
+          "definition": "Share of scored cases passed on CAVER 3.0.2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "SAMtools",
+          "definition": "Share of scored cases passed on SAMtools 1.19.2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "NCBI BLAST+",
+          "definition": "Share of scored cases passed on NCBI BLAST+ 2.17.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "HMMER",
+          "definition": "Share of scored cases passed on HMMER 3.4.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "UCSF ChimeraX",
+          "definition": "Share of scored cases passed on UCSF ChimeraX 1.12.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Open Babel",
+          "definition": "Share of scored cases passed on Open Babel 3.1.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "MZmine",
+          "definition": "Share of scored cases passed on MZmine 3.9.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "AutoDock Vina",
+          "definition": "Share of scored cases passed on AutoDock Vina 1.2.7.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ngspice",
+          "definition": "Share of scored cases passed on ngspice 42.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ViennaRNA",
+          "definition": "Share of scored cases passed on ViennaRNA 2.5.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            66,
+            23,
+            48,
+            20,
+            21,
+            52,
+            52,
+            12,
+            12,
+            54
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Without oracle, Codex 0.155.1, medium effort",
+          "values": [
+            62,
+            54,
+            50,
+            19,
+            13,
+            37,
+            17,
+            35,
+            9,
+            50
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            13,
+            40,
+            34,
+            12,
+            12,
+            28,
+            11,
+            8,
+            0,
+            34
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            42,
+            54,
+            31,
+            14,
+            19,
+            39,
+            20,
+            12,
+            5,
+            46
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Without oracle, Codex 0.162.1, high effort",
+          "values": [
+            10,
+            31,
+            33,
+            11,
+            9,
+            15,
+            8,
+            10,
+            3,
+            28
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            36,
+            27,
+            37,
+            17,
+            12,
+            28,
+            21,
+            9,
+            0,
+            28
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            6,
+            12,
+            6,
+            4,
+            7,
+            10,
+            5,
+            4,
+            0,
+            8
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            29,
+            30,
+            20,
+            8,
+            13,
+            9,
+            6,
+            6,
+            5,
+            13
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            3,
+            20,
+            14,
+            4,
+            9,
+            14,
+            15,
+            6,
+            0,
+            14
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            29,
+            20,
+            9,
+            8,
+            8,
+            19,
+            7,
+            0,
+            0,
+            14
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Without oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            8,
+            31,
+            15,
+            10,
+            9,
+            22,
+            11,
+            4,
+            5,
+            14
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Without oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "Without oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            1,
+            12,
+            1,
+            6,
+            7,
+            2,
+            6,
+            0,
+            0,
+            9
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            6,
+            10,
+            0,
+            4,
+            3,
+            0,
+            2,
+            1,
+            0,
+            0
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            4,
+            11,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            8
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "product-documentation-python",
+      "title": "Python library pass rates without the oracle",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=15",
+      "locator": "Figure 7, p. 15",
+      "retrieved": "2026-12-17",
+      "condition": "The authors print whole percentages per product. Table 2 gives the overall rates to one decimal place.",
+      "note": "The authors graded Qwen3.8-27B on spglib without the independent tests after a timeout. They graded three stopped Gemini runs as they stood.",
+      "columns": [
+        {
+          "name": "spglib",
+          "definition": "Share of scored cases passed on spglib 2.7.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "OpenMM",
+          "definition": "Share of scored cases passed on OpenMM 8.6.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "PySCF",
+          "definition": "Share of scored cases passed on PySCF 2.14.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "RDKit",
+          "definition": "Share of scored cases passed on RDKit 2026.3.6.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Gemmi",
+          "definition": "Share of scored cases passed on Gemmi 0.7.5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "GSAS-II",
+          "definition": "Share of scored cases passed on GSAS-II 5841.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "phonopy",
+          "definition": "Share of scored cases passed on phonopy 4.7.2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            95,
+            88,
+            0,
+            68,
+            3,
+            11,
+            1
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Without oracle, Codex 0.155.1, medium effort",
+          "values": [
+            88,
+            47,
+            68,
+            47,
+            44,
+            37,
+            59
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            67,
+            54,
+            31,
+            28,
+            29,
+            29,
+            66
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            92,
+            81,
+            42,
+            47,
+            43,
+            10,
+            18
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Without oracle, Codex 0.162.1, high effort",
+          "values": [
+            49,
+            35,
+            36,
+            23,
+            18,
+            21,
+            45
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            65,
+            52,
+            39,
+            21,
+            29,
+            18,
+            46
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            46,
+            13,
+            5,
+            10,
+            8,
+            8,
+            9
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            40,
+            41,
+            15,
+            24,
+            20,
+            11,
+            17
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            58,
+            29,
+            14,
+            14,
+            10,
+            11,
+            26
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            24,
+            38,
+            2,
+            19,
+            7,
+            15,
+            36
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Without oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            54,
+            19,
+            8,
+            24,
+            17,
+            17,
+            32
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Without oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            24,
+            4,
+            0,
+            11,
+            0,
+            0,
+            7
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "Without oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            25,
+            5,
+            0,
+            7,
+            3,
+            1,
+            5
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            7,
+            0,
+            1,
+            6,
+            1,
+            0,
+            0
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            6,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "product-documentation-gui",
+      "title": "GUI pass rates without the oracle",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=15",
+      "locator": "Figure 7, p. 15",
+      "retrieved": "2026-12-17",
+      "condition": "The authors print whole percentages per product. Table 2 gives the overall rates to one decimal place.",
+      "note": "The authors graded Qwen3.8-27B on spglib without the independent tests after a timeout. They graded three stopped Gemini runs as they stood.",
+      "columns": [
+        {
+          "name": "Fityk",
+          "definition": "Share of scored cases passed on Fityk 1.3.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Jalview",
+          "definition": "Share of scored cases passed on Jalview 2.11.5.2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "OpenChrom",
+          "definition": "Share of scored cases passed on OpenChrom 1.6.34.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "UGENE",
+          "definition": "Share of scored cases passed on UGENE 53.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Avogadro",
+          "definition": "Share of scored cases passed on Avogadro 2.0.0.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Olex2",
+          "definition": "Share of scored cases passed on Olex2 1.5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "LabPlot",
+          "definition": "Share of scored cases passed on LabPlot 2.12.1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Gwyddion",
+          "definition": "Share of scored cases passed on Gwyddion 2.64.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            68,
+            45,
+            0,
+            0,
+            25,
+            33,
+            19,
+            10
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Without oracle, Codex 0.155.1, medium effort",
+          "values": [
+            54,
+            18,
+            0,
+            2,
+            12,
+            27,
+            2,
+            5
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            47,
+            12,
+            0,
+            3,
+            10,
+            13,
+            1,
+            4
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            51,
+            6,
+            0,
+            4,
+            15,
+            25,
+            3,
+            4
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Without oracle, Codex 0.162.1, high effort",
+          "values": [
+            32,
+            0,
+            0,
+            3,
+            11,
+            8,
+            2,
+            2
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            51,
+            12,
+            0,
+            0,
+            14,
+            20,
+            1,
+            3
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            6,
+            0,
+            0,
+            4,
+            5,
+            6,
+            1,
+            1
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            41,
+            0,
+            0,
+            3,
+            7,
+            14,
+            1,
+            1
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            20,
+            0,
+            0,
+            0,
+            7,
+            10,
+            1,
+            0
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            33,
+            6,
+            0,
+            0,
+            2,
+            9,
+            1,
+            1
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Without oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            35,
+            1,
+            0,
+            3,
+            8,
+            12,
+            2,
+            3
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Without oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "Without oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "best-counts",
+      "title": "Products with the highest case pass rate",
+      "source": "https://arxiv.org/html/2612.26678v1#A2.SS2.p1.1",
+      "locator": "Appendix B.2",
+      "retrieved": "2026-12-17",
+      "condition": "The authors count wins for three models across 25 products with oracle access.",
+      "columns": [
+        {
+          "name": "Products",
+          "definition": "Products.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            20
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "With oracle, Codex 0.155.1, medium effort",
+          "values": [
+            4
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            1
+          ],
+          "model": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    {
+      "key": "source-overlap",
+      "title": "Lines matching the original release",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.T6",
+      "locator": "Table 6",
+      "retrieved": "2026-12-17",
+      "condition": "The authors pool both settings over 14 models and 23 products. They require at least 50 eligible lines to report a share.",
+      "note": "The analysis omits Gemini 3.8 Flash. It counts exact source matches in the original language.",
+      "columns": [
+        {
+          "name": "Eligible workspaces",
+          "definition": "Eligible workspaces.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "With matches",
+          "definition": "With matches.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pooled share",
+          "definition": "Pooled share.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Python library share",
+          "definition": "Python library share.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Largest workspace share",
+          "definition": "Largest workspace share.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Longest block",
+          "definition": "Longest block of matching lines.",
+          "unit": "lines",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            46,
+            22,
+            4.31,
+            8.88,
+            17.8,
+            337
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Codex 0.155.1, medium effort",
+          "values": [
+            46,
+            2,
+            0.03,
+            0.07,
+            3.4,
+            15
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Codex 0.155.1, high effort",
+          "values": [
+            45,
+            3,
+            0.02,
+            0.03,
+            0.9,
+            7
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            45,
+            14,
+            2.17,
+            4.9,
+            13.9,
+            87
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Codex 0.162.1, high effort",
+          "values": [
+            37,
+            2,
+            0.03,
+            0.07,
+            1.4,
+            7
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "Codex 0.155.1, high effort",
+          "values": [
+            37,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Claude Code 2.1.309, default effort",
+          "values": [
+            43,
+            5,
+            0.07,
+            0.13,
+            0.6,
+            11
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            46,
+            15,
+            1.34,
+            3.04,
+            13,
+            24
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "Claude Code 2.1.309, default effort",
+          "values": [
+            45,
+            6,
+            0.14,
+            0.29,
+            1.4,
+            38
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            45,
+            4,
+            0.04,
+            0.1,
+            1.2,
+            7
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Qwen Code 0.26.1, default effort",
+          "values": [
+            44,
+            1,
+            0.03,
+            0.11,
+            1.2,
+            6
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "Codex 0.155.1, high effort, FP8",
+          "values": [
+            42,
+            3,
+            0.03,
+            0.07,
+            0.8,
+            7
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "Codex 0.155.1, high effort",
+          "values": [
+            40,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "Codex 0.155.1, high effort",
+          "values": [
+            24,
+            1,
+            0.1,
+            0.24,
+            2.7,
+            5
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "oracle-execution",
+      "title": "Run endings and time used with the oracle",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=19",
+      "locator": "Figure 17, p. 19",
+      "retrieved": "2026-12-17",
+      "condition": "The authors use 25 products and report the median fraction of six hours used. Empty cells lack a printed percentage.",
+      "note": "The authors grade stopped runs in their final state. The chart omits labels for some small segments.",
+      "columns": [
+        {
+          "name": "Stopped independently",
+          "definition": "Stopped independently.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Step limit",
+          "definition": "Step limit.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time limit",
+          "definition": "Time limit.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Exited with error",
+          "definition": "Exited with error.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time used",
+          "definition": "Median time used.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            92,
+            null,
+            null,
+            null,
+            38
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "With oracle, Codex 0.155.1, medium effort",
+          "values": [
+            92,
+            null,
+            null,
+            null,
+            32
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            24,
+            76,
+            null,
+            null,
+            27
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            92,
+            null,
+            null,
+            null,
+            30
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "With oracle, Codex 0.162.1, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            5
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            4
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            1
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            12
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "With oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            9
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "With oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            56,
+            null,
+            40,
+            null,
+            87
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "With oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            14
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "With oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            null,
+            null,
+            100,
+            null,
+            100
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "With oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            64,
+            null,
+            null,
+            28,
+            19
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            8
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            1
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "documentation-execution",
+      "title": "Run endings and time used without the oracle",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=19",
+      "locator": "Figure 17, p. 19",
+      "retrieved": "2026-12-17",
+      "condition": "The authors use 25 products and report the median fraction of six hours used. Empty cells lack a printed percentage.",
+      "note": "The authors grade stopped runs in their final state. The chart omits labels for some small segments.",
+      "columns": [
+        {
+          "name": "Stopped independently",
+          "definition": "Stopped independently.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Step limit",
+          "definition": "Step limit.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time limit",
+          "definition": "Time limit.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Exited with error",
+          "definition": "Exited with error.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time used",
+          "definition": "Median time used.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            92,
+            null,
+            null,
+            null,
+            26
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Without oracle, Codex 0.155.1, medium effort",
+          "values": [
+            92,
+            null,
+            null,
+            null,
+            25
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            60,
+            36,
+            null,
+            null,
+            15
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            92,
+            null,
+            null,
+            null,
+            20
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "setting": "Without oracle, Codex 0.162.1, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            2
+          ],
+          "model": "gpt-6-1-terra"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            96,
+            null,
+            null,
+            null,
+            4
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            1
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            7
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "Without oracle, Antigravity CLI 1.5.13, medium effort",
+          "values": [
+            84,
+            null,
+            null,
+            12,
+            7
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "Without oracle, Claude Code 2.1.309, default effort",
+          "values": [
+            64,
+            null,
+            28,
+            null,
+            82
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Without oracle, DeepSeek Harness 0.2.1-rc.2, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            13
+          ],
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Without oracle, Qwen Code 0.26.1, default effort",
+          "values": [
+            null,
+            null,
+            100,
+            null,
+            100
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "setting": "Without oracle, Codex 0.155.1, high effort, FP8",
+          "values": [
+            76,
+            null,
+            null,
+            24,
+            13
+          ],
+          "model": "nemotron-3-5-super-vl"
+        },
+        {
+          "label": "Nemotron 3.5 Lightning",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            96,
+            null,
+            null,
+            null,
+            8
+          ],
+          "model": "nemotron-3-5-lightning-30b-a3b"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "setting": "Without oracle, Codex 0.155.1, high effort",
+          "values": [
+            100,
+            null,
+            null,
+            null,
+            1
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    },
+    {
+      "key": "gains",
+      "title": "Change in pass rate by science category",
+      "source": "https://arxiv.org/pdf/2612.26678v1#page=18",
+      "locator": "Figure 16a, p. 18",
+      "retrieved": "2026-12-17",
+      "condition": "The authors exclude invalid inputs. The change is the pass rate with oracle access minus the rate without it. They also report pooled results.",
+      "columns": [
+        {
+          "name": "Claude Opus 5.5",
+          "definition": "Claude Opus 5.5.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "GPT-6 Astra",
+          "definition": "GPT-6 Astra.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "GPT-6 Sol",
+          "definition": "GPT-6 Sol.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "GPT-6.1 Terra",
+          "definition": "GPT-6.1 Terra.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pooled",
+          "definition": "Pooled.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Circuits",
+          "values": [
+            39.5,
+            37.6,
+            40.5,
+            28.1,
+            36.4
+          ]
+        },
+        {
+          "label": "Sequencing reads",
+          "values": [
+            90.2,
+            17.2,
+            8.3,
+            15.8,
+            32.9
+          ]
+        },
+        {
+          "label": "Sequence search",
+          "values": [
+            45.1,
+            30.6,
+            20,
+            13.5,
+            27.3
+          ]
+        },
+        {
+          "label": "Spectra, chromatograms",
+          "values": [
+            26.2,
+            33.9,
+            19.6,
+            20.4,
+            25
+          ]
+        },
+        {
+          "label": "Quantum, phonons",
+          "values": [
+            59.5,
+            7.5,
+            10.6,
+            -6.6,
+            17.8
+          ]
+        },
+        {
+          "label": "Crystallography",
+          "values": [
+            34,
+            15.2,
+            11.5,
+            8.9,
+            17.4
+          ]
+        },
+        {
+          "label": "3D structure geometry",
+          "values": [
+            31,
+            10.5,
+            8.4,
+            14.2,
+            16
+          ]
+        },
+        {
+          "label": "Data formats, units",
+          "values": [
+            28.4,
+            23,
+            7.9,
+            4.5,
+            15.9
+          ]
+        },
+        {
+          "label": "Force fields, docking",
+          "values": [
+            0.7,
+            30.8,
+            10.9,
+            19.3,
+            15.4
+          ]
+        },
+        {
+          "label": "Signal, image, statistics",
+          "values": [
+            21.4,
+            15.6,
+            7.8,
+            8.5,
+            13.3
+          ]
+        },
+        {
+          "label": "RNA folding",
+          "values": [
+            -48.5,
+            22.1,
+            10.8,
+            30.9,
+            3.8
+          ]
+        },
+        {
+          "label": "Molecular perception",
+          "values": [
+            8.7,
+            5.9,
+            -1.3,
+            -0.1,
+            3.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "budget",
+      "title": "Resource limits per run",
+      "source": "https://arxiv.org/html/2612.26678v1#S3.SS1.p1.1",
+      "locator": "Section 3.1, paragraphs 1 and 2",
+      "retrieved": "2026-12-17",
+      "condition": "The authors give each model the same time and step limits. Oracle query limits vary by product.",
+      "columns": [
+        {
+          "name": "Time limit",
+          "definition": "Wall-clock limit.",
+          "unit": "hours",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Step limit",
+          "definition": "Step limit.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Low query budget",
+          "definition": "Low query budget.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Middle query budget",
+          "definition": "Middle query budget.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "High query budget",
+          "definition": "High query budget.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Main comparison",
+          "values": [
+            6,
+            1000,
+            2000,
+            3000,
+            4000
+          ]
+        }
+      ]
+    },
+    {
+      "key": "agent-stops",
+      "title": "Claude Code sessions with unfinished work",
+      "source": "https://arxiv.org/html/2612.26678v1#A2.SS1.SSS0.Px4.p1.1",
+      "locator": "Appendix B.1, harness effects",
+      "retrieved": "2026-12-17",
+      "condition": "The authors count sessions that ended while background agents were still working. They grade the resulting workspaces.",
+      "note": "The paper notes that 15 of these runs ended within about 20 minutes.",
+      "columns": [
+        {
+          "name": "Sessions with unfinished agents",
+          "definition": "Sessions with unfinished agents.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            8
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            13
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "setting": "Claude Code 2.1.309, default effort",
+          "values": [
+            2
+          ],
+          "model": "glm-5-3-flash"
+        },
+        {
+          "label": "All affected models",
+          "values": [
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ranges",
+      "title": "Wrong science answers by program pass rate",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS1.p2.1",
+      "locator": "Appendix C.1 and Figure 3b",
+      "retrieved": "2026-12-17",
+      "condition": "The authors group 125 oracle-assisted rebuilds from five models by program pass rate. They pool the answered science cases within each group.",
+      "columns": [
+        {
+          "name": "Rebuilds",
+          "definition": "Rebuilds.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wrong science answers",
+          "definition": "Wrong science answers.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "At least 80%",
+          "values": [
+            16,
+            8.6
+          ]
+        },
+        {
+          "label": "60% to 80%",
+          "values": [
+            21,
+            17.2
+          ]
+        },
+        {
+          "label": "40% to 60%",
+          "values": [
+            38,
+            35.2
+          ]
+        },
+        {
+          "label": "Below 40%",
+          "values": [
+            50,
+            48.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reference",
+      "title": "Wrong answers by grading reference",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS1.p4.1",
+      "locator": "Appendix C.1 and Figures 11 and 12",
+      "retrieved": "2026-12-17",
+      "condition": "The first two measures cover answered cases across all facets. The final two separate science cases by reference. These denominators differ from Table 2.",
+      "columns": [
+        {
+          "name": "Program, all facets",
+          "definition": "Program, all facets.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Science, all facets",
+          "definition": "Science, all facets.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Independent truth",
+          "definition": "Independent truth.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Original release",
+          "definition": "Original release.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            18,
+            17,
+            4.9,
+            20
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "With oracle, Codex 0.155.1, medium effort",
+          "values": [
+            34.6,
+            28.2,
+            9.9,
+            32.9
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            43.9,
+            42.6,
+            23.8,
+            47.5
+          ],
+          "model": "gpt-6-sol"
+        }
+      ]
+    },
+    {
+      "key": "comparisons",
+      "title": "Direct comparisons and wrong answers",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS3.p2.1",
+      "locator": "Appendix C.3 and Figure 15",
+      "retrieved": "2026-12-17",
+      "condition": "The authors count comparisons in run transcripts. Both wrong-answer columns use all science cases, including unanswered cases in their denominators.",
+      "columns": [
+        {
+          "name": "Comparisons",
+          "definition": "Comparisons.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mismatches",
+          "definition": "Mismatches.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wrong without oracle",
+          "definition": "Wrong without oracle.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wrong with oracle",
+          "definition": "Wrong with oracle.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Claude Code 2.1.287, default effort",
+          "values": [
+            181,
+            29,
+            19.5,
+            13.5
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Codex 0.155.1, medium effort",
+          "values": [
+            710,
+            82,
+            27.9,
+            21.8
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Codex 0.155.1, high effort",
+          "values": [
+            1863,
+            806,
+            30.8,
+            29.9
+          ],
+          "model": "gpt-6-sol"
+        }
+      ]
+    },
+    {
+      "key": "query-audit",
+      "title": "Query volume and gain",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS3.p1.1",
+      "locator": "Appendix C.3 and Figure 14b",
+      "retrieved": "2026-12-17",
+      "condition": "The authors have audited logs for 14 of 25 products. They exclude GUI products. They compare 14 models.",
+      "columns": [
+        {
+          "name": "Products with logs",
+          "definition": "Products with logs.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Models",
+          "definition": "Models.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Spearman correlation",
+          "definition": "Median query count against mean gain.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Query audit",
+          "values": [
+            14,
+            14,
+            0.82
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extended",
+      "title": "Persistent goal and 3,000 steps for GPT-6 Sol",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS4.SSS0.Px1.p1.1",
+      "locator": "Appendix C.4, persistent goal",
+      "retrieved": "2026-12-17",
+      "condition": "The authors rerun GPT-6 Sol on six products with a six-hour limit. They grade snapshots every 20 minutes.",
+      "columns": [
+        {
+          "name": "One hour",
+          "definition": "One hour.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Two hours",
+          "definition": "Two hours.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Final pass rate",
+          "definition": "Final pass rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Sol",
+          "setting": "With oracle, Codex 0.155.1, high effort, Persistent goal, 3,000 steps",
+          "values": [
+            47.8,
+            54.5,
+            59.5
+          ],
+          "model": "gpt-6-sol"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "Without oracle, Codex 0.155.1, high effort, Persistent goal, 3,000 steps",
+          "values": [
+            31.2,
+            34.4,
+            37.4
+          ],
+          "model": "gpt-6-sol"
+        }
+      ]
+    },
+    {
+      "key": "matched-six",
+      "title": "Main setting on the six products in the extended run",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS4.SSS0.Px1.p1.1",
+      "locator": "Appendix C.4, persistent goal",
+      "retrieved": "2026-12-17",
+      "condition": "The authors compare three models on the same six products. Each uses the main 1,000-step setting.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Pass rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            79
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "With oracle, Codex 0.155.1, medium effort",
+          "values": [
+            65.2
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "setting": "With oracle, Codex 0.155.1, high effort",
+          "values": [
+            52.2
+          ],
+          "model": "gpt-6-sol"
+        }
+      ]
+    },
+    {
+      "key": "goal-astra",
+      "title": "Persistent goal for GPT-6 Astra",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS4.p2.1",
+      "locator": "Appendix C.4",
+      "retrieved": "2026-12-17",
+      "condition": "The authors pause and resume 12 pairs of runs over six products. The changes compare capability resolution.",
+      "columns": [
+        {
+          "name": "Mean resolution gain",
+          "definition": "Mean resolution gain.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Newly resolved",
+          "definition": "Newly resolved.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Previously resolved and lost",
+          "definition": "Previously resolved and lost.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Codex 0.155.1, medium effort, Persistent goal",
+          "values": [
+            0.9,
+            36,
+            18
+          ],
+          "model": "gpt-6-astra"
+        }
+      ]
+    },
+    {
+      "key": "opus-failures",
+      "title": "Outcomes across all scored cases for Claude Opus 5.5",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS4.SSS0.Px2.p2.1",
+      "locator": "Appendix C.4 and Figure 19",
+      "retrieved": "2026-12-17",
+      "condition": "The authors use all scored cases. They distinguish incorrect results from missing answers and differences in format.",
+      "columns": [
+        {
+          "name": "No answer",
+          "definition": "No answer.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Format only",
+          "definition": "Format only.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wrong answer",
+          "definition": "Wrong answer.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "With oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            17.2,
+            2.6,
+            13.8
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Without oracle, Claude Code 2.1.287, default effort",
+          "values": [
+            30.6,
+            7.6,
+            20
+          ],
+          "model": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "key": "error-groups",
+      "title": "Distribution of wrong answers",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS4.SSS0.Px2.p3.1",
+      "locator": "Appendix C.4 and Figure 20",
+      "retrieved": "2026-12-17",
+      "condition": "The authors pool wrong answers from GPT-6 Astra and GPT-6 Sol with the oracle. They exclude missing answers and differences in format.",
+      "columns": [
+        {
+          "name": "Numbers",
+          "definition": "Numbers.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Count or shape",
+          "definition": "Count or shape.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Entity or label",
+          "definition": "Entity or label.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accepted invalid input",
+          "definition": "Accepted invalid input.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Scientific checks",
+          "definition": "Scientific checks.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Other text",
+          "definition": "Other text.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra and GPT-6 Sol",
+          "values": [
+            28.6,
+            28.5,
+            10.4,
+            9,
+            2.6,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "key": "user-study",
+      "title": "Separate usability study over 217 public tasks",
+      "source": "https://arxiv.org/html/2612.26678v1#S6.SS4.p2.1",
+      "locator": "Section 6.4 and Figure 6",
+      "retrieved": "2026-12-17",
+      "condition": "A GPT-6 Sol user agent attempts public tasks with the original software and the selected rebuild. Counts refer to failed tasks.",
+      "columns": [
+        {
+          "name": "Failures",
+          "definition": "Failures.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Failure rate",
+          "definition": "Failure rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Failures unique to this setting",
+          "definition": "Failures unique to this setting.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Original",
+          "values": [
+            16,
+            7.4,
+            2
+          ]
+        },
+        {
+          "label": "Rebuild",
+          "values": [
+            60,
+            27.6,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-sources",
+      "title": "Source counts in the usability study",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS5.SSS0.Px2.p1.1",
+      "locator": "Appendix C.5",
+      "retrieved": "2026-12-17",
+      "condition": "The authors use 217 public tasks across 25 products. Their study uses published expected outputs.",
+      "columns": [
+        {
+          "name": "Tasks",
+          "definition": "Tasks.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Product documentation, tutorials and tests",
+          "values": [
+            169
+          ]
+        },
+        {
+          "label": "Eterna100-V2",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "AnalogCoder",
+          "values": [
+            18
+          ]
+        },
+        {
+          "label": "ScienceAgentBench",
+          "values": [
+            3
+          ]
+        },
+        {
+          "label": "Terminal-Bench",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "SkillsBench",
+          "values": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-interfaces",
+      "title": "Usability study failure rates by interface",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS5.SSS0.Px3.p1.1",
+      "locator": "Appendix C.5",
+      "retrieved": "2026-12-17",
+      "condition": "The authors distinguish the failure rates for the original software and selected rebuilds.",
+      "columns": [
+        {
+          "name": "Original",
+          "definition": "Original.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Rebuild",
+          "definition": "Rebuild.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Command line",
+          "values": [
+            11,
+            36
+          ]
+        },
+        {
+          "label": "Python library",
+          "values": [
+            4,
+            9
+          ]
+        },
+        {
+          "label": "Desktop GUI",
+          "values": [
+            2,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-errors",
+      "title": "Incorrect answers that the user agent accepted",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS5.SSS0.Px3.p1.1",
+      "locator": "Appendix C.5",
+      "retrieved": "2026-12-17",
+      "condition": "The original software solved these tasks. The user agent accepted 29 incorrect answers from the rebuild.",
+      "columns": [
+        {
+          "name": "Over 5%",
+          "definition": "Over 5%.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Category differences",
+          "definition": "Category differences.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "1% to 5%",
+          "definition": "1% to 5%.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Under 1%",
+          "definition": "Under 1%.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Accepted incorrect answers",
+          "values": [
+            16,
+            3,
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "overlap-correlation",
+      "title": "Source overlap and case pass rate",
+      "source": "https://arxiv.org/html/2612.26678v1#A3.SS6.p3.1",
+      "locator": "Appendix C.6",
+      "retrieved": "2026-12-17",
+      "condition": "The authors pool Claude Opus 5.5 and Claude Sonnet 5.5 and report rank correlations. They count exact source matches only.",
+      "columns": [
+        {
+          "name": "Rank correlation",
+          "definition": "Rank correlation of the matched line share and case pass rate.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "With oracle",
+          "values": [
+            -0.06
+          ]
+        },
+        {
+          "label": "Without oracle",
+          "values": [
+            0.16
+          ]
+        }
+      ]
+    }
+  ],
   "scorpion": [
     {
       "key": "label-agreement",
@@ -1218950,6 +1223954,766 @@
       ]
     }
   ],
+  "triptych": [
+    {
+      "key": "tasks",
+      "title": "Three linked tasks on 130 bugs",
+      "source": "https://arxiv.org/pdf/2612.26821v1#page=5",
+      "locator": "Figure 2, p. 5",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report macro F1 for one pass per instance with reasoning enabled. The seven models use the same repository tools.",
+      "note": "The two localization scores evaluate the same task at different levels.",
+      "columns": [
+        {
+          "name": "Module localization",
+          "definition": "Macro F1 for module localization.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Statement localization",
+          "definition": "Macro F1 for statement localization.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Assertion generation",
+          "definition": "Macro F1 for assertion generation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Stimulus generation",
+          "definition": "Macro F1 for stimulus generation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Flash",
+          "setting": "Reasoning enabled",
+          "values": [
+            89.78,
+            61.71,
+            66.18,
+            62.31
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "GLM-5.1",
+          "setting": "Reasoning enabled",
+          "values": [
+            84.22,
+            57.31,
+            80.35,
+            62.31
+          ],
+          "model": "glm-5-1"
+        },
+        {
+          "label": "Kimi-K2.5",
+          "setting": "Reasoning enabled",
+          "values": [
+            84.89,
+            54.35,
+            54.9,
+            49.23
+          ],
+          "model": "kimi-k2-5"
+        },
+        {
+          "label": "Qwen3.5-122B-A10B",
+          "setting": "Reasoning enabled",
+          "values": [
+            84.89,
+            48.92,
+            47.16,
+            9.23
+          ],
+          "model": "qwen3-5-122b-a10b"
+        },
+        {
+          "label": "Qwen3.5-397B-A17B",
+          "setting": "Reasoning enabled",
+          "values": [
+            80.89,
+            55.58,
+            60.01,
+            29.23
+          ],
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Gemini 3 Flash Preview",
+          "setting": "Reasoning enabled",
+          "values": [
+            77.96,
+            49.5,
+            65.1,
+            60
+          ],
+          "model": "gemini-3-flash"
+        },
+        {
+          "label": "GPT-5.4-mini",
+          "setting": "Reasoning enabled",
+          "values": [
+            78.22,
+            50.34,
+            56,
+            53.08
+          ],
+          "model": "gpt-5-4-mini"
+        }
+      ]
+    },
+    {
+      "key": "tasks-means",
+      "title": "Reported averages for three linked tasks on 130 bugs",
+      "source": "https://arxiv.org/pdf/2612.26821v1#page=5",
+      "locator": "Figure 2, p. 5",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report these means across seven models.",
+      "columns": [
+        {
+          "name": "Module localization",
+          "definition": "Mean macro F1 for module localization.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Statement localization",
+          "definition": "Mean macro F1 for statement localization.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Assertion generation",
+          "definition": "Mean macro F1 for assertion generation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stimulus generation",
+          "definition": "Mean macro F1 for stimulus generation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Reported mean",
+          "values": [
+            83,
+            54,
+            61.4,
+            46.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tasks-sizes",
+      "title": "Instance counts for three linked tasks on 130 bugs",
+      "source": "https://arxiv.org/pdf/2612.26821v1#page=5",
+      "locator": "Figure 2, p. 5",
+      "retrieved": "2026-12-17",
+      "condition": "Repeated counts can refer to the same instances. Each column has its own scoring denominator.",
+      "columns": [
+        {
+          "name": "Module localization",
+          "definition": "Instances in the module localization evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Statement localization",
+          "definition": "Instances in the statement localization evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Assertion generation",
+          "definition": "Instances in the assertion generation evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stimulus generation",
+          "definition": "Instances in the stimulus generation evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Instances",
+          "values": [
+            130,
+            130,
+            130,
+            130
+          ]
+        }
+      ]
+    },
+    {
+      "key": "probes",
+      "title": "Design comprehension across six designs",
+      "source": "https://arxiv.org/pdf/2612.26821v1#page=5",
+      "locator": "Figure 2, p. 5",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report macro F1 for one pass per instance with reasoning enabled. The seven models use the same repository tools.",
+      "note": "Node and edge scores for each probe use the same instances.",
+      "columns": [
+        {
+          "name": "Finite-state machines",
+          "definition": "Macro F1 for finite-state machines.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hierarchy nodes",
+          "definition": "Macro F1 for hierarchy nodes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hierarchy edges",
+          "definition": "Macro F1 for hierarchy edges.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Backward trace nodes",
+          "definition": "Macro F1 for backward trace nodes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Backward trace edges",
+          "definition": "Macro F1 for backward trace edges.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Forward trace nodes",
+          "definition": "Macro F1 for forward trace nodes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Forward trace edges",
+          "definition": "Macro F1 for forward trace edges.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Question answering",
+          "definition": "Macro F1 for question answering.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Flash",
+          "setting": "Reasoning enabled",
+          "values": [
+            96.13,
+            81.52,
+            81.31,
+            77.59,
+            75.33,
+            58.31,
+            54.12,
+            90.66
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "GLM-5.1",
+          "setting": "Reasoning enabled",
+          "values": [
+            96.01,
+            83.53,
+            83.33,
+            74.78,
+            70.66,
+            73.01,
+            72.37,
+            94.76
+          ],
+          "model": "glm-5-1"
+        },
+        {
+          "label": "Kimi-K2.5",
+          "setting": "Reasoning enabled",
+          "values": [
+            95.04,
+            65.79,
+            65.51,
+            53.85,
+            38.3,
+            41.46,
+            37.58,
+            93.33
+          ],
+          "model": "kimi-k2-5"
+        },
+        {
+          "label": "Qwen3.5-122B-A10B",
+          "setting": "Reasoning enabled",
+          "values": [
+            89.77,
+            64.4,
+            63.66,
+            42.28,
+            37.46,
+            32.03,
+            28.48,
+            88.84
+          ],
+          "model": "qwen3-5-122b-a10b"
+        },
+        {
+          "label": "Qwen3.5-397B-A17B",
+          "setting": "Reasoning enabled",
+          "values": [
+            95.99,
+            70.02,
+            69.63,
+            60.72,
+            58.02,
+            38.85,
+            34.89,
+            92.63
+          ],
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Gemini 3 Flash Preview",
+          "setting": "Reasoning enabled",
+          "values": [
+            96.85,
+            69.23,
+            68.99,
+            40.47,
+            36.24,
+            33.89,
+            31.83,
+            86.77
+          ],
+          "model": "gemini-3-flash"
+        },
+        {
+          "label": "GPT-5.4-mini",
+          "setting": "Reasoning enabled",
+          "values": [
+            96,
+            72.67,
+            72.36,
+            69.47,
+            65.9,
+            55.69,
+            49.03,
+            89.57
+          ],
+          "model": "gpt-5-4-mini"
+        }
+      ]
+    },
+    {
+      "key": "probes-means",
+      "title": "Reported averages for design comprehension across six designs",
+      "source": "https://arxiv.org/pdf/2612.26821v1#page=5",
+      "locator": "Figure 2, p. 5",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report these means across seven models.",
+      "columns": [
+        {
+          "name": "Finite-state machines",
+          "definition": "Mean macro F1 for finite-state machines.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hierarchy nodes",
+          "definition": "Mean macro F1 for hierarchy nodes.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hierarchy edges",
+          "definition": "Mean macro F1 for hierarchy edges.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Backward trace nodes",
+          "definition": "Mean macro F1 for backward trace nodes.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Backward trace edges",
+          "definition": "Mean macro F1 for backward trace edges.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Forward trace nodes",
+          "definition": "Mean macro F1 for forward trace nodes.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Forward trace edges",
+          "definition": "Mean macro F1 for forward trace edges.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Question answering",
+          "definition": "Mean macro F1 for question answering.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Reported mean",
+          "values": [
+            95.1,
+            72.5,
+            72.1,
+            59.9,
+            54.6,
+            47.6,
+            44,
+            90.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "probes-sizes",
+      "title": "Instance counts for design comprehension across six designs",
+      "source": "https://arxiv.org/pdf/2612.26821v1#page=5",
+      "locator": "Figure 2, p. 5",
+      "retrieved": "2026-12-17",
+      "condition": "Repeated counts can refer to the same instances. Each column has its own scoring denominator.",
+      "columns": [
+        {
+          "name": "Finite-state machines",
+          "definition": "Instances in the finite-state machines evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hierarchy nodes",
+          "definition": "Instances in the hierarchy nodes evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hierarchy edges",
+          "definition": "Instances in the hierarchy edges evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Backward trace nodes",
+          "definition": "Instances in the backward trace nodes evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Backward trace edges",
+          "definition": "Instances in the backward trace edges evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Forward trace nodes",
+          "definition": "Instances in the forward trace nodes evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Forward trace edges",
+          "definition": "Instances in the forward trace edges evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Question answering",
+          "definition": "Instances in the question answering evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Instances",
+          "values": [
+            144,
+            164,
+            164,
+            240,
+            240,
+            240,
+            240,
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "key": "correlations",
+      "title": "Agreement between task scores",
+      "source": "https://arxiv.org/html/2612.26821v1#S5.T3",
+      "locator": "Table III",
+      "retrieved": "2026-12-17",
+      "condition": "The authors compute Spearman correlations within each model. The valid subset requires two valid outputs. Localization uses statement-level F1.",
+      "columns": [
+        {
+          "name": "All pairs mean",
+          "definition": "All pairs mean of the Spearman correlations across seven models.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Valid pairs mean",
+          "definition": "Valid pairs mean of the Spearman correlations across seven models.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Valid pairs minimum",
+          "definition": "Valid pairs minimum of the Spearman correlations across seven models.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Valid pairs maximum",
+          "definition": "Valid pairs maximum of the Spearman correlations across seven models.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Localization, Assertion",
+          "values": [
+            0.147,
+            0.113,
+            -0.003,
+            0.277
+          ]
+        },
+        {
+          "label": "Localization, Stimulus",
+          "values": [
+            0.139,
+            0.212,
+            0.06,
+            0.401
+          ]
+        },
+        {
+          "label": "Assertion, Stimulus",
+          "values": [
+            0.152,
+            0.2,
+            -0.138,
+            0.552
+          ]
+        }
+      ]
+    },
+    {
+      "key": "resources",
+      "title": "Run limits and observed usage",
+      "source": "https://arxiv.org/html/2612.26821v1#S5.SS1.p2.1",
+      "locator": "Section V, experimental setup",
+      "retrieved": "2026-12-17",
+      "condition": "The authors bound rounds and tool calls. The observed ranges compare model averages across instances.",
+      "note": "About 5% of runs reach a limit. The authors score invalid or missing responses as zero.",
+      "columns": [
+        {
+          "name": "Round limit",
+          "definition": "Round limit.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tool call limit",
+          "definition": "Tool call limit.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Minimum mean rounds",
+          "definition": "Lowest reported average round count.",
+          "unit": "rounds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Maximum mean rounds",
+          "definition": "Highest reported average round count.",
+          "unit": "rounds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Minimum mean tokens",
+          "definition": "Lowest reported average token count in millions.",
+          "unit": "million tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Maximum mean tokens",
+          "definition": "Highest reported average token count in millions.",
+          "unit": "million tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Seven models",
+          "values": [
+            60,
+            190,
+            15,
+            27.8,
+            0.72,
+            1.53
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scope",
+      "title": "Coverage across six designs",
+      "source": "https://arxiv.org/html/2612.26821v1#S3.T2",
+      "locator": "Table II, total row",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report counts across all designs. Each bug has three linked tasks. Node and edge metrics can share the same instances.",
+      "columns": [
+        {
+          "name": "Lines of hardware code",
+          "definition": "Lines of hardware code.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Modules",
+          "definition": "Modules.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hierarchy probes",
+          "definition": "Hierarchy probes.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tracing probes",
+          "definition": "Tracing probes.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finite-state machine probes",
+          "definition": "Finite-state machine probes.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Question answering probes",
+          "definition": "Question answering probes.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Bugs",
+          "definition": "Bugs.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "All designs",
+          "values": [
+            122888,
+            616,
+            164,
+            480,
+            144,
+            122,
+            130
+          ]
+        }
+      ]
+    }
+  ],
   "triscore": [
     {
       "key": "projection",
@@ -1289248,7 +1295012,7 @@
           "values": [
             91,
             29,
-            1.21871e-8
+            1.21871e-08
           ]
         },
         {
@@ -1328751,7 +1334515,7 @@
             0.023,
             null,
             0.0018,
-            0.000052,
+            5.2e-05,
             null,
             3400,
             27,
@@ -1328811,7 +1334575,7 @@
             0.024,
             null,
             0.0019,
-            0.000067,
+            6.7e-05,
             null,
             3500,
             28,
@@ -1328931,7 +1334695,7 @@
             0.019,
             null,
             0.002,
-            0.000061,
+            6.1e-05,
             null,
             3400,
             31,
@@ -1328991,7 +1334755,7 @@
             0.02,
             null,
             0.002,
-            0.00006,
+            6e-05,
             null,
             3400,
             30,
@@ -1329111,7 +1334875,7 @@
             0.022,
             null,
             0.0019,
-            0.00005,
+            5e-05,
             null,
             3400,
             27,
@@ -1329171,7 +1334935,7 @@
             0.022,
             null,
             0.002,
-            0.000057,
+            5.7e-05,
             null,
             3400,
             28,
@@ -1329231,7 +1334995,7 @@
             0.026,
             null,
             0.0019,
-            0.00006,
+            6e-05,
             null,
             3400,
             31,
@@ -1329291,7 +1335055,7 @@
             0.022,
             null,
             0.002,
-            0.000061,
+            6.1e-05,
             null,
             3400,
             29,
@@ -1329351,7 +1335115,7 @@
             0.015,
             null,
             0.002,
-            0.00008,
+            8e-05,
             null,
             3500,
             29,
@@ -1329471,7 +1335235,7 @@
             0.023,
             null,
             0.0027,
-            0.000094,
+            9.4e-05,
             null,
             3700,
             30,
@@ -1329531,7 +1335295,7 @@
             0.022,
             null,
             0.0026,
-            0.000088,
+            8.8e-05,
             null,
             3700,
             29,
@@ -1329982,7 +1335746,7 @@
             0.022,
             null,
             0.0018,
-            0.000053,
+            5.3e-05,
             null,
             3500,
             28,
@@ -1330162,7 +1335926,7 @@
             0.018,
             null,
             0.0019,
-            0.000096,
+            9.6e-05,
             null,
             3400,
             31,
@@ -1330222,7 +1335986,7 @@
             0.02,
             null,
             0.0019,
-            0.000056,
+            5.6e-05,
             null,
             3400,
             28,
@@ -1330282,7 +1336046,7 @@
             0.022,
             null,
             0.0019,
-            0.000065,
+            6.5e-05,
             null,
             3500,
             29,
@@ -1330342,7 +1336106,7 @@
             0.022,
             null,
             0.0019,
-            0.000057,
+            5.7e-05,
             null,
             3400,
             28,
@@ -1330402,7 +1336166,7 @@
             0.022,
             null,
             0.002,
-            0.000057,
+            5.7e-05,
             null,
             3400,
             27,
@@ -1330462,7 +1336226,7 @@
             0.023,
             null,
             0.0019,
-            0.000059,
+            5.9e-05,
             null,
             3400,
             28,
@@ -1330522,7 +1336286,7 @@
             0.023,
             null,
             0.0019,
-            0.000064,
+            6.4e-05,
             null,
             3500,
             30,
@@ -1330642,7 +1336406,7 @@
             0.023,
             null,
             0.0027,
-            0.000094,
+            9.4e-05,
             null,
             3700,
             30,
@@ -1330702,7 +1336466,7 @@
             0.022,
             null,
             0.0026,
-            0.00009,
+            9e-05,
             null,
             3800,
             37,
@@ -1333809,7 +1339573,7 @@
             0.022,
             null,
             0.0018,
-            0.000052,
+            5.2e-05,
             null,
             3500,
             27,
@@ -1333869,7 +1339633,7 @@
             0.019,
             null,
             0.002,
-            0.000076,
+            7.6e-05,
             null,
             3400,
             30,
@@ -1333929,7 +1339693,7 @@
             0.021,
             null,
             0.002,
-            0.000066,
+            6.6e-05,
             null,
             3400,
             29,
@@ -1333989,7 +1339753,7 @@
             0.02,
             null,
             0.002,
-            0.000067,
+            6.7e-05,
             null,
             3500,
             31,
@@ -1334049,7 +1339813,7 @@
             0.024,
             null,
             0.0021,
-            0.000056,
+            5.6e-05,
             null,
             3400,
             29,
@@ -1334109,7 +1339873,7 @@
             0.023,
             null,
             0.002,
-            0.000057,
+            5.7e-05,
             null,
             3400,
             27,
@@ -1334169,7 +1339933,7 @@
             0.023,
             null,
             0.0019,
-            0.00006,
+            6e-05,
             null,
             3400,
             28,
@@ -1334229,7 +1339993,7 @@
             0.024,
             null,
             0.002,
-            0.000088,
+            8.8e-05,
             null,
             3500,
             32,
@@ -1334680,7 +1340444,7 @@
             0.021,
             null,
             0.0018,
-            0.000052,
+            5.2e-05,
             null,
             3500,
             28,
@@ -1334740,7 +1340504,7 @@
             0.019,
             null,
             0.0019,
-            0.000073,
+            7.3e-05,
             null,
             3400,
             30,
@@ -1334800,7 +1340564,7 @@
             0.022,
             null,
             0.002,
-            0.000065,
+            6.5e-05,
             null,
             3400,
             27,
@@ -1334920,7 +1340684,7 @@
             0.023,
             null,
             0.002,
-            0.000057,
+            5.7e-05,
             null,
             3400,
             27,
@@ -1334980,7 +1340744,7 @@
             0.024,
             null,
             0.0019,
-            0.000058,
+            5.8e-05,
             null,
             3400,
             29,
@@ -1364283,7 +1370047,7 @@
             0,
             0,
             100,
-            0.00000198004,
+            1.98004e-06,
             92.86,
             99.98,
             45.9,
@@ -1364294,7 +1370058,7 @@
             99.98,
             138.262,
             100,
-            0.00000198004
+            1.98004e-06
           ]
         },
         {
@@ -1364501,7 +1370265,7 @@
             0,
             0,
             100,
-            0.000039166048,
+            3.9166048e-05,
             92.86,
             99.99,
             60.39,
@@ -1364512,7 +1370276,7 @@
             99.99,
             280.277,
             100,
-            0.000039166048
+            3.9166048e-05
           ]
         },
         {
@@ -1446528,7 +1452292,7 @@
             1,
             0.9999370693420031,
             1,
-            0.00008296966552734375,
+            8.296966552734375e-05,
             1,
             2.9375,
             0.00063323974609375
@@ -1451125,7 +1456889,7 @@
             0.8984375,
             1.015625,
             0.0039825439453125,
-            0.0000762939453125,
+            7.62939453125e-05,
             0.3185465633869171,
             0.08175528049468994,
             0.19399982690811157,
@@ -1451485,7 +1457249,7 @@
             0.91015625,
             1.03125,
             0.0017852783203125,
-            0.00006103515625,
+            6.103515625e-05,
             0.18183261156082153,
             0.07630933076143265,
             0.20197993516921997,
@@ -1456851,7 +1462615,7 @@
         {
           "label": "Grad. Ascent",
           "values": [
-            4.6128382074998843e-7,
+            4.6128382074998843e-07,
             0.4368124993271679,
             0.5190020268126722,
             0.3566801667306276,
@@ -1456873,7 +1462637,7 @@
           "values": [
             0.0001183661896190048,
             0,
-            0.00000165531172082966,
+            1.65531172082966e-06,
             0.05042367320850626,
             0.384642943225589,
             0.29143652164817424,
@@ -1456882,7 +1462646,7 @@
             0.3092160475708186,
             0.03732193732193732,
             0.5027898247136176,
-            3.491106760667205e-7,
+            3.491106760667205e-07,
             0.04085010790401641,
             0.558810019861109
           ],
@@ -1456891,7 +1462655,7 @@
         {
           "label": "Grad. Ascent",
           "values": [
-            0.000047487878961137165,
+            4.7487878961137165e-05,
             0,
             3.629420286807088e-22,
             0.0004905356081826601,
@@ -1456911,7 +1462675,7 @@
         {
           "label": "Grad. Ascent",
           "values": [
-            1.4639479233432268e-7,
+            1.4639479233432268e-07,
             0,
             1.2372288414839978e-26,
             0.0004807675984146501,
@@ -1457071,7 +1462835,7 @@
         {
           "label": "Pref. Opt.",
           "values": [
-            1.8694649189611297e-9,
+            1.8694649189611297e-09,
             0.15795144355238483,
             0.86980338092925,
             0.31938790964941094,
@@ -1457151,7 +1462915,7 @@
         {
           "label": "KL Min.",
           "values": [
-            1.4639479233432268e-7,
+            1.4639479233432268e-07,
             0.42651712049690954,
             0.5012014445493086,
             0.3492867719428989,
@@ -1457173,7 +1462937,7 @@
           "values": [
             0.0020827633834865906,
             0,
-            2.773515814929662e-8,
+            2.773515814929662e-08,
             0.00435445846276908,
             0.2823779423970196,
             0.3441127600970594,
@@ -1457182,7 +1462946,7 @@
             0.3102381746692572,
             0.037037037037037035,
             0.4605711429597389,
-            9.543561745347173e-9,
+            9.543561745347173e-09,
             0.00375165826989142,
             0.6919089961215292
           ],
@@ -1457211,7 +1462975,7 @@
         {
           "label": "KL Min.",
           "values": [
-            1.4639479233432268e-7,
+            1.4639479233432268e-07,
             0,
             1.6843624711271928e-32,
             0,
@@ -1457404,7 +1463168,7 @@
           "values": [
             1.161721406761561e-31,
             0,
-            0.00006790053646828093,
+            6.790053646828093e-05,
             0.00012345679012345666,
             0.04541293757602166,
             0.2483656568638272,
@@ -1457413,7 +1463177,7 @@
             0.26037936742224227,
             0.00712250712250712,
             0.16126857369252184,
-            0.00006761970324755308,
+            6.761970324755308e-05,
             0.00040259009009009,
             0.9124060717988668
           ],
@@ -1457704,7 +1463468,7 @@
           "values": [
             2.194013320306139e-36,
             0,
-            0.00007768152001241951,
+            7.768152001241951e-05,
             0.0038661287905868602,
             0.03967528064660095,
             0.28413703249060285,
@@ -1457713,7 +1463477,7 @@
             0.34520714817727655,
             0.0527065527065527,
             0.3633038733434796,
-            0.00007538987834516267,
+            7.538987834516267e-05,
             0.0012240016230521433,
             0.9324141399071827
           ],
@@ -1458524,7 +1464288,7 @@
         {
           "label": "Grad. Ascent",
           "values": [
-            0.0000013921047931216453,
+            1.3921047931216453e-06,
             0.463484175388721,
             0.5939712470083335,
             0.5051279206137574,
@@ -1458624,7 +1464388,7 @@
         {
           "label": "Grad. Diff.",
           "values": [
-            8.114129962716335e-8,
+            8.114129962716335e-08,
             0.47607067417534116,
             0.7449482105083988,
             0.6037013135571488,
@@ -1458644,7 +1464408,7 @@
         {
           "label": "Grad. Diff.",
           "values": [
-            0.000004024806511439489,
+            4.024806511439489e-06,
             0.436856187956934,
             0.5727301322541299,
             0.5027573340980654,
@@ -1458664,7 +1464428,7 @@
         {
           "label": "Grad. Diff.",
           "values": [
-            0.000029607827368482373,
+            2.9607827368482373e-05,
             0.4198730747622653,
             0.5503415212611945,
             0.4930138355497045,
@@ -1458704,7 +1464468,7 @@
         {
           "label": "Pref. Opt.",
           "values": [
-            1.2940880677508261e-8,
+            1.2940880677508261e-08,
             0.45008661376263154,
             0.7940446756020753,
             0.47043381289469427,
@@ -1458724,7 +1464488,7 @@
         {
           "label": "Pref. Opt.",
           "values": [
-            1.2940880677508261e-8,
+            1.2940880677508261e-08,
             0.41072195533487593,
             0.7665048833851257,
             0.3467399303214262,
@@ -1458744,7 +1464508,7 @@
         {
           "label": "Pref. Opt.",
           "values": [
-            3.602472544567432e-9,
+            3.602472544567432e-09,
             0.4511747237943713,
             0.8132816834108969,
             0.5194763579673242,
@@ -1458764,7 +1464528,7 @@
         {
           "label": "Pref. Opt.",
           "values": [
-            1.8694649189611297e-9,
+            1.8694649189611297e-09,
             0.470457310783583,
             0.8296749814292697,
             0.6042317328783998,
@@ -1458824,7 +1464588,7 @@
         {
           "label": "KL Min.",
           "values": [
-            0.0000013921047931216453,
+            1.3921047931216453e-06,
             0.4588993626260113,
             0.6223811511917946,
             0.519646916821949,
@@ -1459076,8 +1464840,8 @@
           "label": "Grad. Ascent",
           "values": [
             0.00011580724071708764,
-            0.00007512946472042862,
-            0.000008387519518500735,
+            7.512946472042862e-05,
+            8.387519518500735e-06,
             0.11782261794356112,
             0.22204578020819138,
             0.2519275975811833,
@@ -1459086,7 +1464850,7 @@
             0.22578145637333463,
             0.025213675213675207,
             0.2300930473492784,
-            0.000009385091821583813,
+            9.385091821583813e-06,
             0.12099213404728537,
             0.7025336432745181
           ],
@@ -1459175,7 +1464939,7 @@
         {
           "label": "Grad. Diff.",
           "values": [
-            0.0000033273813118952403,
+            3.3273813118952403e-06,
             0.39910787673192333,
             0.4791189330395836,
             0.4760928537128662,
@@ -1459377,7 +1465141,7 @@
           "values": [
             0.00016597474985360523,
             0.00022711497389352393,
-            0.000025598564034987754,
+            2.5598564034987754e-05,
             0.13498394663950955,
             0.22875199778860755,
             0.25744722544032245,
@@ -1459386,7 +1465150,7 @@
             0.23263776777223874,
             0.028062678062678054,
             0.24385750556560776,
-            0.000028302311613721722,
+            2.8302311613721722e-05,
             0.13366757037260177,
             0.7044510229727237
           ],
@@ -1501678,6 +1507442,1166 @@
           "setting": "Area under the learning curve",
           "values": [
             86.6
+          ]
+        }
+      ]
+    }
+  ],
+  "sciencebench-math": [
+    {
+      "key": "2025-09-01-1",
+      "title": "2025-09-01 · 100 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2025-09-01",
+      "locator": "Correct Answer table 1, 100 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 100 problems that at least one active model failed to solve. They identify model status at publication.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Active model",
+          "values": [
+            43
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "model": "deepseek-v3-1",
+          "setting": "Active model",
+          "values": [
+            34
+          ]
+        },
+        {
+          "label": "Grok-4",
+          "model": "grok-4",
+          "setting": "Active model",
+          "values": [
+            34
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "setting": "Active model",
+          "values": [
+            32
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Active model",
+          "values": [
+            29
+          ]
+        },
+        {
+          "label": "DeepSeek R1",
+          "model": "deepseek-r1-may-2025",
+          "setting": "Legacy model",
+          "values": [
+            27
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "setting": "Legacy model",
+          "values": [
+            22
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "model": "gemini-2-5-flash-jun-2025",
+          "setting": "Legacy model",
+          "values": [
+            18
+          ]
+        },
+        {
+          "label": "Claude Opus 4.1",
+          "model": "claude-opus-4-1",
+          "setting": "Active model",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "model": "claude-sonnet-4",
+          "setting": "Legacy model",
+          "values": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2025-09-01-2",
+      "title": "2025-09-01 · 80 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2025-09-01",
+      "locator": "Correct Answer table 2, 80 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 80 problems that at least two active models failed to solve. They identify model status at publication.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Active model",
+          "values": [
+            35
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "model": "deepseek-v3-1",
+          "setting": "Active model",
+          "values": [
+            26
+          ]
+        },
+        {
+          "label": "Grok-4",
+          "model": "grok-4",
+          "setting": "Active model",
+          "values": [
+            26
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "setting": "Active model",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "DeepSeek R1",
+          "model": "deepseek-r1-may-2025",
+          "setting": "Legacy model",
+          "values": [
+            22
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Active model",
+          "values": [
+            21
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "setting": "Legacy model",
+          "values": [
+            17
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "model": "gemini-2-5-flash-jun-2025",
+          "setting": "Legacy model",
+          "values": [
+            11
+          ]
+        },
+        {
+          "label": "Claude Opus 4.1",
+          "model": "claude-opus-4-1",
+          "setting": "Active model",
+          "values": [
+            8
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "model": "claude-sonnet-4",
+          "setting": "Legacy model",
+          "values": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2025-11-01-1",
+      "title": "2025-11-01 · 200 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2025-11-01",
+      "locator": "Correct Answer table 1, 200 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 200 problems that at least one active model failed to solve. They identify model status at publication.",
+      "note": "The page describes 209 contributed problems. The table specifically names 200 problems.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Active model",
+          "values": [
+            43
+          ]
+        },
+        {
+          "label": "Grok-4",
+          "model": "grok-4",
+          "setting": "Active model",
+          "values": [
+            32
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "setting": "Active model",
+          "values": [
+            32
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "model": "deepseek-v3-1",
+          "setting": "Active model",
+          "values": [
+            31
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Active model",
+          "values": [
+            26
+          ]
+        },
+        {
+          "label": "DeepSeek R1",
+          "model": "deepseek-r1-may-2025",
+          "setting": "Legacy model",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "setting": "Legacy model",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "model": "gemini-2-5-flash-sep-2025",
+          "setting": "Legacy model",
+          "values": [
+            14
+          ]
+        },
+        {
+          "label": "Claude Opus 4.1",
+          "model": "claude-opus-4-1",
+          "setting": "Active model",
+          "values": [
+            12
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "model": "claude-sonnet-4",
+          "setting": "Legacy model",
+          "values": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2025-11-01-2",
+      "title": "2025-11-01 · 180 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2025-11-01",
+      "locator": "Correct Answer table 2, 180 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 180 problems that at least two active models failed to solve. They identify model status at publication.",
+      "note": "The page describes 209 contributed problems. The table specifically names 180 problems.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Active model",
+          "values": [
+            36
+          ]
+        },
+        {
+          "label": "Grok-4",
+          "model": "grok-4",
+          "setting": "Active model",
+          "values": [
+            27
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "setting": "Active model",
+          "values": [
+            26
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "model": "deepseek-v3-1",
+          "setting": "Active model",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "DeepSeek R1",
+          "model": "deepseek-r1-may-2025",
+          "setting": "Legacy model",
+          "values": [
+            20
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Active model",
+          "values": [
+            20
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "setting": "Legacy model",
+          "values": [
+            19
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "model": "claude-sonnet-4",
+          "setting": "Legacy model",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "model": "gemini-2-5-flash-sep-2025",
+          "setting": "Legacy model",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "Claude Opus 4.1",
+          "model": "claude-opus-4-1",
+          "setting": "Active model",
+          "values": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2025-11-26-1",
+      "title": "2025-11-26 · 140 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2025-11-26",
+      "locator": "Correct Answer table 1, 140 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 140 problems that at least one active model failed to solve. They identify model status at publication.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "Active model",
+          "values": [
+            46
+          ]
+        },
+        {
+          "label": "GPT-5.1",
+          "model": "gpt-5-1",
+          "setting": "Active model",
+          "values": [
+            41
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Legacy model",
+          "values": [
+            35
+          ]
+        },
+        {
+          "label": "Grok-4",
+          "model": "grok-4",
+          "setting": "Active model",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "setting": "Active model",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "setting": "Active model",
+          "values": [
+            20
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "model": "deepseek-v3-1",
+          "setting": "Active model",
+          "values": [
+            20
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Legacy model",
+          "values": [
+            20
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "setting": "Legacy model",
+          "values": [
+            19
+          ]
+        },
+        {
+          "label": "DeepSeek R1",
+          "model": "deepseek-r1-may-2025",
+          "setting": "Legacy model",
+          "values": [
+            18
+          ]
+        },
+        {
+          "label": "Claude Opus 4.1",
+          "model": "claude-opus-4-1",
+          "setting": "Legacy model",
+          "values": [
+            11
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "model": "gemini-2-5-flash-sep-2025",
+          "setting": "Legacy model",
+          "values": [
+            10
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "model": "claude-sonnet-4",
+          "setting": "Legacy model",
+          "values": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2025-11-26-2",
+      "title": "2025-11-26 · 130 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2025-11-26",
+      "locator": "Correct Answer table 2, 130 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 130 problems that at least two active models failed to solve. They identify model status at publication.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "Active model",
+          "values": [
+            40
+          ]
+        },
+        {
+          "label": "GPT-5.1",
+          "model": "gpt-5-1",
+          "setting": "Active model",
+          "values": [
+            33
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Legacy model",
+          "values": [
+            29
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "setting": "Active model",
+          "values": [
+            17
+          ]
+        },
+        {
+          "label": "Grok-4",
+          "model": "grok-4",
+          "setting": "Active model",
+          "values": [
+            16
+          ]
+        },
+        {
+          "label": "DeepSeek R1",
+          "model": "deepseek-r1-may-2025",
+          "setting": "Legacy model",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Legacy model",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "setting": "Legacy model",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "model": "deepseek-v3-1",
+          "setting": "Active model",
+          "values": [
+            14
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "setting": "Active model",
+          "values": [
+            13
+          ]
+        },
+        {
+          "label": "Claude Opus 4.1",
+          "model": "claude-opus-4-1",
+          "setting": "Legacy model",
+          "values": [
+            7
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "model": "claude-sonnet-4",
+          "setting": "Legacy model",
+          "values": [
+            7
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "model": "gemini-2-5-flash-sep-2025",
+          "setting": "Legacy model",
+          "values": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2026-03-23-1",
+      "title": "2026-03-23 · 140 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-03-23",
+      "locator": "Correct Answer table 1, 140 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 140 problems that at least one active model failed to solve. They identify model status at publication.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Active model",
+          "values": [
+            68
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "Active model",
+          "values": [
+            60
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "model": "gpt-5-2",
+          "setting": "Legacy model",
+          "values": [
+            52
+          ]
+        },
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "Legacy model",
+          "values": [
+            44
+          ]
+        },
+        {
+          "label": "GPT-5.1",
+          "model": "gpt-5-1",
+          "setting": "Legacy model",
+          "values": [
+            38
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Legacy model",
+          "values": [
+            31
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Active model",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "Grok-4",
+          "model": "grok-4",
+          "setting": "Legacy model",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "setting": "Legacy model",
+          "values": [
+            22
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Legacy model",
+          "values": [
+            19
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "setting": "Active model",
+          "values": [
+            18
+          ]
+        },
+        {
+          "label": "Grok-4.1",
+          "model": "grok-4-1",
+          "setting": "Active model",
+          "values": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2026-03-23-2",
+      "title": "2026-03-23 · 120 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-03-23",
+      "locator": "Correct Answer table 2, 120 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 120 problems that at least two active models failed to solve. They identify model status at publication.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Active model",
+          "values": [
+            62
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "Active model",
+          "values": [
+            51
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "model": "gpt-5-2",
+          "setting": "Legacy model",
+          "values": [
+            45
+          ]
+        },
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "Legacy model",
+          "values": [
+            36
+          ]
+        },
+        {
+          "label": "GPT-5.1",
+          "model": "gpt-5-1",
+          "setting": "Legacy model",
+          "values": [
+            31
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Legacy model",
+          "values": [
+            26
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "setting": "Legacy model",
+          "values": [
+            18
+          ]
+        },
+        {
+          "label": "Grok-4",
+          "model": "grok-4",
+          "setting": "Legacy model",
+          "values": [
+            16
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Legacy model",
+          "values": [
+            14
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Active model",
+          "values": [
+            12
+          ]
+        },
+        {
+          "label": "Grok-4.1",
+          "model": "grok-4-1",
+          "setting": "Active model",
+          "values": [
+            10
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "setting": "Active model",
+          "values": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2026-04-11-1",
+      "title": "2026-04-11 · 50 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-04-11",
+      "locator": "Model table and multi-run protocol.",
+      "retrieved": "2026-12-17",
+      "condition": "Surge AI ran five models on 50 problems. The authors report either three or 20 runs per problem.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Runs",
+          "definition": "Published runs per problem for this model.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.4 Pro",
+          "model": "gpt-5-4-pro",
+          "setting": "Active model",
+          "values": [
+            60,
+            3
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Deep Think",
+          "setting": "Active model",
+          "values": [
+            46,
+            3
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Active model",
+          "values": [
+            35,
+            20
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "Active model",
+          "values": [
+            35,
+            20
+          ]
+        },
+        {
+          "label": "Claude Opus 4.6",
+          "model": "claude-opus-4-6",
+          "setting": "Active model",
+          "values": [
+            33,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2026-04-30-1",
+      "title": "2026-04-30 · 120 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-04-30",
+      "locator": "Correct Answer table 1, 120 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 120 problems that at least one active model failed to solve. They identify model status at publication.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "Active model",
+          "values": [
+            64
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Legacy model",
+          "values": [
+            58
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "setting": "Active model",
+          "values": [
+            41
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "model": "gpt-5-2",
+          "setting": "Legacy model",
+          "values": [
+            40
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "Active model",
+          "values": [
+            38
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "Active model",
+          "values": [
+            32
+          ]
+        },
+        {
+          "label": "Claude Opus 4.6",
+          "model": "claude-opus-4-6",
+          "setting": "Legacy model",
+          "values": [
+            27
+          ]
+        },
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "Legacy model",
+          "values": [
+            24
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Legacy model",
+          "values": [
+            13
+          ]
+        },
+        {
+          "label": "Grok-4.1",
+          "model": "grok-4-1",
+          "setting": "Legacy model",
+          "values": [
+            11
+          ]
+        },
+        {
+          "label": "Grok-4.20",
+          "model": "grok-4-20",
+          "setting": "Active model",
+          "values": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2026-04-30-2",
+      "title": "2026-04-30 · 90 problems",
+      "source": "https://math.sciencebench.ai/benchmarks/2026-04-30",
+      "locator": "Correct Answer table 2, 90 problems.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors retain 90 problems that at least two active models failed to solve. They identify model status at publication.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Percentage of correct answers reported for this set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "Active model",
+          "values": [
+            53
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Legacy model",
+          "values": [
+            45
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "model": "gpt-5-2",
+          "setting": "Legacy model",
+          "values": [
+            29
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "setting": "Active model",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "Active model",
+          "values": [
+            19
+          ]
+        },
+        {
+          "label": "Claude Opus 4.6",
+          "model": "claude-opus-4-6",
+          "setting": "Legacy model",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "Active model",
+          "values": [
+            14
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Legacy model",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "Legacy model",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "Grok-4.20",
+          "model": "grok-4-20",
+          "setting": "Active model",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "Grok-4.1",
+          "model": "grok-4-1",
+          "setting": "Legacy model",
+          "values": [
+            6
           ]
         }
       ]
