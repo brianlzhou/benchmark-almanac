@@ -670,3 +670,21 @@ test('grouping the three CAP tasks adds no dated result while a genuinely new po
   changed[4] = 45.27;
   assert.equal(newPosts(prev, policies([changed]), new Set()).rows.length, 1);
 });
+
+test('the DUMB paper-to-live change only skips the four archived November 2023 results', () => {
+  const id = 'dutch-model-benchmark';
+  const pdf = 'https://aclanthology.org/2023.emnlp-main.447.pdf';
+  const feed = 'https://raw.githubusercontent.com/wietsedv/dumbench/main/src/table.json';
+  const state = (src: string, others: Row[]) => snapshot({ boards: { [id]: { feed: src } }, rows: [], others }, []);
+  const archived: Row[] = [
+    [id, 'RobBERT 2023 base', null, null, 4.5, null], [id, 'RobBERT 2023 large', null, null, 18.6, null],
+    [id, 'Tik-to-Tok base', null, null, 5.7, null], [id, 'Tik-to-Tok large', null, null, 12.3, null],
+  ];
+  const regular: Row[] = [[id, 'More models', null, null, 18.6], [id, 'Tik-to-Tok base', 'rerun', null, 5.7]];
+  const posts = (src: string, rows: Row[], dest = feed) => newPosts(state(src, []), state(dest, rows), new Set()).rows;
+  assert.deepEqual(posts(pdf, [...archived, ...regular]), regular.map(r => rowKey(id, '~' + r[1], r[2], r[3])));
+  assert.equal(posts(feed, archived).length, 4);
+  assert.equal(posts(pdf, archived, feed + '?changed').length, 4);
+  assert.equal(posts(pdf, [[id, 'Tik-to-Tok base', null, null, 6.7, null]]).length, 1);
+  assert.equal(posts(pdf, [[id, 'Tik-to-Tok base', null, null, 5.7, day]]).length, 1);
+});
