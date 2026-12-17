@@ -11,7 +11,16 @@ export const suiteScores = new Map<string, readonly string[]>([
     'cekura-voice-agent-workflows',
   ]],
   ['cupid', ['cupid-generation', 'cupid-inference']],
+  ['confaide', [
+    'confaide-tier-1',
+    'confaide-tier-2a',
+    'confaide-tier-2b',
+    'confaide-tier-3',
+    'confaide-tier-4-action-items',
+    'confaide-tier-4-summaries',
+  ]],
   ['docile', ['docile-kile', 'docile-lir']],
+  ['health-orsc-bench', ['health-orsc-hard-1k']],
   ['eq-arena', [
     'eq-arena-customer-care-dialogue-pacing',
     'eq-arena-customer-care-frustration',
@@ -48,6 +57,7 @@ export const suiteScores = new Map<string, readonly string[]>([
     'moneda-bench-groundbench',
     'moneda-bench-portfoliobench',
   ]],
+  ['polyglotoxicityprompts', ['polyglotoxicityprompts-small']],
   ['openrsi-index', [
     'openrsi-index-ace-playbook-repair',
     'openrsi-index-kev-decision-architecture',
@@ -63,6 +73,7 @@ export const suiteScores = new Map<string, readonly string[]>([
   ['shot2story', ['shot2story-qa']],
   ['specengineeringbench', ['specengineeringbench-defect-localization', 'specengineeringbench-test-generation']],
   ['statqa', ['mini-statqa']],
+  ['sycophancyeval', ['sycophancy-eval-answer']],
   ['ui-vision', ['ui-vision-action-prediction', 'ui-vision-element-grounding', 'ui-vision-layout-grounding']],
   ['videoeval', ['videoeval-videb', 'videoeval-vidtab']],
   ['visla-benchmark', ['visla-spatial']],
