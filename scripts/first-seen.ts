@@ -245,7 +245,32 @@ const research = 'superclue-deepresearch';
 const researchName = 'Deep Research(Pro)';
 const researchKey = rowKey(research, '~' + researchName, '网页', null);
 const maze = 'maze-bench', legacyMaze = 'maze-bench-1-0', zero = 'zerobench';
-const correctedBoards = new Set([...corrections.map(([id]) => id), research, maze, legacyMaze, zero]);
+const agri = 'agrieval-harbin';
+const correctedBoards = new Set([...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri]);
+
+// The AgriEval paper names the API products without dates. Moving the original
+// scores to those names must not date them as new posts when pinning revision 1.
+function agriMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const original = 'https://arxiv.org/html/2507.21773';
+  if (prev.boards[agri]?.url !== original || prev.boards[agri].feed !== original ||
+      cur.boards[agri]?.url !== 'https://arxiv.org/abs/2507.21773v1' || cur.boards[agri].feed !== original + 'v1') return;
+  for (const [from, name, setting, score] of [
+    ['gemini-2-0-flash-feb-2025', 'Gemini 2.0 Flash', 'Zero-shot', 55.33],
+    ['qwen-plus-apr-2025', 'Qwen-Plus', 'Zero-shot', 63.21],
+    ['qwen-turbo', 'Qwen-Turbo', 'Zero-shot', 55.76],
+    ['qwen-turbo', 'Qwen-Turbo', 'Few-shot', 56.31],
+  ] as const) {
+    const old = rowKey(agri, from, setting, null);
+    const key = rowKey(agri, '~' + name + ' (snapshot unspecified)', setting, null);
+    if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key) || !prev.entries.get(old) || !cur.entries.get(key)) continue;
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (!a || !b || a.length !== 9 || b.length !== 9 || a[4] !== score || b[4] !== score ||
+        !prev.released.get(from) || a[5] !== prev.released.get(from) || b[5] !== null ||
+        a[6] !== null || a[7] !== null || Object.keys(a[8] ?? {}).length !== (setting === 'Zero-shot' ? 22 : 18) ||
+        !isDeepStrictEqual(a.slice(6), b.slice(6))) continue;
+    moved.set(key, old);
+  }
+}
 
 // The edition split added the source version before the run ID. Both editions
 // still use the same manifest. A run can have several distinct budget views.
@@ -360,6 +385,7 @@ function previewCostChange(prev: Snapshot, cur: Snapshot, moved: Map<string, str
 }
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  agriMoves(prev, cur, moved, candidates);
   previewCostChange(prev, cur, moved, candidates);
   publisherMoves(prev, cur, moved);
   mazeMoves(prev, cur, moved);

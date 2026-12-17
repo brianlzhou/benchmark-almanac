@@ -325,6 +325,34 @@ test('identifying a web service preserves history only for the exact source and 
   }
 });
 
+test('AgriEval keeps the dates of four undated API results when pinning revision 1', () => {
+  const id = 'agrieval-harbin', original = 'https://arxiv.org/html/2507.21773';
+  const pinned = { url: 'https://arxiv.org/abs/2507.21773v1', feed: original + 'v1' };
+  for (const [model, name, released, setting, score] of [
+    ['gemini-2-0-flash-feb-2025', 'Gemini 2.0 Flash', '2025-02-05', 'Zero-shot', 55.33],
+    ['qwen-plus-apr-2025', 'Qwen-Plus', '2025-04-28', 'Zero-shot', 63.21],
+    ['qwen-turbo', 'Qwen-Turbo', '2024-11-01', 'Zero-shot', 55.76],
+    ['qwen-turbo', 'Qwen-Turbo', '2024-11-01', 'Few-shot', 56.31],
+  ] as const) {
+    const metrics = Object.fromEntries(Array.from({ length: setting === 'Zero-shot' ? 22 : 18 }, (_, i) => ['m' + i, i]));
+    const models = [{ id: model, released }];
+    const old: Row = [id, model, setting, null, score, released, null, null, metrics];
+    const next: Row = [id, name + ' (snapshot unspecified)', setting, null, score, null, null, null, metrics];
+    const prior = snapshot({ boards: { [id]: { url: original, feed: original } }, rows: [old] }, models);
+    const snap = (r: Row, source = pinned) => snapshot({ boards: { [id]: source }, rows: [], others: [r] }, models);
+    const history = ledger([id, model, setting, null, first]);
+    assert.deepEqual(updateLedger(history, prior, snap(next), day).rows, []);
+    assert.deepEqual(history.rows[1], [id, '~' + next[1], setting, null, first]);
+    const expected = [rowKey(id, '~' + next[1], setting, null)];
+    assert.deepEqual(newPosts(prior, snap(next, { ...pinned, feed: original + 'v2' }), new Set()).rows, expected);
+    for (const [column, value] of [[4, score + 1], [5, day], [8, { ...metrics, m0: 99 }], [9, { run: day }]] as const) {
+      const changed: Row = [...next];
+      changed[column] = value;
+      assert.deepEqual(newPosts(prior, snap(changed), new Set()).rows, expected);
+    }
+  }
+});
+
 test('Proof News carries a zero into the named ChatGPT row without recording a new post', () => {
   const id = 'proof-news-election-myths', model = 'gpt-4-jun-2023';
   const feed = 'https://raw.githubusercontent.com/ProofNews/aidp/main/data/Chatbots_Election_Misinfo.csv';
