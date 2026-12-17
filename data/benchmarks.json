@@ -178300,12 +178300,17 @@
       "leaderboard": "https://github.com/svilupp/Julia-LLM-Leaderboard#results-preview"
     },
     "access": "public",
-    "note": "87 GitHub stars with 60+ model evaluation rows in the leaderboard.",
+    "note": "The project credits its author, svilupp, as the creator of all 14 scored tests. The separate waiting list does not count toward the results.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://github.com/svilupp/Julia-LLM-Leaderboard"
+      "https://github.com/svilupp/Julia-LLM-Leaderboard",
+      "https://github.com/svilupp/Julia-LLM-Leaderboard/blob/7b7a408c3afb163f8ad6ab69c6cd234a825af9c7/README.md#L48",
+      "https://github.com/svilupp/Julia-LLM-Leaderboard/blob/7b7a408c3afb163f8ad6ab69c6cd234a825af9c7/README.md#L205",
+      "https://github.com/svilupp/Julia-LLM-Leaderboard/blob/7b7a408c3afb163f8ad6ab69c6cd234a825af9c7/README.md#L211",
+      "https://github.com/svilupp/Julia-LLM-Leaderboard/blob/7b7a408c3afb163f8ad6ab69c6cd234a825af9c7/code_generation/data_analysis/add_yearmonth/definition.toml",
+      "https://github.com/svilupp/Julia-LLM-Leaderboard/blob/7b7a408c3afb163f8ad6ab69c6cd234a825af9c7/code_generation/utility_functions/wrap_string/definition.toml"
     ],
     "added": "2026-12-10"
   },
@@ -255632,14 +255637,16 @@
       "leaderboard": "https://github.com/Bobby-Gray/open-tabletop-gm/blob/main/docs/LLM-GUIDE.md#narrative-quality-probe-v2-april-2026"
     },
     "access": "public",
-    "note": "The maker’s table scores 37 models. Each model generated one response per scene. The five judges scored the same response.",
+    "note": "The maker’s table scores 37 models. Each model generated one response per scene. The five judges scored the same response. The second version expands the original six scenarios to twelve.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/Bobby-Gray/open-tabletop-gm/blob/main/docs/LLM-GUIDE.md",
       "https://raw.githubusercontent.com/Bobby-Gray/open-tabletop-gm/main/probe/narrative_probe.py",
-      "https://www.reddit.com/r/LocalLLaMA/comments/1spfz31/i_tested_8_llms_as_tabletop_gms_a_27b_model_beat/"
+      "https://www.reddit.com/r/LocalLLaMA/comments/1spfz31/i_tested_8_llms_as_tabletop_gms_a_27b_model_beat/",
+      "https://github.com/Bobby-Gray/open-tabletop-gm/commit/8375fb8747d1bd0ef45876ecf9c611a07435b7dd",
+      "https://github.com/Bobby-Gray/open-tabletop-gm/blob/4e9c5ad720f73008de7ac360ab09ff7ab14020de/probe/narrative_probe.py"
     ],
     "added": "2026-11-20"
   },
@@ -296706,9 +296713,9 @@
     "category": "robotics-embodied",
     "subcategory": "robotics-real",
     "level": "everyday",
-    "scoring": "preference",
+    "scoring": "expert-graded",
     "format": "agent-task",
-    "description": "Physical robots execute fresh instructions in paired blind trials. Human evaluators choose the better run or a tie, and comparisons determine ratings for each embodiment.",
+    "description": "Two robot policies try the same instruction in a blind trial. Evaluators score whether each policy completes the full instruction.",
     "org": "RoboColosseum consortium",
     "released": "2026-11",
     "links": {
@@ -296718,7 +296725,7 @@
       "leaderboard": "https://robocolosseum.ai/"
     },
     "access": "public+private-holdout",
-    "note": "The separate fine-tune track uses 100 demonstrations per task and 25 attempts, reporting success and progress. Ratings cannot be compared across embodiments or tracks.",
+    "note": "The Franka Open rating (DCR) adjusts full success for task difficulty. Each robot has its own ratings. The fine-tune track reports success and progress over 25 attempts after training on 100 demonstrations per task.",
     "unit": "rating",
     "better": "higher",
     "confidence": "verified",
@@ -296726,9 +296733,13 @@
       "https://arxiv.org/abs/2611.02497",
       "https://github.com/RoboColosseum/robocolosseum-client",
       "https://robocolosseum.ai/",
-      "https://huggingface.co/papers/2611.02497"
+      "https://huggingface.co/papers/2611.02497",
+      "https://robocolosseum.ai/leaderboard",
+      "https://robocolosseum.ai/landing/landing.js",
+      "https://robocolosseum.ai/landing/live.js"
     ],
-    "added": "2026-11-15"
+    "added": "2026-11-15",
+    "metric": "Franka Open DCR rating"
   },
   {
     "id": "robocup-soccer-simulation-2d-league",
