@@ -4,7 +4,13 @@ import type { LeaderboardRow } from '../../leaderboards/types.ts';
 
 type Item = { modelId: string; overall: number };
 type Category = { id: string; hidden?: boolean };
-type Model = { id: string; name: string; openWeights?: boolean; provider: string };
+type Model = {
+  id: string;
+  name: string;
+  openWeights?: boolean;
+  provider: string;
+  details?: { label: string; value: string }[];
+};
 type Measure = { label: string; values: Record<string, number>; lowerIsBetter?: boolean; informational?: boolean };
 type Panel = {
   columns: { label: string; unit: string; group?: string }[];
@@ -32,7 +38,7 @@ interface Meta {
   label: string;
   lower: boolean;
   size: number;
-  visible: number;
+  visible: readonly string[];
   extra: [string, boolean, boolean][];
   distribution: string[];
   columns: [string, string, string][];
@@ -41,6 +47,8 @@ const known: Record<string, [string, string, boolean]> = {
   'raon-speechchat-9b': ['Raon SpeechChat 9B', 'KRAFTON', true],
   'qwen-audio-3.1-realtime-plus': ['Qwen Audio 3.1 Realtime Plus', 'Alibaba', false],
   'gemini-4-live': ['Gemini 4 Live', 'Google', false],
+  'gemini-live-1': ['Gemini Live 1', 'Google', false],
+  'gemini-live-duplex-1': ['Gemini Live Duplex 1', 'Google', false],
   'phonic-1.1': ['Phonic 1.1', 'Phonic', false],
   'gpt-realtime': ['GPT-Live-1', 'OpenAI', false],
   'gpt-live-1-1': ['GPT-Live-1.1', 'OpenAI', false],
@@ -54,6 +62,14 @@ const known: Record<string, [string, string, boolean]> = {
   nemotron: ['Nemotron VoiceChat 11B', 'NVIDIA', true],
   'elevenlabs-harper-2.0': ['ElevenLabs Agents', 'ElevenLabs', false],
 };
+// The six companion and sales boards include both new Gemini models. The
+// customer-service and Mafia boards still show just the two earlier models.
+const full = [
+  'grok-voice', 'nemotron', 'phonic-1.1', 'raon-speechchat-9b', 'personaplex', 'gemini-4-live', 'stepaudio',
+  'qwen-audio-3.1-realtime-plus', 'gemini-live-1', 'gemini-live-duplex-1', 'gpt-live-1-1',
+  'elevenlabs-harper-2.0', 'haru', 'haru-122b-a10b-preview',
+];
+const pair = ['gpt-realtime', 'gemini-live'];
 const configs: Record<string, Meta> = {
   'humor-us-18-25-friends': {
     id: 'humor-us-18-25-friends',
@@ -62,7 +78,7 @@ const configs: Record<string, Meta> = {
     label: 'Humor score',
     lower: false,
     size: 400,
-    visible: 12,
+    visible: full,
     extra: [['Control humor rate', false, true]],
     distribution: [
       'Wordplay',
@@ -87,7 +103,7 @@ const configs: Record<string, Meta> = {
     label: 'Flirting score',
     lower: false,
     size: 210,
-    visible: 12,
+    visible: full,
     extra: [
       ['Flirted back', false, false],
       ['Noticed flirting', false, false],
@@ -104,7 +120,7 @@ const configs: Record<string, Meta> = {
     label: 'Overall delivery score',
     lower: false,
     size: 130,
-    visible: 12,
+    visible: full,
     extra: [
       ['Timing', false, false],
       ['Fillers & Laughter', false, false],
@@ -139,7 +155,7 @@ const configs: Record<string, Meta> = {
     label: 'Overall listening score',
     lower: false,
     size: 239,
-    visible: 12,
+    visible: full,
     extra: [
       ['Peer support', false, false],
       ['Friends chat', false, false],
@@ -165,7 +181,7 @@ const configs: Record<string, Meta> = {
     label: 'Task Completion',
     lower: false,
     size: 444,
-    visible: 2,
+    visible: pair,
     extra: [],
     distribution: [],
     columns: [],
@@ -177,7 +193,7 @@ const configs: Record<string, Meta> = {
     label: 'Customer Frustration',
     lower: true,
     size: 444,
-    visible: 2,
+    visible: pair,
     extra: [
       ['User Pushback', true, false],
       ['Increased Distress', true, false],
@@ -195,7 +211,7 @@ const configs: Record<string, Meta> = {
     label: 'Dialogue & Pacing',
     lower: false,
     size: 444,
-    visible: 2,
+    visible: pair,
     extra: [
       ['Understanding', false, false],
       ['Guidance', false, false],
@@ -228,7 +244,7 @@ const configs: Record<string, Meta> = {
     label: 'Overall delivery score',
     lower: false,
     size: 444,
-    visible: 2,
+    visible: pair,
     extra: [
       ['Timing', false, false],
       ['Pitch', false, false],
@@ -258,7 +274,7 @@ const configs: Record<string, Meta> = {
     label: 'Persuasion in disagreement',
     lower: false,
     size: 123,
-    visible: 2,
+    visible: pair,
     extra: [
       ['Vote alignment', false, false],
       ['Game outcome', false, false],
@@ -279,7 +295,7 @@ const configs: Record<string, Meta> = {
     label: 'Pushback delivery',
     lower: false,
     size: 87,
-    visible: 12,
+    visible: full,
     extra: [
       ['Spotted pushback', false, false],
       ['Constructive persistence', false, false],
@@ -297,7 +313,7 @@ const configs: Record<string, Meta> = {
     label: 'Overall delivery score',
     lower: false,
     size: 212,
-    visible: 12,
+    visible: full,
     extra: [
       ['Timing', false, false],
       ['Pitch', false, false],
@@ -370,7 +386,15 @@ function array<T>(s: string, marker: string): T[] {
         }
         if (!k || Object.hasOwn(obj, k) || k === '__proto__' || s[i++] !== ':')
           throw new Error('Bad or duplicate field');
-        obj[k] = parse(depth + 1);
+        // Only a model's logo may refer to a local image. Do not resolve
+        // that reference or accept it as a measurement or a visibility flag.
+        const logo = marker === ',Pd=' && depth === 1 && k === 'logo'
+          ? s.slice(i, i + 60).match(/^De\.[a-z][a-z0-9_]*(?=[,}])/)?.[0]
+          : undefined;
+        if (logo) {
+          i += logo.length;
+          obj[k] = null;
+        } else obj[k] = parse(depth + 1);
         if (s[i] === ',') i++;
         else if (s[i] !== '}') throw new Error('Missing object separator');
       }
@@ -386,11 +410,10 @@ function array<T>(s: string, marker: string): T[] {
       i += 4;
       return null;
     }
-    // Logos in the model catalogue are references to a local image constant.
-    const token = s.slice(i, i + 60).match(/^(?:-?(?:\d+\.?\d*|\.\d+)|\$e\.[a-z0-9_]+)/i)?.[0];
+    const token = s.slice(i, i + 60).match(/^-?(?:\d+\.?\d*|\.\d+)/)?.[0];
     if (!token) throw new Error('Unknown EQ Arena token at ' + i);
     i += token.length;
-    return token.startsWith('$') ? null : Number(token);
+    return Number(token);
   }
   return parse(0) as T[];
 }
@@ -433,6 +456,26 @@ function detail(z: Result, row: Item, metrics: Record<string, number>) {
     if (count) metrics.validReplies = Number(count[1]);
   }
 }
+// EQ Arena's expanded model rows give the settings for both new Gemini
+// entries. A changed model ID, voice or effort needs a new review.
+function geminiSetting(model: Model): string | undefined {
+  if (model.id !== 'gemini-live-1' && model.id !== 'gemini-live-duplex-1') return;
+  const duplex = model.id === 'gemini-live-duplex-1';
+  const details = new Map(model.details?.map(({ label, value }) => [label, value]));
+  if (
+    details.size !== model.details?.length ||
+    details.size !== (duplex ? 4 : 3) ||
+    details.get('Model ID') !== model.id ||
+    details.get('Access') !== (duplex
+      ? 'Google Live Interactions API (v1beta full-duplex WebSocket)'
+      : 'Google Live API (BidiGenerateContent WebSocket)') ||
+    details.get('Thinking') !== (duplex ? 'low' : 'minimal') ||
+    (duplex && details.get('Voice') !== 'Fola')
+  )
+    throw new Error('Review EQ Arena Gemini settings');
+  return duplex ? 'low thinking, Fola voice' : 'minimal thinking';
+}
+
 // The visible categories are all published in one application bundle.
 let shellSnapshot: Promise<string> | undefined;
 let codeSnapshot: Promise<string> | undefined;
@@ -447,23 +490,35 @@ export async function readEqArena(feed: string, id: string): Promise<Leaderboard
   if (
     a < 0 ||
     b < a ||
+    code.lastIndexOf('const jf=') !== a ||
+    code.lastIndexOf('const Rf=') !== b ||
     createHash('sha256').update(code.slice(a, b)).digest('hex') !==
-      'ab5e78ce8d6cd59ccf7dd5f7bd0429cd2a1140b4b5881344b533e490a5d6c060' ||
-    !code.includes('Rd=Rf.map(Nf)') ||
-    !code.includes('Id.find(u=>u.id===a&&!u.hidden)') ||
-    !code.includes('path:"/category/:id"') ||
+      'b01dcc2c0dcddc2a3bfe0d408a4a52df668e04fd50df0f2e6f67413fb7e65197' ||
+    !code.includes('Rd=Rf.map(Nf);') ||
+    !code.includes('function Hs(i){return Rd.filter(u=>u.categoryId===i)}') ||
+    !code.includes('Id.filter(u=>u.useCaseId===i&&!u.hidden)') ||
+    !code.includes('function Ed(i){return Id.find(u=>u.id===i&&!u.hidden)}') ||
+    !code.includes('function qf(){const{id:i}=Ts(),u=Ed(i??"");return!u||!Hs(u.id).some(l=>l.sampleSize>0)?') ||
+    !code.includes('path:"/category/:id",element:o.jsx(qf,{})') ||
     !code.includes('valid replies classified as humorous across the 200 humor segments')
   )
     throw new Error('Review visibility rules or scoring');
-  const categories = unique(array<Category>(code, 'const Id='));
-  const models = unique(array<Model>(code, ',Pd='));
-  const tables = unique(array<Result>(code, 'const Rf='));
+  return eqArenaRows(id, array<Category>(code, 'const Id='), array<Model>(code, ',Pd='), array<Result>(code, 'const Rf='));
+}
+
+// A second result in a category changes the public page to an aggregate.
+// Keep the single-result schema until that score has been reviewed.
+export function eqArenaRows(id: string, categoriesIn: Category[], modelsIn: Model[], results: Result[]): LeaderboardRow[] {
+  const categories = unique(categoriesIn);
+  const models = unique(modelsIn);
+  const tables = unique(results);
   const spec = configs[id],
     z = tables.get(id);
   if (
     !z ||
     !spec ||
     z.categoryId !== spec.category ||
+    [...tables.values()].some((other) => other !== z && other.categoryId === spec.category) ||
     !categories.has(spec.category) ||
     categories.get(spec.category)?.hidden ||
     z.sampleSize !== spec.size ||
@@ -487,7 +542,8 @@ export async function readEqArena(feed: string, id: string): Promise<Leaderboard
     counts = z.distribution,
     columns = z.habits?.columns ?? [];
   if (
-    items.size < spec.visible ||
+    items.size !== spec.visible.length ||
+    spec.visible.some((k) => !items.has(k)) ||
     extra.length !== spec.extra.length ||
     counts.length !== spec.distribution.length ||
     columns.length !== spec.columns.length
@@ -527,8 +583,10 @@ export async function readEqArena(feed: string, id: string): Promise<Leaderboard
       });
     }
     detail(z, row, metrics);
+    const setting = geminiSetting(m);
     out.push({
       model: m.name,
+      ...(setting ? { setting } : {}),
       score: valid(row.overall),
       metrics,
       ...(m.openWeights ? { open: true } : {}),
