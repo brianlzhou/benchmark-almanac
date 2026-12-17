@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import board, { preciseCost, readPreview } from '../../leaderboards/rsi-infra-bench-preview.ts';
+import board, { paretoLabels, preciseCost, readPreview } from '../../leaderboards/rsi-infra-bench-preview.ts';
 import { costRows, readNumber, tasks } from './rsi-infra-cost.ts';
+
+test('both Pareto plots agree independently of quote style, order and other charts', () => {
+  const point = '<a href="m-one.html"><g data-tip="One · $12 · Overall score 12.00"></g></a>';
+  const next = point.replace('one', 'two').replace('One', 'Two');
+  const first = '<svg class="pareto pd">' + point + next + '</svg>';
+  const second = ('<svg class="pareto pm">' + next + point + '</svg>').replaceAll('"', "'");
+  const section = (a: string, b: string) => point + '<div class="pareto-wrap">' + a + b + '</div>';
+  assert.equal(paretoLabels(section(first, second)).size, 2);
+  assert.equal(paretoLabels(section(first.replaceAll('"', "'"), second)).size, 2);
+  for (const bad of ['', second.replace('pm', 'pd'), second.replace('two', 'one'), second.replace('Two', 'One'),
+    second.replace("html'", 'html"'), second.replace('m-one', '../m-one'), second.replace('data-tip=', 'title=')])
+    assert.throws(() => paretoLabels(section(first, bad)), /Pareto/);
+});
 
 test('preserve the most precise reported cost and reject unexplained differences', () => {
   assert.equal(preciseCost(380.23, 380), 380.23);

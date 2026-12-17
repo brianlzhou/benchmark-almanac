@@ -49,6 +49,27 @@ export function preciseCost(chart: number, table: number): number {
   return precise;
 }
 
+// Overall bars also have model tooltips. Only the desktop and mobile
+// Pareto plots have cost labels. Their quote styles can differ.
+export function paretoLabels(html: string) {
+  const blocks = [...html.matchAll(/<div class="pareto-wrap">([\s\S]*?)<\/div>/g)];
+  check(blocks.length === 1, 'Pareto section');
+  const plots = [...blocks[0][1].matchAll(/<svg class=(['"])pareto (pd|pm)\1[^>]*>([\s\S]*?)<\/svg>/g)];
+  check(plots.length === 2 && plots[0][2] !== plots[1][2], 'Pareto plots');
+  const [first, second] = plots.map(([, , , plot]) => {
+    const dots = new Map<string, string>();
+    for (const [, , id, , label] of plot.matchAll(/<a href=(['"])m-([a-z0-9-]+)\.html\1><g data-tip=(['"])([^'"]+)\3>/g)) {
+      check(!dots.has(id), 'duplicate Pareto label ' + id);
+      dots.set(id, label);
+    }
+    check(dots.size && dots.size === plot.split('<a ').length - 1 && dots.size === plot.split('data-tip=').length - 1,
+      'Pareto links');
+    return dots;
+  });
+  check(first.size === second.size && [...first].every(([id, tip]) => second.get(id) === tip), 'conflicting Pareto labels');
+  return first;
+}
+
 function scoreboard(html: string) {
   const [rows, extra] = tables(html);
   const head = rows?.[0].map(c => c.text);
@@ -64,12 +85,7 @@ function scoreboard(html: string) {
     check(task?.name === name && task.series.length === count &&
       new Set(task.series.map(s => s.k)).size === count, 'task coverage ' + name);
   }
-  const dots = new Map<string, string>();
-  for (const [, id, label] of html.matchAll(/<a href="m-([a-z0-9-]+)\.html"><g data-tip="([^"]+)">/g)) {
-    check(!dots.has(id) || dots.get(id) === label, 'conflicting Pareto labels ' + id);
-    dots.set(id, label);
-  }
-  check(dots.size === count, 'Pareto coverage');
+  const dots = paretoLabels(html);
   const ids = new Set<string>();
   const models = new Set<string>();
   let previous = Infinity;
@@ -91,8 +107,10 @@ function scoreboard(html: string) {
     check(score <= previous && /^\d+\.\d\d$/.test(r[2].text), 'overall score ' + model);
     previous = score;
     const dot = dots.get(id)?.match(/^(.+?) · (est\. cost · )?(≈?\$[\d.,]+) · Overall score (\d+\.\d\d)$/);
-    check(dot && dot[1] === [model, warning].filter(Boolean).join(' · ') && dot[4] === r[2].text, 'Pareto identity ' + model);
-    check(!dot[2] || model === 'GLM-5.4', 'new cost estimate ' + model);
+    const missingM4 = id === 'm4' && model === 'MiniMax M4' && !dots.has(id);
+    check(missingM4 || (dot && dot[1] === [model, warning].filter(Boolean).join(' · ') && dot[4] === r[2].text),
+      'Pareto identity ' + model);
+    check(!dot?.[2] || model === 'GLM-5.4', 'new cost estimate ' + model);
     const metrics: Numbers = { rank: i + 1 };
     let short = '';
     for (const [j, [key, name]] of taskList.entries()) {
@@ -111,9 +129,11 @@ function scoreboard(html: string) {
     return {
       id, model, harness, lab, context, warning, score, metrics,
       short: [short, warning].filter(Boolean).join(' '),
-      chart: readNumber(dot[3].replace(/^≈/, ''), '$'), approximate: dot[3].startsWith('≈'), estimate: !!dot[2],
+      chart: dot ? readNumber(dot[3].replace(/^≈/, ''), '$') : undefined,
+      approximate: !!dot?.[3].startsWith('≈'), estimate: !!dot?.[2],
     };
   });
+  check(dots.size === entries.filter(e => e.chart !== undefined).length, 'Pareto coverage');
   for (const [model, score] of [['Claude Opus 5.5', 40], ['Kimi k3.1-pro', 10]] as const) {
     check(entries.find(e => e.model === model)?.score === score, 'ECI anchor ' + model);
   }
@@ -141,15 +161,17 @@ function completeRun(run: Entry, count: number, detail: Costs | undefined, html:
   metrics.cacheHit = readNumber(cache[1]);
   const printed: string = values[estimate ? 'API cost (est.)' : 'API cost'];
   check(printed && printed.startsWith('≈') === approximate && metrics.cacheHit <= 100, blocked('summary cost'));
-  const total = readNumber(printed.replace(/^≈/, ''), '$');
+  // Earlier summaries gave an approximate M4 total. The December 16
+  // revision omits it from both plots and prints dashes in all nine cells.
+  const total = run.chart === undefined ? undefined : readNumber(printed.replace(/^≈/, ''), '$');
   if (detail) {
     check(detail.total === total && ['inputTokens', 'outputTokens', 'cacheHit'].every(k => metrics[k] === detail.metrics[k]),
       blocked('cost and token totals'));
     Object.assign(metrics, detail.metrics);
   } else {
-    // M4 is on the leaderboard. It has an estimated total and token counts but no per-task spend.
-    check(model === 'MiniMax M4' && approximate && html.includes('Estimated from total token usage and MiniMax list prices'),
-      blocked('missing cost breakdown'));
+    const method = html.includes('Estimated from total token usage and MiniMax list prices');
+    check(id === 'm4' && model === 'MiniMax M4' && (run.chart === undefined
+      ? printed === '—' && !method : approximate && method), blocked('missing cost breakdown'));
   }
   const [table, extra] = tables(html);
   check(!extra && table.length === 9 && table[0].map(c => c.text).join('|') ===
@@ -169,7 +191,8 @@ function completeRun(run: Entry, count: number, detail: Costs | undefined, html:
     approximate && 'Approximate cost from total token use', detail?.note].filter(Boolean).join(' · ');
   return {
     model, harness, agentOrg: makers.get(harness), score, setting, trials: 1, metrics,
-    cost: preciseCost(run.chart, total), preserveCostPrecision: true, link: base + 'm-' + id + '.html',
+    cost: run.chart === undefined ? undefined : preciseCost(run.chart, total!), preserveCostPrecision: true,
+    link: base + 'm-' + id + '.html',
   };
 }
 
@@ -202,7 +225,7 @@ const board: Leaderboard = {
   chart: {
     title: 'Relative score and API cost', x: { key: 'cost', label: 'API cost for eight tasks', unit: '$', better: 'lower' },
     y: { key: 'score', label: 'Relative score', unit: 'index', better: 'higher' },
-    note: 'The authors estimate the totals for GLM-5.4 and MiniMax M4. The chart excludes extra runs.',
+    note: 'The authors estimate the total for GLM-5.4. The chart excludes extra runs and models without a reported cost.',
   },
   async fetch() {
     return readPreview(async url => {

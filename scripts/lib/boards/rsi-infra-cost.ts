@@ -32,7 +32,7 @@ const prices = {
 };
 export const costStats: Record<string, BoardStat> = {
   cost: { name: 'API cost for eight tasks', unit: 'usd', better: 'lower',
-    note: 'The authors estimate costs for GLM-5.4 and MiniMax M4. They use list prices for Qwen4-Max.' },
+    note: 'The authors estimate costs for GLM-5.4. They use list prices for Qwen4-Max. They no longer report a MiniMax M4 cost.' },
   meanTaskCost: { name: 'Mean API cost per task', unit: 'usd', better: 'lower' },
   allRunsCost: { name: 'API cost of all runs', unit: 'usd', note: 'This includes runs outside the eight scored results.' },
   allRuns: { name: 'All runs', unit: 'count' },

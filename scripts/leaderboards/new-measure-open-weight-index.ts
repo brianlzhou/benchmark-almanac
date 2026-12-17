@@ -21,7 +21,8 @@ const board: Leaderboard = {
     if (!figure || !plain.includes('Open-weight model index') || (edition && edition[1] !== '1') ||
         (banner && Number(banner[1]) !== expected) ||
         !plain.includes('Up to 4B Tiny') || !plain.includes('4–16B Small') || !plain.includes('16–50B Medium') ||
-        !plain.includes('Capability 40 % Compression 20 % Fine-tuning 20 % Safety 20 %'))
+        !plain.includes('Capability 40 % Compression 20 % Fine-tuning 20 % Safety 20 %') ||
+        !plain.includes('We check four things.') || !plain.includes('It should keep private data private.'))
       throw new Error('New Measure index edition or formula changed');
     const rows: LeaderboardRow[] = [];
     for (const m of figure.matchAll(/aria-label="([^",]+), [^"]+?: score (\d+(?:\.\d+)?), (\d+(?:\.\d+)?) billion parameters"/g)) {

@@ -9,7 +9,8 @@ const chart = `Open-weight model index
 Up to 4B Tiny 4–16B Small 16–50B Medium
 Model size vs score 6 models
 <figure aria-label="Chart: model size vs score, one dot per model">${labels}</figure>
-Capability 40 % Compression 20 % Fine-tuning 20 % Safety 20 %`;
+Capability 40 % Compression 20 % Fine-tuning 20 % Safety 20 %
+We check four things. It should keep private data private.`;
 
 test('New Measure reads all three sizes with or without the original header', async (t) => {
   let html = chart;
@@ -21,6 +22,8 @@ test('New Measure reads all three sizes with or without the original header', as
   for (html of [
     'v2 · 20 Dec 2026 ' + chart,
     '7 Open models scored ' + chart,
+    chart.replace('We check four things.', 'Two safety axes 50% each'),
+    chart.replace('It should keep private data private.', ''),
     chart.replace('6 models', '7 models'),
     chart.replace('4–16B', '4–12B'),
     chart.replace('40 %', '50 %'),

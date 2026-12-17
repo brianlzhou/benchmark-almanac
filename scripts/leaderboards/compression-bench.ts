@@ -30,9 +30,13 @@ function parse(html: string, corpus: string) {
     if (raw.split('"' + key + '":').length !== source.series.length + 1) throw new Error('Changed series structure');
   }
   const items = new Map<string, Row>();
-  const tr = [...html.matchAll(/<tr\b[^>]*data-href="(?:\.\.\/)?models\/([\w-]+)\.html"[^>]*>([\s\S]*?)<\/tr>/g)];
+  // Kimi and DeepSeek use dotted version numbers in otherwise plain model slugs.
+  const tr = [...html.matchAll(/<tr\b[^>]*data-href="(?:\.\.\/)?models\/([\w-]+(?:\.[\w-]+)*)\.html"[^>]*>([\s\S]*?)<\/tr>/g)];
   if (tr.length !== source.series.length) throw new Error('Mismatched chart and table');
   for (const [, id, row] of tr) {
+    const href = (overall ? '' : '../') + 'models/' + id + '.html';
+    const links = [...row.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)];
+    if (links.length !== 1 || links[0][1] !== href) throw new Error('Compression model link mismatch');
     const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((c) => text(c[1]));
     const series = source.series.filter((r) => r.model === id);
     if (cells.length !== (overall ? 3 : 10) || series.length !== 1 || items.has(id))
@@ -242,8 +246,14 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
       metrics.decode = seconds;
       metrics.peak = entry.peak;
       metrics.totalTokens = tokens;
+      // The visible label omits the checkpoint. The chart ID and every model link include it.
+      let model = tag[1];
+      if (model === 'DeepSeek V4.1 Flash' || id === 'DeepSeek-V4.1-Flash-1214') {
+        if (model !== 'DeepSeek V4.1 Flash' || id !== 'DeepSeek-V4.1-Flash-1214') throw new Error('Review DeepSeek checkpoint');
+        model = 'DeepSeek V4.1 Flash-1214';
+      }
       rows.push({
-        model: tag[1],
+        model,
         setting: tag[2] + ' effort',
         harness: 'mini-SWE-agent',
         score: entry.ratio,

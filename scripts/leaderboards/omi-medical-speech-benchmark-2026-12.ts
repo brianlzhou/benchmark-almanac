@@ -4,7 +4,7 @@ import type { BoardPart, BoardStat, Leaderboard, LeaderboardRow } from './types.
 import { fetchText } from '../lib/util.ts';
 
 const url = 'https://omi.health/benchmark';
-const path = '/js/bench-data.js?v=2026-12-10a';
+const path = '/js/bench-data.js?v=2026-12-16c';
 const feed = new URL(path, url).href;
 const sets = {
   all: ['All use cases', 10.8],
