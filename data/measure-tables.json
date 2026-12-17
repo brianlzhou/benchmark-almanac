@@ -790416,6 +790416,2262 @@
       "note": "These scores compare utilization during this workload. Response speed and accuracy use separate measures."
     }
   ],
+  "molmospaces": [
+    {
+      "key": "ms-pick",
+      "title": "Pick-v1",
+      "source": "https://molmospaces.allen.ai/benchmark/data/index.json",
+      "locator": "ms_pick/metadata.csv and ms_pick/<file>.csv, OVERALL row",
+      "retrieved": "2026-12-17",
+      "condition": "Ai2 reports each policy on this task. Each row identifies its results file.",
+      "note": "The bounds describe task rates. A blank end result means Ai2 reports only oracle success. Ai2 labels policies that use MolmoSpaces data.",
+      "columns": [
+        {
+          "name": "Oracle success",
+          "definition": "Episodes that reached the goal at any point.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Oracle lower bound",
+          "definition": "Lower bound of the reported 95% interval for oracle success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Oracle upper bound",
+          "definition": "Upper bound of the reported 95% interval for oracle success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End success",
+          "definition": "Episodes that satisfied the goal at the end.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "End lower bound",
+          "definition": "Lower bound of the reported 95% interval for end success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End upper bound",
+          "definition": "Upper bound of the reported 95% interval for end success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Episodes",
+          "definition": "Episodes in this task result.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Oracle successes",
+          "definition": "Episodes that reached the goal at any point.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End successes",
+          "definition": "Episodes that satisfied the goal at the end.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean joint jerk",
+          "definition": "Mean rate of change of joint acceleration.",
+          "unit": "rad/s³",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Joint jerk SD",
+          "definition": "Standard deviation of joint jerk.",
+          "unit": "rad/s³",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CAP",
+          "setting": "Franka + CAP · VLM Gemini-ER · tested 2026-02-20 · cap.csv",
+          "values": [
+            55.4,
+            52.3,
+            58.45,
+            null,
+            null,
+            null,
+            1000,
+            554,
+            null,
+            3.261474,
+            1.882999
+          ]
+        },
+        {
+          "label": "π₀ DROID",
+          "model": "pi0",
+          "setting": "DROID · tested 2026-02-24 · pi0.csv",
+          "values": [
+            16.2,
+            14.05,
+            18.61,
+            null,
+            null,
+            null,
+            1000,
+            162,
+            null,
+            45.128826,
+            24.191648
+          ]
+        },
+        {
+          "label": "π₀-FAST DROID",
+          "model": "pi0-fast",
+          "setting": "DROID · tested 2026-02-23 · pi0_fast.csv",
+          "values": [
+            22,
+            19.54,
+            24.67,
+            null,
+            null,
+            null,
+            1000,
+            220,
+            null,
+            37.287692,
+            17.845868
+          ]
+        },
+        {
+          "label": "π₀.₅ DROID",
+          "model": "pi0-5",
+          "setting": "DROID · tested 2026-02-22 · pi0.5.csv",
+          "values": [
+            36.4,
+            33.48,
+            39.43,
+            null,
+            null,
+            null,
+            1000,
+            364,
+            null,
+            61.860453,
+            25.648798
+          ]
+        },
+        {
+          "label": "π₀.₅-MolmoSpaces",
+          "setting": "DROID · Using MolmoSpaces data · tested 2026-02-22 · pi05ft.csv",
+          "values": [
+            45,
+            41.94,
+            48.1,
+            null,
+            null,
+            null,
+            1000,
+            450,
+            null,
+            64.316659,
+            59.136051
+          ]
+        },
+        {
+          "label": "MolmoBot-π₀",
+          "setting": "DROID · Using MolmoSpaces data · tested 2026-02-22 · palig.csv",
+          "values": [
+            64,
+            60.98,
+            66.92,
+            null,
+            null,
+            null,
+            1000,
+            640,
+            null,
+            83.546256,
+            67.635379
+          ]
+        },
+        {
+          "label": "MolmoBot",
+          "setting": "DROID · Using MolmoSpaces data · tested 2026-02-22 · molmobot_f2.csv",
+          "values": [
+            92.01,
+            90.16,
+            93.53,
+            null,
+            null,
+            null,
+            1001,
+            921,
+            null,
+            448.545216,
+            211.25112
+          ]
+        },
+        {
+          "label": "MolmoBot-f3",
+          "setting": "DROID · Using MolmoSpaces data · tested 2026-02-22 · molmobot_f3.csv",
+          "values": [
+            91.92,
+            90.06,
+            93.45,
+            null,
+            null,
+            null,
+            1002,
+            921,
+            null,
+            566.398536,
+            176.201951
+          ]
+        },
+        {
+          "label": "MolmoBot-Img",
+          "setting": "DROID · Using MolmoSpaces data · tested 2026-02-22 · molmobot_image.csv",
+          "values": [
+            92.8,
+            91.03,
+            94.24,
+            null,
+            null,
+            null,
+            1000,
+            928,
+            null,
+            513.938317,
+            224.311981
+          ]
+        },
+        {
+          "label": "StereoVLA",
+          "setting": "DROID · tested 2026-02-22 · stereo_vla.csv",
+          "values": [
+            7.05,
+            5.1,
+            9.7,
+            null,
+            null,
+            null,
+            482,
+            34,
+            null,
+            11.443856,
+            29.824139
+          ]
+        },
+        {
+          "label": "LAP-VLA",
+          "setting": "Any · tested 2026-03-21 · lap.csv",
+          "values": [
+            24.87,
+            22.29,
+            27.65,
+            null,
+            null,
+            null,
+            997,
+            248,
+            null,
+            39.92794,
+            16.004097
+          ]
+        },
+        {
+          "label": "Psi-R2",
+          "setting": "DROID · tested 2026-04-06 · psi_r2.csv",
+          "values": [
+            73.1,
+            70.27,
+            75.76,
+            null,
+            null,
+            null,
+            1000,
+            731,
+            null,
+            261.768583,
+            214.530696
+          ]
+        },
+        {
+          "label": "TiPToP",
+          "setting": "Any · VLM Gemini-ER · tested 2026-05-01 · tiptop.csv",
+          "values": [
+            68.7,
+            65.76,
+            71.5,
+            59.8,
+            56.73,
+            62.8,
+            1000,
+            687,
+            598,
+            18.50001,
+            7.823375
+          ]
+        },
+        {
+          "label": "MolmoAct2 DROID",
+          "model": "molmoact-2",
+          "setting": "DROID · tested 2026-05-02 · molmoact.csv",
+          "values": [
+            48.3,
+            45.21,
+            51.4,
+            48.3,
+            45.21,
+            51.4,
+            1000,
+            483,
+            483,
+            64.171584,
+            41.747393
+          ]
+        },
+        {
+          "label": "PRTS-Droid",
+          "setting": "DROID · prts.csv",
+          "values": [
+            53.8,
+            50.7,
+            56.87,
+            53.8,
+            50.7,
+            56.87,
+            1000,
+            538,
+            538,
+            70.514405,
+            32.749861
+          ]
+        },
+        {
+          "label": "WALL-OSS-0.5",
+          "setting": "Franka · walloss.csv",
+          "values": [
+            73.8,
+            70.99,
+            76.43,
+            73.8,
+            70.99,
+            76.43,
+            1000,
+            738,
+            738,
+            299.811871,
+            109.674826
+          ]
+        },
+        {
+          "label": "Cosmos3-Nano-Policy",
+          "model": "cosmos3-nano-policy-droid",
+          "setting": "DROID · tested 2026-06-08 · cosmos3-nano.csv",
+          "values": [
+            65.5,
+            62.5,
+            68.38,
+            65.5,
+            62.5,
+            68.38,
+            1000,
+            655,
+            655,
+            47.747094,
+            10.103855
+          ]
+        },
+        {
+          "label": "TGQWEN",
+          "setting": "DROID · tgqwen.csv",
+          "values": [
+            74.8,
+            72.02,
+            77.39,
+            65.4,
+            62.4,
+            68.28,
+            1000,
+            748,
+            654,
+            139.234374,
+            58.720176
+          ]
+        },
+        {
+          "label": "PrimeR0",
+          "setting": "Franka · primer0.csv",
+          "values": [
+            77.5,
+            74.81,
+            79.98,
+            null,
+            null,
+            null,
+            1000,
+            775,
+            null,
+            155.066175,
+            72.272653
+          ]
+        },
+        {
+          "label": "Vana-Policy",
+          "setting": "DROID · vana.csv",
+          "values": [
+            59.72,
+            56.64,
+            62.72,
+            59.72,
+            56.64,
+            62.72,
+            998,
+            596,
+            596,
+            114.404481,
+            75.08733
+          ]
+        },
+        {
+          "label": "Magic-Policy",
+          "setting": "DROID · magic.csv",
+          "values": [
+            60.5,
+            57.43,
+            63.48,
+            null,
+            null,
+            null,
+            1000,
+            605,
+            null,
+            20.977532,
+            7.34093
+          ]
+        },
+        {
+          "label": "Phoenix",
+          "setting": "Franka · VLM Gemini-ER · phoenix.csv",
+          "values": [
+            73.7,
+            70.88,
+            76.33,
+            null,
+            null,
+            null,
+            1000,
+            737,
+            null,
+            32.19567,
+            19.859775
+          ]
+        },
+        {
+          "label": "AsterPick",
+          "setting": "Franka · tested 2026-09-21 · asterpick.csv",
+          "values": [
+            72.3,
+            69.44,
+            74.98,
+            null,
+            null,
+            null,
+            1000,
+            723,
+            null,
+            19.650001,
+            6.883397
+          ]
+        },
+        {
+          "label": "Cosmic",
+          "setting": "Franka · VLM Gemini-ER · cosmic.csv",
+          "values": [
+            62.6,
+            59.56,
+            65.55,
+            null,
+            null,
+            null,
+            1000,
+            626,
+            null,
+            27.042354,
+            15.445101
+          ]
+        },
+        {
+          "label": "EchoPolicy-0",
+          "setting": "Franka · VLM Gemini-3.8-Flash · echopolicy.csv",
+          "values": [
+            84.7,
+            82.33,
+            86.8,
+            84.7,
+            82.33,
+            86.8,
+            1000,
+            847,
+            847,
+            83.912964,
+            25.410039
+          ]
+        },
+        {
+          "label": "MagicBrain",
+          "setting": "DROID · VLM Qwen3.7-Plus · magicbrain.csv",
+          "values": [
+            94.4,
+            92.8,
+            95.66,
+            94.4,
+            92.8,
+            95.66,
+            1000,
+            944,
+            944,
+            173.815349,
+            63.590261
+          ]
+        },
+        {
+          "label": "Awomo-0.5V",
+          "setting": "Franka · awomo_05v.csv",
+          "values": [
+            86.4,
+            84.13,
+            88.38,
+            19.6,
+            17.26,
+            22.18,
+            1000,
+            864,
+            196,
+            195.757889,
+            44.588876
+          ]
+        },
+        {
+          "label": "Awomo-0.5I",
+          "model": "awomo-0-5i",
+          "setting": "Franka · awomo_05i.csv",
+          "values": [
+            84.5,
+            82.12,
+            86.61,
+            28,
+            25.31,
+            30.86,
+            1000,
+            845,
+            280,
+            229.33066,
+            53.754582
+          ]
+        },
+        {
+          "label": "PAT-RoboLab",
+          "setting": "Franka · VLM Qwen3.8-27B · pat_no_ms.csv",
+          "values": [
+            42.4,
+            39.37,
+            45.49,
+            42.4,
+            39.37,
+            45.49,
+            1000,
+            424,
+            424,
+            1674.099648,
+            727.309331
+          ]
+        },
+        {
+          "label": "PAT",
+          "setting": "Franka · VLM Qwen3.8-27B · Using MolmoSpaces data · pat.csv",
+          "values": [
+            51.7,
+            48.6,
+            54.79,
+            51.7,
+            48.6,
+            54.79,
+            1000,
+            517,
+            517,
+            1753.780195,
+            765.217326
+          ]
+        },
+        {
+          "label": "Veriskill (Qwen)",
+          "setting": "DROID · VLM Qwen3.8-27B · Using MolmoSpaces data · veriskill.csv",
+          "values": [
+            74,
+            71.19,
+            76.62,
+            74,
+            71.19,
+            76.62,
+            1000,
+            740,
+            740,
+            59.588125,
+            43.2543
+          ]
+        },
+        {
+          "label": "Veriskill (Gemini)",
+          "setting": "DROID · VLM Gemini-ER · Using MolmoSpaces data · veriskill_gemini.csv",
+          "values": [
+            85.5,
+            83.18,
+            87.54,
+            85.5,
+            83.18,
+            87.54,
+            1000,
+            855,
+            855,
+            62.727784,
+            41.939118
+          ]
+        },
+        {
+          "label": "Anima 0.5",
+          "setting": "DROID · VLM GPT-6.3-Astra · anima.csv",
+          "values": [
+            91.7,
+            89.82,
+            93.25,
+            91.7,
+            89.82,
+            93.25,
+            1000,
+            917,
+            917,
+            212.186761,
+            67.087042
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ms-pick-place",
+      "title": "Pick & Place-v1",
+      "source": "https://molmospaces.allen.ai/benchmark/data/index.json",
+      "locator": "ms_pick_place/metadata.csv and ms_pick_place/<file>.csv, OVERALL row",
+      "retrieved": "2026-12-17",
+      "condition": "Ai2 reports each policy on this task. Each row identifies its results file.",
+      "note": "The bounds describe task rates. A blank end result means Ai2 reports only oracle success. Ai2 labels policies that use MolmoSpaces data.",
+      "columns": [
+        {
+          "name": "Oracle success",
+          "definition": "Episodes that reached the goal at any point.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Oracle lower bound",
+          "definition": "Lower bound of the reported 95% interval for oracle success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Oracle upper bound",
+          "definition": "Upper bound of the reported 95% interval for oracle success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End success",
+          "definition": "Episodes that satisfied the goal at the end.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "End lower bound",
+          "definition": "Lower bound of the reported 95% interval for end success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End upper bound",
+          "definition": "Upper bound of the reported 95% interval for end success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Episodes",
+          "definition": "Episodes in this task result.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Oracle successes",
+          "definition": "Episodes that reached the goal at any point.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End successes",
+          "definition": "Episodes that satisfied the goal at the end.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean joint jerk",
+          "definition": "Mean rate of change of joint acceleration.",
+          "unit": "rad/s³",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Joint jerk SD",
+          "definition": "Standard deviation of joint jerk.",
+          "unit": "rad/s³",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π₀ DROID",
+          "model": "pi0",
+          "setting": "DROID · tested 2026-02-24 · pi0.csv",
+          "values": [
+            12.5,
+            10.59,
+            14.7,
+            null,
+            null,
+            null,
+            1000,
+            125,
+            null,
+            47.341001,
+            24.524917
+          ]
+        },
+        {
+          "label": "π₀-FAST DROID",
+          "model": "pi0-fast",
+          "setting": "DROID · tested 2026-02-23 · pi0_fast.csv",
+          "values": [
+            10.95,
+            9.15,
+            13.07,
+            null,
+            null,
+            null,
+            977,
+            107,
+            null,
+            35.74937,
+            13.680201
+          ]
+        },
+        {
+          "label": "π₀.₅ DROID",
+          "model": "pi0-5",
+          "setting": "DROID · tested 2026-02-22 · pi05.csv",
+          "values": [
+            13.6,
+            11.62,
+            15.87,
+            null,
+            null,
+            null,
+            1000,
+            136,
+            null,
+            53.354903,
+            18.92724
+          ]
+        },
+        {
+          "label": "Psi-R2",
+          "setting": "DROID · tested 2026-04-06 · psi_r2.csv",
+          "values": [
+            41.5,
+            38.48,
+            44.58,
+            null,
+            null,
+            null,
+            1000,
+            415,
+            null,
+            206.903642,
+            162.064257
+          ]
+        },
+        {
+          "label": "LAP-VLA",
+          "setting": "Any · tested 2026-04-13 · lap.csv",
+          "values": [
+            6.6,
+            5.22,
+            8.31,
+            null,
+            null,
+            null,
+            1000,
+            66,
+            null,
+            93.10211,
+            30.467998
+          ]
+        },
+        {
+          "label": "TiPToP",
+          "setting": "Any · VLM Gemini-ER · tested 2026-05-01 · tiptop.csv",
+          "values": [
+            33.2,
+            30.35,
+            36.18,
+            25.5,
+            22.9,
+            28.29,
+            1000,
+            332,
+            255,
+            17.900477,
+            11.792866
+          ]
+        },
+        {
+          "label": "MolmoAct2 DROID",
+          "model": "molmoact-2",
+          "setting": "DROID · tested 2026-05-02 · molmoact.csv",
+          "values": [
+            23.3,
+            20.79,
+            26.02,
+            23.3,
+            20.79,
+            26.02,
+            1000,
+            233,
+            233,
+            58.66408,
+            36.354941
+          ]
+        },
+        {
+          "label": "PRTS-Droid",
+          "setting": "DROID · prts.csv",
+          "values": [
+            27.7,
+            25.02,
+            30.56,
+            27.7,
+            25.02,
+            30.56,
+            1000,
+            277,
+            277,
+            74.090882,
+            30.86603
+          ]
+        },
+        {
+          "label": "WALL-OSS-0.5",
+          "setting": "Franka · walloss.csv",
+          "values": [
+            46,
+            42.93,
+            49.1,
+            46,
+            42.93,
+            49.1,
+            1000,
+            460,
+            460,
+            321.286708,
+            160.150212
+          ]
+        },
+        {
+          "label": "Cosmos3-Nano-Policy",
+          "model": "cosmos3-nano-policy-droid",
+          "setting": "DROID · tested 2026-06-08 · cosmos3-nano.csv",
+          "values": [
+            35.2,
+            32.3,
+            38.21,
+            35.2,
+            32.3,
+            38.21,
+            1000,
+            352,
+            352,
+            47.664256,
+            8.263689
+          ]
+        },
+        {
+          "label": "PrimeR0",
+          "setting": "Franka · primer0.csv",
+          "values": [
+            54.6,
+            51.5,
+            57.66,
+            null,
+            null,
+            null,
+            1000,
+            546,
+            null,
+            132.926516,
+            79.775156
+          ]
+        },
+        {
+          "label": "Vana-Policy",
+          "setting": "DROID · vana.csv",
+          "values": [
+            36.14,
+            33.22,
+            39.16,
+            36.14,
+            33.22,
+            39.16,
+            999,
+            361,
+            361,
+            100.693501,
+            61.915528
+          ]
+        },
+        {
+          "label": "Phoenix",
+          "setting": "Franka · VLM Gemini-ER · phoenix.csv",
+          "values": [
+            43.8,
+            40.75,
+            46.89,
+            null,
+            null,
+            null,
+            1000,
+            438,
+            null,
+            25.661348,
+            26.43307
+          ]
+        },
+        {
+          "label": "Cosmic",
+          "setting": "Franka · VLM Gemini-ER · cosmic.csv",
+          "values": [
+            44.7,
+            41.64,
+            47.8,
+            null,
+            null,
+            null,
+            1000,
+            447,
+            null,
+            23.388683,
+            16.604686
+          ]
+        },
+        {
+          "label": "EchoPolicy-0",
+          "setting": "Franka · VLM Gemini-3.8-Flash · echopolicy.csv",
+          "values": [
+            55.6,
+            52.5,
+            58.65,
+            55.6,
+            52.5,
+            58.65,
+            1000,
+            556,
+            556,
+            78.582905,
+            34.564895
+          ]
+        },
+        {
+          "label": "MagicBrain",
+          "setting": "DROID · VLM Qwen3.7-Plus · magicbrain.csv",
+          "values": [
+            84.7,
+            82.33,
+            86.8,
+            84.7,
+            82.33,
+            86.8,
+            1000,
+            847,
+            847,
+            125.267731,
+            73.962769
+          ]
+        },
+        {
+          "label": "Awomo-0.5V",
+          "setting": "Franka · awomo_05v.csv",
+          "values": [
+            58.9,
+            55.82,
+            61.91,
+            48.3,
+            45.21,
+            51.4,
+            1000,
+            589,
+            483,
+            50.780184,
+            39.20753
+          ]
+        },
+        {
+          "label": "Awomo-0.5I",
+          "model": "awomo-0-5i",
+          "setting": "Franka · awomo_05i.csv",
+          "values": [
+            71,
+            68.11,
+            73.73,
+            62.1,
+            59.05,
+            65.06,
+            1000,
+            710,
+            621,
+            146.093532,
+            58.217729
+          ]
+        },
+        {
+          "label": "PAT-RoboLab",
+          "setting": "Franka · VLM Qwen3.8-27B · pat_no_ms.csv",
+          "values": [
+            24.7,
+            22.13,
+            27.47,
+            24.7,
+            22.13,
+            27.47,
+            1000,
+            247,
+            247,
+            1624.31619,
+            659.389965
+          ]
+        },
+        {
+          "label": "PAT",
+          "setting": "Franka · VLM Qwen3.8-27B · Using MolmoSpaces data · pat.csv",
+          "values": [
+            31.3,
+            28.5,
+            34.24,
+            31.3,
+            28.5,
+            34.24,
+            1000,
+            313,
+            313,
+            1649.418774,
+            615.453401
+          ]
+        },
+        {
+          "label": "Veriskill (Qwen)",
+          "setting": "DROID · VLM Qwen3.8-27B · Using MolmoSpaces data · veriskill.csv",
+          "values": [
+            67.3,
+            64.33,
+            70.14,
+            67.3,
+            64.33,
+            70.14,
+            1000,
+            673,
+            673,
+            63.173231,
+            38.809108
+          ]
+        },
+        {
+          "label": "Veriskill (Gemini)",
+          "setting": "DROID · VLM Gemini-ER · Using MolmoSpaces data · veriskill_gemini.csv",
+          "values": [
+            80.4,
+            77.82,
+            82.74,
+            80.4,
+            77.82,
+            82.74,
+            1000,
+            804,
+            804,
+            68.882642,
+            40.765627
+          ]
+        },
+        {
+          "label": "Anima 0.5",
+          "setting": "DROID · VLM GPT-6.3-Astra · anima.csv",
+          "values": [
+            84.2,
+            81.81,
+            86.33,
+            84.2,
+            81.81,
+            86.33,
+            1000,
+            842,
+            842,
+            216.623669,
+            101.254797
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ms-open",
+      "title": "Open-v1",
+      "source": "https://molmospaces.allen.ai/benchmark/data/index.json",
+      "locator": "ms_open/metadata.csv and ms_open/<file>.csv, OVERALL row",
+      "retrieved": "2026-12-17",
+      "condition": "Ai2 reports each policy on this task. Each row identifies its results file.",
+      "note": "The bounds describe task rates. A blank end result means Ai2 reports only oracle success. Ai2 labels policies that use MolmoSpaces data.",
+      "columns": [
+        {
+          "name": "Oracle success",
+          "definition": "Episodes that reached the goal at any point.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Oracle lower bound",
+          "definition": "Lower bound of the reported 95% interval for oracle success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Oracle upper bound",
+          "definition": "Upper bound of the reported 95% interval for oracle success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End success",
+          "definition": "Episodes that satisfied the goal at the end.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "End lower bound",
+          "definition": "Lower bound of the reported 95% interval for end success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End upper bound",
+          "definition": "Upper bound of the reported 95% interval for end success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Episodes",
+          "definition": "Episodes in this task result.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Oracle successes",
+          "definition": "Episodes that reached the goal at any point.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End successes",
+          "definition": "Episodes that satisfied the goal at the end.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean joint jerk",
+          "definition": "Mean rate of change of joint acceleration.",
+          "unit": "rad/s³",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Joint jerk SD",
+          "definition": "Standard deviation of joint jerk.",
+          "unit": "rad/s³",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CAP",
+          "setting": "Franka + CAP · VLM Gemini-ER · tested 2026-02-20 · cap.csv",
+          "values": [
+            41.9,
+            38.88,
+            44.98,
+            null,
+            null,
+            null,
+            1000,
+            419,
+            null,
+            2.134416,
+            1.107408
+          ]
+        },
+        {
+          "label": "π₀ DROID",
+          "model": "pi0",
+          "setting": "DROID · tested 2026-02-26 · pi0.csv",
+          "values": [
+            11,
+            9.21,
+            13.09,
+            null,
+            null,
+            null,
+            1000,
+            110,
+            null,
+            26.594662,
+            9.954515
+          ]
+        },
+        {
+          "label": "π₀-FAST DROID",
+          "model": "pi0-fast",
+          "setting": "DROID · tested 2026-02-26 · pi0_fast.csv",
+          "values": [
+            11.09,
+            9.29,
+            13.19,
+            null,
+            null,
+            null,
+            1001,
+            111,
+            null,
+            20.290455,
+            7.374393
+          ]
+        },
+        {
+          "label": "π₀.₅ DROID",
+          "model": "pi0-5",
+          "setting": "DROID · tested 2026-02-22 · pi05.csv",
+          "values": [
+            22.7,
+            20.21,
+            25.4,
+            null,
+            null,
+            null,
+            1000,
+            227,
+            null,
+            37.43842,
+            10.814946
+          ]
+        },
+        {
+          "label": "Psi-R2",
+          "setting": "DROID · tested 2026-04-06 · psi_r2.csv",
+          "values": [
+            9,
+            7.38,
+            10.94,
+            null,
+            null,
+            null,
+            1000,
+            90,
+            null,
+            66.579514,
+            34.996483
+          ]
+        },
+        {
+          "label": "LAP-VLA",
+          "setting": "Any · tested 2026-04-07 · lap.csv",
+          "values": [
+            11.37,
+            9.9,
+            13.04,
+            null,
+            null,
+            null,
+            1574,
+            179,
+            null,
+            84.644891,
+            28.833939
+          ]
+        },
+        {
+          "label": "MolmoAct2 DROID",
+          "model": "molmoact-2",
+          "setting": "DROID · tested 2026-05-03 · molmoact.csv",
+          "values": [
+            11.7,
+            9.86,
+            13.84,
+            11.7,
+            9.86,
+            13.84,
+            1000,
+            117,
+            117,
+            41.102987,
+            22.459415
+          ]
+        },
+        {
+          "label": "PRTS-Droid",
+          "setting": "DROID · prts.csv",
+          "values": [
+            12,
+            10.13,
+            14.16,
+            12,
+            10.13,
+            14.16,
+            1000,
+            120,
+            120,
+            51.479612,
+            27.396713
+          ]
+        },
+        {
+          "label": "WALL-OSS-0.5",
+          "setting": "Franka · walloss.csv",
+          "values": [
+            16.8,
+            14.61,
+            19.24,
+            16.8,
+            14.61,
+            19.24,
+            1000,
+            168,
+            168,
+            207.602971,
+            33.111137
+          ]
+        },
+        {
+          "label": "Cosmos3-Nano-Policy",
+          "model": "cosmos3-nano-policy-droid",
+          "setting": "DROID · tested 2026-06-08 · cosmos3-nano.csv",
+          "values": [
+            32,
+            29.18,
+            34.96,
+            32,
+            29.18,
+            34.96,
+            1000,
+            320,
+            320,
+            44.059307,
+            9.848597
+          ]
+        },
+        {
+          "label": "PrimeR0",
+          "setting": "Franka · primer0.csv",
+          "values": [
+            27.8,
+            25.11,
+            30.66,
+            null,
+            null,
+            null,
+            1000,
+            278,
+            null,
+            171.987399,
+            82.129111
+          ]
+        },
+        {
+          "label": "Vana-Policy",
+          "setting": "DROID · vana.csv",
+          "values": [
+            35.1,
+            32.2,
+            38.11,
+            35.1,
+            32.2,
+            38.11,
+            1000,
+            351,
+            351,
+            58.111046,
+            39.483446
+          ]
+        },
+        {
+          "label": "ZoeInside-VLA",
+          "setting": "DROID · zoeinside.csv",
+          "values": [
+            36.6,
+            33.67,
+            39.63,
+            36.6,
+            33.67,
+            39.63,
+            1000,
+            366,
+            366,
+            235.150086,
+            100.401185
+          ]
+        },
+        {
+          "label": "Phoenix",
+          "setting": "Franka · VLM Gemini-ER · phoenix.csv",
+          "values": [
+            37.3,
+            34.36,
+            40.34,
+            null,
+            null,
+            null,
+            1000,
+            373,
+            null,
+            81.344631,
+            82.293243
+          ]
+        },
+        {
+          "label": "Cosmic",
+          "setting": "Franka · VLM Gemini-ER · cosmic.csv",
+          "values": [
+            58.5,
+            55.42,
+            61.52,
+            null,
+            null,
+            null,
+            1000,
+            585,
+            null,
+            134.37465,
+            66.262449
+          ]
+        },
+        {
+          "label": "EchoPolicy-0",
+          "setting": "Franka · VLM Gemini-3.8-Flash · echopolicy.csv",
+          "values": [
+            70.2,
+            67.29,
+            72.95,
+            70.2,
+            67.29,
+            72.95,
+            1000,
+            702,
+            702,
+            82.255908,
+            35.369204
+          ]
+        },
+        {
+          "label": "MagicBrain",
+          "setting": "DROID · VLM Qwen3.7-Plus · magicbrain.csv",
+          "values": [
+            27.7,
+            25.02,
+            30.56,
+            27.7,
+            25.02,
+            30.56,
+            1000,
+            277,
+            277,
+            127.056596,
+            66.606323
+          ]
+        },
+        {
+          "label": "Awomo-0.5V",
+          "setting": "Franka · awomo_05v.csv",
+          "values": [
+            62.4,
+            59.35,
+            65.35,
+            55.2,
+            52.1,
+            58.26,
+            1000,
+            624,
+            552,
+            141.593751,
+            26.583208
+          ]
+        },
+        {
+          "label": "Awomo-0.5I",
+          "model": "awomo-0-5i",
+          "setting": "Franka · awomo_05i.csv",
+          "values": [
+            49.3,
+            46.21,
+            52.4,
+            41.4,
+            38.39,
+            44.48,
+            1000,
+            493,
+            414,
+            210.31544,
+            33.972723
+          ]
+        },
+        {
+          "label": "PAT-RoboLab",
+          "setting": "Franka · VLM Qwen3.8-27B · pat_no_ms.csv",
+          "values": [
+            17,
+            14.8,
+            19.46,
+            17,
+            14.8,
+            19.46,
+            1000,
+            170,
+            170,
+            1717.009644,
+            537.192718
+          ]
+        },
+        {
+          "label": "PAT",
+          "setting": "Franka · VLM Qwen3.8-27B · Using MolmoSpaces data · pat.csv",
+          "values": [
+            22.4,
+            19.93,
+            25.09,
+            22.4,
+            19.93,
+            25.09,
+            1000,
+            224,
+            224,
+            1901.207522,
+            618.531851
+          ]
+        },
+        {
+          "label": "silos-0",
+          "setting": "DROID · VLM GPT-6.1-Sol · silos0.csv",
+          "values": [
+            71.5,
+            68.62,
+            74.21,
+            71.5,
+            68.62,
+            74.21,
+            1000,
+            715,
+            715,
+            112.462537,
+            40.90118
+          ]
+        },
+        {
+          "label": "Veriskill (Qwen)",
+          "setting": "DROID · VLM Qwen3.8-27B · Using MolmoSpaces data · veriskill.csv",
+          "values": [
+            41.6,
+            38.58,
+            44.68,
+            41.6,
+            38.58,
+            44.68,
+            1000,
+            416,
+            416,
+            144.009289,
+            95.319992
+          ]
+        },
+        {
+          "label": "Veriskill (Gemini)",
+          "setting": "DROID · VLM Gemini-ER · Using MolmoSpaces data · veriskill_gemini.csv",
+          "values": [
+            58.2,
+            55.12,
+            61.22,
+            58.2,
+            55.12,
+            61.22,
+            1000,
+            582,
+            582,
+            126.284445,
+            85.525407
+          ]
+        },
+        {
+          "label": "Mochi 2",
+          "setting": "DROID · mochi2.csv",
+          "values": [
+            73.5,
+            70.68,
+            76.14,
+            73.5,
+            70.68,
+            76.14,
+            1000,
+            735,
+            735,
+            73.344383,
+            37.188083
+          ]
+        },
+        {
+          "label": "Ash-Droid",
+          "setting": "DROID · ash_droid.csv",
+          "values": [
+            31.2,
+            28.41,
+            34.14,
+            31.2,
+            28.41,
+            34.14,
+            1000,
+            312,
+            312,
+            4140.85562,
+            1380.453759
+          ]
+        },
+        {
+          "label": "Anima 0.5",
+          "setting": "DROID · VLM GPT-6.3-Astra · anima.csv",
+          "values": [
+            91.1,
+            89.17,
+            92.71,
+            91.1,
+            89.17,
+            92.71,
+            1000,
+            911,
+            911,
+            396.834198,
+            160.897248
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ms-close",
+      "title": "Close-v1",
+      "source": "https://molmospaces.allen.ai/benchmark/data/index.json",
+      "locator": "ms_close/metadata.csv and ms_close/<file>.csv, OVERALL row",
+      "retrieved": "2026-12-17",
+      "condition": "Ai2 reports each policy on this task. Each row identifies its results file.",
+      "note": "The bounds describe task rates. A blank end result means Ai2 reports only oracle success. Ai2 labels policies that use MolmoSpaces data.",
+      "columns": [
+        {
+          "name": "Oracle success",
+          "definition": "Episodes that reached the goal at any point.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Oracle lower bound",
+          "definition": "Lower bound of the reported 95% interval for oracle success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Oracle upper bound",
+          "definition": "Upper bound of the reported 95% interval for oracle success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End success",
+          "definition": "Episodes that satisfied the goal at the end.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "End lower bound",
+          "definition": "Lower bound of the reported 95% interval for end success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End upper bound",
+          "definition": "Upper bound of the reported 95% interval for end success.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Episodes",
+          "definition": "Episodes in this task result.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Oracle successes",
+          "definition": "Episodes that reached the goal at any point.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "End successes",
+          "definition": "Episodes that satisfied the goal at the end.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean joint jerk",
+          "definition": "Mean rate of change of joint acceleration.",
+          "unit": "rad/s³",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Joint jerk SD",
+          "definition": "Standard deviation of joint jerk.",
+          "unit": "rad/s³",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CAP",
+          "setting": "Franka + CAP · VLM Gemini-ER · tested 2026-02-20 · cap.csv",
+          "values": [
+            83.83,
+            81.3,
+            86.07,
+            null,
+            null,
+            null,
+            915,
+            767,
+            null,
+            4.962621,
+            3.770923
+          ]
+        },
+        {
+          "label": "π₀ DROID",
+          "model": "pi0",
+          "setting": "DROID · tested 2026-02-24 · pi0.csv",
+          "values": [
+            53.11,
+            49.87,
+            56.33,
+            null,
+            null,
+            null,
+            915,
+            486,
+            null,
+            51.768434,
+            32.089336
+          ]
+        },
+        {
+          "label": "π₀-FAST DROID",
+          "model": "pi0-fast",
+          "setting": "DROID · tested 2026-02-23 · pi0_fast.csv",
+          "values": [
+            38.58,
+            35.48,
+            41.78,
+            null,
+            null,
+            null,
+            915,
+            353,
+            null,
+            26.11971,
+            12.879038
+          ]
+        },
+        {
+          "label": "π₀.₅ DROID",
+          "model": "pi0-5",
+          "setting": "DROID · tested 2026-02-22 · pi05.csv",
+          "values": [
+            65.14,
+            61.99,
+            68.15,
+            null,
+            null,
+            null,
+            915,
+            596,
+            null,
+            53.127179,
+            38.452622
+          ]
+        },
+        {
+          "label": "Psi-R2",
+          "setting": "DROID · tested 2026-04-06 · psi_r2.csv",
+          "values": [
+            62.19,
+            59,
+            65.27,
+            null,
+            null,
+            null,
+            915,
+            569,
+            null,
+            203.644144,
+            95.602914
+          ]
+        },
+        {
+          "label": "LAP-VLA",
+          "setting": "Any · tested 2026-04-07 · lap.csv",
+          "values": [
+            45.85,
+            42.9,
+            48.83,
+            null,
+            null,
+            null,
+            1084,
+            497,
+            null,
+            80.289323,
+            39.954705
+          ]
+        },
+        {
+          "label": "MolmoAct2 DROID",
+          "model": "molmoact-2",
+          "setting": "DROID · tested 2026-05-02 · molmoact.csv",
+          "values": [
+            71.26,
+            68.24,
+            74.09,
+            71.26,
+            68.24,
+            74.09,
+            915,
+            652,
+            652,
+            76.717326,
+            73.408065
+          ]
+        },
+        {
+          "label": "PRTS-Droid",
+          "setting": "DROID · prts.csv",
+          "values": [
+            76.28,
+            73.42,
+            78.93,
+            76.28,
+            73.42,
+            78.93,
+            915,
+            698,
+            698,
+            69.818396,
+            60.85192
+          ]
+        },
+        {
+          "label": "WALL-OSS-0.5",
+          "setting": "Franka · walloss.csv",
+          "values": [
+            78.47,
+            75.69,
+            81.01,
+            78.47,
+            75.69,
+            81.01,
+            915,
+            718,
+            718,
+            196.6671,
+            27.436948
+          ]
+        },
+        {
+          "label": "Cosmos3-Nano-Policy",
+          "model": "cosmos3-nano-policy-droid",
+          "setting": "DROID · tested 2026-06-08 · cosmos3-nano.csv",
+          "values": [
+            79.13,
+            76.37,
+            81.63,
+            79.13,
+            76.37,
+            81.63,
+            915,
+            724,
+            724,
+            41.787781,
+            14.317676
+          ]
+        },
+        {
+          "label": "PrimeR0",
+          "setting": "Franka · primer0.csv",
+          "values": [
+            81.31,
+            78.65,
+            83.7,
+            null,
+            null,
+            null,
+            915,
+            744,
+            null,
+            135.511113,
+            78.184768
+          ]
+        },
+        {
+          "label": "Vana-Policy",
+          "setting": "DROID · vana.csv",
+          "values": [
+            60.77,
+            57.56,
+            63.88,
+            60.77,
+            57.56,
+            63.88,
+            915,
+            556,
+            556,
+            60.616379,
+            54.048535
+          ]
+        },
+        {
+          "label": "ZoeInside-VLA",
+          "setting": "DROID · zoeinside.csv",
+          "values": [
+            85.68,
+            83.26,
+            87.8,
+            85.68,
+            83.26,
+            87.8,
+            915,
+            784,
+            784,
+            203.936099,
+            86.457308
+          ]
+        },
+        {
+          "label": "Phoenix",
+          "setting": "Franka · VLM Gemini-ER · phoenix.csv",
+          "values": [
+            49.95,
+            46.71,
+            53.18,
+            null,
+            null,
+            null,
+            915,
+            457,
+            null,
+            34.368475,
+            41.897344
+          ]
+        },
+        {
+          "label": "Cosmic",
+          "setting": "Franka · VLM Gemini-ER · cosmic.csv",
+          "values": [
+            87.87,
+            85.59,
+            89.82,
+            null,
+            null,
+            null,
+            915,
+            804,
+            null,
+            82.14529,
+            56.206017
+          ]
+        },
+        {
+          "label": "EchoPolicy-0",
+          "setting": "Franka · VLM Gemini-3.8-Flash · echopolicy.csv",
+          "values": [
+            91.26,
+            89.25,
+            92.92,
+            91.26,
+            89.25,
+            92.92,
+            915,
+            835,
+            835,
+            38.48435,
+            51.05846
+          ]
+        },
+        {
+          "label": "MagicBrain",
+          "setting": "DROID · VLM Qwen3.7-Plus · magicbrain.csv",
+          "values": [
+            82.73,
+            80.15,
+            85.04,
+            82.51,
+            79.92,
+            84.84,
+            915,
+            757,
+            755,
+            99.52921,
+            50.266612
+          ]
+        },
+        {
+          "label": "Awomo-0.5V",
+          "setting": "Franka · awomo_05v.csv",
+          "values": [
+            86.01,
+            83.61,
+            88.11,
+            82.95,
+            80.38,
+            85.25,
+            915,
+            787,
+            759,
+            138.521132,
+            37.226541
+          ]
+        },
+        {
+          "label": "Awomo-0.5I",
+          "model": "awomo-0-5i",
+          "setting": "Franka · awomo_05i.csv",
+          "values": [
+            87.21,
+            84.89,
+            89.22,
+            84.59,
+            82.1,
+            86.78,
+            915,
+            798,
+            774,
+            219.200409,
+            43.842965
+          ]
+        },
+        {
+          "label": "PAT-RoboLab",
+          "setting": "Franka · VLM Qwen3.8-27B · pat_no_ms.csv",
+          "values": [
+            62.95,
+            59.77,
+            66.02,
+            62.95,
+            59.77,
+            66.02,
+            915,
+            576,
+            576,
+            1677.667923,
+            1074.965618
+          ]
+        },
+        {
+          "label": "PAT",
+          "setting": "Franka · VLM Qwen3.8-27B · Using MolmoSpaces data · pat.csv",
+          "values": [
+            81.31,
+            78.65,
+            83.7,
+            81.31,
+            78.65,
+            83.7,
+            915,
+            744,
+            744,
+            1804.260824,
+            985.690227
+          ]
+        },
+        {
+          "label": "silos-0",
+          "setting": "DROID · VLM GPT-6.1-Sol · silos0.csv",
+          "values": [
+            97.38,
+            96.13,
+            98.23,
+            97.38,
+            96.13,
+            98.23,
+            915,
+            891,
+            891,
+            84.016594,
+            35.536461
+          ]
+        },
+        {
+          "label": "Veriskill (Qwen)",
+          "setting": "DROID · VLM Qwen3.8-27B · Using MolmoSpaces data · veriskill.csv",
+          "values": [
+            69.73,
+            66.67,
+            72.62,
+            69.73,
+            66.67,
+            72.62,
+            915,
+            638,
+            638,
+            66.782158,
+            50.367698
+          ]
+        },
+        {
+          "label": "Veriskill (Gemini)",
+          "setting": "DROID · VLM Gemini-ER · Using MolmoSpaces data · veriskill_gemini.csv",
+          "values": [
+            82.19,
+            79.57,
+            84.53,
+            82.19,
+            79.57,
+            84.53,
+            915,
+            752,
+            752,
+            102.403826,
+            63.899897
+          ]
+        },
+        {
+          "label": "Mochi 2",
+          "setting": "DROID · mochi2.csv",
+          "values": [
+            93.11,
+            91.29,
+            94.58,
+            93.11,
+            91.29,
+            94.58,
+            915,
+            852,
+            852,
+            133.583204,
+            113.661073
+          ]
+        },
+        {
+          "label": "Ash-Droid",
+          "setting": "DROID · ash_droid.csv",
+          "values": [
+            72.35,
+            69.36,
+            75.15,
+            72.35,
+            69.36,
+            75.15,
+            915,
+            662,
+            662,
+            3928.694238,
+            1959.950974
+          ]
+        },
+        {
+          "label": "Anima 0.5",
+          "setting": "DROID · VLM GPT-6.3-Astra · anima.csv",
+          "values": [
+            98.25,
+            97.18,
+            98.92,
+            98.25,
+            97.18,
+            98.92,
+            915,
+            899,
+            899,
+            157.914911,
+            77.070965
+          ]
+        }
+      ]
+    }
+  ],
   "moral-integrity-corpus": [
     {
       "key": "generation",
