@@ -280,13 +280,15 @@ test('all ENTITY_MARKS files exist on disk, are safe valid square SVGs, and are 
 // Lemon Slice and Tavus restrict reuse of their logos. Keep their names and use the site's circular initials.
 // https://lemonslice.com/terms §6.3 and https://www.tavus.io/website-terms-of-service §1.5
 // The Proxy Lite project publishes its own mark. The WebGames paper tests the earlier Proxy service.
-const initialProducts = ['convergence-proxy', 'lemonslice', 'tavus-cvi'];
+// Pulse restricts use of its logo (https://www.runpulse.com/terms-of-service).
+// LandingAI publishes company icons. Use an initial for its specific Parse and Extract product.
+const initialProducts = ['convergence-proxy', 'landingai-ade', 'lemonslice', 'pulse-document-extraction', 'tavus-cvi'];
 
 test('every product uses a brand mark or its reviewed initial', () => {
   const ctx = buildEntityMarkContext({ products, harnesses, labs });
   const labIdSet = new Set(labs.map((l) => l.id));
 
-  // Require an exact match, including the two intentional initials.
+  // Require an exact match, including every reviewed initial.
   const missingProducts: string[] = [];
   for (const p of products) {
     const res = resolveEntityMark({ product: p.id, name: p.name, lab: labIdSet.has(p.maker) ? p.maker : undefined }, ctx);

@@ -209,6 +209,7 @@ export const reportSources = new Map<string, string>([
   ['lexam-hard', 'https://huggingface.co/datasets/joelniklaus/LEXam-hard'],
   ['llm-extraction-bake-off', 'https://huggingface.co/datasets/qntrs/llm-extraction-bakeoff'],
   ['long-horizon-freight-auditbench-challenge', 'https://www.loop.com/article/introducing-the-long-horizon-auditbench-for-supply-chain-ai'],
+  ['longarray-extract', 'https://www.landing.ai/blog/longarray-bench-results-landingai'],
   ['longbench-chat', 'https://raw.githubusercontent.com/THUDM/LongAlign/HEAD/assets/leaderboard.png'],
   ['longfact-objects', 'https://cdn.openai.com/gpt-5-system-card.pdf'],
   ['longform-writing', 'https://huggingface.co/moonshotai/Kimi-K2-Thinking'],

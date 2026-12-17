@@ -1478062,6 +1478062,1378 @@
       ]
     }
   ],
+  "longarray-extract": [
+    {
+      "key": "domain",
+      "title": "LandingAI accuracy by document type",
+      "source": "https://github.com/landing-ai/agentic-document-extraction-benchmarks/blob/4a27c107a9aa8b56c9540a681733dec069667bd2/benchmarks/longarray-extract/results/2026-11/summary.json",
+      "locator": "summary.json, all and three document types",
+      "retrieved": "2026-12-17",
+      "condition": "LandingAI ran DPT-3 Pro and Extract on the standard tier on November 23, 2026. It completed all 45 documents without retries.",
+      "note": "The leaderboard weights each document equally. Pooled accuracy gives more weight to documents with more fields. Percentages here use up to four decimal places.",
+      "columns": [
+        {
+          "name": "Mean accuracy",
+          "definition": "Each document has the same weight. A document that fails receives zero.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled accuracy",
+          "definition": "Correct fields divided by all expected fields.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Documents",
+          "definition": "Number of documents in this group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Completed",
+          "definition": "Documents with a completed extraction.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Expected rows",
+          "definition": "Rows in the answer key.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Returned rows",
+          "definition": "Rows in the extraction output, including extra rows.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All documents",
+          "values": [
+            99.04,
+            99.0175,
+            45,
+            45,
+            29328,
+            29331
+          ]
+        },
+        {
+          "label": "Clinical reports",
+          "values": [
+            99.243,
+            99.0887,
+            12,
+            12,
+            5162,
+            5166
+          ]
+        },
+        {
+          "label": "Bank statements",
+          "values": [
+            99.1373,
+            99.2845,
+            25,
+            25,
+            21104,
+            21103
+          ]
+        },
+        {
+          "label": "Legal pleadings",
+          "values": [
+            98.4314,
+            98.1539,
+            8,
+            8,
+            3062,
+            3062
+          ]
+        }
+      ]
+    },
+    {
+      "key": "length",
+      "title": "LandingAI accuracy by number of expected rows",
+      "source": "https://www.landing.ai/blog/longarray-bench-results-landingai#landingais-result",
+      "locator": "LandingAI’s result, rows per document",
+      "retrieved": "2026-12-17",
+      "condition": "The authors grouped the same run by the number of rows in the answer key.",
+      "columns": [
+        {
+          "name": "Mean accuracy",
+          "definition": "Each document has the same weight. A document that fails receives zero.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Documents",
+          "definition": "Number of documents in this group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Under 300 rows",
+          "values": [
+            99.3,
+            14
+          ]
+        },
+        {
+          "label": "300 to 799 rows",
+          "values": [
+            98.1,
+            14
+          ]
+        },
+        {
+          "label": "800 or more rows",
+          "values": [
+            99.6,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scoring",
+      "title": "How three formatting differences affect the result",
+      "source": "https://www.landing.ai/blog/longarray-bench-results-landingai",
+      "locator": "Opening comparison and discussion of missed fields",
+      "retrieved": "2026-12-17",
+      "condition": "The same LandingAI output receives two scores. Only the reference scoring rule counts toward the leaderboard.",
+      "columns": [
+        {
+          "name": "Mean accuracy",
+          "definition": "Each document has the same weight. A document that fails receives zero.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Reference scoring rule",
+          "values": [
+            99.04
+          ]
+        },
+        {
+          "label": "Three format differences accepted",
+          "values": [
+            99.26
+          ]
+        }
+      ]
+    },
+    {
+      "key": "document",
+      "title": "LandingAI results for all 45 documents",
+      "source": "https://github.com/landing-ai/agentic-document-extraction-benchmarks/blob/4a27c107a9aa8b56c9540a681733dec069667bd2/benchmarks/longarray-extract/results/2026-11/per_document.csv",
+      "locator": "per_document.csv, all document IDs",
+      "retrieved": "2026-12-17",
+      "condition": "The scorer matches rows one to one, regardless of order. Each score shows the share of expected fields that match, to four decimal places.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Correct fields divided by expected fields within this document.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Correct fields",
+          "definition": "Fields that match the answer key.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Expected fields",
+          "definition": "All fields in the answer key.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pages",
+          "definition": "Pages in this document.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Expected rows",
+          "definition": "Rows in the answer key.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Returned rows",
+          "definition": "Rows in the extraction output, including extra rows.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "cae_v2_01_n31",
+          "setting": "clinical",
+          "values": [
+            99.871,
+            774,
+            775,
+            13,
+            31,
+            31
+          ]
+        },
+        {
+          "label": "cae_v2_02_n58",
+          "setting": "clinical",
+          "values": [
+            100,
+            1450,
+            1450,
+            17,
+            58,
+            58
+          ]
+        },
+        {
+          "label": "cae_v2_03_n97",
+          "setting": "clinical",
+          "values": [
+            99.9588,
+            2424,
+            2425,
+            31,
+            97,
+            97
+          ]
+        },
+        {
+          "label": "cae_v2_04_n143",
+          "setting": "clinical",
+          "values": [
+            99.021,
+            3540,
+            3575,
+            31,
+            143,
+            143
+          ]
+        },
+        {
+          "label": "cae_v2_05_n198",
+          "setting": "clinical",
+          "values": [
+            99.7576,
+            4938,
+            4950,
+            47,
+            198,
+            198
+          ]
+        },
+        {
+          "label": "cae_v2_06_n267",
+          "setting": "clinical",
+          "values": [
+            99.9101,
+            6669,
+            6675,
+            61,
+            267,
+            267
+          ]
+        },
+        {
+          "label": "cae_v2_07_n349",
+          "setting": "clinical",
+          "values": [
+            99.3467,
+            8668,
+            8725,
+            62,
+            349,
+            349
+          ]
+        },
+        {
+          "label": "cae_v2_08_n446",
+          "setting": "clinical",
+          "values": [
+            95.435,
+            10641,
+            11150,
+            92,
+            446,
+            445
+          ]
+        },
+        {
+          "label": "cae_v2_09_n581",
+          "setting": "clinical",
+          "values": [
+            99.3184,
+            14426,
+            14525,
+            121,
+            581,
+            581
+          ]
+        },
+        {
+          "label": "cae_v2_10_n742",
+          "setting": "clinical",
+          "values": [
+            99.6658,
+            18488,
+            18550,
+            139,
+            742,
+            742
+          ]
+        },
+        {
+          "label": "cae_v2_11_n967",
+          "setting": "clinical",
+          "values": [
+            99.4333,
+            24038,
+            24175,
+            179,
+            967,
+            972
+          ]
+        },
+        {
+          "label": "cae_v2_12_n1283",
+          "setting": "clinical",
+          "values": [
+            99.1988,
+            31818,
+            32075,
+            235,
+            1283,
+            1283
+          ]
+        },
+        {
+          "label": "cn_01_n220",
+          "setting": "financial",
+          "values": [
+            99.697,
+            1316,
+            1320,
+            12,
+            220,
+            220
+          ]
+        },
+        {
+          "label": "cn_02_n480",
+          "setting": "financial",
+          "values": [
+            99.7222,
+            2872,
+            2880,
+            22,
+            480,
+            480
+          ]
+        },
+        {
+          "label": "cn_03_n650",
+          "setting": "financial",
+          "values": [
+            99.8462,
+            3894,
+            3900,
+            29,
+            650,
+            650
+          ]
+        },
+        {
+          "label": "cn_04_n800",
+          "setting": "financial",
+          "values": [
+            99.5417,
+            4778,
+            4800,
+            35,
+            800,
+            800
+          ]
+        },
+        {
+          "label": "cn_05_n900",
+          "setting": "financial",
+          "values": [
+            99.5741,
+            5377,
+            5400,
+            39,
+            900,
+            900
+          ]
+        },
+        {
+          "label": "cn_06_n950",
+          "setting": "financial",
+          "values": [
+            99.8596,
+            5692,
+            5700,
+            41,
+            950,
+            950
+          ]
+        },
+        {
+          "label": "cn_07_yb_n970",
+          "setting": "financial",
+          "values": [
+            99.8797,
+            5813,
+            5820,
+            43,
+            970,
+            970
+          ]
+        },
+        {
+          "label": "cn_08_n1300",
+          "setting": "financial",
+          "values": [
+            99.7436,
+            7780,
+            7800,
+            56,
+            1300,
+            1299
+          ]
+        },
+        {
+          "label": "cn_09_n1500",
+          "setting": "financial",
+          "values": [
+            99.8556,
+            8987,
+            9000,
+            65,
+            1500,
+            1500
+          ]
+        },
+        {
+          "label": "sa_01_n280",
+          "setting": "financial",
+          "values": [
+            99.5833,
+            1673,
+            1680,
+            9,
+            280,
+            280
+          ]
+        },
+        {
+          "label": "sa_02_n295",
+          "setting": "financial",
+          "values": [
+            99.435,
+            1760,
+            1770,
+            9,
+            295,
+            295
+          ]
+        },
+        {
+          "label": "sa_03_n540",
+          "setting": "financial",
+          "values": [
+            99.6914,
+            3230,
+            3240,
+            15,
+            540,
+            540
+          ]
+        },
+        {
+          "label": "sa_04_n700",
+          "setting": "financial",
+          "values": [
+            83.1667,
+            3493,
+            4200,
+            18,
+            700,
+            700
+          ]
+        },
+        {
+          "label": "sa_05_yb_n820",
+          "setting": "financial",
+          "values": [
+            99.878,
+            4914,
+            4920,
+            21,
+            820,
+            820
+          ]
+        },
+        {
+          "label": "sa_06_n880",
+          "setting": "financial",
+          "values": [
+            99.8106,
+            5270,
+            5280,
+            23,
+            880,
+            880
+          ]
+        },
+        {
+          "label": "sa_07_n990",
+          "setting": "financial",
+          "values": [
+            99.8148,
+            5929,
+            5940,
+            25,
+            990,
+            990
+          ]
+        },
+        {
+          "label": "sa_08_n1700",
+          "setting": "financial",
+          "values": [
+            99.8824,
+            10188,
+            10200,
+            42,
+            1700,
+            1700
+          ]
+        },
+        {
+          "label": "wf_01_n260_combined",
+          "setting": "financial",
+          "values": [
+            99.8733,
+            1576,
+            1578,
+            10,
+            263,
+            263
+          ]
+        },
+        {
+          "label": "wf_02_n420_combined",
+          "setting": "financial",
+          "values": [
+            99.8428,
+            2540,
+            2544,
+            15,
+            424,
+            424
+          ]
+        },
+        {
+          "label": "wf_03_n600_combined",
+          "setting": "financial",
+          "values": [
+            99.9171,
+            3615,
+            3618,
+            18,
+            603,
+            603
+          ]
+        },
+        {
+          "label": "wf_04_n750_combined",
+          "setting": "financial",
+          "values": [
+            99.9115,
+            4514,
+            4518,
+            22,
+            753,
+            753
+          ]
+        },
+        {
+          "label": "wf_05_n850_combined",
+          "setting": "financial",
+          "values": [
+            99.9805,
+            5117,
+            5118,
+            24,
+            853,
+            853
+          ]
+        },
+        {
+          "label": "wf_06_yb_n920_combined",
+          "setting": "financial",
+          "values": [
+            100,
+            5538,
+            5538,
+            25,
+            923,
+            923
+          ]
+        },
+        {
+          "label": "wf_07_n1100_combined",
+          "setting": "financial",
+          "values": [
+            99.9698,
+            6628,
+            6630,
+            27,
+            1105,
+            1105
+          ]
+        },
+        {
+          "label": "wf_08_n2200_combined",
+          "setting": "financial",
+          "values": [
+            99.9546,
+            13224,
+            13230,
+            49,
+            2205,
+            2205
+          ]
+        },
+        {
+          "label": "lp_01_n27",
+          "setting": "legal",
+          "values": [
+            97.4684,
+            462,
+            474,
+            6,
+            27,
+            27
+          ]
+        },
+        {
+          "label": "lp_02_n65",
+          "setting": "legal",
+          "values": [
+            98.9982,
+            1087,
+            1098,
+            12,
+            65,
+            65
+          ]
+        },
+        {
+          "label": "lp_03_n119",
+          "setting": "legal",
+          "values": [
+            99.545,
+            1969,
+            1978,
+            19,
+            119,
+            119
+          ]
+        },
+        {
+          "label": "lp_04_n207",
+          "setting": "legal",
+          "values": [
+            97.5897,
+            3320,
+            3402,
+            31,
+            207,
+            207
+          ]
+        },
+        {
+          "label": "lp_05_n319",
+          "setting": "legal",
+          "values": [
+            98.8484,
+            5150,
+            5210,
+            46,
+            319,
+            319
+          ]
+        },
+        {
+          "label": "lp_06_n481",
+          "setting": "legal",
+          "values": [
+            98.4523,
+            7697,
+            7818,
+            67,
+            481,
+            481
+          ]
+        },
+        {
+          "label": "lp_07_n705",
+          "setting": "legal",
+          "values": [
+            99.8511,
+            11401,
+            11418,
+            96,
+            705,
+            705
+          ]
+        },
+        {
+          "label": "lp_08_n1139",
+          "setting": "legal",
+          "values": [
+            96.698,
+            17776,
+            18383,
+            153,
+            1139,
+            1139
+          ]
+        }
+      ]
+    },
+    {
+      "key": "timing",
+      "title": "LandingAI time and credits for each document",
+      "source": "https://github.com/landing-ai/agentic-document-extraction-benchmarks/blob/4a27c107a9aa8b56c9540a681733dec069667bd2/benchmarks/longarray-extract/results/2026-11/logs.jsonl",
+      "locator": "logs.jsonl, one completed job per document",
+      "retrieved": "2026-12-17",
+      "condition": "LandingAI submitted four documents at a time. Times include queue delays. The total also includes the interval between stages. Times use up to three decimal places.",
+      "columns": [
+        {
+          "name": "Total time",
+          "definition": "Elapsed time from submission to the final result.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Parse time",
+          "definition": "Time for the parsing stage.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Extract time",
+          "definition": "Time for the extraction stage.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Parse credits",
+          "definition": "Credits charged for parsing.",
+          "unit": "credits",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Extract credits",
+          "definition": "Credits charged for extraction.",
+          "unit": "credits",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "cae_v2_01_n31",
+          "setting": "clinical",
+          "values": [
+            529.853,
+            113.941,
+            415.911,
+            17.2,
+            32.1
+          ]
+        },
+        {
+          "label": "cae_v2_02_n58",
+          "setting": "clinical",
+          "values": [
+            450.489,
+            94.949,
+            355.539,
+            24,
+            56.2
+          ]
+        },
+        {
+          "label": "cae_v2_03_n97",
+          "setting": "clinical",
+          "values": [
+            609.931,
+            105.606,
+            504.324,
+            46.1,
+            96.5
+          ]
+        },
+        {
+          "label": "cae_v2_04_n143",
+          "setting": "clinical",
+          "values": [
+            738.232,
+            110.499,
+            627.732,
+            47.8,
+            133.8
+          ]
+        },
+        {
+          "label": "cae_v2_05_n198",
+          "setting": "clinical",
+          "values": [
+            798.987,
+            84.306,
+            714.678,
+            73.4,
+            185.5
+          ]
+        },
+        {
+          "label": "cae_v2_06_n267",
+          "setting": "clinical",
+          "values": [
+            591.983,
+            93,
+            498.981,
+            96,
+            249.5
+          ]
+        },
+        {
+          "label": "cae_v2_07_n349",
+          "setting": "clinical",
+          "values": [
+            727.232,
+            88.666,
+            638.564,
+            98.4,
+            312.6
+          ]
+        },
+        {
+          "label": "cae_v2_08_n446",
+          "setting": "clinical",
+          "values": [
+            1124.897,
+            136.277,
+            988.618,
+            147.5,
+            419
+          ]
+        },
+        {
+          "label": "cae_v2_09_n581",
+          "setting": "clinical",
+          "values": [
+            761.904,
+            122.652,
+            639.249,
+            201.2,
+            547.8
+          ]
+        },
+        {
+          "label": "cae_v2_10_n742",
+          "setting": "clinical",
+          "values": [
+            1050.647,
+            175.878,
+            874.757,
+            225.4,
+            664.9
+          ]
+        },
+        {
+          "label": "cae_v2_11_n967",
+          "setting": "clinical",
+          "values": [
+            1145.703,
+            208.396,
+            937.303,
+            294.6,
+            894
+          ]
+        },
+        {
+          "label": "cae_v2_12_n1283",
+          "setting": "clinical",
+          "values": [
+            1043.643,
+            194.493,
+            849.144,
+            387.6,
+            1164.9
+          ]
+        },
+        {
+          "label": "cn_01_n220",
+          "setting": "financial",
+          "values": [
+            221.716,
+            16.008,
+            205.706,
+            13.6,
+            54.8
+          ]
+        },
+        {
+          "label": "cn_02_n480",
+          "setting": "financial",
+          "values": [
+            277.043,
+            29.009,
+            248.032,
+            25.9,
+            117.5
+          ]
+        },
+        {
+          "label": "cn_03_n650",
+          "setting": "financial",
+          "values": [
+            218.515,
+            27.561,
+            190.953,
+            34.5,
+            159.6
+          ]
+        },
+        {
+          "label": "cn_04_n800",
+          "setting": "financial",
+          "values": [
+            341.707,
+            37.627,
+            304.078,
+            42.1,
+            195.7
+          ]
+        },
+        {
+          "label": "cn_05_n900",
+          "setting": "financial",
+          "values": [
+            297.899,
+            39.461,
+            258.436,
+            47.4,
+            222.5
+          ]
+        },
+        {
+          "label": "cn_06_n950",
+          "setting": "financial",
+          "values": [
+            292.546,
+            49.376,
+            243.168,
+            49,
+            230.5
+          ]
+        },
+        {
+          "label": "cn_07_yb_n970",
+          "setting": "financial",
+          "values": [
+            414.466,
+            32.828,
+            381.635,
+            51.1,
+            237
+          ]
+        },
+        {
+          "label": "cn_08_n1300",
+          "setting": "financial",
+          "values": [
+            418.282,
+            47.067,
+            371.212,
+            67.8,
+            317.8
+          ]
+        },
+        {
+          "label": "cn_09_n1500",
+          "setting": "financial",
+          "values": [
+            1467.457,
+            60.155,
+            1407.299,
+            77.4,
+            364.9
+          ]
+        },
+        {
+          "label": "sa_01_n280",
+          "setting": "financial",
+          "values": [
+            280.407,
+            156.571,
+            123.833,
+            14,
+            73.1
+          ]
+        },
+        {
+          "label": "sa_02_n295",
+          "setting": "financial",
+          "values": [
+            103.626,
+            11.031,
+            92.593,
+            14.3,
+            76.6
+          ]
+        },
+        {
+          "label": "sa_03_n540",
+          "setting": "financial",
+          "values": [
+            161.734,
+            16.821,
+            144.911,
+            24.6,
+            139.6
+          ]
+        },
+        {
+          "label": "sa_04_n700",
+          "setting": "financial",
+          "values": [
+            270.146,
+            22.869,
+            247.275,
+            30.6,
+            179.9
+          ]
+        },
+        {
+          "label": "sa_05_yb_n820",
+          "setting": "financial",
+          "values": [
+            155.033,
+            25.698,
+            129.333,
+            35.8,
+            211.3
+          ]
+        },
+        {
+          "label": "sa_06_n880",
+          "setting": "financial",
+          "values": [
+            210.371,
+            70.857,
+            139.512,
+            38.3,
+            225.6
+          ]
+        },
+        {
+          "label": "sa_07_n990",
+          "setting": "financial",
+          "values": [
+            148.084,
+            29.036,
+            119.046,
+            42.9,
+            255.1
+          ]
+        },
+        {
+          "label": "sa_08_n1700",
+          "setting": "financial",
+          "values": [
+            183.715,
+            38.223,
+            145.489,
+            73,
+            439.5
+          ]
+        },
+        {
+          "label": "wf_01_n260_combined",
+          "setting": "financial",
+          "values": [
+            253.216,
+            10.958,
+            242.256,
+            15.9,
+            69.2
+          ]
+        },
+        {
+          "label": "wf_02_n420_combined",
+          "setting": "financial",
+          "values": [
+            372.43,
+            22.435,
+            349.994,
+            23.8,
+            110.8
+          ]
+        },
+        {
+          "label": "wf_03_n600_combined",
+          "setting": "financial",
+          "values": [
+            126.15,
+            17.85,
+            108.299,
+            31.1,
+            155.8
+          ]
+        },
+        {
+          "label": "wf_04_n750_combined",
+          "setting": "financial",
+          "values": [
+            212.445,
+            31.457,
+            180.985,
+            38.6,
+            196
+          ]
+        },
+        {
+          "label": "wf_05_n850_combined",
+          "setting": "financial",
+          "values": [
+            294.569,
+            57.349,
+            237.219,
+            42.6,
+            220.8
+          ]
+        },
+        {
+          "label": "wf_06_yb_n920_combined",
+          "setting": "financial",
+          "values": [
+            269.526,
+            37.134,
+            232.39,
+            45.3,
+            238.3
+          ]
+        },
+        {
+          "label": "wf_07_n1100_combined",
+          "setting": "financial",
+          "values": [
+            252.108,
+            30.482,
+            221.624,
+            51.7,
+            282.3
+          ]
+        },
+        {
+          "label": "wf_08_n2200_combined",
+          "setting": "financial",
+          "values": [
+            392.342,
+            46.209,
+            346.129,
+            98.1,
+            562.2
+          ]
+        },
+        {
+          "label": "lp_01_n27",
+          "setting": "legal",
+          "values": [
+            176.102,
+            16.297,
+            159.804,
+            6.9,
+            16.6
+          ]
+        },
+        {
+          "label": "lp_02_n65",
+          "setting": "legal",
+          "values": [
+            258.861,
+            16.489,
+            242.371,
+            14.8,
+            38.3
+          ]
+        },
+        {
+          "label": "lp_03_n119",
+          "setting": "legal",
+          "values": [
+            357.934,
+            33.13,
+            324.802,
+            25.1,
+            69.2
+          ]
+        },
+        {
+          "label": "lp_04_n207",
+          "setting": "legal",
+          "values": [
+            420.587,
+            58.764,
+            361.821,
+            41.4,
+            118
+          ]
+        },
+        {
+          "label": "lp_05_n319",
+          "setting": "legal",
+          "values": [
+            403.634,
+            52.833,
+            350.8,
+            62.1,
+            178.6
+          ]
+        },
+        {
+          "label": "lp_06_n481",
+          "setting": "legal",
+          "values": [
+            552.821,
+            63.004,
+            489.815,
+            91.6,
+            268.1
+          ]
+        },
+        {
+          "label": "lp_07_n705",
+          "setting": "legal",
+          "values": [
+            567.85,
+            63.484,
+            504.364,
+            132.7,
+            390.4
+          ]
+        },
+        {
+          "label": "lp_08_n1139",
+          "setting": "legal",
+          "values": [
+            610.122,
+            78.776,
+            531.343,
+            212.3,
+            635.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "usage",
+      "title": "LandingAI usage for the full run",
+      "source": "https://github.com/landing-ai/agentic-document-extraction-benchmarks/tree/4a27c107a9aa8b56c9540a681733dec069667bd2/benchmarks/longarray-extract",
+      "locator": "Results, November 23, 2026",
+      "retrieved": "2026-12-17",
+      "condition": "LandingAI priced the full run at one cent per credit. The authors report a duration of one hour and 28 minutes with four documents in parallel.",
+      "columns": [
+        {
+          "name": "Credits",
+          "definition": "Total credits consumed.",
+          "unit": "credits",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Run cost",
+          "definition": "List price for all 45 documents.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per page",
+          "definition": "List price for one page.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Median time",
+          "definition": "Median time per document.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Longest time",
+          "definition": "Longest time for one document.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DPT-3 Pro and Extract",
+          "values": [
+            15083.7,
+            150.84,
+            0.07,
+            358,
+            1467
+          ]
+        }
+      ]
+    }
+  ],
   "longbench-v2": [
     {
       "key": "gemini-decision-2-20261215",
