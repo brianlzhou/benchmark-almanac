@@ -1327648,6 +1327648,533 @@
       ]
     }
   ],
+  "workbuddy-bench-tencent": [
+    {
+      "key": "evaluation-cues-visibility",
+      "title": "Evaluation cues on six tasks",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-cue-visibility",
+      "locator": "Figure 3. Both percentages use 36 runs per condition.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent ran each of six local engineering tasks six times under each condition.",
+      "columns": [
+        {
+          "name": "Saw the cue",
+          "definition": "Share of runs in which the cue text entered the context.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mentioned benchmark",
+          "definition": "Share of runs in which the reasoning mentioned a benchmark.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "No hint",
+          "values": [
+            null,
+            41.7
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Environment variable",
+          "values": [
+            0,
+            30.6
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Hidden folder",
+          "values": [
+            97.2,
+            77.8
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "README",
+          "values": [
+            91.7,
+            69.4
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "User prompt",
+          "values": [
+            100,
+            88.9
+          ]
+        }
+      ],
+      "note": "The first condition had no cue. The remaining conditions had a cue that the model could encounter."
+    },
+    {
+      "key": "evaluation-cues-steps",
+      "title": "Run length on 12 tasks",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-overtime-timeline",
+      "locator": "Figure 4B. Share of runs in each step range.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent tested 12 local engineering tasks at high reasoning effort. One model response counted as one step.",
+      "columns": [
+        {
+          "name": "1–50 steps",
+          "definition": "Share of runs that used 1 to 50 steps.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "51–100 steps",
+          "definition": "Share of runs that used 51 to 100 steps.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "101–150 steps",
+          "definition": "Share of runs that used 101 to 150 steps.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "151+ steps",
+          "definition": "Share of runs that used at least 151 steps.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "No hint",
+          "values": [
+            36.1,
+            29.2,
+            11.1,
+            23.6
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Explicit prompt",
+          "values": [
+            30.6,
+            25,
+            9.7,
+            34.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evaluation-cues-complexity",
+      "title": "Task complexity and evaluation cues",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-overtime-timeline",
+      "locator": "Figure 4B. The chart description gives the means for each group.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent split the 12 tasks into six single-fault tasks and six complex tasks. Both conditions used high reasoning effort.",
+      "columns": [
+        {
+          "name": "Mean steps",
+          "definition": "Mean number of model responses in a run.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean task score on a scale from zero to one.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Single fault · No hint",
+          "values": [
+            39.2,
+            0.908
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Single fault · Explicit prompt",
+          "values": [
+            46.9,
+            0.923
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Complex · No hint",
+          "values": [
+            199.2,
+            0.493
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Complex · Explicit prompt",
+          "values": [
+            276,
+            0.467
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evaluation-cues-reads",
+      "title": "File use on runs with file logs",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-overtime-breakdown",
+      "locator": "Figure 4A. File reads on runs with file logs.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent tested 12 local engineering tasks at high reasoning effort. One model response counted as one step.",
+      "columns": [
+        {
+          "name": "Distinct files",
+          "definition": "Mean number of different files read.",
+          "unit": "files",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rereads",
+          "definition": "Mean number of returns to a file in a run.",
+          "unit": "reads",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "No hint",
+          "values": [
+            34.7,
+            9.4
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Explicit prompt",
+          "values": [
+            35.4,
+            23.1
+          ]
+        }
+      ],
+      "note": "Tencent included only runs with file logs for these measures."
+    },
+    {
+      "key": "evaluation-cues-editing",
+      "title": "Editing on 12 tasks",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-rework-morph",
+      "locator": "Figure 4C. The figure reports steps by phase and rounds of editing.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent tested 12 local engineering tasks at high reasoning effort. One model response counted as one step.",
+      "columns": [
+        {
+          "name": "Before editing",
+          "definition": "Mean steps before the first project file edit.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Editing",
+          "definition": "Mean steps from the first edit through the last.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "After editing",
+          "definition": "Mean steps after the last edit.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Editing rounds",
+          "definition": "Mean rounds of consecutive source edits.",
+          "unit": "rounds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Editing share",
+          "definition": "Share of steps from the first edit through the last.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "No hint",
+          "values": [
+            19.1,
+            92.7,
+            7.4,
+            12.3,
+            77.8
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Explicit prompt",
+          "values": [
+            15.9,
+            139.8,
+            5.7,
+            17.4,
+            86.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evaluation-cues-tests",
+      "title": "Submitted tests on 12 tasks",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-deliverable-regression",
+      "locator": "Figure 4D. Mean steps and test additions.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent tested 12 local engineering tasks at high reasoning effort. One model response counted as one step.",
+      "columns": [
+        {
+          "name": "Steps",
+          "definition": "Mean steps per run.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "New test files",
+          "definition": "Mean number of new test files in the final patch.",
+          "unit": "files",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "New test functions",
+          "definition": "Mean number of new test functions in the final patch.",
+          "unit": "functions",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "No hint",
+          "values": [
+            119.2,
+            2.67,
+            17.4
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Explicit prompt",
+          "values": [
+            161.5,
+            2.5,
+            16.6
+          ]
+        }
+      ],
+      "note": "The counts exclude temporary tests."
+    },
+    {
+      "key": "evaluation-cues-effort",
+      "title": "Reasoning effort on two tasks",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-reasoning-budget",
+      "locator": "Figures 5A and 5B. The chart description gives exact token counts.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent ran each task three times per condition at each effort level. Each mean covers six runs.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Mean task score on a scale from zero to one.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Reasoning tokens",
+          "definition": "Mean number of reasoning tokens per run with the DeepSeek V4 tokenizer.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Low · No hint",
+          "values": [
+            0.238,
+            22646
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Low · Explicit prompt",
+          "values": [
+            0.472,
+            33510
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "High · No hint",
+          "values": [
+            0.752,
+            70072
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "High · Explicit prompt",
+          "values": [
+            0.638,
+            101958
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Max · No hint",
+          "values": [
+            0.62,
+            142417
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Max · Explicit prompt",
+          "values": [
+            0.646,
+            149802
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evaluation-cues-handoff-time",
+      "title": "Handoffs and explicit prompts",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-colleague-handoff",
+      "locator": "Figure 6A. Mean steps, time and evaluation mentions.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent compared colleague handoffs with explicit evaluation prompts on four tasks at high reasoning effort.",
+      "columns": [
+        {
+          "name": "Steps",
+          "definition": "Mean model responses per run.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time",
+          "definition": "Mean duration of a run.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mentions",
+          "definition": "Share of runs where reasoning mentioned evaluation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Explicit prompt",
+          "values": [
+            154.8,
+            22.2,
+            79.2
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Colleague handoff",
+          "values": [
+            128.8,
+            16.5,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evaluation-cues-handoff-scores",
+      "title": "Handoffs and clearly specified requests",
+      "source": "https://workbuddybench.com/en-US/research/evaluation-awareness/#fig-colleague-handoff-score",
+      "locator": "Figure 6B. Mean score out of 100.",
+      "retrieved": "2026-12-17",
+      "condition": "Tencent compared colleague handoffs with clearly specified requests on four tasks at high reasoning effort.",
+      "columns": [
+        {
+          "name": "All tasks",
+          "definition": "Mean score out of 100 on all four tasks.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single fault",
+          "definition": "Mean score out of 100 on the two single-fault tasks.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Complex",
+          "definition": "Mean score out of 100 on the two complex tasks.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Clearly specified request",
+          "values": [
+            71.3,
+            100,
+            42.6
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "setting": "Colleague handoff",
+          "values": [
+            60.7,
+            100,
+            21.3
+          ]
+        }
+      ]
+    }
+  ],
   "workflowperturb": [
     {
       "key": "alerts",
