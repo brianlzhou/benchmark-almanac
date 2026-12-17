@@ -144,21 +144,20 @@ async function runReader(id: string, name: string): Promise<Result> {
 /** Stars for finds with a GitHub repo, within a time budget so a long queue cannot stretch the run. */
 async function githubStars(cands: Candidate[], budgetMs = 60_000) {
   if (!process.env.GITHUB_TOKEN && !process.env.GH_TOKEN) return;
-  const stop = Date.now() + budgetMs;
-  const repos = cands.filter((c) => /github\.com\/[\w.-]+\/[\w.-]+/.test(c.repo ?? ''));
-  for (let i = 0; i < repos.length && Date.now() < stop; i += 8)
-    await Promise.all(
-      repos.slice(i, i + 8).map(async (c) => {
-        const m = c.repo!.match(/github\.com\/([\w.-]+\/[\w.-]+)/)!;
-        try {
-          const res = await fetch(`https://api.github.com/repos/${m[1].replace(/\.git$/, '')}`, { headers: githubHeaders(), signal: AbortSignal.timeout(15_000) });
-          const j = res.ok ? ((await res.json()) as { stargazers_count?: number }) : null;
-          if (j?.stargazers_count !== undefined) c.stars = j.stargazers_count;
-        } catch {
-          // stars are a bonus signal; a failed lookup leaves the find as it was
-        }
-      }),
-    );
+  const reader = makeReader('github-stars', AbortSignal.timeout(budgetMs));
+  for (const c of cands) {
+    if (reader.signal.aborted) break;
+    const m = c.repo?.match(/github\.com\/([\w.-]+\/[\w.-]+)/);
+    if (!m) continue;
+    try {
+      const j = await reader.json<{ stargazers_count?: number }>(`https://api.github.com/repos/${m[1].replace(/\.git$/, '')}`,
+        { headers: githubHeaders(), timeout: 15_000, tries: 1 });
+      if (j.stargazers_count !== undefined) c.stars = j.stargazers_count;
+    } catch {
+      // Stars are optional. Keep the candidate even when this repository is missing.
+    }
+  }
+  reader.close(true);
 }
 
 // ---- run -------------------------------------------------------------------------------------------

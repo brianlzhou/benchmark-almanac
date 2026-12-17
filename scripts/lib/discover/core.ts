@@ -1,5 +1,7 @@
 // Shared parts of the discovery job: the run window, the names already cataloged, Stage A and Stage B,
 // the review store, and the reader handle that each source runs with.
+import { setTimeout as sleep } from 'node:timers/promises';
+import { githubRequest } from './github.ts';
 import { spaceLookup } from '../../../src/lib/hf-spaces.ts';
 import { pausedURL } from '../../../src/lib/source-pauses.ts';
 import { existsSync } from 'node:fs';
@@ -483,24 +485,26 @@ export function makeReader(id: string, signal: AbortSignal) {
 
   async function request(url: string, o: FetchOptions = {}): Promise<Response> {
     if (pausedURL(url)) throw new Error('Automated reads paused pending permission');
+    const github = new URL(url).origin === 'https://api.github.com';
     let last: unknown;
     for (let i = 0; i < (o.tries ?? 2); i++) {
       if (signal.aborted) break;
       try {
-        const res = await fetch(url, {
+        const send = () => fetch(url, {
           method: o.method,
           redirect: o.redirect,
           body: o.body,
           headers: { 'user-agent': UA, ...(o.headers ?? {}) },
           signal: AbortSignal.any([signal, AbortSignal.timeout(o.timeout ?? 45_000)]),
         });
+        const res = await (github ? githubRequest(send, signal, message => tally.notes.push(message)) : send());
         if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status} from ${url}`);
         if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} from ${url}`), { fatal: true });
         return res;
       } catch (e) {
         last = e;
         if ((e as { fatal?: boolean }).fatal || signal.aborted) break;
-        await new Promise((r) => setTimeout(r, (o.wait ?? 1500) * (i + 1)));
+        if (i + 1 < (o.tries ?? 2)) await sleep((o.wait ?? 1500) * (i + 1), undefined, { signal });
       }
     }
     throw last ?? new Error(`stopped before ${url}`);

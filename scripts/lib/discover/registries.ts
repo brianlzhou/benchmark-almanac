@@ -39,12 +39,12 @@ export async function inspectEvals(r: Reader) {
   const REPO = 'https://api.github.com/repos/UKGovernmentBEIS/inspect_evals';
   const gh = { headers: githubHeaders() };
   const [regList, srcList] = await Promise.all([
-    r.json<Entry[]>(`${REPO}/contents/register`, gh).catch(() => [] as Entry[]),
-    r.json<Entry[]>(`${REPO}/contents/src/inspect_evals`, gh).catch(() => [] as Entry[]),
+    r.json<Entry[]>(`${REPO}/contents/register`, gh),
+    r.json<Entry[]>(`${REPO}/contents/src/inspect_evals`, gh),
   ]);
   const regDirs = regList.filter((e) => e.type === 'dir' && !DIR_HELPERS.test(e.name)).map((e) => e.name);
   const srcDirs = srcList.filter((e) => e.type === 'dir' && !DIR_HELPERS.test(e.name)).map((e) => e.name);
-  if (!regDirs.length && !srcDirs.length) throw new Error('inspect_evals returned no directories');
+  if (!regDirs.length || !srcDirs.length) throw new Error('inspect_evals returned an empty task directory');
   r.read(new Set([...regDirs, ...srcDirs]).size);
   const regAdded = regDirs.length ? await r.fresh('inspect', regDirs) : [];
   const srcAdded = srcDirs.length ? await r.fresh('inspectSrc', srcDirs, () => githubDirsBefore(r, REPO, 'src/inspect_evals')) : [];
@@ -227,26 +227,33 @@ const VLM_HELPERS = /^(__init__|utils?|.*_base|image_\w+|video_\w+|text_\w+|.*_c
 export async function vlmevalkit(r: Reader) {
   type F = { name: string; type: string };
   const gh = { headers: githubHeaders() };
-  const list = (await r.json<F[]>(`${VLM}/contents/vlmeval/dataset`, gh)).map((f) => f.name).filter((n) => !VLM_HELPERS.test(n));
+  const entries = await r.json<F[]>(`${VLM}/contents/vlmeval/dataset`, gh);
+  const list = entries.map((f) => f.name).filter((n) => !VLM_HELPERS.test(n));
+  if (!list.length) throw new Error('VLMEvalKit returned no datasets');
   r.read(list.length);
   const added = await r.fresh('vlmevalkit', list, async () => {
     const [base] = await r.json<{ sha: string }[]>(`${VLM}/commits?path=vlmeval/dataset&until=${FROM}T00:00:00Z&per_page=1`, gh);
     return (await r.json<F[]>(`${VLM}/contents/vlmeval/dataset?ref=${base.sha}`, gh)).map((f) => f.name);
   });
+  // Keep the request budget without marking the unprocessed tail as seen.
+  const deferred = new Set(added.slice(20));
   for (const file of added.slice(0, 20)) {
     let nm = humanize(file.replace(/\.py$/, ''));
     if (file.endsWith('.py')) {
       // the module's DATASET_URL keys are the names VLMEvalKit runs it under; the shortest is the base set
-      const src = await r.text(`${VLM}/contents/vlmeval/dataset/${file}`, { headers: { ...githubHeaders(), accept: 'application/vnd.github.raw' } }).catch(() => '');
+      const src = await r.text(`${VLM}/contents/vlmeval/dataset/${encodeURIComponent(file)}`, { headers: { ...githubHeaders(), accept: 'application/vnd.github.raw' } });
+      if (!src.trim()) throw new Error('Empty VLMEvalKit module ' + file);
       const block = src.match(/DATASET_URL\s*=\s*\{([\s\S]*?)\}/)?.[1] ?? '';
       const keys = [...block.matchAll(/["']([\w.+-]{3,40})["']\s*:/g)].map((m) => m[1]).sort((a, b) => a.length - b.length);
       const cls = src.match(/^class (\w+)\(/m)?.[1];
       nm = keys[0] ?? cls ?? nm;
     }
-    const url = `https://github.com/open-compass/VLMEvalKit/blob/main/vlmeval/dataset/${file}`;
+    const kind = entries.find(e => e.name === file)?.type === 'dir' ? 'tree' : 'blob';
+    const url = `https://github.com/open-compass/VLMEvalKit/${kind}/main/vlmeval/dataset/${encodeURIComponent(file)}`;
     r.add({ key: key(nm), name: nm, title: `${nm} in VLMEvalKit`, url, stageA: 5, general: true }, { registry: { source: 'VLMEvalKit', url } });
   }
-  r.remember('vlmevalkit', list);
+  if (deferred.size) r.note(`deferred ${deferred.size} VLMEvalKit additions to the next scan`);
+  r.remember('vlmevalkit', list.filter((file) => !deferred.has(file)));
 }
 
 // awesome-ai-leaderboard (SAIL Research) and Awesome-CUA, read through the GitHub API.
@@ -611,15 +618,18 @@ export async function lighteval(r: Reader) {
   const REPO = 'https://api.github.com/repos/huggingface/lighteval';
   const gh = { headers: githubHeaders() };
   const [mainList, multiList] = await Promise.all([
-    r.json<Entry[]>(`${REPO}/contents/src/lighteval/tasks/tasks`, gh).catch(() => [] as Entry[]),
-    r.json<Entry[]>(`${REPO}/contents/src/lighteval/tasks/multilingual/tasks`, gh).catch(() => [] as Entry[]),
+    r.json<Entry[]>(`${REPO}/contents/src/lighteval/tasks/tasks`, gh),
+    r.json<Entry[]>(`${REPO}/contents/src/lighteval/tasks/multilingual/tasks`, gh),
   ]);
   const filter = (list: Entry[], prefix: string) =>
     list
       .filter((e) => (e.type === 'dir' || (e.type === 'file' && e.name.endsWith('.py'))) && !DIR_HELPERS.test(e.name.replace(/\.py$/, '')))
       .map((e) => `${prefix}/${e.name}`);
-  const items = [...filter(mainList, 'src/lighteval/tasks/tasks'), ...filter(multiList, 'src/lighteval/tasks/multilingual/tasks')];
-  if (!items.length) throw new Error('lighteval returned no task entries');
+  // The two directories share one baseline. Losing either makes old tasks look newly added on recovery.
+  const main = filter(mainList, 'src/lighteval/tasks/tasks');
+  const multi = filter(multiList, 'src/lighteval/tasks/multilingual/tasks');
+  if (!main.length || !multi.length) throw new Error('lighteval returned an empty task directory');
+  const items = [...main, ...multi];
   r.read(items.length);
   for (const rel of await r.fresh('lighteval', items)) {
     const raw = rel.split('/').pop()!;
@@ -663,7 +673,10 @@ export function parseEuroEvalConfig(py: string): EuroEvalDataset[] {
     const id = blk.match(/\bname\s*=\s*["']([^"']+)["']/)?.[1]?.trim();
     if (!id) continue;
     const pretty = blk.match(/\bpretty_name\s*=\s*["']([^"']+)["']/)?.[1]?.trim() ?? id;
-    const hfId = blk.match(/\bhuggingface_id\s*=\s*["']([^"']+)["']/)?.[1]?.trim();
+    // Current configs use source, which can also be a URL or a local loader.
+    const ref = blk.match(/\bhuggingface_id\s*=\s*["']([^"']+)["']/)?.[1] ??
+      blk.match(/\bsource\s*=\s*["']([^"']+)["']/)?.[1];
+    const hfId = ref && /^[\w-][\w.-]*\/[\w-][\w.-]*$/.test(ref) ? ref : undefined;
     out.push({ id, name: pretty, hfId });
   }
   return out;
@@ -672,12 +685,19 @@ export async function euroeval(r: Reader) {
   type Entry = { name: string; type: string; download_url?: string };
   const gh = { headers: githubHeaders() };
   const list = await r.json<Entry[]>('https://api.github.com/repos/EuroEval/EuroEval/contents/src/euroeval/dataset_configs', gh);
-  const files = list.filter((e) => e.type === 'file' && e.name.endsWith('.py') && !e.name.startsWith('_') && e.download_url);
+  const files = list.filter((e) => e.type === 'file' && e.name.endsWith('.py') && !e.name.startsWith('_'));
+  if (!files.length || files.some(f => !f.download_url)) throw new Error('Incomplete EuroEval config listing');
   const parsed: EuroEvalDataset[] = [];
   for (let i = 0; i < files.length; i += 6) {
-    const texts = await Promise.all(files.slice(i, i + 6).map((f) => r.text(f.download_url!, { timeout: 20_000 }).catch(() => '')));
-    for (const t of texts) parsed.push(...parseEuroEvalConfig(t));
+    const texts = await Promise.all(files.slice(i, i + 6).map((f) => r.text(f.download_url!, { timeout: 20_000 })));
+    for (const t of texts) {
+      if (!t.trim()) throw new Error('Empty EuroEval configuration');
+      const entries = parseEuroEvalConfig(t);
+      if (!entries.length && t.includes('DatasetConfig(')) throw new Error('Unrecognized EuroEval configuration');
+      parsed.push(...entries);
+    }
   }
+  if (!parsed.length) throw new Error('EuroEval returned no datasets');
   const byId = new Map(parsed.map((d) => [d.id, d]));
   const ids = [...byId.keys()];
   r.read(ids.length);
@@ -736,13 +756,41 @@ const AWESOME_BENCH_REPOS = [
   { repo: 'zhangxjohn/LLM-Agent-Benchmark-List', label: 'LLM-Agent-Benchmark-List' },
 ];
 const GENERIC_LINK_TEXT = /^(?:paper|code|github|repo|dataset|leaderboard|website|homepage|link|arxiv|pdf|hf|huggingface|here|blog|demo|docs?|project)$/i;
-export function parseAwesomeBenchmarkLinks(md: string): { name: string; url: string }[] {
-  const out: { name: string; url: string }[] = [];
+interface BenchmarkLink {
+  name: string;
+  url: string;
+  site?: string;
+  repo?: string;
+}
+
+// One list uses markdown links. The other has a bold name, a description and
+// indented links. Keep the paper, project and code together as one candidate.
+export function parseAwesomeBenchmarkLinks(md: string): BenchmarkLink[] {
+  const out: BenchmarkLink[] = [];
   const seenUrls = new Set<string>();
+  function allowedLink(url: string) {
+    if (!URL.canParse(url)) return false;
+    const { protocol, username, password, hostname } = new URL(url);
+    return (protocol === 'https:' || protocol === 'http:') && !username && !password &&
+      !/(?:^|\.)(?:artificialanalysis\.ai|img\.shields\.io|x\.com|twitter\.com)$/i.test(hostname.replace(/\.+$/, ''));
+  }
+  for (const m of md.matchAll(/^-\s+\*\*([^*\n]{2,100})\*\*\s+-\s+[^\n]*\n((?:[ \t]+-[^\n]*(?:\n|$))+)/gm)) {
+    const name = m[1].trim();
+    const fields = new Map<string, string>();
+    for (const [, kind, url] of m[2].matchAll(/^[ \t]+- (Paper|Code|Website|Leaderboard|Dataset):\s+(https?:\/\/\S+)/gm)) {
+      if (allowedLink(url)) fields.set(kind, url);
+    }
+    const site = fields.get('Leaderboard') ?? fields.get('Website');
+    const repo = githubRepo(fields.get('Code') ?? '');
+    const url = fields.get('Paper') ?? site ?? fields.get('Code') ?? fields.get('Dataset');
+    if (!url || key(name).length < 3) continue;
+    for (const link of fields.values()) seenUrls.add(link);
+    out.push({ name, url, ...(site && site !== url ? { site } : {}), ...(repo ? { repo } : {}) });
+  }
   for (const m of md.matchAll(/\[([^\]\n]{3,60})\]\((https?:\/\/[^)\s]+)\)/g)) {
     const name = m[1].replace(/[*_`]+/g, '').trim();
     const url = m[2].trim();
-    if (GENERIC_LINK_TEXT.test(name) || /artificialanalysis\.ai|img\.shields\.io|x\.com|twitter\.com/i.test(url)) continue;
+    if (GENERIC_LINK_TEXT.test(name) || !allowedLink(url)) continue;
     if (seenUrls.has(url) || key(name).length < 3) continue;
     if (!(names(name).length || /\b(bench|eval|arena|exam|gym|leaderboard)\b/i.test(name) || /arxiv\.org|github\.com|huggingface\.co/.test(url))) continue;
     seenUrls.add(url);
@@ -752,10 +800,15 @@ export function parseAwesomeBenchmarkLinks(md: string): { name: string; url: str
 }
 export async function awesomeAiBenchmarks(r: Reader) {
   const raw = { headers: { ...githubHeaders(), accept: 'application/vnd.github.raw' } };
-  const all: { id: string; name: string; url: string; label: string }[] = [];
+  const all: (BenchmarkLink & { id: string; label: string })[] = [];
   for (const spec of AWESOME_BENCH_REPOS) {
-    const md = await r.text(`https://api.github.com/repos/${spec.repo}/readme`, raw).catch(() => '');
-    for (const row of parseAwesomeBenchmarkLinks(md)) all.push({ id: `${spec.repo}:${row.url}`, name: row.name, url: row.url, label: spec.label });
+    const md = await r.text(`https://api.github.com/repos/${spec.repo}/readme`, raw);
+    const links = parseAwesomeBenchmarkLinks(md);
+    if (!links.length) throw new Error('No benchmark links in ' + spec.repo);
+    for (const row of links) {
+      const ref = spec.repo === 'panilya/awesome-ai-benchmarks' ? key(row.name) : row.url;
+      all.push({ ...row, id: `${spec.repo}:${ref}`, label: spec.label });
+    }
   }
   r.read(all.length);
   const byId = new Map(all.map((x) => [x.id, x]));
@@ -763,7 +816,7 @@ export async function awesomeAiBenchmarks(r: Reader) {
   for (const id of await r.fresh('awesomeAiBenchmarks', ids)) {
     const x = byId.get(id)!;
     r.add(
-      { key: arxivId(x.url) ?? key(x.name), name: x.name, title: x.name, url: x.url, arxiv: arxivId(x.url), repo: githubRepo(x.url), stageA: 5, general: true, niche: NICHE.test(x.name) },
+      { key: arxivId(x.url) ?? key(x.name), name: x.name, title: x.name, url: x.url, arxiv: arxivId(x.url), repo: x.repo ?? githubRepo(x.url), site: x.site, stageA: 5, general: true, niche: NICHE.test(x.name) },
       { feed: x.label },
     );
   }
