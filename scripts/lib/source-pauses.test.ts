@@ -10,6 +10,7 @@ import robocolosseum from '../leaderboards/robocolosseum.ts';
 import discriminators from '../leaderboards/nist-genai-2024-t2t-discriminators.ts';
 import generators from '../leaderboards/nist-genai-2024-t2t-generators.ts';
 import higgsfield from '../leaderboards/higgsfield-arena.ts';
+import realDocBench from '../leaderboards/realdocbench.ts';
 import ocrArena from '../leaderboards/ocr-arena.ts';
 import mana from '../leaderboards/mana-rp-bench.ts';
 import dude from '../leaderboards/dude.ts';
@@ -52,6 +53,21 @@ test('Raycaster pauses imports and discovery without blocking independent datase
     'https://huggingface.co/datasets/raycasterai/biopharma-bench']) assert.ok(!pausedURL(url), url);
   await assert.rejects(biopharma.fetch(), /paused/);
   await assert.rejects(reader.text('https://www.raycaster.ai/benchmarks/plantoperations-bench'), /paused/);
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('Extend pauses website reads while independent dataset and code hosts remain available', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  assert.ok(pausedBoard(realDocBench));
+  assert.ok(pausedURL(realDocBench.feed));
+  assert.ok(pausedURL('https://WWW.Extend.ai.:443/resources/long-array-extraction-benchmark'));
+  assert.ok(pausedURL('https://extend.ai/resources/long-array-extract'));
+  for (const url of ['https://notextend.ai/', 'https://www.extend.ai.example.org/', 'https://example.org/extend.ai',
+    'https://huggingface.co/datasets/Extend-AI/LongArray-Extract', 'https://github.com/extend-hq/realdoc-bench'])
+    assert.ok(!pausedURL(url), url);
+  await assert.rejects(realDocBench.fetch(), /paused/);
+  await assert.rejects(reader.text('https://www.extend.ai/resources/long-array-extraction-benchmark'), /paused/);
   assert.equal(net.mock.callCount(), 0);
 });
 
