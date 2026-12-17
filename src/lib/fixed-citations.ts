@@ -170,7 +170,6 @@ export const reportSources = new Map<string, string>([
   ['internal-finance-modeling-moonshot', 'https://www.kimi.com/en/blog/kimi-k3-1-pro'],
   ['internal-financial-research-moonshot', 'https://www.kimi.com/en/blog/kimi-k3-1-pro'],
   ['internal-research-debugging-openai', 'https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf#page=31'],
-  ['intervene', 'https://huggingface.co/datasets/moneyzz432/intervene-bench'],
   ['investment-banking-modeling-openai', 'https://openai.com/index/introducing-chatgpt-agent/'],
   ['issue-triage-anthropic', 'https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#set-budgets-and-output-caps'],
   ['ivista-voice-interaction-2023-revised', 'https://www.autoindex.org.cn/indexmarkzn/indexMark.html?year=2025'],
