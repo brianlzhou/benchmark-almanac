@@ -35,7 +35,7 @@ test('Rapidata returns the complete active fit including negative Elo, without c
   const { queries, page } = fixture();
   const rows = identityRows(queries, page);
   assert.equal(rows.length, 27);
-  assert.deepEqual(rows.at(-1), { model: 'Editor 26', submitter: 'Studio', score: -16, low: -18, high: -14,
+  assert.deepEqual(rows.at(-1), { model: 'Seedream 5.0 Lite', submitter: 'Studio', score: -16, low: -18, high: -14,
     metrics: { responses: 4, winRate: 50, responseCount: 20, pricePerImage: 0.03 } });
 });
 
@@ -66,4 +66,27 @@ test('Rapidata rejects wrong editions, mixed fits, incomplete results and displa
     edit(f);
     assert.throws(() => identityRows(f.queries, f.page), /Rapidata/);
   }
+});
+
+test('Rapidata omits the reviewed zero-response registration only while it is unranked', () => {
+  function read(change = {}, changePage = false) {
+    const f = fixture();
+    const pending = {
+      ...f.items[0], id: 'par_1dwVigBQM28jYr', name: 'Muse Image 2', lab: 'Meta',
+      score: null, wins: 0, totalMatches: 0, responseCount: 0, confidenceInterval: '$undefined',
+      cost: { unit: 'UsdPerImage', amountUsd: 0.01 }, ...change,
+    };
+    Object.assign(f.state.data, { total: 28, pageSize: 28, items: [...f.items, pending] });
+    return identityRows(f.queries, changePage ? f.page.replace('Show all 27', 'Show all 28') : f.page);
+  }
+  assert.deepEqual(read(), identityRows(fixture().queries, fixture().page));
+  for (const change of [{ id: 'other' }, { name: 'Muse Image' }, { lab: 'Other' }, { score: 0 }, { wins: 1 },
+    { totalMatches: 1 }, { responseCount: 5 }, { confidenceInterval: null }, { isCandidate: true },
+    { status: 'Training' }, { cost: { unit: 'UsdPerImage', amountUsd: 0.02 } }]) {
+    assert.throws(() => read(change), /Rapidata/);
+  }
+  assert.throws(() => read({}, true), /visible standings/);
+  const f = fixture();
+  f.items[26].id = 'replacement';
+  assert.throws(() => identityRows(f.queries, f.page), /missing historical/);
 });
