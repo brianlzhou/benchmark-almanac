@@ -9815,7 +9815,7 @@
     "org": "Prana Labs and University of California, Berkeley",
     "released": "2026-11",
     "links": {
-      "paper": "https://raw.githubusercontent.com/PranaLabs/3DSceneBench/main/paper/3DSceneBench.pdf",
+      "paper": "https://arxiv.org/abs/2612.25847",
       "repo": "https://github.com/PranaLabs/3DSceneBench",
       "site": "https://pranalabs.github.io/3DSceneBench/",
       "dataset": "https://hub.harborframework.com/datasets/pranalabs-ai-team/3dscenebench-mini",
@@ -9830,7 +9830,11 @@
       "https://github.com/PranaLabs/3DSceneBench",
       "https://pranalabs.github.io/3DSceneBench/",
       "https://hub.harborframework.com/datasets/pranalabs-ai-team/3dscenebench-mini",
-      "https://pranalabs.github.io/3DSceneBench/#leaderboard"
+      "https://pranalabs.github.io/3DSceneBench/#leaderboard",
+      "https://raw.githubusercontent.com/PranaLabs/3DSceneBench/main/paper/3DSceneBench.pdf",
+      "https://arxiv.org/abs/2612.25847",
+      "https://arxiv.org/html/2612.25847v1",
+      "https://arxiv.org/html/2612.25847v1#S3.T2"
     ],
     "added": "2026-11-15",
     "envId": "mujoco",
@@ -122803,6 +122807,34 @@
     "added": "2026-11-19"
   },
   {
+    "id": "extremeoceanbench",
+    "name": "ExtremeOceanBench",
+    "category": "forecasting",
+    "subcategory": "forecasting-events",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Ocean forecasts must capture rare events such as marine heat waves, cold spells and fast-moving eddies. The benchmark checks forecasts over ten days.",
+    "org": "Nanyang Technological University, Beijing University of Posts and Telecommunications, Shanghai Artificial Intelligence Laboratory and Second Institute of Oceanography",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26048",
+      "repo": "https://github.com/ziyuejiang80/ExtremeOceanBench"
+    },
+    "access": "unknown",
+    "note": "The authors report separate measures by event type and lead day. The public code covers a regional marine heat wave workflow.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.26048",
+      "https://arxiv.org/html/2612.26048v1",
+      "https://github.com/ziyuejiang80/ExtremeOceanBench",
+      "https://arxiv.org/html/2612.26048v1#A5.T7",
+      "https://arxiv.org/html/2612.26048v1#A5.T8",
+      "https://arxiv.org/html/2612.26048v1#A5.T9"
+    ],
+    "added": "2026-12-17"
+  },
+  {
     "id": "extremewhenbench",
     "name": "ExtremeWhenBench",
     "category": "audio-video",
@@ -189066,6 +189098,33 @@
     "gymScope": "built-on"
   },
   {
+    "id": "libero-belt",
+    "name": "LIBERO-Belt",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robots pick objects from a conveyor belt or put them in moving containers. They must adapt to different speeds and repeat actions as new objects arrive.",
+    "org": "LG AI Research",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25945"
+    },
+    "access": "unknown",
+    "note": "The evaluation accounts for each model’s measured inference time. The authors report picking and placing separately across the simulated conditions.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.25945",
+      "https://arxiv.org/html/2612.25945v1",
+      "https://arxiv.org/html/2612.25945v1#S4.T2",
+      "https://arxiv.org/html/2612.25945v1#A2.T1"
+    ],
+    "added": "2026-12-17",
+    "envId": "libero",
+    "gymScope": "built-on"
+  },
+  {
     "id": "libero-max",
     "name": "LIBERO-MAX",
     "aliases": [
@@ -189692,6 +189751,34 @@
       "https://arxiv.org/abs/2601.13880"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "lifearcbench",
+    "name": "LifeArcBench",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Personal agents handle 600 everyday requests in Chinese. They must use earlier conversations, follow permission limits and decide when to act.",
+    "org": "Ant Group",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26010"
+    },
+    "access": "unknown",
+    "note": "Deterministic checks enforce hard constraints. A model grades the remaining decisions. The primary result covers all 600 episodes, including 200 held out from judge training.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.26010",
+      "https://arxiv.org/html/2612.26010v1",
+      "https://arxiv.org/html/2612.26010v1#S4.T2",
+      "https://arxiv.org/html/2612.26010v1#A3.T10"
+    ],
+    "added": "2026-12-17",
+    "metric": "Task success rate",
+    "unit": "%",
+    "better": "higher"
   },
   {
     "id": "lifebench-length",
@@ -283022,6 +283109,31 @@
     "added": "2026-12-07"
   },
   {
+    "id": "quorum",
+    "name": "Quorum",
+    "category": "audio-video",
+    "subcategory": "video-captioning",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models divide first-person videos into events and write captions. Ten annotators independently describe each clip at each evaluated level.",
+    "org": "XDOF.AI Research",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25726"
+    },
+    "access": "unknown",
+    "note": "The authors score goals on 25 hours of video and hand actions on a 10.5-hour subset. Caption agreement and boundary agreement have separate scores.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.25726",
+      "https://arxiv.org/html/2612.25726v1",
+      "https://arxiv.org/html/2612.25726v1#A11.T28",
+      "https://arxiv.org/html/2612.25726v1#A11.T29"
+    ],
+    "added": "2026-12-17"
+  },
+  {
     "id": "quran-qa-2023-passage-retrieval",
     "name": "Qur’an QA 2023 Passage Retrieval",
     "aliases": [
@@ -296539,6 +296651,51 @@
     "added": "2026-11-01"
   },
   {
+    "id": "roborookie",
+    "name": "RoboRookie",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A robot searches five simulated scenes with two arms. It must find the hidden targets and decide when to stop, including when none are present.",
+    "org": "Shanghai Jiao Tong University, University of Hong Kong, Chinese University of Hong Kong in Shenzhen, East China University of Science and Technology and Boden AI",
+    "released": "2026-12-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26252",
+      "repo": "https://github.com/Elvin-yk/RoboRookie",
+      "dataset": "https://huggingface.co/datasets/Elvinky/RoboRookie-Assets",
+      "leaderboard": "https://github.com/Elvin-yk/RoboRookie#leaderboard"
+    },
+    "access": "public",
+    "note": "The standard evaluation uses three RGB cameras. Each model runs 60 episodes across 20 seeds. Two diagnostic tracks add depth tools or privileged state.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.26252",
+      "https://arxiv.org/html/2612.26252v1",
+      "https://github.com/Elvin-yk/RoboRookie",
+      "https://huggingface.co/datasets/Elvinky/RoboRookie-Assets",
+      "https://github.com/Elvin-yk/RoboRookie#leaderboard",
+      "https://github.com/Elvin-yk/RoboRookie/blob/main/README.md#L33-L37",
+      "https://arxiv.org/html/2612.26252v1#S5.T3",
+      "https://arxiv.org/html/2612.26252v1#S5.T4"
+    ],
+    "added": "2026-12-17",
+    "metric": "Standard RGB success rate",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "time-weighted",
+        "name": "Time-weighted success rate",
+        "kind": "metric",
+        "unit": "score"
+      }
+    ],
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
+  },
+  {
     "id": "roborsibench",
     "name": "RoboRSIBench",
     "category": "robotics-embodied",
@@ -299835,6 +299992,58 @@
       "https://arxiv.org/abs/2401.12915",
       "https://arxiv.org/abs/2404.14219v4"
     ]
+  },
+  {
+    "id": "ruabench",
+    "name": "RUABench",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robots manipulate moving objects in simulation under four timing modes. The benchmark tests 73 configurations across four robot designs.",
+    "org": "RUABench Team",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25287",
+      "repo": "https://github.com/RLinf/RUABench",
+      "site": "https://ruabench.github.io/",
+      "leaderboard": "https://ruabench.github.io/leaderboard/",
+      "dataset": "https://huggingface.co/datasets/RLinf/RUABench"
+    },
+    "access": "public",
+    "note": "The authors average subtask scores across the four timing modes. They also report success rates and progress during online operation. Some policies cover only certain robots.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.25287",
+      "https://arxiv.org/html/2612.25287v1",
+      "https://github.com/RLinf/RUABench",
+      "https://ruabench.github.io/",
+      "https://ruabench.github.io/leaderboard/",
+      "https://huggingface.co/datasets/RLinf/RUABench",
+      "https://arxiv.org/html/2612.25287v1#S5.T2",
+      "https://arxiv.org/html/2612.25287v1#A4.T17",
+      "https://ruabench.github.io/docs/"
+    ],
+    "added": "2026-12-17",
+    "metric": "Mean subtask score",
+    "unit": "score",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "success-rate",
+        "name": "Success rate",
+        "kind": "metric",
+        "unit": "%"
+      },
+      {
+        "id": "any-time-progress",
+        "name": "Any-time progress",
+        "kind": "metric"
+      }
+    ],
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "ruasd",
@@ -339817,6 +340026,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "tabular-gauge-benchmark",
+    "name": "Tabular-Gauge-Benchmark",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Tabular models predict binary outcomes from different amounts of labeled data. The study compares accuracy, calibration and computing costs.",
+    "org": "American Express, BITS Pilani and Miracle Educational Society Group of Institutions",
+    "released": "2026-11-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25964",
+      "repo": "https://github.com/Siri1702/Tabular-Gauge-Benchmark"
+    },
+    "access": "public",
+    "note": "Stage I compares six models across 15 datasets. Stage II varies training size on a smaller collection. Each stage reports its own measures.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.25964",
+      "https://arxiv.org/pdf/2612.25964v1",
+      "https://github.com/Siri1702/Tabular-Gauge-Benchmark"
+    ],
+    "added": "2026-12-17",
+    "aliases": [
+      "Tabular-Gauge"
+    ]
+  },
+  {
     "id": "tabverse",
     "name": "TABVERSE",
     "category": "multimodal-vision",
@@ -378867,6 +379104,46 @@
     "added": "2026-12-10",
     "envId": "libero",
     "gymScope": "built-on"
+  },
+  {
+    "id": "watchyourstep",
+    "name": "WatchYourSTEP",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents design 20 mechanical assemblies in Python with build123d. A validator tests motion, fit and manufacturability without a reference design.",
+    "org": "Technical University of Munich",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26367",
+      "site": "https://maxileutschafft.github.io/WatchYourStep/",
+      "leaderboard": "https://maxileutschafft.github.io/WatchYourStep/#leaderboard"
+    },
+    "access": "unknown",
+    "note": "The authors report the percentage of applicable checks passed per run. A fully valid assembly passes every applicable check. The plan log setting has fewer trials.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.26367",
+      "https://arxiv.org/html/2612.26367v1",
+      "https://maxileutschafft.github.io/WatchYourStep/",
+      "https://maxileutschafft.github.io/WatchYourStep/#leaderboard",
+      "https://maxileutschafft.github.io/WatchYourStep/static/data/paper_results.json",
+      "https://arxiv.org/html/2612.26367v1#S4.T4",
+      "https://arxiv.org/html/2612.26367v1#A5.T10"
+    ],
+    "added": "2026-12-17",
+    "metric": "Mean checks passed per run",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "fully-valid",
+        "name": "Fully valid runs",
+        "kind": "metric"
+      }
+    ]
   },
   {
     "id": "waterfallbench",
