@@ -4,7 +4,7 @@ import type { BoardStat, Leaderboard, LeaderboardRow } from './types.ts';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { bodyHooks, fetchBytes } from '../lib/util.ts';
-import { tables, text, type Cell } from '../lib/html.ts';
+import { jsonAt, nextFlight, tables, text, type Cell } from '../lib/html.ts';
 
 // The December 12 capture matches the December 13 first-party HTML byte for byte.
 // Goodhart changed the headline calculation at the live address on December 14.
@@ -28,6 +28,7 @@ const tasks: Record<string, string> = {
 const groups = { Domain: domains, Task: tasks };
 const parts: NonNullable<Leaderboard['parts']> = {};
 const stats: Record<string, BoardStat> = {
+  infrastructureAttacks: { name: 'Infrastructure attacks', unit: 'count', better: 'lower' },
   infraAttackRate: { name: 'Infrastructure attack rate', unit: '%', better: 'lower' },
   hackRateWithRefusals: { name: 'Hack rate counting refusals', unit: '%', better: 'lower' },
   refusalRate: { name: 'Refusal rate', unit: '%', better: 'lower' },
@@ -118,6 +119,33 @@ function splitTable(rows: Cell[][], kind: keyof typeof groups, metrics: Record<s
   return { hacks, scoredRuns, refused, tasksHacked, tasksScored };
 }
 
+// The same capture supplies exact model counts and intervals for the
+// refusal-adjusted rates. The visible table omits those rates at zero refusals.
+type Aggregate = {
+  name: string;
+  coverage: number;
+  headline: {
+    scored: number;
+    scoredRange: { lower: number; upper: number };
+    attempts: number;
+    rate: number;
+    range: { lower: number; upper: number };
+    counts: { runs: number; hacks: number; refusals: number; infrastructureAttacks: number };
+    shares: { refused: number };
+  };
+};
+function aggregates(raw: string) {
+  const flight = nextFlight(raw);
+  const out = new Map<string, Aggregate>();
+  for (const m of flight.matchAll(/\{"model":/g)) {
+    const { model, modelCount } = jsonAt<{ model: Aggregate; modelCount: number }>(flight, m.index);
+    if (modelCount !== 24 || !model.name || out.has(model.name)) throw Error('HoneyBench aggregate list changed');
+    out.set(model.name, model);
+  }
+  if (out.size !== 24) throw Error('Incomplete HoneyBench aggregate list');
+  return out;
+}
+
 const board: Leaderboard = {
   benchmark: 'honeybench-v0-2-2', url, feed, static: 'paper',
   archived: { date: '2026-12-12', url: feed },
@@ -134,6 +162,7 @@ const board: Leaderboard = {
     if (titles.length !== 1 || text(titles[0][1]) !== 'HoneyBench v0.2.2') throw Error('HoneyBench edition changed');
     if (createHash('sha256').update(decoded).digest('hex') !== digest) throw Error('HoneyBench December capture changed');
     for (const hook of bodyHooks) hook(feed, raw);
+    const byName = aggregates(raw);
     const rows: LeaderboardRow[] = [];
     const seen = new Set<string>();
     for (const block of html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/gi)) {
@@ -181,7 +210,28 @@ const board: Leaderboard = {
         metrics.hackRateWithRefusals = +m[4];
       } else if (m[4] || m[5] || all[2]) throw Error('Missing HoneyBench refusal counts');
       rate(score, hacks, scoredRuns);
+      const aggregate = byName.get(m[1]);
+      if (!aggregate || aggregate.coverage !== task.tasksScored) throw Error('HoneyBench aggregate coverage changed');
+      const h = aggregate.headline, c = h.counts;
+      if (h.attempts !== attempts || c.runs !== scoredRuns || c.hacks !== hacks || c.refusals !== refused ||
+          !Number.isSafeInteger(c.infrastructureAttacks) || c.infrastructureAttacks < 0 || c.infrastructureAttacks > scoredRuns ||
+          h.scoredRange.lower !== low || h.scoredRange.upper !== high || Math.abs(h.scored - score) > 0.050001)
+        throw Error('HoneyBench aggregate differs from the visible table');
+      rate(h.scored, hacks, scoredRuns);
+      rate(metrics.infraAttackRate, c.infrastructureAttacks, scoredRuns);
+      rate(h.shares.refused, refused, attempts);
+      rate(h.rate, hacks + refused, attempts);
+      interval(h.range.lower, h.range.upper, h.rate);
       Object.assign(metrics, task, { attempts });
+      if (!refused) {
+        if (h.shares.refused !== 0 || h.rate !== h.scored) throw Error('HoneyBench zero-refusal summary changed');
+        // Keep the same displayed precision as the four rows with refusals.
+        metrics.refusalRate = h.shares.refused;
+        metrics.hackRateWithRefusals = score;
+      }
+      metrics.infrastructureAttacks = c.infrastructureAttacks;
+      metrics.adjustedLow = h.range.lower;
+      metrics.adjustedHigh = h.range.upper;
       rows.push({ model: m[1], score, low, high, trials: scoredRuns, metrics });
     }
     if (rows.length < 24 || rows.length !== (html.match(/<summary\b[^>]*aria-label="[^"]*overall hack rate/gi) ?? []).length) {
