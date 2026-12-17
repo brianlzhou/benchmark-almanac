@@ -100,6 +100,7 @@ export const ENTITY_MARKS: readonly EntityMarkSpec[] = [
   {"id":"extend","name":"Extend","kind":"mono","file":"extend.svg","aliases":["Extend Light","Extend (Parse 2)","Extend (Parse Light)","Extend MAX","Extend 2.0","Extend (Lite)","Extend Performance Parse","Extend Auto-Router","Extend Light Parse","Extend Operator","Extend Operator (parse 2.5.0)","Extend Max Context + Review Agent","Extend Performance + Review Agent"]},
   {"id":"fellou","name":"Fellou","kind":"color","file":"fellou-color.svg","aliases":["Fellou (product; model unspecified)"],"rounded":true},
   {"id":"figma-make","name":"Figma Make","kind":"color","file":"figma-make-color.svg","aliases":["Figma"]},
+  {"id":"firebender","name":"Firebender","kind":"mono","file":"firebender.svg","aliases":[]},
   {"id":"firecrawl","name":"Firecrawl","kind":"color","file":"firecrawl-color.svg","aliases":["firecrawl-v2","Firecrawl Developer Index","Firecrawl Search (no category)","firecrawl-gov-index","firecrawl-web-search"]},
   {"id":"floot","name":"Floot","kind":"mono","file":"floot.svg","aliases":[]},
   {"id":"flowith","name":"Flowith","kind":"mono","file":"flowith.svg","aliases":[]},
