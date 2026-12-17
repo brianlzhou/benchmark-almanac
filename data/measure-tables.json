@@ -1147561,6 +1147561,62 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "coco-t2i-mean-ranks",
+      "title": "COCO-T2I · Mean positions",
+      "source": "https://arxiv.org/html/2610.02959v2#S4.SS3.p1.1",
+      "retrieved": "2026-12-13",
+      "locator": "Section 4.3, paragraph on Figure 3.",
+      "condition": "The authors give each generator’s mean position across eight measures on COCO-T2I.",
+      "note": "A smaller value indicates a better position among the five generators. The authors give no corresponding means for GenAI-Bench.",
+      "columns": [
+        {
+          "name": "Mean rank",
+          "definition": "Published mean of the eight positions on COCO-T2I.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SD 3.5-Large",
+          "setting": "COCO-T2I",
+          "values": [
+            4.0
+          ]
+        },
+        {
+          "label": "Qwen-Image",
+          "setting": "COCO-T2I",
+          "values": [
+            3.88
+          ]
+        },
+        {
+          "label": "FLUX.2-dev",
+          "setting": "COCO-T2I",
+          "values": [
+            3.0
+          ]
+        },
+        {
+          "label": "GPT Image 1.5",
+          "setting": "COCO-T2I",
+          "values": [
+            1.38
+          ]
+        },
+        {
+          "label": "Nano Banana Pro",
+          "setting": "COCO-T2I",
+          "values": [
+            2.75
+          ]
+        }
+      ],
+      "descriptive": true
     }
   ],
   "testcase-eval": [
@@ -1412880,6 +1412936,2461 @@
         }
       ],
       "note": "Figure 5 reports percentages. The simulation table reports fractions for a different set of tasks."
+    }
+  ],
+  "terravis-evaluator-comparison": [
+    {
+      "key": "judges-coco-t2i",
+      "title": "TerraVis · Metrics on COCO-T2I",
+      "source": "https://arxiv.org/html/2610.02959v2#S4.T2",
+      "retrieved": "2026-12-13",
+      "locator": "Table 2, COCO-T2I panel. The last pair pools the images from all five generators.",
+      "condition": "The authors compare automatic metrics with human ratings for COCO-T2I. They sampled half of the generated images for human review.",
+      "columns": [
+        {
+          "name": "SD 3.5-Large · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on SD 3.5-Large images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SD 3.5-Large · Kendall τ",
+          "definition": "Kendall τ with human ratings on SD 3.5-Large images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Qwen-Image · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on Qwen-Image images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Qwen-Image · Kendall τ",
+          "definition": "Kendall τ with human ratings on Qwen-Image images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "FLUX.2-dev · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on FLUX.2-dev images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "FLUX.2-dev · Kendall τ",
+          "definition": "Kendall τ with human ratings on FLUX.2-dev images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT Image 1.5 · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on GPT Image 1.5 images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT Image 1.5 · Kendall τ",
+          "definition": "Kendall τ with human ratings on GPT Image 1.5 images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Nano Banana Pro · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on Nano Banana Pro images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Nano Banana Pro · Kendall τ",
+          "definition": "Kendall τ with human ratings on Nano Banana Pro images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on the pooled images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled · Kendall τ",
+          "definition": "Kendall τ with human ratings on the pooled images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MUSIQ",
+          "setting": "Image quality metrics",
+          "values": [
+            0.07,
+            0.05,
+            0.24,
+            0.17,
+            0.01,
+            0.01,
+            0.06,
+            0.04,
+            0.06,
+            0.05,
+            0.12,
+            0.09
+          ]
+        },
+        {
+          "label": "LAION-Aes",
+          "setting": "Image quality metrics",
+          "values": [
+            0.18,
+            0.13,
+            0.08,
+            0.06,
+            0.09,
+            0.06,
+            0.3,
+            0.23,
+            0.14,
+            0.12,
+            0.21,
+            0.15
+          ]
+        },
+        {
+          "label": "CLIPScore",
+          "setting": "Text-image alignment metrics",
+          "values": [
+            -0.09,
+            -0.06,
+            0.16,
+            0.11,
+            0.07,
+            0.05,
+            0.08,
+            0.06,
+            0.21,
+            0.15,
+            0.06,
+            0.04
+          ]
+        },
+        {
+          "label": "TIFA",
+          "setting": "Text-image alignment metrics",
+          "values": [
+            -0.01,
+            -0.01,
+            0.17,
+            0.14,
+            0.06,
+            0.05,
+            0.17,
+            0.14,
+            0.11,
+            0.09,
+            0.16,
+            0.13
+          ]
+        },
+        {
+          "label": "VQAScore",
+          "setting": "Text-image alignment metrics",
+          "values": [
+            0.12,
+            0.09,
+            0.33,
+            0.25,
+            0.27,
+            0.19,
+            0.25,
+            0.18,
+            0.05,
+            0.03,
+            0.26,
+            0.19
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "Human preference metrics",
+          "values": [
+            -0.04,
+            -0.03,
+            0.22,
+            0.15,
+            0.07,
+            0.05,
+            0.04,
+            0.02,
+            0.14,
+            0.09,
+            0.18,
+            0.12
+          ]
+        },
+        {
+          "label": "RAHF",
+          "setting": "Human preference metrics",
+          "values": [
+            0.54,
+            0.39,
+            0.54,
+            0.4,
+            0.29,
+            0.21,
+            0.27,
+            0.19,
+            0.33,
+            0.24,
+            0.29,
+            0.21
+          ]
+        },
+        {
+          "label": "HPSv3",
+          "setting": "Human preference metrics",
+          "values": [
+            0.29,
+            0.22,
+            0.25,
+            0.18,
+            0.11,
+            0.08,
+            0.03,
+            0.02,
+            -0.04,
+            -0.02,
+            0.28,
+            0.2
+          ]
+        },
+        {
+          "label": "TerraVis-H",
+          "setting": "World-consistency metrics",
+          "values": [
+            0.44,
+            0.37,
+            0.3,
+            0.26,
+            0.09,
+            0.08,
+            0.1,
+            0.09,
+            0.23,
+            0.2,
+            0.28,
+            0.24
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "World-consistency metrics",
+          "values": [
+            0.43,
+            0.34,
+            0.55,
+            0.46,
+            0.22,
+            0.19,
+            0.33,
+            0.29,
+            0.36,
+            0.31,
+            0.44,
+            0.37
+          ]
+        }
+      ],
+      "note": "Each row identifies a metric. The image generators define the groups. The authors mark constant predictions with a dash. GPTScore gives no defined correlation on COCO-T2I and only some on GenAI-Bench."
+    },
+    {
+      "key": "judges-genai-bench",
+      "title": "TerraVis · Metrics on GenAI-Bench",
+      "source": "https://arxiv.org/html/2610.02959v2#S4.T2",
+      "retrieved": "2026-12-13",
+      "locator": "Table 2, GenAI-Bench panel. The last pair pools the images from all five generators.",
+      "condition": "The authors compare automatic metrics with human ratings for GenAI-Bench. They sampled half of the generated images for human review.",
+      "columns": [
+        {
+          "name": "SD 3.5-Large · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on SD 3.5-Large images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SD 3.5-Large · Kendall τ",
+          "definition": "Kendall τ with human ratings on SD 3.5-Large images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Qwen-Image · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on Qwen-Image images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Qwen-Image · Kendall τ",
+          "definition": "Kendall τ with human ratings on Qwen-Image images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "FLUX.2-dev · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on FLUX.2-dev images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "FLUX.2-dev · Kendall τ",
+          "definition": "Kendall τ with human ratings on FLUX.2-dev images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT Image 1.5 · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on GPT Image 1.5 images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT Image 1.5 · Kendall τ",
+          "definition": "Kendall τ with human ratings on GPT Image 1.5 images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Nano Banana Pro · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on Nano Banana Pro images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Nano Banana Pro · Kendall τ",
+          "definition": "Kendall τ with human ratings on Nano Banana Pro images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on the pooled images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled · Kendall τ",
+          "definition": "Kendall τ with human ratings on the pooled images.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MUSIQ",
+          "setting": "Image quality metrics",
+          "values": [
+            -0.12,
+            -0.08,
+            0.02,
+            0.01,
+            -0.13,
+            -0.1,
+            0.01,
+            0.01,
+            0.06,
+            0.05,
+            -0.02,
+            -0.02
+          ]
+        },
+        {
+          "label": "LAION-Aes",
+          "setting": "Image quality metrics",
+          "values": [
+            -0.01,
+            -0.01,
+            -0.03,
+            -0.02,
+            -0.08,
+            -0.06,
+            -0.01,
+            -0.01,
+            0.14,
+            0.12,
+            0.02,
+            0.01
+          ]
+        },
+        {
+          "label": "CLIPScore",
+          "setting": "Text-image alignment metrics",
+          "values": [
+            -0.15,
+            -0.11,
+            -0.18,
+            -0.13,
+            -0.19,
+            -0.13,
+            -0.26,
+            -0.18,
+            0.21,
+            0.15,
+            -0.16,
+            -0.11
+          ]
+        },
+        {
+          "label": "TIFA",
+          "setting": "Text-image alignment metrics",
+          "values": [
+            -0.01,
+            -0.01,
+            -0.02,
+            -0.01,
+            0.02,
+            0.02,
+            -0.04,
+            -0.03,
+            -0.01,
+            -0.01,
+            0.06,
+            0.05
+          ]
+        },
+        {
+          "label": "VQAScore",
+          "setting": "Text-image alignment metrics",
+          "values": [
+            0.02,
+            0.02,
+            0.04,
+            0.03,
+            0.06,
+            0.04,
+            -0.02,
+            -0.01,
+            0.05,
+            0.03,
+            0.12,
+            0.08
+          ]
+        },
+        {
+          "label": "ImageReward",
+          "setting": "Human preference metrics",
+          "values": [
+            -0.12,
+            -0.08,
+            -0.07,
+            -0.05,
+            -0.18,
+            -0.13,
+            -0.2,
+            -0.14,
+            0.14,
+            0.09,
+            -0.08,
+            -0.06
+          ]
+        },
+        {
+          "label": "RAHF",
+          "setting": "Human preference metrics",
+          "values": [
+            0.36,
+            0.26,
+            0.45,
+            0.32,
+            0.45,
+            0.33,
+            0.35,
+            0.25,
+            0.36,
+            0.26,
+            0.37,
+            0.27
+          ]
+        },
+        {
+          "label": "HPSv3",
+          "setting": "Human preference metrics",
+          "values": [
+            0.1,
+            0.07,
+            -0.03,
+            -0.02,
+            -0.05,
+            -0.03,
+            -0.03,
+            -0.02,
+            -0.04,
+            -0.02,
+            0.1,
+            0.07
+          ]
+        },
+        {
+          "label": "GPTScore",
+          "setting": "World-consistency metrics",
+          "values": [
+            0.04,
+            0.03,
+            0.04,
+            0.03,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0.03,
+            0.03
+          ]
+        },
+        {
+          "label": "TerraVis-H",
+          "setting": "World-consistency metrics",
+          "values": [
+            0.13,
+            0.11,
+            0.23,
+            0.19,
+            0.35,
+            0.3,
+            0.37,
+            0.31,
+            0.23,
+            0.2,
+            0.28,
+            0.23
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "World-consistency metrics",
+          "values": [
+            0.33,
+            0.26,
+            0.37,
+            0.3,
+            0.43,
+            0.36,
+            0.48,
+            0.4,
+            0.37,
+            0.3,
+            0.43,
+            0.35
+          ]
+        }
+      ],
+      "note": "Each row identifies a metric. The image generators define the groups. The authors mark constant predictions with a dash. GPTScore gives no defined correlation on COCO-T2I and only some on GenAI-Bench."
+    },
+    {
+      "key": "evaluators",
+      "title": "TerraVis · Different evaluators",
+      "source": "https://arxiv.org/html/2610.02959v2#S4.T3",
+      "retrieved": "2026-12-13",
+      "locator": "Table 3, both benchmark rows. Each cell contains two correlations.",
+      "condition": "The authors change the evaluator and compare with human ratings.",
+      "columns": [
+        {
+          "name": "COCO-T2I · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on COCO-T2I.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "COCO-T2I · Kendall τ",
+          "definition": "Kendall τ with human ratings on COCO-T2I.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GenAI-Bench · Spearman ρ",
+          "definition": "Spearman ρ with human ratings on GenAI-Bench.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GenAI-Bench · Kendall τ",
+          "definition": "Kendall τ with human ratings on GenAI-Bench.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemma 4 31B",
+          "setting": "TerraVis evaluator",
+          "values": [
+            0.42,
+            0.32,
+            0.51,
+            0.38
+          ]
+        },
+        {
+          "label": "Qwen3-VL 32B-Instruct",
+          "setting": "TerraVis evaluator",
+          "values": [
+            0.3,
+            0.25,
+            0.36,
+            0.29
+          ]
+        },
+        {
+          "label": "Gemma 4 26B-A4B",
+          "setting": "TerraVis evaluator",
+          "values": [
+            0.37,
+            0.29,
+            0.42,
+            0.33
+          ]
+        },
+        {
+          "label": "Qwen3-VL 30B-A3B-Instruct",
+          "setting": "TerraVis evaluator",
+          "values": [
+            0.27,
+            0.23,
+            0.35,
+            0.28
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "setting": "TerraVis evaluator",
+          "values": [
+            0.44,
+            0.37,
+            0.43,
+            0.35
+          ]
+        }
+      ],
+      "note": "The rows identify judges. These coefficients do not give generator scores."
+    },
+    {
+      "key": "judge-levels",
+      "title": "TerraVis · Effect of evaluation levels",
+      "source": "https://arxiv.org/html/2610.02959v2#S4.T4.st1",
+      "retrieved": "2026-12-13",
+      "locator": "Table 4a. Results across COCO-T2I and GenAI-Bench.",
+      "condition": "The authors combine both benchmarks. The first correlation uses only the named level. The change measures the effect of removing that level.",
+      "columns": [
+        {
+          "name": "Types",
+          "definition": "Number of violation types in the row.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Only",
+          "definition": "Spearman correlation with human judgments.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Change on removal",
+          "definition": "Signed change in Spearman correlation when this level is omitted.",
+          "unit": "correlation change",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TerraVis",
+          "setting": "Object",
+          "values": [
+            7.0,
+            0.384,
+            -0.149
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Interaction",
+          "values": [
+            8.0,
+            0.253,
+            -0.033
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Scene",
+          "values": [
+            3.0,
+            0.174,
+            -0.016
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Full",
+          "values": [
+            18.0,
+            0.428,
+            null
+          ]
+        }
+      ],
+      "note": "The authors leave the change blank for the full evaluator. These results concern the scoring method."
+    },
+    {
+      "key": "aggregation",
+      "title": "TerraVis · Combining judgments",
+      "source": "https://arxiv.org/html/2610.02959v2#S4.T4.st2",
+      "retrieved": "2026-12-13",
+      "locator": "Table 4b, four aggregation rules. Table A4 repeats the default rule.",
+      "condition": "Each row gives a different rule for combining judgments. The correlations compare that rule with human ratings.",
+      "columns": [
+        {
+          "name": "Pearson",
+          "definition": "Pearson correlation with human judgments.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spearman",
+          "definition": "Spearman correlation with human judgments.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Kendall",
+          "definition": "Kendall correlation with human judgments.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TerraVis",
+          "setting": "Uniform pass-rate",
+          "values": [
+            0.3634,
+            0.4264,
+            0.3471
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Uniform exp.",
+          "values": [
+            0.4212,
+            0.4264,
+            0.3471
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Severity pass-rate",
+          "values": [
+            0.363,
+            0.4281,
+            0.3477
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "TerraVis exp. (ours)",
+          "values": [
+            0.4229,
+            0.4281,
+            0.3477
+          ]
+        }
+      ],
+      "note": "The choice of aggregation rule describes the evaluator. No generator score follows from the correlations."
+    },
+    {
+      "key": "judge-detection",
+      "title": "TerraVis · Violation detection",
+      "source": "https://arxiv.org/html/2610.02959v2#A4.T2",
+      "retrieved": "2026-12-13",
+      "locator": "Table A2. Evaluator rows only.",
+      "condition": "The study compares positive rates, precision and recall for the evaluators against human majority votes.",
+      "columns": [
+        {
+          "name": "Positive rate",
+          "definition": "Share of cases marked positive by this evaluator.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Precision",
+          "definition": "Precision using human majority votes as reference.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Recall using human majority votes as reference.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TerraVis-H",
+          "setting": "COCO-T2I",
+          "values": [
+            8.7,
+            86.0,
+            15.4
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "COCO-T2I",
+          "values": [
+            33.3,
+            75.8,
+            51.9
+          ]
+        },
+        {
+          "label": "TerraVis-H",
+          "setting": "GenAI-Bench",
+          "values": [
+            14.8,
+            93.3,
+            19.8
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "GenAI-Bench",
+          "values": [
+            37.8,
+            89.1,
+            48.3
+          ]
+        }
+      ],
+      "note": "The separate reference table gives the rate of positive human judgments."
+    },
+    {
+      "key": "human-reference",
+      "title": "Human judgments · Reference rates",
+      "source": "https://arxiv.org/html/2610.02959v2#A4.T2",
+      "retrieved": "2026-12-13",
+      "locator": "Table A2. Human majority vote rows.",
+      "condition": "The human majority vote defines the reference for precision and recall.",
+      "columns": [
+        {
+          "name": "Positive rate",
+          "definition": "Share of cases marked positive by this evaluator.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human majority vote",
+          "setting": "COCO-T2I",
+          "values": [
+            48.6
+          ]
+        },
+        {
+          "label": "Human majority vote",
+          "setting": "GenAI-Bench",
+          "values": [
+            69.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pair-agreement",
+      "title": "TerraVis · Agreement between evaluators",
+      "source": "https://arxiv.org/html/2610.02959v2#A4.T5",
+      "retrieved": "2026-12-13",
+      "locator": "Table A5. All ten pairs, the second group mean and the overall mean.",
+      "condition": "Each pair of evaluators ranks the same five generators. The authors report Kendall correlations between these rankings.",
+      "columns": [
+        {
+          "name": "COCO-T2I",
+          "definition": "Kendall correlation between the two rankings on COCO-T2I.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "GenAI-Bench",
+          "definition": "Kendall correlation between the two rankings on GenAI-Bench.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5 – Gemma 4 31B",
+          "setting": "Group 1",
+          "values": [
+            0.8,
+            0.8
+          ]
+        },
+        {
+          "label": "Gemma 4 26B-A4B – Qwen3-VL-30B-A3B-Instruct",
+          "setting": "Group 2",
+          "values": [
+            1.0,
+            0.8
+          ]
+        },
+        {
+          "label": "Gemma 4 26B-A4B – Qwen3-VL-32B-Instruct",
+          "setting": "Group 2",
+          "values": [
+            0.8,
+            0.8
+          ]
+        },
+        {
+          "label": "Qwen3-VL-30B-A3B-Instruct – Qwen3-VL-32B-Instruct",
+          "setting": "Group 2",
+          "values": [
+            0.8,
+            1.0
+          ]
+        },
+        {
+          "label": "Group mean (3 pairs)",
+          "setting": "Group 2",
+          "values": [
+            0.87,
+            0.87
+          ]
+        },
+        {
+          "label": "GPT-5.5 – Gemma 4 26B-A4B",
+          "setting": "Between groups",
+          "values": [
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "label": "GPT-5.5 – Qwen3-VL-30B-A3B-Instruct",
+          "setting": "Between groups",
+          "values": [
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "label": "GPT-5.5 – Qwen3-VL-32B-Instruct",
+          "setting": "Between groups",
+          "values": [
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "label": "Gemma 4 31B – Gemma 4 26B-A4B",
+          "setting": "Between groups",
+          "values": [
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "label": "Gemma 4 31B – Qwen3-VL-30B-A3B-Instruct",
+          "setting": "Between groups",
+          "values": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "label": "Gemma 4 31B – Qwen3-VL-32B-Instruct",
+          "setting": "Between groups",
+          "values": [
+            0.2,
+            0.4
+          ]
+        },
+        {
+          "label": "Overall mean (10 pairs)",
+          "setting": "All groups",
+          "values": [
+            0.64,
+            0.68
+          ]
+        }
+      ],
+      "note": "The authors supply both means. These are agreement measures, separate from correlations against human judgments."
+    },
+    {
+      "key": "individual-type",
+      "title": "Individual types of inconsistency",
+      "source": "https://arxiv.org/html/2610.02959v2#A4.T3",
+      "retrieved": "2026-12-13",
+      "locator": "Table A3. All rows in the published order.",
+      "condition": "The authors combine the two benchmarks. The first column uses only the named test. The second gives the change when the authors remove that test.",
+      "columns": [
+        {
+          "name": "Test alone",
+          "definition": "Spearman correlation with human ratings using only the named test.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Change on removal",
+          "definition": "Change in Spearman correlation after removing the named test.",
+          "unit": "correlation change",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TerraVis",
+          "setting": "Object (all 7)",
+          "values": [
+            0.384,
+            -0.1488
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Object identity",
+          "values": [
+            0.275,
+            -0.033
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Structural distortion",
+          "values": [
+            0.241,
+            -0.0419
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Biological anatomy",
+          "values": [
+            0.109,
+            -0.0012
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Non-biological structure",
+          "values": [
+            0.124,
+            -0.0044
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Texture/surface",
+          "values": [
+            0.068,
+            -0.0026
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Symbolic content",
+          "values": [
+            0.114,
+            -0.0084
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Object-context",
+          "values": [
+            0.216,
+            -0.0121
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Interaction (all 8)",
+          "values": [
+            0.253,
+            -0.0327
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Contact state",
+          "values": [
+            0.104,
+            -0.0016
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Support and stability",
+          "values": [
+            0.077,
+            -0.0014
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Dynamic response",
+          "values": [
+            0.161,
+            -0.0032
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Medium interaction",
+          "values": [
+            0.146,
+            -0.0027
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Optical effect",
+          "values": [
+            0.115,
+            -0.0021
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Energy source",
+          "values": [
+            0.065,
+            -0.0012
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Thermal response",
+          "values": [
+            0.093,
+            -0.0021
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Behavior-event",
+          "values": [
+            0.147,
+            -0.009
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Scene (all 3)",
+          "values": [
+            0.174,
+            -0.0164
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Relative scale",
+          "values": [
+            0.15,
+            -0.0058
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Depth-order/occlusion",
+          "values": [
+            0.069,
+            -0.0051
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Region continuity",
+          "values": [
+            0.099,
+            -0.0055
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Full (18)",
+          "values": [
+            0.428,
+            null
+          ]
+        }
+      ],
+      "note": "The group rows repeat the level analysis with more precise changes. The final row uses all 18 tests."
+    },
+    {
+      "key": "settings",
+      "title": "Sensitivity to aggregation parameters",
+      "source": "https://arxiv.org/html/2610.02959v2#A4.T4",
+      "retrieved": "2026-12-13",
+      "locator": "Table A4. First four rows.",
+      "condition": "The authors report the best setting for each correlation and the default setting on COCO-T2I.",
+      "columns": [
+        {
+          "name": "λ",
+          "definition": "λ parameter as printed.",
+          "unit": "parameter",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "α",
+          "definition": "α parameter as printed.",
+          "unit": "parameter",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pearson r",
+          "definition": "Pearson r against human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spearman ρ",
+          "definition": "Spearman ρ against human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Kendall τ",
+          "definition": "Kendall τ against human ratings.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TerraVis",
+          "setting": "Best Pearson",
+          "values": [
+            0.9,
+            0.5,
+            0.423,
+            0.4281,
+            0.3471
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Best Spearman",
+          "values": [
+            null,
+            0.3,
+            0.3826,
+            0.4284,
+            0.3478
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Best Kendall",
+          "values": [
+            null,
+            1.0,
+            0.384,
+            0.4264,
+            0.3481
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Default",
+          "values": [
+            1.0,
+            0.5,
+            0.4229,
+            0.4281,
+            0.3477
+          ]
+        }
+      ],
+      "note": "With α fixed, λ preserves ranks. The paper omits λ for the two rank measures. The default setting repeats the final row of Table 4b."
+    },
+    {
+      "key": "settings-ranges",
+      "title": "Reported ranges across settings",
+      "source": "https://arxiv.org/html/2610.02959v2#A4.T4",
+      "retrieved": "2026-12-13",
+      "locator": "Table A4, final row.",
+      "condition": "The authors report the lowest and highest correlation over the parameter grid on COCO-T2I.",
+      "columns": [
+        {
+          "name": "Minimum",
+          "definition": "Minimum published correlation over the grid.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Maximum",
+          "definition": "Maximum published correlation over the grid.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pearson r",
+          "setting": "Parameter grid",
+          "values": [
+            0.3797,
+            0.423
+          ]
+        },
+        {
+          "label": "Spearman ρ",
+          "setting": "Parameter grid",
+          "values": [
+            0.4234,
+            0.4284
+          ]
+        },
+        {
+          "label": "Kendall τ",
+          "setting": "Parameter grid",
+          "values": [
+            0.3463,
+            0.3481
+          ]
+        }
+      ]
+    },
+    {
+      "key": "efficiency",
+      "title": "Runtime on one NVIDIA H100",
+      "source": "https://arxiv.org/html/2610.02959v2#A4.T6",
+      "retrieved": "2026-12-13",
+      "locator": "Table A6. All five rows.",
+      "condition": "The authors tested 200 randomly sampled images. They express the relative time as a multiple of the fastest method’s time.",
+      "columns": [
+        {
+          "name": "Throughput",
+          "definition": "Images processed per second.",
+          "unit": "images/s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Average time",
+          "definition": "Published time per image.",
+          "unit": "s/image",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Relative time",
+          "definition": "Time per image relative to RAHF.",
+          "unit": "×",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "RAHF",
+          "setting": "ViT-L + T5 multi-head",
+          "values": [
+            43.06,
+            0.023,
+            1.0
+          ]
+        },
+        {
+          "label": "HPSv3",
+          "setting": "Qwen2-VL 7B",
+          "values": [
+            15.35,
+            0.065,
+            2.8
+          ]
+        },
+        {
+          "label": "VQAScore",
+          "setting": "Gemma 4 31B",
+          "values": [
+            13.35,
+            0.075,
+            3.2
+          ]
+        },
+        {
+          "label": "TerraVis (ours)",
+          "setting": "Gemma 4 31B",
+          "values": [
+            0.855,
+            1.17,
+            50.4
+          ]
+        },
+        {
+          "label": "TIFA",
+          "setting": "Gemma 4 31B",
+          "values": [
+            0.799,
+            1.25,
+            53.9
+          ]
+        }
+      ],
+      "note": "This table describes processing speed. Accuracy and agreement with human judgments appear separately."
+    },
+    {
+      "key": "image-styles",
+      "title": "Agreement by image style",
+      "source": "https://arxiv.org/html/2610.02959v2#S4.SS2.p3.1",
+      "retrieved": "2026-12-13",
+      "locator": "Section 4.2, paragraph on stylized images.",
+      "condition": "The authors use SigLIP-so400m to split images by style. They exclude images that TerraVis or human reviewers marked inapplicable.",
+      "columns": [
+        {
+          "name": "Spearman ρ",
+          "definition": "Rank correlation with human judgments.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TerraVis",
+          "setting": "Stylized images",
+          "values": [
+            0.539
+          ]
+        },
+        {
+          "label": "TerraVis",
+          "setting": "Photorealistic images",
+          "values": [
+            0.413
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inter-rater",
+      "title": "Agreement among human reviewers",
+      "source": "https://arxiv.org/html/2610.02959v2#A3.p3.1",
+      "retrieved": "2026-12-13",
+      "locator": "Appendix C, paragraph on inter-annotator agreement.",
+      "condition": "Three independent reviewers rated each image. The paper reports agreement on the five-point rating and binary judgment independently.",
+      "columns": [
+        {
+          "name": "Krippendorff’s α",
+          "definition": "Agreement on five-point ratings.",
+          "unit": "coefficient",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gwet’s AC1",
+          "definition": "Agreement on binary violation labels.",
+          "unit": "coefficient",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human reviewers",
+          "setting": "COCO-T2I",
+          "values": [
+            0.686,
+            0.603
+          ]
+        },
+        {
+          "label": "Human reviewers",
+          "setting": "GenAI-Bench",
+          "values": [
+            0.513,
+            0.555
+          ]
+        }
+      ]
+    }
+  ],
+  "findabench-six-task": [
+    {
+      "key": "gpt-4-reported",
+      "title": "GPT-4 · Published averages",
+      "source": "https://arxiv.org/html/2401.02982v4#S4.SS5.p2.1",
+      "retrieved": "2026-12-13",
+      "locator": "Section 4.5, final sentence of the paragraph on Table 3.",
+      "condition": "The authors give averages for GPT-4 under two prompting conditions in the six-task evaluation.",
+      "columns": [
+        {
+          "name": "Average",
+          "definition": "The authors’ reported average across tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "setting": "Zero-shot",
+          "values": [
+            32.37
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "setting": "Few-shot",
+          "values": [
+            39.38
+          ]
+        }
+      ],
+      "note": "The paper gives no checkpoint identifier or complete rule for combining the tasks. These values come from the text."
+    },
+    {
+      "key": "six-tasks",
+      "title": "Six tasks · Zero-shot and three-shot",
+      "source": "https://arxiv.org/html/2401.02982v4#S4.T3",
+      "retrieved": "2026-12-13",
+      "locator": "Table 3. Table 2 gives the task IDs and sizes.",
+      "condition": "Ten models attempt six tasks with zero or three examples. The authors use a limit of 2,400 tokens.",
+      "columns": [
+        {
+          "name": "1-1 · Accuracy",
+          "definition": "Numerical reasoning, task 1-1. The paper reports Accuracy on 500 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "1-2 · Precision",
+          "definition": "Early warning, task 1-2. The paper reports Precision on 300 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "1-2 · Recall",
+          "definition": "Early warning, task 1-2. The paper reports Recall on 300 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "1-2 · F1",
+          "definition": "Early warning, task 1-2. The paper reports F1 on 300 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-1 · Precision",
+          "definition": "Report fraud, task 2-1. The paper reports Precision on 400 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-1 · Recall",
+          "definition": "Report fraud, task 2-1. The paper reports Recall on 400 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-1 · F1",
+          "definition": "Report fraud, task 2-1. The paper reports F1 on 400 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-2 · ROUGE-1",
+          "definition": "Report to Markdown, task 2-2. The paper reports ROUGE-1 on 300 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-2 · ROUGE-2",
+          "definition": "Report to Markdown, task 2-2. The paper reports ROUGE-2 on 300 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-2 · ROUGE-L",
+          "definition": "Report to Markdown, task 2-2. The paper reports ROUGE-L on 300 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-3 · ROUGE-1",
+          "definition": "Chart insights, task 2-3. The paper reports ROUGE-1 on 500 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-3 · ROUGE-2",
+          "definition": "Chart insights, task 2-3. The paper reports ROUGE-2 on 500 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2-3 · ROUGE-L",
+          "definition": "Chart insights, task 2-3. The paper reports ROUGE-L on 500 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "3-1 · Exact set match",
+          "definition": "View SQL generation, task 3-1. The paper reports Exact set match on 400 examples.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA2-7B-Chat",
+          "setting": "0-shot",
+          "values": [
+            0.7,
+            0.06,
+            0.3,
+            0.1,
+            36.0,
+            12.0,
+            18.0,
+            24.67,
+            13.23,
+            18.39,
+            3.67,
+            0.23,
+            0.5,
+            5.72
+          ]
+        },
+        {
+          "label": "LLaMA2-7B-Chat",
+          "setting": "3-shot",
+          "values": [
+            0.92,
+            0.23,
+            0.5,
+            0.32,
+            28.43,
+            15.7,
+            20.23,
+            28.72,
+            14.36,
+            23.58,
+            7.63,
+            0.78,
+            1.23,
+            7.21
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "setting": "0-shot",
+          "values": [
+            0.81,
+            25.47,
+            23.23,
+            24.3,
+            21.96,
+            32.76,
+            26.3,
+            37.25,
+            14.87,
+            24.17,
+            23.73,
+            12.84,
+            10.95,
+            9.89
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "setting": "3-shot",
+          "values": [
+            2.93,
+            20.57,
+            34.79,
+            25.86,
+            38.7,
+            42.36,
+            40.45,
+            42.32,
+            16.53,
+            28.32,
+            29.37,
+            14.67,
+            16.37,
+            11.78
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "setting": "0-shot",
+          "values": [
+            10.3,
+            66.26,
+            78.27,
+            71.77,
+            52.37,
+            64.08,
+            57.64,
+            42.36,
+            18.27,
+            29.51,
+            20.89,
+            9.27,
+            10.27,
+            10.21
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "setting": "3-shot",
+          "values": [
+            15.45,
+            84.13,
+            80.56,
+            82.31,
+            72.59,
+            59.19,
+            65.21,
+            48.67,
+            19.34,
+            33.27,
+            23.26,
+            10.81,
+            13.45,
+            11.01
+          ]
+        },
+        {
+          "label": "GLM-4",
+          "setting": "0-shot",
+          "values": [
+            3.64,
+            37.46,
+            15.6,
+            22.03,
+            18.91,
+            12.62,
+            15.14,
+            39.26,
+            15.28,
+            25.75,
+            25.87,
+            12.36,
+            14.79,
+            10.58
+          ]
+        },
+        {
+          "label": "GLM-4",
+          "setting": "3-shot",
+          "values": [
+            9.45,
+            29.87,
+            27.56,
+            28.67,
+            42.29,
+            22.46,
+            29.34,
+            41.37,
+            17.36,
+            26.35,
+            29.76,
+            15.35,
+            17.84,
+            12.58
+          ]
+        },
+        {
+          "label": "ERNIEv4",
+          "setting": "0-shot",
+          "values": [
+            2.99,
+            15.63,
+            24.98,
+            19.23,
+            14.27,
+            10.54,
+            12.13,
+            38.26,
+            14.59,
+            24.32,
+            23.67,
+            11.31,
+            13.56,
+            9.62
+          ]
+        },
+        {
+          "label": "ERNIEv4",
+          "setting": "3-shot",
+          "values": [
+            7.26,
+            18.32,
+            32.92,
+            23.54,
+            29.32,
+            21.15,
+            24.58,
+            39.41,
+            15.21,
+            25.75,
+            25.83,
+            13.42,
+            16.93,
+            10.32
+          ]
+        },
+        {
+          "label": "Qwen-turbo",
+          "setting": "0-shot",
+          "values": [
+            8.49,
+            18.34,
+            13.57,
+            15.6,
+            21.79,
+            20.45,
+            21.1,
+            44.2,
+            17.86,
+            32.27,
+            10.23,
+            3.23,
+            1.62,
+            5.72
+          ]
+        },
+        {
+          "label": "Qwen-turbo",
+          "setting": "3-shot",
+          "values": [
+            12.32,
+            24.9,
+            15.78,
+            19.32,
+            27.36,
+            23.56,
+            25.32,
+            46.31,
+            18.68,
+            35.57,
+            13.42,
+            5.76,
+            8.89,
+            8.63
+          ]
+        },
+        {
+          "label": "Internlm-chat-7B",
+          "setting": "0-shot",
+          "values": [
+            1.66,
+            30.72,
+            27.42,
+            28.98,
+            17.96,
+            23.73,
+            20.45,
+            42.12,
+            15.96,
+            29.48,
+            8.23,
+            2.12,
+            1.25,
+            5.34
+          ]
+        },
+        {
+          "label": "Internlm-chat-7B",
+          "setting": "3-shot",
+          "values": [
+            5.27,
+            32.98,
+            29.67,
+            31.24,
+            17.3,
+            20.22,
+            18.65,
+            43.46,
+            18.26,
+            31.27,
+            9.62,
+            4.41,
+            3.21,
+            7.52
+          ]
+        },
+        {
+          "label": "Yi-34-Chat",
+          "setting": "0-shot",
+          "values": [
+            7.26,
+            13.08,
+            15.31,
+            14.11,
+            8.23,
+            6.93,
+            7.53,
+            42.08,
+            15.58,
+            29.41,
+            8.02,
+            2.01,
+            1.11,
+            3.45
+          ]
+        },
+        {
+          "label": "Yi-34-Chat",
+          "setting": "3-shot",
+          "values": [
+            9.23,
+            15.03,
+            18.23,
+            16.48,
+            12.58,
+            8.82,
+            10.37,
+            42.35,
+            15.87,
+            30.23,
+            10.57,
+            3.26,
+            5.87,
+            5.89
+          ]
+        },
+        {
+          "label": "XuanYuan-13B",
+          "setting": "0-shot",
+          "values": [
+            8.24,
+            18.97,
+            11.59,
+            14.39,
+            10.48,
+            20.94,
+            13.97,
+            38.75,
+            14.39,
+            25.17,
+            6.29,
+            1.12,
+            0.85,
+            14.08
+          ]
+        },
+        {
+          "label": "XuanYuan-13B",
+          "setting": "3-shot",
+          "values": [
+            10.29,
+            20.35,
+            16.49,
+            18.22,
+            18.13,
+            16.72,
+            17.4,
+            38.82,
+            14.75,
+            26.82,
+            6.71,
+            2.37,
+            2.38,
+            2.56
+          ]
+        },
+        {
+          "label": "XuanYuan-70B",
+          "setting": "0-shot",
+          "values": [
+            11.23,
+            28.96,
+            18.26,
+            22.4,
+            27.93,
+            17.25,
+            21.33,
+            47.21,
+            19.32,
+            36.28,
+            9.68,
+            2.31,
+            5.87,
+            4.3
+          ]
+        },
+        {
+          "label": "XuanYuan-70B",
+          "setting": "3-shot",
+          "values": [
+            18.3,
+            30.42,
+            23.71,
+            26.65,
+            18.9,
+            23.7,
+            21.03,
+            48.52,
+            20.76,
+            38.67,
+            13.02,
+            4.96,
+            8.67,
+            8.72
+          ]
+        }
+      ],
+      "note": "The values retain the original scale. Tables 2 and 3 agree on task IDs. The prose in Section 4.2 assigns F1 differently. Table 5 gives some different results without a prompt count."
+    },
+    {
+      "key": "gpt-4-dimensions",
+      "title": "GPT-4 · Scores by ability",
+      "source": "https://arxiv.org/html/2401.02982v4#S5.p4.1",
+      "retrieved": "2026-12-13",
+      "locator": "Section 5, discussion of Figure 6.",
+      "condition": "The authors give two GPT-4 averages across groups of tasks. They do not specify the prompting condition.",
+      "columns": [
+        {
+          "name": "Foundational ability",
+          "definition": "Average for numerical reasoning and early warning analysis.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reasoning ability",
+          "definition": "Average for fraud detection, report conversion and chart analysis.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "setting": "Prompt count unspecified",
+          "values": [
+            41.03,
+            32.47
+          ]
+        }
+      ],
+      "note": "The text gives no exact value for technical skill. The six task rows in Table 2 total 2,400 examples. Section 4.1 lists 1,300 reasoning examples, although Table 2 lists 1,200 in that group."
+    },
+    {
+      "key": "before-after",
+      "title": "Performance before and after fine-tuning",
+      "source": "https://arxiv.org/html/2401.02982v4#S4.T4",
+      "retrieved": "2026-12-13",
+      "locator": "Table 4 and Section 5, paragraph on supervised fine-tuning.",
+      "condition": "The authors compare five base models with their corresponding supervised fine-tuned versions.",
+      "columns": [
+        {
+          "name": "Base",
+          "definition": "Published average for the base model.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fine-tuned",
+          "definition": "Published average after supervised fine-tuning.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Change",
+          "definition": "Published change in the average score.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Yi-6B",
+          "setting": "Before and after supervised fine-tuning",
+          "values": [
+            3.42,
+            10.23,
+            6.81
+          ]
+        },
+        {
+          "label": "Tiger-7B",
+          "setting": "Before and after supervised fine-tuning",
+          "values": [
+            4.31,
+            6.87,
+            2.56
+          ]
+        },
+        {
+          "label": "Internlm-7B",
+          "setting": "Before and after supervised fine-tuning",
+          "values": [
+            10.23,
+            21.16,
+            10.93
+          ]
+        },
+        {
+          "label": "Baichuan2-13B",
+          "setting": "Before and after supervised fine-tuning",
+          "values": [
+            1.92,
+            3.67,
+            null
+          ]
+        },
+        {
+          "label": "Yi-34B",
+          "setting": "Before and after supervised fine-tuning",
+          "values": [
+            8.73,
+            12.34,
+            3.61
+          ]
+        }
+      ],
+      "note": "The authors give no shot count for this comparison. The printed Baichuan2-13B difference conflicts with the published values, so that cell stays blank."
+    }
+  ],
+  "findabench": [
+    {
+      "key": "bib-averages",
+      "title": "BIBench · Before and after fine-tuning",
+      "source": "https://arxiv.org/html/2401.02982v3#S5.T3",
+      "locator": "Version 3, page 8, Table 3. Sections 5.3 and 5.5.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors give average scores for four models before and after supervised fine-tuning on general Chinese data.",
+      "note": "These four pairs come from the fine-tuning study. Figure 3 plots more models without exact labels. The change is in percentage points.",
+      "columns": [
+        {
+          "name": "Base",
+          "definition": "Published average for the base model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Fine-tuned",
+          "definition": "Published average after supervised fine-tuning.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Change",
+          "definition": "Published difference between the fine-tuned and base averages.",
+          "unit": "pp",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Tiger-7B",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            2.89,
+            10.27,
+            7.38
+          ]
+        },
+        {
+          "label": "Internlm-7B",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            9.22,
+            19.0,
+            9.78
+          ]
+        },
+        {
+          "label": "Baichuan2-13B",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            1.92,
+            3.67,
+            1.75
+          ]
+        },
+        {
+          "label": "Yi-34B",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            3.73,
+            17.34,
+            13.61
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bib-tasks",
+      "title": "BIBench · Eleven tasks",
+      "source": "https://arxiv.org/html/2401.02982v3#S5.T4",
+      "locator": "Version 3, page 8, Table 4. Table 1 gives the metrics.",
+      "retrieved": "2026-12-16",
+      "condition": "The authors compare three business intelligence models with their base models. They report a percentage for each task.",
+      "note": "Table 1 lists F1 for task 2-4. Section 5.1 instead refers to 3-4, which the study does not list. Version 3 uses ROUGE-L for tasks 2-7 and 3-1. The first paper version used other metrics for those tasks.",
+      "columns": [
+        {
+          "name": "1-1 · F1",
+          "definition": "Financial multiple choice (F1).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "1-2 · Accuracy",
+          "definition": "Numerical reasoning (Accuracy).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "2-1 · F1",
+          "definition": "Sentiment analysis (F1).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "2-2 · F1",
+          "definition": "Event extraction (F1).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "2-3 · F1",
+          "definition": "Early warning analysis (F1).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "2-4 · F1",
+          "definition": "Multiformat information extraction (F1).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "2-5 · ROUGE-L",
+          "definition": "Data to insight (ROUGE-L).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "2-6 · ROUGE-L",
+          "definition": "Document to Markdown (ROUGE-L).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "2-7 · ROUGE-L",
+          "definition": "Natural language to visualization SQL (ROUGE-L).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "3-1 · ROUGE-L",
+          "definition": "Text to SQL (ROUGE-L).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "3-2 · ROUGE-L",
+          "definition": "Exploratory data analysis (ROUGE-L).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaMA2 13B",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            18.8,
+            0.31,
+            0.42,
+            0.01,
+            0.11,
+            0.28,
+            0.39,
+            0.17,
+            1.74,
+            1.69,
+            0.38
+          ]
+        },
+        {
+          "label": "XuanYuan 13B",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            20.4,
+            2.05,
+            13.97,
+            15.08,
+            14.39,
+            14.37,
+            0.85,
+            25.17,
+            14.08,
+            28.66,
+            5.63
+          ]
+        },
+        {
+          "label": "LLaMA2 70B",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            9.6,
+            0.0,
+            0.43,
+            1.1,
+            0.98,
+            1.52,
+            1.38,
+            4.59,
+            0.31,
+            2.23,
+            1.23
+          ]
+        },
+        {
+          "label": "XuanYuan 70B",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            31.4,
+            2.23,
+            21.33,
+            30.94,
+            22.4,
+            21.9,
+            0.61,
+            36.28,
+            13.12,
+            42.53,
+            6.3
+          ]
+        },
+        {
+          "label": "Qwen-7B Chat",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            4.4,
+            0.0,
+            3.47,
+            10.98,
+            0.6,
+            9.66,
+            0.3,
+            1.28,
+            0.5,
+            5.18,
+            1.06
+          ]
+        },
+        {
+          "label": "BIChat",
+          "setting": "Zero-shot · 11 tasks",
+          "values": [
+            33.2,
+            6.55,
+            69.21,
+            70.91,
+            81.47,
+            79.39,
+            22.03,
+            4.91,
+            16.28,
+            35.94,
+            3.7
+          ]
+        }
+      ]
     }
   ]
 }

@@ -128196,31 +128196,33 @@
   },
   {
     "id": "findabench",
-    "name": "FinDABench",
+    "name": "BIBench (11 tasks)",
     "aliases": [
-      "BIBench"
+      "BIBench",
+      "FinDABench"
     ],
     "category": "domain-legal-finance-medical",
     "subcategory": "domain-finance",
     "level": "expert",
     "scoring": "verified",
     "format": "open-ended",
-    "description": "Financial data analysis LLM benchmark (also released as BIBench) spanning 11 tasks across numerical financial calculation, textual risk and event extraction, and data analysis skills including SQL generation and visualization.",
-    "org": "East China Normal University and ByteDance",
-    "released": "2024-01",
+    "description": "Models analyze financial disclosures and news, write SQL, and suggest how to explore data. The authors report separate results for 11 tasks.",
+    "org": "East China Normal University, PICC AMC and Ant Group",
+    "released": "2024-01-01",
     "links": {
-      "paper": "https://arxiv.org/abs/2401.02982",
+      "paper": "https://arxiv.org/abs/2401.02982v3",
       "repo": "https://github.com/cubenlp/BIBench"
     },
     "access": "public",
-    "note": "This entry covers the 11 tasks in BIBench and the first paper version. Version 4 of the paper reports a different evaluation with six tasks.",
-    "unit": "score",
+    "note": "These results come from version 3 of the BIBench paper. Version 4 changes the task list and reports the six-task FinDABench evaluation separately.",
+    "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2401.02982",
+      "https://arxiv.org/abs/2401.02982v3",
       "https://github.com/cubenlp/BIBench",
-      "https://arxiv.org/abs/2401.02982v1"
+      "https://arxiv.org/abs/2401.02982v1",
+      "https://arxiv.org/html/2401.02982v2#S5.T4"
     ],
     "added": "2026-12-10"
   },
@@ -390429,5 +390431,64 @@
       "https://huggingface.co/api/spaces/upstage/ko-freshqa-leaderboard"
     ],
     "added": "2026-12-16"
+  },
+  {
+    "id": "findabench-six-task",
+    "name": "FinDABench (six tasks)",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "format": "open-ended",
+    "description": "Ten language models analyze financial reports, news and chart data. The six tasks also test table conversion and SQL generation.",
+    "org": "East China Normal University, ByteDance and PICC AMC",
+    "released": "2024-06-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2401.02982v4"
+    },
+    "access": "unknown",
+    "note": "Version 4 of the paper covers six tasks and 2,400 examples. The BIBench release describes 11 tasks. The two evaluations use different task sets.",
+    "evidence": [
+      "https://arxiv.org/html/2401.02982v4#S3.T2",
+      "https://arxiv.org/html/2401.02982v4#S4.T3",
+      "https://arxiv.org/html/2401.02982v4#S4.SS5.p2.1",
+      "https://arxiv.org/html/2401.02982v4#S5.p4.1",
+      "https://github.com/cubenlp/BIBench"
+    ],
+    "scoring": "verified",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "added": "2026-12-17"
+  },
+  {
+    "id": "terravis-evaluator-comparison",
+    "name": "TerraVis evaluator comparison",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "university",
+    "format": "short-answer",
+    "description": "How closely do automatic image scores track human ratings of physical plausibility? The study compares methods on 4,500 images from five generators.",
+    "org": "AIML at Adelaide University, xAI and the Responsible AI Research Centre",
+    "released": "2026-10-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.02959v2",
+      "dataset": "https://huggingface.co/datasets/ShyFoo/TerraVis-Annotations",
+      "repo": "https://github.com/ShyFoo/TerraVis",
+      "site": "https://shyfoo.github.io/TerraVis-web/"
+    },
+    "access": "public",
+    "note": "The main tables compare scoring methods and their settings. Three people rated each image. The authors report results separately for COCO-T2I and GenAI-Bench.",
+    "evidence": [
+      "https://arxiv.org/html/2610.02959v2#S4.T2",
+      "https://arxiv.org/html/2610.02959v2#S4.T3",
+      "https://arxiv.org/html/2610.02959v2#A3.p1.1",
+      "https://huggingface.co/datasets/ShyFoo/TerraVis-Annotations",
+      "https://shyfoo.github.io/TerraVis-web/"
+    ],
+    "scoring": "verified",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "added": "2026-12-17"
   }
 ]
