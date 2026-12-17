@@ -90,7 +90,7 @@ const releaseLogs = {
   i2l: '9bf60c9d103d0f12becbc5fe6d8584e4dc72e470feb91c2a21539682983773d2',
   vibe: '0db97429257ea513d3f23fdc1bb05edad243779fa617334d41466cbda77c90f5',
   mps: 'f469d4c76209723401559e56a5026c9fb61a53feff55a48c8d9bd0cacb3b0e23',
-  sat: '619f8e6ee67bf1cd72e295e230c082cc4b56e309a9090cae16443f250e13d92e',
+  sat: 'd314d9488ca39dcc9ebdea800d673fcc57b900699eea9cbe5cd60d447625f28d',
 };
 async function log(source: keyof typeof releaseLogs, pattern: RegExp, count: number) {
   const raw = await fetchText(poseSources[source].feed);
