@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import board from '../../leaderboards/higgsfield-arena.ts';
+import { higgsfieldRows } from '../../leaderboards/higgsfield-arena.ts';
 
 const row = {
   id: '1', name: 'Example 1.0', rating: 1008.75, votes: 27, win_rate: 0.5,
@@ -9,16 +9,10 @@ const row = {
 };
 
 async function read(candidate: object, fields: object = {}) {
-  const fetch = globalThis.fetch;
-  globalThis.fetch = async () => Response.json({
+  return higgsfieldRows({
     category: 'video', pricing: { unit: 'credits' },
-    models: [candidate, { ...row, name: 'Hidden', hidden: true }], ...fields,
+    models: [{ ...row, ...candidate }, { ...row, name: 'Hidden', hidden: true }], ...fields,
   });
-  try {
-    return await board.fetch();
-  } finally {
-    globalThis.fetch = fetch;
-  }
 }
 
 test('Higgsfield keeps credit quotes and last week’s measurements separate from costs and current Elo', async () => {

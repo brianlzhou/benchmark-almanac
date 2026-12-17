@@ -6,6 +6,7 @@ import docvqa from '../leaderboards/docvqa.ts';
 import robocolosseum from '../leaderboards/robocolosseum.ts';
 import discriminators from '../leaderboards/nist-genai-2024-t2t-discriminators.ts';
 import generators from '../leaderboards/nist-genai-2024-t2t-generators.ts';
+import higgsfield from '../leaderboards/higgsfield-arena.ts';
 import mana from '../leaderboards/mana-rp-bench.ts';
 import dude from '../leaderboards/dude.ts';
 import archive from '../leaderboards/icdar-maptext-2024.ts';
@@ -132,5 +133,20 @@ test('LLM Jokes Arena and SOL-ExecBench keep their snapshots without requests', 
   assert.ok(pausedURL('https://research.NVIDIA.com./benchmarks/sol-execbench/api/leaderboard/collection/1/B200?evaluation_stack_version=v1.1'));
   for (const url of ['https://llm-jokes-arena.com.example.org/', 'https://research.nvidia.com/benchmarks/sol-execbench-other',
     'https://research.nvidia.com/benchmarks/other', 'https://github.com/NVIDIA/sol-execbench']) assert.ok(!pausedURL(url));
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('Higgsfield pauses the Arena and its feed before any network access', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  assert.ok(pausedBoard(higgsfield));
+  assert.ok(pausedURL(higgsfield.url));
+  assert.ok(pausedURL(higgsfield.feed));
+  assert.ok(pausedURL('https://FNF-API-GW.Higgsfield.ai.:443/fnf-arena/leaderboard?category=video&task=t2v'));
+  assert.ok(!pausedURL('https://higgsfield.ai.example.org/'));
+  assert.ok(!pausedURL('https://nothiggsfield.ai/arena'));
+  assert.ok(!pausedURL('https://example.org/higgsfield.ai'));
+  await assert.rejects(higgsfield.fetch(), /paused/);
+  await assert.rejects(reader.text(higgsfield.url), /paused/);
   assert.equal(net.mock.callCount(), 0);
 });
