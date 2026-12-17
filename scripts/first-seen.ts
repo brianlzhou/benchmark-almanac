@@ -251,6 +251,26 @@ corrections.push(
   ['superclue-webcoding', webCoding, ['deepseek-v3-2', 'API', null], ['deepseek-v3-2', 'thinking / API', null], 64.37],
   ['superclue-webcoding', webCoding, ['gpt-5-2', 'API', null], ['gpt-5-2', 'high / API', null], 65.25],
 );
+// Ai2 moved the VLM from the policy name into its own field. Only the verified
+// labels with unchanged measurements, test dates and submitter data can carry a date.
+const molmoFeed = 'https://molmospaces.allen.ai/benchmark/data/index.json';
+const molmoPage = 'https://molmospaces.allen.ai/leaderboard/ms';
+const inDomain = 'Using MolmoSpaces data';
+for (const [name, vlm, label, trained] of [
+  ['Veriskill', 'Gemini-ER', 'Veriskill (Gemini)', true],
+  ['Veriskill', 'Qwen3.8-27B', 'Veriskill (Qwen)', true],
+  ['PAT', 'Qwen3.8-27B', 'PAT', true],
+  ['EchoPolicy-0', 'Gemini-3.8-Flash'], ['MagicBrain', 'Qwen3.7-Plus'],
+  ['Cosmic', 'Gemini-ER'], ['Phoenix', 'Gemini-ER'], ['silos-0', 'GPT-6.1-Sol'],
+  ['PAT-RoboLab', 'Qwen3.8-27B'], ['TiPToP', 'Gemini-ER'],
+] as const) {
+  corrections.push(['molmospaces', molmoFeed, ['~' + name + ' + ' + vlm, null, null],
+    ['~' + (label ?? name), 'VLM ' + vlm + (trained ? ' · ' + inDomain : ''), null]]);
+}
+for (const policy of ['MolmoBot-Img', 'MolmoBot', 'MolmoBot-f3', 'MolmoBot-pi0', 'pi0.5-MolmoSpaces']) {
+  corrections.push(['molmospaces', molmoFeed, ['~' + policy, null, null], ['~' + policy, inDomain, null]]);
+}
+
 const research = 'superclue-deepresearch';
 const researchName = 'Deep Research(Pro)';
 const researchKey = rowKey(research, '~' + researchName, '网页', null);
@@ -429,6 +449,8 @@ function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
             info?.run !== '2026-10-19' || info.link !== 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017' ||
             !isDeepStrictEqual(a[9], b[9])) continue;
       }
+    } else if (id === 'molmospaces') {
+      if (cur.boards[id].url !== molmoPage || !isDeepStrictEqual(a.slice(4), b.slice(4))) continue;
     } else if (id === 'robodojo') {
       if (cur.boards[id].url !== 'https://robodojo-benchmark.com/leaderboard' || a[4] !== 76.85 ||
           a[5] !== null || Object.keys(a[8] ?? {}).length !== 15 || !isDeepStrictEqual(a[9], { submitter: 'RPent Team' }) ||
@@ -623,6 +645,27 @@ function rematches(prev: Snapshot, cur: Snapshot) {
   return moved;
 }
 
+// The December 17 reader groups three CAP task files into one policy. There
+// is no unique earlier key for the combined entry, so never copy a task's date.
+const capKey = rowKey('molmospaces', '~CAP', 'VLM Gemini-ER', null);
+function regroupedCAP(prev: Snapshot, cur: Snapshot): boolean {
+  const board = cur.boards.molmospaces;
+  if (board?.url !== molmoPage || board.feed !== molmoFeed || !sameSource(prev.boards.molmospaces, board) ||
+      !cur.entries.get(capKey)) return false;
+  const row = cur.annotated.get(capKey);
+  const info = { submitter: 'NYU & Berkeley', link: 'https://cap-policy.github.io/', open: true };
+  const run = ['2026-02-20', null, null];
+  if (!row || !isDeepStrictEqual(row.slice(4), [45.28, ...run,
+      { ms_pick: 55.4, ms_open: 41.9, ms_close: 83.83, taskTypesReported: 3 }, info])) return false;
+  for (const [task, rate, score] of [['pick', 55.4, 13.85], ['open', 41.9, 10.48], ['close', 83.83, 20.96]] as const) {
+    const old = rowKey('molmospaces', '~CAP<sub>' + task + '</sub> + Gemini-ER', null, null);
+    const prior = prev.annotated.get(old);
+    if (!prior || !prev.entries.get(old) || cur.entries.has(old) ||
+        !isDeepStrictEqual(prior.slice(4), [score, ...run, { ['ms_' + task]: rate, taskTypesReported: 1 }, info])) return false;
+  }
+  return true;
+}
+
 /**
  * The rows new in `cur` against `prev`, as posts we can date: on a board we already read, for a model already in the
  * catalog, and not part of a board-wide change of keys. Also returns the boards read for the first time.
@@ -632,6 +675,7 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
   const byBoard = new Map<string, string[]>();
   for (const k of cur.entries.keys()) {
     if (prev.entries.has(k) || known.has(k) || moved.has(k)) continue;
+    if (k === capKey && regroupedCAP(prev, cur)) continue;
     const [b, entry] = k.split('\t');
     if (!Object.hasOwn(prev.boards, b)) continue;
     // Kaggle masks withdrawn identities on the closed Feedback Prize board.

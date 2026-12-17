@@ -619,3 +619,54 @@ test('a Kaggle deletion marker on Feedback Prize is not a new result or a team a
   assert.equal(posts(snap([a]), snap([b], { ...facts, feed: 'other' })).length, 1);
   assert.equal(posts(snap([a]), snap([[id, '[Deleted] team', null, null, 0.5, null]])).length, 1);
 });
+
+const molmo = 'molmospaces';
+const ai2 = { url: 'https://molmospaces.allen.ai/leaderboard/ms', feed: 'https://molmospaces.allen.ai/benchmark/data/index.json' };
+const policies = (others: Row[], page = ai2) => snapshot({ boards: { [molmo]: page }, rows: [], others }, []);
+
+test('MolmoSpaces keeps the original date for the same policy and VLM only', () => {
+  const vlm = 'VLM Gemini-ER · Using MolmoSpaces data';
+  const a: Row = [molmo, 'Veriskill + Gemini-ER', null, null, 76.57, null, null, null, { ms_pick: 85.5 }, { submitter: 'Anonymous' }];
+  const b: Row = [molmo, 'Veriskill (Gemini)', vlm, null, ...a.slice(4)];
+  const seen: Ledger['rows'][number] = [molmo, '~' + a[1], null, null, first];
+  const data = ledger(seen);
+  const unchanged = policies([a]);
+  const current = policies([b]);
+  assert.deepEqual(updateLedger(data, unchanged, current, day).rows, []);
+  assert.deepEqual(data.rows, [seen, [molmo, '~' + b[1], vlm, null, first]]);
+  assert.deepEqual(updateLedger(data, unchanged, current, day).rows, []);
+  assert.equal(data.rows.length, 2);
+  assert.equal(updateLedger(ledger(), unchanged, current, day).rows.length, 0);
+  for (const [i, v] of [[2, 'VLM Gemini-ER'], [4, 76.56], [5, first], [8, { ms_pick: 85.4 }], [9, {}]] as const) {
+    const changed: Row = [...b];
+    changed.splice(i, 1, v);
+    assert.equal(newPosts(unchanged, policies([changed]), new Set()).rows.length, 1);
+  }
+  for (const prev of [policies([a, a]), policies([a], { ...ai2, url: 'https://example.org' })]) {
+    assert.equal(newPosts(prev, current, new Set()).rows.length, 1);
+  }
+});
+
+test('grouping the three CAP tasks adds no dated result while a genuinely new policy does', () => {
+  const run = ['2026-02-20', null, null];
+  const info = { submitter: 'NYU & Berkeley', link: 'https://cap-policy.github.io/', open: true };
+  const tasks: Row[] = [['close', 20.96, 83.83], ['pick', 13.85, 55.4], ['open', 10.48, 41.9]].map(
+    ([id, score, rate]) => [molmo, 'CAP<sub>' + id + '</sub> + Gemini-ER', null, null,
+      score, ...run, { ['ms_' + id]: rate, taskTypesReported: 1 }, info]);
+  const combined: Row = [molmo, 'CAP', 'VLM Gemini-ER', null, 45.28, ...run,
+    { ms_pick: 55.4, ms_open: 41.9, ms_close: 83.83, taskTypesReported: 3 }, info];
+  const addition: Row = [molmo, 'Anima 0.5', 'VLM GPT-6.3-Astra', null, 91.31, null];
+  const data = ledger([molmo, '~' + tasks[0][1], null, null, first]);
+  const prev = policies(tasks);
+  const cur = policies([combined, addition]);
+  const found = updateLedger(data, prev, cur, day);
+  assert.deepEqual(found.rows, [rowKey(molmo, '~Anima 0.5', addition[2], null)]);
+  assert.equal(data.rows.length, 2);
+  assert.deepEqual(updateLedger(data, prev, cur, day).rows, []);
+  for (const older of [tasks.slice(1), [...tasks, tasks[0]]]) {
+    assert.equal(newPosts(policies(older), policies([combined]), new Set()).rows.length, 1);
+  }
+  const changed: Row = [...combined];
+  changed[4] = 45.27;
+  assert.equal(newPosts(prev, policies([changed]), new Set()).rows.length, 1);
+});
