@@ -307050,6 +307050,54 @@
     "added": "2026-11-01"
   },
   {
+    "id": "sciprogrambench",
+    "name": "SciProgramBench",
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents rebuild 25 scientific software products from documentation. The authors average case pass rates across products and separately measure wrong answers on science cases.",
+    "org": "Yuyang Wu et al.",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26678"
+    },
+    "access": "unknown",
+    "note": "The main comparison allows agents to run the original software. The documentation-only comparison includes a partially graded run. The scores reflect each model and its harness.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.26678v1#S5.T2",
+      "https://arxiv.org/html/2612.26678v1#S4.SS2.p2.1",
+      "https://arxiv.org/html/2612.26678v1#A1.T3",
+      "https://arxiv.org/html/2612.26678v1#A2.SS1.SSS0.Px1.p1.1",
+      "https://arxiv.org/html/2612.26678v1#A2.SS1.SSS0.Px3.p1.1",
+      "https://arxiv.org/html/2612.26678v1#A2.F7",
+      "https://arxiv.org/pdf/2612.26678v1#page=15"
+    ],
+    "added": "2026-12-17",
+    "measures": [
+      {
+        "id": "wrong-science-answers",
+        "name": "Wrong science answers",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "The authors pool answered science cases and exclude invalid inputs and differences in format."
+      },
+      {
+        "id": "leaf-resolution",
+        "name": "Leaf resolution",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "A capability counts as resolved when the rebuild passes all its cases. The authors average the shares across products."
+      }
+    ]
+  },
+  {
     "id": "sciq",
     "name": "SciQ",
     "category": "science-reasoning",
@@ -352787,6 +352835,33 @@
       "https://arxiv.org/abs/2510.21329"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "triptych",
+    "name": "Triptych",
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents inspect hardware designs and complete three linked verification tasks for each of 130 bugs. Triptych also tests design comprehension across six designs.",
+    "org": "Yinshuai Li et al.",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26821"
+    },
+    "access": "unknown",
+    "note": "The authors report macro F1 separately by task across 1,300 instances. Two localization scores cover the same bugs at different levels.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.26821v1#S4.F2",
+      "https://arxiv.org/html/2612.26821v1#S5.SS1.p1.1",
+      "https://arxiv.org/html/2612.26821v1#S5.T3",
+      "https://arxiv.org/pdf/2612.26821v1#page=5"
+    ],
+    "added": "2026-12-17"
   },
   {
     "id": "triscore",
