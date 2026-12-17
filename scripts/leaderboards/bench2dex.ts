@@ -1,6 +1,7 @@
 // The project publishes a composite Score and a separate stable success
 // rate (SR). Keep SR as the existing headline and preserve all four original
 // Table 2 rows. The project now lists revised results for those policies.
+import { createHash } from 'node:crypto';
 import type { BoardPart, BoardStat, Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
@@ -72,7 +73,7 @@ type Policy = {
   per_task: Record<string, Task>;
   evaluation: { isTemplate: boolean; logs: { repository: string | null; policyPath: string | null; revision: string | null; status: string } };
 };
-type Protocol = { id: string; taskIds: string[]; taskSetVersion: string; terminationVersion: string; episodesPerChannel: number };
+type Protocol = { id: string; taskIds: string[]; taskSetVersion: string; terminationVersion: string; expertReferenceVersion: string; episodesPerChannel: number };
 type Data = {
   schema_version: string; units: Record<string, string>; protocols: Protocol[]; channels: string[]; policies: Policy[];
   tasks: { id: string; name: string; emb: string }[]; embodiments: { id: string; name: string }[];
@@ -130,6 +131,9 @@ function live(p: Policy): LeaderboardRow {
     const key = label.replace('.', '');
     metrics['channel' + key] = pct(o.channelSr[label]);
     metrics['stage' + key] = pct(o.channelLscr[label]);
+    const channel = tasks.map(([id]) => byTask[id].channels[label]);
+    close(o.channelSr[label], channel.reduce((sum, c) => sum + c.successes, 0) * 2 / 26, 0.05);
+    close(o.channelLscr[label], channel.reduce((sum, c) => sum + c.lscr, 0) / 26, 0.05);
   }
   const logs = e.logs;
   let link: string | undefined;
@@ -155,19 +159,29 @@ const board: Leaderboard = {
     if (d.schema_version !== '1.0' || d.channels.join('|') !== channels.join('|') || d.units.sr !== 'percent' ||
         d.units.lscr !== 'percent' || d.units.efficiency !== 'ratio' || d.protocols.length !== 1 || g.id !== 'standard' ||
         g.taskSetVersion !== 'paper-task-set' || g.terminationVersion !== 'paper-stable-success' || g.episodesPerChannel !== 50 ||
+        g.expertReferenceVersion !== 'paper-expert-reference' ||
         g.taskIds.join('|') !== tasks.map(([id]) => id).join('|')) throw new Error('Bench2Dex: changed protocol');
     for (const [id, , name] of tasks) {
       const t = d.tasks.find(t => t.id === id);
       const arm = d.embodiments.find(e => e.id === t?.emb);
       if (!t || !arm || t.name + ' · ' + arm.name.replace(' + ', '+') !== name) throw new Error('Bench2Dex: changed task identity');
     }
+    if (new Set(d.policies.map(p => p.model.id)).size !== d.policies.length) throw new Error('Bench2Dex: duplicate policy');
     const policies = d.policies.filter(p => p.model.type !== 'Agent' && p.model.id !== 'DexMan');
-    if (new Set(policies.map(p => p.model.id)).size !== policies.length) throw new Error('Bench2Dex: duplicate policy');
+    // GCWM-DEX reports only task 44 (200 episodes), with no overall score.
+    // Omit this exact partial release. A reported total must pass every check in live().
+    const complete = policies.filter(p => {
+      if (p.model.id !== 'GCWM-DEX' || p.overall.status !== 'not-reported') return true;
+      if (createHash('sha256').update(JSON.stringify(p)).digest('hex') !== 'd5274fea39138c4b52c6570aa28acf794ff26886f573db658388d7b4d930ebc2') {
+        throw new Error('Bench2Dex: changed partial GCWM-DEX report');
+      }
+      return false;
+    });
     const paperRows = original.map(([model, score, values]) => ({
       model, setting: 'Original paper', score, link: paper,
       metrics: Object.fromEntries(tasks.map(([, k], i) => [k, values[i]])),
     }));
-    return checked([...paperRows, ...policies.map(live)], 22);
+    return checked([...paperRows, ...complete.map(live)], 22);
   },
 };
 export default board;

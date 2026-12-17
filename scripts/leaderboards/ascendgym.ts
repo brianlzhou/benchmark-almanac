@@ -1,11 +1,12 @@
 // AscendGYM measures agent-assisted AscendC kernel optimization on 21 model and agent entries.
 // The headline score is STS Token, the site's speedup-token score, and the other published summaries stay as metrics.
 // This importer reads the supplementary JSON bundle loaded by the public dashboard.
+import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
-const PAGE = 'https://slai-aitp.github.io/AscendGYM/';
-const FEED = 'https://slai-aitp.github.io/AscendGYM/assets/supplement_bundle-DAUAV8gb.js';
+const PAGE = 'https://slai-aitp-admin.github.io/AscendGYM/';
+const FEED = 'https://slai-aitp-admin.github.io/AscendGYM/assets/supplement_bundle-DAUAV8gb.js';
 
 const board: Leaderboard = {
   benchmark: 'ascendgym',
@@ -40,8 +41,19 @@ const board: Leaderboard = {
   reference: ['Default'],
   async fetch(): Promise<LeaderboardRow[]> {
     const page = await fetchText(PAGE);
-    const bundle = page.match(/assets\/(supplement_bundle[^"'\s]+\.js)/)?.[1];
-    const source = await fetchText(bundle ? new URL(`assets/${bundle}`, PAGE).href : FEED);
+    // The page imports an index module that selects the measured results.
+    // Inspect both files as text and require the reviewed 21-entry release.
+    const index = page.match(/<script [^>]*\bsrc="(\/AscendGYM\/assets\/index-[\w-]+\.js)"/)?.[1];
+    if (!index) throw new Error('AscendGYM dashboard module missing');
+    const module = await fetchText(new URL(index, PAGE).href);
+    const bundles = [...module.matchAll(/import\("\.\/(supplement_bundle-[\w-]+\.js)"\)/g)];
+    if (bundles.length !== 1 || new URL('assets/' + bundles[0][1], PAGE).href !== FEED) {
+      throw new Error('AscendGYM dashboard bundle changed');
+    }
+    const source = await fetchText(FEED);
+    if (createHash('sha256').update(source).digest('hex') !== '35ea433ba40cdf0a335d753a4046850dd13725315b615eeda92f581dbc3a3e54') {
+      throw new Error('AscendGYM supplementary release changed');
+    }
     const match = source.match(/s=JSON\.parse\('([\s\S]*)'\)/);
     if (!match) throw new Error('AscendGYM supplementary bundle has no entry JSON');
     const entries = JSON.parse(match[1]) as Array<{
@@ -54,7 +66,7 @@ const board: Leaderboard = {
     for (const entry of entries) {
       const model = entry.engine_model?.id;
       const score = entry.overall?.sts_token;
-      if (!model || typeof score !== 'number' || !Number.isFinite(score)) continue;
+      if (!model || !entry.agent?.id || typeof score !== 'number' || !Number.isFinite(score)) throw new Error('Invalid AscendGYM entry');
       const metrics: Record<string, number> = {};
       const values: Array<[string, string]> = [
         ['stsBase', 'sts_base'],
@@ -86,7 +98,7 @@ const board: Leaderboard = {
         metrics,
       });
     }
-    if (rows.length < 20) throw new Error(`AscendGYM: ${rows.length} entries, expected at least 20`);
+    if (rows.length !== 21) throw new Error(`AscendGYM: ${rows.length} entries, expected 21`);
     return rows;
   },
 };
