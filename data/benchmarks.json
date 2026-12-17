@@ -190944,7 +190944,7 @@
   },
   {
     "id": "livebench-2-0",
-    "name": "LiveBench 2.0",
+    "name": "LiveBench 2.0 (2026-11-06)",
     "aliases": [
       "LiveBench 2.0"
     ],
@@ -190954,43 +190954,145 @@
     "scoring": "verified",
     "format": "agent-task",
     "family": "livebench",
-    "version": "2.0",
-    "description": "Agents solve Linux sandbox tasks that refresh on a live release cycle. Scores use the benchmark's published automated checks.",
+    "version": "2.0 2026-11-06",
+    "description": "Agents solve tasks across seven suites, including coding, browser use and research. LiveBench gives Long Agentic twice the weight of Research.",
     "org": "LiveBench",
-    "released": "2026-10",
+    "released": "2026-11-06",
     "links": {
       "repo": "https://github.com/LiveBench/LiveBench",
       "site": "https://livebench.ai",
-      "leaderboard": "https://livebench.ai"
+      "leaderboard": "https://livebench.ai/#/release/2026-11-06"
     },
     "access": "public+private-holdout",
-    "note": "The first LiveBench 2.0 task set appeared on October 14, 2026. Since October 25 the authors give Long Agentic double weight and Coding and Design 1.5 times the usual weight. The dates identify task sets. They do not date each run. For the November 6 task set the authors report Claude Fable 5.2 at xhigh effort, with 84.9% versus 84.2% at max effort.",
+    "note": "LiveBench reduced Coding from 29 tasks to 24 and added Hard Fixes. Claude Fable 5.2 scored 84.9% at xhigh effort and 84.2% at max. LiveBench lists the xhigh run. The date identifies the task set. LiveBench can add model results later.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://livebench.ai",
-      "https://github.com/LiveBench/LiveBench",
-      "https://livebench.ai/#/release/2026-10-14",
-      "https://livebench.ai/data/20261014/notes.json",
-      "https://livebench.ai/data/20261025/notes.json",
+      "https://livebench.ai/#/release/2026-11-06",
       "https://livebench.ai/data/20261106/notes.json",
       "https://livebench.ai/data/20261106/table.csv",
       "https://livebench.ai/data/20261106/categories.json",
       "https://livebench.ai/data/20261106/cost.csv",
-      "https://livebench.ai/data/20261106/breakdown.json"
+      "https://livebench.ai/data/20261106/breakdown.json",
+      "https://github.com/LiveBench/LiveBench",
+      "https://livebench.ai/#/release/2026-10-14",
+      "https://livebench.ai/data/20261014/notes.json",
+      "https://livebench.ai/data/20261025/notes.json"
     ],
-    "refreshes": [
-      {
-        "date": "2026-10-25",
-        "label": "New suite weights and a sixth Long Agentic part"
-      },
-      {
-        "date": "2026-11-06",
-        "label": "Coding changed from 29 to 24 tasks and added Hard Fixes"
-      }
+    "metric": "Weighted mean of seven suites",
+    "successor": "livebench-2-0-2026-12-16"
+  },
+  {
+    "id": "livebench-2-0-2026-10-14",
+    "name": "LiveBench 2.0 (2026-10-14)",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "family": "livebench",
+    "version": "2.0 2026-10-14",
+    "description": "Agents solve tasks across seven suites, including browser use, coding and document design. LiveBench averages the seven suite scores.",
+    "org": "LiveBench",
+    "released": "2026-10-14",
+    "links": {
+      "repo": "https://github.com/LiveBench/LiveBench",
+      "site": "https://livebench.ai",
+      "leaderboard": "https://livebench.ai/#/release/2026-10-14"
+    },
+    "access": "public+private-holdout",
+    "note": "The first LiveBench 2.0 release gives each suite equal weight. The cost file uses model-specific task counts and omits some suites for two models. Cost per task uses the available counts. The date identifies the task set. LiveBench can add model results later.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://livebench.ai",
+      "https://livebench.ai/#/release/2026-10-14",
+      "https://livebench.ai/data/20261014/notes.json",
+      "https://livebench.ai/data/20261014/table.csv",
+      "https://livebench.ai/data/20261014/categories.json",
+      "https://livebench.ai/data/20261014/cost.csv",
+      "https://livebench.ai/data/20261014/breakdown.json",
+      "https://github.com/LiveBench/LiveBench"
     ],
-    "metric": "Weighted mean of seven suites"
+    "metric": "Mean of seven suites",
+    "added": "2026-12-17",
+    "successor": "livebench-2-0-2026-10-25"
+  },
+  {
+    "id": "livebench-2-0-2026-10-25",
+    "name": "LiveBench 2.0 (2026-10-25)",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "family": "livebench",
+    "version": "2.0 2026-10-25",
+    "description": "Agents solve tasks across seven suites with 29 coding tasks and six types of long-running work. LiveBench weights the suite scores.",
+    "org": "LiveBench",
+    "released": "2026-10-25",
+    "links": {
+      "repo": "https://github.com/LiveBench/LiveBench",
+      "site": "https://livebench.ai",
+      "leaderboard": "https://livebench.ai/#/release/2026-10-25"
+    },
+    "access": "public+private-holdout",
+    "note": "LiveBench added Delegated Operations to Long Agentic and changed the Browser task mix. Long Agentic counts twice. Coding and Design each count 1.5 times. The date identifies the task set. LiveBench can add model results later.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://livebench.ai",
+      "https://livebench.ai/#/release/2026-10-25",
+      "https://livebench.ai/data/20261025/notes.json",
+      "https://livebench.ai/data/20261025/table.csv",
+      "https://livebench.ai/data/20261025/categories.json",
+      "https://livebench.ai/data/20261025/cost.csv",
+      "https://livebench.ai/data/20261025/breakdown.json",
+      "https://github.com/LiveBench/LiveBench"
+    ],
+    "metric": "Weighted mean of seven suites",
+    "added": "2026-12-17",
+    "successor": "livebench-2-0"
+  },
+  {
+    "id": "livebench-2-0-2026-12-16",
+    "name": "LiveBench 2.0 (2026-12-16)",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "family": "livebench",
+    "version": "2.0 2026-12-16",
+    "description": "Agents solve tasks across seven suites, including 22 coding tasks and 25 design tasks. LiveBench weights the suite scores.",
+    "org": "LiveBench",
+    "released": "2026-12-16",
+    "links": {
+      "repo": "https://github.com/LiveBench/LiveBench",
+      "site": "https://livebench.ai",
+      "leaderboard": "https://livebench.ai/#/release/2026-12-16"
+    },
+    "access": "public+private-holdout",
+    "note": "LiveBench made Coding harder and regrouped its tasks into three product areas. It also changed Design scoring. LiveBench says scores for these two suites are incomparable across this change. The date identifies the task set. LiveBench can add model results later.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://livebench.ai",
+      "https://livebench.ai/#/release/2026-12-16",
+      "https://livebench.ai/data/20261216/notes.json",
+      "https://livebench.ai/data/20261216/table.csv",
+      "https://livebench.ai/data/20261216/categories.json",
+      "https://livebench.ai/data/20261216/cost.csv",
+      "https://livebench.ai/data/20261216/breakdown.json",
+      "https://github.com/LiveBench/LiveBench"
+    ],
+    "metric": "Weighted mean of seven suites",
+    "added": "2026-12-17"
   },
   {
     "id": "livebrowsecomp",

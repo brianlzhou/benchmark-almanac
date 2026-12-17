@@ -1,5 +1,6 @@
 // LiveBench publishes release dates for task sets. It adds rows after those dates.
 // Only the compact dates in the site's v2 selector refer to Linux sandbox runs.
+import { createHash } from 'node:crypto';
 import type { BoardPart, BoardStat, Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
 
@@ -10,6 +11,21 @@ const column = (s: string) => s.toLowerCase().replaceAll(' ', '_');
 const measured = 'long_agentic:Performance Optimisation';
 const prices = ['avg_input_tokens', 'avg_output_tokens', 'input_price_per_million', 'output_price_per_million'];
 const iso = (d: string) => [d.slice(0, 4), d.slice(4, 6), d.slice(6)].join('-');
+
+// The selector lists task sets, not successive snapshots of one comparable score.
+// Pin each set's sorted suite -> [part name, task count] pairs. Model additions and
+// score updates do not change this fingerprint. A new task set needs its own ID.
+const editions = {
+  '20261014': { minimum: 55, layout: 'd03460b87120f8a78dffcbba0f0a5b05b60874296ded8469bb31c065c7a87bec' },
+  '20261025': { minimum: 32, layout: '4ee2dd308d2e54d8beb9ce8c939eafdcf98ec54e5a3211695f1d8aa112d489ec' },
+  '20261106': { minimum: 48, layout: '44789c4486aaf95190309217993cdf58c90a6da3aa2cae352ed6977b8bc6af21' },
+  '20261216': { minimum: 31, layout: '5d88cd74707e474f2119daa6f3e18ca763da908eb03ef9e4e21c56ff1e77d92e' },
+};
+type Edition = keyof typeof editions;
+const cards: Record<string, string> = {
+  'nemotron-lightning-3.5': 'NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16',
+  'nemotron-ultra-3': 'NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16',
+};
 
 function check(test: unknown, message: string): asserts test {
   if (!test) throw new Error('LiveBench 2.0: ' + message);
@@ -41,13 +57,16 @@ export function releaseInfo(js: string) {
         check(body.includes('url:"https://mistral.ai/news/mistral-large-4-oss/"') && body.includes('version:"1029"') &&
           body.includes('openweight:!0'), 'Changed edition for Mistral Large 4 1029');
       }
+      if (Object.hasOwn(cards, model)) {
+        check(body.includes('huggingface:"https://huggingface.co/nvidia/' + cards[model] + '"'), 'Changed model card for ' + model);
+      }
       const open = body.match(/,openweight:!([01])(?:,|$)/)?.[1];
       check(open !== undefined || !body.includes(',openweight:'), 'Unexpected openweight flag');
       entries.set(model, { setting, ...(open === undefined ? {} : { open: open === '0' }) });
     }
   }
   check(entries.size > 0, 'Missing model metadata');
-  return { release: dates.at(-1)!, entries };
+  return { dates, entries };
 }
 
 function table(text: string, columns: string[], name: string) {
@@ -57,7 +76,7 @@ function table(text: string, columns: string[], name: string) {
   exact(header.split(','), columns, name);
   const rows = parseCsv(text);
   const map = new Map(rows.map(row => [row.model, row]));
-  check(rows.length === data.length && map.size === rows.length && rows.length >= 15, 'Missing or repeated rows in ' + name);
+  check(rows.length === data.length && map.size === rows.length, 'Missing or repeated rows in ' + name);
   for (const id of map.keys()) check(/^[\w.-]+$/.test(id), 'Invalid model in ' + name);
   return map;
 }
@@ -72,20 +91,29 @@ interface Breakdown {
   models: Record<string, { scores: Record<string, number> }>;
 }
 
-export function parseV2(js: string, scores: string, specs: string, costs: string, breakdown: string, notes: string) {
-  const { entries, release } = releaseInfo(js);
+export function parseV2(release: Edition, metadata: ReturnType<typeof releaseInfo>,
+  scores: string, specs: string, costs: string, breakdown: string, notes: string) {
+  const { dates, entries } = metadata;
+  check(Object.hasOwn(editions, release) && dates.includes(release), 'Missing release ' + release);
+  const first = release === '20261014';
   const guide: unknown = JSON.parse(notes);
   check(Array.isArray(guide) && guide.every(note => typeof note === 'string'), 'Invalid release notes');
-  const single = guide.some(note => /from a single run\b/.test(note));
+  check(guide.some(note => /from a single run\b/.test(note)), 'Changed run protocol');
+  check(guide.some(note => note.startsWith(first ? 'Overall is the mean' : 'Overall is the weighted mean')), 'Changed overall rule');
+  const change = guide.filter(note => note.startsWith('New in this release'));
+  check(release === '20261216'
+    ? change.length === 1 && change[0].includes(iso(release)) && change[0].includes('Design scoring was updated')
+    : !change.length, 'Release notes disagree with ' + release);
   const tableRows = table(scores, ['model', ...suites.map(column)], 'table.csv');
   const money = table(costs, ['model', ...prices, ...suites.map(column).flatMap(k => [k, 'nq_' + k, 'out_' + k])], 'cost.csv');
   const models = Array.from(tableRows.keys());
+  check(models.length >= editions[release].minimum, 'Incomplete release ' + release);
   exact(Array.from(money.keys()), models, 'cost models');
   const { _overall_weights: weights = {}, ...cats } = JSON.parse(specs);
   exact(Object.keys(cats), suites, 'categories.json');
-  for (const [key, w] of Object.entries(weights)) {
-    check(suites.includes(key) && typeof w === 'number' && Number.isFinite(w) && w > 0, 'Bad weight for ' + key);
-  }
+  const expected = first ? {} : { 'Long Agentic': 2, Coding: 1.5, Design: 1.5 };
+  exact(Object.keys(weights), Object.keys(expected), 'suite weights');
+  for (const [key, w] of Object.entries(expected)) check(weights[key] === w, 'Changed weight for ' + key);
   const detail: Record<string, Breakdown> = JSON.parse(breakdown);
   exact(Object.keys(detail), suites, 'breakdown.json');
   const parts: Record<string, BoardPart> = {};
@@ -126,6 +154,10 @@ export function parseV2(js: string, scores: string, specs: string, costs: string
         : { name, group: suite, note: count + '.' };
     }
   }
+  const layout = Object.fromEntries(Object.keys(detail).sort().map(suite =>
+    [suite, detail[suite].parts.map(p => [p.name, p.tasks]).sort()]));
+  check(createHash('sha256').update(JSON.stringify(layout)).digest('hex') === editions[release].layout,
+    'Task breakdown disagrees with ' + release);
   const rows: LeaderboardRow[] = [];
   for (const [model, r] of tableRows) {
     const info = entries.get(model);
@@ -155,14 +187,26 @@ export function parseV2(js: string, scores: string, specs: string, costs: string
         }
         metrics[key] = score;
       }
-      const count = value(c['nq_' + k], 'nq_' + k);
-      check(count === counts[suite], 'Cost denominator disagrees with ' + model + ' ' + suite + ' parts');
-      metrics['nq_' + k] = count;
-      tasks += count;
+      const nq = 'nq_' + k, out = 'out_' + k;
+      // October 14 has model-specific billing counts. LiveBench sums positive
+      // counts from cost.csv, independently of the scored tasks in breakdown.json.
+      if (first && c[nq] === '' && c[k] === '' && c[out] === '') {
+        check((model === 'claude-haiku-4.5' && (k === 'data_analysis' || k === 'reasoning')) ||
+          (model === 'glm-5.3' && k === 'browser'), 'Unexpected missing costs for ' + model + ' ' + k);
+        continue;
+      }
+      const count = value(c[nq], nq);
       const price = value(c[k], k + ' cost');
+      const historical = first && (
+        (k === 'long_agentic' && [17, 22, 23, 24, 25, 28, 29].includes(count)) ||
+        (k === 'research' && count === 25 && ['glm-5.3', 'gemini-4-argon'].includes(model)) ||
+        (k === 'browser' && count === 0 && price === 0 && c[out] === '' && ['beam-1.0', 'deepseek-v4-flash'].includes(model))
+      );
+      check(count === counts[suite] || historical, 'Cost denominator disagrees with ' + model + ' ' + suite + ' parts');
+      metrics[nq] = count;
       metrics['suiteCost:' + k] = price;
+      tasks += count;
       dollars += price;
-      const out = 'out_' + k;
       // The site coerces an empty per-suite output cell to zero only for the aggregate.
       // Avoid fabricating the missing suite metric. Ergo 1.0 has no Browser output.
       if (c[out] === '') check(price === 0 && metrics[suite] === 0, 'Missing output in a scored or priced suite');
@@ -175,48 +219,71 @@ export function parseV2(js: string, scores: string, specs: string, costs: string
     metrics.tasks = tasks;
     metrics.cost = dollars / tasks;
     if (score > 0) metrics.costPerSuccess = metrics.cost / score * 100;
-    rows.push({ model, ...info, ...(single ? { trials: 1 } : {}), score, cost: metrics.cost, tokens: output / tasks, metrics });
+    rows.push({ model, ...info, trials: 1, score, cost: metrics.cost, tokens: output / tasks, metrics });
   }
   const weighted = suites.filter(s => (weights[s] ?? 1) !== 1).map(s => s + ' ×' + weights[s]);
   const rule = weighted.length ? weighted.join(', ') + ', all other suites ×1' : 'all suites ×1';
-  const headline = 'LiveBench uses the weighted mean of seven suite scores for the ' + iso(release) + ' task set (' + rule + ').';
+  const headline = 'LiveBench uses the ' + (first ? 'mean' : 'weighted mean') +
+    ' of seven suite scores for the ' + iso(release) + ' task set (' + rule + ').';
   return { rows, parts, stats, headline };
 }
 
-const board: Leaderboard = {
-  benchmark: 'livebench-2-0',
-  headlineFromFeed: true,
-  url: site,
-  feed: site + '/data/<newest v2 release>/table.csv, categories.json, cost.csv, breakdown.json and notes.json',
-  terms: 'LiveBench publishes these files under CC BY 4.0 and permits public reads.',
-  aliases: {
-    'muse-wonder-1.0': 'muse-wonder',
-    'mistral-large-4-0': 'mistral-large-4-le-chonk',
-  },
-  chart: {
-    title: 'Score vs. cost per task',
-    x: { key: 'cost', label: 'Cost per task', unit: '$', better: 'lower', log: true },
-    y: { key: 'score', label: 'Global Average', unit: '%', better: 'higher' },
-    note: 'Global Average against total suite cost divided by the number of tasks in those suites.',
-  },
-  async fetch() {
+// A sync reads the same public selector for all four dated boards.
+let pending: Promise<ReturnType<typeof releaseInfo>> | undefined;
+function selector() {
+  return pending ??= (async () => {
     const html = await fetchText(site + '/');
     const src = html.match(/src="\.?\/?(static\/js\/main\.[\w]+\.js)"/)?.[1];
     check(src, 'Missing site script');
     await pause();
     const js = await fetchText(site + '/' + src);
-    const { release } = releaseInfo(js);
-    const read = async (name: string) => {
-      await pause();
-      return fetchText(site + '/data/' + release + '/' + name);
-    };
-    const result = parseV2(js, await read('table.csv'), await read('categories.json'), await read('cost.csv'), await read('breakdown.json'), await read('notes.json'));
-    board.headline = result.headline;
-    board.parts = result.parts;
-    board.stats = result.stats;
-    board.exactMetrics = Object.keys(result.stats);
-    return result.rows;
-  },
-};
+    return releaseInfo(js);
+  })().catch(error => {
+    pending = undefined;
+    throw error;
+  });
+}
 
-export default board;
+export function livebenchEdition(release: Edition): Leaderboard {
+  const base = site + '/data/' + release + '/';
+  const board: Leaderboard = {
+    benchmark: release === '20261106' ? 'livebench-2-0' : 'livebench-2-0-' + iso(release),
+    headlineFromFeed: true,
+    url: site + '/#/release/' + iso(release),
+    feed: base + 'table.csv',
+    terms: 'LiveBench publishes these files under CC BY 4.0 and permits public reads.',
+    aliases: {
+      'muse-wonder-1.0': 'muse-wonder',
+      'nemotron-lightning-3.5': 'nemotron-3-5-lightning-30b-a3b',
+      'nemotron-ultra-3': 'nemotron-3-ultra',
+      'mistral-large-4-0': 'mistral-large-4-le-chonk',
+    },
+    chart: {
+      title: 'Score vs. cost per task',
+      x: { key: 'cost', label: 'Cost per task', unit: '$', better: 'lower', log: true },
+      y: { key: 'score', label: 'Global Average', unit: '%', better: 'higher' },
+      note: release === '20261014'
+        ? 'LiveBench divides each model’s available costs by the task counts in its cost file. These counts can differ from the scored task counts.'
+        : 'Global Average against total suite cost divided by the number of tasks in those suites.',
+    },
+    async fetch() {
+      const metadata = await selector();
+      check(metadata.dates.includes(release), 'Missing release ' + release);
+      const read = async (name: string) => {
+        await pause();
+        return fetchText(base + name);
+      };
+      const result = parseV2(release, metadata, await read('table.csv'), await read('categories.json'),
+        await read('cost.csv'), await read('breakdown.json'), await read('notes.json'));
+      board.headline = result.headline;
+      board.parts = result.parts;
+      board.stats = result.stats;
+      board.exactMetrics = Object.keys(result.stats);
+      return result.rows;
+    },
+  };
+  return board;
+}
+
+// Keep the original board ID for its November 6 scores and first-seen history.
+export default livebenchEdition('20261106');
