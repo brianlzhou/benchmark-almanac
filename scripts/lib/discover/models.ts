@@ -355,6 +355,10 @@ export const LAB_SITES: LabSite[] = [
   // OpenAI's robots.txt allows the feed, and its post pages refuse scripts. GPT-6.3 Astra (2026-12-11) was missed
   // for a day because no reader watched OpenAI's own news.
   { lab: 'OpenAI', list: 'https://openai.com/news/rss.xml', kind: 'feed', pages: false },
+  // Meta's newsroom allows every agent in robots.txt and offers an llms.txt index, and its feed carries each post in
+  // full, so no page is opened. ai.meta.com's robots.txt forbids automated collection, so it is not read. Muse Image 2
+  // and Muse Video 2 (2026-12-15) reached the catalog by hand because no reader watched Meta's own news.
+  { lab: 'Meta', list: 'https://about.fb.com/news/feed/', kind: 'feed', pages: false },
   ...BLOGS.map((b) => ({ lab: b.lab, list: b.feed, kind: 'feed' as const })),
 ];
 
