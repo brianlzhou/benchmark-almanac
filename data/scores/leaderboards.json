@@ -253770,6 +253770,7 @@
       "url": "https://huggingface.co/datasets/datalab-to/extractbenchpro-flat",
       "feed": "https://huggingface.co/datasets/datalab-to/extractbenchpro-flat/raw/main/README.md",
       "terms": "Datalab releases ExtractBench Pro Flat under Apache 2.0 at https://huggingface.co/datasets/datalab-to/extractbenchpro-flat/blob/main/LICENSE.",
+      "headline": "ExtractBenchPro-Flat (100 documents, 2,622 pages). Systems have 30 minutes per document. Failed documents score zero.",
       "retrieved": "2026-12-17",
       "rows": 5,
       "unmatched": [
@@ -253781,9 +253782,32 @@
         "Reducto Deep Extract v3",
         "Reducto Extract v4"
       ],
+      "chart": {
+        "title": "Field matching accuracy and price",
+        "x": {
+          "key": "usdPer1kPages",
+          "label": "US dollars per 1,000 answered pages",
+          "unit": "$",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "Field matching accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Datalab applies a 25% discount for sharing data. Agent costs include sandbox compute. API costs use billed credits."
+      },
+      "harnesses": "system",
       "stats": {
         "usdPer1kPages": {
-          "name": "Cost per 1,000 pages",
+          "name": "Cost per 1,000 answered pages",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "listUsdPer1kPages": {
+          "name": "List price per 1,000 answered pages",
           "unit": "usd",
           "better": "lower"
         },
@@ -569835,6 +569859,83 @@
       "retrieved": "2026-12-17",
       "rows": 3,
       "unmatched": []
+    },
+    "omni-extract-bench": {
+      "url": "https://huggingface.co/datasets/datalab-to/omni_extract_bench",
+      "feed": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/raw/main/README.md",
+      "terms": "Datalab publishes the collection under CC BY 4.0. The card credits ExtractBench, Extend AI’s LongArray-Extract, Micro1 and Datalab.",
+      "headline": "OmniExtractBench v1.1 (620 documents, 20,001 pages). Systems have 30 minutes per document. Failed documents score zero.",
+      "retrieved": "2026-12-17",
+      "rows": 5,
+      "unmatched": [
+        "Datalab Lumen Extract accurate",
+        "Datalab Lumen Extract balanced",
+        "Extend Operator (parse 2.5.0)",
+        "LlamaExtract Agentic",
+        "LlamaExtract Agentic Plus",
+        "Reducto Deep Extract v3",
+        "Reducto Extract v4"
+      ],
+      "chart": {
+        "title": "Field matching accuracy and price",
+        "x": {
+          "key": "usdPer1kPages",
+          "label": "US dollars per 1,000 answered pages",
+          "unit": "$",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "Field matching accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Datalab applies a 25% discount for sharing data. Agent costs include sandbox compute. API costs use billed credits."
+      },
+      "harnesses": "system",
+      "stats": {
+        "usdPer1kPages": {
+          "name": "Cost per 1,000 answered pages",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "listUsdPer1kPages": {
+          "name": "List price per 1,000 answered pages",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "coverage": {
+          "name": "Coverage",
+          "unit": "%",
+          "better": "higher"
+        },
+        "misread": {
+          "name": "Misread rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "unfound": {
+          "name": "Unfound rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "fabricated": {
+          "name": "Fabricated rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "inventedItem": {
+          "name": "Invented item rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "inventedField": {
+          "name": "Invented field rate",
+          "unit": "%",
+          "better": "lower"
+        }
+      }
     },
     "omni-interactscope": {
       "url": "https://github.com/YinsongYan/Omni-InteractScope/blob/main/LEADERBOARD.md",
