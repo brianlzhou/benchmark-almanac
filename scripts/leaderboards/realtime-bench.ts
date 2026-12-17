@@ -1,17 +1,22 @@
 // Realtime-Bench. realtimeagents.org draws its leaderboard in the browser. The page's script bundle,
 // /assets/index-<hash>.js, holds each configuration's first three Wall Clock runs of every task as a JSON string,
 // `km=JSON.parse(`{"gpt-6-astra--high":{"tasks":{"task":[1,1,0],...},"entry":{name, effort, latencyMean, ...}}}`)`,
-// and the date it was retrieved (`vm="2026-10-14"`). The bundle's file name changes with each release, so the
+// and sometimes its retrieval date. The bundle's file name changes with each release, so the
 // home page is read first to find it. The bundle is read as text, never run.
 //
 // The headline score is pass^1, the average success over the three runs, the board's default and the paper's
 // Table 3. Each row also carries pass^3 (the share of tasks solved in all three runs) and the mean decision
 // latency in seconds, which the board's Pareto chart plots against each other. Jev ran the 30 web tasks only,
 // and is excluded from the full-benchmark leaderboard.
+import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
 const PAGE = 'https://realtimeagents.org/';
+// The authors' /assets/index-D8NB8Jz_.js binds retrieved: 2026-11-13 to this exact JSON literal.
+// The December bundle moved the update date to a separate single-run list. It leaves all 23
+// three-run configurations byte-for-byte unchanged. Never apply that page date to these runs.
+const novemberConfigurations = 'd3529ee44a61b0d55b5dbfc0df752068be2174b4014a5690abdb24311080f63c';
 
 interface Config {
   tasks: Record<string, (number | null)[]>;
@@ -22,7 +27,7 @@ const board: Leaderboard = {
   benchmark: 'realtime-bench',
   url: 'https://realtimeagents.org/#/leaderboard',
   feed: `${PAGE}assets/index-<hash>.js (the configurations JSON: three Wall Clock runs per task, and latency)`,
-  terms: 'realtimeagents.org publishes no robots.txt or terms, and the project code is MIT-licensed (github.com/RealtimeAgents/Realtime-Bench).',
+  terms: 'The site’s robots.txt allows the leaderboard. The project code is MIT-licensed (github.com/RealtimeAgents/Realtime-Bench).',
   aliases: {},
   chart: {
     title: 'Latency and pass^3 under Wall Clock',
@@ -43,9 +48,19 @@ const board: Leaderboard = {
       if (!value || Array.isArray(value) || typeof value !== 'object') continue;
       const entries = Object.values(value) as Config[];
       if (!entries.length || !entries.every(c => c?.tasks && c?.entry?.name)) continue;
+      if (configs) throw new Error('Multiple Realtime-Bench configuration tables');
       configs = value;
-      date = js.slice(Math.max(0, m.index! - 120), m.index).match(/=\s*["'](\d{4}-\d{2}-\d{2})["']\s*,\s*[\w$]+\s*=\s*$/)?.[1];
-      break;
+      const before = js.slice(Math.max(0, m.index! - 120), m.index);
+      const after = js.slice(m.index! + m[0].length, m.index! + m[0].length + 120);
+      const name = before.match(/([\w$]+)\s*=\s*$/)?.[1];
+      const binding = after.match(/^,\s*[\w$]+\s*=\s*\{\s*(?:retrieved\s*:\s*([\w$]+)\s*,\s*)?configurations\s*:\s*([\w$]+)\s*\}/);
+      if (!name || !binding || binding[2] !== name) continue;
+      if (binding[1]) {
+        const stamp = before.match(/([\w$]+)\s*=\s*["'](\d{4}-\d{2}-\d{2})["']\s*,\s*[\w$]+\s*=\s*$/);
+        if (stamp?.[1] === binding[1]) date = stamp[2];
+      } else if (createHash('sha256').update(m[1]).digest('hex') === novemberConfigurations) {
+        date = '2026-11-13';
+      }
     }
     if (!configs) throw new Error('no configurations in the bundle');
     // A changed bundle once removed the date from every entry. Keep the previous
@@ -56,7 +71,7 @@ const board: Leaderboard = {
     const rows: LeaderboardRow[] = [];
     for (const c of Object.values(configs)) {
       // Exclude the incomplete web-only cohort.
-      if(c.entry.scope==='web-only'||Object.keys(c.tasks).length!==50)continue;
+      if (c.entry.scope === 'web-only' || Object.keys(c.tasks).length !== 50) continue;
 
       const runs = Object.values(c.tasks).filter((t) => t.length === 3 && t.every((x) => x === 0 || x === 1)) as number[][];
       if (!runs.length || runs.length < Object.keys(c.tasks).length) continue;
@@ -72,7 +87,7 @@ const board: Leaderboard = {
         metrics: { pass3, ...(c.entry.latencyMean ? { latency: c.entry.latencyMean } : {}) },
       });
     }
-    if (rows.length < 5) throw new Error(`only ${rows.length} configurations with three runs`);
+    if (rows.length < 22) throw new Error(`only ${rows.length} configurations with three runs`);
     return rows;
   },
 };
