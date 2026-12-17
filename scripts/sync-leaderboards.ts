@@ -21,6 +21,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
 import { readScores, writeScores } from './lib/scores.ts';
 import { scoreValues } from './lib/score-precision.ts';
+import { checkBoardIdentities } from './lib/board-identities.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
 import { withoutNonModels } from './lib/not-models.ts';
@@ -162,18 +163,27 @@ function statsOf(board: Leaderboard, rows: Row[], parts: Record<string, unknown>
   return out.length ? Object.fromEntries(out) : undefined;
 }
 
-// the stored rows and unlisted entries of one board, grouped once
-let byBoard: Map<string, Row[]> | undefined;
-function storedRows(id: string): Row[] {
+// Each importer reads one board. Index its prior rows once, before any writes.
+// Keep unlisted labels separate even when a label looks like a catalog ID.
+type StoredBoard = { rows: Row[]; others: Row[] };
+let byBoard: Map<string, StoredBoard> | undefined;
+function previousRows(id: string): StoredBoard {
   if (!byBoard) {
     byBoard = new Map();
-    for (const r of [...store.rows, ...(store.others ?? [])]) {
-      const list = byBoard.get(r[0]);
-      if (list) list.push(r);
-      else byBoard.set(r[0], [r]);
+    for (const key of ['rows', 'others'] as const) {
+      for (const row of store[key] ?? []) {
+        let board = byBoard.get(row[0]);
+        if (!board) byBoard.set(row[0], board = { rows: [], others: [] });
+        board[key].push(row);
+      }
     }
   }
-  return byBoard.get(id) ?? [];
+  return byBoard.get(id) ?? { rows: [], others: [] };
+}
+
+function storedRows(id: string): Row[] {
+  const { rows, others } = previousRows(id);
+  return rows.concat(others);
 }
 
 /**
@@ -192,7 +202,8 @@ function rematchBoard(board: Leaderboard) {
   const resolve = makeResolver(aliasesOf(board));
   const moved: Row[] = [];
   const left: Row[] = [];
-  for (const o of (store.others ?? []).filter((r) => r[0] === board.benchmark)) {
+  const previous = previousRows(board.benchmark);
+  for (const o of previous.others) {
     const hit = resolve(o[1], o[5] ?? undefined);
     if (!hit) {
       left.push(o);
@@ -216,11 +227,19 @@ function rematchBoard(board: Leaderboard) {
     moved.push([board.benchmark, hit.id, settingOf(setting, hit), harness, score, released.get(hit.id) ?? date ?? null, cost ?? null, tokens ?? null, ...extra] as Row);
   }
   if (!moved.length) return;
+  // A rematch uses stored data. Report a collision without recording a failed
+  // source read or stopping rematches of other boards.
+  try {
+    checkBoardIdentities(previous, { rows: previous.rows.concat(moved), others: left });
+  } catch (error) {
+    console.log(`  Skipping rematch: ${(error as Error).message}`);
+    return;
+  }
   rematched += moved.length;
   store.rows = store.rows.concat(moved);
   store.others = (store.others ?? []).filter((r) => r[0] !== board.benchmark).concat(left);
   const kept = store.boards[board.benchmark];
-  kept.rows = store.rows.filter((r) => r[0] === board.benchmark).length;
+  kept.rows = previous.rows.length + moved.length;
   kept.unmatched = [...new Set(left.map((r) => r[1]))].sort();
   console.log(`  ${board.benchmark}: ${moved.length} unlisted entries now match (${[...new Set(moved.map((r) => r[1]))].join(', ')})`);
 }
@@ -362,6 +381,9 @@ for (const f of files) {
       const date = released.get(hit.id) ?? r.date ?? null;
       rows.push([board.benchmark, hit.id, settingOf(r.setting, hit), r.harness ?? null, score, date, cost, tokens, ...extra]);
     }
+    const previous = previousRows(board.benchmark);
+    const duplicates = checkBoardIdentities(previous, { rows, others });
+    if (duplicates) console.log(`  ${board.benchmark}: preserving ${duplicates} existing ambiguous groups`);
     console.log(`  ${board.benchmark}: ${raw.length} rows, ${rows.length} matched${unmatched.size ? `, unmatched: ${[...unmatched].slice(0, 12).join(' | ')}` : ''}`);
     if (dry) {
       if (process.env.SYNC_DUMP)
@@ -394,7 +416,7 @@ for (const f of files) {
       throw new Error(`the site refused the read, and its newest Wayback Machine capture (${archived.date}) is no newer than the stored rows`);
     if (!rows.length && !others.length) throw new Error('no rows');
     // a parser that breaks quietly often returns a handful of rows: keep the last good board instead
-    const before = store.rows.filter((r) => r[0] === board.benchmark).length + (store.others ?? []).filter((r) => r[0] === board.benchmark).length;
+    const before = previous.rows.length + previous.others.length;
     const now = rows.length + others.length;
     if (before >= 20 && now < before / 2 && !process.argv.includes('--allow-drop'))
       throw new Error(`${now} entries against ${before} last time; rerun with --allow-drop if the board really shrank`);
