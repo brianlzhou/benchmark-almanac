@@ -66,6 +66,7 @@ function keysOf(s: Scores) {
   const blends = new Map<string, BoardRow>();
   const annotated = new Map<string, BoardRow>();
   const researchRows: BoardRow[] = [];
+  const webDevRows: BoardRow[] = [];
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
   // post count, including when --backfill replays the import from git.
@@ -77,6 +78,7 @@ function keysOf(s: Scores) {
     const facts = entry.startsWith('~') ? { ...info, run: r[5] as string | undefined } : info;
     if (r[0] === 'anpi-v3' || r[0] === 'robomme' || correctedBoards.has(r[0])) annotated.set(k, r);
     if (k === researchKey) researchRows.push(r);
+    if (r[0] === 'webdev-arena') webDevRows.push(r);
     if (info.models) blends.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
   }
@@ -86,7 +88,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -138,6 +140,12 @@ const credits = new Map([
 // participant is a new observation. Never infer a rename from equal scores alone.
 type Identity = [entry: string, setting: string | null, harness: string | null];
 const corrections: [board: string, feed: string, before: Identity, after: Identity, score?: number][] = [];
+// The archived contests explicitly name the Chat models. Keep each opponent and vote count.
+for (const [size, opponent, votes] of [[70, 'GPT-3.5', 22679], [13, 'Mistral 7B', 14029]] as const) {
+  const setting = 'Llama 2 ' + size + 'B vs ' + opponent + '; archive 2023-12-25';
+  corrections.push(['llmboxing', 'https://web.archive.org/web/20231225081704/https://llmboxing.com/leaderboard',
+    ['llama-2-' + size + 'b', setting, null], ['llama-2-chat-' + size + 'b', setting, null], votes]);
+}
 for (const size of [3, 7, 32, 72]) {
   for (const harness of [null, 'Ego3D-VLM']) {
     corrections.push(['ego3d-bench', 'https://arxiv.org/html/2509.06266',
@@ -438,7 +446,36 @@ function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
   }
 }
 
+// The legacy WebDev Arena table contains three pairs whose old keys collided.
+// Require both complete observations and the same fixed capture. A duplicated
+// key cannot donate its first day to the entry we separated.
+function webDevMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const id = 'webdev-arena', page = cur.boards[id];
+  if (page?.url !== 'https://arena.ai/leaderboard/code/webdev' ||
+      page.feed !== 'https://web.archive.org/web/20251110135151id_/https://webdev.lmarena.ai/leaderboard' ||
+      !sameSource(prev.boards[id], page)) return;
+  for (const [model, target, setting, score, rank, votes, companion] of [
+    ['o3-mini', 'o3-mini', 'high', 1136.73, 32, 2979, 1092.17],
+    ['deepseek-v3-1', 'deepseek-v3-1', 'thinking', 1360.2, 10, 1459, 1338.38],
+    ['gemini-2-0-flash-feb-2025', 'gemini-2-0-flash-dec-2024', null, 980.07, 46, 14454, 1040.25],
+  ] as const) {
+    const old = rowKey(id, model, null, null), key = rowKey(id, target, setting, null);
+    if (prev.entries.get(old) !== null || !cur.entries.get(old) || prev.entries.has(key) ||
+        !cur.entries.get(key) || candidates.has(key)) continue;
+    const pair = prev.webDevRows.filter(r => r[1] === model && r[2] === null && r[3] === null);
+    const prior = pair.find(r => r[4] === score), retained = pair.find(r => r[4] === companion);
+    if (pair.length !== 2 || !prior || !retained || prior[5] !== prev.released.get(model) ||
+        !cur.webDevRows.some(r => isDeepStrictEqual(r, retained))) continue;
+    const metrics = prior[8] as Record<string, number> | undefined;
+    const release = cur.released.get(target);
+    if (!release || metrics?.rankUB !== rank || metrics.votes !== votes) continue;
+    const next = [id, target, setting, null, score, release, ...prior.slice(6)];
+    if (cur.webDevRows.some(r => isDeepStrictEqual(r, next))) moved.set(key, old);
+  }
+}
+
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  webDevMoves(prev, cur, moved, candidates);
   correctionMoves(prev, cur, moved, candidates);
   // Reject competing labels even if one stays or the two measurements differ.
   function unique(s: Snapshot) {

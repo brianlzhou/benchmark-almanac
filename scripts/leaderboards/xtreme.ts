@@ -17,12 +17,39 @@ const board: Leaderboard = {
   terms: "Public maker-published results. Robots rules checked on 2026-11-08. Scores remain credited to the source.",
   
   async fetch() {
-    const s=await fetchText(FEED);const out:LeaderboardRow[]=[];
-    const provenance = new Map([...s.matchAll(/participant:"([^"\\]*)",\s*affiliation:"[^"\\]*",\s*modelName:"([^"\\]*)"/g)].map(m=>[m[2],m[1]]));
-    const links = new Map([...s.matchAll(/modelName:"([^"\\]*)",\s*timestampMicros:\d+,\s*date:"[^"\\]*",\s*referenceLink:"([^"\\]*)"/g)].map(m=>[m[1],m[2]]));
-    for(const m of s.matchAll(/modelName:"([^"\\]*)",\s*timestampMicros:\d+,\s*date:"([^"\\]*)",\s*referenceLink:"[^"\\]*",\s*avgAllScoreString:"([\d.]+)",\s*avgSpcScoreString:"([\d.]+)",\s*avgSpScoreString:"([\d.]+)",\s*avgQaScoreString:"([\d.]+)",\s*avgSrScoreString:"([\d.]+)"/g)){
-      if(!m[1])continue;out.push({model:m[1],submitter:provenance.get(m[1])||undefined,link:links.get(m[1])?.startsWith('https://')?links.get(m[1]):undefined,score:Number(m[3]),metrics:{sentenceClassification:Number(m[4]),structuredPrediction:Number(m[5]),questionAnswering:Number(m[6]),sentenceRetrieval:Number(m[7])}});
-    }if(!out.length)throw new Error('XTREME rows missing');return out;
+    // The same bundle contains the XTREME-R fallback table. Only the home
+    // component binds this submissions array to the original XTREME board.
+    const body = await fetchText(FEED);
+    const scope = body.match(/\$common\$submissions = \{submissions:\[([\s\S]*?)\]\};/)?.[1];
+    if (!scope || !body.includes('.data(module$exports$google3$nlp$mljam$xtremeui$app$common$submissions.submissions)')) {
+      throw new Error('Missing original XTREME submissions');
+    }
+    const out: LeaderboardRow[] = [];
+    const groups = ['sentenceClassification', 'structuredPrediction', 'questionAnswering', 'sentenceRetrieval'];
+    const entries = scope.split('{participant:"').slice(1);
+    if (entries.length !== 27) throw new Error('Changed XTREME release');
+    for (const entry of entries) {
+      const submitter = entry.split('"')[0];
+      const get = (field: string) => {
+        const m = entry.match(new RegExp('\\b' + field + ':"([^"\\\\]*)"'));
+        if (!m) throw new Error('Missing XTREME field ' + field);
+        return m[1];
+      };
+      const model = get('modelName');
+      if (!model && submitter === 'Human') continue;
+      const fields = ['avgAll', 'avgSpc', 'avgSp', 'avgQa', 'avgSr'].map(field => get(field + 'ScoreString'));
+      // These two submissions lack complete task-family scores.
+      if (model === 'RemBERT' && fields[4] === 'NA' ||
+          model === 'mT5' && fields[2] === 'NA' && fields[4] === 'NA') continue;
+      if (!model || !submitter || !fields.every(v => /^\d+(\.\d+)?$/.test(v) && Number(v) <= 100)) {
+        throw new Error('Invalid XTREME submission');
+      }
+      const link = get('referenceLink');
+      const metrics = Object.fromEntries(groups.map((group, i) => [group, Number(fields[i + 1])]));
+      out.push({ model, score: Number(fields[0]), metrics, submitter, link: link.startsWith('https://') ? link : undefined });
+    }
+    if (out.length !== 24 || new Set(out.map(r => r.model)).size !== 24) throw new Error('Incomplete XTREME table');
+    return out;
   },
 };
 
