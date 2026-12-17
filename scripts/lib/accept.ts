@@ -314,7 +314,12 @@ const AREA_CATEGORY: Record<string, string> = {
   'Safety and security': 'safety-alignment',
   Other: 'other',
 };
-const ACCESS: Record<string, string> = { Public: 'public', 'Held out': 'private', 'Partly held out': 'public+private-holdout' };
+const ACCESS: Record<string, string> = {
+  Public: 'public',
+  'Held out': 'private',
+  'Partly held out': 'public+private-holdout',
+  'Some inputs require permission': 'public+restricted-inputs',
+};
 
 /** The critique form's boxes, by the text before the first period, and the audit problem each one means. */
 export const PROBLEM_OF: Record<string, string> = {

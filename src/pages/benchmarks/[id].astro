@@ -1,4 +1,5 @@
 ---
+import { TASK_ACCESS } from '../../lib/types.ts';
 import { citationLabel, fixedSource, fixedTitle, namedSource } from '../../lib/fixed-sources.ts';
 import { qlink } from '../../lib/qlink.ts';
 import Base from '../../layouts/Base.astro';
@@ -391,7 +392,7 @@ const strongest = [...new Set([...s.board, ...s.leaderboardBoard, ...s.epochBoar
   .filter((m) => eciRank.has(m))
   .sort((x, y) => eciRank.get(x)! - eciRank.get(y)!)[0];
 const strongestRank = strongest ? eciRank.get(strongest)! : 0;
-const TASKS: Record<string, string> = { public: 'All public', 'public+private-holdout': 'Public, plus a private test set', private: 'Kept private' };
+const taskAccess = TASK_ACCESS[b.access ?? 'unknown'].label;
 const level = b.level ? LEVEL_BY_ID.get(b.level) : undefined;
 const scoring = b.scoring ? SCORING_BY_ID.get(b.scoring) : undefined;
 const format = b.format ? FORMAT_BY_ID.get(b.format) : undefined;
@@ -704,10 +705,10 @@ const cite = {
                 <dd>{format.note ? <span class="hint" tabindex="0" data-tn={format.name} data-ts={format.note}>{format.name}</span> : format.name}</dd>
               </div>
             )}
-            {b.access && TASKS[b.access] && (
+            {taskAccess && (
               <div>
                 <dt>Tasks</dt>
-                <dd>{TASKS[b.access]}</dd>
+                <dd>{taskAccess}</dd>
               </div>
             )}
             {epochReview && (

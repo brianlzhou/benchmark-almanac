@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
 import { checkReferenceHarness } from '../src/lib/harness-analytics.ts';
-import { PRODUCT_KINDS } from '../src/lib/types.ts';
+import { PRODUCT_KINDS, TASK_ACCESS } from '../src/lib/types.ts';
 import { checkHarnessComparison, checkMeasureTables, parseMeasureTables } from '../src/lib/measure-tables.ts';
 import type { CardResult, Product } from '../src/lib/types.ts';
 
@@ -37,7 +37,7 @@ const CATEGORIES = new Set(
     ' ',
   ),
 );
-const ACCESS = new Set(['public', 'public+private-holdout', 'private', 'unknown']);
+const ACCESS = new Set(Object.keys(TASK_ACCESS));
 const UNITS = new Set(['%', 'elo', 'rating', 'usd', 'minutes', 'score', 'index', 'brier', 'speedup']);
 const CHANGE_KINDS = new Set(['regrade', 'grader', 'subset', 'harness', 'scoring', 'questions', 'policy']);
 const HARNESS_SCOPES = new Set(['agent-harness', 'eval-framework', 'meta-leaderboard']);
