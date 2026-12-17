@@ -366999,14 +366999,15 @@
       }
     },
     "intervene": {
-      "url": "https://huggingface.co/datasets/moneyzz432/intervene-bench",
-      "feed": "https://huggingface.co/datasets/moneyzz432/intervene-bench/raw/main/README.md",
-      "terms": "Published by the INTERVENE authors on Hugging Face; source attribution and dataset terms apply.",
-      "headline": "Track 1 Understanding Exact accuracy (%) across all 3,097 questions (mean of U1 Recognition, U2 Attribution, and U3 Planning)",
+      "url": "https://arxiv.org/html/2612.23933v1#S4.T2",
+      "feed": "https://arxiv.org/html/2612.23933v1",
+      "terms": "Tran, Elgendy and Mall publish the INTERVENE results and settings in Tables 2, 9 and 18 of arXiv:2612.23933v1 (CC BY 4.0).",
+      "headline": "Track 1 Exact gives equal weight to recognition, attribution and planning across 3,097 questions. The authors report visualization separately in Track 2.",
       "static": "paper",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-17",
       "rows": 13,
       "unmatched": [],
+      "costPer": "run",
       "parts": {
         "u1Exact": {
           "name": "U1 Recognition (Exact)",
@@ -367037,13 +367038,54 @@
           "name": "U3 Planning (F1)",
           "group": "Task F1",
           "unit": "%"
+        },
+        "u1None": {
+          "name": "U1 None (Exact)",
+          "group": "Recognition",
+          "unit": "%",
+          "note": "Questions where the project did not pursue the stated goal."
         }
       },
       "stats": {
         "track1F1": {
           "name": "Track 1 F1",
           "unit": "%",
-          "better": "higher"
+          "better": "higher",
+          "note": "The three tasks receive equal weight."
+        },
+        "u1Group": {
+          "name": "U1 Group",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of samples with a None question where all recognition answers match the key."
+        },
+        "u2Change": {
+          "name": "U2 Change F1",
+          "unit": "%",
+          "better": "higher",
+          "note": "Micro F1 for changed versus unchanged boxes across all attribution questions."
+        },
+        "u3Precision": {
+          "name": "U3 Planning precision",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean precision for required boxes over questions with defined precision."
+        },
+        "u3Recall": {
+          "name": "U3 Planning recall",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean recall for required boxes over questions with defined recall."
+        },
+        "tokens": {
+          "name": "Mean output tokens per question",
+          "unit": "tokens"
+        },
+        "cost": {
+          "name": "Total API cost",
+          "unit": "usd",
+          "better": "lower",
+          "note": "Cost for the full Track 1 run. The authors give no API cost for local models."
         }
       }
     },
