@@ -7,7 +7,7 @@
 
 import { pausedBoard, pausedURL } from './source-pauses.ts';
 import { REPO } from './criteria.ts';
-import type { Benchmark, Model } from './types.ts';
+import { TASK_ACCESS, type Benchmark, type Model } from './types.ts';
 
 export type TaskKind = 'leaderboard' | 'release' | 'level' | 'paper' | 'model-release' | 'review' | 'critique' | 'importer' | 'broken';
 
@@ -123,7 +123,7 @@ export interface TaskInput {
 
 const GUIDE = `${REPO}/blob/main/.github/CONTRIBUTING.md#add-a-leaderboard-importer`;
 const form = (template: string, fields: Record<string, string>) => `${REPO}/issues/new?${new URLSearchParams({ template, ...fields })}`;
-const isPublic = (b: Benchmark) => b.access === 'public' || b.access === 'public+private-holdout';
+const isPublic = (b: Benchmark) => TASK_ACCESS[b.access ?? 'unknown'].group === 'public';
 /** A difficulty level describes who could do a test's tasks. It doesn't fit safety evaluations, indexes or votes. */
 const levelFits = (b: Benchmark) =>
   b.category !== 'safety-alignment' && b.category !== 'other' && b.scoring !== 'preference' && b.scoring !== 'head-to-head' && !/\bindex\b/i.test(b.name);

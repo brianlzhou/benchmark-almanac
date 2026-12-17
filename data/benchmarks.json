@@ -2639,7 +2639,7 @@
       "site": "https://emo-box.github.io/index.html",
       "leaderboard": "https://emo-box.github.io/leaderboard2.html"
     },
-    "access": "public+private-holdout",
+    "access": "public+restricted-inputs",
     "note": "Each test set has 240 recordings. The leaderboard repeats the heading from the within-corpus task, but its caption and 12 columns identify the cross-corpus test. MELD offers public audio. IEMOCAP requires a separate license for research use.",
     "unit": "%",
     "better": "higher",
@@ -2671,7 +2671,7 @@
       "site": "https://emo-box.github.io/index.html",
       "leaderboard": "https://emo-box.github.io/leaderboard1.html"
     },
-    "access": "public+private-holdout",
+    "access": "public+restricted-inputs",
     "category": "audio-video",
     "subcategory": "audio-understanding",
     "level": "everyday",
@@ -86269,16 +86269,23 @@
     "org": "Alibaba",
     "released": "2026-04",
     "links": {
-      "paper": "https://arxiv.org/abs/2604.24001"
+      "paper": "https://arxiv.org/abs/2604.24001",
+      "dataset": "https://huggingface.co/datasets/csyrf/CT-FineBench"
     },
-    "access": "unknown",
-    "note": "Published at ACL 2026. Authored by Alibaba and cited 2 times.",
+    "access": "public+restricted-inputs",
+    "note": "Published at ACL 2026. Authored by Alibaba and cited 2 times. The authors publish all 44,268 evaluation question and answer pairs. Users obtain scans separately. Stanford requires a data use agreement and approval for Merlin scans.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://aclanthology.org/2026.acl-long.2038/",
-      "https://arxiv.org/abs/2604.24001"
+      "https://arxiv.org/abs/2604.24001",
+      "https://arxiv.org/html/2604.24001",
+      "https://huggingface.co/datasets/csyrf/CT-FineBench",
+      "https://huggingface.co/datasets/csyrf/CT-FineBench/raw/c51268e32fc1fbf428c8e5e81327c6f3f1d8ff3b/README.md",
+      "https://www.nature.com/articles/s41551-025-01599-y",
+      "https://github.com/StanfordMIMI/Merlin/blob/e1552df771367aa2589ec7dcfd3151dc91f8ce74/documentation/download.md",
+      "https://aimi.stanford.edu/data"
     ],
     "added": "2026-12-10"
   },
@@ -157950,7 +157957,7 @@
       "repo": "https://github.com/Holmes-Benchmark/holmes-evaluation",
       "site": "https://holmes-benchmark.github.io"
     },
-    "access": "public+private-holdout",
+    "access": "public+restricted-inputs",
     "note": "The authors tested more than 50 language models. They offer most of the 208 datasets for download. They require proof of access for 18 licensed datasets.",
     "unit": "%",
     "better": "higher",
@@ -229982,7 +229989,7 @@
       "dataset": "https://huggingface.co/datasets/OpenTSLab/MMTA-v1.0",
       "site": "https://windowso.github.io/MMTA/"
     },
-    "access": "public+private-holdout",
+    "access": "public+restricted-inputs",
     "note": "The authors evaluated eight models. They publish 1,322 of 3,524 test records. The MIMIC portion requires separate credentials. The 1,400 alternative views reuse 200 existing test records.",
     "unit": "%",
     "better": "higher",
@@ -263473,7 +263480,7 @@
     "links": {
       "paper": "https://arxiv.org/abs/2411.09349"
     },
-    "access": "public+private-holdout",
+    "access": "public+restricted-inputs",
     "note": "The authors evaluated 14 acoustic models across 13 tasks. They used the public MELD test set and the last IEMOCAP session. USC checks academic requests for IEMOCAP recordings manually.",
     "unit": "%",
     "better": "higher",
@@ -297660,15 +297667,22 @@
     "released": "2026-12",
     "links": {
       "paper": "https://arxiv.org/abs/2612.09980",
-      "site": "https://cscg.fit/roboshadow/"
+      "site": "https://cscg.fit/roboshadow/",
+      "repo": "https://github.com/CSCG-FIT/roboshadow"
     },
-    "access": "unknown",
-    "note": "Paper evaluates 6 models.",
+    "access": "public",
+    "note": "The paper compares six models. The authors released the simulator assets and 51 RS-Exam tasks. The extra B2 family falls outside RS-Exam.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2612.09980"
+      "https://arxiv.org/abs/2612.09980",
+      "https://arxiv.org/html/2612.09980",
+      "https://cscg.fit/roboshadow/",
+      "https://github.com/CSCG-FIT/roboshadow",
+      "https://huggingface.co/datasets/CSCG-FIT/roboshadow-assets",
+      "https://huggingface.co/datasets/CSCG-FIT/roboshadow-assets/raw/9dfe10510715923c4f6f4dffda0b22e86d7d6db0/README.md",
+      "https://github.com/CSCG-FIT/roboshadow/blob/6e4067e401fdce4dbe184cb7f2b1f2442add9f07/README.md"
     ],
     "added": "2026-12-10"
   },
@@ -379390,15 +379404,18 @@
     "released": "2026-05",
     "links": {
       "paper": "https://arxiv.org/abs/2605.08146",
-      "repo": "https://github.com/Ziyi-Jia990/VT-Bench"
+      "repo": "https://github.com/NJUAgent/VT-Bench"
     },
-    "access": "unknown",
-    "note": "Paper evaluates 23 models. Published at International Conference on Machine Learning.",
+    "access": "public+restricted-inputs",
+    "note": "The ICML paper compares 23 models. DVM-Car and MMQA are public. The pneumonia, length of stay and respiratory rate tasks require PhysioNet credentials for MIMIC data.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2605.08146"
+      "https://arxiv.org/abs/2605.08146",
+      "https://arxiv.org/html/2605.08146",
+      "https://github.com/NJUAgent/VT-Bench",
+      "https://github.com/NJUAgent/VT-Bench/blob/b5c28a94e1b16d280e60a4ef085af803347c7410/README.md"
     ],
     "added": "2026-12-10"
   },

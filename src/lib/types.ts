@@ -3,7 +3,20 @@
 // test that cards and Epoch AI report scores on.
 
 export type Weights = 'open' | 'closed';
-export type Access = 'public' | 'public+private-holdout' | 'private' | 'unknown';
+// A provider may require credentials for input data even when the benchmark publishes its questions.
+// The group records whether at least some tasks are public, for the arena filter and contributor lists.
+export const TASK_ACCESS = {
+  public: { label: 'All public', detail: 'All tasks are public.', group: 'public' },
+  'public+private-holdout': { label: 'Public, plus a private test set', detail: 'Public tasks, plus a private test set.', group: 'public' },
+  'public+restricted-inputs': {
+    label: 'Some inputs require permission',
+    detail: 'Some tasks are public. Others require permission to use the input data.',
+    group: 'public',
+  },
+  private: { label: 'Kept private', detail: 'The tasks are private.', group: 'private' },
+  unknown: { label: '', detail: 'We don’t know whether the tasks are public.', group: 'unknown' },
+} as const;
+export type Access = keyof typeof TASK_ACCESS;
 export type Confidence = 'verified' | 'likely' | 'unverified';
 export type Tier = 'flagship' | 'mid' | 'small' | 'open-weights';
 

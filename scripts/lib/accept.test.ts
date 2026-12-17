@@ -89,6 +89,16 @@ test('values pass only in the allowed shapes', () => {
   assert.equal(findBenchmark('https://x.org/benchmarks/zeta-qa/', fixture()).record?.id, 'zeta-qa');
 });
 
+test('benchmark submissions distinguish restricted inputs from a private holdout', () => {
+  const entry = issue('benchmark', 'submission', 'Benchmark: Quill Bench');
+  const label = 'Some inputs require permission';
+  assert.ok(readFileSync(join(ROOT, '.github/ISSUE_TEMPLATE/benchmark.yml'), 'utf8').includes('        - ' + label + '\n'));
+  const o = accept({ ...entry, body: entry.body.replace('Partly held out', label) }, fixture(), TODAY);
+  assert.equal(o.action, 'pr');
+  const list = JSON.parse(o.files['data/benchmarks.json']) as Record<string, unknown>[];
+  assert.equal(list.find((b) => b.id === 'quill-bench-2-0')?.access, 'public+restricted-inputs');
+});
+
 test('a benchmark submission becomes a new record, in name order, with its family', () => {
   const o = accept(issue('benchmark', 'submission', 'Benchmark: Quill Bench'), fixture(), TODAY);
   assert.equal(o.action, 'pr');

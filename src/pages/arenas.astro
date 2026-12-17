@@ -1,4 +1,5 @@
 ---
+import { TASK_ACCESS } from '../lib/types.ts';
 import { qlink } from '../lib/qlink.ts';
 import SortHead from '../components/SortHead.astro';
 // Every arena and match league: the same areas, search and filters as the benchmarks table, for the tests
@@ -30,8 +31,6 @@ const RANKED: Record<string, { key: string; label: string; tip: string }> = {
   preference: { key: 'votes', label: 'Votes', tip: 'People see two answers to one prompt and pick the better one' },
   'head-to-head': { key: 'matches', label: 'Matches', tip: 'Models play each other in games or contests' },
 };
-// what the test set's access field says, in words that fit votes and games alike
-const ACCESS: Record<string, string> = { public: 'public', 'public+private-holdout': 'public', private: 'private', unknown: 'unknown' };
 
 const all = allSummaries().filter((s) => RANKED_BY_PEOPLE_OR_MATCHES.has(s.b.scoring ?? ''));
 const byId = new Map(all.map((s) => [s.b.id, s]));
@@ -87,9 +86,9 @@ const statusOptions: Option[] = [
 ].filter((o) => o.value === '' || o.count);
 const dataOptions: Option[] = [
   { value: '', label: 'Any data access' },
-  { value: 'public', label: 'Public prompts or games', count: inRows((s) => ACCESS[s.b.access ?? 'unknown'] === 'public') },
-  { value: 'private', label: 'Kept private', count: inRows((s) => ACCESS[s.b.access ?? 'unknown'] === 'private') },
-  { value: 'unknown', label: 'Not stated', count: inRows((s) => ACCESS[s.b.access ?? 'unknown'] === 'unknown') },
+  { value: 'public', label: 'Public prompts or games', count: inRows((s) => TASK_ACCESS[s.b.access ?? 'unknown'].group === 'public') },
+  { value: 'private', label: 'Kept private', count: inRows((s) => TASK_ACCESS[s.b.access ?? 'unknown'].group === 'private') },
+  { value: 'unknown', label: 'Not stated', count: inRows((s) => TASK_ACCESS[s.b.access ?? 'unknown'].group === 'unknown') },
 ];
 const codeOptions: Option[] = [
   { value: '', label: 'With or without code' },
@@ -251,7 +250,7 @@ const ATIPS = {
                       data-ranked={ranked.key}
                       data-status={s.status.replace(/ /g, '-')}
                       data-added={addedWindows(s)}
-                      data-data={ACCESS[s.b.access ?? 'unknown']}
+                      data-data={TASK_ACCESS[s.b.access ?? 'unknown'].group}
                       data-code={s.b.links?.repo ? 'yes' : ''}
                       data-text={[...(s.b.aliases ?? []), ...prev.map((p) => p.b.name), facetWords(s.b.id)].join(' ').trim().toLowerCase() || undefined}
                     >

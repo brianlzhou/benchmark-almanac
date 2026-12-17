@@ -34,7 +34,7 @@ import {
   normUnit,
   SATURATED,
 } from './data.ts';
-import type { Benchmark, Score } from './types.ts';
+import { TASK_ACCESS, type Benchmark, type Score } from './types.ts';
 import { issuesByBenchmark, PROBLEMS } from './audits.ts';
 import { epochReviewOf, VERDICTS as EPOCH_VERDICTS } from './epoch-reviews.ts';
 import { claimsForBenchmark, claimNote, gapText } from './claims.ts';
@@ -98,7 +98,7 @@ export const CHECKS: Record<string, { group: AuditGroup; label: string; rule: st
   'record.level': { group: 'record', label: 'Level', problem: 'no level', rule: 'Passes when the record says who could solve the tasks, from everyday to research frontier. Rankings by votes or matches don’t need one.' },
   'record.scoring': { group: 'record', label: 'Scoring method', problem: 'no scoring method', rule: 'Passes when the record says how a score is decided, such as an answer key or a model judge.' },
   'record.format': { group: 'record', label: 'Answer format', problem: 'no answer format', rule: 'Passes when the record says what the model produces, such as multiple choice or code.' },
-  'record.access': { group: 'record', public: true, label: 'Task access', problem: 'unknown task access', rule: 'Passes when the record says whether the tasks are public or private.' },
+  'record.access': { group: 'record', public: true, label: 'Task access', problem: 'unknown task access', rule: 'Passes when the record states which tasks are public or require permission, or whether the test set is private.' },
   'record.unit': { group: 'record', label: 'Unit and direction', problem: 'a missing unit or direction', rule: 'Passes when the record names the score’s unit and whether higher or lower is better. Without them, pages assume a percent where higher is better.' },
   'record.confidence': { group: 'record', public: true, label: 'Confidence', problem: 'a record we haven’t fully verified', rule: 'Passes when we checked the record against a primary source. Likely means some facts rest on secondary sources. Unverified means we haven’t checked it yet.' },
   'record.evidence': { group: 'record', label: 'Evidence', problem: 'no evidence links', rule: 'Passes when the record lists the sources its facts come from.' },
@@ -326,8 +326,8 @@ export function auditOf(id: string): BenchAudit {
   add('record.scoring', scoring ? 'pass' : 'warn', scoring ? `${scoring.name}.` : 'No scoring method.');
   const format = b.format ? FORMAT_BY_ID.get(b.format) : undefined;
   add('record.format', format ? 'pass' : 'warn', format ? `${format.name}.` : 'No answer format.');
-  const ACCESS: Record<string, string> = { public: 'All tasks are public.', 'public+private-holdout': 'Public tasks, plus a private test set.', private: 'The tasks are private.' };
-  add('record.access', b.access && ACCESS[b.access] ? 'pass' : 'warn', (b.access && ACCESS[b.access]) || 'We don’t know whether the tasks are public.');
+  const access = TASK_ACCESS[b.access ?? 'unknown'];
+  add('record.access', access.group === 'unknown' ? 'warn' : 'pass', access.detail);
   add(
     'record.unit',
     !b.unit || !b.better ? 'warn' : 'pass',
