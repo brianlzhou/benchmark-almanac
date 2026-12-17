@@ -7,7 +7,7 @@
 import type { BoardChart, ChartAxis } from '../lib/data.ts';
 import { leaderboardScores, systemScores, unlistedScores, modelById, entryLabel, inEntryView, type EntryView } from '../lib/data.ts';
 import { labColor, agentTint } from '../lib/palette.ts';
-import { detailedPercent } from '../lib/format.ts';
+import { boardDetail, detailedPercent } from '../lib/format.ts';
 import { linear, niceTicks, niceMax } from '../lib/scale.ts';
 import type { Score } from '../lib/types.ts';
 
@@ -76,6 +76,7 @@ const fmtAxis = (v: number, a: ChartAxis) => {
               : String(+v.toPrecision(1));
   return a.unit === '%' ? `${detailedPercent(v) ?? n}%` : a.unit === '$' || a.unit === 'usd' ? `$${n}` : a.unit ? `${n} ${a.unit}` : n;
 };
+const fmtPoint = (v: number, a: ChartAxis) => boardDetail(v, a.unit) ?? fmtAxis(v, a);
 const axisTitle = (a: ChartAxis) => `${a.unit && a.unit !== '%' ? `${a.label} (${a.unit === 'usd' ? '$' : a.unit})` : a.label}${a.log ? ', log scale' : ''}`;
 const runName = (p: Pt) => `${p.name}${p.setting ? ` (${p.setting})` : ''}`;
 
@@ -169,7 +170,7 @@ const sizes = [
           {[...pts]
             .sort((a, b) => Number(a.front) - Number(b.front))
             .map((p) => (
-              <g class:list={['pt', { on: p.front }]} data-tv={`${chart.y.label}: ${fmtAxis(p.y, chart.y)}`} data-tn={runName(p)} data-ts={`${chart.x.label}: ${fmtAxis(p.x, chart.x)}${p.listed ? '' : '\n\nNot in our model list'}`}>
+              <g class:list={['pt', { on: p.front }]} data-tv={`${chart.y.label}: ${fmtPoint(p.y, chart.y)}`} data-tn={runName(p)} data-ts={`${chart.x.label}: ${fmtPoint(p.x, chart.x)}${p.listed ? '' : '\n\nNot in our model list'}`}>
                 <circle class="dotm" cx={z.X(p.x)} cy={z.Y(p.y)} r={p.front ? 5.5 : 4.5} fill={p.listed ? labColor(p.lab) : p.tint ? agentTint(p.lab) : 'var(--ink-4)'} />
                 <circle cx={z.X(p.x)} cy={z.Y(p.y)} r="10" class="hit" />
               </g>

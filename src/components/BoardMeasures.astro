@@ -235,7 +235,7 @@ const intro =
 
 <script>
   import { sharedRanks } from '../lib/score-eligibility.ts';
-  import { boardCost, detailedPercent } from '../lib/format.ts';
+  import { boardDetail, detailedPercent } from '../lib/format.ts';
 
   // Keep a nonzero rate visible, even in a column whose typical value rounds to a whole percent.
   const percentLabel = (x: number, text: string) => {
@@ -262,7 +262,9 @@ const intro =
     return p;
   };
   const fmtCol = (x: number, m: M, rows: R[]) => {
-    if (m.key === 'cost' && m.unit === 'usd') return boardCost(x) ?? '–';
+    const detail = boardDetail(x, m.unit);
+    if (detail !== undefined) return detail;
+    if (m.key === 'cost' && m.unit === 'usd') return '–';
     const p = placesOf(m, rows);
     const rounded = x.toLocaleString('en-US', { minimumFractionDigits: p, maximumFractionDigits: p });
     const t = x !== 0 && Number(rounded) === 0 ? String(x) : rounded;
@@ -391,7 +393,7 @@ const intro =
         const r = pts[+c.dataset.i!];
         const on = () => {
           tip.hidden = false;
-          tip.innerHTML = `<strong>${r.n}</strong>${r.s ? `<em>${r.s}</em>` : ''}<span>${mx.name}: ${fmt(r.v[mx.key], mx.unit)}</span><span>${my.name}: ${fmt(r.v[my.key], my.unit)}</span>`;
+          tip.innerHTML = `<strong>${r.n}</strong>${r.s ? `<em>${r.s}</em>` : ''}<span>${mx.name}: ${fmtCol(r.v[mx.key], mx, rows)}</span><span>${my.name}: ${fmtCol(r.v[my.key], my, rows)}</span>`;
           const box = plot.getBoundingClientRect(), p = c.getBoundingClientRect();
           tip.style.left = `${Math.min(p.left - box.left + 12, box.width - 220)}px`;
           tip.style.top = `${p.top - box.top - 10}px`;

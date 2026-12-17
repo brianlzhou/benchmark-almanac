@@ -75,6 +75,21 @@ export function boardCost(value: number | null | undefined): string | undefined 
   return value != null && Number.isFinite(value) && value >= 0 ? dollars.format(value) : undefined;
 }
 
+/** Keep published decimal places on board observations. Axis ticks use their own compact scale. */
+export function boardDetail(value: number, unit?: string): string | undefined {
+  if (!Number.isFinite(value)) return;
+  if (unit === 'usd' || unit === '$') return boardCost(value);
+  if (unit !== '%') return;
+  // A difference of two thousandths separates the leading Vals voices. Keep short decimals
+  // intact, but leave long computed fractions to the usual formatter.
+  const text = detailedPercent(value) ?? (/\.\d{2,4}$/.test(String(value)) ? String(value) : undefined);
+  return text === undefined ? undefined : text + '%';
+}
+
+export function boardScore(value: number, unit = '%'): string {
+  return boardDetail(value, unit) ?? score(value, unit);
+}
+
 /** Score without its unit sign, for dense columns. */
 export function scoreBare(value: number, unit = '%'): string {
   return unit === '%' ? pct(value) : score(value, unit);
