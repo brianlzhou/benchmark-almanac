@@ -1506467,6 +1506467,274 @@
       "note": "A lower rate is better."
     }
   ],
+  "irpapers": [
+    {
+      "key": "question-answering",
+      "title": "Answer quality and token use",
+      "source": "https://github.com/weaviate/IRPAPERS#question-answering-leaderboard-",
+      "locator": "README, Question Answering Leaderboard",
+      "retrieved": "2026-12-17",
+      "condition": "The authors compare GPT-4.1 answers with reference answers. Three judge votes decide each match. The oracle receives the source page.",
+      "note": "The alignment score is the fraction of answers that match. The authors report average token counts per question.",
+      "columns": [
+        {
+          "name": "Alignment",
+          "definition": "Fraction of answers that match by majority vote.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Input tokens",
+          "definition": "Average input tokens per question.",
+          "kind": "stat",
+          "unit": "tokens",
+          "better": null
+        },
+        {
+          "name": "Output tokens",
+          "definition": "Average output tokens per question.",
+          "kind": "stat",
+          "unit": "tokens",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "TextRAG (k=5)",
+          "setting": "Text",
+          "values": [
+            0.82,
+            6022,
+            243
+          ]
+        },
+        {
+          "label": "Oracle Text Retrieval (k=1)",
+          "setting": "Text",
+          "values": [
+            0.74,
+            1294,
+            155
+          ]
+        },
+        {
+          "label": "ImageRAG (k=5)",
+          "setting": "Image",
+          "values": [
+            0.71,
+            5200,
+            178
+          ]
+        },
+        {
+          "label": "Oracle Image Retrieval (k=1)",
+          "setting": "Image",
+          "values": [
+            0.68,
+            1208,
+            125
+          ]
+        },
+        {
+          "label": "TextRAG (k=1)",
+          "setting": "Text",
+          "values": [
+            0.62,
+            1366,
+            160
+          ]
+        },
+        {
+          "label": "ImageRAG (k=1)",
+          "setting": "Image",
+          "values": [
+            0.4,
+            1228,
+            124
+          ]
+        },
+        {
+          "label": "Hard Negative Text Context (k=1)",
+          "setting": "Text",
+          "values": [
+            0.39,
+            1304,
+            162
+          ]
+        },
+        {
+          "label": "No Retrieval Baseline",
+          "values": [
+            0.16,
+            173,
+            135
+          ]
+        },
+        {
+          "label": "Hard Negative Image Context (k=1)",
+          "setting": "Image",
+          "values": [
+            0.12,
+            1233,
+            134
+          ]
+        }
+      ]
+    },
+    {
+      "key": "original-retrieval",
+      "title": "Original retrieval results",
+      "source": "https://huggingface.co/datasets/weaviate/IRPAPERS/blob/7d8ca2f6dd9efded3e27013d15782d584f93e9da/README.md",
+      "locator": "Dataset card, Retrieval Leaderboard",
+      "retrieved": "2026-12-17",
+      "condition": "The original dataset card lists 13 systems. The current project ranking includes five more and a later run for Cohere Embed v4.0.",
+      "note": "Table 4 of the paper also reports 58% for Cohere Embed v4.0 at rank one. The project uses the September 30 rerun in its current ranking.",
+      "columns": [
+        {
+          "name": "Recall@1",
+          "definition": "Share of questions where the first result is the reference page.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Recall@5",
+          "definition": "Share of questions where the first 5 results include the reference page.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Recall@20",
+          "definition": "Share of questions where the first 20 results include the reference page.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Multimodal Hybrid (Cohere Embed v4.0 + Voyage 3 Large + BM25)",
+          "setting": "Hybrid",
+          "values": [
+            58,
+            91,
+            98
+          ]
+        },
+        {
+          "label": "Cohere Embed v4.0",
+          "setting": "Image",
+          "values": [
+            58,
+            87,
+            97
+          ]
+        },
+        {
+          "label": "Voyage 3 Large",
+          "setting": "Text",
+          "values": [
+            52,
+            86,
+            95
+          ]
+        },
+        {
+          "label": "ColQwen2",
+          "model": "colqwen2",
+          "setting": "Image",
+          "values": [
+            49,
+            81,
+            94
+          ]
+        },
+        {
+          "label": "Multimodal Hybrid (ColModernVBERT + Arctic 2.0 + BM25)",
+          "setting": "Hybrid",
+          "values": [
+            49,
+            81,
+            95
+          ]
+        },
+        {
+          "label": "Hybrid Text Search (Arctic 2.0 + BM25)",
+          "setting": "Text",
+          "values": [
+            46,
+            78,
+            91
+          ]
+        },
+        {
+          "label": "ColPali",
+          "setting": "Image",
+          "values": [
+            45,
+            79,
+            93
+          ]
+        },
+        {
+          "label": "BM25",
+          "setting": "Text",
+          "values": [
+            45,
+            71,
+            90
+          ]
+        },
+        {
+          "label": "Arctic 2.0",
+          "setting": "Text",
+          "values": [
+            44,
+            76,
+            88
+          ]
+        },
+        {
+          "label": "ColModernVBERT",
+          "setting": "Image",
+          "values": [
+            43,
+            78,
+            93
+          ]
+        },
+        {
+          "label": "ColModernVBERT + MUVERA (ef=1024)",
+          "setting": "Image",
+          "values": [
+            41,
+            75,
+            88
+          ]
+        },
+        {
+          "label": "ColModernVBERT + MUVERA (ef=512)",
+          "setting": "Image",
+          "values": [
+            37,
+            68,
+            78
+          ]
+        },
+        {
+          "label": "ColModernVBERT + MUVERA (ef=256)",
+          "setting": "Image",
+          "values": [
+            35,
+            61,
+            66
+          ]
+        }
+      ]
+    }
+  ],
   "isafetybench": [
     {
       "key": "video-questions",
