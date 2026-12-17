@@ -462809,6 +462809,319 @@
       ]
     }
   ],
+  "fda-maude-classification": [
+    {
+      "key": "test-fresh",
+      "title": "TEST-FRESH field accuracy, July–September 2026",
+      "source": "https://gridlinegpu.com/benchmarks/fda-maude",
+      "locator": "Results by field, main comparison, 1,800 reports",
+      "retrieved": "2026-12-17",
+      "condition": "Gridline scored 1,800 reports from July–September 2026 and scored specialty on 1,393 of them. A listed answer matches if the reporter filed that code. Missing answers and unlisted codes count as errors.",
+      "note": "Gridline sampled 600 reports per month. It trained v1 on 10,000 reports from January 2025 through May 2026.",
+      "columns": [
+        {
+          "name": "Event type",
+          "definition": "Share of the 1,800 reports where the model chose the filed event type from four options.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Device problem",
+          "definition": "Share of the 1,800 reports where the model chose a filed device problem from 61 codes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Patient problem",
+          "definition": "Share of the 1,800 reports where the model chose a filed patient problem from 41 codes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Specialty",
+          "definition": "Share of the 1,393 reports with a known specialty where the model chose the correct review panel from 20 options.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gridline fine-tuned 4B v1",
+          "setting": "Qwen3.5-4B, temperature 0",
+          "values": [
+            95.6,
+            70.8,
+            91.8,
+            79.1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Zero-shot, medium effort, default sampling",
+          "values": [
+            93.2,
+            52.2,
+            86.3,
+            78.8
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Zero-shot, high effort, default sampling",
+          "values": [
+            89,
+            42.7,
+            86.4,
+            76.1
+          ]
+        },
+        {
+          "label": "qwen3.8-27b",
+          "model": "qwen-3-8-27b",
+          "setting": "Zero-shot, temperature 0",
+          "values": [
+            76.9,
+            46.2,
+            85.4,
+            54.6
+          ]
+        },
+        {
+          "label": "gpt-oss-120b",
+          "model": "gpt-oss-120b",
+          "setting": "Zero-shot, temperature 0",
+          "values": [
+            78.1,
+            39.2,
+            80.8,
+            49.3
+          ]
+        },
+        {
+          "label": "gemma4-26b-a4b-it",
+          "model": "gemma-4-26b-a4b",
+          "setting": "Zero-shot, temperature 0",
+          "values": [
+            69.1,
+            44.2,
+            87.3,
+            30.2
+          ]
+        },
+        {
+          "label": "Base 4B",
+          "setting": "Qwen3.5-4B, zero-shot reference",
+          "values": [
+            27.6,
+            34.4,
+            55.7,
+            10.4
+          ]
+        },
+        {
+          "label": "Majority class",
+          "setting": "Most common answer for each field",
+          "values": [
+            71.8,
+            33.1,
+            73.6,
+            21.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-v2",
+      "title": "TEST-v2 field accuracy, October–November 2026",
+      "source": "https://gridlinegpu.com/benchmarks/fda-maude",
+      "locator": "Results by field, newest window, 1,200 reports",
+      "retrieved": "2026-12-17",
+      "condition": "Gridline scored 1,200 reports from October–November 2026 and scored specialty on 894 of them. A listed answer matches if the reporter filed that code. Missing answers and unlisted codes count as errors.",
+      "note": "Gridline retrained v2 with more reports from June through September. It designed a new promotion check after seeing these test results. Gridline reports 35.4% for Gemma on specialty. No whole number of matches out of 894 rounds directly to 35.4%.",
+      "columns": [
+        {
+          "name": "Event type",
+          "definition": "Share of the 1,200 reports where the model chose the filed event type from four options.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Device problem",
+          "definition": "Share of the 1,200 reports where the model chose a filed device problem from 61 codes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Patient problem",
+          "definition": "Share of the 1,200 reports where the model chose a filed patient problem from 41 codes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Specialty",
+          "definition": "Share of the 894 reports with a known specialty where the model chose the correct review panel from 20 options.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gridline fine-tuned 4B v2",
+          "setting": "Qwen3.5-4B, retrained with 2,691 more reports, temperature 0",
+          "values": [
+            92.1,
+            73.6,
+            86.3,
+            81.9
+          ]
+        },
+        {
+          "label": "Gridline fine-tuned 4B v1",
+          "setting": "Qwen3.5-4B, temperature 0",
+          "values": [
+            91.8,
+            72.9,
+            86.1,
+            77.3
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Zero-shot, medium effort, default sampling",
+          "values": [
+            91,
+            51.4,
+            81,
+            81
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Zero-shot, high effort, default sampling",
+          "values": [
+            86.9,
+            47.3,
+            81.3,
+            77.6
+          ]
+        },
+        {
+          "label": "qwen3.8-27b",
+          "model": "qwen-3-8-27b",
+          "setting": "Zero-shot, temperature 0",
+          "values": [
+            74.8,
+            45.8,
+            80.7,
+            57.2
+          ]
+        },
+        {
+          "label": "gpt-oss-120b",
+          "model": "gpt-oss-120b",
+          "setting": "Zero-shot, temperature 0",
+          "values": [
+            71.8,
+            37.2,
+            76.3,
+            50.3
+          ]
+        },
+        {
+          "label": "gemma4-26b-a4b-it",
+          "model": "gemma-4-26b-a4b",
+          "setting": "Zero-shot, temperature 0",
+          "values": [
+            57.8,
+            42.7,
+            82.1,
+            35.4
+          ]
+        },
+        {
+          "label": "Majority class",
+          "setting": "Most common answer for each field",
+          "values": [
+            58.6,
+            33.8,
+            61.3,
+            18.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inference-cost",
+      "title": "Estimated inference cost per million reports",
+      "source": "https://gridlinegpu.com/benchmarks/fda-maude",
+      "locator": "Cost per million reports",
+      "retrieved": "2026-12-17",
+      "condition": "Gridline applied December 2026 list prices to token counts from the 1,800 TEST-FRESH reports. The estimates assume cached instructions for Claude and exclude training.",
+      "note": "Gridline charged a $0.20 minimum for each fine-tuned batch in this study. Gridline estimates that token pricing takes over at about 33,000 reports per batch.",
+      "columns": [
+        {
+          "name": "Estimated cost",
+          "definition": "Estimated US dollars for inference on one million reports at the listed rate.",
+          "unit": "USD per million reports",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gridline fine-tuned 4B",
+          "setting": "Batch",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Batch, high effort",
+          "values": [
+            758
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Batch, medium effort",
+          "values": [
+            2381
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Standard",
+          "values": [
+            1515
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Standard",
+          "values": [
+            4763
+          ]
+        }
+      ]
+    }
+  ],
   "fda-vaers-annotations": [
     {
       "key": "vaers-pilot",
