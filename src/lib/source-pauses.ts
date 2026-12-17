@@ -4,6 +4,9 @@ export function pausedHost(host: string): boolean {
   const h = host.toLowerCase().replace(/\.+$/, '');
   // https://www.llm-jokes-arena.com/terms §3 prohibits automated traffic.
   if (h === 'llm-jokes-arena.com' || h.endsWith('.llm-jokes-arena.com')) return true;
+  // Section 5.2(vi) restricts automated downloads from Higgsfield, including the Arena feed.
+  // https://higgsfield.ai/terms-of-use-agreement
+  if (h === 'higgsfield.ai' || h.endsWith('.higgsfield.ai')) return true;
   // Mana restricts automated collection, including the public RP Bench page.
   // https://mana.land/main/legal/terms (Service Content, November 3, 2026)
   if (h === 'mana.land' || h.endsWith('.mana.land')) return true;

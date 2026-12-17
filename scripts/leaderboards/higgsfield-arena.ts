@@ -32,7 +32,7 @@ const board: Leaderboard = {
   benchmark: 'higgsfield-arena',
   url: URL,
   feed: FEED,
-  terms: 'Higgsfield publishes this public Arena leaderboard API with no robots.txt restrictions on /arena or the API host. Their site terms apply.',
+  terms: 'Automated reads are paused pending permission. Higgsfield limits automated downloads in section 5.2(vi) of https://higgsfield.ai/terms-of-use-agreement.',
   headline: 'Blind human pairwise preference Elo on the flagship video generation arena track.',
   aliases: {
     'Seedance 2.5': 'dreamina-seedance-2-5',
@@ -51,58 +51,61 @@ const board: Leaderboard = {
   },
 
   async fetch(): Promise<LeaderboardRow[]> {
-    const data = await fetchJson<HiggsFeed>(FEED);
-    if (data.category !== 'video' || !Array.isArray(data.models)) throw new Error('Higgsfield: expected video leaderboard');
-    const updated = toIsoDay(data.updated_at);
-    const rows: LeaderboardRow[] = [];
-    const seen = new Set<string>();
-    for (const m of data.models ?? []) {
-      if (m.hidden || !m.name || typeof m.rating !== 'number' || !Number.isFinite(m.rating)) continue;
-      const model = guardModelSnapshot(m.name);
-      if (seen.has(model)) throw new Error('Higgsfield: repeated model');
-      seen.add(model);
-      const metrics: Record<string, number> = {};
-      if (typeof m.win_rate === 'number' && Number.isFinite(m.win_rate)) metrics.winRate = m.win_rate * 100;
-
-      // Credits are platform units, not a US dollar cost. Price settings describe the
-      // quoted generation, not the conditions of every video in the preference test.
-      const credits = m.credits_per_generation;
-      if (credits != null) {
-        if (data.pricing?.unit !== 'credits') throw new Error('Higgsfield: missing or changed price unit');
-        if (!Number.isFinite(credits) || credits < 0) throw new Error('Higgsfield: invalid credits');
-        metrics.creditsPerGeneration = credits;
-        const { resolution, duration } = m.price_settings ?? {};
-        if (resolution != null) {
-          if (!/^[1-9]\d{2,3}p$/.test(resolution)) throw new Error('Higgsfield: unexpected resolution');
-          metrics.priceHeight = Number(resolution.slice(0, -1));
-        }
-        if (duration != null) {
-          if (!/^\d+(?:\.\d+)?$/.test(duration) || !Number.isFinite(Number(duration)) || Number(duration) <= 0)
-            throw new Error('Higgsfield: invalid clip length');
-          metrics.priceSeconds = Number(duration);
-        }
-      }
-      if (m.week_ago) {
-        const { rating, win_rate, rank } = m.week_ago;
-        if (!Number.isFinite(rating) || !Number.isFinite(win_rate) || win_rate < 0 || win_rate > 1 ||
-            !Number.isInteger(rank) || rank < 1) throw new Error('Higgsfield: invalid previous week');
-        metrics.priorElo = rating;
-        metrics.priorWinRate = win_rate * 100;
-        metrics.priorRank = rank;
-      }
-
-      rows.push({
-        model,
-        score: m.rating,
-        ...(updated ? { date: updated } : {}),
-        ...(typeof m.votes === 'number' && m.votes > 0 ? { trials: Math.round(m.votes) } : {}),
-        ...(typeof m.ci_low === 'number' && typeof m.ci_high === 'number' && m.ci_low < m.ci_high ? { low: m.ci_low, high: m.ci_high } : {}),
-        ...(Object.keys(metrics).length ? { metrics } : {}),
-      });
-    }
-    if (!rows.length) throw new Error('Higgsfield: no visible video results');
-    return rows;
+    return higgsfieldRows(await fetchJson<HiggsFeed>(FEED));
   },
 };
+
+export function higgsfieldRows(data: HiggsFeed): LeaderboardRow[] {
+  if (data.category !== 'video' || !Array.isArray(data.models)) throw new Error('Higgsfield: expected video leaderboard');
+  const updated = toIsoDay(data.updated_at);
+  const rows: LeaderboardRow[] = [];
+  const seen = new Set<string>();
+  for (const m of data.models ?? []) {
+    if (m.hidden || !m.name || typeof m.rating !== 'number' || !Number.isFinite(m.rating)) continue;
+    const model = guardModelSnapshot(m.name);
+    if (seen.has(model)) throw new Error('Higgsfield: repeated model');
+    seen.add(model);
+    const metrics: Record<string, number> = {};
+    if (typeof m.win_rate === 'number' && Number.isFinite(m.win_rate)) metrics.winRate = m.win_rate * 100;
+
+    // Credits are platform units, not a US dollar cost. Price settings describe the
+    // quoted generation, not the conditions of every video in the preference test.
+    const credits = m.credits_per_generation;
+    if (credits != null) {
+      if (data.pricing?.unit !== 'credits') throw new Error('Higgsfield: missing or changed price unit');
+      if (!Number.isFinite(credits) || credits < 0) throw new Error('Higgsfield: invalid credits');
+      metrics.creditsPerGeneration = credits;
+      const { resolution, duration } = m.price_settings ?? {};
+      if (resolution != null) {
+        if (!/^[1-9]\d{2,3}p$/.test(resolution)) throw new Error('Higgsfield: unexpected resolution');
+        metrics.priceHeight = Number(resolution.slice(0, -1));
+      }
+      if (duration != null) {
+        if (!/^\d+(?:\.\d+)?$/.test(duration) || !Number.isFinite(Number(duration)) || Number(duration) <= 0)
+          throw new Error('Higgsfield: invalid clip length');
+        metrics.priceSeconds = Number(duration);
+      }
+    }
+    if (m.week_ago) {
+      const { rating, win_rate, rank } = m.week_ago;
+      if (!Number.isFinite(rating) || !Number.isFinite(win_rate) || win_rate < 0 || win_rate > 1 ||
+          !Number.isInteger(rank) || rank < 1) throw new Error('Higgsfield: invalid previous week');
+      metrics.priorElo = rating;
+      metrics.priorWinRate = win_rate * 100;
+      metrics.priorRank = rank;
+    }
+
+    rows.push({
+      model,
+      score: m.rating,
+      ...(updated ? { date: updated } : {}),
+      ...(typeof m.votes === 'number' && m.votes > 0 ? { trials: Math.round(m.votes) } : {}),
+      ...(typeof m.ci_low === 'number' && typeof m.ci_high === 'number' && m.ci_low < m.ci_high ? { low: m.ci_low, high: m.ci_high } : {}),
+      ...(Object.keys(metrics).length ? { metrics } : {}),
+    });
+  }
+  if (!rows.length) throw new Error('Higgsfield: no visible video results');
+  return rows;
+}
 
 export default board;
