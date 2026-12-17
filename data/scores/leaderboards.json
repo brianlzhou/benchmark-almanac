@@ -453111,13 +453111,77 @@
       "url": "https://mazebench.com/leaderboard/ai",
       "feed": "https://mazebench.com/data/ai-leaderboards.json",
       "terms": "Public Maze Bench leaderboard manifest and score checkpoints published by the authors.",
-      "retrieved": "2026-12-16",
-      "rows": 192,
+      "headline": "Each gem counts for one percentage point. Epoch AI selects only ASCII runs without tools at the $2,000 limit.",
+      "retrieved": "2026-12-17",
+      "rows": 96,
       "unmatched": [],
       "costPer": "run",
       "stats": {
         "gemsAvailable": {
-          "name": "Gems available",
+          "name": "Gems in the recorded world",
+          "unit": "count"
+        },
+        "rooms": {
+          "name": "Rooms",
+          "unit": "count",
+          "better": "higher"
+        },
+        "roomsAvailable": {
+          "name": "Rooms available",
+          "unit": "count"
+        },
+        "uniqueTiles": {
+          "name": "Unique tiles visited",
+          "unit": "count",
+          "better": "higher"
+        },
+        "moves": {
+          "name": "Moves",
+          "unit": "count"
+        },
+        "actions": {
+          "name": "Actions",
+          "unit": "count"
+        },
+        "responses": {
+          "name": "Model responses",
+          "unit": "count"
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
+        },
+        "inputTokens": {
+          "name": "Input tokens",
+          "unit": "tokens"
+        },
+        "cachedInputTokens": {
+          "name": "Cached input tokens",
+          "unit": "tokens"
+        },
+        "uncachedInputTokens": {
+          "name": "Uncached input tokens",
+          "unit": "tokens"
+        },
+        "latency": {
+          "name": "Run latency",
+          "unit": "seconds",
+          "better": "lower"
+        }
+      }
+    },
+    "maze-bench-1-0": {
+      "url": "https://mazebench.com/leaderboard/ai",
+      "feed": "https://mazebench.com/data/ai-leaderboards.json",
+      "terms": "Public Maze Bench leaderboard manifest and score checkpoints published by the authors.",
+      "headline": "The authors award one percentage point per gem. They use a fixed target of 100 even when a historical run lists fewer gems.",
+      "retrieved": "2026-12-17",
+      "rows": 96,
+      "unmatched": [],
+      "costPer": "run",
+      "stats": {
+        "gemsAvailable": {
+          "name": "Gems in the recorded world",
           "unit": "count"
         },
         "rooms": {
@@ -688720,16 +688784,17 @@
     },
     "rsi-exam": {
       "url": "https://rsi-exam.ai/",
-      "feed": "https://rsi-exam.ai/ (inline SVG leaderboard, all 88 tasks; effdata JSON for cost)",
-      "terms": "Static page; rsi-exam.ai robots.txt sets no rules or content signals, and the page states no terms.",
-      "retrieved": "2026-12-16",
+      "feed": "https://rsi-exam.ai/ (RSI-Exam 0.1, full, public and private leaderboards and resource chart)",
+      "terms": "The public RSI-Exam page lists no terms and its robots.txt sets no restrictions.",
+      "headline": "The authors report a mean across 88 tasks on a scale from zero to one. We show that score as a percentage.",
+      "retrieved": "2026-12-17",
       "rows": 20,
       "unmatched": [
         "Seed Evolving-0909"
       ],
       "chart": {
         "title": "Model resource comparison: average run time",
-        "note": "Mean hidden-set score over the 88 published tasks against how long one task took on average.",
+        "note": "Mean hidden-set score over all 88 tasks against average time per task.",
         "x": {
           "key": "minutes",
           "label": "Average run time per task",
@@ -688743,12 +688808,68 @@
         }
       },
       "harnesses": "system",
+      "parts": {
+        "publicSplit": {
+          "name": "Public (35 tasks)"
+        },
+        "privateSplit": {
+          "name": "Private (53 tasks)"
+        }
+      },
       "stats": {
         "minutes": {
           "name": "Average run time per task",
           "unit": "minutes",
           "better": "lower"
         }
+      },
+      "measures": {
+        "publicSplit": "public-split",
+        "privateSplit": "private-split"
+      }
+    },
+    "rsi-exam-1-0": {
+      "url": "https://rsi-exam.ai/",
+      "feed": "https://rsi-exam.ai/ (RSI-Exam 1.0, full, public and private leaderboards and resource chart)",
+      "terms": "The public RSI-Exam page lists no terms and its robots.txt sets no restrictions.",
+      "headline": "Each system earns a mean score across 80 tasks. The reference solution scores 60 out of 100.",
+      "retrieved": "2026-12-17",
+      "rows": 19,
+      "unmatched": [],
+      "chart": {
+        "title": "Model resource comparison: average run time",
+        "note": "Mean hidden-set score over all 80 tasks against average time per task.",
+        "x": {
+          "key": "hours",
+          "label": "Average run time per task",
+          "unit": "h",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Mean held-out normalized score",
+          "better": "higher"
+        }
+      },
+      "harnesses": "system",
+      "parts": {
+        "publicSplit": {
+          "name": "Public (35 tasks)"
+        },
+        "privateSplit": {
+          "name": "Private (45 tasks)"
+        }
+      },
+      "stats": {
+        "hours": {
+          "name": "Average run time per task",
+          "unit": "hours",
+          "better": "lower"
+        }
+      },
+      "measures": {
+        "publicSplit": "public-split",
+        "privateSplit": "private-split"
       }
     },
     "rsi-index-openai": {
@@ -832440,8 +832561,8 @@
     "vectorbench": {
       "url": "https://vectorbench.ai/leaderboard",
       "feed": "https://vectorbench.ai/api/leaderboard",
-      "terms": "VectorBench permits reading /api/leaderboard and quoting leaderboard results with credit.",
-      "retrieved": "2026-12-15",
+      "terms": "VectorBench allows quoting leaderboard results with credit (https://vectorbench.ai/terms). Read only the aggregate standings, never individual votes or artwork.",
+      "retrieved": "2026-12-17",
       "rows": 15,
       "unmatched": [
         "Cherry"
@@ -885612,10 +885733,10 @@
       "url": "https://zerobench.github.io/",
       "feed": "https://zerobench.github.io/ (static HTML, official leaderboard table, pass@5)",
       "terms": "Static GitHub Pages site that states no license or terms; the ZeroBench repository is MIT.",
-      "retrieved": "2026-12-16",
+      "retrieved": "2026-12-17",
       "rows": 157,
       "unmatched": [
-        "QVQ",
+        "Reka Edge (2024-02-08 checkpoint)",
         "Seed2.1 Turbo",
         "dots3-note Preview"
       ],
@@ -885679,6 +885800,11 @@
           "better": "higher",
           "note": "Earlier published pass^5 score before re-evaluation."
         }
+      },
+      "measures": {
+        "passAt1": "pass-1",
+        "pass5": "pass-5-strict",
+        "subquestionPassAt1": "subquestion-pass-1"
       }
     },
     "zeroclue": {
