@@ -1,5 +1,6 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import { publishedTables } from '../lib/boards/published-arxiv.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Tables 2 (only MAM-StreamICL), 3 and 5–7, PDF pp. 6, 8, 14–15. Tables 10–13, pp. 17–18. Zero-based HTML coordinates.
@@ -735,11 +736,34 @@ const rows: PaperComponents[] = [
   },
 ];
 
+// Pin complete figures, including captions identifying the checkpoints. Page controls outside
+// the figures change independently. Table 13 reports GPT-4o May tokens, not Table 3's August run.
+const pins: Record<string, string> = {
+  'S4.T2': '7c947011e99b12038d2c', 'S5.T3': 'e6b71f1b642b0f31cfd8',
+  'A2.T5': '01d1b3633742d9fab9ca', 'A2.T6': '5802839d25ac9e28ed02', 'A2.T7': '49fabb3ff2e8d05370b0',
+  'A5.T10': '6a92d09e5696d4a6a6aa', 'A5.T11': 'b2e8519a73500b18e16e',
+  'A5.T12': 'eb553730f352aabddf3a', 'A5.T13': '3cc2ad8cad075f7afa1e',
+};
+
+export function streamScores(html: string) {
+  const tables = publishedTables(html);
+  for (const [anchor, digest] of Object.entries(pins)) {
+    const matches = tables.filter(t => t.anchor === anchor);
+    if (matches.length !== 1 || matches[0].figureDigest !== digest) {
+      throw new Error('Review StreamBench figure ' + anchor);
+    }
+  }
+  return completePaperScores(rows, {
+    kind: 'mean',
+    keys: ['spider', 'cosql', 'bird', 'ds1000', 'toolbench', 'ddxplus', 'hotpotqa'],
+  });
+}
+
 const board: Leaderboard = {
   benchmark: 'streambench-agents',
-  url: 'https://arxiv.org/abs/2406.08747',
-  feed: 'https://arxiv.org/html/2406.08747',
-  terms: 'Results from arXiv:2406.08747.',
+  url: 'https://arxiv.org/abs/2406.08747v2',
+  feed: 'https://arxiv.org/html/2406.08747v2',
+  terms: 'Tables 2, 3, 5–7 and 10–13 of arXiv:2406.08747v2.',
   static: 'paper',
   headline:
     'We average the seven dataset success percentages equally for each method on the fixed StreamBench sequences.',
@@ -770,14 +794,7 @@ const board: Leaderboard = {
     hotpotqaOutput: { name: 'HotpotQA output tokens (millions)', unit: 'millions', better: 'lower' },
   },
   async fetch() {
-    return paperChartRows(
-      board.feed,
-      'f74985c6aca3691a034cecb07329c3a32be2f2595a6c5ac4596bd5c5de49352e',
-      completePaperScores(rows, {
-        kind: 'mean',
-        keys: ['spider', 'cosql', 'bird', 'ds1000', 'toolbench', 'ddxplus', 'hotpotqa'],
-      }),
-    );
+    return streamScores(await paperHtml(board.feed));
   },
 };
 export default board;

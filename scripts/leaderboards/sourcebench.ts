@@ -3,7 +3,9 @@ import { publishedTables } from '../lib/boards/published-arxiv.ts';
 import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
 import { guardSnapshot } from '../lib/boards/np-ax6-tables.ts';
 
-const FEED = 'https://arxiv.org/html/2602.16942';
+// Revision 2 changes the Google score, the two attribution columns and Table 5 totals.
+// These seven reviewed tables belong to the original paper.
+const FEED = 'https://arxiv.org/html/2602.16942v1';
 const pins: Record<string, string> = {
   'S3.T1': 'd8995818a147645fea81', 'S3.T2': '7391bda0c47954425f40',
   'S4.T4': '140cb25b5aecc4d23860', 'S4.T5': '8354f074b85f1097a509',
@@ -32,9 +34,9 @@ for (const [key, name] of criteria) stats[key] = { name, unit: 'score', better: 
 export default {
   benchmark: 'sourcebench',
   static: 'paper',
-  url: 'https://arxiv.org/abs/2602.16942',
+  url: 'https://arxiv.org/abs/2602.16942v1',
   feed: FEED,
-  terms: 'The SourceBench authors publish the rubric, query mix and results in Tables 1, 2 and 4–8 of arXiv:2602.16942.',
+  terms: 'The SourceBench authors publish the rubric, query mix and results in Tables 1, 2 and 4–8 of arXiv:2602.16942v1.',
   headline: 'Table 4 reports source quality on a 100-point scale across eight criteria. It weights relevance, accuracy and neutrality 1.5 times as heavily as the other criteria. The almanac shows the headline to two decimals. The category table gives slightly different overall scores for ten systems.',
   parts: Object.fromEntries(categories.map(name => [name.toLowerCase(), {
     name, group: 'Request category', unit: '%', better: 'higher' as const, note: 'Table 5 covers 20 queries in this category.',
@@ -43,8 +45,8 @@ export default {
   async fetch(): Promise<LeaderboardRow[]> {
     const tables = publishedTables(await paperHtml(FEED));
     const data = new Map(Object.entries(pins).map(([id, hash]) => {
-      const matches = tables.filter(t => t.anchor === id && t.figureDigest === hash);
-      if (matches.length !== 1) throw new Error('SourceBench source changed at ' + id);
+      const matches = tables.filter(t => t.anchor === id);
+      if (matches.length !== 1 || matches[0].figureDigest !== hash) throw new Error('SourceBench source changed at ' + id);
       return [id, matches[0].rows] as const;
     }));
     const byName = (id: string, name: string) => data.get(id)!.find(r => r[0] === name);
