@@ -12,11 +12,31 @@ import { num, tables } from '../lib/html.ts';
 
 const PAGE = 'https://zerobench.github.io/';
 
+// The paper's Appendix B.4 identifies the release checkpoints. The current board's
+// chart dates Gemini 2 Flash to February, while the release used the experimental model.
+// External reports have independent provenance and do not inherit these aliases.
+export function zeroCheckpoint(model: string, release: boolean) {
+  if (model === 'Reka Edge') return 'Reka Edge (2024-02-08 checkpoint)';
+  if (model === 'GPT-4o') return 'GPT-4o (Nov 2024)';
+  if (model === 'QVQ') return 'QVQ-72B-Preview';
+  if (model === 'Gemini 2 Flash') return release ? 'Gemini 2.0 Flash Experimental' : 'Gemini 2.0 Flash (Feb 2025)';
+  return model;
+}
+
+// Some dollar amounts are in scientific notation. A decimal-only parser loses the exponent.
+export function zeroCost(value?: string) {
+  if (!value?.trim()) return;
+  const cost = Number(value);
+  if (!Number.isFinite(cost) || cost < 0) throw new Error('Unexpected ZeroBench cost');
+  return cost;
+}
+
 const board: Leaderboard = {
   benchmark: 'zerobench',
   url: PAGE,
   feed: `${PAGE} (static HTML, official leaderboard table, pass@5)`,
   terms: 'Static GitHub Pages site that states no license or terms; the ZeroBench repository is MIT.',
+  measures: { passAt1: 'pass-1', pass5: 'pass-5-strict', subquestionPassAt1: 'subquestion-pass-1' },
   stats: {
     passAt1: { name: 'pass@1 score', unit: '%', better: 'higher' },
     pass5: { name: 'pass^5 score', unit: '%', better: 'higher', note: 'Share of questions solved correctly in all five samplings.' },
@@ -30,8 +50,6 @@ const board: Leaderboard = {
   aliases: {
     'Claude 3.5 Sonnet v2': 'claude-3-5-sonnet-october-2024',
     'Claude Sonnet 3.7': 'claude-3-7-sonnet',
-    // the only Gemini 2.0 Flash Thinking in the registry; plain "Gemini 2 Flash" stays unmatched because
-    // the page does not say whether the December experimental or the February release was run
     'Gemini 2 Flash Thinking': 'gemini-2-0-flash-thinking-jan-2025',
     'Qwen2-VL-72B-Instruct': 'qwen2-vl-72b-instruct',
     'Pixtral-Large': 'pixtral-large',
@@ -63,7 +81,7 @@ const board: Leaderboard = {
       }
       if (r[1]?.text.includes('●')) metrics.passAt1Samples = 5;
       if (r[1]?.text.includes('○')) metrics.passAt1Samples = 1;
-      rows.push({ model: r[0].text, score, trials: 5, cost: num(r[4]?.attrs['data-sort']), metrics: Object.keys(metrics).length ? metrics : undefined });
+      rows.push({ model: zeroCheckpoint(r[0].text, false), score, trials: 5, cost: zeroCost(r[4]?.attrs['data-sort']), metrics: Object.keys(metrics).length ? metrics : undefined });
     }
     // The maker also publishes external reports and the original release evaluations. Never
     // substitute pass@1 or subquestion accuracy when a row lacks main-question pass@5.
@@ -95,7 +113,7 @@ const board: Leaderboard = {
       if (correct !== undefined) metrics.subquestionsCorrect = correct;
       const total = num(r[7]?.attrs['data-sort']);
       if (total !== undefined) metrics.totalTokens = total;
-      rows.push({ model: r[0].text, score, trials: 5, setting: 'original release evaluation', cost: num(r[6]?.attrs['data-sort'] ?? r[6]?.text), metrics });
+      rows.push({ model: zeroCheckpoint(r[0].text, true), score, trials: 5, setting: 'original release evaluation', cost: zeroCost(r[6]?.attrs['data-sort']) ?? num(r[6]?.text), metrics });
     }
     return rows;
   },
