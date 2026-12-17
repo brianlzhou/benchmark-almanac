@@ -136240,22 +136240,25 @@
     "level": "frontier",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Agents do 27 open-ended AI research and engineering tasks across pre-training, post-training and harnesses, inference serving and GPU kernels. Each trial is scored against the best valid result any model reached.",
+    "description": "Agents work on 27 AI research and engineering tasks across pre-training, post-training and harnesses, inference serving and GPU kernels. Abundant scores each trial against a fixed reference for that task.",
     "org": "Abundant AI",
     "released": "2026-11",
     "links": {
       "leaderboard": "https://frontier-rsi.org/",
       "repo": "https://github.com/abundant-ai/frontier-rsi",
-      "site": "https://frontier-rsi.org"
+      "site": "https://frontier-rsi.org",
+      "paper": "https://www.abundant.ai/blog/frontier-rsi"
     },
     "access": "public+private-holdout",
-    "note": "Each model runs two trials per task in an agent harness on H100s. A trial within 10% of the best valid result earns partial credit, and anything worse or failing a correctness check scores 0. The overall score is the mean over all tasks. The repo holds 8 of the 27 tasks.",
+    "note": "FrontierRSI v1.1 averages four trials per task on H100 or A100 GPUs, then weights all 27 tasks equally. A trial within 10% of the reference earns partial credit. Failed checks and invalid results score zero. Costs cover all 108 trials per model and can include estimates. Abundant released eight tasks. Two harness tasks use BFCL v4 conversations and SWE-bench Verified issues.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://frontier-rsi.org/",
-      "https://github.com/abundant-ai/frontier-rsi"
+      "https://github.com/abundant-ai/frontier-rsi",
+      "https://www.abundant.ai/blog/frontier-rsi",
+      "https://frontier-rsi.org/data.js"
     ],
     "added": "2026-11-18"
   },
