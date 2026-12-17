@@ -9,6 +9,7 @@ export const reportSources = new Map<string, string>([
   ['agent-behavior-bench-moonshot', 'https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf'],
   ['agentic-if-index', 'https://research.meta.ai/blog/introducing-muse-spark-1-3'],
   ['agentic-vision-bench-moonshot', 'https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf'],
+  ['agentic-weirdml', 'https://htihle.github.io/agentic_weirdml.html'],
   ['ai-forensics-selected-moderation-api', 'https://aiforensics.org/work/chatbots-moderation'],
   ['ai-office-benchmark-moonshot', 'https://www.kimi.com/en/blog/kimi-k2-5'],
   ['aiide-starcraft-ai-competition', 'https://davechurchill.ca/starcraft/aiide/results/2018/'],

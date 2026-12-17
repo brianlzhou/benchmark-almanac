@@ -41749,6 +41749,206 @@
       ]
     }
   ],
+  "agentic-weirdml": [
+    {
+      "key": "regular-comparison",
+      "title": "Regular WeirdML · Starting scores and costs",
+      "source": "https://htihle.github.io/agentic_weirdml.html#compared-to-the-non-agentic-benchmark",
+      "retrieved": "2026-12-17",
+      "locator": "Figures 1 and 2 and the accompanying text.",
+      "condition": "The author compares each agent with the best regular configuration of the same model. The regular run uses the same tasks and grader. The agent can explore the training data before submission.",
+      "note": "The author reports a gain of 3.3 percentage points for GPT-5.5. Subtracting the two rounded means gives 3.4 points.",
+      "columns": [
+        {
+          "name": "Regular accuracy",
+          "definition": "Mean accuracy in the best regular configuration.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Regular cost",
+          "definition": "Approximate cost of one task in the regular configuration.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Change in accuracy",
+          "definition": "Agent mean minus the regular mean, as the author reports it.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.7",
+          "setting": "high",
+          "values": [
+            76.4,
+            1.8,
+            11.5
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "setting": "xhigh",
+          "values": [
+            84.9,
+            2.6,
+            3.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "task-changes",
+      "title": "Change in accuracy by task",
+      "source": "https://htihle.github.io/images_v2/03_agentic_vs_non_agentic.png",
+      "retrieved": "2026-12-17",
+      "locator": "Figure 2, printed differences for 17 tasks.",
+      "condition": "Each value shows the change in accuracy from the best regular configuration to the mean of two agent runs. A change of 0.10 equals ten percentage points.",
+      "note": "The author rounds each change to two decimal places. For shapes easy, the figure prints −0.00 for Claude Opus 4.7 and +0.00 for GPT-5.5. Zero here can include small changes in either direction.",
+      "columns": [
+        {
+          "name": "Claude Code + Claude Opus 4.7",
+          "definition": "Change in accuracy for Claude Code + Claude Opus 4.7 relative to the same model on regular WeirdML.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Codex CLI + GPT-5.5",
+          "definition": "Change in accuracy for Codex CLI + GPT-5.5 relative to the same model on regular WeirdML.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "shapes easy",
+          "values": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "shapes hard",
+          "values": [
+            0.11,
+            0.1
+          ]
+        },
+        {
+          "label": "digits unsup",
+          "values": [
+            0.05,
+            0.03
+          ]
+        },
+        {
+          "label": "chess winners",
+          "values": [
+            0.01,
+            -0.02
+          ]
+        },
+        {
+          "label": "kolmo shuffle",
+          "values": [
+            0.01,
+            -0.01
+          ]
+        },
+        {
+          "label": "classify sentences",
+          "values": [
+            0.05,
+            0.05
+          ]
+        },
+        {
+          "label": "classify shuffled",
+          "values": [
+            0.08,
+            0.02
+          ]
+        },
+        {
+          "label": "insert patches",
+          "values": [
+            0.19,
+            0
+          ]
+        },
+        {
+          "label": "blunders easy",
+          "values": [
+            0.07,
+            -0.03
+          ]
+        },
+        {
+          "label": "blunders hard",
+          "values": [
+            0.07,
+            -0.02
+          ]
+        },
+        {
+          "label": "digits generalize",
+          "values": [
+            0.12,
+            -0.18
+          ]
+        },
+        {
+          "label": "shapes variable",
+          "values": [
+            0.1,
+            0.18
+          ]
+        },
+        {
+          "label": "xor easy",
+          "values": [
+            0.21,
+            0.1
+          ]
+        },
+        {
+          "label": "xor hard",
+          "values": [
+            0.36,
+            0.01
+          ]
+        },
+        {
+          "label": "splash easy",
+          "values": [
+            0.18,
+            0.18
+          ]
+        },
+        {
+          "label": "splash hard",
+          "values": [
+            0.31,
+            0.15
+          ]
+        },
+        {
+          "label": "number patterns",
+          "values": [
+            0.04,
+            0.01
+          ]
+        }
+      ]
+    }
+  ],
   "agenticvbench-pro": [
     {
       "key": "categories",
