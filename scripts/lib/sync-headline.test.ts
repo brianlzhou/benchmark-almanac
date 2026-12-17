@@ -16,6 +16,7 @@ function fixture(t: TestContext) {
   copy('src/lib/source-pauses.ts');
   copy('src/lib/measure-tables.ts');
   copy('scripts/lib/board-tables.ts');
+  copy('scripts/lib/board-identities.ts');
   for (const name of ['util', 'scores', 'models', 'local-boards', 'not-models', 'feed-fields', 'html', 'score-precision']) {
     copy('scripts/lib/' + name + '.ts');
   }
@@ -148,4 +149,34 @@ test('one capture refreshes the index and separate tables together, and a failed
   assert.deepEqual(run(12, '--dry'), [4, 8]);
   assert.deepEqual(run(112), [4, 8]);
   assert.deepEqual(run(12), [6, 12]);
+});
+
+test('colliding aliases keep the old rows and do not prevent a second board from rematching', (t) => {
+  const { root, put, read } = fixture(t);
+  put('scripts/leaderboards/dynamic.ts', `export default {
+    benchmark: 'dynamic',
+    async fetch() { return [{model:'Example',score:4},{model:'Another label',score:6}]; }
+  };`);
+  put('scripts/leaderboards/fixed.ts', `export default {
+    benchmark: 'fixed',
+    async fetch() { return [{model:'Another label',score:5}]; }
+  };`);
+  function run(expected: number, ...args: string[]) {
+    const result = spawnSync(process.execPath, ['scripts/sync-leaderboards.ts', ...args], { cwd: root, encoding: 'utf8' });
+    assert.equal(result.status, expected, result.stdout + result.stderr);
+    return result.stdout;
+  }
+  run(0);
+  const initial = read('rows/d');
+  assert.equal(initial.rows.length, 1);
+  assert.equal(initial.others.length, 1);
+  put('data/models.json', '[{"id":"example","name":"Example","aliases":["Another label"]}]');
+  assert.match(run(0, '--rematch'), /Skipping rematch: dynamic/);
+  assert.deepEqual(read('rows/d'), initial);
+  assert.equal(read('leaderboards').boards.dynamic.failed, undefined);
+  assert.equal(read('rows/f').rows[0][1], 'example');
+  assert.equal(read('rows/f').others.length, 0);
+  assert.match(run(1, '--only', 'dynamic'), /new or enlarged duplicate/);
+  assert.match(read('leaderboards').boards.dynamic.failed.error, /example, 1 to 2/);
+  assert.deepEqual(read('rows/d'), initial);
 });

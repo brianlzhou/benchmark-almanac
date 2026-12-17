@@ -1,5 +1,6 @@
 import type { Leaderboard, BoardPart } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
+import { mideindModel } from '../lib/boards/mideind-model.ts';
 
 const feed = 'https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json';
 type Entry = {
@@ -59,7 +60,8 @@ export default {
     const seen = new Set<string>();
     return models.map(m => {
       check(m.model && m.display_name && m.thinking && m.tools.length === 0 && Object.keys(m.scores).length === 10);
-      const key = m.display_name + '|' + m.thinking;
+      const model = mideindModel(m);
+      const key = model + '|' + m.thinking;
       check(!seen.has(key));
       seen.add(key);
       const metrics: Record<string, number> = {
@@ -82,7 +84,7 @@ export default {
       }
       const score = pct(m.average);
       check(columns.length === 7 && Math.abs(columns.reduce((a, b) => a + b, 0) / 7 - score) < 0.00011);
-      return { model: m.display_name, score, metrics, setting: m.thinking, license: m.license,
+      return { model, score, metrics, setting: m.thinking, license: m.license,
         params: m.params_b ?? undefined, link: m.model_url, date: days.size === 1 ? [...days][0] : undefined };
     });
   },
