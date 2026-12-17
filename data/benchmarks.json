@@ -3481,6 +3481,39 @@
     "added": "2026-12-15"
   },
   {
+    "id": "sensorimotor-agency-matching",
+    "name": "Sensorimotor Agency Matching",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "An agent acts in a simulated world with other agents. It must identify which character it controls and what each command does.",
+    "org": "Shanghai Jiao Tong University, Shanghai AI Laboratory, Beijing University of Posts and Telecommunications and Tongji University",
+    "released": "2026-12-15",
+    "note": "Agents explore Gridworld-2D, a StarCraft II arena and a physical simulation in Isaac Sim. The authors average three measures across the three environments with and without distractions. The project site lists the environments separately under the Minimal Agency, Self–Other and Embodied Self tabs.",
+    "unit": "score",
+    "metric": "Overall average",
+    "access": "public",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24503",
+      "repo": "https://github.com/fflahm/Sensorimotor-Agency-Matching",
+      "dataset": "https://huggingface.co/datasets/flahm/SensorimotorAgencyMatchingAssets",
+      "site": "https://fflahm.github.io/vk-self-page/",
+      "leaderboard": "https://fflahm.github.io/vk-self-page/#benchmark-section"
+    },
+    "scoring": "verified",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24503",
+      "https://arxiv.org/html/2612.24503v1",
+      "https://github.com/fflahm/Sensorimotor-Agency-Matching",
+      "https://fflahm.github.io/vk-self-page/",
+      "https://fflahm.github.io/vk-self-page/static/js/vk_self_table_data.js"
+    ],
+    "added": "2026-12-17"
+  },
+  {
     "id": "sensus-bench-2-0",
     "name": "SENSUS Bench 2.0",
     "aliases": [
@@ -179456,6 +179489,41 @@
     "added": "2026-11-20"
   },
   {
+    "id": "kernelrank",
+    "name": "KernelRank",
+    "aliases": [
+      "Hotspot-20"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Models optimize 20 kernels on three kinds of accelerators. Each search allows 80 attempts, and the authors retest the fastest eligible implementation.",
+    "org": "Zhejiang University, Li Auto, Nankai University, KAUST and HiRun",
+    "released": "2026-12-15",
+    "note": "Each device awards up to 80 points for latency savings and 20 for correctness. The authors average the three scores. The project site names all eight models. The first paper calls the top two Model N and Model A.",
+    "unit": "score",
+    "metric": "Cross-platform composite score",
+    "access": "unknown",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24105",
+      "site": "https://kernelrank.github.io/",
+      "repo": "https://github.com/kernelrank/kernelrank.github.io",
+      "leaderboard": "https://kernelrank.github.io/#leaderboard"
+    },
+    "scoring": "verified",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24105",
+      "https://arxiv.org/html/2612.24105v1",
+      "https://arxiv.org/pdf/2612.24105#page=1",
+      "https://github.com/kernelrank/kernelrank.github.io/blob/main/data/leaderboard.json",
+      "https://github.com/kernelrank/kernelrank.github.io/blob/main/data/search.json"
+    ],
+    "added": "2026-12-17"
+  },
+  {
     "id": "kernels-task-anthropic",
     "name": "Kernels task (Anthropic)",
     "aliases": [
@@ -313617,6 +313685,37 @@
     "added": "2026-11-20"
   },
   {
+    "id": "sight-bench",
+    "name": "SIGHT-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "format": "multiple-choice",
+    "description": "Models answer 1,000 four-choice questions about outdoor scenes. Each camera can turn in place, so models must track spatial relationships as the view changes.",
+    "org": "Inner Mongolia Normal University, Dalian University of Technology, Nanyang Technological University and China Tower Corporation Limited",
+    "released": "2026-12-15",
+    "note": "The authors drew 2,688 images from 400 cameras. They report overall accuracy and separate results for five spatial skills.",
+    "unit": "%",
+    "metric": "Overall accuracy",
+    "access": "public",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24114",
+      "repo": "https://github.com/ICCOLab/SIGHT-Bench",
+      "leaderboard": "https://github.com/ICCOLab/SIGHT-Bench#-sight-bench-leaderboard",
+      "dataset": "https://huggingface.co/datasets/ICCO-Lab/SIGHT-Bench"
+    },
+    "scoring": "verified",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24114",
+      "https://arxiv.org/html/2612.24114v1",
+      "https://github.com/ICCOLab/SIGHT-Bench",
+      "https://huggingface.co/datasets/ICCO-Lab/SIGHT-Bench"
+    ],
+    "added": "2026-12-17"
+  },
+  {
     "id": "sighum-sanskrit-word-segmentation",
     "name": "SIGHUM Sanskrit Word Segmentation",
     "aliases": [
@@ -372649,6 +372748,73 @@
     "added": "2026-12-10"
   },
   {
+    "id": "visualgym-ladder-full",
+    "name": "VisualGym-Ladder-Full",
+    "aliases": [
+      "VisualGym-Ladder"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-math",
+    "level": "school",
+    "format": "short-answer",
+    "description": "Models read images and combine their observations to solve increasingly difficult problems. The full test contains 8,000 questions about 1,000 images.",
+    "org": "NVIDIA, University of Washington, Carnegie Mellon University and Stanford University",
+    "released": "2026-12-15",
+    "note": "Each question receives five responses. GPT-4o mini extracts and scores answers against references. The authors also report how many consecutive difficulty levels a model passes on each image. NVIDIA lists the data release as forthcoming.",
+    "unit": "%",
+    "metric": "Mean accuracy",
+    "access": "unknown",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24740",
+      "site": "https://research.nvidia.com/labs/lpr/visualreasoninggym/"
+    },
+    "scoring": "model-judged",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24740",
+      "https://arxiv.org/html/2612.24740v1",
+      "https://research.nvidia.com/labs/lpr/visualreasoninggym/"
+    ],
+    "added": "2026-12-17",
+    "family": "visualgym-ladder",
+    "version": "Full",
+    "envId": "visualreasoninggym",
+    "gymScope": "eval-split"
+  },
+  {
+    "id": "visualgym-ladder-mini",
+    "name": "VisualGym-Ladder-MINI",
+    "category": "multimodal-vision",
+    "subcategory": "vision-math",
+    "level": "school",
+    "format": "short-answer",
+    "description": "This subset of VisualGym-Ladder-Full uses 100 images and 800 questions. Models combine visual observations across eight levels of increasing difficulty.",
+    "org": "NVIDIA, University of Washington, Carnegie Mellon University and Stanford University",
+    "released": "2026-12-15",
+    "note": "Each question receives five responses. GPT-4o mini extracts and scores answers against references. The authors also report how many consecutive difficulty levels a model passes on each image. NVIDIA lists the data release as forthcoming.",
+    "unit": "%",
+    "metric": "Mean accuracy",
+    "access": "unknown",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24740",
+      "site": "https://research.nvidia.com/labs/lpr/visualreasoninggym/"
+    },
+    "scoring": "model-judged",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24740",
+      "https://arxiv.org/html/2612.24740v1",
+      "https://research.nvidia.com/labs/lpr/visualreasoninggym/"
+    ],
+    "added": "2026-12-17",
+    "family": "visualgym-ladder",
+    "version": "MINI",
+    "envId": "visualreasoninggym",
+    "gymScope": "eval-split"
+  },
+  {
     "id": "visualneedle",
     "name": "VisualNeedle",
     "category": "multimodal-vision",
@@ -382804,6 +382970,40 @@
       "https://arxiv.org/abs/2406.11069"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "windbench",
+    "name": "WindBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-other",
+    "level": "university",
+    "format": "short-answer",
+    "description": "Models solve 875 calculations and answer 125 choice questions about wind energy. They must use the specified units without consulting external tools.",
+    "org": "Chongqing University and Xi’an Jiaotong University",
+    "released": "2026-12-15",
+    "note": "Each of ten subjects has 100 questions. A deterministic grader checks calculations against relative tolerances. The 93 multiple-answer questions and 32 single-answer questions require an exact match.",
+    "unit": "%",
+    "metric": "Overall accuracy",
+    "access": "public",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24519",
+      "repo": "https://github.com/TTANDDD/WindBench",
+      "leaderboard": "https://ttanddd.github.io/WindBench/#results",
+      "site": "https://ttanddd.github.io/WindBench/",
+      "dataset": "https://github.com/TTANDDD/WindBench/tree/main/data"
+    },
+    "scoring": "verified",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.24519",
+      "https://arxiv.org/pdf/2612.24519#page=8",
+      "https://github.com/TTANDDD/WindBench",
+      "https://github.com/TTANDDD/WindBench/blob/main/assets/windbench_results.csv",
+      "https://github.com/TTANDDD/WindBench/blob/main/data/manifest.json"
+    ],
+    "added": "2026-12-17",
+    "version": "1.0"
   },
   {
     "id": "windeskground",
