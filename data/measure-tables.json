@@ -92809,6 +92809,372 @@
       ]
     }
   ],
+  "behavior-1k": [
+    {
+      "key": "corl-2022-success",
+      "title": "Task success rates in OmniGibson",
+      "source": "https://proceedings.mlr.press/v205/li23a/li23a.pdf#page=6",
+      "locator": "CoRL 2022, PMLR 205 (2023), Table 2, PDF page 6",
+      "retrieved": "2026-12-17",
+      "condition": "The authors tested three policies on three activities. Each column gives the success rate on a 0 to 1 scale.",
+      "note": "The expanded paper repeats Table 2. The authors do not give an overall rate for all 1,000 activities.",
+      "columns": [
+        {
+          "name": "StoreDecoration",
+          "definition": "Share of successful trials for StoreDecoration.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "StoreDecoration ±",
+          "definition": "The value the paper prints after ± for StoreDecoration.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "CollectTrash",
+          "definition": "Share of successful trials for CollectTrash.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CollectTrash ±",
+          "definition": "The value the paper prints after ± for CollectTrash.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "CleanTable",
+          "definition": "Share of successful trials for CleanTable.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CleanTable ±",
+          "definition": "The value the paper prints after ± for CleanTable.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "RL-VMC",
+          "setting": "Visuomotor control",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "RL-Prim.",
+          "setting": "Action primitives",
+          "values": [
+            0.48,
+            0.06,
+            0.42,
+            0.02,
+            0.77,
+            0.08
+          ]
+        },
+        {
+          "label": "RL-Prim.Hist.",
+          "setting": "Action primitives with observation history",
+          "values": [
+            0.55,
+            0.05,
+            0.63,
+            0.03,
+            0.88,
+            0.02
+          ]
+        }
+      ]
+    },
+    {
+      "key": "corl-2022-efficiency",
+      "title": "Travel, time and object displacement on CollectTrash",
+      "source": "https://proceedings.mlr.press/v205/li23a/li23a.pdf#page=7",
+      "locator": "CoRL 2022, PMLR 205 (2023), Table 3, PDF page 7",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report three efficiency measurements for CollectTrash. Read them alongside the task success rates.",
+      "note": "RL-VMC recorded no object displacement and never completed the task. The expanded paper repeats Table 3.",
+      "columns": [
+        {
+          "name": "Travel distance",
+          "definition": "Distance the robot navigated.",
+          "unit": "m",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Travel distance ±",
+          "definition": "The value the paper prints after ± for Travel distance.",
+          "unit": "m",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Simulation time",
+          "definition": "Elapsed time in the simulation.",
+          "unit": "s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Simulation time ±",
+          "definition": "The value the paper prints after ± for Simulation time.",
+          "unit": "s",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Object displacement",
+          "definition": "Kinematic object displacement caused by robot motion.",
+          "unit": "m",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Object displacement ±",
+          "definition": "The value the paper prints after ± for Object displacement.",
+          "unit": "m",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "RL-VMC",
+          "setting": "Visuomotor control",
+          "values": [
+            27.58,
+            5.95,
+            16.67,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "RL-Prim.",
+          "setting": "Action primitives",
+          "values": [
+            17.98,
+            2.35,
+            13.95,
+            5.14,
+            12.34,
+            5.01
+          ]
+        },
+        {
+          "label": "RL-Prim.Hist.",
+          "setting": "Action primitives with observation history",
+          "values": [
+            15.33,
+            2.7,
+            12.48,
+            3.68,
+            10.82,
+            3.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "corl-2022-physics",
+      "title": "How physics settings affect RL-Prim.",
+      "source": "https://proceedings.mlr.press/v205/li23a/li23a.pdf#page=7",
+      "locator": "CoRL 2022, PMLR 205 (2023), Table 4, PDF page 7",
+      "retrieved": "2026-12-17",
+      "condition": "The authors varied grasping and motion execution for one policy. Each activity has a separate success rate from 0 to 1.",
+      "note": "Full motion executes the trajectory. The simplified setting jumps to the final configuration. The expanded paper repeats Table 4.",
+      "columns": [
+        {
+          "name": "StoreDecoration",
+          "definition": "Share of successful trials for StoreDecoration.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "StoreDecoration ±",
+          "definition": "The value the paper prints after ± for StoreDecoration.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "CollectTrash",
+          "definition": "Share of successful trials for CollectTrash.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CollectTrash ±",
+          "definition": "The value the paper prints after ± for CollectTrash.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "CleanTable",
+          "definition": "Share of successful trials for CleanTable.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CleanTable ±",
+          "definition": "The value the paper prints after ± for CleanTable.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "RL-Prim.",
+          "setting": "Physics-based grasping, full motion",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "RL-Prim.",
+          "setting": "Assisted grasping, full motion",
+          "values": [
+            0.46,
+            0.04,
+            0.36,
+            0.08,
+            0.73,
+            0.03
+          ]
+        },
+        {
+          "label": "RL-Prim.",
+          "setting": "Assisted grasping, simplified motion",
+          "values": [
+            0.48,
+            0.06,
+            0.42,
+            0.02,
+            0.77,
+            0.08
+          ]
+        }
+      ]
+    },
+    {
+      "key": "expanded-2024-q",
+      "title": "Success score Q by activity",
+      "source": "https://arxiv.org/html/2403.09227v1#A6.T13",
+      "locator": "Expanded paper (March 2024), Appendix F.5, Table A.13, PDF page 31",
+      "retrieved": "2026-12-17",
+      "condition": "The expanded paper gives a separate success score Q on a 0 to 1 scale for each activity.",
+      "note": "The same three policies appear in Table 2. That table reports success rates.",
+      "columns": [
+        {
+          "name": "StoreDecoration",
+          "definition": "Success score Q for StoreDecoration.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "StoreDecoration ±",
+          "definition": "The value the paper prints after ± for StoreDecoration.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "CollectTrash",
+          "definition": "Success score Q for CollectTrash.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CollectTrash ±",
+          "definition": "The value the paper prints after ± for CollectTrash.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "CleanTable",
+          "definition": "Success score Q for CleanTable.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CleanTable ±",
+          "definition": "The value the paper prints after ± for CleanTable.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "RL-VMC",
+          "setting": "Visuomotor control",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "RL-Prim.",
+          "setting": "Action primitives",
+          "values": [
+            0.5,
+            0.05,
+            0.49,
+            0.04,
+            0.77,
+            0.08
+          ]
+        },
+        {
+          "label": "RL-Prim.Hist.",
+          "setting": "Action primitives with observation history",
+          "values": [
+            0.59,
+            0.03,
+            0.68,
+            0.02,
+            0.88,
+            0.02
+          ]
+        }
+      ]
+    }
+  ],
   "benchclamp": [
     {
       "key": "tuning-2",

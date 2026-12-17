@@ -42672,7 +42672,7 @@
     "format": "agent-task",
     "family": "behavior-challenge",
     "version": "2026",
-    "description": "Robot policies solve 100 full-length household tasks in seven BEHAVIOR-1K scenes from RGB, depth and proprioception. Ranking uses average task success with partial credit.",
+    "description": "Robot policies use RGB images, depth and proprioception to attempt 100 household tasks in seven BEHAVIOR-1K scenes. The challenge ranks teams by mean Q-score, with partial credit for completed goals.",
     "org": "Stanford Vision and Learning Lab",
     "released": "2026-07",
     "links": {
@@ -42682,13 +42682,16 @@
       "leaderboard": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard"
     },
     "access": "public",
-    "note": "Second year of the challenge, with 4 new scenes and 20,000 teleoperation demos. Baselines are pi0.5 and GR00T N1.7. Launched 2026-07-02. Submissions closed 2026-10-16 and winners are due 2026-11-04 at CoRL 2026.",
+    "note": "The second challenge launched July 2, 2026 with four new scenes and 20,000 demonstrations. The baselines were π0.5 and GR00T N1.7. The organizers listed an October 16 deadline and a November 4 announcement. The board reports full-task success rates separately.",
+    "metric": "Mean Q-score across 100 tasks",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://behavior.stanford.edu/challenge/index.html",
-      "https://behavior.stanford.edu/challenge/"
+      "https://behavior.stanford.edu/challenge/",
+      "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
+      "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/resolve/main/data/results.jsonl"
     ],
     "added": "2026-11-01",
     "envId": "omnigibson",
@@ -42706,24 +42709,26 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Embodied agents do 1,000 everyday household activities, such as cleaning and cooking, in realistic simulation built on OmniGibson. Success is checked against task goal definitions.",
+    "description": "BEHAVIOR-1K defines 1,000 everyday activities in 50 simulated scenes. OmniGibson checks whether a robot reaches the goals for each activity.",
     "org": "Stanford Vision and Learning Lab",
     "released": "2024-03",
     "links": {
       "paper": "https://arxiv.org/abs/2403.09227",
       "repo": "https://github.com/StanfordVL/BEHAVIOR-1K",
-      "site": "https://behavior.stanford.edu/",
-      "leaderboard": "https://behavior.stanford.edu/challenge/index.html"
+      "site": "https://behavior.stanford.edu/"
     },
     "access": "public",
-    "note": "About 1,800 GitHub stars. The annual BEHAVIOR Challenge uses a subset of its tasks. Published at CoRL 2022.",
+    "note": "The authors introduced BEHAVIOR-1K at CoRL 2022 and expanded the paper in March 2024. They tested three activities. The 2026 challenge covers a separate 100-task subset.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/StanfordVL/BEHAVIOR-1K",
       "https://huggingface.co/papers/2403.09227",
-      "https://proceedings.mlr.press/v205/li23a.html"
+      "https://proceedings.mlr.press/v205/li23a.html",
+      "https://proceedings.mlr.press/v205/li23a/li23a.pdf",
+      "https://arxiv.org/abs/2403.09227",
+      "https://arxiv.org/html/2403.09227v1#A6.T13"
     ],
     "added": "2026-11-01",
     "envId": "omnigibson",
