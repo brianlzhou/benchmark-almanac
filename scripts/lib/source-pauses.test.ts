@@ -7,6 +7,7 @@ import robocolosseum from '../leaderboards/robocolosseum.ts';
 import discriminators from '../leaderboards/nist-genai-2024-t2t-discriminators.ts';
 import generators from '../leaderboards/nist-genai-2024-t2t-generators.ts';
 import higgsfield from '../leaderboards/higgsfield-arena.ts';
+import ocrArena from '../leaderboards/ocr-arena.ts';
 import mana from '../leaderboards/mana-rp-bench.ts';
 import dude from '../leaderboards/dude.ts';
 import archive from '../leaderboards/icdar-maptext-2024.ts';
@@ -22,6 +23,21 @@ test('a pause follows the exact host and its subdomains, including a separate fe
   assert.ok(!pausedBoard());
   for (const url of ['https://notvoicearena.com', 'https://voicearena.com.example.org', 'https://example.org/voicearena.com',
     'https://other.supabase.co/', 'https://github.com/Voice-Arena/Garble-Bench']) assert.ok(!pausedURL(url), url);
+});
+
+test('OCR Arena stays paused for imports and discovery, including the stored feed label', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  assert.ok(pausedBoard(ocrArena));
+  assert.ok(pausedURL(ocrArena.feed));
+  assert.ok(pausedURL('https://OCRarena.ai.:443/leaderboard'));
+  assert.ok(pausedURL('https://www.ocrarena.ai/api/leaderboard?view=elo'));
+  assert.ok(!pausedURL('https://ocrarena.ai.example.org/'));
+  assert.ok(!pausedURL('https://notocrarena.ai/'));
+  assert.ok(!pausedURL('https://example.org/ocrarena.ai'));
+  await assert.rejects(ocrArena.fetch(), /paused/);
+  await assert.rejects(reader.text(ocrArena.url), /paused/);
+  assert.equal(net.mock.callCount(), 0);
 });
 
 test('the shared readers stop before a request to a paused source', async (t) => {
