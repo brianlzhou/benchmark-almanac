@@ -246,6 +246,8 @@ export interface ScoreInfo {
   models?: string[];
   /** The board's own date for the run, when `date` holds the model's release. */
   run?: string;
+  /** The board's release date for the model, distinct from the date of the run. */
+  reportedRelease?: string;
   /** The entry's own logs, trajectories or results. */
   link?: string;
   /** How many trials the score averages. */

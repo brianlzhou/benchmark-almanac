@@ -25,6 +25,8 @@ export interface LeaderboardRow {
   harness?: string;
   /** When the board says the run was made or submitted (YYYY-MM-DD). */
   date?: string;
+  /** The model release day as printed by this board. It may differ from our catalog or the day of the run. */
+  reportedRelease?: string;
   /** Who submitted or ran the entry, as the board names them: a team, company or person. */
   submitter?: string;
   /** Who made the agent or harness, as the board names them. */

@@ -688,3 +688,37 @@ test('the DUMB paper-to-live change only skips the four archived November 2023 r
   assert.equal(posts(pdf, [[id, 'Tik-to-Tok base', null, null, 6.7, null]]).length, 1);
   assert.equal(posts(pdf, [[id, 'Tik-to-Tok base', null, null, 5.7, day]]).length, 1);
 });
+
+test('Plotly attributes the existing 39/43 to Hy4 flash without making it a new run', () => {
+  const id = 'dataanalyticsbench-plotly';
+  const url = 'https://plotly.com/blog/introducing-dataanalyticsbench/';
+  const feed = url + ' (server-rendered results table)';
+  const preview = { id: 'tencent-hy4-preview', released: '2026-08-28' }, flash = { id: 'tencent-hy4-flash', released: '2026-11-15' };
+  const models = [preview, flash];
+  const metrics = { accuracyPercent: 90.698, costPerRun: 0.13, tokensExam: 15200000, medianSeconds: 29, meanSeconds: 44, totalMinutes: 33 };
+  const from: Row = [id, preview.id, null, null, 39, preview.released, 0.13, null, metrics, { run: '2026-11-16' }];
+  const to: Row = [id, flash.id, null, null, 39, flash.released, 0.13, null, { ...metrics, medianQuestionCost: 0.002 },
+    { reportedRelease: '2026-11-16', open: true }];
+  const snap = (rows: Row[], where = feed) => snapshot({ boards: { [id]: { url, feed: where } }, rows }, models);
+  const start = snap([from]), end = snap([to]);
+  assert.deepEqual(newPosts(start, end, new Set()).rows, []);
+  const record = ledger([id, preview.id, null, null, first]);
+  updateLedger(record, start, end, day);
+  assert.deepEqual(record.rows.at(-1), [id, flash.id, null, null, first]);
+  for (const [index, value] of [[4, 38], [6, 0.12], [8, metrics], [9, { reportedRelease: '2026-11-17', open: true }]] as const) {
+    const other: Row = [...to];
+    other[index] = value;
+    assert.deepEqual(newPosts(start, snap([other]), new Set()).rows, [key(to)]);
+  }
+  for (const next of [snap([to], 'https://example.org'), snap([from, to])])
+    assert.deepEqual(newPosts(start, next, new Set()).rows, [key(to)]);
+});
+
+test('a named result keeps its board-reported model release when the model joins the catalog', () => {
+  const info = { reportedRelease: first };
+  const start = snapshot(scores([], [[old[0], old[1], old[2], old[3], old[4], first, null, null, null, info]]), catalog);
+  const end = snapshot(scores([[...current, null, null, null, info]]), catalog);
+  const data = ledger([...prior]);
+  updateLedger(data, start, end, day);
+  assert.deepEqual(data.rows.at(-1), [board, current[1], 'max', null, first]);
+});

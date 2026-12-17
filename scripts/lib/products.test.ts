@@ -86,6 +86,10 @@ test('observedProductDate prioritizes explicit run dates over board read dates a
     date: '2026-12-10',
     approx: true,
   });
+  assert.deepEqual(observedProductDate({ model: '', date: '2026-12-03', info: { reportedRelease: '2026-12-03' } }, board), {
+    date: '2026-12-10',
+    approx: true,
+  });
   // Unlisted row's own board date is exact
   assert.deepEqual(observedProductDate({ model: '', date: '2026-12-03' }, board), {
     date: '2026-12-03',
