@@ -45,7 +45,7 @@ import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
 import { AREA_BY_ID, CATEGORY_NAMES, SUB_BY_ID, LEVEL_BY_ID, SCORING_BY_ID, FORMAT_BY_ID, SECTION_NAMES, RANKED_BY_PEOPLE_OR_MATCHES } from '../../lib/taxonomy.ts';
 import { leaderLine, lifeLine, setAsOf } from '../../lib/findings.ts';
-import { monthYear, fullDate, humanDate, longMonthYear, proseDates, score as fmt, boardCost, count, repoName, hostname, shortNum, detailedPercent } from '../../lib/format.ts';
+import { monthYear, fullDate, humanDate, longMonthYear, proseDates, boardScore as fmt, boardCost, boardDetail, count, repoName, hostname, shortNum, detailedPercent } from '../../lib/format.ts';
 import githubJson from '../../../data/github.json';
 import ClaimTable from '../../components/ClaimTable.astro';
 import ArenaCategories from '../../components/ArenaCategories.astro';
@@ -114,6 +114,8 @@ const boardRunsFor = (scores: Score[]) =>
       .sort((p, q) => (boardChart.y.better === 'lower' ? p.y - q.y : q.y - p.y) || p.x - q.x)
   : [];
 const chartNum = (v: number, unit?: string) => {
+  const detail = boardDetail(v, unit);
+  if (detail !== undefined) return detail;
   const n = Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : String(Math.round(v * 100) / 100);
   return unit === '%' ? `${detailedPercent(v) ?? Math.round(v * 10) / 10}%` : unit === '$' || unit === 'usd' ? `$${n}` : unit ? `${n} ${unit}` : n;
 };

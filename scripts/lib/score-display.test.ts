@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { score, scoreBare, shortNum, detailedPercent } from '../../src/lib/format.ts';
+import { score, scoreBare, shortNum, detailedPercent, boardDetail, boardScore } from '../../src/lib/format.ts';
 
 test('small rates and near-perfect percentages stay distinct from zero and 100', () => {
   for (const n of [0.003, 0.00001, 99.95, 99.999, 99.9999]) {
@@ -32,4 +32,29 @@ test('small signed percentages and near-perfect scores stay distinct on charts a
   assert.equal(score(0.0181159420289855), '0.0181159420289855%');
   assert.equal(score(0.0999999999), '0.0999999999%');
   assert.equal(score(99.9999999999), '99.9999999999%');
+});
+
+test('board observations distinguish close percentages without changing compact summaries', () => {
+  assert.equal(boardScore(62.201), '62.201%');
+  assert.equal(boardScore(62.199), '62.199%');
+  assert.equal(boardDetail(94.98, '%'), '94.98%');
+  assert.equal(boardScore(5.0001), '5.0001%');
+  assert.equal(boardScore(99.999999), '99.999999%');
+  assert.equal(boardScore(2 / 3), score(2 / 3));
+  assert.equal(boardScore(53.4), '53.4%');
+  assert.equal(boardScore(100), '100%');
+  assert.equal(boardScore(62.201, 'rating'), '62.201');
+  assert.equal(score(62.201), '62.2%');
+});
+
+test('prices in any dollar column keep fractional cents and zero', () => {
+  for (const unit of ['$', 'usd']) {
+    assert.equal(boardDetail(5.625, unit), '$5.625');
+    assert.equal(boardScore(7.5, unit), '$7.50');
+    assert.equal(boardScore(3851.135, unit), '$3,851.135');
+    assert.equal(boardDetail(0, unit), '$0.00');
+    assert.equal(boardDetail(0.000013, unit), '$0.000013');
+    for (const value of [-1, NaN, Infinity]) assert.equal(boardDetail(value, unit), undefined);
+  }
+  for (const unit of ['count', 'cny', 'usd-per-mtok', 'tokens']) assert.equal(boardDetail(5.625, unit), undefined);
 });
