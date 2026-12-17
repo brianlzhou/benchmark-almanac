@@ -1,52 +1,65 @@
-// Omni Parse Bench (Datalab). The results table is markdown under "## Results" in the omni_parse_bench
-// README: per parser its weights, parameters, the headline score (0 to 100, the ranking), cost in US dollars
-// per 1,000 pages, and text, tables and layout scores. The headline column is the score; rows marked
-// "none" (no layout support) are skipped. A page is one task, so the cost per task is the per-1,000-pages
-// price divided by 1,000. A trailing "*" (models used to make or check some tests) is dropped from names.
-// Most rows are parsing products and OCR models; the general models (GPT, Claude, Gemini) match.
+// Only the first All rows table compares parsers under one grader. The authors
+// publish pending regrades and parsers without layout output separately.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { num } from '../lib/html.ts';
+import { markdownTables } from '../lib/boards/github-markdown.ts';
 
 const FEED = 'https://raw.githubusercontent.com/datalab-to/omni_parse_bench/main/docs/leaderboard.md';
+const header = 'parser|weights|parameters|headline|text|tables|layout|USD / 1,000 pages|refused pages';
+
+function percent(cell: string): number {
+  if (!/^\d+(?:\.\d+)?$/.test(cell) || Number(cell) > 100) throw new Error('Invalid Omni Parse Bench percentage');
+  return Number(cell);
+}
+
+export function omniRows(md: string): { rows: LeaderboardRow[]; version: string } {
+  const pieces = md.split(/^## All rows\s*$/m);
+  if (pieces.length !== 2) throw new Error('Missing or repeated Omni Parse Bench All rows section');
+  const main = pieces[1].split(/^#{1,3} /m)[0];
+  const version = main.match(/Scores use omni-parse-bench (\d+\.\d+\.\d+)\b/)?.[1];
+  const tables = markdownTables(main);
+  if (!version || tables.length !== 1 || tables[0][0]?.join('|') !== header || tables[0].length < 43) {
+    throw new Error('Review the Omni Parse Bench grading scope or columns');
+  }
+  const names = new Set<string>();
+  const rows = tables[0].slice(1).map((cells): LeaderboardRow => {
+    const [name, weights, size, score, text, tables, layout, price, refused] = cells;
+    const model = name.replace(/\s*[†‡]+$/, '').trim();
+    const params = size.match(/^(\d+(?:\.\d+)?)([MB])$/);
+    const perK = price.match(/^≈?\$(\d+(?:\.\d+)?)(?: ‡)?$/);
+    if (cells.length !== 9 || !model || name.includes('§') || names.has(model) || !['open', 'closed'].includes(weights) ||
+        (!params && size !== '—') || (!perK && price !== '—') || !/^(?:\d+|—)$/.test(refused)) {
+      throw new Error('Review the Omni Parse Bench row for ' + name);
+    }
+    names.add(model);
+    return {
+      model, score: percent(score), open: weights === 'open',
+      params: params ? Number(params[1]) / (params[2] === 'M' ? 1000 : 1) : undefined,
+      cost: perK ? Number(perK[1]) / 1000 : undefined,
+      metrics: { text: percent(text), tables: percent(tables), layout: percent(layout),
+        ...(refused === '—' ? {} : { refusals: Number(refused) }) },
+    };
+  });
+  return { rows, version };
+}
 
 const board: Leaderboard = {
   benchmark: 'omniparsebench',
+  headlineFromFeed: true,
   parts: {
     text: { name: 'Text', group: 'Category' },
     tables: { name: 'Tables', group: 'Category' },
     layout: { name: 'Layout', group: 'Category' },
   },
   url: 'https://github.com/datalab-to/omni_parse_bench',
-  feed: `${FEED} (All rows table, headline)`,
+  feed: FEED + ' (All rows table, headline)',
   terms: 'Leaderboard table in the datalab-to/omni_parse_bench repository (code Apache-2.0), reading only the published numbers.',
-  stats: { refusals: { name: 'Refusals', unit: 'count', better: 'lower' } },
+  stats: {
+    refusals: { name: 'Refused pages', unit: 'count', better: 'lower', note: 'Pages where the provider refused a required output. A blank means the authors did not measure refusals.' },
+  },
   async fetch() {
-    const md = await fetchText(FEED);
-    const start = md.indexOf('## All rows');
-    if (start < 0) throw new Error('Missing Omni Parse Bench All rows section');
-    const lines = md.slice(start).split('\n').filter((l) => l.startsWith('|'));
-    const split = (l: string) => l.split('|').slice(1, -1).map((c) => c.trim());
-    const head = split(lines[0] ?? '');
-    const [iName, iHead, iCost] = [head.indexOf('parser'), head.indexOf('headline'), head.indexOf('USD / 1,000 pages')];
-    if (iName < 0 || iHead < 0) throw new Error(`unexpected Omni Parse Bench columns: ${head.join(' | ')}`);
-    const rows: LeaderboardRow[] = [];
-    for (const line of lines.slice(2)) {
-      const c = split(line);
-      if (c.length !== head.length) break;
-      const score = /\d/.test(c[iHead]) ? num(c[iHead]) : undefined;
-      const perK = iCost >= 0 && /\d/.test(c[iCost]) ? num(c[iCost]) : undefined;
-      if (!c[iName] || score === undefined) continue;
-      const metrics: Record<string,number> = {};
-      for (const key of ['text','tables','layout','refusals']) {
-        const value=c[head.indexOf(key)];const n=value && /\d/.test(value)?num(value):undefined;
-        if(n!==undefined)metrics[key]=n;
-      }
-      const size = c[head.indexOf('parameters')]?.match(/([\d.]+)\s*([MB])\b/i);
-      const weights = c[head.indexOf('weights')];
-      rows.push({ metrics, params: size ? Number(size[1]) / (size[2].toUpperCase() === 'M' ? 1000 : 1) : undefined,
-        open: weights === 'open' ? true : weights === 'closed' ? false : undefined, model: c[iName].replace(/\s*[†‡*]+$/, '').trim(), score, cost: perK !== undefined ? perK / 1000 : undefined });
-    }
+    const { rows, version } = omniRows(await fetchText(FEED));
+    board.headline = 'Omni Parse Bench ' + version + ' excludes parsers awaiting regrading or missing layout output. Gemini 4 scores and costs include retries on failed pages.';
     return rows;
   },
 };
