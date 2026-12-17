@@ -266155,6 +266155,45 @@
     "added": "2026-12-03"
   },
   {
+    "id": "perfrace",
+    "name": "PerfRace",
+    "category": "coding",
+    "subcategory": "coding-performance",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents speed up software projects on fixed workloads. An isolated judge checks correctness and measures performance. The authors compare four ways to manage the agent harness.",
+    "org": "Yuhao Tan et al.",
+    "released": "2026-11-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.09218",
+      "repo": "https://github.com/microsoft/DKI_LLM/tree/main/BOXBOX",
+      "site": "https://microsoft.github.io/DKI_LLM/boxbox/"
+    },
+    "access": "unknown",
+    "note": "PerfRace has 40 training tasks, 10 validation tasks and 50 test tasks. The repository includes three examples. The authors maintain the full set separately.",
+    "unit": "speedup",
+    "better": "higher",
+    "metric": "Speedup@4h on 50 test tasks",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2611.09218v4#S3.SS4.p2.1",
+      "https://arxiv.org/html/2611.09218v4#S5.SS1.p3.1",
+      "https://arxiv.org/html/2611.09218v4#S5.SS1.p4.1",
+      "https://arxiv.org/html/2611.09218v4#S5.T1",
+      "https://arxiv.org/html/2611.09218v4#S5.T2",
+      "https://arxiv.org/html/2611.09218v4#S5.T3",
+      "https://github.com/microsoft/DKI_LLM/tree/main/BOXBOX"
+    ],
+    "added": "2026-12-17",
+    "harnessScope": "agent-harness",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "aliases": [
+      "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization"
+    ]
+  },
+  {
     "id": "perg",
     "name": "PERG",
     "aliases": [
@@ -351237,6 +351276,45 @@
       "https://eval.cards/api/eval-summary?id=swissai-apertus-evals%252Ftoxigen"
     ],
     "metric": "Classification accuracy"
+  },
+  {
+    "id": "toy-challenge",
+    "name": "Toy Challenge",
+    "aliases": [
+      "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "A visual agent manipulates simulated toys across 107 tasks. It must use what it sees to control objects and discover hidden rules.",
+    "org": "Arkevo AI, The Chinese University of Hong Kong, Shenzhen, USTB, Sun Yat-sen University, Peking University, Shenzhen and National University of Singapore",
+    "released": "2026-11-26",
+    "unit": "%",
+    "metric": "Success rate (avg@3)",
+    "better": "higher",
+    "access": "public",
+    "scoring": "verified",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26079",
+      "repo": "https://github.com/bijiaxihh/Toy-Challenge",
+      "site": "https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/",
+      "leaderboard": "https://github.com/bijiaxihh/Toy-Challenge#main-results"
+    },
+    "note": "The four levels test perception, control, exploration and induction. Each attempt allows 40 rounds. The authors published results on November 26 and posted the preprint on December 16, 2026.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arkevo.ai/blog/how-well-have-visual-agents-mastered-basic-action-abilities/",
+      "https://github.com/bijiaxihh/Toy-Challenge/blob/d8dc3eaee86d0e29e32457c625599eaa6665e5e5/README.md#L24-L51",
+      "https://arxiv.org/html/2612.26079v1#S4.T1",
+      "https://arxiv.org/html/2612.26079v1#S5.T2",
+      "https://arxiv.org/html/2612.26079v1#A1.T1",
+      "https://arxiv.org/html/2612.26079v1#A1.T2",
+      "https://arxiv.org/pdf/2612.26079v1#page=9"
+    ],
+    "added": "2026-12-17",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "toyvision",
