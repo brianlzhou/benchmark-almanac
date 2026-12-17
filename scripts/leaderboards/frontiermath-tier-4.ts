@@ -1,7 +1,7 @@
 // FrontierMath Tier 4 tests research-level mathematics. Epoch's run export gives the fraction solved.
 // The original July 2025 private task has a different identifier from the revised Tier 4 v2 task.
 import type { Leaderboard } from './types.ts';
-import { EPOCH_RUNS_FEED, EPOCH_SCORE_STATS, epochRunRows } from '../lib/boards/epoch-runs.ts';
+import { EPOCH_RUNS_FEED, EPOCH_SCORE_STATS, epochRunRows, epochSupplement } from '../lib/boards/epoch-runs.ts';
 
 export default {
   benchmark: 'frontiermath-tier-4',
@@ -9,6 +9,9 @@ export default {
   feed: EPOCH_RUNS_FEED,
   terms: 'Epoch AI publishes its benchmark data under CC BY 4.0. Its robots.txt permits the data path.',
   stats: EPOCH_SCORE_STATS,
+  async fetchWithTables(_resolve, retrieved) {
+    return { rows: await this.fetch(), tables: await epochSupplement('frontiermath-tier-4', retrieved) };
+  },
   aliases: {
     'gpt-5.4-pro-2026-03-05-web-app': 'gpt-5-4-pro',
     'gpt-5.2-pro-2025-12-11-webapp': 'gpt-5-2-pro',

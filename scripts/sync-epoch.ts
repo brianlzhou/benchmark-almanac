@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
-import { epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './lib/epoch-mapping.ts';
+import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './lib/epoch-mapping.ts';
 import { provenance, FROM_ARTIFICIAL_ANALYSIS, type Via } from './lib/epoch-provenance.ts';
 
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
@@ -228,12 +228,14 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     }
     const raw = Number(r[col]);
     if (r[col] === '' || !Number.isFinite(raw)) continue;
-    const mm = meta.get(r['Model version']);
-    if (!mm) {
+    const claim = epochNamedClaim(ename, f, col, r, data);
+    const mm = meta.get(claim?.version ?? r['Model version']);
+    if (!mm || (claim && (unit !== '%' || scale !== 1 || mm.model_group !== claim.group ||
+        !models.some(model => model.id === claim.model && model.epoch === claim.group)))) {
       skip('unknown model version');
       continue;
     }
-    const override = epochModelOverride(ename, r['Model version']);
+    const override = claim ? { id: claim.model } : epochModelOverride(ename, r['Model version']);
     const model = override && 'unmatched' in override ? undefined
       : override && 'id' in override ? models.find((m) => m.id === override.id)
       : modelFor(mm.model_group);
@@ -242,8 +244,8 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const pm = (mm.display_name ?? '').match(new RegExp(`^${mm.model_group.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\((.+)\\)$`));
     const tail = r['Model version'].includes('_') ? r['Model version'].split('_').at(-1)! : '';
     const effort = pm?.[1] ?? (EFFORT.test(tail) ? tail : null) ?? (r['Reasoning effort'] || r['Reasoning level'] || r.Reasoning || null);
-    const setting = epochSetting(r['Model version'], effort);
-    const harness = (r.Harness || r.Agent || r.Scaffold || '').trim() || null;
+    const setting = claim?.setting ?? epochSetting(r['Model version'], effort);
+    const harness = claim?.harness ?? ((r.Harness || r.Agent || r.Scaffold || '').trim() || null);
     const value = unit === '%' ? raw * scale * 100 : raw;
     if (unit === '%' && (value < 0 || value > 100.5)) {
       skip('out of range');

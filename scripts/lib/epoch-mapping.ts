@@ -16,6 +16,43 @@ export function epochSetting(version: string, setting: string | null): string | 
   return /^self-hosted(?:,|$)/.test(setting) ? setting : 'self-hosted, ' + setting;
 }
 
+// Epoch left the version blank on three historical claims. Match only the source records
+// and printed scores we checked. Table 2 of arXiv:2309.05463 specifies zero-shot LM-Eval
+// for both tasks, even though the ARC row in the CSV omits the shot count.
+// Table 9 of arXiv:2302.13971 reports the five-shot MMLU result.
+const unversionedClaims = [
+  {
+    benchmark: 'ARC AI2', file: 'arc_ai2_external.csv', column: 'Challenge score', id: 'recl5dU2L0etusoaO', score: 0.274,
+    name: 'GPT-Neo-2.7B', shots: '', version: 'gpt-neo-2.7B', group: 'GPT-Neo-2.7B', model: 'gpt-neo-2-7b',
+    source: 'Textbooks Are All You Need II: phi-1.5 technical report', url: 'http://arxiv.org/abs/2309.05463',
+  },
+  {
+    benchmark: 'Winogrande', file: 'wino_grande_external.csv', column: 'Accuracy', id: 'rec1UadYIFb39uga7', score: 0.577,
+    name: 'GPT-Neo-2.7B', shots: '0', version: 'gpt-neo-2.7B', group: 'GPT-Neo-2.7B', model: 'gpt-neo-2-7b',
+    source: 'Textbooks Are All You Need II: phi-1.5 technical report', url: 'http://arxiv.org/abs/2309.05463',
+  },
+  {
+    benchmark: 'MMLU', file: 'mmlu_external.csv', column: 'EM', id: 'recSr00Py8AW3SFO3', score: 0.336,
+    name: 'GPT-NeoX 20B', shots: '5', version: 'gpt-neox-20b', group: 'GPT-NeoX-20B', model: 'gpt-neox-20b',
+    source: 'LLaMA: Open and Efficient Foundation Language Models', url: 'http://arxiv.org/abs/2302.13971',
+  },
+] as const;
+
+export function epochNamedClaim(
+  benchmark: string, file: string, column: string, row: Record<string, string>, peers: Record<string, string>[],
+) {
+  if (row['Model version'] !== '' || !row[column]?.trim() || row.Notes?.trim() ||
+      row.Agent || row.Harness || row.Scaffold || row.Reasoning || row['Reasoning effort'] || row['Reasoning level']) return;
+  const hit = unversionedClaims.find(c => c.benchmark === benchmark && c.file === file && c.column === column &&
+    c.id === row.id && c.name === row.Name && c.shots === row.Shots && c.source === row.Source && c.url === row['Source link']);
+  if (!hit) return;
+  const score = Number(row[column]);
+  if (score !== hit.score) return;
+  if (peers.some(other => other !== row && (other.id === hit.id ||
+      (other.Source === hit.source && (other['Model version'] === hit.version || other.Name === hit.name))))) return;
+  return { ...hit, setting: (hit.shots || '0') + '-shot', harness: hit.benchmark === 'MMLU' ? null : 'lm-evaluation-harness' };
+}
+
 export function epochScoreColumn(benchmark: string, column: string): string {
   if (benchmark === 'METR Time Horizons') return 'Time horizon';
   if (benchmark === 'WeirdML v3') return 'Score';
