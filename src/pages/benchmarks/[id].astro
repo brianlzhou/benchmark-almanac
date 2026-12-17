@@ -11,7 +11,7 @@ import { releaseDay } from '../../lib/scale.ts';
 import { reignRow } from '../../lib/reigns.ts';
 import { leaderRows } from '../../lib/leaders.ts';
 import { effortView, usd, costUnit } from '../../lib/effort.ts';
-import { citationRows } from '../../lib/card-citations.ts';
+import { citationRows, reportedSection } from '../../lib/card-citations.ts';
 import { measureOf } from '../../lib/data.ts';
 import { boardCostLabel, settingRuns } from '../../lib/board-entries.ts';
 import type { EntryView } from '../../lib/data.ts';
@@ -91,9 +91,7 @@ const launchRows = citationRows(s.cites);
 const docRows = citationRows(s.docCites);
 const hasLaunchMeasures = launchRows.some(({ result }) => result.measure);
 const hasDocMeasures = docRows.some(({ result }) => result.measure);
-const measureSection = launchRows.some(({ result }) => result.measure && result.score !== null)
-  ? '#launch-results'
-  : docRows.some(({ result }) => result.measure && result.score !== null) ? '#document-results' : undefined;
+const reported = reportedSection(s.cites, s.docCites);
 const launch = launchOf(b.id);
 const postBenchmarks = launch ? benchmarksPerPost(launch) : 0;
 const epochReview = epochReviewOf(b.id);
@@ -893,9 +891,11 @@ const cite = {
       s.shown.length === 0 && !taskTables.length && !separateTasks.length && (
         <section class="none">
           <div class="sh">
-            <h2>{measureSection ? 'Scores by measure' : 'No scores here yet'}</h2>
-            {measureSection ? (
-              <p>The reports give <a href={measureSection}>separate scores</a>. We have no overall score for {b.name}.</p>
+            <h2>{reported ? (reported.measuresOnly ? 'Scores by measure' : 'Lab-reported scores') : 'No scores here yet'}</h2>
+            {reported?.measuresOnly ? (
+              <p>The reports give <a href={reported.href}>separate scores</a>. We have no overall score for {b.name}.</p>
+            ) : reported ? (
+              <p>See the <a href={reported.href}>reported scores and test settings</a>. We have no model ranking for {b.name}.</p>
             ) : (
               <p>
                 {unreadWhy(b.links?.leaderboard) ?? `We have no scores for ${b.name} yet.`}

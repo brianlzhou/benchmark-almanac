@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { citationsByBenchmark, citationRows, reportAdditions, reportedCount } from '../../src/lib/card-citations.ts';
+import { citationsByBenchmark, citationRows, reportAdditions, reportedCount, reportedSection } from '../../src/lib/card-citations.ts';
 import type { Card } from '../../src/lib/types.ts';
 
 const report: Card = {
@@ -53,4 +53,22 @@ test('repeated headlines stay folded and a new benchmark counts once across meas
   const { shown, extraIds } = reportAdditions(launch, report.results);
   assert.deepEqual(shown, [report.results[0], report.results[2]]);
   assert.deepEqual([...extraIds], ['a']);
+});
+
+test('a card-only benchmark links to the table with a number even when a launch only mentions it', () => {
+  const mentions = citationsByBenchmark([report]).get('b')!;
+  const scored = [{ card: report, results: [{ benchmark: 'b', score: 0, unit: '%' }] }];
+  assert.equal(reportedSection(mentions, []), undefined);
+  assert.equal(reportedSection([], mentions), undefined);
+  assert.deepEqual(reportedSection(mentions, scored), { href: '#document-results', measuresOnly: false });
+  assert.deepEqual(reportedSection(scored, mentions), { href: '#launch-results', measuresOnly: false });
+});
+
+test('only separate measures get the no-overall-score explanation', () => {
+  const measures = citationsByBenchmark([report]).get('a')!;
+  const headline = [{ card: report, results: [{ benchmark: 'a', score: 83, unit: '%' }] }];
+  assert.deepEqual(reportedSection([], measures), { href: '#document-results', measuresOnly: true });
+  assert.deepEqual(reportedSection(measures, []), { href: '#launch-results', measuresOnly: true });
+  assert.deepEqual(reportedSection(measures, headline), { href: '#document-results', measuresOnly: false });
+  assert.deepEqual(reportedSection([...measures, ...headline], []), { href: '#launch-results', measuresOnly: false });
 });
