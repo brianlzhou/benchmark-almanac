@@ -67,6 +67,7 @@ function keysOf(s: Scores) {
   const annotated = new Map<string, BoardRow>();
   const researchRows: BoardRow[] = [];
   const webDevRows: BoardRow[] = [];
+  const arenaRows: BoardRow[] = [];
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
   // post count, including when --backfill replays the import from git.
@@ -79,6 +80,7 @@ function keysOf(s: Scores) {
     if (r[0] === 'anpi-v3' || r[0] === 'robomme' || correctedBoards.has(r[0])) annotated.set(k, r);
     if (k === researchKey) researchRows.push(r);
     if (r[0] === 'webdev-arena') webDevRows.push(r);
+    if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
     if (info.models) blends.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
   }
@@ -88,7 +90,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, webDevRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -474,8 +476,55 @@ function webDevMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, 
   }
 }
 
+// Arena gave each pair two labels, but the old reader discarded the qualifiers.
+// Match this publication only. Both original observations must still be present,
+// including their intervals, category results, vote counts and run dates.
+type ArenaVariant = [setting: string | null, rating: number, votes: number, run?: string];
+const arenaPairs: [subset: string, model: string, first: ArenaVariant, second: ArenaVariant][] = [
+  ['image_edit', 'seedream-4-0', ['2K', 1267.06, 208399], ['fal', 1209.42, 151393]],
+  ['image_edit', 'grok-imagine-image', ['Quality, 20260519', 1391.5, 37094, '2026-05-19'], [null, 1328.44, 967942]],
+  ['image_edit', 'grok-imagine-image-2-0', [null, 1438.43, 33755], ['20260801', 1419.29, 220014, '2026-08-01']],
+  ['text_to_image', 'qwen-image', ['Prompt Extend', 1061.65, 705394], [null, 1056.95, 84246]],
+  ['text_to_image', 'seedream-4-0', ['2K', 1138.46, 12256], ['fal', 1115.74, 11694]],
+  ['text_to_image', 'cosmos3-super-text2image', ['Agentic', 1164.55, 10100], [null, 1148.79, 17379]],
+  ['text_to_image', 'grok-imagine-image-2-0', [null, 1317.76, 9871], ['20260801', 1288.37, 58658, '2026-08-01']],
+  ['image_to_video', 'veo-3-1-audio', ['Audio', 1399.07, 25236], ['Audio, 1080p', 1388.84, 54667]],
+  ['image_to_video', 'veo-3-1-fast-audio', ['Audio', 1386.38, 102442], ['Audio, 1080p', 1373.38, 55963]],
+  ['image_to_video', 'grok-imagine-video', ['720p', 1407.71, 673885], ['480p', 1385.75, 19792]],
+  ['text_to_video', 'veo-3-1-audio', ['Audio', 1363.88, 13772], ['Audio, 1080p', 1362.42, 25606]],
+  ['text_to_video', 'veo-3-1-fast-audio', ['Audio', 1361.27, 40209], ['Audio, 1080p', 1359.54, 26448]],
+];
+const arenaBoards = new Set(arenaPairs.map(([subset]) => 'lmarena-' + subset.replaceAll('_', '-')));
+
+function arenaMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  for (const [subset, model, first, second] of arenaPairs) {
+    const id = 'lmarena-' + subset.replaceAll('_', '-');
+    const page = cur.boards[id], old = rowKey(id, model, null, null);
+    if (page?.url !== 'https://arena.ai/leaderboard' || !sameSource(prev.boards[id], page) ||
+        prev.entries.get(old) !== null || (!first[0] || !second[0] ? !cur.entries.get(old) : cur.entries.has(old))) continue;
+    const category = subset.endsWith('video') ? 'category overall' : 'every category';
+    if (page.feed !== 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (subset ' +
+        subset + ', split latest, ' + category + ')') continue;
+    const pair = prev.arenaRows.filter(r => r[0] === id && r[1] === model && r[2] === null && r[3] === null);
+    if (pair.length !== 2 || !prev.catalog.has(model) || !cur.catalog.has(model)) continue;
+    const verified = [first, second].every(([setting, score, votes, run = '2026-12-16']) => {
+      const key = rowKey(id, model, setting, null);
+      if ((setting && prev.entries.has(key)) || !cur.entries.get(key) || candidates.has(key)) return false;
+      const before = pair.find(r => r[4] === score && (r[8] as { votes?: number })?.votes === votes &&
+        (r[9] as Info)?.run === run);
+      if (!before) return false;
+      const expected = before.with(2, setting);
+      return cur.arenaRows.some(r => isDeepStrictEqual(r, expected));
+    });
+    if (verified) for (const [setting] of [first, second]) {
+      if (setting) moved.set(rowKey(id, model, setting, null), old);
+    }
+  }
+}
+
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
   webDevMoves(prev, cur, moved, candidates);
+  arenaMoves(prev, cur, moved, candidates);
   correctionMoves(prev, cur, moved, candidates);
   // Reject competing labels even if one stays or the two measurements differ.
   function unique(s: Snapshot) {
