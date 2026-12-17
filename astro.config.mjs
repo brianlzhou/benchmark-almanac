@@ -122,6 +122,7 @@ export default defineConfig({
     '/benchmarks/tumtraffic-videoqa/': '/benchmarks/tumtraf-videoqa/',
     '/benchmarks/csbench-systems/': '/benchmarks/csbench-system-construction/',
     '/benchmarks/rvcbench/': '/benchmarks/rvcbench-2026/',
+    '/benchmarks/medbench-v4/': '/benchmarks/medbench-opencompass-4/',
     '/reporting': '/insights/reporting/',
     '/makers/ai4bharat-at-iit-madras/': '/makers/ai4bharat/',
     '/makers/artificial-intelligence-laboratory/': '/makers/mit-csail/',
