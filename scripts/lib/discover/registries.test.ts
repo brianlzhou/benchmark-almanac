@@ -69,3 +69,41 @@ test('parseAwesomeBenchmarkLinks extracts benchmark links and skips badges and A
   const md = '- [AgentBench](https://github.com/THUDM/AgentBench) ([Paper](https://arxiv.org/abs/2308.03688)) - [AA](https://artificialanalysis.ai/evaluations)';
   assert.deepEqual(parseAwesomeBenchmarkLinks(md), [{ name: 'AgentBench', url: 'https://github.com/THUDM/AgentBench' }]);
 });
+
+test('current EuroEval source slugs identify datasets, while arbitrary URLs stay out of Hub links', () => {
+  const config = (source: string) => `WIC_NL_CONFIG = DatasetConfig(
+    name="wic-nl",
+    pretty_name="WiC-NL",
+    source="${source}",
+    task=WIC,
+)`;
+  assert.equal(parseEuroEvalConfig(config('EuroEval/wic-nl-mini'))[0].hfId, 'EuroEval/wic-nl-mini');
+  for (const value of ['https://example.org/file', '../escape', 'local.py', 'org/name/path'])
+    assert.equal(parseEuroEvalConfig(config(value))[0].hfId, undefined);
+});
+
+test('bold benchmark entries retain the paper, public leaderboard and repository together', () => {
+  const md = [
+    '- **Total Benchmarks**: 2',
+    '- **ExampleBench** - Compares readers',
+    '  - Website: https://example.org/',
+    '  - Paper: https://arxiv.org/abs/2403.07974',
+    '  - Code: https://github.com/example/project/tree/main/tool',
+    '  - Leaderboard: https://example.org/results',
+    '  - Year: 2024',
+    '- **AnotherBench** - Other settings',
+    '  - Website: https://x.com/team',
+    '  - Dataset: https://huggingface.co/datasets/example/source',
+  ].join('\n');
+  assert.deepEqual(parseAwesomeBenchmarkLinks(md), [
+    { name: 'ExampleBench', url: 'https://arxiv.org/abs/2403.07974', repo: 'https://github.com/example/project', site: 'https://example.org/results' },
+    { name: 'AnotherBench', url: 'https://huggingface.co/datasets/example/source' },
+  ]);
+});
+
+test('benchmark link filters match hostnames and reject malformed links and credentials', () => {
+  const input = ['https://research.example.org/index.com', 'https://latex.com/', 'https://x.com/person',
+    'https://mobile.twitter.com/person', 'https://name:password@example.org', 'https://?', 'https://img.shields.io/badge'];
+  const links = parseAwesomeBenchmarkLinks(input.map((url, i) => '[Eval ' + i + '](' + url + ')').join('\n'));
+  assert.deepEqual(links.map(x => x.url), input.slice(0, 2));
+});
