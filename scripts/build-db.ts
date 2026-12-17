@@ -212,18 +212,24 @@ for (const r of (lb.others ?? []) as any[][]) {
   counts.unlisted++;
 }
 // Epoch AI rows: benchmark, model, setting, harness, score, date, metrics, via, from
-for (const r of epoch.rows as any[][]) {
-  const via = viaOf(r);
-  const own = via === 'epoch';
-  const hidden = via === 'board' && readHosts.has(r[0]) && (!hostOf(r[8]) || readHosts.get(r[0])!.has(hostOf(r[8])));
-  const prod = productForRow(productIndex, { benchmark: r[0], model: r[1], harness: r[3] }, lb.boards[r[0]]);
-  putScore({
-    benchmark: r[0], model: r[1], entry_kind: classifyEntryKind(entryKindCtx, r[0], r[1], r[3]), source: own ? 'epoch' : 'collected', via: own ? null : via, from_source: own ? null : (r[8] ?? null),
-    independent: own || via === 'board' ? 1 : 0, claim: own || via === 'board' ? 0 : 1, site_hidden: hidden ? 1 : 0,
-    setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
-    metrics: json(r[6]), license: epoch.license, noncommercial: 0,
-  });
-  counts[own ? 'epoch' : 'collected']++;
+// Preserve unlinked copies too. Never substitute a source label for a catalog model id.
+for (const [list, linked] of [[epoch.rows, true], [epoch.others ?? [], false]] as const) {
+  for (const r of list as any[][]) {
+    const via = viaOf(r);
+    const own = via === 'epoch';
+    const hidden = via === 'board' && readHosts.has(r[0]) && (!hostOf(r[8]) || readHosts.get(r[0])!.has(hostOf(r[8])));
+    const prod = linked ? productForRow(productIndex, { benchmark: r[0], model: r[1], harness: r[3] }, lb.boards[r[0]]) : null;
+    const identity = linked
+      ? { model: r[1], entry_kind: classifyEntryKind(entryKindCtx, r[0], r[1], r[3]) }
+      : { entry_name: r[1], entry_kind: 'unlisted' };
+    putScore({
+      benchmark: r[0], ...identity, source: own ? 'epoch' : 'collected', via: own ? null : via, from_source: own ? null : (r[8] ?? null),
+      independent: own || via === 'board' ? 1 : 0, claim: own || via === 'board' ? 0 : 1, site_hidden: hidden ? 1 : 0,
+      setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? (linked ? released.get(r[1]) : null) ?? null,
+      metrics: json(r[6]), license: epoch.license, noncommercial: 0,
+    });
+    counts[own ? 'epoch' : 'collected']++;
+  }
 }
 // lab numbers in the benchmark's own unit, as the site counts them
 const putCard = insert('cards');

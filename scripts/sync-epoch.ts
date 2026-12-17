@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
 import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './lib/epoch-mapping.ts';
+import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
 import { provenance, FROM_ARTIFICIAL_ANALYSIS, type Via } from './lib/epoch-provenance.ts';
 
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
@@ -207,6 +208,37 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
   let [f, col] = m.source_file && m.score_column ? [m.source_file, m.score_column] : (FILE_GUESS[ename] ?? ['', '']);
   col = epochScoreColumn(ename, col);
   const data = f ? file(f) : null;
+  if (ename === 'LiveBench') {
+    // Validate against the dated native rows before any generic model lookup.
+    // The export omits ten versions and assigns one 128K result to 4K.
+    const shard = readJson<LiveBenchShard>(dataPath('scores', 'rows', 'l.json'));
+    let copies;
+    try {
+      copies = liveBenchCopies(f, col, data ?? [], shard);
+    } catch (error) {
+      // A new edition or an altered file needs review. Retain the last validated
+      // copies without blocking the rest of the twice-daily score refresh.
+      const last = readJson<{ rows: EpochRow[]; others?: EpochRow[] }>(dataPath('scores', 'epoch.json'));
+      const previous = (list: EpochRow[]) => list.filter(r => r[0].startsWith('livebench-1-0-') &&
+        r[7] === 'board' && r[8] === 'LiveBench Leaderboard');
+      const known = previous(last.rows), unlisted = previous(last.others ?? []);
+      if (known.length + unlisted.length === 0) throw error;
+      rows.push(...known);
+      others.push(...unlisted);
+      skip('LiveBench needs review, kept the previous copies');
+      console.warn('::warning::Epoch LiveBench export needs review. Kept the previous records.');
+      continue;
+    }
+    for (const copy of copies) {
+      if (!benchmarks.some(b => b.id === copy.benchmark) || (copy.matched && !models.some(m => m.id === copy.model)))
+        throw new Error('Missing catalog entry for ' + copy.benchmark + ' / ' + copy.model);
+      (copy.matched ? rows : others).push([copy.benchmark, copy.model, copy.setting, null, copy.score,
+        copy.date, copy.metrics, 'board', 'LiveBench Leaderboard']);
+      const counts = viaCount.get(copy.benchmark) ?? viaCount.set(copy.benchmark, {}).get(copy.benchmark)!;
+      counts.board = (counts.board ?? 0) + 1;
+    }
+    continue;
+  }
   if (!data?.length || !(col in data[0])) {
     skip(`no data: ${ename}`);
     continue;
