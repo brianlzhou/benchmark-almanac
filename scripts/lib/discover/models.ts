@@ -400,9 +400,20 @@ export function launchedModel(title: string, lead: string): string | undefined {
   const colon = t.match(/^([^:]{2,40}):\s*(.+)$/);
   const head = colon?.[1].trim();
   // "CellGemma: Predicting cell responses…" says model only in the lead: "we're releasing CellGemma, our open model"
-  const called = !!head && new RegExp(`\\b${head.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:,| is| was)\\s+(?:a|an|our|the|its)\\s+(?:[\\w-]+\\s+){0,4}models?\\b`, 'i').test(lead);
+  const saidModel = (n: string) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:,| is| was)\\s+(?:a|an|our|the|its)\\s+(?:[\\w-]+\\s+){0,4}models?\\b`, 'i').test(lead);
+  const called = !!head && saidModel(head);
+  // "Introducing Gemini Titanium for frontier cyber defense" names a model with no version, and its lead says
+  // "Gemini Titanium is our frontier cybersecurity model": the name is the title's leading capitalized words that
+  // the lead calls a model. Gemini Titanium (2026-12-16) was missed without this.
+  const saidPrefix = (n: string) => {
+    const words = n.split(/\s+/);
+    let k = 0;
+    while (k < words.length && /^[A-Z0-9]/.test(words[k])) k++;
+    for (; k >= 1; k--) if (saidModel(words.slice(0, k).join(' '))) return words.slice(0, k).join(' ');
+    return undefined;
+  };
   let name = intro?.replace(/[:,]\s.*$/, '').replace(/\s+(?:&|and)\s.*$/, '').trim() ?? (colon && (MODEL_WORD.test(colon[2]) || called) ? head : undefined);
-  if (name && !/\d/.test(name) && !MODEL_WORD.test(t) && !called) name = undefined;
+  if (name && !/\d/.test(name) && !MODEL_WORD.test(t) && !called) name = intro ? saidPrefix(name) : undefined;
   if (name && (name.length > 40 || NOT_NAME.test(name) || LABEL.test(name) || names(name).length)) name = undefined;
   return name ?? (VERB.test(t) || intro ? modelMentions(lead.slice(0, 2000))[0]?.name : undefined);
 }

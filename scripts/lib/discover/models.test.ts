@@ -81,6 +81,18 @@ test('a launch post is read from every title it gives, and a joint launch names 
   assert.deepEqual(launchedModels(['Investing in San Francisco'], "We're announcing loans of up to $100 million to the Housing Accelerator Fund."), []);
 });
 
+test('an introduced name with no version counts when the lead calls it a model', () => {
+  // Google's Gemini Titanium post (2026-12-16): the headline and the title tag, with the page's opening words
+  const titles = ['Advancing frontier cyber defense with Gemini Titanium', 'Introducing Gemini Titanium for frontier cyber defense'];
+  const lead =
+    'Breadcrumb Home Innovation & AI Models & research Gemini Models Advancing frontier cyber defense with Gemini Titanium Dec 16, 2026 Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense. In this article Introducing Gemini Titanium Using Gemini Titanium at Google and with security researchers Introducing Fairwind Beacon';
+  assert.deepEqual(launchedModels(titles, lead), ['Gemini Titanium']);
+  assert.equal(launchedModel('Introducing Gemini Titanium for frontier cyber defense', lead), 'Gemini Titanium');
+  // a product the lead never calls a model stays out, even on a page that talks about models
+  assert.equal(launchedModel('Introducing Fairwind Beacon', 'Fairwind Beacon is our program for security researchers. It gives them early access to models.'), undefined);
+  assert.equal(launchedModel('Introducing Muse for Small Business', 'Muse is a personal AI agent that runs on our latest models.'), undefined);
+});
+
 test("a feed's own words stand in for a page that refuses scripts", () => {
   // OpenAI's feed item for GPT-6.3 Astra (2026-12-11), with its non-breaking hyphen
   const feed =
