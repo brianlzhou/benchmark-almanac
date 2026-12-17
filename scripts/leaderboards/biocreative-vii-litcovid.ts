@@ -1,11 +1,11 @@
 // BioCreative VII LitCovid evaluates multi-label topic classification of COVID-19 literature titles and abstracts.
-// Reads Table 5 from the CC BY 4.0 Database overview paper (Oxford ORA copy), reporting Micro-F1 as headline and Macro-F1 and Instance F1 in stats.
+// Table 5 of the authors’ arXiv manuscript reports Micro-F1, Macro-F1 and Instance F1, in that order.
 // Keeps team submissions that explicitly name their underlying transformer or neural models, recording multi-model ensembles in `models`.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { pdfText } from '../lib/boards/pdf-text.ts';
+import { paperPdfText } from '../lib/boards/arxiv-throttled.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
 
-const FEED = 'https://ora.ox.ac.uk/objects/uuid:2d7a2036-5b3b-4a94-a5e6-fcce75cfcd9b/files/rbz60cw82j';
+const FEED = 'https://arxiv.org/pdf/2204.09781v3';
 
 const TEAM_MODELS: Record<string, { model: string; models?: string[] }> = {
   Bioformer: { model: 'Bioformer', models: ['BioBERT', 'PubMedBERT', 'Bioformer'] },
@@ -30,38 +30,43 @@ const board: Leaderboard = {
   static: 'paper',
   url: 'https://doi.org/10.1093/database/baac069',
   feed: FEED,
-  terms: 'Open-access Database article under CC BY 4.0 archived by Oxford University Research Archive at https://doi.org/10.1093/database/baac069.',
+  terms: 'Chen et al., Database (2022), doi:10.1093/database/baac069. Table 5 from the authors’ arXiv:2204.09781v3 manuscript. arXiv permits /pdf under robots.txt.',
   stats: {
     macroF1: { name: 'Macro-F1', unit: 'score', better: 'higher' },
     instanceF1: { name: 'Instance F1', unit: 'score', better: 'higher' },
   },
   async fetch() {
-    const paper = await pdfText(FEED);
-    const block = paper.split('Table 5. Systems and performance.')[1]?.split('completely discarding the output')[0];
-    if (!block?.includes('Bioformer') || !block.includes('DUT914')) {
-      throw new Error('BioCreative VII LitCovid Table 5 missing');
-    }
-    const rows: LeaderboardRow[] = [];
-    for (const line of block.split(/\r?\n/)) {
-      const m = line.match(/^\s*([A-Za-z0-9@/_-]+)\s+.+?\s+(0\.\d{4})\s+(0\.\d{4})\s+(0\.\d{4})\s*$/);
-      if (!m) continue;
-      const team = m[1].trim();
-      const spec = TEAM_MODELS[team];
-      if (!spec) continue;
-      rows.push({
-        model: spec.model,
-        ...(spec.models ? { models: spec.models } : {}),
-        submitter: team,
-        setting: `Team ${team}`,
-        score: Number(m[2]),
-        metrics: {
-          macroF1: Number(m[3]),
-          instanceF1: Number(m[4]),
-        },
-      });
-    }
-    return checked(rows, 10);
+    return litCovidRows(await paperPdfText(FEED));
   },
 };
+
+export function litCovidRows(paper: string): LeaderboardRow[] {
+  const parts = paper.split('Table 5. Systems and performance.');
+  const [block, end] = parts[1]?.split('Results and discussions') ?? [];
+  if (parts.length !== 2 || !end || !/^\s*Multi-label classification for biomedical literature: an overview of the BioCreative\s+VII LitCovid Track/.test(paper)
+      || !/Micro F1\s+Macro F1\s+Instance/.test(block) || !block.includes('Bioformer') || !block.includes('DUT914')) {
+    throw new Error('BioCreative VII LitCovid Table 5 missing');
+  }
+  const rows: LeaderboardRow[] = [];
+  for (const line of block.split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Za-z0-9@/_-]+)\s+.+?\s+(0\.\d{4})\s+(0\.\d{4})\s+(0\.\d{4})\s*$/);
+    if (!m) continue;
+    const team = m[1].trim();
+    if (!Object.hasOwn(TEAM_MODELS, team)) continue;
+    const spec = TEAM_MODELS[team];
+    rows.push({
+      model: spec.model,
+      ...(spec.models ? { models: spec.models } : {}),
+      submitter: team,
+      setting: `Team ${team}`,
+      score: Number(m[2]),
+      metrics: {
+        macroF1: Number(m[3]),
+        instanceF1: Number(m[4]),
+      },
+    });
+  }
+  return checked(rows, Object.keys(TEAM_MODELS).length);
+}
 
 export default board;

@@ -167,7 +167,7 @@ const board: Leaderboard = {
     group7: { name: 'Published category 7', unit: '%', better: 'lower', group: 'Table 2, left to right' },
   },
   async fetch() {
-    return paperChartRows(board.feed, 'bc8f783053dae5bbd37b7c7df4ad7168688f1d5ca7b895c46b6b1c00353a83e1', rows);
+    return paperChartRows(board.feed, '7ada2bbeeee3168d2cf6ded8f6a1d6866d985226e9fcd79897085a310ecaf8e1', rows);
   },
 };
 export default board;
