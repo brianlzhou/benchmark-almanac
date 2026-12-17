@@ -6686,7 +6686,7 @@
     "format": "agent-task",
     "org": "EPFL, The University of Queensland, CSIRO Data61, The University of Adelaide, Mohamed bin Zayed University of Artificial Intelligence and Tongji University",
     "released": "2025-06",
-    "access": "unknown",
+    "access": "private",
     "links": {
       "paper": "https://arxiv.org/abs/2506.01031",
       "repo": "https://github.com/NavBench/Evaluation_Code",
@@ -6697,12 +6697,14 @@
     "name": "NavBench Navigation Execution",
     "metric": "Execution average",
     "description": "Models navigate 432 routes across 72 indoor scenes in the Matterport3D simulator. They choose successive actions from visual observations and written directions.",
-    "note": "The NeurIPS paper compares eleven models across 432 episodes. Six rows need clarification about scores or episode counts. Running the simulator requires separate access to Matterport3D.",
+    "note": "The NeurIPS paper compares eleven models across 432 episodes. Six rows need clarification about scores or episode counts. The simulator requires Matterport3D scans. Researchers must sign a data agreement to download them.",
     "evidence": [
       "https://proceedings.neurips.cc/paper_files/paper/2025/file/8932bbe603280f51d425e2781cd6ea6e-Paper-Conference.pdf",
       "https://raw.githubusercontent.com/NavBench/Evaluation_Code/HEAD/README.md",
       "https://navbench.github.io",
-      "https://arxiv.org/html/2506.01031#S5.T1"
+      "https://arxiv.org/html/2506.01031#S5.T1",
+      "https://raw.githubusercontent.com/niessner/Matterport/master/README.md",
+      "https://kaldir.vc.cit.tum.de/matterport/MP_TOS.pdf"
     ],
     "added": "2026-12-14",
     "unit": "%",
@@ -42933,7 +42935,7 @@
       "dataset": "https://openhsu.ub.hsu-hh.de/bitstreams/4ed8d5b1-2546-4a30-8f3a-a8f3732ffbbd/download"
     },
     "access": "public",
-    "note": "Albrecht and colleagues tested an agent-written solver on all 60 instances. Across two time budgets, it improved 11 of the 32 previously open upper bounds.",
+    "note": "Behnke and Geiger generated the scheduling instances with a seeded random generator. Albrecht and colleagues tested an agent-written solver on all 60 instances. Across two time budgets, it improved 11 of the 32 previously open upper bounds.",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
@@ -42944,7 +42946,8 @@
       "https://arxiv.org/html/2611.17682",
       "https://github.com/andrealbrechtl/agent-heuristics-jobshop-supplement",
       "https://raw.githubusercontent.com/andrealbrechtl/agent-heuristics-jobshop-supplement/f0a84fe5eaea6a27357d4c413298cf57bf278818/2_fjsp_behnke/generalization/results.json",
-      "https://raw.githubusercontent.com/andrealbrechtl/agent-heuristics-jobshop-supplement/f0a84fe5eaea6a27357d4c413298cf57bf278818/6_fjsp_behnke_mode_C/results.json"
+      "https://raw.githubusercontent.com/andrealbrechtl/agent-heuristics-jobshop-supplement/f0a84fe5eaea6a27357d4c413298cf57bf278818/6_fjsp_behnke_mode_C/results.json",
+      "https://d-nb.info/1023241773/34"
     ],
     "added": "2026-11-20"
   },
@@ -61250,7 +61253,7 @@
     "format": "open-ended",
     "org": "Tencent Robotics X, Tsinghua University, University of Toronto, and CUHK",
     "released": "2024-10",
-    "access": "unknown",
+    "access": "private",
     "links": {
       "paper": "https://arxiv.org/abs/2410.11623",
       "repo": "https://github.com/AdaCheng/VidEgoThink",
@@ -61263,13 +61266,14 @@
     "unit": "%",
     "better": "higher",
     "description": "Models answer 600 open-ended questions about first-person videos. The questions cover objects, actions and scenes. Each of 12 categories has 50 examples.",
-    "note": "An automated judge gives full, half or zero credit. The authors publish annotations and evaluation scripts. The underlying videos require separate Ego4D access.",
+    "note": "An automated judge gives full, half or zero credit. The authors publish annotations and evaluation scripts. Ego4D requires approval to download the videos.",
     "evidence": [
       "https://arxiv.org/html/2410.11623#S5.T4",
       "https://raw.githubusercontent.com/AdaCheng/VidEgoThink/HEAD/README.md",
       "https://adacheng.github.io/VidEgoThink/",
       "https://adacheng.github.io/VidEgoThink/static/images/result_all.png",
-      "https://adacheng.github.io/VidEgoThink/static/images/result_vqa.png"
+      "https://adacheng.github.io/VidEgoThink/static/images/result_vqa.png",
+      "https://ego4d-data.org/docs/start-here/"
     ],
     "added": "2026-12-14"
   },
@@ -180203,12 +180207,13 @@
       "site": "https://llmbenchmark.kili-technology.com/"
     },
     "access": "unknown",
-    "note": "The publisher reports comparisons on its benchmark site.",
+    "note": "Domain experts wrote the original questions. Kili reports results at five proficiency levels.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://llmbenchmark.kili-technology.com/"
+      "https://llmbenchmark.kili-technology.com/",
+      "https://kili-technology.com/blog/benchmarking-llm-reasoning-comprehensive-multi-dimensional-evaluation-of-8-leading-models"
     ],
     "added": "2026-11-20"
   },
@@ -243094,8 +243099,8 @@
       "repo": "https://github.com/NavBench/Evaluation_Code",
       "site": "https://navbench.github.io"
     },
-    "access": "unknown",
-    "note": "The conference paper reports 11 models on the full benchmark. It also compares prompting strategies and access to a map. Running the simulator requires separate access to Matterport3D.",
+    "access": "private",
+    "note": "The conference paper reports 11 models on the full benchmark. It also compares prompting strategies and access to a map. The simulator requires Matterport3D scans. Researchers must sign a data agreement to download them.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -243104,7 +243109,9 @@
       "https://github.com/NavBench/Evaluation_Code",
       "https://proceedings.neurips.cc/paper_files/paper/2025/file/8932bbe603280f51d425e2781cd6ea6e-Paper-Conference.pdf#page=8",
       "https://proceedings.neurips.cc/paper_files/paper/2025/file/8932bbe603280f51d425e2781cd6ea6e-Paper-Conference.pdf#page=10",
-      "https://proceedings.neurips.cc/paper_files/paper/2025/file/8932bbe603280f51d425e2781cd6ea6e-Paper-Conference.pdf#page=9"
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/8932bbe603280f51d425e2781cd6ea6e-Paper-Conference.pdf#page=9",
+      "https://raw.githubusercontent.com/niessner/Matterport/master/README.md",
+      "https://kaldir.vc.cit.tum.de/matterport/MP_TOS.pdf"
     ],
     "added": "2026-12-10"
   },
@@ -369266,8 +369273,8 @@
       "site": "https://adacheng.github.io/VidEgoThink/",
       "leaderboard": "https://adacheng.github.io/VidEgoThink/#leaderboard"
     },
-    "access": "unknown",
-    "note": "The authors also test what GPT-4o can answer using only questions or captions. The project releases the annotations. Access to the videos is separate.",
+    "access": "private",
+    "note": "The authors also test what GPT-4o can answer using only questions or captions. They publish the annotations. Ego4D requires approval to download the videos.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -369278,7 +369285,8 @@
       "https://adacheng.github.io/VidEgoThink/",
       "https://arxiv.org/html/2410.11623#S5.T4",
       "https://arxiv.org/html/2410.11623#S5.T5",
-      "https://arxiv.org/abs/2410.11623v1"
+      "https://arxiv.org/abs/2410.11623v1",
+      "https://ego4d-data.org/docs/start-here/"
     ],
     "added": "2026-12-10",
     "metric": "Video tasks and text controls"
