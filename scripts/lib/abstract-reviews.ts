@@ -1,6 +1,8 @@
 // Paper-specific exceptions. A change of paper requires a fresh identity check.
 // These papers introduce the task under a different title or describe several related tasks.
 export const reviewedPapers: Readonly<Record<string, string>> = {
+  // TableQAKit introduces TableQAEval in section 4 and reports its leaderboard in Table 3.
+  'tableqaeval': 'arXiv:2310.15075v1',
   'findabench': 'arXiv:2401.02982v3',
   'findabench-six-task': 'arXiv:2401.02982v4',
   'terravis-evaluator-comparison': 'arXiv:2610.02959v2',

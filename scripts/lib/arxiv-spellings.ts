@@ -7,6 +7,7 @@ const reviewed: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   '2308.09126v1:9c206c233db983b2b3cdf22272ccee76a1669cdb5f9cc868c13b2f4c1137d1bd': { '\\name': 'EgoSchema' },
   '2309.10661v2:5fadb12aca79ac6e180702fd37632e7ecce7d9549ab53061ae1e3bc1bf491689': { '\\datasetname': 'NusaWrites' },
   '2402.12840:76e28872aaa9f1b764d47bb038675fce05c534c07b4c97a3691c0066d2689f66': { '\\datasetname': 'ArabicMMLU' },
+  '2310.15075v1:ab54eb370ef2af1c1606a9d7e344a2faf7068d0c36a0e7a94be27a385d49db90': { '\\tableqakit': 'TableQAKit' },
   '2404.05955v1:e11b22e95213be9fa8cdaaacf57b64602c9c384d9570c5215cb8f67e82d9cfa3': { '\\bench': 'VisualWebBench' },
   '2405.02861v1:ff9f2efbb1155dd3a3a40fa07f6fa8c89cd9b5d905e882ba453964433bac28c9': { '\\ourbenchmark': 'LexBench' },
   '2406.01940v2:fc1938ac51c69cff29b693c2c0772696d4dd4f146eafe604651479bd349093db': { '\\name': 'FormL4' },
