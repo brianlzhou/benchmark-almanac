@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { epochModelOverride, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './epoch-mapping.ts';
+import { epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './epoch-mapping.ts';
 
 test('Aider experimental Gemini stays unmatched without changing other sources', () => {
   assert.deepEqual(epochModelOverride('Aider polyglot', 'gemini-exp-1206'), { unmatched: 'gemini-exp-1206' });
@@ -59,9 +59,29 @@ test('OSWorld 2.0 rows for models from July 2026 go to the August patch release'
 });
 
 test('whole Epoch files pinned to the version they hold', () => {
+  assert.equal(epochRecord('MazeBench'), 'maze-bench');
   assert.equal(epochRecord('FrontierCode'), 'frontiercode-1-1');
   assert.equal(epochRecord('CursorBench'), 'cursorbench-4-1');
   assert.equal(epochRecord('PostTrainBench'), 'posttrainbench-1-2');
   assert.equal(epochRecord('APEX-Agents'), 'apex-agents-1-1');
   assert.equal(epochRecord('GPQA diamond'), undefined);
+});
+
+test('self-hosted Gemma keeps both hosting and effort across display name changes', () => {
+  const id = 'gemma-4-31B-it-self-hosted';
+  assert.equal(epochSetting(id, 'thinking'), 'self-hosted, thinking');
+  assert.equal(epochSetting(id, 'self-hosted, thinking'), 'self-hosted, thinking');
+  assert.equal(epochSetting(id + '_none', 'no thinking'), 'self-hosted, no thinking');
+  assert.equal(epochSetting(id + '_unknown', 'unknown'), 'self-hosted, unknown');
+  assert.equal(epochSetting(id, null), 'self-hosted');
+  assert.equal(epochSetting('gemma-4-31B-it-qat-w4a16-ct', 'thinking'), 'thinking');
+  assert.equal(epochSetting('gemma-4-31b-it', null), null);
+});
+
+test('MazeBench keeps published costs within the stated budget', () => {
+  assert.deepEqual(epochSecondaryMetrics('MazeBench', { Cost: '1790.06' }), { costUSD: 1790.06 });
+  assert.deepEqual(epochSecondaryMetrics('MazeBench', { Cost: '0' }), { costUSD: 0 });
+  assert.equal(epochSecondaryMetrics('MazeBench', {}), null);
+  for (const Cost of ['2000.01', '-1', 'unavailable']) assert.throws(() => epochSecondaryMetrics('MazeBench', { Cost }));
+  assert.equal(epochSecondaryMetrics('Other board', { Cost: '12' }), null);
 });

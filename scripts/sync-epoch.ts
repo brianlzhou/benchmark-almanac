@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
-import { epochModelOverride, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './lib/epoch-mapping.ts';
+import { epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './lib/epoch-mapping.ts';
 import { provenance, FROM_ARTIFICIAL_ANALYSIS, type Via } from './lib/epoch-provenance.ts';
 
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
@@ -212,6 +212,8 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     continue;
   }
   const b = benchFor(ename, m.release_date);
+  // The first import of a pinned edition also needs its difficulty index.
+  byEpoch.set(ename, b);
   const unit = NON_PCT[ename] ?? '%';
   let scale = Number(m.scale || 1);
   if (unit === '%') {
@@ -239,7 +241,8 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const sourceName = override && 'unmatched' in override ? override.unmatched : r['Model version'];
     const pm = (mm.display_name ?? '').match(new RegExp(`^${mm.model_group.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\((.+)\\)$`));
     const tail = r['Model version'].includes('_') ? r['Model version'].split('_').at(-1)! : '';
-    const setting = pm?.[1] ?? (EFFORT.test(tail) ? tail : null) ?? (r['Reasoning effort'] || r['Reasoning level'] || r.Reasoning || null);
+    const effort = pm?.[1] ?? (EFFORT.test(tail) ? tail : null) ?? (r['Reasoning effort'] || r['Reasoning level'] || r.Reasoning || null);
+    const setting = epochSetting(r['Model version'], effort);
     const harness = (r.Harness || r.Agent || r.Scaffold || '').trim() || null;
     const value = unit === '%' ? raw * scale * 100 : raw;
     if (unit === '%' && (value < 0 || value > 100.5)) {
