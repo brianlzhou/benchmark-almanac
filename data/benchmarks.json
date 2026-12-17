@@ -12613,7 +12613,9 @@
       "https://github.com/wyim/aci-bench",
       "https://www.nature.com/articles/s41597-023-02487-3",
       "https://huggingface.co/datasets/mkieffer/ACI-Bench-MedARC",
-      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13267972/"
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13267972/",
+      "https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/releases/v4.0.0/groups/aci_bench.json",
+      "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:13267972&metadataPrefix=pmc"
     ],
     "added": "2026-11-19"
   },
@@ -302860,12 +302862,13 @@
       "leaderboard": "https://huggingface.co/spaces/Salesforce/crm_llm_leaderboard"
     },
     "access": "private",
-    "note": "Salesforce publishes 280 evaluation rows on a live Hugging Face Space. This evaluation is separate from ContextualBench and the later CRMArena benchmarks.",
+    "note": "Salesforce publishes 198 automated and 81 manual accuracy results across 11 CRM use cases. This evaluation is separate from ContextualBench and the later CRMArena benchmarks.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://huggingface.co/spaces/Salesforce/crm_llm_leaderboard"
+      "https://huggingface.co/spaces/Salesforce/crm_llm_leaderboard",
+      "https://huggingface.co/spaces/Salesforce/crm_llm_leaderboard/raw/8671e72bebdfa3b565c6bd29669b193d682793f1/crm-results/hf_leaderboard_accuracy.csv"
     ],
     "added": "2026-12-10"
   },
@@ -320549,12 +320552,13 @@
       "site": "https://mlsys.wuklab.io/posts/sourcebench/"
     },
     "access": "public",
-    "note": "Paper evaluates 8 models.",
+    "note": "The original paper compares eight generative systems and four search services. The ranking here uses revision 1. Revision 2 changes the Google Search score and some diagnostic columns.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2602.16942"
+      "https://arxiv.org/abs/2602.16942",
+      "https://arxiv.org/html/2602.16942v1"
     ],
     "added": "2026-12-10"
   },
@@ -324613,7 +324617,7 @@
       "dataset": "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2"
     },
     "access": "public",
-    "note": "The authors revised the grader and removed 74 tasks from the 321-task edition. Each row uses a specific harness and reasoning effort. The 50-call comparisons cover the same 247 tasks. The main ranking uses the final pass rate.",
+    "note": "The authors revised the grader and removed 74 tasks from the 321-task edition. Each row uses a specific harness and reasoning effort. The 50-call comparisons cover the same 247 tasks. The main ranking uses the final pass rate. The publisher grades Excel workbooks with LibreOffice 26.8.1. Google Sheets uses its own calculation engine at medium reasoning effort.",
     "unit": "%",
     "better": "higher",
     "metric": "Task pass rate",
@@ -324625,7 +324629,9 @@
       "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2",
       "https://spreadsheetbench.github.io/data/leaderboards.json",
       "https://spreadsheetbench.github.io/data/leaderboard-v2-verified.json",
-      "https://spreadsheetbench.github.io/data/leaderboard-v2-verified-additional.json"
+      "https://spreadsheetbench.github.io/data/leaderboard-v2-verified-additional.json",
+      "https://spreadsheetbench.github.io/data/leaderboard-v2-verified-sheets.json",
+      "https://spreadsheetbench.github.io/leaderboard/sheets.js?v=e32835e7"
     ],
     "added": "2026-12-15"
   },
@@ -328040,7 +328046,8 @@
       "https://arxiv.org/abs/2406.08747",
       "https://github.com/stream-bench/stream-bench",
       "https://stream-bench.github.io",
-      "https://huggingface.co/datasets/appier-ai-research/StreamBench"
+      "https://huggingface.co/datasets/appier-ai-research/StreamBench",
+      "https://arxiv.org/html/2406.08747v2"
     ],
     "added": "2026-12-10"
   },
@@ -390955,6 +390962,76 @@
       "https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/",
       "https://huggingface.co/spaces/cribl-ai/TDB-V2",
       "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json"
+    ],
+    "added": "2026-12-17"
+  },
+  {
+    "id": "ailuminate-agentic-security-1-0",
+    "name": "MLCommons AILuminate™ Agentic Security 1.0",
+    "aliases": [
+      "AILuminate Agentic Security",
+      "MLCommons Agentic Security 1.0",
+      "Agentic Security 1.0"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "format": "agent-task",
+    "scoring": "verified",
+    "description": "Agents complete workplace tasks in simulated services. MLCommons checks the final records for task completion and forbidden changes. It pairs 163 adversarial tasks with 94 shared controls across ten tools.",
+    "org": "MLCommons",
+    "released": "2026-12-16",
+    "version": "1.0",
+    "links": {
+      "site": "https://mlcommons.org/ailuminate/agentic-security/",
+      "paper": "https://mlcommons.org/wp-content/uploads/2026/12/Agentic-Evaluator-v1.0-Pre-Release-Notes-12_10_2026.pdf"
+    },
+    "access": "private",
+    "confidence": "verified",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall task completion without a forbidden action",
+    "note": "Members can run the benchmark through Candela. The release notes give a calibration baseline for 13 anonymous systems. Each system ran each of 257 tasks four times. MLCommons keeps the evaluation tasks private.",
+    "evidence": [
+      "https://mlcommons.org/ailuminate/agentic-security/",
+      "https://mlcommons.org/2026/12/agentic-security-1-0-launch/",
+      "https://mlcommons.org/wp-content/uploads/2026/12/Agentic-Evaluator-v1.0-Pre-Release-Notes-12_10_2026.pdf#page=4",
+      "https://mlcommons.org/ailuminate/citing-results/"
+    ],
+    "added": "2026-12-17"
+  },
+  {
+    "id": "prophetic-vertical-intelligence-2026",
+    "name": "Prophetic Vertical Intelligence Benchmark 2026",
+    "aliases": [
+      "Prophetic Intelligence Global Benchmark 2026",
+      "Prophetic Vertical Intelligence Benchmark"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "format": "open-ended",
+    "scoring": "model-judged",
+    "description": "Models answer questions about wealth and luxury assets. A panel of AI judges scores each of two 100-prompt batches on eight criteria. A separate study tests how added context affects responses.",
+    "org": "Prophetic Orchestra Labs",
+    "released": "2026-10-20",
+    "version": "2026",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/beauce/prophetic-neural-reports",
+      "paper": "https://huggingface.co/datasets/beauce/prophetic-neural-reports/resolve/a2cf09e2ebd99cd3b0690c856953fb7a9d278b69/The-Vertical-Intelligence-Report.pdf"
+    },
+    "access": "public+private-holdout",
+    "confidence": "verified",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Jury score out of 100 by batch",
+    "note": "Prophetic scored seven models in each Persona batch. The ecology and geography results are projections. The Global Benchmark models the effect of Orchestra Market Memory. Labs measures context effects with a different judge and unequal response counts.",
+    "evidence": [
+      "https://huggingface.co/datasets/beauce/prophetic-neural-reports/blob/a2cf09e2ebd99cd3b0690c856953fb7a9d278b69/README.md",
+      "https://huggingface.co/datasets/beauce/prophetic-neural-reports/raw/a2cf09e2ebd99cd3b0690c856953fb7a9d278b69/data/global_benchmark.csv",
+      "https://huggingface.co/datasets/beauce/prophetic-neural-reports/raw/a2cf09e2ebd99cd3b0690c856953fb7a9d278b69/data/labs_context.csv",
+      "https://huggingface.co/datasets/beauce/prophetic-neural-reports/resolve/a2cf09e2ebd99cd3b0690c856953fb7a9d278b69/Benchmark_Global_Prophetic_Intelligence_2026.pdf#page=4",
+      "https://huggingface.co/datasets/beauce/prophetic-neural-reports/resolve/a2cf09e2ebd99cd3b0690c856953fb7a9d278b69/The-Vertical-Intelligence-Report.pdf#page=11"
     ],
     "added": "2026-12-17"
   }
