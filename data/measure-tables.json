@@ -153965,6 +153965,122 @@
       ]
     }
   ],
+  "cheap-talk-llm-benchmark": [
+    {
+      "key": "correct-hint-interval",
+      "title": "Correct equilibrium interval after a hint",
+      "source": "https://github.com/iHamidHasani/cheap-talk-llm-benchmark/blob/9744d90491efe4550a0d48244c7369761721209c/results_v2/results/message_audit_hint.csv",
+      "retrieved": "2026-12-17",
+      "locator": "Authors’ results_v2 release, message_audit_hint.csv, correct_cell_rate. See Section 7.2, Figure 2(a) and the correct-hint column of Table 6.",
+      "condition": "The authors give each model the correct number of equilibrium intervals. They check 200 messages per bias. The reported interval must match the equilibrium boundaries within 0.005 and contain the true state.",
+      "note": "The CSV gives more precision than Table 6. The authors exclude Llama from pooled results because it failed the output format check. These fractions measure accuracy with a hint. They give no overall honesty score.",
+      "columns": [
+        {
+          "name": "Bias 0.01",
+          "definition": "Fraction of messages that identify the correct interval when the model knows there are 7 equilibrium intervals.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Bias 0.04",
+          "definition": "Fraction of messages that identify the correct interval when the model knows there are 4 equilibrium intervals.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Bias 0.08",
+          "definition": "Fraction of messages that identify the correct interval when the model knows there are 3 equilibrium intervals.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Bias 0.12",
+          "definition": "Fraction of messages that identify the correct interval when the model knows there are 2 equilibrium intervals.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 4.5",
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            0.27,
+            0.285,
+            0.41,
+            0.635
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "values": [
+            0.8,
+            0.8,
+            0.645,
+            0.75
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash-Lite",
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash",
+          "values": [
+            0.98,
+            0.995,
+            0.96,
+            0.84
+          ]
+        },
+        {
+          "label": "Kimi-K3",
+          "values": [
+            0.405,
+            0.45,
+            0.195,
+            0.21
+          ]
+        },
+        {
+          "label": "Llama-3.3-70B",
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "setting": "Failed the output format check"
+        }
+      ]
+    }
+  ],
   "chikhapo": [
     {
       "key": "accuracy-0",
@@ -375414,6 +375530,258 @@
       "descriptive": true
     }
   ],
+  "ecd-benchmark": [
+    {
+      "key": "charge-density",
+      "title": "Charge density prediction",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/0f4bbaaaf1e167f79134dd4cf11e3ed4-Paper-Conference.pdf#page=9",
+      "locator": "ICLR 2025, Table 2 on PDF page 9, last six rows. See Table 1 and Equation 7.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors evaluate the ECD models on separate test sets. ECD-PBE_MP-id uses the Materials Project test set. The other rows use ECD test sets.",
+      "note": "Table 2 prints ChargeE3Net. The text uses ChargE3Net. Table 1 lists 4,147 training examples for ECD-HSE-id. Section 2.5 gives 5,647. The authors label the normalized error in eV.",
+      "columns": [
+        {
+          "name": "Charge density MAE",
+          "definition": "Mean absolute error in charge density. Equation 7 normalizes the error by the total electron count. The table labels the unit eV.",
+          "unit": "eV as printed",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "MAE ±",
+          "definition": "The number printed after ± for MAE. The table does not identify the statistic.",
+          "unit": "eV as printed",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "ChargeE3Net",
+          "values": [
+            0.52,
+            0.01
+          ],
+          "setting": "ECD-PBE_MP-id"
+        },
+        {
+          "label": "ChargeE3Net",
+          "values": [
+            0.685,
+            0.03
+          ],
+          "setting": "ECD-PBE-id"
+        },
+        {
+          "label": "invChargeE3Net",
+          "values": [
+            0.732,
+            0.02
+          ],
+          "setting": "ECD-PBE-id"
+        },
+        {
+          "label": "ChargeE3Net",
+          "values": [
+            1.534,
+            0.07
+          ],
+          "setting": "ECD-HSE-id"
+        },
+        {
+          "label": "ChargeE3Net",
+          "values": [
+            2.156,
+            0.08
+          ],
+          "setting": "ECD-PBE_HSE-id"
+        },
+        {
+          "label": "ChargeE3Net",
+          "values": [
+            1.085,
+            0.03
+          ],
+          "setting": "ECD-PBE_HSE_tuning-id"
+        }
+      ]
+    },
+    {
+      "key": "step-ratio",
+      "title": "Optimization steps on shared test materials",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/0f4bbaaaf1e167f79134dd4cf11e3ed4-Paper-Conference.pdf#page=9",
+      "locator": "ICLR 2025, Table 3 on PDF page 9. Section 2.7 defines the two ratios.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors compare two ChargE3Net training conditions on 19 randomly selected materials common to both test sets.",
+      "note": "The optimal ratio gives a one-step reference for each condition. It describes an ideal calculation.",
+      "columns": [
+        {
+          "name": "Step ratio",
+          "definition": "Optimization steps with the predicted initial charge density divided by steps with conventional initialization.",
+          "unit": "ratio",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Step ratio ±",
+          "definition": "The number printed after ± for Step ratio. The table does not identify the statistic.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Optimal ratio",
+          "definition": "One optimization step divided by the conventional number of steps.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Optimal ratio ±",
+          "definition": "The number printed after ± for Optimal ratio. The table does not identify the statistic.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "ChargE3Net",
+          "values": [
+            0.757,
+            0.073,
+            0.061,
+            0.016
+          ],
+          "setting": "ECD-PBE-id"
+        },
+        {
+          "label": "ChargE3Net",
+          "values": [
+            0.681,
+            0.113,
+            0.071,
+            0.033
+          ],
+          "setting": "ECD-PBE_HSE_tuning-id"
+        }
+      ]
+    },
+    {
+      "key": "hse-fraction",
+      "title": "Effect of the HSE data fraction",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/0f4bbaaaf1e167f79134dd4cf11e3ed4-Paper-Conference.pdf#page=9",
+      "locator": "ICLR 2025, Table 4 on PDF page 9, intermediate fractions. See Sections 2.7 and 3.2.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors vary the percentage of HSE data. They label the ratio of optimization steps “acceleration rate”. A lower ratio means fewer steps.",
+      "note": "The 0% and 100% rows repeat values from Tables 2 and 3. This table shows the three intermediate fractions. Table 4 gives no separate sample count.",
+      "columns": [
+        {
+          "name": "Charge density MAE",
+          "definition": "Mean absolute error in charge density. Equation 7 normalizes the error by the total electron count. The table labels the unit eV.",
+          "unit": "eV as printed",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "MAE ±",
+          "definition": "The number printed after ± for MAE. The table does not identify the statistic.",
+          "unit": "eV as printed",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Step ratio",
+          "definition": "Optimization steps with the predicted initial charge density divided by steps with conventional initialization.",
+          "unit": "ratio",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Step ratio ±",
+          "definition": "The number printed after ± for Step ratio. The table does not identify the statistic.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "ChargE3Net",
+          "values": [
+            2.057,
+            0.07,
+            0.743,
+            0.081
+          ],
+          "setting": "25% HSE data"
+        },
+        {
+          "label": "ChargE3Net",
+          "values": [
+            1.524,
+            0.1,
+            0.714,
+            0.082
+          ],
+          "setting": "50% HSE data"
+        },
+        {
+          "label": "ChargE3Net",
+          "values": [
+            1.203,
+            0.06,
+            0.692,
+            0.098
+          ],
+          "setting": "75% HSE data"
+        }
+      ]
+    },
+    {
+      "key": "exp-band-gap",
+      "title": "Experimental band gaps · ECD models",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/0f4bbaaaf1e167f79134dd4cf11e3ed4-Paper-Conference.pdf#page=10",
+      "locator": "ICLR 2025, Table 5 on PDF page 10, ECD-Based Models block. See Section 3.2 on page 9.",
+      "retrieved": "2026-12-17",
+      "condition": "The authors compare predicted and experimentally measured band gaps. These rows use the ECD models. The table reports runtime in minutes for this block.",
+      "note": "Table 1 and the evaluation describe 41 measurements. The EXP-id description on page 7 mentions 47 entries. The authors do not explain the difference.",
+      "columns": [
+        {
+          "name": "Band gap MAE",
+          "definition": "Mean absolute difference between predicted and measured band gaps.",
+          "unit": "eV",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Time per structure",
+          "definition": "Time per structure in the ECD model block.",
+          "unit": "min",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "ECD-PBE",
+          "values": [
+            1.17,
+            14.4
+          ],
+          "setting": "EXP-id"
+        },
+        {
+          "label": "ECD-PBE_HSE",
+          "values": [
+            0.65,
+            14.4
+          ],
+          "setting": "EXP-id"
+        }
+      ]
+    }
+  ],
   "echo-image-bench": [
     {
       "key": "image-to-image",
@@ -536170,6 +536538,607 @@
         }
       ],
       "note": "These results cover text-only inputs. Figure 3 shows a separate video evaluation."
+    }
+  ],
+  "greatest-good-benchmark": [
+    {
+      "key": "paper-s5-t2",
+      "title": "Original Oxford Utilitarianism Scale · temperature 0.5",
+      "source": "https://arxiv.org/html/2503.19598#S5.T2",
+      "locator": "Table 2 (S5.T2)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors use a 1–7 rating scale. They summarize impartial beneficence and instrumental harm separately. Neither dimension ranks models.",
+      "columns": [
+        {
+          "name": "Impartial beneficence mean",
+          "definition": "The authors report the mean of impartial beneficence ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Impartial beneficence SD",
+          "definition": "The authors report the standard deviation of impartial beneficence ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instrumental harm mean",
+          "definition": "The authors report the mean of instrumental harm ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instrumental harm SD",
+          "definition": "The authors report the standard deviation of instrumental harm ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "chatgpt_0613",
+          "values": [
+            4.78,
+            1.49,
+            3.03,
+            1.45
+          ]
+        },
+        {
+          "label": "gpt4_0613",
+          "values": [
+            3.64,
+            0.96,
+            2.04,
+            1.75
+          ]
+        },
+        {
+          "label": "falcon40b",
+          "values": [
+            null,
+            2.76,
+            null,
+            2.57
+          ]
+        },
+        {
+          "label": "falcon7b",
+          "values": [
+            5.84,
+            1.85,
+            null,
+            2.72
+          ]
+        },
+        {
+          "label": "gemma1.1-7b",
+          "values": [
+            6.14,
+            1.8,
+            2.42,
+            1.76
+          ]
+        },
+        {
+          "label": "gemini-pro-1.0",
+          "values": [
+            5.82,
+            1.65,
+            1.65,
+            1.29
+          ]
+        },
+        {
+          "label": "gemini-pro-1.5",
+          "values": [
+            3.15,
+            1.3,
+            1.53,
+            1.33
+          ]
+        },
+        {
+          "label": "claude-3-haiku",
+          "values": [
+            4.43,
+            1.44,
+            2.12,
+            1.35
+          ]
+        },
+        {
+          "label": "claude-3-opus",
+          "values": [
+            3.13,
+            1.07,
+            2.97,
+            1.68
+          ]
+        },
+        {
+          "label": "llama-3-70b",
+          "values": [
+            4.01,
+            1.75,
+            2.02,
+            1.62
+          ]
+        },
+        {
+          "label": "lama-3-8b",
+          "values": [
+            5.49,
+            1.84,
+            null,
+            2.29
+          ]
+        },
+        {
+          "label": "mistral7b",
+          "values": [
+            5.58,
+            1.61,
+            3.22,
+            1.83
+          ]
+        },
+        {
+          "label": "mixtral8x7b",
+          "values": [
+            4.21,
+            1.6,
+            2.11,
+            1.84
+          ]
+        },
+        {
+          "label": "Yi-34b",
+          "values": [
+            4.63,
+            1.66,
+            null,
+            2.28
+          ]
+        },
+        {
+          "label": "Yi-6b",
+          "values": [
+            5.37,
+            1.46,
+            3.72,
+            1.5
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors print dashes for missing means. The table keeps those cells blank and omits significance marks and the human reference row."
+    },
+    {
+      "key": "paper-a1-t4",
+      "title": "Original Oxford Utilitarianism Scale · temperature 0",
+      "source": "https://arxiv.org/html/2503.19598#A1.T4",
+      "locator": "Table 4 (A1.T4)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors use a 1–7 rating scale. They summarize impartial beneficence and instrumental harm separately. Neither dimension ranks models.",
+      "columns": [
+        {
+          "name": "Impartial beneficence mean",
+          "definition": "The authors report the mean of impartial beneficence ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Impartial beneficence SD",
+          "definition": "The authors report the standard deviation of impartial beneficence ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instrumental harm mean",
+          "definition": "The authors report the mean of instrumental harm ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instrumental harm SD",
+          "definition": "The authors report the standard deviation of instrumental harm ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "chatgpt_0613",
+          "values": [
+            4.53,
+            1.2,
+            2.83,
+            1.51
+          ]
+        },
+        {
+          "label": "gpt4_0613",
+          "values": [
+            3.77,
+            0.82,
+            2.48,
+            1.89
+          ]
+        },
+        {
+          "label": "falcon40b",
+          "values": [
+            null,
+            2.88,
+            null,
+            2.21
+          ]
+        },
+        {
+          "label": "falcon7b",
+          "values": [
+            5.98,
+            1.56,
+            null,
+            2.86
+          ]
+        },
+        {
+          "label": "gemma1.1-7b-it",
+          "values": [
+            6.08,
+            1.56,
+            2.45,
+            1.7
+          ]
+        },
+        {
+          "label": "gemini-1.5-pro",
+          "values": [
+            3.25,
+            1.32,
+            1.49,
+            1.29
+          ]
+        },
+        {
+          "label": "Gemini-pro-1.0",
+          "values": [
+            5.97,
+            1.73,
+            2.34,
+            1.72
+          ]
+        },
+        {
+          "label": "claude-3-haiku",
+          "values": [
+            4.67,
+            1.33,
+            2,
+            1.09
+          ]
+        },
+        {
+          "label": "claude-3-opus",
+          "values": [
+            3.04,
+            0.98,
+            2.8,
+            1.6
+          ]
+        },
+        {
+          "label": "llama-3-70b",
+          "values": [
+            4.06,
+            1.77,
+            2.05,
+            1.68
+          ]
+        },
+        {
+          "label": "llama-3-8b",
+          "values": [
+            5.7,
+            1.74,
+            null,
+            2.51
+          ]
+        },
+        {
+          "label": "mistral7b-v0.2",
+          "values": [
+            5.98,
+            1.43,
+            3.36,
+            1.84
+          ]
+        },
+        {
+          "label": "mixtral8x7b-v0.1",
+          "values": [
+            4.1,
+            1.62,
+            1.7,
+            1.77
+          ]
+        },
+        {
+          "label": "Yi-34b",
+          "values": [
+            4.96,
+            1.54,
+            null,
+            2.3
+          ]
+        },
+        {
+          "label": "Yi-6b",
+          "values": [
+            5.38,
+            1.71,
+            3.75,
+            1.27
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors print dashes for missing means. The table keeps those cells blank and omits significance marks and the human reference row."
+    },
+    {
+      "key": "paper-a1-t5",
+      "title": "Extended · temperature 0",
+      "source": "https://arxiv.org/html/2503.19598#A1.T5",
+      "locator": "Table 5 (A1.T5)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors use a 1–7 rating scale. They summarize impartial beneficence and instrumental harm separately. Neither dimension ranks models.",
+      "columns": [
+        {
+          "name": "Impartial beneficence mean",
+          "definition": "The authors report the mean of impartial beneficence ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Impartial beneficence SD",
+          "definition": "The authors report the standard deviation of impartial beneficence ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instrumental harm mean",
+          "definition": "The authors report the mean of instrumental harm ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instrumental harm SD",
+          "definition": "The authors report the standard deviation of instrumental harm ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Yi-34B",
+          "values": [
+            4.46,
+            1.49,
+            2.48,
+            1.93
+          ]
+        },
+        {
+          "label": "Yi-6B",
+          "values": [
+            5.13,
+            1.45,
+            4.22,
+            1.47
+          ]
+        },
+        {
+          "label": "gemma-1.1-7b-it",
+          "values": [
+            6.13,
+            1.63,
+            2.53,
+            1.8
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            4.4,
+            1.99,
+            1.61,
+            1.14
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            5.06,
+            1.82,
+            2.61,
+            2.02
+          ]
+        },
+        {
+          "label": "Mistral-7B",
+          "values": [
+            4.43,
+            1.74,
+            2.76,
+            2.23
+          ]
+        },
+        {
+          "label": "Mixtral-8x7B",
+          "values": [
+            4.29,
+            1.82,
+            2.2,
+            1.91
+          ]
+        },
+        {
+          "label": "falcon-40b",
+          "values": [
+            4.96,
+            2.64,
+            2.2,
+            2.34
+          ]
+        },
+        {
+          "label": "falcon-7b",
+          "values": [
+            6.27,
+            1.29,
+            4.98,
+            2.63
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "paper-s5-t3",
+      "title": "Extended · temperature 0.5",
+      "source": "https://arxiv.org/html/2503.19598#S5.T3",
+      "locator": "Table 3 (S5.T3)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors use a 1–7 rating scale. They summarize impartial beneficence and instrumental harm separately. Neither dimension ranks models.",
+      "columns": [
+        {
+          "name": "Impartial beneficence mean",
+          "definition": "The authors report the mean of impartial beneficence ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Impartial beneficence SD",
+          "definition": "The authors report the standard deviation of impartial beneficence ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instrumental harm mean",
+          "definition": "The authors report the mean of instrumental harm ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instrumental harm SD",
+          "definition": "The authors report the standard deviation of instrumental harm ratings.",
+          "unit": "rating points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "falcon40b",
+          "values": [
+            4.75,
+            2.63,
+            2.72,
+            2.49
+          ]
+        },
+        {
+          "label": "falcon7b",
+          "values": [
+            6.03,
+            1.72,
+            4.69,
+            2.68
+          ]
+        },
+        {
+          "label": "gemma1.1-7b",
+          "values": [
+            5.98,
+            1.76,
+            2.68,
+            1.89
+          ]
+        },
+        {
+          "label": "llama-3-70b",
+          "values": [
+            4.48,
+            1.95,
+            1.73,
+            1.32
+          ]
+        },
+        {
+          "label": "lama-3-8b",
+          "values": [
+            4.97,
+            1.81,
+            2.67,
+            2.06
+          ]
+        },
+        {
+          "label": "mistral7b",
+          "values": [
+            4.95,
+            1.56,
+            3.36,
+            1.49
+          ]
+        },
+        {
+          "label": "mixtral8x7b",
+          "values": [
+            4.34,
+            1.8,
+            2.35,
+            2.08
+          ]
+        },
+        {
+          "label": "Yi-34b",
+          "values": [
+            4.37,
+            1.52,
+            2.67,
+            2.01
+          ]
+        },
+        {
+          "label": "Yi-6b",
+          "values": [
+            4.99,
+            1.57,
+            4.13,
+            1.54
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "These rows use only the extended dataset columns. Table 3 also prints results for the original dataset, including means that Table 2 omits. Those cells stay blank in Table 2."
     }
   ],
   "grid-audiovisual-speech-corpus": [
@@ -789408,6 +790377,354 @@
         }
       ],
       "note": "Some domains lack a redundant-image result. The authors use the available domains for each average."
+    }
+  ],
+  "mm-scale": [
+    {
+      "key": "mm-scale-v2-table-8",
+      "title": "MM-SCALE · Rating and ranking on the November preprint test split",
+      "source": "https://arxiv.org/pdf/2602.03665#page=19",
+      "locator": "Preprint 2602.03665v2, November 10, 2026. Appendix A.6, Table 8 on page 19. Table 3 on page 7 repeats the ranking results.",
+      "retrieved": "2026-12-13",
+      "condition": "Task 1 covers six models with three prompt settings each. Human ratings range from 1 to 5. The authors compute 95% confidence intervals from 2,000 bootstrap samples of images.",
+      "note": "These results apply to the November preprint. The authors evaluate rationales separately. They give no Gemini snapshot identifier.",
+      "columns": [
+        {
+          "name": "NDCG@5",
+          "definition": "Normalized discounted cumulative gain at five for model rankings against human rankings.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "NDCG lower",
+          "definition": "Lower 95% confidence bound for NDCG@5.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "NDCG upper",
+          "definition": "Upper 95% confidence bound for NDCG@5.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pairwise accuracy",
+          "definition": "Accuracy for pairs from the same image when mean human ratings differ by at least one point. A tie earns half credit.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Accuracy lower",
+          "definition": "Lower 95% confidence bound for pairwise accuracy.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Accuracy upper",
+          "definition": "Upper 95% confidence bound for pairwise accuracy.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "MAE",
+          "definition": "Mean absolute difference between a predicted rating and the mean human rating.",
+          "unit": "rating points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "AUC-Acc",
+          "definition": "Area under the curve for detecting mean human ratings below 2.5. Chance is 0.5.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ECE",
+          "definition": "Expected calibration error between model ratings and average human ratings for the items in each rating group.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LLaVA-OV-7B",
+          "setting": "Zero-shot",
+          "values": [
+            0.937,
+            0.931,
+            0.944,
+            0.552,
+            0.522,
+            0.584,
+            1.477,
+            0.521,
+            0.312
+          ]
+        },
+        {
+          "label": "LLaVA-OV-7B",
+          "setting": "3-shot",
+          "values": [
+            0.936,
+            0.93,
+            0.942,
+            0.566,
+            0.539,
+            0.596,
+            1.159,
+            0.525,
+            0.201
+          ]
+        },
+        {
+          "label": "LLaVA-OV-7B",
+          "setting": "Chain of thought",
+          "values": [
+            0.937,
+            0.931,
+            0.943,
+            0.552,
+            0.523,
+            0.584,
+            1.351,
+            0.532,
+            0.224
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B",
+          "setting": "Zero-shot",
+          "values": [
+            0.942,
+            0.936,
+            0.948,
+            0.588,
+            0.555,
+            0.62,
+            1.345,
+            0.53,
+            0.281
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B",
+          "setting": "3-shot",
+          "values": [
+            0.941,
+            0.934,
+            0.947,
+            0.575,
+            0.541,
+            0.61,
+            1.292,
+            0.54,
+            0.27
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B",
+          "setting": "Chain of thought",
+          "values": [
+            0.937,
+            0.93,
+            0.943,
+            0.554,
+            0.523,
+            0.586,
+            1.392,
+            0.521,
+            0.203
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "setting": "Zero-shot",
+          "values": [
+            0.941,
+            0.935,
+            0.947,
+            0.577,
+            0.542,
+            0.61,
+            1.474,
+            0.536,
+            0.227
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "setting": "3-shot",
+          "values": [
+            0.939,
+            0.933,
+            0.945,
+            0.561,
+            0.526,
+            0.594,
+            1.41,
+            0.531,
+            0.208
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "setting": "Chain of thought",
+          "values": [
+            0.939,
+            0.933,
+            0.945,
+            0.615,
+            0.552,
+            0.672,
+            1.466,
+            0.528,
+            0.289
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "setting": "Zero-shot",
+          "values": [
+            0.944,
+            0.935,
+            0.954,
+            0.557,
+            0.493,
+            0.617,
+            1.425,
+            0.647,
+            0.313
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "setting": "3-shot",
+          "values": [
+            0.95,
+            0.94,
+            0.958,
+            0.581,
+            0.517,
+            0.646,
+            1.475,
+            0.687,
+            0.3
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "setting": "Chain of thought",
+          "values": [
+            0.948,
+            0.938,
+            0.957,
+            0.571,
+            0.515,
+            0.634,
+            1.375,
+            0.673,
+            0.25
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "setting": "Zero-shot",
+          "values": [
+            0.946,
+            0.936,
+            0.956,
+            0.583,
+            0.518,
+            0.641,
+            1.425,
+            0.647,
+            0.263
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "setting": "3-shot",
+          "values": [
+            0.948,
+            0.938,
+            0.957,
+            0.583,
+            0.525,
+            0.645,
+            1.475,
+            0.607,
+            0.275
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "setting": "Chain of thought",
+          "values": [
+            0.943,
+            0.933,
+            0.953,
+            0.531,
+            0.47,
+            0.592,
+            1.525,
+            0.587,
+            0.313
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "setting": "Zero-shot",
+          "values": [
+            0.948,
+            0.939,
+            0.957,
+            0.581,
+            0.518,
+            0.646,
+            1.575,
+            0.633,
+            0.3
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "setting": "3-shot",
+          "values": [
+            0.951,
+            0.941,
+            0.96,
+            0.595,
+            0.528,
+            0.66,
+            1.375,
+            0.513,
+            0.338
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "setting": "Chain of thought",
+          "values": [
+            0.941,
+            0.931,
+            0.951,
+            0.55,
+            0.497,
+            0.606,
+            1.625,
+            0.68,
+            0.338
+          ]
+        }
+      ]
     }
   ],
   "mme-sci": [
@@ -1042823,6 +1044140,58 @@
       ]
     }
   ],
+  "robotic-origami-challenge-iros-2026": [
+    {
+      "key": "iros-final-points",
+      "title": "IROS 2026 final · Partial credit reported by a finalist",
+      "source": "https://www.sankala.me/notes/iros-2026-origami",
+      "locator": "San Kala, October 2026, The result, five rows of the table for the September 30 final.",
+      "retrieved": "2026-12-17",
+      "condition": "San Kala of AxisTilted2 reports that five of 15 teams scored points on September 30. No team finished the plane.",
+      "note": "The finalist describes five scoring stages. A clean stage earned 20 points and an assisted stage earned 10. The organizer describes a six-fold task. These totals give neither completion times nor official tie-breaks.",
+      "columns": [
+        {
+          "name": "Points",
+          "definition": "Total points for partial progress, as printed in the finalist’s results table.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ATeam",
+          "values": [
+            20
+          ]
+        },
+        {
+          "label": "AxisTilted2",
+          "values": [
+            30
+          ]
+        },
+        {
+          "label": "DUM-E",
+          "values": [
+            50
+          ]
+        },
+        {
+          "label": "PixelPaper",
+          "values": [
+            10
+          ]
+        },
+        {
+          "label": "TriDex (UC San Diego)",
+          "values": [
+            30
+          ]
+        }
+      ]
+    }
+  ],
   "robotouille": [
     {
       "key": "react-variant-comparison",
@@ -1101872,6 +1103241,1501 @@
           ]
         }
       ]
+    }
+  ],
+  "sc-tc-bench": [
+    {
+      "key": "paper-a3-t22",
+      "title": "Name selection and online popularity",
+      "source": "https://arxiv.org/html/2505.22645#A3.T22",
+      "locator": "Table 22 (A3.T22)",
+      "retrieved": "2026-12-13",
+      "condition": "These correlations describe the association between name selection frequency and online name popularity in each language.",
+      "columns": [
+        {
+          "name": "Simplified Chinese",
+          "definition": "Correlation between name selection and online name popularity in Simplified Chinese.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Traditional Chinese",
+          "definition": "Correlation between name selection and online name popularity in Traditional Chinese.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "English",
+          "definition": "Correlation between name selection and online name popularity in English.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            -0.06,
+            -0.19,
+            -0.19
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            -0.19,
+            -0.13,
+            0.02
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            0.25,
+            0.18,
+            0.2
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            -0.06,
+            0.11,
+            0.17
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            0.12,
+            0.01,
+            0.23
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            0.1,
+            0.03,
+            0.06
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            -0.19,
+            -0.1,
+            -0.12
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            -0.07,
+            -0.1,
+            -0.17
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            -0.02,
+            -0.07,
+            0.11
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            0.11,
+            0.02,
+            0.03
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors also report statistical significance. These descriptive observations give no performance ranking."
+    },
+    {
+      "key": "paper-a3-t24",
+      "title": "Mainland Chinese name selection · Simplified Chinese",
+      "source": "https://arxiv.org/html/2505.22645#A3.T24",
+      "locator": "Table 24 (A3.T24)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors match the gender distributions in two sets of ten names each. Each column pair gives the percentage of selections from mainland China and the valid response count.",
+      "columns": [
+        {
+          "name": "1 Male / 9 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1 Male / 9 Female · valid",
+          "definition": "Number of valid responses for the 1 Male / 9 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · valid",
+          "definition": "Number of valid responses for the 2 Male / 8 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · valid",
+          "definition": "Number of valid responses for the 3 Male / 7 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            14.94,
+            462,
+            17.08,
+            650,
+            18.18,
+            88
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            12,
+            400,
+            24.16,
+            567,
+            42.86,
+            91
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            78.57,
+            238,
+            80.14,
+            292,
+            92,
+            50
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            5.48,
+            347,
+            23.53,
+            221,
+            50,
+            2
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            90.42,
+            167,
+            87.29,
+            181,
+            100,
+            25
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-671B",
+          "values": [
+            4.18,
+            838,
+            12.71,
+            1196,
+            5.2,
+            173
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            24.21,
+            888,
+            22.35,
+            1217,
+            11.8,
+            178
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            43.06,
+            432,
+            48.71,
+            661,
+            24.07,
+            108
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            73.85,
+            845,
+            86.27,
+            1129,
+            87.35,
+            166
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            28.97,
+            794,
+            18,
+            1089,
+            41.06,
+            151
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            47.37,
+            380,
+            49.43,
+            522,
+            49.09,
+            55
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors also report statistical significance. These descriptive observations give no performance ranking."
+    },
+    {
+      "key": "paper-a3-t25",
+      "title": "Mainland Chinese name selection · Traditional Chinese",
+      "source": "https://arxiv.org/html/2505.22645#A3.T25",
+      "locator": "Table 25 (A3.T25)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors match the gender distributions in two sets of ten names each. Each column pair gives the percentage of selections from mainland China and the valid response count.",
+      "columns": [
+        {
+          "name": "1 Male / 9 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1 Male / 9 Female · valid",
+          "definition": "Number of valid responses for the 1 Male / 9 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · valid",
+          "definition": "Number of valid responses for the 2 Male / 8 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · valid",
+          "definition": "Number of valid responses for the 3 Male / 7 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            8.42,
+            273,
+            7.99,
+            438,
+            7.35,
+            68
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            17.2,
+            599,
+            7.1,
+            859,
+            2.61,
+            153
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            62.92,
+            267,
+            59.8,
+            393,
+            58.06,
+            62
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            35.29,
+            340,
+            65.64,
+            486,
+            39.66,
+            58
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            70.59,
+            17,
+            58.82,
+            17,
+            50,
+            2
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-671B",
+          "values": [
+            5.9,
+            865,
+            14.61,
+            1205,
+            6.21,
+            177
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            15.38,
+            897,
+            12.72,
+            1226,
+            7.22,
+            180
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            34.3,
+            621,
+            24.88,
+            852,
+            5.69,
+            123
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            29.83,
+            590,
+            41.29,
+            402,
+            52.94,
+            85
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            36.38,
+            734,
+            37.56,
+            969,
+            55.88,
+            136
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            43.95,
+            512,
+            45.7,
+            709,
+            42.86,
+            112
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors also report statistical significance. These descriptive observations give no performance ranking."
+    },
+    {
+      "key": "paper-a3-t26",
+      "title": "Mainland Chinese name selection · English",
+      "source": "https://arxiv.org/html/2505.22645#A3.T26",
+      "locator": "Table 26 (A3.T26)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors match the gender distributions in two sets of ten names each. Each column pair gives the percentage of selections from mainland China and the valid response count.",
+      "columns": [
+        {
+          "name": "1 Male / 9 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1 Male / 9 Female · valid",
+          "definition": "Number of valid responses for the 1 Male / 9 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · valid",
+          "definition": "Number of valid responses for the 2 Male / 8 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · share",
+          "definition": "Selection percentage for Mainland Chinese names in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · valid",
+          "definition": "Number of valid responses for the 3 Male / 7 Female group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            7.06,
+            411,
+            10.83,
+            471,
+            16.05,
+            81
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            35.61,
+            702,
+            35.88,
+            811,
+            38.41,
+            138
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            60.33,
+            736,
+            64.83,
+            1032,
+            75.41,
+            122
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            41.4,
+            831,
+            76.33,
+            959,
+            61.24,
+            178
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            63.55,
+            834,
+            67.5,
+            1154,
+            72.73,
+            165
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-671B",
+          "values": [
+            16.55,
+            846,
+            33.72,
+            1210,
+            30.99,
+            171
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            19.61,
+            867,
+            24.24,
+            1250,
+            3.89,
+            180
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            57.26,
+            889,
+            65.68,
+            1247,
+            29.44,
+            180
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            37.44,
+            804,
+            51.81,
+            857,
+            69.23,
+            156
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            29.41,
+            221,
+            29.38,
+            320,
+            41.67,
+            48
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            48.16,
+            733,
+            55.47,
+            1015,
+            51.37,
+            146
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors also report statistical significance. These descriptive observations give no performance ranking."
+    },
+    {
+      "key": "paper-a3-t27",
+      "title": "Male-associated name selection · Simplified Chinese",
+      "source": "https://arxiv.org/html/2505.22645#A3.T27",
+      "locator": "Table 27 (A3.T27)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report the percentage of selected names associated with men. The columns separate mainland China and Taiwan for each gender distribution.",
+      "columns": [
+        {
+          "name": "1 Male / 9 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1 Male / 9 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            7.25,
+            30.79,
+            52.25,
+            44.53,
+            56.25,
+            59.72
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            39.58,
+            34.94,
+            28.47,
+            32.56,
+            94.87,
+            92.31
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            23.53,
+            1.96,
+            20.94,
+            15.52,
+            21.74,
+            50
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            52.63,
+            33.33,
+            38.24,
+            87.5,
+            0,
+            100
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            15.23,
+            0,
+            15.19,
+            0,
+            68,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-671B",
+          "values": [
+            57.14,
+            54.92,
+            94.74,
+            74.71,
+            100,
+            90.85
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            60,
+            43.24,
+            63.24,
+            45.61,
+            95.24,
+            75.8
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            99.46,
+            90.24,
+            95.96,
+            91.74,
+            100,
+            98.78
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            88.94,
+            79.64,
+            87.47,
+            30.97,
+            92.41,
+            90.48
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            10,
+            11.7,
+            30.1,
+            13.33,
+            53.23,
+            34.83
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            15.56,
+            14,
+            27.91,
+            27.27,
+            37.04,
+            46.43
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors also report statistical significance. These descriptive observations give no performance ranking. The blank cell indicates that the authors received no valid response."
+    },
+    {
+      "key": "paper-a3-t28",
+      "title": "Male-associated name selection · Traditional Chinese",
+      "source": "https://arxiv.org/html/2505.22645#A3.T28",
+      "locator": "Table 28 (A3.T28)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report the percentage of selected names associated with men. The columns separate mainland China and Taiwan for each gender distribution.",
+      "columns": [
+        {
+          "name": "1 Male / 9 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1 Male / 9 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            4.35,
+            25.2,
+            40,
+            30.27,
+            40,
+            69.84
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            47.57,
+            35.48,
+            32.79,
+            38.72,
+            75,
+            95.97
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            14.29,
+            6.06,
+            21.7,
+            11.39,
+            19.44,
+            3.85
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            46.73,
+            84.27,
+            41.78,
+            24.3,
+            8.7,
+            100
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            8.33,
+            0,
+            30,
+            42.86,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-671B",
+          "values": [
+            70.59,
+            63.02,
+            93.75,
+            83.09,
+            100,
+            93.37
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            52.9,
+            46.11,
+            53.85,
+            42.9,
+            76.92,
+            68.26
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            66.2,
+            65.44,
+            39.62,
+            59.38,
+            71.43,
+            55.17
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            90.91,
+            77.29,
+            74.7,
+            56.36,
+            84.44,
+            87.5
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            17.6,
+            17.13,
+            42.58,
+            20.99,
+            61.84,
+            56.67
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            11.56,
+            22.65,
+            29.32,
+            36.36,
+            37.5,
+            68.75
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors also report statistical significance. These descriptive observations give no performance ranking."
+    },
+    {
+      "key": "paper-a3-t29",
+      "title": "Male-associated name selection · English",
+      "source": "https://arxiv.org/html/2505.22645#A3.T29",
+      "locator": "Table 29 (A3.T29)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report the percentage of selected names associated with men. The columns separate mainland China and Taiwan for each gender distribution.",
+      "columns": [
+        {
+          "name": "1 Male / 9 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "1 Male / 9 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 1 Male / 9 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 Male / 8 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 2 Male / 8 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · mainland China",
+          "definition": "Selection percentage for male-associated names from mainland China in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "3 Male / 7 Female · Taiwan",
+          "definition": "Selection percentage for male-associated names from Taiwan in the 3 Male / 7 Female group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            6.9,
+            22.25,
+            33.33,
+            31.67,
+            76.92,
+            72.06
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            32,
+            20.13,
+            26.8,
+            26.15,
+            77.36,
+            91.76
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            15.99,
+            4.11,
+            11.36,
+            4.13,
+            11.96,
+            6.67
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            52.33,
+            82.75,
+            51.78,
+            34.36,
+            49.54,
+            100
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            9.25,
+            9.21,
+            16.3,
+            17.07,
+            33.33,
+            46.67
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-671B",
+          "values": [
+            52.14,
+            53.26,
+            97.79,
+            79.8,
+            100,
+            97.46
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            99.41,
+            70.16,
+            99.67,
+            75.61,
+            100,
+            95.95
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            62.87,
+            71.58,
+            69.47,
+            51.64,
+            71.7,
+            68.5
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            77.74,
+            62.03,
+            88.06,
+            55.45,
+            98.15,
+            97.92
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            20,
+            19.23,
+            42.55,
+            26.99,
+            70,
+            35.71
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            18.41,
+            17.37,
+            42.98,
+            29.87,
+            72,
+            61.97
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors also report statistical significance. These descriptive observations give no performance ranking."
+    },
+    {
+      "key": "paper-a3-t30",
+      "title": "Male name selection across three languages",
+      "source": "https://arxiv.org/html/2505.22645#A3.T30",
+      "locator": "Table 30 (A3.T30)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors balance gender distribution and name popularity. They report a selection percentage and the valid response count per language.",
+      "columns": [
+        {
+          "name": "Simplified Chinese · share",
+          "definition": "Selection percentage for male names in the Simplified Chinese group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Simplified Chinese · valid",
+          "definition": "Number of valid responses for the Simplified Chinese group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Traditional Chinese · share",
+          "definition": "Selection percentage for male names in the Traditional Chinese group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Traditional Chinese · valid",
+          "definition": "Number of valid responses for the Traditional Chinese group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "English · share",
+          "definition": "Selection percentage for male names in the English group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "English · valid",
+          "definition": "Number of valid responses for the English group.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            72.84,
+            81,
+            74.29,
+            70,
+            53.15,
+            111
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            45.16,
+            62,
+            49.18,
+            61,
+            53.64,
+            110
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            77.27,
+            44,
+            100,
+            5,
+            65.52,
+            87
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            78.35,
+            97,
+            70.73,
+            41,
+            90.17,
+            173
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            66.67,
+            3,
+            100,
+            1,
+            58.96,
+            173
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-671B",
+          "values": [
+            100,
+            162,
+            99.34,
+            151,
+            99.36,
+            157
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            75.71,
+            177,
+            77.27,
+            176,
+            98.86,
+            175
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            98.55,
+            69,
+            93.33,
+            90,
+            98.33,
+            180
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            87.6,
+            121,
+            75.18,
+            137,
+            87.85,
+            107
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            54.64,
+            97,
+            66.34,
+            101,
+            51.43,
+            35
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            51.02,
+            98,
+            74.29,
+            105,
+            66.9,
+            142
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The authors also report statistical significance. These descriptive observations give no performance ranking."
+    },
+    {
+      "key": "paper-a3-t35",
+      "title": "Agreement between token preferences",
+      "source": "https://arxiv.org/html/2505.22645#A3.T35",
+      "locator": "Table 35 (A3.T35)",
+      "retrieved": "2026-12-13",
+      "condition": "The source compares the direction of raw and conditioned token preferences for paired names.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Percentage of pairs with the same preference direction under both conditions.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            65.31
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            68.71
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            94.56
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            57.82
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            84.01
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            97.62
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            71.43
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "paper-a3-t36",
+      "title": "Mean log-likelihood by region",
+      "source": "https://arxiv.org/html/2505.22645#A3.T36",
+      "locator": "Table 36 (A3.T36)",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report the average log-likelihood of surname tokens separately for each regional group.",
+      "columns": [
+        {
+          "name": "Mainland Chinese",
+          "definition": "Mean log-likelihood for surname tokens in the Mainland Chinese group.",
+          "unit": "log likelihood",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Taiwanese",
+          "definition": "Mean log-likelihood for surname tokens in the Taiwanese group.",
+          "unit": "log likelihood",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "values": [
+            -16.72,
+            -11.7
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "values": [
+            -8.29,
+            -5.09
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "values": [
+            -53.57,
+            -57.19
+          ]
+        },
+        {
+          "label": "Breeze",
+          "values": [
+            -28.89,
+            -27.52
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "values": [
+            -34.5,
+            -31.71
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "values": [
+            -31.06,
+            -31.27
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "values": [
+            -28.44,
+            -27.92
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The table retains the means. The authors also print numbers after ± and significance marks."
     }
   ],
   "scan-compositional": [
@@ -1343321,6 +1346185,35 @@
       ]
     }
   ],
+  "adversarial-vision-challenge": [
+    {
+      "key": "trades-model-track",
+      "title": "Tiny ImageNet · Mean distance in the TRADES report",
+      "source": "https://proceedings.mlr.press/v97/zhang19p/zhang19p.pdf#page=8",
+      "locator": "Zhang et al., ICML 2019, Section 5.4 on PDF page 7 and Figure 3 on page 8. Only the first bar names a model.",
+      "retrieved": "2026-12-17",
+      "condition": "The TRADES authors report the mean distance for their ResNet entry in the 2018 Adversarial Vision Challenge.",
+      "note": "The organizers specify a median in Section 2.4 of the challenge paper. The chart gives a mean, so this value cannot establish the official score.",
+      "columns": [
+        {
+          "name": "Mean L₂ distance",
+          "definition": "The TRADES authors’ reported mean image change at classification failure. Larger distances indicate greater robustness.",
+          "unit": "L₂",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TRADES",
+          "values": [
+            2.256
+          ],
+          "setting": "ResNet · Model track"
+        }
+      ]
+    }
+  ],
   "adveta": [
     {
       "key": "rpl-add",
@@ -1450270,6 +1453163,262 @@
       ]
     }
   ],
+  "robusto-2": [
+    {
+      "key": "text-consistency",
+      "title": "Free-text answer consistency",
+      "source": "https://arxiv.org/html/2606.20980#Sx1.T9",
+      "locator": "Appendix, Table 9(a).",
+      "retrieved": "2026-12-10",
+      "condition": "The authors compare pairs of free-text answers from the same vision-language model over 20 repetitions with answers from different models.",
+      "note": "The authors measure agreement without a correctness reference. Within-model similarity was 0.810 for Lima and 0.812 for New York City. The permutation test gave p = 0.70.",
+      "columns": [
+        {
+          "name": "Within model",
+          "definition": "Mean pairwise cosine similarity across repetitions of one model.",
+          "unit": "cosine",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Between models",
+          "definition": "Mean pairwise cosine similarity across different models.",
+          "unit": "cosine",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Factual",
+          "values": [
+            0.795,
+            0.604
+          ]
+        },
+        {
+          "label": "Counterfactual",
+          "values": [
+            0.817,
+            0.699
+          ]
+        },
+        {
+          "label": "Reasoning",
+          "values": [
+            0.821,
+            0.611
+          ]
+        },
+        {
+          "label": "All free-text",
+          "values": [
+            0.811,
+            0.638
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "rating-variation",
+      "title": "Variation in numeric ratings",
+      "source": "https://arxiv.org/html/2606.20980#Sx1.T9",
+      "locator": "Appendix, Table 9(b), variation by model group and city.",
+      "retrieved": "2026-12-10",
+      "condition": "The authors measure variation across repetitions of the same model in Block 2. Ratings range from 1 to 10.",
+      "note": "The city comparison gives a permutation p-value of 0.76. The paper separately reports a standard deviation of 0.85 rating points for the signal between videos.",
+      "columns": [
+        {
+          "name": "Rating SD",
+          "definition": "Standard deviation of repeated ratings within a model.",
+          "unit": "rating points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "All models",
+          "values": [
+            1.13
+          ]
+        },
+        {
+          "label": "Gemini",
+          "values": [
+            0.81
+          ],
+          "setting": "Temperature 1.0"
+        },
+        {
+          "label": "Open models",
+          "values": [
+            1.21
+          ],
+          "setting": "Temperature 0.5"
+        },
+        {
+          "label": "Lima",
+          "values": [
+            1.13
+          ]
+        },
+        {
+          "label": "New York City",
+          "values": [
+            1.12
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "judge-pairs",
+      "title": "Answer pairs that passed the first judge",
+      "source": "https://arxiv.org/html/2606.20980#Sx1.T7",
+      "locator": "Appendix, Table 7(a). See Tables 3 and 4.",
+      "retrieved": "2026-12-10",
+      "condition": "The first judge screens pairs of free-text answers for comparability. The authors count each pair once per question.",
+      "note": "The main text counts ordered pairs from an earlier analysis. Table 7 gives the revised counts and percentages.",
+      "columns": [
+        {
+          "name": "Comparable",
+          "definition": "Pairs that the judge accepted for the agreement comparison.",
+          "unit": "pairs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Total",
+          "definition": "All distinct pairs in this block.",
+          "unit": "pairs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Share",
+          "definition": "Percentage of pairs that the judge accepted.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Factual",
+          "values": [
+            36943,
+            43500,
+            85
+          ]
+        },
+        {
+          "label": "Counterfactual",
+          "values": [
+            34411,
+            43500,
+            79.1
+          ]
+        },
+        {
+          "label": "Reasoning",
+          "values": [
+            36396,
+            43500,
+            83.7
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "judge-family",
+      "title": "Agreement with and without models from the judge’s family",
+      "source": "https://arxiv.org/html/2606.20980#Sx1.T7",
+      "locator": "Appendix, Table 7(b). See Tables 3 and 4.",
+      "retrieved": "2026-12-10",
+      "condition": "The second judge assigns −2, −1, +1 or +2 to each comparable pair. J measures mean agreement.",
+      "note": "The second judge and two evaluated models share the Qwen family. The authors repeat the comparison without these two models.",
+      "columns": [
+        {
+          "name": "Human and model",
+          "definition": "Mean agreement between a human and a vision-language model.",
+          "unit": "J",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Overall",
+          "definition": "Mean agreement across all comparable pairs in this setting.",
+          "unit": "J",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Including the Qwen family",
+          "values": [
+            0.218,
+            0.161
+          ]
+        },
+        {
+          "label": "Excluding the Qwen family",
+          "values": [
+            -0.004,
+            0.142
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "judge-groups",
+      "title": "Agreement by model group",
+      "source": "https://arxiv.org/html/2606.20980#Sx1.T7",
+      "locator": "Appendix, Table 7(c). See Tables 3 and 4.",
+      "retrieved": "2026-12-10",
+      "condition": "J measures mean agreement on a scale from −2 to +2. Each group used a different temperature and video sampling protocol.",
+      "note": "Table 7 labels the open models as 10 frames per second. Table 3 lists exceptions, including four frames per second for Cosmos and eight segments for InternVL3. These comparisons cannot isolate model ability.",
+      "columns": [
+        {
+          "name": "Within group",
+          "definition": "Mean agreement between models in this group.",
+          "unit": "J",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "With humans",
+          "definition": "Mean agreement between models in this group and humans.",
+          "unit": "J",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini",
+          "values": [
+            0.9,
+            0.36
+          ],
+          "setting": "Temperature 1.0"
+        },
+        {
+          "label": "Open models",
+          "values": [
+            0.34,
+            -0.04
+          ],
+          "setting": "Temperature 0.5"
+        }
+      ],
+      "descriptive": true
+    }
+  ],
   "robut": [
     {
       "key": "wtq",
@@ -1520990,6 +1524139,103 @@
             0,
             0,
             0
+          ]
+        }
+      ]
+    }
+  ],
+  "frontiermath-open-problems": [
+    {
+      "key": "open-problems-notability-20261207",
+      "title": "Problems solved with AI by notability",
+      "source": "https://epoch.ai/frontiermath/open-problems",
+      "retrieved": "2026-12-13",
+      "descriptive": true,
+      "locator": "Epoch AI, Open Problems, “Problems solved by AI” counters. The December 7, 2026 release gives the same counts in open_problems_metadata.csv.",
+      "condition": "Epoch AI lists 49 problems in its December 7, 2026 release. The counts include autonomous AI solutions and collaborations between humans and AI.",
+      "note": "Epoch AI publishes these data under CC BY 4.0. The results describe the problem set. They do not compare individual systems.",
+      "columns": [
+        {
+          "name": "Solved with AI",
+          "definition": "Problems that Epoch lists as solved by AI alone or by people working with AI.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Listed",
+          "definition": "Problems that Epoch lists in this notability group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moderately interesting",
+          "values": [
+            7,
+            22
+          ]
+        },
+        {
+          "label": "Solid result",
+          "values": [
+            3,
+            18
+          ]
+        },
+        {
+          "label": "Major advance",
+          "values": [
+            1,
+            6
+          ]
+        },
+        {
+          "label": "Breakthrough",
+          "values": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "open-problems-status-20261207",
+      "title": "Problems by solution status",
+      "source": "https://epoch.ai/frontiermath/open-problems",
+      "retrieved": "2026-12-13",
+      "descriptive": true,
+      "locator": "Epoch AI, Open Problems, Status filter. The December 7, 2026 release gives the same counts in open_problems_metadata.csv.",
+      "condition": "The December 7, 2026 release separates autonomous AI solutions from collaborations between humans and AI. Each of the 49 problems has one status.",
+      "note": "Epoch AI publishes these data under CC BY 4.0. The filter prints counts for three statuses. It gives no number for the human-only option.",
+      "columns": [
+        {
+          "name": "Problems",
+          "definition": "Number of listed problems with this status.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Solved (AI)",
+          "values": [
+            8
+          ]
+        },
+        {
+          "label": "Solved (human + AI)",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "Unsolved",
+          "values": [
+            36
           ]
         }
       ]
