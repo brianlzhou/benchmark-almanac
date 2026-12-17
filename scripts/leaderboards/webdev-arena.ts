@@ -17,6 +17,8 @@ const board: Leaderboard = {
   terms: 'Public WebDev Arena leaderboard preserved by the Internet Archive. LMArena leaderboard data is CC BY 4.0.',
   aliases: {
     ...ARENA_ALIASES,
+    'Gemini-2.0-Flash-Exp': 'gemini-2-0-flash-dec-2024',
+    'Gemini-2.0-Flash-001': 'gemini-2-0-flash-feb-2025',
     'Grok-4-0709': 'grok-4',
     'grok-code-fast-1': 'grok-code-fast-1',
     'Grok-3-preview-02-24': 'grok-3',
@@ -46,10 +48,14 @@ const board: Leaderboard = {
       const metrics: Record<string, number> = { rankUB: Number(rank) };
       if (low !== undefined && high !== undefined) Object.assign(metrics, { ciLow: low, ciHigh: high });
       if (Number.isFinite(votes) && votes > 0) metrics.votes = votes;
-      const split = splitName(rawModel, '2025-11-10');
+      // Preserve the suffixes that distinguish otherwise identical entries.
+      const effort = rawModel === 'o3-mini-high (20250131)' ? 'high'
+        : rawModel === 'DeepSeek-V3.1-thinking' ? 'thinking' : undefined;
+      const base = effort ? rawModel.replace('-' + effort, '') : rawModel;
+      const split = splitName(base, '2025-11-10');
       const thinkMatch = split.model.match(/^(Claude Opus 4\.1)\s+(thinking-16k)\s+(\d{8})$/i);
       const model = thinkMatch ? `${thinkMatch[1]} ${thinkMatch[3]}` : split.model;
-      const setting = thinkMatch ? thinkMatch[2].toLowerCase() : split.setting;
+      const setting = thinkMatch ? thinkMatch[2].toLowerCase() : effort ?? split.setting;
       rows.push({
         ...split,
         model,
