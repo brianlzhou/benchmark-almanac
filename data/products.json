@@ -2053,6 +2053,12 @@
       "reducto_extract",
       "reducto_extract_v4"
     ],
+    "boardAliases": [
+      {
+        "benchmark": "longarray-extract",
+        "name": "Reducto Standard"
+      }
+    ],
     "maker": "Reducto",
     "kind": "general-agent",
     "backing": "opaque",
@@ -2084,6 +2090,12 @@
       "llamaextract_cost_effective",
       "llamaextract_agentic_plus_max_effort"
     ],
+    "boardAliases": [
+      {
+        "benchmark": "longarray-extract",
+        "name": "LlamaParse Standard"
+      }
+    ],
     "maker": "LlamaIndex",
     "kind": "general-agent",
     "backing": "opaque",
@@ -2091,6 +2103,70 @@
     "url": "https://cloud.llamaindex.ai",
     "launched": "2024-02",
     "note": "LlamaIndex's hosted LlamaParse and LlamaExtract document intelligence platform."
+  },
+  {
+    "id": "landingai-ade",
+    "name": "LandingAI Agentic Document Extraction",
+    "aliases": [],
+    "maker": "LandingAI",
+    "kind": "general-agent",
+    "backing": "opaque",
+    "tools": [
+      "files"
+    ],
+    "url": "https://www.landing.ai/ade",
+    "note": "LandingAI parses documents and extracts structured fields using a schema.",
+    "boardAliases": [
+      {
+        "benchmark": "longarray-extract",
+        "name": "LandingAI Parse + Extract"
+      },
+      {
+        "benchmark": "extractbench",
+        "name": "LandingAI Agentic Document Extraction (DPT-3 Pro)",
+        "harness": "landingai_ade_v2_extract"
+      }
+    ],
+    "boardOnly": true
+  },
+  {
+    "id": "pulse-document-extraction",
+    "name": "Pulse Document Extraction",
+    "aliases": [],
+    "maker": "Pulse",
+    "kind": "general-agent",
+    "backing": "opaque",
+    "tools": [
+      "files"
+    ],
+    "url": "https://www.runpulse.com/",
+    "note": "Pulse parses documents and extracts fields using a schema. The effort setting controls how it processes the document.",
+    "boardAliases": [
+      {
+        "benchmark": "longarray-extract",
+        "name": "Pulse Auto"
+      },
+      {
+        "benchmark": "longarray-extract",
+        "name": "Pulse Effort"
+      },
+      {
+        "benchmark": "extractbench",
+        "name": "Pulse (Effort)",
+        "harness": "pulse_schema_effort"
+      },
+      {
+        "benchmark": "extractbench",
+        "name": "Pulse (Non-effort)",
+        "harness": "pulse_schema_non_effort"
+      },
+      {
+        "benchmark": "extractbench-pro",
+        "name": "Pulse Effort",
+        "harness": "pulse_schema_effort"
+      }
+    ],
+    "boardOnly": true
   },
   {
     "id": "extend",
