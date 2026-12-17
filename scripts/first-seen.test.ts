@@ -511,8 +511,8 @@ test('Miðeind keeps the dated October checkpoint separate from later Flash runs
   const facts = { url: 'https://mideind-icelandic-llm-leaderboard.static.hf.space/',
     feed: 'https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json' };
   const info = { link: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017', run: '2026-10-19' };
-  for (const part of ['case-government', 'gec', 'generative-quality', 'idioms', 'popular-culture', 'terminology']) {
-    const id = 'mideind-icelandic-' + part;
+  for (const id of ['icelandic-llm-leaderboard-v2', 'icelandic-wikiqa',
+    ...['case-government', 'gec', 'generative-quality', 'idioms', 'popular-culture', 'terminology'].map(part => 'mideind-icelandic-' + part)]) {
     const snap = (rows: Row[]) => snapshot({ boards: { [id]: facts }, rows }, checkpoints);
     for (const effort of ['off', 'on']) {
       const a: Row = [id, flash, effort, null, 48.43, '2026-09-09', null, null, { completion: 34.661 }, info];
@@ -549,4 +549,45 @@ test('RoboDojo carries the RPent team date only for its unchanged HarnessVLA sub
     other[i] = v;
     assert.deepEqual(posts(start, view([], [other], src)), [rawKey(b)]);
   }
+});
+
+test('October Flash name corrections preserve only the two reviewed results and settings', () => {
+  const url = 'https://eval.raycaster.ai/benchmarks/biopharma-bench/';
+  const cases: [{ url: string; feed: string }, Row][] = [
+    [{ url: 'https://thinking-space.github.io/AutoRLBench/#leaderboard',
+      feed: 'https://raw.githubusercontent.com/Thinking-Space/AutoRLBench/main/page/trace-data.js' },
+    ['autorlbench', flash, null, 'DeepSeek Harness', 25, '2026-09-09', null, null, { issue: 26.7, solution: 21.4 }]],
+    [{ url, feed: url }, ['biopharma-bench', flash, 'V0.2; high 81 / 81 tasks; 81 tasks', 'Pi', 48.1, '2026-09-09',
+      0.27, null, { cost: 0.27, steps: 48.6 }, { low: 43.8, high: 52.4 }]],
+  ];
+  for (const [src, a] of cases) {
+    const snap = (rows: Row[], source = src) => snapshot({ boards: { [a[0]]: source }, rows }, checkpoints);
+    const b: Row = [...a];
+    b[1] = october;
+    b[5] = '2026-10-17';
+    const h = ledger([a[0], a[1], a[2], a[3], first]);
+    assert.deepEqual(updateLedger(h, snap([a]), snap([b]), day).rows, []);
+    assert.deepEqual(h.rows[1], [b[0], b[1], b[2], b[3], first]);
+    assert.deepEqual(posts(snap([a]), snap([a, b])), [key(b)]);
+    assert.deepEqual(posts(snap([a]), snap([b, b])), [key(b)]);
+    assert.deepEqual(posts(snap([a]), snap([b], { ...src, url: 'other' })), [key(b)]);
+    for (const change of [{ 2: 'other' }, { 3: 'other' }, { 4: 22 }, { 6: 0.2 }, { 8: {} }, { 9: { run: day } }]) {
+      const r: Row = Object.assign([...b] as Row, change);
+      assert.deepEqual(posts(snap([a]), snap([r])), [key(r)]);
+    }
+  }
+});
+
+test('a Kaggle deletion marker on Feedback Prize is not a new result or a team alias', () => {
+  const id = 'feedback-prize-english-language-learning';
+  const facts = { url: 'https://www.kaggle.com/competitions/' + id + '/leaderboard',
+    feed: 'https://www.kaggle.com/api/i/competitions.LeaderboardService/GetLeaderboard' };
+  const snap = (others: Row[], src = facts) => snapshot({ boards: { [id]: src }, rows: [], others }, []);
+  const a: Row = [id, 'Example team', null, null, 0.5, null];
+  const b: Row = [id, '[Deleted] 00000000-0000-0000-0000-000000000000', null, null, 0.5, null];
+  const state = ledger([id, '~Example team', null, null, first]);
+  assert.deepEqual(updateLedger(state, snap([a]), snap([b]), day).rows, []);
+  assert.equal(state.rows.length, 1);
+  assert.equal(posts(snap([a]), snap([b], { ...facts, feed: 'other' })).length, 1);
+  assert.equal(posts(snap([a]), snap([[id, '[Deleted] team', null, null, 0.5, null]])).length, 1);
 });

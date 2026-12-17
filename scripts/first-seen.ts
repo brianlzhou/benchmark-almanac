@@ -191,12 +191,22 @@ corrections.push(['robodojo', 'https://robodojo-benchmark.com/data/leaderboard.g
   ['~HarnessVLA', null, null], ['~RPent-HarnessVLA', null, null]]);
 // Miðeind already linked the October checkpoint. Its two settings are separate runs.
 const flash = 'deepseek-v4-1-flash', october = 'deepseek-v4-1-flash-1017';
-for (const part of ['case-government', 'gec', 'generative-quality', 'idioms', 'popular-culture', 'terminology']) {
+const icelandicBoards = [
+  'icelandic-llm-leaderboard-v2', 'icelandic-wikiqa',
+  ...['case-government', 'gec', 'generative-quality', 'idioms', 'popular-culture', 'terminology'].map(part => 'mideind-icelandic-' + part),
+];
+for (const id of icelandicBoards) {
   for (const effort of ['off', 'on']) {
-    corrections.push(['mideind-icelandic-' + part, 'https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json',
+    corrections.push([id, 'https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json',
       [flash, effort, null], [october, effort, null]]);
   }
 }
+// These publishers added the checkpoint to two existing Flash labels.
+corrections.push(['autorlbench', 'https://raw.githubusercontent.com/Thinking-Space/AutoRLBench/main/page/trace-data.js',
+  [flash, null, 'DeepSeek Harness'], [october, null, 'DeepSeek Harness'], 25]);
+const raycaster = 'https://eval.raycaster.ai/benchmarks/biopharma-bench/';
+const raycasterSetting = 'V0.2; high 81 / 81 tasks; 81 tasks';
+corrections.push(['biopharma-bench', raycaster, [flash, raycasterSetting, 'Pi'], [october, raycasterSetting, 'Pi'], 48.1]);
 corrections.push(['deepfinance', 'https://www.juliusresearch.ai/blog/deep-finance (chart aria-labels: mean rubric score, cost per task, tokens per task)',
   [flash, 'max', 'OpenCode 1.19.3'], [october, 'max', 'OpenCode 1.19.3']]);
 // These SuperCLUE tables predate some of the releases chosen by a bare model name.
@@ -371,6 +381,12 @@ function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
         if (cur.boards[id].url !== 'https://www.juliusresearch.ai/' || a[4] !== 27.3 ||
             !isDeepStrictEqual(a.slice(6), [0.13, null, { ciLow: 23.6, ciHigh: 31.3, totalTokens: 3930000 }, { run: '2026-11-05' }]) ||
             b.length !== 9) continue;
+      } else if (id === 'autorlbench' || id === 'biopharma-bench') {
+        const url = id === 'autorlbench' ? 'https://thinking-space.github.io/AutoRLBench/#leaderboard' : raycaster;
+        if (cur.boards[id].url !== url || !isDeepStrictEqual(a.slice(6), b.slice(6))) continue;
+        if (id === 'autorlbench') {
+          if (!isDeepStrictEqual(a.slice(6), [null, null, { issue: 26.7, solution: 21.4 }])) continue;
+        } else if (a[6] !== 0.27 || !isDeepStrictEqual(a[9], { low: 43.8, high: 52.4 })) continue;
       } else {
         const info = a[9] as Info | undefined;
         if (cur.boards[id].url !== 'https://mideind-icelandic-llm-leaderboard.static.hf.space/' ||
@@ -506,6 +522,10 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
     if (prev.entries.has(k) || known.has(k) || moved.has(k)) continue;
     const [b, entry] = k.split('\t');
     if (!Object.hasOwn(prev.boards, b)) continue;
+    // Kaggle masks withdrawn identities on the closed Feedback Prize board.
+    // A deletion marker supplies neither a new submission nor a reliable team match.
+    if (b === 'feedback-prize-english-language-learning' && /^~\[Deleted\] [0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(entry) &&
+        cur.boards[b]?.feed === 'https://www.kaggle.com/api/i/competitions.LeaderboardService/GetLeaderboard') continue;
     if (!entry.startsWith('~') && !prev.catalog.has(entry)) continue;
     (byBoard.get(b) ?? byBoard.set(b, []).get(b)!).push(k);
   }
