@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Table 3 (S3.T3), both Avg. columns. Evaluation metrics and Within-Domain and Cross-Domain Evaluations. Appendix Table 5 (A1.T5).
@@ -368,9 +368,9 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'deepfakebench',
-  url: 'https://arxiv.org/abs/2307.01426',
-  feed: 'https://arxiv.org/html/2307.01426',
-  terms: 'Results from arXiv:2307.01426.',
+  url: 'https://arxiv.org/abs/2307.01426v2',
+  feed: 'https://arxiv.org/html/2307.01426v2',
+  terms: 'Results from arXiv:2307.01426v2.',
   static: 'paper',
   headline:
     'We give equal weight to the two published frame-level AUC averages for within-domain and cross-domain testing after FF-c23 training, displaying AUC as a percentage.',
@@ -397,9 +397,9 @@ const board: Leaderboard = {
     crossTop: { name: 'Top 3 · cross-domain', unit: 'count', better: 'higher' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '2aa9fe96c0b9158f633b48fcaebd61ce3f244caf9dbc31b677b05932183e0c54',
+      'ce3c580a170e3468e5e5970d0521c7203bb645c4c6f0bb0206ef8394dd51f292',
       completePaperScores(rows, { kind: 'mean', keys: ['within', 'cross'] }),
     );
   },

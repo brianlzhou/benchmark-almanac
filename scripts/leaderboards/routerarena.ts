@@ -2,6 +2,8 @@
 // The dashboard arrays Ke and st list scores and router metadata respectively.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+// The next deployment changed every overlapping dashboard score. Keep this release with its own model pools.
+const dashboard = 'https://raw.githubusercontent.com/RouteWorks/routeworks.github.io/a98eb11b9c7220a94e983dd405e1f6d7f5d9e4f2/static/js/main.0ba7b51d.js';
 const rows: LeaderboardRow[] = [
   {
     model: 'MIRT-BERT',
@@ -741,7 +743,7 @@ const rows: LeaderboardRow[] = [
 ];
 const board: Leaderboard = {
   headline:
-    'The Arena Score combines accuracy and cost on 8,400 queries. Figure 1 supplies 12 paper results. The RouterArena leaderboard supplies 20 additional routers. Costs per query use the reported dollars per 1,000 queries.',
+    'The Arena Score combines accuracy and cost on 8,400 queries. Figure 1 supplies 12 paper results. The October 31, 2026 dashboard supplies 20 additional routers. Costs per query use the reported dollars per 1,000 queries.',
   parts: {
     easy: { name: 'Easy accuracy', unit: '%', better: 'higher' },
     medium: { name: 'Medium accuracy', unit: '%', better: 'higher' },
@@ -771,11 +773,11 @@ const board: Leaderboard = {
   },
   sources: {
     project: {
-      name: 'RouterArena leaderboard',
-      url: 'https://routeworks.github.io/',
-      feed: 'https://routeworks.github.io/static/js/main.0ba7b51d.js',
-      terms:
-        'The public RouteWorks project page allows automated reads. The scores and router pools come from the authors’ dashboard.',
+      name: 'RouterArena leaderboard, October 31, 2026',
+      published: '2026-10-31',
+      url: 'https://github.com/RouteWorks/routeworks.github.io/tree/a98eb11b9c7220a94e983dd405e1f6d7f5d9e4f2',
+      feed: dashboard,
+      terms: 'RouteWorks publishes the scores and router pools in its public GitHub Pages deployment.',
     },
   },
   benchmark: 'routerarena',
@@ -785,7 +787,7 @@ const board: Leaderboard = {
   static: 'paper',
   async fetch() {
     await paperChartRows(
-      'https://routeworks.github.io/static/js/main.0ba7b51d.js',
+      dashboard,
       '78421ab5697c51e1a85e3265206bb5cab791a556b3cf5281c78dd0547a93174d',
       [],
     );
