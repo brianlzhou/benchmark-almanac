@@ -4,12 +4,13 @@
 // invalid tasks removed, 46 tasks that three small models solved 12 times out of 12 screened out, and the
 // grader and run environment were rebuilt. Scores are not comparable with spreadsheetbench-2.
 //
-// The leaderboard page reads three files. data/leaderboards.json is the edition catalog, which names the
+// The leaderboard page reads four files. data/leaderboards.json is the edition catalog, which names the
 // edition's task counts, its three categories and the notes that define the cost and before/after columns.
 // data/leaderboard-v2-verified.json holds the makers' own mini-swe-agent runs, and
-// data/leaderboard-v2-verified-additional.json holds the runs made inside agent products. Both are read, and
-// every published configuration is kept as its own row: one model, one harness (the feed's "scaffold") and
-// one reasoning effort. 69 configurations over 30 model names at the time of writing.
+// data/leaderboard-v2-verified-additional.json holds the other Excel workbook runs.
+// data/leaderboard-v2-verified-sheets.json adds 30 Google Sheets runs at medium effort. The site grades
+// Excel workbooks in LibreOffice, and Google Sheets with its own calculation engine. Keep the original
+// 69 Excel identities. Always qualify the Google Sheets setting, even for the same product and model.
 //
 // mini-swe-agent is the board's own way of running a model, so it is the reference harness and its rows count
 // as the model's own score. Claude Code, Codex, Antigravity, Gemini Agent, MiMo Code and Mistral Vibe are
@@ -23,6 +24,7 @@
 //   provider           The inference provider for 13 of the product runs ("OpenRouter"). The leaderboard
 //                      itself never reads it, and it is not a way of running the whole benchmark.
 //   run, run_number    An internal run id and index on one partner run, not a model, a team or a trial count.
+//   addon              Checked against the Google Sheets scaffold name. It describes the product type.
 //   tasks              Repeats the edition's 247. Checked, not stored.
 // The feed's `verified` flag is kept. It marks the 18 runs the makers redid for the December 2026 release,
 // and the V2 Verified view does not draw it, so a run without it is not a run the board calls unverified.
@@ -44,6 +46,7 @@ const PAGE = `${SITE}/leaderboard/?dataset=v2-verified`;
 const CATALOG = `${SITE}/data/leaderboards.json`;
 const BASELINE_FILE = 'leaderboard-v2-verified.json';
 const ADDITIONAL_FILE = 'leaderboard-v2-verified-additional.json';
+const SHEETS_FILE = 'leaderboard-v2-verified-sheets.json';
 const dataUrl = (file: string) => `${SITE}/data/${file}`;
 
 const EDITION = 'v2-verified';
@@ -56,9 +59,12 @@ const FIXED_EFFORT_MODELS = ['MiMo V2.6 Flash'];
 /** The efforts the board offers as a reasoning-effort filter. Any other effort belongs to a fixed-effort model. */
 const EFFORT_LEVELS = new Set(['low', 'medium', 'high', 'xhigh', 'max']);
 const REFERENCE_HARNESS = 'mini-swe-agent';
-/** Floors that catch a truncated or partly written feed. These counts match the two feeds at release. */
+/** Floors that catch a truncated or partly written feed. These counts match the three feeds at the Google Sheets release. */
 const MIN_BASELINE = 29;
 const MIN_ADDITIONAL = 40;
+const MIN_SHEETS = 30;
+const SHEETS_ADDONS = new Set(['Gemini Agent', 'Claude add-on', 'ChatGPT add-on']);
+const SHEETS_AGENTS = new Set(['Antigravity', 'Claude Code', 'Codex']);
 
 /** The board's own definitions of the columns this importer maps. A changed definition stops the sync. */
 const CHART_NOTES = {
@@ -69,7 +75,7 @@ const CHART_NOTES = {
 } as const;
 
 const EDITION_KEYS = new Set([
-  'id', 'label', 'tasks', 'file', 'additionalFile', 'fixedEffortModels', 'description', 'reference',
+  'id', 'label', 'tasks', 'file', 'additionalFile', 'sheetsFile', 'fixedEffortModels', 'description', 'reference',
   'referenceLabel', 'categories', 'chartNotes', 'harnessNotes', 'categoryTasks',
 ]);
 const BASELINE_KEYS = new Set([
@@ -84,6 +90,10 @@ const ADDITIONAL_KEYS = new Set([
   'regression', 'total_cost_usd', 'minutes_per_task', 'median_calls', 'input_tokens', 'cached_input_tokens',
   'output_tokens', 'total_tokens', 'cost_tasks_reported', 'median_duration_minutes', 'median_agent_steps',
   'outcomes', 'output_token_tasks_reported', 'comparison_baseline',
+]);
+const SHEETS_KEYS = new Set([
+  'model', 'scaffold', 'organization', 'effort', 'addon', 'score', 'subscores', 'passed', 'passed_by_category',
+  'cost_per_task', 'minutes_per_task',
 ]);
 /** The five ways a run ends, by the key the feeds use, with the metric key each becomes. */
 const OUTCOME_KEYS = {
@@ -141,6 +151,10 @@ const ALL_STATS: Record<string, BoardStat> = {
     note: 'Published for one partner run only, and the board does not say what it counts.',
   },
   meanCostPerTaskUsd: { name: 'Mean cost per task at list prices', unit: 'usd', better: 'lower', note: CHART_NOTES.cost },
+  sheetsCostPerTaskUsd: {
+    name: 'Google Sheets mean API cost per task', unit: 'usd', better: 'lower',
+    note: 'The Google Sheets chart gives a mean API cost. Subscription add-ons without an API price omit it.',
+  },
   totalCostUsd: {
     name: 'Reported run cost', unit: 'usd',
     note: 'The total can cover fewer than 247 tasks. See the task count for cost where available.',
@@ -178,6 +192,7 @@ interface Edition {
   tasks: number;
   file: string;
   additionalFile?: string;
+  sheetsFile?: string;
   fixedEffortModels?: string[];
   categories: Record<string, string>;
   categoryTasks?: Record<string, number>;
@@ -240,7 +255,7 @@ function readEdition(catalog: unknown): void {
   const edition = raw as unknown as Edition;
   if (edition.label !== EDITION_LABEL) fail(`the edition is now labeled ${edition.label}`);
   if (edition.tasks !== TASKS) fail(`the edition now has ${edition.tasks} tasks`);
-  if (edition.file !== BASELINE_FILE || edition.additionalFile !== ADDITIONAL_FILE) fail('the edition reads different files');
+  if (edition.file !== BASELINE_FILE || edition.additionalFile !== ADDITIONAL_FILE || edition.sheetsFile !== SHEETS_FILE) fail('the edition reads different files');
   const categories = onlyKnownKeys(edition.categories, new Set(CATEGORIES), 'the edition categories');
   for (const c of CATEGORIES) if (categories[c] !== c) fail(`category ${c} is now labeled ${String(categories[c])}`);
   const counts = onlyKnownKeys(edition.categoryTasks, new Set(CATEGORIES), 'the edition category tasks');
@@ -297,7 +312,9 @@ function passedCount(entry: Json, metrics: Record<string, number>, at: string): 
 
 function common(entry: Json, at: string): { row: LeaderboardRow; metrics: Record<string, number> } {
   const model = text(entry.model, `${at} model`);
-  const harness = text(entry.scaffold, `${at} harness`);
+  // Both files now use "Gemini agent". Keep the original Excel key for the identical product.
+  const scaffold = text(entry.scaffold, `${at} harness`);
+  const harness = scaffold === 'Gemini agent' ? 'Gemini Agent' : scaffold;
   const effort = text(entry.effort, `${at} effort`);
   if (!EFFORT_LEVELS.has(effort) && !FIXED_EFFORT_MODELS.includes(model))
     fail(`${at} runs at an unknown reasoning effort ${effort}`);
@@ -395,6 +412,33 @@ function additionalRows(feed: unknown): LeaderboardRow[] {
   });
 }
 
+/** The Google Sheets board uses the same 247 tasks, a different grader and four-decimal percentages. */
+function sheetsRows(feed: unknown): LeaderboardRow[] {
+  if (!Array.isArray(feed) || feed.length < MIN_SHEETS) fail('the Google Sheets feed is short');
+  return feed.map((item, i) => {
+    const at = 'Google Sheets row ' + (i + 1);
+    const entry = onlyKnownKeys(item, SHEETS_KEYS, at);
+    const { row, metrics } = common(entry, at);
+    text(entry.organization, at + ' organization');
+    const harness = row.harness!;
+    const addon = SHEETS_ADDONS.has(harness);
+    if (row.setting !== 'medium' || !(addon || SHEETS_AGENTS.has(harness)) ||
+        entry.addon !== (addon ? true : undefined)) fail(at + ' changed product or effort');
+    if (!(metrics.minutesPerTask > 0)) fail(at + ' missing duration');
+    const subscription = addon && harness !== 'Gemini Agent';
+    if (subscription !== (entry.cost_per_task === undefined)) fail(at + ' changed API pricing');
+    const cost = subscription ? undefined : num(entry.cost_per_task, at + ' cost', { min: 0 });
+    put(metrics, 'sheetsCostPerTaskUsd', cost);
+    const rounded = (passed: number, count: number) => Math.round(passed * 1_000_000 / count) / 10_000;
+    if (row.score !== rounded(metrics.passed, TASKS) || CATEGORIES.some(c =>
+        metrics[partKey(c)] !== rounded(metrics[categoryStat(c, 'passed')], CATEGORY_TASKS[c]))) {
+      fail(at + ' changed four-decimal pass rates');
+    }
+    return { ...row, setting: 'medium · Google Sheets', metrics, preserveScorePrecision: true,
+      ...(cost === undefined ? {} : { cost, preserveCostPrecision: true as const }) };
+  });
+}
+
 /** A day, or the month the leaderboard page also accepts (its date column formats a seven-character value). */
 function date(value: unknown, at: string): string {
   const day = text(value, at);
@@ -410,17 +454,17 @@ function flag(value: unknown, at: string): boolean {
   return value;
 }
 
-/** Every published configuration, from both feeds, checked against the edition catalog. */
+/** Every published configuration, from all three feeds, checked against the edition catalog. */
 export async function verifiedRows(
   read: <T>(url: string) => Promise<T> = (url) => fetchJson(url),
 ): Promise<LeaderboardRow[]> {
-  const [catalog, baseline, additional] = await Promise.all([
-    read<unknown>(CATALOG),
+  readEdition(await read<unknown>(CATALOG));
+  const [baseline, additional, sheets] = await Promise.all([
     read<unknown>(dataUrl(BASELINE_FILE)),
     read<unknown>(dataUrl(ADDITIONAL_FILE)),
+    read<unknown>(dataUrl(SHEETS_FILE)),
   ]);
-  readEdition(catalog);
-  const rows = [...baselineRows(baseline), ...additionalRows(additional)];
+  const rows = [...baselineRows(baseline), ...additionalRows(additional), ...sheetsRows(sheets)];
   const seen = new Set<string>();
   for (const r of rows) {
     const id = JSON.stringify([r.model, r.harness, r.setting]);
@@ -436,6 +480,7 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
   feed: dataUrl(BASELINE_FILE),
   terms:
     'JSON files that the SpreadsheetBench leaderboard page loads from its GitHub Pages site and offers as its own download. The page states no terms for reading them.',
+  headline: 'Settings with an effort alone use Excel workbooks graded by LibreOffice. Google Sheets runs use the same tasks and the Google Sheets calculation engine.',
   harnesses: 'system',
   reference: [REFERENCE_HARNESS],
   verified: "the leaderboard's own flag on its December 2026 re-evaluation runs",
