@@ -192,24 +192,21 @@ export default {
     check(b.daysPerExam===10 && b.requestsPerDay===10 && ex.daysPerModelMode===60);
     check(ex.currency==='CNY' && Number.isFinite(ex.usdToCny) && ex.usdToCny>0);
     check(b.scenes.length===6 && scenes.every(s=>b.scenes.includes(s)) && b.modes.length===2 && modes.every(k=>b.modes.includes(k)));
-    check(b.models.length>=14 && Object.keys(b.results).length===b.models.length);
+    check(b.models.length>=16 && Object.keys(b.results).length===b.models.length);
     const seen=new Set<string>(), labels=new Set<string>(), rows:LeaderboardRow[]=[];
-    for(const {id,name:model,harness}of b.models) {
+    for(const entry of b.models) {
+      const {id,name:model,harness}=entry;
       const label=JSON.stringify([model,harness]);
       check(id && model && harness && !seen.has(id) && !labels.has(label));seen.add(id);labels.add(label);
       check(Object.keys(b.results[id]).length===6 && ex.modelCosts[id].label===id);
-      // December 16: only day 1 is published for this new model, in both modes.
-      // Keep every complete result. Never average partial days or infer token usage.
-      if(id==='gpt-6.3-astra' && !Object.hasOwn(ex.totalOutputTokens,id)) {
+      // The December 16 feed reports all 120 scene days, costs and timings for
+      // Astra without output tokens. A rollback to the day-one data must fail.
+      const missingTokens=id==='gpt-6.3-astra' && !Object.hasOwn(ex.totalOutputTokens,id);
+      if(missingTokens) {
         check(model==='GPT-6.3 Astra' && harness==='Codex');
-        for(const scene of scenes) for(const mode of modes) {
-          const day=b.results[id][scene][mode];
-          check(day.score.length===10 && day.done.length===10);
-          check(Number.isFinite(day.score[0]) && day.score[0]>=0 && day.score[0]<=100);
-          check(Number.isInteger(day.done[0]) && day.done[0]>=0 && day.done[0]<=10);
-          check(day.score.slice(1).every(x=>x===null) && day.done.slice(1).every(x=>x===null));
-        }
-        continue;
+        const raw=JSON.stringify([b.asOf,entry,b.results[id],
+          ex.modelCosts[id],ex.modelExecutionMinutes[id],ex.usdToCny]);
+        check(createHash('sha256').update(raw).digest('hex')==='3e1136442bd822689707a9fb3a36caaf21e42a5f8dd61a23c225e99d7880c9f1');
       }
       for(const mode of modes) {
         const daily=scenes.map(s=>b.results[id][s][mode]);
@@ -228,9 +225,14 @@ export default {
         for(const d of days)metrics['day'+d]=display(avg(daily.map(x=>x.score[d-1])));
         const score=display(avg(daily.map(x=>avg(x.score))));
         const cny=ex.modelCosts[id][mode],cost=Number((cny/ex.usdToCny).toFixed(2));
-        const {wall,robot}=ex.modelExecutionMinutes[id][mode],output=ex.totalOutputTokens[id][mode];
-        check([cost,cny,wall,robot,output].every(x=>Number.isFinite(x)&&x>0) && Number.isInteger(output));
-        Object.assign(metrics,{usdDay:cost,cnyDay:cny,wall,robot,output});
+        const {wall,robot}=ex.modelExecutionMinutes[id][mode];
+        check([cost,cny,wall,robot].every(x=>Number.isFinite(x)&&x>0));
+        Object.assign(metrics,{usdDay:cost,cnyDay:cny,wall,robot});
+        if(!missingTokens) {
+          const output=ex.totalOutputTokens[id][mode];
+          check(Number.isInteger(output) && output>0);
+          metrics.output=output;
+        }
         const row:LeaderboardRow={model,score,harness,setting:mode,cost,metrics};
         const extra=paper[id+'/'+mode];
         if(extra && harness==='Codex') {
@@ -243,7 +245,7 @@ export default {
         rows.push(row);
       }
     }
-    check(rows.length>=30);
+    check(seen.has('gpt-6.3-astra') && rows.length>=32 && rows.filter(r=>r.metrics?.output!==undefined).length>=30);
     return rows;
   },
 } satisfies Leaderboard;
