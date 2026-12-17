@@ -15,6 +15,7 @@ interface Source {
   why: string;
   feed: string | null;
   automated: boolean;
+  retired?: boolean;
   /** What the job cannot read for this source, and why. */
   manual?: string;
 }
@@ -49,7 +50,7 @@ const tools = resources.filter((r) => ['harness', 'registry', 'leaderboard', 'rl
     <header class="head">
       <h1>Where new benchmarks appear</h1>
       <p class="lede">
-        We watch {sources.length} sources for new benchmarks, and {sources.filter((s) => s.automated).length} of them are read automatically every morning. The best finds go to our review queue, which can be found <a href="/new/">here</a>.
+        We watch {sources.filter((s) => !s.retired).length} sources for new benchmarks. We check {sources.filter((s) => s.automated).length} automatically. The best finds go to our review queue, which can be found <a href="/new/">here</a>.
       </p>
     </header>
 
@@ -79,7 +80,7 @@ const tools = resources.filter((r) => ['harness', 'registry', 'leaderboard', 'rl
                       {SIGNAL[s.signal]}
                     </span>
                     <span>{s.cadence}</span>
-                    {s.automated ? <span class="auto">Read automatically every day</span> : <span class="hand">Checked by hand</span>}
+                    {!s.retired && (s.automated ? <span class="auto">Read automatically every day</span> : <span class="hand">Checked by hand</span>)}
                   </div>
                   {s.manual && <p class="manual">{s.manual}</p>}
                 </li>

@@ -4,7 +4,8 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { key, githubHeaders, readJson, dataPath, daysAgo } from '../util.ts';
-import { FROM, GENERAL, NICHE, KNOWN_ORGS, knownId, names, hubStageA, humanize, arxivId, githubRepo, type Reader } from './core.ts';
+import { parseSitemap } from './sites.ts';
+import { FROM, GENERAL, NICHE, KNOWN_ORGS, seen, knownId, names, hubStageA, humanize, arxivId, githubRepo, type Reader } from './core.ts';
 
 export async function epochHub(r: Reader) {
   const zipBytes = await r.bytes('https://epoch.ai/data/benchmark_data.zip', { timeout: 100_000 });
@@ -322,33 +323,78 @@ export async function awesomeCua(r: Reader) {
   r.remember('awesomeCua', ids);
 }
 
-// BenchmarkList (benchmarklist.com) catalogs about 2,600 benchmarks and publishes them as one JSON file in its
-// public data API. Its robots.txt allows every path for general agents and signals "use=reference, ai-train=no".
-// This reader is reference use: it takes each new entry's name and its own links (paper, repository, site) and
-// checks nothing else. It copies no BenchmarkList text or scores, and it identifies itself as benchmark-almanac.
-// One request a day. A find counts as one feed, so it needs a second source or a known maker to reach the catalog
-// list. Entries whose only link is an arXiv paper are skipped (the arXiv reader sees those papers), and so are
-// entries from Artificial Analysis, whose data the almanac never uses.
-const BENCHMARKLIST = 'https://benchmarklist.com/api/v1/benchmarks.json';
+// BenchmarkList's public API lists new results, while its entity sitemap also lists
+// benchmarks without recent results. Neither is a complete catalog. Keep the last
+// inventory and consult the full listing if the API count cannot be reconciled.
+// Reference use only (https://benchmarklist.com/agents/). Store names and links
+// to original sources, never copied descriptions, scores or third-party text.
+const BL = 'https://benchmarklist.com';
+const API = BL + '/api/v1';
 interface BlEntry {
   id: string;
   name: string;
   source?: string | null;
   description?: string | null;
   links?: Record<string, string>;
-  urls?: { page?: string };
 }
-export async function benchmarkList(r: Reader) {
-  const { benchmarks } = await r.json<{ benchmarks: BlEntry[] }>(BENCHMARKLIST, { timeout: 90_000 });
-  r.read(benchmarks.length);
-  const ids = benchmarks.map((x) => x.id);
-  // the first run records what is there today: those entries were compared with the catalog by hand on 2026-11-05
+type BlDetail = Omit<BlEntry, 'id'> & { benchmark_id: string };
+const blId = (id: unknown): id is string => typeof id === 'string' && /^[a-z0-9][a-z0-9_-]*$/.test(id);
+
+async function benchmarkInventory(r: Reader) {
+  // The provider asks clients to wait at least a minute after a 429. No inline retries.
+  const once = { tries: 1 };
+  const manifest = await r.json<{ counts: { benchmarks: number } }>(API + '/manifest.json', once);
+  const total = manifest.counts?.benchmarks;
+  if (!Number.isSafeInteger(total) || total <= 0) throw new Error('Invalid BenchmarkList catalog count');
+  const previous = seen.benchmarkList ?? [];
+  if (previous.length) {
+    const xml = await r.text(BL + '/sitemap-entities.xml', once);
+    const listed = parseSitemap(xml).entries.flatMap(({ url }) => {
+      const id = /^https:\/\/benchmarklist\.com\/benchmarks\/([^/]+)\/?$/.exec(url)?.[1];
+      return blId(id) ? [id] : [];
+    });
+    if (!listed.length || !/<\/urlset>\s*$/i.test(xml)) throw new Error('Incomplete BenchmarkList sitemap');
+    const updates = await r.json<{ count: number; data: { updates: { benchmark_id: string }[] } }>(
+      API + '/operations/recent-benchmark-updates.json?days=7&limit=100', once,
+    );
+    const recent = updates.data?.updates;
+    if (!Array.isArray(recent) || recent.length !== updates.count || !recent.every((x) => blId(x.benchmark_id)))
+      throw new Error('Incomplete BenchmarkList updates');
+    const ids = [...new Set([...previous, ...listed, ...recent.map((x) => x.benchmark_id)])];
+    const added = await r.fresh('benchmarkList', ids);
+    if (ids.length === total && added.length <= 30) {
+      const entries: BlEntry[] = [];
+      for (const id of added) {
+        const { benchmark } = await r.json<{ benchmark: BlDetail }>(API + '/benchmarks/' + id + '.json', once);
+        if (benchmark?.benchmark_id !== id || !benchmark.name?.trim()) throw new Error('Unexpected BenchmarkList detail for ' + id);
+        entries.push({ ...benchmark, id });
+      }
+      r.read(new Set([...listed, ...recent.map((x) => x.benchmark_id)]).size);
+      r.note(`${listed.length} benchmark pages, ${recent.length} recent updates, ${entries.length} new records, ${ids.length} known IDs`);
+      return { ids, entries };
+    }
+  }
+
+  // The documented compatibility export is the only complete inventory. Never
+  // advance the checkpoint from a partial response or an empty baseline.
+  const { benchmarks } = await r.json<{ benchmarks: BlEntry[] }>(API + '/benchmarks.json', { ...once, timeout: 90_000 });
+  if (!Array.isArray(benchmarks) || benchmarks.length !== total || !benchmarks.every((b) => blId(b.id) && b.name?.trim()))
+    throw new Error('Incomplete BenchmarkList catalog');
+  const ids = benchmarks.map((b) => b.id);
+  if (new Set(ids).size !== total) throw new Error('Duplicate BenchmarkList IDs');
   const added = new Set(await r.fresh('benchmarkList', ids));
-  for (const x of benchmarks) {
-    if (!added.has(x.id) || /artificial[_\s-]?analysis/i.test(x.source ?? '')) continue;
-    const links = Object.values(x.links ?? {}).filter((u) => /^https?:\/\//.test(u));
+  r.read(ids.length);
+  r.note('Checked the complete BenchmarkList inventory');
+  return { ids, entries: benchmarks.filter((b) => added.has(b.id)) };
+}
+
+export async function benchmarkList(r: Reader) {
+  const { ids, entries } = await benchmarkInventory(r);
+  for (const x of entries) {
+    if (/artificial[_\s-]?analysis/i.test(x.source ?? '')) continue;
+    const l = Object.fromEntries(Object.entries(x.links ?? {}).filter(([, u]) => /^https?:\/\//.test(u) && URL.canParse(u)));
+    const links = Object.values(l);
     if (!links.length || links.every((u) => /arxiv\.org/.test(u))) continue;
-    const l = x.links ?? {};
     const repo = githubRepo(l.repository ?? links.find((u) => u.includes('github.com')) ?? '');
     const url = l.repository ?? l.leaderboard ?? l.homepage ?? l.blog ?? l.paper ?? l.dataset ?? links[0];
     const text = `${x.name} ${x.description ?? ''}`;
