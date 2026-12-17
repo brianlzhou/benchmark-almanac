@@ -346,9 +346,10 @@ interface LabSite {
   /** False when the site's post pages refuse scripts. The reader then uses the feed's own title and summary. */
   pages?: false;
 }
+const TM_BLOG = 'https://thinkingmachines.ai/blog/';
 export const LAB_SITES: LabSite[] = [
   { lab: 'Thinking Machines', list: 'https://thinkingmachines.ai/news/', kind: 'index', path: /^\/news\/[\w-]+\/$/ },
-  { lab: 'Thinking Machines', list: 'https://thinkingmachines.ai/index.xml', kind: 'feed' },
+  { lab: 'Thinking Machines', list: TM_BLOG, kind: 'index', path: /^\/blog\/[\w-]+\/$/ },
   { lab: 'Cognition', list: 'https://cognition.com/sitemap.xml', kind: 'sitemap', path: /\/blog\/[\w-]+$/ },
   { lab: 'Ricursive Intelligence', list: 'https://www.ricursive.com/sitemap.xml', kind: 'sitemap', path: /ricursive\.com\/(?!careers\b)[\w-]+(?:\/[\w-]+)?$/ },
   { lab: 'Reflection', list: 'https://reflection.ai/sitemap.xml', kind: 'sitemap', path: /\/(?:blog|newsroom)\/[\w-]+$/ },
@@ -451,9 +452,21 @@ export async function labSites(x: ModelReader) {
   for (const site of LAB_SITES) {
     const text = await x.r.text(site.list).catch((e: Error) => (x.r.note(`${site.lab}: ${e.message}`), ''));
     if (!text) continue;
-    const posts = postsOf(site, text);
-    x.r.read(posts.length);
     const k = `site:${site.list}`;
+    let posts = postsOf(site, text);
+    if (site.list === TM_BLOG) {
+      // Connectionism repeats a post in the footer without a date. Keep the dated copy.
+      // The retired feed supplies a coverage check only. Start the index in the normal date window.
+      const dated = posts.filter((p) => p.date);
+      const urls = new Set(dated.map((p) => p.url));
+      const previous = x.seen[k] ?? x.seen['site:https://thinkingmachines.ai/index.xml'] ?? [];
+      if (!urls.size || urls.size !== dated.length || posts.some((p) => !urls.has(p.url)) || previous.some((url) => !urls.has(url))) {
+        x.r.note('Thinking Machines: incomplete Connectionism index');
+        continue;
+      }
+      posts = dated;
+    }
+    x.r.read(posts.length);
     const prev = x.seen[k] ? new Set(x.seen[k]) : null;
     // the first run takes posts dated inside the window; an undated list starts as a baseline
     const fresh = posts.filter((p) => (prev ? !prev.has(p.url) : !!p.date && p.date >= x.from)).slice(0, 6);
