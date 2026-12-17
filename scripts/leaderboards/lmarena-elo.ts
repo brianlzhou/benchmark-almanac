@@ -172,13 +172,38 @@ export function arenaSubset<T extends object = ArenaRow>(config: string): Promis
   return rows as Promise<T[]>;
 }
 
+// The catalog aliases these labels to the same model as a second entry on that board.
+// Keep the exact qualifier as a setting. Removing it before resolution can change the
+// model, and taking it from splitName's result can lose the snapshot date.
+const imageVariants = [
+  'xai/Grok Imagine Image 2.0 (20260801)',
+  'bytedance/Seedream 4.0 (2K)',
+  'bytedance/Seedream 4.0 (fal)',
+];
+const videoVariants = [
+  'google/Veo 3.1 (Audio)',
+  'google/Veo 3.1 (Audio, 1080p)',
+  'google/Veo 3.1 Fast (Audio)',
+  'google/Veo 3.1 Fast (Audio, 1080p)',
+];
+const variants = new Map([
+  ['text_to_image', new Set([...imageVariants, 'alibaba/Qwen-Image (Prompt Extend)', 'nvidia/Cosmos3-Super-Text2Image (Agentic)'])],
+  ['image_edit', new Set([...imageVariants, 'xai/Grok Imagine Image (Quality, 20260519)'])],
+  ['text_to_video', new Set(videoVariants)],
+  ['image_to_video', new Set([...videoVariants, 'xai/Grok Imagine Video (480p)', 'xai/Grok Imagine Video (720p)'])],
+]);
+
 /** One Arena row as a leaderboard row: the score, its interval and its vote count. */
-function toRow(row: ArenaRow): LeaderboardRow {
+function toRow(row: ArenaRow, config?: string): LeaderboardRow {
+  const name = row.model_name.trim();
+  const identity = splitName(name, row.leaderboard_publish_date);
+  if (config && variants.get(config)?.has(row.organization + '/' + name))
+    identity.setting = name.slice(name.lastIndexOf('(') + 1, -1);
   const metrics: Record<string, number> = {};
   if (Number.isFinite(row.rating_lower) && Number.isFinite(row.rating_upper)) Object.assign(metrics, { ciLow: row.rating_lower, ciHigh: row.rating_upper });
   if (Number.isFinite(row.vote_count)) metrics.votes = row.vote_count!;
   if (typeof row.variance === 'number') metrics.variance = row.variance;
-  return { ...splitName(row.model_name.trim(), row.leaderboard_publish_date), score: rating(row)!,
+  return { ...identity, score: rating(row)!,
     low: metrics.ciLow, high: metrics.ciHigh, license: row.license?.trim() || undefined, ...(Object.keys(metrics).length ? { metrics } : {}) };
 }
 
@@ -194,7 +219,7 @@ async function arenaRaw(config: string, category = 'overall'): Promise<ArenaRow[
 
 /** Every row of one category (default "overall") of one subset; the rating is the Arena score. */
 export async function arenaRows(config: string, category = 'overall'): Promise<LeaderboardRow[]> {
-  return (await arenaRaw(config, category)).map(toRow);
+  return (await arenaRaw(config, category)).map(r => toRow(r, config));
 }
 
 /**
@@ -228,7 +253,8 @@ export function arenaVoteFields(parts: Record<string, string>) {
 }
 
 /** Join on the publisher's name before resolving catalog aliases. Keep every overall observation. */
-export function arenaCategoryRows(rows: ArenaRow[], skip: string[] = [], views: Record<string, ArenaRow[]> = {}, categoryVotes = false): LeaderboardRow[] {
+export function arenaCategoryRows(rows: ArenaRow[], skip: string[] = [], views: Record<string, ArenaRow[]> = {},
+  categoryVotes = false, config?: string): LeaderboardRow[] {
   const overall = rows.filter(r => r.category === 'overall');
   const byName = Map.groupBy(overall, r => r.model_name.trim());
   const categories = new Map<string, Map<string, ArenaRow[]>>();
@@ -242,7 +268,7 @@ export function arenaCategoryRows(rows: ArenaRow[], skip: string[] = [], views: 
   for (const [key, other] of Object.entries(views)) for (const r of other) add(r, key);
 
   return overall.map(r => {
-    const row = toRow(r);
+    const row = toRow(r, config);
     const name = r.model_name.trim();
     for (const [key, parts] of categories.get(name) ?? []) {
       const part = categoryFor(r, byName.get(name)!, parts);
@@ -268,7 +294,7 @@ export async function arenaRowsByCategory(config: string, opts: { skip?: string[
   if (!usable.some(r => r.category === 'overall')) throw new Error(`no overall rows in ${config}`);
   const views: Record<string, ArenaRow[]> = {};
   for (const [key, other] of Object.entries(opts.views ?? {})) views[key] = await arenaRaw(other);
-  return arenaCategoryRows(usable, opts.skip, views, opts.categoryVotes);
+  return arenaCategoryRows(usable, opts.skip, views, opts.categoryVotes, config);
 }
 
 const board: Leaderboard = {
