@@ -1337615,6 +1337615,169 @@
       ]
     }
   ],
+  "x2real": [
+    {
+      "key": "wall-oss-tabletop",
+      "title": "Tabletop scores in the WALL-OSS-1.0 report",
+      "source": "https://x2robot.com/blogs/wall-oss-1-en/#simulation-evaluation-results",
+      "locator": "Internal Simulation Evaluation, X2Real tabletop chart",
+      "condition": "X Square Robot fine-tuned every policy except GPT-6-Astra for one epoch on simulation data.",
+      "note": "The chart prints two decimals. The underlying data retain the full precision of both components and the total.",
+      "retrieved": "2026-12-17",
+      "columns": [
+        {
+          "name": "Total",
+          "definition": "Published tabletop score out of 100.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Reasoning + Manipulation",
+          "definition": "Points out of 50 on tasks that require reasoning and manipulation.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pure Manipulation",
+          "definition": "Points out of 50 on manipulation alone.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WALL-OSS-1.0",
+          "setting": "One epoch of fine-tuning on simulation data",
+          "values": [
+            67.55466369,
+            34.680184525,
+            32.874479165
+          ]
+        },
+        {
+          "label": "GPT-6-Astra",
+          "model": "gpt-6-astra",
+          "setting": "No simulation fine-tuning",
+          "values": [
+            53.73845238,
+            32.259285715,
+            21.479166665
+          ]
+        },
+        {
+          "label": "Lingbot-VLA-2.0",
+          "model": "lingbot-vla-2",
+          "setting": "One epoch of fine-tuning on simulation data",
+          "values": [
+            40.937089285,
+            18.771464285,
+            22.165625
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "One epoch of fine-tuning on simulation data",
+          "values": [
+            37.753258335,
+            18.111383335,
+            19.641875
+          ]
+        },
+        {
+          "label": "DM0.5",
+          "model": "dm0-5",
+          "setting": "One epoch of fine-tuning on simulation data",
+          "values": [
+            35.65815476,
+            13.78940476,
+            21.86875
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "setting": "One epoch of fine-tuning on simulation data",
+          "values": [
+            32.122410715,
+            17.00386905,
+            15.118541665
+          ]
+        },
+        {
+          "label": "OpenWAM-A",
+          "setting": "One epoch of fine-tuning on simulation data",
+          "values": [
+            14.71714881,
+            6.802565475,
+            7.914583335
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mobile-ood",
+      "title": "X2Real mobile manipulation",
+      "source": "https://x2robot.com/blogs/wall-oss-1-en/#simulation-mobile-results",
+      "locator": "Internal Simulation Evaluation, mobile manipulation figure and preceding paragraph",
+      "condition": "Three mobile manipulation tasks under out-of-distribution conditions. The tabletop ranking excludes these scores.",
+      "retrieved": "2026-12-17",
+      "columns": [
+        {
+          "name": "Mean OOD score",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher",
+          "definition": "Published mean across all three mobile manipulation tasks."
+        },
+        {
+          "name": "Move Fruit to Basket",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher",
+          "definition": "Out-of-distribution score on Move Fruit to Basket."
+        },
+        {
+          "name": "Move Bottle on Shelf",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher",
+          "definition": "Out-of-distribution score on Move Bottle on Shelf."
+        },
+        {
+          "name": "Move Bottle to Bin",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher",
+          "definition": "Out-of-distribution score on Move Bottle to Bin."
+        }
+      ],
+      "rows": [
+        {
+          "label": "WALL-OSS-1.0",
+          "values": [
+            44.17,
+            45,
+            42.5,
+            45
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            24.83,
+            30.5,
+            19,
+            25
+          ]
+        }
+      ]
+    }
+  ],
   "xl2bench": [
     {
       "key": "reading-1",
