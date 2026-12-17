@@ -546569,6 +546569,1729 @@
       "note": "The table keeps the model labels and EuroEval versions from the source. Zero margins indicate published zeros."
     }
   ],
+  "habit-bench": [
+    {
+      "key": "diagnostic-controls",
+      "title": "Controls and private information by domain",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=9",
+      "locator": "Table 4, page 9",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report exact-choice accuracy across probes within each domain. Qwen3-8B uses the earlier reader. Qwen3-235B-A22B uses the revised reader.",
+      "note": "The oracles use private information. Oracle Evidence receives annotated evidence. Oracle Habit State also receives the active state and required action. Table 4 gives no overall scores.",
+      "columns": [
+        {
+          "name": "Food",
+          "definition": "Share of Food probes with the correct choice.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance",
+          "definition": "Share of Finance probes with the correct choice.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software",
+          "definition": "Share of Software probes with the correct choice.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel",
+          "definition": "Share of Travel probes with the correct choice.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            20.79,
+            23.32,
+            27.21,
+            26.46
+          ],
+          "model": "qwen3-8b",
+          "setting": "No Memory"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            53.33,
+            29.82,
+            31.91,
+            42.15
+          ],
+          "model": "qwen3-8b",
+          "setting": "Oracle Evidence"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            92.54,
+            93.71,
+            94.56,
+            98.31
+          ],
+          "model": "qwen3-8b",
+          "setting": "Oracle Habit State"
+        },
+        {
+          "label": "Qwen3-235B-A22B",
+          "values": [
+            22.38,
+            23.54,
+            24.85,
+            28.31
+          ],
+          "model": "qwen3-235b-a22b",
+          "setting": "No Memory"
+        },
+        {
+          "label": "Qwen3-235B-A22B",
+          "values": [
+            58.25,
+            42.91,
+            39.26,
+            55.54
+          ],
+          "model": "qwen3-235b-a22b",
+          "setting": "Oracle Evidence"
+        },
+        {
+          "label": "Qwen3-235B-A22B",
+          "values": [
+            98.41,
+            98.54,
+            99.26,
+            99.23
+          ],
+          "model": "qwen3-235b-a22b",
+          "setting": "Oracle Habit State"
+        }
+      ]
+    },
+    {
+      "key": "user-diagnostic-controls",
+      "title": "Controls and private information by user",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=22",
+      "locator": "Table 11, page 22",
+      "retrieved": "2026-12-17",
+      "condition": "Qwen3-8B uses the earlier reader. Each domain gives equal weight to each user. Oracle controls receive private information.",
+      "note": "The 95% bootstrap intervals describe resampling users. They do not measure variation across repeated runs. Table 4 instead weights probes equally within each domain.",
+      "columns": [
+        {
+          "name": "Food",
+          "definition": "Mean of user accuracies in Food.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Food low",
+          "definition": "Lower limit of the 95% user-cluster bootstrap interval for Food.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Food high",
+          "definition": "Upper limit of the 95% user-cluster bootstrap interval for Food.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance",
+          "definition": "Mean of user accuracies in Finance.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance low",
+          "definition": "Lower limit of the 95% user-cluster bootstrap interval for Finance.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance high",
+          "definition": "Upper limit of the 95% user-cluster bootstrap interval for Finance.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software",
+          "definition": "Mean of user accuracies in Software.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software low",
+          "definition": "Lower limit of the 95% user-cluster bootstrap interval for Software.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software high",
+          "definition": "Upper limit of the 95% user-cluster bootstrap interval for Software.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel",
+          "definition": "Mean of user accuracies in Travel.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel low",
+          "definition": "Lower limit of the 95% user-cluster bootstrap interval for Travel.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel high",
+          "definition": "Upper limit of the 95% user-cluster bootstrap interval for Travel.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            20.8,
+            17.1,
+            24.6,
+            23.3,
+            20.5,
+            26.3,
+            27.2,
+            23.9,
+            30.3,
+            26.9,
+            23.4,
+            30.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "No Memory"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            53.3,
+            50.3,
+            56.5,
+            29.8,
+            27.4,
+            32.3,
+            31.9,
+            29.1,
+            34.7,
+            42.2,
+            37.8,
+            46.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "Oracle Evidence"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            92.5,
+            90.6,
+            94.4,
+            93.7,
+            92.4,
+            94.9,
+            94.6,
+            92.2,
+            96.6,
+            98.4,
+            97.6,
+            99.2
+          ],
+          "model": "qwen3-8b",
+          "setting": "Oracle Habit State"
+        }
+      ]
+    },
+    {
+      "key": "capability-slices",
+      "title": "Qwen3-8B capability tests",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=21",
+      "locator": "Table 9, page 21",
+      "retrieved": "2026-12-17",
+      "condition": "The authors report exact-choice accuracy for each probe group. The first three columns pool Finance and Software under the earlier reader.",
+      "note": "Travel has one boundary probe. No method answered it correctly. The authors omit that column.",
+      "columns": [
+        {
+          "name": "F/S temporal",
+          "definition": "Exact-choice accuracy on Finance and Software temporal resolution probes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F/S provenance",
+          "definition": "Exact-choice accuracy on Finance and Software provenance probes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F/S reference",
+          "definition": "Exact-choice accuracy on Finance and Software reference reconstruction probes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Travel induction",
+          "definition": "Exact-choice accuracy on Travel induction probes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Travel exception",
+          "definition": "Exact-choice accuracy on Travel exception probes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            22.8,
+            20.2,
+            21.2,
+            29.6,
+            39.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "Full Memory"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            24.8,
+            23.0,
+            23.1,
+            35.2,
+            36.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "A-MEM"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            23.5,
+            22.0,
+            23.1,
+            37.0,
+            45.5
+          ],
+          "model": "qwen3-8b",
+          "setting": "Letta"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            24.4,
+            22.8,
+            22.5,
+            37.0,
+            27.3
+          ],
+          "model": "qwen3-8b",
+          "setting": "LightMem"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            25.1,
+            24.0,
+            22.8,
+            35.2,
+            42.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "Mem0"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            24.6,
+            22.8,
+            22.2,
+            35.2,
+            27.3
+          ],
+          "model": "qwen3-8b",
+          "setting": "MemOS"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            23.3,
+            21.7,
+            24.4,
+            38.9,
+            36.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "MemRL"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            23.5,
+            24.9,
+            24.4,
+            37.0,
+            27.3
+          ],
+          "model": "qwen3-8b",
+          "setting": "MIRIX"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            23.4,
+            23.4,
+            24.7,
+            38.9,
+            39.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "SeCom"
+        }
+      ]
+    },
+    {
+      "key": "user-accuracy",
+      "title": "Qwen3-8B accuracy by user",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=22",
+      "locator": "Table 10, page 22",
+      "retrieved": "2026-12-17",
+      "condition": "The authors average user accuracies within each domain. The earlier reader allows several answer formats with thinking disabled. Full Memory compresses prior history.",
+      "note": "The intervals use 95% user-cluster bootstrap resampling. Table 12 reports means across domains using probe accuracy. Those means use a different weighting.",
+      "columns": [
+        {
+          "name": "Food",
+          "definition": "Mean of user accuracies in Food.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Food low",
+          "definition": "Lower limit of the 95% user-cluster bootstrap interval for Food.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Food high",
+          "definition": "Upper limit of the 95% user-cluster bootstrap interval for Food.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance",
+          "definition": "Mean of user accuracies in Finance.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Finance low",
+          "definition": "Lower limit of the 95% user-cluster bootstrap interval for Finance.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance high",
+          "definition": "Upper limit of the 95% user-cluster bootstrap interval for Finance.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software",
+          "definition": "Mean of user accuracies in Software.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Software low",
+          "definition": "Lower limit of the 95% user-cluster bootstrap interval for Software.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software high",
+          "definition": "Upper limit of the 95% user-cluster bootstrap interval for Software.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel",
+          "definition": "Mean of user accuracies in Travel.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Travel low",
+          "definition": "Lower limit of the 95% user-cluster bootstrap interval for Travel.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel high",
+          "definition": "Upper limit of the 95% user-cluster bootstrap interval for Travel.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            41.1,
+            37.6,
+            44.8,
+            20.8,
+            18.1,
+            23.6,
+            23.2,
+            20.1,
+            26.1,
+            28.1,
+            24.0,
+            32.7
+          ],
+          "model": "qwen3-8b",
+          "setting": "Full Memory"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            21.3,
+            17.8,
+            25.1,
+            23.0,
+            20.5,
+            25.7,
+            25.9,
+            23.1,
+            28.7,
+            26.5,
+            22.1,
+            31.0
+          ],
+          "model": "qwen3-8b",
+          "setting": "Recency-5"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            21.9,
+            19.2,
+            24.8,
+            22.8,
+            20.2,
+            25.5,
+            26.3,
+            23.5,
+            29.3,
+            30.2,
+            25.5,
+            34.9
+          ],
+          "model": "qwen3-8b",
+          "setting": "Recency-10"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            42.7,
+            39.5,
+            45.7,
+            23.0,
+            20.7,
+            25.4,
+            24.4,
+            21.2,
+            27.6,
+            33.6,
+            29.0,
+            38.2
+          ],
+          "model": "qwen3-8b",
+          "setting": "BM25 RAG"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            39.8,
+            37.0,
+            42.7,
+            22.8,
+            20.3,
+            25.4,
+            25.4,
+            22.4,
+            28.6,
+            33.5,
+            29.8,
+            37.1
+          ],
+          "model": "qwen3-8b",
+          "setting": "Dense RAG"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            41.7,
+            37.9,
+            45.6,
+            21.1,
+            18.5,
+            23.7,
+            26.3,
+            22.6,
+            30.2,
+            33.5,
+            29.2,
+            37.8
+          ],
+          "model": "qwen3-8b",
+          "setting": "Temporal Hybrid RAG"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            39.5,
+            36.0,
+            43.2,
+            22.6,
+            20.1,
+            25.2,
+            26.5,
+            23.8,
+            29.3,
+            34.0,
+            30.2,
+            37.8
+          ],
+          "model": "qwen3-8b",
+          "setting": "A-MEM"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            29.8,
+            27.0,
+            32.7,
+            23.1,
+            20.4,
+            26.1,
+            26.8,
+            23.4,
+            29.9,
+            27.5,
+            24.5,
+            30.8
+          ],
+          "model": "qwen3-8b",
+          "setting": "Mem0"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            38.1,
+            34.8,
+            41.6,
+            22.2,
+            19.3,
+            25.1,
+            26.3,
+            23.2,
+            29.4,
+            31.7,
+            27.5,
+            35.9
+          ],
+          "model": "qwen3-8b",
+          "setting": "MemOS"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            37.6,
+            34.1,
+            41.1,
+            21.9,
+            19.2,
+            24.7,
+            25.0,
+            21.9,
+            28.0,
+            33.0,
+            29.9,
+            35.9
+          ],
+          "model": "qwen3-8b",
+          "setting": "MemRL"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            32.7,
+            29.2,
+            36.2,
+            22.5,
+            19.8,
+            25.3,
+            25.5,
+            21.9,
+            29.0,
+            28.6,
+            25.1,
+            32.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "LightMem"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            38.6,
+            35.6,
+            41.6,
+            23.1,
+            20.5,
+            25.7,
+            24.9,
+            21.8,
+            28.1,
+            33.4,
+            29.9,
+            37.0
+          ],
+          "model": "qwen3-8b",
+          "setting": "SeCom"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            38.6,
+            35.1,
+            41.9,
+            21.8,
+            19.0,
+            24.5,
+            25.3,
+            22.4,
+            28.1,
+            34.0,
+            29.7,
+            38.1
+          ],
+          "model": "qwen3-8b",
+          "setting": "Letta"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            28.7,
+            25.9,
+            31.4,
+            22.6,
+            20.0,
+            25.2,
+            27.5,
+            24.8,
+            30.0,
+            28.2,
+            25.0,
+            31.4
+          ],
+          "model": "qwen3-8b",
+          "setting": "MIRIX"
+        }
+      ]
+    },
+    {
+      "key": "user-method-means",
+      "title": "Qwen3-8B method group means by user",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=22",
+      "locator": "Table 10, page 22",
+      "retrieved": "2026-12-17",
+      "condition": "The authors weight each method equally within its group. The overall group excludes Full Memory.",
+      "note": "The authors calculate means before display rounding. They give no aggregate intervals. These rows describe groups of methods.",
+      "columns": [
+        {
+          "name": "Food",
+          "definition": "Published mean of user-level accuracies across methods in Food.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance",
+          "definition": "Published mean of user-level accuracies across methods in Finance.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software",
+          "definition": "Published mean of user-level accuracies across methods in Software.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel",
+          "definition": "Published mean of user-level accuracies across methods in Travel.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            33.5,
+            22.5,
+            25.7,
+            31.5
+          ],
+          "setting": "Retrieval baselines"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            36.1,
+            22.6,
+            25.8,
+            31.4
+          ],
+          "setting": "Memory methods"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            33.7,
+            22.2,
+            26.4,
+            31.1
+          ],
+          "setting": "Multi-store memory"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            34.7,
+            22.5,
+            25.9,
+            31.4
+          ],
+          "setting": "All methods except controls"
+        }
+      ]
+    },
+    {
+      "key": "probe-method-means",
+      "title": "Published method group means by probe",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=8",
+      "locator": "Table 3, page 8",
+      "retrieved": "2026-12-17",
+      "condition": "Each model performs memory operations and selects answers. The authors weight methods equally within groups. The overall group excludes both controls.",
+      "note": "Both primary models use the revised reader and a 40,000-token input limit. The macro column gives the published four-domain mean for each group.",
+      "columns": [
+        {
+          "name": "Food",
+          "definition": "Published group mean of probe accuracies in Food.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance",
+          "definition": "Published group mean of probe accuracies in Finance.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software",
+          "definition": "Published group mean of probe accuracies in Software.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel",
+          "definition": "Published group mean of probe accuracies in Travel.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Macro",
+          "definition": "Published group mean across the four domains.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-235B-A22B",
+          "values": [
+            35.46,
+            22.34,
+            23.35,
+            35.97,
+            29.28
+          ],
+          "setting": "Retrieval baselines"
+        },
+        {
+          "label": "Qwen3-235B-A22B",
+          "values": [
+            37.96,
+            22.58,
+            24.09,
+            36.13,
+            30.19
+          ],
+          "setting": "Memory methods"
+        },
+        {
+          "label": "Qwen3-235B-A22B",
+          "values": [
+            34.29,
+            22.73,
+            24.42,
+            37.77,
+            29.8
+          ],
+          "setting": "Multi-store memory"
+        },
+        {
+          "label": "Qwen3-235B-A22B",
+          "values": [
+            36.44,
+            22.51,
+            23.86,
+            36.32,
+            29.78
+          ],
+          "setting": "All methods except controls"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "values": [
+            25.49,
+            25.66,
+            23.77,
+            46.65,
+            30.39
+          ],
+          "setting": "Retrieval baselines"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "values": [
+            31.43,
+            25.2,
+            23.78,
+            48.8,
+            32.3
+          ],
+          "setting": "Memory methods"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "values": [
+            27.14,
+            25.33,
+            22.94,
+            51.24,
+            31.66
+          ],
+          "setting": "Multi-store memory"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "values": [
+            28.49,
+            25.39,
+            23.64,
+            48.35,
+            31.47
+          ],
+          "setting": "All methods except controls"
+        }
+      ]
+    },
+    {
+      "key": "evidence-attribution",
+      "title": "Qwen3-32B answers and supporting evidence",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=25",
+      "locator": "Table 13, page 25",
+      "retrieved": "2026-12-17",
+      "condition": "Each measure uses eligible probes. Six memory methods identify up to five source sessions. Full Memory uses its whole context for recall and joint success.",
+      "note": "The authors omit LightMem and MIRIX because they lack stable session attribution. Blank cells do not apply. Clean Grounded excludes Food.",
+      "columns": [
+        {
+          "name": "Macro accuracy",
+          "definition": "Published four-domain mean of probe accuracy under the earlier reader.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Evidence recall",
+          "definition": "Share of annotated positive sessions that the method retrieves.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hit@5",
+          "definition": "Share of eligible probes with positive evidence among the first five sessions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "NDCG@5",
+          "definition": "Normalized discounted cumulative gain for binary evidence relevance in the first five sessions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "MRR@5",
+          "definition": "Mean reciprocal rank of the first positive session among the first five. A miss counts as zero.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Clean Grounded@5",
+          "definition": "Correct choices with a positive hit and no nonbinding session among the first five.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Joint A+E",
+          "definition": "Share of eligible probes with a correct answer and a positive evidence hit.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Memory tokens",
+          "definition": "Token count for memory context in the authors’ comparison.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-32B",
+          "values": [
+            29.88,
+            36.83,
+            null,
+            null,
+            null,
+            null,
+            22.69,
+            33131.1
+          ],
+          "model": "qwen3-32b",
+          "setting": "Full Memory"
+        },
+        {
+          "label": "Qwen3-32B",
+          "values": [
+            31.46,
+            13.89,
+            41.44,
+            16.21,
+            26.22,
+            8.2,
+            16.2,
+            2933.7
+          ],
+          "model": "qwen3-32b",
+          "setting": "A-MEM"
+        },
+        {
+          "label": "Qwen3-32B",
+          "values": [
+            28.52,
+            11.17,
+            39.3,
+            13.63,
+            24.58,
+            7.0,
+            12.92,
+            107.2
+          ],
+          "model": "qwen3-32b",
+          "setting": "Mem0"
+        },
+        {
+          "label": "Qwen3-32B",
+          "values": [
+            29.9,
+            11.85,
+            38.4,
+            14.5,
+            25.22,
+            7.27,
+            14.42,
+            436.6
+          ],
+          "model": "qwen3-32b",
+          "setting": "MemOS"
+        },
+        {
+          "label": "Qwen3-32B",
+          "values": [
+            31.25,
+            12.67,
+            37.77,
+            14.99,
+            24.68,
+            5.49,
+            14.36,
+            1735.1
+          ],
+          "model": "qwen3-32b",
+          "setting": "MemRL"
+        },
+        {
+          "label": "Qwen3-32B",
+          "values": [
+            32.2,
+            13.24,
+            38.55,
+            15.73,
+            25.75,
+            6.72,
+            15.23,
+            2026.1
+          ],
+          "model": "qwen3-32b",
+          "setting": "SeCom"
+        },
+        {
+          "label": "Qwen3-32B",
+          "values": [
+            31.39,
+            13.7,
+            39.84,
+            16.03,
+            26.21,
+            7.39,
+            15.53,
+            2272.6
+          ],
+          "model": "qwen3-32b",
+          "setting": "Letta"
+        }
+      ]
+    },
+    {
+      "key": "retrieval-sensitivity",
+      "title": "Retrieval sensitivity on a fixed cohort",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=10",
+      "locator": "Section 4.5, Figure 3 and accompanying text, page 10",
+      "retrieved": "2026-12-17",
+      "condition": "The authors tested eight users per domain, totaling 32 users and 954 probes. They fixed the ingestion target at 4,096 tokens and varied retrieval depth.",
+      "note": "The authors report 24.83% to 31.71% across all sensitivity settings. These two rows give the endpoints they specify for A-MEM and Letta.",
+      "columns": [
+        {
+          "name": "Top 2",
+          "definition": "Published four-domain probe accuracy when retrieving two items.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Top 20",
+          "definition": "Published four-domain probe accuracy when retrieving twenty items.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            29.23,
+            31.21
+          ],
+          "model": "qwen3-8b",
+          "setting": "A-MEM"
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            28.53,
+            31.71
+          ],
+          "model": "qwen3-8b",
+          "setting": "Letta"
+        }
+      ]
+    },
+    {
+      "key": "memory-costs",
+      "title": "Memory construction and query costs on a fixed cohort",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=10",
+      "locator": "Section 4.5, Figure 3 and accompanying text, page 10",
+      "retrieved": "2026-12-17",
+      "condition": "The authors summed latency across 32 users in the Qwen3-8B study. The text reports both costs for A-MEM.",
+      "note": "Tokens include prompts and completions. The authors excluded embeddings, initialization and discarded runs. Latency sums per-user measurements and does not give parallel wall time.",
+      "columns": [
+        {
+          "name": "Build time",
+          "definition": "Cumulative latency for memory construction.",
+          "unit": "hours",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Query time",
+          "definition": "Cumulative latency for retrieval and answering.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Build tokens",
+          "definition": "Language model tokens for construction in millions.",
+          "unit": "million tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Query tokens",
+          "definition": "Language model tokens for queries in millions.",
+          "unit": "million tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            54.59,
+            13.24,
+            107.8,
+            3.39
+          ],
+          "model": "qwen3-8b",
+          "setting": "A-MEM"
+        }
+      ]
+    },
+    {
+      "key": "domain-sizes",
+      "title": "User histories and probe counts",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=5",
+      "locator": "Table 2, page 5",
+      "retrieved": "2026-12-17",
+      "condition": "The authors constructed synthetic histories from source datasets. These counts describe the evaluation data.",
+      "note": "Food draws on CookDial. Finance and Software draw on MultiDoGO. Travel draws on Taskmaster-2.",
+      "columns": [
+        {
+          "name": "Users",
+          "definition": "Number of users in the domain.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Sessions",
+          "definition": "Number of sessions in the domain.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Probes",
+          "definition": "Number of evaluation questions in the domain.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Food",
+          "values": [
+            30,
+            3900,
+            630
+          ]
+        },
+        {
+          "label": "Finance",
+          "values": [
+            36,
+            19440,
+            1368
+          ]
+        },
+        {
+          "label": "Software",
+          "values": [
+            18,
+            9720,
+            680
+          ]
+        },
+        {
+          "label": "Travel",
+          "values": [
+            30,
+            4092,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "key": "quality-review",
+      "title": "Human quality judgments by domain",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=19",
+      "locator": "Table 5, page 19",
+      "retrieved": "2026-12-17",
+      "condition": "The authors count positive judgments among applicable reviews. A smaller count is better only for the modification flag.",
+      "note": "The authors corrected four Finance omissions before evaluation. They retained 336 Finance and 311 Software items without modification. The authors completed Food naturalization. Travel reviewers accepted 79 repairs.",
+      "columns": [
+        {
+          "name": "Food positive",
+          "definition": "Positive judgments for this criterion in Food.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Food applicable",
+          "definition": "Applicable reviews in Food.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance positive",
+          "definition": "Positive judgments for this criterion in Finance.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance applicable",
+          "definition": "Applicable reviews in Finance.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software positive",
+          "definition": "Positive judgments for this criterion in Software.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Software applicable",
+          "definition": "Applicable reviews in Software.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel positive",
+          "definition": "Positive judgments for this criterion in Travel.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Travel applicable",
+          "definition": "Applicable reviews in Travel.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unique answerability",
+          "values": [
+            200,
+            200,
+            336,
+            340,
+            311,
+            311,
+            618,
+            618
+          ]
+        },
+        {
+          "label": "Evidence sufficiency",
+          "values": [
+            200,
+            200,
+            340,
+            340,
+            311,
+            311,
+            618,
+            618
+          ]
+        },
+        {
+          "label": "Scope correctness",
+          "values": [
+            200,
+            200,
+            336,
+            340,
+            311,
+            311,
+            618,
+            618
+          ]
+        },
+        {
+          "label": "Boundary / exception",
+          "values": [
+            200,
+            200,
+            340,
+            340,
+            311,
+            311,
+            495,
+            495
+          ]
+        },
+        {
+          "label": "Choice balance",
+          "values": [
+            200,
+            200,
+            340,
+            340,
+            311,
+            311,
+            618,
+            618
+          ]
+        },
+        {
+          "label": "Naturalness",
+          "values": [
+            200,
+            200,
+            340,
+            340,
+            311,
+            311,
+            618,
+            618
+          ]
+        },
+        {
+          "label": "Source grounding",
+          "values": [
+            200,
+            200,
+            340,
+            340,
+            311,
+            311,
+            618,
+            618
+          ]
+        },
+        {
+          "label": "Privacy safety",
+          "values": [
+            200,
+            200,
+            340,
+            340,
+            311,
+            311,
+            618,
+            618
+          ]
+        },
+        {
+          "label": "Needs modification",
+          "values": [
+            0,
+            200,
+            4,
+            340,
+            0,
+            311,
+            0,
+            618
+          ]
+        }
+      ]
+    },
+    {
+      "key": "independent-agreement",
+      "title": "Independent answer agreement before adjudication",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=19",
+      "locator": "Table 6, page 19",
+      "retrieved": "2026-12-17",
+      "condition": "Agreement uses jointly valid choices. Each reviewer’s gold comparisons use that reviewer’s own valid choices before label corrections.",
+      "note": "Reviewers sampled probe types at different rates. These values describe the human review sample.",
+      "columns": [
+        {
+          "name": "Annotated",
+          "definition": "Items both reviewers annotated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Valid",
+          "definition": "Items with two valid choices.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Agreement",
+          "definition": "Share of jointly valid answers that agree.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cohen’s κ",
+          "definition": "Agreement after accounting for chance.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A matches",
+          "definition": "Reviewer A choices matching gold.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A valid",
+          "definition": "Reviewer A valid choices.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "B matches",
+          "definition": "Reviewer B choices matching gold.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "B valid",
+          "definition": "Reviewer B valid choices.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A blanks",
+          "definition": "Reviewer A blank responses.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "B blanks",
+          "definition": "Reviewer B blank responses.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Food",
+          "values": [
+            200.0,
+            200.0,
+            99.5,
+            0.9933,
+            200,
+            200,
+            199,
+            200,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Finance",
+          "values": [
+            340.0,
+            336.0,
+            100.0,
+            1.0,
+            340,
+            340,
+            336,
+            336,
+            0,
+            4
+          ]
+        },
+        {
+          "label": "Software",
+          "values": [
+            311.0,
+            309.0,
+            99.68,
+            0.9957,
+            310,
+            311,
+            309,
+            309,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "Travel",
+          "values": [
+            618.0,
+            545.0,
+            92.84,
+            0.9044,
+            515,
+            577,
+            501,
+            564,
+            41,
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "key": "travel-review",
+      "title": "Travel review coverage and targeted validation",
+      "source": "https://arxiv.org/pdf/2610.24520v2#page=20",
+      "locator": "Table 7, page 20",
+      "retrieved": "2026-12-17",
+      "condition": "Reviewed and unreviewed probes partition Travel. The authors retested revised content within the reviewed subset.",
+      "note": "The targeted validation is separate from the independent agreement comparison.",
+      "columns": [
+        {
+          "name": "Reviewed",
+          "definition": "Distinct reviewed probes.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Unreviewed",
+          "definition": "Probes outside the review sample.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Total",
+          "definition": "All Travel probes.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Passed",
+          "definition": "Revised probes that passed targeted validation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Revised",
+          "definition": "Revised probes undergoing targeted validation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Travel",
+          "values": [
+            618,
+            32,
+            650,
+            79,
+            79
+          ]
+        }
+      ]
+    }
+  ],
   "hagrid": [
     {
       "key": "attributed-qa",

@@ -1,78 +1,115 @@
-// HABIT-Bench: the published Macro column is accuracy across four domains.
-// Memory methods are harnesses. Exclude pooled method averages.
-// The appendix adds smaller Qwen3 models under the earlier reader protocol.
-// Rows are static paper results and will not refresh with later model releases.
+// HABIT-Bench publishes one Macro column per reader. The memory methods are harnesses.
+// Table 4 reports domain accuracies only. Its controls belong in the separate paper tables.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { num } from '../lib/html.ts';
-import { grid, checked } from '../lib/boards/arxiv-span-tables.ts';
-import { flatPaperTables } from '../lib/boards/arxiv-span-tables.ts';
-const FEED = "https://arxiv.org/html/2610.24520";
-const board: Leaderboard = {
- benchmark: "habit-bench", static: 'paper',
- parts: {
-   food: { name: 'Food', group: 'Domain' },
-   finance: { name: 'Finance', group: 'Domain' },
-   software: { name: 'Software', group: 'Domain' },
-   travel: { name: 'Travel', group: 'Domain' },
- },
- url: "https://arxiv.org/html/2610.24520",
- feed: FEED,
- terms: "Public author results read with the Almanac user agent. Attribution and source licensing apply.",
+import { checked, flatPaperTables, grid } from '../lib/boards/arxiv-span-tables.ts';
 
- async fetch(): Promise<LeaderboardRow[]> {
-const ts=flatPaperTables(await fetchText(FEED)).map(grid);const main=ts.find(t=>t[0]?.[1]==='Qwen3-235B-A22B'&&t[1]?.[5]==='Macro');if(!main)throw new Error('HABIT main missing');const rows:LeaderboardRow[]=[];
- for(const r of main.slice(2)){if(num(r[5])===undefined||/avg\./.test(r[0]))continue;for(const c of [1,6])rows.push({model:main[0][c],harness:r[0],score:num(r[c+4])!,metrics:Object.fromEntries(['food','finance','software','travel'].map((k,i)=>[k,num(r[c+i])!]))});}
- const scale=ts.find(t=>t[0]?.join('|')==='Method|4B|8B|14B|32B|235B-A22B');if(!scale)throw new Error('HABIT scale table missing');
- for(const r of scale.slice(1))for(let c=1;c<=4;c++)rows.push({model:'Qwen3-'+scale[0][c],harness:r[0],setting:'earlier reader protocol',score:num(r[c])!});
- const domains = ['food', 'finance', 'software', 'travel'];
- const diagnostics = ts.find(t => t[0]?.[1] === 'Qwen3-8B' && t[1]?.[1] === 'Food');
- for (const r of diagnostics?.slice(2) ?? []) {
-   for (const start of [1, 5]) {
-     const model = diagnostics![0][start];
-     const metrics = Object.fromEntries(domains.map((domain, i) => [domain, num(r[start + i])!]));
-     if (!Object.values(metrics).every(Number.isFinite)) continue;
-     if (!rows.some(row => row.model === model && row.harness === r[0])) {
-       rows.push({ model, harness: r[0], setting: 'paper diagnostic', metrics,
-         score: Object.values(metrics).reduce((a, b) => a + b, 0) / domains.length });
-     }
-   }
- }
- const slices = ts.find(t => t[0]?.[1] === 'F/S temporal');
- const evidence = ts.find(t => t[0]?.includes('Memory tokens'));
- for (const row of rows) {
-   const size = row.model.match(/^Qwen3-(\d+)B/);
-   if (size) row.params = Number(size[1]);
-   const metrics = row.metrics ??= {};
-   if (row.model === 'Qwen3-32B') {
-     const r = evidence?.find(r => r[0] === row.harness && num(r[1]) === row.score);
-     if (r) evidence![0].slice(2).forEach((key, i) => {
-       const value = num(r[i + 2]);
-       if (value !== undefined) metrics[key] = value;
-     });
-   }
-   if (row.model !== 'Qwen3-8B') continue;
-   const slice = slices?.find(r => r[0] === row.harness);
-   if (slice) slices![0].slice(1).forEach((key, i) => {
-     const value = num(slice[i + 1]);
-     if (value !== undefined) {
-       metrics[key] = value;
-       board.parts![key] = { name: key, group: 'Capability slice' };
-     }
-   });
-   for (const t of ts.filter(t => t[0]?.join('|') === 'Method|Food|Finance|Software|Travel')) {
-     const r = t.find(r => r[0] === row.harness);
-     if (r) domains.forEach((key, i) => {
-       const values = r[i + 1]?.match(/[\d.]+/g)?.map(Number);
-       if (values?.length === 3) {
-         metrics['userMacro:' + key] = values[0];
-         metrics['userMacro:' + key + ':low'] = values[1];
-         metrics['userMacro:' + key + ':high'] = values[2];
-       }
-     });
-   }
- }
- return checked(rows,60);
- },
+const FEED = 'https://arxiv.org/html/2610.24520';
+const domains = ['Food', 'Finance', 'Software', 'Travel'];
+const slices = ['F/S temporal', 'F/S provenance', 'F/S reference', 'Travel induction', 'Travel exception'];
+const evidence = ['ER †', 'Hit@5', 'NDCG@5', 'MRR@5', 'CG@5', 'Joint A+E', 'Memory tokens'];
+const methods = ['Full Memory', 'A-MEM', 'Mem0', 'MemOS', 'MemRL', 'LightMem', 'SeCom', 'Letta', 'MIRIX'];
+const retrieval = ['Recency-5', 'Recency-10', 'BM25', 'Dense', 'TH-RAG'];
+const models = ['Qwen3-235B-A22B', 'GLM-5.3-Flash'];
+const sizes = [4, 8, 14, 32];
+const groups = ['Controls', 'Retrieval baselines', 'Memory methods', 'Multi-store memory', 'Source-attributed top-five memory methods'];
+const averages = ['Retr. avg.', 'Mem. avg.', 'Multi. avg.', 'All avg.'];
+
+function percent(cell: string): number {
+  if (!/^\d+(?:\.\d+)?$/.test(cell) || Number(cell) > 100) throw new Error('Check HABIT-Bench percentage');
+  return Number(cell);
+}
+
+function table(tables: string[][][], headers: string[][], expected: string[], number: number) {
+  const matches = tables.filter(t => headers.every((h, i) => t[i]?.join('|') === h.join('|')) &&
+    (number !== 10 || t.some(r => r[0] === 'Full Memory')));
+  if (matches.length !== 1) throw new Error('Check HABIT-Bench header in Table ' + number);
+  const rows = new Map<string, string[]>();
+  for (const r of matches[0].slice(headers.length)) {
+    const method = r[0];
+    if (r.length !== headers[0].length) throw new Error('Check HABIT-Bench columns in Table ' + number);
+    if (groups.includes(method) && r.every(cell => cell === method)) continue;
+    if ((number === 3 || number === 10) && averages.includes(method)) continue;
+    if (!expected.includes(method) || rows.has(method)) throw new Error('Check HABIT-Bench method in Table ' + number);
+    rows.set(method, r.slice(1));
+  }
+  if (rows.size !== expected.length) throw new Error('Check HABIT-Bench missing methods in Table ' + number);
+  return rows;
+}
+
+const board: Leaderboard = {
+  benchmark: 'habit-bench',
+  static: 'paper',
+  parts: Object.fromEntries([
+    ...domains.map(name => [name.toLowerCase(), { name, group: 'Domain' }]),
+    ...slices.map(name => [name, { name, group: 'Capability slice' }]),
+  ]),
+  url: FEED,
+  feed: FEED,
+  terms: 'Public author results read with the Almanac user agent. Attribution and source licensing apply.',
+
+  async fetch(): Promise<LeaderboardRow[]> {
+    const tables = flatPaperTables(await fetchText(FEED)).map(grid);
+    const main = table(tables, [
+      ['Method', ...models.flatMap(model => Array<string>(5).fill(model))],
+      ['Method', ...domains, 'Macro', ...domains, 'Macro'],
+    ], ['No Memory', ...methods, ...retrieval], 3);
+    const scale = table(tables, [['Method', ...sizes.map(n => n + 'B'), '235B-A22B']], methods, 12);
+    const capabilities = table(tables, [['Method', ...slices]], methods, 9);
+    const intervals = table(tables, [['Method', ...domains]],
+      [...methods, 'Recency-5', 'Recency-10', 'BM25 RAG', 'Dense RAG', 'Temporal Hybrid RAG'], 10);
+    const attributed = table(tables, [['Method', 'Macro Acc.', ...evidence]],
+      methods.filter(m => m !== 'LightMem' && m !== 'MIRIX'), 13);
+
+    const rows: LeaderboardRow[] = [];
+    for (const [harness, cells] of main) {
+      for (const [i, model] of models.entries()) {
+        const metrics = Object.fromEntries(domains.map((name, j) => [name.toLowerCase(), percent(cells[5 * i + j])]));
+        const row: LeaderboardRow = { model, harness, score: percent(cells[5 * i + 4]), metrics };
+        if (i === 0) row.params = 235;
+        rows.push(row);
+      }
+    }
+
+    // Table 12 repeats the revised 235B results. Only its four smaller readers use the earlier protocol.
+    for (const [harness, cells] of scale) {
+      if (percent(cells[4]) !== percent(main.get(harness)![4])) throw new Error('HABIT-Bench Tables 3 and 12 disagree');
+      for (const [i, size] of sizes.entries()) {
+        const score = percent(cells[i]);
+        const metrics: Record<string, number> = {};
+        if (size === 8) {
+          const values = capabilities.get(harness)!;
+          slices.forEach((name, j) => { metrics[name] = percent(values[j]); });
+          intervals.get(harness)!.forEach((cell, j) => {
+            const parsed = cell.match(/^([\d.]+) \[([\d.]+), ([\d.]+)\]$/);
+            if (!parsed) throw new Error('Check HABIT-Bench user interval');
+            const [mean, low, high] = parsed.slice(1).map(percent);
+            if (low > mean || mean > high) throw new Error('Check HABIT-Bench interval bounds');
+            const key = 'userMacro:' + domains[j].toLowerCase();
+            metrics[key] = mean;
+            metrics[key + ':low'] = low;
+            metrics[key + ':high'] = high;
+          });
+        }
+        const detail = size === 32 && attributed.get(harness);
+        if (detail) {
+          if (percent(detail[0]) !== score) throw new Error('HABIT-Bench Tables 12 and 13 disagree');
+          evidence.forEach((name, j) => {
+            const cell = detail[j + 1];
+            if (harness === 'Full Memory' && j >= 1 && j <= 4) {
+              if (cell !== '—') throw new Error('Check HABIT-Bench Full Memory retrieval measures');
+            } else if (name === 'Memory tokens') {
+              if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(cell)) throw new Error('Check HABIT-Bench token count');
+              metrics[name] = Number(cell.replaceAll(',', ''));
+              if (!Number.isFinite(metrics[name])) throw new Error('Invalid HABIT-Bench token count');
+            } else metrics[name] = percent(cell);
+          });
+        }
+        rows.push({ model: 'Qwen3-' + size + 'B', harness, setting: 'earlier reader protocol', score, params: size, metrics });
+      }
+    }
+    return checked(rows, 66);
+  },
 };
+
 export default board;
