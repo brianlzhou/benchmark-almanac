@@ -120,9 +120,10 @@ const chartNum = (v: number, unit?: string) => {
 const openIssues = unresolved(issues).length;
 // What the official board says about each entry, beyond its score. A column shows only when some entry has it.
 const infoRows = s.shownSource === 'leaderboard' ? s.shown : [];
-const runOf = (x: Score) => x.info?.run ?? (!x.model ? (x.date ?? undefined) : undefined);
+const runOf = (x: Score) => x.info?.run ?? (!x.model && !x.info?.reportedRelease ? (x.date ?? undefined) : undefined);
 const hasBy = infoRows.some((x) => x.info?.submitter);
 const hasAgentBy = infoRows.some((x) => x.info?.agentOrg);
+const hasReportedRelease = infoRows.some((x) => x.info?.reportedRelease);
 const hasRun = infoRows.some((x) => x.info?.run);
 const hasLink = infoRows.some((x) => x.info?.link);
 const verifiedMeans = LEADERBOARDS[b.id]?.verified;
@@ -1084,7 +1085,7 @@ const cite = {
                 <div class={`ent-${v.key}`}>
                   <table class="t" data-sort>
                     <thead>
-                      <tr><th>#</th><th>{v.what === 'entries' ? 'Entry' : 'Model'}</th><th class="r" title={pmShort ? intervalWords : undefined}>Score{pmShort && <span class="muted pm-h"> {pmShort}</span>}</th><th>Setting</th>{hasBy && <th>Submitted by</th>}{hasAgentBy && <th>Agent by</th>}<th>{hasRun ? 'Released' : 'Date'}</th>{hasRun && <th>Run on</th>}{hasLink && <th>Link</th>}<th>Source</th></tr>
+                      <tr><th>#</th><th>{v.what === 'entries' ? 'Entry' : 'Model'}</th><th class="r" title={pmShort ? intervalWords : undefined}>Score{pmShort && <span class="muted pm-h"> {pmShort}</span>}</th><th>Setting</th>{hasBy && <th>Submitted by</th>}{hasAgentBy && <th>Agent by</th>}<th>{hasReportedRelease ? 'Catalog release' : hasRun ? 'Released' : 'Date'}</th>{hasReportedRelease && <th>Release per board</th>}{hasRun && <th>Run on</th>}{hasLink && <th>Link</th>}<th>Source</th></tr>
                     </thead>
                     <tbody>
                       {v.scores.map((x, i) => (
@@ -1112,7 +1113,8 @@ const cite = {
                           </td>
                           {hasBy && <td class="muted">{x.info?.submitter ?? ''}</td>}
                           {hasAgentBy && <td class="muted">{x.info?.agentOrg ?? ''}</td>}
-                          <td class="muted num nowrap">{hasRun && !x.model ? '' : monthYear(x.date)}</td>
+                          <td class="muted num nowrap">{(hasRun || hasReportedRelease) && !x.model ? '' : hasReportedRelease ? x.date : monthYear(x.date)}</td>
+                          {hasReportedRelease && <td class="muted num nowrap">{x.info?.reportedRelease ?? ''}</td>}
                           {hasRun && <td class="muted num nowrap">{monthYear(runOf(x))}</td>}
                           {hasLink && <td class="muted">{x.info?.link && <a href={x.info.link}>{hostname(x.info.link)}</a>}</td>}
                           <td class="muted">{sourceLabel(x)}</td>

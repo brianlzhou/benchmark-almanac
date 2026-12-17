@@ -299,8 +299,8 @@ export function observedProductDate(
 ): { date: string | null; approx: boolean } {
   if (row.productRunDate) return { date: row.productRunDate, approx: false };
   if (row.info?.run) return { date: row.info.run, approx: false };
-  // For unlisted entries, row.date comes directly from the leaderboard, not from a model's release date
-  if (!row.model && row.date) return { date: row.date, approx: false };
+  // A named entry can carry a release date even before its model joins the catalog.
+  if (!row.model && row.date && !row.info?.reportedRelease) return { date: row.date, approx: false };
   if (board?.retrieved) return { date: board.retrieved, approx: true };
   return { date: null, approx: true };
 }

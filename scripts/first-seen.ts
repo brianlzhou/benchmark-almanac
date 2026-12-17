@@ -31,7 +31,7 @@ import { ROWS_DIR, STORE_FILE, readScores, readScoresAt } from './lib/scores.ts'
 type BoardRow = [string, string, string | null, string | null, ...unknown[]];
 interface Source { url?: string; feed?: string; published?: string }
 type BoardAliases = Record<string, Record<string, string>>;
-interface Info { open?: boolean; source?: string; link?: string; submitter?: string; agentOrg?: string; models?: string[]; run?: string }
+interface Info { open?: boolean; source?: string; link?: string; submitter?: string; agentOrg?: string; models?: string[]; run?: string; reportedRelease?: string }
 interface Scores {
   boards: Record<string, Source & { sources?: Record<string, Source> }>;
   rows: BoardRow[];
@@ -75,8 +75,8 @@ function keysOf(s: Scores) {
     const info = (r[9] as Info | undefined) ?? {};
     if (info.source && s.boards[r[0]]?.sources?.[info.source]?.published) return;
     const k = rowKey(r[0], entry, r[2], r[3]);
-    // Duplicate keys have no unique predecessor. The unlisted row stores the run date in its date column.
-    const facts = entry.startsWith('~') ? { ...info, run: r[5] as string | undefined } : info;
+    // Duplicate keys have no unique predecessor. An unlisted date may be the model release if the publisher says so.
+    const facts = entry.startsWith('~') && !info.reportedRelease ? { ...info, run: r[5] as string | undefined } : info;
     if (r[0] === 'anpi-v3' || r[0] === 'robomme' || r[0] === 'dutch-model-benchmark' || correctedBoards.has(r[0])) annotated.set(k, r);
     if (k === researchKey) researchRows.push(r);
     if (r[0] === 'webdev-arena') webDevRows.push(r);
@@ -276,7 +276,8 @@ const researchName = 'Deep Research(Pro)';
 const researchKey = rowKey(research, '~' + researchName, '网页', null);
 const maze = 'maze-bench', legacyMaze = 'maze-bench-1-0', zero = 'zerobench';
 const agri = 'agrieval-harbin';
-const correctedBoards = new Set([...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri]);
+const plotly = 'dataanalyticsbench-plotly';
+const correctedBoards = new Set([plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri]);
 
 // The AgriEval paper names the API products without dates. Moving the original
 // scores to those names must not date them as new posts when pinning revision 1.
@@ -414,7 +415,25 @@ function previewCostChange(prev: Snapshot, cur: Snapshot, moved: Map<string, str
   if (isDeepStrictEqual(after, adjusted)) moved.set(key, old);
 }
 
+// The model column names Flash. A board-specific alias previously sent that
+// entry to the August preview. Only carry the original publication for this row.
+function plotlyFlashMove(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const page = 'https://plotly.com/blog/introducing-dataanalyticsbench/';
+  const source = cur.boards[plotly];
+  if (source?.url !== page || source.feed !== page + ' (server-rendered results table)' || !sameSource(prev.boards[plotly], source)) return;
+  const old = rowKey(plotly, 'tencent-hy4-preview', null, null);
+  const key = rowKey(plotly, 'tencent-hy4-flash', null, null);
+  if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key) || !prev.entries.get(old) || !cur.entries.get(key)) return;
+  const a = prev.annotated.get(old), b = cur.annotated.get(key);
+  const metrics = { accuracyPercent: 90.698, costPerRun: 0.13, tokensExam: 15200000, medianSeconds: 29, meanSeconds: 44, totalMinutes: 33 };
+  if (a && b && a[5] === prev.released.get(a[1]) && b[5] === cur.released.get(b[1]) &&
+      isDeepStrictEqual(a.slice(4), [39, '2026-08-28', 0.13, null, metrics, { run: '2026-11-16' }]) &&
+      isDeepStrictEqual(b.slice(4), [39, '2026-11-15', 0.13, null, { ...metrics, medianQuestionCost: 0.002 },
+        { reportedRelease: '2026-11-16', open: true }])) moved.set(key, old);
+}
+
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  plotlyFlashMove(prev, cur, moved, candidates);
   agriMoves(prev, cur, moved, candidates);
   previewCostChange(prev, cur, moved, candidates);
   publisherMoves(prev, cur, moved);
@@ -634,7 +653,7 @@ function rematches(prev: Snapshot, cur: Snapshot) {
     const a = prev.boards[board], b = cur.boards[board];
     if (!before || !sameSource(a, b) || before.source !== after.source) continue;
     if (before.source && !sameSource(a.sources?.[before.source], b.sources?.[before.source])) continue;
-    if ((before.run ?? null) !== (after.run ?? null) || before.link !== after.link ||
+    if ((before.run ?? null) !== (after.run ?? null) || before.reportedRelease !== after.reportedRelease || before.link !== after.link ||
         before.submitter !== after.submitter || before.agentOrg !== after.agentOrg) continue;
     if (before.models?.includes(entry)) {
       if (hit.setting || prior?.setting || !sameBlend(prev, cur, old, key)) continue;

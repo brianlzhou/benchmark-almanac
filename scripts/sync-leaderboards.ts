@@ -52,6 +52,8 @@ interface Info {
   models?: string[];
   /** The board's own date for the run, when the row's date column holds the model's release instead. */
   run?: string;
+  /** The board's release date for the model, distinct from the date of the run. */
+  reportedRelease?: string;
   link?: string;
   trials?: number;
   low?: number;
@@ -99,13 +101,19 @@ const finite = (v: unknown, digits = 5) => (typeof v === 'number' && Number.isFi
  */
 function infoOf(r: LeaderboardRow, resolve: ReturnType<typeof makeResolver>, runDiffers: boolean, fixed: boolean): Info | undefined {
   const i: Info = {};
+  if (r.reportedRelease) {
+    const d = r.reportedRelease;
+    if (!FULL_DATE.test(d) || !Number.isFinite(Date.parse(d)) || new Date(d).toISOString().slice(0, 10) !== d)
+      throw new Error('Invalid reported model release for ' + r.model);
+    i.reportedRelease = d;
+  }
   if (clean(r.submitter)) i.submitter = clean(r.submitter);
   if (clean(r.agentOrg)) i.agentOrg = clean(r.agentOrg);
   if (typeof r.verified === 'boolean') i.verified = r.verified;
   const names = [...new Set((r.models ?? []).map(clean).filter((n): n is string => !!n))];
   if (names.length > 1) i.models = names.map((n) => resolve(n, r.date)?.id ?? `~${n}`);
   // a board can print a run date without a day ("2026-10"). info.run holds full dates only, so such a date is left out
-  if (runDiffers && r.date && FULL_DATE.test(r.date)) i.run = r.date;
+  if ((runDiffers || r.reportedRelease) && r.date && FULL_DATE.test(r.date)) i.run = r.date;
   if (r.link && /^https?:\/\/\S+$/.test(r.link.trim())) i.link = r.link.trim();
   if ((finite(r.trials) ?? 0) > 0) i.trials = Math.round(r.trials!);
   // an interval holds the score and has some width: a board's 0 to 0 beside a score of 130, or a low equal to its
@@ -210,7 +218,7 @@ function rematchBoard(board: Leaderboard) {
       continue;
     }
     const [, , setting, harness, score, date, cost, tokens, metrics, info] = o;
-    const i: Info = { ...(info ?? {}), ...(date && FULL_DATE.test(date) ? { run: date } : {}) };
+    const i: Info = { ...(info ?? {}), ...(date && !info?.reportedRelease && FULL_DATE.test(date) ? { run: date } : {}) };
     if (i.models?.includes('~' + o[1])) {
       const alias = boardAliases[board.benchmark]?.[o[1]];
       const identity = alias && released.has(alias) ? { id: alias } : exact?.(o[1]);
@@ -367,18 +375,18 @@ for (const f of files) {
       const fixed = board.static === 'paper' && !board.sources;
       const { score, metrics, cost } = scoreValues(r, fixed, board.exactMetrics);
       const tokens = typeof r.tokens === 'number' && r.tokens > 0 ? Math.round(r.tokens) : null;
-      const hit = resolve(r.model, r.date);
+      const hit = resolve(r.model, r.date ?? r.reportedRelease);
       // a matched row's date column holds the model's release, so the board's own date goes in info.run
       const info = infoOf(r, resolve, !!hit, fixed);
       const extra: [(Metrics | null)?, Info?] = info ? [Object.keys(metrics).length ? metrics : null, info] : Object.keys(metrics).length ? [metrics] : [];
       if (!hit) {
         unmatched.add(r.model);
         const name = r.model.replace(/\s+/g, ' ').trim();
-        if (name) others.push([board.benchmark, name, r.setting ?? null, r.harness ?? null, score, r.date ?? null, cost, tokens, ...extra]);
+        if (name) others.push([board.benchmark, name, r.setting ?? null, r.harness ?? null, score, r.date ?? r.reportedRelease ?? null, cost, tokens, ...extra]);
         continue;
       }
       // place the score at the model's release, like Epoch, so charts over time line up
-      const date = released.get(hit.id) ?? r.date ?? null;
+      const date = released.get(hit.id) ?? r.reportedRelease ?? r.date ?? null;
       rows.push([board.benchmark, hit.id, settingOf(r.setting, hit), r.harness ?? null, score, date, cost, tokens, ...extra]);
     }
     const previous = previousRows(board.benchmark);
