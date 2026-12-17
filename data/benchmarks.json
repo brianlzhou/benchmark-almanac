@@ -123220,22 +123220,26 @@
     "format": "short-answer",
     "description": "Systems extract directly readable values from PDFs into flattened JSON schemas. Scored by extraction accuracy against the verified reference values.",
     "org": "Datalab",
-    "released": "2026-12",
+    "released": "2026-12-04",
     "links": {
       "dataset": "https://huggingface.co/datasets/datalab-to/extractbenchpro-flat",
-      "repo": "https://github.com/datalab-to/omni_extract_bench"
+      "repo": "https://github.com/datalab-to/omni_extract_bench",
+      "leaderboard": "https://huggingface.co/datasets/datalab-to/extractbenchpro-flat#results"
     },
     "access": "public",
-    "note": "Datalab replaced derived fields with the source values needed to compute them across the same 100 documents.",
+    "note": "Datalab flattened the schemas for 100 synthetic documents with 2,622 pages. Systems extract the printed values instead of computing derived fields. The separate table preserves the December 4 runs.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/datasets/datalab-to/extractbenchpro-flat",
       "https://huggingface.co/datasets/datalab-to/extractbenchpro-flat/raw/main/README.md",
-      "https://huggingface.co/api/datasets/datalab-to/extractbenchpro-flat/commits/main"
+      "https://huggingface.co/api/datasets/datalab-to/extractbenchpro-flat/commits/main",
+      "https://github.com/datalab-to/omni_extract_bench#extractbenchpro-flat",
+      "https://huggingface.co/datasets/datalab-to/extractbenchpro-flat/blob/f27ec3b3c5dbc2a6cda41cc8554fe3676636e0c7/README.md"
     ],
-    "added": "2026-12-07"
+    "added": "2026-12-07",
+    "metric": "Field matching accuracy"
   },
   {
     "id": "extremedrive",
@@ -252042,6 +252046,45 @@
       "https://openreview.net/forum?id=Z091XLyVkJ"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "omni-extract-bench",
+    "name": "OmniExtractBench",
+    "aliases": [
+      "Omni Extract Bench"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Systems fill a JSON schema from a PDF. Datalab checks each field against the reference, including values in repeated rows. The test covers 620 documents with 20,001 pages.",
+    "org": "Datalab",
+    "released": "2026-09-16",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/datalab-to/omni_extract_bench",
+      "repo": "https://github.com/datalab-to/omni_extract_bench",
+      "site": "https://www.datalab.to/blog/omni-extract-bench",
+      "leaderboard": "https://huggingface.co/datasets/datalab-to/omni_extract_bench#results"
+    },
+    "access": "public",
+    "note": "Version 1.1 revises 22 documents. Datalab and GPT-6.2 Sol ran on all 620 again. Other systems retained results for unchanged documents, except for eight interrupted Opus runs. The earlier tables keep the September and December 4 results separate.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Field matching accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.datalab.to/blog/omni-extract-bench",
+      "https://github.com/datalab-to/omni_extract_bench#omniextractbench",
+      "https://huggingface.co/datasets/datalab-to/omni_extract_bench#results",
+      "https://huggingface.co/datasets/datalab-to/omni_extract_bench/blob/b764e56614a517362dfaddaa92bf7368d206a3ce/README.md",
+      "https://huggingface.co/datasets/datalab-to/omni_extract_bench/blob/29062152286b2f376dc41aae5da2b60d60295eb7/assets/charts.svg",
+      "https://huggingface.co/datasets/datalab-to/omni_extract_bench/blob/390a817f7ec9e5d175d5236c8559e2ea0b2b71a6/assets/charts.svg",
+      "https://huggingface.co/datasets/Extend-AI/LongArray-Extract",
+      "https://github.com/run-llama/ExtractBench",
+      "https://www.micro1.ai/benchmark/long-extraction"
+    ],
+    "added": "2026-12-17"
   },
   {
     "id": "omni-interactscope",

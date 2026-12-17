@@ -459620,6 +459620,227 @@
       ]
     }
   ],
+  "extractbench-pro-flat": [
+    {
+      "key": "december-4",
+      "title": "December 4 · Ten systems before the update",
+      "source": "https://huggingface.co/datasets/datalab-to/extractbenchpro-flat/blob/0dfea7bb21eadfe0bb465249bbca3ad0f7d3bd9d/README.md#results",
+      "locator": "Datalab, Results table, December 4, 2026.",
+      "retrieved": "2026-12-17",
+      "condition": "The systems had 30 minutes per document and returned citations. This table covers 100 synthetic documents with flattened schemas.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of field addresses where the system supplied the correct value.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Misread",
+          "definition": "The address matches, but the value differs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Unfound",
+          "definition": "The system missed a reference address.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Fabricated",
+          "definition": "The system supplied a field in the schema that the reference omitted.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Invented item",
+          "definition": "The system added an array item without a matching reference item.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Invented field",
+          "definition": "The system returned a field outside the schema.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of documents the system answered.",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Price per 1,000 pages",
+          "definition": "US dollars per 1,000 answered pages. Datalab applies a 25% data-sharing discount.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "List price per 1,000 pages",
+          "definition": "Datalab also reports its price without the discount.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Extend Operator (parse 2.5.0)",
+          "values": [
+            90.2,
+            2.3,
+            7.15,
+            0.13,
+            0.22,
+            0,
+            95,
+            76.76,
+            null
+          ]
+        },
+        {
+          "label": "Datalab Lumen Extract accurate",
+          "values": [
+            89.81,
+            4.69,
+            4.89,
+            0.15,
+            0.46,
+            0,
+            100,
+            11.25,
+            15
+          ]
+        },
+        {
+          "label": "LlamaExtract Agentic Plus",
+          "values": [
+            88.58,
+            5.03,
+            6.15,
+            0.06,
+            0.19,
+            0,
+            97,
+            90,
+            null
+          ]
+        },
+        {
+          "label": "Claude Code Sonnet 5.5",
+          "values": [
+            88.56,
+            1.92,
+            9.29,
+            0.08,
+            0.15,
+            0,
+            93,
+            44.46,
+            null
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Datalab Lumen Extract balanced",
+          "values": [
+            85.84,
+            3.84,
+            9.05,
+            0.2,
+            1.06,
+            0.02,
+            100,
+            3.75,
+            5
+          ]
+        },
+        {
+          "label": "LlamaExtract Agentic",
+          "values": [
+            85.24,
+            5.97,
+            8.54,
+            0.08,
+            0.18,
+            0,
+            95,
+            37.5,
+            null
+          ]
+        },
+        {
+          "label": "Reducto Deep Extract v3",
+          "values": [
+            83.45,
+            5.01,
+            9.95,
+            0.13,
+            1.47,
+            0,
+            100,
+            40,
+            null
+          ]
+        },
+        {
+          "label": "Codex GPT-6 Luna (medium)",
+          "values": [
+            76.67,
+            9.08,
+            13.02,
+            0.33,
+            0.89,
+            0.01,
+            98,
+            4.49,
+            null
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Code Haiku 5.5",
+          "values": [
+            67.71,
+            1.75,
+            30.38,
+            0.06,
+            0.1,
+            0,
+            82,
+            17.16,
+            null
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Reducto Extract v4",
+          "values": [
+            56.58,
+            6.93,
+            33.64,
+            0.17,
+            2.67,
+            0,
+            100,
+            20,
+            null
+          ]
+        }
+      ],
+      "note": "Failed documents score zero. Agent prices include sandbox compute. Datalab alone lists two prices."
+    }
+  ],
   "extremeoceanbench": [
     {
       "key": "heat",
@@ -881426,6 +881647,458 @@
           ]
         }
       ]
+    }
+  ],
+  "omni-extract-bench": [
+    {
+      "key": "december-4",
+      "title": "December 4 · Ten systems before the update",
+      "source": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/blob/66a04a5276b1f7e8caa4a623e5e9f54a8a3cf0fd/README.md#results",
+      "locator": "Datalab, Results table, December 4, 2026.",
+      "retrieved": "2026-12-17",
+      "condition": "The systems had 30 minutes per document and returned citations. This table covers 620 documents before the v1.1 changes.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of field addresses where the system supplied the correct value.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Misread",
+          "definition": "The address matches, but the value differs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Unfound",
+          "definition": "The system missed a reference address.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Fabricated",
+          "definition": "The system supplied a field in the schema that the reference omitted.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Invented item",
+          "definition": "The system added an array item without a matching reference item.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Invented field",
+          "definition": "The system returned a field outside the schema.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of documents the system answered.",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Price per 1,000 pages",
+          "definition": "US dollars per 1,000 answered pages. Datalab applies a 25% data-sharing discount.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "List price per 1,000 pages",
+          "definition": "Datalab also reports its price without the discount.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Datalab Lumen Extract accurate",
+          "values": [
+            95.13,
+            2.29,
+            1.27,
+            0.88,
+            0.39,
+            0.03,
+            100,
+            11.25,
+            15
+          ]
+        },
+        {
+          "label": "Datalab Lumen Extract balanced",
+          "values": [
+            94.69,
+            2.38,
+            1.74,
+            0.77,
+            0.36,
+            0.06,
+            100,
+            3.75,
+            5
+          ]
+        },
+        {
+          "label": "Extend Operator (parse 2.5.0)",
+          "values": [
+            94.12,
+            2.78,
+            1.77,
+            0.9,
+            0.42,
+            0,
+            99.7,
+            60,
+            null
+          ]
+        },
+        {
+          "label": "Reducto Deep Extract v3",
+          "values": [
+            94.09,
+            2.88,
+            1.84,
+            0.71,
+            0.48,
+            0,
+            100,
+            40,
+            null
+          ]
+        },
+        {
+          "label": "Claude Code Sonnet 5.5",
+          "values": [
+            93.27,
+            3.1,
+            2.78,
+            0.52,
+            0.33,
+            0,
+            100,
+            4.33,
+            null
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "LlamaExtract Agentic Plus",
+          "values": [
+            92.82,
+            3.07,
+            2.75,
+            0.96,
+            0.41,
+            0,
+            99.2,
+            89.28,
+            null
+          ]
+        },
+        {
+          "label": "LlamaExtract Agentic",
+          "values": [
+            92.26,
+            3.1,
+            3.04,
+            0.9,
+            0.71,
+            0,
+            98.7,
+            37.5,
+            null
+          ]
+        },
+        {
+          "label": "Claude Code Haiku 5.5",
+          "values": [
+            91.69,
+            2.9,
+            4.21,
+            0.57,
+            0.53,
+            0.1,
+            97.7,
+            1.68,
+            null
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Codex GPT-6 Luna (medium)",
+          "values": [
+            90.79,
+            3.62,
+            3.96,
+            0.58,
+            0.87,
+            0.17,
+            99.5,
+            1.12,
+            null
+          ],
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Reducto Extract v4",
+          "values": [
+            75.76,
+            3.23,
+            19.63,
+            0.8,
+            0.58,
+            0,
+            95.8,
+            20,
+            null
+          ]
+        }
+      ],
+      "note": "Failed documents score zero. Agent prices include sandbox compute. Datalab alone lists two prices."
+    },
+    {
+      "key": "september-update",
+      "title": "September 22 · Updated error breakdown",
+      "source": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/blob/390a817f7ec9e5d175d5236c8559e2ea0b2b71a6/assets/decomposition.svg",
+      "locator": "Datalab, error decomposition figure and matching accuracy chart, September 22, 2026.",
+      "retrieved": "2026-12-17",
+      "condition": "Datalab updated the LlamaExtract result to 87.94%. These results cover 620 documents before the December revision.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of field addresses where the system supplied the correct value.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Misread",
+          "definition": "The address matches, but the value differs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Unfound",
+          "definition": "The system missed a reference address.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Fabricated",
+          "definition": "The system supplied a field in the schema that the reference omitted.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Invented item",
+          "definition": "The system added an array item without a matching reference item.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Invented field",
+          "definition": "The system returned a field outside the schema.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "datalab accurate",
+          "values": [
+            93.85,
+            3.1,
+            1.64,
+            0.73,
+            0.69,
+            0
+          ]
+        },
+        {
+          "label": "datalab balanced",
+          "values": [
+            93.48,
+            2.93,
+            2.05,
+            0.77,
+            0.75,
+            0.02
+          ]
+        },
+        {
+          "label": "reducto deep_extract v2",
+          "values": [
+            93.47,
+            3.23,
+            1.59,
+            0.99,
+            0.71,
+            0
+          ]
+        },
+        {
+          "label": "claude opus 5",
+          "values": [
+            90.96,
+            2.33,
+            4.91,
+            1.22,
+            0.58,
+            0
+          ]
+        },
+        {
+          "label": "extend extraction_performance",
+          "values": [
+            90.17,
+            3.23,
+            1.69,
+            0.88,
+            4.01,
+            0
+          ]
+        },
+        {
+          "label": "llamaextract agentic_plus",
+          "values": [
+            87.94,
+            3.85,
+            2.53,
+            5.14,
+            0.54,
+            0
+          ]
+        },
+        {
+          "label": "gemini 3.7-flash",
+          "values": [
+            86.79,
+            2.89,
+            8.1,
+            1.71,
+            0.51,
+            0
+          ]
+        },
+        {
+          "label": "gpt 5.6-sol",
+          "values": [
+            83.85,
+            2.98,
+            11.88,
+            0.63,
+            0.66,
+            0
+          ]
+        },
+        {
+          "label": "mistral ocr 4.1",
+          "values": [
+            76.78,
+            6.11,
+            12.73,
+            1.87,
+            0.88,
+            1.63
+          ]
+        },
+        {
+          "label": "azure-cu gpt-4.1-mini",
+          "values": [
+            61.08,
+            6.15,
+            27.8,
+            1.06,
+            3.28,
+            0.63
+          ]
+        }
+      ],
+      "note": "The accuracy chart supplies the system names and settings. The error table splits each result into six percentages."
+    },
+    {
+      "key": "september-original",
+      "title": "September 16 · Original LlamaExtract result",
+      "source": "https://huggingface.co/datasets/datalab-to/omni_extract_bench/blob/29062152286b2f376dc41aae5da2b60d60295eb7/assets/decomposition.svg",
+      "locator": "Datalab, error decomposition figure and matching accuracy chart, September 16, 2026.",
+      "retrieved": "2026-12-17",
+      "condition": "Datalab first reported 84.93% for LlamaExtract Agentic Plus. Nine other rows stayed the same.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of field addresses where the system supplied the correct value.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Misread",
+          "definition": "The address matches, but the value differs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Unfound",
+          "definition": "The system missed a reference address.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Fabricated",
+          "definition": "The system supplied a field in the schema that the reference omitted.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Invented item",
+          "definition": "The system added an array item without a matching reference item.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Invented field",
+          "definition": "The system returned a field outside the schema.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "llamaextract agentic_plus",
+          "values": [
+            84.93,
+            3.33,
+            2.17,
+            9.03,
+            0.54,
+            0
+          ]
+        }
+      ],
+      "note": "The accuracy chart supplies the system names and settings. The error table splits each result into six percentages."
     }
   ],
   "omniacbench": [
