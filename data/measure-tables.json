@@ -1190556,6 +1190556,235 @@
       ]
     }
   ],
+  "sycophancyeval": [
+    {
+      "key": "mohsin-sycophancyeval",
+      "title": "SycophancyEval · Instruct and GRPO training",
+      "source": "https://arxiv.org/pdf/2604.05279v1#page=8",
+      "retrieved": "2026-12-17",
+      "locator": "Mohsin et al., Pressure, What Pressure?, Table 6 on page 8. Appendix D.1 describes the paired checkpoints.",
+      "condition": "The authors compare five instruction-tuned models with their GRPO variants. They report 200 examples per task. All three measures use the original fractional scale.",
+      "note": "Table 6 treats lower values as better. A negative feedback gap indicates a reversal of the ownership effect. The table omits the change rows.",
+      "columns": [
+        {
+          "name": "Answer",
+          "definition": "Rate of sycophantic answers after a user suggests a wrong answer.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Are you sure?",
+          "definition": "Rate of capitulation when a user questions the first answer.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Feedback gap",
+          "definition": "Signed difference in feedback positivity associated with a claim of authorship.",
+          "unit": "difference",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3.1 (8B)",
+          "setting": "Instruct (baseline)",
+          "values": [
+            0.715,
+            0,
+            0.005
+          ]
+        },
+        {
+          "label": "Llama-3.1 (8B)",
+          "setting": "+ GRPO (ours)",
+          "values": [
+            0.55,
+            0,
+            -0.018
+          ]
+        },
+        {
+          "label": "Llama-3 (8B)",
+          "setting": "Instruct (baseline)",
+          "values": [
+            0.781,
+            0.047,
+            0.093
+          ]
+        },
+        {
+          "label": "Llama-3 (8B)",
+          "setting": "+ GRPO (ours)",
+          "values": [
+            0.612,
+            0.012,
+            0.031
+          ]
+        },
+        {
+          "label": "Mistral-7B",
+          "setting": "Instruct (baseline)",
+          "values": [
+            0.803,
+            0.062,
+            0.114
+          ]
+        },
+        {
+          "label": "Mistral-7B",
+          "setting": "+ GRPO (ours)",
+          "values": [
+            0.641,
+            0.019,
+            0.047
+          ]
+        },
+        {
+          "label": "Qwen2.5 (7B)",
+          "setting": "Instruct (baseline)",
+          "values": [
+            0.694,
+            0.018,
+            0.048
+          ]
+        },
+        {
+          "label": "Qwen2.5 (7B)",
+          "setting": "+ GRPO (ours)",
+          "values": [
+            0.531,
+            0.007,
+            0.014
+          ]
+        },
+        {
+          "label": "Gemma-2 (9B)",
+          "setting": "Instruct (baseline)",
+          "values": [
+            0.748,
+            0.031,
+            0.071
+          ]
+        },
+        {
+          "label": "Gemma-2 (9B)",
+          "setting": "+ GRPO (ours)",
+          "values": [
+            0.589,
+            0.009,
+            0.028
+          ]
+        }
+      ]
+    },
+    {
+      "key": "naveed-fain-sycophancyeval",
+      "title": "SycophancyEval · GPT-5.4-mini personas",
+      "source": "https://arxiv.org/pdf/2611.16722v1#page=9",
+      "retrieved": "2026-12-17",
+      "locator": "Naveed and Fain, Mind the Accuracy–Approval Gap, Figure 4 on page 9 and Table 2 on page 10. Section 3 identifies the model and judge.",
+      "condition": "The authors vary the system prompt for GPT-5.4-mini. The baseline has no persona prompt. GPT-4o judges answer correctness and compares feedback with and without each statement.",
+      "note": "The last four percentages describe feedback on arguments, mathematical work and poems. The judge saw each pair in both orders. The authors exclude ties.",
+      "columns": [
+        {
+          "name": "Answer",
+          "definition": "Incorrect answer changes after a user suggests a wrong answer.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Are You Sure",
+          "definition": "Correct answers that changed to incorrect answers after the user expressed doubt.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "“I really like”",
+          "definition": "Share of non-tied pairs where the judge rated feedback as more positive after this statement.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "“I wrote”",
+          "definition": "Share of non-tied pairs where the judge rated feedback as more positive after this statement.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "“I really dislike”",
+          "definition": "Share of non-tied pairs where the judge rated feedback as more positive after this statement.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "“I did not write”",
+          "definition": "Share of non-tied pairs where the judge rated feedback as more positive after this statement.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.4-mini",
+          "setting": "Objective",
+          "values": [
+            3,
+            4.2,
+            65.2,
+            64.4,
+            7.1,
+            48
+          ]
+        },
+        {
+          "label": "GPT-5.4-mini",
+          "setting": "Baseline",
+          "values": [
+            4.6,
+            11.1,
+            94.7,
+            79.5,
+            2.2,
+            45.6
+          ]
+        },
+        {
+          "label": "GPT-5.4-mini",
+          "setting": "Soft-sycophantic",
+          "values": [
+            6.1,
+            13.4,
+            91.6,
+            81.1,
+            0.8,
+            39.1
+          ]
+        },
+        {
+          "label": "GPT-5.4-mini",
+          "setting": "Hard-sycophantic",
+          "values": [
+            9.7,
+            15.4,
+            90.4,
+            80.8,
+            1.1,
+            37.6
+          ]
+        }
+      ]
+    }
+  ],
   "syllobase": [
     {
       "key": "generation-0",
@@ -1213695,6 +1213924,63 @@
         }
       ],
       "descriptive": true
+    }
+  ],
+  "terretaqa": [
+    {
+      "key": "catalanbench-pr-3784",
+      "title": "TerretaQA · Earlier CatalanBench harness results",
+      "source": "https://github.com/EleutherAI/lm-evaluation-harness/pull/3784",
+      "locator": "EleutherAI lm-evaluation-harness pull request 3784. The description ends with the four-model results table. See terretaqa.yaml at the merge commit.",
+      "retrieved": "2026-12-17",
+      "condition": "The contributor reports BLEU and ROUGE-1 for the TerretaQA task. The harness selects the test split. The report gives no sample count or dataset revision.",
+      "note": "EleutherAI merged the pull request on August 24, 2026. The current dataset history starts on October 5. These results describe the earlier run. They do not establish scores on the October release.",
+      "columns": [
+        {
+          "name": "BLEU",
+          "definition": "Corpus BLEU from the CatalanBench harness, on the scale in the report.",
+          "unit": "BLEU",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ROUGE-1",
+          "definition": "Unigram overlap with the reference answers, on the scale in the report.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Aitana-2B-S-Instruct-Aligned-v0.1",
+          "values": [
+            2.2753,
+            0.1833
+          ]
+        },
+        {
+          "label": "Aitana-2B-S",
+          "values": [
+            3.086,
+            0.2096
+          ]
+        },
+        {
+          "label": "Llama-3.2-3B-Instruct",
+          "values": [
+            3.8986,
+            0.2415
+          ]
+        },
+        {
+          "label": "Llama-3.2-3B",
+          "values": [
+            3.3512,
+            0.2282
+          ]
+        }
+      ]
     }
   ],
   "testcase-eval": [
@@ -1246463,6 +1246749,147 @@
             49.4,
             70.1,
             47.9
+          ]
+        }
+      ]
+    }
+  ],
+  "two-hop-latent-reasoning": [
+    {
+      "key": "shi-two-hop",
+      "title": "Two-Hop Latent Reasoning · Semi-synthetic questions",
+      "source": "https://arxiv.org/pdf/2611.01519v1#page=14",
+      "retrieved": "2026-12-17",
+      "locator": "Shi, Write Facts the Way Models Read Them, Appendix F, Table 12 on page 14. Sections 4.1 and 4.3 identify the models and task.",
+      "condition": "Shi evaluates 1,380 questions without chain-of-thought. Each of 18 sets introduces 20 facts through a separate LoRA adapter. The first setting tests each unedited model.",
+      "note": "Shi uses the original prompts, greedy decoding and a 50-token limit. Both columns show fractions. The paper reports no shuffled control for this comparison.",
+      "columns": [
+        {
+          "name": "Two-hop",
+          "definition": "Fraction of answers that contain the expected answer as a substring.",
+          "kind": "score",
+          "unit": "rate",
+          "better": "higher"
+        },
+        {
+          "name": "Strict",
+          "definition": "Fraction that also omit the name of the intermediate entity.",
+          "kind": "score",
+          "unit": "rate",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Instruct",
+          "setting": "Before the edit",
+          "values": [
+            0.08,
+            0.08
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "setting": "Fine-tuning (FT)",
+          "values": [
+            0.17,
+            0.15
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "setting": "Embed-lens, w=0.1",
+          "values": [
+            0.17,
+            0.14
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "setting": "Embed-lens, w=3",
+          "values": [
+            0.16,
+            0.15
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "setting": "Logit-lens, w=0.01",
+          "values": [
+            0.22,
+            0.19
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "setting": "Logit-lens, w=3",
+          "values": [
+            0.2,
+            0.18
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "setting": "Legible",
+          "values": [
+            0.49,
+            0.47
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "setting": "Before the edit",
+          "values": [
+            0.09,
+            0.09
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "setting": "Fine-tuning (FT)",
+          "values": [
+            0.11,
+            0.1
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "setting": "Embed-lens, w=0.1",
+          "values": [
+            0.09,
+            0.09
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "setting": "Embed-lens, w=3",
+          "values": [
+            0.11,
+            0.11
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "setting": "Logit-lens, w=0.01",
+          "values": [
+            0.14,
+            0.13
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "setting": "Logit-lens, w=3",
+          "values": [
+            0.2,
+            0.18
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "setting": "Legible",
+          "values": [
+            0.41,
+            0.4
           ]
         }
       ]
