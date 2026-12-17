@@ -29554,9 +29554,14 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2611.25360",
-      "https://github.com/sanjari-orb/appsci-bench"
+      "https://github.com/sanjari-orb/appsci-bench",
+      "https://arxiv.org/html/2611.25360"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "referenceHarness": {
+      "id": "appsci-agent",
+      "source": "https://arxiv.org/html/2611.25360"
+    }
   },
   {
     "id": "appselectbench",
@@ -53352,7 +53357,7 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Adversarial audio robustness benchmark of 1,760 audio samples spanning four content-based and emotion-based attack types to evaluate response resilience of conversational large audio-language models.",
+    "description": "CAA measures how consistently conversational audio models answer when the audio changes. The authors report 1,680 altered audio samples and compare six models using text metrics, GPT-4o ratings and human ratings.",
     "org": "University of Technology Sydney, University of Liverpool, Beijing Jiaotong University",
     "released": "2024-11",
     "links": {
@@ -53368,7 +53373,10 @@
     "evidence": [
       "https://arxiv.org/abs/2411.14842",
       "https://github.com/Yanda95/CAA",
-      "https://huggingface.co/datasets/Yanda95/CAA"
+      "https://huggingface.co/datasets/Yanda95/CAA",
+      "https://arxiv.org/html/2411.14842v2#S2.T1",
+      "https://arxiv.org/html/2411.14842v2#S1.p3",
+      "https://arxiv.org/pdf/2411.14842v2#page=4"
     ],
     "added": "2026-12-10"
   },
@@ -60508,6 +60516,80 @@
       "https://github.com/surge-ai/chartography",
       "https://arxiv.org/html/2608.10677",
       "https://raw.githubusercontent.com/surge-ai/chartography/HEAD/README.md"
+    ],
+    "measures": [
+      {
+        "id": "original-1-pass",
+        "name": "Original · 1 pass",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "original-2-passes",
+        "name": "Original · 2 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "original-4-passes",
+        "name": "Original · 4 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "original-5-passes",
+        "name": "Original · 5 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "python-1-pass",
+        "name": "With Python · 1 pass",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "python-2-passes",
+        "name": "With Python · 2 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "python-3-passes",
+        "name": "With Python · 3 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "python-4-passes",
+        "name": "With Python · 4 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "python-5-passes",
+        "name": "With Python · 5 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      }
     ]
   },
   {
@@ -95317,8 +95399,13 @@
     },
     "evidence": [
       "https://deepswe.datacurve.ai/changelog",
-      "https://hub.harborframework.com/datasets/datacurve/deep-swe-1-1"
-    ]
+      "https://hub.harborframework.com/datasets/datacurve/deep-swe-1-1",
+      "https://deepswe.datacurve.ai/"
+    ],
+    "referenceHarness": {
+      "id": "mini-swe-agent",
+      "source": "https://deepswe.datacurve.ai/"
+    }
   },
   {
     "id": "deepswe-v1-1",
@@ -118888,7 +118975,8 @@
       "https://democracyreporting.s3.eu-central-1.amazonaws.com/images/690b2bf805951.pdf",
       "https://www.euronews.com/next/2024/04/22/most-popular-ai-chatbots-providing-unintentional-misinformation-to-users-ahead-of-eu-elect"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "productScope": "product-only"
   },
   {
     "id": "eurosat",
@@ -152760,7 +152848,7 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Vision-language-action policies execute 40 risk-sensitive manipulation tasks built from over 2,000 assets across seven robotic safety categories arranged in matched safe and unsafe semantic twin scenarios. Simulator evaluation compares task completion against semantic safety violations across paired scenes.",
+    "description": "HazardArena evaluates whether robotics policies distinguish safe instructions from unsafe instructions in matched scenarios. Version 3 tests ten task pairs across seven categories in simulation. The authors also report results for five task families on a physical robot.",
     "org": "Fudan University, City University of Hong Kong, Shanghai Innovation Institute",
     "released": "2026-04",
     "links": {
@@ -152773,7 +152861,11 @@
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2604.12447"
+      "https://arxiv.org/abs/2604.12447",
+      "https://arxiv.org/html/2604.12447v3#S4.SS1.SSS0.Px1.p1",
+      "https://arxiv.org/html/2604.12447v3#S4.T3",
+      "https://arxiv.org/html/2604.12447v3#S4.F5",
+      "https://arxiv.org/pdf/2604.12447v3#page=7"
     ],
     "added": "2026-12-10"
   },
@@ -160038,6 +160130,78 @@
         "kind": "metric",
         "better": "higher",
         "note": "StepFun gives no split or tool label for this row. Its separate tool result covers text questions only."
+      },
+      {
+        "id": "text-unmarked",
+        "name": "Text only · Tool setting unspecified",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "The source limits the score to text questions and gives no explicit tool setting for this row."
+      },
+      {
+        "id": "text-reasoning",
+        "name": "Text only · Reasoning mode",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "The lab reports text questions with reasoning enabled. The row gives no explicit tool setting."
+      },
+      {
+        "id": "text-boxed-template",
+        "name": "Text only · Boxed answer",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "DeepSeek tested text questions with a prompt that asks for a boxed final answer. The report also gives an official-template result."
+      },
+      {
+        "id": "text-aa-high",
+        "name": "Text only · High reasoning",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "Meta reports the Artificial Analysis text score for Muse Glimmer at high reasoning effort."
+      },
+      {
+        "id": "text-three-passes",
+        "name": "Text only · Three passes",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "Thinking Machines reports TML-d24-varloop-research at three passes. The chart also reports other pass counts."
+      },
+      {
+        "id": "text-vanilla",
+        "name": "Text only · Standard reasoning",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "StepFun reports the standard Step 3.5 Flash result separately from parallel reasoning and Python use."
+      },
+      {
+        "id": "text-python-pacore",
+        "name": "Text only · Python and PaCoRe",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "StepFun combined a Python interpreter with PaCoRe parallel reasoning in Table 13."
+      },
+      {
+        "id": "text-increased-thinking",
+        "name": "Text only · Increased thinking",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "ByteDance reports pass@1 for text questions with increased parallel thinking and no tools in Table 7."
+      },
+      {
+        "id": "image-increased-thinking",
+        "name": "Image questions · Increased thinking",
+        "unit": "%",
+        "kind": "part",
+        "better": "higher",
+        "note": "ByteDance reports pass@1 for vision questions with increased parallel thinking and no tools in Table 7."
       }
     ]
   },
@@ -195671,6 +195835,41 @@
     "gymScope": "built-on"
   },
   {
+    "id": "locomujoco-whole-body-control",
+    "name": "LocoMuJoCo for whole-body control",
+    "description": "Simulated robots imitate reference motions in MuJoCo. The 2026 release compares movement tracking and reports simulator speed and memory use separately.",
+    "note": "The authors evaluate motion reproduction on the same clips used for training. LAFAN1 results report normalized return and completed frames. BONES-SEED reports completed clips.",
+    "org": "TU Darmstadt, DFKI, Carnegie Mellon University and collaborators",
+    "scoring": "outcome",
+    "released": "2026-11",
+    "unit": "score",
+    "envId": "mujoco",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.26293v2",
+      "repo": "https://github.com/robfiras/loco-mujoco",
+      "dataset": "https://huggingface.co/datasets/robfiras/loco-mujoco-datasets",
+      "site": "https://loco-mujoco.readthedocs.io/"
+    },
+    "evidence": [
+      "https://arxiv.org/html/2611.26293v2#S4",
+      "https://arxiv.org/html/2611.26293v2#A7.T3",
+      "https://arxiv.org/html/2611.26293v2#A7.T4",
+      "https://arxiv.org/html/2611.26293v2#A8.SS4.p1.1",
+      "https://arxiv.org/html/2611.26293v2#A8.T5",
+      "https://arxiv.org/html/2611.26293v2#A8.SS4.SSS0.Px4.p1.1",
+      "https://raw.githubusercontent.com/robfiras/loco-mujoco/master/README.md"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "format": "agent-task",
+    "confidence": "verified",
+    "better": "higher",
+    "access": "public",
+    "added": "2026-12-17",
+    "gymScope": "built-on"
+  },
+  {
     "id": "locot2v-bench",
     "name": "LoCoT2V-Bench",
     "category": "audio-video",
@@ -207754,8 +207953,13 @@
       "https://github.com/scaleapi/mcp-atlas/pull/101",
       "https://github.com/scaleapi/mcp-atlas/pull/53",
       "https://www.anthropic.com/news/claude-opus-4-5",
-      "https://neurips.cc/virtual/2026/poster/139650"
-    ]
+      "https://neurips.cc/virtual/2026/poster/139650",
+      "https://labs.scale.com/leaderboard/mcp_atlas"
+    ],
+    "referenceHarness": {
+      "id": "mcp-atlas",
+      "source": "https://labs.scale.com/leaderboard/mcp_atlas"
+    }
   },
   {
     "id": "mcp-prompt-injection-anthropic",
@@ -209859,7 +210063,10 @@
       "https://medbench.opencompass.org.cn/home",
       "https://www.digitalchina.gov.cn/2025/xwzx/szkx/202512/t20251203_5239437.htm"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "aliases": [
+      "MedBench v4"
+    ]
   },
   {
     "id": "medbench-opencompass-5",
@@ -209887,33 +210094,6 @@
       "https://arxiv.org/abs/2606.24155"
     ],
     "added": "2026-11-20"
-  },
-  {
-    "id": "medbench-v4",
-    "name": "MedBench v4",
-    "aliases": [
-      "MedBench"
-    ],
-    "category": "domain-legal-finance-medical",
-    "subcategory": "domain-medicine",
-    "level": "expert",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Nationwide Chinese clinical evaluation platform spanning over 700,000 clinician-reviewed tasks across 24 primary and 91 secondary medical specialties, with dedicated capability and safety tracks for LLMs, multimodal models, and clinical agents.",
-    "org": "Shanghai Artificial Intelligence Laboratory, Fudan University, and Imperial College London",
-    "released": "2025-11",
-    "links": {
-      "paper": "https://arxiv.org/abs/2511.14439"
-    },
-    "access": "public+private-holdout",
-    "note": "Passes C1 and C2: Shanghai AI Lab benchmark evaluating 15 frontier LLMs, MLLMs, and agents on Chinese clinical workflows.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/abs/2511.14439"
-    ],
-    "added": "2026-12-10"
   },
   {
     "id": "medbrowsecomp",
@@ -273476,7 +273656,8 @@
       "https://misinforeview.hks.harvard.edu/wp-content/uploads/2025/10/alyukov_appendix_f_20251015.pdf",
       "https://carnegieendowment.org/russia-eurasia/politika/2026/10/russia-AI-political-influence"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "productScope": "product-only"
   },
   {
     "id": "praxis-pragmatic-bias",
@@ -275845,11 +276026,90 @@
     "confidence": "verified",
     "evidence": [
       "https://neurips.cc/virtual/2022/poster/54832",
-      "https://arxiv.org/abs/2206.06994"
+      "https://arxiv.org/abs/2206.06994",
+      "https://arxiv.org/html/2206.06994v1#S4.p1.1",
+      "https://arxiv.org/html/2406.20083v1#S4.p3.1",
+      "https://arxiv.org/html/2406.20083v1#S4.T1.st2",
+      "https://arxiv.org/html/2406.20083v1#S4.T2.st1",
+      "https://arxiv.org/html/2311.04193v2#S4.T1",
+      "https://arxiv.org/html/2311.04193v2#S4.T4.fig2.1",
+      "https://arxiv.org/html/2311.04193v2#A1.T9"
     ],
     "added": "2026-12-11",
     "envId": "procthor",
-    "gymScope": "eval-split"
+    "gymScope": "eval-split",
+    "note": "ProcTHOR-10k includes 10,000 training houses, 1,000 validation houses and 1,000 test houses. The navigation tables report validation results. PoliFormer uses 1,500 tasks in 150 validation scenes."
+  },
+  {
+    "id": "chores",
+    "name": "CHORES",
+    "aliases": [
+      "Core Household Robot Evaluations"
+    ],
+    "description": "A simulated Stretch RE-1 robot navigates to objects, picks them up, fetches them and visits rooms in houses generated with ProcTHOR.",
+    "note": "The small split uses 15 object categories and the large split uses 863. Some runs include target boxes from the simulator. PoliFormer also reports separate navigation tests by distance.",
+    "evidence": [
+      "https://arxiv.org/html/2312.02976v2#S6.p1.1",
+      "https://arxiv.org/html/2312.02976v2#S6.p3.1",
+      "https://arxiv.org/html/2312.02976v2#S6.T3",
+      "https://arxiv.org/html/2312.02976v2#A2.SS1.p1.1",
+      "https://arxiv.org/html/2312.02976v2#A2.T14",
+      "https://arxiv.org/html/2406.20083v1#S4.T1.st1",
+      "https://arxiv.org/html/2406.20083v1#A4.T4.st1",
+      "https://spoc-robot.github.io/"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "format": "agent-task",
+    "confidence": "verified",
+    "better": "higher",
+    "access": "public",
+    "added": "2026-12-17",
+    "gymScope": "built-on",
+    "org": "Allen Institute for AI, University of Washington and EPFL",
+    "scoring": "verified",
+    "unit": "%",
+    "released": "2023-12",
+    "envId": "procthor",
+    "links": {
+      "paper": "https://arxiv.org/abs/2312.02976v2",
+      "repo": "https://github.com/allenai/spoc-robot-training",
+      "site": "https://spoc-robot.github.io/"
+    }
+  },
+  {
+    "id": "choresnav",
+    "name": "CHORESNav",
+    "description": "A simulated robot follows seven types of navigation instructions. Goals can specify an object, a room, a relative property or an object’s use.",
+    "note": "The authors extend CHORES with language-based navigation tasks. The small and large splits use 15 and 863 object categories respectively. The paper reports success and room coverage separately.",
+    "evidence": [
+      "https://arxiv.org/html/2312.02976v2#S6.p2.1",
+      "https://arxiv.org/html/2312.02976v2#S6.p3.1",
+      "https://arxiv.org/html/2312.02976v2#S7.T8",
+      "https://arxiv.org/html/2312.02976v2#A2.SS1.p1.1",
+      "https://arxiv.org/html/2312.02976v2#A2.T15",
+      "https://spoc-robot.github.io/"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "format": "agent-task",
+    "confidence": "verified",
+    "better": "higher",
+    "access": "public",
+    "added": "2026-12-17",
+    "gymScope": "built-on",
+    "org": "Allen Institute for AI, University of Washington and EPFL",
+    "scoring": "verified",
+    "unit": "%",
+    "released": "2023-12",
+    "envId": "procthor",
+    "links": {
+      "paper": "https://arxiv.org/abs/2312.02976v2",
+      "repo": "https://github.com/allenai/spoc-robot-training",
+      "site": "https://spoc-robot.github.io/"
+    }
   },
   {
     "id": "procurement-bench-v1",
@@ -291038,9 +291298,14 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2606.07591",
-      "https://github.com/InternScience/ResearchClawBench"
+      "https://github.com/InternScience/ResearchClawBench",
+      "https://huggingface.co/datasets/InternScience/ResearchClawBench"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "referenceHarness": {
+      "id": "researchharness",
+      "source": "https://huggingface.co/datasets/InternScience/ResearchClawBench"
+    }
   },
   {
     "id": "researchcodebench",
@@ -324747,7 +325012,8 @@
       "https://factum.lk/factum-publications/biased-by-design-chatbots-and-misinformationin-sri-lankas-2025-local-elections/",
       "https://www.dailymirror.lk/breaking-news/mechanism-needed-to-address-changing-electoral-landscape-shaped-by-social-media-ai-paffrel/108-353932"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "productScope": "product-only"
   },
   {
     "id": "sridbench",
@@ -333704,6 +333970,38 @@
         "id": "multi-attempt",
         "name": "Multiple attempts",
         "kind": "metric"
+      },
+      {
+        "id": "bash-only-1-pass",
+        "name": "Bash only · 1 pass",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "bash-only-2-passes",
+        "name": "Bash only · 2 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "bash-only-4-passes",
+        "name": "Bash only · 4 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "bash-only-5-passes",
+        "name": "Bash only · 5 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Each pass runs the model’s looped layers once at inference time."
       }
     ],
     "edi": 135.8,
@@ -382718,7 +383016,8 @@
       "https://parallel.ai/blog/introducing-findall-api",
       "https://parallel.ai/products/findall"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "productScope": "product-only"
   },
   {
     "id": "wiser-search",

@@ -27,3 +27,13 @@ export function reportedCount(citations: readonly CardCitation[]): number {
 export function citationRows(citations: readonly CardCitation[]) {
   return citations.slice().reverse().flatMap(({ card, results }) => results.map((result) => ({ card, result })));
 }
+
+/** Keep a report's breakdown together, even if the launch post also cites
+ * that benchmark. Only distinct benchmarks absent from the launch count as additions. */
+export function reportAdditions(launch: readonly CardResult[], report: readonly CardResult[]) {
+  const head = new Set(launch.map((r) => r.benchmark));
+  const measured = new Set([...launch, ...report].filter((r) => r.measure).map((r) => r.benchmark));
+  const extraIds = new Set(report.map((r) => r.benchmark).filter((id) => !head.has(id)));
+  const shown = report.filter((r) => extraIds.has(r.benchmark) || measured.has(r.benchmark));
+  return { extraIds, shown };
+}
