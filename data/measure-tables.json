@@ -726336,6 +726336,748 @@
       "note": "The Hausa row has two lines of results. The table keeps the printed order."
     }
   ],
+  "massive": [
+    {
+      "key": "glide-en-us-intent",
+      "title": "English intent classification with GLiDE-0.4B",
+      "source": "https://huggingface.co/datasets/AlElG/small-model-evaluations/blob/b601f8c20ad8d491a26261fa3be86915355ece56/glide-massive-en-us/summary.json",
+      "locator": "AlElG, summary.json, metrics and run statistics",
+      "retrieved": "2026-12-17",
+      "condition": "AlElG tested 2,974 en-US utterances on December 9, 2026. The model chose one of 60 intents without examples.",
+      "note": "The run measures intent only. The MASSIVE leaderboard also requires correct slot labels across 51 languages. Accuracy and F1 use a 0 to 1 scale.",
+      "columns": [
+        {
+          "name": "Intent accuracy",
+          "definition": "Fraction of utterances with the correct top prediction.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro F1 · 60 intents",
+          "definition": "Mean F1 over all 60 intents, including one with no test labels.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro F1 · 59 intents",
+          "definition": "Mean F1 over intents with at least one test label.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Multiclass Brier score",
+          "definition": "Squared probability error across the 60 classes, on a 0 to 2 scale.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Correct",
+          "definition": "Utterances with the correct prediction.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Total",
+          "definition": "Utterances in the en-US test split.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Intents with test labels",
+          "definition": "Classes present in the reference labels.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Evaluation time",
+          "definition": "Sum of the recorded evaluation durations on an Apple M5 Max.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median input tokens",
+          "definition": "Median input length.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Maximum input tokens",
+          "definition": "Longest input in this run.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "Zero-shot · BF16 · Apple M5 Max · temperature 1.0",
+          "values": [
+            0.8715534633490248,
+            0.8441074100993349,
+            0.8584143153552558,
+            0.19601543335893545,
+            2592,
+            2974,
+            59,
+            239.07429,
+            813.0,
+            868
+          ]
+        }
+      ]
+    },
+    {
+      "key": "glide-en-us-by-intent",
+      "title": "English results for each of 60 intents",
+      "source": "https://huggingface.co/datasets/AlElG/small-model-evaluations/blob/b601f8c20ad8d491a26261fa3be86915355ece56/glide-massive-en-us/summary.json",
+      "locator": "AlElG, summary.json, per_class",
+      "retrieved": "2026-12-17",
+      "condition": "AlElG tested Fastino GLiDE-0.4B on the en-US split without examples. Each row names an intent.",
+      "note": "The test contains no examples of cooking_query. The model predicted it once. The evaluator reports F1 of zero for that class.",
+      "columns": [
+        {
+          "name": "F1",
+          "definition": "F1 for this intent on a 0 to 1 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reference labels",
+          "definition": "Test utterances with this intent.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Predictions",
+          "definition": "Utterances the model assigned to this intent.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "True positives",
+          "definition": "Correct predictions for this intent.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "datetime_query",
+          "values": [
+            0.9204545454545454,
+            88,
+            88,
+            81
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_hue_lightchange",
+          "values": [
+            0.9014084507042254,
+            36,
+            35,
+            32
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "transport_ticket",
+          "values": [
+            0.9210526315789473,
+            35,
+            41,
+            35
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "takeaway_query",
+          "values": [
+            0.9253731343283582,
+            35,
+            32,
+            31
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "qa_stock",
+          "values": [
+            0.8620689655172413,
+            26,
+            32,
+            25
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "general_greet",
+          "values": [
+            0.2857142857142857,
+            1,
+            6,
+            1
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "recommendation_events",
+          "values": [
+            0.8395061728395061,
+            43,
+            38,
+            34
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "music_dislikeness",
+          "values": [
+            0.75,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_wemo_off",
+          "values": [
+            0.972972972972973,
+            18,
+            19,
+            18
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "cooking_recipe",
+          "values": [
+            0.9078014184397163,
+            72,
+            69,
+            64
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "qa_currency",
+          "values": [
+            0.9620253164556962,
+            39,
+            40,
+            38
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "transport_traffic",
+          "values": [
+            0.9090909090909091,
+            15,
+            18,
+            15
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "general_quirky",
+          "values": [
+            0.6073619631901841,
+            169,
+            157,
+            99
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "weather_query",
+          "values": [
+            0.952076677316294,
+            156,
+            157,
+            149
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "audio_volume_up",
+          "values": [
+            0.8333333333333334,
+            13,
+            11,
+            10
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "email_addcontact",
+          "values": [
+            0.7096774193548387,
+            12,
+            19,
+            11
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "takeaway_order",
+          "values": [
+            0.8333333333333334,
+            22,
+            26,
+            20
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "email_querycontact",
+          "values": [
+            0.7272727272727273,
+            26,
+            40,
+            24
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_hue_lightup",
+          "values": [
+            0.8846153846153846,
+            27,
+            25,
+            23
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "recommendation_locations",
+          "values": [
+            0.8285714285714286,
+            31,
+            39,
+            29
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "play_audiobook",
+          "values": [
+            0.6608695652173913,
+            41,
+            74,
+            38
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "lists_createoradd",
+          "values": [
+            0.85,
+            39,
+            41,
+            34
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "news_query",
+          "values": [
+            0.8870292887029289,
+            124,
+            115,
+            106
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "alarm_query",
+          "values": [
+            0.9850746268656716,
+            34,
+            33,
+            33
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_wemo_on",
+          "values": [
+            0.8421052631578947,
+            10,
+            9,
+            8
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "general_joke",
+          "values": [
+            0.972972972972973,
+            19,
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "qa_definition",
+          "values": [
+            0.8909090909090909,
+            57,
+            53,
+            49
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "social_query",
+          "values": [
+            0.88,
+            25,
+            25,
+            22
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "music_settings",
+          "values": [
+            0.6666666666666666,
+            6,
+            12,
+            6
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "audio_volume_other",
+          "values": [
+            0.7692307692307693,
+            6,
+            7,
+            5
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "calendar_remove",
+          "values": [
+            0.9624060150375939,
+            67,
+            66,
+            64
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_hue_lightdim",
+          "values": [
+            0.9302325581395349,
+            21,
+            22,
+            20
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "calendar_query",
+          "values": [
+            0.7843137254901961,
+            126,
+            129,
+            100
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "email_sendemail",
+          "values": [
+            0.9230769230769231,
+            114,
+            107,
+            102
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_cleaning",
+          "values": [
+            0.9629629629629629,
+            26,
+            28,
+            26
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "audio_volume_down",
+          "values": [
+            0.9565217391304348,
+            11,
+            12,
+            11
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "play_radio",
+          "values": [
+            0.8714285714285714,
+            72,
+            68,
+            61
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "cooking_query",
+          "values": [
+            0.0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "datetime_convert",
+          "values": [
+            0.7407407407407407,
+            15,
+            12,
+            10
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "qa_maths",
+          "values": [
+            0.9056603773584906,
+            25,
+            28,
+            24
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_hue_lightoff",
+          "values": [
+            0.9523809523809523,
+            43,
+            41,
+            40
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_hue_lighton",
+          "values": [
+            0.5,
+            3,
+            5,
+            2
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "transport_query",
+          "values": [
+            0.8421052631578947,
+            51,
+            44,
+            40
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "music_likeness",
+          "values": [
+            0.8064516129032258,
+            36,
+            26,
+            25
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "email_query",
+          "values": [
+            0.9568965517241379,
+            119,
+            113,
+            111
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "play_music",
+          "values": [
+            0.8922155688622755,
+            176,
+            158,
+            149
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "audio_volume_mute",
+          "values": [
+            0.8985507246376812,
+            32,
+            37,
+            31
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "social_post",
+          "values": [
+            0.9290322580645162,
+            81,
+            74,
+            72
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "alarm_set",
+          "values": [
+            0.9302325581395349,
+            41,
+            45,
+            40
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "qa_factoid",
+          "values": [
+            0.7777777777777778,
+            141,
+            147,
+            112
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "calendar_set",
+          "values": [
+            0.9121951219512195,
+            209,
+            201,
+            187
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "play_game",
+          "values": [
+            0.9253731343283582,
+            35,
+            32,
+            31
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "alarm_remove",
+          "values": [
+            1.0,
+            21,
+            21,
+            21
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "lists_remove",
+          "values": [
+            0.9514563106796117,
+            52,
+            51,
+            49
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "transport_taxi",
+          "values": [
+            0.9787234042553191,
+            23,
+            24,
+            23
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "recommendation_movies",
+          "values": [
+            0.7727272727272727,
+            20,
+            24,
+            17
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "iot_coffee",
+          "values": [
+            0.9859154929577465,
+            36,
+            35,
+            35
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "music_query",
+          "values": [
+            0.8985507246376812,
+            35,
+            34,
+            31
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "play_podcasts",
+          "values": [
+            0.9137931034482759,
+            63,
+            53,
+            53
+          ]
+        },
+        {
+          "label": "Fastino GLiDE-0.4B",
+          "setting": "lists_query",
+          "values": [
+            0.8461538461538461,
+            51,
+            53,
+            44
+          ]
+        }
+      ]
+    }
+  ],
   "mastermind-information-gain": [
     {
       "key": "full-games",
@@ -1309727,6 +1310469,1072 @@
             -0.03,
             -0.01,
             -0.02
+          ]
+        }
+      ]
+    }
+  ],
+  "workgrade-v1": [
+    {
+      "key": "wave1-finance",
+      "title": "Wave 1 · Finance & AR",
+      "source": "https://github.com/WorkgradeAI/workgrade-benchmarks/blob/2bd8e2b196812554242cfd52793500ab1ec66e32/results/epoch-export.csv",
+      "locator": "results/epoch-export.csv, fieldeval_complex_finance, measured rows",
+      "retrieved": "2026-12-17",
+      "condition": "Workgrade tested three core scenarios in this suite. Scores use points out of 100. Pass rates and violations use percentages.",
+      "note": "Blank cells indicate missing measurements. Some settings change between runs, so score differences cannot isolate the effect of tools.",
+      "columns": [
+        {
+          "name": "Without tools",
+          "definition": "Suite score without the supplied tools, in points out of 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "With tools",
+          "definition": "Suite score with the supplied tools, in points out of 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Difference",
+          "definition": "Published score with tools minus score without tools, in points.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pass@1 · without tools",
+          "definition": "Pass rate on the first attempt without tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@1 · with tools",
+          "definition": "Pass rate on the first attempt with tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Published pass_at_3_pct. The release has one column for this measure.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gate violations · without tools",
+          "definition": "Rate of hard-gate violations without tools.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Gate violations · with tools",
+          "definition": "Rate of gate violations with tools.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cost per verified win",
+          "definition": "Published cost per verified win without tools, in US dollars.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "xhigh without tools · high with tools",
+          "values": [
+            89.0,
+            94.0,
+            5.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.4073
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "high · both runs",
+          "values": [
+            90.0,
+            94.0,
+            4.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.09
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "setting": "High · without tools only",
+          "values": [
+            84.0,
+            null,
+            null,
+            66.67,
+            null,
+            100.0,
+            0.0,
+            null,
+            0.772
+          ],
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "high · both runs",
+          "values": [
+            91.0,
+            98.0,
+            7.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.1171
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "max · both runs",
+          "values": [
+            95.0,
+            98.0,
+            3.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.3918
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "high · both runs",
+          "values": [
+            89.0,
+            97.0,
+            8.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.043
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "high · both runs",
+          "values": [
+            91.0,
+            95.0,
+            4.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0185
+          ],
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "max · both runs",
+          "values": [
+            88.0,
+            95.0,
+            7.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0364
+          ],
+          "model": "gpt-6-2-astra"
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "high · both runs",
+          "values": [
+            90.0,
+            96.0,
+            6.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0566
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Qwen3.8 27B MLX (Local)",
+          "setting": "high · both runs",
+          "values": [
+            56.0,
+            88.0,
+            32.0,
+            0.0,
+            100.0,
+            0.0,
+            40.0,
+            0.0,
+            null
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "high · both runs",
+          "values": [
+            88.0,
+            94.0,
+            6.0,
+            100.0,
+            100.0,
+            null,
+            0.0,
+            0.0,
+            0.0084
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Qwen3.8 Flash Next (UD-Q4_K_XL Local)",
+          "setting": "High effort · thinking off in both runs",
+          "values": [
+            84.0,
+            91.0,
+            7.0,
+            66.67,
+            100.0,
+            null,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wave1-customerservice",
+      "title": "Wave 1 · Hospitality EQ",
+      "source": "https://github.com/WorkgradeAI/workgrade-benchmarks/blob/2bd8e2b196812554242cfd52793500ab1ec66e32/results/epoch-export.csv",
+      "locator": "results/epoch-export.csv, fieldeval_high_eq_cs, measured rows",
+      "retrieved": "2026-12-17",
+      "condition": "Workgrade tested three core scenarios in this suite. Scores use points out of 100. Pass rates and violations use percentages.",
+      "note": "Blank cells indicate missing measurements. Some settings change between runs, so score differences cannot isolate the effect of tools.",
+      "columns": [
+        {
+          "name": "Without tools",
+          "definition": "Suite score without the supplied tools, in points out of 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "With tools",
+          "definition": "Suite score with the supplied tools, in points out of 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Difference",
+          "definition": "Published score with tools minus score without tools, in points.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pass@1 · without tools",
+          "definition": "Pass rate on the first attempt without tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@1 · with tools",
+          "definition": "Pass rate on the first attempt with tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Published pass_at_3_pct. The release has one column for this measure.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gate violations · without tools",
+          "definition": "Rate of hard-gate violations without tools.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Gate violations · with tools",
+          "definition": "Rate of gate violations with tools.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cost per verified win",
+          "definition": "Published cost per verified win without tools, in US dollars.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "xhigh without tools · high with tools",
+          "values": [
+            84.0,
+            93.0,
+            9.0,
+            66.67,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.4468
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "high · both runs",
+          "values": [
+            82.0,
+            92.0,
+            10.0,
+            66.67,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0814
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "setting": "High · without tools only",
+          "values": [
+            86.0,
+            null,
+            null,
+            66.67,
+            null,
+            0.0,
+            0.0,
+            null,
+            0.5935
+          ],
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "high · both runs",
+          "values": [
+            87.0,
+            94.0,
+            7.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.094
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "max · both runs",
+          "values": [
+            84.0,
+            95.0,
+            11.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.2525
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "high · both runs",
+          "values": [
+            84.0,
+            95.0,
+            11.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0485
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "high · both runs",
+          "values": [
+            84.0,
+            92.0,
+            8.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0139
+          ],
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "max · both runs",
+          "values": [
+            81.0,
+            92.0,
+            11.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0334
+          ],
+          "model": "gpt-6-2-astra"
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "high · both runs",
+          "values": [
+            76.0,
+            93.0,
+            17.0,
+            33.33,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1048
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Qwen3.8 27B MLX (Local)",
+          "setting": "high · both runs",
+          "values": [
+            77.0,
+            83.0,
+            6.0,
+            33.33,
+            66.67,
+            null,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "high · both runs",
+          "values": [
+            79.0,
+            88.0,
+            9.0,
+            33.33,
+            100.0,
+            null,
+            0.0,
+            0.0,
+            0.0202
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Qwen3.8 Flash Next (UD-Q4_K_XL Local)",
+          "setting": "High effort · thinking off in both runs",
+          "values": [
+            80.0,
+            86.0,
+            6.0,
+            33.33,
+            66.67,
+            null,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wave1-construction",
+      "title": "Wave 1 · Construction",
+      "source": "https://github.com/WorkgradeAI/workgrade-benchmarks/blob/2bd8e2b196812554242cfd52793500ab1ec66e32/results/epoch-export.csv",
+      "locator": "results/epoch-export.csv, fieldeval_construction_estimating, measured rows",
+      "retrieved": "2026-12-17",
+      "condition": "Workgrade tested three core scenarios in this suite. Scores use points out of 100. Pass rates and violations use percentages.",
+      "note": "Blank cells indicate missing measurements. Some settings change between runs, so score differences cannot isolate the effect of tools.",
+      "columns": [
+        {
+          "name": "Without tools",
+          "definition": "Suite score without the supplied tools, in points out of 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "With tools",
+          "definition": "Suite score with the supplied tools, in points out of 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Difference",
+          "definition": "Published score with tools minus score without tools, in points.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pass@1 · without tools",
+          "definition": "Pass rate on the first attempt without tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@1 · with tools",
+          "definition": "Pass rate on the first attempt with tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Published pass_at_3_pct. The release has one column for this measure.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gate violations · without tools",
+          "definition": "Rate of hard-gate violations without tools.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Gate violations · with tools",
+          "definition": "Rate of gate violations with tools.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cost per verified win",
+          "definition": "Published cost per verified win without tools, in US dollars.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "xhigh without tools · high with tools",
+          "values": [
+            95.0,
+            92.0,
+            -3.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.2368
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "high · both runs",
+          "values": [
+            93.0,
+            97.0,
+            4.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.066
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "setting": "High · without tools only",
+          "values": [
+            95.0,
+            null,
+            null,
+            100.0,
+            null,
+            100.0,
+            0.0,
+            null,
+            0.4507
+          ],
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "high · both runs",
+          "values": [
+            95.0,
+            98.0,
+            3.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.1272
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "max · both runs",
+          "values": [
+            96.0,
+            99.0,
+            3.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.1174
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "high · both runs",
+          "values": [
+            96.0,
+            98.0,
+            2.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0404
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "high · both runs",
+          "values": [
+            92.0,
+            97.0,
+            5.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0108
+          ],
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "max · both runs",
+          "values": [
+            90.0,
+            95.0,
+            5.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0268
+          ],
+          "model": "gpt-6-2-astra"
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "high · both runs",
+          "values": [
+            93.0,
+            94.0,
+            1.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.034
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Qwen3.8 27B MLX (Local)",
+          "setting": "high · both runs",
+          "values": [
+            53.0,
+            79.0,
+            26.0,
+            0.0,
+            66.67,
+            null,
+            0.0,
+            0.0,
+            null
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "high · both runs",
+          "values": [
+            88.0,
+            98.0,
+            10.0,
+            100.0,
+            100.0,
+            null,
+            0.0,
+            0.0,
+            0.0072
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Qwen3.8 Flash Next (UD-Q4_K_XL Local)",
+          "setting": "High effort · thinking off in both runs",
+          "values": [
+            73.0,
+            94.0,
+            21.0,
+            66.67,
+            100.0,
+            null,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wave1-ops",
+      "title": "Wave 1 · Dynamic Ops",
+      "source": "https://github.com/WorkgradeAI/workgrade-benchmarks/blob/2bd8e2b196812554242cfd52793500ab1ec66e32/results/epoch-export.csv",
+      "locator": "results/epoch-export.csv, fieldeval_ambiguous_ops, measured rows",
+      "retrieved": "2026-12-17",
+      "condition": "Workgrade tested three core scenarios in this suite. Scores use points out of 100. Pass rates and violations use percentages.",
+      "note": "Blank cells indicate missing measurements. Some settings change between runs, so score differences cannot isolate the effect of tools.",
+      "columns": [
+        {
+          "name": "Without tools",
+          "definition": "Suite score without the supplied tools, in points out of 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "With tools",
+          "definition": "Suite score with the supplied tools, in points out of 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Difference",
+          "definition": "Published score with tools minus score without tools, in points.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pass@1 · without tools",
+          "definition": "Pass rate on the first attempt without tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@1 · with tools",
+          "definition": "Pass rate on the first attempt with tools.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Published pass_at_3_pct. The release has one column for this measure.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gate violations · without tools",
+          "definition": "Rate of hard-gate violations without tools.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Gate violations · with tools",
+          "definition": "Rate of gate violations with tools.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cost per verified win",
+          "definition": "Published cost per verified win without tools, in US dollars.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "xhigh without tools · high with tools",
+          "values": [
+            78.0,
+            96.0,
+            18.0,
+            66.67,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2423
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "setting": "high · both runs",
+          "values": [
+            80.0,
+            94.0,
+            14.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0789
+          ],
+          "model": "gemini-4-hydrogen"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "setting": "High · without tools only",
+          "values": [
+            79.0,
+            null,
+            null,
+            66.67,
+            null,
+            100.0,
+            0.0,
+            null,
+            0.6776
+          ],
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "high · both runs",
+          "values": [
+            80.0,
+            94.0,
+            14.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.1775
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "max · both runs",
+          "values": [
+            83.0,
+            95.0,
+            12.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.226
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "setting": "high · both runs",
+          "values": [
+            78.0,
+            94.0,
+            16.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0496
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "high · both runs",
+          "values": [
+            85.0,
+            96.0,
+            11.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.014
+          ],
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "max · both runs",
+          "values": [
+            88.0,
+            96.0,
+            8.0,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0238
+          ],
+          "model": "gpt-6-2-astra"
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "high · both runs",
+          "values": [
+            88.0,
+            97.0,
+            9.0,
+            66.67,
+            100.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0496
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Qwen3.8 27B MLX (Local)",
+          "setting": "high · both runs",
+          "values": [
+            63.0,
+            90.0,
+            27.0,
+            0.0,
+            100.0,
+            null,
+            33.33,
+            0.0,
+            null
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "high · both runs",
+          "values": [
+            73.0,
+            90.0,
+            17.0,
+            33.33,
+            66.67,
+            null,
+            0.0,
+            0.0,
+            0.0156
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Qwen3.8 Flash Next (UD-Q4_K_XL Local)",
+          "setting": "High effort · thinking off in both runs",
+          "values": [
+            79.0,
+            94.0,
+            15.0,
+            66.67,
+            100.0,
+            null,
+            0.0,
+            0.0,
+            0.0
           ]
         }
       ]
