@@ -1,7 +1,7 @@
 // Tests for the model discovery helpers: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, pageTitles, postsOf, type ModelFind } from './models.ts';
+import { modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, pageTitles, postsOf, LAB_SITES, type ModelFind } from './models.ts';
 
 test("a lab's launch post names its model", () => {
   const lead = 'Today we are introducing our second model generation with Inkling 2 Small. It is a Mixture-of-Experts model with 594B total parameters.';
@@ -81,6 +81,18 @@ test('a launch post is read from every title it gives, and a joint launch names 
   assert.deepEqual(launchedModels(['Investing in San Francisco'], "We're announcing loans of up to $100 million to the Housing Accelerator Fund."), []);
 });
 
+test('an introduced name with no version counts when the lead calls it a model', () => {
+  // Google's Gemini Titanium post (2026-12-16): the headline and the title tag, with the page's opening words
+  const titles = ['Advancing frontier cyber defense with Gemini Titanium', 'Introducing Gemini Titanium for frontier cyber defense'];
+  const lead =
+    'Breadcrumb Home Innovation & AI Models & research Gemini Models Advancing frontier cyber defense with Gemini Titanium Dec 16, 2026 Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense. In this article Introducing Gemini Titanium Using Gemini Titanium at Google and with security researchers Introducing Fairwind Beacon';
+  assert.deepEqual(launchedModels(titles, lead), ['Gemini Titanium']);
+  assert.equal(launchedModel('Introducing Gemini Titanium for frontier cyber defense', lead), 'Gemini Titanium');
+  // a product the lead never calls a model stays out, even on a page that talks about models
+  assert.equal(launchedModel('Introducing Fairwind Beacon', 'Fairwind Beacon is our program for security researchers. It gives them early access to models.'), undefined);
+  assert.equal(launchedModel('Introducing Muse for Small Business', 'Muse is a personal AI agent that runs on our latest models.'), undefined);
+});
+
 test("a feed's own words stand in for a page that refuses scripts", () => {
   // OpenAI's feed item for GPT-6.3 Astra (2026-12-11), with its non-breaking hyphen
   const feed =
@@ -91,6 +103,36 @@ test("a feed's own words stand in for a page that refuses scripts", () => {
   assert.equal(post.url, 'https://openai.com/index/introducing-gpt-6-3-astra');
   assert.equal(post.date, '2026-12-11');
   assert.deepEqual(launchedModels(pageTitles('', post.title), `${post.title}. ${post.summary}`), ['GPT-6.3 Astra']);
+});
+
+test("Meta's newsroom feed names both models of a joint launch and none in product news", () => {
+  const item = (title: string, link: string, date: string, body: string) =>
+    `<item><title>${title}</title><link>${link}</link><pubDate>${date}</pubDate><description><![CDATA[<p>The post <a href="${link}">${title}</a> appeared first on <a href="https://about.fb.com">Meta Newsroom</a>.</p>]]></description><content:encoded><![CDATA[<div><img width="890" height="501" src="https://about.fb.com/wp-content/uploads/2026/12/thumb.gif" alt="" /></div>${body}]]></content:encoded></item>`;
+  const feed =
+    '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>' +
+    item(
+      'Tell Your Story With New Muse Image and Video Features',
+      'https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/',
+      'Wed, 16 Dec 2026 10:00:38 +0000',
+      '<p>Today, we’re introducing new ways to create with Muse, powered by Muse Video 2 and Muse Image 2, our most capable models for creating and editing video and images.</p><p>You set the creative direction and Muse works as a creative partner, using advanced tools to help you create and edit.</p>',
+    ) +
+    item(
+      'Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone',
+      'https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/',
+      'Wed, 16 Dec 2026 05:30:12 +0000',
+      '<p>Today, we’re launching Muse in India. Muse is a personal AI agent that helps you get things done across WhatsApp, Instagram and Facebook.</p>',
+    ) +
+    item(
+      'Helping Older Adults Stay Safe From Scams',
+      'https://about.fb.com/news/2026/12/helping-older-adults-stay-safe-from-scams/',
+      'Wed, 09 Dec 2026 14:00:00 +0000',
+      '<p>We’re introducing new warnings and AI models that detect scams aimed at older adults.</p>',
+    ) +
+    '</channel></rss>';
+  const site = LAB_SITES.find((s) => s.lab === 'Meta')!;
+  assert.equal(site.pages, false);
+  const found = postsOf(site, feed).map((p) => launchedModels(pageTitles('', p.title), `${p.title}. ${p.summary}`));
+  assert.deepEqual(found, [['Muse Video 2', 'Muse Image 2'], [], []]);
 });
 
 test('licenses and versioned AA video boards in release prose leave the actual models', () => {
