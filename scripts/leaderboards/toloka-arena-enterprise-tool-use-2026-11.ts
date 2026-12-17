@@ -4,7 +4,7 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
 
-const PAGE = 'https://toloka.ai/arena-enterprise';
+const PAGE = 'https://toloka.ai/arena/enterprise';
 const BASE = 'https://prodtlkdeliverytechfiles.blob.core.windows.net/arena-public-prod/v3';
 const FEED = `${BASE}/leaderboard_data.json`;
 
