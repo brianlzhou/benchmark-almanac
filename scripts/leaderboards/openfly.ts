@@ -1,5 +1,6 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { createHash } from 'node:crypto';
+import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // HTML §6 Table 2 (S6.T2), both SR columns. Dataset split paragraph and §6 evaluation definitions.
@@ -90,11 +91,22 @@ const rows: PaperComponents[] = [
   },
 ];
 
+// arXiv changed the navigation outside the article. The complete v7 article, including the
+// split definitions and Table 2, is byte-identical to the original transcription source.
+export function openFlyScores(html: string) {
+  const article = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/g);
+  if (article?.length !== 1 || createHash('sha256').update(article[0]).digest('hex') !==
+      '20391c5d0ab22769c6b376c3e63f84efea6415dbdc8ae1ec93f19dc45ff7d66e') {
+    throw new Error('Review OpenFly article, splits and scores');
+  }
+  return completePaperScores(rows, { kind: 'mean', keys: ['seen', 'unseen'] });
+}
+
 const board: Leaderboard = {
   benchmark: 'openfly',
-  url: 'https://arxiv.org/abs/2502.18041',
-  feed: 'https://arxiv.org/html/2502.18041',
-  terms: 'Results from arXiv:2502.18041.',
+  url: 'https://arxiv.org/abs/2502.18041v7',
+  feed: 'https://arxiv.org/html/2502.18041v7',
+  terms: 'OpenFly authors, arXiv:2502.18041v7, section 6 and Table 2.',
   static: 'paper',
   headline: 'We average the success rates on seen and unseen test scenes with equal weight per split.',
   parts: {
@@ -110,11 +122,7 @@ const board: Leaderboard = {
     unseenSPL: { name: 'Success weighted by path length · unseen', unit: '%', better: 'higher' },
   },
   async fetch() {
-    return paperChartRows(
-      board.feed,
-      '4aecf4caabb346658e4a2e8ea6296bf326b44e86d27eba8d1a72cf38ac69363f',
-      completePaperScores(rows, { kind: 'mean', keys: ['seen', 'unseen'] }),
-    );
+    return openFlyScores(await paperHtml(board.feed));
   },
 };
 export default board;
