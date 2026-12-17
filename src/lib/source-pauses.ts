@@ -10,6 +10,9 @@ export function pausedHost(host: string): boolean {
   // Raycaster's terms restrict automated access and extraction.
   // https://raycaster.ai/terms-and-conditions (checked 2026-12-17)
   if (h === 'raycaster.ai' || h.endsWith('.raycaster.ai')) return true;
+  // Extend restricts extraction from its website. Its separately hosted datasets remain available.
+  // https://www.extend.ai/website-terms-of-use §2.2(d) (September 14, 2026)
+  if (h === 'extend.ai' || h === 'www.extend.ai') return true;
   // OCR Arena restricts automated collection (https://www.ocrarena.ai/terms §13).
   // Its robots.txt also excludes /api/, including the leaderboard feed.
   if (h === 'ocrarena.ai' || h.endsWith('.ocrarena.ai')) return true;
