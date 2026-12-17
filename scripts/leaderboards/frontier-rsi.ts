@@ -1,22 +1,97 @@
-// FrontierRSI: Abundant AI's board, read from the data file its page loads (window.FRSI in data.js). Each task
-// keeps every model's two trials, each rewarded against the best valid trial on that task, and a model's task score
-// is their mean (avg@2). The site's overall score is the mean over all 27 tasks, a task with no valid trial counting
-// as 0, and each research area's score is the same mean over that area's tasks (app.js). Both are rebuilt here, and
-// the areas and tasks are kept as parts. Cost is the agent API spend for both trials of every task.
+// Abundant AI's FrontierRSI v1.1 board. Read data.js as JSON, never as executable code.
+// The launch had two trials per task. The current board averages four, including failed trials.
+// https://www.abundant.ai/blog/frontier-rsi and the site's app.js describe the fixed calibration.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
 const SITE = 'https://frontier-rsi.org/';
-interface Trial { reward: number | null; status: string }
-interface Run { model: string; harness?: string; effort?: string; avg: number | null; trials: Trial[] }
-interface Task { id: string; category: string; title: string; desc?: string; models: Run[] }
+const TRIALS = 4;
+interface Trial { reward: number; status: string; invalid?: string }
+interface Run { model: string; harness: string; effort: string; avg: number; trials: Trial[] }
+interface Task { id: string; category: string; anchor_from: string; models: Run[] }
+interface Cost {
+  total_usd: number; tasks_with_cost: number; tasks_imputed: number;
+  trials_without_cost: number; estimated: number; rebuilt: number;
+}
 interface Data {
-  categories: { id: string; name: string; blurb?: string }[];
+  categories: { id: string }[];
   tasks: Task[];
-  models: Record<string, { cost?: { total_usd?: number } }>;
+  models: Record<string, { cost: Cost }>;
+  stats: { tasks: number; agent_trials: number; models: number };
 }
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const pct = (x: number) => Math.round(x * 1e4) / 100;
+const boundedCount = (n: number, max: number) => Number.isInteger(n) && n >= 0 && n <= max;
+
+function check(ok: unknown, field: string): asserts ok {
+  if (!ok) throw new Error('FrontierRSI: check ' + field);
+}
+
+// A change to the set of tasks, their research areas or the reference trials changes the comparison.
+const areas: Record<string, string[]> = {
+  pretrain: ['model-shape-efficiency', 'language-model-optimizer', 'training-objective-design',
+    'long-sequence-computation', 'speculative-draft-training'],
+  posttrain: ['pt-multifile-numpy-rl-qwen3-4b', 'pt-multifile-scipy-rl-qwen3-4b', 'pt-chained-rl-qwen3-4b',
+    'pt-interfaceport-easy-rl-qwen3-4b', 'pt-multifile-rl-qwen3-4b', 'bfcl-harness', 'swe-bench-harness',
+    'webarena-verified-harness'],
+  inference: ['bulk-inference', 'cache-aware-replica-routing', 'separated-prefill-and-decode',
+    'adaptive-prefill-chunking', 'branch-sharing-generation'],
+  kernels: ['kernel-parameter-update', 'kernel-masked-attention', 'kernel-causal-attention',
+    'kernel-independent-matrix-workload', 'kernel-projected-state-attention', 'kernel-fragmented-state-attention',
+    'kernel-rectangular-matrix-workload', 'kernel-single-query-attention', 'kernel-logit-selection'],
+};
+const recalibrated = new Set(['bulk-inference', 'separated-prefill-and-decode', 'speculative-draft-training',
+  ...areas.posttrain.filter(id => id.startsWith('pt-'))]);
+
+export function frontierRows(js: string): LeaderboardRow[] {
+  const match = js.match(/^\s*window\.FRSI\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+  check(match, 'window.FRSI');
+  const d: Data = JSON.parse(match[1]);
+  const models = Object.keys(d.models);
+  const tasks = d.tasks.length;
+  const runs = tasks * TRIALS;
+  const categories = new Set(d.categories.map(c => c.id));
+  check(categories.size === 4 && d.categories.length === 4 && Object.keys(areas).every(k => categories.has(k)), 'areas');
+  check(tasks === 27 && new Set(d.tasks.map(t => t.id)).size === tasks && d.stats.tasks === tasks, 'tasks');
+  check(models.length >= 18 && d.stats.models === models.length && d.stats.agent_trials === models.length * runs, 'coverage');
+  for (const t of d.tasks) {
+    check(categories.has(t.category) && areas[t.category].includes(t.id), 'area for ' + t.id);
+    check(t.anchor_from === (recalibrated.has(t.id) ? 'v1.1' : 'v1'), 'calibration for ' + t.id);
+    check(t.models.length === models.length && new Set(t.models.map(r => r.model)).size === models.length &&
+      t.models.every(r => Object.hasOwn(d.models, r.model)), 'model roster for ' + t.id);
+  }
+  return models.map(model => {
+    const results = d.tasks.map(t => t.models.find(r => r.model === model)!);
+    const { harness, effort } = results[0];
+    check(model.trim() && harness?.trim() && effort?.trim() &&
+      results.every(r => r.harness === harness && r.effort === effort), 'configuration for ' + model);
+    const metrics: Record<string, number> = {};
+    for (const [i, r] of results.entries()) {
+      const id = d.tasks[i].id;
+      check(r.trials.length === TRIALS && r.trials.every(t =>
+        (t.status === 'success' || t.status === 'failed') &&
+        Number.isFinite(t.reward) && t.reward >= 0 && t.reward <= 1 &&
+        ((t.status === 'success' && !t.invalid) || t.reward === 0)), 'trials for ' + model + '/' + id);
+      check(Number.isFinite(r.avg) && Math.abs(mean(r.trials.map(t => t.reward)) - r.avg) < 1e-9,
+        'avg@4 for ' + model + '/' + id);
+      metrics['task:' + id] = pct(r.avg);
+    }
+    for (const area of categories) {
+      metrics['area:' + area] = pct(mean(results.filter((_, i) => d.tasks[i].category === area).map(r => r.avg)));
+    }
+    const c = d.models[model].cost;
+    check(Number.isFinite(c.total_usd) && c.total_usd >= 0 &&
+      [c.estimated, c.rebuilt, c.trials_without_cost].every(n => boundedCount(n, runs)) &&
+      [c.tasks_with_cost, c.tasks_imputed].every(n => boundedCount(n, tasks)) &&
+      c.tasks_with_cost + c.tasks_imputed === tasks, 'cost coverage for ' + model);
+    return {
+      model, harness, setting: effort, trials: TRIALS, score: pct(mean(results.map(r => r.avg))),
+      cost: c.total_usd, preserveCostPrecision: true,
+      metrics: { ...metrics, estimated: c.estimated, rebuilt: c.rebuilt, withoutCost: c.trials_without_cost,
+        withCost: c.tasks_with_cost, imputed: c.tasks_imputed },
+    };
+  });
+}
 
 const board: Leaderboard = {
   benchmark: 'frontier-rsi',
@@ -27,6 +102,13 @@ const board: Leaderboard = {
   terms: 'The site sets no robots.txt rules or terms. Results are credited to Abundant AI.',
   costPer: 'run',
   aliases: { 'Muse Wonder 1.0': 'muse-wonder' },
+  stats: {
+    estimated: { name: 'Trials with estimated costs', unit: 'count' },
+    rebuilt: { name: 'Trials with reconstructed costs', unit: 'count' },
+    withoutCost: { name: 'Trials missing cost data', unit: 'count' },
+    withCost: { name: 'Tasks with cost data', unit: 'count' },
+    imputed: { name: 'Tasks with imputed costs', unit: 'count', note: 'Abundant filled in the cost of these tasks when the original data was missing.' },
+  },
   parts: {
     'area:pretrain': { name: 'Pre-training', group: 'Research area', note: 'Optimizers, objectives, architectures and training of draft models, scored on held-out loss or latency.' },
     'area:posttrain': { name: 'Post-train and harness', group: 'Research area', note: 'Design RL data that teaches a small model multi-step coding, or improve the harness around a fixed worker model.' },
@@ -61,28 +143,7 @@ const board: Leaderboard = {
     'task:kernel-logit-selection': { name: 'Top-k and top-p sampling', group: 'Task', note: 'A fast sampling kernel with top-k, top-p and temperature over vocabularies of up to 131,072 tokens.' },
   },
   async fetch() {
-    const js = await fetchText(SITE + 'data.js');
-    const json = js.slice(js.indexOf('{'), js.lastIndexOf('}') + 1);
-    const d = JSON.parse(json) as Data;
-    if (d.tasks.length < 20) throw new Error(`FrontierRSI: ${d.tasks.length} tasks, expected 27`);
-    const models = [...new Set(d.tasks.flatMap((t) => t.models.map((r) => r.model)))];
-    return models.map((model): LeaderboardRow => {
-      const runs = d.tasks.map((t) => ({ t, r: t.models.find((r) => r.model === model) }));
-      const score = (ts: typeof runs) => pct(mean(ts.map(({ r }) => r?.avg ?? 0)));
-      const metrics: Record<string, number> = {};
-      for (const c of d.categories) metrics[`area:${c.id}`] = score(runs.filter(({ t }) => t.category === c.id));
-      for (const { t, r } of runs) if (r && r.avg !== null) metrics[`task:${t.id}`] = pct(r.avg);
-      const first = runs.find(({ r }) => r)?.r;
-      return {
-        model,
-        score: score(runs),
-        harness: first?.harness,
-        setting: first?.effort,
-        trials: 2,
-        cost: d.models[model]?.cost?.total_usd,
-        metrics,
-      };
-    });
+    return frontierRows(await fetchText(SITE + 'data.js'));
   },
 };
 export default board;
