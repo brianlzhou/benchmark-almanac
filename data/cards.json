@@ -10013,7 +10013,7 @@
     "title": "Qwen3.5-397B-A17B model card",
     "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
     "tier": "flagship",
-    "notes": "Open-weights flagship of Qwen3.5 (HF repo created 2026-02-16); API Qwen3.5-Plus is not recorded. Both headline tables recorded: Language and Vision Language. GPQA mapped to GPQA Diamond (not stated in the card). HLE-Verified is a revised HLE set. Cells with two values take the higher: BrowseComp 78.6 (discard-all context strategy; simple context-folding 69.0), BabyVision 52.3 (with code interpreter; 43.3 without), V* 95.8 (with code interpreter; 91.1 without). ZEROBench is a count-style score (12). Hypersim, SUNRGBD and Nuscene units are not stated. MMLU-ProX averages 29 languages; WMT24++ is XCOMET-XXL over 55 languages. TAU2-Bench airline uses the Claude Opus 4.5 system-card fixes. The qwen.ai launch post (qwen.ai/blog?id=qwen3.5, 2026-02-16) has the same two tables plus a base-model table, which is not recorded.",
+    "notes": "Open-weights flagship of Qwen3.5 (HF repo created 2026-02-16); API Qwen3.5-Plus is not recorded. Both headline tables recorded: Language and Vision Language. GPQA mapped to GPQA Diamond (not stated in the card). HLE-Verified is a revised HLE set. Cells with two values take the higher: BrowseComp 78.6 (discard-all context strategy; simple context-folding 69.0), BabyVision 52.3 (with code interpreter; 43.3 without), V* 95.8 (with code interpreter; 91.1 without). ZeroBench lists 12% on 100 main questions and 41% on 334 subquestions. The authors classify both as pass@1. Hypersim, SUNRGBD and Nuscene units are not stated. MMLU-ProX averages 29 languages; WMT24++ is XCOMET-XXL over 55 languages. TAU2-Bench airline uses the Claude Opus 4.5 system-card fixes. The qwen.ai launch post (qwen.ai/blog?id=qwen3.5, 2026-02-16) has the same two tables plus a base-model table, which is not recorded.",
     "results": [
       {
         "benchmark": "mmlu-pro",
@@ -10283,8 +10283,15 @@
         "benchmark": "zerobench",
         "measure": "pass-1",
         "score": 12.0,
-        "unit": "score",
+        "unit": "%",
         "as_written": "Best of ZEROBench / ZEROBench_sub"
+      },
+      {
+        "benchmark": "zerobench",
+        "measure": "subquestion-pass-1",
+        "score": 41.0,
+        "unit": "%",
+        "as_written": "ZEROBench_sub"
       },
       {
         "benchmark": "babyvision",
@@ -27084,6 +27091,13 @@
       },
       {
         "benchmark": "zerobench",
+        "measure": "pass-1",
+        "score": 9.0,
+        "unit": "%",
+        "as_written": "ZEROBench"
+      },
+      {
+        "benchmark": "zerobench",
         "measure": "subquestion-pass-1",
         "score": 36.2,
         "unit": "%",
@@ -29595,6 +29609,7 @@
       },
       {
         "benchmark": "zerobench",
+        "measure": "subquestion-pass-1",
         "score": 27.7,
         "unit": "%",
         "as_written": "Best of ZEROBench 4.0 / ZEROBench_Sub 27.7"
@@ -32454,6 +32469,7 @@
       },
       {
         "benchmark": "zerobench",
+        "measure": "subquestion-pass-1",
         "score": 34.4,
         "unit": "%",
         "as_written": "Best of ZEROBench 5 / ZEROBench_sub 34.4"
@@ -49523,7 +49539,7 @@
     "title": "Qwen3.5-9B model card (Hugging Face), Qwen3.5 small series",
     "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
     "tier": "open-weights",
-    "notes": "Scores are from the official Hugging Face model card tables. Split cells use the with-CI value, and paired VideoMME and ZEROBench rows use the higher setting.",
+    "notes": "Scores are from the official Hugging Face model card tables. Split cells use the with-CI value, and paired VideoMME rows use the higher setting. ZeroBench reports main questions and subquestions separately.",
     "results": [
       {
         "benchmark": "mmlu-pro",
@@ -49716,6 +49732,13 @@
         "score": 83.6,
         "unit": "%",
         "as_written": "DynaMath"
+      },
+      {
+        "benchmark": "zerobench",
+        "measure": "pass-1",
+        "score": 3.0,
+        "unit": "%",
+        "as_written": "ZEROBench"
       },
       {
         "benchmark": "zerobench",
@@ -49944,7 +49967,7 @@
     "title": "Qwen3.5-4B model card (Hugging Face), Qwen3.5 small series",
     "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
     "tier": "open-weights",
-    "notes": "Scores are from the official Hugging Face model card tables. Split cells use the with-CI value, and paired VideoMME and ZEROBench rows use the higher setting.",
+    "notes": "Scores are from the official Hugging Face model card tables. Split cells use the with-CI value, and paired VideoMME rows use the higher setting. ZeroBench reports main questions and subquestions separately.",
     "results": [
       {
         "benchmark": "mmlu-pro",
@@ -50137,6 +50160,13 @@
         "score": 83.3,
         "unit": "%",
         "as_written": "DynaMath"
+      },
+      {
+        "benchmark": "zerobench",
+        "measure": "pass-1",
+        "score": 3.0,
+        "unit": "%",
+        "as_written": "ZEROBench"
       },
       {
         "benchmark": "zerobench",
@@ -50365,7 +50395,7 @@
     "title": "Qwen3.5-2B model card (Hugging Face), Qwen3.5 small series",
     "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
     "tier": "open-weights",
-    "notes": "Scores are from the official Hugging Face model card tables. For duplicate language rows, the Thinking setting is recorded. Split cells use the with-CI value, and paired VideoMME and ZEROBench rows use the higher setting.",
+    "notes": "Scores are from the official Hugging Face model card tables. For duplicate language rows, the Thinking setting is recorded. Split cells use the with-CI value, and paired VideoMME rows use the higher setting. The ZeroBench results here use Thinking mode.",
     "results": [
       {
         "benchmark": "mmlu-pro",
@@ -50522,6 +50552,13 @@
         "score": 73.6,
         "unit": "%",
         "as_written": "DynaMath 73.6/69.6 (with CI / without CI)"
+      },
+      {
+        "benchmark": "zerobench",
+        "measure": "pass-1",
+        "score": 1.0,
+        "unit": "%",
+        "as_written": "ZEROBench (Thinking)"
       },
       {
         "benchmark": "zerobench",
@@ -50726,7 +50763,7 @@
     "title": "Qwen3.5-0.8B model card (Hugging Face), Qwen3.5 small series",
     "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
     "tier": "open-weights",
-    "notes": "Scores are from the official Hugging Face model card tables. For duplicate language rows, the Thinking setting is recorded. Split cells use the with-CI value, and paired VideoMME and ZEROBench rows use the higher setting.",
+    "notes": "Scores are from the official Hugging Face model card tables. For duplicate language rows, the Thinking setting is recorded. Split cells use the with-CI value, and paired VideoMME rows use the higher setting. The ZeroBench results here use Thinking mode.",
     "results": [
       {
         "benchmark": "mmlu-pro",
@@ -50871,6 +50908,13 @@
         "score": 49.9,
         "unit": "%",
         "as_written": "DynaMath 49.9/46.5 (with CI / without CI)"
+      },
+      {
+        "benchmark": "zerobench",
+        "measure": "pass-1",
+        "score": 0.0,
+        "unit": "%",
+        "as_written": "ZEROBench (Thinking)"
       },
       {
         "benchmark": "zerobench",
@@ -51075,7 +51119,7 @@
     "title": "Qwen3.5-27B model card (Hugging Face), Qwen3.5 medium series",
     "url": "https://huggingface.co/Qwen/Qwen3.5-27B",
     "tier": "open-weights",
-    "notes": "Scores are from the official Hugging Face model card tables. Split cells use the with-CI value, and paired VideoMME and ZEROBench rows use the higher setting.",
+    "notes": "Scores are from the official Hugging Face model card tables. Split cells use the with-CI value, and paired VideoMME rows use the higher setting. ZeroBench reports main questions and subquestions separately.",
     "results": [
       {
         "benchmark": "mmlu-pro",
@@ -51310,6 +51354,13 @@
         "score": 87.7,
         "unit": "%",
         "as_written": "DynaMath"
+      },
+      {
+        "benchmark": "zerobench",
+        "measure": "pass-1",
+        "score": 10.0,
+        "unit": "%",
+        "as_written": "ZEROBench"
       },
       {
         "benchmark": "zerobench",
@@ -51563,7 +51614,7 @@
     "title": "Qwen3.5-35B-A3B model card (Hugging Face), Qwen3.5 medium series",
     "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
     "tier": "open-weights",
-    "notes": "Scores are from the official Hugging Face model card tables. Split cells use the with-CI value, and paired VideoMME and ZEROBench rows use the higher setting.",
+    "notes": "Scores are from the official Hugging Face model card tables. Split cells use the with-CI value, and paired VideoMME rows use the higher setting. ZeroBench reports main questions and subquestions separately.",
     "results": [
       {
         "benchmark": "mmlu-pro",
@@ -51798,6 +51849,13 @@
         "score": 85.0,
         "unit": "%",
         "as_written": "DynaMath"
+      },
+      {
+        "benchmark": "zerobench",
+        "measure": "pass-1",
+        "score": 8.0,
+        "unit": "%",
+        "as_written": "ZEROBench"
       },
       {
         "benchmark": "zerobench",
