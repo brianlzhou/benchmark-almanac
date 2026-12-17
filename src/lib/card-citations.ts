@@ -28,6 +28,24 @@ export function citationRows(citations: readonly CardCitation[]) {
   return citations.slice().reverse().flatMap(({ card, results }) => results.map((result) => ({ card, result })));
 }
 
+// A product or harness can have a published result without a comparable model score.
+// A mention alone should never send readers to a table of empty cells.
+export function reportedSection(launches: readonly CardCitation[], documents: readonly CardCitation[]) {
+  const sections = [
+    { citations: launches, href: '#launch-results' },
+    { citations: documents, href: '#document-results' },
+  ] as const;
+  for (const { citations, href } of sections) {
+    if (citations.some(({ results }) => results.some(r => Number.isFinite(r.score) && !r.measure))) {
+      return { href, measuresOnly: false };
+    }
+  }
+  for (const { citations, href } of sections) {
+    if (reportedCount(citations)) return { href, measuresOnly: true };
+  }
+  return undefined;
+}
+
 /** Keep a report's breakdown together, even if the launch post also cites
  * that benchmark. Only distinct benchmarks absent from the launch count as additions. */
 export function reportAdditions(launch: readonly CardResult[], report: readonly CardResult[]) {
