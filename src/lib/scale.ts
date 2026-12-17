@@ -72,12 +72,19 @@ export function yearLines(positions: string[], color = 'var(--grid)'): string {
   return positions.map((p) => `linear-gradient(${color}, ${color}) ${p} 0 / 1px 100% no-repeat`).join(', ');
 }
 
+/** Keep a known release day. Use the start of the period for a year or month. */
+export function releaseDay(released: string): string {
+  if (released.length === 4) return released + '-01-01';
+  if (released.length === 7) return released + '-01';
+  return released;
+}
+
 /**
  * A shared strip hands over at the release of the next version on that strip. The catalog can also
  * contain variants without a row in this view. Their release dates must not cut a leader short.
  * A late first score leaves a real gap after release. Use it as the boundary only for undated versions.
  */
 export function versionWindows(versions: readonly { released?: string; firstScore: string }[]) {
-  const dates = versions.map(({ released, firstScore }) => (released ? `${released.slice(0, 7)}-01` : firstScore));
+  const dates = versions.map(({ released, firstScore }) => (released ? releaseDay(released) : firstScore));
   return dates.map((release, i) => ({ release, until: dates[i + 1] ?? '9999-12-31' }));
 }
