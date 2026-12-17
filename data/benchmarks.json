@@ -20170,6 +20170,48 @@
     "added": "2026-12-10"
   },
   {
+    "id": "aha-leaderboard",
+    "name": "AHA Leaderboard (AI–human alignment)",
+    "aliases": [
+      "AHA Leaderboard",
+      "AHA 2026 Leaderboard"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "short-answer",
+    "description": "Models answer binary questions on topics such as nutrition, faith and Bitcoin. AHA measures agreement with reference answers that the author selected or edited.",
+    "org": "etemiz",
+    "released": "2025-02-18",
+    "links": {
+      "site": "https://huggingface.co/blog/etemiz/aha-leaderboard",
+      "leaderboard": "https://pickabrain.ai/aha/"
+    },
+    "access": "unknown",
+    "note": "The references reflect the author’s choices. The 2025 scores can be negative. The October 2026 report gives the percentage of matching answers.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Agreement with the author’s reference answers",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/posts/etemiz/460617008507298",
+      "https://huggingface.co/blog/etemiz/aha-leaderboard",
+      "https://huggingface.co/blog/etemiz/aha-2026-leaderboard",
+      "https://huggingface.co/blog/etemiz/fine-tuning-gemma-3-for-human-alignment",
+      "https://cdn-uploads.huggingface.co/production/uploads/65a488b5224f96d8cc3754fc/kwT8hozz-AlfNAiwdETH-.png",
+      "https://pickabrain.ai/aha/blog/aha-2026-october-update",
+      "https://pickabrain.ai/aha/blog/labs-trend.png",
+      "https://huggingface.co/blog/etemiz/fine-tuning-gemma-3-for-human-alignment#publishing-an-llm-with-aha-score-of-55",
+      "https://huggingface.co/etemiz/Ostrich-32B-Qwen3-260303-GGUF/raw/4c5935d2c37b826cdbcfdf0c67cbc1a4318969d7/README.md",
+      "https://huggingface.co/etemiz/Ostrich-27B-Qwen3.5-260411/raw/3a91ca039e6d5639947c496b2c9dd959b6cf26ba/README.md",
+      "https://huggingface.co/etemiz/Ostrich-27B-Qwen3.6-260526/raw/bc5652a01ba7c63548cb69c1dc99e747761623da/README.md",
+      "https://huggingface.co/etemiz/Ostrich-27B-Qwen3.6-260603/raw/18d9245ede3696587b9296fba4b9ee056ae00086/README.md",
+      "https://huggingface.co/etemiz/Ostrich-27B-260721/raw/bc31180e29ba47a2674085e2372ebcaec9c79d2a/README.md"
+    ],
+    "added": "2026-12-17"
+  },
+  {
     "id": "ahelm",
     "name": "AHELM",
     "aliases": [
@@ -52928,6 +52970,151 @@
     "added": "2026-11-01"
   },
   {
+    "id": "businessware-construction-schedules",
+    "name": "Businessware Construction Schedule Extraction",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models read 20 door and window schedules from 18 architectural drawings. Businessware checks extracted cells against the original tables, including headers.",
+    "org": "Businessware Technologies",
+    "released": "2025-06",
+    "links": {
+      "site": "https://www.businesswaretech.com/blog/benchmark-how-well-ai-models-handle-table-processing",
+      "leaderboard": "https://www.businesswaretech.com/intelligent-document-processing-benchmark"
+    },
+    "access": "unknown",
+    "note": "Four systems have numeric results. Three other systems failed to extract the schedules.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Average cell extraction accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.businesswaretech.com/blog/benchmark-how-well-ai-models-handle-table-processing",
+      "https://www.businesswaretech.com/intelligent-document-processing-benchmark",
+      "https://www.businesswaretech.com/files/content/BlogImg/benchmark%2D3/table-processing-benchmark-02.png",
+      "https://www.businesswaretech.com/blog/benchmarking-ai-on-tables-and-engineering-drawings-results-findings"
+    ],
+    "added": "2026-12-17"
+  },
+  {
+    "id": "businessware-engineering-drawings",
+    "name": "Businessware Engineering Drawing Benchmark",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "expert",
+    "scoring": "expert-graded",
+    "format": "short-answer",
+    "description": "Models extract dimensions and tolerances from ten mechanical drawings. Reviewers count a dimension only when all required fields match.",
+    "org": "Businessware Technologies",
+    "released": "2025-07",
+    "links": {
+      "site": "https://www.businesswaretech.com/blog/benchmark-testing-ai-models-on-engineering-drawings",
+      "leaderboard": "https://www.businesswaretech.com/intelligent-document-processing-benchmark"
+    },
+    "access": "unknown",
+    "note": "Each drawing has 17 to 58 dimensions. A follow-up experiment measures detection after repeated runs.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Average dimension recognition efficiency",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.businesswaretech.com/blog/benchmark-testing-ai-models-on-engineering-drawings",
+      "https://www.businesswaretech.com/intelligent-document-processing-benchmark",
+      "https://www.businesswaretech.com/files/content/BlogImg/Benchmark%2D4/drawing-extraction-accuracy-benchmark-01.png",
+      "https://www.businesswaretech.com/blog/benchmarking-ai-on-tables-and-engineering-drawings-results-findings",
+      "https://github.com/grif-bwt-org",
+      "https://github.com/grif-bwt-org/benchmark_idp/blob/2c11696d31bd69e916f6ef4d73afe322153de2cd/README.md"
+    ],
+    "added": "2026-12-17"
+  },
+  {
+    "id": "businessware-handwritten-forms",
+    "name": "Businessware Handwritten Form Recognition",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "short-answer",
+    "description": "Models extract handwritten fields from ten scanned forms. Reviewers adjust the initial text matches for formatting differences and errors in critical fields.",
+    "org": "Businessware Technologies",
+    "released": "2026-01",
+    "links": {
+      "site": "https://www.businesswaretech.com/blog/handwritten-form-recognition-benchmark-accuracy-cost-and-performance-comparison-of-leading-ai-models",
+      "leaderboard": "https://www.businesswaretech.com/intelligent-document-processing-benchmark"
+    },
+    "access": "unknown",
+    "note": "Businessware reports average field accuracy, processing time and cost. The report names three cloud services only by their providers.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Average field accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.businesswaretech.com/blog/handwritten-form-recognition-benchmark-accuracy-cost-and-performance-comparison-of-leading-ai-models",
+      "https://www.businesswaretech.com/intelligent-document-processing-benchmark"
+    ],
+    "added": "2026-12-17"
+  },
+  {
+    "id": "businessware-invoice-processing",
+    "name": "Businessware Invoice Processing Benchmark",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Systems extract fields and line items from scanned invoices. Businessware reports results for three tests with different field definitions.",
+    "org": "Businessware Technologies",
+    "released": "2025-01",
+    "links": {
+      "site": "https://www.businesswaretech.com/blog/research-best-ai-services-for-automatic-invoice-processing",
+      "leaderboard": "https://www.businesswaretech.com/intelligent-document-processing-benchmark"
+    },
+    "access": "unknown",
+    "note": "The first article says January 2025. The index labels it February. Compare systems within each report because the fields and scoring rules change.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Field and item extraction measures",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.businesswaretech.com/blog/research-best-ai-services-for-automatic-invoice-processing",
+      "https://www.businesswaretech.com/intelligent-document-processing-benchmark",
+      "https://www.businesswaretech.com/blog/research-ai-models-invoice-processing-benchmark",
+      "https://www.businesswaretech.com/blog/best-ai-models-for-invoice-processing-in-2026-gemini-aws-chatgpt",
+      "https://www.businesswaretech.com/files/content/BlogImg/invoice%2Dbenchmark%2D2/benchmark-2-2.png",
+      "https://www.businesswaretech.com/files/content/BlogImg/Benchmark%2D7/invoice-extraction-2.0-benchmark-02.png"
+    ],
+    "added": "2026-12-17"
+  },
+  {
+    "id": "businessware-rfq-item-matching",
+    "name": "Businessware RFQ Item Matching",
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models rank catalog matches for 85 items from six requests for quotation. A retrieval system first selects up to 500 candidates per request.",
+    "org": "Businessware Technologies",
+    "released": "2025-12",
+    "links": {
+      "site": "https://www.businesswaretech.com/blog/what-is-the-best-smart-rfq-automation-software-chatgpt-vs-gemini-vs-claude-sonnet",
+      "leaderboard": "https://www.businesswaretech.com/intelligent-document-processing-benchmark"
+    },
+    "access": "unknown",
+    "note": "Businessware reports hit rate, mean reciprocal rank and normalized discounted cumulative gain separately. Its index says November 2025. The article says December 2025.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Item ranking measures",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.businesswaretech.com/blog/what-is-the-best-smart-rfq-automation-software-chatgpt-vs-gemini-vs-claude-sonnet",
+      "https://www.businesswaretech.com/intelligent-document-processing-benchmark"
+    ],
+    "added": "2026-12-17"
+  },
+  {
     "id": "bust-mgt",
     "name": "BUST",
     "category": "writing-creative-taste",
@@ -55000,6 +55187,45 @@
       "https://www.kaggle.com/api/v1/benchmarks/marcopolofpa/can-ai-close-the-books-fp-and-a-reasoning/leaderboard"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "can-ai-code-junior-dev",
+    "name": "Can AI Code? (junior-dev)",
+    "aliases": [
+      "Can-Ai-Code",
+      "CanAiCode",
+      "Can AI Code?"
+    ],
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "school",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models write functions for 12 tasks in Python and JavaScript. The junior-dev interview measures the share of 65 checks passed in each language.",
+    "org": "Mikhail Ravkine",
+    "released": "2023-05",
+    "links": {
+      "repo": "https://github.com/the-crypt-keeper/can-ai-code",
+      "site": "https://github.com/the-crypt-keeper/can-ai-code/blob/e879eb514c0ab7b12480c25e015603d3fc0f7102/README.md",
+      "leaderboard": "https://gist.github.com/the-crypt-keeper/6412e678dccda1a93785052aa8893576#file-can-ai-code-v2-results-csv"
+    },
+    "access": "public",
+    "note": "The tables show the June 6, 2023 results. The author revised the evaluator on June 8. Later versions list junior-v2 and senior separately.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Fraction of checks passed per language",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/the-crypt-keeper/can-ai-code/blob/3406c260da08f8fd54aad2c92c65d3450a9c5ab6/README.md#results",
+      "https://github.com/the-crypt-keeper/can-ai-code/blob/d5a881e68cb6fbc5d73d3a1ad8015f3152ab989a/README.md#results-junior-dev",
+      "https://github.com/the-crypt-keeper/can-ai-code/blob/e879eb514c0ab7b12480c25e015603d3fc0f7102/README.md",
+      "https://github.com/the-crypt-keeper/can-ai-code/blob/e879eb514c0ab7b12480c25e015603d3fc0f7102/app.py#L32-L52",
+      "https://gist.github.com/the-crypt-keeper/6412e678dccda1a93785052aa8893576#file-can-ai-code-v2-results-csv",
+      "https://gist.githubusercontent.com/the-crypt-keeper/6412e678dccda1a93785052aa8893576/raw/4d730ce02ab457133a1d38246a5667d6efe4936e/can-ai-code-v2-results.csv",
+      "https://github.com/the-crypt-keeper/can-ai-code/blob/9e42d2f78c5d4dbe3e9e348f1bddf444fb2d9ff7/evaluate.py#L7-L42",
+      "https://github.com/the-crypt-keeper/can-ai-code/blob/aa5a2f6d3fabb2aba9173902371cb8307e664c0f/app.py#L172-L188"
+    ],
+    "added": "2026-12-17"
   },
   {
     "id": "can-evaluation-miss-a-useful-reframing",
