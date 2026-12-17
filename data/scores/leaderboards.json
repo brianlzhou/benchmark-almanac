@@ -44736,6 +44736,106 @@
       "rows": 5,
       "unmatched": []
     },
+    "archeval-bench": {
+      "url": "https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench",
+      "feed": "https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench",
+      "terms": "The ArchEval team publishes this public leaderboard on Harbor Hub. The page gives no separate reuse license for scores.",
+      "headline": "The ranking uses the 12 tasks with an improved baseline. Table 5 reports mean cost per task attempt across 15 tasks. The authors used third-party list prices for Neon and Carbon.",
+      "retrieved": "2026-12-17",
+      "rows": 6,
+      "unmatched": [],
+      "chart": {
+        "title": "Pairwise wins and cost per task attempt",
+        "x": {
+          "key": "cost",
+          "label": "Mean cost per task attempt",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "win",
+          "label": "Pairwise win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Figure 7 compares the six agents across all 15 tasks. The authors ran Neon and Carbon on a later version of Antigravity."
+      },
+      "harnesses": "system",
+      "stats": {
+        "correct": {
+          "name": "Correct designs",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of correct runs across the 15 tasks in Table 5."
+        },
+        "correctMargin": {
+          "name": "Correct 95% margin",
+          "unit": "score",
+          "note": "Half-width in percentage points."
+        },
+        "published": {
+          "name": "Beat-Pub",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of runs beating the published baseline on the 13 tasks with one."
+        },
+        "publishedMargin": {
+          "name": "Beat-Pub 95% margin",
+          "unit": "score",
+          "note": "Half-width in percentage points."
+        },
+        "hours": {
+          "name": "Hours per run",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "hoursMargin": {
+          "name": "Hours 95% margin",
+          "unit": "hours"
+        },
+        "costMargin": {
+          "name": "Cost 95% margin",
+          "unit": "usd"
+        },
+        "input": {
+          "name": "Input tokens per run",
+          "unit": "millions",
+          "better": "lower"
+        },
+        "inputMargin": {
+          "name": "Input tokens 95% margin",
+          "unit": "millions"
+        },
+        "output": {
+          "name": "Output tokens per run",
+          "unit": "thousands",
+          "better": "lower"
+        },
+        "outputMargin": {
+          "name": "Output tokens 95% margin",
+          "unit": "thousands"
+        },
+        "beatMargin": {
+          "name": "Beat-Improved 95% margin",
+          "unit": "score",
+          "note": "Published half-width in percentage points, before clipping to the 0–100% range."
+        },
+        "winMargin": {
+          "name": "Head-to-head 95% margin",
+          "unit": "score",
+          "note": "Published half-width in percentage points."
+        },
+        "win": {
+          "name": "Head-to-head win rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of matches won against the other agents over all 15 tasks, where the ranking measure covers only the 12 tasks with a human-improved baseline."
+        }
+      },
+      "measures": {
+        "win": "head-to-head"
+      }
+    },
     "archsibench": {
       "url": "https://arxiv.org/abs/2605.20837",
       "feed": "https://arxiv.org/html/2605.20837",
@@ -416473,6 +416573,51 @@
         }
       }
     },
+    "liveav-bench": {
+      "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf",
+      "feed": "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf",
+      "terms": "Google DeepMind published the LiveAV-Bench paper on its own blog storage. The almanac credits Tables 4, D1 and E1.",
+      "headline": "Table 4 reports a weighted geometric mean across 861 recordings and 1,944 moments. The 95% bootstrap intervals use 542 source videos.",
+      "static": "paper",
+      "retrieved": "2026-12-17",
+      "rows": 4,
+      "unmatched": [],
+      "stats": {
+        "natural": {
+          "name": "Natural",
+          "unit": "score",
+          "better": "higher",
+          "note": "Conversational flow over a live video stream. 40% of the index."
+        },
+        "smart": {
+          "name": "Smart",
+          "unit": "score",
+          "better": "higher",
+          "note": "Visual content and on-time proactivity. 40% of the index."
+        },
+        "fast": {
+          "name": "Fast",
+          "unit": "score",
+          "better": "higher",
+          "note": "Responsiveness. 20% of the index."
+        },
+        "ttfa": {
+          "name": "Median time to first audio",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "ttfaP90": {
+          "name": "90th percentile time to first audio",
+          "unit": "seconds",
+          "better": "lower"
+        }
+      },
+      "measures": {
+        "natural": "natural",
+        "smart": "smart",
+        "fast": "fast"
+      }
+    },
     "livebench": {
       "url": "https://livebench.ai/#/release/2026-06-25",
       "feed": "https://livebench.ai/v1/table_2026_06_25.csv",
@@ -784423,6 +784568,213 @@
           "name": "Cases scored",
           "unit": "count"
         }
+      }
+    },
+    "telemetry-decision-bench-2": {
+      "url": "https://huggingface.co/spaces/cribl-ai/TDB-V2",
+      "feed": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
+      "terms": "Cribl publishes the version 2.0 board and its run file in a public Hugging Face Space under the MIT license named on the Space card.",
+      "headline": "Accuracy across 6,005 questions, with 95% intervals. The task families cover 5,145 questions. The source labels cover 628.",
+      "retrieved": "2026-12-17",
+      "rows": 2,
+      "unmatched": [
+        "Bespoke Nimble 9B v2",
+        "Clef 27B",
+        "Clef-Flash 9B",
+        "Cribl Decision 1.0",
+        "Cribl Decision 1.0 0.8B",
+        "Cribl Decision 1.0 27B",
+        "Cribl Decision 2 4B",
+        "Cribl Decision 2 mini",
+        "D1 3B",
+        "D1 Omni 600M",
+        "D3 Lite",
+        "Decider 0.8B",
+        "Decider 4B",
+        "Decima Agent",
+        "Elephant 1 9B",
+        "Fastino GLiDE 1.2 (self-hosted)",
+        "Fastino GLiDE 1.2 0.4B",
+        "Fastino GLiDE 1.2 0.8B",
+        "Fastino GLiDE 1.2 2B",
+        "GLiDE 9B",
+        "Jev 1.13",
+        "JevK5",
+        "Julia-1",
+        "Karpo Decision 0.8B",
+        "Karpo Decision 2B",
+        "Karpo Decision 4B",
+        "Kev 4B",
+        "KnowLine 4B Gen5.5",
+        "Laya",
+        "Liquid d1-ultra",
+        "Liquid d1.3-ultra (OpenRouter)",
+        "Microsoft Decision-1",
+        "Microsoft Decision-1.1 (OpenRouter)",
+        "OneJev1.5 0.8B",
+        "OpenAI Decisions (gpt-6-luna)",
+        "PPLX Decider Flash v1.2",
+        "PPLX Decider v1.1 27B",
+        "Solar Decide",
+        "StartLux Decision v1.1 4B",
+        "Strands Decider 2B",
+        "Strands Decider E2B (Gemma 4)",
+        "Strands Decider E4B",
+        "Tev1 0.8B Experimental",
+        "Tev1 4B Experimental",
+        "Zoom Decisions",
+        "Zoom Decisions Pro",
+        "bison-1 (OpenRouter)",
+        "gpt-5.6-luna (logprob readout)",
+        "iota-decide-4b v0.4",
+        "mammoth-1 27B",
+        "pplx-decider v1.3",
+        "pplx-decider-flash v1.3"
+      ],
+      "parts": {
+        "areaAgents": {
+          "name": "AI Agents",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaTriage": {
+          "name": "Alert Triage",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaDetection": {
+          "name": "Detection",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaEnrichment": {
+          "name": "Enrichment",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaNormalising": {
+          "name": "Normalising",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaObservability": {
+          "name": "Observability",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaOnboarding": {
+          "name": "Onboarding",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaPipelineHealth": {
+          "name": "Pipeline Health",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaRouting": {
+          "name": "Routing",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaSensitive": {
+          "name": "Sensitive data",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "areaVulnerability": {
+          "name": "Vulnerability",
+          "group": "Task family",
+          "unit": "%",
+          "better": "higher"
+        },
+        "formatBoolean": {
+          "name": "Boolean",
+          "group": "Answer format",
+          "unit": "%",
+          "better": "higher",
+          "note": "Yes or no calls."
+        },
+        "formatChoice": {
+          "name": "Choice",
+          "group": "Answer format",
+          "unit": "%",
+          "better": "higher",
+          "note": "Pick one of the options given with the question."
+        },
+        "formatScore": {
+          "name": "Score",
+          "group": "Answer format",
+          "unit": "%",
+          "better": "higher",
+          "note": "Pick a level on an ordered scale, such as alert severity."
+        }
+      },
+      "stats": {
+        "perQuestion": {
+          "name": "Time per question",
+          "unit": "ms",
+          "better": "lower"
+        },
+        "runCost": {
+          "name": "Total run cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "tokensIn": {
+          "name": "Total input tokens",
+          "unit": "tokens"
+        },
+        "tokensOut": {
+          "name": "Total output tokens",
+          "unit": "tokens"
+        },
+        "ece": {
+          "name": "Calibration error (ECE)",
+          "unit": "score",
+          "better": "lower",
+          "note": "Expected calibration error between the stated confidence and how often the answer is right."
+        },
+        "nll": {
+          "name": "Negative log-likelihood",
+          "unit": "score",
+          "better": "lower",
+          "note": "Penalizes a low probability on the correct answer."
+        },
+        "coverage": {
+          "name": "Questions answered",
+          "unit": "%",
+          "better": "higher"
+        },
+        "latencyP50": {
+          "name": "Median latency",
+          "unit": "ms",
+          "better": "lower"
+        },
+        "latencyP90": {
+          "name": "90th percentile latency",
+          "unit": "ms",
+          "better": "lower"
+        },
+        "latencyP99": {
+          "name": "99th percentile latency",
+          "unit": "ms",
+          "better": "lower"
+        }
+      },
+      "measures": {
+        "ece": "ece",
+        "nll": "nll"
       }
     },
     "telemetrysuffbench": {

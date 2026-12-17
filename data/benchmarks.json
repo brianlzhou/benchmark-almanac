@@ -302670,7 +302670,8 @@
     "id": "salesforce-crm-benchmark",
     "name": "Salesforce CRM LLM Benchmark",
     "aliases": [
-      "LLM Leaderboard for CRM"
+      "LLM Leaderboard for CRM",
+      "Salesforce CRM LLM Leaderboard"
     ],
     "category": "economic-work",
     "subcategory": "work-occupations",
@@ -302684,7 +302685,7 @@
       "leaderboard": "https://huggingface.co/spaces/Salesforce/crm_llm_leaderboard"
     },
     "access": "private",
-    "note": "Major-lab operational CRM benchmark with a live Hugging Face Space leaderboard (25 likes, 280 evaluation rows across frontier models). Distinct from Salesforce's ContextualBench and later CRMArena benchmarks.",
+    "note": "Salesforce publishes 280 evaluation rows on a live Hugging Face Space. This evaluation is separate from ContextualBench and the later CRMArena benchmarks.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -342251,7 +342252,14 @@
       "https://fireworks.ai/specialized-intelligence-index/api/index.json",
       "https://cribl.io/ai-research-lab/telemetry-decision/"
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "family": "telemetry-decision",
+    "version": "1.0",
+    "successor": "telemetry-decision-bench-2",
+    "aliases": [
+      "Telemetry Decision Benchmark 1.0",
+      "Telemetry Decisions Bench"
+    ]
   },
   {
     "id": "telemetrysuffbench",
@@ -390591,6 +390599,160 @@
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
+    "added": "2026-12-17"
+  },
+  {
+    "id": "archeval-bench",
+    "name": "ArchEval-Bench",
+    "aliases": [
+      "ArchEval",
+      "ArchEval v1"
+    ],
+    "version": "v1",
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents design computer hardware and software for 15 tasks in ten areas. The authors run each design in a simulator on held-out workloads. They compare the designs with each other and with human baselines.",
+    "org": "Harvard University, Columbia University, Google, and collaborators",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.21142",
+      "repo": "https://github.com/billwang485/ArchEval-Bench",
+      "site": "https://comp-archeval.org/",
+      "dataset": "https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench",
+      "leaderboard": "https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench"
+    },
+    "access": "public+private-holdout",
+    "note": "The authors ran six coding agents three times per task. Twelve tasks have a human-improved baseline. Harbor provides the development environments. The authors keep the test workloads and verification procedure private.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Beat-Improved",
+    "measures": [
+      {
+        "id": "head-to-head",
+        "name": "Head-to-head",
+        "kind": "metric",
+        "note": "Win rate against the other agents over all 15 tasks, where Beat-Improved covers only the 12 tasks with a human-improved baseline.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench",
+      "https://arxiv.org/abs/2612.21142",
+      "https://comp-archeval.org/results.html"
+    ],
+    "added": "2026-12-17"
+  },
+  {
+    "id": "liveav-bench",
+    "name": "LiveAV-Bench",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Assistants watch video and hear speech in real time. The authors test how each assistant answers visual questions, handles interruptions and reacts to changes on screen. Code measures timing. A judge model grades content.",
+    "org": "Google DeepMind",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf",
+      "repo": "https://github.com/google-deepmind/liveav_bench",
+      "site": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    },
+    "access": "public+private-holdout",
+    "note": "The authors score 1,944 moments across 861 recordings and 13 scenarios. They released 15 recordings and kept 846 private. The index weights Natural and Smart at 40% each and Fast at 20%.",
+    "unit": "index",
+    "better": "higher",
+    "metric": "LiveAV index",
+    "measures": [
+      {
+        "id": "natural",
+        "name": "Natural",
+        "kind": "metric",
+        "note": "The authors test how assistants handle pauses, backchannels, interruptions and speech directed elsewhere. This contributes 40% of the index.",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "smart",
+        "name": "Smart",
+        "kind": "metric",
+        "note": "Visual content and on-time proactivity. 40% of the index.",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "fast",
+        "name": "Fast",
+        "kind": "metric",
+        "note": "Responsiveness. 20% of the index.",
+        "unit": "score",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf",
+      "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+    ],
+    "added": "2026-12-17"
+  },
+  {
+    "id": "telemetry-decision-bench-2",
+    "name": "Telemetry Decision Benchmark 2.0",
+    "aliases": [
+      "TDB V2",
+      "Telemetry Decision Benchmark V2"
+    ],
+    "family": "telemetry-decision",
+    "version": "2.0",
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Decision models answer 6,005 questions about logs, alerts and traces. They choose from candidate answers. Cribl reports accuracy and measures how closely each model’s confidence matches its accuracy.",
+    "org": "Cribl",
+    "released": "2026-12-16",
+    "links": {
+      "site": "https://cribl.io/ai-research-lab/telemetry-decision/",
+      "leaderboard": "https://huggingface.co/spaces/cribl-ai/TDB-V2",
+      "blog": "https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/"
+    },
+    "access": "private",
+    "note": "Version 2.0 has 6,005 questions. The answer-format, option-count and state-length breakdowns each cover all questions. The eleven named task areas cover 5,145 questions. Seven source labels cover 628. Fireworks still reports the separate 4,806-question version.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy",
+    "measures": [
+      {
+        "id": "ece",
+        "name": "ECE",
+        "kind": "metric",
+        "note": "Expected calibration error between stated confidence and how often the answer is right.",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "nll",
+        "name": "NLL",
+        "kind": "metric",
+        "note": "Negative log-likelihood, which penalizes low probability on correct answers.",
+        "unit": "score",
+        "better": "lower"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/",
+      "https://huggingface.co/spaces/cribl-ai/TDB-V2",
+      "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json"
+    ],
     "added": "2026-12-17"
   }
 ]
