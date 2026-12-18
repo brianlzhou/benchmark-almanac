@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
 import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './lib/epoch-mapping.ts';
+import { proofBenchEdition, proofFile, proofSource, retainsProofRuns, type ProofShard } from './lib/epoch-proofbench.ts';
 import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
 import { provenance, excludedEpochFeed, type Via } from './lib/epoch-provenance.ts';
 
@@ -203,6 +204,10 @@ const rows = prior.rows.filter(retain);
 const others = (prior.others ?? []).filter(retain);
 const skipped: Record<string, number> = {};
 const skip = (why: string) => (skipped[why] = (skipped[why] ?? 0) + 1);
+// Unmarked ProofBench runs can only be placed after resolving each model.
+const proofCopies: EpochRow[] = [];
+const proofShard = readJson<ProofShard>(dataPath('scores', 'rows', 'p.json'));
+let proofExpected = 0;
 // per benchmark, how many rows came from each kind of source, printed at the end for a person to check
 const viaCount = new Map<string, Partial<Record<Via, number>>>();
 
@@ -215,6 +220,16 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
   }
   col = epochScoreColumn(ename, col);
   const data = f ? file(f) : null;
+  // Stage ProofBench separately. Missing, partial or ambiguous exports leave
+  // the last reviewed copies in place without blocking other benchmarks.
+  if (ename === 'ProofBench' || f === proofFile) {
+    if (ename !== 'ProofBench' || f !== proofFile || col !== 'Accuracy' || Number(m.scale) !== 1 ||
+        !data?.length || proofExpected !== 0) {
+      proofExpected = -1;
+      continue;
+    }
+    proofExpected = data.length;
+  }
   if (ename === 'LiveBench') {
     // Validate against the dated native rows before any generic model lookup.
     // The export omits ten versions and assigns one 128K result to 4K.
@@ -290,13 +305,19 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
       continue;
     }
     // Epoch's Terminal Bench file holds 1.0 runs from before Terminal-Bench 2.0 launched in November 2025
-    const targetId = epochBenchmarkOverride(ename, r);
+    const targetId = ename === 'ProofBench'
+      ? proofBenchEdition(r, model?.id, proofShard) : epochBenchmarkOverride(ename, r);
+    if (ename === 'ProofBench' && !targetId) continue;
     const target = targetId ? benchmarks.find((x) => x.id === targetId)
       : tb1 && (r['Run date'] || r.Created || '9999') < '2025-11-01' ? tb1 : b;
     if (!target) throw new Error(`Epoch row requires missing benchmark ${targetId}; add its reviewed catalog record first`);
     const { via, from } = provenance(f, r);
     const output: EpochRow = [target.id, model?.id ?? sourceName, setting, harness, Math.round(value * 100) / 100,
       (r['Release date'] || mm.date || '').slice(0, 10) || null, epochSecondaryMetrics(ename, r), via, from];
+    if (ename === 'ProofBench') {
+      proofCopies.push(output);
+      continue;
+    }
     (model ? rows : others).push(output);
     const vc = viaCount.get(target.id) ?? viaCount.set(target.id, {}).get(target.id)!;
     vc[via] = (vc[via] ?? 0) + 1;
@@ -312,6 +333,27 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
   };
   if (ename === 'ForecastBench' || ename === 'BTF-3') b.better = 'lower';
 }
+
+const isProof = (r: EpochRow) => (r[0] === 'proofbench' || r[0] === 'proofbench-1-1') &&
+  r[7] === 'board' && r[8] === proofSource;
+const knownProof = prior.rows.filter(isProof);
+const unlistedProof = (prior.others ?? []).filter(isProof);
+if (proofExpected > 0 && proofCopies.length === proofExpected &&
+    new Set(proofCopies.map(r => JSON.stringify(r.slice(0, 4)))).size === proofCopies.length &&
+    retainsProofRuns(knownProof, proofCopies)) {
+  rows.push(...proofCopies);
+  for (const [id] of proofCopies) {
+    const counts = viaCount.get(id) ?? {};
+    counts.board = (counts.board ?? 0) + 1;
+    viaCount.set(id, counts);
+  }
+} else {
+  if (knownProof.length + unlistedProof.length === 0) throw new Error('No reviewed ProofBench scores to retain');
+  rows.push(...knownProof);
+  skip('ProofBench needs review, kept the previous copies');
+  console.warn('::warning::Epoch ProofBench export needs review. Kept both previous editions.');
+}
+others.push(...unlistedProof);
 
 for (const r of file('edi_scores.csv') ?? []) {
   const b = byEpoch.get(r.benchmark_name) ?? benchByKey.get(key(EPOCH_NAME[r.benchmark_name] ?? r.benchmark_name));
