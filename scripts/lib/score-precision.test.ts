@@ -66,3 +66,18 @@ test('unscaled source numbers preserve both bounds and asymmetric offsets only o
     assert.equal(intervalValue(invalid, true), undefined);
   }
 });
+
+test('unscaled USD needs both source and cost precision, including for very small prices', () => {
+  const cost = 0.006337411975483262;
+  const row = { model: 'A', score: 0.75, cost };
+  assert.notEqual(Number(cost.toPrecision(15)), cost);
+  for (const fixed of [true, false]) {
+    const exact = { ...row, preserveCostPrecision: true as const, preserveSourceNumbers: true as const };
+    assert.equal(scoreValues(exact, fixed).cost, cost);
+    assert.equal(scoreValues({ ...row, preserveCostPrecision: true }, fixed).cost, Number(cost.toPrecision(15)));
+    assert.equal(scoreValues({ ...row, preserveSourceNumbers: true }, fixed).cost, scoreValues(row, fixed).cost);
+    for (const invalid of [0, -1, NaN, Infinity, undefined]) {
+      assert.equal(scoreValues({ ...exact, cost: invalid }, fixed).cost, null);
+    }
+  }
+});
