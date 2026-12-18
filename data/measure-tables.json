@@ -109519,6 +109519,123 @@
       "note": "A single benthic cover image can require multiple answers."
     }
   ],
+  "berkeley-function-calling-leaderboard-bfcl": [
+    {
+      "key": "maincode-quokka-comparison-2",
+      "title": "Maincode comparison on BFCL",
+      "source": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/raw/main/README.md",
+      "locator": "Benchmark Results, BFCL",
+      "retrieved": "2026-12-18",
+      "condition": "Maincode gives no version. The board uses BFCL V3. Maincode ran all 13 models with thinking on, strict answer extraction and a 64,000-token output limit.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage in the corresponding Maincode column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Matilda Quokka 1",
+          "values": [
+            85.8
+          ],
+          "model": "matilda-quokka-1",
+          "setting": "Thinking on, xhigh"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            80.6
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "values": [
+            84.7
+          ],
+          "model": "qwen3-6-27b"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            85
+          ],
+          "model": "qwen3-5-397b-a17b",
+          "setting": "FP8, Qwen3.5-397B-A17B"
+        },
+        {
+          "label": "Qwen3.5-122B",
+          "values": [
+            84.6
+          ],
+          "model": "qwen3-5-122b-a10b",
+          "setting": "Qwen3.5-122B-A10B"
+        },
+        {
+          "label": "GLM-4.7",
+          "values": [
+            85.2
+          ],
+          "model": "glm-4-7"
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "values": [
+            79.6
+          ],
+          "model": "qwen4-35b-a3b",
+          "setting": "MXFP4 routed experts"
+        },
+        {
+          "label": "Qwen3-235B",
+          "values": [
+            82.3
+          ],
+          "model": "qwen3-235b-a22b-thinking-jul-2025",
+          "setting": "Thinking 2507"
+        },
+        {
+          "label": "MiMo-V2-Flash",
+          "values": [
+            73.7
+          ],
+          "model": "mimo-v2-flash"
+        },
+        {
+          "label": "GLM-4.6",
+          "values": [
+            84.7
+          ],
+          "model": "glm-4-6"
+        },
+        {
+          "label": "MiniMax-M2.5",
+          "values": [
+            76.7
+          ],
+          "model": "minimax-m2-5"
+        },
+        {
+          "label": "Nemotron-3-Super",
+          "values": [
+            69.7
+          ],
+          "model": "nemotron-3-super"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "values": [
+            69.5
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    }
+  ],
   "beyond-aime": [
     {
       "key": "viridian-sft-comparison",
@@ -342988,6 +343105,81 @@
           "model": "sage-decision-1-5-27b"
         }
       ]
+    },
+    {
+      "key": "jina-v1-breakdown",
+      "title": "Jina decision scores by area",
+      "source": "https://huggingface.co/jinaai/jina-decision-v1/raw/main/README.md",
+      "locator": "Decision Index 0.3 detail, Balanced raw through Arts & creativity",
+      "retrieved": "2026-12-18",
+      "condition": "Jina ran 140,620 requests in public suite release-v3. The Decision Index counts 37 benchmarks. The kit also scores six diagnostics outside the index.",
+      "columns": [
+        {
+          "name": "Balanced raw",
+          "definition": "Balanced score before adjustment for chance.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Breadth skill",
+          "definition": "Skill score for breadth skill.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Knowledge & reasoning (skill)",
+          "definition": "Skill score for knowledge & reasoning.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Language (skill)",
+          "definition": "Skill score for language.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Retrieval (skill)",
+          "definition": "Skill score for retrieval.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tools (skill)",
+          "definition": "Skill score for tools.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Arts & creativity (skill)",
+          "definition": "Skill score for arts & creativity.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "jina-decision-v1",
+          "values": [
+            76.97,
+            69.04,
+            55,
+            71.7,
+            76.4,
+            86,
+            60.6
+          ],
+          "model": "jina-decision-v1"
+        }
+      ],
+      "note": "The Decision Index kit describes the scoring rule under Scoring and the index."
     }
   ],
   "decision-models-for-reporting-ramp": [
@@ -702678,6 +702870,123 @@
       ]
     }
   ],
+  "livecodebench": [
+    {
+      "key": "maincode-quokka-comparison-3",
+      "title": "Maincode comparison on LiveCodeBench",
+      "source": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/raw/main/README.md",
+      "locator": "Benchmark Results, LiveCodeBench",
+      "retrieved": "2026-12-18",
+      "condition": "Maincode gives no test window or release number. Maincode ran all 13 models with thinking on, strict answer extraction and a 64,000-token output limit.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage in the corresponding Maincode column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Matilda Quokka 1",
+          "values": [
+            93.3
+          ],
+          "model": "matilda-quokka-1",
+          "setting": "Thinking on, xhigh"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            89.2
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "values": [
+            88.4
+          ],
+          "model": "qwen3-6-27b"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            90.7
+          ],
+          "model": "qwen3-5-397b-a17b",
+          "setting": "FP8, Qwen3.5-397B-A17B"
+        },
+        {
+          "label": "Qwen3.5-122B",
+          "values": [
+            87.3
+          ],
+          "model": "qwen3-5-122b-a10b",
+          "setting": "Qwen3.5-122B-A10B"
+        },
+        {
+          "label": "GLM-4.7",
+          "values": [
+            90
+          ],
+          "model": "glm-4-7"
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "values": [
+            78.5
+          ],
+          "model": "qwen4-35b-a3b",
+          "setting": "MXFP4 routed experts"
+        },
+        {
+          "label": "Qwen3-235B",
+          "values": [
+            85.7
+          ],
+          "model": "qwen3-235b-a22b-thinking-jul-2025",
+          "setting": "Thinking 2507"
+        },
+        {
+          "label": "MiMo-V2-Flash",
+          "values": [
+            88.7
+          ],
+          "model": "mimo-v2-flash"
+        },
+        {
+          "label": "GLM-4.6",
+          "values": [
+            88.7
+          ],
+          "model": "glm-4-6"
+        },
+        {
+          "label": "MiniMax-M2.5",
+          "values": [
+            85.2
+          ],
+          "model": "minimax-m2-5"
+        },
+        {
+          "label": "Nemotron-3-Super",
+          "values": [
+            84.1
+          ],
+          "model": "nemotron-3-super"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "values": [
+            83.1
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
+    }
+  ],
   "llf-bench": [
     {
       "key": "basic-agent-bandits-full",
@@ -822012,6 +822321,1368 @@
       ]
     }
   ],
+  "mmau": [
+    {
+      "key": "kimi-audio-domains",
+      "title": "Kimi-Audio by audio category",
+      "source": "https://github.com/MoonshotAI/Kimi-Audio",
+      "locator": "MMAU / music, sound, speech",
+      "retrieved": "2026-12-18",
+      "condition": "Moonshot gives music, sound and speech scores without an overall score.",
+      "columns": [
+        {
+          "name": "Music",
+          "definition": "The authors give the percentage for music.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sound",
+          "definition": "The authors give the percentage for sound.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speech",
+          "definition": "The authors give the percentage for speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen2-Audio-base",
+          "values": [
+            58.98,
+            69.07,
+            52.55
+          ]
+        },
+        {
+          "label": "Baichuan-chat",
+          "values": [
+            49.1,
+            59.46,
+            42.47
+          ]
+        },
+        {
+          "label": "GLM-4-Voice",
+          "values": [
+            38.92,
+            43.54,
+            32.43
+          ]
+        },
+        {
+          "label": "Step-Audio-chat",
+          "values": [
+            49.4,
+            53.75,
+            47.75
+          ],
+          "model": "step-audio-chat"
+        },
+        {
+          "label": "Qwen2.5-Omni",
+          "values": [
+            62.16,
+            67.57,
+            53.92
+          ]
+        },
+        {
+          "label": "Kimi-Audio",
+          "values": [
+            61.68,
+            73.27,
+            60.66
+          ],
+          "model": "kimi-audio-7b-instruct"
+        }
+      ]
+    },
+    {
+      "key": "phi-4-multimodal-domains",
+      "title": "Microsoft audio comparison",
+      "source": "https://arxiv.org/html/2503.01743v2",
+      "locator": "Table 3 and detailed MMAU music, sound, speech, Avg rows",
+      "retrieved": "2026-12-18",
+      "condition": "Microsoft uses GPT-4-0613 as a judge. The report leaves the split unspecified.",
+      "columns": [
+        {
+          "name": "Music",
+          "definition": "The authors give the percentage for music.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sound",
+          "definition": "The authors give the percentage for sound.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speech",
+          "definition": "The authors give the percentage for speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "The authors give the overall percentage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Phi-4-Multimodal",
+          "values": [
+            52.87,
+            60.97,
+            52.83,
+            55.56
+          ],
+          "model": "phi-4-multimodal"
+        },
+        {
+          "label": "Qwen2-Audio",
+          "values": [
+            53.26,
+            58.34,
+            45.9,
+            52.5
+          ]
+        },
+        {
+          "label": "Gemini 2.0 Flash",
+          "values": [
+            58.33,
+            62.6,
+            62.77,
+            61.23
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            55.27,
+            48.3,
+            56.3,
+            53.29
+          ]
+        }
+      ]
+    },
+    {
+      "key": "qwen-2-5-omni-domains",
+      "title": "Qwen2.5-Omni audio reasoning",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B",
+      "locator": "MMAU / sound, music, speech, Avg",
+      "retrieved": "2026-12-18",
+      "condition": "Qwen gives the category scores and averages before the May 2025 revision.",
+      "columns": [
+        {
+          "name": "Sound",
+          "definition": "The authors give the percentage for sound.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Music",
+          "definition": "The authors give the percentage for music.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speech",
+          "definition": "The authors give the percentage for speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "The authors give the overall percentage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-Pro-V1.5",
+          "values": [
+            56.75,
+            49.4,
+            58.55,
+            54.9
+          ]
+        },
+        {
+          "label": "Qwen2-Audio",
+          "values": [
+            54.95,
+            50.98,
+            42.04,
+            49.2
+          ]
+        },
+        {
+          "label": "Qwen2.5-Omni-3B",
+          "values": [
+            70.27,
+            60.48,
+            59.16,
+            63.3
+          ],
+          "model": "qwen2-5-omni-3b"
+        },
+        {
+          "label": "Qwen2.5-Omni-7B",
+          "values": [
+            67.87,
+            69.16,
+            59.76,
+            65.6
+          ],
+          "model": "qwen2-5-omni-7b"
+        }
+      ]
+    },
+    {
+      "key": "mimo-audio-base",
+      "title": "MiMo-Audio base models",
+      "source": "https://raw.githubusercontent.com/XiaomiMiMo/MiMo-Audio/main/MiMo-Audio-Technical-Report.pdf",
+      "locator": "Table 6, MMAU block",
+      "retrieved": "2026-12-18",
+      "condition": "Xiaomi used five examples for each model in this base-model evaluation. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Average",
+          "definition": "The authors give the overall percentage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speech",
+          "definition": "The authors give the percentage for speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sound",
+          "definition": "The authors give the percentage for sound.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Music",
+          "definition": "The authors give the percentage for music.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baichuan-Audio 7B-Base",
+          "values": [
+            25.9,
+            14.4,
+            30.3,
+            32.9
+          ]
+        },
+        {
+          "label": "Kimi-Audio 7B-Base",
+          "values": [
+            28.6,
+            29.4,
+            31.5,
+            24.8
+          ]
+        },
+        {
+          "label": "Step-Audio2-mini 7B-Base",
+          "values": [
+            60.3,
+            55,
+            67.9,
+            58.1
+          ]
+        },
+        {
+          "label": "MiMo-Audio 7B-Base",
+          "values": [
+            66,
+            67.6,
+            65.2,
+            65.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mimo-audio-instruct",
+      "title": "MiMo-Audio instruction following models",
+      "source": "https://raw.githubusercontent.com/XiaomiMiMo/MiMo-Audio/main/MiMo-Audio-Technical-Report.pdf",
+      "locator": "Table 8, MMAU block",
+      "retrieved": "2026-12-18",
+      "condition": "Xiaomi reports category scores and the overall result for each model. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Speech",
+          "definition": "The authors give the percentage for speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sound",
+          "definition": "The authors give the percentage for sound.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Music",
+          "definition": "The authors give the percentage for music.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "The authors give the overall percentage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiMo-Audio-7B-Instruct",
+          "values": [
+            68.47,
+            82.58,
+            73.65,
+            74.9
+          ],
+          "model": "mimo-audio-7b-instruct"
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            76.58,
+            73.27,
+            65.57,
+            71.8
+          ]
+        },
+        {
+          "label": "Audio Flamingo 3",
+          "values": [
+            66.37,
+            79.58,
+            66.77,
+            73.3
+          ]
+        },
+        {
+          "label": "Step-Audio2-mini",
+          "values": [
+            68.16,
+            79.3,
+            68.44,
+            72.73
+          ]
+        },
+        {
+          "label": "Kimi-Audio-Instruct",
+          "values": [
+            62.16,
+            75.68,
+            66.77,
+            68.2
+          ],
+          "model": "kimi-audio-7b-instruct"
+        },
+        {
+          "label": "Qwen2.5-Omni",
+          "values": [
+            70.6,
+            78.1,
+            65.9,
+            71.5
+          ]
+        },
+        {
+          "label": "GLM-4-Voice",
+          "values": [
+            35.44,
+            27.63,
+            27.84,
+            30.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nova-2-omni-domains",
+      "title": "Amazon audio comparison",
+      "source": "https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf",
+      "locator": "Table 7 / MMAU / speech, sound, music, Avg",
+      "retrieved": "2026-12-18",
+      "condition": "Amazon reports the three category scores and their published average. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Speech",
+          "definition": "The authors give the percentage for speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sound",
+          "definition": "The authors give the percentage for sound.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Music",
+          "definition": "The authors give the percentage for music.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "The authors give the overall percentage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o-transcribe/audio",
+          "values": [
+            69.3,
+            63.2,
+            49.9,
+            60.8
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            68.3,
+            69.5,
+            64.4,
+            67.4
+          ]
+        },
+        {
+          "label": "Nova 2 Omni",
+          "values": [
+            81.8,
+            77.9,
+            66.4,
+            75.3
+          ],
+          "model": "nova-2-omni-preview"
+        }
+      ]
+    },
+    {
+      "key": "nemotron-3-nano-omni-domains",
+      "title": "Nemotron 3 Nano Omni with reasoning off",
+      "source": "https://arxiv.org/html/2604.24954v2",
+      "locator": "Table 8 / MMAU / reasoning off",
+      "retrieved": "2026-12-18",
+      "condition": "NVIDIA reports the category scores for Nemotron and the published averages for all three models. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Music",
+          "definition": "The authors give the percentage for music.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Audio",
+          "definition": "The authors give the percentage for audio.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speech",
+          "definition": "The authors give the percentage for speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average",
+          "definition": "The authors give the overall percentage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Nemotron 3 Nano Omni",
+          "values": [
+            74.2,
+            76.9,
+            72.8,
+            74.6
+          ],
+          "model": "nemotron-3-nano-omni-30b-a3b"
+        },
+        {
+          "label": "Qwen3-Omni 30B-A3B",
+          "values": [
+            null,
+            null,
+            null,
+            77.5
+          ]
+        },
+        {
+          "label": "Qwen3.5-Omni Flash",
+          "values": [
+            null,
+            null,
+            null,
+            80.4
+          ],
+          "model": "qwen3-5-omni-flash"
+        }
+      ]
+    },
+    {
+      "key": "nemotron-3-nano-omni-precision",
+      "title": "Nemotron 3 Nano Omni by precision",
+      "source": "https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+      "locator": "Quantization table / MMAU",
+      "retrieved": "2026-12-18",
+      "condition": "NVIDIA reports one result per numeric precision. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Nemotron 3 Nano Omni",
+          "values": [
+            74.62
+          ],
+          "model": "nemotron-3-nano-omni-30b-a3b",
+          "setting": "BF16"
+        },
+        {
+          "label": "Nemotron 3 Nano Omni",
+          "values": [
+            74.56
+          ],
+          "model": "nemotron-3-nano-omni-30b-a3b",
+          "setting": "FP8"
+        },
+        {
+          "label": "Nemotron 3 Nano Omni",
+          "values": [
+            74.34
+          ],
+          "model": "nemotron-3-nano-omni-30b-a3b",
+          "setting": "NVFP4"
+        }
+      ]
+    },
+    {
+      "key": "longcat-flash-omni",
+      "title": "LongCat-Flash-Omni audio comparison",
+      "source": "https://arxiv.org/html/2511.00279v2",
+      "locator": "Table 10 / MMAU",
+      "retrieved": "2026-12-18",
+      "condition": "Meituan lists a Kimi-Audio score of 65.20 in this comparison. Moonshot supplies only category scores in its own report. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LongCat-Flash-Omni Instruct",
+          "values": [
+            75.9
+          ],
+          "model": "longcat-flash-omni"
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "values": [
+            72.8
+          ],
+          "setting": "Thinking budget 128"
+        },
+        {
+          "label": "GPT-4o-Audio",
+          "values": [
+            68.4
+          ]
+        },
+        {
+          "label": "Qwen3-Omni Instruct",
+          "values": [
+            77.5
+          ],
+          "model": "qwen3-omni-30b-a3b"
+        },
+        {
+          "label": "Kimi-Audio",
+          "values": [
+            65.2
+          ]
+        },
+        {
+          "label": "Step-Audio-2-mini",
+          "values": [
+            73.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ernie-5-comparison",
+      "title": "ERNIE 5.0 audio understanding",
+      "source": "https://arxiv.org/html/2602.04705v1",
+      "locator": "Table 7 / MMAU",
+      "retrieved": "2026-12-18",
+      "condition": "Baidu compares the base and final ERNIE 5.0 models. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi Audio",
+          "values": [
+            65.2
+          ]
+        },
+        {
+          "label": "GPT-4o-Audio",
+          "values": [
+            68.4
+          ]
+        },
+        {
+          "label": "Qwen3-Omni-Instruct",
+          "values": [
+            77.5
+          ],
+          "model": "qwen3-omni-30b-a3b"
+        },
+        {
+          "label": "LongCat-Flash-Omni",
+          "values": [
+            75.9
+          ],
+          "model": "longcat-flash-omni"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            80.8
+          ],
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "ERNIE 5.0-Base",
+          "values": [
+            80.8
+          ]
+        },
+        {
+          "label": "ERNIE 5.0",
+          "values": [
+            80.4
+          ],
+          "model": "ernie-5-0"
+        }
+      ]
+    },
+    {
+      "key": "qwen35-comparison",
+      "title": "Qwen3.5-Omni audio understanding",
+      "source": "https://arxiv.org/html/2604.15804v2",
+      "locator": "Table 5, MMAU row",
+      "retrieved": "2026-12-18",
+      "condition": "The paper reports audio-to-text results. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-3.1 Pro",
+          "values": [
+            81.1
+          ],
+          "model": "gemini-3-1-pro"
+        },
+        {
+          "label": "Qwen3.5-Omni-Flash",
+          "values": [
+            80.4
+          ],
+          "model": "qwen3-5-omni-flash"
+        },
+        {
+          "label": "Qwen3.5-Omni-Plus",
+          "values": [
+            82.2
+          ],
+          "model": "qwen3-5-omni-plus"
+        }
+      ]
+    },
+    {
+      "key": "qwen38-comparison",
+      "title": "Qwen3.8-Omni audio understanding",
+      "source": "https://arxiv.org/html/2609.25611v1",
+      "locator": "Table 4, MMAU row",
+      "retrieved": "2026-12-18",
+      "condition": "The paper reports audio-to-text results. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.8-Omni-Flash",
+          "values": [
+            81.8
+          ],
+          "model": "qwen3-8-omni-flash"
+        },
+        {
+          "label": "Qwen3.5-Omni-Plus",
+          "values": [
+            81.9
+          ],
+          "model": "qwen3-5-omni-plus"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            76.9
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "Seed 2.0 Lite",
+          "values": [
+            77.2
+          ]
+        },
+        {
+          "label": "Muse Spark 1.2",
+          "values": [
+            63.5
+          ],
+          "model": "muse-spark-1-2"
+        }
+      ]
+    },
+    {
+      "key": "voxtral-mmaustar",
+      "title": "Voxtral speech understanding",
+      "source": "https://arxiv.org/html/2507.13264v1",
+      "locator": "Table 8 / MMAU* and speech synthesis methods",
+      "retrieved": "2026-12-18",
+      "condition": "Table 8 marks MMAU* as a speech-synthesized subset. The speech synthesis methods name three other tests. The exact MMAU transformation remains unclear.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o mini Audio",
+          "values": [
+            63.4
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            64.3
+          ]
+        },
+        {
+          "label": "Voxtral Mini",
+          "values": [
+            57.1
+          ]
+        },
+        {
+          "label": "Voxtral Small",
+          "values": [
+            62.2
+          ],
+          "model": "voxtral-small"
+        }
+      ]
+    },
+    {
+      "key": "gigachat-3-5-test-mini",
+      "title": "GigaChat 3.5 Omni on test-mini",
+      "source": "https://huggingface.co/ai-sage/GigaChat3.5-Omni-432B-A28B",
+      "locator": "audio / MMAU test-mini",
+      "retrieved": "2026-12-18",
+      "condition": "GigaChat names test-mini. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GigaChat 3.5 Omni",
+          "values": [
+            78.5
+          ],
+          "model": "gigachat-3-5-omni"
+        },
+        {
+          "label": "Qwen3-Omni-30B-A3B",
+          "values": [
+            77.1
+          ],
+          "model": "qwen3-omni-30b-a3b",
+          "setting": "Instruct"
+        },
+        {
+          "label": "MiMo-V2.6-Pro",
+          "values": [
+            78.6
+          ],
+          "model": "mimo-v2-6-pro",
+          "setting": "Thinking off"
+        },
+        {
+          "label": "Ming-3.0-audio-flash",
+          "values": [
+            73
+          ],
+          "setting": "Thinking off"
+        }
+      ]
+    },
+    {
+      "key": "realtime-venus-comparison",
+      "title": "Realtime-Venus audio understanding",
+      "source": "https://arxiv.org/html/2609.13814",
+      "locator": "Table 4 / MMAU",
+      "retrieved": "2026-12-18",
+      "condition": "Ant Group reports MMAU and MMAU-Pro in separate columns. This table covers MMAU. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fun-Audio-Chat",
+          "values": [
+            76.6
+          ],
+          "setting": "8B"
+        },
+        {
+          "label": "MiniCPM-o 2.6",
+          "values": [
+            65.2
+          ],
+          "model": "minicpm-o-2-6",
+          "setting": "7B"
+        },
+        {
+          "label": "Baichuan-Omni-1.5",
+          "values": [
+            65.6
+          ],
+          "model": "baichuan-omni-1-5",
+          "setting": "7B"
+        },
+        {
+          "label": "Kimi-Audio",
+          "values": [
+            68.4
+          ],
+          "setting": "9B"
+        },
+        {
+          "label": "Qwen3-Omni",
+          "values": [
+            77.5
+          ],
+          "setting": "30B-A3B"
+        },
+        {
+          "label": "MiMo-Audio",
+          "values": [
+            74.9
+          ],
+          "setting": "7B"
+        },
+        {
+          "label": "Step-Audio2-mini",
+          "values": [
+            68.2
+          ],
+          "setting": "7B"
+        },
+        {
+          "label": "MiniCPM-o 4.5",
+          "values": [
+            76.9
+          ],
+          "model": "minicpm-o-4-5",
+          "setting": "9B"
+        },
+        {
+          "label": "Realtime-Venus-Omni",
+          "values": [
+            76.9
+          ],
+          "model": "realtime-venus-omni",
+          "setting": "9B"
+        },
+        {
+          "label": "Realtime-Venus-Audio",
+          "values": [
+            78
+          ],
+          "model": "realtime-venus-audio",
+          "setting": "7B"
+        }
+      ]
+    },
+    {
+      "key": "inkling-comparison",
+      "title": "Inkling audio comparison",
+      "source": "https://thinkingmachines.ai/news/introducing-inkling/",
+      "locator": "Audio comparison / MMAU",
+      "retrieved": "2026-12-18",
+      "condition": "Thinking Machines lists Inkling at effort 0.99. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling",
+          "values": [
+            77.2
+          ],
+          "model": "inkling",
+          "setting": "Effort 0.99"
+        },
+        {
+          "label": "Qwen3-Omni",
+          "values": [
+            77.5
+          ]
+        },
+        {
+          "label": "Nemotron-3 Nano-Omni",
+          "values": [
+            76.7
+          ],
+          "model": "nemotron-3-nano-omni-30b-a3b"
+        },
+        {
+          "label": "Qwen3.5 Omni-Plus",
+          "values": [
+            81.1
+          ],
+          "model": "qwen3-5-omni-plus"
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            82.5
+          ],
+          "model": "gemini-3-1-pro",
+          "setting": "High"
+        }
+      ]
+    },
+    {
+      "key": "inkling-small-comparison",
+      "title": "Inkling-Small audio comparison",
+      "source": "https://thinkingmachines.ai/news/inkling-small/",
+      "locator": "Audio comparison / MMAU",
+      "retrieved": "2026-12-18",
+      "condition": "Thinking Machines reports its audio results alongside other models. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling-Small",
+          "values": [
+            77
+          ],
+          "model": "inkling-small"
+        },
+        {
+          "label": "MiMo V2.5",
+          "values": [
+            73.6
+          ],
+          "model": "mimo-v2-5"
+        },
+        {
+          "label": "Nemotron-3 Nano-Omni",
+          "values": [
+            76.7
+          ],
+          "model": "nemotron-3-nano-omni-30b-a3b"
+        },
+        {
+          "label": "Qwen3-Omni",
+          "values": [
+            77.5
+          ]
+        },
+        {
+          "label": "Qwen3.5 Omni-Plus",
+          "values": [
+            81.1
+          ],
+          "model": "qwen3-5-omni-plus"
+        },
+        {
+          "label": "Gemini 3.5 Flash-Lite",
+          "values": [
+            75.2
+          ],
+          "model": "gemini-3-5-flash-lite"
+        }
+      ]
+    },
+    {
+      "key": "fish-audio-test-mini",
+      "title": "Fish Audio on test-mini",
+      "source": "https://raw.githubusercontent.com/fishaudio/fish-realtime/main/docs/Fish_Audio_Realtime1_Mini_Technical_Report.pdf",
+      "locator": "Table 4, MMAU test-mini",
+      "retrieved": "2026-12-18",
+      "condition": "Fish Audio gives a three-run mean with a 95% bootstrap interval for the offline Thinker. The authors quote other results from the sources in Table 4. The source does not specify the MMAU edition.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "The test-mini accuracy in the source.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower bound of the reported bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper bound of the reported bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fish Audio Realtime1-Mini",
+          "values": [
+            76.9,
+            74.5,
+            79.2
+          ],
+          "model": "fish-audio-realtime1-mini",
+          "setting": "Standalone Thinker, model judge"
+        },
+        {
+          "label": "Qwen3-Omni-30B-A3B-Instruct",
+          "values": [
+            77.5,
+            null,
+            null
+          ],
+          "model": "qwen3-omni-30b-a3b",
+          "setting": "Quoted from the source report"
+        },
+        {
+          "label": "Qwen3-Omni-30B-A3B-Thinking",
+          "values": [
+            75.4,
+            null,
+            null
+          ],
+          "model": "qwen3-omni-30b-a3b-thinking",
+          "setting": "Quoted from the source report"
+        },
+        {
+          "label": "Step-Audio-R1",
+          "values": [
+            77.7,
+            null,
+            null
+          ],
+          "setting": "Quoted from the source report"
+        },
+        {
+          "label": "MiMo-Audio-7B-Instruct",
+          "values": [
+            74.9,
+            null,
+            null
+          ],
+          "model": "mimo-audio-7b-instruct",
+          "setting": "Quoted from the source report"
+        },
+        {
+          "label": "Kimi-Audio",
+          "values": [
+            69.6,
+            null,
+            null
+          ],
+          "setting": "Third-party evaluation"
+        },
+        {
+          "label": "Qwen3.5-Omni-Plus",
+          "values": [
+            82.2,
+            null,
+            null
+          ],
+          "model": "qwen3-5-omni-plus",
+          "setting": "Quoted from the source report"
+        },
+        {
+          "label": "StepAudio 3 Realtime",
+          "values": [
+            79,
+            null,
+            null
+          ],
+          "setting": "Quoted from the source report"
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            81.1,
+            null,
+            null
+          ],
+          "model": "gemini-3-1-pro",
+          "setting": "Third-party evaluation"
+        },
+        {
+          "label": "GPT-4o Audio",
+          "values": [
+            62.5,
+            null,
+            null
+          ],
+          "setting": "Third-party evaluation"
+        }
+      ]
+    },
+    {
+      "key": "fish-audio-exact-match",
+      "title": "Fish Audio with exact matching",
+      "source": "https://raw.githubusercontent.com/fishaudio/fish-realtime/main/docs/Fish_Audio_Realtime1_Mini_Technical_Report.pdf",
+      "locator": "Audio understanding, paragraph before Table 4",
+      "retrieved": "2026-12-18",
+      "condition": "Fish Audio also graded the same outputs by exact match. The three runs retain their original order.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Exact-match result on test-mini.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fish Audio Realtime1-Mini",
+          "values": [
+            77.2
+          ],
+          "model": "fish-audio-realtime1-mini",
+          "setting": "Exact match, run 1"
+        },
+        {
+          "label": "Fish Audio Realtime1-Mini",
+          "values": [
+            76.6
+          ],
+          "model": "fish-audio-realtime1-mini",
+          "setting": "Exact match, run 2"
+        },
+        {
+          "label": "Fish Audio Realtime1-Mini",
+          "values": [
+            76.9
+          ],
+          "model": "fish-audio-realtime1-mini",
+          "setting": "Exact match, run 3"
+        }
+      ]
+    }
+  ],
+  "mmau-v05-15-25": [
+    {
+      "key": "qwen-3-omni-v05",
+      "title": "Qwen3-Omni on the May 2025 edition",
+      "source": "https://arxiv.org/html/2509.17765v1",
+      "locator": "Table 7 / MMAU-v05.15.25",
+      "retrieved": "2026-12-18",
+      "condition": "Qwen explicitly names MMAU-v05.15.25. The paper reports Instruct and Thinking separately.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage the source reports in its MMAU column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o-Audio",
+          "values": [
+            62.5
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            71.8
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "values": [
+            77.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-Omni",
+          "values": [
+            65.5
+          ]
+        },
+        {
+          "label": "Qwen3-Omni-30B-A3B-Instruct",
+          "values": [
+            77.5
+          ],
+          "model": "qwen3-omni-30b-a3b"
+        },
+        {
+          "label": "Qwen3-Omni-30B-A3B-Thinking",
+          "values": [
+            75.4
+          ],
+          "model": "qwen3-omni-30b-a3b-thinking"
+        },
+        {
+          "label": "Qwen3-Omni-Flash-Instruct",
+          "values": [
+            77.6
+          ]
+        },
+        {
+          "label": "Qwen3-Omni-Flash-Thinking",
+          "values": [
+            76.5
+          ]
+        }
+      ]
+    }
+  ],
   "mmax-ja": [
     {
       "key": "translated-extended",
@@ -829429,6 +831100,442 @@
         }
       ],
       "note": "The catalog leaderboard covers four manipulation tasks. WAM means world action model. VLA means vision-language-action model."
+    },
+    {
+      "key": "molmoact-2-four-tasks",
+      "title": "MolmoSpaces across three runs",
+      "source": "https://arxiv.org/html/2605.02881",
+      "locator": "Table 4, all rows",
+      "retrieved": "2026-12-18",
+      "condition": "Ai2 reports mean success over three runs for each task. The paper gives only a Pick result for StereoVLA and prints 7.0 as its average.",
+      "columns": [
+        {
+          "name": "Pick",
+          "definition": "The paper reports the percentage of successful episodes for this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pick SE",
+          "definition": "Standard error across three runs in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pick & Place",
+          "definition": "The paper reports the percentage of successful episodes for this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pick & Place SE",
+          "definition": "Standard error across three runs in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Open",
+          "definition": "The paper reports the percentage of successful episodes for this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Open SE",
+          "definition": "Standard error across three runs in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Close",
+          "definition": "The paper reports the percentage of successful episodes for this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Close SE",
+          "definition": "Standard error across three runs in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Average",
+          "definition": "The average printed in the source. A blank means the paper gives no average.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "StereoVLA",
+          "values": [
+            7,
+            2.3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            7
+          ]
+        },
+        {
+          "label": "LAP-VLA",
+          "values": [
+            24.9,
+            2.7,
+            6.6,
+            1.6,
+            11.4,
+            1.5,
+            45.9,
+            2.9,
+            22.2
+          ]
+        },
+        {
+          "label": "π0-DROID",
+          "values": [
+            16.2,
+            2.6,
+            12.5,
+            2,
+            11,
+            2,
+            53.1,
+            3.2,
+            23.2
+          ]
+        },
+        {
+          "label": "π0.5-DROID",
+          "values": [
+            36.4,
+            2.9,
+            13.6,
+            2.2,
+            22.7,
+            2.6,
+            65.1,
+            3.1,
+            34.5
+          ]
+        },
+        {
+          "label": "MolmoAct2-DROID",
+          "values": [
+            43.7,
+            3.1,
+            26.7,
+            2.8,
+            9.5,
+            2,
+            70.8,
+            3,
+            37.7
+          ],
+          "model": "molmoact-2"
+        }
+      ]
+    },
+    {
+      "key": "molmoact-2-held-out",
+      "title": "MolmoBot held-out simulation",
+      "source": "https://arxiv.org/html/2605.02881",
+      "locator": "Table 5, all rows",
+      "retrieved": "2026-12-18",
+      "condition": "Ai2 evaluates 1,000 episodes per task. For the three pick-and-place tasks, oracle success means the policy met the goal at least once. End success checks the final state.",
+      "columns": [
+        {
+          "name": "Pick MSProc",
+          "definition": "The paper reports the percentage of successful episodes for this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pick MSProc interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pick Classic",
+          "definition": "The paper reports the percentage of successful episodes for this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pick Classic interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pick",
+          "definition": "The paper reports the percentage of successful episodes for this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pick interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pick Rand.-Cam.",
+          "definition": "The paper reports the percentage of successful episodes for this task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pick Rand.-Cam. interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pick&Place oracle",
+          "definition": "Success at any point in an episode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pick&Place oracle interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pick&Place end",
+          "definition": "Success at the end of an episode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pick&Place end interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PnP Next-To oracle",
+          "definition": "Success at any point in an episode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PnP Next-To oracle interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PnP Next-To end",
+          "definition": "Success at the end of an episode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PnP Next-To end interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PnP Color oracle",
+          "definition": "Success at any point in an episode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PnP Color oracle interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PnP Color end",
+          "definition": "Success at the end of an episode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PnP Color end interval",
+          "definition": "Half-width of the 95% interval in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Average",
+          "definition": "The average printed in the source. A blank means the paper gives no average.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "StereoVLA",
+          "values": [
+            6.6,
+            2.6,
+            4.3,
+            1.5,
+            1.1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "X-VLA",
+          "values": [
+            3.3,
+            1,
+            0.5,
+            0.5,
+            0.7,
+            0.5,
+            0.8,
+            0.5,
+            0.1,
+            0.2,
+            0.1,
+            0.2,
+            1.9,
+            0.9,
+            1,
+            0.7,
+            0.9,
+            0.6,
+            0.5,
+            0.5,
+            1.2
+          ]
+        },
+        {
+          "label": "LAP-VLA",
+          "values": [
+            19.4,
+            2.4,
+            2.4,
+            1,
+            3.1,
+            1.1,
+            2.7,
+            1,
+            3.81,
+            1.5,
+            1.59,
+            1,
+            6.48,
+            2.8,
+            3.41,
+            2.1,
+            3.1,
+            1.1,
+            1.5,
+            0.8,
+            4.8
+          ]
+        },
+        {
+          "label": "π0.5-DROID",
+          "values": [
+            18.1,
+            2.4,
+            6.4,
+            1.5,
+            7,
+            1.6,
+            8,
+            1.9,
+            11.7,
+            2.1,
+            7.6,
+            1.7,
+            8.2,
+            2.2,
+            6.2,
+            1.9,
+            10.4,
+            1.9,
+            6.7,
+            1.6,
+            10
+          ]
+        },
+        {
+          "label": "MolmoAct2-DROID",
+          "values": [
+            35.6,
+            3,
+            18.9,
+            2.6,
+            20.5,
+            2.6,
+            15.4,
+            2.4,
+            15.8,
+            2.4,
+            7.8,
+            1.8,
+            20.9,
+            2.6,
+            14.4,
+            2.3,
+            17.2,
+            2.5,
+            8.8,
+            2,
+            20.6
+          ],
+          "model": "molmoact-2"
+        }
+      ]
     }
   ],
   "moral-integrity-corpus": [
@@ -994894,6 +997001,568 @@
           ],
           "model": "hidream-a1",
           "setting": "Single generation"
+        }
+      ]
+    },
+    {
+      "key": "hidream-a1-comparisons",
+      "title": "Absolute scores in the HiDream comparison",
+      "source": "https://arxiv.org/html/2612.22396v1",
+      "locator": "Table 5, ranks 3 to 36",
+      "retrieved": "2026-12-18",
+      "condition": "HiDream reproduces the image-to-video leaderboard. BoN means selection from the stated number of generations.",
+      "columns": [
+        {
+          "name": "Verified score",
+          "definition": "Absolute image-to-video score on the 100-point scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reported uncertainty",
+          "definition": "The value after the plus-minus sign in Table 5.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Cosmos 3 Super (Astra) + BoN-8",
+          "values": [
+            55.1,
+            null
+          ],
+          "setting": "Rank 3"
+        },
+        {
+          "label": "FLUX 3 [large] + BoN-8",
+          "values": [
+            54.7,
+            0.41
+          ],
+          "setting": "Rank 4"
+        },
+        {
+          "label": "Odyssey-3 Pro + BoN-8",
+          "values": [
+            54.69,
+            null
+          ],
+          "setting": "Rank 5"
+        },
+        {
+          "label": "Odyssey-3 + BoN-8",
+          "values": [
+            52.83,
+            null
+          ],
+          "setting": "Rank 6"
+        },
+        {
+          "label": "FLUX 3 [large]",
+          "values": [
+            51.11,
+            0.44
+          ],
+          "setting": "Rank 7"
+        },
+        {
+          "label": "Odyssey-3 Pro",
+          "values": [
+            49.99,
+            0.42
+          ],
+          "setting": "Rank 8"
+        },
+        {
+          "label": "Cosmos 3 Nano (Astra) + BoN-8",
+          "values": [
+            49.54,
+            null
+          ],
+          "setting": "Rank 9"
+        },
+        {
+          "label": "Odyssey-3",
+          "values": [
+            48.83,
+            0.78
+          ],
+          "setting": "Rank 10"
+        },
+        {
+          "label": "Cosmos 3 Super (Astra)",
+          "values": [
+            48.62,
+            0.46
+          ],
+          "setting": "Rank 11"
+        },
+        {
+          "label": "Physis-Lang (Cosmos3 Super)",
+          "values": [
+            48.23,
+            1.43
+          ],
+          "setting": "Rank 12"
+        },
+        {
+          "label": "Physical Registry + PRS + BoN-4",
+          "values": [
+            46.08,
+            null
+          ],
+          "setting": "Rank 13"
+        },
+        {
+          "label": "Cosmos 3 Nano (Astra)",
+          "values": [
+            45.84,
+            1.09
+          ],
+          "setting": "Rank 14"
+        },
+        {
+          "label": "StrucPhysVideo-TI2V",
+          "values": [
+            45.5,
+            0.4
+          ],
+          "setting": "Rank 15"
+        },
+        {
+          "label": "Physical Registry",
+          "values": [
+            44,
+            0.6
+          ],
+          "setting": "Rank 16"
+        },
+        {
+          "label": "Physis-Lang (Cosmos3 Nano)",
+          "values": [
+            43.29,
+            1.52
+          ],
+          "setting": "Rank 17"
+        },
+        {
+          "label": "Cosmos3 Super",
+          "values": [
+            42.68,
+            0.76
+          ],
+          "model": "cosmos3-super",
+          "setting": "Rank 18"
+        },
+        {
+          "label": "Seedance 2.5",
+          "values": [
+            42.43,
+            0.76
+          ],
+          "model": "dreamina-seedance-2-5",
+          "setting": "Rank 19"
+        },
+        {
+          "label": "Odyssey-3",
+          "values": [
+            40.99,
+            0.84
+          ],
+          "setting": "Rank 20"
+        },
+        {
+          "label": "MiniMax H3",
+          "values": [
+            39.79,
+            0.35
+          ],
+          "model": "minimax-h3",
+          "setting": "Rank 21"
+        },
+        {
+          "label": "Cosmos3 Nano",
+          "values": [
+            37.25,
+            0.89
+          ],
+          "model": "cosmos3-nano",
+          "setting": "Rank 22"
+        },
+        {
+          "label": "MiniMax H3 Max",
+          "values": [
+            36.21,
+            0.67
+          ],
+          "setting": "Rank 23"
+        },
+        {
+          "label": "Gemini Omni 1.1 Flash",
+          "values": [
+            35.34,
+            0.44
+          ],
+          "model": "gemini-omni-1-1-flash",
+          "setting": "Rank 24"
+        },
+        {
+          "label": "Grok Imagine Video",
+          "values": [
+            34.8,
+            0.6
+          ],
+          "model": "grok-imagine-video",
+          "setting": "Rank 25"
+        },
+        {
+          "label": "Hunyuan Video 1.5",
+          "values": [
+            33.4,
+            0.8
+          ],
+          "model": "hunyuan-video-1-5",
+          "setting": "Rank 26"
+        },
+        {
+          "label": "Gemini Omni Flash",
+          "values": [
+            33.36,
+            0.19
+          ],
+          "model": "gemini-omni-flash",
+          "setting": "Rank 27"
+        },
+        {
+          "label": "Cosmos3-Edge",
+          "values": [
+            32.74,
+            1.05
+          ],
+          "model": "cosmos3-edge",
+          "setting": "Rank 28"
+        },
+        {
+          "label": "Wan 2.2 14B",
+          "values": [
+            32.2,
+            0.6
+          ],
+          "setting": "Rank 29"
+        },
+        {
+          "label": "Veo 3.1 Lite",
+          "values": [
+            31.83,
+            0.32
+          ],
+          "model": "veo-3-1-lite",
+          "setting": "Rank 30"
+        },
+        {
+          "label": "CogVideoX-5B",
+          "values": [
+            31.75,
+            1.47
+          ],
+          "model": "cogvideox-5b",
+          "setting": "Rank 31"
+        },
+        {
+          "label": "Kandinsky-WM 1.0",
+          "values": [
+            30.83,
+            0.86
+          ],
+          "setting": "Rank 32"
+        },
+        {
+          "label": "Veo 3.1 Fast",
+          "values": [
+            29.96,
+            0.53
+          ],
+          "setting": "Rank 33"
+        },
+        {
+          "label": "Wan 2.2 5B",
+          "values": [
+            27.71,
+            0.91
+          ],
+          "setting": "Rank 34"
+        },
+        {
+          "label": "Sora 2",
+          "values": [
+            26.5,
+            0.8
+          ],
+          "model": "sora-2",
+          "setting": "Rank 35"
+        },
+        {
+          "label": "P-Video",
+          "values": [
+            25.3,
+            1.8
+          ],
+          "model": "p-video",
+          "setting": "Rank 36"
+        }
+      ],
+      "note": "The paper lists Odyssey-3 twice without a selection label, at ranks 10 and 20. Both rows retain the published rank."
+    },
+    {
+      "key": "pan-2-protocols",
+      "title": "Public settings and system defaults",
+      "source": "https://arxiv.org/html/2611.38268",
+      "locator": "Extended Data Table 4, Physics-IQ Verified",
+      "retrieved": "2026-12-18",
+      "condition": "The authors use Claude Opus 5.5 and seeds 123 to 126 for the public PAN 2 result. Their default uses Kimi-K3 and seeds 123 to 125.",
+      "columns": [
+        {
+          "name": "Public",
+          "definition": "Absolute score with the public settings.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Public lower",
+          "definition": "Public settings. Lower bound of the 95% bootstrap interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Public upper",
+          "definition": "Public settings. Upper bound of the 95% bootstrap interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Default",
+          "definition": "Absolute score under the default system pipeline.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Default lower",
+          "definition": "Default pipeline. Lower bound of the 95% bootstrap interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Default upper",
+          "definition": "Default pipeline. Upper bound of the 95% bootstrap interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Cosmos 3 Super",
+          "values": [
+            48.62,
+            null,
+            null,
+            36.11,
+            31.46,
+            40.84
+          ],
+          "model": "cosmos3-super"
+        },
+        {
+          "label": "MiniMax-H3",
+          "values": [
+            39.8,
+            null,
+            null,
+            42.91,
+            38.26,
+            47.8
+          ],
+          "model": "minimax-h3"
+        },
+        {
+          "label": "LTX-2.5",
+          "values": [
+            null,
+            null,
+            null,
+            26.85,
+            23.04,
+            30.64
+          ],
+          "model": "ltx-2-5"
+        },
+        {
+          "label": "PAN 2",
+          "values": [
+            49.38,
+            44.58,
+            54.24,
+            37.48,
+            32.97,
+            42.08
+          ],
+          "model": "pan-2"
+        },
+        {
+          "label": "FLUX 3",
+          "values": [
+            51.11,
+            null,
+            null,
+            38.48,
+            33.7,
+            43.43
+          ]
+        },
+        {
+          "label": "Seedance 2.5",
+          "values": [
+            42.43,
+            null,
+            null,
+            40.08,
+            35.24,
+            44.96
+          ],
+          "model": "dreamina-seedance-2-5"
+        },
+        {
+          "label": "Omni Flash 1.1",
+          "values": [
+            35.34,
+            null,
+            null,
+            33.86,
+            29.39,
+            38.59
+          ]
+        }
+      ],
+      "note": "The authors quote other public scores without intervals. They evaluate the three proprietary systems with one seed in the default column."
+    },
+    {
+      "key": "pan-2-reasoning",
+      "title": "PAN 2 with different reasoning settings",
+      "source": "https://arxiv.org/html/2611.38268",
+      "locator": "Supplementary Table 14, Physics-IQ Verified",
+      "retrieved": "2026-12-18",
+      "condition": "The authors vary the reasoning model and its task while holding the video model fixed. The Kimi-K3 full reasoning result also appears in Extended Data Table 4.",
+      "columns": [
+        {
+          "name": "Verified score",
+          "definition": "Absolute image-to-video score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Score lower",
+          "definition": "The paper reports a case-based interval. Lower bound of the 95% bootstrap interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Score upper",
+          "definition": "The paper reports a case-based interval. Upper bound of the 95% bootstrap interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PAN 2",
+          "values": [
+            37.51,
+            33.14,
+            42.11
+          ],
+          "model": "pan-2",
+          "setting": "Action only"
+        },
+        {
+          "label": "PAN 2",
+          "values": [
+            35.88,
+            31.6,
+            40.36
+          ],
+          "model": "pan-2",
+          "setting": "Kimi-K3, format conversion"
+        },
+        {
+          "label": "PAN 2",
+          "values": [
+            41.3,
+            36.29,
+            46.55
+          ],
+          "model": "pan-2",
+          "setting": "Claude Opus 5.5, format conversion"
+        },
+        {
+          "label": "PAN 2",
+          "values": [
+            41.49,
+            36.74,
+            46.38
+          ],
+          "model": "pan-2",
+          "setting": "Claude Opus 5.5, full reasoning"
+        },
+        {
+          "label": "PAN 2",
+          "values": [
+            39.03,
+            34.12,
+            44.2
+          ],
+          "model": "pan-2",
+          "setting": "GPT-6 Astra, format conversion"
+        },
+        {
+          "label": "PAN 2",
+          "values": [
+            40.02,
+            34.95,
+            45.27
+          ],
+          "model": "pan-2",
+          "setting": "GPT-6 Astra, full reasoning"
+        },
+        {
+          "label": "PAN 2",
+          "values": [
+            37.4,
+            32.63,
+            42.37
+          ],
+          "model": "pan-2",
+          "setting": "Qwen 3.8 Flash, format conversion"
+        },
+        {
+          "label": "PAN 2",
+          "values": [
+            36.75,
+            31.89,
+            41.82
+          ],
+          "model": "pan-2",
+          "setting": "Qwen 3.8 Flash, full reasoning"
         }
       ]
     }
@@ -1259151,6 +1261820,129 @@
       ]
     }
   ],
+  "tar-bench": [
+    {
+      "key": "nvidia-cosmos-3-reasoner",
+      "title": "NVIDIA reasoner evaluation",
+      "source": "https://arxiv.org/html/2606.02800v1",
+      "locator": "Table 10, TARBench row",
+      "retrieved": "2026-12-18",
+      "condition": "NVIDIA used VLMEvalKit with vLLM. The paper predates the July change to the official nine-task score.",
+      "columns": [
+        {
+          "name": "TARBench",
+          "definition": "The TARBench result in the NVIDIA comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Cosmos 3 Super",
+          "values": [
+            48.4
+          ],
+          "model": "cosmos3-super"
+        },
+        {
+          "label": "Qwen3-VL 32B",
+          "values": [
+            28.1
+          ]
+        },
+        {
+          "label": "Cosmos-Reason2 32B",
+          "values": [
+            36.6
+          ]
+        },
+        {
+          "label": "Gemma-4 31B",
+          "values": [
+            31.9
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            33.6
+          ],
+          "model": "gemini-3-1-pro"
+        },
+        {
+          "label": "Cosmos 3 Nano",
+          "values": [
+            43.6
+          ],
+          "model": "cosmos3-nano"
+        },
+        {
+          "label": "Qwen3-VL 8B",
+          "values": [
+            31.5
+          ]
+        },
+        {
+          "label": "Cosmos-Reason2 8B",
+          "values": [
+            34.1
+          ],
+          "model": "cosmos-reason2-8b"
+        },
+        {
+          "label": "Gemma-4 E4B",
+          "values": [
+            12.8
+          ]
+        },
+        {
+          "label": "RynnBrain 8B",
+          "values": [
+            34.8
+          ]
+        },
+        {
+          "label": "MiMo-Embodied 7B",
+          "values": [
+            32.6
+          ]
+        },
+        {
+          "label": "Cosmos 3 Edge",
+          "values": [
+            34.1
+          ],
+          "model": "cosmos3-edge"
+        },
+        {
+          "label": "Qwen3-VL 2B",
+          "values": [
+            32.7
+          ]
+        },
+        {
+          "label": "Cosmos-Reason2 2B",
+          "values": [
+            26.6
+          ],
+          "model": "cosmos-reason2-2b"
+        },
+        {
+          "label": "Gemma-4 E2B",
+          "values": [
+            8.5
+          ]
+        },
+        {
+          "label": "RynnBrain 2B",
+          "values": [
+            34.2
+          ]
+        }
+      ]
+    }
+  ],
   "target-table-retrieval": [
     {
       "key": "table-retrieval-method-and-time",
@@ -1472496,6 +1475288,123 @@
         }
       ],
       "note": "The release requires a complete run for ranking. The controls qualify the benchmark and do not enter this comparison."
+    }
+  ],
+  "hmmt-2025": [
+    {
+      "key": "maincode-quokka-comparison-1",
+      "title": "Maincode comparison on HMMT 2025",
+      "source": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/raw/main/README.md",
+      "locator": "Benchmark Results, HMMT 2025",
+      "retrieved": "2026-12-18",
+      "condition": "Maincode gives the year alone. The board covers the February tournament. Maincode ran all 13 models with thinking on, strict answer extraction and a 64,000-token output limit.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage in the corresponding Maincode column.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Matilda Quokka 1",
+          "values": [
+            98.3
+          ],
+          "model": "matilda-quokka-1",
+          "setting": "Thinking on, xhigh"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            89.6
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "values": [
+            89.2
+          ],
+          "model": "qwen3-6-27b"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            78.8
+          ],
+          "model": "qwen3-5-397b-a17b",
+          "setting": "FP8, Qwen3.5-397B-A17B"
+        },
+        {
+          "label": "Qwen3.5-122B",
+          "values": [
+            86.7
+          ],
+          "model": "qwen3-5-122b-a10b",
+          "setting": "Qwen3.5-122B-A10B"
+        },
+        {
+          "label": "GLM-4.7",
+          "values": [
+            92.9
+          ],
+          "model": "glm-4-7"
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "values": [
+            86.7
+          ],
+          "model": "qwen4-35b-a3b",
+          "setting": "MXFP4 routed experts"
+        },
+        {
+          "label": "Qwen3-235B",
+          "values": [
+            83.3
+          ],
+          "model": "qwen3-235b-a22b-thinking-jul-2025",
+          "setting": "Thinking 2507"
+        },
+        {
+          "label": "MiMo-V2-Flash",
+          "values": [
+            87.5
+          ],
+          "model": "mimo-v2-flash"
+        },
+        {
+          "label": "GLM-4.6",
+          "values": [
+            76.7
+          ],
+          "model": "glm-4-6"
+        },
+        {
+          "label": "MiniMax-M2.5",
+          "values": [
+            70.4
+          ],
+          "model": "minimax-m2-5"
+        },
+        {
+          "label": "Nemotron-3-Super",
+          "values": [
+            87.1
+          ],
+          "model": "nemotron-3-super"
+        },
+        {
+          "label": "gpt-oss-120b",
+          "values": [
+            49.2
+          ],
+          "model": "gpt-oss-120b"
+        }
+      ]
     }
   ],
   "homayouni-fontes-fjspt": [
