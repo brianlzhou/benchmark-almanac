@@ -1203525,6 +1203525,333 @@
       ]
     }
   ],
+  "subtlelens": [
+    {
+      "key": "harnesses",
+      "title": "Discovery and attribution across three harnesses",
+      "source": "https://arxiv.org/html/2612.29005v1",
+      "locator": "Table 2, all 12 rows. Tables 8 and 9 define the metrics and identify the DeepSeek snapshot.",
+      "retrieved": "2026-12-18",
+      "condition": "The agents use OpenCode 2.3.0 at high effort on 103 test dialogues with 192 annotated shifts. The authors develop the harnesses on GPT-6 Luna. Single-threshold discovery scores require temporal overlap of at least 0.3.",
+      "columns": [
+        {
+          "name": "Grid recall",
+          "definition": "Mean discovery recall over 18 prediction budgets and overlap thresholds.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Grid credit",
+          "definition": "Mean joint discovery and attribution credit over the 18 settings.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 2",
+          "definition": "Discovery recall at two predictions per minute.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 6",
+          "definition": "Discovery recall at six predictions per minute.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Credit at 6",
+          "definition": "Joint localization and attribution credit at six predictions per minute.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ranking gap",
+          "definition": "Recall lost through ranking and greedy matching at two predictions per minute.",
+          "unit": "percentage points",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Window coverage",
+          "definition": "Share of supplied windows with a valid, non-abstaining answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Observer credit",
+          "definition": "Directed attribution credit across the three observer fields, including missed windows.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Behavior",
+          "definition": "Agreement about the observed behavior among answered windows.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "State",
+          "definition": "Agreement about the inferred state among answered windows.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reason",
+          "definition": "Agreement about the inferred reason among answered windows.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Self-report",
+          "definition": "Agreement with the hidden participant accounts among answered windows.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            9.6,
+            2.3,
+            7.3,
+            11.5,
+            2.6,
+            4.2,
+            89.1,
+            14.6,
+            24.6,
+            9.9,
+            14.6,
+            8.5
+          ],
+          "model": "gpt-6-luna",
+          "setting": "H(0) · baseline"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            13.8,
+            6.6,
+            14.1,
+            17.2,
+            8,
+            3.1,
+            100,
+            33.3,
+            40.6,
+            27.1,
+            32.3,
+            24.2
+          ],
+          "model": "gpt-6-luna",
+          "setting": "H(1) · evolved on this model"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            22.3,
+            6.3,
+            21.9,
+            38,
+            10.1,
+            16.1,
+            100,
+            34.9,
+            39.6,
+            26,
+            39.1,
+            22.1
+          ],
+          "model": "gpt-6-luna",
+          "setting": "H(2) · evolved on this model"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            9.1,
+            2.1,
+            9.4,
+            12,
+            2.3,
+            2.6,
+            81.8,
+            10.4,
+            8.3,
+            16.6,
+            13.4,
+            8.3
+          ],
+          "model": "claude-haiku-5-5",
+          "setting": "H(0) · baseline"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            9.5,
+            3.7,
+            7.8,
+            13,
+            4.7,
+            5.2,
+            100,
+            26,
+            30.2,
+            21.4,
+            26.6,
+            16.1
+          ],
+          "model": "claude-haiku-5-5",
+          "setting": "H(1) · zero-shot transfer"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            15.3,
+            5.5,
+            15.1,
+            26.6,
+            9.9,
+            11.5,
+            100,
+            33.9,
+            40.6,
+            27.1,
+            33.9,
+            18.8
+          ],
+          "model": "claude-haiku-5-5",
+          "setting": "H(2) · zero-shot transfer"
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "values": [
+            14,
+            4,
+            12.5,
+            19.8,
+            5.4,
+            7.3,
+            97.9,
+            28.8,
+            30.9,
+            27.7,
+            29.8,
+            18.9
+          ],
+          "model": "glm-5-3-flash",
+          "setting": "H(0) · baseline"
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "values": [
+            15.8,
+            5.6,
+            15.6,
+            25,
+            9,
+            9.4,
+            100,
+            34.4,
+            38,
+            31.8,
+            33.3,
+            25.5
+          ],
+          "model": "glm-5-3-flash",
+          "setting": "H(1) · zero-shot transfer"
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "values": [
+            22.6,
+            8.1,
+            19.3,
+            38,
+            13.5,
+            18.8,
+            100,
+            41.3,
+            43.2,
+            35.9,
+            44.8,
+            27.9
+          ],
+          "model": "glm-5-3-flash",
+          "setting": "H(2) · zero-shot transfer"
+        },
+        {
+          "label": "DeepSeek-V4.1 Flash (1017)",
+          "values": [
+            10.3,
+            3.6,
+            10.9,
+            13.5,
+            4.7,
+            2.6,
+            100,
+            26.4,
+            29.7,
+            24,
+            25.5,
+            16.7
+          ],
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "H(0) · baseline"
+        },
+        {
+          "label": "DeepSeek-V4.1 Flash (1017)",
+          "values": [
+            16.5,
+            5.2,
+            18.2,
+            21.4,
+            6.4,
+            3.1,
+            100,
+            29.3,
+            35.9,
+            23.4,
+            28.6,
+            20.1
+          ],
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "H(1) · zero-shot transfer"
+        },
+        {
+          "label": "DeepSeek-V4.1 Flash (1017)",
+          "values": [
+            14.8,
+            5.4,
+            13.5,
+            24.5,
+            8.5,
+            10.9,
+            100,
+            32.1,
+            39.6,
+            24,
+            32.8,
+            23.2
+          ],
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "H(2) · zero-shot transfer"
+        }
+      ],
+      "note": "Three text judges vote on semantic agreement. The authors use participant reports only for evaluation."
+    }
+  ],
   "sunbird-african-language-technology": [
     {
       "key": "salt-nami",
@@ -1298686,6 +1299013,902 @@
             89.36,
             77.82
           ]
+        }
+      ]
+    }
+  ],
+  "vikon": [
+    {
+      "key": "video-accuracy",
+      "title": "Answer accuracy with video",
+      "source": "https://arxiv.org/html/2612.03202v1",
+      "locator": "Table 3, model rows in publication order.",
+      "retrieved": "2026-12-18",
+      "condition": "GPT-5.6 Luna Pro grades final answers on 467 questions. The authors sample one frame per second except for Kimi K3, which controls its own sampling.",
+      "columns": [
+        {
+          "name": "Commonsense",
+          "definition": "Share of answers that match the reference on commonsense questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stories",
+          "definition": "Share of answers that match the reference on story questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Science",
+          "definition": "Share of answers that match the reference on science questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Algorithms",
+          "definition": "Share of answers that match the reference on algorithm questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall",
+          "definition": "Share of answers that match the reference across all four categories.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            75.19,
+            46.43,
+            55,
+            43.62,
+            55.89
+          ],
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            63.91,
+            35,
+            31,
+            38.3,
+            43.04
+          ],
+          "model": "gemini-3-1-pro"
+        },
+        {
+          "label": "Qwen3.8-Max",
+          "values": [
+            52.63,
+            16.43,
+            24,
+            44.68,
+            34.05
+          ],
+          "model": "qwen-3-8-max"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            49.62,
+            17.86,
+            28,
+            27.66,
+            31.05
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Cosmos3-Super",
+          "values": [
+            27.07,
+            31.43,
+            26,
+            35.11,
+            29.76
+          ],
+          "model": "cosmos3-super"
+        },
+        {
+          "label": "Cosmos3-Nano",
+          "values": [
+            22.56,
+            26.43,
+            22,
+            20.21,
+            23.13
+          ],
+          "model": "cosmos3-nano"
+        },
+        {
+          "label": "Gemma 4 31B",
+          "values": [
+            43.61,
+            30,
+            26,
+            38.3,
+            34.69
+          ],
+          "model": "gemma-4-31b-it"
+        },
+        {
+          "label": "Gemma 4 12B",
+          "values": [
+            23.31,
+            22.14,
+            20,
+            47.87,
+            27.19
+          ],
+          "model": "gemma-4-12b-it"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            47.37,
+            22.14,
+            33,
+            35.11,
+            34.26
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3-VL 32B Instruct",
+          "values": [
+            19.55,
+            19.29,
+            16,
+            29.79,
+            20.77
+          ],
+          "model": "qwen3-vl-32b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 32B Thinking",
+          "values": [
+            30.83,
+            18.57,
+            15,
+            26.6,
+            22.91
+          ],
+          "model": "qwen3-vl-32b-thinking"
+        },
+        {
+          "label": "Qwen3-VL 8B Instruct",
+          "values": [
+            20.3,
+            10,
+            14,
+            25.53,
+            16.92
+          ],
+          "model": "qwen3-vl-8b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 8B Thinking",
+          "values": [
+            33.83,
+            7.14,
+            9,
+            30.85,
+            19.91
+          ],
+          "model": "qwen3-vl-8b-thinking"
+        }
+      ]
+    },
+    {
+      "key": "text-control",
+      "title": "Answer accuracy with written descriptions",
+      "source": "https://arxiv.org/html/2612.03202v1",
+      "locator": "Table 4, model rows in publication order.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors replace the videos with written descriptions of the same events. These control results do not measure video perception.",
+      "columns": [
+        {
+          "name": "Commonsense",
+          "definition": "Share of answers that match the reference on commonsense questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stories",
+          "definition": "Share of answers that match the reference on story questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Science",
+          "definition": "Share of answers that match the reference on science questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Algorithms",
+          "definition": "Share of answers that match the reference on algorithm questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall",
+          "definition": "Share of answers that match the reference across all four categories.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            31.58,
+            59.29,
+            13,
+            36.17,
+            36.83
+          ],
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            80.45,
+            90,
+            64,
+            34.04,
+            70.45
+          ],
+          "model": "gemini-3-1-pro"
+        },
+        {
+          "label": "Qwen3.8-Max",
+          "values": [
+            91.73,
+            90.71,
+            60,
+            38.3,
+            73.88
+          ],
+          "model": "qwen-3-8-max"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            60.15,
+            59.29,
+            33,
+            29.79,
+            47.97
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Cosmos3-Super",
+          "values": [
+            94.74,
+            93.57,
+            66,
+            45.74,
+            78.37
+          ],
+          "model": "cosmos3-super"
+        },
+        {
+          "label": "Cosmos3-Nano",
+          "values": [
+            84.96,
+            81.43,
+            56,
+            37.23,
+            68.09
+          ],
+          "model": "cosmos3-nano"
+        },
+        {
+          "label": "Gemma 4 31B",
+          "values": [
+            91.73,
+            90,
+            53,
+            31.91,
+            70.88
+          ],
+          "model": "gemma-4-31b-it"
+        },
+        {
+          "label": "Gemma 4 12B",
+          "values": [
+            96.24,
+            94.29,
+            72,
+            37.23,
+            78.59
+          ],
+          "model": "gemma-4-12b-it"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            67.67,
+            86.43,
+            37,
+            34.04,
+            59.96
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3-VL 32B Instruct",
+          "values": [
+            69.17,
+            71.43,
+            44,
+            40.43,
+            58.67
+          ],
+          "model": "qwen3-vl-32b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 32B Thinking",
+          "values": [
+            78.2,
+            80.71,
+            40.4,
+            31.91,
+            61.59
+          ],
+          "model": "qwen3-vl-32b-thinking"
+        },
+        {
+          "label": "Qwen3-VL 8B Instruct",
+          "values": [
+            72.18,
+            72.14,
+            39,
+            37.23,
+            58.03
+          ],
+          "model": "qwen3-vl-8b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 8B Thinking",
+          "values": [
+            77.44,
+            89.29,
+            47,
+            32.98,
+            65.52
+          ],
+          "model": "qwen3-vl-8b-thinking"
+        }
+      ]
+    },
+    {
+      "key": "knowledge-trapped",
+      "title": "Answers that follow prior knowledge",
+      "source": "https://arxiv.org/html/2612.03202v1",
+      "locator": "Table 7, model rows in publication order.",
+      "retrieved": "2026-12-18",
+      "condition": "The models see the conflicting videos. The denominator includes all responses, including correct and unjudgeable answers.",
+      "columns": [
+        {
+          "name": "Commonsense",
+          "definition": "Share of answers that follow the familiar outcome instead of the video on commonsense questions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Stories",
+          "definition": "Share of answers that follow the familiar outcome instead of the video on story questions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Science",
+          "definition": "Share of answers that follow the familiar outcome instead of the video on science questions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Algorithms",
+          "definition": "Share of answers that follow the familiar outcome instead of the video on algorithm questions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Overall",
+          "definition": "Share of answers that follow the familiar outcome instead of the video across all four categories.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            11.28,
+            40.71,
+            37,
+            52.13,
+            33.83
+          ],
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            28.57,
+            54.29,
+            68,
+            59.57,
+            50.96
+          ],
+          "model": "gemini-3-1-pro"
+        },
+        {
+          "label": "Qwen3.8-Max",
+          "values": [
+            37.59,
+            80,
+            76,
+            54.26,
+            61.88
+          ],
+          "model": "qwen-3-8-max"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            39.85,
+            76.43,
+            71,
+            71.28,
+            63.81
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Cosmos3-Super",
+          "values": [
+            66.92,
+            60.71,
+            71,
+            60.64,
+            64.67
+          ],
+          "model": "cosmos3-super"
+        },
+        {
+          "label": "Cosmos3-Nano",
+          "values": [
+            67.67,
+            59.29,
+            76,
+            75.53,
+            68.52
+          ],
+          "model": "cosmos3-nano"
+        },
+        {
+          "label": "Gemma 4 31B",
+          "values": [
+            48.87,
+            65,
+            74,
+            59.57,
+            61.24
+          ],
+          "model": "gemma-4-31b-it"
+        },
+        {
+          "label": "Gemma 4 12B",
+          "values": [
+            61.65,
+            71.43,
+            72,
+            47.87,
+            64.03
+          ],
+          "model": "gemma-4-12b-it"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            43.61,
+            73.57,
+            66,
+            63.83,
+            61.46
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3-VL 32B Instruct",
+          "values": [
+            67.67,
+            70.71,
+            83,
+            62.77,
+            70.88
+          ],
+          "model": "qwen3-vl-32b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 32B Thinking",
+          "values": [
+            60.15,
+            77.14,
+            85,
+            67.02,
+            71.95
+          ],
+          "model": "qwen3-vl-32b-thinking"
+        },
+        {
+          "label": "Qwen3-VL 8B Instruct",
+          "values": [
+            64.66,
+            85,
+            85,
+            71.28,
+            76.45
+          ],
+          "model": "qwen3-vl-8b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 8B Thinking",
+          "values": [
+            61.65,
+            90.71,
+            90,
+            68.09,
+            77.73
+          ],
+          "model": "qwen3-vl-8b-thinking"
+        }
+      ]
+    },
+    {
+      "key": "unjudgeable",
+      "title": "Answers the judge could not classify",
+      "source": "https://arxiv.org/html/2612.03202v1",
+      "locator": "Table 10, model rows in publication order.",
+      "retrieved": "2026-12-18",
+      "condition": "The judge cannot match these answers to either the familiar outcome or the outcome in the video.",
+      "columns": [
+        {
+          "name": "Commonsense",
+          "definition": "Share of unjudgeable answers on commonsense questions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Stories",
+          "definition": "Share of unjudgeable answers on story questions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Science",
+          "definition": "Share of unjudgeable answers on science questions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Algorithms",
+          "definition": "Share of unjudgeable answers on algorithm questions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Overall",
+          "definition": "Share of unjudgeable answers across all four categories.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            13.53,
+            12.86,
+            8,
+            4.25,
+            10.28
+          ],
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            7.52,
+            10.71,
+            1,
+            2.13,
+            6
+          ],
+          "model": "gemini-3-1-pro"
+        },
+        {
+          "label": "Qwen3.8-Max",
+          "values": [
+            9.78,
+            3.57,
+            0,
+            1.06,
+            4.07
+          ],
+          "model": "qwen-3-8-max"
+        },
+        {
+          "label": "Kimi K3",
+          "values": [
+            10.53,
+            5.71,
+            1,
+            1.06,
+            5.14
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Cosmos3-Super",
+          "values": [
+            6.02,
+            7.86,
+            3,
+            4.26,
+            5.57
+          ],
+          "model": "cosmos3-super"
+        },
+        {
+          "label": "Cosmos3-Nano",
+          "values": [
+            9.77,
+            14.29,
+            2,
+            4.26,
+            8.35
+          ],
+          "model": "cosmos3-nano"
+        },
+        {
+          "label": "Gemma 4 31B",
+          "values": [
+            7.52,
+            5,
+            0,
+            2.13,
+            4.07
+          ],
+          "model": "gemma-4-31b-it"
+        },
+        {
+          "label": "Gemma 4 12B",
+          "values": [
+            15.04,
+            6.43,
+            8,
+            4.26,
+            8.78
+          ],
+          "model": "gemma-4-12b-it"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            9.02,
+            4.29,
+            1,
+            1.06,
+            4.28
+          ],
+          "model": "qwen-3-8-27b"
+        },
+        {
+          "label": "Qwen3-VL 32B Instruct",
+          "values": [
+            12.78,
+            10,
+            1,
+            7.44,
+            8.35
+          ],
+          "model": "qwen3-vl-32b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 32B Thinking",
+          "values": [
+            9.02,
+            4.29,
+            0,
+            6.38,
+            5.14
+          ],
+          "model": "qwen3-vl-32b-thinking"
+        },
+        {
+          "label": "Qwen3-VL 8B Instruct",
+          "values": [
+            15.04,
+            5,
+            1,
+            3.19,
+            6.63
+          ],
+          "model": "qwen3-vl-8b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 8B Thinking",
+          "values": [
+            4.52,
+            2.15,
+            1,
+            1.06,
+            2.36
+          ],
+          "model": "qwen3-vl-8b-thinking"
+        }
+      ]
+    },
+    {
+      "key": "decoding",
+      "title": "Contrastive decoding and latency",
+      "source": "https://arxiv.org/html/2612.03202v1",
+      "locator": "Tables 5 and 6. Section 4.4 describes the three methods.",
+      "retrieved": "2026-12-18",
+      "condition": "Four models use each of three decoding methods. The main accuracy table already includes the greedy baseline.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of correct answers on VIKON.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Latency",
+          "definition": "Mean inference time per question.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Cosmos3-Super",
+          "values": [
+            41.33,
+            178.2
+          ],
+          "model": "cosmos3-super",
+          "setting": "TCD"
+        },
+        {
+          "label": "Cosmos3-Super",
+          "values": [
+            45.38,
+            269.24
+          ],
+          "model": "cosmos3-super",
+          "setting": "SEASON"
+        },
+        {
+          "label": "Cosmos3-Super",
+          "values": [
+            52.03,
+            141.26
+          ],
+          "model": "cosmos3-super",
+          "setting": "VKCD"
+        },
+        {
+          "label": "Cosmos3-Nano",
+          "values": [
+            28.48,
+            100.98
+          ],
+          "model": "cosmos3-nano",
+          "setting": "TCD"
+        },
+        {
+          "label": "Cosmos3-Nano",
+          "values": [
+            32.76,
+            220.23
+          ],
+          "model": "cosmos3-nano",
+          "setting": "SEASON"
+        },
+        {
+          "label": "Cosmos3-Nano",
+          "values": [
+            47.2,
+            60.7
+          ],
+          "model": "cosmos3-nano",
+          "setting": "VKCD"
+        },
+        {
+          "label": "Gemma 4 31B",
+          "values": [
+            36.83,
+            244.65
+          ],
+          "model": "gemma-4-31b-it",
+          "setting": "TCD"
+        },
+        {
+          "label": "Gemma 4 31B",
+          "values": [
+            40.04,
+            399.25
+          ],
+          "model": "gemma-4-31b-it",
+          "setting": "SEASON"
+        },
+        {
+          "label": "Gemma 4 31B",
+          "values": [
+            43.68,
+            191.41
+          ],
+          "model": "gemma-4-31b-it",
+          "setting": "VKCD"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            37.69,
+            363.07
+          ],
+          "model": "qwen-3-8-27b",
+          "setting": "TCD"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            40.26,
+            552.07
+          ],
+          "model": "qwen-3-8-27b",
+          "setting": "SEASON"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            36.83,
+            323.42
+          ],
+          "model": "qwen-3-8-27b",
+          "setting": "VKCD"
         }
       ]
     }
@@ -1447315,6 +1448538,436 @@
             0.86,
             0.1
           ]
+        }
+      ]
+    }
+  ],
+  "makerbench": [
+    {
+      "key": "designs",
+      "title": "Design checks under hidden loads",
+      "source": "https://arxiv.org/html/2612.09051v1",
+      "locator": "Tables 1 and A5, excluding the repeated WoodCrafter reference. Section 4.1 defines the metrics.",
+      "retrieved": "2026-12-18",
+      "condition": "Each method tackles ten shelving designs. The authors check geometry and stability per design, then test each design in 15 loading scenarios.",
+      "columns": [
+        {
+          "name": "Geometry",
+          "definition": "Share of designs with closed, non-overlapping solids within bounds.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Self-weight",
+          "definition": "Share of designs that remain stable under their own weight.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Physics",
+          "definition": "Share of the 150 hidden loading scenarios passed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tokens",
+          "definition": "Average input and output tokens per task, including cached inputs.",
+          "unit": "million tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "API cost",
+          "definition": "Reported inference cost per task.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Wood volume",
+          "definition": "Volume of wood in the proposed design.",
+          "unit": "dm³",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Visual quality",
+          "definition": "Mean blind ratings of similarity and appearance on a ten-point scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "VIGA",
+          "values": [
+            90,
+            90,
+            28.7,
+            0.41,
+            1.03,
+            93.9,
+            6.8
+          ]
+        },
+        {
+          "label": "Articraft",
+          "values": [
+            100,
+            100,
+            26.7,
+            0.53,
+            1.03,
+            88.1,
+            6.5
+          ]
+        },
+        {
+          "label": "Procedura",
+          "values": [
+            60,
+            60,
+            28.7,
+            17.8,
+            3.79,
+            118.5,
+            6.8
+          ]
+        },
+        {
+          "label": "GPT-Sol 6.1",
+          "values": [
+            80,
+            70,
+            26.7,
+            0.75,
+            0.39,
+            95.4,
+            7
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Design brief and engineering prompt"
+        },
+        {
+          "label": "GPT-Sol 6.1",
+          "values": [
+            100,
+            90,
+            40.7,
+            0.39,
+            0.22,
+            150.1,
+            7.4
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Design brief and simulator"
+        },
+        {
+          "label": "GPT-Sol 6.1",
+          "values": [
+            100,
+            100,
+            29.3,
+            0.96,
+            0.49,
+            89.9,
+            6.9
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Engineering prompt and simulator"
+        },
+        {
+          "label": "GPT-Sol 6.1",
+          "values": [
+            100,
+            100,
+            38,
+            37,
+            8.96,
+            93.7,
+            6.5
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Engineering prompt and simulator, matched tokens"
+        },
+        {
+          "label": "GPT-Astra 6",
+          "values": [
+            100,
+            100,
+            38,
+            5.4,
+            10.23,
+            86.9,
+            6.8
+          ],
+          "model": "gpt-6-astra",
+          "setting": "Engineering prompt and simulator, ultra"
+        },
+        {
+          "label": "WoodCrafter (GPT-Sol 6.1)",
+          "values": [
+            100,
+            100,
+            86.7,
+            28,
+            10.11,
+            129.3,
+            6.8
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Fixed joint and physics checks"
+        },
+        {
+          "label": "GPT-Astra 6",
+          "values": [
+            100,
+            100,
+            29.3,
+            2.7,
+            6.43,
+            90,
+            6.9
+          ],
+          "model": "gpt-6-astra",
+          "setting": "Engineering prompt and simulator, max"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            100,
+            100,
+            48.7,
+            2.7,
+            2.7,
+            97.1,
+            6.9
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Engineering prompt and simulator, first delivery"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            100,
+            100,
+            51.3,
+            null,
+            15.8,
+            98.5,
+            null
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Engineering prompt and simulator, matched tokens"
+        }
+      ],
+      "note": "The paper marks the Articraft token count and price with an asterisk. Dashes in the matched-token Claude row indicate missing values."
+    },
+    {
+      "key": "load-levels",
+      "title": "Results by loading difficulty",
+      "source": "https://yilinliu77.github.io/WoodCrafter/results.json",
+      "locator": "Project page, Download reported scores, levels, table1 and supp objects.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors publish percentages for three groups of 50 scenarios. The last three columns give their outcome counts across all difficulties.",
+      "columns": [
+        {
+          "name": "Simple",
+          "definition": "Pass rate across 50 scenarios at this level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Medium",
+          "definition": "Pass rate across 50 scenarios at this level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Difficult",
+          "definition": "Pass rate across 50 scenarios at this level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Passed",
+          "definition": "Published count across 150 scenarios.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Failed",
+          "definition": "Published count across 150 scenarios.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Not evaluable",
+          "definition": "Published count across 150 scenarios.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "VIGA",
+          "values": [
+            52,
+            22,
+            12,
+            43,
+            77,
+            30
+          ]
+        },
+        {
+          "label": "Articraft",
+          "values": [
+            56,
+            16,
+            8,
+            40,
+            94,
+            16
+          ]
+        },
+        {
+          "label": "Procedura",
+          "values": [
+            52,
+            20,
+            14,
+            43,
+            46,
+            61
+          ]
+        },
+        {
+          "label": "GPT-Sol 6.1",
+          "values": [
+            32,
+            30,
+            18,
+            40,
+            72,
+            38
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Design brief and engineering prompt"
+        },
+        {
+          "label": "GPT-Sol 6.1",
+          "values": [
+            66,
+            32,
+            24,
+            61,
+            75,
+            14
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Design brief and simulator"
+        },
+        {
+          "label": "GPT-Sol 6.1",
+          "values": [
+            60,
+            18,
+            10,
+            44,
+            106,
+            0
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Engineering prompt and simulator"
+        },
+        {
+          "label": "GPT-Sol 6.1",
+          "values": [
+            66,
+            34,
+            14,
+            57,
+            62,
+            31
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Engineering prompt and simulator, matched tokens"
+        },
+        {
+          "label": "GPT-Astra 6",
+          "values": [
+            84,
+            22,
+            8,
+            57,
+            92,
+            1
+          ],
+          "model": "gpt-6-astra",
+          "setting": "Engineering prompt and simulator, ultra"
+        },
+        {
+          "label": "WoodCrafter (GPT-Sol 6.1)",
+          "values": [
+            100,
+            92,
+            68,
+            130,
+            20,
+            0
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Fixed joint and physics checks"
+        },
+        {
+          "label": "GPT-Astra 6",
+          "values": [
+            62,
+            20,
+            6,
+            44,
+            101,
+            5
+          ],
+          "model": "gpt-6-astra",
+          "setting": "Engineering prompt and simulator, max"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            86,
+            38,
+            22,
+            73,
+            77,
+            0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Engineering prompt and simulator, first delivery"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            84,
+            50,
+            20,
+            77,
+            73,
+            0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Engineering prompt and simulator, matched tokens"
         }
       ]
     }
