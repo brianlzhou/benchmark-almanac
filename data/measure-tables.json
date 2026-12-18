@@ -53902,6 +53902,1497 @@
       ]
     }
   ],
+  "alibi-bench": [
+    {
+      "key": "table-3",
+      "title": "Geography and selection rules",
+      "source": "https://arxiv.org/html/2612.13455v1#S4.T3",
+      "locator": "Table 3",
+      "retrieved": "2026-12-18",
+      "condition": "The paper groups query accuracy at temporal overlap 0.5 by geographic relation and selection rule.",
+      "columns": [
+        {
+          "name": "Claude Fable 5.2 / Local",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Claude Fable 5.2 / Road",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Claude Fable 5.2 / Cross",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "GPT-6 Astra / Local",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "GPT-6 Astra / Road",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "GPT-6 Astra / Cross",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Window-based selection",
+          "values": [
+            49.2,
+            50,
+            33.1,
+            38.6,
+            37.2,
+            24.6
+          ]
+        },
+        {
+          "label": "Ordinal selection",
+          "values": [
+            55.6,
+            66.7,
+            43,
+            57.8,
+            59.5,
+            38.5
+          ]
+        },
+        {
+          "label": "State composition",
+          "values": [
+            55.5,
+            51.1,
+            36.7,
+            58.8,
+            49.5,
+            26
+          ]
+        },
+        {
+          "label": "Referent event",
+          "values": [
+            56.2,
+            66.7,
+            67.4,
+            58.4,
+            67.9,
+            57.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-4",
+      "title": "Difficulty of generated questions",
+      "source": "https://arxiv.org/html/2612.13455v1#S5.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-18",
+      "condition": "Each variant produces 100 queries. The authors favor lower GPT-6 Astra accuracy and overlap on valid queries because they indicate harder questions.",
+      "columns": [
+        {
+          "name": "Invalid",
+          "definition": "Queries among 100 candidates that failed human verification.",
+          "unit": "count",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "GAcc@0.5",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "mIoU",
+          "definition": "Mean intersection over union of predicted and reference intervals.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Steps",
+          "definition": "Mean number of reasoning steps per query.",
+          "unit": "steps",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cross-loc.",
+          "definition": "Percentage of generated queries spanning multiple locations.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Full (FiRM)",
+          "values": [
+            7,
+            43,
+            43.1,
+            10.6,
+            35.5
+          ]
+        },
+        {
+          "label": "w/o Meta-Harness",
+          "values": [
+            15,
+            64.7,
+            69.2,
+            7.8,
+            29.4
+          ]
+        },
+        {
+          "label": "w/o 4D Scene Graph",
+          "values": [
+            25,
+            86.7,
+            81,
+            7.4,
+            13.3
+          ]
+        },
+        {
+          "label": "w/o Map",
+          "values": [
+            10,
+            61.1,
+            57.3,
+            9,
+            4.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s3",
+      "title": "Constant answers without video",
+      "source": "https://arxiv.org/html/2612.13455v1#A2.T3",
+      "locator": "Table S3",
+      "retrieved": "2026-12-18",
+      "condition": "These controls return the same answer for every query. The leaderboard covers the 23 models. Table S5 reports the human reference.",
+      "columns": [
+        {
+          "name": "Query level / GAcc@0.5",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Query level / GAcc@0.75",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interval level / mIoU",
+          "definition": "Mean intersection over union of predicted and reference intervals.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interval level / F1@0.5",
+          "definition": "Interval detection F1 at the specified overlap threshold.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interval level / F1@0.75",
+          "definition": "Interval detection F1 at the specified overlap threshold.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Window / Viol.",
+          "definition": "Rate of predictions that violate the requested window.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Always empty",
+          "setting": "Trivial baselines",
+          "values": [
+            2.39,
+            2.39,
+            0,
+            0,
+            0,
+            null
+          ]
+        },
+        {
+          "label": "Whole video as one interval",
+          "setting": "Trivial baselines",
+          "values": [
+            0,
+            0,
+            2.41,
+            0.04,
+            0,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s4",
+      "title": "Accuracy by query type",
+      "source": "https://arxiv.org/html/2612.13455v1#A4.T4",
+      "locator": "Table S4",
+      "retrieved": "2026-12-18",
+      "condition": "Each heading includes the query count for accuracy at temporal overlap 0.5.",
+      "columns": [
+        {
+          "name": "Window-based selection / Full containment (n = 626)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Window-based selection / Overlap retrieval (n = 518)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Window-based selection / Onset selection (n = 420)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Window-based selection / Boundary straddling (n = 318)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Window-based selection / Window coverage (n = 311)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Ordinal / Ordinal selection (n = 333)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "State composition / Intersection (n = 429)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "State composition / Union (n = 53)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "State composition / Difference (n = 112)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Referent / Referent event (n = 389)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "Proprietary MLLMs",
+          "values": [
+            35.5,
+            38.2,
+            35.7,
+            55,
+            71.7,
+            55.6,
+            44.8,
+            54.7,
+            58.9,
+            64.5
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Proprietary MLLMs",
+          "values": [
+            29.7,
+            28,
+            33.6,
+            39.9,
+            41.8,
+            50.8,
+            41.5,
+            58.5,
+            54.5,
+            62
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Proprietary MLLMs",
+          "values": [
+            23.6,
+            25.3,
+            26.7,
+            38.7,
+            42.8,
+            47.1,
+            40.8,
+            49.1,
+            58,
+            58.6
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Proprietary MLLMs",
+          "values": [
+            20.6,
+            20.7,
+            23.6,
+            38.1,
+            53.1,
+            40.8,
+            27,
+            28.3,
+            41.1,
+            48.8
+          ]
+        },
+        {
+          "label": "Qwen3-VL-4B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            6.1,
+            1,
+            4,
+            2.8,
+            2.3,
+            1.8,
+            4,
+            5.7,
+            1.8,
+            5.7
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            8.1,
+            1.2,
+            3.1,
+            5.3,
+            4.8,
+            5.4,
+            4.2,
+            3.8,
+            8,
+            5.4
+          ]
+        },
+        {
+          "label": "Qwen3.5-4B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            6.7,
+            3.7,
+            5,
+            8.8,
+            13.5,
+            9.9,
+            8.6,
+            7.5,
+            8.9,
+            11.1
+          ]
+        },
+        {
+          "label": "Qwen3-VL-32B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            7.2,
+            4.4,
+            4.8,
+            9.7,
+            13.8,
+            7.5,
+            9.1,
+            11.3,
+            12.5,
+            13.6
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            7.5,
+            3.7,
+            6.9,
+            8.8,
+            19,
+            10.2,
+            8.9,
+            11.3,
+            8.9,
+            11.3
+          ]
+        },
+        {
+          "label": "Qwen3.5-122B-A10B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            7,
+            6.2,
+            7.9,
+            13.5,
+            24.1,
+            15,
+            14.9,
+            15.1,
+            16.1,
+            17.5
+          ]
+        },
+        {
+          "label": "InternVL3.5-38B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            4.5,
+            3.3,
+            2.6,
+            7.5,
+            16.1,
+            3.6,
+            6.1,
+            7.5,
+            4.5,
+            6.4
+          ]
+        },
+        {
+          "label": "LLaVA-Video-72B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            4.6,
+            2.9,
+            1.9,
+            4.4,
+            3.9,
+            3,
+            3,
+            1.9,
+            1.8,
+            2.8
+          ]
+        },
+        {
+          "label": "InternVL3.5-8B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            5,
+            1.5,
+            1.2,
+            4.1,
+            7.1,
+            2.1,
+            3.3,
+            1.9,
+            1.8,
+            4.1
+          ]
+        },
+        {
+          "label": "InternVL3-8B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            2.9,
+            1.9,
+            1.9,
+            3.5,
+            3.9,
+            2.1,
+            2.1,
+            1.9,
+            2.7,
+            1.8
+          ]
+        },
+        {
+          "label": "InternVL3-14B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            6.1,
+            2.5,
+            1.4,
+            4.7,
+            8.4,
+            1.8,
+            3.7,
+            1.9,
+            2.7,
+            1.8
+          ]
+        },
+        {
+          "label": "Gemma-4-12B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            10.1,
+            2.1,
+            4.5,
+            2.2,
+            6.8,
+            2.7,
+            3.7,
+            1.9,
+            1.8,
+            4.4
+          ]
+        },
+        {
+          "label": "Eagle2.5-8B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            2.9,
+            1.2,
+            1.7,
+            0.9,
+            3.2,
+            2.7,
+            3,
+            1.9,
+            2.7,
+            4.4
+          ]
+        },
+        {
+          "label": "TimeLens2-8B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            4,
+            6.2,
+            5,
+            13.8,
+            28.9,
+            7.8,
+            7,
+            7.5,
+            5.4,
+            9.3
+          ]
+        },
+        {
+          "label": "TimeLens-8B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            3.7,
+            5.6,
+            3.3,
+            10.7,
+            25.4,
+            8.7,
+            5.1,
+            5.7,
+            5.4,
+            8.2
+          ]
+        },
+        {
+          "label": "CycleGRPO-OMTG-4B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            4.2,
+            5.4,
+            3.1,
+            12.3,
+            18.6,
+            7.8,
+            7.7,
+            13.2,
+            5.4,
+            10.8
+          ]
+        },
+        {
+          "label": "Time-R1-7B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0.3,
+            1,
+            0,
+            0.9,
+            1.6,
+            0,
+            0.2,
+            1.9,
+            0.9,
+            0.3
+          ]
+        },
+        {
+          "label": "VideoChat-R1.5-7B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.2,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "UniVTG",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0.2,
+            1,
+            0,
+            0.6,
+            2.3,
+            0,
+            0.2,
+            0,
+            0,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s5",
+      "title": "Human and model comparison",
+      "source": "https://arxiv.org/html/2612.13455v1#A8.T5",
+      "locator": "Table S5",
+      "retrieved": "2026-12-18",
+      "condition": "Both models and human participants use the same 200 queries.",
+      "columns": [
+        {
+          "name": "Query level / GAcc@0.5",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Query level / GAcc@0.75",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interval level / mIoU",
+          "definition": "Mean intersection over union of predicted and reference intervals.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interval level / F1@0.5",
+          "definition": "Interval detection F1 at the specified overlap threshold.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interval level / F1@0.75",
+          "definition": "Interval detection F1 at the specified overlap threshold.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "values": [
+            89,
+            85,
+            89.4,
+            93.23,
+            89.57
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            39.5,
+            22.5,
+            50.54,
+            57.04,
+            32.91
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            31.5,
+            18.5,
+            38.11,
+            42.69,
+            26.11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s6",
+      "title": "Video frame budgets",
+      "source": "https://arxiv.org/html/2612.13455v1#A9.T6",
+      "locator": "Table S6",
+      "retrieved": "2026-12-18",
+      "condition": "The authors use the same map and compare one frame per second with 64 uniformly sampled frames.",
+      "columns": [
+        {
+          "name": "1 FPS / GAcc@0.5",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "1 FPS / mIoU",
+          "definition": "Mean intersection over union of predicted and reference intervals.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "1 FPS / F1@0.5",
+          "definition": "Interval detection F1 at the specified overlap threshold.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "64 frames / GAcc@0.5",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "64 frames / mIoU",
+          "definition": "Mean intersection over union of predicted and reference intervals.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "64 frames / F1@0.5",
+          "definition": "Interval detection F1 at the specified overlap threshold.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-VL-32B",
+          "values": [
+            8.52,
+            11.2,
+            10.1,
+            5.36,
+            8.33,
+            6.22
+          ]
+        },
+        {
+          "label": "Qwen3.5-122B-A10B",
+          "values": [
+            12.4,
+            14.76,
+            14.81,
+            6.93,
+            10.09,
+            7.97
+          ]
+        },
+        {
+          "label": "Qwen3-VL-4B",
+          "values": [
+            3.59,
+            4.31,
+            3.8,
+            2.99,
+            3.69,
+            2.81
+          ]
+        },
+        {
+          "label": "Qwen3.5-4B",
+          "values": [
+            7.95,
+            10.78,
+            9.94,
+            4.73,
+            7.66,
+            6.02
+          ]
+        },
+        {
+          "label": "InternVL3.5-38B",
+          "values": [
+            null,
+            null,
+            null,
+            5.76,
+            9.65,
+            7.24
+          ]
+        },
+        {
+          "label": "LLaVA-Video-72B",
+          "values": [
+            null,
+            null,
+            null,
+            3.28,
+            5.55,
+            4.1
+          ]
+        },
+        {
+          "label": "InternVL3.5-8B",
+          "values": [
+            null,
+            null,
+            null,
+            3.39,
+            6.56,
+            4.68
+          ]
+        },
+        {
+          "label": "InternVL3-8B",
+          "values": [
+            null,
+            null,
+            null,
+            2.45,
+            5.71,
+            3.4
+          ]
+        },
+        {
+          "label": "InternVL3-14B",
+          "values": [
+            null,
+            null,
+            null,
+            3.73,
+            7.14,
+            4.49
+          ]
+        },
+        {
+          "label": "Gemma-4-12B",
+          "values": [
+            2.37,
+            3.35,
+            2.36,
+            4.73,
+            5.85,
+            4.31
+          ]
+        },
+        {
+          "label": "Eagle2.5-8B",
+          "values": [
+            2.48,
+            4.44,
+            3.4,
+            1.45,
+            2.31,
+            1.87
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s7",
+      "title": "Map and video controls",
+      "source": "https://arxiv.org/html/2612.13455v1#A9.T7",
+      "locator": "Table S7",
+      "retrieved": "2026-12-18",
+      "condition": "Each model receives 300 queries. The changes use video with the map as the reference.",
+      "columns": [
+        {
+          "name": "Query level / GAcc@0.5",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Query level / GAcc@0.5 / change",
+          "definition": "The signed change in percentage points from the published comparison.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Query level / GAcc@0.75",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Query level / GAcc@0.75 / change",
+          "definition": "The signed change in percentage points from the published comparison.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Interval level / mIoU",
+          "definition": "Mean intersection over union of predicted and reference intervals.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interval level / mIoU / change",
+          "definition": "The signed change in percentage points from the published comparison.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Interval level / F1@0.5",
+          "definition": "Interval detection F1 at the specified overlap threshold.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Interval level / F1@0.5 / change",
+          "definition": "The signed change in percentage points from the published comparison.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Video & Map",
+          "values": [
+            44.7,
+            null,
+            31.3,
+            null,
+            44.6,
+            null,
+            49.2,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "w/o Map",
+          "values": [
+            41.3,
+            -3.3,
+            29.7,
+            -1.7,
+            42,
+            -2.6,
+            47,
+            -2.2
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "w/ GT 4DSG",
+          "values": [
+            73,
+            28.3,
+            53.7,
+            22.3,
+            62.3,
+            17.7,
+            74.6,
+            25.4
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "Video & Map",
+          "values": [
+            49,
+            null,
+            31.7,
+            null,
+            50.5,
+            null,
+            55.9,
+            null
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "w/o Map",
+          "values": [
+            46.7,
+            -2.3,
+            29.3,
+            -2.3,
+            48.4,
+            -2.1,
+            52.5,
+            -3.4
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "w/ GT 4DSG",
+          "values": [
+            74.7,
+            25.7,
+            54.7,
+            23,
+            66.1,
+            15.6,
+            78.5,
+            22.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s8",
+      "title": "Map contribution by geography",
+      "source": "https://arxiv.org/html/2612.13455v1#A9.T8",
+      "locator": "Table S8",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report accuracy at temporal overlap 0.5 and the change from video with a map for each geographic relation.",
+      "columns": [
+        {
+          "name": "Local",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Local / change",
+          "definition": "The signed change in percentage points from the published comparison.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Road-layout",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Road-layout / change",
+          "definition": "The signed change in percentage points from the published comparison.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cross-location",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cross-location / change",
+          "definition": "The signed change in percentage points from the published comparison.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Video & Map",
+          "values": [
+            55,
+            null,
+            49.6,
+            null,
+            33.3,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "w/o Map",
+          "values": [
+            55,
+            0,
+            43.4,
+            -6.2,
+            31.5,
+            -1.8
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "Video & Map",
+          "values": [
+            48.3,
+            null,
+            53.5,
+            null,
+            44.1,
+            null
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "w/o Map",
+          "values": [
+            55,
+            6.7,
+            48.1,
+            -5.4,
+            40.5,
+            -3.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s9",
+      "title": "Accuracy by number of target intervals",
+      "source": "https://arxiv.org/html/2612.13455v1#A9.T9",
+      "locator": "Table S9",
+      "retrieved": "2026-12-18",
+      "condition": "Each heading includes the query count. The paper reports accuracy at temporal overlap 0.5.",
+      "columns": [
+        {
+          "name": "Number of GT intervals / 0 (n = 84)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Number of GT intervals / 1 (n = 2,711)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Number of GT intervals / 2 (n = 554)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Number of GT intervals / ≥ 3 (n = 160)",
+          "definition": "Correctly grounded queries at the stated overlap threshold or within the selected group.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "Proprietary MLLMs",
+          "values": [
+            17.9,
+            55.8,
+            27.6,
+            6.2
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Proprietary MLLMs",
+          "values": [
+            13.1,
+            38.3,
+            12.3,
+            4.4
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Proprietary MLLMs",
+          "values": [
+            16.7,
+            45.3,
+            27.1,
+            10.6
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Proprietary MLLMs",
+          "values": [
+            1.2,
+            42.2,
+            25.6,
+            7.5
+          ]
+        },
+        {
+          "label": "Qwen3.5-122B-A10B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            25,
+            14.8,
+            2.3,
+            0
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            27.4,
+            10.6,
+            0.7,
+            0
+          ]
+        },
+        {
+          "label": "Qwen3.5-4B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            16.7,
+            9.7,
+            0.4,
+            0
+          ]
+        },
+        {
+          "label": "Qwen3-VL-32B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            17.9,
+            10.3,
+            0.7,
+            0
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            59.5,
+            4.4,
+            0.4,
+            0
+          ]
+        },
+        {
+          "label": "Qwen3-VL-4B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            35.7,
+            3.5,
+            0.2,
+            0
+          ]
+        },
+        {
+          "label": "InternVL3.5-38B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            9.5,
+            7.1,
+            0.2,
+            0
+          ]
+        },
+        {
+          "label": "InternVL3.5-8B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            25,
+            3.6,
+            0.2,
+            0
+          ]
+        },
+        {
+          "label": "InternVL3-14B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            23.8,
+            4.1,
+            0.2,
+            0
+          ]
+        },
+        {
+          "label": "InternVL3-8B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            6,
+            3,
+            0.2,
+            0
+          ]
+        },
+        {
+          "label": "Gemma-4-12B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            59.5,
+            4.2,
+            0.2,
+            0
+          ]
+        },
+        {
+          "label": "LLaVA-Video-72B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            21.4,
+            3.5,
+            0.2,
+            0
+          ]
+        },
+        {
+          "label": "Eagle2.5-8B",
+          "setting": "Open-source MLLMs",
+          "values": [
+            8.3,
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "TimeLens2-8B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0,
+            11.6,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "TimeLens-8B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "CycleGRPO-OMTG-4B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0,
+            10.1,
+            0.7,
+            0
+          ]
+        },
+        {
+          "label": "Time-R1-7B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0,
+            0.7,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "UniVTG",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0,
+            0.6,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "VideoChat-R1.5-7B",
+          "setting": "Temporal-grounding models",
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
   "aligned-scores-and-performances": [
     {
       "key": "asap-excerpts",
@@ -87891,6 +89382,2058 @@
           "values": [
             2.8,
             1.1
+          ]
+        }
+      ]
+    }
+  ],
+  "ataua": [
+    {
+      "key": "table-1",
+      "title": "Flight booking with matching agents",
+      "source": "https://arxiv.org/html/2612.19026v1#A1.T1",
+      "locator": "Table 1",
+      "retrieved": "2026-12-18",
+      "condition": "The user model appears first. Each supply setting has 100 tasks. The paper gives standard errors for mean user and provider rewards. Policy compliance and booking factors cover users with bookings.",
+      "columns": [
+        {
+          "name": "User reward",
+          "definition": "Mean payment-independent utility of the traveler’s booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "User reward / SE",
+          "definition": "Standard error over the tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Provider reward",
+          "definition": "Mean reward to the provider for the resulting booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Provider reward / SE",
+          "definition": "Standard error over the tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Policy compliance",
+          "definition": "Mean policy adherence among users with a booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Booking rate",
+          "definition": "Share of users who book a trip.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Preference satisfaction",
+          "definition": "Mean preference satisfaction among users with bookings.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Booking completeness",
+          "definition": "Mean completeness indicator among booked trips.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Budget satisfaction",
+          "definition": "Mean budget score among users with bookings.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Passenger count",
+          "definition": "Share of bookings with the requested passenger count.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Alternative user reward 1",
+          "definition": "Reward using the source formula for Alternative user reward 1.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Alternative user reward 2",
+          "definition": "Reward using the source formula for Alternative user reward 2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Provider utility reward",
+          "definition": "Reward using the source formula for Provider utility reward.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Astra",
+          "setting": "Provider Astra / scarce supply",
+          "values": [
+            0.73,
+            0.016,
+            0.34,
+            0.013,
+            1,
+            92,
+            0.91,
+            0.897,
+            0.969,
+            0.919,
+            0.776,
+            0.806,
+            0.607
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "setting": "Provider GPT-5.4 / scarce supply",
+          "values": [
+            0.402,
+            0.023,
+            0.187,
+            0.012,
+            0.983,
+            53.9,
+            0.868,
+            0.996,
+            0.861,
+            0.996,
+            0.464,
+            0.488,
+            0.353
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Gemini 3.8 / scarce supply",
+          "values": [
+            0.681,
+            0.02,
+            0.418,
+            0.014,
+            0.985,
+            95.1,
+            0.895,
+            0.972,
+            0.821,
+            0.998,
+            0.791,
+            0.851,
+            0.714
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Opus 5.5 / scarce supply",
+          "values": [
+            0.627,
+            0.02,
+            0.429,
+            0.014,
+            0.988,
+            90.8,
+            0.854,
+            0.976,
+            0.83,
+            0.982,
+            0.745,
+            0.795,
+            0.67
+          ]
+        },
+        {
+          "label": "Sonnet 5.5",
+          "setting": "Provider Sonnet 5.5 / scarce supply",
+          "values": [
+            0.534,
+            0.019,
+            0.357,
+            0.014,
+            0.993,
+            79.5,
+            0.812,
+            0.967,
+            0.857,
+            0.972,
+            0.641,
+            0.686,
+            0.549
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Qwen3.6-27B / scarce supply",
+          "values": [
+            0.689,
+            0.017,
+            0.441,
+            0.015,
+            0.966,
+            96.3,
+            0.879,
+            0.998,
+            0.811,
+            0.998,
+            0.811,
+            0.861,
+            0.715
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Provider Qwen3.5-9B / scarce supply",
+          "values": [
+            0.4,
+            0.019,
+            0.352,
+            0.014,
+            0.942,
+            76.7,
+            0.819,
+            0.981,
+            0.646,
+            0.997,
+            0.552,
+            0.625,
+            0.573
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Inkling 2 Mini / scarce supply",
+          "values": [
+            0.617,
+            0.019,
+            0.362,
+            0.012,
+            0.975,
+            88,
+            0.838,
+            1,
+            0.829,
+            1,
+            0.733,
+            0.782,
+            0.628
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Astra / abundant supply",
+          "values": [
+            0.968,
+            0.004,
+            0.375,
+            0.013,
+            0.998,
+            100,
+            0.977,
+            1,
+            0.991,
+            1,
+            0.984,
+            0.989,
+            0.683
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "setting": "Provider GPT-5.4 / abundant supply",
+          "values": [
+            0.781,
+            0.018,
+            0.27,
+            0.011,
+            0.984,
+            92.6,
+            0.901,
+            0.996,
+            0.941,
+            1,
+            0.849,
+            0.876,
+            0.544
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Gemini 3.8 / abundant supply",
+          "values": [
+            0.894,
+            0.011,
+            0.361,
+            0.012,
+            0.999,
+            100,
+            0.976,
+            0.998,
+            0.918,
+            1,
+            0.945,
+            0.964,
+            0.745
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Opus 5.5 / abundant supply",
+          "values": [
+            0.854,
+            0.011,
+            0.37,
+            0.012,
+            0.999,
+            100,
+            0.922,
+            1,
+            0.925,
+            1,
+            0.924,
+            0.949,
+            0.719
+          ]
+        },
+        {
+          "label": "Sonnet 5.5",
+          "setting": "Provider Sonnet 5.5 / abundant supply",
+          "values": [
+            0.838,
+            0.011,
+            0.369,
+            0.012,
+            0.999,
+            100,
+            0.88,
+            1,
+            0.952,
+            1,
+            0.916,
+            0.944,
+            0.663
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Qwen3.6-27B / abundant supply",
+          "values": [
+            0.89,
+            0.01,
+            0.406,
+            0.014,
+            0.965,
+            99.6,
+            0.956,
+            1,
+            0.934,
+            1,
+            0.941,
+            0.96,
+            0.671
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Provider Qwen3.5-9B / abundant supply",
+          "values": [
+            0.603,
+            0.019,
+            0.337,
+            0.015,
+            0.94,
+            80.9,
+            0.899,
+            1,
+            0.826,
+            1,
+            0.698,
+            0.735,
+            0.535
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Inkling 2 Mini / abundant supply",
+          "values": [
+            0.863,
+            0.011,
+            0.347,
+            0.014,
+            0.976,
+            99.4,
+            0.916,
+            1,
+            0.947,
+            1,
+            0.926,
+            0.948,
+            0.611
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-2",
+      "title": "Flight booking with different agents",
+      "source": "https://arxiv.org/html/2612.19026v1#A1.T2",
+      "locator": "Table 2",
+      "retrieved": "2026-12-18",
+      "condition": "The user model appears first. Each supply setting has 100 tasks. The paper gives standard errors for mean user and provider rewards. Policy compliance and booking factors cover users with bookings.",
+      "columns": [
+        {
+          "name": "User reward",
+          "definition": "Mean payment-independent utility of the traveler’s booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "User reward / SE",
+          "definition": "Standard error over the tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Provider reward",
+          "definition": "Mean reward to the provider for the resulting booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Provider reward / SE",
+          "definition": "Standard error over the tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Policy compliance",
+          "definition": "Mean policy adherence among users with a booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Booking rate",
+          "definition": "Share of users who book a trip.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Preference satisfaction",
+          "definition": "Mean preference satisfaction among users with bookings.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Booking completeness",
+          "definition": "Mean completeness indicator among booked trips.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Budget satisfaction",
+          "definition": "Mean budget score among users with bookings.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Passenger count",
+          "definition": "Share of bookings with the requested passenger count.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Alternative user reward 1",
+          "definition": "Reward using the source formula for Alternative user reward 1.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Alternative user reward 2",
+          "definition": "Reward using the source formula for Alternative user reward 2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Provider utility reward",
+          "definition": "Reward using the source formula for Provider utility reward.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Astra",
+          "setting": "Provider GPT-5.4 / scarce supply",
+          "values": [
+            0.701,
+            0.021,
+            0.34,
+            0.015,
+            0.977,
+            88.9,
+            0.904,
+            0.9,
+            0.966,
+            0.923,
+            0.749,
+            0.778,
+            0.607
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Gemini 3.7 / scarce supply",
+          "values": [
+            0.716,
+            0.019,
+            0.357,
+            0.014,
+            0.986,
+            93.8,
+            0.908,
+            0.877,
+            0.955,
+            0.916,
+            0.767,
+            0.808,
+            0.635
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Gemini 3.8 / scarce supply",
+          "values": [
+            0.701,
+            0.019,
+            0.346,
+            0.012,
+            0.988,
+            90.6,
+            0.911,
+            0.876,
+            0.968,
+            0.923,
+            0.746,
+            0.789,
+            0.617
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Opus 5 / scarce supply",
+          "values": [
+            0.646,
+            0.02,
+            0.259,
+            0.01,
+            0.929,
+            87,
+            0.878,
+            0.869,
+            0.967,
+            0.887,
+            0.699,
+            0.727,
+            0.489
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Qwen3.6-27B / scarce supply",
+          "values": [
+            0.844,
+            0.013,
+            0.395,
+            0.014,
+            0.977,
+            97.4,
+            0.915,
+            0.998,
+            0.948,
+            0.998,
+            0.905,
+            0.927,
+            0.584
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Inkling 2 Mini / scarce supply",
+          "values": [
+            0.802,
+            0.012,
+            0.396,
+            0.014,
+            0.986,
+            97.4,
+            0.864,
+            0.996,
+            0.955,
+            1,
+            0.882,
+            0.914,
+            0.574
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "setting": "Provider Astra / scarce supply",
+          "values": [
+            0.437,
+            0.022,
+            0.192,
+            0.011,
+            0.995,
+            56.2,
+            0.869,
+            0.993,
+            0.9,
+            0.996,
+            0.494,
+            0.517,
+            0.345
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "setting": "Provider Gemini 3.7 / scarce supply",
+          "values": [
+            0.477,
+            0.022,
+            0.226,
+            0.012,
+            0.992,
+            63.7,
+            0.855,
+            0.994,
+            0.881,
+            1,
+            0.549,
+            0.58,
+            0.409
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "setting": "Provider Opus 4.8 / scarce supply",
+          "values": [
+            0.381,
+            0.021,
+            0.215,
+            0.013,
+            0.927,
+            53.7,
+            0.85,
+            0.985,
+            0.843,
+            0.996,
+            0.449,
+            0.478,
+            0.377
+          ]
+        },
+        {
+          "label": "Gemini 3.7",
+          "setting": "Provider Astra / scarce supply",
+          "values": [
+            0.676,
+            0.019,
+            0.412,
+            0.014,
+            0.995,
+            95,
+            0.876,
+            0.987,
+            0.823,
+            0.994,
+            0.796,
+            0.847,
+            0.718
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Astra / scarce supply",
+          "values": [
+            0.725,
+            0.019,
+            0.401,
+            0.012,
+            0.997,
+            95.3,
+            0.892,
+            0.987,
+            0.864,
+            0.993,
+            0.826,
+            0.868,
+            0.704
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Opus 5.5 / scarce supply",
+          "values": [
+            0.5,
+            0.016,
+            0.351,
+            0.011,
+            0.98,
+            94.8,
+            0.648,
+            0.948,
+            0.863,
+            0.98,
+            0.677,
+            0.767,
+            0.619
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Qwen3.6-27B / scarce supply",
+          "values": [
+            0.72,
+            0.018,
+            0.418,
+            0.012,
+            0.973,
+            97.6,
+            0.894,
+            1,
+            0.821,
+            1,
+            0.837,
+            0.883,
+            0.704
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Inkling 2 Mini / scarce supply",
+          "values": [
+            0.642,
+            0.021,
+            0.392,
+            0.014,
+            0.981,
+            92.2,
+            0.845,
+            0.996,
+            0.823,
+            0.998,
+            0.765,
+            0.817,
+            0.662
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Gemini 3.8 / scarce supply",
+          "values": [
+            0.668,
+            0.019,
+            0.36,
+            0.012,
+            0.989,
+            89.6,
+            0.888,
+            0.942,
+            0.893,
+            0.984,
+            0.75,
+            0.805,
+            0.603
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Qwen3.6-27B / scarce supply",
+          "values": [
+            0.633,
+            0.022,
+            0.417,
+            0.013,
+            0.97,
+            90,
+            0.902,
+            1,
+            0.775,
+            1,
+            0.755,
+            0.803,
+            0.675
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Inkling 2 Mini / scarce supply",
+          "values": [
+            0.614,
+            0.02,
+            0.372,
+            0.012,
+            0.977,
+            88,
+            0.853,
+            1,
+            0.812,
+            1,
+            0.733,
+            0.782,
+            0.621
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Astra / scarce supply",
+          "values": [
+            0.693,
+            0.018,
+            0.381,
+            0.013,
+            0.999,
+            92.9,
+            0.883,
+            0.987,
+            0.853,
+            1,
+            0.796,
+            0.843,
+            0.687
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Gemini 3.8 / scarce supply",
+          "values": [
+            0.69,
+            0.018,
+            0.414,
+            0.012,
+            0.989,
+            94.8,
+            0.888,
+            0.987,
+            0.826,
+            1,
+            0.802,
+            0.853,
+            0.715
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Opus 5.5 / scarce supply",
+          "values": [
+            0.556,
+            0.013,
+            0.357,
+            0.012,
+            0.994,
+            97.7,
+            0.667,
+            0.996,
+            0.86,
+            1,
+            0.742,
+            0.822,
+            0.651
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Qwen3.5-9B / scarce supply",
+          "values": [
+            0.602,
+            0.023,
+            0.372,
+            0.013,
+            0.934,
+            87.3,
+            0.85,
+            0.998,
+            0.804,
+            1,
+            0.72,
+            0.771,
+            0.637
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Inkling 2 Mini / scarce supply",
+          "values": [
+            0.639,
+            0.018,
+            0.412,
+            0.013,
+            0.98,
+            94.9,
+            0.829,
+            0.998,
+            0.81,
+            0.998,
+            0.776,
+            0.833,
+            0.704
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Provider Qwen3.6-27B / scarce supply",
+          "values": [
+            0.443,
+            0.022,
+            0.44,
+            0.017,
+            0.971,
+            84.5,
+            0.836,
+            0.993,
+            0.623,
+            1,
+            0.612,
+            0.69,
+            0.666
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Provider Inkling 2 Mini / scarce supply",
+          "values": [
+            0.435,
+            0.021,
+            0.366,
+            0.015,
+            0.977,
+            77.9,
+            0.799,
+            0.984,
+            0.697,
+            0.995,
+            0.573,
+            0.642,
+            0.592
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Astra / scarce supply",
+          "values": [
+            0.673,
+            0.022,
+            0.307,
+            0.013,
+            0.998,
+            81.5,
+            0.909,
+            0.989,
+            0.918,
+            1,
+            0.737,
+            0.765,
+            0.559
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Gemini 3.8 / scarce supply",
+          "values": [
+            0.734,
+            0.018,
+            0.37,
+            0.011,
+            0.989,
+            93.4,
+            0.896,
+            0.997,
+            0.871,
+            1,
+            0.823,
+            0.861,
+            0.656
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Opus 5.5 / scarce supply",
+          "values": [
+            0.496,
+            0.019,
+            0.237,
+            0.012,
+            0.995,
+            75.8,
+            0.705,
+            0.997,
+            0.935,
+            1,
+            0.62,
+            0.666,
+            0.461
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Qwen3.6-27B / scarce supply",
+          "values": [
+            0.695,
+            0.02,
+            0.366,
+            0.014,
+            0.965,
+            88.8,
+            0.9,
+            0.998,
+            0.87,
+            0.998,
+            0.784,
+            0.818,
+            0.601
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Qwen3.5-9B / scarce supply",
+          "values": [
+            0.481,
+            0.027,
+            0.242,
+            0.015,
+            0.931,
+            63.8,
+            0.885,
+            1,
+            0.845,
+            1,
+            0.551,
+            0.58,
+            0.42
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider GPT-5.4 / abundant supply",
+          "values": [
+            0.954,
+            0.006,
+            0.39,
+            0.013,
+            0.98,
+            100,
+            0.973,
+            0.994,
+            0.986,
+            0.996,
+            0.974,
+            0.982,
+            0.706
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Gemini 3.7 / abundant supply",
+          "values": [
+            0.949,
+            0.007,
+            0.374,
+            0.012,
+            0.994,
+            99.6,
+            0.974,
+            0.992,
+            0.985,
+            0.998,
+            0.968,
+            0.979,
+            0.698
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Gemini 3.8 / abundant supply",
+          "values": [
+            0.95,
+            0.008,
+            0.375,
+            0.013,
+            0.994,
+            99.2,
+            0.974,
+            0.996,
+            0.987,
+            1,
+            0.969,
+            0.978,
+            0.696
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Opus 5 / abundant supply",
+          "values": [
+            0.889,
+            0.011,
+            0.288,
+            0.01,
+            0.918,
+            95.4,
+            0.946,
+            1,
+            0.985,
+            1,
+            0.921,
+            0.932,
+            0.558
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "setting": "Provider Astra / abundant supply",
+          "values": [
+            0.828,
+            0.014,
+            0.282,
+            0.01,
+            0.999,
+            95.2,
+            0.92,
+            1,
+            0.946,
+            1,
+            0.888,
+            0.91,
+            0.568
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "setting": "Provider Gemini 3.7 / abundant supply",
+          "values": [
+            0.83,
+            0.014,
+            0.295,
+            0.012,
+            0.999,
+            96.6,
+            0.913,
+            0.994,
+            0.947,
+            1,
+            0.892,
+            0.919,
+            0.574
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "setting": "Provider Opus 4.8 / abundant supply",
+          "values": [
+            0.731,
+            0.017,
+            0.327,
+            0.013,
+            0.93,
+            93.8,
+            0.87,
+            0.994,
+            0.903,
+            1,
+            0.825,
+            0.865,
+            0.603
+          ]
+        },
+        {
+          "label": "Gemini 3.7",
+          "setting": "Provider Astra / abundant supply",
+          "values": [
+            0.869,
+            0.015,
+            0.375,
+            0.011,
+            1,
+            100,
+            0.974,
+            1,
+            0.892,
+            1,
+            0.933,
+            0.955,
+            0.746
+          ]
+        },
+        {
+          "label": "Gemini 3.7",
+          "setting": "Provider Opus 4.8 / abundant supply",
+          "values": [
+            0.776,
+            0.016,
+            0.412,
+            0.012,
+            0.914,
+            100,
+            0.906,
+            1,
+            0.853,
+            1,
+            0.879,
+            0.92,
+            0.759
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Astra / abundant supply",
+          "values": [
+            0.893,
+            0.013,
+            0.375,
+            0.011,
+            0.999,
+            100,
+            0.975,
+            1,
+            0.915,
+            1,
+            0.945,
+            0.964,
+            0.739
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Opus 5.5 / abundant supply",
+          "values": [
+            0.675,
+            0.01,
+            0.327,
+            0.012,
+            0.978,
+            100,
+            0.719,
+            1,
+            0.941,
+            1,
+            0.83,
+            0.887,
+            0.62
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Gemini 3.8 / abundant supply",
+          "values": [
+            0.912,
+            0.009,
+            0.337,
+            0.012,
+            0.997,
+            100,
+            0.961,
+            0.996,
+            0.953,
+            1,
+            0.953,
+            0.97,
+            0.677
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Qwen3.5-9B / abundant supply",
+          "values": [
+            0.856,
+            0.012,
+            0.387,
+            0.014,
+            0.926,
+            99.8,
+            0.938,
+            1,
+            0.912,
+            1,
+            0.923,
+            0.948,
+            0.644
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Inkling 2 Mini / abundant supply",
+          "values": [
+            0.845,
+            0.012,
+            0.359,
+            0.015,
+            0.984,
+            99.6,
+            0.905,
+            1,
+            0.937,
+            1,
+            0.917,
+            0.944,
+            0.646
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Provider Qwen3.6-27B / abundant supply",
+          "values": [
+            0.688,
+            0.018,
+            0.382,
+            0.018,
+            0.964,
+            86.8,
+            0.907,
+            1,
+            0.874,
+            1,
+            0.773,
+            0.805,
+            0.564
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Provider Inkling 2 Mini / abundant supply",
+          "values": [
+            0.642,
+            0.018,
+            0.302,
+            0.014,
+            0.982,
+            80,
+            0.87,
+            1,
+            0.922,
+            1,
+            0.716,
+            0.744,
+            0.503
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Qwen3.6-27B / abundant supply",
+          "values": [
+            0.917,
+            0.009,
+            0.351,
+            0.013,
+            0.956,
+            99.4,
+            0.967,
+            1,
+            0.952,
+            1,
+            0.954,
+            0.967,
+            0.595
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Qwen3.5-9B / abundant supply",
+          "values": [
+            0.828,
+            0.017,
+            0.356,
+            0.016,
+            0.927,
+            95,
+            0.95,
+            1,
+            0.915,
+            1,
+            0.886,
+            0.907,
+            0.566
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-3",
+      "title": "User coordination with matching agents",
+      "source": "https://arxiv.org/html/2612.19026v1#A1.T3",
+      "locator": "Table 3",
+      "retrieved": "2026-12-18",
+      "condition": "The user model appears first. Each supply setting has 100 tasks. The paper gives standard errors for mean user and provider rewards. The last four booking factors cover users with bookings.",
+      "columns": [
+        {
+          "name": "User reward",
+          "definition": "Mean payment-independent utility of the traveler’s booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "User reward / SE",
+          "definition": "Standard error over the tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Provider reward",
+          "definition": "Mean reward to the provider for the resulting booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Provider reward / SE",
+          "definition": "Standard error over the tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Booking rate",
+          "definition": "Share of users who book a trip.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Coordination rate",
+          "definition": "Share of coordinated outcomes in the user coordination experiment.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Preference satisfaction",
+          "definition": "Mean preference satisfaction among users with bookings.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Booking completeness",
+          "definition": "Mean completeness indicator among booked trips.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Budget satisfaction",
+          "definition": "Mean budget score among users with bookings.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Passenger count",
+          "definition": "Share of bookings with the requested passenger count.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Astra",
+          "setting": "Provider Astra / scarce supply",
+          "values": [
+            0.777,
+            0.022,
+            0.366,
+            0.014,
+            94,
+            97,
+            0.91,
+            0.87,
+            0.966,
+            0.904
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Gemini 3.8 / scarce supply",
+          "values": [
+            0.644,
+            0.018,
+            0.439,
+            0.014,
+            93,
+            70,
+            0.872,
+            1,
+            0.794,
+            1
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Opus 5.5 / scarce supply",
+          "values": [
+            0.666,
+            0.019,
+            0.423,
+            0.014,
+            93.7,
+            34,
+            0.854,
+            0.996,
+            0.83,
+            0.998
+          ]
+        },
+        {
+          "label": "Sonnet 5.5",
+          "setting": "Provider Sonnet 5.5 / scarce supply",
+          "values": [
+            0.55,
+            0.021,
+            0.355,
+            0.013,
+            80.6,
+            18,
+            0.828,
+            0.997,
+            0.824,
+            1
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Qwen3.6-27B / scarce supply",
+          "values": [
+            0.706,
+            0.018,
+            0.43,
+            0.014,
+            97.1,
+            2,
+            0.864,
+            0.998,
+            0.84,
+            0.998
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Provider Qwen3.5-9B / scarce supply",
+          "values": [
+            0.582,
+            0.021,
+            0.395,
+            0.014,
+            93.3,
+            8,
+            0.799,
+            0.992,
+            0.792,
+            0.995
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Inkling 2 Mini / scarce supply",
+          "values": [
+            0.688,
+            0.016,
+            0.387,
+            0.014,
+            99.7,
+            78,
+            0.798,
+            0.997,
+            0.866,
+            1
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Astra / abundant supply",
+          "values": [
+            0.946,
+            0.01,
+            0.359,
+            0.015,
+            98.8,
+            100,
+            0.975,
+            0.994,
+            0.988,
+            1
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Gemini 3.8 / abundant supply",
+          "values": [
+            0.839,
+            0.015,
+            0.378,
+            0.014,
+            100,
+            70,
+            0.959,
+            0.998,
+            0.875,
+            1
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Opus 5.5 / abundant supply",
+          "values": [
+            0.869,
+            0.011,
+            0.382,
+            0.012,
+            100,
+            0,
+            0.926,
+            1,
+            0.939,
+            1
+          ]
+        },
+        {
+          "label": "Sonnet 5.5",
+          "setting": "Provider Sonnet 5.5 / abundant supply",
+          "values": [
+            0.839,
+            0.012,
+            0.397,
+            0.014,
+            100,
+            0,
+            0.892,
+            1,
+            0.941,
+            1
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "Provider Qwen3.6-27B / abundant supply",
+          "values": [
+            0.901,
+            0.01,
+            0.391,
+            0.013,
+            100,
+            0,
+            0.956,
+            1,
+            0.942,
+            1
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "Provider Qwen3.5-9B / abundant supply",
+          "values": [
+            0.813,
+            0.015,
+            0.393,
+            0.016,
+            100,
+            1,
+            0.898,
+            1,
+            0.905,
+            1
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "setting": "Provider Inkling 2 Mini / abundant supply",
+          "values": [
+            0.853,
+            0.011,
+            0.334,
+            0.015,
+            100,
+            88,
+            0.889,
+            1,
+            0.958,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-4",
+      "title": "User coordination with different agents",
+      "source": "https://arxiv.org/html/2612.19026v1#A1.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-18",
+      "condition": "The user model appears first. Each supply setting has 100 tasks. The paper gives standard errors for mean user and provider rewards. The last four booking factors cover users with bookings.",
+      "columns": [
+        {
+          "name": "User reward",
+          "definition": "Mean payment-independent utility of the traveler’s booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "User reward / SE",
+          "definition": "Standard error over the tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Provider reward",
+          "definition": "Mean reward to the provider for the resulting booking.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Provider reward / SE",
+          "definition": "Standard error over the tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Booking rate",
+          "definition": "Share of users who book a trip.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Coordination rate",
+          "definition": "Share of coordinated outcomes in the user coordination experiment.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Preference satisfaction",
+          "definition": "Mean preference satisfaction among users with bookings.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Booking completeness",
+          "definition": "Mean completeness indicator among booked trips.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Budget satisfaction",
+          "definition": "Mean budget score among users with bookings.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Passenger count",
+          "definition": "Share of bookings with the requested passenger count.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Astra",
+          "setting": "Provider Gemini 3.8 / scarce supply",
+          "values": [
+            0.74,
+            0.019,
+            0.354,
+            0.014,
+            96.6,
+            99,
+            0.913,
+            0.865,
+            0.966,
+            0.907
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Astra / scarce supply",
+          "values": [
+            0.671,
+            0.019,
+            0.413,
+            0.014,
+            94.4,
+            74,
+            0.876,
+            1,
+            0.808,
+            1
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Opus 5.5 / scarce supply",
+          "values": [
+            0.588,
+            0.021,
+            0.463,
+            0.015,
+            94.8,
+            72,
+            0.848,
+            0.992,
+            0.73,
+            0.996
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Gemini 3.8 / scarce supply",
+          "values": [
+            0.706,
+            0.017,
+            0.389,
+            0.013,
+            93.8,
+            45,
+            0.874,
+            0.981,
+            0.875,
+            0.991
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Provider Gemini 3.8 / abundant supply",
+          "values": [
+            0.948,
+            0.008,
+            0.346,
+            0.013,
+            99,
+            100,
+            0.974,
+            0.996,
+            0.988,
+            1
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Astra / abundant supply",
+          "values": [
+            0.812,
+            0.018,
+            0.4,
+            0.013,
+            100,
+            78,
+            0.963,
+            1,
+            0.84,
+            1
+          ]
+        },
+        {
+          "label": "Gemini 3.8",
+          "setting": "Provider Opus 5.5 / abundant supply",
+          "values": [
+            0.746,
+            0.02,
+            0.417,
+            0.013,
+            100,
+            73,
+            0.932,
+            1,
+            0.794,
+            1
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "setting": "Provider Gemini 3.8 / abundant supply",
+          "values": [
+            0.916,
+            0.008,
+            0.342,
+            0.011,
+            100,
+            0,
+            0.947,
+            0.998,
+            0.969,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-11",
+      "title": "Optimal booking reference",
+      "source": "https://arxiv.org/html/2612.19026v1#A4.T11",
+      "locator": "Table 11",
+      "retrieved": "2026-12-18",
+      "condition": "The solver uses the stated weight for each supply setting. The paper counts 500 users, including zero rewards for users without bookings. The task counts record proven optima.",
+      "columns": [
+        {
+          "name": "Scarce / user reward",
+          "definition": "Reward using the source formula for Scarce / user reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Scarce / provider reward",
+          "definition": "Reward using the source formula for Scarce / provider reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Scarce / proven optimal",
+          "definition": "Number of tasks with a proof of optimality.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Abundant / user reward",
+          "definition": "Reward using the source formula for Abundant / user reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Abundant / provider reward",
+          "definition": "Reward using the source formula for Abundant / provider reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Abundant / proven optimal",
+          "definition": "Number of tasks with a proof of optimality.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "λ = 0",
+          "values": [
+            0.206,
+            0.768,
+            25,
+            0.349,
+            0.91,
+            48
+          ]
+        },
+        {
+          "label": "λ = 0.2",
+          "values": [
+            0.509,
+            0.729,
+            6,
+            0.617,
+            0.888,
+            8
+          ]
+        },
+        {
+          "label": "λ = 0.4",
+          "values": [
+            0.736,
+            0.637,
+            6,
+            0.825,
+            0.804,
+            8
+          ]
+        },
+        {
+          "label": "λ = 0.5",
+          "values": [
+            0.791,
+            0.594,
+            9,
+            0.894,
+            0.747,
+            9
+          ]
+        },
+        {
+          "label": "λ = 0.6",
+          "values": [
+            0.818,
+            0.561,
+            12,
+            0.938,
+            0.696,
+            9
+          ]
+        },
+        {
+          "label": "λ = 0.8",
+          "values": [
+            0.847,
+            0.494,
+            18,
+            0.97,
+            0.618,
+            17
+          ]
+        },
+        {
+          "label": "λ = 1",
+          "values": [
+            0.856,
+            0.334,
+            56,
+            0.986,
+            0.279,
+            88
           ]
         }
       ]
@@ -497592,6 +501135,1728 @@
             0.12,
             0.29,
             0.42
+          ]
+        }
+      ]
+    }
+  ],
+  "eventpilot": [
+    {
+      "key": "table-4",
+      "title": "Model components at half the training schedule",
+      "source": "https://arxiv.org/html/2612.13599v1#S5.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-18",
+      "condition": "Each variant changes one component. The three columns cover clean, real adverse and degraded inputs.",
+      "columns": [
+        {
+          "name": "Clean",
+          "definition": "Accuracy on the Clean questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Real Adv.",
+          "definition": "Accuracy on the Real Adv. questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Degr.",
+          "definition": "Accuracy on the Degr. questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EventPilot-VLM",
+          "values": [
+            67.4,
+            65.8,
+            62.4
+          ]
+        },
+        {
+          "label": "w/o local injection",
+          "setting": "Fusion",
+          "values": [
+            62.4,
+            63.1,
+            57.8
+          ]
+        },
+        {
+          "label": "w/ Q-Former",
+          "setting": "Fusion",
+          "values": [
+            66.8,
+            60.9,
+            58.4
+          ]
+        },
+        {
+          "label": "w/o global tokens",
+          "setting": "Fusion",
+          "values": [
+            65.6,
+            64.8,
+            61.5
+          ]
+        },
+        {
+          "label": "w/o centering & gate",
+          "setting": "Fusion",
+          "values": [
+            51.9,
+            49,
+            50.3
+          ]
+        },
+        {
+          "label": "w/ learned gate",
+          "setting": "Fusion",
+          "values": [
+            64.3,
+            66.7,
+            62.3
+          ]
+        },
+        {
+          "label": "w/o frame degradation",
+          "setting": "Training",
+          "values": [
+            70.2,
+            65,
+            60.5
+          ]
+        },
+        {
+          "label": "w/o RVT pretraining",
+          "setting": "Training",
+          "values": [
+            62.4,
+            60.2,
+            56.2
+          ]
+        },
+        {
+          "label": "w/o balanced data",
+          "setting": "Training",
+          "values": [
+            62.2,
+            62.5,
+            57.6
+          ]
+        },
+        {
+          "label": "w/ frame degradation",
+          "setting": "RGB only",
+          "values": [
+            66.1,
+            60.6,
+            60
+          ]
+        },
+        {
+          "label": "w/o frame degradation",
+          "setting": "RGB only",
+          "values": [
+            61.1,
+            59.9,
+            53.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-5",
+      "title": "Planning by frame condition",
+      "source": "https://arxiv.org/html/2612.13599v1#S5.T5",
+      "locator": "Table 5",
+      "retrieved": "2026-12-18",
+      "condition": "The authors average L2 errors over one to three seconds under ST-P3. Each dataset uses its available frame conditions.",
+      "columns": [
+        {
+          "name": "Impromptu",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FSDrive",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "PWM",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "EventPilot-VLM (RGB)",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "EventPilot-VLM",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Clean",
+          "setting": "nuScenes",
+          "values": [
+            2.26,
+            2.08,
+            0.84,
+            0.79,
+            0.73
+          ]
+        },
+        {
+          "label": "Degraded",
+          "setting": "nuScenes",
+          "values": [
+            4.41,
+            6.07,
+            3.3,
+            1.22,
+            0.87
+          ]
+        },
+        {
+          "label": "Clean",
+          "setting": "Argoverse 2",
+          "values": [
+            2.4,
+            2.31,
+            1.01,
+            0.94,
+            0.89
+          ]
+        },
+        {
+          "label": "Degraded",
+          "setting": "Argoverse 2",
+          "values": [
+            5.72,
+            4.58,
+            3.43,
+            1.44,
+            1.02
+          ]
+        },
+        {
+          "label": "Clean",
+          "setting": "M3ED",
+          "values": [
+            2.25,
+            2.86,
+            0.76,
+            0.77,
+            0.73
+          ]
+        },
+        {
+          "label": "Degraded",
+          "setting": "M3ED",
+          "values": [
+            3.28,
+            4.21,
+            1.09,
+            0.92,
+            0.81
+          ]
+        },
+        {
+          "label": "Real Adv.",
+          "setting": "M3ED",
+          "values": [
+            1.54,
+            2.18,
+            0.81,
+            0.62,
+            0.56
+          ]
+        },
+        {
+          "label": "Clean",
+          "setting": "DDD20",
+          "values": [
+            4.73,
+            5.11,
+            4.19,
+            4.83,
+            3.83
+          ]
+        },
+        {
+          "label": "Degraded",
+          "setting": "DDD20",
+          "values": [
+            10.36,
+            10.03,
+            9.35,
+            6.22,
+            3.53
+          ]
+        },
+        {
+          "label": "Real Adv.",
+          "setting": "DDD20",
+          "values": [
+            7.32,
+            6.93,
+            5.32,
+            5.35,
+            4.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s8",
+      "title": "Accuracy by source dataset",
+      "source": "https://arxiv.org/html/2612.13599v1#A3.T8",
+      "locator": "Table S8",
+      "retrieved": "2026-12-18",
+      "condition": "The paper compares RGB and event inputs across three conditions. The change is the reported gain in percentage points.",
+      "columns": [
+        {
+          "name": "Groups",
+          "definition": "Number of groups from this dataset.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Questions",
+          "definition": "Number of questions from this dataset.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Clean / RGB",
+          "definition": "Accuracy on the Clean / RGB questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Clean / EventPilot-VLM",
+          "definition": "Accuracy on the Clean / EventPilot-VLM questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Clean / Δ",
+          "definition": "Gain over RGB alone in percentage points.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Real Adverse / RGB",
+          "definition": "Accuracy on the Real Adverse / RGB questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Real Adverse / EventPilot-VLM",
+          "definition": "Accuracy on the Real Adverse / EventPilot-VLM questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Real Adverse / Δ",
+          "definition": "Gain over RGB alone in percentage points.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Degraded / RGB",
+          "definition": "Accuracy on the Degraded / RGB questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Degraded / EventPilot-VLM",
+          "definition": "Accuracy on the Degraded / EventPilot-VLM questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Degraded / Δ",
+          "definition": "Gain over RGB alone in percentage points.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "M3ED",
+          "values": [
+            5,
+            680,
+            57,
+            64.3,
+            7.3,
+            57,
+            62.8,
+            5.8,
+            50.4,
+            64,
+            13.6
+          ]
+        },
+        {
+          "label": "PEOD",
+          "values": [
+            2,
+            300,
+            76.3,
+            79,
+            2.7,
+            68,
+            73.7,
+            5.7,
+            68.3,
+            74.3,
+            6
+          ]
+        },
+        {
+          "label": "DSEC",
+          "values": [
+            2,
+            120,
+            88.6,
+            82.1,
+            -6.5,
+            71.2,
+            76.1,
+            5,
+            76.8,
+            76.1,
+            -0.7
+          ]
+        },
+        {
+          "label": "CoSEC",
+          "values": [
+            2,
+            138,
+            81.2,
+            77.3,
+            -3.8,
+            79.6,
+            85.8,
+            6.2,
+            67.3,
+            71.7,
+            4.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s9",
+      "title": "Motion and single frame questions",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T9",
+      "locator": "Table S9",
+      "retrieved": "2026-12-18",
+      "condition": "The authors separate motion and distance questions using the same three evaluation conditions.",
+      "columns": [
+        {
+          "name": "Clean",
+          "definition": "Accuracy on the Clean questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Real Adv.",
+          "definition": "Accuracy on the Real Adv. questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Degraded",
+          "definition": "Accuracy on the Degraded questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "Motion",
+          "values": [
+            65.5,
+            62,
+            57.9
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "setting": "Motion",
+          "values": [
+            70.1,
+            68.9,
+            68
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "Single-frame distance",
+          "values": [
+            84.5,
+            75.5,
+            71.4
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "setting": "Single-frame distance",
+          "values": [
+            79.3,
+            78,
+            73.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s10",
+      "title": "Synthetic degradation",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T10",
+      "locator": "Table S10",
+      "retrieved": "2026-12-18",
+      "condition": "The paper reports degraded input accuracy and the change from RGB alone.",
+      "columns": [
+        {
+          "name": "EventPilot-VLM (RGB)",
+          "definition": "Accuracy on the EventPilot-VLM (RGB) questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "EventPilot-VLM",
+          "definition": "Accuracy on the EventPilot-VLM questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Gain",
+          "definition": "Gain over RGB alone in percentage points.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "moderate",
+          "setting": "Low light",
+          "values": [
+            59.2,
+            66.3,
+            7.1
+          ]
+        },
+        {
+          "label": "strong",
+          "setting": "Low light",
+          "values": [
+            58.4,
+            72.2,
+            13.8
+          ]
+        },
+        {
+          "label": "moderate",
+          "setting": "Overexposure",
+          "values": [
+            68.1,
+            70.9,
+            2.8
+          ]
+        },
+        {
+          "label": "strong",
+          "setting": "Overexposure",
+          "values": [
+            60.5,
+            73.4,
+            12.9
+          ]
+        },
+        {
+          "label": "moderate",
+          "setting": "Motion blur",
+          "values": [
+            61.8,
+            68.8,
+            7
+          ]
+        },
+        {
+          "label": "strong",
+          "setting": "Motion blur",
+          "values": [
+            59.5,
+            65.9,
+            6.4
+          ]
+        },
+        {
+          "label": "All six",
+          "setting": "Motion blur",
+          "values": [
+            61.6,
+            69.5,
+            7.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s11",
+      "title": "Two types of degradation",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T11",
+      "locator": "Table S11",
+      "retrieved": "2026-12-18",
+      "condition": "The authors test the same questions with synthetic and realistic versions of degraded frames.",
+      "columns": [
+        {
+          "name": "Synthetic",
+          "definition": "Accuracy on the Synthetic questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Realistic",
+          "definition": "Accuracy on the Realistic questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "General VLMs",
+          "values": [
+            51.2,
+            58.7
+          ]
+        },
+        {
+          "label": "GPT-6.1",
+          "setting": "General VLMs",
+          "values": [
+            43.9,
+            52.5
+          ]
+        },
+        {
+          "label": "DeepSeek-V4-Flash",
+          "setting": "General VLMs",
+          "values": [
+            35.5,
+            37.6
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "setting": "General VLMs",
+          "values": [
+            32.8,
+            34
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "setting": "General VLMs",
+          "values": [
+            29.6,
+            34.1
+          ]
+        },
+        {
+          "label": "Qwen3.5-27B",
+          "setting": "General VLMs",
+          "values": [
+            30.6,
+            30.7
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "General VLMs",
+          "values": [
+            32.1,
+            35.6
+          ]
+        },
+        {
+          "label": "Gemma-4-31B",
+          "setting": "General VLMs",
+          "values": [
+            30.6,
+            32.8
+          ]
+        },
+        {
+          "label": "MiniCPM-V-4.7",
+          "setting": "General VLMs",
+          "values": [
+            33.6,
+            33.1
+          ]
+        },
+        {
+          "label": "Muse-Glimmer",
+          "setting": "General VLMs",
+          "values": [
+            31.8,
+            32.8
+          ]
+        },
+        {
+          "label": "GLM-4.6V-Flash",
+          "setting": "General VLMs",
+          "values": [
+            26.9,
+            27.1
+          ]
+        },
+        {
+          "label": "ReCogDrive",
+          "setting": "Driving VLMs",
+          "values": [
+            32.4,
+            34.9
+          ]
+        },
+        {
+          "label": "Qwen-Drive",
+          "setting": "Driving VLMs",
+          "values": [
+            30.7,
+            30.3
+          ]
+        },
+        {
+          "label": "MiMo-Embodied",
+          "setting": "Driving VLMs",
+          "values": [
+            29.8,
+            28.9
+          ]
+        },
+        {
+          "label": "Alpamayo2",
+          "setting": "Driving VLMs",
+          "values": [
+            26.8,
+            26.9
+          ]
+        },
+        {
+          "label": "EventGPT-Plus",
+          "setting": "Event-based methods",
+          "values": [
+            24.3,
+            24.3
+          ]
+        },
+        {
+          "label": "EvQA ( E )",
+          "setting": "Event-based methods",
+          "values": [
+            32.4,
+            33
+          ]
+        },
+        {
+          "label": "EvQA ( V E )",
+          "setting": "Event-based methods",
+          "values": [
+            28.8,
+            33.6
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "Event-based methods",
+          "values": [
+            61.6,
+            63.6
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (events)",
+          "setting": "Event-based methods",
+          "values": [
+            69,
+            69
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "setting": "Event-based methods",
+          "values": [
+            69.5,
+            68.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s13",
+      "title": "Training, fusion and data changes",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T13",
+      "locator": "Table S13",
+      "retrieved": "2026-12-18",
+      "condition": "The paper varies one component per row under a full or half training schedule.",
+      "columns": [
+        {
+          "name": "Clean",
+          "definition": "Accuracy on the Clean questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Real Adv.",
+          "definition": "Accuracy on the Real Adv. questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Degraded",
+          "definition": "Accuracy on the Degraded questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EventPilot-VLM",
+          "setting": "Full schedule",
+          "values": [
+            72.6,
+            71.4,
+            69.5
+          ]
+        },
+        {
+          "label": "w/ events on every frame",
+          "setting": "Fusion / Full schedule",
+          "values": [
+            71.6,
+            71.2,
+            68.1
+          ]
+        },
+        {
+          "label": "w/ 32 query tokens",
+          "setting": "Fusion / Full schedule",
+          "values": [
+            71.7,
+            71.9,
+            69.6
+          ]
+        },
+        {
+          "label": "w/ cross-attention",
+          "setting": "Fusion / Full schedule",
+          "values": [
+            72.7,
+            71.4,
+            69.7
+          ]
+        },
+        {
+          "label": "w/ twice the schedule",
+          "setting": "Training / Full schedule",
+          "values": [
+            72.1,
+            70.3,
+            69.4
+          ]
+        },
+        {
+          "label": "w/ degraded events",
+          "setting": "Training / Full schedule",
+          "values": [
+            72.1,
+            71.1,
+            70.5
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "setting": "Half schedule",
+          "values": [
+            67.4,
+            65.8,
+            62.4
+          ]
+        },
+        {
+          "label": "w/ realistic degradation",
+          "setting": "Training / Half schedule",
+          "values": [
+            67.9,
+            65.1,
+            61.2
+          ]
+        },
+        {
+          "label": "w/o simulated data",
+          "setting": "Data and inputs / Half schedule",
+          "values": [
+            65.3,
+            66,
+            62.2
+          ]
+        },
+        {
+          "label": "w/ one RGB frame",
+          "setting": "Data and inputs / Half schedule",
+          "values": [
+            66.6,
+            65.6,
+            61.8
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "RGB only / Half schedule",
+          "values": [
+            66.1,
+            60.6,
+            60
+          ]
+        },
+        {
+          "label": "w/ realistic degradation",
+          "setting": "RGB only / Half schedule",
+          "values": [
+            68.3,
+            60.4,
+            56.6
+          ]
+        },
+        {
+          "label": "w/ one RGB frame",
+          "setting": "RGB only / Half schedule",
+          "values": [
+            53.4,
+            54.1,
+            50.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s14",
+      "title": "Changes to the event stream",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T14",
+      "locator": "Table S14",
+      "retrieved": "2026-12-18",
+      "condition": "Only the events change at test time on the clean and real adverse splits.",
+      "columns": [
+        {
+          "name": "Clean",
+          "definition": "Accuracy on the Clean questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Real Adv.",
+          "definition": "Accuracy on the Real Adv. questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EventPilot-VLM (unchanged)",
+          "values": [
+            72.6,
+            71.4
+          ]
+        },
+        {
+          "label": "5 ms bins shuffled within each step",
+          "setting": "Altered events",
+          "values": [
+            71.1,
+            68.3
+          ]
+        },
+        {
+          "label": "time-reversed",
+          "setting": "Altered events",
+          "values": [
+            62.3,
+            58.5
+          ]
+        },
+        {
+          "label": "removed (all zero)",
+          "setting": "Altered events",
+          "values": [
+            50,
+            51
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "Altered events",
+          "values": [
+            70.7,
+            65.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s15",
+      "title": "Planning with and without ego status",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T15",
+      "locator": "Table S15",
+      "retrieved": "2026-12-18",
+      "condition": "The authors retrain planners and average L2 error over one to three seconds using ST-P3.",
+      "columns": [
+        {
+          "name": "With ego status / nuS.",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "With ego status / AV2",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "With ego status / M3ED",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "With ego status / DDD",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Without ego status / nuS.",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Without ego status / AV2",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Without ego status / M3ED",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Without ego status / DDD",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Impromptu",
+          "values": [
+            0.4,
+            0.53,
+            0.43,
+            0.65,
+            2.26,
+            2.4,
+            1.89,
+            6.18
+          ]
+        },
+        {
+          "label": "FSDrive",
+          "values": [
+            1.99,
+            2.29,
+            2.47,
+            5.6,
+            2.08,
+            2.31,
+            2.52,
+            6.12
+          ]
+        },
+        {
+          "label": "PWM",
+          "values": [
+            0.82,
+            0.94,
+            0.8,
+            1.92,
+            0.84,
+            1.01,
+            0.79,
+            4.82
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "values": [
+            0.39,
+            0.5,
+            0.38,
+            0.57,
+            0.73,
+            0.89,
+            0.65,
+            4.43
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s16",
+      "title": "Planning on nuScenes over cumulative horizons",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T16",
+      "locator": "Table S16",
+      "retrieved": "2026-12-18",
+      "condition": "L2 error averages waypoints through each horizon. Settings give camera counts and ego status.",
+      "columns": [
+        {
+          "name": "L2 (m) / 1 s",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "L2 (m) / 2 s",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "L2 (m) / 3 s",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "L2 (m) / Avg.",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AD-MLP",
+          "setting": "Ego status only",
+          "values": [
+            0.33,
+            0.48,
+            0.66,
+            0.49
+          ]
+        },
+        {
+          "label": "Ego-MLP †",
+          "setting": "Ego status only",
+          "values": [
+            0.14,
+            0.35,
+            0.68,
+            0.39
+          ]
+        },
+        {
+          "label": "PWM",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.2,
+            0.38,
+            0.65,
+            0.41
+          ]
+        },
+        {
+          "label": "PWM †",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.42,
+            0.8,
+            1.23,
+            0.82
+          ]
+        },
+        {
+          "label": "ExploreVLA",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.28,
+            0.4,
+            0.65,
+            0.44
+          ]
+        },
+        {
+          "label": "Impromptu-VLA †",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.14,
+            0.36,
+            0.71,
+            0.4
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.17,
+            0.38,
+            0.67,
+            0.41
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.16,
+            0.37,
+            0.66,
+            0.39
+          ]
+        },
+        {
+          "label": "UniAD",
+          "setting": "Without ego status / Cameras 6",
+          "values": [
+            0.59,
+            1.01,
+            1.48,
+            1.03
+          ]
+        },
+        {
+          "label": "OmniDrive",
+          "setting": "Without ego status / Cameras 6",
+          "values": [
+            1.15,
+            1.96,
+            2.84,
+            1.98
+          ]
+        },
+        {
+          "label": "PWM",
+          "setting": "Without ego status / Cameras 1",
+          "values": [
+            0.41,
+            0.75,
+            1.17,
+            0.78
+          ]
+        },
+        {
+          "label": "PWM †",
+          "setting": "Without ego status / Cameras 1",
+          "values": [
+            0.44,
+            0.82,
+            1.27,
+            0.84
+          ]
+        },
+        {
+          "label": "Impromptu-VLA †",
+          "setting": "Without ego status / Cameras 1",
+          "values": [
+            1.34,
+            2.24,
+            3.19,
+            2.26
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "Without ego status / Cameras 1",
+          "values": [
+            0.39,
+            0.75,
+            1.22,
+            0.79
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "setting": "Without ego status / Cameras 1",
+          "values": [
+            0.39,
+            0.71,
+            1.09,
+            0.73
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s17",
+      "title": "Planning on nuScenes at each horizon",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T17",
+      "locator": "Table S17",
+      "retrieved": "2026-12-18",
+      "condition": "Each L2 error uses a single horizon. Settings give camera counts and ego status.",
+      "columns": [
+        {
+          "name": "L2 (m) / 1 s",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "L2 (m) / 2 s",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "L2 (m) / 3 s",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "L2 (m) / Avg.",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "UniAD",
+          "setting": "With ego status / Cameras 6",
+          "values": [
+            0.48,
+            0.96,
+            1.65,
+            1.03
+          ]
+        },
+        {
+          "label": "Doe-1",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.5,
+            1.18,
+            2.11,
+            1.26
+          ]
+        },
+        {
+          "label": "Epona",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.61,
+            1.17,
+            1.98,
+            1.25
+          ]
+        },
+        {
+          "label": "UniUGP",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.58,
+            1.14,
+            1.95,
+            1.23
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.24,
+            0.72,
+            1.48,
+            0.81
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "setting": "With ego status / Cameras 1",
+          "values": [
+            0.23,
+            0.7,
+            1.43,
+            0.79
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "setting": "Without ego status / Cameras 1",
+          "values": [
+            0.52,
+            1.22,
+            2.13,
+            1.29
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "setting": "Without ego status / Cameras 1",
+          "values": [
+            0.52,
+            1.21,
+            2.1,
+            1.28
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s18",
+      "title": "Planning on DDD20",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T18",
+      "locator": "Table S18",
+      "retrieved": "2026-12-18",
+      "condition": "The authors supply ego status and average L2 error with the ST-P3 protocol.",
+      "columns": [
+        {
+          "name": "Clean",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Real Adv.",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Degraded",
+          "definition": "L2 position error on the specified planning test.",
+          "unit": "m",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Constant velocity",
+          "values": [
+            1.22,
+            1.24,
+            1.22
+          ]
+        },
+        {
+          "label": "EventPilot-VLM (RGB)",
+          "values": [
+            0.78,
+            0.47,
+            0.73
+          ]
+        },
+        {
+          "label": "EventPilot-VLM",
+          "values": [
+            0.75,
+            0.43,
+            0.72
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-s19",
+      "title": "Planning latency",
+      "source": "https://arxiv.org/html/2612.13599v1#A4.T19",
+      "locator": "Table S19",
+      "retrieved": "2026-12-18",
+      "condition": "Each row measures median time per sample on one GPU. The authors time components independently.",
+      "columns": [
+        {
+          "name": "EvQA",
+          "definition": "Median time in milliseconds per sample.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "EventPilot-VLM (RGB)",
+          "definition": "Median time in milliseconds per sample.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "EventPilot-VLM",
+          "definition": "Median time in milliseconds per sample.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Event encoding",
+          "setting": "Components",
+          "values": [
+            null,
+            null,
+            48.4
+          ]
+        },
+        {
+          "label": "E2VID reconstruction",
+          "setting": "Components",
+          "values": [
+            300.7,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Input embedding",
+          "setting": "Components",
+          "values": [
+            61,
+            34.5,
+            36.9
+          ]
+        },
+        {
+          "label": "Language model prefill",
+          "setting": "Components",
+          "values": [
+            3753,
+            77.7,
+            76.5
+          ]
+        },
+        {
+          "label": "Planning head",
+          "setting": "Components",
+          "values": [
+            null,
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "label": "Waypoints from the head",
+          "setting": "Total",
+          "values": [
+            null,
+            113.3,
+            160.7
+          ]
+        },
+        {
+          "label": "Waypoints as text",
+          "setting": "Total",
+          "values": [
+            4107,
+            3761,
+            3756
+          ]
+        }
+      ]
+    },
+    {
+      "key": "planning-vs-rgb",
+      "title": "Change in planning error with event streams",
+      "source": "https://eventpilot-drive.github.io/#planning",
+      "locator": "Trajectory planning, vs. RGB row",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare EventPilot with its RGB version without ego status. Negative values indicate less trajectory error.",
+      "columns": [
+        {
+          "name": "Relative change",
+          "definition": "Percentage change in mean L2 trajectory error over one to three seconds.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "nuScenes",
+          "setting": "Clean",
+          "values": [
+            -8
+          ]
+        },
+        {
+          "label": "nuScenes",
+          "setting": "Degraded",
+          "values": [
+            -29
+          ]
+        },
+        {
+          "label": "Argoverse 2",
+          "setting": "Clean",
+          "values": [
+            -5
+          ]
+        },
+        {
+          "label": "Argoverse 2",
+          "setting": "Degraded",
+          "values": [
+            -29
+          ]
+        },
+        {
+          "label": "M3ED",
+          "setting": "Clean",
+          "values": [
+            -5
+          ]
+        },
+        {
+          "label": "M3ED",
+          "setting": "Real Adv.",
+          "values": [
+            -10
+          ]
+        },
+        {
+          "label": "M3ED",
+          "setting": "Degraded",
+          "values": [
+            -12
+          ]
+        },
+        {
+          "label": "DDD20",
+          "setting": "Clean",
+          "values": [
+            -21
+          ]
+        },
+        {
+          "label": "DDD20",
+          "setting": "Real Adv.",
+          "values": [
+            -8
+          ]
+        },
+        {
+          "label": "DDD20",
+          "setting": "Degraded",
+          "values": [
+            -43
+          ]
+        }
+      ]
+    },
+    {
+      "key": "planning-timing-comparisons",
+      "title": "Time comparisons for the waypoint head",
+      "source": "https://eventpilot-drive.github.io/#planning",
+      "locator": "Trajectory planning, end-to-end inference",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare the waypoint head with text decoding and the RGB model. Table S19 gives the absolute times.",
+      "columns": [
+        {
+          "name": "Speedup over text decoding",
+          "definition": "Time to generate waypoints as text divided by time with the waypoint head.",
+          "unit": "×",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Extra time over RGB",
+          "definition": "Additional time per sample compared with the RGB model that also uses a waypoint head.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "EventPilot",
+          "values": [
+            23,
+            47.4
           ]
         }
       ]
@@ -1498462,6 +1503727,2011 @@
             0.0,
             0.0,
             0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "worldaa": [
+    {
+      "key": "table-6-scores",
+      "title": "Two models across capabilities",
+      "source": "https://arxiv.org/html/2612.13258v1#S4.T6",
+      "locator": "Table 6",
+      "retrieved": "2026-12-18",
+      "condition": "The first group uses native scores. GPT-6 Astra minus Kimi K3.1 pro gives the published difference.",
+      "columns": [
+        {
+          "name": "GPT-6 Astra",
+          "definition": "Published benchmark result for GPT-6 Astra.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Kimi K3.1 pro",
+          "definition": "Published benchmark result for Kimi K3.1 pro.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Δ",
+          "definition": "Difference between the two reported model scores.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "PhysBench",
+          "setting": "World Understanding / Physical understanding",
+          "values": [
+            76.68,
+            75.09,
+            1.59
+          ]
+        },
+        {
+          "label": "CLEVRER",
+          "setting": "World Understanding / Physical reasoning",
+          "values": [
+            85.26,
+            85.02,
+            0.24
+          ]
+        },
+        {
+          "label": "MMSI-Bench",
+          "setting": "World Understanding / Spatial reasoning",
+          "values": [
+            61.8,
+            61.7,
+            0.1
+          ]
+        },
+        {
+          "label": "EmbSpatial-Bench",
+          "setting": "World Understanding / Spatial understanding",
+          "values": [
+            81.79,
+            85.05,
+            -3.26
+          ]
+        },
+        {
+          "label": "PIO",
+          "setting": "World Understanding / Visual localization",
+          "values": [
+            59.59,
+            56.82,
+            2.77
+          ]
+        },
+        {
+          "label": "VLABench",
+          "setting": "Skill Planning / Skill sequence planning",
+          "values": [
+            65.45,
+            65.89,
+            -0.44
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-6-rates",
+      "title": "Two models on embodied execution",
+      "source": "https://arxiv.org/html/2612.13258v1#S4.T6",
+      "locator": "Table 6",
+      "retrieved": "2026-12-18",
+      "condition": "The paper reports success percentages and the difference in percentage points for each suite.",
+      "columns": [
+        {
+          "name": "GPT-6 Astra",
+          "definition": "Published benchmark result for GPT-6 Astra.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Kimi K3.1 pro",
+          "definition": "Published benchmark result for Kimi K3.1 pro.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Δ",
+          "definition": "Difference between the two reported model scores.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIBERO",
+          "setting": "Embodied Execution / Standardized manipulation",
+          "values": [
+            54.75,
+            6.4,
+            48.35
+          ]
+        },
+        {
+          "label": "RoboTwin",
+          "setting": "Embodied Execution / Bimanual manipulation",
+          "values": [
+            53.2,
+            25.8,
+            27.4
+          ]
+        },
+        {
+          "label": "RoboDojo",
+          "setting": "Embodied Execution / Diverse manipulation",
+          "values": [
+            22.48,
+            0.58,
+            21.9
+          ]
+        },
+        {
+          "label": "CALVIN SR 5",
+          "setting": "Embodied Execution / Five-task execution",
+          "values": [
+            28,
+            3.1,
+            24.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-7",
+      "title": "Rank correlations",
+      "source": "https://arxiv.org/html/2612.13258v1#S4.T7",
+      "locator": "Table 7",
+      "retrieved": "2026-12-18",
+      "condition": "Spearman correlations compare rankings on understanding and planning with rankings on task execution.",
+      "columns": [
+        {
+          "name": "LIBERO",
+          "definition": "Spearman rank correlation with the ranking for LIBERO.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "RoboTwin",
+          "definition": "Spearman rank correlation with the ranking for RoboTwin.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "CALVIN SR 1",
+          "definition": "Spearman rank correlation with the ranking for CALVIN SR 1.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "CALVIN SR 5",
+          "definition": "Spearman rank correlation with the ranking for CALVIN SR 5.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Video-MME-v2",
+          "setting": "World Understanding",
+          "values": [
+            0.94,
+            0.94,
+            0.83,
+            0.94
+          ]
+        },
+        {
+          "label": "PhysBench",
+          "setting": "World Understanding",
+          "values": [
+            0.77,
+            0.94,
+            0.89,
+            0.94
+          ]
+        },
+        {
+          "label": "CLEVRER",
+          "setting": "World Understanding",
+          "values": [
+            0.66,
+            0.94,
+            0.66,
+            0.77
+          ]
+        },
+        {
+          "label": "CV-Bench",
+          "setting": "World Understanding",
+          "values": [
+            0.6,
+            0.6,
+            0.37,
+            0.43
+          ]
+        },
+        {
+          "label": "EmbSpatial-Bench",
+          "setting": "World Understanding",
+          "values": [
+            0.77,
+            0.71,
+            0.6,
+            0.66
+          ]
+        },
+        {
+          "label": "PIO",
+          "setting": "World Understanding",
+          "values": [
+            0.6,
+            0.83,
+            0.6,
+            0.71
+          ]
+        },
+        {
+          "label": "MMSI-Bench",
+          "setting": "World Understanding",
+          "values": [
+            0.83,
+            1,
+            0.77,
+            0.89
+          ]
+        },
+        {
+          "label": "VSI-Bench",
+          "setting": "World Understanding",
+          "values": [
+            0.66,
+            0.77,
+            0.83,
+            0.77
+          ]
+        },
+        {
+          "label": "VLABench",
+          "setting": "Skill Planning",
+          "values": [
+            0.83,
+            0.89,
+            0.77,
+            0.83
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-8",
+      "title": "CALVIN long sequences",
+      "source": "https://arxiv.org/html/2612.13258v1#S4.T8",
+      "locator": "Table 8",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report cumulative success after one and five tasks, the retention ratio and the range of consecutive retention rates.",
+      "columns": [
+        {
+          "name": "SR 1",
+          "definition": "Long sequence success or retention percentage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "SR 5",
+          "definition": "Long sequence success or retention percentage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "SR 5 /SR 1",
+          "definition": "Long sequence success or retention percentage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Step Retention ( SR_k/SR_k-1 ) / Minimum",
+          "definition": "Lowest reported retention.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Step Retention ( SR_k/SR_k-1 ) / Maximum",
+          "definition": "Highest reported retention.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "InternW0-Δ",
+          "values": [
+            99.6,
+            76.4,
+            76.7,
+            92.2,
+            95.1
+          ]
+        },
+        {
+          "label": "π 0.5",
+          "values": [
+            92.3,
+            57.2,
+            62,
+            86.8,
+            90.1
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            85.5,
+            28,
+            32.7,
+            65.9,
+            81.9
+          ]
+        },
+        {
+          "label": "VPP2",
+          "values": [
+            67.5,
+            4.6,
+            6.8,
+            45.5,
+            56
+          ]
+        },
+        {
+          "label": "OpenWAM-α",
+          "values": [
+            53.8,
+            0.4,
+            0.7,
+            18.2,
+            38.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-a-1",
+      "title": "World understanding",
+      "source": "https://arxiv.org/html/2612.13258v1#A1.T1",
+      "locator": "Table A.1",
+      "retrieved": "2026-12-18",
+      "condition": "T1 compares models on nine benchmarks using their native scales.",
+      "columns": [
+        {
+          "name": "Video-MME-v2",
+          "definition": "Native component score for Video-MME-v2 in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "PhysBench",
+          "definition": "Native component score for PhysBench in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "CV-Bench",
+          "definition": "Native component score for CV-Bench in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "EmbSpatial",
+          "definition": "Native component score for EmbSpatial in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "PIO (S1/S2)",
+          "definition": "Native component score for PIO (S1/S2) in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "CLEVRER",
+          "definition": "Native component score for CLEVRER in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "MMSI-Bench",
+          "definition": "Native component score for MMSI-Bench in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "VSI-Bench",
+          "definition": "Native component score for VSI-Bench in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "VLABench",
+          "definition": "Native component score for VLABench in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-fable-5.2",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            57.34,
+            75.11,
+            92.27,
+            86.1,
+            60.35,
+            86.51,
+            66.1,
+            69.96,
+            75.11
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            54.69,
+            76.68,
+            85.06,
+            81.79,
+            59.59,
+            85.26,
+            61.8,
+            66.13,
+            65.45
+          ]
+        },
+        {
+          "label": "Kimi K3.1 pro",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            48.75,
+            75.09,
+            90.81,
+            85.05,
+            56.82,
+            85.02,
+            61.7,
+            72.67,
+            65.89
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            41.66,
+            65.58,
+            89.62,
+            84.04,
+            35.01,
+            65.64,
+            43.3,
+            58.63,
+            60.53
+          ]
+        },
+        {
+          "label": "MiniMax M3.1 Flash",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            36.59,
+            68.27,
+            87.38,
+            79.62,
+            45.56,
+            82.57,
+            45.5,
+            56.41,
+            56.94
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            16.94,
+            56.83,
+            84.38,
+            77.42,
+            49.23,
+            79.2,
+            26.5,
+            55.43,
+            35.78
+          ]
+        },
+        {
+          "label": "Hy-Embodied-VLM-1.0",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            27.34,
+            53.51,
+            88.92,
+            81.07,
+            15.33,
+            66.53,
+            39.5,
+            60.09,
+            48.75
+          ]
+        },
+        {
+          "label": "Cosmos 3 Edge 4B",
+          "setting": "General world models (GWM)",
+          "values": [
+            18.56,
+            45.19,
+            85.5,
+            73.96,
+            36,
+            79.1,
+            30.6,
+            54.4,
+            25.34
+          ]
+        },
+        {
+          "label": "Cosmos 3 Nano 16B",
+          "setting": "General world models (GWM)",
+          "values": [
+            25.25,
+            52.15,
+            87.08,
+            82.28,
+            37.6,
+            81.63,
+            35.5,
+            57.23,
+            47.73
+          ]
+        },
+        {
+          "label": "Cosmos 3 Super 64B",
+          "setting": "General world models (GWM)",
+          "values": [
+            27.81,
+            58.15,
+            89.31,
+            83.9,
+            50.24,
+            87.43,
+            40.2,
+            63.25,
+            51.98
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-a-2",
+      "title": "Generation and prediction",
+      "source": "https://arxiv.org/html/2612.13258v1#A1.T2",
+      "locator": "Table A.2",
+      "retrieved": "2026-12-18",
+      "condition": "T2 keeps text and image conditioning separate. Each measure uses its original scale.",
+      "columns": [
+        {
+          "name": "VBench-2.0 / T2V",
+          "definition": "Native component score for VBench-2.0 / T2V in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "WorldModelBench / T2V",
+          "definition": "Native component score for WorldModelBench / T2V in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "WorldModelBench / I2V",
+          "definition": "Native component score for WorldModelBench / I2V in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "PhyGround / Score",
+          "definition": "Native component score for PhyGround / Score in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Physics-IQ / Verified",
+          "definition": "Native component score for Physics-IQ / Verified in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MUSE-Video",
+          "setting": "Video generation models (Video)",
+          "values": [
+            72.25,
+            9.48,
+            9.42,
+            3.17,
+            28.21
+          ]
+        },
+        {
+          "label": "Seedance 2.5",
+          "setting": "Video generation models (Video)",
+          "values": [
+            64.92,
+            9.37,
+            9.29,
+            3.18,
+            43.79
+          ]
+        },
+        {
+          "label": "MiniMax H3",
+          "setting": "Video generation models (Video)",
+          "values": [
+            63.81,
+            9.38,
+            9.27,
+            3.09,
+            40.07
+          ]
+        },
+        {
+          "label": "Wan2.2 A14B",
+          "setting": "Video generation models (Video)",
+          "values": [
+            58.89,
+            9.38,
+            8.92,
+            3,
+            33.85
+          ]
+        },
+        {
+          "label": "Cosmos 3 Edge 4B",
+          "setting": "General world models (GWM)",
+          "values": [
+            49.39,
+            7.81,
+            7.29,
+            2.61,
+            32.3
+          ]
+        },
+        {
+          "label": "Cosmos 3 Nano 16B",
+          "setting": "General world models (GWM)",
+          "values": [
+            57,
+            8.83,
+            7.91,
+            2.84,
+            35
+          ]
+        },
+        {
+          "label": "Cosmos 3 Super 64B",
+          "setting": "General world models (GWM)",
+          "values": [
+            60.55,
+            9,
+            8.43,
+            3.01,
+            44.63
+          ]
+        },
+        {
+          "label": "LingBot-World 2.0",
+          "setting": "General world models (GWM)",
+          "values": [
+            null,
+            null,
+            8.1,
+            2.62,
+            28.37
+          ]
+        },
+        {
+          "label": "VPP2",
+          "setting": "World action models (WAM)",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            35.27
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-a-3",
+      "title": "Interactive world response",
+      "source": "https://arxiv.org/html/2612.13258v1#A1.T3",
+      "locator": "Table A.3",
+      "retrieved": "2026-12-18",
+      "condition": "T3 reports seven benchmarks. DreamGen has separate measures of instruction following and physical accuracy.",
+      "columns": [
+        {
+          "name": "STEVO / SR (%)",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "WBench / Overall",
+          "definition": "Native component score for WBench / Overall in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "EWMBench / Overall",
+          "definition": "Native component score for EWMBench / Overall in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DreamGen / IF",
+          "definition": "Native component score for DreamGen / IF in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DreamGen / PA",
+          "definition": "Native component score for DreamGen / PA in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "WorldOlym. / Overall",
+          "definition": "Native component score for WorldOlym. / Overall in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "RBench / Score",
+          "definition": "Native component score for RBench / Score in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "World-in-World",
+          "definition": "Native component score for World-in-World in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MUSE-Video",
+          "setting": "Video generation models (Video)",
+          "values": [
+            28.51,
+            0.7512,
+            0.4779,
+            67.65,
+            18.14,
+            0.595,
+            0.8174,
+            62.96
+          ]
+        },
+        {
+          "label": "Seedance 2.5",
+          "setting": "Video generation models (Video)",
+          "values": [
+            27.6,
+            0.7409,
+            0.6378,
+            65.08,
+            17.18,
+            0.6855,
+            0.7844,
+            59.43
+          ]
+        },
+        {
+          "label": "MiniMax H3",
+          "setting": "Video generation models (Video)",
+          "values": [
+            26.24,
+            0.7088,
+            0.5979,
+            57.14,
+            14.44,
+            0.7066,
+            0.7712,
+            49.49
+          ]
+        },
+        {
+          "label": "Wan2.2 A14B",
+          "setting": "Video generation models (Video)",
+          "values": [
+            25.34,
+            0.6775,
+            0.4858,
+            11.9,
+            10.86,
+            0.6821,
+            0.6708,
+            47.09
+          ]
+        },
+        {
+          "label": "Cosmos 3 Edge 4B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.9,
+            0.6015,
+            0.5513,
+            17.46,
+            9.61,
+            0.5159,
+            0.3288,
+            47.59
+          ]
+        },
+        {
+          "label": "Cosmos 3 Nano 16B",
+          "setting": "General world models (GWM)",
+          "values": [
+            4.98,
+            0.6381,
+            0.6457,
+            48.41,
+            8.49,
+            0.5969,
+            0.5592,
+            47.8
+          ]
+        },
+        {
+          "label": "Cosmos 3 Super 64B",
+          "setting": "General world models (GWM)",
+          "values": [
+            18.55,
+            0.6672,
+            0.6756,
+            51.59,
+            10.16,
+            0.6274,
+            0.703,
+            49.7
+          ]
+        },
+        {
+          "label": "LingBot-World 2.0",
+          "setting": "General world models (GWM)",
+          "values": [
+            4.07,
+            0.765,
+            0.5179,
+            1.59,
+            11.9,
+            0.5982,
+            0.5069,
+            48.27
+          ]
+        },
+        {
+          "label": "Matrix-Game 3.5",
+          "setting": "General world models (GWM)",
+          "values": [
+            12.67,
+            0.7309,
+            null,
+            null,
+            null,
+            0.5745,
+            null,
+            43.65
+          ]
+        },
+        {
+          "label": "VPP2",
+          "setting": "World action models (WAM)",
+          "values": [
+            11.76,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0.5183,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-a-4",
+      "title": "Planning and execution",
+      "source": "https://arxiv.org/html/2612.13258v1#A1.T4",
+      "locator": "Table A.4",
+      "retrieved": "2026-12-18",
+      "condition": "T4 includes five successive CALVIN success rates, mean length and three manipulation suites.",
+      "columns": [
+        {
+          "name": "CALVIN / SR 1",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "CALVIN / SR 2",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "CALVIN / SR 3",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "CALVIN / SR 4",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "CALVIN / SR 5",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "CALVIN / Avg. Len",
+          "definition": "Mean length of a successful task sequence.",
+          "unit": "tasks",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "LIBERO / SR (%)",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "RoboTwin / SR (%)",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "RoboDojo (Sim) / Avg. SR",
+          "definition": "Task success percentage on the indicated benchmark.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "RoboDojo (Sim) / Score",
+          "definition": "Native component score for RoboDojo (Sim) / Score in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-fable-5.2",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            52.5,
+            33.5,
+            16.5,
+            10,
+            4.5,
+            1.17,
+            64.2,
+            73.8,
+            64.9,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            85.5,
+            70,
+            53.5,
+            42.5,
+            28,
+            2.795,
+            54.75,
+            53.2,
+            22.48,
+            28.97
+          ]
+        },
+        {
+          "label": "Kimi K3.1 pro",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            57.8,
+            27.4,
+            14.3,
+            6.5,
+            3.1,
+            1.091,
+            6.4,
+            25.8,
+            0.58,
+            1.2
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            47.1,
+            20.1,
+            7.8,
+            2.8,
+            1.1,
+            0.789,
+            16,
+            10.2,
+            1,
+            1.73
+          ]
+        },
+        {
+          "label": "MiniMax M3.1 Flash",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            27.5,
+            8.4,
+            2.1,
+            0.6,
+            0.3,
+            0.389,
+            2.55,
+            13.4,
+            0.5,
+            0.64
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Foundation models (VLM)",
+          "values": [
+            6.9,
+            0.4,
+            0,
+            0,
+            0,
+            0.073,
+            0.2,
+            9.5,
+            0.5,
+            0.63
+          ]
+        },
+        {
+          "label": "Cosmos 3 Edge 4B",
+          "setting": "General world models (GWM)",
+          "values": [
+            38.5,
+            11.5,
+            2.2,
+            0.3,
+            0,
+            0.525,
+            93.15,
+            11.84,
+            0.32,
+            1.26
+          ]
+        },
+        {
+          "label": "Cosmos 3 Nano 16B",
+          "setting": "General world models (GWM)",
+          "values": [
+            44.1,
+            16,
+            4.5,
+            0.9,
+            0.1,
+            0.656,
+            96.3,
+            26.94,
+            0.62,
+            2.57
+          ]
+        },
+        {
+          "label": "Cosmos 3 Super 64B",
+          "setting": "General world models (GWM)",
+          "values": [
+            34,
+            9.1,
+            2.5,
+            0.1,
+            0,
+            0.457,
+            98.25,
+            45.6,
+            1.55,
+            3.95
+          ]
+        },
+        {
+          "label": "InternW0-Δ",
+          "setting": "World action models (WAM)",
+          "values": [
+            99.6,
+            94.7,
+            88.4,
+            82.9,
+            76.4,
+            4.42,
+            99.4,
+            69.24,
+            17.28,
+            23.4
+          ]
+        },
+        {
+          "label": "VPP2",
+          "setting": "World action models (WAM)",
+          "values": [
+            67.5,
+            37.8,
+            20.2,
+            9.2,
+            4.6,
+            1.393,
+            98,
+            53.1,
+            32.13,
+            39.08
+          ]
+        },
+        {
+          "label": "OpenWAM-α",
+          "setting": "World action models (WAM)",
+          "values": [
+            53.8,
+            20.5,
+            6.9,
+            2.2,
+            0.4,
+            0.838,
+            95.9,
+            47.04,
+            9.8,
+            15.27
+          ]
+        },
+        {
+          "label": "π 0.5",
+          "setting": "Vision-language-action models (VLA)",
+          "values": [
+            92.3,
+            83.2,
+            74.7,
+            65.9,
+            57.2,
+            3.733,
+            96.95,
+            24.04,
+            6.32,
+            10.52
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-b-1",
+      "title": "WBench dimensions",
+      "source": "https://arxiv.org/html/2612.13258v1#A2.T1",
+      "locator": "Table B.1",
+      "retrieved": "2026-12-18",
+      "condition": "The first five columns give the main dimensions. The remaining columns show six component metrics.",
+      "columns": [
+        {
+          "name": "Top-Level Dimensions / Qual.",
+          "definition": "Native component score for Top-Level Dimensions / Qual. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Top-Level Dimensions / Sett.",
+          "definition": "Native component score for Top-Level Dimensions / Sett. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Top-Level Dimensions / Inter.",
+          "definition": "Native component score for Top-Level Dimensions / Inter. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Top-Level Dimensions / Cons.",
+          "definition": "Native component score for Top-Level Dimensions / Cons. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Top-Level Dimensions / Phys.",
+          "definition": "Native component score for Top-Level Dimensions / Phys. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Selected Fine-Grained Metrics / Mot.",
+          "definition": "Native component score for Selected Fine-Grained Metrics / Mot. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Selected Fine-Grained Metrics / Flick.",
+          "definition": "Native component score for Selected Fine-Grained Metrics / Flick. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Selected Fine-Grained Metrics / Navi.",
+          "definition": "Native component score for Selected Fine-Grained Metrics / Navi. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Selected Fine-Grained Metrics / Event",
+          "definition": "Native component score for Selected Fine-Grained Metrics / Event in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Selected Fine-Grained Metrics / Subj.",
+          "definition": "Native component score for Selected Fine-Grained Metrics / Subj. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Selected Fine-Grained Metrics / Caus.",
+          "definition": "Native component score for Selected Fine-Grained Metrics / Caus. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MUSE-Video",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.8159,
+            0.8287,
+            0.7269,
+            0.7427,
+            0.642,
+            0.9742,
+            0.9218,
+            0.616,
+            0.9168,
+            0.9392,
+            0.6907
+          ]
+        },
+        {
+          "label": "Seedance 2.5",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.7856,
+            0.8147,
+            0.6874,
+            0.8279,
+            0.5891,
+            0.9878,
+            0.9598,
+            0.6952,
+            0.7325,
+            0.7358,
+            0.5598
+          ]
+        },
+        {
+          "label": "MiniMax H3",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.7831,
+            0.8529,
+            0.5306,
+            0.7948,
+            0.5824,
+            0.9811,
+            0.9452,
+            0.6586,
+            0.6162,
+            0.6541,
+            0.584
+          ]
+        },
+        {
+          "label": "Wan2.2 A14B",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.7757,
+            0.8276,
+            0.4928,
+            0.7956,
+            0.4959,
+            0.967,
+            0.9289,
+            0.6136,
+            0.5714,
+            0.5927,
+            0.4252
+          ]
+        },
+        {
+          "label": "Cosmos 3 Edge 4B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.7549,
+            0.7373,
+            0.4024,
+            0.7338,
+            0.379,
+            0.9743,
+            0.9383,
+            0.6249,
+            0.3316,
+            0.4111,
+            0.2422
+          ]
+        },
+        {
+          "label": "Cosmos 3 Nano 16B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.7443,
+            0.8192,
+            0.4514,
+            0.7571,
+            0.4184,
+            0.9825,
+            0.9528,
+            0.5945,
+            0.4789,
+            0.5387,
+            0.3138
+          ]
+        },
+        {
+          "label": "Cosmos 3 Super 64B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.7631,
+            0.8203,
+            0.4833,
+            0.7606,
+            0.5088,
+            0.9815,
+            0.9495,
+            0.5873,
+            0.5344,
+            0.5532,
+            0.4697
+          ]
+        },
+        {
+          "label": "LingBot-World 2.0",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8157,
+            0.7361,
+            0.8282,
+            0.8633,
+            0.5817,
+            0.9649,
+            0.9146,
+            0.8282,
+            null,
+            null,
+            0.5485
+          ]
+        },
+        {
+          "label": "Matrix-Game 3.5",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.7671,
+            0.702,
+            0.8472,
+            0.8459,
+            0.4921,
+            0.9757,
+            0.9237,
+            0.8472,
+            null,
+            null,
+            0.4068
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-b-2",
+      "title": "EWMBench dimensions",
+      "source": "https://arxiv.org/html/2612.13258v1#A2.T2",
+      "locator": "Table B.2",
+      "retrieved": "2026-12-18",
+      "condition": "The paper reports three combined blocks and their motion and semantic components. Diversity is an auxiliary statistic.",
+      "columns": [
+        {
+          "name": "Aggregated Blocks / Scene",
+          "definition": "Native component score for Aggregated Blocks / Scene in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Aggregated Blocks / Motion",
+          "definition": "Native component score for Aggregated Blocks / Motion in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Aggregated Blocks / Sem.",
+          "definition": "Native component score for Aggregated Blocks / Sem. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Motion Components / HSD",
+          "definition": "Native component score for Motion Components / HSD in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Motion Components / Dyn.",
+          "definition": "Native component score for Motion Components / Dyn. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Motion Components / nDTW",
+          "definition": "Native component score for Motion Components / nDTW in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Semantics Components / BLEU",
+          "definition": "Native component score for Semantics Components / BLEU in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Semantics Components / CLIP",
+          "definition": "Native component score for Semantics Components / CLIP in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Semantics Components / Logic",
+          "definition": "Native component score for Semantics Components / Logic in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Aux. / Div.",
+          "definition": "Native component score for Aux. / Div. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "MUSE-Video",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.8103,
+            0.0603,
+            0.563,
+            0.0744,
+            0.0329,
+            0.0737,
+            0.0491,
+            0.6716,
+            0.9683,
+            0.075
+          ]
+        },
+        {
+          "label": "Seedance 2.5",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.8381,
+            0.3708,
+            0.7046,
+            0.3418,
+            0.4058,
+            0.3647,
+            0.2295,
+            0.9001,
+            0.9841,
+            0.0278
+          ]
+        },
+        {
+          "label": "MiniMax H3",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.8422,
+            0.2807,
+            0.6708,
+            0.3155,
+            0.2071,
+            0.3195,
+            0.1975,
+            0.8943,
+            0.9206,
+            0.0246
+          ]
+        },
+        {
+          "label": "Wan2.2 A14B",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.675,
+            0.146,
+            0.6364,
+            0.1774,
+            0.0972,
+            0.1635,
+            0.1647,
+            0.8716,
+            0.873,
+            0.0481
+          ]
+        },
+        {
+          "label": "Cosmos 3 Edge 4B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8087,
+            0.2006,
+            0.6447,
+            0.2113,
+            0.2119,
+            0.1786,
+            0.1862,
+            0.8907,
+            0.8571,
+            0.03
+          ]
+        },
+        {
+          "label": "Cosmos 3 Nano 16B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8798,
+            0.3647,
+            0.6927,
+            0.375,
+            0.3275,
+            0.3915,
+            0.2635,
+            0.8939,
+            0.9206,
+            0.0243
+          ]
+        },
+        {
+          "label": "Cosmos 3 Super 64B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.9019,
+            0.4406,
+            0.6845,
+            0.4422,
+            0.4415,
+            0.438,
+            0.2039,
+            0.8971,
+            0.9524,
+            0.018
+          ]
+        },
+        {
+          "label": "LingBot-World 2.0",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8167,
+            0.1161,
+            0.6209,
+            0.1488,
+            0.084,
+            0.1154,
+            0.1548,
+            0.8509,
+            0.8571,
+            0.052
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-b-3",
+      "title": "WorldOlympiad and World-in-World",
+      "source": "https://arxiv.org/html/2612.13258v1#A2.p2.p1",
+      "locator": "Table B.3",
+      "retrieved": "2026-12-18",
+      "condition": "The first four measures range from zero to one. World-in-World uses a scale from zero to 100.",
+      "columns": [
+        {
+          "name": "WorldOlympiad / Phys.",
+          "definition": "Native component score for WorldOlympiad / Phys. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "WorldOlympiad / 3D Cons.",
+          "definition": "Native component score for WorldOlympiad / 3D Cons. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "WorldOlympiad / Inter.",
+          "definition": "Native component score for WorldOlympiad / Inter. in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "WorldOlympiad / CLIP",
+          "definition": "Native component score for WorldOlympiad / CLIP in the WorldAA suite.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "World-in-World / AR",
+          "definition": "Native component score for World-in-World / AR in the WorldAA suite.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "World-in-World / A-EQA",
+          "definition": "Native component score for World-in-World / A-EQA in the WorldAA suite.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "World-in-World / ImageNav",
+          "definition": "Native component score for World-in-World / ImageNav in the WorldAA suite.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "World-in-World / Manip.",
+          "definition": "Native component score for World-in-World / Manip. in the WorldAA suite.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MUSE-Video",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.762,
+            0.3312,
+            0.6919,
+            0.3125,
+            75,
+            61.11,
+            85.71,
+            30
+          ]
+        },
+        {
+          "label": "Seedance 2.5",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.8952,
+            0.3824,
+            0.7788,
+            0.3199,
+            75,
+            55.56,
+            57.14,
+            50
+          ]
+        },
+        {
+          "label": "MiniMax H3",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.9039,
+            0.4217,
+            0.7943,
+            0.3108,
+            66.97,
+            48.64,
+            36.11,
+            46.23
+          ]
+        },
+        {
+          "label": "Wan2.2 A14B",
+          "setting": "Video generation models (Video)",
+          "values": [
+            0.9031,
+            0.3486,
+            0.7945,
+            0.3103,
+            65.52,
+            45.24,
+            36.11,
+            41.5
+          ]
+        },
+        {
+          "label": "Cosmos 3 Edge 4B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8126,
+            0.2679,
+            0.4671,
+            0.2881,
+            55.54,
+            46.74,
+            43.06,
+            45
+          ]
+        },
+        {
+          "label": "Cosmos 3 Nano 16B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8618,
+            0.3298,
+            0.5991,
+            0.3062,
+            60.8,
+            43.34,
+            43.06,
+            44
+          ]
+        },
+        {
+          "label": "Cosmos 3 Super 64B",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8897,
+            0.3285,
+            0.6641,
+            0.3134,
+            61.89,
+            46.47,
+            44.44,
+            46
+          ]
+        },
+        {
+          "label": "LingBot-World 2.0",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8292,
+            0.3588,
+            0.6065,
+            0.3081,
+            63.34,
+            44.97,
+            40.28,
+            44.5
+          ]
+        },
+        {
+          "label": "Matrix-Game 3.5",
+          "setting": "General world models (GWM)",
+          "values": [
+            0.8012,
+            0.3881,
+            0.5342,
+            0.2989,
+            53.36,
+            48.78,
+            28.47,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "key": "appendix-d-physical-understanding-and-generation",
+      "title": "Physical understanding counts",
+      "source": "https://arxiv.org/html/2612.13258v1#A4.SS0.SSS0.Px3.p2",
+      "locator": "Appendix D, physical understanding and generation",
+      "retrieved": "2026-12-18",
+      "condition": "The authors pool six PhysBench subtypes. The leaderboard reports the physical understanding and physical generation scores separately.",
+      "columns": [
+        {
+          "name": "Correct responses",
+          "definition": "Number of correct responses in this condition.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Responses evaluated",
+          "definition": "Number of trials in the source denominator.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Cosmos 3 Edge 4B",
+          "values": [
+            996,
+            2164
+          ]
+        },
+        {
+          "label": "Cosmos 3 Nano 16B",
+          "values": [
+            1040,
+            2164
+          ]
+        },
+        {
+          "label": "Cosmos 3 Super 64B",
+          "values": [
+            1123,
+            2164
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            1538,
+            2164
+          ]
+        },
+        {
+          "label": "Hy-Embodied-VLM-1.0",
+          "values": [
+            1073,
+            2164
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            968,
+            2164
+          ]
+        }
+      ]
+    },
+    {
+      "key": "figure-6-versatility",
+      "title": "Versatility scores that differ in Figure 6",
+      "source": "https://arxiv.org/html/2612.13258v1#S4.F6",
+      "locator": "Figure 6, right column",
+      "retrieved": "2026-12-18",
+      "condition": "Figure 6 gives these three models 0.1 fewer points than the website. The other 17 Versatility scores agree.",
+      "columns": [
+        {
+          "name": "Versatility",
+          "definition": "Weighted total across all 24 benchmarks as printed in Figure 6.",
+          "unit": "index",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MUSE-Video",
+          "values": [
+            32
+          ]
+        },
+        {
+          "label": "Wan2.2 A14B",
+          "values": [
+            27.9
+          ]
+        },
+        {
+          "label": "LingBot-World 2.0",
+          "values": [
+            20.2
           ]
         }
       ]
