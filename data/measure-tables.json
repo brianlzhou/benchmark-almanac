@@ -1586231,6 +1586231,139 @@
       "note": "The model card already lists the three-pass result separately. The score measures the area under the curve over ten hours."
     }
   ],
+  "brink": [
+    {
+      "key": "sufficient-information",
+      "title": "Target recovery with complete evidence",
+      "source": "https://aclanthology.org/2026.eacl-long.114.pdf",
+      "locator": "Table 6, page 2537 (PDF page 16)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors provide the alternative reasoning path and the corresponding logical rules. This simulates a perfect retriever.",
+      "note": "This diagnostic measures recovery when all necessary evidence is available.",
+      "columns": [
+        {
+          "name": "Family",
+          "definition": "Fraction of correctly recovered targets on Family.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "FB15k-237",
+          "definition": "Fraction of correctly recovered targets on FB15k-237.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Wikidata5m",
+          "definition": "Fraction of correctly recovered targets on Wikidata5m.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3.5-turbo",
+          "values": [
+            0.88,
+            0.86,
+            0.84
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.91,
+            0.94,
+            0.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "permissive-matching",
+      "title": "Knowledge graph retrieval with permissive matching",
+      "source": "https://aclanthology.org/2026.eacl-long.114.pdf",
+      "locator": "Table 7, page 2538 (PDF page 17)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare complete and incomplete knowledge graphs (KG) with relaxed answer matching.",
+      "note": "This appendix experiment accepts partial string matches. The main study uses stricter scoring.",
+      "columns": [
+        {
+          "name": "Hits@1",
+          "definition": "Top answer accuracy under permissive matching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "F1 under permissive matching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Recall under permissive matching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Precision under permissive matching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "RoG",
+          "setting": "complete KG",
+          "values": [
+            69.54,
+            43.97,
+            47.25,
+            46.08
+          ]
+        },
+        {
+          "label": "RoG",
+          "setting": "incomplete KG",
+          "values": [
+            62.97,
+            33.24,
+            33.63,
+            37.81
+          ]
+        },
+        {
+          "label": "PoG",
+          "setting": "complete KG",
+          "values": [
+            57.59,
+            30.21,
+            27.49,
+            56.99
+          ]
+        },
+        {
+          "label": "PoG",
+          "setting": "incomplete KG",
+          "values": [
+            45.26,
+            18.56,
+            18.47,
+            45.66
+          ]
+        }
+      ]
+    }
+  ],
   "browsecomp": [
     {
       "key": "tml-d24-varloop-browsecomp",
@@ -1624804,6 +1624937,305 @@
           "setting": "CSQA 2.0 test",
           "values": [
             61.8
+          ]
+        }
+      ]
+    }
+  ],
+  "gsm-dc": [
+    {
+      "key": "depth-and-training",
+      "title": "Accuracy by reasoning depth and training data",
+      "source": "https://aclanthology.org/2025.emnlp-main.674.pdf",
+      "locator": "Table 1, page 13335 (PDF page 7)",
+      "retrieved": "2026-12-18",
+      "condition": "Rows give the number of reasoning steps. The authors test all three training regimes with irrelevant context (IC).",
+      "columns": [
+        {
+          "name": "Clean SAcc",
+          "definition": "Clean training. All reasoning equations must be valid.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean PAcc",
+          "definition": "Clean training. The solution must follow the required dependencies without using distractors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean EAcc",
+          "definition": "Clean training. The extracted answer must match the reference.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean+IC SAcc",
+          "definition": "Clean+IC training. All reasoning equations must be valid.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean+IC PAcc",
+          "definition": "Clean+IC training. The solution must follow the required dependencies without using distractors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean+IC EAcc",
+          "definition": "Clean+IC training. The extracted answer must match the reference.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "IC SAcc",
+          "definition": "IC training. All reasoning equations must be valid.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "IC PAcc",
+          "definition": "IC training. The solution must follow the required dependencies without using distractors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "IC EAcc",
+          "definition": "IC training. The extracted answer must match the reference.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "≤ 15",
+          "values": [
+            35.9,
+            41.3,
+            68.7,
+            70,
+            71.2,
+            84.9,
+            73.2,
+            74.7,
+            87.3
+          ]
+        },
+        {
+          "label": "16",
+          "values": [
+            22,
+            22.7,
+            57.7,
+            32,
+            32,
+            66,
+            33.3,
+            33.3,
+            66.3
+          ]
+        },
+        {
+          "label": "17",
+          "values": [
+            21,
+            21,
+            55.3,
+            23,
+            23,
+            61.7,
+            20.7,
+            21.3,
+            66.7
+          ]
+        },
+        {
+          "label": "18",
+          "values": [
+            13,
+            13,
+            56,
+            15.7,
+            15.7,
+            48.7,
+            16.7,
+            16.7,
+            53.3
+          ]
+        },
+        {
+          "label": "19",
+          "values": [
+            13.7,
+            13.7,
+            57,
+            13.3,
+            13.3,
+            49.3,
+            15,
+            15,
+            60.3
+          ]
+        },
+        {
+          "label": "20",
+          "values": [
+            9,
+            9,
+            48.3,
+            8.3,
+            8.3,
+            52.3,
+            10,
+            10,
+            52.7
+          ]
+        },
+        {
+          "label": "21",
+          "values": [
+            7.7,
+            7.7,
+            47.7,
+            8.7,
+            8.7,
+            48,
+            8.7,
+            8.7,
+            49.3
+          ]
+        },
+        {
+          "label": "22",
+          "values": [
+            6,
+            6,
+            45,
+            5.3,
+            5.3,
+            46.7,
+            6.3,
+            6.3,
+            47.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "process-reward",
+      "title": "Step accuracy with process reward guidance",
+      "source": "https://aclanthology.org/2025.emnlp-main.674.pdf",
+      "locator": "Table 4, page 13336 (PDF page 8)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare inference with and without a process reward model (PRM) within each training regime.",
+      "note": "The paper prints each change in percentage points. ID means in distribution and OOD means out of distribution.",
+      "columns": [
+        {
+          "name": "ID without PRM",
+          "definition": "At most 15 steps. Step accuracy without the process reward model.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ID with PRM",
+          "definition": "At most 15 steps. Step accuracy with the process reward model.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ID difference",
+          "definition": "At most 15 steps. Reported change in percentage points.",
+          "unit": "pp",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OOD without PRM",
+          "definition": "More than 15 steps. Step accuracy without the process reward model.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OOD with PRM",
+          "definition": "More than 15 steps. Step accuracy with the process reward model.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OOD difference",
+          "definition": "More than 15 steps. Reported change in percentage points.",
+          "unit": "pp",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Light-IC",
+          "values": [
+            64.79,
+            66.1,
+            1.31,
+            6.9,
+            9.59,
+            2.69
+          ]
+        },
+        {
+          "label": "Medium-IC",
+          "values": [
+            65.79,
+            70.05,
+            4.26,
+            7.23,
+            13.52,
+            6.29
+          ]
+        },
+        {
+          "label": "Hard-IC",
+          "values": [
+            77.95,
+            79.48,
+            1.53,
+            18.57,
+            24.17,
+            5.6
+          ]
+        },
+        {
+          "label": "Mix-IC",
+          "values": [
+            73.23,
+            75.81,
+            2.58,
+            15.33,
+            19.06,
+            3.73
+          ]
+        },
+        {
+          "label": "Clean",
+          "values": [
+            35.91,
+            36.38,
+            0.47,
+            13.19,
+            15.76,
+            2.57
           ]
         }
       ]
