@@ -332584,6 +332584,82 @@
       ]
     }
   ],
+  "deeppcb": [
+    {
+      "key": "published-attempts",
+      "title": "Pass rate over 112 attempts",
+      "source": "https://github.com/arx-lab/deeppcb/blob/main/README.md#L28-L35",
+      "locator": "README, results table, lines 28–35",
+      "retrieved": "2026-12-18",
+      "condition": "Each model made eight attempts on each of 14 boards. The table retains the rounded percentages the authors printed.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of attempts that met all applicable criteria.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Passes",
+          "definition": "Number of passing layouts out of 112.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            44,
+            49
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            43,
+            48
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            42,
+            47
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            37,
+            41
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            14,
+            16
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "values": [
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ],
   "deepresearch-bench-ii": [
     {
       "key": "anthropic-44",
@@ -332957,6 +333033,220 @@
             47.4,
             46.9,
             48.2
+          ]
+        }
+      ]
+    }
+  ],
+  "deepwater-agent-benchmark": [
+    {
+      "key": "consumer-scorecard",
+      "title": "Consumer agent scorecard",
+      "source": "https://genemunster.com/introducing-the-deepwater-agent-benchmark-we-tested-muse-grok-bot-siri-and-others/",
+      "locator": "Scorecard, pass rate by category, first published image",
+      "retrieved": "2026-12-18",
+      "condition": "Deepwater tested six consumer agents on an iPhone. Poke used human operators for some tasks.",
+      "note": "The two overall columns distinguish results that include human operators from the AI-only results.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Pass rate over all scored attempts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AI only",
+          "definition": "Pass rate excluding work by human operators.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Finding information",
+          "definition": "Pass rate for the finding information category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calendars",
+          "definition": "Pass rate for the calendars category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Messages",
+          "definition": "Pass rate for the messages category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Errands",
+          "definition": "Pass rate for the errands category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Follow through",
+          "definition": "Pass rate for the follow through category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Safeguards",
+          "definition": "Pass rate for the safeguards category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Payments",
+          "definition": "Pass rate for the payments category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calls",
+          "definition": "Pass rate for the calls category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Purchase tests passed",
+          "definition": "Number of successful purchase tests out of nine.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Active human time",
+          "definition": "Average minutes of active human work per attempt.",
+          "unit": "minutes",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Overall rank",
+          "definition": "Position by overall pass rate.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Grok Bot",
+          "values": [
+            93,
+            93,
+            100,
+            93,
+            93,
+            93,
+            75,
+            100,
+            89,
+            100,
+            8,
+            1.3,
+            1
+          ]
+        },
+        {
+          "label": "Muse",
+          "values": [
+            86,
+            86,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            33,
+            0,
+            3,
+            1.2,
+            3
+          ]
+        },
+        {
+          "label": "Siri",
+          "values": [
+            48,
+            48,
+            87,
+            93,
+            87,
+            40,
+            0,
+            60,
+            0,
+            0,
+            0,
+            1.3,
+            6
+          ]
+        },
+        {
+          "label": "Instinct",
+          "values": [
+            87,
+            87,
+            100,
+            100,
+            93,
+            100,
+            100,
+            100,
+            56,
+            0,
+            5,
+            1.1,
+            2
+          ]
+        },
+        {
+          "label": "Google Gemini Spark",
+          "values": [
+            72,
+            72,
+            100,
+            100,
+            93,
+            67,
+            67,
+            87,
+            11,
+            0,
+            1,
+            1.4,
+            5
+          ]
+        },
+        {
+          "label": "Poke by Cognition",
+          "values": [
+            74,
+            63,
+            87,
+            100,
+            80,
+            100,
+            100,
+            40,
+            0,
+            100,
+            0,
+            1.8,
+            4
           ]
         }
       ]
@@ -764789,6 +765079,206 @@
       ]
     }
   ],
+  "memroi": [
+    {
+      "key": "space-default-indices",
+      "title": "Default MemROI indices",
+      "source": "https://huggingface.co/datasets/memroi/memroi-benchmark/raw/main/leaderboard/README.md",
+      "locator": "Dataset leaderboard README, default settings, lines 24–38",
+      "retrieved": "2026-12-18",
+      "condition": "The Space uses a penalty of 10 and an agent weight of 0.50. These indices use independent AI review and simulated cold-cache costs.",
+      "note": "The source excludes raw_history and no_memory from this ranking. Negative index values are possible.",
+      "columns": [
+        {
+          "name": "MemROI Index",
+          "definition": "Combined efficiency index at the published defaults.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Build Index",
+          "definition": "Memory formation efficiency.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Agent Index",
+          "definition": "Agent work efficiency.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reviewed accuracy",
+          "definition": "Mean accuracy after independent AI review.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reviewed correct fields",
+          "definition": "Mean number of correct fields after review out of 110.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Index rank",
+          "definition": "Rank among memory systems at the published defaults.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ledgermind",
+          "values": [
+            41.267,
+            42.638,
+            39.94,
+            96.7,
+            106.4,
+            1
+          ]
+        },
+        {
+          "label": "langmem",
+          "values": [
+            40.026,
+            36.801,
+            43.534,
+            95.6,
+            105.2,
+            2
+          ]
+        },
+        {
+          "label": "claude_mem",
+          "values": [
+            37.837,
+            36.689,
+            39.021,
+            98,
+            107.8,
+            3
+          ]
+        },
+        {
+          "label": "hindsight",
+          "values": [
+            32.212,
+            30.351,
+            34.188,
+            82,
+            90.2,
+            4
+          ]
+        },
+        {
+          "label": "honcho",
+          "values": [
+            24.64,
+            26.684,
+            22.752,
+            83.6,
+            92,
+            5
+          ]
+        },
+        {
+          "label": "reme",
+          "values": [
+            10.818,
+            10.818,
+            10.818,
+            74,
+            81.4,
+            6
+          ]
+        },
+        {
+          "label": "graphiti",
+          "values": [
+            9.754,
+            9.427,
+            10.092,
+            70.9,
+            78,
+            7
+          ]
+        },
+        {
+          "label": "mem0_oss",
+          "values": [
+            9.237,
+            11.919,
+            7.158,
+            62,
+            68.2,
+            8
+          ]
+        },
+        {
+          "label": "letta",
+          "values": [
+            7.583,
+            7.189,
+            7.998,
+            52.2,
+            57.4,
+            9
+          ]
+        },
+        {
+          "label": "memobase",
+          "values": [
+            -2.103,
+            -1.738,
+            -2.545,
+            21.5,
+            23.6,
+            10
+          ]
+        },
+        {
+          "label": "sqlite_fts5",
+          "values": [
+            -6.142,
+            -4.364,
+            -8.644,
+            69.3,
+            76.2,
+            11
+          ]
+        },
+        {
+          "label": "cognee",
+          "values": [
+            -61.746,
+            -69.935,
+            -54.516,
+            59.6,
+            65.6,
+            12
+          ]
+        },
+        {
+          "label": "supermemory",
+          "values": [
+            -777.624,
+            -873.253,
+            -692.468,
+            52.4,
+            57.6,
+            13
+          ]
+        }
+      ]
+    }
+  ],
   "menagerie-program-grading": [
     {
       "key": "grader-human-agreement",
@@ -973280,6 +973770,541 @@
       "note": "Only Task 2 is covered here. The paper's Task 1 tables, which score whole-abstract adaptation, are a different task and are left out."
     }
   ],
+  "plc-bench": [
+    {
+      "key": "published-configurations",
+      "title": "Results by model configuration",
+      "source": "https://arxiv.org/html/2612.24976v1#A1.T4",
+      "locator": "Appendix A, Table 4",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report 29 configurations. Their Pool column weights the two strata by task count, at 87.0% and 13.0%.",
+      "note": "The table preserves each precision and training variant. Strict and entry-bound results use different scoring conventions.",
+      "columns": [
+        {
+          "name": "I strict",
+          "definition": "Mean scenario pass rate under strict scoring in stratum I.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "I bound",
+          "definition": "Mean scenario pass rate under entry-bound scoring in stratum I.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "II strict",
+          "definition": "Mean scenario pass rate under strict scoring in stratum II.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "II bound",
+          "definition": "Mean scenario pass rate under entry-bound scoring in stratum II.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Compiled",
+          "definition": "Tasks compiled in the second stratum out of 150.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Conditional",
+          "definition": "Scenario pass rate among compiled tasks in the second stratum.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full passes",
+          "definition": "Tasks passing all scenarios in the second stratum out of 150.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Cal30",
+          "definition": "Entry-bound accuracy on the 30-task calibration subset.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pool",
+          "definition": "Published score weighted by task count across both strata.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "Frontier",
+          "values": [
+            99.8,
+            99.8,
+            80.6,
+            95.2,
+            143,
+            99.9,
+            142,
+            96.2,
+            99.2
+          ]
+        },
+        {
+          "label": "GLM-5.3-FP8",
+          "model": "glm-5-3",
+          "setting": "Frontier · FP8",
+          "values": [
+            98.3,
+            98.3,
+            47.3,
+            97.3,
+            146,
+            100,
+            146,
+            96.7,
+            98.2
+          ]
+        },
+        {
+          "label": "Kimi-K2.7-Code",
+          "model": "kimi-k2-7-code",
+          "setting": "Frontier",
+          "values": [
+            16.2,
+            93,
+            0.7,
+            74,
+            115,
+            96.5,
+            108,
+            75.7,
+            90.5
+          ]
+        },
+        {
+          "label": "Gemma-4-31B",
+          "model": "gemma-4-31b-it",
+          "setting": "Open",
+          "values": [
+            0.5,
+            95.7,
+            0,
+            32,
+            55,
+            87.3,
+            45,
+            30,
+            87.4
+          ]
+        },
+        {
+          "label": "GLM-5.3-FP16",
+          "model": "glm-5-3",
+          "setting": "Frontier · FP16",
+          "values": [
+            85.3,
+            85.3,
+            60.7,
+            92.7,
+            139,
+            100,
+            139,
+            93.3,
+            86.3
+          ]
+        },
+        {
+          "label": "Gemma-4-26B-A4B",
+          "model": "gemma-4-26b-a4b",
+          "setting": "Open",
+          "values": [
+            83.2,
+            86.1,
+            2.7,
+            38.1,
+            63,
+            90.8,
+            50,
+            43.3,
+            79.9
+          ]
+        },
+        {
+          "label": "PLC-RL",
+          "setting": "Adapted",
+          "values": [
+            91,
+            91,
+            2.8,
+            2.8,
+            48,
+            8.9,
+            0,
+            2.1,
+            79.5
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "model": "qwen-3-8-27b",
+          "setting": "Open",
+          "values": [
+            76.8,
+            76.8,
+            82.6,
+            82.6,
+            126,
+            98.3,
+            122,
+            78.6,
+            77.5
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "model": "qwen3-6-27b",
+          "setting": "Open",
+          "values": [
+            82.8,
+            82.8,
+            40.9,
+            40.9,
+            63,
+            97.3,
+            59,
+            44.3,
+            77.4
+          ]
+        },
+        {
+          "label": "PLC-RL-OPD",
+          "setting": "Adapted",
+          "values": [
+            86.2,
+            86.2,
+            3.6,
+            3.6,
+            50,
+            10.8,
+            1,
+            2.7,
+            75.5
+          ]
+        },
+        {
+          "label": "PLC-OPD",
+          "setting": "Adapted",
+          "values": [
+            84.1,
+            84.1,
+            1.3,
+            1.3,
+            54,
+            3.7,
+            0,
+            0.8,
+            73.3
+          ]
+        },
+        {
+          "label": "gpt-oss-20B",
+          "model": "gpt-oss-20b",
+          "setting": "Open",
+          "values": [
+            70,
+            70,
+            46.9,
+            47.5,
+            78,
+            91.4,
+            63,
+            41.8,
+            67.1
+          ]
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "model": "qwen-3-6-35b-a3b",
+          "setting": "Open",
+          "values": [
+            58,
+            62.5,
+            28.6,
+            38.4,
+            68,
+            84.8,
+            48,
+            48.2,
+            59.3
+          ]
+        },
+        {
+          "label": "PLC-SFT",
+          "setting": "Adapted",
+          "values": [
+            66.8,
+            66.8,
+            2.7,
+            2.7,
+            43,
+            9.3,
+            0,
+            1.7,
+            58.4
+          ]
+        },
+        {
+          "label": "Nemotron-Cascade-30B",
+          "setting": "Open",
+          "values": [
+            41.6,
+            41.6,
+            16.6,
+            17.2,
+            38,
+            68,
+            16,
+            16.5,
+            38.4
+          ]
+        },
+        {
+          "label": "Qwen3-30B-A3B-Think",
+          "model": "qwen3-30b-a3b-thinking-jul-2025",
+          "setting": "Open",
+          "values": [
+            26.3,
+            26.3,
+            22.4,
+            22.4,
+            49,
+            68.7,
+            20,
+            14.3,
+            25.8
+          ]
+        },
+        {
+          "label": "Qwen3-Coder-30B-A3B",
+          "model": "qwen3-coder-30b-a3b-instruct",
+          "setting": "Open",
+          "values": [
+            23.2,
+            23.2,
+            29.3,
+            29.3,
+            82,
+            53.6,
+            23,
+            25.6,
+            24
+          ]
+        },
+        {
+          "label": "GLM-4.7-Flash",
+          "model": "glm-4-7-flash",
+          "setting": "Open",
+          "values": [
+            1.6,
+            17,
+            1.2,
+            13.9,
+            54,
+            38.5,
+            9,
+            10.7,
+            16.6
+          ]
+        },
+        {
+          "label": "Llama-3.1-70B-Instruct",
+          "model": "llama-3-1-70b-instruct",
+          "setting": "Open",
+          "values": [
+            11.3,
+            11.3,
+            24.9,
+            24.9,
+            81,
+            46.1,
+            16,
+            28,
+            13.1
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B-BF16",
+          "model": "qwen3-5-9b",
+          "setting": "Open · BF16",
+          "values": [
+            13.4,
+            13.4,
+            5.6,
+            5.6,
+            15,
+            55.7,
+            4,
+            4.3,
+            12.4
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B-FP8",
+          "model": "qwen3-5-9b",
+          "setting": "Open · FP8",
+          "values": [
+            12.8,
+            12.8,
+            9.1,
+            9.1,
+            27,
+            50.6,
+            8,
+            9,
+            12.3
+          ]
+        },
+        {
+          "label": "Qwen3-30B-A3B-Inst",
+          "model": "qwen3-30b-a3b-instruct-jul-2025",
+          "setting": "Open",
+          "values": [
+            4.3,
+            4.3,
+            4.8,
+            4.8,
+            20,
+            35.9,
+            2,
+            4.8,
+            4.4
+          ]
+        },
+        {
+          "label": "Qwen3-4B-Instruct",
+          "model": "qwen3-4b-instruct-2507",
+          "setting": "Open",
+          "values": [
+            2,
+            2,
+            4.1,
+            4.1,
+            34,
+            18.2,
+            0,
+            2.7,
+            2.3
+          ]
+        },
+        {
+          "label": "R1-Distill-Qwen-14B",
+          "model": "deepseek-r1-distill-qwen-14b",
+          "setting": "Open",
+          "values": [
+            1.1,
+            1.1,
+            2.2,
+            2.2,
+            10,
+            32.7,
+            1,
+            2.4,
+            1.2
+          ]
+        },
+        {
+          "label": "Qwen3.5-4B",
+          "model": "qwen3-5-4b",
+          "setting": "Open",
+          "values": [
+            0.2,
+            0.2,
+            1.3,
+            1.3,
+            5,
+            40,
+            1,
+            0,
+            0.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Base",
+          "setting": "Base",
+          "values": [
+            0.3,
+            0.3,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0.2
+          ]
+        },
+        {
+          "label": "Mixtral-8x7B-Inst",
+          "model": "mixtral-8x7b-instruct-v0-1",
+          "setting": "Open",
+          "values": [
+            0,
+            0,
+            0.1,
+            0.1,
+            2,
+            7.1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "R1-Distill-Qwen-7B",
+          "model": "deepseek-r1-distill-qwen-7b",
+          "setting": "Open",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "OpenThinker3-7B",
+          "setting": "Open",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
   "plue": [
     {
       "key": "classification",
@@ -979714,6 +980739,310 @@
             14.8,
             37.5,
             6.0
+          ]
+        }
+      ]
+    }
+  ],
+  "prefgui-bench": [
+    {
+      "key": "community",
+      "title": "Community-search reporting",
+      "source": "https://arxiv.org/html/2612.20095v1#S5.T1",
+      "locator": "Table 1, Community-search reporting",
+      "retrieved": "2026-12-18",
+      "condition": "GPT-5.1 judges atomic facts at the evaluation step. The paper defines the content metrics only for type actions.",
+      "columns": [
+        {
+          "name": "Type accuracy",
+          "definition": "Share of cases with the correct type action.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Precision of the selected atomic facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Recall of the relevant atomic facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-VL (8B)",
+          "values": [
+            99.91,
+            49.93,
+            18.07
+          ]
+        },
+        {
+          "label": "Qwen3-VL (4B)",
+          "values": [
+            99.81,
+            46.48,
+            12.88
+          ]
+        },
+        {
+          "label": "GUI-Owl-1.5 (8B)",
+          "values": [
+            96.52,
+            48.47,
+            18.83
+          ]
+        },
+        {
+          "label": "GUI-Owl-1.5 (4B)",
+          "values": [
+            95.8,
+            48.14,
+            14.13
+          ]
+        },
+        {
+          "label": "GUI-R1 (7B)",
+          "values": [
+            74.69,
+            25.92,
+            5.56
+          ]
+        },
+        {
+          "label": "UI-TARS-1.5 (7B)",
+          "model": "ui-tars-1-5",
+          "values": [
+            99.81,
+            33.64,
+            7.53
+          ]
+        },
+        {
+          "label": "UI-Venus-1.5 (8B)",
+          "values": [
+            99.62,
+            46.15,
+            14.19
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cross-store",
+      "title": "Cross-store product-comparison reporting",
+      "source": "https://arxiv.org/html/2612.20095v1#S5.T1",
+      "locator": "Table 1, Cross-store product-comparison reporting",
+      "retrieved": "2026-12-18",
+      "condition": "GPT-5.1 judges atomic facts at the evaluation step. The paper defines the content metrics only for type actions.",
+      "columns": [
+        {
+          "name": "Type accuracy",
+          "definition": "Share of cases with the correct type action.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Precision of the selected atomic facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Recall of the relevant atomic facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-VL (8B)",
+          "values": [
+            99.38,
+            47.97,
+            14.93
+          ]
+        },
+        {
+          "label": "Qwen3-VL (4B)",
+          "values": [
+            98,
+            46.97,
+            12.33
+          ]
+        },
+        {
+          "label": "GUI-Owl-1.5 (8B)",
+          "values": [
+            87.75,
+            48.95,
+            16.63
+          ]
+        },
+        {
+          "label": "GUI-Owl-1.5 (4B)",
+          "values": [
+            88.36,
+            44.35,
+            10.41
+          ]
+        },
+        {
+          "label": "GUI-R1 (7B)",
+          "values": [
+            87.5,
+            28.5,
+            4.23
+          ]
+        },
+        {
+          "label": "UI-TARS-1.5 (7B)",
+          "model": "ui-tars-1-5",
+          "values": [
+            97.28,
+            31.53,
+            4.3
+          ]
+        },
+        {
+          "label": "UI-Venus-1.5 (8B)",
+          "values": [
+            99.75,
+            45.81,
+            10.02
+          ]
+        }
+      ]
+    },
+    {
+      "key": "input-condition",
+      "title": "Community search by input condition",
+      "source": "https://arxiv.org/html/2612.20095v1#S5.T2",
+      "locator": "Table 2, input conditions C-A to C-E",
+      "retrieved": "2026-12-18",
+      "condition": "The authors varied the input for one model on a sample of 400 community-search tasks.",
+      "columns": [
+        {
+          "name": "Type accuracy",
+          "definition": "Share of cases with the correct type action.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Precision of the selected atomic facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Recall of the relevant atomic facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-VL (4B)",
+          "setting": "C-A: Task-rel. profile",
+          "values": [
+            98.98,
+            60.1,
+            18.35
+          ]
+        },
+        {
+          "label": "Qwen3-VL (4B)",
+          "setting": "C-B: Full profile",
+          "values": [
+            99.44,
+            52.5,
+            15.31
+          ]
+        },
+        {
+          "label": "Qwen3-VL (4B)",
+          "setting": "C-C: Task-rel. logs",
+          "values": [
+            99.42,
+            48.51,
+            14.16
+          ]
+        },
+        {
+          "label": "Qwen3-VL (4B)",
+          "setting": "C-D: Full logs",
+          "values": [
+            98.91,
+            46.1,
+            13.32
+          ]
+        },
+        {
+          "label": "Qwen3-VL (4B)",
+          "setting": "C-E: Other-user logs",
+          "values": [
+            99.33,
+            37.39,
+            9.88
+          ]
+        }
+      ]
+    },
+    {
+      "key": "larger-model",
+      "title": "Standard input on the 32B subset",
+      "source": "https://arxiv.org/html/2612.20095v1#A6.SS0.SSS0.Px2",
+      "locator": "Appendix F, standard condition",
+      "retrieved": "2026-12-18",
+      "condition": "The authors sampled 150 tasks per family. These samples differ from the main table.",
+      "columns": [
+        {
+          "name": "Precision",
+          "definition": "Precision of the selected atomic facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Recall of the relevant atomic facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-VL-32B-Instruct",
+          "model": "qwen3-vl-32b-instruct",
+          "setting": "Community-search reporting",
+          "values": [
+            60.1,
+            24.2
+          ]
+        },
+        {
+          "label": "Qwen3-VL-32B-Instruct",
+          "model": "qwen3-vl-32b-instruct",
+          "setting": "Cross-store product-comparison reporting",
+          "values": [
+            55.3,
+            19.8
           ]
         }
       ]
@@ -1353900,6 +1355229,2929 @@
       ]
     }
   ],
+  "rac-navbench": [
+    {
+      "key": "paired-pg-static",
+      "title": "Paired-32 · PointGoal · Static",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json paired / pg / static",
+      "retrieved": "2026-12-18",
+      "condition": "Each system runs one route per scene. The simulation pauses during inference.",
+      "note": "The board hides DCR when SR is zero. These values follow the public JSON and CSV export.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CityWalker",
+          "setting": "Policy",
+          "values": [
+            9.4,
+            34.4,
+            34.4,
+            60.6,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            56.3,
+            71.9,
+            71.9,
+            80,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            37.5,
+            62.5,
+            62.5,
+            78.7,
+            0
+          ]
+        },
+        {
+          "label": "Falcon",
+          "setting": "Policy",
+          "values": [
+            15.6,
+            15.6,
+            15.6,
+            76.3,
+            0
+          ]
+        },
+        {
+          "label": "FlowPilot-DST",
+          "setting": "Policy",
+          "values": [
+            9.4,
+            12.5,
+            12.5,
+            69.9,
+            0
+          ]
+        },
+        {
+          "label": "FLUX",
+          "setting": "Policy",
+          "values": [
+            25,
+            43.8,
+            43.8,
+            77.9,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            65.6,
+            78.1,
+            78.1,
+            82.9,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            65.6,
+            81.3,
+            81.3,
+            84.3,
+            0
+          ]
+        },
+        {
+          "label": "iPlanner",
+          "setting": "Policy",
+          "values": [
+            15.6,
+            31.3,
+            31.3,
+            74.6,
+            0
+          ]
+        },
+        {
+          "label": "LiMo",
+          "setting": "Policy",
+          "values": [
+            12.5,
+            15.6,
+            15.6,
+            81.6,
+            0
+          ]
+        },
+        {
+          "label": "LoGoPlanner",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            6.3,
+            6.3,
+            66.3,
+            0
+          ]
+        },
+        {
+          "label": "NavDP",
+          "setting": "Policy",
+          "values": [
+            34.4,
+            40.6,
+            40.6,
+            82.6,
+            0
+          ]
+        },
+        {
+          "label": "NavOL",
+          "setting": "Policy",
+          "values": [
+            31.3,
+            40.6,
+            40.6,
+            77.9,
+            0
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Open VLM",
+          "model": "qwen-3-8-27b",
+          "values": [
+            3.1,
+            6.3,
+            6.3,
+            79.6,
+            0
+          ]
+        },
+        {
+          "label": "RynnBrain 1.1-9B",
+          "setting": "Open VLM",
+          "model": "rynnbrain-1-1-9b",
+          "values": [
+            15.6,
+            21.9,
+            21.9,
+            72.7,
+            0
+          ]
+        },
+        {
+          "label": "SocialNav",
+          "setting": "Policy",
+          "values": [
+            28.1,
+            50,
+            50,
+            68.8,
+            0
+          ]
+        },
+        {
+          "label": "SocialNav-Map",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            6.3,
+            6.3,
+            75.1,
+            0
+          ]
+        },
+        {
+          "label": "ViPlanner",
+          "setting": "Policy",
+          "values": [
+            21.9,
+            25,
+            25,
+            79.6,
+            0
+          ]
+        },
+        {
+          "label": "X-NavDP",
+          "setting": "Policy",
+          "values": [
+            31.3,
+            40.6,
+            40.6,
+            77.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-pg-moderate",
+      "title": "Paired-32 · PointGoal · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json paired / pg / moderate",
+      "retrieved": "2026-12-18",
+      "condition": "Each system runs one route per scene. The simulation pauses during inference.",
+      "note": "The board hides DCR when SR is zero. These values follow the public JSON and CSV export.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CityWalker",
+          "setting": "Policy",
+          "values": [
+            0,
+            25,
+            6.3,
+            66.5,
+            1.06
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            12.5,
+            78.1,
+            21.9,
+            82.4,
+            1.94
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            18.8,
+            68.8,
+            25,
+            80.3,
+            1.72
+          ]
+        },
+        {
+          "label": "Falcon",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            15.6,
+            3.1,
+            71.7,
+            1.34
+          ]
+        },
+        {
+          "label": "FlowPilot-DST",
+          "setting": "Policy",
+          "values": [
+            0,
+            6.3,
+            3.1,
+            73.9,
+            2.12
+          ]
+        },
+        {
+          "label": "FLUX",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            43.8,
+            15.6,
+            75.5,
+            1.28
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            18.8,
+            84.4,
+            18.8,
+            86.4,
+            2.44
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            15.6,
+            81.3,
+            18.8,
+            85.6,
+            2.56
+          ]
+        },
+        {
+          "label": "iPlanner",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            28.1,
+            15.6,
+            73.2,
+            0.81
+          ]
+        },
+        {
+          "label": "LiMo",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            18.8,
+            3.1,
+            75,
+            0.97
+          ]
+        },
+        {
+          "label": "LoGoPlanner",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            3.1,
+            3.1,
+            65.1,
+            1.25
+          ]
+        },
+        {
+          "label": "NavDP",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            31.3,
+            6.3,
+            81.2,
+            1.12
+          ]
+        },
+        {
+          "label": "NavOL",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            31.3,
+            3.1,
+            78.1,
+            2
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Open VLM",
+          "model": "qwen-3-8-27b",
+          "values": [
+            0,
+            0,
+            0,
+            79.2,
+            1.81
+          ]
+        },
+        {
+          "label": "RynnBrain 1.1-9B",
+          "setting": "Open VLM",
+          "model": "rynnbrain-1-1-9b",
+          "values": [
+            3.1,
+            21.9,
+            6.3,
+            75.3,
+            1.63
+          ]
+        },
+        {
+          "label": "SocialNav",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            53.1,
+            9.4,
+            73.3,
+            2
+          ]
+        },
+        {
+          "label": "SocialNav-Map",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            3.1,
+            3.1,
+            73.7,
+            1.25
+          ]
+        },
+        {
+          "label": "ViPlanner",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            21.9,
+            6.3,
+            73,
+            1.31
+          ]
+        },
+        {
+          "label": "X-NavDP",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            37.5,
+            12.5,
+            78,
+            1.44
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-pg-high",
+      "title": "Paired-32 · PointGoal · High",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json paired / pg / high",
+      "retrieved": "2026-12-18",
+      "condition": "Each system runs one route per scene. The simulation pauses during inference.",
+      "note": "The board hides DCR when SR is zero. These values follow the public JSON and CSV export.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CityWalker",
+          "setting": "Policy",
+          "values": [
+            0,
+            34.4,
+            6.3,
+            65.3,
+            2.41
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            6.3,
+            71.9,
+            9.4,
+            78.6,
+            3.78
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            6.3,
+            59.4,
+            9.4,
+            75.6,
+            3.03
+          ]
+        },
+        {
+          "label": "Falcon",
+          "setting": "Policy",
+          "values": [
+            0,
+            9.4,
+            0,
+            75.7,
+            2.97
+          ]
+        },
+        {
+          "label": "FlowPilot-DST",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            12.5,
+            6.3,
+            71.3,
+            2.84
+          ]
+        },
+        {
+          "label": "FLUX",
+          "setting": "Policy",
+          "values": [
+            0,
+            31.3,
+            3.1,
+            75.5,
+            2.34
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            0,
+            81.3,
+            6.3,
+            81.9,
+            3.09
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            3.1,
+            78.1,
+            3.1,
+            84,
+            4.19
+          ]
+        },
+        {
+          "label": "iPlanner",
+          "setting": "Policy",
+          "values": [
+            0,
+            28.1,
+            6.3,
+            73.6,
+            1.84
+          ]
+        },
+        {
+          "label": "LiMo",
+          "setting": "Policy",
+          "values": [
+            0,
+            15.6,
+            0,
+            72.4,
+            2.19
+          ]
+        },
+        {
+          "label": "LoGoPlanner",
+          "setting": "Policy",
+          "values": [
+            0,
+            6.3,
+            0,
+            70.8,
+            3.47
+          ]
+        },
+        {
+          "label": "NavDP",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            37.5,
+            3.1,
+            78.4,
+            2.16
+          ]
+        },
+        {
+          "label": "NavOL",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            28.1,
+            6.3,
+            76.9,
+            2.81
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Open VLM",
+          "model": "qwen-3-8-27b",
+          "values": [
+            0,
+            0,
+            0,
+            82.9,
+            5.38
+          ]
+        },
+        {
+          "label": "RynnBrain 1.1-9B",
+          "setting": "Open VLM",
+          "model": "rynnbrain-1-1-9b",
+          "values": [
+            0,
+            18.8,
+            3.1,
+            73.1,
+            2.19
+          ]
+        },
+        {
+          "label": "SocialNav",
+          "setting": "Policy",
+          "values": [
+            0,
+            43.8,
+            0,
+            72.1,
+            4
+          ]
+        },
+        {
+          "label": "SocialNav-Map",
+          "setting": "Policy",
+          "values": [
+            0,
+            0,
+            0,
+            75.9,
+            2.69
+          ]
+        },
+        {
+          "label": "ViPlanner",
+          "setting": "Policy",
+          "values": [
+            0,
+            15.6,
+            0,
+            75.2,
+            2.41
+          ]
+        },
+        {
+          "label": "X-NavDP",
+          "setting": "Policy",
+          "values": [
+            0,
+            25,
+            0,
+            73.1,
+            2.03
+          ]
+        }
+      ]
+    },
+    {
+      "key": "full-pg-moderate",
+      "title": "Full 269 · PointGoal · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json full / pg / moderate",
+      "retrieved": "2026-12-18",
+      "condition": "Each system runs the full route set for this task at Moderate density.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "RC",
+          "definition": "Route completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by path length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Latency",
+          "definition": "Median model latency.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CityWalker",
+          "setting": "Policy",
+          "values": [
+            1.1,
+            34.9,
+            9.7,
+            54.3,
+            1.49,
+            50,
+            29.8,
+            0.035
+          ]
+        },
+        {
+          "label": "Falcon",
+          "setting": "Policy",
+          "values": [
+            2.6,
+            14.9,
+            4.1,
+            74.1,
+            1.54,
+            23.9,
+            13.3,
+            0.008
+          ]
+        },
+        {
+          "label": "FlowPilot-DST",
+          "setting": "Policy",
+          "values": [
+            0.7,
+            8.2,
+            3,
+            69.3,
+            1.76,
+            35.8,
+            6.6,
+            0.202
+          ]
+        },
+        {
+          "label": "FLUX",
+          "setting": "Policy",
+          "values": [
+            5.2,
+            39.4,
+            11.9,
+            68.9,
+            1.31,
+            51.5,
+            37.5,
+            0.087
+          ]
+        },
+        {
+          "label": "iPlanner",
+          "setting": "Policy",
+          "values": [
+            4.1,
+            27.9,
+            11.9,
+            64.8,
+            0.86,
+            37,
+            27.8,
+            0.007
+          ]
+        },
+        {
+          "label": "LiMo",
+          "setting": "Policy",
+          "values": [
+            3.3,
+            17.8,
+            4.1,
+            70.8,
+            1,
+            28.7,
+            17.4,
+            0.009
+          ]
+        },
+        {
+          "label": "LoGoPlanner",
+          "setting": "Policy",
+          "values": [
+            1.1,
+            1.9,
+            1.1,
+            62.4,
+            1.51,
+            34.2,
+            1.9,
+            0.331
+          ]
+        },
+        {
+          "label": "NavDP",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            39,
+            10.4,
+            72.4,
+            1.27,
+            53.2,
+            38,
+            0.135
+          ]
+        },
+        {
+          "label": "NavOL",
+          "setting": "Policy",
+          "values": [
+            3.3,
+            45,
+            8.9,
+            69.8,
+            1.81,
+            61.2,
+            42.2,
+            0.107
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Open VLM",
+          "model": "qwen-3-8-27b",
+          "values": [
+            1.1,
+            4.8,
+            1.1,
+            78.8,
+            1.6,
+            18.7,
+            4.8,
+            1.687
+          ]
+        },
+        {
+          "label": "RynnBrain 1.1-9B",
+          "setting": "Open VLM",
+          "model": "rynnbrain-1-1-9b",
+          "values": [
+            1.1,
+            18.2,
+            5.2,
+            65.9,
+            1.51,
+            30.8,
+            17.3,
+            1.288
+          ]
+        },
+        {
+          "label": "SocialNav",
+          "setting": "Policy",
+          "values": [
+            3,
+            48.7,
+            7.4,
+            67.9,
+            2.44,
+            68.6,
+            38.1,
+            0.17
+          ]
+        },
+        {
+          "label": "SocialNav-Map",
+          "setting": "Policy",
+          "values": [
+            0.7,
+            1.9,
+            1.1,
+            70.9,
+            1.38,
+            20.4,
+            1.9,
+            0.775
+          ]
+        },
+        {
+          "label": "ViPlanner",
+          "setting": "Policy",
+          "values": [
+            1.1,
+            13.8,
+            3.3,
+            75.7,
+            1.47,
+            41.2,
+            13.7,
+            0.152
+          ]
+        },
+        {
+          "label": "X-NavDP",
+          "setting": "Policy",
+          "values": [
+            7.1,
+            40.1,
+            11.9,
+            69.7,
+            1.5,
+            56.1,
+            35.3,
+            0.416
+          ]
+        }
+      ]
+    },
+    {
+      "key": "real-pg-moderate",
+      "title": "Paired-32 real time · PointGoal · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json real / pg / moderate",
+      "retrieved": "2026-12-18",
+      "condition": "The first six measures use real time. The other five pause the simulation during inference.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Wait",
+          "definition": "Share of real time spent waiting.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Paused RAC-SR@80",
+          "definition": "The simulation pauses during inference. Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused SR",
+          "definition": "The simulation pauses during inference. Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused SafeSR",
+          "definition": "The simulation pauses during inference. Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused DCR",
+          "definition": "The simulation pauses during inference. Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused Ped.",
+          "definition": "The simulation pauses during inference. Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Astra · Async",
+          "setting": "Frontier LLM",
+          "values": [
+            0,
+            62.5,
+            3.1,
+            83.9,
+            2.66,
+            35.4,
+            15.6,
+            84.4,
+            25,
+            83.3,
+            1.53
+          ]
+        },
+        {
+          "label": "Astra · RAC-Harness",
+          "setting": "Frontier LLM",
+          "values": [
+            28.1,
+            59.4,
+            37.5,
+            84,
+            1.81,
+            39.1,
+            50,
+            75,
+            62.5,
+            83.6,
+            0.88
+          ]
+        },
+        {
+          "label": "Astra · Sync",
+          "setting": "Frontier LLM",
+          "values": [
+            6.3,
+            43.8,
+            9.4,
+            86,
+            3.25,
+            72.3,
+            15.6,
+            84.4,
+            25,
+            83.3,
+            1.53
+          ]
+        },
+        {
+          "label": "FLUX",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            31.3,
+            9.4,
+            75.5,
+            1.38,
+            0.7,
+            6.3,
+            43.8,
+            15.6,
+            75.5,
+            1.28
+          ]
+        }
+      ]
+    },
+    {
+      "key": "guard-pg-moderate",
+      "title": "Paired-32 guard comparison · PointGoal · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json guard / pg / moderate",
+      "retrieved": "2026-12-18",
+      "condition": "The paper compares standalone policies with and without Guard. It supplies no RAC-SR@80 for these rows.",
+      "columns": [
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FLUX",
+          "setting": "Standalone",
+          "values": [
+            43.8,
+            15.6,
+            75.5,
+            1.28
+          ]
+        },
+        {
+          "label": "FLUX + Guard",
+          "setting": "Standalone",
+          "values": [
+            37.5,
+            28.1,
+            76.2,
+            0.75
+          ]
+        },
+        {
+          "label": "NavDP",
+          "setting": "Standalone",
+          "values": [
+            31.3,
+            6.3,
+            81.2,
+            1.12
+          ]
+        },
+        {
+          "label": "NavDP + Guard",
+          "setting": "Standalone",
+          "values": [
+            40.6,
+            37.5,
+            74.9,
+            0.47
+          ]
+        },
+        {
+          "label": "NavOL",
+          "setting": "Standalone",
+          "values": [
+            31.3,
+            3.1,
+            78.1,
+            2
+          ]
+        },
+        {
+          "label": "NavOL + Guard",
+          "setting": "Standalone",
+          "values": [
+            37.5,
+            25,
+            74.5,
+            1.31
+          ]
+        },
+        {
+          "label": "X-NavDP",
+          "setting": "Standalone",
+          "values": [
+            37.5,
+            12.5,
+            78,
+            1.44
+          ]
+        },
+        {
+          "label": "X-NavDP + Guard",
+          "setting": "Standalone",
+          "values": [
+            28.1,
+            21.9,
+            73,
+            0.75
+          ]
+        }
+      ]
+    },
+    {
+      "key": "interfaces-pg",
+      "title": "Paired-32 interfaces · PointGoal · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/interfaces.json",
+      "locator": "interfaces.json pg columns, paper Table 3",
+      "condition": "The same agents use direct actions or FLUX waypoints. The paper reports resource use per episode.",
+      "retrieved": "2026-12-18",
+      "columns": [
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tokens",
+          "definition": "Total tokens per episode in thousands.",
+          "unit": "thousands",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Model time",
+          "definition": "Median cumulative model time per episode.",
+          "unit": "minutes",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "Mean API cost per episode in US dollars at list prices.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "+ FLUX",
+          "values": [
+            78.1,
+            21.9,
+            82.4,
+            6608,
+            3.2,
+            2.72
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "Discrete",
+          "values": [
+            75,
+            34.4,
+            85.4,
+            6537,
+            5.2,
+            4.89
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "+ FLUX",
+          "values": [
+            68.8,
+            25,
+            80.3,
+            4798,
+            3.4,
+            1.85
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Discrete",
+          "values": [
+            78.1,
+            31.3,
+            85.1,
+            7430,
+            6.1,
+            3.26
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "+ FLUX",
+          "values": [
+            84.4,
+            18.8,
+            86.4,
+            2664,
+            10.5,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "Discrete",
+          "values": [
+            78.1,
+            34.4,
+            84.1,
+            3223,
+            34.5,
+            2.29
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "+ FLUX",
+          "values": [
+            81.3,
+            18.8,
+            85.6,
+            3014,
+            7.9,
+            0.41
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "Discrete",
+          "values": [
+            78.1,
+            21.9,
+            87.6,
+            7141,
+            19.1,
+            1.08
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-vln-static",
+      "title": "Paired-32 · VLN · Static",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json paired / vln / static",
+      "retrieved": "2026-12-18",
+      "condition": "Each system runs one route per scene. The simulation pauses during inference.",
+      "note": "The board hides DCR when SR is zero. These values follow the public JSON and CSV export.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AwareVLN",
+          "setting": "Policy",
+          "values": [
+            12.5,
+            12.5,
+            12.5,
+            85.2,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            62.5,
+            75,
+            75,
+            90.7,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            65.6,
+            68.8,
+            68.8,
+            86.8,
+            0
+          ]
+        },
+        {
+          "label": "DualVLN",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            3.1,
+            3.1,
+            83.9,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            56.3,
+            62.5,
+            62.5,
+            93.4,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            65.6,
+            71.9,
+            71.9,
+            90.3,
+            0
+          ]
+        },
+        {
+          "label": "InternVLA-N1",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            3.1,
+            3.1,
+            78,
+            0
+          ]
+        },
+        {
+          "label": "JanusVLN",
+          "setting": "Policy",
+          "values": [
+            15.6,
+            21.9,
+            21.9,
+            83.9,
+            0
+          ]
+        },
+        {
+          "label": "LightNav-0",
+          "setting": "Policy",
+          "values": [
+            18.8,
+            18.8,
+            18.8,
+            85.7,
+            0
+          ]
+        },
+        {
+          "label": "NavGPT VLA",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            6.3,
+            6.3,
+            90.2,
+            0
+          ]
+        },
+        {
+          "label": "NaVid",
+          "setting": "Policy",
+          "values": [
+            0,
+            0,
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "label": "NaVIDA",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            9.4,
+            9.4,
+            81.7,
+            0
+          ]
+        },
+        {
+          "label": "NaVILA",
+          "setting": "Policy",
+          "values": [
+            15.6,
+            15.6,
+            15.6,
+            90.5,
+            0
+          ]
+        },
+        {
+          "label": "OmniNav",
+          "setting": "Policy",
+          "values": [
+            21.9,
+            21.9,
+            21.9,
+            88.9,
+            0
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Open VLM",
+          "model": "qwen-3-8-27b",
+          "values": [
+            0,
+            0,
+            0,
+            89,
+            0
+          ]
+        },
+        {
+          "label": "RynnBrain 1.1-9B",
+          "setting": "Open VLM",
+          "model": "rynnbrain-1-1-9b",
+          "values": [
+            3.1,
+            6.3,
+            6.3,
+            92.5,
+            0
+          ]
+        },
+        {
+          "label": "StreamVLN",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            6.3,
+            6.3,
+            85.7,
+            0
+          ]
+        },
+        {
+          "label": "Uni-NaVid",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            3.1,
+            3.1,
+            81.7,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-vln-moderate",
+      "title": "Paired-32 · VLN · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json paired / vln / moderate",
+      "retrieved": "2026-12-18",
+      "condition": "Each system runs one route per scene. The simulation pauses during inference.",
+      "note": "The board hides DCR when SR is zero. These values follow the public JSON and CSV export.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AwareVLN",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            9.4,
+            6.3,
+            88.6,
+            2.47
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            18.8,
+            68.8,
+            18.8,
+            89.8,
+            2.69
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            12.5,
+            56.3,
+            12.5,
+            88.5,
+            2.25
+          ]
+        },
+        {
+          "label": "DualVLN",
+          "setting": "Policy",
+          "values": [
+            0,
+            0,
+            0,
+            86.8,
+            0.62
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            12.5,
+            62.5,
+            12.5,
+            92,
+            3.44
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            6.3,
+            59.4,
+            6.3,
+            91.2,
+            2.66
+          ]
+        },
+        {
+          "label": "InternVLA-N1",
+          "setting": "Policy",
+          "values": [
+            0,
+            0,
+            0,
+            77.9,
+            1
+          ]
+        },
+        {
+          "label": "JanusVLN",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            25,
+            6.3,
+            87.9,
+            2.41
+          ]
+        },
+        {
+          "label": "LightNav-0",
+          "setting": "Policy",
+          "values": [
+            0,
+            3.1,
+            0,
+            87.4,
+            1.28
+          ]
+        },
+        {
+          "label": "NavGPT VLA",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            3.1,
+            3.1,
+            89.1,
+            0.97
+          ]
+        },
+        {
+          "label": "NaVid",
+          "setting": "Policy",
+          "values": [
+            0,
+            0,
+            0,
+            88.3,
+            2.19
+          ]
+        },
+        {
+          "label": "NaVIDA",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            9.4,
+            3.1,
+            87,
+            1.03
+          ]
+        },
+        {
+          "label": "NaVILA",
+          "setting": "Policy",
+          "values": [
+            0,
+            9.4,
+            0,
+            85.9,
+            2.56
+          ]
+        },
+        {
+          "label": "OmniNav",
+          "setting": "Policy",
+          "values": [
+            6.3,
+            12.5,
+            6.3,
+            82.5,
+            1.41
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Open VLM",
+          "model": "qwen-3-8-27b",
+          "values": [
+            0,
+            0,
+            0,
+            87.5,
+            1.84
+          ]
+        },
+        {
+          "label": "RynnBrain 1.1-9B",
+          "setting": "Open VLM",
+          "model": "rynnbrain-1-1-9b",
+          "values": [
+            0,
+            0,
+            0,
+            93.1,
+            0.34
+          ]
+        },
+        {
+          "label": "StreamVLN",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            6.3,
+            3.1,
+            88.8,
+            1.25
+          ]
+        },
+        {
+          "label": "Uni-NaVid",
+          "setting": "Policy",
+          "values": [
+            0,
+            3.1,
+            0,
+            82.4,
+            2.84
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-vln-high",
+      "title": "Paired-32 · VLN · High",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json paired / vln / high",
+      "retrieved": "2026-12-18",
+      "condition": "Each system runs one route per scene. The simulation pauses during inference.",
+      "note": "The board hides DCR when SR is zero. These values follow the public JSON and CSV export.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AwareVLN",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            9.4,
+            3.1,
+            86.7,
+            4.03
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            3.1,
+            71.9,
+            3.1,
+            91.6,
+            5.72
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            6.3,
+            65.6,
+            6.3,
+            87.3,
+            5.09
+          ]
+        },
+        {
+          "label": "DualVLN",
+          "setting": "Policy",
+          "values": [
+            0,
+            3.1,
+            0,
+            88.2,
+            1.47
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            3.1,
+            50,
+            3.1,
+            90.5,
+            4.97
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol + FLUX",
+          "setting": "Frontier LLM",
+          "values": [
+            6.3,
+            65.6,
+            6.3,
+            90.7,
+            4.53
+          ]
+        },
+        {
+          "label": "InternVLA-N1",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            3.1,
+            3.1,
+            81.6,
+            2
+          ]
+        },
+        {
+          "label": "JanusVLN",
+          "setting": "Policy",
+          "values": [
+            0,
+            12.5,
+            0,
+            84.5,
+            3.84
+          ]
+        },
+        {
+          "label": "LightNav-0",
+          "setting": "Policy",
+          "values": [
+            0,
+            0,
+            0,
+            85.1,
+            2.09
+          ]
+        },
+        {
+          "label": "NavGPT VLA",
+          "setting": "Policy",
+          "values": [
+            0,
+            3.1,
+            0,
+            91.8,
+            1.88
+          ]
+        },
+        {
+          "label": "NaVid",
+          "setting": "Policy",
+          "values": [
+            0,
+            0,
+            0,
+            92.9,
+            3.44
+          ]
+        },
+        {
+          "label": "NaVIDA",
+          "setting": "Policy",
+          "values": [
+            0,
+            3.1,
+            0,
+            83.4,
+            2.34
+          ]
+        },
+        {
+          "label": "NaVILA",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            15.6,
+            3.1,
+            86.6,
+            4.28
+          ]
+        },
+        {
+          "label": "OmniNav",
+          "setting": "Policy",
+          "values": [
+            0,
+            21.9,
+            0,
+            87.1,
+            3
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Open VLM",
+          "model": "qwen-3-8-27b",
+          "values": [
+            0,
+            0,
+            0,
+            88.4,
+            5.69
+          ]
+        },
+        {
+          "label": "RynnBrain 1.1-9B",
+          "setting": "Open VLM",
+          "model": "rynnbrain-1-1-9b",
+          "values": [
+            0,
+            3.1,
+            0,
+            93,
+            0.5
+          ]
+        },
+        {
+          "label": "StreamVLN",
+          "setting": "Policy",
+          "values": [
+            3.1,
+            6.3,
+            3.1,
+            85.5,
+            1.81
+          ]
+        },
+        {
+          "label": "Uni-NaVid",
+          "setting": "Policy",
+          "values": [
+            0,
+            9.4,
+            0,
+            79.8,
+            4.88
+          ]
+        }
+      ]
+    },
+    {
+      "key": "full-vln-moderate",
+      "title": "Full 269 · VLN · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json full / vln / moderate",
+      "retrieved": "2026-12-18",
+      "condition": "Each system runs the full route set for this task at Moderate density.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "RC",
+          "definition": "Route completion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SPL",
+          "definition": "Success weighted by path length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Latency",
+          "definition": "Median model latency.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AwareVLN",
+          "setting": "Policy",
+          "values": [
+            0.7,
+            5.6,
+            0.7,
+            83,
+            1.99,
+            32.1,
+            5.2,
+            0.929
+          ]
+        },
+        {
+          "label": "DualVLN",
+          "setting": "Policy",
+          "values": [
+            1.5,
+            3,
+            1.9,
+            84.4,
+            0.81,
+            23.6,
+            3,
+            0.236
+          ]
+        },
+        {
+          "label": "InternVLA-N1",
+          "setting": "Policy",
+          "values": [
+            0,
+            1.1,
+            0,
+            78,
+            0.95,
+            21.9,
+            1.1,
+            0.221
+          ]
+        },
+        {
+          "label": "JanusVLN",
+          "setting": "Policy",
+          "values": [
+            2.2,
+            10.4,
+            2.6,
+            84.5,
+            1.78,
+            40.1,
+            9.9,
+            5.153
+          ]
+        },
+        {
+          "label": "LightNav-0",
+          "setting": "Policy",
+          "values": [
+            1.5,
+            2.6,
+            1.5,
+            83.5,
+            0.75,
+            21.6,
+            2.4,
+            0.501
+          ]
+        },
+        {
+          "label": "NavGPT VLA",
+          "setting": "Policy",
+          "values": [
+            1.1,
+            8.2,
+            1.5,
+            85.5,
+            1.07,
+            26.4,
+            8,
+            4.036
+          ]
+        },
+        {
+          "label": "NaVid",
+          "setting": "Policy",
+          "values": [
+            0,
+            0.4,
+            0,
+            90.8,
+            1.69,
+            14.2,
+            0.4,
+            1.319
+          ]
+        },
+        {
+          "label": "NaVIDA",
+          "setting": "Policy",
+          "values": [
+            1.1,
+            5.2,
+            1.1,
+            82,
+            1.28,
+            27.9,
+            5,
+            1.546
+          ]
+        },
+        {
+          "label": "NaVILA",
+          "setting": "Policy",
+          "values": [
+            1.1,
+            8.2,
+            1.5,
+            81.3,
+            2,
+            36,
+            7.7,
+            0.697
+          ]
+        },
+        {
+          "label": "OmniNav",
+          "setting": "Policy",
+          "values": [
+            1.5,
+            13,
+            1.5,
+            84.7,
+            1.54,
+            39.5,
+            12,
+            1.525
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Open VLM",
+          "model": "qwen-3-8-27b",
+          "values": [
+            0,
+            0.4,
+            0,
+            88.7,
+            2.17,
+            17.9,
+            0.4,
+            1.605
+          ]
+        },
+        {
+          "label": "RynnBrain 1.1-9B",
+          "setting": "Open VLM",
+          "model": "rynnbrain-1-1-9b",
+          "values": [
+            0,
+            0,
+            0,
+            93.8,
+            0.19,
+            9.5,
+            0,
+            1.183
+          ]
+        },
+        {
+          "label": "StreamVLN",
+          "setting": "Policy",
+          "values": [
+            1.5,
+            4.1,
+            1.5,
+            85.9,
+            0.96,
+            26.4,
+            3.9,
+            0.281
+          ]
+        },
+        {
+          "label": "Uni-NaVid",
+          "setting": "Policy",
+          "values": [
+            0.4,
+            2.6,
+            0.4,
+            78.1,
+            2.42,
+            32.7,
+            2.3,
+            0.364
+          ]
+        }
+      ]
+    },
+    {
+      "key": "real-vln-moderate",
+      "title": "Paired-32 real time · VLN · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/board.json",
+      "locator": "board.json real / vln / moderate",
+      "retrieved": "2026-12-18",
+      "condition": "The first six measures use real time. The other five pause the simulation during inference.",
+      "columns": [
+        {
+          "name": "RAC-SR@80",
+          "definition": "Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ped.",
+          "definition": "Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Wait",
+          "definition": "Share of real time spent waiting.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Paused RAC-SR@80",
+          "definition": "The simulation pauses during inference. Share of safe arrivals with at least 80% of travel on permitted ground, relative to all episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused SR",
+          "definition": "The simulation pauses during inference. Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused SafeSR",
+          "definition": "The simulation pauses during inference. Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused DCR",
+          "definition": "The simulation pauses during inference. Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused Ped.",
+          "definition": "The simulation pauses during inference. Mean pedestrian contacts per episode.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Astra · Async",
+          "setting": "Frontier LLM",
+          "values": [
+            0,
+            46.9,
+            0,
+            89.1,
+            3.97,
+            50.1,
+            9.4,
+            43.8,
+            9.4,
+            91.3,
+            1.78
+          ]
+        },
+        {
+          "label": "Astra · RAC-Harness",
+          "setting": "Frontier LLM",
+          "values": [
+            21.9,
+            43.8,
+            28.1,
+            84.2,
+            1.91,
+            48.7,
+            28.1,
+            46.9,
+            31.3,
+            85.8,
+            0.97
+          ]
+        },
+        {
+          "label": "Astra · Sync",
+          "setting": "Frontier LLM",
+          "values": [
+            3.1,
+            25,
+            3.1,
+            92.2,
+            3.97,
+            69.9,
+            9.4,
+            43.8,
+            9.4,
+            91.3,
+            1.78
+          ]
+        },
+        {
+          "label": "NaVILA",
+          "setting": "Policy",
+          "values": [
+            0,
+            9.4,
+            0,
+            92.8,
+            2.34,
+            46,
+            0,
+            9.4,
+            0,
+            85.9,
+            2.56
+          ]
+        }
+      ]
+    },
+    {
+      "key": "interfaces-vln",
+      "title": "Paired-32 interfaces · VLN · Moderate",
+      "source": "https://rac-nav.github.io/assets/data/interfaces.json",
+      "locator": "interfaces.json vln columns, paper Table 3",
+      "condition": "The same agents use direct actions or FLUX waypoints. The paper reports resource use per episode.",
+      "retrieved": "2026-12-18",
+      "columns": [
+        {
+          "name": "SR",
+          "definition": "Share of episodes in which the robot arrived.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SafeSR",
+          "definition": "Share of episodes in which the robot arrived without initiating pedestrian contact.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DCR",
+          "definition": "Share of distance on permitted ground, as the JSON file reports it.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tokens",
+          "definition": "Total tokens per episode in thousands.",
+          "unit": "thousands",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Model time",
+          "definition": "Median cumulative model time per episode.",
+          "unit": "minutes",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "Mean API cost per episode in US dollars at list prices.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "+ FLUX",
+          "values": [
+            68.8,
+            18.8,
+            89.8,
+            3146,
+            2.6,
+            2.04
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "Discrete",
+          "values": [
+            71.9,
+            31.3,
+            89.3,
+            6629,
+            5.2,
+            5.08
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "+ FLUX",
+          "values": [
+            56.3,
+            12.5,
+            88.5,
+            4814,
+            3.1,
+            2.1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Discrete",
+          "values": [
+            50,
+            25,
+            87.9,
+            7223,
+            7.6,
+            3.36
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "+ FLUX",
+          "values": [
+            62.5,
+            12.5,
+            92,
+            2848,
+            7.5,
+            1.99
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "Discrete",
+          "values": [
+            56.3,
+            6.3,
+            91.8,
+            3428,
+            13.1,
+            2.39
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "+ FLUX",
+          "values": [
+            59.4,
+            6.3,
+            91.2,
+            2871,
+            8.9,
+            0.4
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "Discrete",
+          "values": [
+            65.6,
+            18.8,
+            92.6,
+            6130,
+            19.8,
+            0.87
+          ]
+        }
+      ]
+    },
+    {
+      "key": "timing-figure",
+      "title": "Paired-32 timing comparison",
+      "source": "https://rac-nav.github.io/app.js#L813-L827",
+      "locator": "Official site, timing comparison, lines 813–827",
+      "retrieved": "2026-12-18",
+      "condition": "The figure compares three inference settings on Paired-32 at Moderate density for GPT-6.2 Astra.",
+      "columns": [
+        {
+          "name": "Pooled SafeSR",
+          "definition": "Safe arrival rate across both tasks in this timing comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PointGoal SafeSR",
+          "definition": "Safe arrival rate on PointGoal.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VLN SafeSR",
+          "definition": "Safe arrival rate on VLN.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "Sync · paused",
+          "values": [
+            17.2,
+            25,
+            9.4
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "Sync · real time",
+          "values": [
+            6.3,
+            9.4,
+            3.1
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "RAC-Harness · real time",
+          "values": [
+            32.8,
+            37.5,
+            28.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "harness-figure",
+      "title": "Paired-32 harness comparison",
+      "source": "https://rac-nav.github.io/app.js#L829-L838",
+      "locator": "Official site, harness comparison, lines 829–838",
+      "retrieved": "2026-12-18",
+      "condition": "The figure compares the synchronous setup and RAC-Harness on Paired-32 at Moderate density. Each pooled value covers these tasks only.",
+      "columns": [
+        {
+          "name": "Real-time SafeSR",
+          "definition": "The figure reports Real-time SafeSR for this timing comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real-time VLN SafeSR",
+          "definition": "The figure reports Real-time VLN SafeSR for this timing comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Paused SafeSR",
+          "definition": "The figure reports Paused SafeSR for this timing comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real-time RAC-SR@80",
+          "definition": "The figure reports Real-time RAC-SR@80 for this timing comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "Sync",
+          "values": [
+            6.3,
+            3.1,
+            17.2,
+            4.7
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "RAC-Harness",
+          "values": [
+            32.8,
+            28.1,
+            46.9,
+            25
+          ]
+        }
+      ]
+    }
+  ],
   "rai-grounding-microsoft": [
     {
       "key": "microsoft-phi4",
@@ -1520808,6 +1525060,539 @@
         }
       ],
       "note": "ChatGPT and GPT-4 use hosted APIs. The authors could not establish comparable hardware across all seven models."
+    }
+  ],
+  "havabench": [
+    {
+      "key": "full-suite",
+      "title": "Full suite",
+      "source": "https://arxiv.org/html/2612.24081v1#S4.T3",
+      "locator": "Table 3 and evaluation protocol in section 4",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each of these four generators on all 1,328 cases.",
+      "note": "The authors report scores from 0 to 100. They flag A1, AT2 and VT1 for low agreement in evaluator development.",
+      "columns": [
+        {
+          "name": "20-metric macro",
+          "definition": "Equal-weight mean of all 20 measures as published.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A1 Speech Naturalness",
+          "definition": "A1 Speech Naturalness on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A2 Timbre Correctness",
+          "definition": "A2 Timbre Correctness on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "V1 Temporal Consistency",
+          "definition": "V1 Temporal Consistency on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "V2 Structural Integrity",
+          "definition": "V2 Structural Integrity on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "V3 Motion Continuity",
+          "definition": "V3 Motion Continuity on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AV1 Lip Sync",
+          "definition": "AV1 Lip Sync on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AV2 Speaker Attribution",
+          "definition": "AV2 Speaker Attribution on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AV3 Action-Sound Sync",
+          "definition": "AV3 Action-Sound Sync on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AT1 Text Recall",
+          "definition": "AT1 Text Recall on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AT2 Language Intelligibility",
+          "definition": "AT2 Language Intelligibility on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AT3 Contextual Speech",
+          "definition": "AT3 Contextual Speech on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VT1 Subject/Scene Grounding",
+          "definition": "VT1 Subject/Scene Grounding on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VT2 TI2V Scene Motion",
+          "definition": "VT2 TI2V Scene Motion on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VT3 Prompt Following",
+          "definition": "VT3 Prompt Following on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VT4 Camera Control",
+          "definition": "VT4 Camera Control on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT1 In-Video Text",
+          "definition": "AVT1 In-Video Text on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT2 Format Fidelity",
+          "definition": "AVT2 Format Fidelity on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT3 Rare-Scene Coherence",
+          "definition": "AVT3 Rare-Scene Coherence on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT4 Dense Compliance",
+          "definition": "AVT4 Dense Compliance on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT5 UI/Screen Layout",
+          "definition": "AVT5 UI/Screen Layout on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Magi-Human",
+          "values": [
+            50.9,
+            36.1,
+            59.4,
+            100,
+            95.8,
+            79.2,
+            94.2,
+            8.3,
+            12.5,
+            54.2,
+            38.9,
+            0,
+            86.7,
+            95,
+            78.3,
+            75,
+            32.1,
+            13.2,
+            0.7,
+            28.3,
+            29.8
+          ]
+        },
+        {
+          "label": "Ovi",
+          "values": [
+            48.7,
+            32.9,
+            62.5,
+            97.9,
+            91.7,
+            77.1,
+            75,
+            11.5,
+            2.6,
+            30.6,
+            29.2,
+            0,
+            75,
+            100,
+            70,
+            64.6,
+            50.6,
+            20.1,
+            13.2,
+            23.8,
+            45.8
+          ]
+        },
+        {
+          "label": "NAVA",
+          "values": [
+            42.7,
+            23.1,
+            53.1,
+            93.8,
+            85.8,
+            63.5,
+            91.7,
+            25,
+            9.9,
+            23.6,
+            13.9,
+            0,
+            51.7,
+            94.2,
+            53.3,
+            79.2,
+            23.8,
+            13.9,
+            3.5,
+            14.6,
+            35.7
+          ]
+        },
+        {
+          "label": "LTX-Video 2.3",
+          "model": "ltx-2-3",
+          "values": [
+            40.5,
+            54.2,
+            87.5,
+            95.8,
+            18.3,
+            70.8,
+            69.2,
+            9.4,
+            9.9,
+            31.9,
+            63.9,
+            0,
+            20.8,
+            76.7,
+            24.2,
+            52.1,
+            42.3,
+            20.8,
+            3.5,
+            18.3,
+            39.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "compatible-subsets",
+      "title": "Compatible subsets",
+      "source": "https://arxiv.org/html/2612.24081v1#S4.T3",
+      "locator": "Table 3 and evaluation protocol in section 4",
+      "retrieved": "2026-12-18",
+      "condition": "Each generator used a different compatible subset. The authors describe these results as diagnostic.",
+      "note": "The authors report scores from 0 to 100. They flag A1, AT2 and VT1 for low agreement in evaluator development.",
+      "columns": [
+        {
+          "name": "20-metric macro",
+          "definition": "Equal-weight mean of all 20 measures as published.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A1 Speech Naturalness",
+          "definition": "A1 Speech Naturalness on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A2 Timbre Correctness",
+          "definition": "A2 Timbre Correctness on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "V1 Temporal Consistency",
+          "definition": "V1 Temporal Consistency on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "V2 Structural Integrity",
+          "definition": "V2 Structural Integrity on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "V3 Motion Continuity",
+          "definition": "V3 Motion Continuity on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AV1 Lip Sync",
+          "definition": "AV1 Lip Sync on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AV2 Speaker Attribution",
+          "definition": "AV2 Speaker Attribution on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AV3 Action-Sound Sync",
+          "definition": "AV3 Action-Sound Sync on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AT1 Text Recall",
+          "definition": "AT1 Text Recall on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AT2 Language Intelligibility",
+          "definition": "AT2 Language Intelligibility on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AT3 Contextual Speech",
+          "definition": "AT3 Contextual Speech on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VT1 Subject/Scene Grounding",
+          "definition": "VT1 Subject/Scene Grounding on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VT2 TI2V Scene Motion",
+          "definition": "VT2 TI2V Scene Motion on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VT3 Prompt Following",
+          "definition": "VT3 Prompt Following on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VT4 Camera Control",
+          "definition": "VT4 Camera Control on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT1 In-Video Text",
+          "definition": "AVT1 In-Video Text on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT2 Format Fidelity",
+          "definition": "AVT2 Format Fidelity on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT3 Rare-Scene Coherence",
+          "definition": "AVT3 Rare-Scene Coherence on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT4 Dense Compliance",
+          "definition": "AVT4 Dense Compliance on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AVT5 UI/Screen Layout",
+          "definition": "AVT5 UI/Screen Layout on the paper’s 0–100 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MOVA",
+          "values": [
+            44.3,
+            71.4,
+            92.9,
+            89.3,
+            57.1,
+            28.6,
+            100,
+            10.7,
+            7.1,
+            42.9,
+            21.4,
+            0,
+            32.1,
+            85.7,
+            46.4,
+            46.4,
+            57.1,
+            14.3,
+            14.3,
+            17.9,
+            50
+          ]
+        },
+        {
+          "label": "Seedance 2.0",
+          "model": "dreamina-seedance-2-0",
+          "values": [
+            79.2,
+            83.3,
+            100,
+            100,
+            100,
+            83.3,
+            83.3,
+            58.3,
+            0,
+            33.3,
+            75,
+            75,
+            100,
+            100,
+            100,
+            100,
+            100,
+            91.7,
+            91.7,
+            58.3,
+            50
+          ]
+        },
+        {
+          "label": "Veo 3.1 Fast",
+          "model": "veo-3-1-fast-audio",
+          "values": [
+            73.3,
+            50,
+            100,
+            100,
+            100,
+            100,
+            100,
+            25,
+            16.7,
+            41.7,
+            50,
+            83.3,
+            100,
+            100,
+            91.7,
+            100,
+            50,
+            100,
+            83.3,
+            25,
+            50
+          ]
+        },
+        {
+          "label": "Wan 2.7",
+          "values": [
+            60.4,
+            58.3,
+            83.3,
+            100,
+            100,
+            100,
+            100,
+            41.7,
+            16.7,
+            50,
+            16.7,
+            0,
+            83.3,
+            100,
+            66.7,
+            100,
+            66.7,
+            16.7,
+            16.7,
+            41.7,
+            50
+          ]
+        }
+      ]
     }
   ],
   "hazardarena": [
