@@ -35432,6 +35432,39 @@
     "added": "2026-11-20"
   },
   {
+    "id": "artiassembly",
+    "name": "ArtiAssembly",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents assemble articulated 3D objects from parts. The evaluation checks joint axes, pivot locations, object structure and motion. The authors test 40 objects from a selected subset of 120.",
+    "org": "Alaya Lab and the University of Tokyo",
+    "released": "2026-11-30",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.40798",
+      "site": "https://alaya-lab.github.io/AgentAssemble/",
+      "repo": "https://github.com/AlayaLab/AgentAssemble",
+      "dataset": "https://huggingface.co/datasets/AlayaLab/ArtiAssembly"
+    },
+    "access": "public",
+    "note": "The collection contains 300 generated objects. The authors selected the study subset using an initial agent. The merged-mesh baselines receive different inputs from AgentAssemble.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.40798",
+      "https://arxiv.org/html/2611.40798v1#S4.T2",
+      "https://arxiv.org/html/2611.40798v1#S10.T11",
+      "https://arxiv.org/html/2611.40798v1#S10.T9",
+      "https://arxiv.org/html/2611.40798v1#S10.T10",
+      "https://huggingface.co/datasets/AlayaLab/ArtiAssembly"
+    ],
+    "added": "2026-12-18",
+    "metric": "Object accuracy on the test split"
+  },
+  {
     "id": "articulate3d",
     "name": "Articulate3D",
     "aliases": [
@@ -65372,6 +65405,40 @@
     "added": "2026-11-01"
   },
   {
+    "id": "chatve-bench",
+    "name": "ChatVE-Bench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "A user requests a sequence of video edits, including revisions and undo operations. The benchmark checks which changes remain in the final clip across 144 conversations and 907 turns.",
+    "org": "Jiayi Zhang and colleagues",
+    "released": "2026-11-26",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.35928",
+      "site": "https://jiayizhanga.github.io/VideoBanana/",
+      "repo": "https://github.com/taco-group/VideoBanana",
+      "dataset": "https://huggingface.co/datasets/JiayiZhang14/ChatVE-Bench"
+    },
+    "access": "public",
+    "note": "The main metric covers the final turn. The Qwen version of VideoBanana used 40 sessions to set a verification threshold. The authors report the remaining 104 sessions separately.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.35928",
+      "https://arxiv.org/html/2611.35928v1#S4.T2",
+      "https://arxiv.org/html/2611.35928v1#A4.T6",
+      "https://arxiv.org/html/2611.35928v1#A4.T7",
+      "https://arxiv.org/html/2611.35928v1#A4.T12",
+      "https://huggingface.co/datasets/JiayiZhang14/ChatVE-Bench"
+    ],
+    "added": "2026-12-18",
+    "metric": "Final-turn editing accuracy",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "chbench",
     "name": "CHBench",
     "category": "domain-legal-finance-medical",
@@ -84175,6 +84242,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "coro-bench",
+    "name": "CORO-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models estimate how objects face and rotate in 2,154 videos from nine datasets. The test checks orientation in each frame and changes between consecutive observations.",
+    "org": "Taha Koleilat and colleagues",
+    "released": "2026-12-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.04204",
+      "site": "https://coro-v.github.io"
+    },
+    "access": "unknown",
+    "note": "The authors compare released models with versions trained on CORO-58K. They report median error in degrees and consistent accuracy at a 15-degree threshold. Three source datasets score front direction only.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.04204",
+      "https://arxiv.org/html/2612.04204v1#S4.T2",
+      "https://arxiv.org/html/2612.04204v1#S5.T3"
+    ],
+    "added": "2026-12-18",
+    "metric": "Consistent accuracy at 15 degrees"
+  },
+  {
     "id": "coronavirus-ace2-cell-entry-screen-openai",
     "name": "Coronavirus-ACE2 Cell-Entry Screen",
     "aliases": [
@@ -84804,6 +84899,40 @@
       "https://arxiv.org/abs/2503.14161"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "cospatial-bench",
+    "name": "CoSpatial-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models select every correct spatial description of a target in an image. Each of 495 questions has a paired variant that changes the reference, viewpoint or spatial condition.",
+    "org": "Jiajing Zhou and colleagues",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02015",
+      "repo": "https://github.com/zhouzjj/CoSpatial-Bench",
+      "site": "https://zhouzjj.github.io/CoSpatial-Bench/",
+      "dataset": "https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench"
+    },
+    "access": "public",
+    "note": "The authors vary option order with two seeds. They report exact match, partial coverage without errors and false selections separately for each question set.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.02015",
+      "https://arxiv.org/html/2612.02015v3#S4.T2",
+      "https://arxiv.org/html/2612.02015v3#A3.T12",
+      "https://arxiv.org/html/2612.02015v3#S4.T3",
+      "https://arxiv.org/html/2612.02015v3#A6.T21",
+      "https://zhouzjj.github.io/CoSpatial-Bench/",
+      "https://huggingface.co/datasets/ucas-jason/CoSpatial-Bench"
+    ],
+    "added": "2026-12-18",
+    "metric": "Exact match"
   },
   {
     "id": "cosqa",
@@ -138597,6 +138726,35 @@
     "added": "2026-11-20"
   },
   {
+    "id": "frbench",
+    "name": "FRBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models answer questions, locate text and parse images with small regions of relevant information. The benchmark covers 2,190 examples from 876 images across six image types and three levels of detail.",
+    "org": "Beibei Zhang and colleagues",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.11339",
+      "repo": "https://github.com/inclusionAI/FineRich",
+      "dataset": "https://huggingface.co/datasets/inclusionAI/finerich"
+    },
+    "access": "public",
+    "note": "The authors checked synthetic examples by hand. They report a separate aggregate for parsing and an overall score across eight normalized metrics. The separate FineRich training set contains 34,000 examples.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.11339",
+      "https://arxiv.org/html/2612.11339v1#S5.T2",
+      "https://huggingface.co/datasets/inclusionAI/finerich"
+    ],
+    "added": "2026-12-18",
+    "metric": "Overall score"
+  },
+  {
     "id": "freb-tqa",
     "name": "FREB-TQA",
     "category": "knowledge-qa",
@@ -166572,6 +166730,36 @@
       "https://arxiv.org/abs/2605.19597"
     ],
     "added": "2026-11-24"
+  },
+  {
+    "id": "hyperscene-test",
+    "name": "HyperScene Test",
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Video generators render 100 indoor scenes from specified camera and object movements. The test measures placement, camera control, visual quality, temporal coherence, prompt adherence and consistency when objects reappear.",
+    "org": "Liujia Ma and colleagues",
+    "released": "2026-12-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.14777",
+      "site": "https://genuxtech.com/research/object-anchor/",
+      "repo": "https://github.com/GenuX-Tech/ObjectAnchor"
+    },
+    "access": "unknown",
+    "note": "The authors apply PROWBench metrics to their own held-out scenes. Each scene has one 15-second trajectory. The HyperScene release lists only a training split.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.14777",
+      "https://arxiv.org/html/2612.14777v2#S5.T2",
+      "https://github.com/GenuX-Tech/ObjectAnchor",
+      "https://huggingface.co/datasets/GenuX-Tech/hyperscene"
+    ],
+    "added": "2026-12-18",
+    "metric": "Average across rendering measures as reported"
   },
   {
     "id": "hypersim",
@@ -254778,6 +254966,34 @@
     "added": "2026-11-20"
   },
   {
+    "id": "obi-gcot",
+    "name": "OBI-GCoT",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models locate and recognize characters in oracle bone rubbings, then interpret the inscriptions in modern Chinese. The authors evaluate character matching and compare interpretations with expert references.",
+    "org": "Zijian Chen and colleagues",
+    "released": "2026-12-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.07018",
+      "repo": "https://github.com/OBI-Future/OBI-GCoT"
+    },
+    "access": "unknown",
+    "note": "The full dataset contains 17,491 rubbings. The main tables isolate the test split. The interpretation task includes GPT-5.2 ratings and human preference votes. The paper announces plans to release the data.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.07018",
+      "https://arxiv.org/html/2612.07018v1#Sx4.T2",
+      "https://arxiv.org/html/2612.07018v1#Sx5.T5"
+    ],
+    "added": "2026-12-18",
+    "metric": "Character recognition and interpretation by task"
+  },
+  {
     "id": "objectfolder-benchmark",
     "name": "ObjectFolder Benchmark",
     "category": "robotics-embodied",
@@ -286751,6 +286967,36 @@
     "added": "2026-12-10"
   },
   {
+    "id": "punctumomni-bench",
+    "name": "PunctumOmni-Bench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 784 multiple-choice questions about videos and identify the time intervals that support their answers. A joint success requires the right answer and at least 0.5 intersection over union with the reference interval.",
+    "org": "Aalto University",
+    "released": "2026-12-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.05855",
+      "repo": "https://github.com/abdurad/PunctumOmni",
+      "dataset": "https://huggingface.co/datasets/abdurad/PunctumOmni"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The authors publish the test annotations. The source videos require registration with ChronusAV. The paper reports answer accuracy and temporal overlap separately.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.05855",
+      "https://arxiv.org/html/2612.05855v1#S5.T2",
+      "https://huggingface.co/datasets/abdurad/PunctumOmni",
+      "https://huggingface.co/datasets/mxxxxxxxxxxxxxxxxx/ChronusAV"
+    ],
+    "added": "2026-12-18",
+    "metric": "Joint@0.5"
+  },
+  {
     "id": "puneval",
     "name": "PunEval",
     "aliases": [
@@ -303523,6 +303769,43 @@
       "https://github.com/CSCG-FIT/roboshadow/blob/6e4067e401fdce4dbe184cb7f2b1f2442add9f07/README.md"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "robosimready",
+    "name": "RoboSimReady",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents turn observations of rooms, objects and robot demonstrations into simulated environments. The authors check whether the scenes load, obey physics and support robot interactions.",
+    "org": "Bingxuan Li and colleagues",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.00957",
+      "site": "https://robosimready.github.io/",
+      "repo": "https://github.com/RoboSimReady/code",
+      "dataset": "https://huggingface.co/datasets/RoboSimReady/benchmark"
+    },
+    "access": "public+private-holdout",
+    "note": "Six agents run in MuJoCo 4.0.0 and Isaac Sim 6.2. GPT-6 Astra runs only on private items. The paper reports separate scores by simulator and time budget.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.00957",
+      "https://arxiv.org/html/2612.00957v1#S5.T2",
+      "https://arxiv.org/html/2612.00957v1#S5.T3",
+      "https://arxiv.org/html/2612.00957v1#S6.T4",
+      "https://arxiv.org/html/2612.00957v1#A1.T5",
+      "https://arxiv.org/html/2612.00957v1#A1.T6",
+      "https://arxiv.org/html/2612.00957v1#A9.T11",
+      "https://robosimready.github.io/",
+      "https://github.com/RoboSimReady/code",
+      "https://huggingface.co/datasets/RoboSimReady/benchmark"
+    ],
+    "added": "2026-12-18",
+    "metric": "Overall score by simulator"
   },
   {
     "id": "robospatial-home",
@@ -372952,6 +373235,45 @@
     "note": "Annotators described the videos. The authors used GPT-3.5 to generate questions from those descriptions. The score averages five ratings."
   },
   {
+    "id": "vci",
+    "name": "VCI",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Retrieval and coding agents answer questions about basketball, soccer and hockey using event descriptions, game reports and statistics. The benchmark contains 2,100 questions, including 300 test questions per sport.",
+    "org": "Seongsu Ha and colleagues",
+    "released": "2026-12-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.06693",
+      "repo": "https://github.com/seongsuha/VCC",
+      "dataset": "https://huggingface.co/datasets/MVP-Group/VCI"
+    },
+    "access": "restricted",
+    "note": "The authors compare agents before and after reorganizing sports records for search. A separate Qwen3.6 model checks answers. The release requires approval for the questions and inference corpora.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.06693",
+      "https://arxiv.org/html/2612.06693v1#S4.T1",
+      "https://arxiv.org/html/2612.06693v1#S5.T2",
+      "https://arxiv.org/html/2612.06693v1#S6.T3",
+      "https://arxiv.org/html/2612.06693v1#S6.T4",
+      "https://arxiv.org/html/2612.06693v1#A4.T23",
+      "https://arxiv.org/html/2612.06693v1#A4.T19",
+      "https://arxiv.org/html/2612.06693v1#A4.T24",
+      "https://huggingface.co/datasets/MVP-Group/VCI"
+    ],
+    "added": "2026-12-18",
+    "metric": "Answer accuracy by sport and corpus",
+    "harnessScope": "agent-harness",
+    "aliases": [
+      "Video Corpus Intelligence"
+    ]
+  },
+  {
     "id": "vcifbench",
     "name": "VCIFBench",
     "category": "audio-video",
@@ -376188,6 +376510,39 @@
       "https://github.com/vibevideobench/VibeVideoBench"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "vibrics-bench",
+    "name": "Vibrics-Bench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Five video generators process 240 requests with five prompt sources, producing 6,000 videos. The authors score how well videos meet each request and assess production quality.",
+    "org": "Haowen Gao and colleagues",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.12662",
+      "site": "https://siaaaaaa1.github.io/vibrics-project/"
+    },
+    "access": "unknown",
+    "note": "Two experts independently rate the videos from 120 requests. The authors report the subset and full benchmark separately. The project download includes examples. The full collection requires separate inputs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.12662",
+      "https://arxiv.org/html/2612.12662v1#A4.T15",
+      "https://arxiv.org/html/2612.12662v1#S4.T3",
+      "https://arxiv.org/html/2612.12662v1#A4.T16",
+      "https://arxiv.org/html/2612.12662v1#A4.T17",
+      "https://arxiv.org/html/2612.12662v1#A4.T18",
+      "https://arxiv.org/html/2612.12662v1#A4.T19",
+      "https://siaaaaaa1.github.io/vibrics-project/"
+    ],
+    "added": "2026-12-18",
+    "metric": "Mean pairwise win rate"
   },
   {
     "id": "vic-bench",
@@ -381703,6 +382058,37 @@
       "https://github.com/meituan-longcat/LongCat-Flash-Thinking-2601/blob/main/LongCat_Flash_Thinking_2601_Technical_Report.pdf"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "vitakernels",
+    "name": "VitaKernels",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents optimize GPU kernels for 36 operations and 72 modules from 54 scientific AI models. The authors check correctness and measure speed against a PyTorch reference.",
+    "org": "Xinwu Ye and colleagues",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22237",
+      "repo": "https://github.com/xinwuye/VitaKernels"
+    },
+    "access": "public+private-holdout",
+    "note": "Eight agents share DeepSeek-V4-Flash. Search budgets differ by agent. The authors publish reference workloads and a test harness. They withhold the final evaluation inputs.",
+    "unit": "speedup",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.22237",
+      "https://arxiv.org/pdf/2612.22237#page=56",
+      "https://github.com/xinwuye/VitaKernels",
+      "https://raw.githubusercontent.com/xinwuye/VitaKernels/main/README.md",
+      "https://arxiv.org/abs/2612.22237"
+    ],
+    "added": "2026-12-18",
+    "harnessScope": "agent-harness",
+    "metric": "Mean effective speedup by task level"
   },
   {
     "id": "vital-healthcare",
