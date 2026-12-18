@@ -12,6 +12,7 @@ import generators from '../leaderboards/nist-genai-2024-t2t-generators.ts';
 import higgsfield from '../leaderboards/higgsfield-arena.ts';
 import realDocBench from '../leaderboards/realdocbench.ts';
 import ocrArena from '../leaderboards/ocr-arena.ts';
+import hwBench from '../leaderboards/hw-bench.ts';
 import mana from '../leaderboards/mana-rp-bench.ts';
 import dude from '../leaderboards/dude.ts';
 import archive from '../leaderboards/icdar-maptext-2024.ts';
@@ -68,6 +69,20 @@ test('Extend pauses website reads while independent dataset and code hosts remai
     assert.ok(!pausedURL(url), url);
   await assert.rejects(realDocBench.fetch(), /paused/);
   await assert.rejects(reader.text('https://www.extend.ai/resources/long-array-extraction-benchmark'), /paused/);
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('HW-Bench requires permission before a sync or discovery request', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  assert.ok(pausedBoard(hwBench));
+  assert.ok(pausedURL(hwBench.feed));
+  assert.ok(pausedURL('https://www.HW-Bench.com.:443/methodology'));
+  assert.ok(!pausedURL('https://hw-bench.com.example.org/'));
+  assert.ok(!pausedURL('https://nothw-bench.com/'));
+  assert.ok(!pausedURL('https://example.org/hw-bench.com'));
+  await assert.rejects(hwBench.fetch(), /paused/);
+  await assert.rejects(reader.text('https://www.hw-bench.com/'), /paused/);
   assert.equal(net.mock.callCount(), 0);
 });
 
