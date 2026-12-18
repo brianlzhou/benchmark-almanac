@@ -46624,6 +46624,35 @@
     "added": "2026-12-10"
   },
   {
+    "id": "benchufo",
+    "name": "BenchUFO",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Text-to-video models generate clips for prompts spanning 791 topics. The authors compare each prompt with a model’s description of the generated video.",
+    "org": "University of Technology Sydney and Zhejiang University",
+    "released": "2025-03",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/1e6057620ed314b0020b3a30284b0f83-Abstract-Datasets_and_Benchmarks_Track.html",
+      "repo": "https://github.com/WangWenhao0716/BenchUFO"
+    },
+    "access": "public",
+    "note": "The authors report each model’s highest and lowest scoring groups of topics. The topics in each group can vary by model.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Cosine similarity by topic group",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/1e6057620ed314b0020b3a30284b0f83-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://github.com/WangWenhao0716/BenchUFO",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/1e6057620ed314b0020b3a30284b0f83-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://raw.githubusercontent.com/WangWenhao0716/BenchUFO/HEAD/README.md"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "benchx",
     "name": "BenchX",
     "category": "domain-legal-finance-medical",
@@ -84050,15 +84079,17 @@
     "org": "Huazhong University of Science and Technology, Hangzhou Dianzi University, National University of Singapore, and Virginia Tech",
     "released": "2025-10",
     "links": {
-      "paper": "https://arxiv.org/abs/2510.16062"
+      "paper": "https://arxiv.org/abs/2510.16062",
+      "site": "https://correctbench.github.io/"
     },
     "access": "public",
-    "note": "Passes C4 with 32 citations.",
+    "note": "The Almanac averages seven dataset accuracies for complete runs. The paper reports no combined score. For LLaMA3.1-8B with chain-of-thought prompting on AQUA, Table 9 gives 53.88% and Table 10 gives 44.55%. The leaderboard uses Table 9.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2510.16062"
+      "https://arxiv.org/abs/2510.16062",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/ec07904adc847a45f53dceb44078f8f0-Paper-Datasets_and_Benchmarks_Track.pdf"
     ],
     "added": "2026-12-10"
   },
@@ -119108,12 +119139,13 @@
       "dataset": "https://huggingface.co/datasets/opt1zer/EngDesign"
     },
     "access": "public",
-    "note": "Among the 10 published results in the Almanac, the highest overall score was 34.38%. That entry scored 20.51% on “Digital Hardware Design”. The highest value there was 47.22%.",
+    "note": "The authors report pass rates and partial credit separately. They evaluate two DeepSeek models only on text tasks. Tables 7 and 8 compare all twelve models on text tasks.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2509.16204"
+      "https://arxiv.org/abs/2509.16204",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/664f777548205fb6e0cbb0965e8d2e16-Paper-Datasets_and_Benchmarks_Track.pdf"
     ],
     "added": "2026-12-10"
   },
@@ -134572,6 +134604,37 @@
       "https://alignai.co/"
     ],
     "added": "2026-12-03"
+  },
+  {
+    "id": "flame-competency",
+    "name": "FLAME (Competency Evaluation)",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-exams",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 1,854 multiple-choice questions about machine learning and two areas of finance. The authors report accuracy by competency and by level of reasoning.",
+    "org": "Vector Institute and York University",
+    "released": "2026-05-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.18824",
+      "repo": "https://github.com/VectorInstitute/FLAME",
+      "dataset": "https://huggingface.co/datasets/vector-institute/FLAME"
+    },
+    "access": "public",
+    "note": "The results cover the fixed questions in the paper. Section 2 describes deterministic grading. Appendix F.2 also describes a grading model.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Accuracy by competency on a 0 to 1 scale",
+    "confidence": "likely",
+    "evidence": [
+      "https://arxiv.org/abs/2605.18824",
+      "https://github.com/VectorInstitute/FLAME",
+      "https://huggingface.co/datasets/vector-institute/FLAME",
+      "https://arxiv.org/html/2605.18824v1",
+      "https://raw.githubusercontent.com/VectorInstitute/FLAME/HEAD/README.md"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "flame-react-eval",
@@ -158986,6 +159049,35 @@
     "added": "2026-11-01"
   },
   {
+    "id": "hero-fcl",
+    "name": "HERO (Federated Continual Learning)",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Image classifiers learn new tasks on distributed devices. HERO measures how much the classifiers forget when the devices receive different examples in a different order.",
+    "org": "VinUniversity",
+    "released": "2026-06-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.08784",
+      "repo": "https://github.com/sail-research/hero-fcl-bench"
+    },
+    "access": "public",
+    "note": "The authors run ten methods on CIFAR-100 and TinyImageNet. They report accuracy for all clients and for the lowest-performing 10% of clients.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Final average accuracy, forgetting and client accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2607.08784",
+      "https://github.com/sail-research/hero-fcl-bench",
+      "https://arxiv.org/html/2607.08784v1",
+      "https://raw.githubusercontent.com/sail-research/hero-fcl-bench/HEAD/README.md"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "herobench",
     "name": "HeroBench",
     "category": "games-long-horizon",
@@ -178081,6 +178173,39 @@
     "added": "2026-11-19"
   },
   {
+    "id": "itto-tracking",
+    "name": "ITTO (Is This Tracker On?)",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models track a point through a video as objects move, disappear and return. The benchmark groups tracks by motion and by how often the point reappears.",
+    "org": "California Institute of Technology",
+    "released": "2025-10",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/18093dfe68516361d5b6239d33e045b1-Abstract-Datasets_and_Benchmarks_Track.html",
+      "site": "https://glab-caltech.github.io/ITTO/",
+      "repo": "https://github.com/ilonadem/itto",
+      "dataset": "https://huggingface.co/datasets/demalenk/itto-dataset"
+    },
+    "access": "public",
+    "note": "The authors measure location accuracy and whether the model knows when the point disappears. They report separate results for each group of tracks.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Average Jaccard, point accuracy and occlusion accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/18093dfe68516361d5b6239d33e045b1-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://glab-caltech.github.io/ITTO/",
+      "https://github.com/ilonadem/itto",
+      "https://huggingface.co/datasets/demalenk/itto-dataset",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/18093dfe68516361d5b6239d33e045b1-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://raw.githubusercontent.com/ilonadem/itto/HEAD/README.md"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "itzi-roleplay-local-robustness",
     "name": "Itzi Roleplay Benchmark: Local Robustness",
     "aliases": [
@@ -196964,6 +197089,39 @@
       "https://trade-bench.live/assets/live_trade_bench_arxiv.pdf"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "livevqa",
+    "name": "LIVEVQA",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer questions about recent images from news stories, videos and research papers. The test pairs 1,500 images with 3,000 open-ended questions.",
+    "org": "Huazhong University of Science and Technology, University of Washington, Zhejiang University and University of Illinois Chicago",
+    "released": "2025-04",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/6c7c9811d06b41b320b69abf37234f84-Abstract-Datasets_and_Benchmarks_Track.html",
+      "site": "https://livevqa.github.io/",
+      "repo": "https://github.com/fumingyang2004/LIVEVQA",
+      "dataset": "https://huggingface.co/datasets/ONE-Lab/LiveVQA-new"
+    },
+    "access": "public",
+    "note": "The authors group results by search method. Level 1 tests recognition. Level 2 requires reasoning across sources.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy by source and level",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/6c7c9811d06b41b320b69abf37234f84-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://livevqa.github.io/",
+      "https://github.com/fumingyang2004/LIVEVQA",
+      "https://huggingface.co/datasets/ONE-Lab/LiveVQA-new",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/6c7c9811d06b41b320b69abf37234f84-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://raw.githubusercontent.com/fumingyang2004/LIVEVQA/HEAD/README.md"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "liveworldbench",
@@ -225530,6 +225688,38 @@
     "added": "2026-11-29"
   },
   {
+    "id": "mint-temporal-graphs",
+    "name": "MiNT (Temporal Graphs)",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict network growth from the history of interactions between nodes. The authors compare models trained on individual networks with models that transfer to 20 unseen networks.",
+    "org": "Kiarash Shamsi and colleagues",
+    "released": "2025",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/c5548168cb7324f714365a971dfe76d1-Abstract-Datasets_and_Benchmarks_Track.html",
+      "repo": "https://github.com/ntgbaoo/ScalingTGNs",
+      "dataset": "https://zenodo.org/records/15364297"
+    },
+    "access": "public",
+    "note": "The transfer models train on 64 networks. The published table reports ROC AUC for each test network.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "ROC AUC by test network",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/c5548168cb7324f714365a971dfe76d1-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://github.com/benjaminnNgo/ScalingTGNs",
+      "https://zenodo.org/records/15364297",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/c5548168cb7324f714365a971dfe76d1-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://raw.githubusercontent.com/benjaminnNgo/ScalingTGNs/HEAD/README.md",
+      "https://github.com/ntgbaoo/ScalingTGNs"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "mintaka",
     "name": "Mintaka",
     "category": "multilingual",
@@ -234830,6 +235020,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "mocentric-bench",
+    "name": "MoCentric-Bench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "A model tracks the object that matches a motion description. The benchmark pairs a video with a static frame or a reversed video to test whether movement guides the prediction.",
+    "org": "Mennatullah Siam, Ro’ya Community",
+    "released": "2025-09-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2509.02807",
+      "site": "https://msiam.github.io/PixFoundationSeries/",
+      "repo": "https://github.com/MSiam/PixFoundation-2.0"
+    },
+    "access": "public",
+    "note": "The second paper version reports region similarity and contour accuracy separately for each motion probe.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Region similarity and contour accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2509.02807",
+      "https://msiam.github.io/PixFoundationSeries/",
+      "https://github.com/MSiam/PixFoundation-2.0",
+      "https://arxiv.org/html/2509.02807v2",
+      "https://raw.githubusercontent.com/MSiam/PixFoundation-2.0/HEAD/README.md"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "modality-maturity-index",
     "name": "Modality Maturity Index",
     "aliases": [
@@ -241265,6 +241486,40 @@
       "https://arxiv.org/abs/2512.06915"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "multi-factor-sequential-disentanglement",
+    "name": "MSD Benchmark",
+    "aliases": [
+      "Multi-Factor Sequential Disentanglement"
+    ],
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models separate changes in one feature of a sequence from changes in other features. The benchmark tests six models on video, audio and time series.",
+    "org": "Ben-Gurion University of the Negev",
+    "released": "2025-10",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/b8243eb624484691291c6f3e8c7bc634-Abstract-Datasets_and_Benchmarks_Track.html",
+      "repo": "https://github.com/azencot-group/MSD-Benchmark",
+      "dataset": "https://huggingface.co/collections/AmosHason/msd-benchmark-68ced7cd3742906799e9ebc4"
+    },
+    "access": "public",
+    "note": "Each metric covers only the datasets where it applies. The paper reports results by dataset and by metric.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Normalized scores by dataset and metric",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/b8243eb624484691291c6f3e8c7bc634-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://github.com/azencot-group/MSD-Benchmark",
+      "https://huggingface.co/collections/AmosHason/msd-benchmark-68ced7cd3742906799e9ebc4",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/b8243eb624484691291c6f3e8c7bc634-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://raw.githubusercontent.com/azencot-group/MSD-Benchmark/HEAD/README.md"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "multi-factual-anthropic",
@@ -251167,6 +251422,36 @@
     ],
     "added": "2026-12-10",
     "metric": "Soft grounded reasonableness"
+  },
+  {
+    "id": "nora-relational",
+    "name": "NoRA (Relational Reasoning)",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "school",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models infer all family relationships that hold between two people in a story. The test varies ambiguity and the number of reasoning steps.",
+    "org": "Cardiff University and University of Milano-Bicocca",
+    "released": "2025-10",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/167856a2bb094d44872c4a992bad49d0-Abstract-Datasets_and_Benchmarks_Track.html",
+      "repo": "https://github.com/erg0dic/whennopathsleadtorome",
+      "dataset": "https://huggingface.co/datasets/axd353/When-No-Paths-Lead-to-Rome"
+    },
+    "access": "public",
+    "note": "The original NoRA test separates training with ambiguity from training without it. Exact match requires the full set of correct relations.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Exact match and weighted F1 by test split",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/167856a2bb094d44872c4a992bad49d0-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://github.com/erg0dic/whennopathsleadtorome",
+      "https://huggingface.co/datasets/axd353/When-No-Paths-Lead-to-Rome",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/167856a2bb094d44872c4a992bad49d0-Paper-Datasets_and_Benchmarks_Track.pdf"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "norbench",
@@ -263835,6 +264120,41 @@
       "https://arxiv.org/abs/2610.20693"
     ],
     "added": "2026-11-24"
+  },
+  {
+    "id": "orbit-recommendation",
+    "name": "ORBIT (Recommendation)",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Recommendation systems predict the next item in a sequence. Five public datasets cover products and movies. A separate hidden test asks systems to rank web pages.",
+    "org": "Carnegie Mellon University and Meta",
+    "released": "2025-10",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/e1a6951efe00913c584b48e668bc2215-Abstract-Datasets_and_Benchmarks_Track.html",
+      "site": "https://www.open-reco-bench.ai/",
+      "repo": "https://github.com/cxcscmu/RecSys-Benchmark",
+      "leaderboard": "https://www.open-reco-bench.ai/leaderboard"
+    },
+    "access": "public+private-holdout",
+    "note": "The public tasks permit training on each dataset. The hidden ClueWeb-Reco test measures zero-shot ranking.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Recall and normalized discounted cumulative gain by cutoff",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/e1a6951efe00913c584b48e668bc2215-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://www.open-reco-bench.ai/",
+      "https://github.com/cxcscmu/RecSys-Benchmark",
+      "https://www.open-reco-bench.ai/leaderboard",
+      "https://www.open-reco-bench.ai/leaderboard/public-leaderboard",
+      "https://www.open-reco-bench.ai/leaderboard/clueweb-reco-leaderboard",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/e1a6951efe00913c584b48e668bc2215-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://www.open-reco-bench.ai/evaluation"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "orca-arabic",
@@ -299147,6 +299467,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "rig-bench",
+    "name": "RIG-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models infer a visual rule and generate the image that completes a pattern or answers a question. The test contains 2,000 items across eleven subtasks.",
+    "org": "University of Illinois Urbana-Champaign and New York University",
+    "released": "2026-09-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.02864",
+      "dataset": "https://huggingface.co/datasets/Abbyyyt/RIG-Bench"
+    },
+    "access": "public",
+    "note": "The common rubric covers nine subtasks for all generators. Image generators can also attempt two concept tasks.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Common rubric score out of 100",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2609.02864",
+      "https://huggingface.co/datasets/Abbyyyt/RIG-Bench",
+      "https://arxiv.org/html/2609.02864v1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "right-answer-wrong-reason-ml-judgment-calls",
     "name": "Right Answer, Wrong Reason: ML Judgment Calls",
     "aliases": [
@@ -304971,30 +305319,47 @@
     "name": "RTEB",
     "aliases": [
       "Retrieval Embedding Benchmark",
-      "MTEB Retrieval (RTEB)"
+      "MTEB Retrieval (RTEB)",
+      "RTEB(beta)",
+      "RTEB(v1)",
+      "RTEB Multilingual"
     ],
     "category": "other",
     "subcategory": "other-misc",
     "level": "university",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "Embedding models retrieve documents on open and private datasets across 20 languages and domains such as law, healthcare, code and finance. Scored by NDCG@10.",
+    "description": "Embedding models retrieve documents and code across 18 languages. Topics include law, health care and finance. RTEB measures retrieval quality with nDCG@10 on 21 public tasks and 13 private tasks.",
     "org": "MTEB community and Hugging Face (with MongoDB)",
-    "released": "2025-10",
+    "released": "2025-10-01",
     "links": {
       "paper": "https://huggingface.co/blog/rteb",
       "repo": "https://github.com/embeddings-benchmark/mteb",
       "leaderboard": "https://huggingface.co/spaces/mteb/leaderboard"
     },
     "access": "public+private-holdout",
-    "note": "MTEB maintainers run the private sets and publish only statistics and samples, so a drop from open to private scores flags overfitting. Shown as the Retrieval section of the MTEB board.",
+    "note": "MTEB renamed RTEB(beta) to RTEB(v1) on December 16, 2026. The 34 tasks stayed the same. The five beta entries completed every task. MTEB calculates the mean and Borda rank from public tasks only.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://huggingface.co/blog/rteb"
+      "https://huggingface.co/blog/rteb",
+      "https://github.com/embeddings-benchmark/mteb/pull/6283",
+      "https://github.com/embeddings-benchmark/mteb/blob/b872107f8cd4c30e982173dcb45fa8f412d353ac/mteb/benchmarks/benchmarks/rteb_benchmarks.py",
+      "https://github.com/embeddings-benchmark/mteb/blob/b872107f8cd4c30e982173dcb45fa8f412d353ac/mteb/benchmarks/benchmark.py#L737-L759",
+      "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/RTEB%28v1%29/scores",
+      "https://mteb-leaderboard-backend.hf.space/v1/benchmarks"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "version": "v1",
+    "changes": [
+      {
+        "date": "2026-01-14",
+        "kind": "policy",
+        "text": "MTEB announced that it had temporarily removed the private score column from the leaderboard.",
+        "url": "https://github.com/embeddings-benchmark/mteb/issues/3934"
+      }
+    ]
   },
   {
     "id": "rtl-opt",
@@ -321433,6 +321798,37 @@
     "added": "2026-11-01"
   },
   {
+    "id": "situat3dchange",
+    "name": "Situat3DChange",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models compare two views of a room and explain what changed. They also answer questions about object positions and give instructions to rearrange the room.",
+    "org": "Karlsruhe Institute of Technology, Hunan University and ETH Zurich",
+    "released": "2025",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/832eca9904003740d25abef22b07abdb-Abstract-Datasets_and_Benchmarks_Track.html",
+      "repo": "https://github.com/RuipingL/Situat3DChange",
+      "dataset": "https://huggingface.co/datasets/lrp123/Situat3DChange"
+    },
+    "access": "public",
+    "note": "The authors use the 3RScan validation split for held-out evaluation. They score distance questions separately from questions that a GPT model grades.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Task-specific text similarity and question scores",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/832eca9904003740d25abef22b07abdb-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://github.com/RuipingL/Situat3DChange",
+      "https://huggingface.co/datasets/lrp123/Situat3DChange",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/832eca9904003740d25abef22b07abdb-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "https://raw.githubusercontent.com/RuipingL/Situat3DChange/HEAD/README.md"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "situational-awareness-dataset-sad",
     "name": "Situational Awareness Dataset (SAD)",
     "aliases": [
@@ -332746,7 +333142,7 @@
     "level": "expert",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "Language and reasoning models solve 14,552 spatiotemporal reasoning challenges across 26 sensor-driven tasks covering state estimation, geometric reasoning, and world-knowledge navigation. Scored by accuracy.",
+    "description": "Models answer 14,552 questions across 26 tasks using sensor data. The tasks cover state estimation, geometric reasoning and navigation. Each task measures prediction error.",
     "org": "Pengrui Quan et al.",
     "released": "2025-05",
     "links": {
@@ -332763,7 +333159,8 @@
       "https://neurips.cc/virtual/2025/poster/121374",
       "https://arxiv.org/abs/2505.11618",
       "https://github.com/nesl/stark_benchmark",
-      "https://huggingface.co/datasets/prquan/STARK_1k"
+      "https://huggingface.co/datasets/prquan/STARK_1k",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/5ebcbc5e7470ff60057600fe43f73b4c-Paper-Datasets_and_Benchmarks_Track.pdf"
     ],
     "added": "2026-12-10",
     "metric": "Prediction error by task"
@@ -383399,6 +383796,38 @@
       "https://arxiv.org/abs/1612.00837",
       "https://visualqa.org"
     ]
+  },
+  {
+    "id": "vqs-4k",
+    "name": "VQS-4K",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "A model receives an image and mask of a target from outside the video. It must mark the target in every frame where the target appears.",
+    "org": "University of North Texas",
+    "released": "2026-03-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.08898",
+      "repo": "https://github.com/VAIL-Fan/VQS",
+      "dataset": "https://huggingface.co/datasets/bf0820/VQS-4K"
+    },
+    "access": "public",
+    "note": "The test uses 822 videos. The authors report scores across all test videos and separately for small, medium and large objects.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Spatiotemporal and temporal overlap",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2603.08898",
+      "https://github.com/VAIL-Fan/VQS",
+      "https://huggingface.co/datasets/bf0820/VQS-4K",
+      "https://arxiv.org/html/2603.08898v3",
+      "https://raw.githubusercontent.com/VAIL-Fan/VQS/HEAD/README.md",
+      "https://raw.githubusercontent.com/VAIL-Fan/VQS/HEAD/eval/METRICS.md"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "vrbench",
