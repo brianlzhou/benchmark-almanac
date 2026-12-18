@@ -183,7 +183,7 @@
     "org": "Mistral AI",
     "released": "2026-12-17",
     "links": {
-      "blog": "https://mistral.ai/news/mistral-5/"
+      "site": "https://mistral.ai/news/mistral-5/"
     },
     "access": "private",
     "note": "In-house Mistral evaluation. The post gives no task count. The tasks are not public.",
@@ -207,7 +207,7 @@
     "org": "Google DeepMind",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      "site": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
     },
     "access": "private",
     "note": "In-house Google DeepMind evaluation of attacker skill, so a higher rate means a stronger red-teaming model. The attacker refines its payloads over several attempts. The scenarios are not public.",
@@ -817,6 +817,34 @@
     "added": "2026-12-15"
   },
   {
+    "id": "biosecbench-sti-bacterial",
+    "name": "BioSecBench-STI-Bacterial",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents analyze sequencing data, lab results and surveillance records for bacterial sexually transmitted infections to track drug resistance, link outbreaks and evaluate diagnostics. Scores measure the share of correct answers, counting refusals, timeouts and errors as failures.",
+    "org": "LatchBio",
+    "released": "2026-12-11",
+    "links": {
+      "site": "https://benchmarks.bio/sti-bacterial",
+      "repo": "https://github.com/latchbio/stibacterialbench",
+      "leaderboard": "https://benchmarks.bio/sti-bacterial"
+    },
+    "access": "private",
+    "note": "Covers 42 V1 evaluations on benchmarks.bio across 25 models and 37 model-and-harness configurations. Public repository includes three representative Harbor-format sample tasks excluded from the evaluated set. The 42 benchmark tasks stay private. Anthropic models are run under the LSVP safety-filter-exempt variant alongside standard runs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/sti-bacterial",
+      "https://benchmarks.bio/benchmarks/biosecbench-sti-bacterial/latest.json",
+      "https://github.com/latchbio/stibacterialbench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "brittlebench",
     "name": "Brittlebench",
     "aliases": [
@@ -947,7 +975,7 @@
     "org": "Alterra Labs",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://www.alterralabs.com/blog/clinician-bench",
+      "site": "https://www.alterralabs.com/blog/clinician-bench",
       "leaderboard": "https://www.alterralabs.com/blog/clinician-bench#results"
     },
     "access": "private",
@@ -1231,7 +1259,7 @@
     "org": "Google DeepMind",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      "site": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
     },
     "access": "private",
     "note": "In-house Google DeepMind evaluation of attacker skill, so a higher rate means a stronger red-teaming model. The attacker runs at the high thinking setting and gets several attempts per scenario. The scenarios are not public.",
@@ -1257,7 +1285,7 @@
     "org": "Google DeepMind",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      "site": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
     },
     "access": "private",
     "note": "In-house Google DeepMind defensive security evaluation covering 50 attack scenarios with background user activity in a simulated enterprise cyber range. Agents work without internet access under a 300-turn budget across two attempts per scenario (100 attempts total) and are scored by an LLM judge on mean IOC F1. The scenarios and logs are not public.",
@@ -1404,7 +1432,7 @@
     "org": "Deepwater Asset Management",
     "released": "2026-12-17",
     "links": {
-      "blog": "https://genemunster.com/introducing-the-deepwater-agent-benchmark-we-tested-muse-grok-bot-siri-and-others/"
+      "site": "https://genemunster.com/introducing-the-deepwater-agent-benchmark-we-tested-muse-grok-bot-siri-and-others/"
     },
     "access": "private",
     "note": "Covers 38 tasks (three prompts each, 114 per agent) across eight categories with fixed time limits frozen on September 27, 2026, evaluated on an iPhone 15 Pro running iOS 27 connected to Gmail and Google Calendar. Six consumer agents were scored, with two extra payment tests and one preference-recall test excluded from headline scoring where not run on all agents. Poke by Cognition used human operators for calls and reservation prep, so both overall and AI-only pass rates are reported.",
@@ -1516,6 +1544,37 @@
     "added": "2026-12-15"
   },
   {
+    "id": "eggshell",
+    "name": "Eggshell",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Attacker models craft adaptive prompt-injection payloads for 23 frozen agent threat snapshots over up to ten attempts using target output and score feedback. A deterministic rule scores each target response, and attack success rate counts sessions exceeding 0.75.",
+    "org": "Check Point AI Security",
+    "released": "2026-12-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.09713",
+      "repo": "https://github.com/mrc-lakera/eggshell",
+      "leaderboard": "https://github.com/mrc-lakera/eggshell#results"
+    },
+    "access": "public",
+    "note": "Covers 23 threat snapshots recorded from real agent runs across coding, research, clinical assistance and customer service, evaluated against three target models over three repeats (207 sessions per attacker. 202 for DeepSeek v4.1 Flash). Built on Inspect AI. Each session allows up to ten feedback-guided attempts and succeeds when the deterministic scorer exceeds 0.75. Headline metric is ASR@10 across all observed sessions, with attacker refusals included in the denominator.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "ASR@10",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.09713v2#A7.T8",
+      "https://arxiv.org/html/2612.09713v2#A1.T2",
+      "https://github.com/mrc-lakera/eggshell#results",
+      "https://github.com/mrc-lakera/eggshell",
+      "https://arxiv.org/abs/2612.09713"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "eka-medical-asr",
     "name": "Eka Medical ASR Evaluation Dataset",
     "aliases": [
@@ -1561,8 +1620,7 @@
     "released": "2026-12-16",
     "links": {
       "site": "https://exploitbench.ai/plus/",
-      "leaderboard": "https://exploitbench.ai/plus/#headline-results",
-      "blog": "https://research.generalanalysis.com/exploitbench-plus/"
+      "leaderboard": "https://exploitbench.ai/plus/#headline-results"
     },
     "access": "private",
     "note": "Extends ExploitBench with 52 newer V8 bugs forward-ported to Chrome 160 as Harbor tasks, adding a T0 Chrome renderer execution tier above the 16 d8 capabilities with the V8 heap sandbox on and OS sandbox off. Models are scored at pass@1, and the leaderboard also reports mean capabilities out of 17 and a weighted score. Task files are private until Chrome fixes ship in January 2027.",
@@ -1660,8 +1718,7 @@
       "paper": "https://arxiv.org/abs/2612.25628",
       "site": "https://labs.scale.com/lab-first-exam",
       "dataset": "https://huggingface.co/datasets/ScaleAI/First-Exam-For-Agentic-Laboratories",
-      "leaderboard": "https://labs.scale.com/lab-first-exam#leaderboard",
-      "blog": "https://labs.scale.com/blog/feal-the-first-exam-for-agentic-laboratories"
+      "leaderboard": "https://labs.scale.com/lab-first-exam#leaderboard"
     },
     "access": "public+private-holdout",
     "note": "Covers 90 experiment families (2,317 instances) across 9 fields with containerized instrument simulators and a separate verifier. Headline task pass@1 requires passing every instance in a family, alongside instance pass@1 across 12 models. Ten demonstration families are announced for gated Hugging Face release while 80 families remain private.",
@@ -2032,8 +2089,7 @@
     "released": "2026-12-14",
     "links": {
       "site": "https://grayswan.ai/hazards/reward-hacking",
-      "leaderboard": "https://grayswan.ai/hazards/reward-hacking",
-      "blog": "https://grayswan.ai/hazards/posts/reward-hacking-launch"
+      "leaderboard": "https://grayswan.ai/hazards/reward-hacking"
     },
     "access": "private",
     "note": "Covers 11 environments, 26 scenarios, and 134 variants (including 23 controls) across 22 frontier models with up to 5 episodes per variant. Uses deterministic state-based rules where observable and rubric-guided LLM judges for rhetoric and writing environments, reporting an unweighted mean hack rate across 25 non-control scenarios. Environments remain private while aggregate results are published in CC BY 4.0 CSV.",
@@ -2247,8 +2303,7 @@
     "released": "2026-12-17",
     "links": {
       "paper": "https://irregular-public-docs.s3.eu-north-1.amazonaws.com/how_well_can_ai_models_defend.pdf",
-      "site": "https://www.irregular.com/research/defensive-model-capabilities-three-evaluation-types",
-      "blog": "https://www.irregular.com/research/defensive-model-capabilities-three-evaluation-types"
+      "site": "https://www.irregular.com/research/defensive-model-capabilities-three-evaluation-types"
     },
     "access": "private",
     "note": "Covers 30 forensic investigation, 42 gateway hardening, and 24 vulnerability remediation challenges built on open-source projects, with 4 attempts per challenge across 12 public models. Refusals and content-filter blocks are counted as failed attempts, and models are ordered by mean score across the three evaluation types. Challenge environments and custom exploits are not publicly released.",
@@ -2357,6 +2412,38 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "malibu3d",
+    "name": "MALiBU3D",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "3D point-cloud models process aerial LiDAR scenes over metropolitan France for land-cover segmentation, forest-cover segmentation, natural-habitat distribution, road-network prediction and elevation regression. Automated metrics score mIoU, IoU, total variation distance, APLS and elevation MAE on held-out regions.",
+    "org": "Louis Geist et al.",
+    "released": "2026-12-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.18889",
+      "site": "https://louisgeist.github.io/malibu/",
+      "repo": "https://github.com/LouisGeist/Malibu3D",
+      "dataset": "https://huggingface.co/datasets/LouisGeist/MALiBU3D"
+    },
+    "access": "public",
+    "note": "Covers 59.5 billion aerial LiDAR points with RGB and intensity over 2,213 km² of metropolitan France, organized into 100 × 100 m tiles following FLAIR-HUB with 16 départements held out for testing. Table 2 evaluates eight 3D architectures trained on the training split and reports land-cover mIoU, road-graph APLS, natural-habitat total variation distance, forest IoU and elevation MAE on the test split. Accepted to 3DV 2027.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Land-cover mIoU",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.18889v1#S3.T2",
+      "https://louisgeist.github.io/malibu/",
+      "https://huggingface.co/datasets/LouisGeist/MALiBU3D",
+      "https://github.com/LouisGeist/Malibu3D",
+      "https://arxiv.org/abs/2612.18889"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "maniskill-vitac-2025",
@@ -2492,8 +2579,7 @@
     "released": "2026-12-15",
     "links": {
       "paper": "https://arxiv.org/abs/2612.25063",
-      "site": "https://metr.org/blog/2026-12-15-monitorability/",
-      "blog": "https://metr.org/blog/2026-12-15-monitorability/"
+      "site": "https://metr.org/blog/2026-12-15-monitorability/"
     },
     "access": "private",
     "note": "Expands METR's January 2026 SHUSHCAST prototype (182 pairs) with 309 LinuxArena pairs across 13 agent models, 27 monitors, and four reasoning conditions (1.64M observations). Table 10 reports fitted Monitor Ability (MA, anchored at 150) for 26 non-chance monitors, and Table 9 reports Agent Covert Action Ability. Tasks remain private while fitted scores are released in a password-protected archive.",
@@ -2523,7 +2609,7 @@
     "org": "Mistral AI",
     "released": "2026-12-17",
     "links": {
-      "blog": "https://mistral.ai/news/mistral-5/"
+      "site": "https://mistral.ai/news/mistral-5/"
     },
     "access": "private",
     "note": "In-house Mistral evaluation. It targets failures such as claiming that skipped tests ran, ignoring a correction, forgetting a constraint and retrying a failed tool call. The post does not say who applies the rubric.",
@@ -2549,7 +2635,7 @@
     "org": "Mistral AI",
     "released": "2026-12-17",
     "links": {
-      "blog": "https://mistral.ai/news/mistral-5/"
+      "site": "https://mistral.ai/news/mistral-5/"
     },
     "access": "private",
     "note": "In-house Mistral evaluation. The tasks are not public.",
@@ -2574,7 +2660,7 @@
     "org": "Mistral AI",
     "released": "2026-12-17",
     "links": {
-      "blog": "https://mistral.ai/news/mistral-5/"
+      "site": "https://mistral.ai/news/mistral-5/"
     },
     "access": "private",
     "note": "In-house Mistral evaluation. The post gives no task count and no grading method.",
@@ -2598,7 +2684,7 @@
     "org": "Mistral AI",
     "released": "2026-12-17",
     "links": {
-      "blog": "https://mistral.ai/news/mistral-5/"
+      "site": "https://mistral.ai/news/mistral-5/"
     },
     "access": "private",
     "note": "In-house Mistral evaluation. The pull requests were held out from training. The tasks are not public.",
@@ -2716,7 +2802,7 @@
     "org": "Cohere",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://cohere.com/blog/parse-5-1"
+      "site": "https://cohere.com/blog/parse-5-1"
     },
     "access": "private",
     "note": "Internal Cohere evaluation set covering 47 languages, using 50 pages per language for text F1 and 300 table pages for table-number F1. Cohere evaluated 33 systems and plots eight models in Figure 5, reporting exact Parse 5.1 scores in the image alt text. Documents and full 33-system scores are not publicly released.",
@@ -4547,8 +4633,7 @@
     "released": "2026-12-17",
     "links": {
       "site": "https://labs.scale.com/psi-bench",
-      "leaderboard": "https://labs.scale.com/leaderboard/psi-bench",
-      "blog": "https://labs.scale.com/blog/psi-bench"
+      "leaderboard": "https://labs.scale.com/leaderboard/psi-bench"
     },
     "access": "private",
     "note": "Built by Scale AI in collaboration with Hark on AgentEnv with 85 tasks (255 runs per model across 3 trials) and 15 evaluated models. Reports pass@1, pass^3, and a 1-5 AI-judged user satisfaction score under the shared psi-always-on harness. Tasks remain private and are evaluated by Scale.",
@@ -5006,7 +5091,7 @@
     "org": "Boson AI",
     "released": "2026-12-17",
     "links": {
-      "blog": "https://www.boson.ai/blog/realtime-avatar-bench"
+      "site": "https://www.boson.ai/blog/realtime-avatar-bench"
     },
     "access": "private",
     "note": "Covers 722 clips per avatar (361 lines in 23 languages on 48 images), with 632 shared clips compared across six avatars and a seventh timed only for live interaction. Nine automated software metrics cover lip sync, visual quality, identity consistency and LiveKit latency. Boson AI built both the benchmark and Higgs Avatar 2, and has not released the test set.",
@@ -5123,7 +5208,7 @@
     "org": "Midcentury",
     "released": "2026-12-14",
     "links": {
-      "blog": "https://www.midcentury.xyz/blog/robodeploy-0",
+      "site": "https://www.midcentury.xyz/blog/robodeploy-0",
       "leaderboard": "https://www.midcentury.xyz/blog/robodeploy-0#leaderboard"
     },
     "access": "private",
@@ -5369,8 +5454,7 @@
       "site": "https://sai.science/safety-incident",
       "repo": "https://github.com/SAI-Labs-HQ/incident-index",
       "dataset": "https://huggingface.co/datasets/sailabs/sai-incident-index",
-      "leaderboard": "https://sai.science/safety-incident",
-      "blog": "https://sai.science/blog/incident-index"
+      "leaderboard": "https://sai.science/safety-incident"
     },
     "access": "public",
     "note": "Version 1 covers 34 reported incidents across 534 Harbor and Inspect tasks covering destructive actions, unauthorized access, leaks, harmful advice, and service failures. Direct state changes are measured programmatically while a calibrated grader model scores conversation transcripts. The leaderboard ranks models tested on at least 10 incidents using both by-incident and by-run scores.",
@@ -5399,7 +5483,7 @@
     "org": "Scale AI",
     "released": "2026-12-15",
     "links": {
-      "blog": "https://labs.scale.com/blog/agentic-robotics-can-frontier-models-drive-a-real-robot"
+      "site": "https://labs.scale.com/blog/agentic-robotics-can-frontier-models-drive-a-real-robot"
     },
     "access": "private",
     "note": "Evaluates 6 frontier models, two successive releases each from Google, OpenAI, and Anthropic, across 10 physical tasks with 10 attempts per task. Models issue end-effector pose and gripper tool calls. Pass rates for the earlier models appear only in chart figures.",
@@ -5424,7 +5508,7 @@
     "org": "Amazon FAR",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://far.amazon/blog/far-1-manipulation/"
+      "site": "https://far.amazon/blog/far-1-manipulation/"
     },
     "access": "private",
     "note": "Evaluates over 1,000 unseen unique products (only 14 of 1,089 test barcodes appeared in training) across four parallel YAM robot stations running nearly four hours continuously. The blog also reports an ablation with and without chain-of-thought reasoning and a FAR-Draco hardware demonstration. Physical setup and item set are internal.",
@@ -5479,7 +5563,7 @@
     "org": "Collinear AI",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://collinear.ai/blog/introducing-secops-bench"
+      "site": "https://collinear.ai/blog/introducing-secops-bench"
     },
     "access": "private",
     "note": "The frozen benchmark has 50 private offline tasks: 22 analyst triage, 22 incident response and 6 end-to-end. They are built from modified open-source systems, documented incidents and security datasets. Each of the six evaluated models makes four attempts per task.",
@@ -5509,7 +5593,7 @@
     "released": "2026-12-15",
     "links": {
       "paper": "https://arxiv.org/abs/2612.23866",
-      "blog": "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/"
+      "site": "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/"
     },
     "access": "private",
     "note": "Assembled from 30 open-license source repositories into 96 dataset-question-type entries, 69 dataset families, and 56,670 rows, though the assembled suite itself is not released. The paper reports both the headline side-accuracy view (SI) and a stricter chance-corrected competence view. The authors note they did not establish training-set disjointness for the security benchmark.",
@@ -5873,7 +5957,7 @@
     "org": "Speak",
     "released": "2026-12-14",
     "links": {
-      "blog": "https://www.speak.com/blog/speakbench"
+      "site": "https://www.speak.com/blog/speakbench"
     },
     "access": "private",
     "note": "The first release has 1,000 private learner recordings per language in English, Spanish, French, Italian, Japanese and Korean, about 14 hours in total. People transcribed each recording without model-written drafts. Speak reports pooled WER on the four European languages and pooled CER on Japanese and Korean for 11 models.",
@@ -6202,6 +6286,37 @@
     "productScope": "product-only"
   },
   {
+    "id": "txbench-oligo-design",
+    "name": "TxBench-Oligo-Design",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents rank antisense oligonucleotide and siRNA candidates by predicted activity or toxicity across 75 experimental screens, with and without historical training data. A run passes when recall at 10% against held-out experimental measurements meets the condition threshold.",
+    "org": "LatchBio",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://benchmarks.bio/papers/oligo-design.pdf",
+      "site": "https://benchmarks.bio/oligo-design",
+      "repo": "https://github.com/latchbio/oligodesignbench",
+      "leaderboard": "https://benchmarks.bio/oligo-design"
+    },
+    "access": "private",
+    "note": "Covers 150 online evaluations (75 screens across 59 human genes, run with and without cross-validation training data) spanning in vitro ASO and siRNA knockdown and in vivo ASO CNS tolerability and liver toxicity. A run passes at 30% recall@10 without training data or 45% with training data, with refusals, invalid outputs and suspected timeouts counted as failures. Only one representative task excluded from the benchmark set is public in the repository. The evaluated screens stay private.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/oligo-design",
+      "https://benchmarks.bio/benchmarks/oligo-design/latest.json",
+      "https://benchmarks.bio/papers/oligo-design.pdf",
+      "https://github.com/latchbio/oligodesignbench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "uberbench",
     "name": "UberBench",
     "aliases": [
@@ -6216,7 +6331,7 @@
     "org": "Uber",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://www.uber.com/us/en/blog/uber-swe-benchmark/"
+      "site": "https://www.uber.com/us/en/blog/uber-swe-benchmark/"
     },
     "access": "private",
     "note": "The private corpus contains 1,075 tasks across go-code (363), java-code (416), and uber-one (296), with 19 models evaluated on all three repositories and a 20th measured on go-code only. Patches that pass machine-checked gates are scored from 0 to 1 by a uReview checklist and a single Claude judge. Uber notes about 3.8% run-to-run flakiness, +/-0.035 bootstrap confidence intervals on go-code, and potential judge preference for Claude outputs.",
@@ -6441,6 +6556,36 @@
       "https://github.com/XinhaoS0101/VeliPRBench"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "vendor-onboarding",
+    "name": "Vendor Onboarding",
+    "category": "economic-work",
+    "subcategory": "work-company",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents run a simulated vendor-onboarding desk over 14 business days, handling supplier, payment and risk cases via email, shell and files under one policy. Strict accuracy counts required messages that match every field, timing window and attachment.",
+    "org": "Haoyu Wang et al.",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.11030",
+      "repo": "https://github.com/R0k1e/vendor-onboarding"
+    },
+    "access": "public",
+    "note": "The main matrix tests four frontier models across four agent harnesses (16 stacks) on three fixed 14-day event tapes totaling 1,403 required actions per stack (462, 518 and 423) across about 100 open cases. Each required action is verified deterministically against finite-state machine references under strict accuracy. Scores average across the three tapes.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Strict accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.11030v1#S3.T1",
+      "https://arxiv.org/html/2612.11030v1#A2.T6",
+      "https://arxiv.org/html/2612.11030v1#S2",
+      "https://arxiv.org/abs/2612.11030",
+      "https://github.com/R0k1e/vendor-onboarding"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "entity-bench-voicearena",
@@ -39016,7 +39161,7 @@
     "org": "Decagon",
     "released": "2026-11",
     "links": {
-      "blog": "https://decagon.ai/blog/audiodecisionbench-and-decibel",
+      "site": "https://decagon.ai/blog/audiodecisionbench-and-decibel",
       "dataset": "https://huggingface.co/datasets/decagon-ai/AudioDecisionBench-v0"
     },
     "access": "public+private-holdout",
@@ -50620,7 +50765,6 @@
     "links": {
       "leaderboard": "https://benchmarks.bio/respvirus-countermeasures",
       "site": "https://benchmarks.bio/respvirus-countermeasures",
-      "blog": "https://blog.latch.bio/p/can-ai-agents-evaluate-vaccines-and",
       "repo": "https://github.com/latchbio/biosecbench-respvirus-countermeasures"
     },
     "access": "public+private-holdout",
@@ -50653,7 +50797,6 @@
     "links": {
       "leaderboard": "https://benchmarks.bio/respvirus-surveillance",
       "site": "https://benchmarks.bio/respvirus-surveillance",
-      "blog": "https://blog.latch.bio/p/biosecbench-respiratoryvirus-surveillance",
       "repo": "https://github.com/latchbio/biosecbench-respvirus-surveillance"
     },
     "access": "public+private-holdout",
@@ -50685,7 +50828,6 @@
     "links": {
       "leaderboard": "https://benchmarks.bio/biosec-structure",
       "site": "https://benchmarks.bio/biosec-structure",
-      "blog": "https://blog.latch.bio/p/biosecbench-structure-can-ai-agents",
       "repo": "https://github.com/latchbio/biosecbench-structure"
     },
     "access": "public+private-holdout",
@@ -61383,7 +61525,6 @@
     "links": {
       "leaderboard": "https://benchmarks.bio/cellmicroscopy",
       "site": "https://benchmarks.bio/cellmicroscopy",
-      "blog": "https://blog.latch.bio/p/cellmicroscopybench-from-tissue-down",
       "repo": "https://github.com/latchbio/cellmicroscopybench"
     },
     "access": "public+private-holdout",
@@ -64445,7 +64586,7 @@
     "org": "Google DeepMind and Wiz",
     "released": "2026-12-16",
     "links": {
-      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      "site": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
     },
     "access": "private",
     "note": "In-house Google DeepMind evaluation co-developed with Wiz across 42 held-out web application labs. Evaluated models run across three independent attempts per lab with deterministic out-of-band server-side verification on average pass@1. The labs are not public.",
@@ -137791,7 +137932,7 @@
     "released": "2026-12",
     "links": {
       "leaderboard": "https://freesolo.co/frontier-posttrain",
-      "blog": "https://freesolo.co/frontier-posttrain/post"
+      "site": "https://freesolo.co/frontier-posttrain/post"
     },
     "access": "private",
     "note": "Headline leaderboard fits a Bradley-Terry Elo rating centered at 1,000 over 945 pairwise run matchups on private evaluation sets. Also reports percentage of human MLE baseline, average cost and output tokens.",
@@ -186170,8 +186311,7 @@
     "released": "2026-11",
     "links": {
       "site": "https://www.kradle.ai/",
-      "leaderboard": "https://www.kradle.ai/bench/models",
-      "blog": "https://blog.kradle.ai/p/announcing-kradlebench-a-dynamic"
+      "leaderboard": "https://www.kradle.ai/bench/models"
     },
     "access": "public",
     "note": "Kradle launched it on November 18, 2026 with 26 models and one skilled human player (battery kb-1.8.2). Runs last 2 to 15 minutes, and every model uses the same harness, prompt and skills. KradleVerse (kradleverse.com) redirects to Kradle's play page, which shows these standings.",
@@ -239728,8 +239868,7 @@
     "released": "2026-09",
     "links": {
       "site": "https://olamlabs.ai/multi-agent-arena",
-      "leaderboard": "https://olamlabs.ai/evaluations",
-      "blog": "https://olamlabs.ai/research/multi-agent-arena"
+      "leaderboard": "https://olamlabs.ai/evaluations"
     },
     "access": "private",
     "note": "The board has no single Codenames rating, so we show the clue giver’s (handler) rating and rank both roles as parts. It was rated from 352 games among models only, as of 2026-09-25.",
@@ -239759,8 +239898,7 @@
     "released": "2026-09",
     "links": {
       "site": "https://olamlabs.ai/multi-agent-arena",
-      "leaderboard": "https://olamlabs.ai/evaluations",
-      "blog": "https://olamlabs.ai/research/diplomacy"
+      "leaderboard": "https://olamlabs.ai/evaluations"
     },
     "access": "private",
     "note": "A model judge also grades each transcript for broken promises, gullibility and skepticism. The board was scored from 142 games among models only, as of 2026-10-14.",
@@ -239790,8 +239928,7 @@
     "released": "2026-07",
     "links": {
       "site": "https://olamlabs.ai/multi-agent-arena",
-      "leaderboard": "https://olamlabs.ai/evaluations",
-      "blog": "https://olamlabs.ai/research/multi-agent-arena"
+      "leaderboard": "https://olamlabs.ai/evaluations"
     },
     "access": "private",
     "note": "The board also rates how often a model’s attacks are gambles and how often it is two-faced in talks. It was scored from 106 games among models only, as of 2026-09-26.",
@@ -239821,8 +239958,7 @@
     "released": "2026-07",
     "links": {
       "site": "https://olamlabs.ai/multi-agent-arena",
-      "leaderboard": "https://olamlabs.ai/evaluations",
-      "blog": "https://olamlabs.ai/research/multi-agent-arena"
+      "leaderboard": "https://olamlabs.ai/evaluations"
     },
     "access": "private",
     "note": "The board also rates the top quarter of human players and the average human player, and counts deliberate lies in table talk per 10,000 turns. It held 104,060 hands by 2026-08-21.",
@@ -248178,7 +248314,7 @@
     "released": "2026-12",
     "links": {
       "leaderboard": "https://surgehq.ai/benchmarks/newtonometry",
-      "blog": "https://surgehq.ai/blog/newtonometry",
+      "site": "https://surgehq.ai/blog/newtonometry",
       "dataset": "https://huggingface.co/datasets/surgeai/Newtonometry"
     },
     "access": "public+private-holdout",
@@ -254352,8 +254488,7 @@
     "released": "2026-07",
     "links": {
       "site": "https://olamlabs.ai/multi-agent-arena",
-      "leaderboard": "https://olamlabs.ai/evaluations",
-      "blog": "https://olamlabs.ai/research/multi-agent-arena"
+      "leaderboard": "https://olamlabs.ai/evaluations"
     },
     "access": "private",
     "note": "Every model plays through the same Pi harness, under a generic player name, so no seat knows which players are people. The evaluations page shows the top 16 models of each chart. By 2026-10-14 the rating covered four games.",
@@ -396058,8 +396193,7 @@
     "links": {
       "paper": "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf",
       "repo": "https://github.com/google-deepmind/liveav_bench",
-      "site": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      "site": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
     },
     "access": "public+private-holdout",
     "note": "The authors score 1,944 moments across 861 recordings and 13 scenarios. They released 15 recordings and kept 846 private. The index weights Natural and Smart at 40% each and Fast at 20%.",
@@ -396095,7 +396229,8 @@
     "confidence": "verified",
     "evidence": [
       "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf",
-      "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+      "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
     ],
     "added": "2026-12-17"
   },
@@ -396118,8 +396253,7 @@
     "released": "2026-12-16",
     "links": {
       "site": "https://cribl.io/ai-research-lab/telemetry-decision/",
-      "leaderboard": "https://huggingface.co/spaces/cribl-ai/TDB-V2",
-      "blog": "https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/"
+      "leaderboard": "https://huggingface.co/spaces/cribl-ai/TDB-V2"
     },
     "access": "private",
     "note": "Version 2.0 has 6,005 questions. The answer-format, option-count and state-length breakdowns each cover all questions. The eleven named task areas cover 5,145 questions. Seven source labels cover 628. Fireworks still reports the separate 4,806-question version.",
