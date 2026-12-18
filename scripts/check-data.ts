@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
+import { launchError } from './lib/launch.ts';
 import { readScores } from './lib/scores.ts';
 import { checkReferenceHarness } from '../src/lib/harness-analytics.ts';
 import { PRODUCT_KINDS, TASK_ACCESS } from '../src/lib/types.ts';
@@ -631,10 +632,8 @@ const launchPostIds = new Set<string>();
     if (!x) continue;
     withLaunch++;
     launchPostIds.add(String(x.url).split('/').pop()!);
-    if (!/^https:\/\/x\.com\/\w+\/status\/\d+$/.test(String(x.url))) fail(`traction.json: ${id} has no X post address`);
-    for (const k of ['views', 'likes', 'reposts', 'replies', 'quotes', 'bookmarks'])
-      if (x[k] !== null && !(Number.isInteger(x[k]) && (x[k] as number) >= 0)) fail(`traction.json: ${id}.${k} must be a count or null`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(x.read))) fail(`traction.json: ${id} needs the day the counts were read`);
+    const error = launchError(x);
+    if (error) fail(`traction.json: ${id} ${error}`);
   }
 }
 

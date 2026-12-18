@@ -1,20 +1,19 @@
-// A benchmark's launch post on X and the engagement it had when we read it (data/traction.json), read through Grok
-// Build. It shows how far a benchmark's launch reached, so pages and insights can compare reach with later use.
+// A launch post can have a dated snapshot of engagement or a link from the maker confirming the post.
 import tractionJson from '../../data/traction.json';
 
-export interface Launch {
+interface Post {
   url: string;
   author: string;
   posted: string;
-  views: number | null;
-  likes: number | null;
-  reposts: number | null;
-  replies: number | null;
-  quotes: number | null;
-  bookmarks: number | null;
-  /** The day we read the counts. */
-  read: string;
 }
+
+type Counts = 'views' | 'likes' | 'reposts' | 'replies' | 'quotes' | 'bookmarks';
+/** Without a snapshot, the maker must link to the post and every count stays unknown. */
+export type Launch = Post & (
+  | ({ read: null; evidence: string } & Record<Counts, null>)
+  | ({ read: string } & Record<Counts, number | null> & ({ views: number } | { likes: number }))
+);
+
 const BY = (tractionJson as { benchmarks: Record<string, { x?: Launch }> }).benchmarks;
 /** A benchmark's launch post on X, when we found one. */
 export const launchOf = (id: string): Launch | undefined => BY[id]?.x;
