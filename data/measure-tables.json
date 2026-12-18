@@ -85041,6 +85041,175 @@
       "note": "The project feed marks six TTM scores as estimates. The authors publish the overall rank without the overall mean."
     }
   ],
+  "autocv-bench": [
+    {
+      "key": "agent-expert",
+      "title": "Independent agents and expert planners",
+      "source": "https://arxiv.org/html/2612.29408v1",
+      "locator": "Table 2 (S6.T2)",
+      "retrieved": "2026-12-18",
+      "condition": "The tasks share a fixed test protocol. Only expert planners issue work orders to an implementer.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Mean score across the 46 problems.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cost",
+          "definition": "Mean development cost per run.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Planner share",
+          "definition": "Planner share of total expert cost.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rounds",
+          "definition": "Median number of work orders.",
+          "unit": "rounds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Timeouts",
+          "definition": "Share of runs reaching the time limit.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            68.5,
+            22.61,
+            null,
+            null,
+            2
+          ],
+          "setting": "Independent CV Agent, high, OpenHands",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            68.5,
+            7.65,
+            35,
+            10,
+            0
+          ],
+          "setting": "CV Expert, high, Claude Code with Sonnet 5.5"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            72.1,
+            22.78,
+            null,
+            null,
+            0
+          ],
+          "setting": "Independent CV Agent, high, OpenHands",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            70.2,
+            6.33,
+            61,
+            4,
+            0
+          ],
+          "setting": "CV Expert, high, Claude Code with Sonnet 5.5"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            71.2,
+            11.22,
+            null,
+            null,
+            48
+          ],
+          "setting": "Independent CV Agent, high, OpenHands",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            72.8,
+            8.57,
+            30,
+            8,
+            11
+          ],
+          "setting": "CV Expert, high, Claude Code with Sonnet 5.5"
+        },
+        {
+          "label": "Muse Wonder Full",
+          "values": [
+            64,
+            8.16,
+            null,
+            null,
+            2
+          ],
+          "setting": "Independent CV Agent, xhigh, OpenHands",
+          "model": "muse-wonder-full"
+        },
+        {
+          "label": "Muse Wonder Full",
+          "values": [
+            66.5,
+            3.81,
+            21,
+            6,
+            0
+          ],
+          "setting": "CV Expert, xhigh, Claude Code with Sonnet 5.5"
+        }
+      ]
+    },
+    {
+      "key": "standalone-baseline",
+      "title": "Standalone coding agent",
+      "source": "https://arxiv.org/html/2612.29408v1",
+      "locator": "Table 1 (S6.tab1), Mean row, Coding agent column and section 5 (S5.p2.1)",
+      "retrieved": "2026-12-18",
+      "condition": "Claude Code with Claude Sonnet 5.5 runs alone on the same 46 problems without a separate planner.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Published mean normalized score across the 46 problems.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Claude Code, high, standalone coding agent",
+          "values": [
+            50.7
+          ]
+        }
+      ],
+      "note": "The paper reports a separate human reference of 67.4."
+    }
+  ],
   "autodcworkflow": [
     {
       "key": "combined",
@@ -313877,6 +314046,337 @@
       ]
     }
   ],
+  "dal-pcqa-plus-plus": [
+    {
+      "key": "paper-test",
+      "title": "Point cloud tests",
+      "source": "https://arxiv.org/html/2612.27810v1",
+      "locator": "Table 5 (S5.T5)",
+      "retrieved": "2026-12-18",
+      "condition": "The paper separates reference baselines, zero-shot models and LoRA adaptations.",
+      "columns": [
+        {
+          "name": "Presence F1",
+          "definition": "Distortion presence detection.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Presence recall",
+          "definition": "Recall of present distortions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Severity exact",
+          "definition": "Exact severity matches.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Severity within one",
+          "definition": "Severity within one level.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Severity SRCC",
+          "definition": "Spearman correlation of severity.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Texture exact",
+          "definition": "Exact matches for texture.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dominant accuracy",
+          "definition": "Dominant distortion accuracy.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quality accuracy",
+          "definition": "Overall quality accuracy.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quality PLCC",
+          "definition": "Pearson correlation with normalized opinion score.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quality SRCC",
+          "definition": "Spearman correlation with normalized opinion score.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Description",
+          "definition": "Model judge rating.",
+          "unit": "1 to 5",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random choice",
+          "values": [
+            0.48,
+            0.5,
+            0.2,
+            0.53,
+            null,
+            0.2,
+            0.17,
+            0.2,
+            null,
+            null,
+            null
+          ],
+          "setting": "Reference baselines"
+        },
+        {
+          "label": "Constant answer",
+          "values": [
+            0.64,
+            1,
+            0.46,
+            0.85,
+            null,
+            0.4,
+            0.35,
+            0.32,
+            null,
+            null,
+            null
+          ],
+          "setting": "Reference baselines"
+        },
+        {
+          "label": "LLaVA-1.5-7B",
+          "values": [
+            0.64,
+            1,
+            0.08,
+            0.29,
+            0.14,
+            0.19,
+            0.18,
+            0.21,
+            0.19,
+            0.2,
+            1.63
+          ],
+          "setting": "Zero-shot"
+        },
+        {
+          "label": "InternVL3-8B",
+          "values": [
+            0.51,
+            0.53,
+            0.07,
+            0.17,
+            0.13,
+            0.28,
+            0.21,
+            0.3,
+            0.14,
+            0.14,
+            2.41
+          ],
+          "setting": "Zero-shot",
+          "model": "internvl3-8b"
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "values": [
+            0.47,
+            0.37,
+            0.32,
+            0.68,
+            0.34,
+            0.3,
+            0.24,
+            0.33,
+            0.35,
+            0.32,
+            1.1
+          ],
+          "setting": "Zero-shot"
+        },
+        {
+          "label": "DepictQA",
+          "values": [
+            0.19,
+            0.13,
+            0.15,
+            0.39,
+            0.15,
+            0.24,
+            0.16,
+            0.25,
+            0,
+            -0.03,
+            1.73
+          ],
+          "setting": "Zero-shot"
+        },
+        {
+          "label": "PointLLM-7B",
+          "values": [
+            0.48,
+            0.51,
+            0.13,
+            0.5,
+            -0.03,
+            0.23,
+            0.14,
+            0.21,
+            0.04,
+            0.04,
+            1.33
+          ],
+          "setting": "Zero-shot"
+        },
+        {
+          "label": "ShapeLLM-7B",
+          "values": [
+            0.62,
+            1,
+            0.06,
+            0.21,
+            0,
+            0.19,
+            0.21,
+            0.23,
+            0.01,
+            0.01,
+            1.25
+          ],
+          "setting": "Zero-shot"
+        },
+        {
+          "label": "LLaVA-1.5-7B",
+          "values": [
+            0.75,
+            0.74,
+            0.51,
+            0.9,
+            0.42,
+            0.43,
+            0.52,
+            0.41,
+            0.6,
+            0.59,
+            2.99
+          ],
+          "setting": "Fine-tuned (LoRA)"
+        },
+        {
+          "label": "InternVL3-8B",
+          "values": [
+            0.77,
+            0.77,
+            0.53,
+            0.92,
+            0.48,
+            0.41,
+            0.53,
+            0.44,
+            0.67,
+            0.66,
+            3.11
+          ],
+          "setting": "Fine-tuned (LoRA)"
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "values": [
+            0.78,
+            0.79,
+            0.58,
+            0.94,
+            0.56,
+            0.45,
+            0.57,
+            0.44,
+            0.72,
+            0.7,
+            3.24
+          ],
+          "setting": "Fine-tuned (LoRA)"
+        },
+        {
+          "label": "DepictQA",
+          "values": [
+            0.73,
+            0.72,
+            0.52,
+            0.89,
+            0.42,
+            0.35,
+            0.53,
+            0.36,
+            0.6,
+            0.6,
+            3.07
+          ],
+          "setting": "Fine-tuned (LoRA)"
+        },
+        {
+          "label": "PointLLM-7B",
+          "values": [
+            0.75,
+            0.75,
+            0.52,
+            0.9,
+            0.41,
+            0.36,
+            0.45,
+            0.36,
+            0.46,
+            0.45,
+            3.06
+          ],
+          "setting": "Fine-tuned (LoRA)"
+        },
+        {
+          "label": "ShapeLLM-7B",
+          "values": [
+            0.74,
+            0.7,
+            0.49,
+            0.87,
+            0.24,
+            0.37,
+            0.4,
+            0.37,
+            0.43,
+            0.4,
+            3.14
+          ],
+          "setting": "Fine-tuned (LoRA)"
+        }
+      ],
+      "note": "The paper and repository disagree on the total pair count. This table follows the paper."
+    }
+  ],
   "darijabench": [
     {
       "key": "darija",
@@ -480305,6 +480805,233 @@
           "values": [
             35.25
           ]
+        }
+      ]
+    }
+  ],
+  "faithprofile-bench": [
+    {
+      "key": "classification",
+      "title": "Unfaithfulness detection",
+      "source": "https://arxiv.org/html/2612.28814v1",
+      "locator": "Table 4 (S3.T4)",
+      "retrieved": "2026-12-18",
+      "condition": "Each method classifies the same expert-labeled profiles. The three datasets retain separate scores.",
+      "columns": [
+        {
+          "name": "Amazon balanced accuracy",
+          "definition": "Amazon profile-level balanced accuracy.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Amazon macro F1",
+          "definition": "Amazon profile-level macro F1.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Amazon κ",
+          "definition": "Amazon profile-level agreement with human labels.",
+          "unit": "kappa",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TripAdvisor balanced accuracy",
+          "definition": "TripAdvisor profile-level balanced accuracy.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TripAdvisor macro F1",
+          "definition": "TripAdvisor profile-level macro F1.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TripAdvisor κ",
+          "definition": "TripAdvisor profile-level agreement with human labels.",
+          "unit": "kappa",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Yelp2019 balanced accuracy",
+          "definition": "Yelp2019 profile-level balanced accuracy.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Yelp2019 macro F1",
+          "definition": "Yelp2019 profile-level macro F1.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Yelp2019 κ",
+          "definition": "Yelp2019 profile-level agreement with human labels.",
+          "unit": "kappa",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random Classifier",
+          "values": [
+            0.516,
+            0.393,
+            0.007,
+            0.473,
+            0.349,
+            -0.004,
+            0.552,
+            0.348,
+            0.01
+          ],
+          "setting": "Profile-level Baselines"
+        },
+        {
+          "label": "Rouge",
+          "values": [
+            0.5,
+            0.486,
+            0,
+            0.5,
+            0.495,
+            0,
+            0.5,
+            0.493,
+            0
+          ],
+          "setting": "Profile-level Baselines"
+        },
+        {
+          "label": "Perplexity",
+          "values": [
+            0.471,
+            0.471,
+            -0.058,
+            0.498,
+            0.494,
+            -0.008,
+            0.494,
+            0.49,
+            -0.017
+          ],
+          "setting": "Profile-level Baselines, Vicuna-7B"
+        },
+        {
+          "label": "SummaC-ZS",
+          "values": [
+            0.5,
+            0.486,
+            0,
+            0.5,
+            0.495,
+            0,
+            0.5,
+            0.493,
+            0
+          ],
+          "setting": "Profile-level Baselines"
+        },
+        {
+          "label": "DeBERTa-ANLI",
+          "values": [
+            0.535,
+            0.2,
+            0.009,
+            0.608,
+            0.273,
+            0.013,
+            0.588,
+            0.181,
+            0.011
+          ],
+          "setting": "Claim-level Baselines"
+        },
+        {
+          "label": "AlignScore",
+          "values": [
+            0.471,
+            0.471,
+            -0.058,
+            0.491,
+            0.49,
+            -0.02,
+            0.531,
+            0.467,
+            0.014
+          ],
+          "setting": "Claim-level Baselines, AlignScore-large, RoBERTa-large"
+        },
+        {
+          "label": "MiniCheck",
+          "values": [
+            0.513,
+            0.461,
+            0.009,
+            0.409,
+            0.336,
+            -0.014,
+            0.539,
+            0.444,
+            0.014
+          ],
+          "setting": "Claim-level Baselines, flan-t5-large"
+        },
+        {
+          "label": "LLM-as-evaluator",
+          "values": [
+            0.877,
+            0.591,
+            0.253,
+            0.841,
+            0.596,
+            0.218,
+            0.791,
+            0.511,
+            0.116
+          ],
+          "setting": "Claim-level Baselines, GPT-4o, temperature 0"
+        },
+        {
+          "label": "CoT-Judge",
+          "values": [
+            0.848,
+            0.608,
+            0.267,
+            0.792,
+            0.597,
+            0.213,
+            0.858,
+            0.549,
+            0.166
+          ],
+          "setting": "Claim-level Baselines, GPT-4o, temperature 0"
+        },
+        {
+          "label": "Step-Judge",
+          "values": [
+            0.724,
+            0.688,
+            0.376,
+            0.711,
+            0.665,
+            0.331,
+            0.78,
+            0.623,
+            0.261
+          ],
+          "setting": "Claim-level Baselines, GPT-4o, temperature 0"
         }
       ]
     }
@@ -862316,6 +863043,123 @@
           "setting": "Random Sampling · 20 examples"
         }
       ]
+    }
+  ],
+  "multivariate-scoringbench": [
+    {
+      "key": "two-target-calibration",
+      "title": "Predictive region calibration",
+      "source": "https://arxiv.org/html/2612.28489v1",
+      "locator": "Table 6 (A7.T6)",
+      "retrieved": "2026-12-18",
+      "condition": "Two targets on 47 datasets. Absolute coverage error averages across six nominal probability levels.",
+      "columns": [
+        {
+          "name": "Mean rank",
+          "definition": "Mean rank by absolute coverage error among 11 settings.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Median error",
+          "definition": "Median absolute coverage error across datasets.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TabICL",
+          "values": [
+            3.02,
+            3.24
+          ],
+          "setting": "Copula"
+        },
+        {
+          "label": "TabICL",
+          "values": [
+            4.41,
+            4.78
+          ],
+          "setting": "Chained"
+        },
+        {
+          "label": "TabICL",
+          "values": [
+            5.13,
+            5.2
+          ],
+          "setting": "Independent"
+        },
+        {
+          "label": "TabPFN v3",
+          "values": [
+            4.12,
+            4.69
+          ],
+          "setting": "Copula"
+        },
+        {
+          "label": "TabPFN v3",
+          "values": [
+            5.89,
+            5.01
+          ],
+          "setting": "Chained"
+        },
+        {
+          "label": "TabPFN v3",
+          "values": [
+            6.27,
+            6.35
+          ],
+          "setting": "Independent"
+        },
+        {
+          "label": "RealTabPFN v2.5",
+          "values": [
+            5.47,
+            5.19
+          ],
+          "setting": "Copula"
+        },
+        {
+          "label": "RealTabPFN v2.5",
+          "values": [
+            7.21,
+            6.57
+          ],
+          "setting": "Chained"
+        },
+        {
+          "label": "RealTabPFN v2.5",
+          "values": [
+            7.71,
+            6.92
+          ],
+          "setting": "Independent"
+        },
+        {
+          "label": "DRF",
+          "values": [
+            6.28,
+            7.57
+          ],
+          "setting": "Native"
+        },
+        {
+          "label": "Forest Diff.",
+          "values": [
+            10.49,
+            45.33
+          ],
+          "setting": "Native"
+        }
+      ],
+      "note": "The paper reports distinct Energy and Variogram scores. Calibration is a separate diagnostic."
     }
   ],
   "munch-metaphor": [
@@ -1372619,6 +1373463,87 @@
           "values": [
             9.21
           ]
+        }
+      ]
+    }
+  ],
+  "texagentbench": [
+    {
+      "key": "three-configurations",
+      "title": "Aggregate completion by skill",
+      "source": "https://arxiv.org/html/2612.28517v1",
+      "locator": "Abstract and section 5.2, Test-750",
+      "retrieved": "2026-12-18",
+      "condition": "The abstract reports an aggregate across Kimi Code with K2.6 and OpenCode and Codex with DeepSeek V4 Pro.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Weighted completion of the run, synchronization, delivery and preservation checks.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "No skill",
+          "values": [
+            0.614
+          ]
+        },
+        {
+          "label": "TexAgent-Skills",
+          "values": [
+            0.856
+          ]
+        }
+      ],
+      "note": "The paper does not print exact values on the individual Figure 5 bars."
+    },
+    {
+      "key": "codex-guidance",
+      "title": "Fixed guidance comparison",
+      "source": "https://arxiv.org/html/2612.28517v1",
+      "locator": "Fixed-guidance comparison paragraph",
+      "retrieved": "2026-12-18",
+      "condition": "Codex with DeepSeek V4 Pro. The authors give equal weight to each of the six task families.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Weighted completion of the run, synchronization, delivery and preservation checks.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4 Pro",
+          "values": [
+            0.6439
+          ],
+          "setting": "Codex, No skill"
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "values": [
+            0.704
+          ],
+          "setting": "Codex, Simple Checklist"
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "values": [
+            0.7204
+          ],
+          "setting": "Codex, Static-Strong"
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "values": [
+            0.8552
+          ],
+          "setting": "Codex, TexAgent-Skills"
         }
       ]
     }
