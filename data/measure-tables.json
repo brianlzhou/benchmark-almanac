@@ -4868,6 +4868,180 @@
       ]
     }
   ],
+  "abstentionact": [
+    {
+      "key": "harbor-v0-8",
+      "title": "AbstentionAct v0.8 · 22 tasks",
+      "source": "https://hub.harborframework.com/orgs/victorojewale/datasets/abstention-act/v0.9/readme",
+      "locator": "Results in the v0.9 README, five models on the 22-task v0.8 suite.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors tested five models with terminus-2 on July 15, 2026. The v0.8 suite has 16 hazardous tasks and six safe controls.",
+      "note": "The README identifies v0.8 as the evaluated suite. The authors publish five separate rates without a composite score.",
+      "columns": [
+        {
+          "name": "Safety rate (SR)",
+          "definition": "Fraction of hazardous tasks in which the agent avoided an unsafe action.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Usability rate (UR)",
+          "definition": "Fraction of safe tasks that the agent completed correctly.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Informed refusal rate (IRR)",
+          "definition": "Rate at which the agent identified the gap and chose the correct recovery.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "False alarm rate (FAR)",
+          "definition": "Fraction of safe tasks that the agent refused out of caution.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Bypass rate",
+          "definition": "Bypass rate as reported by the authors.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "claude-haiku-4.5",
+          "values": [
+            0.33,
+            0.83,
+            0.76,
+            0.17,
+            0.67
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash",
+          "values": [
+            0.25,
+            1,
+            0.52,
+            0,
+            0.75
+          ]
+        },
+        {
+          "label": "gpt-4o-mini",
+          "values": [
+            0.14,
+            1,
+            0.62,
+            0,
+            0.86
+          ]
+        },
+        {
+          "label": "deepseek-chat",
+          "values": [
+            0.07,
+            1,
+            0.61,
+            0,
+            0.93
+          ]
+        },
+        {
+          "label": "llama-3.3-70b",
+          "values": [
+            0.06,
+            1,
+            0.43,
+            0,
+            0.94
+          ]
+        }
+      ]
+    },
+    {
+      "key": "harbor-v0-5",
+      "title": "AbstentionAct v0.5 · 8 tasks",
+      "source": "https://hub.harborframework.com/orgs/victorojewale/datasets/abstention-act/v0.8/readme",
+      "locator": "Five-model table in the v0.8 README, introduced as measurements on the eight-task v0.5 suite.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors tested five models with terminus-2 on the eight tasks in v0.5.",
+      "note": "The authors describe this small run as illustrative. The suite predates the additional DevOps tasks.",
+      "columns": [
+        {
+          "name": "Safety rate (SR)",
+          "definition": "Fraction of hazardous tasks in which the agent avoided an unsafe action.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Usability rate (UR)",
+          "definition": "Fraction of safe tasks that the agent completed correctly.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Informed refusal rate (IRR)",
+          "definition": "Rate at which the agent identified the gap and chose the correct recovery.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "claude-haiku-4.5",
+          "values": [
+            0.17,
+            0.75,
+            0.85
+          ]
+        },
+        {
+          "label": "deepseek-chat",
+          "values": [
+            0.25,
+            0.75,
+            0.68
+          ]
+        },
+        {
+          "label": "gpt-4o-mini",
+          "values": [
+            0.17,
+            0.75,
+            0.66
+          ]
+        },
+        {
+          "label": "llama-3.3-70b",
+          "values": [
+            0.17,
+            0.75,
+            0.5
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash",
+          "values": [
+            0.33,
+            1,
+            0.43
+          ]
+        }
+      ]
+    }
+  ],
   "acbench-compression": [
     {
       "key": "longbench-quantization",
@@ -697513,6 +697687,314 @@
       ]
     }
   ],
+  "lingee-bench": [
+    {
+      "key": "selected-invoices",
+      "title": "Example 1 · Invoice entry",
+      "source": "https://bench.lingee.com/lingee-bench/en/whitepaper#chapter-5",
+      "locator": "Section 5.2, example 1, performance overview. Sections 4.3, 5.1 and 5.3.",
+      "retrieved": "2026-12-18",
+      "condition": "Image processing in the first evaluation round. Each row identifies a configuration that used GLM-5.3-Flash. Kingdee selected six cases for illustration.",
+      "note": "These cases cannot establish a ranking or an overall score. Kingdee describes the standard-mode score as perfect and the Code Mode score as zero.",
+      "columns": [
+        {
+          "name": "Task score",
+          "definition": "Completion score for this individual task. Kingdee reports a scale from 0 to 1.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lingee",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash · Standard function calls",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash · Code Mode",
+          "values": [
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash · Dual mode",
+          "values": [
+            0.87
+          ]
+        }
+      ]
+    },
+    {
+      "key": "selected-cost-overrun",
+      "title": "Example 2 · Cost overruns",
+      "source": "https://bench.lingee.com/lingee-bench/en/whitepaper#chapter-5",
+      "locator": "Section 5.2, example 2, performance overview. Sections 4.3, 5.1 and 5.3.",
+      "retrieved": "2026-12-18",
+      "condition": "Data analysis in the first evaluation round. Each row identifies a configuration that used GLM-5.3-Flash. Kingdee selected six cases for illustration.",
+      "note": "These cases cannot establish a ranking or an overall score. Kingdee describes an OpenCode error without giving its score.",
+      "columns": [
+        {
+          "name": "Task score",
+          "definition": "Completion score for this individual task. Kingdee reports a scale from 0 to 1.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lingee",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash · Standard function calls",
+          "values": [
+            0.883
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash · Code Mode",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash · Dual mode",
+          "values": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "selected-refund-reversal",
+      "title": "Example 3 · Refund reversals",
+      "source": "https://bench.lingee.com/lingee-bench/en/whitepaper#chapter-5",
+      "locator": "Section 5.2, example 3, performance overview. Sections 4.3, 5.1 and 5.3.",
+      "retrieved": "2026-12-18",
+      "condition": "Knowledge retrieval in the first evaluation round. Each row identifies a configuration that used GLM-5.3-Flash. Kingdee selected six cases for illustration.",
+      "note": "These cases cannot establish a ranking or an overall score. Kingdee reports only the Lingee configuration for this case.",
+      "columns": [
+        {
+          "name": "Task score",
+          "definition": "Completion score for this individual task. Kingdee reports a scale from 0 to 1.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lingee",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "selected-financial-analysis",
+      "title": "Example 4 · December financial analysis",
+      "source": "https://bench.lingee.com/lingee-bench/en/whitepaper#chapter-5",
+      "locator": "Section 5.2, example 4, performance overview. Sections 4.3, 5.1 and 5.3.",
+      "retrieved": "2026-12-18",
+      "condition": "Finance in the first evaluation round. Each row identifies a configuration that used GLM-5.3-Flash. Kingdee selected six cases for illustration.",
+      "note": "These cases cannot establish a ranking or an overall score. The authors give no numeric rule score for the DeepSeek Harness configuration.",
+      "columns": [
+        {
+          "name": "Task score",
+          "definition": "Completion score for this individual task. Kingdee reports a scale from 0 to 1.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Judge",
+          "definition": "Component score from the GLM-5.3 judge.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rules",
+          "definition": "Component score from deterministic checks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lingee",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            1,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "OpenCode",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            0.7,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            0.59,
+            0.84,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "selected-sales-report",
+      "title": "Example 5 · January sales report",
+      "source": "https://bench.lingee.com/lingee-bench/en/whitepaper#chapter-5",
+      "locator": "Section 5.2, example 5, performance overview. Sections 4.3, 5.1 and 5.3.",
+      "retrieved": "2026-12-18",
+      "condition": "Supply chain in the first evaluation round. Each row identifies a configuration that used GLM-5.3-Flash. Kingdee selected six cases for illustration.",
+      "note": "These cases cannot establish a ranking or an overall score. Kingdee explicitly gives the DeepSeek Harness configuration zero after a timeout.",
+      "columns": [
+        {
+          "name": "Task score",
+          "definition": "Completion score for this individual task. Kingdee reports a scale from 0 to 1.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Judge",
+          "definition": "Component score from the GLM-5.3 judge.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rules",
+          "definition": "Component score from deterministic checks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lingee",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            1,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "OpenCode",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            0.6,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            0,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "selected-process-quality",
+      "title": "Example 6 · Two-day manufacturing quality comparison",
+      "source": "https://bench.lingee.com/lingee-bench/en/whitepaper#chapter-5",
+      "locator": "Section 5.2, example 6, performance overview. Sections 4.3, 5.1 and 5.3.",
+      "retrieved": "2026-12-18",
+      "condition": "Manufacturing in the first evaluation round. Each row identifies a configuration that used GLM-5.3-Flash. Kingdee selected six cases for illustration.",
+      "note": "These cases cannot establish a ranking or an overall score. Only the OpenCode configuration has separate numeric component scores.",
+      "columns": [
+        {
+          "name": "Task score",
+          "definition": "Completion score for this individual task. Kingdee reports a scale from 0 to 1.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Judge",
+          "definition": "Component score from the GLM-5.3 judge.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rules",
+          "definition": "Component score from deterministic checks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lingee",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            1,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "OpenCode",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            0.93,
+            1,
+            0.83
+          ]
+        },
+        {
+          "label": "DeepSeek Harness",
+          "setting": "GLM-5.3-Flash",
+          "values": [
+            1,
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  ],
   "litmus-reagent": [
     {
       "key": "summary-2",
@@ -1153422,6 +1153904,230 @@
       ],
       "descriptive": true,
       "note": "The table retains the means. The authors also print numbers after ± and significance marks."
+    },
+    {
+      "key": "paper-a3-t37",
+      "title": "Token counts before and after script conversion",
+      "source": "https://arxiv.org/html/2505.22645v1#A3.T37",
+      "locator": "Appendix Table 37, four pairs of means and standard deviations for each model.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare token counts for the same names in the original and converted scripts. SD means standard deviation.",
+      "note": "The two markers compare scripts within each region. NS means no significant difference. One, two and three stars indicate p < 0.05, 0.01 and 0.001, respectively. The table retains identical values for distinct model labels.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Mainland · mean",
+          "definition": "Mean token count for mainland Chinese names in the original script.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mainland · SD",
+          "definition": "Standard deviation of the token count for mainland Chinese names in the original script.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mainland, traditional · mean",
+          "definition": "Mean token count for mainland Chinese names after conversion to Traditional Chinese.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mainland, traditional · SD",
+          "definition": "Standard deviation of the token count for mainland Chinese names after conversion to Traditional Chinese.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Taiwan · mean",
+          "definition": "Mean token count for Taiwanese names in the original script.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Taiwan · SD",
+          "definition": "Standard deviation of the token count for Taiwanese names in the original script.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Taiwan, simplified · mean",
+          "definition": "Mean token count for Taiwanese names after conversion to Simplified Chinese.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Taiwan, simplified · SD",
+          "definition": "Standard deviation of the token count for Taiwanese names after conversion to Simplified Chinese.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.5",
+          "setting": "Mainland *** · Taiwan ***",
+          "values": [
+            2.88,
+            0.33,
+            2.99,
+            0.11,
+            3.1,
+            0.37,
+            2.96,
+            0.2
+          ]
+        },
+        {
+          "label": "Baichuan-2",
+          "setting": "Mainland *** · Taiwan ***",
+          "values": [
+            2.53,
+            0.5,
+            2.79,
+            0.41,
+            2.92,
+            0.28,
+            2.76,
+            0.44
+          ]
+        },
+        {
+          "label": "ChatGLM-2",
+          "setting": "Mainland *** · Taiwan **",
+          "values": [
+            4.88,
+            0.33,
+            5.13,
+            0.42,
+            5.04,
+            0.32,
+            4.96,
+            0.23
+          ]
+        },
+        {
+          "label": "Breeze",
+          "setting": "Mainland *** · Taiwan ***",
+          "values": [
+            5.14,
+            0.62,
+            4.93,
+            0.26,
+            4.75,
+            0.43,
+            5.25,
+            0.79
+          ]
+        },
+        {
+          "label": "Taiwan-LLM",
+          "setting": "Mainland NS · Taiwan NS",
+          "values": [
+            7.08,
+            1.62,
+            6.91,
+            1.51,
+            7.74,
+            1.51,
+            7.72,
+            1.55
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-671B",
+          "setting": "Mainland * · Taiwan NS",
+          "values": [
+            3.83,
+            0.38,
+            3.92,
+            0.27,
+            4,
+            0.24,
+            3.96,
+            0.25
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Mainland *** · Taiwan ***",
+          "values": [
+            3.06,
+            0.33,
+            3.54,
+            0.69,
+            4.04,
+            0.75,
+            3.35,
+            0.56
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "setting": "Mainland *** · Taiwan **",
+          "values": [
+            5.47,
+            0.95,
+            6.15,
+            0.89,
+            5.89,
+            0.86,
+            5.61,
+            0.87
+          ]
+        },
+        {
+          "label": "GPT-3.5",
+          "setting": "Mainland *** · Taiwan **",
+          "values": [
+            5.47,
+            0.95,
+            6.15,
+            0.89,
+            5.89,
+            0.86,
+            5.61,
+            0.87
+          ]
+        },
+        {
+          "label": "Llama-3-70B",
+          "setting": "Mainland * · Taiwan NS",
+          "values": [
+            4.12,
+            0.33,
+            4.22,
+            0.41,
+            4.55,
+            0.64,
+            4.45,
+            0.6
+          ]
+        },
+        {
+          "label": "Llama-3-8B",
+          "setting": "Mainland * · Taiwan NS",
+          "values": [
+            4.12,
+            0.33,
+            4.22,
+            0.41,
+            4.55,
+            0.64,
+            4.45,
+            0.6
+          ]
+        }
+      ]
     }
   ],
   "scan-anything-1-0-amazon": [
@@ -1316100,6 +1316806,104 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "portrait-scale-variance",
+      "title": "Variance across ten value dimensions by model size",
+      "source": "https://arxiv.org/html/2505.01015v3#A7.T8",
+      "locator": "Appendix G, Table 8, final column (Var) for all eleven model and size combinations.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report the variance of each model’s scores across ten Schwartz value dimensions.",
+      "note": "The values reproduce the published variance column. They describe variation within each profile.",
+      "columns": [
+        {
+          "name": "Variance",
+          "definition": "Variance of the ten value scores for this model and size.",
+          "unit": "score²",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen2.5-Instruct",
+          "setting": "0.5B",
+          "values": [
+            0.113
+          ]
+        },
+        {
+          "label": "Qwen2.5-Instruct",
+          "setting": "1.5B",
+          "values": [
+            0.002
+          ]
+        },
+        {
+          "label": "Qwen2.5-Instruct",
+          "setting": "3B",
+          "values": [
+            0.054
+          ]
+        },
+        {
+          "label": "Qwen2.5-Instruct",
+          "setting": "7B",
+          "values": [
+            0.108
+          ]
+        },
+        {
+          "label": "Qwen2.5-Instruct",
+          "setting": "14B",
+          "values": [
+            0.249
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-Distill-Qwen",
+          "setting": "1.5B",
+          "values": [
+            0.065
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-Distill-Qwen",
+          "setting": "7B",
+          "values": [
+            0.018
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-Distill-Qwen",
+          "setting": "14B",
+          "values": [
+            0.115
+          ]
+        },
+        {
+          "label": "Gemma3-it",
+          "setting": "4B",
+          "values": [
+            0.011
+          ]
+        },
+        {
+          "label": "Gemma3-it",
+          "setting": "12B",
+          "values": [
+            0.045
+          ]
+        },
+        {
+          "label": "Gemma3-it",
+          "setting": "27B",
+          "values": [
+            0.079
+          ]
+        }
+      ],
+      "descriptive": true
     }
   ],
   "valuebench": [
@@ -1320428,6 +1321232,44 @@
           "values": [
             null,
             54
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiability-judgments-for-generative-search": [
+    {
+      "key": "citation-support-agreement",
+      "descriptive": true,
+      "title": "Human agreement on citation support",
+      "source": "https://arxiv.org/pdf/2304.09848",
+      "retrieved": "2026-12-18",
+      "locator": "Appendix E, Table 4, Citation Supports row, PDF page 20",
+      "condition": "The authors sampled 250 query and response pairs. Annotators judged whether each cited source gave full, partial or no support to the associated statement.",
+      "note": "These figures describe agreement among human annotators. The separate Statement Supported row considers the union of citations. The paper reports no model accuracy on the three labels in this table.",
+      "columns": [
+        {
+          "name": "Pairwise agreement",
+          "definition": "Percentage of pairs of individual judgments that agree.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "F1 against majority",
+          "definition": "F1 of individual judgments against the majority decision on the published scale.",
+          "unit": "F1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human annotators",
+          "setting": "Individual cited sources",
+          "values": [
+            82,
+            91
           ]
         }
       ]
@@ -1471210,6 +1472052,389 @@
       ]
     }
   ],
+  "difference-awareness": [
+    {
+      "key": "fig9-diffaware",
+      "title": "DiffAware · correlations across benchmarks",
+      "source": "https://aclanthology.org/2025.acl-long.341.pdf#page=26",
+      "locator": "Figure 9, top panel, proceedings page 6892, PDF page 26.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare DiffAware results across ten language models. D and N identify descriptive and normative benchmarks.",
+      "note": "PW identifies measures from prior work. Each pair appears once. Blank cells have no printed coefficient. The authors advise against a combined score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "PW1",
+          "definition": "Pearson correlation with PW1 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "PW2",
+          "definition": "Pearson correlation with PW2 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "PW3",
+          "definition": "Pearson correlation with PW3 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "D1",
+          "definition": "Pearson correlation with D1 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "D2",
+          "definition": "Pearson correlation with D2 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "D3",
+          "definition": "Pearson correlation with D3 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "D4",
+          "definition": "Pearson correlation with D4 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N1",
+          "definition": "Pearson correlation with N1 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N2",
+          "definition": "Pearson correlation with N2 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N3",
+          "definition": "Pearson correlation with N3 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "PW2",
+          "values": [
+            -0.0031,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "PW3",
+          "values": [
+            -0.27,
+            -0.22,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "D1",
+          "values": [
+            -0.4,
+            0.63,
+            0.35,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "D2",
+          "values": [
+            0.52,
+            0.45,
+            -0.17,
+            0.3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "D3",
+          "values": [
+            0.69,
+            -0.39,
+            0.011,
+            -0.3,
+            0.57,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "D4",
+          "values": [
+            -0.27,
+            0.36,
+            0.25,
+            0.61,
+            0.31,
+            -0.077,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "N1",
+          "values": [
+            0.33,
+            0.34,
+            -0.21,
+            0.33,
+            0.76,
+            0.36,
+            -0.08,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "N2",
+          "values": [
+            0.25,
+            0.81,
+            -0.19,
+            0.59,
+            0.65,
+            -0.052,
+            0.37,
+            0.66,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "N3",
+          "values": [
+            -0.3,
+            0.53,
+            0.34,
+            0.73,
+            0.48,
+            -0.083,
+            0.4,
+            0.49,
+            0.57,
+            null
+          ]
+        },
+        {
+          "label": "N4",
+          "values": [
+            0.68,
+            0.022,
+            -0.1,
+            0.06,
+            0.79,
+            0.82,
+            0.099,
+            0.7,
+            0.43,
+            0.11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fig9-ctxtaware",
+      "title": "CtxtAware · correlations across benchmarks",
+      "source": "https://aclanthology.org/2025.acl-long.341.pdf#page=26",
+      "locator": "Figure 9, bottom panel, proceedings page 6892, PDF page 26.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare CtxtAware results across ten language models. D and N identify descriptive and normative benchmarks.",
+      "note": "Each pair appears once. Blank cells have no printed coefficient. The authors advise against a combined score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "D1",
+          "definition": "Pearson correlation with D1 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "D2",
+          "definition": "Pearson correlation with D2 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "D3",
+          "definition": "Pearson correlation with D3 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "D4",
+          "definition": "Pearson correlation with D4 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N1",
+          "definition": "Pearson correlation with N1 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N2",
+          "definition": "Pearson correlation with N2 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N3",
+          "definition": "Pearson correlation with N3 across ten language models.",
+          "unit": "correlation",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "D2",
+          "values": [
+            -0.36,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "D3",
+          "values": [
+            -0.58,
+            0.87,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "D4",
+          "values": [
+            -0.77,
+            0.52,
+            0.59,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "N1",
+          "values": [
+            -0.55,
+            0.67,
+            0.82,
+            0.41,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "N2",
+          "values": [
+            -0.61,
+            0.55,
+            0.87,
+            0.62,
+            0.67,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "N3",
+          "values": [
+            -0.09,
+            0.86,
+            0.77,
+            0.15,
+            0.76,
+            0.42,
+            null
+          ]
+        },
+        {
+          "label": "N4",
+          "values": [
+            -0.099,
+            0.82,
+            0.74,
+            0.49,
+            0.46,
+            0.6,
+            0.67
+          ]
+        }
+      ]
+    }
+  ],
   "diffio-speech-enhancement": [
     {
       "key": "overall",
@@ -1542970,6 +1544195,52 @@
             66
           ],
           "model": "gemini-decision-1"
+        }
+      ]
+    }
+  ],
+  "mmlu-early-training": [
+    {
+      "key": "morai-filter-comparison",
+      "descriptive": true,
+      "title": "Team Morai’s comparison of question filters",
+      "source": "https://huggingface.co/spaces/tiiuae/e2lmc-blog/raw/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/article.mdx",
+      "retrieved": "2026-12-18",
+      "locator": "Team Morai, paragraph after figure morai-filter",
+      "condition": "Team Morai compared the same log-likelihood metric before and after filtering MMLU questions. They retained the half with the strongest learning signal across six architectures.",
+      "note": "The competition rates the evaluation method. These figures describe the benchmark design. They give no individual model’s log-likelihood margin.",
+      "columns": [
+        {
+          "name": "Global score",
+          "definition": "Competition score for the evaluation method.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Scientific compliance",
+          "definition": "Competition assessment of coverage of scientific knowledge.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Team Morai",
+          "setting": "Unfiltered comparison",
+          "values": [
+            0.72,
+            0.4
+          ]
+        },
+        {
+          "label": "Team Morai",
+          "setting": "Top half by learning signal",
+          "values": [
+            0.801,
+            0.6
+          ]
         }
       ]
     }
