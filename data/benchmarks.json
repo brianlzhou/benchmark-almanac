@@ -31863,6 +31863,59 @@
     "added": "2026-11-01"
   },
   {
+    "id": "apex-agents-pro",
+    "name": "APEX-Agents Pro",
+    "aliases": [
+      "APEX Agents Pro"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-company",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents work inside simulated companies across ten professional domains. They must deliver a usable file or update a business application. Missing any critical requirement gives the attempt zero credit.",
+    "org": "Mercor",
+    "released": "2026-12-17",
+    "links": {
+      "paper": "https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf",
+      "site": "https://www.mercor.com/blog/introducing-apex-agents-pro/",
+      "dataset": "https://huggingface.co/datasets/mercor/apex-agents-pro",
+      "leaderboard": "https://www.mercor.com/apex/apex-agents-pro-leaderboard/"
+    },
+    "access": "public+private-holdout",
+    "note": "Mercor ranks models on 100 public tasks in 19 simulated companies. It holds out 100 tasks in separate companies. Mercor caps each ReAct Toolbelt attempt at 1,000 steps and six hours. Agents have no web access. DeepSeek-V4.1-Flash grades individual criteria at low reasoning effort. APEX-Agents 1.0 and 1.1 use different tasks and scoring.",
+    "referenceHarness": {
+      "id": "react-toolbelt",
+      "source": "https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf#page=5"
+    },
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean Score with Critical Criteria",
+    "measures": [
+      {
+        "id": "private",
+        "name": "Private set",
+        "kind": "part",
+        "note": "Mercor applies the same scoring rule to 100 separate tasks in different simulated companies."
+      },
+      {
+        "id": "mean-score",
+        "name": "Mean Score",
+        "kind": "metric",
+        "note": "The mean share of rubric criteria met before critical failures reduce an attempt to zero. Section 6 reports two models."
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://www.mercor.com/blog/introducing-apex-agents-pro/",
+      "https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf",
+      "https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf#page=5",
+      "https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf#page=12",
+      "https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf#page=13"
+    ],
+    "added": "2026-12-19"
+  },
+  {
     "id": "apex-swe",
     "name": "APEX-SWE",
     "category": "coding",
