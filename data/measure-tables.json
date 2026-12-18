@@ -188877,6 +188877,307 @@
       ]
     }
   ],
+  "claimsbench": [
+    {
+      "key": "instructions-by-market",
+      "title": "Effect of claim instructions",
+      "source": "https://labs.taktile.com/benchmarks/claimsbench",
+      "locator": "Section 5, market and instructions table",
+      "retrieved": "2026-12-18",
+      "condition": "These rows use the market and model combinations that Taktile selected for its prompt comparison.",
+      "columns": [
+        {
+          "name": "Naive prompt",
+          "definition": "Accuracy with a one-line question and response format.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Plain instructions",
+          "definition": "Accuracy with a short description of the task and labels.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Expert instructions",
+          "definition": "Accuracy with guidance from a claims specialist.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            61.1,
+            75.7,
+            76.4
+          ],
+          "setting": "Germany"
+        },
+        {
+          "label": "Gemini 3.5 Flash-Lite",
+          "values": [
+            37.8,
+            63.7,
+            78.5
+          ],
+          "setting": "Germany"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            24.5,
+            74.6,
+            81.7
+          ],
+          "setting": "Germany"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            63.6,
+            47.2,
+            82.6
+          ],
+          "setting": "US"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            76.3,
+            76.3,
+            89.7
+          ],
+          "setting": "Germany"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            23.2,
+            81.7,
+            92.9
+          ],
+          "setting": "Germany"
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            68.9,
+            55.5,
+            94.6
+          ],
+          "setting": "US"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            80,
+            82.1,
+            96.8
+          ],
+          "setting": "Germany"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            74.3,
+            66.7,
+            96.9
+          ],
+          "setting": "US"
+        }
+      ]
+    },
+    {
+      "key": "held-out-insurers",
+      "title": "Prompt search on German claims",
+      "source": "https://labs.taktile.com/benchmarks/claimsbench",
+      "locator": "Section 5, Automatic prompt search",
+      "retrieved": "2026-12-18",
+      "condition": "Taktile tested the selected prompts on 197 cases from four insurers outside the search set. The report gives changes before rounding.",
+      "columns": [
+        {
+          "name": "Expert instructions",
+          "definition": "Accuracy before prompt search.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "After search",
+          "definition": "Accuracy after prompt search.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Change",
+          "definition": "Published difference in accuracy.",
+          "unit": "percentage points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower limit",
+          "definition": "Lower end of the reported 95% interval for the difference.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper limit",
+          "definition": "Upper end of the reported 95% interval for the difference.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Search cost",
+          "definition": "Total cost of prompt search.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            80.2,
+            79.7,
+            -0.5,
+            -7.1,
+            6.5,
+            6.02
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            77.2,
+            76.7,
+            -0.5,
+            -7.1,
+            6.2,
+            10.25
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash-Lite",
+          "values": [
+            71.6,
+            81.7,
+            10.2,
+            3.6,
+            16.3,
+            23.78
+          ]
+        }
+      ]
+    },
+    {
+      "key": "model-pairs",
+      "title": "Two models per claim",
+      "source": "https://labs.taktile.com/benchmarks/claimsbench",
+      "locator": "Section 6, Which second model to use",
+      "retrieved": "2026-12-18",
+      "condition": "Taktile ran both models on every claim. The figures are the reported means of the two markets.",
+      "columns": [
+        {
+          "name": "Agree",
+          "definition": "Share where the models agreed.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Right when they agree",
+          "definition": "Accuracy among agreements.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sent to a person",
+          "definition": "Share that went to a human reviewer.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wrong without review",
+          "definition": "Share of all claims the system decided incorrectly without review.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Better model alone",
+          "definition": "Error rate of the stronger model working alone.",
+          "unit": "%",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Model cost",
+          "definition": "Model cost per claim.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5 + GPT-6.1 Sol",
+          "values": [
+            94,
+            99,
+            21.5,
+            1.4,
+            3.2,
+            0.43
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + Gemini 4 Hydrogen",
+          "values": [
+            96.2,
+            98.2,
+            20.1,
+            2.2,
+            3.2,
+            0.421
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + Gemini 4 Hydrogen",
+          "values": [
+            93,
+            99,
+            22.2,
+            1.7,
+            4.3,
+            0.173
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Flash + Gemini 3.8 Flash",
+          "values": [
+            84.8,
+            95.7,
+            25,
+            5.1,
+            9.2,
+            0.042
+          ]
+        }
+      ]
+    }
+  ],
   "clamber": [
     {
       "key": "ambiguity-identification",
