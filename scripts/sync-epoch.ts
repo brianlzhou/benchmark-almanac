@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
 import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './lib/epoch-mapping.ts';
 import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
-import { provenance, FROM_ARTIFICIAL_ANALYSIS, type Via } from './lib/epoch-provenance.ts';
+import { provenance, excludedEpochFeed, type Via } from './lib/epoch-provenance.ts';
 
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
 
@@ -195,9 +195,12 @@ const bmeta = file('benchmark_metadata.csv') ?? [];
 // via and from: where Epoch got the score (scripts/lib/epoch-provenance.ts). Appended last, so readers that take
 // the first fields by position keep working.
 type EpochRow = [string, string, string | null, string | null, number, string | null, Record<string, number> | null, Via, string | null];
-const rows: EpochRow[] = [];
+// Preserve the two earlier snapshots even if the export omits their files.
+const prior = readJson<{ rows: EpochRow[]; others?: EpochRow[] }>(dataPath('scores', 'epoch.json'));
+const retain = (row: EpochRow) => row[0] === 'critpt' || row[0] === 'critpt-v2';
+const rows = prior.rows.filter(retain);
 // Same fields as rows, but the second field is the unresolved source name. Never create a guessed model.
-const others: EpochRow[] = [];
+const others = (prior.others ?? []).filter(retain);
 const skipped: Record<string, number> = {};
 const skip = (why: string) => (skipped[why] = (skipped[why] ?? 0) + 1);
 // per benchmark, how many rows came from each kind of source, printed at the end for a person to check
@@ -206,6 +209,10 @@ const viaCount = new Map<string, Partial<Record<Via, number>>>();
 for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some((r) => r.benchmark === n)).map((n) => ({ benchmark: n }) as Record<string, string>)]) {
   const ename = m.benchmark;
   let [f, col] = m.source_file && m.score_column ? [m.source_file, m.score_column] : (FILE_GUESS[ename] ?? ['', '']);
+  if (excludedEpochFeed(ename, m.source_file || f)) {
+    skip('excluded Artificial Analysis feed');
+    continue;
+  }
   col = epochScoreColumn(ename, col);
   const data = f ? file(f) : null;
   if (ename === 'LiveBench') {
@@ -218,10 +225,9 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     } catch (error) {
       // A new edition or an altered file needs review. Retain the last validated
       // copies without blocking the rest of the twice-daily score refresh.
-      const last = readJson<{ rows: EpochRow[]; others?: EpochRow[] }>(dataPath('scores', 'epoch.json'));
       const previous = (list: EpochRow[]) => list.filter(r => r[0].startsWith('livebench-1-0-') &&
         r[7] === 'board' && r[8] === 'LiveBench Leaderboard');
-      const known = previous(last.rows), unlisted = previous(last.others ?? []);
+      const known = previous(prior.rows), unlisted = previous(prior.others ?? []);
       if (known.length + unlisted.length === 0) throw error;
       rows.push(...known);
       others.push(...unlisted);
@@ -254,7 +260,7 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
   }
   const tb1 = ename === 'Terminal Bench' ? (benchByKey.get(key('Terminal-Bench')) ?? benchFor('Terminal-Bench')) : undefined;
   for (const r of data) {
-    if (FROM_ARTIFICIAL_ANALYSIS.has(f) || r['AA model slug'] || Object.values(r).some((v) => /artificial ?analysis/i.test(v))) {
+    if (r['AA model slug'] || Object.values(r).some((v) => /artificial ?analysis/i.test(v))) {
       skip('Artificial Analysis rows');
       continue;
     }
@@ -322,7 +328,7 @@ const eci: Eci[] = eciRows
 // ---- write ------------------------------------------------------------------------------------------
 // a download that unzips to nothing, or a changed export layout, gives few or no rows: never write those over
 // the last good data
-const lastRows = readJson<{ rows: unknown[] }>(dataPath('scores', 'epoch.json')).rows.length;
+const lastRows = prior.rows.length;
 if (rows.length < lastRows / 2 && !process.argv.includes('--allow-drop')) {
   console.log(`Only ${rows.length} Epoch scores against ${lastRows} last time. Nothing written; rerun with --allow-drop if that is right.`);
   process.exit(1);
