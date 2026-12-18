@@ -47519,6 +47519,35 @@
     ]
   },
   {
+    "id": "beyond-recall",
+    "name": "Beyond Recall",
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "short-answer",
+    "description": "Agents answer 1,269 questions about earlier conversations that include images, documents and videos. Eleven tasks test whether agents can retrieve, combine and update information.",
+    "org": "Chenyu Wang et al.",
+    "released": "2026-12-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.18117",
+      "site": "https://beyond-recall.github.io/",
+      "repo": "https://github.com/Moritze-Chenyu/BeyondRecall",
+      "dataset": "https://huggingface.co/datasets/Moritze-Chenyu/BeyondRecall"
+    },
+    "access": "public",
+    "note": "The main comparison holds the answer model fixed. A separate comparison gives five models the full conversation for 550 questions.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.18117",
+      "https://arxiv.org/html/2612.18117v1",
+      "https://beyond-recall.github.io/",
+      "https://github.com/Moritze-Chenyu/BeyondRecall",
+      "https://huggingface.co/datasets/Moritze-Chenyu/BeyondRecall"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "beyond-single-bugs",
     "name": "Beyond Single Bugs",
     "aliases": [
@@ -61386,6 +61415,29 @@
     "added": "2026-12-10"
   },
   {
+    "id": "ccvabench",
+    "name": "CCVABench",
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents assist simulated telecom customers in English and Chinese. To succeed, an agent must make every required tool call and meet every conversational goal.",
+    "org": "Zhijian Chen et al.",
+    "released": "2026-12-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.15236"
+    },
+    "access": "unknown",
+    "note": "The authors verify 124 cases from 31 operating procedures. Rules check tool calls. A model judges the conversation. Some cases combine two procedures. The authors report a task release. Current access is unconfirmed.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.15236",
+      "https://arxiv.org/html/2612.15236v1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "cdconv",
     "name": "CDConv",
     "category": "factuality-hallucination",
@@ -73672,6 +73724,30 @@
       "https://arxiv.org/abs/2509.22461"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "cmed-eval",
+    "name": "CMed-Eval",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models extract information from Chinese medical text, answer exam questions and generate responses. The suite covers 25 datasets.",
+    "org": "Mengchen Zhao et al.",
+    "released": "2026-12-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.16947",
+      "repo": "https://github.com/zhaozhao436/CMed-Eval"
+    },
+    "access": "restricted",
+    "note": "The paper reports accuracy, micro F1 and BLEU by task. It also compares model and human ratings on four generation tasks. The corresponding author provides the data on request.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.16947",
+      "https://arxiv.org/html/2612.16947v1"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "cmexam",
@@ -98289,6 +98365,29 @@
     "added": "2026-12-10"
   },
   {
+    "id": "deeplistenbench",
+    "name": "DeepListenBench",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-multi-turn",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "A model interviews a simulated respondent. A second model reads the transcript to answer questions about facts, contradictions, patterns and implied meaning.",
+    "org": "Guangyu Cao et al.",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.12757"
+    },
+    "access": "unknown",
+    "note": "The 100 cases cover five interview formats. A separate judge checks the answers against a key. The authors use human interviews for comparison.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.12757",
+      "https://arxiv.org/html/2612.12757v1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "deepmatcher",
     "name": "DeepMatcher",
     "category": "knowledge-qa",
@@ -115199,6 +115298,34 @@
       "https://www.perceptron.inc/blog/egohome"
     ],
     "added": "2026-11-13"
+  },
+  {
+    "id": "egoidk",
+    "name": "EgoIDK",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-hallucination",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "short-answer",
+    "description": "Models answer questions about 490 first person videos and decline when the camera misses essential evidence. The test measures both correct answers and appropriate abstention.",
+    "org": "Davide Berasi et al.",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.11598",
+      "site": "https://berasidavide.github.io/EgoIDK/",
+      "repo": "https://github.com/BerasiDavide/EgoIDK",
+      "dataset": "https://huggingface.co/datasets/daviBera/EgoIDK"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The authors publish the questions and labels. Running the test requires separate access to the Ego4D videos.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.11598",
+      "https://arxiv.org/html/2612.11598v1",
+      "https://berasidavide.github.io/EgoIDK/",
+      "https://huggingface.co/datasets/daviBera/EgoIDK"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "egoillusion",
@@ -190504,6 +190631,32 @@
     "gymScope": "built-on"
   },
   {
+    "id": "kc-triad",
+    "name": "KC-Triad",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models answer questions when an image, accompanying text and knowledge from training disagree. Six conflict directions test whether models follow the requested evidence.",
+    "org": "Xingming Li et al.",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.12306",
+      "repo": "https://github.com/Lixingming18/Seeing-the-Conflict",
+      "dataset": "https://huggingface.co/datasets/Vesper-l/KC-Triad"
+    },
+    "access": "public",
+    "note": "The authors compare answers with and without explicit reasoning. Separate controls check whether each model can recover the relevant fact from one source.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.12306",
+      "https://arxiv.org/html/2612.12306v1",
+      "https://huggingface.co/datasets/Vesper-l/KC-Triad"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "kdcyberdude-language-learning",
     "name": "LanguageLearning",
     "category": "long-context",
@@ -222226,6 +222379,31 @@
     "added": "2026-11-29"
   },
   {
+    "id": "metabench-metawriter",
+    "name": "MetaBench (MetaWriter)",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Survey writing systems produce literature reviews from source papers. Seven measures check coverage, length, citation placement, source balance and the quality of supporting references.",
+    "org": "Yue Xu et al.",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10703",
+      "repo": "https://github.com/xuyuezoe/Meta-Writer"
+    },
+    "access": "unknown",
+    "note": "The MetaWriter study compares three writing systems with three underlying language models. Five checks use program rules and two use a model judge.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.10703",
+      "https://arxiv.org/html/2612.10703v1"
+    ],
+    "added": "2026-12-18",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "metacog-150",
     "name": "MetaCog-150: Metacognition Calibration Benchmark",
     "category": "knowledge-qa",
@@ -239807,6 +239985,33 @@
       "https://arxiv.org/abs/2611.40245"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "msk-craft",
+    "name": "MSK-CRAFT",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents use image analysis tools to answer structured questions about musculoskeletal radiographs. The 574 difficult questions test whether agents can combine evidence and recognize uncertainty.",
+    "org": "Songxiao Yang et al.",
+    "released": "2026-12-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.16092",
+      "repo": "https://github.com/YSongxiao/MSK-CRAFT",
+      "dataset": "https://huggingface.co/datasets/TokyoTechMagicYang/MSK-CRAFT"
+    },
+    "access": "registration",
+    "note": "The question bank has 18,351 items. The reference workflow covers 414 of the 574 difficult questions. The authors also assess tool choices and calibration. The data release requires registration.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.16092",
+      "https://arxiv.org/html/2612.16092v2",
+      "https://github.com/YSongxiao/MSK-CRAFT",
+      "https://huggingface.co/datasets/TokyoTechMagicYang/MSK-CRAFT"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "msqa-bytedance",
@@ -360129,6 +360334,29 @@
     "added": "2026-11-19"
   },
   {
+    "id": "tripitakabench",
+    "name": "TripitakaBench",
+    "category": "multilingual",
+    "subcategory": "multilingual-reading",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models identify the translator, historical period and canonical division of Chinese Buddhist texts. The authors use catalog records for 5,413 paragraphs from 1,010 sutras.",
+    "org": "Tianlin Zhang and Pei Quan",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.12664"
+    },
+    "access": "unknown",
+    "note": "The authors keep training and test sutras separate. Four language models and two classification baselines share a sample of 200 paragraphs per task.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.12664",
+      "https://arxiv.org/html/2612.12664v1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "triplefact",
     "name": "TripleFact",
     "category": "factuality-hallucination",
@@ -362263,6 +362491,30 @@
       "https://github.com/embeddings-benchmark/mteb/blob/6cab5fc195e79b11e32771783bb649bb0cef02dd/mteb/tasks/classification/zxx/tut_acoustic_scenes.py"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "tutelabench",
+    "name": "TutelaBench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Language models plan actions for simulated care robots. The simulator checks task completion and compliance with safety rules separately across repeated trials.",
+    "org": "Marlon May et al.",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10698"
+    },
+    "access": "unknown",
+    "note": "The authors compare eight models and five agent architectures on 14 baseline and 33 safety scenarios. Each scenario has 15 repetitions.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.10698",
+      "https://arxiv.org/html/2612.10698v1"
+    ],
+    "added": "2026-12-18",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "tutorbench",
