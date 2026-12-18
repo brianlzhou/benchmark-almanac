@@ -247,6 +247,8 @@ export const reviewedPapers: Readonly<Record<string, string>> = {
 
 // These references failed the scope or text check despite matching a name.
 export const excludedPapers: Readonly<Record<string, string>> = {
+  // The April paper describes SWE-PolyBench and its 500-task sample. Verified came later.
+  'swe-polybench-verified': 'arXiv:2504.08703',
   'sareval-axis-spatial': 'doi:10.3390/rs18010082',
   // CARER describes the collection method but uses a different emotion label set.
   'emotion-dair-ai': 'ACL D18-1404',
