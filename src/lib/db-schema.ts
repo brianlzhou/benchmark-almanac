@@ -94,6 +94,8 @@ export const TABLES: Table[] = [
       c('eval_subject', 'TEXT', 'What the benchmark primarily evaluates: model, product or harness.'),
       c('env_id', 'TEXT', 'Underlying RL gym or environment id (gyms.id), when linked.'),
       c('gym_scope', 'TEXT', 'eval-split, built-on or paired-training-gym when linked to a gym.'),
+      c('kaggle', 'TEXT', 'Kaggle leaderboard link, when supplied.'),
+      c('evidence', 'TEXT', 'Source URLs for this benchmark record, as a JSON array.'),
     ],
   },
   {

@@ -148,6 +148,8 @@ for (const b of benchmarks) {
     leaderboard: b.links?.leaderboard,
     paper: b.links?.paper,
     site: b.links?.site,
+    kaggle: b.links?.kaggle,
+    evidence: json(b.evidence),
     epoch_name: b.epoch?.epoch_name,
     refreshes: json(b.refreshes),
     changes: json(b.changes),
@@ -387,7 +389,19 @@ if (process.argv.includes('--check')) {
   const expectedHarnessScope = benchmarks.filter((b) => !!b.harnessScope).length;
   const expectedProductOnly = benchmarks.filter((b) => isProductOnlyBenchmark(b as Benchmark)).length;
   const expectedDedicatedHarness = benchmarks.filter((b) => !isProductOnlyBenchmark(b as Benchmark) && isDedicatedHarnessBenchmark(b as Benchmark)).length;
+  // A count alone cannot detect a link assigned to the wrong benchmark.
+  const sourceFields = ['repo', 'dataset', 'leaderboard', 'paper', 'site', 'kaggle'];
+  const sources = db.prepare(`select id, ${sourceFields.join(', ')}, evidence from benchmarks`).all();
+  for (const row of sources) {
+    const b = benchById.get(row.id);
+    if (!b) throw new Error(`build-db: unknown benchmark ${row.id}`);
+    for (const key of sourceFields) {
+      if (row[key] !== toSql(b.links?.[key])) throw new Error(`build-db: ${b.id} lost its ${key} link`);
+    }
+    if (row.evidence !== json(b.evidence)) throw new Error(`build-db: ${b.id} evidence changed`);
+  }
   const checks: [string, number, number][] = [
+    ['benchmark sources checked', sources.length, benchmarks.length],
     ['scores total preserved', countOf('select count(*) as n from scores'), expectedScores],
     ['unknown scores.entry_kind', countOf("select count(*) as n from scores where entry_kind not in ('model','lab','agent','product','blend','unlisted')"), 0],
     ['product-only rows in model_scores', countOf("select count(*) as n from model_scores ms join benchmarks b on b.id = ms.benchmark where b.product_scope = 'product-only'"), 0],
