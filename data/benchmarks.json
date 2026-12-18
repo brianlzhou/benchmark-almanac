@@ -880,6 +880,7 @@
       "CC4"
     ],
     "category": "cyber",
+    "subcategory": "cyber-ctf",
     "level": "competition",
     "scoring": "verified",
     "format": "agent-task",
@@ -1264,6 +1265,61 @@
       "https://dashworldbench.github.io/"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "deeppcb",
+    "name": "DeepPCB",
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents place components and route traces on 14 KiCad printed circuit boards drawn from 11 open-source hardware designs. Scoring reports the share of attempts passing connectivity, design rules, and all 107 electrical and thermal criteria.",
+    "org": "Arcanum Labs",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22897",
+      "repo": "https://github.com/arx-lab/deeppcb",
+      "dataset": "https://github.com/arx-lab/deeppcb/tree/main/tasks"
+    },
+    "access": "public",
+    "note": "Six models each attempt every task eight times in an isolated KiCad 10.0.8 container, totaling 672 layouts. A blinded model reviewer grades submissions against 107 engineer-defined criteria using board files, renders, and measurement tools alongside KiCad DRC. The repository releases all tasks, scripts, rollouts, and results.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.22897",
+      "https://github.com/arx-lab/deeppcb",
+      "https://arxiv.org/abs/2612.22897"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "deepwater-agent-benchmark",
+    "name": "Deepwater Agent Benchmark",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Consumer AI agents execute 114 real-world personal-assistant prompts on an iPhone across eight categories including email, calendars, errands, follow-through, safeguards, payments, and phone calls. Testers report the pass rate across all scored attempts.",
+    "org": "Deepwater Asset Management",
+    "released": "2026-12-17",
+    "links": {
+      "blog": "https://genemunster.com/introducing-the-deepwater-agent-benchmark-we-tested-muse-grok-bot-siri-and-others/"
+    },
+    "access": "private",
+    "note": "Covers 38 tasks (three prompts each, 114 per agent) across eight categories with fixed time limits frozen on September 27, 2026, evaluated on an iPhone 15 Pro running iOS 27 connected to Gmail and Google Calendar. Six consumer agents were scored, with two extra payment tests and one preference-recall test excluded from headline scoring where not run on all agents. Poke by Cognition used human operators for calls and reservation prep, so both overall and AI-only pass rates are reported.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://genemunster.com/introducing-the-deepwater-agent-benchmark-we-tested-muse-grok-bot-siri-and-others/",
+      "https://genemunster.com/wp-content/uploads/2026/12/Screenshot-2026-12-11-at-11.43.31-AM-1024x548.png"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "deepwork-rtrvr",
@@ -1925,6 +1981,33 @@
     "added": "2026-12-15"
   },
   {
+    "id": "havabench",
+    "name": "HAVABench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Joint audio-video generation models produce human-centric clips from text and reference-image prompts spanning 20 fine-grained failure metrics. Modality-isolated multimodal judges and specialist tools grade each clip on a 0-100 scale and average across all 20 metrics.",
+    "org": "Shanghai Innovation Institute (GAIR), Shanghai Jiao Tong University, Tongji University, Zhejiang University and Fudan University",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24081"
+    },
+    "access": "unknown",
+    "note": "Contains 1,328 prompts across six modality dimensions and 20 metrics, with A/B/C decisions mapped to 100/50/0. Table 3 scores four open-weight generators on the full suite and four additional models on balanced model-compatible subsets.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "20-metric macro",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24081v1#S4.T3",
+      "https://arxiv.org/html/2612.24081v1#S1.T1",
+      "https://arxiv.org/abs/2612.24081"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "heliobench",
     "name": "HelioBench",
     "category": "multimodal-vision",
@@ -2196,6 +2279,39 @@
       "https://arxiv.org/abs/2612.15768"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "memroi",
+    "name": "MemROI",
+    "aliases": [
+      "MemROI Leaderboard"
+    ],
+    "category": "long-context",
+    "subcategory": "long-learning",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agent memory systems operate in a shared action loop over continuous multi-session histories containing updates and rollbacks. Scoring checks 110 target fields across 24 probes alongside metered memory-build and agent costs.",
+    "org": "Stanislav (memroi)",
+    "released": "2026-12-16",
+    "links": {
+      "repo": "https://github.com/sl4m3/memroi",
+      "dataset": "https://huggingface.co/datasets/memroi/memroi-benchmark",
+      "leaderboard": "https://huggingface.co/spaces/memroi/memroi-leaderboard"
+    },
+    "access": "public",
+    "note": "Snapshot v9-season1 (benchmark 1.0.1) compares 15 memory arms (12 external systems and 3 built-in controls) across 12 scenarios, 24 probes, and 110 fields with 5 repeats each. Scoring combines deterministic field checks with an upgrade-only semantic rubric review by DeepSeek-V4.1-Flash, plus efficiency indices combining accuracy and cost. Every arm runs on the same base model, so the ranking compares memory systems.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Judged field accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/spaces/memroi/memroi-leaderboard/raw/main/data/leaderboard.csv",
+      "https://huggingface.co/spaces/memroi/memroi-leaderboard/raw/main/README.md",
+      "https://huggingface.co/datasets/memroi/memroi-benchmark/raw/main/README.md",
+      "https://github.com/sl4m3/memroi"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "side-task-monitorability-metr-2026-12",
@@ -4132,6 +4248,37 @@
     "added": "2026-12-18"
   },
   {
+    "id": "plc-bench",
+    "name": "PLC-Bench",
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models write IEC 61131-3 Structured Text function blocks from natural-language specifications and typed interface declarations. A MatIEC and GCC harness replays generated programs over 10 ms scan cycles and reports mean scenario pass rates.",
+    "org": "Beihang University, Harbin Institute of Technology (Shenzhen) and Peking University",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24976",
+      "repo": "https://github.com/zwpride/PLC-Bench",
+      "dataset": "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/PLC-Bench"
+    },
+    "access": "public",
+    "note": "The benchmark contains 1,000 compositional primitive-pair tasks and 150 stateful dependency and recovery tasks across 15 control archetypes, spanning 743,687 scan cycles. The paper reports both strict DUT symbol scoring and entry-bound invocation scoring across 29 configurations, alongside a pooled task-count average. Prompts are written in Chinese with English Structured Text identifiers.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Scenario pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24976v1#A1.T4",
+      "https://arxiv.org/html/2612.24976v1#S3.T2",
+      "https://arxiv.org/html/2612.24976v1#S2.T1",
+      "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/PLC-Bench",
+      "https://github.com/zwpride/PLC-Bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "postexploitbench",
     "name": "PostExploitBench",
     "category": "cyber",
@@ -4190,6 +4337,36 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "prefgui-bench",
+    "name": "PrefGUI-Bench",
+    "aliases": [
+      "PrefGUI"
+    ],
+    "category": "computer-use-browser",
+    "subcategory": "computer-mobile",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Mobile GUI agents receive user behavioral logs and a cross-app screenshot trajectory ending at a messaging step, and compose an outbound message. A model judge scores atomic-fact precision and recall for preference-aligned facts.",
+    "org": "Concordia University, Mila – Quebec AI Institute, University of Toronto and McMaster University",
+    "released": "2026-12-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.20095"
+    },
+    "access": "unknown",
+    "note": "The benchmark contains over 1,800 offline tasks across 661 synthesized personas in two task families: community-search reporting and cross-store product-comparison reporting. Table 1 scores seven models using GPT-5.1 as judge for atomic-fact precision and recall alongside type-action accuracy. No dataset or code repository is linked in the preprint.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Atomic-fact precision and recall",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.20095v1#S5.T1",
+      "https://arxiv.org/html/2612.20095v1#S5.T2",
+      "https://arxiv.org/abs/2612.20095"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "psi-bench-scale",
@@ -4283,6 +4460,41 @@
       "https://zhihengli-casia.github.io/PureDocBench/leaderboard.html",
       "https://arxiv.org/abs/2605.07492",
       "https://cohere.com/blog/parse-5-1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "rac-navbench",
+    "name": "RAC-NavBench",
+    "aliases": [
+      "RAC-Nav"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Simulated robots navigate 269 PointGoal and vision-and-language routes across 32 dynamic UnrealZoo scenes populated with pedestrians. Scoring measures RAC-SR@80, the share of arrivals with no robot-initiated contact and at least 80% travel on permitted ground.",
+    "org": "ShanghaiTech University, Shanghai Innovation Institute (ESI Lab), Southeast University, Fudan University, USTC and Zhejiang University",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://rac-nav.github.io/assets/RAC-Nav.pdf",
+      "site": "https://rac-nav.github.io/",
+      "repo": "https://github.com/SII-ESILab/RAC-Nav",
+      "dataset": "https://huggingface.co/datasets/SII-ESILab/RAC-NavBench",
+      "leaderboard": "https://rac-nav.github.io/#leaderboard"
+    },
+    "access": "public",
+    "note": "Each of the 269 routes across 32 scenes runs under Static, Moderate, and High crowd densities (up to 7,800 pedestrians). The public leaderboard compares 40 navigation policies, VLMs, frontier LLM systems, and reference baselines on Paired-32 and full splits across PointGoal and VLN tasks. Headline metric is RAC-SR@80 (%), reported alongside SR, SafeSR, and permitted-ground compliance.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "RAC-SR@80",
+    "confidence": "verified",
+    "evidence": [
+      "https://rac-nav.github.io/assets/data/board.json",
+      "https://rac-nav.github.io/",
+      "https://raw.githubusercontent.com/SII-ESILab/RAC-Nav/main/README.md",
+      "https://huggingface.co/datasets/SII-ESILab/RAC-NavBench"
     ],
     "added": "2026-12-18"
   },
@@ -9029,6 +9241,8 @@
     "confidence": "verified",
     "access": "public",
     "format": "open-ended",
+    "org": "PASCAL VOC organizers",
+    "released": "2007-04",
     "description": "The model selects a single object in each photograph from PASCAL VOC 2007. A prediction counts if the box overlaps any reference box by more than 0.5 intersection over union.",
     "links": {
       "paper": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2007/htmldoc/index.html",
@@ -9062,6 +9276,8 @@
     "confidence": "verified",
     "access": "public",
     "format": "open-ended",
+    "org": "PASCAL VOC organizers",
+    "released": "2012-05",
     "description": "The model selects a single object in each photograph from PASCAL VOC 2012. A prediction counts if the box overlaps any reference box by more than 0.5 intersection over union.",
     "links": {
       "paper": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2012/htmldoc/index.html",
