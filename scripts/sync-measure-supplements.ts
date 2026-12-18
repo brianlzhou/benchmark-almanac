@@ -1,0 +1,36 @@
+// Refresh a reviewed comparison without touching the official board's rows.
+// node scripts/sync-measure-supplements.ts --only agents-last-exam [--write]
+// Run one source at a time. A different publication date on a dated table or
+// changed coverage needs review before adding a new table.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dataPath, fetchText, readJson, today } from './lib/util.ts';
+import { refreshBoardTables } from './lib/board-tables.ts';
+import { makeResolver } from './lib/models.ts';
+import { cliFeed, cliTable } from './lib/boards/ale-cli.ts';
+import { oroPage, oroReport, oroTable } from './lib/boards/oro-extra.ts';
+import { sciencePage, valsTable } from './lib/boards/vals-science.ts';
+
+const [only, id, write, ...extra] = process.argv.slice(2);
+if (only !== '--only' || !['agents-last-exam', 'smb-bench', 'terminal-bench-science'].includes(id) ||
+    (write !== undefined && write !== '--write') || extra.length) {
+  throw new Error('Usage: --only agents-last-exam|smb-bench|terminal-bench-science [--write]');
+}
+const path = dataPath('measure-tables.json');
+const input = readFileSync(path, 'utf8');
+const retrieved = today();
+const catalog = (file: string) => new Set(readJson<{ id: string }[]>(dataPath(file)).map(item => item.id));
+const benchmarks = catalog('benchmarks.json'), models = catalog('models.json');
+const resolver = makeResolver({});
+const resolve = (name: string) => resolver(name)?.id;
+const read = (url: string) => fetchText(url, {}, 1);
+const table = id === 'agents-last-exam' ? cliTable(await read(cliFeed), retrieved, resolve) :
+  id === 'smb-bench' ? oroTable(await read(oroPage), await read(oroReport), retrieved, resolve) :
+    valsTable(await read(sciencePage), retrieved, resolve);
+const output = refreshBoardTables(input, { [id]: [table] }, benchmarks, models);
+const changed = output !== input;
+if (write && changed) {
+  if (readFileSync(path, 'utf8') !== input) throw new Error('Measure tables changed during sync');
+  writeFileSync(path, output);
+}
+const status = !changed ? 'unchanged' : write ? 'updated' : 'would update';
+console.log(id, table.key, table.rows.length + ' rows, ' + table.columns.length + ' columns, ' + status);
