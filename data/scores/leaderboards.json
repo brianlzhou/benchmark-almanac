@@ -29810,6 +29810,59 @@
       "rows": 6,
       "unmatched": []
     },
+    "alibi-bench": {
+      "url": "https://arxiv.org/abs/2612.13455v1",
+      "feed": "https://arxiv.org/html/2612.13455v1",
+      "terms": "Kei Katsumata and colleagues publish Table S3 under the arXiv.org perpetual non-exclusive license.",
+      "headline": "GAcc@0.5 requires one match per target at 50% overlap and no extra predictions. Queries without a target require an empty answer.",
+      "static": "paper",
+      "retrieved": "2026-12-18",
+      "rows": 13,
+      "unmatched": [
+        "CycleGRPO-OMTG-4B",
+        "LLaVA-Video-72B",
+        "Qwen3-VL-32B",
+        "Qwen3-VL-4B",
+        "Qwen3-VL-8B",
+        "Time-R1-7B",
+        "TimeLens-8B",
+        "TimeLens2-8B",
+        "UniVTG",
+        "VideoChat-R1.5-7B"
+      ],
+      "stats": {
+        "gacc75": {
+          "name": "GAcc@0.75",
+          "unit": "%",
+          "better": "higher",
+          "note": "The same query test at 75% overlap."
+        },
+        "meanIou": {
+          "name": "Mean temporal IoU",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean interval overlap on queries with a target."
+        },
+        "f1At50": {
+          "name": "F1@0.5",
+          "unit": "%",
+          "better": "higher",
+          "note": "Interval F1 at 50% overlap on queries with a target."
+        },
+        "f1At75": {
+          "name": "F1@0.75",
+          "unit": "%",
+          "better": "higher",
+          "note": "Interval F1 at 75% overlap on queries with a target."
+        },
+        "violations": {
+          "name": "Window violations",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of predicted intervals outside the event window on queries that require full containment."
+        }
+      }
+    },
     "alienbench": {
       "url": "https://arxiv.org/abs/2611.09094",
       "feed": "https://arxiv.org/html/2611.09094",
@@ -102657,6 +102710,53 @@
         "chain5": {
           "name": "Chain 5",
           "group": "Difficulty"
+        }
+      }
+    },
+    "camact": {
+      "url": "https://hhankyangg.github.io/camact-page/leaderboard/index.html",
+      "feed": "https://hhankyangg.github.io/camact-page/data/leaderboard.js",
+      "terms": "The authors publish method results and task counts in two public data files on the project site.",
+      "headline": "Each system uses DeepSeek-V4.1-Flash as its agent. A task passes when every rubric check earns full credit. Qwen3.8-27B simulates users and judges semantic checks.",
+      "retrieved": "2026-12-18",
+      "rows": 10,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "singleTurn": {
+          "name": "Single-turn",
+          "group": "Interaction setting",
+          "note": "134 tasks give the requirements up front."
+        },
+        "historyDependent": {
+          "name": "History-dependent",
+          "group": "Interaction setting",
+          "note": "133 tasks refer to earlier conversations."
+        },
+        "multiTurn": {
+          "name": "Multi-turn",
+          "group": "Interaction setting",
+          "note": "133 tasks allow further replies from the user simulator."
+        }
+      },
+      "stats": {
+        "stepReward": {
+          "name": "Step reward",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean weighted rubric score per task, out of 100."
+        },
+        "tokensM": {
+          "name": "Agent tokens",
+          "unit": "millions",
+          "better": "lower",
+          "note": "Input and output tokens across the full run."
+        },
+        "requests": {
+          "name": "Successful model requests",
+          "unit": "count",
+          "better": "lower",
+          "note": "Total across the full run."
         }
       }
     },
@@ -250581,6 +250681,65 @@
         },
         "desc": {
           "name": "Overall description accuracy"
+        }
+      }
+    },
+    "eventpilot": {
+      "url": "https://eventpilot-drive.github.io/#leaderboard",
+      "feed": "https://eventpilot-drive.github.io/",
+      "terms": "The authors publish both result tabs on their public project page. The site has no robots.txt file.",
+      "headline": "Test Avg. measures accuracy on the balanced test set across six question families. The three imaging conditions belong to a separate evaluation set.",
+      "retrieved": "2026-12-18",
+      "rows": 11,
+      "unmatched": [
+        "Alpamayo2",
+        "EvQA (E2VID only)",
+        "EvQA (RGB + E2VID)",
+        "EventGPT-Plus",
+        "EventPilot (Event only)",
+        "EventPilot (Ours)",
+        "EventPilot (RGB only)",
+        "GPT-6.1",
+        "Qwen-Drive",
+        "ReCogDrive"
+      ],
+      "parts": {
+        "clean": {
+          "name": "Clean",
+          "group": "Evaluation set"
+        },
+        "realAdv": {
+          "name": "Real adverse",
+          "group": "Evaluation set"
+        },
+        "degraded": {
+          "name": "Degraded",
+          "group": "Evaluation set"
+        },
+        "motion2d": {
+          "name": "2D object motion",
+          "group": "Test set"
+        },
+        "state3d": {
+          "name": "3D object state",
+          "group": "Test set"
+        },
+        "interaction": {
+          "name": "Ego motion and interaction",
+          "group": "Test set"
+        },
+        "traffic": {
+          "name": "Traffic events",
+          "group": "Test set"
+        },
+        "planning": {
+          "name": "Ego planning",
+          "group": "Test set",
+          "note": "ReCogDrive, Alpamayo2 and EventGPT-Plus did not follow the required JSON format."
+        },
+        "hardToSee": {
+          "name": "Hard-to-see targets",
+          "group": "Test set"
         }
       }
     },
@@ -689980,6 +690139,108 @@
         }
       }
     },
+    "robots-last-exam": {
+      "url": "https://robots-last-exam.com/leaderboard/",
+      "feed": "https://robots-last-exam.com/leaderboard/long-horizon.json",
+      "terms": "The authors publish three public JSON files alongside the Robots’ Last Exam leaderboard.",
+      "headline": "The board ranks models by agent-mode success on 16 complete workflows in eight workplaces. The authors report independent subtasks and embodied workflows separately.",
+      "retrieved": "2026-12-18",
+      "rows": 9,
+      "unmatched": [],
+      "chart": {
+        "title": "Subtask success vs cost",
+        "x": {
+          "key": "subtaskCost",
+          "label": "Estimated mean cost per subtask",
+          "unit": "$",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "subtaskSuccess",
+          "label": "Subtask success",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Both axes use independent subtasks in agent mode."
+      },
+      "parts": {
+        "subtaskSuccess": {
+          "name": "Independent subtasks",
+          "unit": "%",
+          "better": "higher",
+          "note": "Each stage starts on its own in agent mode."
+        }
+      },
+      "stats": {
+        "cost": {
+          "name": "Estimated cost per workflow",
+          "unit": "usd",
+          "better": "lower",
+          "note": "The authors estimate costs from API prices. Gemini 4 Carbon uses a list-price estimate from recorded SDK tokens."
+        },
+        "workflowTokens": {
+          "name": "Tokens per workflow",
+          "unit": "millions"
+        },
+        "workflowMinutes": {
+          "name": "Wall time per workflow",
+          "unit": "minutes",
+          "better": "lower",
+          "note": "Gemini 4 Carbon combines six terminal reports and two last observed clocks."
+        },
+        "workflowSimMinutes": {
+          "name": "Simulation time per workflow",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "workflowCount": {
+          "name": "Complete workflows attempted",
+          "unit": "count"
+        },
+        "costReports": {
+          "name": "Workflows reporting cost",
+          "unit": "count",
+          "note": "Counts reflect reporting coverage. The board can publish an estimate even with no reports."
+        },
+        "tokenReports": {
+          "name": "Workflows reporting tokens",
+          "unit": "count"
+        },
+        "wallReports": {
+          "name": "Workflows reporting wall time",
+          "unit": "count"
+        },
+        "simReports": {
+          "name": "Workflows reporting simulation time",
+          "unit": "count"
+        },
+        "recordedSdkTokens": {
+          "name": "Recorded SDK tokens",
+          "unit": "tokens",
+          "note": "The recorded total for Gemini 4 Carbon covers eight runs."
+        },
+        "subtaskCost": {
+          "name": "Estimated cost per subtask",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "subtaskTokens": {
+          "name": "Tokens per subtask",
+          "unit": "millions"
+        },
+        "subtaskMinutes": {
+          "name": "Wall time per subtask",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "subtaskSimMinutes": {
+          "name": "Simulation time per subtask",
+          "unit": "minutes",
+          "better": "lower"
+        }
+      }
+    },
     "robots-txt-benchmark": {
       "url": "https://www.kaggle.com/benchmarks/oldjard/robots-txt-benchmark-can-llms-read-and-write-robo",
       "feed": "https://www.kaggle.com/api/v1/benchmarks/oldjard/robots-txt-benchmark-can-llms-read-and-write-robo/leaderboard",
@@ -883746,6 +884007,94 @@
           "name": "Generation quality",
           "unit": "score",
           "better": "higher"
+        }
+      }
+    },
+    "worldaa": {
+      "url": "https://worldaa.sii.sh.cn/#leaderboard",
+      "feed": "https://worldaa.sii.sh.cn/legacy/en?full=1",
+      "terms": "Shanghai Innovation Institute publishes the WorldAA ranking on its website. Its robots.txt permits the homepage and the embedded leaderboard.",
+      "headline": "The default Balanced index gives equal weight to Specialization and Versatility. The reader applies the published chart formula before rounding to one decimal place.",
+      "retrieved": "2026-12-18",
+      "rows": 15,
+      "unmatched": [
+        "Hy-Embodied-VLM-1.0",
+        "InternW0-Δ",
+        "LingBot-World 2.0",
+        "Matrix-Game 3.5",
+        "VPP2"
+      ],
+      "parts": {
+        "T1": {
+          "name": "World understanding",
+          "group": "Task"
+        },
+        "T2": {
+          "name": "World generation and future prediction",
+          "group": "Task"
+        },
+        "T3": {
+          "name": "Interactive world response",
+          "group": "Task"
+        },
+        "T4": {
+          "name": "Action inference, planning and application utility",
+          "group": "Task"
+        },
+        "C1": {
+          "name": "Visual quality",
+          "group": "Capability"
+        },
+        "C2": {
+          "name": "Condition following",
+          "group": "Capability"
+        },
+        "C3": {
+          "name": "Static world representation",
+          "group": "Capability"
+        },
+        "C4": {
+          "name": "Temporal dynamics",
+          "group": "Capability"
+        },
+        "C5U": {
+          "name": "Physical understanding",
+          "group": "Capability"
+        },
+        "C5G": {
+          "name": "Physical generation",
+          "group": "Capability"
+        },
+        "C6": {
+          "name": "Causal and counterfactual reasoning",
+          "group": "Capability"
+        },
+        "C7": {
+          "name": "Long-term consistency",
+          "group": "Capability"
+        },
+        "C8": {
+          "name": "Downstream utility",
+          "group": "Capability"
+        }
+      },
+      "stats": {
+        "specialization": {
+          "name": "Specialization",
+          "unit": "index",
+          "better": "higher",
+          "note": "Weighted score across the benchmarks the model completed."
+        },
+        "versatility": {
+          "name": "Versatility",
+          "unit": "index",
+          "better": "higher",
+          "note": "The chart divides the weighted total by the weight of all 24 benchmarks. Three values differ from Figure 6 by 0.1."
+        },
+        "measured": {
+          "name": "Benchmarks measured",
+          "unit": "count",
+          "note": "The chart includes models with results on at least four benchmarks."
         }
       }
     },
