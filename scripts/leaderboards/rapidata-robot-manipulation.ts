@@ -1,0 +1,43 @@
+import { rapidataFit } from '../lib/boards/rapidata-fits.ts';
+
+export default rapidataFit({
+  benchmark: 'rapidata-robot-manipulation', slug: 'dreamgen',
+  benchmarkId: 'bmk_1ZC2FiIA9hXdp3', edition: 'Robot Manipulation v1',
+  summary: 'Rapidata combines judgments of task completion and physical plausibility.',
+  unit: 'UsdPerVideoSecond',
+  axes: [
+    ['rlb_1ZqdOzt4Woq7u9', 'Instruction Following', false, 1, [], []],
+    ['rlb_1ZqdP3mBB7C0sK', 'Physics Alignment', true, 1, [], []],
+  ],
+  // All scored participants on December 18, 2026. New active models can join the fit.
+  participantIdsSha256: '0c99cfc9368999976dd6e5bfa313498310e58c6ba535cd1ff714447cda9dfcea',
+  previous: [
+    ['FLUX 3.1 Video', 'Black Forest Labs'],
+    ['MiniMax H3 Max', 'Fal.ai'],
+    ['MiniMax H3', 'MiniMax'],
+    ['Kling VIDEO 4.0', 'Kuaishou'],
+    ['Gemini Omni 1.2 Flash', 'Google'],
+    ['FLUX 3.1 Video Fast', 'Black Forest Labs'],
+    ['Muse Video 2', 'Meta'],
+    ['Dreamina Seedance 2.5', 'ByteDance'],
+    ['Grok Imagine Video 1.5', 'xAI'],
+    ['SkyReels V4', 'Skywork AI'],
+    ['HiDream O1 Video', 'HiDream AI'],
+    ['HappyHorse 1.0', 'Alibaba'],
+    ['Happy Wan', 'Alibaba'],
+    ['Gemini Omni 1.1 Flash', 'Google'],
+    ['HappyHorse 1.1', 'Alibaba'],
+    ['FLUX 3 Video', 'Black Forest Labs'],
+    ['FLUX 3 Max', 'Fal.ai'],
+    ['Wan 3.0', 'Alibaba Cloud'],
+    ['Vidu Q4', 'Shengshu'],
+    ['Cosmos 3 Nano', 'NVIDIA'],
+    ['Cosmos 3 Super', 'NVIDIA'],
+    ['LingBot-Video', 'Robbyant'],
+    ['Large Video Planner', 'Kempner Institute'],
+    ['GR00T-Dreams GR1', 'NVIDIA'],
+    ['WoW-1', 'X-Humanoid'],
+    ['Kairos 3.1', 'ACE Robotics'],
+    ['GigaWorld-0 GR1', 'GigaAI'],
+  ],
+});
