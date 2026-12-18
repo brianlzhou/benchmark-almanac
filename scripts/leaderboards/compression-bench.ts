@@ -1,5 +1,7 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { dataPath, fetchText, readJson } from '../lib/util.ts';
+import { makeResolver } from '../lib/models.ts';
+import { scoreValues } from '../lib/score-precision.ts';
 import { text } from '../lib/html.ts';
 
 // The leaderboard compares FINAL programs. The curves show best-so-far programs, which sometimes differ.
@@ -16,15 +18,26 @@ const corpora = [
   'eroica',
   'qwen_weights',
 ];
-type Series = { model: string; name: string; score: number; curve: number[][] };
+type Series = { latest?: boolean; model: string; name: string; score: number; curve: number[][] };
 type Row = Series & { visible: string; ratio: number; tokens: number; seconds: number; peak: number; cells: string[] };
-function parse(html: string, corpus: string) {
+type Table = { visible: string; cells: string[] };
+
+function checkTokens(label: string, tokens: number) {
+  const shown = /^([\d]+(?:\.\d+)?)([kMB])$/.exec(label);
+  if (!shown) throw new Error('Missing token count');
+  const scale = shown[2] === 'M' ? 1e6 : shown[2] === 'B' ? 1e9 : 1e3;
+  if (Math.abs(tokens / scale - Number(shown[1])) > 0.50001 * 10 ** -(shown[1].split('.')[1]?.length ?? 0))
+    throw new Error('Changed token unit');
+}
+
+// Since December 18 only the latest runs have an overall curve. All ten corpus charts still cover every run.
+function parse(html: string, corpus: string, all?: Map<string, Table>) {
   const overall = corpus === 'all corpora';
   const scripts = [...html.matchAll(/<script id="chart-data" type="application\/json">([\s\S]*?)<\/script>/g)];
   if (scripts.length !== 1) throw new Error('Missing or duplicate compression chart');
   const raw = scripts[0][1];
   const source: { name: string; series: Series[] } = JSON.parse(raw);
-  if (source.name !== corpus || !Array.isArray(source.series) || source.series.length < 18)
+  if (source.name !== corpus || !Array.isArray(source.series) || (all ? source.series.length !== 9 : source.series.length < 18))
     throw new Error('Unknown compression cohort');
   for (const key of ['model', 'score', 'curve']) {
     if (raw.split('"' + key + '":').length !== source.series.length + 1) throw new Error('Changed series structure');
@@ -32,13 +45,26 @@ function parse(html: string, corpus: string) {
   const items = new Map<string, Row>();
   // Kimi and DeepSeek use dotted version numbers in otherwise plain model slugs.
   const tr = [...html.matchAll(/<tr\b[^>]*data-href="(?:\.\.\/)?models\/([\w-]+(?:\.[\w-]+)*)\.html"[^>]*>([\s\S]*?)<\/tr>/g)];
-  if (tr.length !== source.series.length) throw new Error('Mismatched chart and table');
-  for (const [, id, row] of tr) {
+  const counts = [...html.matchAll(/<label for="view-all">All runs <span class="count">(\d+)<\/span><\/label>/g)];
+  if (tr.length !== (html.match(/<tr\b[^>]*\bdata-href\s*=/gi) ?? []).length ||
+    (!all && tr.length !== source.series.length) ||
+    ((all || counts.length) && (counts.length !== 1 || Number(counts[0][1]) !== tr.length)) ||
+    (all && (tr.length < 30 || tr.length <= source.series.length))) throw new Error('Mismatched chart and table');
+  for (const [whole, id, row] of tr) {
     const href = (overall ? '' : '../') + 'models/' + id + '.html';
+    if (!whole.slice(0, whole.indexOf('>')).includes('data-href="' + href + '"')) throw new Error('Compression row link mismatch');
     const links = [...row.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)];
     if (links.length !== 1 || links[0][1] !== href) throw new Error('Compression model link mismatch');
     const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((c) => text(c[1]));
     const series = source.series.filter((r) => r.model === id);
+    if (all) {
+      if (cells.length !== 3 || all.has(id)) throw new Error('Changed overall compression row');
+      all.set(id, { visible: cells[0], cells });
+      const classes = /\bclass="([^"]+)"/.exec(whole.slice(0, whole.indexOf('>')))?.[1].split(/\s+/);
+      if (!classes || classes.includes('extra') !== !series.length) throw new Error('Changed latest compression runs');
+      if (!series.length) continue;
+      if (series[0].latest !== true) throw new Error('Expected latest overall curve');
+    }
     if (cells.length !== (overall ? 3 : 10) || series.length !== 1 || items.has(id))
       throw new Error('Changed model or table columns');
     const r = series[0];
@@ -55,7 +81,8 @@ function parse(html: string, corpus: string) {
       r.score < 0
     )
       throw new Error('Incomplete twelve-hour compression run');
-    if (overall ? ![cells[0], cells[0].replace(/ \([a-z]+\)$/, '')].includes(r.name) : cells[0] !== r.name)
+    if (all ? cells[0].replace(/ \([a-z]+, (?:truncation|compaction)\)$/, '') !== r.name
+      : overall ? ![cells[0], cells[0].replace(/ \([a-z]+\)$/, '')].includes(r.name) : cells[0] !== r.name)
       throw new Error('Compression label mismatch');
     const label = /^(\d+\.\d+)×$/.exec(cells[1]);
     if (r.score === 0) {
@@ -65,17 +92,33 @@ function parse(html: string, corpus: string) {
       throw new Error('Compression ratio disagrees with chart data');
     }
     const tokens = Math.round(last[1] * 1e6);
-    const shown = /^([\d]+(?:\.\d+)?)([kMB])$/.exec(cells[overall ? 2 : 8]);
-    if (!shown) throw new Error('Missing token count');
-    const scale = shown[2] === 'M' ? 1e6 : shown[2] === 'B' ? 1e9 : 1e3;
-    if (Math.abs(tokens / scale - Number(shown[1])) > 0.50001 * 10 ** -(shown[1].split('.')[1]?.length ?? 0))
-      throw new Error('Changed token unit');
+    checkTokens(cells[overall ? 2 : 8], tokens);
     const seconds = overall || r.score === 0 ? 0 : Number(/^(\d+) s$/.exec(cells[9])?.[1]);
     if (!Number.isFinite(seconds)) throw new Error('Missing decode time');
     items.set(id, { ...r, visible: cells[0], ratio: Number(label?.[1] ?? 0), tokens, seconds, peak: last[2], cells });
   }
+  if (items.size !== source.series.length) throw new Error('Unmatched compression series');
   return items;
 }
+type Stored = [string, string, string, string, number, unknown, unknown, unknown, Record<string, number>, { link: string }];
+
+// When a run leaves the overall chart, keep its previously published precision and peak only if the
+// same linked run still reports the identical headline and every stored corpus measurement.
+function priorRows() {
+  const shard = readJson<{ rows: Stored[]; others?: Stored[] }>(dataPath('scores', 'rows', 'c.json'));
+  const rows = new Map<string, Stored>();
+  for (const r of [...shard.rows, ...(shard.others ?? [])]) {
+    if (r[0] !== board.benchmark) continue;
+    if (!r[9]?.link || rows.has(r[9].link) || !r[8] || r[6] !== null || r[7] !== null ||
+        ('harmonicMean' in r[8]) !== ('peak' in r[8]) ||
+        (!r[9].link.endsWith('-compaction.html') && !('harmonicMean' in r[8])))
+      throw new Error('Review stored compression identities');
+    rows.set(r[9].link, r);
+  }
+  if (rows.size < 23) throw new Error('Missing stored compression runs');
+  return rows;
+}
+
 const board: Leaderboard & { exactMetrics: readonly string[] } = {
   exactMetrics: ['harmonicMean', ...corpora, 'peak', 'totalTokens', ...corpora.map((k) => k + 'Tokens')],
   benchmark: 'compression-bench',
@@ -83,7 +126,7 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
   feed: 'https://facebookresearch.github.io/compression_bench/',
   terms: 'Meta publishes the leaderboard and chart data on its public Compression Bench project pages.',
   headline:
-    'The score is the harmonic mean of ten final compression ratios. Each model runs in mini-SWE-agent for up to twelve hours per file. The time chart tracks the best result so far.',
+    'The score is the harmonic mean of ten final compression ratios. Each model runs in mini-SWE-agent for up to twelve hours per file. The time chart tracks the best result so far. Settings without compaction use truncation.',
   parts: {
     enwik9: { name: 'enwik9', unit: 'score', better: 'higher' },
     zhwiki9: { name: 'zhwiki9', unit: 'score', better: 'higher' },
@@ -190,32 +233,48 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
     note: 'Each point shows the final ratio and tokens across ten files.',
   },
   async fetch() {
-    const page = await fetchText(board.feed);
+    const page = await fetchText(board.feed, { redirect: 'error' });
     if (!page.includes('mini-SWE-agent with 12h acting limit') || !page.includes('harmonic mean over all 10 corpora'))
       throw new Error('Review changed compression protocol');
     const paths = [...page.matchAll(/href="corpora\/([\w-]+)\.html"/g)].map((v) => v[1]);
     if (paths.length !== corpora.length || corpora.some((k) => !paths.includes(k))) throw new Error('Corpora changed');
-    const overall = parse(page, 'all corpora');
+    const split = page.includes('thinking level, context strategy.');
+    if (split && (!page.includes('<b>Truncation</b>') || !page.includes('<b>Compaction</b>')))
+      throw new Error('Review compression context strategies');
+    const all = split ? new Map<string, Table>() : undefined;
+    const overall = parse(page, 'all corpora', all);
+    const runs = all ?? overall;
+    const prior = split || page.includes('for="view-all"') ? priorRows() : new Map<string, Stored>();
+    const resolve = makeResolver();
     const columns = new Map<string, Map<string, Row>>();
     for (const key of corpora) {
-      const values = parse(await fetchText(board.feed + 'corpora/' + key + '.html'), key);
-      if (values.size !== overall.size) throw new Error('Incomplete corpus results');
+      const values = parse(await fetchText(board.feed + 'corpora/' + key + '.html', { redirect: 'error' }), key);
+      if (values.size !== runs.size) throw new Error('Incomplete corpus results');
       columns.set(key, values);
     }
     const rows: LeaderboardRow[] = [];
     const seen = new Set<string>();
-    for (const [id, entry] of overall) {
-      const tag = /^(.+) \((max|xhigh|medium|default|high|low)\)$/.exec(entry.visible);
+    for (const [id, entry] of runs) {
+      const chart = overall.get(id);
+      const tag = /^(.+) \((max|xhigh|medium|default|high|low)(?:, (truncation|compaction))?\)$/.exec(entry.visible);
       if (!tag || seen.has(entry.visible)) throw new Error('Missing or duplicate compression setting');
       seen.add(entry.visible);
+      const compact = tag[3] === 'compaction';
+      if (!!tag[3] !== split || compact !== id.endsWith('-compaction')) throw new Error('Compression context mismatch');
+      const suffix = [!['default', 'medium'].includes(tag[2]) && tag[2], compact && 'compaction'].filter(Boolean);
+      const corpusName = split ? tag[1] + (suffix.length ? ' (' + suffix.join(', ') + ')' : '') : chart!.name;
+      const setting = tag[2] + ' effort' + (compact ? ' · compaction' : '');
+      const link = board.feed + 'models/' + id + '.html';
+      const old = prior.get(link);
       const metrics: Record<string, number> = {};
       let reciprocal = 0,
+        bestReciprocal = 0,
         tokens = 0,
         seconds = 0,
         invalid = 0;
       for (const key of corpora) {
         const part = columns.get(key)!.get(id);
-        if (!part || part.name !== entry.name) throw new Error('Mismatched corpus system');
+        if (!part || part.name !== corpusName) throw new Error('Mismatched corpus system');
         metrics[key] = part.score;
         if (part.score > 0) {
           const packed = /^(\d+(?:\.\d+)?) (kB|MB)$/.exec(part.cells[2]);
@@ -233,34 +292,51 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
         }
         if (part.score === 0) invalid++;
         else reciprocal += 1 / part.score;
+        if (part.score > 0 && part.peak <= 0) throw new Error('Missing twelve-hour ratio');
+        if (part.peak > 0) bestReciprocal += 1 / part.peak;
         tokens += part.tokens;
         seconds += part.seconds;
       }
-      if (Math.abs(tokens - entry.tokens) > 501) throw new Error('Token totals disagree');
+      if (chart && Math.abs(tokens - chart.tokens) > 501) throw new Error('Token totals disagree');
+      if (!chart) checkTokens(entry.cells[2], tokens);
       if (invalid) {
-        if (entry.score !== 0) throw new Error('Invalid program in ranked result');
+        if ((chart && chart.score !== 0) || entry.cells[1] !== 'invalid on ' + invalid)
+          throw new Error('Invalid program in ranked result');
         continue;
       }
-      if (Math.abs(corpora.length / reciprocal - entry.score) > 1e-9) throw new Error('Compression mean changed');
-      metrics.harmonicMean = entry.score;
+      const label = /^(\d+\.\d{3})×$/.exec(entry.cells[1]);
+      if (split && !label) throw new Error('Unexpected compression ratio precision');
+      const score = chart?.ratio ?? Number(label?.[1]);
+      if (!Number.isFinite(score) || score <= 0 || Math.abs(corpora.length / reciprocal - score) > 0.00050001)
+        throw new Error('Compression table mean changed');
+      const mean = chart?.score ?? old?.[8].harmonicMean;
+      const peak = chart?.peak ?? old?.[8].peak;
+      if (mean !== undefined) metrics.harmonicMean = mean;
       metrics.decode = seconds;
-      metrics.peak = entry.peak;
+      if (peak !== undefined) metrics.peak = peak;
       metrics.totalTokens = tokens;
+      if (metrics.harmonicMean !== undefined && Math.abs(corpora.length / reciprocal - metrics.harmonicMean) > 1e-9)
+        throw new Error('Compression mean changed');
+      if (split && metrics.peak !== undefined && Math.abs(corpora.length / bestReciprocal - metrics.peak) > 0.00005001)
+        throw new Error('Compression peak changed');
       // The visible label omits the checkpoint. The chart ID and every model link include it.
       let model = tag[1];
-      if (model === 'DeepSeek V4.1 Flash' || id === 'DeepSeek-V4.1-Flash-1214') {
-        if (model !== 'DeepSeek V4.1 Flash' || id !== 'DeepSeek-V4.1-Flash-1214') throw new Error('Review DeepSeek checkpoint');
+      const checkpoint = id.replace(/-compaction$/, '');
+      if (model === 'DeepSeek V4.1 Flash' || checkpoint === 'DeepSeek-V4.1-Flash-1214') {
+        if (model !== 'DeepSeek V4.1 Flash' || checkpoint !== 'DeepSeek-V4.1-Flash-1214') throw new Error('Review DeepSeek checkpoint');
         model = 'DeepSeek V4.1 Flash-1214';
       }
-      rows.push({
-        model,
-        setting: tag[2] + ' effort',
-        harness: 'mini-SWE-agent',
-        score: entry.ratio,
-        link: board.feed + 'models/' + id + '.html',
-        metrics,
-      });
+      const row = { model, setting, harness: 'mini-SWE-agent', score, link, metrics };
+      if (old) {
+        const current = scoreValues(row, false, board.exactMetrics).metrics;
+        if (old[1] !== (resolve(model)?.id ?? model) || old[2] !== setting || old[3] !== row.harness || old[4] !== score ||
+            Object.entries(old[8]).some(([k, v]) => current[k] !== v))
+          throw new Error('Review changed compression measurements');
+        prior.delete(link);
+      }
+      rows.push(row);
     }
+    if (prior.size || (split && rows.length < 29)) throw new Error('Missing previous compression runs');
     if (rows.length < 17) throw new Error('Missing ranked results');
     return rows;
   },

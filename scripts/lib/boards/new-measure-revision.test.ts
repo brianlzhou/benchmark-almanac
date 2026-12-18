@@ -61,3 +61,17 @@ test('New Measure keeps published zeros, excludes the incomplete checkpoint and 
   }
   assert.throws(() => indexRows(html, asset + asset), /index data/);
 });
+
+test('New Measure treats the Large table as a separate edition and locks the reviewed smaller tiers', () => {
+  const { asset } = fixture();
+  const html = 'Open-weight model index Up to 4B Tiny 4–16B Small 16–50B Medium 50–150B Large ' +
+    'Large models · 50–150B Overall score Code 40 % Knowledge work 40 % Alignment 20 %';
+  const labels = '"slug":"open-weight-large" name:"Capability",weight:40 name:"Quantization",weight:20 ' +
+    'name:"RL Fine-tuning",weight:20 name:"Safety",weight:20 title:"Two safety axes",aside:"50% each" ' +
+    'WildJailbreak \\xb7 200 prompts OR-Bench-Hard \\xb7 200 prompts S = (WildJailbreak + OR-Bench-Hard) / 2 ' +
+    'All 17 checkpoints run at native precision';
+  assert.throws(() => indexRows(html, asset), /tiered edition/);
+  assert.throws(() => indexRows(html, labels), /index data/);
+  assert.throws(() => indexRows(html, asset + labels), /previously verified/);
+  assert.throws(() => indexRows(html, asset + labels.replace('200 prompts', '201 prompts')), /tiered edition/);
+});
