@@ -1,5 +1,6 @@
 // Rapidata's result pages embed separate fits for active and retired models.
 // The existing unfiltered extractor cannot select the Physics v1 refit.
+import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import type { BoardStat, Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
 import { fetchText } from '../util.ts';
@@ -21,7 +22,8 @@ export interface FitSpec {
   unscored?: [id: string, model: string, lab: string];
   axes: [id: string, name: string, inverse: boolean, weight: number, include: string[], exclude: string[]][];
   // Default price unit unless a price was missing or billed per million tokens.
-  previous: [id: string, model: string, lab: string, unit?: 'UsdPerMillionTokens' | null][];
+  participantIdsSha256: string;
+  previous: [model: string, lab: string, unit?: 'UsdPerMillionTokens' | null][];
 }
 type Query = {
   queryKey: [string, unknown, unknown]; queryHash: string;
@@ -122,7 +124,7 @@ export function readFit(spec: FitSpec, input: unknown, page: string) {
     page.includes('You are viewing an archived release.') === archive, 'unexpected edition');
   const { items, totalResponses } = activeFit(spec, input);
   const ranks = visibleRanks(page, archive);
-  const ids = new Map<string, Participant>(), labels = new Set<string>();
+  const ids = new Set<string>(), labels = new Map<string, Participant>();
   const rows: LeaderboardRow[] = [], evaluating: string[] = [], preview: string[] = [];
   let responses = 0, wins = 0, matches = 0, last = Infinity, rank = 0;
   let registration = '';
@@ -133,8 +135,8 @@ export function readFit(spec: FitSpec, input: unknown, page: string) {
       r.isCandidate === false && r.isPartiallyEvaluated === false && typeof r.isEvaluating === 'boolean' &&
       r.proprietaryName === null && (r.licenseType === null || r.licenseType === 'OpenSource' ||
         r.licenseType === 'Proprietary'), 'invalid participant or duplicate identity');
-    ids.set(id, r);
-    labels.add(name);
+    ids.add(id);
+    labels.set(name, r);
     if (score === null) {
       check(isDeepStrictEqual(spec.unscored, [id, name, lab]) && !r.isEvaluating && r.wins === 0 && totalMatches === 0 &&
         responseCount === 0 && (ci as unknown) === '$undefined' && cost === null, 'unexpected unscored participant');
@@ -181,11 +183,15 @@ export function readFit(spec: FitSpec, input: unknown, page: string) {
     rows.push(row);
   }
 
-  for (const [id, name, lab, unit = spec.unit] of spec.previous) {
-    const prior = ids.get(id);
-    check(prior && prior.name === name && prior.lab === lab && prior.score !== null, 'missing previous participant');
+  // Check the publisher's public participant IDs in the pinned order. Ranks and new entrants can change.
+  const pinnedIds = spec.previous.map(([name, lab, unit = spec.unit]) => {
+    const prior = labels.get(name);
+    check(prior && prior.lab === lab && prior.score !== null, 'missing previous participant');
     check(unit === null || prior.cost?.unit === unit, 'missing or changed previous price unit');
-  }
+    return prior.id;
+  });
+  const fingerprint = createHash('sha256').update(JSON.stringify(pinnedIds)).digest('hex');
+  check(fingerprint === spec.participantIdsSha256, 'participant ID changed');
   check(responses === 2 * totalResponses && Math.abs(2 * wins - matches) < 1e-6, 'unbalanced comparison totals');
   check(ranks.size === rows.length && rows.length >= spec.previous.length, 'incomplete model selector');
   // Use the visible table for the first twelve ratings and margins. Read rank

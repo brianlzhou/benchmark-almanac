@@ -7,13 +7,14 @@ function fixture(archive = false) {
   const spec: FitSpec = {
     benchmark: 'test', slug: 'test', benchmarkId, edition: 'Example v1', summary: 'Test.', unit: 'UsdPerSample',
     axes: [['axis', 'Preference', false, 1, [], []]],
-    previous: [['a', 'First', 'Lab'], ['b', 'Second', 'Lab', 'UsdPerMillionTokens'], ['c', 'Third', 'Lab', null]],
+    participantIdsSha256: 'fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477',
+    previous: [['First', 'Lab'], ['Second', 'Lab', 'UsdPerMillionTokens'], ['Third', 'Lab', null]],
     ...(archive ? { refit: { id: 'ref', name: 'Footage' } } : {}),
   };
   const axis = { id: 'axis', name: 'Preference', isInversed: false, weight: 1, includedTags: [], excludedTags: [],
     minResponses: 5, scoreScale: 1, scoreShift: 0, isHidden: false, isExcludedFromOverall: false };
-  const items = spec.previous.map(([id, name, lab, unit = 'UsdPerSample'], i) => ({
-    id, name, lab, benchmarkId, isPublic: true, status: 'Idle', isDeprecated: false, isCandidate: false,
+  const items = spec.previous.map(([name, lab, unit = 'UsdPerSample'], i) => ({
+    id: ['a', 'b', 'c'][i], name, lab, benchmarkId, isPublic: true, status: 'Idle', isDeprecated: false, isCandidate: false,
     isEvaluating: i === 1, isPartiallyEvaluated: false, licenseType: null, proprietaryName: null,
     score: [1000.2179328523523, 1000.1, -9.2][i], responseCount: 20, wins: 2.125, totalMatches: 4.25,
     confidenceInterval: { lowerOffset: 0.91, upperOffset: 1.12 },
@@ -146,4 +147,10 @@ test('Rapidata skips only the known zero-response registration until its first s
   const updated = read(f);
   assert.equal(updated.rows.length, 4);
   assert.doesNotMatch(updated.headline, /no score/);
+});
+
+test('Rapidata rejects a swap of public participant IDs even when the names stay put', () => {
+  const f = fixture();
+  [f.items[0].id, f.items[1].id] = [f.items[1].id, f.items[0].id];
+  assert.throws(() => read(f), /participant ID changed/);
 });
