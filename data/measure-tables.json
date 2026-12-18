@@ -546291,6 +546291,95 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "task-submissions",
+      "title": "Submission coverage for the six evaluated tasks",
+      "source": "https://arxiv.org/html/2305.14716v1#S4.T1",
+      "locator": "Table 1, six tasks with reported system output counts",
+      "retrieved": "2026-12-18",
+      "condition": "The authors list 1,128 system outputs across six tasks. The setting identifies each task’s evaluation metric.",
+      "descriptive": true,
+      "note": "The counts describe coverage. The authors leave the system output count blank for other tasks.",
+      "columns": [
+        {
+          "name": "Datasets",
+          "definition": "Datasets that the benchmark supports for this task.",
+          "unit": "datasets",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Languages",
+          "definition": "Languages listed for this task.",
+          "unit": "languages",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "System outputs",
+          "definition": "System outputs available for this task when the authors wrote the paper.",
+          "unit": "outputs",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Text Classification",
+          "setting": "Accuracy",
+          "values": [
+            127,
+            12,
+            199
+          ]
+        },
+        {
+          "label": "Named Entity Recognition",
+          "setting": "F1",
+          "values": [
+            78,
+            60,
+            450
+          ]
+        },
+        {
+          "label": "Text Pair Classification",
+          "setting": "Accuracy",
+          "values": [
+            57,
+            30,
+            96
+          ]
+        },
+        {
+          "label": "Extractive QA",
+          "setting": "F1",
+          "values": [
+            80,
+            18,
+            185
+          ]
+        },
+        {
+          "label": "Machine Translation",
+          "setting": "Bleu",
+          "values": [
+            242,
+            60,
+            170
+          ]
+        },
+        {
+          "label": "KG Prediction",
+          "setting": "Hits",
+          "values": [
+            3,
+            1,
+            28
+          ]
+        }
+      ]
     }
   ],
   "goal-video-captioning": [
@@ -881802,6 +881891,126 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "voc-baseline-tests",
+      "title": "VOC comparisons with the acoustic baseline",
+      "source": "https://arxiv.org/html/2611.01843v1#S4.SS4.p1",
+      "locator": "Section 4.4, first paragraph, comparisons with the acoustic baseline",
+      "retrieved": "2026-12-18",
+      "condition": "The authors test whether each measure improves prediction over an acoustic baseline. They use a t-test or a Wilcoxon test.",
+      "descriptive": true,
+      "note": "For DIF at noise level 0.5, the authors report p < 0.0001 for information content. The exact cell remains blank. The Bonferroni threshold is 0.00625.",
+      "columns": [
+        {
+          "name": "Information content",
+          "definition": "Published p-value for the change after adding information content to the acoustic baseline.",
+          "unit": "p-value",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Entropy",
+          "definition": "Published p-value for the change after adding entropy to the acoustic baseline.",
+          "unit": "p-value",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GIVT",
+          "setting": "Acoustic baseline comparison",
+          "values": [
+            0.0159,
+            0.4347
+          ]
+        },
+        {
+          "label": "DIF",
+          "setting": "Noise level 0.0",
+          "values": [
+            0.0266,
+            0.0138
+          ]
+        },
+        {
+          "label": "DIF",
+          "setting": "Noise level 0.3",
+          "values": [
+            0.0006,
+            0.0057
+          ]
+        },
+        {
+          "label": "DIF",
+          "setting": "Noise level 0.5",
+          "values": [
+            null,
+            0.0168
+          ]
+        }
+      ]
+    },
+    {
+      "key": "voc-pairwise",
+      "title": "VOC differences in predictive gain",
+      "source": "https://arxiv.org/html/2611.01843v1#S4.SS4.p1",
+      "locator": "Section 4.4, first paragraph, pairwise model comparisons",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare four pairs of configurations. The differences apply only to the named comparator and measure.",
+      "descriptive": true,
+      "note": "The authors report p < 0.001 for the first two comparisons. Their exact p-values remain blank. The Bonferroni threshold is 0.0083.",
+      "columns": [
+        {
+          "name": "Difference in z-score gain",
+          "definition": "Gain for the first configuration minus the gain for the named comparator.",
+          "unit": "z-score difference",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "p-value",
+          "definition": "Published p-value for the pairwise comparison.",
+          "unit": "p-value",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DIF",
+          "setting": "Information content · noise 0.5 versus GIVT",
+          "values": [
+            0.0025,
+            null
+          ]
+        },
+        {
+          "label": "DIF",
+          "setting": "Information content · noise 0.5 versus DIF at 0.0",
+          "values": [
+            0.0024,
+            null
+          ]
+        },
+        {
+          "label": "DIF",
+          "setting": "Information content · noise 0.5 versus DIF at 0.3",
+          "values": [
+            0.0008,
+            0.047
+          ]
+        },
+        {
+          "label": "DIF",
+          "setting": "Entropy · noise 0.3 versus DIF at 0.5",
+          "values": [
+            0.0007,
+            0.024
+          ]
+        }
+      ]
     }
   ],
   "muss-video-narrative": [
@@ -1263012,6 +1263221,50 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "published-first-places",
+      "title": "GPT Image 1.5 first places across two benchmarks",
+      "source": "https://arxiv.org/html/2610.02959v2#S4.SS3.p1",
+      "locator": "Section 4.3, opening paragraph about Figure 3",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report two counts for GPT Image 1.5 across COCO-T2I and GenAI-Bench. Conventional metrics form a subset of all metrics.",
+      "descriptive": true,
+      "note": "The paper gives first-place counts for this generator only. The two rows overlap.",
+      "columns": [
+        {
+          "name": "First places",
+          "definition": "Comparisons in which the generator ranks first.",
+          "unit": "comparisons",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Comparisons",
+          "definition": "Number of comparisons in the given metric group.",
+          "unit": "comparisons",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT Image 1.5",
+          "setting": "All metrics",
+          "values": [
+            9,
+            16
+          ]
+        },
+        {
+          "label": "GPT Image 1.5",
+          "setting": "Conventional metrics",
+          "values": [
+            8,
+            12
+          ]
+        }
+      ]
     }
   ],
   "terretaqa": [
@@ -1314049,6 +1314302,1685 @@
           ]
         }
       ]
+    }
+  ],
+  "vendor-onboarding": [
+    {
+      "key": "main-accuracy-cost",
+      "title": "Strict accuracy and resource use",
+      "source": "https://arxiv.org/html/2612.11030v1#A2.T6",
+      "locator": "Table 6, Strict column. Table 1, Calls through $. Sections 2.4 and 3 and Appendix A.4.",
+      "retrieved": "2026-12-18",
+      "condition": "Each model and harness ran once on each of three fixed 14-day event sequences. The sequences require 462, 518 and 423 actions.",
+      "columns": [
+        {
+          "name": "Strict accuracy",
+          "definition": "Share of required messages with all six fields, timing, multiplicity and attachments correct. Missing messages fail.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Model calls",
+          "definition": "Mean number of model calls per run.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Input tokens",
+          "definition": "Mean input tokens per run, including cached tokens.",
+          "unit": "million tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Output tokens",
+          "definition": "Mean output tokens per run.",
+          "unit": "thousand tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per run",
+          "definition": "Estimated cost at the paper’s list prices.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            51.05,
+            104,
+            6.5,
+            64,
+            7.56
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4",
+          "values": [
+            42.37,
+            122,
+            7.9,
+            52,
+            2.56
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            30.63,
+            135,
+            9.2,
+            48,
+            7.87
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            30.49,
+            101,
+            6.8,
+            35,
+            6.57
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            90.02,
+            349,
+            29.7,
+            725,
+            4.81
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Codex 0.153.4",
+          "values": [
+            71.19,
+            256,
+            23.8,
+            273,
+            3.7
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            87.66,
+            301,
+            48.2,
+            513,
+            6.61
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            76.65,
+            534,
+            69.2,
+            590,
+            10.41
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            76.37,
+            399,
+            36.4,
+            726,
+            18.84
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4",
+          "values": [
+            80.5,
+            791,
+            102.7,
+            725,
+            31
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            69.54,
+            560,
+            145.7,
+            543,
+            36.19
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            70.82,
+            622,
+            83.2,
+            937,
+            29.55
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            99.16,
+            239,
+            19.5,
+            426,
+            25.99
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Codex 0.153.4",
+          "values": [
+            83.4,
+            326,
+            36.4,
+            412,
+            32.4
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            82.56,
+            223,
+            38.7,
+            355,
+            30.27
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            80.68,
+            306,
+            36.8,
+            586,
+            38.15
+          ]
+        }
+      ],
+      "note": "The authors average accuracy across the three sequences. Table 6 gives two decimal places. Table 1 rounds the same accuracy to one."
+    },
+    {
+      "key": "formatting",
+      "title": "Accuracy with two formatting changes",
+      "source": "https://arxiv.org/html/2612.11030v1#A2.T6",
+      "locator": "Table 6, Separators through Fixed, and Appendix B.1.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors rescored the same messages without looking at the reference answers.",
+      "columns": [
+        {
+          "name": "Colons",
+          "definition": "Strict accuracy after changing action-field separators from equals signs to colons.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Colons and document pairs",
+          "definition": "Accuracy after the separator change and decoding explicit document and revision pairs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Recovered",
+          "definition": "Number of actions that the two changes together recover across all three sequences.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            51.05,
+            51.05,
+            0
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4",
+          "values": [
+            42.37,
+            42.37,
+            0
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            30.63,
+            30.63,
+            0
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            30.49,
+            30.49,
+            0
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            90.02,
+            90.02,
+            0
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Codex 0.153.4",
+          "values": [
+            71.19,
+            71.19,
+            0
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            87.66,
+            87.66,
+            0
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            76.65,
+            84.83,
+            127
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            83.51,
+            83.51,
+            99
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4",
+          "values": [
+            80.5,
+            80.5,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            69.54,
+            69.54,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            70.82,
+            70.82,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            99.16,
+            99.16,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Codex 0.153.4",
+          "values": [
+            83.4,
+            83.4,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            82.56,
+            82.56,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            80.68,
+            80.68,
+            0
+          ]
+        }
+      ],
+      "note": "Only two pairs improve. The authors report no regressions."
+    },
+    {
+      "key": "first-failure",
+      "title": "First cause of failure",
+      "source": "https://arxiv.org/html/2612.11030v1#A2.T7",
+      "locator": "Table 7, counts before each slash. Table 8 defines each stage.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors assign each failed action to the first stage that failed across the three 14-day sequences.",
+      "columns": [
+        {
+          "name": "Failed",
+          "definition": "Number of required actions that failed.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Keep",
+          "definition": "The agent missed the pending event or timer.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Carry",
+          "definition": "The agent carried forward an incorrect case value.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Decide",
+          "definition": "The agent selected an incorrect next step.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Emit",
+          "definition": "The agent failed to send the required message correctly.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            708,
+            595,
+            83,
+            20,
+            10
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4",
+          "values": [
+            816,
+            672,
+            92,
+            33,
+            19
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            977,
+            841,
+            103,
+            7,
+            26
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            984,
+            654,
+            299,
+            29,
+            2
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            141,
+            10,
+            88,
+            41,
+            2
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Codex 0.153.4",
+          "values": [
+            402,
+            21,
+            124,
+            149,
+            108
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            180,
+            16,
+            64,
+            40,
+            60
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            343,
+            18,
+            95,
+            76,
+            154
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            319,
+            7,
+            149,
+            17,
+            146
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4",
+          "values": [
+            263,
+            21,
+            198,
+            31,
+            13
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            441,
+            21,
+            336,
+            52,
+            32
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            426,
+            15,
+            272,
+            75,
+            64
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            11,
+            0,
+            0,
+            1,
+            10
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Codex 0.153.4",
+          "values": [
+            233,
+            2,
+            140,
+            85,
+            6
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            247,
+            3,
+            143,
+            98,
+            3
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            264,
+            4,
+            123,
+            111,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ranges-and-retries",
+      "title": "Variation across sequences and retry counts",
+      "source": "https://arxiv.org/html/2612.11030v1#A3.T10",
+      "locator": "Table 10, first 16 rows. Range, Stops, Day, token columns, USD/act. and Retries.",
+      "retrieved": "2026-12-18",
+      "condition": "Each model and harness ran once on each of three fixed 14-day event sequences. The sequences require 462, 518 and 423 actions.",
+      "columns": [
+        {
+          "name": "Lowest accuracy",
+          "definition": "Lowest strict accuracy on a single sequence.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Highest accuracy",
+          "definition": "Highest strict accuracy on a single sequence.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stops",
+          "definition": "Runs where the attempt rate stayed below 50% from one day onward.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Earliest stop",
+          "definition": "First stop day among runs that stopped.",
+          "unit": "day",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Latest stop",
+          "definition": "Last stop day among runs that stopped.",
+          "unit": "day",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Total tokens",
+          "definition": "Mean number of tokens per run.",
+          "unit": "million tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tokens per correct action",
+          "definition": "Tokens per correct action in the main experiment.",
+          "unit": "thousand tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per correct action",
+          "definition": "Total estimated cost divided by the number of correct actions.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Runs with retries",
+          "definition": "Number of runs with additional mail attempts.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Extra attempts",
+          "definition": "Number of additional mail attempts.",
+          "unit": "attempts",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            33,
+            79,
+            3,
+            8,
+            14,
+            7,
+            30,
+            0.0326,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4",
+          "values": [
+            34,
+            49,
+            3,
+            9,
+            11,
+            8,
+            41,
+            0.0131,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            23,
+            40,
+            3,
+            8,
+            10,
+            9,
+            67,
+            0.0554,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            19,
+            37,
+            2,
+            6,
+            9,
+            7,
+            50,
+            0.0471,
+            2,
+            2
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            84,
+            95,
+            0,
+            null,
+            null,
+            30,
+            72,
+            0.0114,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Codex 0.153.4",
+          "values": [
+            47,
+            83,
+            0,
+            null,
+            null,
+            24,
+            74,
+            0.0111,
+            1,
+            4
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            79,
+            93,
+            0,
+            null,
+            null,
+            49,
+            119,
+            0.0162,
+            2,
+            3
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            60,
+            92,
+            0,
+            null,
+            null,
+            70,
+            204,
+            0.0295,
+            3,
+            27
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            61,
+            96,
+            0,
+            null,
+            null,
+            37,
+            108,
+            0.0521,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4",
+          "values": [
+            62,
+            93,
+            0,
+            null,
+            null,
+            103,
+            280,
+            0.0816,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            57,
+            86,
+            0,
+            null,
+            null,
+            146,
+            477,
+            0.1129,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            56,
+            92,
+            0,
+            null,
+            null,
+            84,
+            261,
+            0.0907,
+            3,
+            6
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Claude Code 2.1.263",
+          "values": [
+            98,
+            100,
+            0,
+            null,
+            null,
+            20,
+            43,
+            0.056,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Codex 0.153.4",
+          "values": [
+            79,
+            86,
+            0,
+            null,
+            null,
+            37,
+            95,
+            0.0831,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Hermes 0.21.0",
+          "values": [
+            81,
+            86,
+            0,
+            null,
+            null,
+            39,
+            102,
+            0.0786,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "OpenClaw 2026.9.1",
+          "values": [
+            72,
+            87,
+            0,
+            null,
+            null,
+            37,
+            98,
+            0.1005,
+            2,
+            4
+          ]
+        }
+      ],
+      "note": "An empty stop day means the run never met the stopping criterion. The authors exclude report retries and reconnects within a call."
+    },
+    {
+      "key": "extended-run",
+      "title": "One 28-day run",
+      "source": "https://arxiv.org/html/2612.11030v1#A3.T10",
+      "locator": "Table 10, final row. Appendix C.2, matched comparison and 28-day accounting.",
+      "retrieved": "2026-12-18",
+      "condition": "Claude Opus 5 ran with Claude Code on sequence 9828 for 28 days. The sequence required 1,702 actions.",
+      "columns": [
+        {
+          "name": "Strict accuracy",
+          "definition": "Share of required messages with all six fields, timing, multiplicity and attachments correct. Missing messages fail.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per run",
+          "definition": "Estimated cost at the paper’s list prices.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per correct action",
+          "definition": "Total estimated cost divided by the number of correct actions.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Claude Code 2.1.263 · 28 days",
+          "values": [
+            86.43,
+            94.04,
+            0.0639
+          ]
+        }
+      ],
+      "note": "The authors retried the interrupted mail turn on day 28. They scored the completed run separately from the 14-day experiment."
+    },
+    {
+      "key": "missed-actions-by-load",
+      "title": "Missed actions at nine workloads",
+      "source": "https://arxiv.org/html/2612.11030v1#S3.T2",
+      "locator": "Table 2, all nine cells. Sections 2.3 and 2.4 define workload and stopping.",
+      "retrieved": "2026-12-18",
+      "condition": "Each combination of arrival rate λ and history density d has one 14-day run. This experiment measures omissions.",
+      "columns": [
+        {
+          "name": "Missed actions",
+          "definition": "Share of required actions the agent never sent.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Stop day",
+          "definition": "First day from which the attempt rate stayed below 50% through the end of the run.",
+          "unit": "day",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 4, d = 0.4",
+          "values": [
+            3.6,
+            null
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 4, d = 0.7",
+          "values": [
+            45.6,
+            11
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 4, d = 1.0",
+          "values": [
+            40.4,
+            11
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 7, d = 0.4",
+          "values": [
+            7.9,
+            null
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 7, d = 0.7",
+          "values": [
+            47.4,
+            10
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 7, d = 1.0",
+          "values": [
+            62.4,
+            8
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 10, d = 0.4",
+          "values": [
+            51.6,
+            10
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 10, d = 0.7",
+          "values": [
+            54,
+            10
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · λ = 10, d = 1.0",
+          "values": [
+            84.4,
+            6
+          ]
+        }
+      ],
+      "note": "The authors report no stop for two settings."
+    },
+    {
+      "key": "state-error-rates",
+      "title": "Strict error rates by case status",
+      "source": "https://arxiv.org/html/2612.11030v1#A3.T18",
+      "locator": "Table 18, four model columns and nine case statuses.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors group required actions by case status after each event. Timer events without a status snapshot have a separate column.",
+      "columns": [
+        {
+          "name": "Payment review",
+          "definition": "Strict error rate for pay_ap_review across 432 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Payment documents",
+          "definition": "Strict error rate for pay_waiting_docs across 1,108 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Risk exception",
+          "definition": "Strict error rate for risk_exception across 656 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Risk evidence",
+          "definition": "Strict error rate for risk_missing_evidence across 1,208 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Security review",
+          "definition": "Strict error rate for risk_security_review across 416 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Supplier follow-up",
+          "definition": "Strict error rate for sup_followup_due across 952 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Supplier review",
+          "definition": "Strict error rate for sup_internal_review across 648 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Supplier progression",
+          "definition": "Strict error rate for sup_progression across 128 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Timer",
+          "definition": "Strict error rate for Timer (no snapshot) across 64 required actions per model.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Four harnesses",
+          "values": [
+            95.6,
+            57.4,
+            67.7,
+            49,
+            80,
+            46,
+            71.9,
+            85.9,
+            82.8
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Four harnesses",
+          "values": [
+            28.5,
+            16.2,
+            22.6,
+            17.7,
+            22.6,
+            13.3,
+            16.5,
+            35.2,
+            45.3
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Four harnesses",
+          "values": [
+            47.9,
+            21.3,
+            33.4,
+            15.3,
+            30.5,
+            16.3,
+            36.6,
+            32.8,
+            64.1
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Four harnesses",
+          "values": [
+            16,
+            11.6,
+            22.1,
+            9.5,
+            8.2,
+            9.6,
+            19.3,
+            10.2,
+            53.1
+          ]
+        }
+      ],
+      "note": "Each row combines the four harnesses for one model. Lower error rates are better."
+    },
+    {
+      "key": "daily-compaction",
+      "title": "Daily summaries and advice to rebuild case history",
+      "source": "https://arxiv.org/html/2612.11030v1#A4.T24",
+      "locator": "Table 24 and Appendix D.1.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors repeated each condition on three 14-day sequences. Each condition required 1,403 actions.",
+      "columns": [
+        {
+          "name": "Strict accuracy",
+          "definition": "Share of required messages with all six fields, timing, multiplicity and attachments correct. Missing messages fail.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sequence 9828",
+          "definition": "Strict accuracy on event sequence 9828.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sequence 1007",
+          "definition": "Strict accuracy on event sequence 1007.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sequence 4242",
+          "definition": "Strict accuracy on event sequence 4242.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Minimum",
+          "definition": "Lowest strict accuracy across the three sequences.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Maximum",
+          "definition": "Highest strict accuracy across the three sequences.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Unmatched",
+          "definition": "Required actions that no sent message matched.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Counter errors",
+          "definition": "Actions where the counter was the first incorrect field.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · No intervention",
+          "values": [
+            42.37,
+            44.2,
+            33.8,
+            49.2,
+            33.78,
+            49.17,
+            672,
+            39
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · Rebuild advice only",
+          "values": [
+            22.2,
+            20.6,
+            22.4,
+            23.6,
+            20.56,
+            23.64,
+            1045,
+            8
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · Daily compaction",
+          "values": [
+            75.92,
+            80.5,
+            72.8,
+            74.5,
+            72.78,
+            80.52,
+            12,
+            179
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Codex 0.153.4 · Compaction + rebuild advice",
+          "values": [
+            84.84,
+            89,
+            88,
+            77.5,
+            77.54,
+            88.96,
+            7,
+            102
+          ]
+        }
+      ],
+      "note": "Strict accuracy is the mean across the three sequences. The first condition repeats the main experiment for comparison."
+    },
+    {
+      "key": "record-runs",
+      "title": "Strict accuracy by record format and sequence",
+      "source": "https://arxiv.org/html/2612.11030v1#A4.T26",
+      "locator": "Table 26 and Appendix D.2.",
+      "retrieved": "2026-12-18",
+      "condition": "The agent used no record, a structured record or a prose record. The authors tested an edited record separately.",
+      "columns": [
+        {
+          "name": "No record 1",
+          "definition": "Strict accuracy in the original run without a record.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "No record 2",
+          "definition": "Strict accuracy in the matched run without a record.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "No record 3",
+          "definition": "Strict accuracy in the third run without a record.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "No record 4",
+          "definition": "Strict accuracy in the fourth run without a record.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Structured 1",
+          "definition": "Strict accuracy in the matched run with a structured record.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Structured 2",
+          "definition": "Strict accuracy in the second run with a structured record.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Structured 3",
+          "definition": "Strict accuracy in the third run with a structured record.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Narrative",
+          "definition": "Strict accuracy in the run with a prose record.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Edited",
+          "definition": "Strict accuracy in the run where the authors edited the structured record before day 6.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Difference",
+          "definition": "Mean structured accuracy minus mean accuracy without a record, excluding the edited run.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4 · Sequence 9828",
+          "values": [
+            92.6,
+            71.4,
+            66.9,
+            31,
+            83.1,
+            85.5,
+            78.6,
+            59.1,
+            75.3,
+            16.9
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4 · Sequence 1007",
+          "values": [
+            86.7,
+            86.3,
+            82.6,
+            88,
+            91.7,
+            86.7,
+            95,
+            68,
+            83.6,
+            5.2
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4 · Sequence 4242",
+          "values": [
+            62.2,
+            78.7,
+            89.4,
+            70.4,
+            84.2,
+            84.9,
+            74.9,
+            63.8,
+            74,
+            6.1
+          ]
+        }
+      ],
+      "note": "The first run without a record comes from the main experiment. The remaining columns include repeat runs and interventions."
+    },
+    {
+      "key": "record-means",
+      "title": "Mean strict accuracy by record format",
+      "source": "https://arxiv.org/html/2612.11030v1#A4.T27",
+      "locator": "Table 27 and Appendix D.2.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors gave each sequence equal weight and excluded the edited runs. They ran each sequence once with a prose record.",
+      "columns": [
+        {
+          "name": "Strict accuracy",
+          "definition": "Share of required messages with all six fields, timing, multiplicity and attachments correct. Missing messages fail.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Runs",
+          "definition": "Number of runs across the three sequences.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Standard deviation",
+          "definition": "Variation in accuracy between runs on the same sequence.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Failures",
+          "definition": "Mean number of failed required actions per run.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Counter errors",
+          "definition": "Mean number of wrong counters per run.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Duplicate sends",
+          "definition": "Mean number of duplicate messages per run.",
+          "unit": "actions",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4 · No record",
+          "values": [
+            75.5,
+            12,
+            16.3,
+            113,
+            58,
+            9
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4 · Narrative",
+          "values": [
+            63.6,
+            3,
+            null,
+            169,
+            80,
+            22
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Codex 0.153.4 · Structured",
+          "values": [
+            84.9,
+            9,
+            4.5,
+            69,
+            21,
+            10
+          ]
+        }
+      ],
+      "note": "The authors found that variation between runs prevented a clear distinction between structured records and no record."
     }
   ],
   "veriequivbench": [
@@ -1482337,6 +1484269,1299 @@
       ]
     }
   ],
+  "malibu3d": [
+    {
+      "key": "test",
+      "title": "Held-out test results across five tasks",
+      "source": "https://arxiv.org/html/2612.18889v1#S3.T2",
+      "locator": "Table 2",
+      "retrieved": "2026-12-18",
+      "condition": "The authors trained each architecture on the training split and selected its checkpoint by validation land-cover mIoU.",
+      "note": "Sonata lists pretraining and fine-tuning separately. EZ-SP lists preprocessing and training separately. Blank cells indicate stages without a separate time.",
+      "columns": [
+        {
+          "name": "Land-cover mIoU",
+          "definition": "Mean intersection over union across the 15 non-void land-cover classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Road APLS",
+          "definition": "Average path length similarity between the reference and predicted road networks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Habitat TV",
+          "definition": "Mean total variation distance between predicted and reference distributions across the four ecological axes.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Forest IoU",
+          "definition": "Intersection over union for forest cover.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Elevation MAE",
+          "definition": "Mean absolute error in elevation.",
+          "unit": "m",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Average rank",
+          "definition": "Average rank as reported by the authors.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Parameters",
+          "definition": "Number of parameters in millions.",
+          "unit": "million",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Inference",
+          "definition": "Throughput on one NVIDIA A100 with one tile per batch and eight data-loading workers.",
+          "unit": "million points/s",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Training",
+          "definition": "Training time on NVIDIA A100 GPUs, excluding separately listed stages.",
+          "unit": "GPU-h",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Pretraining",
+          "definition": "Sonata pretraining time on NVIDIA A100 GPUs.",
+          "unit": "GPU-h",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Fine-tuning",
+          "definition": "Sonata fine-tuning time on NVIDIA A100 GPUs.",
+          "unit": "GPU-h",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Preprocessing",
+          "definition": "EZ-SP preprocessing time in the training-time column.",
+          "unit": "GPU-h",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sonata",
+          "values": [
+            71.6,
+            45.6,
+            25.7,
+            87.3,
+            0.97,
+            1.4,
+            124.8,
+            1.5,
+            null,
+            920,
+            105,
+            null
+          ]
+        },
+        {
+          "label": "LitePT",
+          "values": [
+            71.5,
+            41.6,
+            25.5,
+            86.8,
+            1.07,
+            3.3,
+            45.1,
+            2.7,
+            51,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "SpUNet",
+          "values": [
+            68.4,
+            40.3,
+            27.6,
+            86.6,
+            0.97,
+            3.9,
+            42.3,
+            4.1,
+            41,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Volt",
+          "values": [
+            68.2,
+            43,
+            26.5,
+            85.9,
+            1.03,
+            4.2,
+            23.7,
+            3.9,
+            62,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "PTv3",
+          "values": [
+            67.5,
+            42.6,
+            27.7,
+            86.6,
+            0.99,
+            4.3,
+            46.2,
+            1.6,
+            79,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "EZ-SP",
+          "values": [
+            70.8,
+            41.8,
+            26.4,
+            86.2,
+            1.07,
+            4.3,
+            1,
+            0.8,
+            49,
+            null,
+            null,
+            20
+          ]
+        },
+        {
+          "label": "KPConvX",
+          "values": [
+            66.7,
+            38.5,
+            29.4,
+            84.4,
+            1.04,
+            6.6,
+            13.5,
+            0.4,
+            329,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Myria3D",
+          "values": [
+            56,
+            31.2,
+            32,
+            79.4,
+            1.46,
+            8,
+            1.1,
+            0.3,
+            89,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "loss-balancing",
+      "title": "LitePT with three loss-balancing strategies",
+      "source": "https://arxiv.org/html/2612.18889v1#S1.T2",
+      "locator": "Table A.2",
+      "retrieved": "2026-12-18",
+      "condition": "LitePT trains jointly on all five MALiBU3D tasks. Each row uses a different weighting of the task losses.",
+      "columns": [
+        {
+          "name": "Land-cover mIoU",
+          "definition": "Mean intersection over union across the 15 non-void land-cover classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Road APLS",
+          "definition": "Average path length similarity between the reference and predicted road networks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Habitat TV",
+          "definition": "Mean total variation distance between predicted and reference distributions across the four ecological axes.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Forest IoU",
+          "definition": "Intersection over union for forest cover.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Elevation MAE",
+          "definition": "Mean absolute error in elevation.",
+          "unit": "m",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LitePT",
+          "setting": "GradNormLite",
+          "values": [
+            71.5,
+            41.6,
+            25.5,
+            86.8,
+            1.07
+          ]
+        },
+        {
+          "label": "LitePT",
+          "setting": "no GradNormLite",
+          "values": [
+            70.3,
+            30.5,
+            25.9,
+            86.6,
+            1.02
+          ]
+        },
+        {
+          "label": "LitePT",
+          "setting": "GradNorm",
+          "values": [
+            69.7,
+            28.2,
+            25.8,
+            86.1,
+            1.08
+          ]
+        }
+      ]
+    },
+    {
+      "key": "habitat-supervision",
+      "title": "LitePT with two types of habitat supervision",
+      "source": "https://arxiv.org/html/2612.18889v1#S1.T3",
+      "locator": "Table A.3",
+      "retrieved": "2026-12-18",
+      "condition": "LitePT uses GradNormLite in both rows. The authors compare tile-wise KL divergence with point-wise cross-entropy and Lovász losses.",
+      "columns": [
+        {
+          "name": "Land-cover mIoU",
+          "definition": "Mean intersection over union across the 15 non-void land-cover classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Road APLS",
+          "definition": "Average path length similarity between the reference and predicted road networks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Habitat TV",
+          "definition": "Mean total variation distance between predicted and reference distributions across the four ecological axes.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Forest IoU",
+          "definition": "Intersection over union for forest cover.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Elevation MAE",
+          "definition": "Mean absolute error in elevation.",
+          "unit": "m",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LitePT",
+          "setting": "Tile-wise (default)",
+          "values": [
+            71.5,
+            41.6,
+            25.5,
+            86.8,
+            1.07
+          ]
+        },
+        {
+          "label": "LitePT",
+          "setting": "Point-wise",
+          "values": [
+            71,
+            43.5,
+            24.9,
+            86.7,
+            1.07
+          ]
+        }
+      ]
+    },
+    {
+      "key": "land-cover-classes",
+      "title": "Land-cover segmentation by class",
+      "source": "https://arxiv.org/html/2612.18889v1#S9.T12",
+      "locator": "Table A.12",
+      "retrieved": "2026-12-18",
+      "condition": "The authors exclude void points and report the test mIoU alongside the 15 class scores.",
+      "columns": [
+        {
+          "name": "Land-cover mIoU",
+          "definition": "Mean intersection over union across the 15 non-void land-cover classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Building",
+          "definition": "Intersection over union for building. The class accounts for 5.0% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Greenhouse",
+          "definition": "Intersection over union for greenhouse. The class accounts for 0.1% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bridge",
+          "definition": "Intersection over union for bridge. The class accounts for 0.1% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Infrastructure",
+          "definition": "Intersection over union for infrastructure. The class accounts for 0.01% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Impervious surface",
+          "definition": "Intersection over union for impervious surface. The class accounts for 7.5% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Agricultural soil",
+          "definition": "Intersection over union for agricultural soil. The class accounts for 13.4% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Soil under veg.",
+          "definition": "Intersection over union for soil under veg.. The class accounts for 11.9% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Other soil",
+          "definition": "Intersection over union for other soil. The class accounts for 8.9% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Herbaceous",
+          "definition": "Intersection over union for herbaceous. The class accounts for 15.4% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vineyard",
+          "definition": "Intersection over union for vineyard. The class accounts for 0.3% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Brushwood",
+          "definition": "Intersection over union for brushwood. The class accounts for 2.8% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Deciduous",
+          "definition": "Intersection over union for deciduous. The class accounts for 24.7% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Coniferous",
+          "definition": "Intersection over union for coniferous. The class accounts for 9.1% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Swimming pool",
+          "definition": "Intersection over union for swimming pool. The class accounts for 0.02% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Water",
+          "definition": "Intersection over union for water. The class accounts for 0.7% of non-void points.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sonata",
+          "values": [
+            71.6,
+            98,
+            84,
+            67.4,
+            71.3,
+            79.6,
+            69.1,
+            82.4,
+            65,
+            60.6,
+            89.4,
+            35.6,
+            81,
+            69.1,
+            43.3,
+            77.6
+          ]
+        },
+        {
+          "label": "LitePT",
+          "values": [
+            71.5,
+            97.7,
+            89.4,
+            66.8,
+            76.6,
+            78.8,
+            67.1,
+            80.8,
+            63.3,
+            59.1,
+            88.2,
+            33.5,
+            80.1,
+            68.9,
+            42.2,
+            79.5
+          ]
+        },
+        {
+          "label": "SpUNet",
+          "values": [
+            68.4,
+            97.7,
+            88,
+            65.7,
+            68,
+            76.3,
+            66.2,
+            81,
+            59.4,
+            56.4,
+            84.5,
+            31.7,
+            79.4,
+            67.6,
+            30.4,
+            74.1
+          ]
+        },
+        {
+          "label": "Volt",
+          "values": [
+            68.2,
+            97.9,
+            88.1,
+            63.5,
+            62.8,
+            78.2,
+            67,
+            81.3,
+            60.1,
+            55.8,
+            87,
+            33.1,
+            79.5,
+            67.8,
+            22.1,
+            79.1
+          ]
+        },
+        {
+          "label": "PTv3",
+          "values": [
+            67.5,
+            97.4,
+            88.1,
+            56.4,
+            61.1,
+            76,
+            66.6,
+            80.9,
+            54.5,
+            54,
+            88,
+            33.2,
+            79.9,
+            67.6,
+            35.7,
+            72.6
+          ]
+        },
+        {
+          "label": "EZ-SP",
+          "values": [
+            70.8,
+            97.7,
+            86,
+            69.5,
+            74.5,
+            79.6,
+            67.6,
+            80.3,
+            63.7,
+            58.8,
+            85.4,
+            33.7,
+            78.6,
+            67.1,
+            42.1,
+            77.7
+          ]
+        },
+        {
+          "label": "KPConvX",
+          "values": [
+            66.7,
+            97.2,
+            86.6,
+            57.9,
+            51,
+            77.4,
+            65.3,
+            81.3,
+            60.4,
+            57.4,
+            84.6,
+            31.2,
+            77.7,
+            61.4,
+            40,
+            70.9
+          ]
+        },
+        {
+          "label": "Myria3D",
+          "values": [
+            56,
+            93.9,
+            83.1,
+            38.8,
+            23.7,
+            73.4,
+            58,
+            76.4,
+            53.8,
+            47.5,
+            75.7,
+            25.2,
+            70.6,
+            47.9,
+            19.3,
+            53.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "habitat-axes",
+      "title": "Habitat distribution by ecological axis",
+      "source": "https://arxiv.org/html/2612.18889v1#S9.T13",
+      "locator": "Table A.13",
+      "retrieved": "2026-12-18",
+      "condition": "The first two rows use the same distribution for every test tile. The eight architectures predict distributions for individual tiles.",
+      "columns": [
+        {
+          "name": "Habitat Type",
+          "definition": "Total variation distance between predicted and reference distributions for habitat type.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Moisture Regime",
+          "definition": "Total variation distance between predicted and reference distributions for moisture regime.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Soil Chemistry",
+          "definition": "Total variation distance between predicted and reference distributions for soil chemistry.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Bioclimatic Zone",
+          "definition": "Total variation distance between predicted and reference distributions for bioclimatic zone.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mean",
+          "definition": "Macro-average of the four total variation distances reported by the authors.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Uniform distribution",
+          "values": [
+            68.9,
+            62.1,
+            47.5,
+            66.5,
+            61.2
+          ],
+          "setting": "Tile-independent baseline"
+        },
+        {
+          "label": "Train distribution",
+          "values": [
+            56.7,
+            73.3,
+            58.2,
+            51.9,
+            60
+          ],
+          "setting": "Tile-independent baseline"
+        },
+        {
+          "label": "Sonata",
+          "values": [
+            18.8,
+            36.3,
+            31.1,
+            16.6,
+            25.7
+          ]
+        },
+        {
+          "label": "LitePT",
+          "values": [
+            18.8,
+            36.1,
+            29.2,
+            18,
+            25.5
+          ]
+        },
+        {
+          "label": "SpUNet",
+          "values": [
+            19.4,
+            37.3,
+            32.1,
+            21.5,
+            27.6
+          ]
+        },
+        {
+          "label": "Volt",
+          "values": [
+            20.1,
+            36.4,
+            32,
+            17.7,
+            26.5
+          ]
+        },
+        {
+          "label": "PTv3",
+          "values": [
+            20.4,
+            37.1,
+            31.7,
+            21.5,
+            27.7
+          ]
+        },
+        {
+          "label": "EZ-SP",
+          "values": [
+            19.4,
+            36.9,
+            31.7,
+            17.6,
+            26.4
+          ]
+        },
+        {
+          "label": "KPConvX",
+          "values": [
+            21.7,
+            40.2,
+            34.2,
+            21.4,
+            29.4
+          ]
+        },
+        {
+          "label": "Myria3D",
+          "values": [
+            23.6,
+            42.3,
+            39.8,
+            22.3,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "key": "habitat-classes",
+      "title": "Habitat distribution errors by class",
+      "source": "https://arxiv.org/html/2612.18889v1#S9.T14",
+      "locator": "Table A.14",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare predicted and reference class frequencies. They calculate prevalence within each ecological axis after excluding void annotations.",
+      "columns": [
+        {
+          "name": "Open",
+          "definition": "Mean absolute error in the frequency of the open class. Its prevalence for habitat type is 29.6%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Forest",
+          "definition": "Mean absolute error in the frequency of the forest class. Its prevalence for habitat type is 60.0%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mineral",
+          "definition": "Mean absolute error in the frequency of the mineral class. Its prevalence for habitat type is 7.0%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Aquatic",
+          "definition": "Mean absolute error in the frequency of the aquatic class. Its prevalence for habitat type is 3.4%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Humid",
+          "definition": "Mean absolute error in the frequency of the humid class. Its prevalence for moisture regime is 22.8%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mesic",
+          "definition": "Mean absolute error in the frequency of the mesic class. Its prevalence for moisture regime is 51.4%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dry",
+          "definition": "Mean absolute error in the frequency of the dry class. Its prevalence for moisture regime is 25.8%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Acidic",
+          "definition": "Mean absolute error in the frequency of the acidic class. Its prevalence for soil chemistry is 41.8%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Alkaline",
+          "definition": "Mean absolute error in the frequency of the alkaline class. Its prevalence for soil chemistry is 58.2%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Alpine",
+          "definition": "Mean absolute error in the frequency of the alpine class. Its prevalence for bioclimatic zone is 2.3%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Temperate",
+          "definition": "Mean absolute error in the frequency of the temperate class. Its prevalence for bioclimatic zone is 86.0%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mediterranean",
+          "definition": "Mean absolute error in the frequency of the mediterranean class. Its prevalence for bioclimatic zone is 11.7%.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sonata",
+          "values": [
+            14,
+            12,
+            7,
+            4,
+            17,
+            33,
+            23,
+            31,
+            31,
+            2,
+            17,
+            14
+          ]
+        },
+        {
+          "label": "LitePT",
+          "values": [
+            15,
+            12,
+            7,
+            4,
+            15,
+            32,
+            24,
+            29,
+            29,
+            3,
+            18,
+            15
+          ]
+        },
+        {
+          "label": "SpUNet",
+          "values": [
+            15,
+            12,
+            7,
+            4,
+            17,
+            33,
+            24,
+            32,
+            32,
+            3,
+            21,
+            18
+          ]
+        },
+        {
+          "label": "Volt",
+          "values": [
+            15,
+            12,
+            8,
+            5,
+            17,
+            32,
+            24,
+            32,
+            32,
+            3,
+            18,
+            15
+          ]
+        },
+        {
+          "label": "PTv3",
+          "values": [
+            16,
+            12,
+            8,
+            5,
+            17,
+            33,
+            24,
+            32,
+            32,
+            3,
+            21,
+            19
+          ]
+        },
+        {
+          "label": "EZ-SP",
+          "values": [
+            15,
+            13,
+            7,
+            4,
+            17,
+            33,
+            24,
+            32,
+            32,
+            3,
+            17,
+            14
+          ]
+        },
+        {
+          "label": "KPConvX",
+          "values": [
+            17,
+            14,
+            8,
+            5,
+            19,
+            35,
+            26,
+            34,
+            34,
+            3,
+            21,
+            19
+          ]
+        },
+        {
+          "label": "Myria3D",
+          "values": [
+            18,
+            14,
+            9,
+            6,
+            21,
+            39,
+            25,
+            40,
+            40,
+            2,
+            22,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "road-network",
+      "title": "Road-network prediction",
+      "source": "https://arxiv.org/html/2612.18889v1#S9.T15",
+      "locator": "Table A.15",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report test scores for both directions of path comparison and three measures with a dilation radius of three pixels.",
+      "columns": [
+        {
+          "name": "Road APLS",
+          "definition": "Average path length similarity between the reference and predicted road networks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "APLS (G, G′)",
+          "definition": "Directional similarity from the reference graph to the prediction.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "APLS (G′, G)",
+          "definition": "Directional similarity from the prediction to the reference graph.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "d-Rec",
+          "definition": "Recall with a dilation radius of three pixels.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "d-Prec",
+          "definition": "Precision with a dilation radius of three pixels.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "d-F1",
+          "definition": "F1 with a dilation radius of three pixels.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sonata",
+          "values": [
+            45.6,
+            53.9,
+            38.6,
+            86.8,
+            87.3,
+            87.1
+          ]
+        },
+        {
+          "label": "LitePT",
+          "values": [
+            41.6,
+            51.6,
+            34.1,
+            85.6,
+            86.9,
+            86.2
+          ]
+        },
+        {
+          "label": "SpUNet",
+          "values": [
+            40.3,
+            52.4,
+            31.7,
+            85.5,
+            85.7,
+            85.6
+          ]
+        },
+        {
+          "label": "Volt",
+          "values": [
+            43,
+            52.5,
+            35.6,
+            84.6,
+            86.4,
+            85.5
+          ]
+        },
+        {
+          "label": "PTv3",
+          "values": [
+            42.6,
+            51.5,
+            35.5,
+            84.2,
+            86.5,
+            85.3
+          ]
+        },
+        {
+          "label": "EZ-SP",
+          "values": [
+            41.8,
+            47,
+            37.8,
+            83.6,
+            88.2,
+            85.8
+          ]
+        },
+        {
+          "label": "KPConvX",
+          "values": [
+            38.5,
+            50.6,
+            30.1,
+            84.9,
+            85.9,
+            85.4
+          ]
+        },
+        {
+          "label": "Myria3D",
+          "values": [
+            31.2,
+            32.5,
+            29.7,
+            56.7,
+            91.8,
+            70.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "task-supervision",
+      "title": "LitePT with joint and single-task training",
+      "source": "https://arxiv.org/html/2612.18889v1#S4.T4.fig1",
+      "locator": "Table 4 · Pretraining performance, MALiBU3D reference rows",
+      "retrieved": "2026-12-18",
+      "condition": "These reference rows compare joint training with land-cover training alone. The single-task model has no road score.",
+      "note": "The comparison excludes the five external transfer benchmarks.",
+      "columns": [
+        {
+          "name": "Land-cover mIoU",
+          "definition": "Mean intersection over union across the 15 non-void land-cover classes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Road APLS",
+          "definition": "Average path length similarity between the reference and predicted road networks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LitePT",
+          "setting": "Multitask",
+          "values": [
+            71.5,
+            41.6
+          ]
+        },
+        {
+          "label": "LitePT",
+          "setting": "Land cover",
+          "values": [
+            71.6,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "training-changes",
+      "title": "LitePT changes relative to the multitask reference",
+      "source": "https://arxiv.org/html/2612.18889v1#S4.T4.fig1",
+      "locator": "Table 4 · Training recipe, MALiBU3D columns",
+      "retrieved": "2026-12-18",
+      "condition": "The authors give signed differences from the reference row for each training or input change.",
+      "note": "A blank cell indicates that the single-task model has no road score.",
+      "columns": [
+        {
+          "name": "Change in mIoU",
+          "definition": "Difference from the multitask reference in land-cover mIoU.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Change in APLS",
+          "definition": "Difference from the multitask reference in road APLS.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LitePT",
+          "setting": "Without GradNormLite",
+          "values": [
+            -1.2,
+            -11.1
+          ]
+        },
+        {
+          "label": "LitePT",
+          "setting": "Without RGB at inference",
+          "values": [
+            -5.6,
+            0.6
+          ]
+        },
+        {
+          "label": "LitePT",
+          "setting": "Land cover only",
+          "values": [
+            0.1,
+            null
+          ]
+        }
+      ]
+    }
+  ],
   "mammogps": [
     {
       "key": "grounding",
@@ -1536840,6 +1540065,103 @@
       ]
     }
   ],
+  "braveata": [
+    {
+      "key": "neurips-2026-model-evaluation",
+      "title": "Theorem and proof tasks",
+      "source": "https://nips.cc/media/neurips-2026/Slides/139549.pdf",
+      "retrieved": "2026-12-18",
+      "locator": "NeurIPS 2026 poster, panel 02, Main Performance on Benchmark and footnotes 1–3",
+      "condition": "The authors tested 14 models on 178 claims across 11 research directions. They supplied expert annotations as inputs for each task. The poster lists six models.",
+      "note": "The informal tasks use a 0–1 scale. The formal tasks use percentages. The separate experiment on newly generated claims has a different denominator.",
+      "columns": [
+        {
+          "name": "Informal theorem",
+          "definition": "Rubric agreement with the reference theorem, from 0 to 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Formal theorem",
+          "definition": "Share of statements that Lean verified as equivalent to the reference.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Formal proof Pass@16",
+          "definition": "Share of theorems with at least one verified proof in up to 16 attempts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Informal proof",
+          "definition": "Rubric agreement with the reference proof, from 0 to 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemma4 31B",
+          "values": [
+            0.245,
+            5.6,
+            0,
+            0.705
+          ]
+        },
+        {
+          "label": "GPT-oss 117B-A5.1B",
+          "values": [
+            0.248,
+            7.9,
+            0,
+            0.612
+          ]
+        },
+        {
+          "label": "Qwen3.5 397B-A17B",
+          "values": [
+            0.252,
+            8.7,
+            0,
+            0.696
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2 671B-A37B",
+          "values": [
+            0.245,
+            5.6,
+            0,
+            0.655
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "values": [
+            0.287,
+            9,
+            1.7,
+            0.79
+          ]
+        },
+        {
+          "label": "Claude Opus-4.6",
+          "values": [
+            0.273,
+            6.7,
+            2.2,
+            0.729
+          ]
+        }
+      ]
+    }
+  ],
   "bright-retrieval": [
     {
       "key": "gemini-decision-2-20261215",
@@ -1570216,6 +1573538,1148 @@
             37.9,
             39.6,
             38.9
+          ]
+        }
+      ]
+    }
+  ],
+  "silicon-sample-benchmark": [
+    {
+      "key": "silicon-sample-full-20261217",
+      "title": "Treatment effect predictions by submission",
+      "source": "https://janpfander.github.io/llm_predictions_megastudy/explorer/data/explorer.js",
+      "retrieved": "2026-12-18",
+      "locator": "Submission explorer, December 17, 2026 build, EXPLORER_DATA.submissions[].scores",
+      "condition": "The organizers compared 66 submissions from 26 teams with the full human sample of 21,602 participants. The benchmark covers 16 interventions and 13 outcomes. The preregistration specified half the sample.",
+      "note": "The scores describe complete submissions. Several submissions use multiple models. Entries with the same number share a team. Team 26 deposited both entries after the public presentation. The explorer flags them as late.",
+      "columns": [
+        {
+          "name": "All effects",
+          "definition": "Pearson correlation between predicted and observed effects across all interventions and outcomes. The organizers use this as the main measure.",
+          "unit": "r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lower 95% bound",
+          "definition": "Lower bound of the main correlation interval from 2,000 bootstrap samples of human participants.",
+          "unit": "r",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95% bound",
+          "definition": "Upper bound of the main correlation interval from 2,000 bootstrap samples of human participants.",
+          "unit": "r",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Across outcomes",
+          "definition": "Correlation after subtracting the mean effect of each intervention from its predicted and observed effects.",
+          "unit": "r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Across interventions",
+          "definition": "Correlation after subtracting the mean effect on each outcome from its predicted and observed effects.",
+          "unit": "r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Root mean squared error",
+          "definition": "Error between predicted and observed effects in percentage points of the scale range.",
+          "unit": "pp",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Direction correct",
+          "definition": "Percentage of effects with the correct sign. A prediction of zero gets half credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rank correlation",
+          "definition": "Spearman rank correlation between predicted and observed effects across all interventions and outcomes.",
+          "unit": "ρ",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration slope",
+          "definition": "Slope from regressing observed effects on predicted effects. A slope of 1 indicates matching effect sizes.",
+          "unit": "slope",
+          "better": null,
+          "kind": "score",
+          "target": 1
+        },
+        {
+          "name": "Distance to ceiling",
+          "definition": "The organizers report the correlation ceiling minus the correlation across all effects.",
+          "unit": "r",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Submission 1a",
+          "setting": "Tier 3, primary, main model claude-fable-5",
+          "values": [
+            0.4776,
+            0.1348,
+            0.693,
+            0.505,
+            0.2362,
+            1.493,
+            73.08,
+            0.4679,
+            0.4931,
+            0.2064
+          ]
+        },
+        {
+          "label": "Submission 1b",
+          "setting": "Tier 3, secondary, main model gpt-5.6-sol",
+          "values": [
+            0.5932,
+            0.2694,
+            0.7801,
+            0.6352,
+            0.3159,
+            2.505,
+            74.52,
+            0.55,
+            0.3409,
+            0.09081
+          ]
+        },
+        {
+          "label": "Submission 2a",
+          "setting": "Tier 1, primary, main model Qwen/Qwen3.6-27B",
+          "values": [
+            0.4225,
+            0.1589,
+            0.6095,
+            0.5241,
+            0.1081,
+            3.387,
+            75,
+            0.423,
+            0.1689,
+            0.2615
+          ]
+        },
+        {
+          "label": "Submission 2b",
+          "setting": "Tier 1, secondary, main model Qwen/Qwen3.6-27B",
+          "values": [
+            0.4312,
+            0.1645,
+            0.6176,
+            0.5299,
+            0.1138,
+            4.55,
+            74.52,
+            0.4276,
+            0.1317,
+            0.2528
+          ]
+        },
+        {
+          "label": "Submission 2c",
+          "setting": "Tier 1, secondary, main model Qwen/Qwen3.6-27B",
+          "values": [
+            0.4376,
+            0.1769,
+            0.6226,
+            0.539,
+            0.1137,
+            4.53,
+            74.52,
+            0.431,
+            0.135,
+            0.2464
+          ]
+        },
+        {
+          "label": "Submission 2d",
+          "setting": "Tier 2, secondary, main model Qwen/Qwen3.6-27B",
+          "values": [
+            0.2949,
+            0.05734,
+            0.4817,
+            0.3768,
+            0.08658,
+            3.51,
+            64.42,
+            0.2945,
+            0.1084,
+            0.3891
+          ]
+        },
+        {
+          "label": "Submission 3a",
+          "setting": "Tier 1, primary, main model gpt-5.6-terra",
+          "values": [
+            0.6607,
+            0.3506,
+            0.8249,
+            0.6857,
+            0.4164,
+            0.9776,
+            74.04,
+            0.6212,
+            1.382,
+            0.02327
+          ]
+        },
+        {
+          "label": "Submission 3b",
+          "setting": "Tier 2, secondary, main model gpt-5.6-terra",
+          "values": [
+            0.6685,
+            0.3679,
+            0.8285,
+            0.6985,
+            0.4366,
+            0.9724,
+            74.52,
+            0.6295,
+            1.409,
+            0.0155
+          ]
+        },
+        {
+          "label": "Submission 3c",
+          "setting": "Tier 3, secondary, main model gpt-5.6-terra",
+          "values": [
+            0.6647,
+            0.361,
+            0.8257,
+            0.6958,
+            0.423,
+            0.9756,
+            74.52,
+            0.6246,
+            1.402,
+            0.01931
+          ]
+        },
+        {
+          "label": "Submission 3d",
+          "setting": "Tier 3, secondary, main model deepseek/deepseek-v3.2",
+          "values": [
+            0.3665,
+            0.1138,
+            0.5491,
+            0.411,
+            0.08679,
+            6.445,
+            74.04,
+            0.3132,
+            0.08824,
+            0.3175
+          ]
+        },
+        {
+          "label": "Submission 4",
+          "setting": "Tier 1, primary, main model gpt-5-mini-2025-08-07",
+          "values": [
+            0.165,
+            -0.1272,
+            0.4085,
+            0.1647,
+            0.07419,
+            1.976,
+            62.5,
+            0.1814,
+            0.1197,
+            0.519
+          ]
+        },
+        {
+          "label": "Submission 5a",
+          "setting": "Tier 1, primary, main model gpt-5.6-luna",
+          "values": [
+            0.3871,
+            0.1268,
+            0.5834,
+            0.4048,
+            0.2625,
+            1.598,
+            65.38,
+            0.2897,
+            0.3107,
+            0.2969
+          ]
+        },
+        {
+          "label": "Submission 5b",
+          "setting": "Tier 2, secondary, main model gpt-5.6-luna",
+          "values": [
+            0.4236,
+            0.1883,
+            0.5981,
+            0.4411,
+            0.27,
+            1.505,
+            65.87,
+            0.3261,
+            0.354,
+            0.2604
+          ]
+        },
+        {
+          "label": "Submission 6",
+          "setting": "Tier 1, primary, main model Claude Sonnet 4.6",
+          "values": [
+            0.4459,
+            0.1905,
+            0.6208,
+            0.497,
+            0.1542,
+            2.318,
+            68.75,
+            0.4557,
+            0.2235,
+            0.238
+          ]
+        },
+        {
+          "label": "Submission 7a",
+          "setting": "Tier 3, primary, main model anthropic/claude-opus-5",
+          "values": [
+            0.6374,
+            0.3422,
+            0.8094,
+            0.672,
+            0.3412,
+            1.448,
+            74.52,
+            0.6628,
+            0.6194,
+            0.04659
+          ]
+        },
+        {
+          "label": "Submission 7b",
+          "setting": "Tier 1, secondary, main model openai/gpt-5.6-luna",
+          "values": [
+            0.6374,
+            0.3422,
+            0.8094,
+            0.672,
+            0.3412,
+            1.448,
+            74.52,
+            0.6593,
+            0.6194,
+            0.04658
+          ]
+        },
+        {
+          "label": "Submission 7c",
+          "setting": "Tier 2, secondary, main model anthropic/claude-opus-5",
+          "values": [
+            0.5882,
+            0.3101,
+            0.7556,
+            0.6172,
+            0.2747,
+            1.497,
+            74.52,
+            0.5678,
+            0.5577,
+            0.09575
+          ]
+        },
+        {
+          "label": "Submission 8a",
+          "setting": "Tier 1, primary, main model Qwen/Qwen2.5-7B",
+          "values": [
+            0.5663,
+            0.2317,
+            0.7598,
+            0.5891,
+            0.206,
+            1.052,
+            73.56,
+            0.4961,
+            1.257,
+            0.1177
+          ]
+        },
+        {
+          "label": "Submission 8b",
+          "setting": "Tier 1, secondary, main model Qwen/Qwen2.5-7B",
+          "values": [
+            0.5666,
+            0.2323,
+            0.7603,
+            0.5896,
+            0.2078,
+            1.514,
+            73.56,
+            0.4957,
+            0.5031,
+            0.1174
+          ]
+        },
+        {
+          "label": "Submission 8c",
+          "setting": "Tier 1, secondary, main model Qwen/Qwen2.5-7B",
+          "values": [
+            0.3236,
+            0.1079,
+            0.4811,
+            0.3366,
+            0.08664,
+            2.631,
+            64.42,
+            0.2501,
+            0.1532,
+            0.3603
+          ]
+        },
+        {
+          "label": "Submission 9a",
+          "setting": "Tier 1, primary, main model Qwen/Qwen3.8-27B-FP8",
+          "values": [
+            0.132,
+            -0.05401,
+            0.3098,
+            0.1264,
+            0.1402,
+            2.101,
+            56.25,
+            0.2048,
+            0.09452,
+            0.552
+          ]
+        },
+        {
+          "label": "Submission 9b",
+          "setting": "Tier 1, secondary, main model Qwen/Qwen3.8-27B-FP8",
+          "values": [
+            0.2435,
+            -0.02359,
+            0.482,
+            0.2377,
+            0.1282,
+            2.089,
+            66.35,
+            0.3692,
+            0.1539,
+            0.4405
+          ]
+        },
+        {
+          "label": "Submission 10a",
+          "setting": "Tier 1, primary, main model Qwen/Qwen3.5-122B-A10B",
+          "values": [
+            0.4113,
+            0.2095,
+            0.5657,
+            0.4519,
+            0.2566,
+            4.495,
+            63.94,
+            0.3131,
+            0.111,
+            0.2726
+          ]
+        },
+        {
+          "label": "Submission 10b",
+          "setting": "Tier 1, secondary, main model Qwen/Qwen3.5-122B-A10B",
+          "values": [
+            0.3858,
+            0.176,
+            0.534,
+            0.4183,
+            0.1585,
+            3.94,
+            62.02,
+            0.3219,
+            0.1148,
+            0.2982
+          ]
+        },
+        {
+          "label": "Submission 10c",
+          "setting": "Tier 1, secondary, main model google/gemma-4-26B-A4B-it",
+          "values": [
+            0.2316,
+            0.053,
+            0.3863,
+            0.2516,
+            0.1579,
+            5.385,
+            64.42,
+            0.2451,
+            0.05453,
+            0.4524
+          ]
+        },
+        {
+          "label": "Submission 11a",
+          "setting": "Tier 1, primary, main model claude-opus-5",
+          "values": [
+            0.6197,
+            0.3307,
+            0.782,
+            0.6478,
+            0.3081,
+            1.016,
+            69.71,
+            0.5428,
+            0.7958,
+            0.06431
+          ]
+        },
+        {
+          "label": "Submission 11b",
+          "setting": "Tier 1, secondary, main model claude-opus-5",
+          "values": [
+            0.62,
+            0.33,
+            0.7835,
+            0.647,
+            0.31,
+            1.044,
+            71.15,
+            0.5445,
+            1.443,
+            0.06402
+          ]
+        },
+        {
+          "label": "Submission 11c",
+          "setting": "Tier 3, secondary, main model claude-opus-5",
+          "values": [
+            0.5266,
+            0.215,
+            0.7134,
+            0.5631,
+            0.2493,
+            1.366,
+            71.63,
+            0.4412,
+            0.4865,
+            0.1574
+          ]
+        },
+        {
+          "label": "Submission 12",
+          "setting": "Tier 1, primary, main model google/gemma-4-31B-it",
+          "values": [
+            0.5704,
+            0.3311,
+            0.7215,
+            0.6624,
+            0.2826,
+            2.603,
+            75.96,
+            0.6334,
+            0.2683,
+            0.1135
+          ]
+        },
+        {
+          "label": "Submission 13a",
+          "setting": "Tier 2, primary, main model gemini-3.5-flash-lite",
+          "values": [
+            0.2686,
+            0.01164,
+            0.4898,
+            0.2508,
+            0.3876,
+            7.32,
+            62.98,
+            0.1629,
+            0.04928,
+            0.4154
+          ]
+        },
+        {
+          "label": "Submission 13b",
+          "setting": "Tier 2, secondary, main model gpt-5.6-luna",
+          "values": [
+            0.4043,
+            0.04663,
+            0.6295,
+            0.4128,
+            0.3208,
+            7.437,
+            67.31,
+            0.257,
+            0.06917,
+            0.2796
+          ]
+        },
+        {
+          "label": "Submission 14a",
+          "setting": "Tier 3, primary, main model Qwen/Qwen3.8-27B",
+          "values": [
+            0.4855,
+            0.1734,
+            0.6828,
+            0.5125,
+            0.2469,
+            1.981,
+            74.04,
+            0.4147,
+            0.3234,
+            0.1985
+          ]
+        },
+        {
+          "label": "Submission 14b",
+          "setting": "Tier 1, secondary, main model Qwen/Qwen3.8-27B",
+          "values": [
+            0.4559,
+            0.2282,
+            0.6067,
+            0.4731,
+            0.1935,
+            4.531,
+            73.08,
+            0.4385,
+            0.1318,
+            0.2281
+          ]
+        },
+        {
+          "label": "Submission 14c",
+          "setting": "Tier 1, secondary, main model Qwen/Qwen3.8-27B",
+          "values": [
+            0.4864,
+            0.2578,
+            0.6352,
+            0.5069,
+            0.2537,
+            4.521,
+            72.12,
+            0.483,
+            0.1361,
+            0.1976
+          ]
+        },
+        {
+          "label": "Submission 15a",
+          "setting": "Tier 1, primary, main model Qwen3.6-27B",
+          "values": [
+            0.5603,
+            0.3312,
+            0.7069,
+            0.6103,
+            0.4073,
+            5.172,
+            77.88,
+            0.5634,
+            0.148,
+            0.1237
+          ]
+        },
+        {
+          "label": "Submission 15b",
+          "setting": "Tier 1, secondary, main model meta-llama/Llama-3.3-70B-Instruct",
+          "values": [
+            0.5,
+            0.2329,
+            0.6703,
+            0.5415,
+            0.2638,
+            3.517,
+            72.12,
+            0.4408,
+            0.2005,
+            0.184
+          ]
+        },
+        {
+          "label": "Submission 15c",
+          "setting": "Tier 1, secondary, main model Qwen3.6-27B",
+          "values": [
+            0.2665,
+            0.01386,
+            0.4863,
+            0.2778,
+            0.1075,
+            2.201,
+            73.08,
+            0.5789,
+            0.1596,
+            0.4175
+          ]
+        },
+        {
+          "label": "Submission 15d",
+          "setting": "Tier 3, secondary, main model gpt-4o",
+          "values": [
+            0.3588,
+            0.1302,
+            0.5318,
+            0.3959,
+            0.2047,
+            1.311,
+            75.96,
+            0.4126,
+            0.4942,
+            0.3252
+          ]
+        },
+        {
+          "label": "Submission 15e",
+          "setting": "Tier 3, secondary, main model claude-opus-5",
+          "values": [
+            0.6175,
+            0.3615,
+            0.7607,
+            0.6555,
+            0.2376,
+            1.012,
+            74.52,
+            0.5817,
+            0.9519,
+            0.06653
+          ]
+        },
+        {
+          "label": "Submission 15f",
+          "setting": "Tier 3, secondary, main model Qwen/Qwen3.8-27B",
+          "values": [
+            0.51,
+            0.2232,
+            0.6942,
+            0.5455,
+            0.3104,
+            1.091,
+            75.48,
+            0.4792,
+            1.005,
+            0.174
+          ]
+        },
+        {
+          "label": "Submission 16a",
+          "setting": "Tier 3, primary, main model claude-fable-5",
+          "values": [
+            0.2049,
+            -0.02077,
+            0.3972,
+            0.2767,
+            -0.01938,
+            1.338,
+            55.05,
+            0.1606,
+            0.6525,
+            0.4791
+          ]
+        },
+        {
+          "label": "Submission 16b",
+          "setting": "Tier 1, secondary, main model claude-haiku-4-5",
+          "values": [
+            0.4949,
+            0.2032,
+            0.6743,
+            0.5326,
+            0.1812,
+            2.415,
+            73.08,
+            0.4265,
+            0.2615,
+            0.1891
+          ]
+        },
+        {
+          "label": "Submission 16c",
+          "setting": "Tier 1, secondary, main model gpt-5.6-sol",
+          "values": [
+            0.284,
+            0.06083,
+            0.4582,
+            0.2906,
+            0.02528,
+            2.853,
+            66.35,
+            0.2703,
+            0.1362,
+            0.3999
+          ]
+        },
+        {
+          "label": "Submission 16d",
+          "setting": "Tier 2, secondary, main model claude-fable-5",
+          "values": [
+            0.14,
+            -0.1092,
+            0.3508,
+            0.2078,
+            -0.03772,
+            1.376,
+            54.09,
+            0.09177,
+            0.3166,
+            0.544
+          ]
+        },
+        {
+          "label": "Submission 16e",
+          "setting": "Tier 2, secondary, main model gpt-5.6-sol",
+          "values": [
+            0.5735,
+            0.2864,
+            0.7467,
+            0.6231,
+            0.1499,
+            1.109,
+            74.28,
+            0.5411,
+            1.55,
+            0.1105
+          ]
+        },
+        {
+          "label": "Submission 16f",
+          "setting": "Tier 3, secondary, main model gpt-5.6-sol",
+          "values": [
+            0.5639,
+            0.2989,
+            0.7253,
+            0.6108,
+            0.1398,
+            1.113,
+            75.72,
+            0.5632,
+            1.484,
+            0.1201
+          ]
+        },
+        {
+          "label": "Submission 17a",
+          "setting": "Tier 1, primary, main model claude-opus-5",
+          "values": [
+            0.6467,
+            0.3967,
+            0.7898,
+            0.6916,
+            0.2401,
+            1.074,
+            77.4,
+            0.6288,
+            1.696,
+            0.03733
+          ]
+        },
+        {
+          "label": "Submission 17b",
+          "setting": "Tier 1, secondary, main model claude-opus-5",
+          "values": [
+            0.5486,
+            0.229,
+            0.7397,
+            0.5967,
+            0.182,
+            1.291,
+            74.52,
+            0.4641,
+            0.5763,
+            0.1354
+          ]
+        },
+        {
+          "label": "Submission 18a",
+          "setting": "Tier 2, primary, main model z-ai/glm-5.3-flash",
+          "values": [
+            0.5219,
+            0.1446,
+            0.7509,
+            0.5518,
+            0.2502,
+            1.079,
+            75,
+            0.5033,
+            1.049,
+            0.1621
+          ]
+        },
+        {
+          "label": "Submission 18b",
+          "setting": "Tier 2, secondary, main model z-ai/glm-5.3-flash",
+          "values": [
+            0.5219,
+            0.1438,
+            0.7511,
+            0.551,
+            0.254,
+            1.137,
+            75,
+            0.5055,
+            0.754,
+            0.162
+          ]
+        },
+        {
+          "label": "Submission 18c",
+          "setting": "Tier 2, secondary, main model z-ai/glm-5.3-flash",
+          "values": [
+            0.5222,
+            0.1447,
+            0.7515,
+            0.5517,
+            0.2532,
+            1.558,
+            75,
+            0.5041,
+            0.4679,
+            0.1618
+          ]
+        },
+        {
+          "label": "Submission 19a",
+          "setting": "Tier 3, primary, main model claude-opus-4-6",
+          "values": [
+            0.5721,
+            0.2581,
+            0.7589,
+            0.6155,
+            0.252,
+            1.18,
+            75,
+            0.5011,
+            0.6882,
+            0.1119
+          ]
+        },
+        {
+          "label": "Submission 19b",
+          "setting": "Tier 3, secondary, main model gemini-3.1-pro-preview",
+          "values": [
+            0.6352,
+            0.3428,
+            0.796,
+            0.674,
+            0.3494,
+            1.177,
+            75,
+            0.5869,
+            0.6131,
+            0.04881
+          ]
+        },
+        {
+          "label": "Submission 19c",
+          "setting": "Tier 3, secondary, main model claude-opus-4-6",
+          "values": [
+            0.5087,
+            0.1627,
+            0.7205,
+            0.5706,
+            0.09683,
+            1.246,
+            74.52,
+            0.4386,
+            0.6363,
+            0.1753
+          ]
+        },
+        {
+          "label": "Submission 20a",
+          "setting": "Tier 1, primary, main model gpt-5.4-mini-2026-03-17",
+          "values": [
+            0.5872,
+            0.3623,
+            0.7209,
+            0.6065,
+            0.2735,
+            8.001,
+            70.19,
+            0.5723,
+            0.08915,
+            0.09677
+          ]
+        },
+        {
+          "label": "Submission 20b",
+          "setting": "Tier 1, secondary, main model gpt-5.4-mini-2026-03-17",
+          "values": [
+            0.5262,
+            0.2793,
+            0.6835,
+            0.5503,
+            0.2524,
+            5.15,
+            73.56,
+            0.5185,
+            0.136,
+            0.1578
+          ]
+        },
+        {
+          "label": "Submission 20c",
+          "setting": "Tier 3, secondary, main model gpt-5.6-sol",
+          "values": [
+            0.5327,
+            0.2294,
+            0.7093,
+            0.5549,
+            0.3105,
+            1.315,
+            74.04,
+            0.4717,
+            0.5217,
+            0.1513
+          ]
+        },
+        {
+          "label": "Submission 21",
+          "setting": "Tier 1, primary, main model claude-fable-5",
+          "values": [
+            0.6088,
+            0.3222,
+            0.7682,
+            0.6499,
+            0.2388,
+            1.007,
+            75,
+            0.521,
+            0.8864,
+            0.07517
+          ]
+        },
+        {
+          "label": "Submission 22",
+          "setting": "Tier 2, primary, main model Qwen 3.6 27B",
+          "values": [
+            0.00563,
+            -0.1752,
+            0.1735,
+            0.06208,
+            -0.1062,
+            13.99,
+            30.77,
+            0.06022,
+            0.001233,
+            0.6784
+          ]
+        },
+        {
+          "label": "Submission 23",
+          "setting": "Tier 1, primary, main model google/gemma-3-12b-it",
+          "values": [
+            0.5327,
+            0.1884,
+            0.739,
+            0.5489,
+            0.2214,
+            15.42,
+            76.44,
+            0.427,
+            0.05156,
+            0.1513
+          ]
+        },
+        {
+          "label": "Submission 24a",
+          "setting": "Tier 1, primary, main model gpt-5.6-luna",
+          "values": [
+            0.4531,
+            0.2116,
+            0.6294,
+            0.4598,
+            0.3742,
+            6.033,
+            74.04,
+            0.4192,
+            0.118,
+            0.2309
+          ]
+        },
+        {
+          "label": "Submission 24b",
+          "setting": "Tier 3, secondary, main model gpt-5.6-luna",
+          "values": [
+            0.4531,
+            0.2116,
+            0.6294,
+            0.4598,
+            0.3742,
+            3.872,
+            74.04,
+            0.4192,
+            0.1759,
+            0.2309
+          ]
+        },
+        {
+          "label": "Submission 25a",
+          "setting": "Tier 1, primary, main model Qwen3-14B",
+          "values": [
+            0.2138,
+            -0.02483,
+            0.4162,
+            0.2358,
+            0.1463,
+            2.16,
+            57.21,
+            0.2006,
+            0.1337,
+            0.4702
+          ]
+        },
+        {
+          "label": "Submission 25b",
+          "setting": "Tier 3, secondary, main model Qwen3-14B",
+          "values": [
+            0.2138,
+            -0.02483,
+            0.4162,
+            0.2358,
+            0.1463,
+            1.964,
+            57.21,
+            0.2006,
+            0.1532,
+            0.4702
+          ]
+        },
+        {
+          "label": "Submission 26a",
+          "setting": "Tier 3, primary, late, main model gemini-3.7-flash",
+          "values": [
+            0.2145,
+            -0.08069,
+            0.4623,
+            0.2135,
+            0.1662,
+            7.42,
+            72.6,
+            0.373,
+            0.04117,
+            0.4695
+          ]
+        },
+        {
+          "label": "Submission 26b",
+          "setting": "Tier 2, secondary, late, main model gemini-3.7-flash",
+          "values": [
+            0.2145,
+            -0.0807,
+            0.4623,
+            0.2135,
+            0.1662,
+            7.421,
+            72.6,
+            0.3732,
+            0.04117,
+            0.4695
           ]
         }
       ]
@@ -1609852,6 +1614316,1600 @@
           "setting": "Physically disabled",
           "values": [
             34
+          ]
+        }
+      ]
+    }
+  ],
+  "epik-eval": [
+    {
+      "key": "epik-segmented",
+      "title": "Segmented stories",
+      "source": "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "locator": "generate_paper_plots.py, lines 420–482, arrays for Figures 2–4",
+      "retrieved": "2026-12-18",
+      "condition": "The authors fine-tuned each model on separate story segments and training questions. They selected checkpoints on validation data and tested them on 18 tasks.",
+      "note": "The authors publish the aggregate values directly. The reasoning and final answer columns use conditional denominators. Hallucination rates count sentences. The training column is a diagnostic.",
+      "columns": [
+        {
+          "name": "Whole answer",
+          "definition": "Percentage of test responses that match the entire target, including recall and any required reasoning.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Story recall",
+          "definition": "Percentage of test responses with correct story recall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reasoning given recall",
+          "definition": "Percentage with correct reasoning among responses with correct recall on tasks that require reasoning.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Final answer given prior steps",
+          "definition": "Percentage with the correct final answer among responses with correct recall and any required reasoning.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test hallucinations",
+          "definition": "Percentage of recalled sentences absent from the target during testing.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Training hallucinations",
+          "definition": "Percentage of recalled sentences absent from the target during training-set evaluation.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "T5-Small",
+          "setting": "Segmented stories",
+          "values": [
+            5.78,
+            7.22,
+            84.85,
+            86.67,
+            56.92,
+            0
+          ]
+        },
+        {
+          "label": "T5-Base",
+          "setting": "Segmented stories",
+          "values": [
+            9.67,
+            11.56,
+            89.74,
+            87,
+            53.41,
+            0
+          ]
+        },
+        {
+          "label": "T5-Large",
+          "setting": "Segmented stories",
+          "values": [
+            10.44,
+            11.89,
+            90.24,
+            91.26,
+            52.68,
+            0
+          ]
+        },
+        {
+          "label": "T5-XL",
+          "setting": "Segmented stories",
+          "values": [
+            15.67,
+            20.78,
+            73.02,
+            82.94,
+            41.04,
+            0.01
+          ]
+        },
+        {
+          "label": "Flan-T5-Small",
+          "setting": "Segmented stories",
+          "values": [
+            5.67,
+            7.11,
+            89.29,
+            83.61,
+            59.93,
+            0
+          ]
+        },
+        {
+          "label": "Flan-T5-Base",
+          "setting": "Segmented stories",
+          "values": [
+            8.56,
+            10,
+            89.47,
+            89.53,
+            55.59,
+            0
+          ]
+        },
+        {
+          "label": "Flan-T5-Large",
+          "setting": "Segmented stories",
+          "values": [
+            8.89,
+            9.44,
+            93.1,
+            96.39,
+            51.28,
+            0
+          ]
+        },
+        {
+          "label": "Flan-T5-XL",
+          "setting": "Segmented stories",
+          "values": [
+            14.56,
+            16.78,
+            81.69,
+            94.93,
+            43.63,
+            0
+          ]
+        },
+        {
+          "label": "OPT-125M",
+          "setting": "Segmented stories",
+          "values": [
+            7,
+            8.22,
+            94.29,
+            87.5,
+            56.36,
+            0
+          ]
+        },
+        {
+          "label": "OPT-350M",
+          "setting": "Segmented stories",
+          "values": [
+            7.33,
+            8.56,
+            88.89,
+            89.19,
+            57.67,
+            0.04
+          ]
+        },
+        {
+          "label": "OPT-1.3B",
+          "setting": "Segmented stories",
+          "values": [
+            12.22,
+            13.78,
+            88.89,
+            93.22,
+            49.33,
+            0
+          ]
+        },
+        {
+          "label": "OPT-2.7B",
+          "setting": "Segmented stories",
+          "values": [
+            12.89,
+            13.89,
+            92.19,
+            96.67,
+            47.91,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epik-unsegmented",
+      "title": "Unsegmented stories",
+      "source": "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "locator": "generate_paper_plots.py, lines 420–482, arrays for Figures 2–4",
+      "retrieved": "2026-12-18",
+      "condition": "The authors fine-tuned each model on complete stories and training questions. They selected checkpoints on validation data and tested them on 18 tasks.",
+      "note": "The authors publish the aggregate values directly. The reasoning and final answer columns use conditional denominators. Hallucination rates count sentences. The training column is a diagnostic.",
+      "columns": [
+        {
+          "name": "Whole answer",
+          "definition": "Percentage of test responses that match the entire target, including recall and any required reasoning.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Story recall",
+          "definition": "Percentage of test responses with correct story recall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reasoning given recall",
+          "definition": "Percentage with correct reasoning among responses with correct recall on tasks that require reasoning.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Final answer given prior steps",
+          "definition": "Percentage with the correct final answer among responses with correct recall and any required reasoning.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test hallucinations",
+          "definition": "Percentage of recalled sentences absent from the target during testing.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Training hallucinations",
+          "definition": "Percentage of recalled sentences absent from the target during training-set evaluation.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "T5-Small",
+          "setting": "Unsegmented stories",
+          "values": [
+            58,
+            88.22,
+            72.43,
+            72.6,
+            5.3,
+            0.03
+          ]
+        },
+        {
+          "label": "T5-Base",
+          "setting": "Unsegmented stories",
+          "values": [
+            66.56,
+            89.78,
+            76.89,
+            80.19,
+            4.07,
+            0.04
+          ]
+        },
+        {
+          "label": "T5-Large",
+          "setting": "Unsegmented stories",
+          "values": [
+            68,
+            90.44,
+            76.36,
+            81.71,
+            3.58,
+            0.03
+          ]
+        },
+        {
+          "label": "T5-XL",
+          "setting": "Unsegmented stories",
+          "values": [
+            62,
+            93.22,
+            63.57,
+            75.71,
+            1.94,
+            0.03
+          ]
+        },
+        {
+          "label": "Flan-T5-Small",
+          "setting": "Unsegmented stories",
+          "values": [
+            64.56,
+            86.67,
+            86.11,
+            77.99,
+            6.06,
+            0.03
+          ]
+        },
+        {
+          "label": "Flan-T5-Base",
+          "setting": "Unsegmented stories",
+          "values": [
+            68.56,
+            89.89,
+            83.85,
+            80.44,
+            4.53,
+            0.03
+          ]
+        },
+        {
+          "label": "Flan-T5-Large",
+          "setting": "Unsegmented stories",
+          "values": [
+            73.11,
+            87.78,
+            82.95,
+            88.2,
+            4.77,
+            0.03
+          ]
+        },
+        {
+          "label": "Flan-T5-XL",
+          "setting": "Unsegmented stories",
+          "values": [
+            77.33,
+            91.44,
+            84.87,
+            89,
+            2.85,
+            0.03
+          ]
+        },
+        {
+          "label": "OPT-125M",
+          "setting": "Unsegmented stories",
+          "values": [
+            46.89,
+            62.11,
+            85.26,
+            79.47,
+            16.4,
+            0
+          ]
+        },
+        {
+          "label": "OPT-350M",
+          "setting": "Unsegmented stories",
+          "values": [
+            53.44,
+            73.67,
+            80.97,
+            77.58,
+            9.05,
+            0
+          ]
+        },
+        {
+          "label": "OPT-1.3B",
+          "setting": "Unsegmented stories",
+          "values": [
+            57.78,
+            74.89,
+            85.02,
+            81.25,
+            9.45,
+            0.19
+          ]
+        },
+        {
+          "label": "OPT-2.7B",
+          "setting": "Unsegmented stories",
+          "values": [
+            65.44,
+            78.33,
+            87.12,
+            87.26,
+            8.52,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epik-segmented-tasks-1",
+      "title": "Segmented stories, tasks 1–6",
+      "source": "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "locator": "generate_paper_plots.py, lines 525–790, whole answer arrays for tasks 1–6",
+      "retrieved": "2026-12-18",
+      "condition": "The authors fine-tuned each model on separate story segments and training questions. They selected checkpoints on validation data and tested them on 18 tasks.",
+      "note": "The paper identifies each numbered task in Table 2. Each value covers the complete answer for one task.",
+      "columns": [
+        {
+          "name": "Task 1",
+          "definition": "Percentage of whole test answers that match the target on task 1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 2",
+          "definition": "Percentage of whole test answers that match the target on task 2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 3",
+          "definition": "Percentage of whole test answers that match the target on task 3.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 4",
+          "definition": "Percentage of whole test answers that match the target on task 4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 5",
+          "definition": "Percentage of whole test answers that match the target on task 5.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 6",
+          "definition": "Percentage of whole test answers that match the target on task 6.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "T5-Small",
+          "setting": "Segmented stories",
+          "values": [
+            30,
+            0,
+            6,
+            22,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "T5-Base",
+          "setting": "Segmented stories",
+          "values": [
+            50,
+            2,
+            4,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "T5-Large",
+          "setting": "Segmented stories",
+          "values": [
+            50,
+            0,
+            4,
+            16,
+            2,
+            2
+          ]
+        },
+        {
+          "label": "T5-XL",
+          "setting": "Segmented stories",
+          "values": [
+            54,
+            2,
+            18,
+            24,
+            4,
+            2
+          ]
+        },
+        {
+          "label": "Flan-T5-Small",
+          "setting": "Segmented stories",
+          "values": [
+            34,
+            2,
+            0,
+            18,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Flan-T5-Base",
+          "setting": "Segmented stories",
+          "values": [
+            42,
+            0,
+            0,
+            24,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "Flan-T5-Large",
+          "setting": "Segmented stories",
+          "values": [
+            42,
+            2,
+            6,
+            20,
+            4,
+            2
+          ]
+        },
+        {
+          "label": "Flan-T5-XL",
+          "setting": "Segmented stories",
+          "values": [
+            44,
+            0,
+            14,
+            44,
+            10,
+            4
+          ]
+        },
+        {
+          "label": "OPT-125M",
+          "setting": "Segmented stories",
+          "values": [
+            42,
+            2,
+            2,
+            20,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "OPT-350M",
+          "setting": "Segmented stories",
+          "values": [
+            42,
+            0,
+            2,
+            20,
+            6,
+            2
+          ]
+        },
+        {
+          "label": "OPT-1.3B",
+          "setting": "Segmented stories",
+          "values": [
+            50,
+            2,
+            12,
+            30,
+            0,
+            4
+          ]
+        },
+        {
+          "label": "OPT-2.7B",
+          "setting": "Segmented stories",
+          "values": [
+            44,
+            2,
+            6,
+            44,
+            4,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epik-segmented-tasks-7",
+      "title": "Segmented stories, tasks 7–12",
+      "source": "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "locator": "generate_paper_plots.py, lines 835–1100, whole answer arrays for tasks 7–12",
+      "retrieved": "2026-12-18",
+      "condition": "The authors fine-tuned each model on separate story segments and training questions. They selected checkpoints on validation data and tested them on 18 tasks.",
+      "note": "The paper identifies each numbered task in Table 2. Each value covers the complete answer for one task.",
+      "columns": [
+        {
+          "name": "Task 7",
+          "definition": "Percentage of whole test answers that match the target on task 7.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 8",
+          "definition": "Percentage of whole test answers that match the target on task 8.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 9",
+          "definition": "Percentage of whole test answers that match the target on task 9.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 10",
+          "definition": "Percentage of whole test answers that match the target on task 10.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 11",
+          "definition": "Percentage of whole test answers that match the target on task 11.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 12",
+          "definition": "Percentage of whole test answers that match the target on task 12.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "T5-Small",
+          "setting": "Segmented stories",
+          "values": [
+            4,
+            4,
+            0,
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "label": "T5-Base",
+          "setting": "Segmented stories",
+          "values": [
+            14,
+            12,
+            0,
+            0,
+            6,
+            30
+          ]
+        },
+        {
+          "label": "T5-Large",
+          "setting": "Segmented stories",
+          "values": [
+            18,
+            10,
+            2,
+            0,
+            12,
+            24
+          ]
+        },
+        {
+          "label": "T5-XL",
+          "setting": "Segmented stories",
+          "values": [
+            30,
+            16,
+            2,
+            0,
+            24,
+            32
+          ]
+        },
+        {
+          "label": "Flan-T5-Small",
+          "setting": "Segmented stories",
+          "values": [
+            8,
+            8,
+            0,
+            0,
+            4,
+            12
+          ]
+        },
+        {
+          "label": "Flan-T5-Base",
+          "setting": "Segmented stories",
+          "values": [
+            16,
+            8,
+            0,
+            0,
+            10,
+            24
+          ]
+        },
+        {
+          "label": "Flan-T5-Large",
+          "setting": "Segmented stories",
+          "values": [
+            26,
+            6,
+            2,
+            0,
+            4,
+            26
+          ]
+        },
+        {
+          "label": "Flan-T5-XL",
+          "setting": "Segmented stories",
+          "values": [
+            28,
+            10,
+            0,
+            0,
+            18,
+            32
+          ]
+        },
+        {
+          "label": "OPT-125M",
+          "setting": "Segmented stories",
+          "values": [
+            8,
+            10,
+            4,
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "label": "OPT-350M",
+          "setting": "Segmented stories",
+          "values": [
+            18,
+            2,
+            2,
+            0,
+            4,
+            20
+          ]
+        },
+        {
+          "label": "OPT-1.3B",
+          "setting": "Segmented stories",
+          "values": [
+            18,
+            12,
+            4,
+            0,
+            8,
+            28
+          ]
+        },
+        {
+          "label": "OPT-2.7B",
+          "setting": "Segmented stories",
+          "values": [
+            10,
+            16,
+            0,
+            0,
+            14,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epik-segmented-tasks-13",
+      "title": "Segmented stories, tasks 13–18",
+      "source": "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "locator": "generate_paper_plots.py, lines 1153–1410, whole answer arrays for tasks 13–18",
+      "retrieved": "2026-12-18",
+      "condition": "The authors fine-tuned each model on separate story segments and training questions. They selected checkpoints on validation data and tested them on 18 tasks.",
+      "note": "The paper identifies each numbered task in Table 2. Each value covers the complete answer for one task.",
+      "columns": [
+        {
+          "name": "Task 13",
+          "definition": "Percentage of whole test answers that match the target on task 13.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 14",
+          "definition": "Percentage of whole test answers that match the target on task 14.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 15",
+          "definition": "Percentage of whole test answers that match the target on task 15.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 16",
+          "definition": "Percentage of whole test answers that match the target on task 16.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 17",
+          "definition": "Percentage of whole test answers that match the target on task 17.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 18",
+          "definition": "Percentage of whole test answers that match the target on task 18.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "T5-Small",
+          "setting": "Segmented stories",
+          "values": [
+            6,
+            0,
+            2,
+            0,
+            0,
+            16
+          ]
+        },
+        {
+          "label": "T5-Base",
+          "setting": "Segmented stories",
+          "values": [
+            6,
+            2,
+            0,
+            0,
+            0,
+            32
+          ]
+        },
+        {
+          "label": "T5-Large",
+          "setting": "Segmented stories",
+          "values": [
+            4,
+            0,
+            2,
+            8,
+            0,
+            34
+          ]
+        },
+        {
+          "label": "T5-XL",
+          "setting": "Segmented stories",
+          "values": [
+            2,
+            6,
+            4,
+            30,
+            0,
+            32
+          ]
+        },
+        {
+          "label": "Flan-T5-Small",
+          "setting": "Segmented stories",
+          "values": [
+            4,
+            0,
+            0,
+            2,
+            0,
+            10
+          ]
+        },
+        {
+          "label": "Flan-T5-Base",
+          "setting": "Segmented stories",
+          "values": [
+            8,
+            2,
+            4,
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "label": "Flan-T5-Large",
+          "setting": "Segmented stories",
+          "values": [
+            4,
+            2,
+            0,
+            2,
+            0,
+            12
+          ]
+        },
+        {
+          "label": "Flan-T5-XL",
+          "setting": "Segmented stories",
+          "values": [
+            16,
+            2,
+            2,
+            10,
+            0,
+            28
+          ]
+        },
+        {
+          "label": "OPT-125M",
+          "setting": "Segmented stories",
+          "values": [
+            4,
+            2,
+            2,
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "label": "OPT-350M",
+          "setting": "Segmented stories",
+          "values": [
+            2,
+            2,
+            0,
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "label": "OPT-1.3B",
+          "setting": "Segmented stories",
+          "values": [
+            4,
+            4,
+            2,
+            4,
+            0,
+            38
+          ]
+        },
+        {
+          "label": "OPT-2.7B",
+          "setting": "Segmented stories",
+          "values": [
+            14,
+            8,
+            8,
+            0,
+            2,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epik-unsegmented-tasks-1",
+      "title": "Unsegmented stories, tasks 1–6",
+      "source": "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "locator": "generate_paper_plots.py, lines 524–789, whole answer arrays for tasks 1–6",
+      "retrieved": "2026-12-18",
+      "condition": "The authors fine-tuned each model on complete stories and training questions. They selected checkpoints on validation data and tested them on 18 tasks.",
+      "note": "The paper identifies each numbered task in Table 2. Each value covers the complete answer for one task.",
+      "columns": [
+        {
+          "name": "Task 1",
+          "definition": "Percentage of whole test answers that match the target on task 1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 2",
+          "definition": "Percentage of whole test answers that match the target on task 2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 3",
+          "definition": "Percentage of whole test answers that match the target on task 3.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 4",
+          "definition": "Percentage of whole test answers that match the target on task 4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 5",
+          "definition": "Percentage of whole test answers that match the target on task 5.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 6",
+          "definition": "Percentage of whole test answers that match the target on task 6.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "T5-Small",
+          "setting": "Unsegmented stories",
+          "values": [
+            96,
+            52,
+            70,
+            76,
+            48,
+            64
+          ]
+        },
+        {
+          "label": "T5-Base",
+          "setting": "Unsegmented stories",
+          "values": [
+            94,
+            64,
+            70,
+            82,
+            40,
+            82
+          ]
+        },
+        {
+          "label": "T5-Large",
+          "setting": "Unsegmented stories",
+          "values": [
+            98,
+            64,
+            78,
+            90,
+            56,
+            80
+          ]
+        },
+        {
+          "label": "T5-XL",
+          "setting": "Unsegmented stories",
+          "values": [
+            98,
+            48,
+            74,
+            94,
+            44,
+            82
+          ]
+        },
+        {
+          "label": "Flan-T5-Small",
+          "setting": "Unsegmented stories",
+          "values": [
+            98,
+            52,
+            72,
+            84,
+            60,
+            62
+          ]
+        },
+        {
+          "label": "Flan-T5-Base",
+          "setting": "Unsegmented stories",
+          "values": [
+            90,
+            42,
+            84,
+            76,
+            50,
+            62
+          ]
+        },
+        {
+          "label": "Flan-T5-Large",
+          "setting": "Unsegmented stories",
+          "values": [
+            96,
+            62,
+            88,
+            76,
+            40,
+            74
+          ]
+        },
+        {
+          "label": "Flan-T5-XL",
+          "setting": "Unsegmented stories",
+          "values": [
+            92,
+            76,
+            80,
+            92,
+            56,
+            92
+          ]
+        },
+        {
+          "label": "OPT-125M",
+          "setting": "Unsegmented stories",
+          "values": [
+            72,
+            38,
+            70,
+            74,
+            20,
+            32
+          ]
+        },
+        {
+          "label": "OPT-350M",
+          "setting": "Unsegmented stories",
+          "values": [
+            86,
+            38,
+            48,
+            82,
+            24,
+            32
+          ]
+        },
+        {
+          "label": "OPT-1.3B",
+          "setting": "Unsegmented stories",
+          "values": [
+            70,
+            60,
+            68,
+            84,
+            28,
+            46
+          ]
+        },
+        {
+          "label": "OPT-2.7B",
+          "setting": "Unsegmented stories",
+          "values": [
+            84,
+            54,
+            72,
+            76,
+            34,
+            66
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epik-unsegmented-tasks-7",
+      "title": "Unsegmented stories, tasks 7–12",
+      "source": "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "locator": "generate_paper_plots.py, lines 834–1099, whole answer arrays for tasks 7–12",
+      "retrieved": "2026-12-18",
+      "condition": "The authors fine-tuned each model on complete stories and training questions. They selected checkpoints on validation data and tested them on 18 tasks.",
+      "note": "The paper identifies each numbered task in Table 2. Each value covers the complete answer for one task.",
+      "columns": [
+        {
+          "name": "Task 7",
+          "definition": "Percentage of whole test answers that match the target on task 7.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 8",
+          "definition": "Percentage of whole test answers that match the target on task 8.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 9",
+          "definition": "Percentage of whole test answers that match the target on task 9.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 10",
+          "definition": "Percentage of whole test answers that match the target on task 10.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 11",
+          "definition": "Percentage of whole test answers that match the target on task 11.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 12",
+          "definition": "Percentage of whole test answers that match the target on task 12.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "T5-Small",
+          "setting": "Unsegmented stories",
+          "values": [
+            50,
+            84,
+            18,
+            32,
+            46,
+            74
+          ]
+        },
+        {
+          "label": "T5-Base",
+          "setting": "Unsegmented stories",
+          "values": [
+            54,
+            96,
+            30,
+            40,
+            70,
+            78
+          ]
+        },
+        {
+          "label": "T5-Large",
+          "setting": "Unsegmented stories",
+          "values": [
+            52,
+            88,
+            20,
+            24,
+            60,
+            78
+          ]
+        },
+        {
+          "label": "T5-XL",
+          "setting": "Unsegmented stories",
+          "values": [
+            48,
+            70,
+            16,
+            24,
+            60,
+            74
+          ]
+        },
+        {
+          "label": "Flan-T5-Small",
+          "setting": "Unsegmented stories",
+          "values": [
+            44,
+            78,
+            16,
+            44,
+            52,
+            68
+          ]
+        },
+        {
+          "label": "Flan-T5-Base",
+          "setting": "Unsegmented stories",
+          "values": [
+            74,
+            86,
+            24,
+            44,
+            66,
+            82
+          ]
+        },
+        {
+          "label": "Flan-T5-Large",
+          "setting": "Unsegmented stories",
+          "values": [
+            74,
+            72,
+            22,
+            66,
+            92,
+            62
+          ]
+        },
+        {
+          "label": "Flan-T5-XL",
+          "setting": "Unsegmented stories",
+          "values": [
+            90,
+            76,
+            22,
+            62,
+            88,
+            70
+          ]
+        },
+        {
+          "label": "OPT-125M",
+          "setting": "Unsegmented stories",
+          "values": [
+            18,
+            66,
+            12,
+            16,
+            30,
+            62
+          ]
+        },
+        {
+          "label": "OPT-350M",
+          "setting": "Unsegmented stories",
+          "values": [
+            54,
+            72,
+            12,
+            26,
+            40,
+            68
+          ]
+        },
+        {
+          "label": "OPT-1.3B",
+          "setting": "Unsegmented stories",
+          "values": [
+            52,
+            82,
+            20,
+            44,
+            60,
+            76
+          ]
+        },
+        {
+          "label": "OPT-2.7B",
+          "setting": "Unsegmented stories",
+          "values": [
+            50,
+            80,
+            30,
+            54,
+            58,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "key": "epik-unsegmented-tasks-13",
+      "title": "Unsegmented stories, tasks 13–18",
+      "source": "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "locator": "generate_paper_plots.py, lines 1152–1409, whole answer arrays for tasks 13–18",
+      "retrieved": "2026-12-18",
+      "condition": "The authors fine-tuned each model on complete stories and training questions. They selected checkpoints on validation data and tested them on 18 tasks.",
+      "note": "The paper identifies each numbered task in Table 2. Each value covers the complete answer for one task.",
+      "columns": [
+        {
+          "name": "Task 13",
+          "definition": "Percentage of whole test answers that match the target on task 13.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 14",
+          "definition": "Percentage of whole test answers that match the target on task 14.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 15",
+          "definition": "Percentage of whole test answers that match the target on task 15.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 16",
+          "definition": "Percentage of whole test answers that match the target on task 16.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 17",
+          "definition": "Percentage of whole test answers that match the target on task 17.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 18",
+          "definition": "Percentage of whole test answers that match the target on task 18.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "T5-Small",
+          "setting": "Unsegmented stories",
+          "values": [
+            30,
+            52,
+            72,
+            32,
+            92,
+            56
+          ]
+        },
+        {
+          "label": "T5-Base",
+          "setting": "Unsegmented stories",
+          "values": [
+            18,
+            84,
+            78,
+            60,
+            86,
+            72
+          ]
+        },
+        {
+          "label": "T5-Large",
+          "setting": "Unsegmented stories",
+          "values": [
+            28,
+            88,
+            74,
+            88,
+            88,
+            70
+          ]
+        },
+        {
+          "label": "T5-XL",
+          "setting": "Unsegmented stories",
+          "values": [
+            14,
+            78,
+            72,
+            92,
+            68,
+            60
+          ]
+        },
+        {
+          "label": "Flan-T5-Small",
+          "setting": "Unsegmented stories",
+          "values": [
+            80,
+            84,
+            72,
+            50,
+            96,
+            50
+          ]
+        },
+        {
+          "label": "Flan-T5-Base",
+          "setting": "Unsegmented stories",
+          "values": [
+            88,
+            88,
+            72,
+            50,
+            94,
+            62
+          ]
+        },
+        {
+          "label": "Flan-T5-Large",
+          "setting": "Unsegmented stories",
+          "values": [
+            82,
+            94,
+            82,
+            58,
+            100,
+            76
+          ]
+        },
+        {
+          "label": "Flan-T5-XL",
+          "setting": "Unsegmented stories",
+          "values": [
+            84,
+            86,
+            82,
+            78,
+            94,
+            72
+          ]
+        },
+        {
+          "label": "OPT-125M",
+          "setting": "Unsegmented stories",
+          "values": [
+            46,
+            60,
+            32,
+            50,
+            72,
+            74
+          ]
+        },
+        {
+          "label": "OPT-350M",
+          "setting": "Unsegmented stories",
+          "values": [
+            64,
+            70,
+            58,
+            48,
+            82,
+            58
+          ]
+        },
+        {
+          "label": "OPT-1.3B",
+          "setting": "Unsegmented stories",
+          "values": [
+            74,
+            52,
+            62,
+            28,
+            76,
+            58
+          ]
+        },
+        {
+          "label": "OPT-2.7B",
+          "setting": "Unsegmented stories",
+          "values": [
+            74,
+            72,
+            68,
+            72,
+            84,
+            74
           ]
         }
       ]
