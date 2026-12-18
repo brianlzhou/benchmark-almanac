@@ -11,13 +11,13 @@ test('Realtime-Bench uses the date bound to the configurations even after a vari
   const payload = literal();
   let js = 'd="2026-11-13",x=' + payload + ',o={retrieved:d,configurations:x}';
   t.mock.method(globalThis, 'fetch', async (url: string) =>
-    new Response(url === 'https://realtimeagents.org/' ? '/assets/index-test.js' : js));
+    new Response(url === 'https://realtimeagents.org/leaderboard/?version=1.0' ? '<script src="/assets/index-test.js"></script>' : js));
   const rows = await board.fetch();
   assert.equal(rows.length, 22);
   assert.ok(rows.every(r => r.date === '2026-11-13'));
   js = "d = '2026-11-13', configs = " + payload + ', table = { retrieved: d, configurations: configs }';
   assert.deepEqual(await board.fetch(), rows);
-  for (const prefix of ['x=', 'd="2026-11-13",y=4,x=', 'd="2026-11-31",x=']) {
+  for (const prefix of ['x=', 'd="2026-11-13",y=4,x=', 'd="2026-11-31",x=', 'd="2099-01-01",x=']) {
     js = prefix + payload + ',o={retrieved:d,configurations:x}';
     await assert.rejects(board.fetch(), /snapshot date/);
   }

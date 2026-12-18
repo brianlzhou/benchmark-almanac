@@ -1,4 +1,4 @@
-import { jsLiteral } from '../html.ts';
+import { realtimeEntries, realtimePage } from './realtime-bundle.ts';
 import type { MeasureColumn, MeasureRow, MeasureTable } from '../../../src/lib/measure-tables.ts';
 
 const source = 'https://realtimeagents.org/#/leaderboard';
@@ -59,25 +59,25 @@ const pass = [
 const samples = stat('Latency samples', 'Number of decision times the authors recorded.', 'count');
 const latency = stat('Mean latency (s)', 'Mean decision time in seconds.', 'seconds');
 
-type Single = Entry & { singleRun: boolean; solved: number; scored: number; score: number };
+type Single = Entry & {
+  id: string; singleRun: boolean; solved: number; scored: number; score: number;
+  outcomes: Record<string, { solved: boolean }>;
+};
 
-// The date and list must belong to the same object. Parse the literal as data.
-// Do not execute the page script or date any three-run entry from this list.
-function singleRun(js: string, retrieved: string): MeasureTable {
-  const lists = [...js.matchAll(/([\w$]+)="(\d{4}-\d\d-\d\d)",([\w$]+)=(\[\{id:"skydive",[\s\S]{0,4096}?\}\]),[\w$]+=\{updated:([\w$]+),entries:([\w$]+)\}/g)];
-  check(lists.length === 1, 'single-run table');
-  const [, dateVar, date, listVar, literal, updated, entries] = lists[0];
-  check(dateVar === updated && listVar === entries && dateVar !== listVar && date >= '2026-12-16' && date <= retrieved &&
-    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date, 'single-run date');
-  const data = jsLiteral<Single[]>(literal.replaceAll('singleRun:!0,', 'singleRun:true,'), 0);
-  check(data.length === 1 && data[0].model === 'skydive' && data[0].name === 'Skydive', 'single-run roster');
+function singleRun(js: string, retrieved: string, webTasks: string[], gameTasks: string[]): MeasureTable[] {
+  const { data, date } = realtimeEntries<Single>(js, '1.0', retrieved);
+  check(data.length === 1 && data[0].id === 'skydive' && data[0].model === 'skydive' && data[0].name === 'Skydive', 'single-run roster');
   const [e] = data;
   checkLatency(e, false);
   const { web, game } = e.categories;
   check(e.singleRun === true && e.cohort === 'single-run' && !e.scope && e.effort === 'default' &&
     e.scored === e.total && [web, game].every(c => Number.isInteger(c.solved) && c.solved >= 0 && c.solved <= c.total) &&
     e.solved === web.solved + game.solved && e.score === 100 * e.solved / e.total, 'single-run scores');
-  return {
+  const ids = [...webTasks, ...gameTasks];
+  check(e.outcomes && Object.keys(e.outcomes).length === 50 && ids.every(id => typeof e.outcomes[id]?.solved === 'boolean') &&
+    webTasks.filter(id => e.outcomes[id].solved).length === web.solved &&
+    gameTasks.filter(id => e.outcomes[id].solved).length === game.solved, 'single-run outcomes');
+  return [{
     source, retrieved, key: 'single-run', title: 'Realtime-Bench · One attempt per task',
     locator: 'Single-run results, updated ' + date + '.',
     condition: 'Skydive made one attempt on each of 50 tasks. The main ranking requires three runs per task.',
@@ -94,7 +94,13 @@ function singleRun(js: string, retrieved: string): MeasureTable {
     ],
     rows: [{ label: e.name, setting: e.effort, values: [e.score, e.solved, web.solved, game.solved,
       e.latencyMean, e.latencySamples, web.latencyMean, web.latencySamples, game.latencyMean, game.latencySamples] }],
-  };
+  }, {
+    source: realtimePage('1.0'), retrieved, key: 'single-run-tasks', title: 'Realtime-Bench · Skydive task outcomes',
+    locator: 'Single-run results, updated ' + date + '.',
+    condition: 'Skydive made one attempt on each task. A one means the task passed. A zero means it failed.',
+    columns: ids.map(id => score(id.replace(/^(?:rt|gh|gw)_/, '').replaceAll('_', ' '), 'Successful attempts on ' + id + ' out of one.', 'runs')),
+    rows: [{ label: e.name, setting: e.effort, values: ids.map(id => Number(e.outcomes[id].solved)) }],
+  }];
 }
 
 export function realtimeTables(
@@ -172,6 +178,6 @@ export function realtimeTables(
       rows: outcomes,
     });
   }
-  tables.push(singleRun(js, retrieved));
+  tables.push(...singleRun(js, retrieved, groups.web.ids, groups.game.ids));
   return tables;
 }

@@ -667888,10 +667888,10 @@
       }
     },
     "realtime-bench": {
-      "url": "https://realtimeagents.org/#/leaderboard",
-      "feed": "https://realtimeagents.org/assets/index-<hash>.js (the configurations JSON: three Wall Clock runs per task, and latency)",
+      "url": "https://realtimeagents.org/leaderboard/?version=1.0",
+      "feed": "https://realtimeagents.org/assets/index-<hash>.js (1.0 Wall Clock configurations and separate single-run results)",
       "terms": "The site’s robots.txt allows the leaderboard. The project code is MIT-licensed (github.com/RealtimeAgents/Realtime-Bench).",
-      "retrieved": "2026-12-17",
+      "retrieved": "2026-12-18",
       "rows": 21,
       "unmatched": [
         "OpenAI Decisions"
@@ -667910,6 +667910,112 @@
           "label": "pass^3",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "realtime-bench-2-0": {
+      "url": "https://realtimeagents.org/leaderboard/?version=2.0",
+      "feed": "https://realtimeagents.org/assets/index-<hash>.js (2.0 single-run outcomes, domain totals, latency and release dates)",
+      "terms": "The authors publish the results in the public leaderboard bundle. The site allows automated reads of these paths.",
+      "headline": "Success rate on the first 15 tasks, with one attempt per task. The board rounds percentages to one decimal place.",
+      "retrieved": "2026-12-18",
+      "rows": 6,
+      "unmatched": [
+        "Skydive"
+      ],
+      "chart": {
+        "title": "Success rate and time between actions",
+        "x": {
+          "key": "latency",
+          "label": "Mean time between actions",
+          "unit": "s",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Success rate",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "reference": [
+        "Turn-based agent"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "work": {
+          "name": "Work",
+          "group": "Domain"
+        },
+        "life": {
+          "name": "Life",
+          "group": "Domain"
+        },
+        "play": {
+          "name": "Play",
+          "group": "Domain"
+        }
+      },
+      "stats": {
+        "solved": {
+          "name": "Tasks solved",
+          "unit": "count",
+          "better": "higher"
+        },
+        "total": {
+          "name": "Tasks attempted",
+          "unit": "count"
+        },
+        "latency": {
+          "name": "Mean time between actions",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "The mean includes actions on failed tasks."
+        },
+        "workSolved": {
+          "name": "Work · Tasks solved",
+          "unit": "count",
+          "better": "higher"
+        },
+        "workTotal": {
+          "name": "Work · Tasks attempted",
+          "unit": "count"
+        },
+        "workLatency": {
+          "name": "Work · Mean time between actions",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "The mean includes actions on failed tasks."
+        },
+        "lifeSolved": {
+          "name": "Life · Tasks solved",
+          "unit": "count",
+          "better": "higher"
+        },
+        "lifeTotal": {
+          "name": "Life · Tasks attempted",
+          "unit": "count"
+        },
+        "lifeLatency": {
+          "name": "Life · Mean time between actions",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "The mean includes actions on failed tasks."
+        },
+        "playSolved": {
+          "name": "Play · Tasks solved",
+          "unit": "count",
+          "better": "higher"
+        },
+        "playTotal": {
+          "name": "Play · Tasks attempted",
+          "unit": "count"
+        },
+        "playLatency": {
+          "name": "Play · Mean time between actions",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "The mean includes actions on failed tasks."
         }
       }
     },
