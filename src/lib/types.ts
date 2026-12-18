@@ -13,6 +13,16 @@ export const TASK_ACCESS = {
     detail: 'Some tasks are public. Others require permission to use the input data.',
     group: 'public',
   },
+  registration: {
+    label: 'Registration required',
+    detail: 'The provider grants access after registration without a separate review.',
+    group: 'restricted',
+  },
+  restricted: {
+    label: 'Access by request',
+    detail: 'The provider requires approval before releasing the tasks.',
+    group: 'restricted',
+  },
   private: { label: 'Kept private', detail: 'The tasks are private.', group: 'private' },
   unknown: { label: '', detail: 'We don’t know whether the tasks are public.', group: 'unknown' },
 } as const;
