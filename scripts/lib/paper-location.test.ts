@@ -89,3 +89,38 @@ test('InfiniteBench restores the four names printed on the first page of the ACL
     assert.equal(renderAclAbstract(id, changed), changed);
   }
 });
+
+test('PricingLogic restores only the reviewed Anthology line breaks and spelling', () => {
+  const id = '2025.emnlp-main.393';
+  const clean = catalog.pricinglogic.text;
+  const fixes = [
+    ['benchmark that', 'benchmarkthat'],
+    ['Models', 'Mod-els'],
+    ['fare rules', 'farerules'],
+    ['offload', 'of-fload'],
+    ['however', 'how-ever'],
+    ['reliability', 'reliabil-ity'],
+    ['losses and', 'lossesand'],
+    ['comprises', 'com-prises'],
+    ['on booking', 'onbooking'],
+    ['real-world pricing', 'real-worldpricing'],
+    ['difficulty', 'diffi-culty'],
+    ['(ii) bundled-tour', '(ii)bundled-tour'],
+    ['interacting discounts', 'interactingdiscounts'],
+    ['reveal', 're-veal'],
+    ['tier, exposing', 'tier,exposing'],
+    ['interpretation', 'interpreta-tion'],
+    ['results highlight', 'resultshighlight'],
+    ['capabilities, today', 'capabilities,today'],
+    ['safeguards or', 'safeguardsor'],
+    ['are available', 'areavaliable'],
+  ] as const;
+  const raw = fixes.reduce((text, [phrase, joined]) => text.replace(phrase, joined), clean);
+  assert.match(clean, /first benchmark that probes/);
+  assert.match(clean, /safeguards or domain adaptation/);
+  assert.equal(renderAclAbstract(id, raw), clean);
+  assert.equal(renderAclAbstract('2025.emnlp-main.394', raw), raw);
+  for (const changed of [clean, raw + ' Revised.', raw.replace('Mod-els', 'Models')]) {
+    assert.equal(renderAclAbstract(id, changed), changed);
+  }
+});
