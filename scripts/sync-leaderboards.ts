@@ -20,7 +20,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
 import { readScores, writeScores } from './lib/scores.ts';
-import { scoreValues } from './lib/score-precision.ts';
+import { intervalValue, scoreValues } from './lib/score-precision.ts';
 import { checkBoardIdentities } from './lib/board-identities.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
@@ -118,9 +118,9 @@ function infoOf(r: LeaderboardRow, resolve: ReturnType<typeof makeResolver>, run
   if ((finite(r.trials) ?? 0) > 0) i.trials = Math.round(r.trials!);
   // an interval holds the score and has some width: a board's 0 to 0 beside a score of 130, or a low equal to its
   // high, says nothing about uncertainty and drew as a broken range
-  const low = finite(r.low, fixed ? 15 : 5);
-  const high = finite(r.high, fixed ? 15 : 5);
-  const score = finite(r.score, fixed ? 15 : 5);
+  const low = intervalValue(r.low, fixed, r.preserveSourceNumbers);
+  const high = intervalValue(r.high, fixed, r.preserveSourceNumbers);
+  const score = intervalValue(r.score, fixed, r.preserveSourceNumbers);
   const tol = Math.abs(score ?? 0) * 1e-3 + 1e-9;
   if (low !== undefined && high !== undefined && low < high && (score === undefined || (low - tol <= score && score <= high + tol))) Object.assign(i, { low, high });
   if (typeof r.open === 'boolean') i.open = r.open;

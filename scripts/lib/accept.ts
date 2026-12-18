@@ -319,6 +319,8 @@ const ACCESS: Record<string, string> = {
   'Held out': 'private',
   'Partly held out': 'public+private-holdout',
   'Some inputs require permission': 'public+restricted-inputs',
+  'Registration required': 'registration',
+  'Access by request': 'restricted',
 };
 
 /** The critique form's boxes, by the text before the first period, and the audit problem each one means. */
