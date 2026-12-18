@@ -87,6 +87,7 @@ const statusOptions: Option[] = [
 const dataOptions: Option[] = [
   { value: '', label: 'Any data access' },
   { value: 'public', label: 'Public prompts or games', count: inRows((s) => TASK_ACCESS[s.b.access ?? 'unknown'].group === 'public') },
+  { value: 'restricted', label: 'Registration or approval', count: inRows((s) => TASK_ACCESS[s.b.access ?? 'unknown'].group === 'restricted') },
   { value: 'private', label: 'Kept private', count: inRows((s) => TASK_ACCESS[s.b.access ?? 'unknown'].group === 'private') },
   { value: 'unknown', label: 'Not stated', count: inRows((s) => TASK_ACCESS[s.b.access ?? 'unknown'].group === 'unknown') },
 ];
