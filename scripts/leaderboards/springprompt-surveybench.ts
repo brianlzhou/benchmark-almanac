@@ -39,7 +39,7 @@ const board: Leaderboard = {
     title: 'Analysis rating against cost',
     x: { key: 'cost', label: 'Cost per task', unit: '$', better: 'lower', log: true },
     y: { key: 'score', label: 'Analysis rating', better: 'higher' },
-    note: 'Pairwise analysis rating against US dollar cost per task across 28 models.',
+    note: 'Each point shows a model’s pairwise analysis rating and its cost per task in US dollars.',
   },
   stats: {
     researchScore: { name: 'Research score', unit: 'score', better: 'higher', note: 'Points out of 100.' },
