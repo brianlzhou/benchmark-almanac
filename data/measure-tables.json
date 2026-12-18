@@ -86254,6 +86254,681 @@
       "note": "The project feed marks six TTM scores as estimates. The authors publish the overall rank without the overall mean."
     }
   ],
+  "authbench": [
+    {
+      "key": "neural-models",
+      "title": "Authorship retrieval and verification on the test split",
+      "source": "https://arxiv.org/html/2609.06771v2#A2.T8",
+      "locator": "Appendix B, Table 8 (A2.T8).",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated 47 neural models on the same test split. They report zero-shot retrieval and authorship verification separately.",
+      "columns": [
+        {
+          "name": "S@5",
+          "definition": "Successful retrieval within the first five results.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R@5",
+          "definition": "Recall among the first five results.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "nDCG@5",
+          "definition": "Normalized discounted cumulative gain at rank five.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MRR",
+          "definition": "Mean reciprocal rank.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROC-AUC",
+          "definition": "Area under the receiver operating characteristic curve for author verification.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EER",
+          "definition": "Error rate where false acceptance and false rejection rates coincide.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Model size",
+          "definition": "Number of model parameters in billions.",
+          "unit": "B",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "llama3-8b-instruct",
+          "setting": "LLMs (instruction-tuned)",
+          "values": [
+            25.1,
+            24.7,
+            20.6,
+            20.9,
+            96.7,
+            8,
+            8
+          ]
+        },
+        {
+          "label": "llama3.1-8b-instruct",
+          "setting": "LLMs (instruction-tuned)",
+          "values": [
+            24.7,
+            24.3,
+            20.4,
+            20.8,
+            96.8,
+            7.6,
+            8
+          ]
+        },
+        {
+          "label": "qwen2.5-3b-instruct",
+          "setting": "LLMs (instruction-tuned)",
+          "values": [
+            21.3,
+            20.9,
+            17.2,
+            17.6,
+            96.2,
+            9.1,
+            3.1
+          ]
+        },
+        {
+          "label": "qwen2.5-7b-instruct",
+          "setting": "LLMs (instruction-tuned)",
+          "values": [
+            20.7,
+            20.3,
+            16.8,
+            17.2,
+            96.4,
+            8.3,
+            7.6
+          ]
+        },
+        {
+          "label": "deepseek-llm-7b-chat",
+          "setting": "LLMs (instruction-tuned)",
+          "values": [
+            20.7,
+            20.4,
+            17,
+            17.4,
+            94,
+            12.8,
+            7
+          ]
+        },
+        {
+          "label": "qwen3-4b-instruct",
+          "setting": "LLMs (instruction-tuned)",
+          "values": [
+            19.7,
+            19.3,
+            15.9,
+            16.3,
+            95.8,
+            9.4,
+            4
+          ]
+        },
+        {
+          "label": "llama3-8b",
+          "setting": "LLMs (base)",
+          "values": [
+            25.4,
+            25,
+            21,
+            21.3,
+            96.7,
+            7.9,
+            8
+          ]
+        },
+        {
+          "label": "llama3.1-8b",
+          "setting": "LLMs (base)",
+          "values": [
+            25.3,
+            24.9,
+            20.9,
+            21.2,
+            96.7,
+            8,
+            8
+          ]
+        },
+        {
+          "label": "deepseek-llm-7b-base",
+          "setting": "LLMs (base)",
+          "values": [
+            22,
+            21.6,
+            18,
+            18.4,
+            95.4,
+            10.5,
+            7
+          ]
+        },
+        {
+          "label": "qwen2.5-3b",
+          "setting": "LLMs (base)",
+          "values": [
+            21.2,
+            20.8,
+            17.2,
+            17.6,
+            96.2,
+            9,
+            3.1
+          ]
+        },
+        {
+          "label": "qwen3-4b",
+          "setting": "LLMs (base)",
+          "values": [
+            21,
+            20.6,
+            17.1,
+            17.5,
+            96,
+            8.7,
+            4
+          ]
+        },
+        {
+          "label": "e5-mistral-7b-instruct",
+          "setting": "Embedding models (instruction-tuned)",
+          "values": [
+            24.2,
+            23.8,
+            20.2,
+            20.5,
+            95.5,
+            9.6,
+            7.1
+          ]
+        },
+        {
+          "label": "gte-qwen2-7b-instruct",
+          "setting": "Embedding models (instruction-tuned)",
+          "values": [
+            24,
+            23.5,
+            19.8,
+            20.2,
+            96.1,
+            7.8,
+            7.6
+          ]
+        },
+        {
+          "label": "multilingual-e5-large",
+          "setting": "Embedding models",
+          "values": [
+            25.8,
+            25.4,
+            21.7,
+            22,
+            92,
+            15.7,
+            0.5599
+          ]
+        },
+        {
+          "label": "multilingual-e5-base",
+          "setting": "Embedding models",
+          "values": [
+            25,
+            24.5,
+            20.9,
+            21.2,
+            91.8,
+            16.1,
+            0.278
+          ]
+        },
+        {
+          "label": "qwen3-embedding-8b",
+          "setting": "Embedding models",
+          "values": [
+            24.1,
+            23.7,
+            20.1,
+            20.3,
+            94,
+            13.5,
+            7.6
+          ]
+        },
+        {
+          "label": "sfr-embedding-mistral",
+          "setting": "Embedding models",
+          "values": [
+            24,
+            23.6,
+            20.1,
+            20.5,
+            95.6,
+            9.6,
+            7.1
+          ]
+        },
+        {
+          "label": "qwen3-embedding-4b",
+          "setting": "Embedding models",
+          "values": [
+            23.6,
+            23.1,
+            19.6,
+            19.8,
+            95.3,
+            11.1,
+            4
+          ]
+        },
+        {
+          "label": "snowflake-arctic-embed-l-v2",
+          "setting": "Embedding models",
+          "values": [
+            21.2,
+            20.8,
+            18.2,
+            18.5,
+            86.4,
+            21.9,
+            0.5678
+          ]
+        },
+        {
+          "label": "qwen3-embedding-0.6b",
+          "setting": "Embedding models",
+          "values": [
+            21.1,
+            20.8,
+            17.7,
+            18.1,
+            95.3,
+            10.8,
+            0.5958
+          ]
+        },
+        {
+          "label": "e5-large-v2",
+          "setting": "Embedding models",
+          "values": [
+            20.8,
+            20.5,
+            17.3,
+            17.6,
+            88.7,
+            18.7,
+            0.3351
+          ]
+        },
+        {
+          "label": "e5-base-v2",
+          "setting": "Embedding models",
+          "values": [
+            20,
+            19.7,
+            16.5,
+            16.9,
+            88.8,
+            17.9,
+            0.109
+          ]
+        },
+        {
+          "label": "facebook-contriever",
+          "setting": "Embedding models",
+          "values": [
+            19.5,
+            19.2,
+            16,
+            16.4,
+            89.5,
+            16.9,
+            0.11
+          ]
+        },
+        {
+          "label": "gte-large-en-v1.5",
+          "setting": "Embedding models",
+          "values": [
+            18.9,
+            18.7,
+            15.6,
+            15.9,
+            92.3,
+            12.9,
+            0.409
+          ]
+        },
+        {
+          "label": "bge-m3",
+          "setting": "Embedding models",
+          "values": [
+            18.8,
+            18.5,
+            16.1,
+            16.4,
+            79.6,
+            28.1,
+            0.567
+          ]
+        },
+        {
+          "label": "bge-large-en-v1.5",
+          "setting": "Embedding models",
+          "values": [
+            17.7,
+            17.5,
+            14.7,
+            15,
+            86.7,
+            19.2,
+            0.335
+          ]
+        },
+        {
+          "label": "e5-small-v2",
+          "setting": "Embedding models",
+          "values": [
+            17.7,
+            17.4,
+            14.6,
+            15,
+            85.6,
+            21.6,
+            0.033
+          ]
+        },
+        {
+          "label": "gte-large",
+          "setting": "Embedding models",
+          "values": [
+            17.5,
+            17.2,
+            14.4,
+            14.8,
+            88.9,
+            16.3,
+            0.3351
+          ]
+        },
+        {
+          "label": "mxbai-embed-large-v1",
+          "setting": "Embedding models",
+          "values": [
+            17.4,
+            17.1,
+            14.3,
+            14.6,
+            86.5,
+            19.7,
+            0.3351
+          ]
+        },
+        {
+          "label": "bge-base-en-v1.5",
+          "setting": "Embedding models",
+          "values": [
+            17.2,
+            16.9,
+            14.2,
+            14.5,
+            85,
+            21.1,
+            0.1095
+          ]
+        },
+        {
+          "label": "gte-base",
+          "setting": "Embedding models",
+          "values": [
+            16.8,
+            16.5,
+            13.8,
+            14.1,
+            87.7,
+            17.8,
+            0.1095
+          ]
+        },
+        {
+          "label": "bge-base-zh-v1.5",
+          "setting": "Embedding models",
+          "values": [
+            16.7,
+            16.4,
+            13.9,
+            14.3,
+            91.2,
+            15.2,
+            0.102
+          ]
+        },
+        {
+          "label": "facebook-contriever-msmarco",
+          "setting": "Embedding models",
+          "values": [
+            16.7,
+            16.4,
+            13.8,
+            14.2,
+            87,
+            20,
+            0.11
+          ]
+        },
+        {
+          "label": "bge-large-zh-v1.5",
+          "setting": "Embedding models",
+          "values": [
+            16.3,
+            15.9,
+            13.5,
+            13.9,
+            90.3,
+            16.9,
+            0.326
+          ]
+        },
+        {
+          "label": "distiluse-base-multilingual-cased-v2",
+          "setting": "Embedding models",
+          "values": [
+            16.2,
+            15.9,
+            13.4,
+            13.7,
+            83.6,
+            24.5,
+            0.1347
+          ]
+        },
+        {
+          "label": "all-roberta-large-v1",
+          "setting": "Embedding models",
+          "values": [
+            16.1,
+            15.8,
+            13.2,
+            13.6,
+            90.8,
+            14.4,
+            0.3554
+          ]
+        },
+        {
+          "label": "all-mpnet-base-v2",
+          "setting": "Embedding models",
+          "values": [
+            16,
+            15.7,
+            13,
+            13.3,
+            88.9,
+            16.9,
+            0.1095
+          ]
+        },
+        {
+          "label": "bge-small-en-v1.5",
+          "setting": "Embedding models",
+          "values": [
+            15.8,
+            15.5,
+            13.1,
+            13.5,
+            85.3,
+            21.4,
+            0.0334
+          ]
+        },
+        {
+          "label": "all-minilm-l12-v2",
+          "setting": "Embedding models",
+          "values": [
+            15.2,
+            15,
+            12.5,
+            12.9,
+            88.8,
+            18.5,
+            0.0334
+          ]
+        },
+        {
+          "label": "paraphrase-mpnet-base-v2",
+          "setting": "Embedding models",
+          "values": [
+            14.9,
+            14.6,
+            12.3,
+            12.7,
+            88.1,
+            18.1,
+            0.1095
+          ]
+        },
+        {
+          "label": "bert-base-uncased",
+          "setting": "Embedding models",
+          "values": [
+            14.5,
+            14.3,
+            11.8,
+            12.2,
+            94.4,
+            10.1,
+            0.1101
+          ]
+        },
+        {
+          "label": "all-minilm-l6-v2",
+          "setting": "Embedding models",
+          "values": [
+            14.5,
+            14.3,
+            12,
+            12.4,
+            89.1,
+            17.6,
+            0.0227
+          ]
+        },
+        {
+          "label": "paraphrase-multilingual-mpnet-base-v2",
+          "setting": "Embedding models",
+          "values": [
+            13.8,
+            13.6,
+            11.7,
+            11.9,
+            79.4,
+            28.1,
+            0.278
+          ]
+        },
+        {
+          "label": "msmarco-distilbert-base-v4",
+          "setting": "Embedding models",
+          "values": [
+            13.3,
+            13,
+            11,
+            11.4,
+            83.8,
+            24.7,
+            0.0664
+          ]
+        },
+        {
+          "label": "allenai-specter",
+          "setting": "Embedding models",
+          "values": [
+            10.7,
+            10.5,
+            8.6,
+            9.4,
+            90.1,
+            16.9,
+            0.11
+          ]
+        },
+        {
+          "label": "jina-embeddings-v2-small-en",
+          "setting": "Embedding models",
+          "values": [
+            10,
+            9.8,
+            8.1,
+            8.6,
+            93.5,
+            12.1,
+            0.033
+          ]
+        },
+        {
+          "label": "jina-embeddings-v2-base-en",
+          "setting": "Embedding models",
+          "values": [
+            1.6,
+            1.6,
+            1.2,
+            1.4,
+            73.8,
+            32.8,
+            0.1374
+          ]
+        }
+      ],
+      "note": "The table expresses proportions as percentages. The 14 models in Table 3 also appear here with the same results."
+    }
+  ],
   "autocv-bench": [
     {
       "key": "agent-expert",
@@ -385882,6 +386557,762 @@
         }
       ],
       "note": "The table keeps the model labels and EuroEval versions from the source. Zero margins indicate published zeros."
+    }
+  ],
+  "dyn-vqa": [
+    {
+      "key": "additional-systems",
+      "title": "Additional systems on Dyn-VQA",
+      "source": "https://arxiv.org/html/2411.02937v5#A4.T10",
+      "locator": "Table 10 (A4.T10).",
+      "retrieved": "2026-12-18",
+      "condition": "Table 10 adds five models under each of five configurations. The authors report answer F1-Recall for every split.",
+      "columns": [
+        {
+          "name": "Fast updates",
+          "definition": "Answer F1-Recall for questions with frequently changing answers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Slow updates",
+          "definition": "Answer F1-Recall for questions with slowly changing answers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "No updates",
+          "definition": "Answer F1-Recall for questions with stable answers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "At most two hops",
+          "definition": "Answer F1-Recall for questions that require at most two reasoning steps.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "More than two hops",
+          "definition": "Answer F1-Recall for questions that require more than two reasoning steps.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "No visual search",
+          "definition": "Answer F1-Recall for questions that do not require external visual knowledge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Visual search",
+          "definition": "Answer F1-Recall for questions that require external visual knowledge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Chinese",
+          "definition": "Answer F1-Recall for questions in Chinese.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "English",
+          "definition": "Answer F1-Recall for questions in English.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All questions",
+          "definition": "Answer F1-Recall for all questions in the evaluation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Deepseek-VL-7B-Chat",
+          "setting": "Original (M)LLMs",
+          "values": [
+            11.66,
+            18.57,
+            30.16,
+            22.12,
+            19.08,
+            23.26,
+            19.99,
+            19.94,
+            22.73,
+            21.31
+          ]
+        },
+        {
+          "label": "VisualGLM-6B",
+          "setting": "Original (M)LLMs",
+          "values": [
+            12.05,
+            13.94,
+            20.92,
+            16.63,
+            14.99,
+            18.92,
+            14.34,
+            16.21,
+            16.18,
+            16.19
+          ]
+        },
+        {
+          "label": "Llava-V1.6-Mistral-7B",
+          "setting": "Original (M)LLMs",
+          "values": [
+            15.39,
+            19.72,
+            28.34,
+            22.65,
+            20.12,
+            23.53,
+            20.92,
+            16.27,
+            27.85,
+            21.97
+          ]
+        },
+        {
+          "label": "mPLUG-Owl2.1",
+          "setting": "Original (M)LLMs",
+          "values": [
+            8.82,
+            11.25,
+            18.44,
+            13.81,
+            12.44,
+            14.48,
+            12.74,
+            8.05,
+            19.01,
+            13.44
+          ]
+        },
+        {
+          "label": "InstructBLIP-Vicuna-7B",
+          "setting": "Original (M)LLMs",
+          "values": [
+            6.08,
+            7.4,
+            8.38,
+            7.48,
+            7.33,
+            7.51,
+            7.38,
+            4.65,
+            10.31,
+            7.44
+          ]
+        },
+        {
+          "label": "Deepseek-VL-7B-Chat",
+          "setting": "+ Heuristic mRAG: Retrieving Images with Input Images",
+          "values": [
+            15.95,
+            22.63,
+            36.8,
+            26.49,
+            26.35,
+            32.27,
+            22.5,
+            25.97,
+            26.94,
+            26.45
+          ]
+        },
+        {
+          "label": "VisualGLM-6B",
+          "setting": "+ Heuristic mRAG: Retrieving Images with Input Images",
+          "values": [
+            15.51,
+            16.69,
+            29.08,
+            21.73,
+            19.99,
+            25.75,
+            18.22,
+            20.84,
+            21.71,
+            21.27
+          ]
+        },
+        {
+          "label": "Llava-V1.6-Mistral-7B",
+          "setting": "+ Heuristic mRAG: Retrieving Images with Input Images",
+          "values": [
+            17.38,
+            19.74,
+            33.48,
+            25.42,
+            22.1,
+            32,
+            19.47,
+            17.01,
+            32.29,
+            24.54
+          ]
+        },
+        {
+          "label": "mPLUG-Owl2.1",
+          "setting": "+ Heuristic mRAG: Retrieving Images with Input Images",
+          "values": [
+            13.49,
+            16.52,
+            28.14,
+            21.42,
+            17.2,
+            25.84,
+            16.54,
+            13.45,
+            27.36,
+            20.3
+          ]
+        },
+        {
+          "label": "InstructBLIP-Vicuna-7B",
+          "setting": "+ Heuristic mRAG: Retrieving Images with Input Images",
+          "values": [
+            13.4,
+            15.83,
+            29.02,
+            20.19,
+            19.73,
+            25.15,
+            16.68,
+            13.1,
+            25.05,
+            20.07
+          ]
+        },
+        {
+          "label": "Deepseek-VL-7B-Chat",
+          "setting": "+ Heuristic mRAG: Retrieving Web Pages with Input Questions",
+          "values": [
+            20.34,
+            23.44,
+            32.02,
+            26.13,
+            25.65,
+            27.48,
+            25.01,
+            25.03,
+            27.01,
+            26
+          ]
+        },
+        {
+          "label": "VisualGLM-6B",
+          "setting": "+ Heuristic mRAG: Retrieving Web Pages with Input Questions",
+          "values": [
+            20.71,
+            18.02,
+            28.56,
+            23.13,
+            22.23,
+            23.47,
+            22.5,
+            22.53,
+            23.26,
+            22.89
+          ]
+        },
+        {
+          "label": "Llava-V1.6-Mistral-7B",
+          "setting": "+ Heuristic mRAG: Retrieving Web Pages with Input Questions",
+          "values": [
+            20.39,
+            21.62,
+            30.33,
+            24.99,
+            24.01,
+            26.7,
+            23.39,
+            20.96,
+            28.62,
+            24.73
+          ]
+        },
+        {
+          "label": "mPLUG-Owl2.1",
+          "setting": "+ Heuristic mRAG: Retrieving Web Pages with Input Questions",
+          "values": [
+            20.49,
+            24.29,
+            30.93,
+            26.04,
+            25.53,
+            28.42,
+            24.19,
+            21.16,
+            30.79,
+            25.9
+          ]
+        },
+        {
+          "label": "InstructBLIP-Vicuna-7B",
+          "setting": "+ Heuristic mRAG: Retrieving Web Pages with Input Questions",
+          "values": [
+            21.63,
+            18.79,
+            27.65,
+            23.44,
+            21.95,
+            23.07,
+            23.02,
+            19.98,
+            26.19,
+            23.04
+          ]
+        },
+        {
+          "label": "Deepseek-VL-7B-Chat",
+          "setting": "+ Heuristic Two-Step mRAG: Retrieving Image First, then Retrieving Web Pages with Question appended to Retrieved Caption",
+          "values": [
+            18.65,
+            23.51,
+            34.68,
+            26.66,
+            26.54,
+            29.74,
+            24.51,
+            25.7,
+            27.59,
+            26.63
+          ]
+        },
+        {
+          "label": "VisualGLM-6B",
+          "setting": "+ Heuristic Two-Step mRAG: Retrieving Image First, then Retrieving Web Pages with Question appended to Retrieved Caption",
+          "values": [
+            18.56,
+            19.98,
+            29.43,
+            23.87,
+            21.84,
+            27.07,
+            20.79,
+            22,
+            24.7,
+            23.33
+          ]
+        },
+        {
+          "label": "Llava-V1.6-Mistral-7B",
+          "setting": "+ Heuristic Two-Step mRAG: Retrieving Image First, then Retrieving Web Pages with Question appended to Retrieved Caption",
+          "values": [
+            18.41,
+            20.81,
+            34.7,
+            26.27,
+            23.97,
+            30.49,
+            22.37,
+            19.1,
+            32.41,
+            25.65
+          ]
+        },
+        {
+          "label": "mPLUG-Owl2.1",
+          "setting": "+ Heuristic Two-Step mRAG: Retrieving Image First, then Retrieving Web Pages with Question appended to Retrieved Caption",
+          "values": [
+            14.1,
+            19.28,
+            30.24,
+            22.77,
+            20.74,
+            26.96,
+            19.02,
+            16.24,
+            28.41,
+            22.23
+          ]
+        },
+        {
+          "label": "InstructBLIP-Vicuna-7B",
+          "setting": "+ Heuristic Two-Step mRAG: Retrieving Image First, then Retrieving Web Pages with Question appended to Retrieved Caption",
+          "values": [
+            16.22,
+            18.95,
+            30.34,
+            22.96,
+            22.07,
+            25.47,
+            20.86,
+            16.46,
+            29.18,
+            22.72
+          ]
+        },
+        {
+          "label": "Deepseek-VL-7B-Chat",
+          "setting": "+ Heuristic Two-Step mRAG: Image Caption First, then Retrieving Web Pages with Question appended to Caption",
+          "values": [
+            21.12,
+            27.65,
+            36.27,
+            29.41,
+            29.08,
+            29.72,
+            29.05,
+            26.84,
+            31.88,
+            29.32
+          ]
+        },
+        {
+          "label": "VisualGLM-6B",
+          "setting": "+ Heuristic Two-Step mRAG: Image Caption First, then Retrieving Web Pages with Question appended to Caption",
+          "values": [
+            19.6,
+            21.75,
+            33.23,
+            25.88,
+            25.23,
+            27.27,
+            24.65,
+            22.95,
+            28.56,
+            25.71
+          ]
+        },
+        {
+          "label": "Llava-V1.6-Mistral-7B",
+          "setting": "+ Heuristic Two-Step mRAG: Image Caption First, then Retrieving Web Pages with Question appended to Caption",
+          "values": [
+            21.09,
+            26.41,
+            33.87,
+            28.2,
+            27.25,
+            29.76,
+            26.71,
+            21.66,
+            34.42,
+            27.94
+          ]
+        },
+        {
+          "label": "mPLUG-Owl2.1",
+          "setting": "+ Heuristic Two-Step mRAG: Image Caption First, then Retrieving Web Pages with Question appended to Caption",
+          "values": [
+            20.46,
+            26.67,
+            34.91,
+            28.77,
+            26.9,
+            28.31,
+            28.25,
+            20.33,
+            36.47,
+            28.27
+          ]
+        },
+        {
+          "label": "InstructBLIP-Vicuna-7B",
+          "setting": "+ Heuristic Two-Step mRAG: Image Caption First, then Retrieving Web Pages with Question appended to Caption",
+          "values": [
+            24.37,
+            28.22,
+            35.62,
+            30.51,
+            29.85,
+            30.77,
+            30.06,
+            22.98,
+            35.57,
+            30.33
+          ]
+        }
+      ],
+      "note": "All 25 systems that also appear in Table 4 have identical results in both tables."
+    },
+    {
+      "key": "planner-solver",
+      "title": "Answer F1-Recall by planner and solver",
+      "source": "https://arxiv.org/html/2411.02937v5#S5.T5",
+      "locator": "Table 5 (S5.T5)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated six planner and sub-question solver combinations on Dyn-VQA. Each split uses the same F1-Recall metric.",
+      "note": "The paper uses G for GPT-4V and Q for Qwen-VL-Chat. Two combinations also appear in Table 4.",
+      "columns": [
+        {
+          "name": "Fast updates",
+          "definition": "Answer F1-Recall for questions with frequently changing answers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Slow updates",
+          "definition": "Answer F1-Recall for questions with slowly changing answers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "No updates",
+          "definition": "Answer F1-Recall for questions with stable answers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "At most two hops",
+          "definition": "Answer F1-Recall for questions that require at most two reasoning steps.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "More than two hops",
+          "definition": "Answer F1-Recall for questions that require more than two reasoning steps.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "No visual search",
+          "definition": "Answer F1-Recall for questions that do not require external visual knowledge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Visual search",
+          "definition": "Answer F1-Recall for questions that require external visual knowledge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Chinese",
+          "definition": "Answer F1-Recall for questions in Chinese.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "English",
+          "definition": "Answer F1-Recall for questions in English.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All questions",
+          "definition": "Answer F1-Recall for all questions in the evaluation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "OmniSearch (Qwen-VL-Chat)",
+          "setting": "Sub-question solver — OmniSearch (Qwen-VL-Chat)",
+          "values": [
+            35.16,
+            40.89,
+            45.52,
+            41.34,
+            40.81,
+            42.56,
+            40.28,
+            39.22,
+            43.23,
+            41.2
+          ]
+        },
+        {
+          "label": "OmniSearch (Qwen-VL-Chat)",
+          "setting": "Sub-question solver — GPT-4V",
+          "values": [
+            37.14,
+            42.82,
+            47.48,
+            43.29,
+            42.78,
+            44.46,
+            42.26,
+            41.21,
+            45.15,
+            43.15
+          ]
+        },
+        {
+          "label": "OmniSearch (Qwen-VL-Chat)",
+          "setting": "Sub-question solver — GPT-4V + GPT-4",
+          "values": [
+            38.98,
+            44.52,
+            49.18,
+            45.03,
+            44.52,
+            46.2,
+            44.0,
+            42.97,
+            46.87,
+            44.89
+          ]
+        },
+        {
+          "label": "OmniSearch (Qwen-VL-Chat)",
+          "setting": "Sub-question solver — Qwen-VL-Chat",
+          "values": [
+            34.1,
+            39.88,
+            44.5,
+            40.32,
+            39.77,
+            41.53,
+            39.25,
+            38.18,
+            42.22,
+            40.17
+          ]
+        },
+        {
+          "label": "OmniSearch (GPT-4V)",
+          "setting": "Sub-question solver — OmniSearch (GPT-4V)",
+          "values": [
+            44.04,
+            49.58,
+            54.45,
+            50.38,
+            49.06,
+            50.49,
+            49.73,
+            46.96,
+            53.21,
+            50.03
+          ]
+        },
+        {
+          "label": "OmniSearch (GPT-4V)",
+          "setting": "Sub-question solver — Qwen-VL-Chat",
+          "values": [
+            38.65,
+            44.68,
+            52.25,
+            46.56,
+            44.72,
+            49.4,
+            43.8,
+            41.63,
+            50.64,
+            46.07
+          ]
+        }
+      ]
+    },
+    {
+      "key": "planner-solver-time",
+      "title": "Average time per question",
+      "source": "https://arxiv.org/html/2411.02937v5#A4.T14",
+      "locator": "Table 14 (A4.T14)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors measured four planner and sub-question solver combinations on Dyn-VQA. The table gives component times and their reported shares.",
+      "note": "With OmniSearch (GPT-4V) in both roles, the authors report 14.1 seconds for search and 18.4 seconds for inference. These sum to 32.5 seconds. The paper lists 31.5 seconds in total. This table preserves all reported values.",
+      "columns": [
+        {
+          "name": "Search time",
+          "definition": "Average search time per question.",
+          "unit": "s",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Search share",
+          "definition": "Reported share of time spent searching.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Inference time",
+          "definition": "Average inference time per question.",
+          "unit": "s",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Inference share",
+          "definition": "Reported share of time spent on inference.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Total time",
+          "definition": "Average time per question as printed in the paper.",
+          "unit": "s",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "OmniSearch (GPT-4V)",
+          "setting": "Sub-question solver — OmniSearch (GPT-4V)",
+          "values": [
+            14.1,
+            44.8,
+            18.4,
+            55.2,
+            31.5
+          ]
+        },
+        {
+          "label": "OmniSearch (GPT-4V)",
+          "setting": "Sub-question solver — Qwen-VL-Chat",
+          "values": [
+            12.3,
+            44.6,
+            15.3,
+            55.4,
+            27.6
+          ]
+        },
+        {
+          "label": "OmniSearch (Qwen-VL-Chat)",
+          "setting": "Sub-question solver — OmniSearch (Qwen-VL-Chat)",
+          "values": [
+            8.5,
+            38.3,
+            13.7,
+            61.7,
+            22.2
+          ]
+        },
+        {
+          "label": "OmniSearch (Qwen-VL-Chat)",
+          "setting": "Sub-question solver — GPT-4V",
+          "values": [
+            11.8,
+            45.0,
+            14.4,
+            55.0,
+            26.2
+          ]
+        }
+      ]
     }
   ],
   "dynamic-templama": [
@@ -903010,6 +904441,1678 @@
       ]
     }
   ],
+  "obliq-bench": [
+    {
+      "key": "twitter-v2",
+      "title": "Twitter-Conflict — v2",
+      "source": "https://arxiv.org/html/2605.06235v2#S5.T2",
+      "locator": "Table 2 (S5.T2), Twitter-Conflict.",
+      "retrieved": "2026-11-20",
+      "condition": "The authors evaluated seven retrieval systems on the Twitter-Conflict task in revision 2.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@10",
+          "definition": "Recall at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@50",
+          "definition": "Recall at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@100",
+          "definition": "Recall at rank 100 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0,
+            0.002,
+            0.001,
+            0.005,
+            0,
+            0.002,
+            0.002,
+            0.008,
+            0.002,
+            0.011
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.004,
+            0.01,
+            0.007,
+            0.016,
+            0.004,
+            0.008,
+            0.012,
+            0.025,
+            0.028,
+            0.047
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.008,
+            0.012,
+            0.017,
+            0.033,
+            0.009,
+            0.009,
+            0.034,
+            0.062,
+            0.056,
+            0.093
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.032,
+            0.039,
+            0.054,
+            0.088,
+            0.037,
+            0.037,
+            0.099,
+            0.148,
+            0.137,
+            0.199
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.068,
+            0.132,
+            0.101,
+            0.247,
+            0.071,
+            0.1,
+            0.169,
+            0.389,
+            0.231,
+            0.452
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.066,
+            0.139,
+            0.099,
+            0.201,
+            0.072,
+            0.116,
+            0.166,
+            0.282,
+            0.216,
+            0.369
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.141,
+            0.215,
+            0.164,
+            0.255,
+            0.141,
+            0.176,
+            0.211,
+            0.302,
+            0.226,
+            0.317
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "Gold and pooled judgments use different relevance labels. The paper reports them separately."
+    },
+    {
+      "key": "wildchat-v2",
+      "title": "WildChat — v2",
+      "source": "https://arxiv.org/html/2605.06235v2#S5.T2",
+      "locator": "Table 2 (S5.T2), WildChat.",
+      "retrieved": "2026-11-20",
+      "condition": "The authors evaluated seven retrieval systems on the WildChat task in revision 2.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@10",
+          "definition": "Recall at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@50",
+          "definition": "Recall at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@100",
+          "definition": "Recall at rank 100 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0.004,
+            0.006,
+            0.004,
+            0.006,
+            0.003,
+            0.005,
+            0.003,
+            0.005,
+            0.003,
+            0.005
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.002,
+            0.003,
+            0.008,
+            0.007,
+            0.003,
+            0.005,
+            0.023,
+            0.014,
+            0.025,
+            0.015
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.059,
+            0.073,
+            0.062,
+            0.064,
+            0.049,
+            0.046,
+            0.062,
+            0.059,
+            0.063,
+            0.061
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.031,
+            0.059,
+            0.037,
+            0.062,
+            0.032,
+            0.049,
+            0.056,
+            0.077,
+            0.079,
+            0.095
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.057,
+            0.097,
+            0.078,
+            0.148,
+            0.059,
+            0.075,
+            0.123,
+            0.217,
+            0.151,
+            0.256
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.065,
+            0.095,
+            0.073,
+            0.111,
+            0.044,
+            0.048,
+            0.099,
+            0.142,
+            0.121,
+            0.171
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.07,
+            0.113,
+            0.091,
+            0.098,
+            0.054,
+            0.077,
+            0.096,
+            0.128,
+            0.106,
+            0.137
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "Gold and pooled judgments use different relevance labels. The paper reports them separately."
+    },
+    {
+      "key": "math-v2",
+      "title": "Math Meta-Program — v2",
+      "source": "https://arxiv.org/html/2605.06235v2#S5.T3",
+      "locator": "Table 3 (S5.T3), Math Meta-Program.",
+      "retrieved": "2026-11-20",
+      "condition": "The authors evaluated seven retrieval systems on the Math Meta-Program task in revision 2.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@10",
+          "definition": "Recall at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@50",
+          "definition": "Recall at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@100",
+          "definition": "Recall at rank 100 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0.022,
+            0.029,
+            0.034,
+            0.025,
+            0.02,
+            0.029,
+            0.06,
+            0.029,
+            0.088,
+            0.029
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.112,
+            0.128,
+            0.141,
+            0.163,
+            0.088,
+            0.097,
+            0.213,
+            0.238,
+            0.285,
+            0.31
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.116,
+            0.143,
+            0.149,
+            0.176,
+            0.07,
+            0.088,
+            0.219,
+            0.247,
+            0.309,
+            0.336
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.095,
+            0.129,
+            0.119,
+            0.152,
+            0.078,
+            0.099,
+            0.172,
+            0.199,
+            0.253,
+            0.287
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.144,
+            0.147,
+            0.192,
+            0.217,
+            0.121,
+            0.156,
+            0.258,
+            0.296,
+            0.364,
+            0.398
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.142,
+            0.185,
+            0.198,
+            0.239,
+            0.138,
+            0.16,
+            0.324,
+            0.355,
+            0.414,
+            0.444
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.161,
+            0.207,
+            0.21,
+            0.255,
+            0.145,
+            0.167,
+            0.307,
+            0.337,
+            0.387,
+            0.416
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "Gold and pooled judgments use different relevance labels. The paper reports them separately."
+    },
+    {
+      "key": "writing-v2",
+      "title": "Writing-Style — v2",
+      "source": "https://arxiv.org/html/2605.06235v2#S5.T3",
+      "locator": "Table 3 (S5.T3), Writing-Style.",
+      "retrieved": "2026-11-20",
+      "condition": "The authors evaluated seven retrieval systems on the Writing-Style task in revision 2.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0.077,
+            0.114,
+            0.062,
+            0.154,
+            0.208
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.105,
+            0.149,
+            0.087,
+            0.197,
+            0.263
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.046,
+            0.06,
+            0.04,
+            0.075,
+            0.103
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.033,
+            0.046,
+            0.026,
+            0.058,
+            0.08
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.164,
+            0.22,
+            0.132,
+            0.275,
+            0.357
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.018,
+            0.018,
+            0.008,
+            0.013,
+            0.017
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.061,
+            0.059,
+            0.034,
+            0.037,
+            0.038
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "The paper reports one set of gold judgments for this task."
+    },
+    {
+      "key": "congress-hearings-v2",
+      "title": "Congress Hearings — v2",
+      "source": "https://arxiv.org/html/2605.06235v2#S5.T4",
+      "locator": "Table 4 (S5.T4), Congress Hearings.",
+      "retrieved": "2026-11-20",
+      "condition": "The authors evaluated seven retrieval systems on the Congress Hearings task in revision 2.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0,
+            0.002,
+            0,
+            0.008,
+            0.016
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.083,
+            0.094,
+            0.102,
+            0.149,
+            0.185
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.006,
+            0.014,
+            0.012,
+            0.047,
+            0.055
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.04,
+            0.047,
+            0.063,
+            0.096,
+            0.122
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.059,
+            0.066,
+            0.079,
+            0.114,
+            0.126
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.084,
+            0.092,
+            0.102,
+            0.134,
+            0.158
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.183,
+            0.183,
+            0.185,
+            0.185,
+            0.185
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "The paper reports one set of gold judgments for this task."
+    },
+    {
+      "key": "twitter-v3",
+      "title": "Twitter-Conflict — v3",
+      "source": "https://arxiv.org/html/2605.06235v3#S5.T2",
+      "locator": "Table 2 (S5.T2), Twitter-Conflict.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated seven retrieval systems on the Twitter-Conflict task in revision 3.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@10",
+          "definition": "Recall at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@50",
+          "definition": "Recall at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@100",
+          "definition": "Recall at rank 100 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0,
+            0.002,
+            0.001,
+            0.004,
+            0,
+            0.002,
+            0.002,
+            0.007,
+            0.002,
+            0.011
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.004,
+            0.01,
+            0.008,
+            0.017,
+            0.003,
+            0.009,
+            0.014,
+            0.026,
+            0.025,
+            0.049
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.012,
+            0.016,
+            0.021,
+            0.037,
+            0.009,
+            0.009,
+            0.035,
+            0.061,
+            0.057,
+            0.092
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.037,
+            0.047,
+            0.06,
+            0.094,
+            0.038,
+            0.037,
+            0.098,
+            0.146,
+            0.137,
+            0.196
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.075,
+            0.135,
+            0.107,
+            0.24,
+            0.071,
+            0.093,
+            0.166,
+            0.364,
+            0.229,
+            0.432
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.072,
+            0.142,
+            0.106,
+            0.2,
+            0.07,
+            0.109,
+            0.165,
+            0.271,
+            0.215,
+            0.359
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.155,
+            0.226,
+            0.175,
+            0.257,
+            0.141,
+            0.168,
+            0.21,
+            0.289,
+            0.223,
+            0.307
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "Gold and pooled judgments use different relevance labels. The paper reports them separately."
+    },
+    {
+      "key": "wildchat-v3",
+      "title": "WildChat — v3",
+      "source": "https://arxiv.org/html/2605.06235v3#S5.T2",
+      "locator": "Table 2 (S5.T2), WildChat.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated seven retrieval systems on the WildChat task in revision 3.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@10",
+          "definition": "Recall at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@50",
+          "definition": "Recall at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@100",
+          "definition": "Recall at rank 100 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0.003,
+            0.006,
+            0.003,
+            0.006,
+            0.003,
+            0.005,
+            0.003,
+            0.005,
+            0.003,
+            0.005
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.006,
+            0.007,
+            0.011,
+            0.013,
+            0.005,
+            0.006,
+            0.021,
+            0.019,
+            0.041,
+            0.038
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.056,
+            0.074,
+            0.056,
+            0.064,
+            0.044,
+            0.045,
+            0.053,
+            0.056,
+            0.055,
+            0.058
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.03,
+            0.06,
+            0.033,
+            0.06,
+            0.029,
+            0.046,
+            0.049,
+            0.071,
+            0.072,
+            0.085
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.057,
+            0.099,
+            0.074,
+            0.143,
+            0.053,
+            0.065,
+            0.106,
+            0.197,
+            0.129,
+            0.232
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.063,
+            0.094,
+            0.07,
+            0.107,
+            0.039,
+            0.042,
+            0.088,
+            0.129,
+            0.103,
+            0.15
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.066,
+            0.108,
+            0.087,
+            0.121,
+            0.05,
+            0.069,
+            0.088,
+            0.115,
+            0.093,
+            0.12
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "Gold and pooled judgments use different relevance labels. The paper reports them separately."
+    },
+    {
+      "key": "math-v3",
+      "title": "Math Meta-Program — v3",
+      "source": "https://arxiv.org/html/2605.06235v3#S5.T3",
+      "locator": "Table 3 (S5.T3), Math Meta-Program.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated seven retrieval systems on the Math Meta-Program task in revision 3.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@10",
+          "definition": "Recall at rank 10 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@50",
+          "definition": "Recall at rank 50 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pooled Recall@100",
+          "definition": "Recall at rank 100 using pooled judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0.027,
+            0.034,
+            0.039,
+            0.048,
+            0.03,
+            0.034,
+            0.073,
+            0.077,
+            0.1,
+            0.105
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.104,
+            0.119,
+            0.144,
+            0.164,
+            0.098,
+            0.107,
+            0.236,
+            0.256,
+            0.307,
+            0.327
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.119,
+            0.146,
+            0.161,
+            0.189,
+            0.085,
+            0.103,
+            0.251,
+            0.274,
+            0.347,
+            0.369
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.098,
+            0.13,
+            0.132,
+            0.162,
+            0.089,
+            0.11,
+            0.2,
+            0.224,
+            0.287,
+            0.318
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.149,
+            0.195,
+            0.189,
+            0.23,
+            0.141,
+            0.175,
+            0.292,
+            0.327,
+            0.403,
+            0.432
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.145,
+            0.183,
+            0.212,
+            0.25,
+            0.153,
+            0.174,
+            0.361,
+            0.389,
+            0.456,
+            0.482
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.159,
+            0.199,
+            0.22,
+            0.26,
+            0.16,
+            0.175,
+            0.342,
+            0.365,
+            0.42,
+            0.444
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "Gold and pooled judgments use different relevance labels. The paper reports them separately."
+    },
+    {
+      "key": "writing-v3",
+      "title": "Writing-Style — v3",
+      "source": "https://arxiv.org/html/2605.06235v3#S5.T3",
+      "locator": "Table 3 (S5.T3), Writing-Style.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated seven retrieval systems on the Writing-Style task in revision 3.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0.077,
+            0.114,
+            0.062,
+            0.154,
+            0.208
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.105,
+            0.149,
+            0.087,
+            0.197,
+            0.263
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.046,
+            0.06,
+            0.04,
+            0.075,
+            0.103
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.033,
+            0.046,
+            0.026,
+            0.058,
+            0.08
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.164,
+            0.22,
+            0.132,
+            0.275,
+            0.357
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.027,
+            0.036,
+            0.022,
+            0.044,
+            0.064
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.061,
+            0.059,
+            0.034,
+            0.037,
+            0.038
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "The paper reports one set of gold judgments for this task."
+    },
+    {
+      "key": "congress-hearings-v3",
+      "title": "Congress Hearings — v3",
+      "source": "https://arxiv.org/html/2605.06235v3#S5.T4",
+      "locator": "Table 4 (S5.T4), Congress Hearings.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated seven retrieval systems on the Congress Hearings task in revision 3.",
+      "columns": [
+        {
+          "name": "Gold NDCG@10",
+          "definition": "Normalized discounted cumulative gain at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold NDCG@50",
+          "definition": "Normalized discounted cumulative gain at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@10",
+          "definition": "Recall at rank 10 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@50",
+          "definition": "Recall at rank 50 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gold Recall@100",
+          "definition": "Recall at rank 100 using gold judgments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0,
+            0.002,
+            0,
+            0.008,
+            0.016
+          ]
+        },
+        {
+          "label": "LateOn 0.1B",
+          "values": [
+            0.083,
+            0.094,
+            0.102,
+            0.149,
+            0.185
+          ]
+        },
+        {
+          "label": "Qwen3-Embed-0.6B",
+          "values": [
+            0.006,
+            0.014,
+            0.012,
+            0.047,
+            0.055
+          ],
+          "model": "qwen3-embedding-0-6b"
+        },
+        {
+          "label": "Qwen3-Embed-4B",
+          "values": [
+            0.04,
+            0.047,
+            0.063,
+            0.096,
+            0.122
+          ],
+          "model": "qwen3-embedding-4b"
+        },
+        {
+          "label": "Gemini-Embedding-2",
+          "values": [
+            0.059,
+            0.066,
+            0.079,
+            0.114,
+            0.126
+          ],
+          "model": "gemini-embedding-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.084,
+            0.092,
+            0.102,
+            0.134,
+            0.158
+          ],
+          "setting": "Query Rewriter",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.183,
+            0.183,
+            0.185,
+            0.185,
+            0.185
+          ],
+          "setting": "Multi-Hop Agent",
+          "model": "gpt-5-2"
+        }
+      ],
+      "note": "The paper reports one set of gold judgments for this task."
+    }
+  ],
   "obsbench": [
     {
       "key": "act-maniskill",
@@ -1014020,6 +1017123,338 @@
             59.81,
             176.0,
             43.91
+          ]
+        }
+      ]
+    }
+  ],
+  "profasr-bench": [
+    {
+      "key": "word-error-gaps",
+      "title": "Differences in word error rates",
+      "source": "https://arxiv.org/html/2512.23686v1#S4.T2",
+      "locator": "Table 2, final two rows (S4.T2).",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report differences in word error rates by accent and gender for four speech recognition models.",
+      "columns": [
+        {
+          "name": "Accent gap",
+          "definition": "British minus American word error rate.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gender gap",
+          "definition": "Female minus male word error rate.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen 2.5 Omni 3B",
+          "model": "qwen2-5-omni-3b",
+          "values": [
+            3.3,
+            2.7
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny",
+          "values": [
+            0.5,
+            -0.4
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base",
+          "values": [
+            0.8,
+            0.2
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "values": [
+            0.5,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sentence-error",
+      "title": "Sentence error by domain",
+      "source": "https://arxiv.org/html/2512.23686v1#S4.T3",
+      "locator": "Table 3 (S4.T3).",
+      "retrieved": "2026-12-18",
+      "condition": "The authors count an utterance as incorrect if the transcript contains any edit.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Sentence error rate across all domains.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Financial",
+          "definition": "Sentence error rate in the financial domain.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Legal",
+          "definition": "Sentence error rate in the legal domain.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Medical",
+          "definition": "Sentence error rate in the medical domain.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Technical",
+          "definition": "Sentence error rate in the technical domain.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen 2.5 Omni 3B",
+          "model": "qwen2-5-omni-3b",
+          "values": [
+            37.9,
+            42.1,
+            39.6,
+            54.3,
+            15.8
+          ]
+        },
+        {
+          "label": "Whisper Tiny",
+          "model": "whisper-tiny",
+          "values": [
+            69.2,
+            66.2,
+            73.2,
+            85.3,
+            55
+          ]
+        },
+        {
+          "label": "Whisper Base",
+          "model": "whisper-base",
+          "values": [
+            62.8,
+            63.1,
+            59.8,
+            79.3,
+            42.8
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "values": [
+            52.4,
+            55.3,
+            55,
+            72.8,
+            26.8
+          ]
+        }
+      ],
+      "note": "The comparison reports 52.4% overall for Whisper Small. The separate context experiment reports 52.56% with no prompt."
+    },
+    {
+      "key": "context-errors",
+      "title": "Whisper Small across five context settings",
+      "source": "https://arxiv.org/html/2512.23686v1#S4.T4",
+      "locator": "Table 4 (S4.T4). Table 5 repeats word error rates.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare a no-prompt control with four context settings. All changes use the no-prompt condition as the reference.",
+      "columns": [
+        {
+          "name": "Word error rate",
+          "definition": "Word edits divided by reference words.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Sentence error rate",
+          "definition": "Share of utterances with at least one edit.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Word error change",
+          "definition": "Change in word error rate relative to the control.",
+          "unit": "pp",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Sentence error change",
+          "definition": "Change in sentence error rate relative to the control.",
+          "unit": "pp",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "No-prompt",
+          "values": [
+            9.98,
+            52.56,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "Profile",
+          "values": [
+            9.95,
+            52.44,
+            -0.03,
+            -0.12
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "Domain+Profile",
+          "values": [
+            9.95,
+            52.38,
+            -0.03,
+            -0.18
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "Oracle",
+          "values": [
+            9.92,
+            52.44,
+            -0.06,
+            -0.12
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "Adversarial",
+          "values": [
+            9.95,
+            52.5,
+            -0.03,
+            -0.06
+          ]
+        }
+      ],
+      "note": "The oracle condition supplies the reference transcript. The authors give the control values more decimal places here than in the model comparison."
+    },
+    {
+      "key": "context-word-error",
+      "title": "Change in word error by domain",
+      "source": "https://arxiv.org/html/2512.23686v1#S5.T6",
+      "locator": "Table 6 (S5.T6).",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report changes from the Whisper Small no-prompt control. Negative values indicate fewer word errors.",
+      "columns": [
+        {
+          "name": "Financial",
+          "definition": "Change in word error rate in the financial domain.",
+          "unit": "pp",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Legal",
+          "definition": "Change in word error rate in the legal domain.",
+          "unit": "pp",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Medical",
+          "definition": "Change in word error rate in the medical domain.",
+          "unit": "pp",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Technical",
+          "definition": "Change in word error rate in the technical domain.",
+          "unit": "pp",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "Profile",
+          "values": [
+            0.01,
+            0.02,
+            -0.09,
+            -0.05
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "Domain+Profile",
+          "values": [
+            0.09,
+            -0.01,
+            -0.15,
+            -0.06
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "Oracle",
+          "values": [
+            -0.02,
+            0.02,
+            -0.18,
+            -0.04
+          ]
+        },
+        {
+          "label": "Whisper Small",
+          "model": "whisper-small",
+          "setting": "Adversarial",
+          "values": [
+            0.02,
+            0.01,
+            -0.12,
+            -0.01
           ]
         }
       ]
@@ -1239760,6 +1243195,606 @@
       ]
     }
   ],
+  "table-judge-benchmark": [
+    {
+      "key": "injected-types",
+      "title": "Detection by injected error type",
+      "source": "https://github.com/reductoai/table-judge-benchmark/blob/main/results/benchmark/analysis/README.md",
+      "locator": "Results by injected error type",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report true positives and exact detection of the injected error rubric separately.",
+      "columns": [
+        {
+          "name": "Content TPR",
+          "definition": "Share of corrupted pairs the judge detected for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Content detection",
+          "definition": "Share of pairs where the judge identified the injected rubric for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Formatting TPR",
+          "definition": "Share of corrupted pairs the judge detected for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Formatting detection",
+          "definition": "Share of pairs where the judge identified the injected rubric for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Structure TPR",
+          "definition": "Share of corrupted pairs the judge detected for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Structure detection",
+          "definition": "Share of pairs where the judge identified the injected rubric for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "values": [
+            97.2,
+            97.2,
+            94.4,
+            94.4,
+            97.2,
+            86.6
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            96.7,
+            95.6,
+            98.3,
+            96.1,
+            97.8,
+            97.2
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            99.4,
+            99.4,
+            96.6,
+            96.1,
+            99.4,
+            98.9
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            96.1,
+            95.6,
+            97.2,
+            96.6,
+            98.9,
+            98.9
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "model": "gemini-3-1-pro",
+          "values": [
+            99.4,
+            99.4,
+            100,
+            99.4,
+            98.9,
+            84.4
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "values": [
+            96.1,
+            95.6,
+            95,
+            93.9,
+            98.9,
+            98.3
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "values": [
+            99.4,
+            99.4,
+            99.4,
+            99.4,
+            98.9,
+            98.9
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "values": [
+            93.3,
+            93.3,
+            62.6,
+            55.9,
+            97.8,
+            97.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "content-subtypes",
+      "title": "Detection by content subtype",
+      "source": "https://github.com/reductoai/table-judge-benchmark/blob/main/results/benchmark/analysis/README.md",
+      "locator": "Content subtypes",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report true positives and exact detection of the injected error rubric separately.",
+      "columns": [
+        {
+          "name": "Numeric substitution TPR",
+          "definition": "Share of corrupted pairs the judge detected for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Numeric substitution detection",
+          "definition": "Share of pairs where the judge identified the injected rubric for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Adjacent-letter typo TPR",
+          "definition": "Share of corrupted pairs the judge detected for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Adjacent-letter typo detection",
+          "definition": "Share of pairs where the judge identified the injected rubric for this error type.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "values": [
+            97.8,
+            97.8,
+            96.7,
+            96.7
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            98.9,
+            98.9,
+            94.4,
+            92.2
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            100,
+            100,
+            98.9,
+            98.9
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            96.7,
+            96.7,
+            95.6,
+            94.4
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "model": "gemini-3-1-pro",
+          "values": [
+            100,
+            100,
+            98.9,
+            98.9
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "values": [
+            95.6,
+            94.4,
+            96.7,
+            96.7
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "values": [
+            100,
+            100,
+            98.9,
+            98.9
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "values": [
+            93.3,
+            93.3,
+            93.3,
+            93.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clean-false-positives",
+      "title": "False positives by rubric",
+      "source": "https://github.com/reductoai/table-judge-benchmark/blob/main/results/benchmark/analysis/README.md",
+      "locator": "False positives by rubric",
+      "retrieved": "2026-12-13",
+      "condition": "Each rate describes clean pairs that the judge flagged under the given rubric. A clean pair can have multiple flags.",
+      "columns": [
+        {
+          "name": "Content",
+          "definition": "False positive rate for the content rubric.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Structure",
+          "definition": "False positive rate for the structure rubric.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Formatting",
+          "definition": "False positive rate for the formatting rubric.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "values": [
+            1.5,
+            4.7,
+            0.9
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            3,
+            8.4,
+            1.9
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            11.2,
+            3.9,
+            5.4
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            10,
+            3.7,
+            6.1
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "model": "gemini-3-1-pro",
+          "values": [
+            14.7,
+            7.2,
+            1.9
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "values": [
+            11.5,
+            5.6,
+            5.8
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "values": [
+            18.6,
+            7.4,
+            14.5
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "values": [
+            8.7,
+            3.2,
+            3.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pair-counts",
+      "title": "Direct comparison of two judges",
+      "source": "https://github.com/reductoai/table-judge-benchmark/blob/main/results/benchmark/analysis/README.md",
+      "locator": "GPT-5.5 versus GPT-5.6 Sol",
+      "retrieved": "2026-12-13",
+      "condition": "Each judge evaluated 538 clean pairs and 538 corrupted pairs. The first count concerns clean pairs. The other counts concern corrupted pairs.",
+      "columns": [
+        {
+          "name": "False positives",
+          "definition": "Clean pairs incorrectly flagged.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "True positives",
+          "definition": "Corrupted pairs correctly flagged.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rubric detections",
+          "definition": "Pairs with the exact injected rubric identified.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            81,
+            530,
+            528
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            84,
+            524,
+            522
+          ]
+        }
+      ]
+    },
+    {
+      "key": "formatting-counts",
+      "title": "Formatting errors for Sol and Terra",
+      "source": "https://github.com/reductoai/table-judge-benchmark/blob/main/results/benchmark/analysis/README.md",
+      "locator": "Why Luna’s FPR is lower, formatting comparison",
+      "retrieved": "2026-12-13",
+      "condition": "The formatting comparison covers 179 pairs with injected formatting errors for each judge.",
+      "columns": [
+        {
+          "name": "True positives",
+          "definition": "Corrupted pairs that the judge flagged.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rubric detections",
+          "definition": "Pairs with an exact formatting rubric hit.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Misses",
+          "definition": "Corrupted pairs the judge missed.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            174,
+            173,
+            5
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "values": [
+            170,
+            168,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "token-cost",
+      "title": "Token usage and estimated cost",
+      "source": "https://github.com/reductoai/table-judge-benchmark/blob/main/results/benchmark/analysis/README.md",
+      "locator": "Token and cost calculation",
+      "retrieved": "2026-12-13",
+      "condition": "The authors give mean token counts and estimated cost per 1,000 successful judgments. Their price schedule dates from July 8, 2026.",
+      "columns": [
+        {
+          "name": "Input",
+          "definition": "Mean input tokens.",
+          "unit": "tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Reasoning",
+          "definition": "Mean reasoning tokens when the provider separates them.",
+          "unit": "tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Visible or combined output",
+          "definition": "Mean visible output tokens or combined output tokens.",
+          "unit": "tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Estimated cost",
+          "definition": "Estimated US dollars per 1,000 successful judgments.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "values": [
+            2526,
+            null,
+            5788,
+            157.33
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            2537,
+            null,
+            4415,
+            123.05
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            1917,
+            2079,
+            158,
+            76.59
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            1869,
+            574,
+            140,
+            32.73
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "model": "gemini-3-1-pro",
+          "values": [
+            2139,
+            1954,
+            162,
+            29.67
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "values": [
+            1869,
+            719,
+            154,
+            18.76
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "values": [
+            1885,
+            4113,
+            190,
+            69.2
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "values": [
+            1869,
+            1894,
+            156,
+            14.55
+          ]
+        }
+      ],
+      "note": "Claude usage combines visible output with reasoning. The authors give no separate reasoning count for those two rows."
+    }
+  ],
   "tabular-gauge-benchmark": [
     {
       "key": "stage-i",
@@ -1292860,6 +1296895,959 @@
           ]
         }
       ]
+    }
+  ],
+  "umi-bench": [
+    {
+      "key": "t1",
+      "title": "T1 — Sequential Object Stacking",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T1 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 9, 21, 6 and 14 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            85,
+            70.48,
+            100,
+            64.64,
+            75,
+            34
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            86.11,
+            68.33,
+            83.33,
+            59.64,
+            70.9,
+            14
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            72.22,
+            57.14,
+            73.33,
+            58.21,
+            62.1,
+            2
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t2",
+      "title": "T2 — Articulated Container Manipulation",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T2 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 10, 20, 6 and 14 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            75.5,
+            87.5,
+            95,
+            89.29,
+            86.5,
+            58
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            82.5,
+            79.75,
+            92.5,
+            69.29,
+            78.9,
+            58
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            73.5,
+            80.75,
+            54.17,
+            48.21,
+            67,
+            22
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t3",
+      "title": "T3 — Tool-Mediated Stamping",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T3 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 20, 10, 14 and 6 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            25.5,
+            21,
+            22.14,
+            21.67,
+            23.2,
+            0
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            22.5,
+            24.5,
+            25.71,
+            14.17,
+            22.8,
+            0
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            51.5,
+            34,
+            17.5,
+            16.67,
+            34.3,
+            0
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t4",
+      "title": "T4 — Precision Slot Insertion",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T4 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 14, 16, 10 and 10 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            35.71,
+            35.63,
+            39,
+            32,
+            35.6,
+            6
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            61.43,
+            50,
+            60,
+            31,
+            51.4,
+            20
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            51.43,
+            38.13,
+            57,
+            47,
+            47.4,
+            0
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t5",
+      "title": "T5 — Bimanual Material Pouring",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T5 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 9, 16, 9 and 16 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            86.67,
+            22.81,
+            73.89,
+            10.94,
+            39.7,
+            22
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            85.56,
+            35,
+            74.44,
+            34.06,
+            50.9,
+            26
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            20,
+            20,
+            24.44,
+            24.69,
+            22.3,
+            0
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t6",
+      "title": "T6 — Bimanual Packing and Transport",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T6 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 9, 16, 9 and 16 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            78.89,
+            22.5,
+            51.67,
+            38.75,
+            43.1,
+            22
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            88.89,
+            71.56,
+            78.89,
+            51.56,
+            69.6,
+            40
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            97.78,
+            66.88,
+            94.44,
+            51.56,
+            72.5,
+            52
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t7",
+      "title": "T7 — Dynamic Pick-and-Place",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T7 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 20, 10, 10 and 10 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            61,
+            69,
+            33,
+            74,
+            59.6,
+            18
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            80,
+            84,
+            24.5,
+            88,
+            71.3,
+            38
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            13.5,
+            31,
+            7.5,
+            10.5,
+            15.2,
+            0
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t8",
+      "title": "T8 — Category Sorting and Placement",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T8 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 9, 16, 9 and 16 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            86.11,
+            31.56,
+            80.56,
+            38.75,
+            52.5,
+            22
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            75,
+            38.75,
+            86.11,
+            42.81,
+            55.1,
+            18
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            27.78,
+            36.25,
+            33.89,
+            30.94,
+            32.6,
+            0
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t9",
+      "title": "T9 — Long-Horizon Rearrangement",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T9 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 17, 8, 17 and 8 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            25.29,
+            6.25,
+            26.47,
+            6.25,
+            19.6,
+            0
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            31.76,
+            18.75,
+            32.35,
+            10,
+            26.4,
+            0
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            9.41,
+            8.75,
+            11.76,
+            12.5,
+            10.6,
+            0
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "t10",
+      "title": "T10 — Deformable Object Folding",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Table 4, row T10 (S4.T4). Tables 1, 3 and 7 give task names and conditions.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each policy 50 times. The four evaluation conditions had 13, 12, 13 and 12 rollouts in column order.",
+      "columns": [
+        {
+          "name": "Seen / seen",
+          "definition": "Mean progress on the 0–100 scale when both factors appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen / unseen",
+          "definition": "Mean progress on the 0–100 scale when only the first factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / seen",
+          "definition": "Mean progress on the 0–100 scale when only the second factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unseen / unseen",
+          "definition": "Mean progress on the 0–100 scale when neither factor appeared in training.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall progress",
+          "definition": "Mean progress across all 50 rollouts on the 0–100 scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full success rate",
+          "definition": "Share of the 50 rollouts that met the full task criterion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            74.62,
+            52.5,
+            47.31,
+            41.25,
+            54.2,
+            8
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            67.69,
+            55.83,
+            62.69,
+            57.08,
+            61,
+            22
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            55.77,
+            41.25,
+            39.23,
+            30.42,
+            41.9,
+            0
+          ]
+        }
+      ],
+      "note": "Table 7 defines the two factors for each task. The first varies objects or materials. The second varies position, layout or speed."
+    },
+    {
+      "key": "published-progress",
+      "title": "Overall progress across ten tasks",
+      "source": "https://arxiv.org/html/2606.10382v1#S4.T4",
+      "locator": "Results paragraph following Table 4 (S4.T4).",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare the three policies across all ten tasks. Each policy completed 50 rollouts per task.",
+      "columns": [
+        {
+          "name": "Reported progress",
+          "definition": "Mean progress that the authors report across the ten tasks.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0",
+          "model": "pi0",
+          "values": [
+            48.9
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            55.84
+          ]
+        },
+        {
+          "label": "DreamZero",
+          "model": "dreamzero",
+          "values": [
+            40.59
+          ]
+        }
+      ],
+      "note": "The authors report 55.84 for π0.5. The ten displayed task scores average 55.83. The leaderboard uses the displayed scores."
     }
   ],
   "unbench": [
