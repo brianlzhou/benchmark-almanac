@@ -304565,30 +304565,47 @@
     "name": "RTEB",
     "aliases": [
       "Retrieval Embedding Benchmark",
-      "MTEB Retrieval (RTEB)"
+      "MTEB Retrieval (RTEB)",
+      "RTEB(beta)",
+      "RTEB(v1)",
+      "RTEB Multilingual"
     ],
     "category": "other",
     "subcategory": "other-misc",
     "level": "university",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "Embedding models retrieve documents on open and private datasets across 20 languages and domains such as law, healthcare, code and finance. Scored by NDCG@10.",
+    "description": "Embedding models retrieve documents and code across 18 languages. Topics include law, health care and finance. RTEB measures retrieval quality with nDCG@10 on 21 public tasks and 13 private tasks.",
     "org": "MTEB community and Hugging Face (with MongoDB)",
-    "released": "2025-10",
+    "released": "2025-10-01",
     "links": {
       "paper": "https://huggingface.co/blog/rteb",
       "repo": "https://github.com/embeddings-benchmark/mteb",
       "leaderboard": "https://huggingface.co/spaces/mteb/leaderboard"
     },
     "access": "public+private-holdout",
-    "note": "MTEB maintainers run the private sets and publish only statistics and samples, so a drop from open to private scores flags overfitting. Shown as the Retrieval section of the MTEB board.",
+    "note": "MTEB renamed RTEB(beta) to RTEB(v1) on December 16, 2026. The 34 tasks stayed the same. The five beta entries completed every task. MTEB calculates the mean and Borda rank from public tasks only.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://huggingface.co/blog/rteb"
+      "https://huggingface.co/blog/rteb",
+      "https://github.com/embeddings-benchmark/mteb/pull/6283",
+      "https://github.com/embeddings-benchmark/mteb/blob/b872107f8cd4c30e982173dcb45fa8f412d353ac/mteb/benchmarks/benchmarks/rteb_benchmarks.py",
+      "https://github.com/embeddings-benchmark/mteb/blob/b872107f8cd4c30e982173dcb45fa8f412d353ac/mteb/benchmarks/benchmark.py#L737-L759",
+      "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/RTEB%28v1%29/scores",
+      "https://mteb-leaderboard-backend.hf.space/v1/benchmarks"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "version": "v1",
+    "changes": [
+      {
+        "date": "2026-01-14",
+        "kind": "policy",
+        "text": "MTEB announced that it had temporarily removed the private score column from the leaderboard.",
+        "url": "https://github.com/embeddings-benchmark/mteb/issues/3934"
+      }
+    ]
   },
   {
     "id": "rtl-opt",
