@@ -87513,6 +87513,595 @@
       ]
     }
   ],
+  "avcodeedit": [
+    {
+      "key": "resource-usage",
+      "title": "Tool calls, runtime and tokens",
+      "source": "https://arxiv.org/html/2611.41298v1#S5.F5",
+      "locator": "Figure 5, panels a, b and c.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each model on the same 205 test tasks.",
+      "note": "The figure reports median calls and runtime but mean token use. The token total includes cache reads. The paper does not print the exact cost of each run.",
+      "columns": [
+        {
+          "name": "Tool calls",
+          "definition": "Median number of tool calls per task.",
+          "unit": "calls",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Runtime",
+          "definition": "Median runtime per task.",
+          "unit": "min",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Reported tokens",
+          "definition": "Mean reported token use per task.",
+          "unit": "million tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            56,
+            57.3,
+            7.29
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            55,
+            40.3,
+            3.87
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            60,
+            38.7,
+            4.94
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            43,
+            59,
+            4.6
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            147,
+            55.7,
+            15.17
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "values": [
+            79,
+            74,
+            6.88
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            28,
+            20.7,
+            3.93
+          ]
+        },
+        {
+          "label": "Qwen3.8-Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            88,
+            37.9,
+            9.94
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            139,
+            53.8,
+            6.21
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            18,
+            10.5,
+            1.16
+          ]
+        },
+        {
+          "label": "MiMo-V2.6-Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            105,
+            45.8,
+            9.4
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "values": [
+            24,
+            8.8,
+            1.36
+          ]
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "model": "glm-5-3-flash",
+          "values": [
+            129,
+            90,
+            6.62
+          ]
+        }
+      ]
+    },
+    {
+      "key": "renderers",
+      "title": "Invalid outputs and rendering frameworks",
+      "source": "https://arxiv.org/html/2611.41298v1#S5.F8",
+      "locator": "Figure 8, panels a and b.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ran each model on the same 205 test tasks.",
+      "note": "The authors print percentages for selected segments only. Blanks indicate unlabeled shares. The displayed percentages need not total 100%.",
+      "columns": [
+        {
+          "name": "Invalid outputs",
+          "definition": "Tasks that produced no valid output, out of 205.",
+          "unit": "tasks",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Raster 2D",
+          "definition": "Share of valid outputs using Raster 2D as the main renderer.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Blender",
+          "definition": "Share of valid outputs using Blender as the main renderer.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Vector",
+          "definition": "Share of valid outputs using Vector as the main renderer.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Web 2D",
+          "definition": "Share of valid outputs using Web 2D as the main renderer.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Web 3D",
+          "definition": "Share of valid outputs using Web 3D as the main renderer.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0,
+            19,
+            37.6,
+            16.1,
+            null,
+            22.4
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0,
+            47.8,
+            22,
+            14.1,
+            12.2,
+            null
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            3,
+            53.5,
+            null,
+            14.9,
+            19.3,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            3,
+            30.2,
+            42.6,
+            12.9,
+            null,
+            13.9
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            2,
+            59.6,
+            15.3,
+            13.3,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "values": [
+            8,
+            68,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            2,
+            65,
+            23.2,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Qwen3.8-Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            1,
+            79.9,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            7,
+            51,
+            43.4,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            0,
+            95.6,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "MiMo-V2.6-Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            15,
+            68.9,
+            17.9,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "values": [
+            31,
+            86.8,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "model": "glm-5-3-flash",
+          "values": [
+            87,
+            60.2,
+            26.3,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reconstruction",
+      "title": "Reconstruction with and without editing",
+      "source": "https://arxiv.org/html/2611.41298v1#S5.F10",
+      "locator": "Figure 10, panels a and b. Figure 9c gives the same three one-shot quality ratings.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compared reconstruction alone with reconstruction plus editing using the same fidelity checklist.",
+      "note": "This experiment covers three models. These ratings stay separate from the main 205-task comparison.",
+      "columns": [
+        {
+          "name": "Fidelity without editing",
+          "definition": "Checklist accuracy for reconstruction alone.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fidelity with editing",
+          "definition": "Checklist accuracy for reconstruction plus editing.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quality without editing",
+          "definition": "Overall audiovisual quality for reconstruction alone.",
+          "unit": "1 to 5",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quality with editing",
+          "definition": "Overall audiovisual quality for reconstruction plus editing.",
+          "unit": "1 to 5",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            56.8,
+            52.3,
+            2.86,
+            2.93
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            40.6,
+            37.4,
+            2.5,
+            2.59
+          ]
+        },
+        {
+          "label": "Qwen3.8-Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            31.2,
+            30,
+            2.43,
+            2.41
+          ]
+        }
+      ]
+    },
+    {
+      "key": "source-videos",
+      "title": "Reference measurements on the original videos",
+      "source": "https://arxiv.org/html/2611.41298v1#S4.T2",
+      "locator": "Table 2, Baseline row.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated the original videos for the 205 test tasks without running an editing model.",
+      "note": "The source videos provide a reference. They do not compete in the model ranking.",
+      "columns": [
+        {
+          "name": "Technical Quality",
+          "definition": "Technical Quality of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Visual Aesthetics",
+          "definition": "Visual Aesthetics of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Motion Smoothness",
+          "definition": "Motion Smoothness of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Appearance Stability",
+          "definition": "Appearance Stability of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Production Quality",
+          "definition": "Production Quality of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Content Usefulness",
+          "definition": "Content Usefulness of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Speech Quality",
+          "definition": "Speech Quality of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Audiovisual Correspondence",
+          "definition": "Audiovisual Correspondence of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Audiovisual Synchronization",
+          "definition": "Audiovisual Synchronization of the source videos.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instruction Following",
+          "definition": "Instruction Following of the source videos.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fidelity Preservation",
+          "definition": "Fidelity Preservation of the source videos.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Visual Presentation",
+          "definition": "Visual Presentation of the source videos.",
+          "unit": "1 to 5",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Structural Integrity",
+          "definition": "Structural Integrity of the source videos.",
+          "unit": "1 to 5",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Dynamic Quality",
+          "definition": "Dynamic Quality of the source videos.",
+          "unit": "1 to 5",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Audio Quality",
+          "definition": "Audio Quality of the source videos.",
+          "unit": "1 to 5",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Audio-Video Timing",
+          "definition": "Audio-Video Timing of the source videos.",
+          "unit": "1 to 5",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Overall audiovisual quality",
+          "definition": "Overall audiovisual quality of the source videos.",
+          "unit": "1 to 5",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Original videos",
+          "values": [
+            0.115,
+            3.813,
+            0.978,
+            0.898,
+            7.189,
+            6.726,
+            2.201,
+            0.213,
+            0.662,
+            0.05,
+            99.83,
+            4.11,
+            4.15,
+            4.13,
+            4.08,
+            4.13,
+            4.12
+          ]
+        }
+      ]
+    }
+  ],
   "avhbench": [
     {
       "key": "audio-driven-video-hallucination",
@@ -1011573,6 +1012162,76 @@
       ]
     }
   ],
+  "puredocbench": [
+    {
+      "key": "cohere-sample",
+      "title": "Cohere sample",
+      "source": "https://cohere.com/blog/parse-5-1",
+      "locator": "Figure 6, PureDocBench bar labels. Figure 1 describes the sampling.",
+      "retrieved": "2026-12-17",
+      "condition": "Cohere ran the official evaluator on a sample of about 400 pages.",
+      "columns": [
+        {
+          "name": "Sample overall",
+          "definition": "PureDocBench score out of 100 on the Cohere sample.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Google Cloud Document AI",
+          "values": [
+            80.7
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            80.1
+          ]
+        },
+        {
+          "label": "Cohere Parse 5.1",
+          "values": [
+            77.7
+          ]
+        },
+        {
+          "label": "Cohere Parse 5.0",
+          "values": [
+            70.2
+          ]
+        },
+        {
+          "label": "Granite Docling V2 2B",
+          "values": [
+            69
+          ]
+        },
+        {
+          "label": "Mistral OCR 4.1",
+          "values": [
+            66.6
+          ]
+        },
+        {
+          "label": "Azure Document Intelligence",
+          "values": [
+            64.7
+          ]
+        },
+        {
+          "label": "Amazon Textract",
+          "values": [
+            58.3
+          ]
+        }
+      ],
+      "note": "The sample differs from the full leaderboard."
+    }
+  ],
   "qa4mre": [
     {
       "key": "english-2011",
@@ -1488635,6 +1489294,197 @@
           ]
         }
       ]
+    }
+  ],
+  "swe-polybench-verified": [
+    {
+      "key": "iswe-agent",
+      "title": "iSWE-Agent on Java and Python",
+      "source": "https://amazon-science.github.io/SWE-PolyBench/#verified",
+      "locator": "Verified tab, iSWE-Agent row in the resolve, file retrieval and node retrieval views.",
+      "retrieved": "2026-12-18",
+      "condition": "Amazon Science reports scores for two languages. The setting gives the submission date.",
+      "note": "The submission has no overall score. The dataset card gives a total that differs from its listed language counts.",
+      "columns": [
+        {
+          "name": "Java",
+          "definition": "Resolve rate for Java in Verified.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python",
+          "definition": "Resolve rate for Python in Verified.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python file recall",
+          "definition": "Python recall at the file level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Python file precision",
+          "definition": "Python precision at the file level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Java file recall",
+          "definition": "Java recall at the file level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Java file precision",
+          "definition": "Java precision at the file level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Python node recall",
+          "definition": "Python recall at the node level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Python node precision",
+          "definition": "Python precision at the node level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Java node recall",
+          "definition": "Java recall at the node level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Java node precision",
+          "definition": "Java precision at the node level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "iSWE-Agent",
+          "setting": "2026-06-16",
+          "values": [
+            46.38,
+            58.41,
+            85.86,
+            78.98,
+            67.87,
+            87.92,
+            70.09,
+            63.01,
+            51.07,
+            74.71
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sakana-reference",
+      "title": "Sakana AI reference runs",
+      "source": "https://sakana.ai/sakana-code-release/",
+      "locator": "Harness comparison, SWE-PolyBench Verified reference column and footnote.",
+      "retrieved": "2026-12-17",
+      "condition": "Sakana AI reports these ten measurements for reference. Three model and harness pairs lacked network isolation.",
+      "columns": [
+        {
+          "name": "Reference resolve rate",
+          "definition": "Resolve rate in Sakana AI’s trial.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sakana Code + Fugu Max v2",
+          "values": [
+            59.5
+          ],
+          "setting": "xhigh · no network isolation"
+        },
+        {
+          "label": "Sakana Code + Fugu Max v2",
+          "values": [
+            57.5
+          ],
+          "setting": "high · no network isolation"
+        },
+        {
+          "label": "Codex + Fugu Max v2",
+          "values": [
+            60.2
+          ],
+          "setting": "xhigh · no network isolation"
+        },
+        {
+          "label": "Codex + Fugu Max v2",
+          "values": [
+            59
+          ],
+          "setting": "high · no network isolation"
+        },
+        {
+          "label": "Pi + Fugu Max v2",
+          "values": [
+            62
+          ],
+          "setting": "xhigh"
+        },
+        {
+          "label": "Pi + Fugu Max v2",
+          "values": [
+            58.1
+          ],
+          "setting": "high"
+        },
+        {
+          "label": "Sakana Code + GPT-6.2 Sol",
+          "values": [
+            61.3
+          ],
+          "setting": "xhigh"
+        },
+        {
+          "label": "Sakana Code + GPT-6.2 Sol",
+          "values": [
+            57.9
+          ],
+          "setting": "high"
+        },
+        {
+          "label": "Codex + GPT-6.2 Sol",
+          "values": [
+            62
+          ],
+          "setting": "xhigh · no network isolation"
+        },
+        {
+          "label": "Codex + GPT-6.2 Sol",
+          "values": [
+            58.6
+          ],
+          "setting": "high · no network isolation"
+        }
+      ],
+      "note": "These runs use a different protocol from the official leaderboard. The publisher’s cost column pools six benchmarks."
     }
   ],
   "swe-sweep": [
