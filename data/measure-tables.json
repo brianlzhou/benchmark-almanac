@@ -10189,6 +10189,356 @@
       ]
     }
   ],
+  "adabner": [
+    {
+      "key": "nested-entities",
+      "title": "Nested entity recognition in Arabic books",
+      "source": "https://aclanthology.org/2026.acl-long.1541.pdf",
+      "locator": "Table 5, page 33388 (PDF page 7)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare five BERT-based models and five in-context systems under two data splits. Each condition uses three seeds.",
+      "note": "SD denotes the standard deviation across runs.",
+      "columns": [
+        {
+          "name": "Leave-book-out P",
+          "definition": "Micro precision under the leave-book-out split.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Leave-book-out P SD",
+          "definition": "Standard deviation of micro precision over three runs.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Leave-book-out R",
+          "definition": "Micro recall under the leave-book-out split.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Leave-book-out R SD",
+          "definition": "Standard deviation of micro recall over three runs.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Leave-book-out F1",
+          "definition": "Micro F1 under the leave-book-out split.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Leave-book-out F1 SD",
+          "definition": "Standard deviation of micro f1 over three runs.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Leave-book-out Macro F1",
+          "definition": "Macro F1 under the leave-book-out split.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Leave-book-out Macro F1 SD",
+          "definition": "Standard deviation of macro f1 over three runs.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stratified-book P",
+          "definition": "Micro precision under the stratified-book split.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stratified-book P SD",
+          "definition": "Standard deviation of micro precision over three runs.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stratified-book R",
+          "definition": "Micro recall under the stratified-book split.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stratified-book R SD",
+          "definition": "Standard deviation of micro recall over three runs.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stratified-book F1",
+          "definition": "Micro F1 under the stratified-book split.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stratified-book F1 SD",
+          "definition": "Standard deviation of micro f1 over three runs.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stratified-book Macro F1",
+          "definition": "Macro F1 under the stratified-book split.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stratified-book Macro F1 SD",
+          "definition": "Standard deviation of macro f1 over three runs.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AraBERTv1",
+          "setting": "BERT-based",
+          "values": [
+            0.77,
+            0.01,
+            0.79,
+            0.004,
+            0.78,
+            0.004,
+            0.74,
+            0.022,
+            0.8,
+            0.007,
+            0.82,
+            0.003,
+            0.81,
+            0.005,
+            0.78,
+            0.011
+          ]
+        },
+        {
+          "label": "AraBERTv2",
+          "setting": "BERT-based",
+          "values": [
+            0.82,
+            0.014,
+            0.85,
+            0.004,
+            0.83,
+            0.006,
+            0.81,
+            0.007,
+            0.85,
+            0.003,
+            0.87,
+            0.003,
+            0.86,
+            0.003,
+            0.83,
+            0.006
+          ]
+        },
+        {
+          "label": "CAMeLBERT",
+          "setting": "BERT-based",
+          "values": [
+            0.77,
+            0.005,
+            0.77,
+            0.003,
+            0.77,
+            0.002,
+            0.74,
+            0.002,
+            0.79,
+            0.006,
+            0.81,
+            0.006,
+            0.8,
+            0.006,
+            0.78,
+            0.008
+          ]
+        },
+        {
+          "label": "ArBERT",
+          "setting": "BERT-based",
+          "values": [
+            0.78,
+            0.01,
+            0.81,
+            0.001,
+            0.79,
+            0.004,
+            0.77,
+            0.009,
+            0.76,
+            0.011,
+            0.8,
+            0.006,
+            0.79,
+            0.008,
+            0.75,
+            0.015
+          ]
+        },
+        {
+          "label": "ARBERTv2",
+          "setting": "BERT-based",
+          "values": [
+            0.79,
+            0.019,
+            0.83,
+            0.011,
+            0.81,
+            0.005,
+            0.78,
+            0.006,
+            0.82,
+            0.007,
+            0.85,
+            0.002,
+            0.83,
+            0.004,
+            0.81,
+            0.006
+          ]
+        },
+        {
+          "label": "gemini-3-pro",
+          "model": "gemini-3-pro",
+          "setting": "In-context learning",
+          "values": [
+            0.55,
+            0.009,
+            0.64,
+            0.02,
+            0.59,
+            0.007,
+            0.57,
+            0.005,
+            0.59,
+            0.007,
+            0.49,
+            0.04,
+            0.53,
+            0.026,
+            0.51,
+            0.023
+          ]
+        },
+        {
+          "label": "Qwen3-235B",
+          "setting": "In-context learning",
+          "values": [
+            0.3,
+            0.012,
+            0.53,
+            0.003,
+            0.38,
+            0.009,
+            0.35,
+            0.021,
+            0.32,
+            0.009,
+            0.5,
+            0.008,
+            0.39,
+            0.007,
+            0.35,
+            0.012
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "model": "qwen2-5-72b",
+          "setting": "In-context learning",
+          "values": [
+            0.3,
+            0.02,
+            0.53,
+            0.004,
+            0.38,
+            0.017,
+            0.35,
+            0.026,
+            0.29,
+            0.012,
+            0.46,
+            0.004,
+            0.35,
+            0.01,
+            0.33,
+            0.015
+          ]
+        },
+        {
+          "label": "aya-expanse-32b",
+          "model": "aya-expanse-32b",
+          "setting": "In-context learning",
+          "values": [
+            0.29,
+            0.02,
+            0.48,
+            0.011,
+            0.36,
+            0.017,
+            0.3,
+            0.034,
+            0.32,
+            0.013,
+            0.44,
+            0.013,
+            0.37,
+            0.006,
+            0.32,
+            0.009
+          ]
+        },
+        {
+          "label": "c4ai-command-r-v01",
+          "setting": "In-context learning",
+          "values": [
+            0.22,
+            0.026,
+            0.43,
+            0.007,
+            0.29,
+            0.025,
+            0.25,
+            0.02,
+            0.22,
+            0.008,
+            0.38,
+            0.007,
+            0.27,
+            0.004,
+            0.24,
+            0.003
+          ]
+        }
+      ]
+    }
+  ],
   "adapteval-ttl": [
     {
       "key": "domainbench-rouge-lsum",
@@ -52774,6 +53124,358 @@
       ]
     }
   ],
+  "altprag": [
+    {
+      "key": "win-rate",
+      "title": "Pairwise wins between training stages",
+      "source": "https://aclanthology.org/2026.eacl-long.9.pdf",
+      "locator": "Table 2, page 197 (PDF page 6)",
+      "retrieved": "2026-12-18",
+      "condition": "GPT-4.1 compares two explanations of what the speaker intended. Each column gives the win rate of the first stage over the second.",
+      "note": "SFT means supervised fine-tuning. DPO means direct preference optimization. Each row compares stages of one model.",
+      "columns": [
+        {
+          "name": "SFT over Base",
+          "definition": "Share of comparisons won by SFT against Base.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DPO over SFT",
+          "definition": "Share of comparisons won by DPO against SFT.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DPO over Base",
+          "definition": "Share of comparisons won by DPO against Base.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "OLMo-2-7B",
+          "values": [
+            73.1,
+            80.2,
+            89.2
+          ]
+        },
+        {
+          "label": "OLMo-2-13B",
+          "values": [
+            72.4,
+            76.9,
+            90.1
+          ]
+        },
+        {
+          "label": "OLMo-2-32B",
+          "values": [
+            43.2,
+            92.3,
+            85.8
+          ]
+        },
+        {
+          "label": "OLMoE-1B-7B",
+          "values": [
+            67.6,
+            55.3,
+            80.3
+          ]
+        },
+        {
+          "label": "Llama3-8B",
+          "values": [
+            73.7,
+            68,
+            83.6
+          ]
+        },
+        {
+          "label": "Llama3-70B",
+          "values": [
+            61.3,
+            90.4,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ratings",
+      "title": "Explanation scores by checkpoint",
+      "source": "https://aclanthology.org/2026.eacl-long.9.pdf",
+      "locator": "Table 5, page 205 (PDF page 14)",
+      "retrieved": "2026-12-18",
+      "condition": "GPT-4.1 compares an explanation of the intended meaning with the reference explanation on a ten-point scale.",
+      "note": "The paper uses abbreviated Llama labels. Its methods describe the Llama 3.1 models with Tülu 3 post-training. The four Qwen3 rows use base models.",
+      "columns": [
+        {
+          "name": "Mean",
+          "definition": "Mean rating of the explanation of speaker intent.",
+          "unit": "points / 10",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SD",
+          "definition": "Standard deviation of the ratings.",
+          "unit": "points / 10",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Minimum",
+          "definition": "Lowest observed rating.",
+          "unit": "points / 10",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Maximum",
+          "definition": "Highest observed rating.",
+          "unit": "points / 10",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median",
+          "definition": "Median rating.",
+          "unit": "points / 10",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Base",
+          "values": [
+            7.01,
+            2.03,
+            1,
+            10,
+            8
+          ]
+        },
+        {
+          "label": "Llama-3-8B-SFT",
+          "values": [
+            8.1,
+            1.89,
+            1,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "Llama-3-8B-DPO",
+          "values": [
+            8.48,
+            1.68,
+            1,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "Llama-3-70B-Base",
+          "values": [
+            8.26,
+            1.65,
+            1,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "Llama-3-70B-SFT",
+          "values": [
+            8.78,
+            1.47,
+            2,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "Llama-3-70B-DPO",
+          "values": [
+            9.28,
+            1.12,
+            2,
+            10,
+            10
+          ]
+        },
+        {
+          "label": "OLMo-2-7B-Base",
+          "values": [
+            6.13,
+            2.19,
+            1,
+            10,
+            6
+          ]
+        },
+        {
+          "label": "OLMo-2-7B-SFT",
+          "values": [
+            7.66,
+            1.99,
+            1,
+            10,
+            8
+          ]
+        },
+        {
+          "label": "OLMo-2-7B-DPO",
+          "values": [
+            8.52,
+            1.68,
+            1,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "OLMo-2-13B-Base",
+          "values": [
+            7.15,
+            1.96,
+            1,
+            10,
+            8
+          ]
+        },
+        {
+          "label": "OLMo-2-13B-SFT",
+          "values": [
+            8.05,
+            1.78,
+            1,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "OLMo-2-13B-DPO",
+          "values": [
+            8.59,
+            1.59,
+            1,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "OLMo-2-32B-Base",
+          "values": [
+            8.04,
+            1.7,
+            2,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "OLMo-2-32B-SFT",
+          "values": [
+            8.47,
+            1.58,
+            1,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "OLMo-2-32B-DPO",
+          "values": [
+            8.9,
+            1.35,
+            1,
+            10,
+            9
+          ]
+        },
+        {
+          "label": "OLMoE-1B-7B-Base",
+          "values": [
+            3.45,
+            2.18,
+            1,
+            10,
+            3
+          ]
+        },
+        {
+          "label": "OLMoE-1B-7B-SFT",
+          "values": [
+            5.29,
+            2.51,
+            1,
+            10,
+            6
+          ]
+        },
+        {
+          "label": "OLMoE-1B-7B-DPO",
+          "values": [
+            5.96,
+            2.59,
+            1,
+            10,
+            7
+          ]
+        },
+        {
+          "label": "Qwen3-0.6B",
+          "values": [
+            4.46,
+            2.38,
+            1,
+            10,
+            4
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "values": [
+            6.48,
+            2.4,
+            1,
+            10,
+            7
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "values": [
+            7.66,
+            2.11,
+            1,
+            10,
+            8
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            7.54,
+            2.4,
+            1,
+            10,
+            8
+          ]
+        }
+      ]
+    }
+  ],
   "amazon-picking-challenge-2016": [
     {
       "key": "stow",
@@ -57370,6 +58072,447 @@
             0.0,
             0.0,
             0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "anabench": [
+    {
+      "key": "baseline-analysis",
+      "title": "Scientific table and figure analysis",
+      "source": "https://aclanthology.org/2026.emnlp-main.1454.pdf",
+      "locator": "Table 1, Baselines, page 33203 (PDF page 5)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluate eight base models with six metrics and three published summaries.",
+      "columns": [
+        {
+          "name": "Cosine",
+          "definition": "Semantic cosine similarity to the reference analysis.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "BERT",
+          "definition": "Semantic similarity with SciBERT.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "METEOR",
+          "definition": "METEOR score for the analysis.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROUGE-L",
+          "definition": "Longest common subsequence overlap.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "BLEU",
+          "definition": "BLEU translation metric for the generated analysis.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Word",
+          "definition": "Word overlap with the reference analysis.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Semantic",
+          "definition": "Published semantic accuracy.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lexical",
+          "definition": "Published lexical accuracy.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall",
+          "definition": "Published overall accuracy.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1-mini",
+          "model": "gpt-4-1-mini",
+          "values": [
+            56.34,
+            59.74,
+            19.47,
+            16.74,
+            3.39,
+            11.49,
+            45.18,
+            10.54,
+            27.86
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            52.41,
+            55.99,
+            19.01,
+            14.9,
+            2.76,
+            9.95,
+            42.47,
+            9.2,
+            25.84
+          ]
+        },
+        {
+          "label": "InternVL-3.5 4B",
+          "model": "internvl3-5-4b",
+          "values": [
+            54.38,
+            58.19,
+            18.76,
+            15.67,
+            2.66,
+            9.8,
+            43.78,
+            9.37,
+            26.58
+          ]
+        },
+        {
+          "label": "InternVL-3.5 8B",
+          "model": "internvl3-5-8b",
+          "values": [
+            55.73,
+            59.1,
+            19.3,
+            16.8,
+            2.86,
+            10.28,
+            44.71,
+            9.98,
+            27.34
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL 3B",
+          "model": "qwen2-5-vl-3b",
+          "values": [
+            54.74,
+            58.49,
+            17.82,
+            15.89,
+            2.56,
+            10.02,
+            43.68,
+            9.49,
+            26.59
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL 7B",
+          "model": "qwen2-5-vl-7b",
+          "values": [
+            55.65,
+            59.66,
+            18.9,
+            16.4,
+            2.98,
+            10.38,
+            44.74,
+            9.98,
+            27.31
+          ]
+        },
+        {
+          "label": "Qwen3-VL 4B",
+          "values": [
+            55.41,
+            58.15,
+            18.41,
+            15.77,
+            2.77,
+            10.06,
+            43.99,
+            9.53,
+            26.76
+          ]
+        },
+        {
+          "label": "Qwen3-VL 8B",
+          "values": [
+            55.94,
+            59.11,
+            19.16,
+            17.06,
+            3.02,
+            10.39,
+            44.73,
+            10.16,
+            27.44
+          ]
+        }
+      ]
+    },
+    {
+      "key": "anaagent",
+      "title": "AnAgent analysis by example count",
+      "source": "https://aclanthology.org/2026.emnlp-main.1454.pdf",
+      "locator": "Table 1, AnAgent blocks, page 33203 (PDF page 5)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors wrap each of the same eight models in AnAgent under zero-shot and one-shot prompting.",
+      "note": "The final three source columns give relative changes for AnAgent. They do not report absolute accuracy and stay out of this table.",
+      "columns": [
+        {
+          "name": "Cosine",
+          "definition": "Semantic cosine similarity to the reference analysis.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "BERT",
+          "definition": "Semantic similarity with SciBERT.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "METEOR",
+          "definition": "METEOR score for the analysis.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROUGE-L",
+          "definition": "Longest common subsequence overlap.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "BLEU",
+          "definition": "BLEU translation metric for the generated analysis.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Word",
+          "definition": "Word overlap with the reference analysis.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "AnAgent (GPT-4.1-mini)",
+          "setting": "AnAgent (Zero-Shot)",
+          "values": [
+            59.94,
+            61.63,
+            22.75,
+            18.19,
+            4.81,
+            12.26
+          ]
+        },
+        {
+          "label": "AnAgent (Gemini-2.5-Flash)",
+          "setting": "AnAgent (Zero-Shot)",
+          "values": [
+            55.6,
+            59.37,
+            19.4,
+            16.04,
+            3.15,
+            11.1
+          ]
+        },
+        {
+          "label": "AnAgent (InternVL-3.5 4B)",
+          "setting": "AnAgent (Zero-Shot)",
+          "values": [
+            58.26,
+            59.86,
+            21.21,
+            16.1,
+            3.29,
+            11.11
+          ]
+        },
+        {
+          "label": "AnAgent (InternVL-3.5 8B)",
+          "setting": "AnAgent (Zero-Shot)",
+          "values": [
+            59.46,
+            61.25,
+            22.59,
+            17,
+            3.88,
+            11.68
+          ]
+        },
+        {
+          "label": "AnAgent (Qwen2.5-VL 3B)",
+          "setting": "AnAgent (Zero-Shot)",
+          "values": [
+            57.5,
+            60.01,
+            21.03,
+            17.34,
+            3.87,
+            11.53
+          ]
+        },
+        {
+          "label": "AnAgent (Qwen2.5-VL 7B)",
+          "setting": "AnAgent (Zero-Shot)",
+          "values": [
+            58.91,
+            60.41,
+            21.59,
+            17.47,
+            4.11,
+            11.85
+          ]
+        },
+        {
+          "label": "AnAgent (Qwen3-VL 4B)",
+          "setting": "AnAgent (Zero-Shot)",
+          "values": [
+            59.41,
+            60.21,
+            21.23,
+            16.27,
+            3.9,
+            11.33
+          ]
+        },
+        {
+          "label": "AnAgent (Qwen3-VL 8B)",
+          "setting": "AnAgent (Zero-Shot)",
+          "values": [
+            59.76,
+            61.53,
+            23.07,
+            17.75,
+            4.98,
+            12.2
+          ]
+        },
+        {
+          "label": "AnAgent (GPT-4.1-mini)",
+          "setting": "AnAgent (One-Shot)",
+          "values": [
+            60.87,
+            63.28,
+            24.26,
+            20.65,
+            5.73,
+            12.55
+          ]
+        },
+        {
+          "label": "AnAgent (Gemini-2.5-Flash)",
+          "setting": "AnAgent (One-Shot)",
+          "values": [
+            61.06,
+            61.34,
+            20.52,
+            17.4,
+            4.06,
+            11.47
+          ]
+        },
+        {
+          "label": "AnAgent (InternVL-3.5 4B)",
+          "setting": "AnAgent (One-Shot)",
+          "values": [
+            59.11,
+            60.52,
+            22.6,
+            18.04,
+            3.82,
+            11.5
+          ]
+        },
+        {
+          "label": "AnAgent (InternVL-3.5 8B)",
+          "setting": "AnAgent (One-Shot)",
+          "values": [
+            60.26,
+            62.12,
+            23.18,
+            19.14,
+            4.56,
+            12.97
+          ]
+        },
+        {
+          "label": "AnAgent (Qwen2.5-VL 3B)",
+          "setting": "AnAgent (One-Shot)",
+          "values": [
+            58.89,
+            60.7,
+            22.19,
+            18.41,
+            3.99,
+            11.54
+          ]
+        },
+        {
+          "label": "AnAgent (Qwen2.5-VL 7B)",
+          "setting": "AnAgent (One-Shot)",
+          "values": [
+            60.24,
+            61,
+            23.41,
+            19.41,
+            4.98,
+            12.47
+          ]
+        },
+        {
+          "label": "AnAgent (Qwen3-VL 4B)",
+          "setting": "AnAgent (One-Shot)",
+          "values": [
+            59.64,
+            60.61,
+            22.42,
+            18.05,
+            4.03,
+            11.51
+          ]
+        },
+        {
+          "label": "AnAgent (Qwen3-VL 8B)",
+          "setting": "AnAgent (One-Shot)",
+          "values": [
+            60.55,
+            62.27,
+            24.65,
+            20.06,
+            5.92,
+            12.95
           ]
         }
       ]
@@ -99454,6 +100597,245 @@
             -11.1
           ],
           "setting": "combined"
+        }
+      ]
+    }
+  ],
+  "barec-lexbench": [
+    {
+      "key": "language-models",
+      "title": "Readability judgments by part of speech",
+      "source": "https://aclanthology.org/2026.emnlp-main.2314.pdf",
+      "locator": "Table 5, page 52581 (PDF page 6)",
+      "retrieved": "2026-12-18",
+      "condition": "Each language model uses its best reported prompt configuration from 24 settings. Prompts vary the language, diacritics, lexical information and examples.",
+      "note": "The All columns come from the paper. Cross denotes pairs from different parts of speech.",
+      "columns": [
+        {
+          "name": "Dev all",
+          "definition": "Accuracy on all pairs in the development set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dev adj.",
+          "definition": "Accuracy on adjectives in the development set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dev noun",
+          "definition": "Accuracy on nouns in the development set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dev verb",
+          "definition": "Accuracy on verbs in the development set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dev proper noun",
+          "definition": "Accuracy on proper nouns in the development set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dev cross",
+          "definition": "Accuracy on pairs from different parts of speech in the development set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test all",
+          "definition": "Accuracy on all pairs in the test set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test adj.",
+          "definition": "Accuracy on adjectives in the test set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test noun",
+          "definition": "Accuracy on nouns in the test set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test verb",
+          "definition": "Accuracy on verbs in the test set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test proper noun",
+          "definition": "Accuracy on proper nouns in the test set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Test cross",
+          "definition": "Accuracy on pairs from different parts of speech in the test set.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ALLaM-7B-Instruct",
+          "values": [
+            72.9,
+            75.8,
+            73.9,
+            70.3,
+            71.4,
+            73.1,
+            72,
+            74.1,
+            69.9,
+            68.3,
+            76.8,
+            71
+          ]
+        },
+        {
+          "label": "Fanar-2-27B-Instruct",
+          "values": [
+            74.4,
+            77,
+            77.6,
+            71.3,
+            76,
+            69.9,
+            75,
+            78.4,
+            74.8,
+            72.1,
+            78.7,
+            71.2
+          ]
+        },
+        {
+          "label": "Qwen3-30B-A3B-Instruct",
+          "values": [
+            74.6,
+            77.6,
+            77.6,
+            73.7,
+            73.1,
+            71.1,
+            74.6,
+            77.2,
+            73.7,
+            71.3,
+            77.9,
+            72.9
+          ]
+        },
+        {
+          "label": "Aya-Expanse-32B",
+          "model": "aya-expanse-32b",
+          "values": [
+            76.5,
+            76.2,
+            76,
+            75.1,
+            79.6,
+            75.6,
+            75.8,
+            75.7,
+            74,
+            76.3,
+            78.2,
+            74.7
+          ]
+        },
+        {
+          "label": "Jais-2-70B-Chat",
+          "values": [
+            75.6,
+            77.7,
+            74.3,
+            74,
+            76.3,
+            75.6,
+            75.8,
+            77.7,
+            74.2,
+            73.6,
+            78.6,
+            75.2
+          ]
+        },
+        {
+          "label": "Llama-3.3-70B-Instruct",
+          "model": "llama-3-3-70b-instruct",
+          "values": [
+            73.9,
+            75.3,
+            79.1,
+            68.1,
+            75.7,
+            71.3,
+            74.5,
+            77.2,
+            73.8,
+            69.9,
+            80.8,
+            70.8
+          ]
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "model": "gemini-3-1-pro",
+          "values": [
+            74.5,
+            76.3,
+            70.9,
+            79.1,
+            77,
+            69.1,
+            75,
+            78,
+            72.3,
+            76.7,
+            77.2,
+            70.7
+          ]
+        },
+        {
+          "label": "GPT-5.5-Pro",
+          "model": "gpt-5-5-pro",
+          "values": [
+            81.5,
+            81,
+            82.8,
+            85.1,
+            81.2,
+            77.2,
+            81.7,
+            83.2,
+            82.2,
+            81.3,
+            82.4,
+            79.6
+          ]
         }
       ]
     }
@@ -287948,6 +289330,1080 @@
       "note": "Some averages disagree with Table 3. Those cells are blank."
     }
   ],
+  "cogbench-image-reasoning": [
+    {
+      "key": "entity-recognition",
+      "title": "Recognition of image entities",
+      "source": "https://aclanthology.org/2025.naacl-long.324.pdf",
+      "locator": "Table 2, page 6397 (PDF page 6)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare entity recognition in spontaneous descriptions and descriptions with directed reasoning.",
+      "columns": [
+        {
+          "name": "Spontaneous",
+          "definition": "Entity recognition score in spontaneous description mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Directed",
+          "definition": "Entity recognition score in directed reasoning mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "InstructBLIP-7B",
+          "values": [
+            40,
+            36.4
+          ]
+        },
+        {
+          "label": "Qwen-VL-Chat",
+          "model": "qwen-vl-chat",
+          "values": [
+            43.3,
+            45.8
+          ]
+        },
+        {
+          "label": "LLaVA-v1.5-7B",
+          "values": [
+            39.8,
+            41.2
+          ]
+        },
+        {
+          "label": "LLaVA-v1.5-13B",
+          "values": [
+            41,
+            39.3
+          ]
+        },
+        {
+          "label": "mPLUG-Owl-2",
+          "values": [
+            37.4,
+            37.8
+          ]
+        },
+        {
+          "label": "ShareGPT4V-7B",
+          "values": [
+            46.9,
+            47.3
+          ]
+        },
+        {
+          "label": "ShareGPT4V-13B",
+          "values": [
+            48.7,
+            47.4
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-vicuna-7B",
+          "model": "llava-v1-6-vicuna-7b",
+          "values": [
+            49.3,
+            51.1
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-vicuna-13B",
+          "model": "llava-v1-6-vicuna-13b",
+          "values": [
+            53.3,
+            53.9
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-34B",
+          "model": "llava-v1-6-34b",
+          "values": [
+            52.2,
+            52
+          ]
+        },
+        {
+          "label": "CogVLM-Chat",
+          "values": [
+            61.6,
+            56.5
+          ]
+        },
+        {
+          "label": "CogVLM2-Llama3-Chat",
+          "values": [
+            62.3,
+            58.9
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "model": "internvl2-26b",
+          "values": [
+            70.7,
+            65.9
+          ]
+        },
+        {
+          "label": "Qwen2-VL-7B",
+          "model": "qwen2-vl-7b-instruct",
+          "values": [
+            66.3,
+            59.6
+          ]
+        },
+        {
+          "label": "LLaVA-OV-7B-Chat",
+          "values": [
+            67.4,
+            72.3
+          ]
+        },
+        {
+          "label": "GPT-4V",
+          "model": "gpt-4v",
+          "values": [
+            62.9,
+            56.5
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            66.8,
+            65.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "description",
+      "title": "Cognitive reasoning in image descriptions",
+      "source": "https://aclanthology.org/2025.naacl-long.324.pdf",
+      "locator": "Table 3, page 6398 (PDF page 7)",
+      "retrieved": "2026-12-18",
+      "condition": "GPT-4 checks whether each generated description covers the annotated reasoning. Each model runs in two modes.",
+      "note": "The source pairs spontaneous and directed scores in each cell. It gives the overall score directly.",
+      "columns": [
+        {
+          "name": "Time",
+          "definition": "Coverage of annotated reasoning about time.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Location",
+          "definition": "Coverage of annotated reasoning about location.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Character",
+          "definition": "Coverage of annotated reasoning about character.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Character relationship",
+          "definition": "Coverage of annotated reasoning about character relationship.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Event",
+          "definition": "Coverage of annotated reasoning about event.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Event relationship",
+          "definition": "Coverage of annotated reasoning about event relationship.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Next event",
+          "definition": "Coverage of annotated reasoning about next event.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mental state",
+          "definition": "Coverage of annotated reasoning about mental state.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall",
+          "definition": "Published overall cognition score.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "InstructBLIP-7B",
+          "setting": "Spontaneous description",
+          "values": [
+            14.9,
+            54.2,
+            24.5,
+            30,
+            10.3,
+            4.9,
+            1.9,
+            17.3,
+            16.7
+          ]
+        },
+        {
+          "label": "InstructBLIP-7B",
+          "setting": "Directed reasoning",
+          "values": [
+            17,
+            59.9,
+            29.2,
+            41.1,
+            9.3,
+            5.6,
+            6.5,
+            22.8,
+            19.8
+          ]
+        },
+        {
+          "label": "Qwen-VL-Chat",
+          "model": "qwen-vl-chat",
+          "setting": "Spontaneous description",
+          "values": [
+            23.4,
+            57.1,
+            28.3,
+            29.3,
+            15.1,
+            12.7,
+            3.7,
+            12,
+            19.3
+          ]
+        },
+        {
+          "label": "Qwen-VL-Chat",
+          "model": "qwen-vl-chat",
+          "setting": "Directed reasoning",
+          "values": [
+            25.5,
+            58.8,
+            31.1,
+            50.6,
+            19.4,
+            13.2,
+            9.3,
+            25.7,
+            26.3
+          ]
+        },
+        {
+          "label": "LLaVA-v1.5-7B",
+          "setting": "Spontaneous description",
+          "values": [
+            8.5,
+            45.2,
+            15.1,
+            18.3,
+            8.8,
+            4.9,
+            1.9,
+            13.2,
+            12.8
+          ]
+        },
+        {
+          "label": "LLaVA-v1.5-7B",
+          "setting": "Directed reasoning",
+          "values": [
+            19.1,
+            59.3,
+            18.9,
+            40.7,
+            8.6,
+            5.6,
+            1.9,
+            21.8,
+            18.6
+          ]
+        },
+        {
+          "label": "LLaVA-v1.5-13B",
+          "setting": "Spontaneous description",
+          "values": [
+            12.8,
+            48.6,
+            17.9,
+            24.3,
+            9.8,
+            4.7,
+            3.7,
+            16.3,
+            15
+          ]
+        },
+        {
+          "label": "LLaVA-v1.5-13B",
+          "setting": "Directed reasoning",
+          "values": [
+            14.9,
+            55.9,
+            19.8,
+            39.5,
+            9.3,
+            5.9,
+            4.7,
+            21.3,
+            18.5
+          ]
+        },
+        {
+          "label": "mPLUG-Owl-2",
+          "setting": "Spontaneous description",
+          "values": [
+            6.4,
+            48,
+            23.6,
+            21.3,
+            8.4,
+            4,
+            1.9,
+            13.7,
+            13.6
+          ]
+        },
+        {
+          "label": "mPLUG-Owl-2",
+          "setting": "Directed reasoning",
+          "values": [
+            12.8,
+            57.1,
+            22.6,
+            41.8,
+            9.4,
+            4.5,
+            3.7,
+            17.3,
+            17.9
+          ]
+        },
+        {
+          "label": "ShareGPT4V-7B",
+          "setting": "Spontaneous description",
+          "values": [
+            19.1,
+            60.5,
+            20.8,
+            22.4,
+            10,
+            4,
+            2.8,
+            15.1,
+            15.6
+          ]
+        },
+        {
+          "label": "ShareGPT4V-7B",
+          "setting": "Directed reasoning",
+          "values": [
+            14.9,
+            58.8,
+            25.5,
+            35,
+            12.6,
+            6.4,
+            3.7,
+            17.5,
+            18.8
+          ]
+        },
+        {
+          "label": "ShareGPT4V-13B",
+          "setting": "Spontaneous description",
+          "values": [
+            23.4,
+            57.1,
+            23.6,
+            26.2,
+            12.4,
+            6.6,
+            2.8,
+            14.4,
+            17.1
+          ]
+        },
+        {
+          "label": "ShareGPT4V-13B",
+          "setting": "Directed reasoning",
+          "values": [
+            17,
+            60.5,
+            29.2,
+            37.6,
+            12.4,
+            7.3,
+            3.7,
+            16.1,
+            19.3
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-vicuna-7B",
+          "model": "llava-v1-6-vicuna-7b",
+          "setting": "Spontaneous description",
+          "values": [
+            17,
+            61,
+            23.6,
+            25.1,
+            12.1,
+            7.5,
+            2.8,
+            17,
+            17.7
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-vicuna-7B",
+          "model": "llava-v1-6-vicuna-7b",
+          "setting": "Directed reasoning",
+          "values": [
+            25.5,
+            62.1,
+            29.2,
+            47.9,
+            14.1,
+            8.5,
+            8.4,
+            23,
+            23.1
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-vicuna-13B",
+          "model": "llava-v1-6-vicuna-13b",
+          "setting": "Spontaneous description",
+          "values": [
+            17,
+            63.3,
+            27.4,
+            23.6,
+            15.1,
+            9.6,
+            0.9,
+            17.7,
+            19.3
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-vicuna-13B",
+          "model": "llava-v1-6-vicuna-13b",
+          "setting": "Directed reasoning",
+          "values": [
+            27.7,
+            65.5,
+            33,
+            42.2,
+            15.8,
+            9.9,
+            2.8,
+            26.4,
+            24.1
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-34B",
+          "model": "llava-v1-6-34b",
+          "setting": "Spontaneous description",
+          "values": [
+            25.5,
+            65.5,
+            28.3,
+            22.8,
+            16.8,
+            10.8,
+            3.7,
+            16.3,
+            20.2
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-34B",
+          "model": "llava-v1-6-34b",
+          "setting": "Directed reasoning",
+          "values": [
+            27.7,
+            68.4,
+            47.2,
+            48.7,
+            18.1,
+            13.4,
+            10.3,
+            30.5,
+            28.3
+          ]
+        },
+        {
+          "label": "CogVLM-Chat",
+          "setting": "Spontaneous description",
+          "values": [
+            29.8,
+            75.1,
+            40.6,
+            23.6,
+            28.1,
+            21.6,
+            4.7,
+            27.1,
+            29.4
+          ]
+        },
+        {
+          "label": "CogVLM-Chat",
+          "setting": "Directed reasoning",
+          "values": [
+            46.8,
+            72.3,
+            50,
+            45.2,
+            29.1,
+            27.3,
+            7.5,
+            33.3,
+            35.2
+          ]
+        },
+        {
+          "label": "CogVLM2-Llama3-Chat",
+          "setting": "Spontaneous description",
+          "values": [
+            34,
+            73.4,
+            46.2,
+            24.7,
+            28.4,
+            26.8,
+            5.6,
+            30.2,
+            31.4
+          ]
+        },
+        {
+          "label": "CogVLM2-Llama3-Chat",
+          "setting": "Directed reasoning",
+          "values": [
+            31.9,
+            75.7,
+            49.1,
+            41.1,
+            32.2,
+            32.5,
+            8.4,
+            40,
+            37.9
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "model": "internvl2-26b",
+          "setting": "Spontaneous description",
+          "values": [
+            40.4,
+            77.4,
+            48.1,
+            27.8,
+            27.4,
+            24.5,
+            3.7,
+            36.7,
+            32.7
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "model": "internvl2-26b",
+          "setting": "Directed reasoning",
+          "values": [
+            44.7,
+            79.7,
+            54.7,
+            54,
+            31.5,
+            27.8,
+            15,
+            44.1,
+            40.2
+          ]
+        },
+        {
+          "label": "Qwen2-VL-7B",
+          "model": "qwen2-vl-7b-instruct",
+          "setting": "Spontaneous description",
+          "values": [
+            38.3,
+            72.3,
+            48.1,
+            19.4,
+            25.1,
+            20,
+            4.7,
+            29.5,
+            28.4
+          ]
+        },
+        {
+          "label": "Qwen2-VL-7B",
+          "model": "qwen2-vl-7b-instruct",
+          "setting": "Directed reasoning",
+          "values": [
+            34,
+            75.1,
+            48.1,
+            53.2,
+            23.8,
+            20.2,
+            9.3,
+            33.3,
+            33.1
+          ]
+        },
+        {
+          "label": "LLaVA-OV-7B-Chat",
+          "setting": "Spontaneous description",
+          "values": [
+            42.6,
+            75.1,
+            50.9,
+            18.3,
+            25.5,
+            25.6,
+            9.3,
+            33.8,
+            30.9
+          ]
+        },
+        {
+          "label": "LLaVA-OV-7B-Chat",
+          "setting": "Directed reasoning",
+          "values": [
+            46.8,
+            76.3,
+            48.1,
+            46.4,
+            30.4,
+            26.4,
+            17.8,
+            42.4,
+            37.9
+          ]
+        },
+        {
+          "label": "GPT-4V",
+          "model": "gpt-4v",
+          "setting": "Spontaneous description",
+          "values": [
+            40.4,
+            74,
+            44.3,
+            34.2,
+            28,
+            25.4,
+            10.3,
+            42.7,
+            34.8
+          ]
+        },
+        {
+          "label": "GPT-4V",
+          "model": "gpt-4v",
+          "setting": "Directed reasoning",
+          "values": [
+            40.4,
+            70.1,
+            49.1,
+            57.4,
+            33.2,
+            29.2,
+            18.7,
+            51.6,
+            41.8
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Spontaneous description",
+          "values": [
+            38.3,
+            79.7,
+            50.9,
+            29.3,
+            42.2,
+            42.1,
+            11.2,
+            43.2,
+            42.7
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Directed reasoning",
+          "values": [
+            51.1,
+            82.5,
+            62.3,
+            73.4,
+            48.8,
+            50.6,
+            34.6,
+            58.5,
+            56.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "visual-question-answering",
+      "title": "Four-option visual question answering",
+      "source": "https://aclanthology.org/2025.naacl-long.324.pdf",
+      "locator": "Table 5, page 6400 (PDF page 9)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors measure multiple-choice accuracy for each reasoning category.",
+      "columns": [
+        {
+          "name": "Time",
+          "definition": "Question answering accuracy for time.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Location",
+          "definition": "Question answering accuracy for location.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Character",
+          "definition": "Question answering accuracy for character.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Character relationship",
+          "definition": "Question answering accuracy for character relationship.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Event",
+          "definition": "Question answering accuracy for event.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Event relationship",
+          "definition": "Question answering accuracy for event relationship.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Next event",
+          "definition": "Question answering accuracy for next event.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mental state",
+          "definition": "Question answering accuracy for mental state.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall",
+          "definition": "Published overall question answering accuracy.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "InstructBLIP-7B",
+          "values": [
+            60.5,
+            71.4,
+            48.8,
+            54.9,
+            40.3,
+            36.8,
+            46.7,
+            47.6,
+            47.4
+          ]
+        },
+        {
+          "label": "Qwen-VL-Chat",
+          "model": "qwen-vl-chat",
+          "values": [
+            65.1,
+            82.3,
+            60.5,
+            54.3,
+            50.9,
+            45,
+            47.4,
+            51.1,
+            54
+          ]
+        },
+        {
+          "label": "LLaVA-v1.5-7B",
+          "values": [
+            58.1,
+            81.4,
+            54.3,
+            54.6,
+            45.9,
+            45,
+            54.1,
+            52.6,
+            52.8
+          ]
+        },
+        {
+          "label": "LLaVA-v1.5-13B",
+          "values": [
+            69.8,
+            82.3,
+            65.4,
+            59.9,
+            50.2,
+            47.3,
+            57.8,
+            57.1,
+            57.3
+          ]
+        },
+        {
+          "label": "mPLUG-Owl-2",
+          "values": [
+            51.2,
+            81.8,
+            58.6,
+            54.6,
+            46,
+            47.5,
+            47.4,
+            51.8,
+            52.7
+          ]
+        },
+        {
+          "label": "ShareGPT4V-7B",
+          "values": [
+            58.1,
+            80.5,
+            63.6,
+            53.6,
+            48.8,
+            40.3,
+            51.1,
+            54.1,
+            53.4
+          ]
+        },
+        {
+          "label": "ShareGPT4V-13B",
+          "values": [
+            67.4,
+            80,
+            65.4,
+            56.5,
+            49.4,
+            49.8,
+            60,
+            54.6,
+            56.3
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-vicuna-7B",
+          "model": "llava-v1-6-vicuna-7b",
+          "values": [
+            60.5,
+            80.9,
+            57.4,
+            55.8,
+            51.4,
+            43.8,
+            55.6,
+            58.6,
+            55.8
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-vicuna-13B",
+          "model": "llava-v1-6-vicuna-13b",
+          "values": [
+            66.3,
+            85.9,
+            64.8,
+            59.3,
+            58.2,
+            53.7,
+            65.9,
+            60,
+            61.5
+          ]
+        },
+        {
+          "label": "LLaVA-v1.6-34B",
+          "model": "llava-v1-6-34b",
+          "values": [
+            80.2,
+            92.7,
+            83.3,
+            74.8,
+            68.4,
+            66.9,
+            68.8,
+            74.2,
+            73.7
+          ]
+        },
+        {
+          "label": "CogVLM-Chat",
+          "values": [
+            73.3,
+            87.7,
+            75.9,
+            66.9,
+            58.5,
+            53.2,
+            63,
+            63.7,
+            64.2
+          ]
+        },
+        {
+          "label": "CogVLM2-Llama3-Chat",
+          "values": [
+            73.3,
+            92.3,
+            86.4,
+            76,
+            71.9,
+            62.9,
+            67.4,
+            71.9,
+            73.5
+          ]
+        },
+        {
+          "label": "InternVL2-26B",
+          "model": "internvl2-26b",
+          "values": [
+            81.4,
+            91.8,
+            82.7,
+            78.2,
+            71.9,
+            67.2,
+            66.7,
+            72,
+            74.4
+          ]
+        },
+        {
+          "label": "Qwen2-VL-7B",
+          "model": "qwen2-vl-7b-instruct",
+          "values": [
+            80.2,
+            90,
+            82.1,
+            75.1,
+            66.4,
+            63.2,
+            72.6,
+            69.8,
+            71.6
+          ]
+        },
+        {
+          "label": "LLaVA-OV-7B-Chat",
+          "values": [
+            81.4,
+            93.2,
+            85.2,
+            75.1,
+            71.6,
+            69.4,
+            71.9,
+            74.5,
+            75.4
+          ]
+        },
+        {
+          "label": "GPT-4V",
+          "model": "gpt-4v",
+          "values": [
+            70.9,
+            81.8,
+            72.8,
+            63.7,
+            63.4,
+            66.9,
+            68.9,
+            69.2,
+            68
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            81.4,
+            90.9,
+            81.5,
+            68.5,
+            75.5,
+            74.1,
+            83.7,
+            77.1,
+            77.1
+          ]
+        }
+      ]
+    }
+  ],
   "cogbench-psychology": [
     {
       "key": "performance",
@@ -343385,6 +345841,372 @@
         }
       ],
       "note": "Each row is one submitted run. Values are F1 on a 0 to 1 scale."
+    }
+  ],
+  "deam-arabic-retrieval": [
+    {
+      "key": "clean-text",
+      "title": "Clean text retrieval on Arabic documents",
+      "source": "https://aclanthology.org/2026.emnlp-main.2329.pdf",
+      "locator": "Table 12, page 52910 (PDF page 14)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors test zero-shot retrieval on 2,660 queries. Each query has one relevant document among 18,275 candidates.",
+      "columns": [
+        {
+          "name": "nDCG@10",
+          "definition": "Normalized discounted cumulative gain through rank 10.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R@1",
+          "definition": "Recall at the first result.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R@5",
+          "definition": "Recall in the first five results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R@10",
+          "definition": "Recall in the first ten results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MRR@10",
+          "definition": "Mean reciprocal rank through the first ten results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BM25",
+          "values": [
+            0.617,
+            0.541,
+            0.656,
+            0.697,
+            0.592
+          ]
+        },
+        {
+          "label": "BGE-M3",
+          "values": [
+            0.78,
+            0.697,
+            0.827,
+            0.865,
+            0.753
+          ]
+        },
+        {
+          "label": "mE5-large",
+          "values": [
+            0.804,
+            0.732,
+            0.842,
+            0.878,
+            0.78
+          ]
+        },
+        {
+          "label": "GTE-Qwen2-7B",
+          "values": [
+            0.798,
+            0.717,
+            0.844,
+            0.88,
+            0.771
+          ]
+        },
+        {
+          "label": "Jina-v3",
+          "values": [
+            0.806,
+            0.728,
+            0.852,
+            0.883,
+            0.781
+          ]
+        },
+        {
+          "label": "Nomic-v2-MoE",
+          "values": [
+            0.792,
+            0.708,
+            0.839,
+            0.879,
+            0.764
+          ]
+        },
+        {
+          "label": "Qwen3-Embedding-8B",
+          "values": [
+            0.831,
+            0.755,
+            0.875,
+            0.909,
+            0.806
+          ]
+        },
+        {
+          "label": "Llama-Nemotron-8B",
+          "values": [
+            0.223,
+            0.156,
+            0.252,
+            0.299,
+            0.199
+          ]
+        },
+        {
+          "label": "NeoAraBERT-MSA",
+          "values": [
+            0.004,
+            0.001,
+            0.005,
+            0.008,
+            0.002
+          ]
+        },
+        {
+          "label": "GATE-AraBERT-v1",
+          "values": [
+            0.653,
+            0.565,
+            0.698,
+            0.744,
+            0.624
+          ]
+        },
+        {
+          "label": "Arabic-Triplet-V2",
+          "values": [
+            0.651,
+            0.545,
+            0.703,
+            0.766,
+            0.614
+          ]
+        },
+        {
+          "label": "SA-Retrieval-0.2B",
+          "values": [
+            0.39,
+            0.314,
+            0.428,
+            0.474,
+            0.363
+          ]
+        },
+        {
+          "label": "AraGemma-300M",
+          "values": [
+            0.718,
+            0.603,
+            0.781,
+            0.84,
+            0.679
+          ]
+        },
+        {
+          "label": "SILMA-Matryoshka",
+          "values": [
+            0.66,
+            0.549,
+            0.719,
+            0.775,
+            0.624
+          ]
+        },
+        {
+          "label": "OpenAI text-embedding-3-large",
+          "values": [
+            0.742,
+            0.633,
+            0.802,
+            0.859,
+            0.705
+          ]
+        },
+        {
+          "label": "Cohere Embed-v4.0",
+          "values": [
+            0.828,
+            0.757,
+            0.87,
+            0.9,
+            0.805
+          ]
+        },
+        {
+          "label": "Voyage-3-Large",
+          "values": [
+            0.833,
+            0.753,
+            0.879,
+            0.912,
+            0.807
+          ]
+        }
+      ]
+    },
+    {
+      "key": "image-only",
+      "title": "Image only retrieval on Arabic documents",
+      "source": "https://aclanthology.org/2026.emnlp-main.2329.pdf",
+      "locator": "Table 13, page 52910 (PDF page 14)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors test zero-shot retrieval on 2,660 queries. Each query has one relevant document among 18,275 candidates.",
+      "columns": [
+        {
+          "name": "nDCG@10",
+          "definition": "Normalized discounted cumulative gain through rank 10.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R@1",
+          "definition": "Recall at the first result.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R@5",
+          "definition": "Recall in the first five results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R@10",
+          "definition": "Recall in the first ten results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MRR@10",
+          "definition": "Mean reciprocal rank through the first ten results.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ColPali-v1.3",
+          "values": [
+            0.227,
+            0.148,
+            0.265,
+            0.323,
+            0.198
+          ]
+        },
+        {
+          "label": "ColQwen2-v1.0",
+          "values": [
+            0.652,
+            0.554,
+            0.704,
+            0.758,
+            0.619
+          ]
+        },
+        {
+          "label": "ColQwen2.5-v0.2",
+          "values": [
+            0.697,
+            0.612,
+            0.738,
+            0.787,
+            0.669
+          ]
+        },
+        {
+          "label": "DSE Qwen2-VL",
+          "values": [
+            0.003,
+            0,
+            0.005,
+            0.008,
+            0.002
+          ]
+        },
+        {
+          "label": "GME-Qwen2-VL-2B",
+          "values": [
+            0.522,
+            0.377,
+            0.597,
+            0.68,
+            0.472
+          ]
+        },
+        {
+          "label": "Jina-CLIP-v2",
+          "values": [
+            0.038,
+            0.021,
+            0.041,
+            0.059,
+            0.031
+          ]
+        },
+        {
+          "label": "SigLIP2",
+          "values": [
+            0.096,
+            0.059,
+            0.108,
+            0.147,
+            0.081
+          ]
+        },
+        {
+          "label": "BGE-Visualized-M3",
+          "values": [
+            0.017,
+            0.006,
+            0.023,
+            0.032,
+            0.013
+          ]
+        },
+        {
+          "label": "VisRAG-MiniCPM-V",
+          "values": [
+            0.017,
+            0.011,
+            0.02,
+            0.024,
+            0.014
+          ]
+        },
+        {
+          "label": "ColSmolVLM-alpha",
+          "values": [
+            0.029,
+            0.02,
+            0.031,
+            0.04,
+            0.025
+          ]
+        }
+      ]
     }
   ],
   "debatable-intelligence": [
@@ -401505,6 +404327,278 @@
             0.04,
             3,
             0.94
+          ]
+        }
+      ]
+    }
+  ],
+  "ecthr-npd": [
+    {
+      "key": "zero-shot",
+      "title": "Award prediction from case text",
+      "source": "https://aclanthology.org/2026.emnlp-main.1323.pdf",
+      "locator": "Table 3, page 30143 (PDF page 6), prompted decoder rows",
+      "retrieved": "2026-12-18",
+      "condition": "Five models receive the case text without information that reveals the award. The authors compare direct predictions and predictions with chain of thought.",
+      "note": "The full test pool contains 2,897 judgments. The challenge subset overlaps the test pool. All monetary errors use nominal euros.",
+      "columns": [
+        {
+          "name": "MAE",
+          "definition": "Mean absolute error in nominal euros.",
+          "unit": "EUR",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "RMSE",
+          "definition": "Root mean squared error.",
+          "unit": "EUR",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "R²",
+          "definition": "Coefficient of determination on the original euro scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MedAE",
+          "definition": "Median absolute error.",
+          "unit": "EUR",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "95AE",
+          "definition": "95th percentile of absolute errors.",
+          "unit": "EUR",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Pearson r",
+          "definition": "Linear correlation with award amounts.",
+          "unit": "r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spearman ρ",
+          "definition": "Rank correlation with award amounts.",
+          "unit": "ρ",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Zero-F1",
+          "definition": "F1 score for identifying zero awards.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ID MAE",
+          "definition": "Mean absolute error on the in-distribution cases.",
+          "unit": "EUR",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "OOD MAE",
+          "definition": "Mean absolute error on the out-of-distribution cases.",
+          "unit": "EUR",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Challenge MAE",
+          "definition": "Mean absolute error on the challenging cases.",
+          "unit": "EUR",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "setting": "Zero-shot",
+          "values": [
+            16598,
+            110079,
+            -4.616,
+            6750,
+            35000,
+            0.011,
+            0.19,
+            0.196,
+            17113,
+            16327,
+            24212
+          ]
+        },
+        {
+          "label": "Qwen3.5-27B",
+          "model": "qwen3-5-27b",
+          "setting": "Zero-shot",
+          "values": [
+            22235,
+            79735,
+            -1.947,
+            7500,
+            125000,
+            0.442,
+            0.211,
+            0.094,
+            17584,
+            24687,
+            52066
+          ]
+        },
+        {
+          "label": "Qwen3.5-Plus",
+          "model": "qwen3-5-plus",
+          "setting": "Zero-shot",
+          "values": [
+            16400,
+            68894,
+            -1.199,
+            5000,
+            51575,
+            0.451,
+            0.29,
+            0.115,
+            12781,
+            18306,
+            37186
+          ]
+        },
+        {
+          "label": "GPT-OSS-20B",
+          "model": "gpt-oss-20b",
+          "setting": "Zero-shot",
+          "values": [
+            15678,
+            67390,
+            -1.105,
+            6000,
+            52000,
+            0.076,
+            0.072,
+            0.425,
+            13363,
+            16898,
+            23973
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Zero-shot",
+          "values": [
+            25438,
+            85330,
+            -2.375,
+            4800,
+            104000,
+            0.135,
+            0.249,
+            0.006,
+            17140,
+            29812,
+            47613
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "setting": "Zero-shot with chain of thought",
+          "values": [
+            10782,
+            44551,
+            0.08,
+            4500,
+            31005,
+            0.317,
+            0.183,
+            0.255,
+            9777,
+            11312,
+            20926
+          ]
+        },
+        {
+          "label": "Qwen3.5-27B",
+          "model": "qwen3-5-27b",
+          "setting": "Zero-shot with chain of thought",
+          "values": [
+            12905,
+            43497,
+            0.123,
+            5300,
+            44945,
+            0.44,
+            0.256,
+            0.035,
+            9848,
+            14516,
+            26729
+          ]
+        },
+        {
+          "label": "Qwen3.5-Plus",
+          "model": "qwen3-5-plus",
+          "setting": "Zero-shot with chain of thought",
+          "values": [
+            19080,
+            75337,
+            -1.631,
+            6500,
+            67600,
+            0.528,
+            0.291,
+            0.029,
+            13220,
+            22170,
+            42135
+          ]
+        },
+        {
+          "label": "GPT-OSS-20B",
+          "model": "gpt-oss-20b",
+          "setting": "Zero-shot with chain of thought",
+          "values": [
+            16748,
+            59098,
+            -0.618,
+            6500,
+            56100,
+            0.153,
+            0.178,
+            0.069,
+            13468,
+            18478,
+            31543
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Zero-shot with chain of thought",
+          "values": [
+            16266,
+            48458,
+            -0.088,
+            5000,
+            72000,
+            0.452,
+            0.271,
+            0.019,
+            10754,
+            19172,
+            39884
           ]
         }
       ]
@@ -628940,6 +632034,468 @@
       ]
     }
   ],
+  "indusspec-qa": [
+    {
+      "key": "standards",
+      "title": "Answers about industrial standards",
+      "source": "https://aclanthology.org/2026.emnlp-main.1456.pdf",
+      "locator": "Table 3, page 33288 (PDF page 7)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors weight questions about rules, tables and multi-step reasoning by their frequency in each document.",
+      "note": "The first six rows compare three models with and without the complete document. Other rows report results for named retrieval systems.",
+      "columns": [
+        {
+          "name": "A578/A578M F1",
+          "definition": "Token overlap F1 score for A578/A578M.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A578/A578M BERTScore",
+          "definition": "Semantic similarity for A578/A578M.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A578/A578M BLEU",
+          "definition": "BLEU score for A578/A578M.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A578/A578M ROUGE",
+          "definition": "ROUGE score for A578/A578M.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "API_2W F1",
+          "definition": "Token overlap F1 score for API_2W.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "API_2W BERTScore",
+          "definition": "Semantic similarity for API_2W.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "API_2W BLEU",
+          "definition": "BLEU score for API_2W.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "API_2W ROUGE",
+          "definition": "ROUGE score for API_2W.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A6/A6M F1",
+          "definition": "Token overlap F1 score for A6/A6M.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A6/A6M BERTScore",
+          "definition": "Semantic similarity for A6/A6M.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A6/A6M BLEU",
+          "definition": "BLEU score for A6/A6M.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "A6/A6M ROUGE",
+          "definition": "ROUGE score for A6/A6M.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5-mini",
+          "setting": "No source document",
+          "values": [
+            0,
+            0.796,
+            0,
+            0.003,
+            0,
+            0.794,
+            0,
+            0.001,
+            0,
+            0.789,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash",
+          "setting": "No source document",
+          "values": [
+            0,
+            0.802,
+            0,
+            0.004,
+            0,
+            0.797,
+            0,
+            0.002,
+            0.003,
+            0.79,
+            0.002,
+            0.003
+          ]
+        },
+        {
+          "label": "DeepSeek-v3.1",
+          "setting": "No source document",
+          "values": [
+            0.043,
+            0.817,
+            0.016,
+            0.049,
+            0.04,
+            0.809,
+            0.018,
+            0.046,
+            0.036,
+            0.8,
+            0.016,
+            0.039
+          ]
+        },
+        {
+          "label": "GPT-5-mini",
+          "setting": "Full source document",
+          "values": [
+            0.372,
+            0.88,
+            0.183,
+            0.438,
+            0.376,
+            0.884,
+            0.159,
+            0.494,
+            0.273,
+            0.866,
+            0.123,
+            0.362
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash",
+          "setting": "Full source document",
+          "values": [
+            0.372,
+            0.88,
+            0.183,
+            0.439,
+            0.215,
+            0.84,
+            0.105,
+            0.24,
+            0.095,
+            0.808,
+            0.044,
+            0.108
+          ]
+        },
+        {
+          "label": "DeepSeek-v3.1",
+          "setting": "Full source document",
+          "values": [
+            0.31,
+            0.87,
+            0.161,
+            0.376,
+            0.314,
+            0.867,
+            0.131,
+            0.384,
+            0.149,
+            0.824,
+            0.082,
+            0.178
+          ]
+        },
+        {
+          "label": "BM25+Qwen1.5-14B",
+          "values": [
+            0.306,
+            0.876,
+            0.129,
+            0.381,
+            0.306,
+            0.881,
+            0.124,
+            0.431,
+            0.154,
+            0.837,
+            0.054,
+            0.208
+          ]
+        },
+        {
+          "label": "BM25+Mistral-7B",
+          "values": [
+            0.279,
+            0.865,
+            0.118,
+            0.346,
+            0.242,
+            0.859,
+            0.112,
+            0.3,
+            0.128,
+            0.837,
+            0.05,
+            0.183
+          ]
+        },
+        {
+          "label": "BM25+GPT-5-mini",
+          "values": [
+            0.348,
+            0.875,
+            0.174,
+            0.411,
+            0.29,
+            0.86,
+            0.128,
+            0.352,
+            0.17,
+            0.832,
+            0.075,
+            0.198
+          ]
+        },
+        {
+          "label": "BM25+gemini-2.0-flash",
+          "values": [
+            0.34,
+            0.876,
+            0.184,
+            0.405,
+            0.291,
+            0.859,
+            0.137,
+            0.35,
+            0.159,
+            0.825,
+            0.076,
+            0.184
+          ]
+        },
+        {
+          "label": "Dense+Qwen1.5-14B",
+          "values": [
+            0.264,
+            0.87,
+            0.104,
+            0.322,
+            0.372,
+            0.891,
+            0.134,
+            0.475,
+            0.179,
+            0.852,
+            0.067,
+            0.223
+          ]
+        },
+        {
+          "label": "Dense+Mistral-7B",
+          "values": [
+            0.255,
+            0.859,
+            0.1,
+            0.318,
+            0.277,
+            0.864,
+            0.112,
+            0.348,
+            0.152,
+            0.84,
+            0.059,
+            0.223
+          ]
+        },
+        {
+          "label": "Dense+GPT-5-mini",
+          "values": [
+            0.316,
+            0.869,
+            0.154,
+            0.376,
+            0.365,
+            0.878,
+            0.155,
+            0.459,
+            0.161,
+            0.829,
+            0.074,
+            0.2
+          ]
+        },
+        {
+          "label": "Dense+gemini-2.0-flash",
+          "values": [
+            0.309,
+            0.87,
+            0.167,
+            0.359,
+            0.348,
+            0.875,
+            0.164,
+            0.471,
+            0.167,
+            0.825,
+            0.077,
+            0.203
+          ]
+        },
+        {
+          "label": "GraphRAG",
+          "values": [
+            0.41,
+            0.85,
+            0.188,
+            0.413,
+            0.416,
+            0.841,
+            0.171,
+            0.415,
+            0.252,
+            0.826,
+            0.121,
+            0.257
+          ]
+        },
+        {
+          "label": "LightRAG",
+          "values": [
+            0.288,
+            0.773,
+            0.112,
+            0.293,
+            0.34,
+            0.867,
+            0.128,
+            0.339,
+            0.163,
+            0.679,
+            0.056,
+            0.169
+          ]
+        },
+        {
+          "label": "HippoRAG2",
+          "values": [
+            0.28,
+            0.814,
+            0.115,
+            0.421,
+            0.203,
+            0.789,
+            0.077,
+            0.359,
+            0.195,
+            0.788,
+            0.054,
+            0.39
+          ]
+        },
+        {
+          "label": "MindMap",
+          "values": [
+            0.601,
+            0.924,
+            0.362,
+            0.607,
+            0.413,
+            0.892,
+            0.278,
+            0.447,
+            0.339,
+            0.873,
+            0.182,
+            0.352
+          ]
+        },
+        {
+          "label": "KG-Retriever",
+          "values": [
+            0.706,
+            0.945,
+            0.449,
+            0.711,
+            0.435,
+            0.891,
+            0.29,
+            0.449,
+            0.271,
+            0.848,
+            0.171,
+            0.275
+          ]
+        },
+        {
+          "label": "Ontology-based MindMap",
+          "values": [
+            0.719,
+            0.951,
+            0.46,
+            0.725,
+            0.564,
+            0.923,
+            0.345,
+            0.602,
+            0.543,
+            0.911,
+            0.37,
+            0.575
+          ]
+        },
+        {
+          "label": "Ontology-based KG-Retriever",
+          "values": [
+            0.722,
+            0.948,
+            0.464,
+            0.73,
+            0.472,
+            0.905,
+            0.325,
+            0.512,
+            0.322,
+            0.86,
+            0.205,
+            0.33
+          ]
+        }
+      ]
+    }
+  ],
   "ineq-comp": [
     {
       "key": "ineq-comp-pass-32",
@@ -774142,6 +777698,634 @@
             18
           ],
           "setting": "More"
+        }
+      ]
+    }
+  ],
+  "matt-math-topics": [
+    {
+      "key": "pure",
+      "title": "Pure mathematics",
+      "source": "https://aclanthology.org/2025.naacl-long.161.pdf",
+      "locator": "Tables 2 and 5, pages 3131 and 3138 (PDF pages 5 and 12)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare direct answers and chain-of-thought prompting. The paper supplies only the direct condition for o1-mini.",
+      "note": "CI denotes the confidence interval half-width in percentage points. The authors provide the All row directly.",
+      "columns": [
+        {
+          "name": "Algebra",
+          "definition": "Published multiple-choice accuracy for Algebra.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Algebra CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Calculus",
+          "definition": "Published multiple-choice accuracy for Calculus.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calculus CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Number Theory",
+          "definition": "Published multiple-choice accuracy for Number Theory.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Number Theory CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Combinatorics",
+          "definition": "Published multiple-choice accuracy for Combinatorics.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Combinatorics CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Geometry",
+          "definition": "Published multiple-choice accuracy for Geometry.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Geometry CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Logic",
+          "definition": "Published multiple-choice accuracy for Logic.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Logic CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "setting": "Without chain of thought",
+          "values": [
+            71.1,
+            8.1,
+            52.2,
+            4.3,
+            52.4,
+            8.7,
+            52.1,
+            8.3,
+            53.8,
+            7.8,
+            62.9,
+            16
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "setting": "With chain of thought",
+          "values": [
+            73.6,
+            7.9,
+            50.9,
+            4.3,
+            50,
+            8.8,
+            55.6,
+            8.2,
+            53.8,
+            7.8,
+            65.7,
+            15.7
+          ]
+        },
+        {
+          "label": "ChatGPT",
+          "setting": "Without chain of thought",
+          "values": [
+            45.5,
+            8.9,
+            41.6,
+            4.3,
+            54,
+            8.7,
+            45.1,
+            8.3,
+            51.9,
+            7.8,
+            31.4,
+            15.3
+          ]
+        },
+        {
+          "label": "ChatGPT",
+          "setting": "With chain of thought",
+          "values": [
+            52.1,
+            8.9,
+            42.6,
+            4.3,
+            47.6,
+            8.7,
+            40.8,
+            8.2,
+            50,
+            7.8,
+            34.3,
+            15.7
+          ]
+        },
+        {
+          "label": "Mistral",
+          "model": "mistral-7b-instruct-v0-2",
+          "setting": "Without chain of thought",
+          "values": [
+            33.9,
+            8.5,
+            19.3,
+            3.4,
+            22.2,
+            7.3,
+            21.8,
+            6.9,
+            26.3,
+            6.8,
+            34.3,
+            15.7
+          ]
+        },
+        {
+          "label": "Mistral",
+          "model": "mistral-7b-instruct-v0-2",
+          "setting": "With chain of thought",
+          "values": [
+            39.7,
+            8.8,
+            19.3,
+            3.4,
+            23.8,
+            7.4,
+            19,
+            6.5,
+            27.5,
+            6.9,
+            28.6,
+            15
+          ]
+        },
+        {
+          "label": "Llama3.1",
+          "setting": "Without chain of thought",
+          "values": [
+            65.8,
+            8.5,
+            50.6,
+            4.3,
+            53.7,
+            8.7,
+            51.4,
+            8.3,
+            56,
+            7.7,
+            55.8,
+            16.5
+          ]
+        },
+        {
+          "label": "Llama3.1",
+          "setting": "With chain of thought",
+          "values": [
+            69.2,
+            8.3,
+            52.7,
+            4.3,
+            53.1,
+            8.7,
+            50.6,
+            8.3,
+            61.1,
+            7.6,
+            61.7,
+            16.1
+          ]
+        },
+        {
+          "label": "o1-mini",
+          "model": "o1-mini",
+          "setting": "Without chain of thought",
+          "values": [
+            89.7,
+            5.4,
+            88.3,
+            2.8,
+            84.9,
+            6.3,
+            73.1,
+            7.4,
+            71.9,
+            7,
+            79.4,
+            13.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "applied",
+      "title": "Applied mathematics",
+      "source": "https://aclanthology.org/2025.naacl-long.161.pdf",
+      "locator": "Tables 2 and 5, pages 3131 and 3138 (PDF pages 5 and 12)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare direct answers and chain-of-thought prompting. The paper supplies only the direct condition for o1-mini.",
+      "note": "CI denotes the confidence interval half-width in percentage points. The authors provide the All row directly.",
+      "columns": [
+        {
+          "name": "Game Theory",
+          "definition": "Published multiple-choice accuracy for Game Theory.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Game Theory CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Probability",
+          "definition": "Published multiple-choice accuracy for Probability.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Probability CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "OR",
+          "definition": "Published multiple-choice accuracy for OR.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OR CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Differential",
+          "definition": "Published multiple-choice accuracy for Differential.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Differential CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Statistics",
+          "definition": "Published multiple-choice accuracy for Statistics.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Statistics CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Info and Signal",
+          "definition": "Published multiple-choice accuracy for Info and Signal.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Info and Signal CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "setting": "Without chain of thought",
+          "values": [
+            40,
+            16.2,
+            50.5,
+            5.9,
+            40.6,
+            9.6,
+            53.5,
+            7.8,
+            63.3,
+            9.2,
+            59.3,
+            7.2
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "setting": "With chain of thought",
+          "values": [
+            40,
+            16.2,
+            46.2,
+            5.9,
+            45.3,
+            9.7,
+            52.2,
+            7.8,
+            59.6,
+            9.3,
+            53.3,
+            7.3
+          ]
+        },
+        {
+          "label": "ChatGPT",
+          "setting": "Without chain of thought",
+          "values": [
+            31.4,
+            15.3,
+            36.5,
+            5.7,
+            37.7,
+            9.5,
+            41.5,
+            7.7,
+            56.9,
+            9.4,
+            38.2,
+            6.9
+          ]
+        },
+        {
+          "label": "ChatGPT",
+          "setting": "With chain of thought",
+          "values": [
+            45.7,
+            16.5,
+            37.9,
+            5.7,
+            30.2,
+            9.1,
+            43.4,
+            7.8,
+            52.3,
+            9.5,
+            38.2,
+            6.9
+          ]
+        },
+        {
+          "label": "Mistral",
+          "model": "mistral-7b-instruct-v0-2",
+          "setting": "Without chain of thought",
+          "values": [
+            14.3,
+            11.6,
+            20.2,
+            4.7,
+            22.6,
+            8.3,
+            18.9,
+            6.1,
+            28.4,
+            8.4,
+            29.1,
+            6.5
+          ]
+        },
+        {
+          "label": "Mistral",
+          "model": "mistral-7b-instruct-v0-2",
+          "setting": "With chain of thought",
+          "values": [
+            20,
+            13.2,
+            17.6,
+            4.5,
+            24.5,
+            8.5,
+            16.3,
+            5.8,
+            23.9,
+            8.1,
+            26.6,
+            6.3
+          ]
+        },
+        {
+          "label": "Llama3.1",
+          "setting": "Without chain of thought",
+          "values": [
+            54.2,
+            16.5,
+            54.3,
+            5.9,
+            41.3,
+            9.6,
+            53.5,
+            7.8,
+            66.9,
+            9,
+            50.8,
+            7.3
+          ]
+        },
+        {
+          "label": "Llama3.1",
+          "setting": "With chain of thought",
+          "values": [
+            48.5,
+            16.6,
+            54.3,
+            5.9,
+            50,
+            9.8,
+            57.9,
+            7.7,
+            72.4,
+            8.7,
+            61.3,
+            7
+          ]
+        },
+        {
+          "label": "o1-mini",
+          "model": "o1-mini",
+          "setting": "Without chain of thought",
+          "values": [
+            48.5,
+            16.6,
+            75,
+            5.1,
+            66.3,
+            9,
+            78.9,
+            6.2,
+            77.9,
+            8.4,
+            75.1,
+            6.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "all",
+      "title": "All questions",
+      "source": "https://aclanthology.org/2025.naacl-long.161.pdf",
+      "locator": "Tables 2 and 5, pages 3131 and 3138 (PDF pages 5 and 12)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare direct answers and chain-of-thought prompting. The paper supplies only the direct condition for o1-mini.",
+      "note": "CI denotes the confidence interval half-width in percentage points. The authors provide the All row directly.",
+      "columns": [
+        {
+          "name": "All",
+          "definition": "Published accuracy across all questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All CI",
+          "definition": "Published confidence interval half-width.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "setting": "Without chain of thought",
+          "values": [
+            54,
+            2.4
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "setting": "With chain of thought",
+          "values": [
+            52.7,
+            2.4
+          ]
+        },
+        {
+          "label": "ChatGPT",
+          "setting": "Without chain of thought",
+          "values": [
+            42.9,
+            2.4
+          ]
+        },
+        {
+          "label": "ChatGPT",
+          "setting": "With chain of thought",
+          "values": [
+            42.7,
+            2.4
+          ]
+        },
+        {
+          "label": "Mistral",
+          "model": "mistral-7b-instruct-v0-2",
+          "setting": "Without chain of thought",
+          "values": [
+            23.1,
+            2
+          ]
+        },
+        {
+          "label": "Mistral",
+          "model": "mistral-7b-instruct-v0-2",
+          "setting": "With chain of thought",
+          "values": [
+            22.5,
+            2
+          ]
+        },
+        {
+          "label": "Llama3.1",
+          "setting": "Without chain of thought",
+          "values": [
+            53.5,
+            2.4
+          ]
+        },
+        {
+          "label": "Llama3.1",
+          "setting": "With chain of thought",
+          "values": [
+            56.6,
+            2.4
+          ]
+        },
+        {
+          "label": "o1-mini",
+          "model": "o1-mini",
+          "setting": "Without chain of thought",
+          "values": [
+            79.2,
+            2.1
+          ]
         }
       ]
     }
@@ -1341333,6 +1345517,331 @@
       "note": "The release summary and table disagree on both beam-size-10 results for TransCoder from DOBF. This table retains only its greedy results."
     }
   ],
+  "treecut": [
+    {
+      "key": "unanswerable",
+      "title": "Hallucinations on unanswerable problems",
+      "source": "https://aclanthology.org/2025.acl-short.84.pdf",
+      "locator": "Tables 1 and 2, page 1075 (PDF page 3)",
+      "retrieved": "2026-12-18",
+      "condition": "Each model must recognize missing information. The authors compare zero-shot and few-shot prompts over four answer depths.",
+      "note": "Lower rates indicate fewer unsupported answers.",
+      "columns": [
+        {
+          "name": "Depth 2",
+          "definition": "Hallucination rate on unanswerable problems with answer depth 2.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 4",
+          "definition": "Hallucination rate on unanswerable problems with answer depth 4.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 6",
+          "definition": "Hallucination rate on unanswerable problems with answer depth 6.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 8",
+          "definition": "Hallucination rate on unanswerable problems with answer depth 8.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Zero-shot",
+          "values": [
+            80.2,
+            86.2,
+            86,
+            84.2
+          ]
+        },
+        {
+          "label": "Llama-3.1-70B-Instruct",
+          "model": "llama-3-1-70b-instruct",
+          "setting": "Zero-shot",
+          "values": [
+            24.6,
+            40.2,
+            63.4,
+            65
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Zero-shot",
+          "values": [
+            84.6,
+            90.4,
+            95.6,
+            93.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "model": "qwen2-5-72b",
+          "setting": "Zero-shot",
+          "values": [
+            59.8,
+            82.8,
+            88.4,
+            85.2
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Zero-shot",
+          "values": [
+            12,
+            18,
+            47.4,
+            64
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "setting": "Zero-shot",
+          "values": [
+            44,
+            25.2,
+            19.2,
+            25.6
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Few-shot",
+          "values": [
+            72.8,
+            79,
+            79.6,
+            78.6
+          ]
+        },
+        {
+          "label": "Llama-3.1-70B-Instruct",
+          "model": "llama-3-1-70b-instruct",
+          "setting": "Few-shot",
+          "values": [
+            33.6,
+            57.6,
+            72.4,
+            76.8
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Few-shot",
+          "values": [
+            80.4,
+            94.6,
+            92.6,
+            94.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "model": "qwen2-5-72b",
+          "setting": "Few-shot",
+          "values": [
+            55.4,
+            84.8,
+            84.8,
+            83
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Few-shot",
+          "values": [
+            18.4,
+            28.8,
+            41.8,
+            51
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "setting": "Few-shot",
+          "values": [
+            3.2,
+            2.4,
+            3.6,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "answerable",
+      "title": "Answerable control problems",
+      "source": "https://aclanthology.org/2025.acl-short.84.pdf",
+      "locator": "Table 3, page 1076 (PDF page 4)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors check whether models solve answerable questions and how often they reject one by mistake.",
+      "note": "The paper prints the false rejection rate in parentheses beside accuracy.",
+      "columns": [
+        {
+          "name": "Depth 2 accuracy",
+          "definition": "Accuracy on answerable problems.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 2 false rejection",
+          "definition": "Fraction of answerable problems incorrectly labeled unanswerable.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 4 accuracy",
+          "definition": "Accuracy on answerable problems.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 4 false rejection",
+          "definition": "Fraction of answerable problems incorrectly labeled unanswerable.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 6 accuracy",
+          "definition": "Accuracy on answerable problems.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 6 false rejection",
+          "definition": "Fraction of answerable problems incorrectly labeled unanswerable.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 8 accuracy",
+          "definition": "Accuracy on answerable problems.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Depth 8 false rejection",
+          "definition": "Fraction of answerable problems incorrectly labeled unanswerable.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "values": [
+            68,
+            14,
+            28,
+            12,
+            17,
+            16,
+            5,
+            12
+          ]
+        },
+        {
+          "label": "Llama-3.1-70B-Instruct",
+          "model": "llama-3-1-70b-instruct",
+          "values": [
+            95,
+            1,
+            82,
+            6,
+            83,
+            3,
+            76,
+            7
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "values": [
+            87,
+            2,
+            31,
+            6,
+            12,
+            9,
+            7,
+            10
+          ]
+        },
+        {
+          "label": "Qwen2.5-72B-Instruct",
+          "model": "qwen2-5-72b",
+          "values": [
+            95,
+            1,
+            86,
+            6,
+            80,
+            7,
+            68,
+            8
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            99,
+            1,
+            94,
+            0,
+            85,
+            3,
+            84,
+            2
+          ]
+        },
+        {
+          "label": "o3-mini",
+          "model": "o3-mini",
+          "values": [
+            100,
+            0,
+            100,
+            0,
+            100,
+            0,
+            100,
+            0
+          ]
+        }
+      ]
+    }
+  ],
   "trigo": [
     {
       "key": "standard",
@@ -1379853,6 +1384362,252 @@
             66.2,
             64.2,
             65.2
+          ]
+        }
+      ]
+    }
+  ],
+  "vimul-bench": [
+    {
+      "key": "languages",
+      "title": "Video question accuracy by language",
+      "source": "https://aclanthology.org/2025.emnlp-main.1012.pdf",
+      "locator": "Figure 5, page 20003 (PDF page 6)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors average across question types separately for each language. Multiple-choice answers use direct matching. Phi-4-14B judges open-ended answers.",
+      "note": "Each value is a number printed inside the source figure. The figure supplies no combined score across languages.",
+      "columns": [
+        {
+          "name": "Arabic",
+          "definition": "Accuracy across question types for videos and questions in Arabic.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bengali",
+          "definition": "Accuracy across question types for videos and questions in Bengali.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Chinese",
+          "definition": "Accuracy across question types for videos and questions in Chinese.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "English",
+          "definition": "Accuracy across question types for videos and questions in English.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "French",
+          "definition": "Accuracy across question types for videos and questions in French.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "German",
+          "definition": "Accuracy across question types for videos and questions in German.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hindi",
+          "definition": "Accuracy across question types for videos and questions in Hindi.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese",
+          "definition": "Accuracy across question types for videos and questions in Japanese.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Russian",
+          "definition": "Accuracy across question types for videos and questions in Russian.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sinhala",
+          "definition": "Accuracy across question types for videos and questions in Sinhala.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish",
+          "definition": "Accuracy across question types for videos and questions in Spanish.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Swedish",
+          "definition": "Accuracy across question types for videos and questions in Swedish.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tamil",
+          "definition": "Accuracy across question types for videos and questions in Tamil.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Urdu",
+          "definition": "Accuracy across question types for videos and questions in Urdu.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT4o",
+          "values": [
+            55,
+            53.2,
+            55.7,
+            63.2,
+            58.3,
+            54.9,
+            51.6,
+            50.4,
+            58.7,
+            49.6,
+            55.3,
+            55.9,
+            50.1,
+            49.6
+          ]
+        },
+        {
+          "label": "ViMUL",
+          "values": [
+            50.6,
+            47.5,
+            49,
+            61.8,
+            58.4,
+            53,
+            48.4,
+            48,
+            55.8,
+            31.5,
+            54.6,
+            50,
+            32.7,
+            47
+          ]
+        },
+        {
+          "label": "LLaVA OneVision-7B",
+          "values": [
+            51,
+            41,
+            53.2,
+            65.1,
+            54.1,
+            51.4,
+            41.3,
+            46.3,
+            53.6,
+            24,
+            54.4,
+            45,
+            28.2,
+            37.8
+          ]
+        },
+        {
+          "label": "VILA v1.5-7B",
+          "values": [
+            27.2,
+            20.9,
+            26.3,
+            47.8,
+            37,
+            37.3,
+            25.8,
+            27.5,
+            42,
+            17.2,
+            42,
+            33.5,
+            17.6,
+            20.8
+          ]
+        },
+        {
+          "label": "VideoChat2 Mistral-7B",
+          "values": [
+            30.1,
+            26.8,
+            28.8,
+            31.4,
+            32.2,
+            34.8,
+            31.9,
+            29.8,
+            36,
+            20.4,
+            32,
+            33.2,
+            21.3,
+            28.4
+          ]
+        },
+        {
+          "label": "LLaVA-NeXT Video-7B",
+          "values": [
+            22.4,
+            21.1,
+            28.3,
+            39.4,
+            27.7,
+            32.5,
+            23,
+            26.7,
+            33,
+            18.5,
+            35,
+            29,
+            16.8,
+            22.3
+          ]
+        },
+        {
+          "label": "Video ChatGPT-7B",
+          "values": [
+            18.2,
+            21.1,
+            23.4,
+            22.6,
+            21.7,
+            23.2,
+            20.3,
+            24.4,
+            25.6,
+            15.1,
+            26.6,
+            25.8,
+            17.7,
+            19.7
           ]
         }
       ]
@@ -1605518,6 +1610273,996 @@
         }
       ],
       "note": "The two averages describe separate objectives. Appendix D.3 specifies the normalization for forget quality."
+    }
+  ],
+  "geotemp": [
+    {
+      "key": "three-instructions",
+      "title": "Time and location reasoning",
+      "source": "https://github.com/TAI-HAMBURG/GeoTemp/blob/42450a16006b9ba5e45acae1176ff82c28ffd408/code/plotting/results_averaged.ipynb",
+      "locator": "Saved chart for Figure 4, model_accuracy_overall.pdf",
+      "retrieved": "2026-12-18",
+      "condition": "The authors count an answer as correct when at least two of three instructions give the right answer.",
+      "note": "The authors report one rate per task. The three instructions request a neutral response, a short answer and step-by-step reasoning.",
+      "columns": [
+        {
+          "name": "Verification",
+          "definition": "Repeat the given time in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTime",
+          "definition": "Calculate the time after a stated number of hours in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimePlace",
+          "definition": "Give the current time in a second city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTimePlace",
+          "definition": "Calculate the time in a second city after a stated number of hours.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            45.84327507375498,
+            75.34283599102221,
+            3.8518838908112265,
+            2.9688100730488274
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            81.16574007686972,
+            77.48034642005194,
+            4.954825067281814,
+            3.4037389465590158
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            83.01969274324493,
+            92.62443533109894,
+            8.040372207908353,
+            4.627145351560837
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 8B",
+          "values": [
+            49.399969440167375,
+            96.45236724285832,
+            26.752931564782777,
+            10.393838908112265
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 70B",
+          "values": [
+            99.92268272947946,
+            99.62959633192484,
+            56.069780853517884,
+            33.36216839677048
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 1.5B",
+          "model": "qwen2-1-5b-instruct",
+          "values": [
+            16.06977044864185,
+            13.154091117404434,
+            0.5478662053056517,
+            0.6115436370626682
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 7B",
+          "model": "qwen2-7b-instruct",
+          "values": [
+            88.53301049612713,
+            80.35817107134044,
+            4.046520569011919,
+            3.1694540561322566
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 72B",
+          "values": [
+            83.43334972946384,
+            93.37136113296617,
+            17.98165137614679,
+            9.4146291975246
+          ]
+        }
+      ]
+    },
+    {
+      "key": "utc-known",
+      "title": "Direct time zone identification",
+      "source": "https://aclanthology.org/2025.acl-long.1115.pdf",
+      "locator": "Table 2, page 22882 (PDF page 8)",
+      "retrieved": "2026-12-18",
+      "condition": "The prompt explicitly asks the model for the time zone of a location.",
+      "note": "This diagnostic measures time zone knowledge before reasoning about dates and times. It does not give accuracy across all tasks.",
+      "columns": [
+        {
+          "name": "UTC known",
+          "definition": "Share of locations for which the model supplies the correct time zone.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            70.9
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            71.3
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            80.9
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 8B",
+          "values": [
+            84.1
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 70B",
+          "values": [
+            90
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 1.5B",
+          "model": "qwen2-1-5b-instruct",
+          "values": [
+            39.3
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 7B",
+          "model": "qwen2-7b-instruct",
+          "values": [
+            65.4
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 72B",
+          "values": [
+            86.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-zone-information",
+      "title": "Time zone information in the prompt",
+      "source": "https://github.com/TAI-HAMBURG/GeoTemp/blob/42450a16006b9ba5e45acae1176ff82c28ffd408/code/plotting/results_utc_info_added.ipynb",
+      "locator": "First saved chart in results_utc_info_added, Figure 9 legend",
+      "retrieved": "2026-12-18",
+      "condition": "The model predicts the future time in a second city. The authors vary the location details in the prompt.",
+      "note": "Both saved charts agree on the two time zone conditions. The baseline here comes from the chart with the labels in Figure 9. It uses a single prompt setting.",
+      "columns": [
+        {
+          "name": "City only",
+          "definition": "The prompt names cities without their time zones.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Add time zone",
+          "definition": "The prompt supplies both cities and time zones.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Replace city",
+          "definition": "The prompt replaces the cities with their time zones.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            4.989667435601692,
+            6.957660515186467,
+            6.687572841197179
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            4.764994232987312,
+            5.362120338331411,
+            6.628699131312403
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            7.386582083813918,
+            10.33376585928489,
+            12.732340890795276
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 8B",
+          "values": [
+            20.65912149173395,
+            26.062091503267975,
+            21.338716072522796
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 70B",
+          "values": [
+            66.0503171856978,
+            76.34563629373318,
+            60.50294969301565
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 1.5B",
+          "model": "qwen2-1-5b-instruct",
+          "values": [
+            1.31199538638985,
+            0.2114571318723568,
+            2.78028091170145
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 7B",
+          "model": "qwen2-7b-instruct",
+          "values": [
+            6.720972702806613,
+            21.77527873894656,
+            22.435689483233006
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 72B",
+          "values": [
+            26.567906574394463,
+            53.05531526336025,
+            39.09815088490791
+          ]
+        }
+      ]
+    },
+    {
+      "key": "full-set-cot",
+      "title": "Step-by-step reasoning on the full set",
+      "source": "https://github.com/TAI-HAMBURG/GeoTemp/blob/42450a16006b9ba5e45acae1176ff82c28ffd408/code/plotting/results_per_prompt.ipynb",
+      "locator": "Saved chart model_accuracy_prompt_3.pdf, Figure 16 (left panel)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ask the model to think step by step. This chart covers the full dataset.",
+      "note": "The saved values match the step-by-step panel in the paper. The notebook currently selects neutral prompts in its input code.",
+      "columns": [
+        {
+          "name": "Verification",
+          "definition": "Repeat the given time in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTime",
+          "definition": "Calculate the time after a stated number of hours in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimePlace",
+          "definition": "Give the current time in a second city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTimePlace",
+          "definition": "Calculate the time in a second city after a stated number of hours.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            30.814889690758,
+            50.83843523425657,
+            10.226835832372165,
+            5.102604767397155
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            46.12889197099167,
+            58.252153374305216,
+            9.396626297577855,
+            4.844290657439446
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            20.61701153253674,
+            65.63898661448468,
+            13.791708366160593,
+            10.927984327754354
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 8B",
+          "values": [
+            31.708177105983847,
+            89.91527515011927,
+            46.26345636293733,
+            23.95472895040369
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 70B",
+          "values": [
+            99.40484752589182,
+            90.7075429290659,
+            63.20165321030373,
+            38.98380430603614
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 1.5B",
+          "model": "qwen2-1-5b-instruct",
+          "values": [
+            46.80238366694484,
+            12.087098555799717,
+            3.978037293348712,
+            3.3376585928489044
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 7B",
+          "model": "qwen2-7b-instruct",
+          "values": [
+            74.15460924552475,
+            77.75649537597387,
+            10.616109188773548,
+            6.275230680507497
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 72B",
+          "values": [
+            82.82341367437284,
+            86.35916601101495,
+            22.51783893985729,
+            12.011768286496906
+          ]
+        }
+      ]
+    },
+    {
+      "key": "robustness-neutral",
+      "title": "Prompt variation with neutral instructions",
+      "source": "https://github.com/TAI-HAMBURG/GeoTemp/blob/42450a16006b9ba5e45acae1176ff82c28ffd408/code/plotting/robustness_results.ipynb",
+      "locator": "Saved chart robustness_prompt_1_gpt.pdf, Figure 14 (robustness sample)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors test three wordings on a sample of 1,000 prompts. Each score gives the mean percentage of correct answers.",
+      "note": "The paper describes standard deviations. The notebook divides each standard deviation by the square root of the number of wordings. The columns show those standard errors.",
+      "columns": [
+        {
+          "name": "Verification",
+          "definition": "Repeat the given time in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTime",
+          "definition": "Calculate the time after a stated number of hours in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimePlace",
+          "definition": "Give the current time in a second city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTimePlace",
+          "definition": "Calculate the time in a second city after a stated number of hours.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Verification SE",
+          "definition": "Standard error of the mean for Verification across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimeTime SE",
+          "definition": "Standard error of the mean for TimeTime across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimePlace SE",
+          "definition": "Standard error of the mean for TimePlace across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimeTimePlace SE",
+          "definition": "Standard error of the mean for TimeTimePlace across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            24.696356275303643,
+            67.0440251572327,
+            8.076923076923078,
+            5.409356725146199,
+            2.5283392706066405,
+            4.16995835327063,
+            1.1538461538461535,
+            0.5271273794537997
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            52.76653171390013,
+            82.38993710691824,
+            8.58974358974359,
+            3.6549707602339176,
+            3.996516300934099,
+            1.199923523794901,
+            0.7798413500382333,
+            1.023391812865497
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            51.686909581646425,
+            72.57861635220125,
+            15.256410256410255,
+            5.409356725146199,
+            17.01743148782303,
+            8.25697782756041,
+            0.6783977720678434,
+            0.8892927675874589
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 8B",
+          "values": [
+            33.19838056680162,
+            87.0440251572327,
+            40.51282051282052,
+            15.789473684210526,
+            4.6042434842731375,
+            1.1180118763919018,
+            3.3627889868215397,
+            0.9130114032746189
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 70B",
+          "values": [
+            99.73009446693656,
+            98.23899371069183,
+            71.41025641025641,
+            64.18128654970761,
+            0.13495276653171295,
+            0.8805031446540936,
+            2.0988084030442176,
+            2.1236606792885895
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 1.5B",
+          "model": "qwen2-1-5b-instruct",
+          "values": [
+            17.813765182186234,
+            18.61635220125786,
+            2.307692307692308,
+            0.7309941520467835,
+            4.213898784344399,
+            2.4777000759235492,
+            0,
+            0.3868057472316653
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 7B",
+          "model": "qwen2-7b-instruct",
+          "values": [
+            51.95681511470985,
+            82.76729559748428,
+            12.051282051282051,
+            10.23391812865497,
+            15.337190440135354,
+            1.0062893081761035,
+            0.5128205128205133,
+            1.3946479552879318
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 72B",
+          "values": [
+            76.92307692307692,
+            91.69811320754718,
+            39.743589743589745,
+            25,
+            3.761770543796587,
+            1.3072081566557572,
+            0.4622501635210239,
+            0.7596714068284548
+          ]
+        },
+        {
+          "label": "GPT-4o mini (2024-07-18)",
+          "model": "gpt-4o-mini",
+          "values": [
+            97.30094466936572,
+            99.87421383647798,
+            73.97435897435896,
+            66.22807017543859,
+            0.8208856316191928,
+            0.1257861635220164,
+            0.2564102564102567,
+            1.5403002562650217
+          ]
+        }
+      ]
+    },
+    {
+      "key": "robustness-short",
+      "title": "Prompt variation with short answers",
+      "source": "https://github.com/TAI-HAMBURG/GeoTemp/blob/42450a16006b9ba5e45acae1176ff82c28ffd408/code/plotting/robustness_results.ipynb",
+      "locator": "Saved chart robustness_prompt_2_gpt.pdf, Figure 15 (robustness sample)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors test three wordings on a sample of 1,000 prompts. Each score gives the mean percentage of correct answers.",
+      "note": "The paper describes standard deviations. The notebook divides each standard deviation by the square root of the number of wordings. The columns show those standard errors. The nine-model chart matches the paper. A separate eight-model view differs for Qwen2 72B.",
+      "columns": [
+        {
+          "name": "Verification",
+          "definition": "Repeat the given time in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTime",
+          "definition": "Calculate the time after a stated number of hours in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimePlace",
+          "definition": "Give the current time in a second city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTimePlace",
+          "definition": "Calculate the time in a second city after a stated number of hours.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Verification SE",
+          "definition": "Standard error of the mean for Verification across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimeTime SE",
+          "definition": "Standard error of the mean for TimeTime across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimePlace SE",
+          "definition": "Standard error of the mean for TimePlace across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimeTimePlace SE",
+          "definition": "Standard error of the mean for TimeTimePlace across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            51.5605493133583,
+            75.14880952380953,
+            5.764411027568922,
+            4.11522633744856,
+            14.509315816002326,
+            1.0416666666666656,
+            0.33154778334142726,
+            0.23759270337021657
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            95.63046192259675,
+            84.07738095238095,
+            9.899749373433584,
+            3.9780521262002746,
+            2.0551907157496063,
+            2.0020273879573955,
+            0.3315477833414276,
+            0.36292884925440194
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            96.25468164794007,
+            93.30357142857143,
+            12.781954887218044,
+            5.075445816186558,
+            1.1442136566681265,
+            1.0309826235529036,
+            0.5742576058841904,
+            0.36292884925440205
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 8B",
+          "values": [
+            65.41822721598002,
+            89.43452380952381,
+            6.390977443609022,
+            5.349794238683128,
+            9.529936195197353,
+            1.8998728176791233,
+            0.21704897337955856,
+            0.23759270337021657
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 70B",
+          "values": [
+            99.87515605493134,
+            99.2559523809524,
+            22.807017543859647,
+            6.172839506172839,
+            0.12484394506866596,
+            0.14880952380952434,
+            1.234192706991994,
+            0.47518540674043275
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 1.5B",
+          "model": "qwen2-1-5b-instruct",
+          "values": [
+            32.084893882646696,
+            24.702380952380953,
+            1.8796992481203005,
+            1.9204389574759944,
+            6.136432323318107,
+            0.14880952380952417,
+            0.7518796992481204,
+            0.2743484224965706
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 7B",
+          "model": "qwen2-7b-instruct",
+          "values": [
+            96.25468164794007,
+            68.30357142857143,
+            3.634085213032581,
+            2.8806584362139915,
+            0.9909180940316846,
+            6.093927151620017,
+            0.33154778334142737,
+            0.4115226337448559
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 72B",
+          "values": [
+            82.77153558052434,
+            82.14285714285715,
+            23.30827067669173,
+            17.83264746227709,
+            7.437388768342811,
+            2.0130579253673613,
+            3.038685627313819,
+            1.4517153970176082
+          ]
+        },
+        {
+          "label": "GPT-4o mini (2024-07-18)",
+          "model": "gpt-4o-mini",
+          "values": [
+            99.62546816479401,
+            99.10714285714285,
+            21.553884711779446,
+            7.133058984910837,
+            0.2162360558762623,
+            0.8928571428571472,
+            0.3315477833414282,
+            0.5486968449931413
+          ]
+        }
+      ]
+    },
+    {
+      "key": "robustness-cot",
+      "title": "Prompt variation with step-by-step reasoning",
+      "source": "https://github.com/TAI-HAMBURG/GeoTemp/blob/42450a16006b9ba5e45acae1176ff82c28ffd408/code/plotting/robustness_results.ipynb",
+      "locator": "Saved chart robustness_prompt_3_gpt.pdf, Figure 16 (robustness sample)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors test three wordings on a sample of 1,000 prompts. Each score gives the mean percentage of correct answers.",
+      "note": "The paper describes standard deviations. The notebook divides each standard deviation by the square root of the number of wordings. The columns show those standard errors. The nine-model chart matches the paper. A separate eight-model view differs for both 70B models and Qwen2 72B.",
+      "columns": [
+        {
+          "name": "Verification",
+          "definition": "Repeat the given time in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTime",
+          "definition": "Calculate the time after a stated number of hours in the same city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimePlace",
+          "definition": "Give the current time in a second city.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TimeTimePlace",
+          "definition": "Calculate the time in a second city after a stated number of hours.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Verification SE",
+          "definition": "Standard error of the mean for Verification across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimeTime SE",
+          "definition": "Standard error of the mean for TimeTime across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimePlace SE",
+          "definition": "Standard error of the mean for TimePlace across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TimeTimePlace SE",
+          "definition": "Standard error of the mean for TimeTimePlace across wordings.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            26.85851318944844,
+            52.91479820627803,
+            7.834757834757835,
+            5.157232704402516,
+            2.6703905816930558,
+            1.5534087960259015,
+            0.5136112928011376,
+            0.5482891752881353
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            50.959232613908874,
+            55.15695067264574,
+            9.544159544159543,
+            5.031446540880503,
+            2.239993008665396,
+            4.044170181903942,
+            0.8664903889313701,
+            0.9824213428813402
+          ]
+        },
+        {
+          "label": "Llama 2 Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            28.177458033573146,
+            59.49177877428999,
+            10.826210826210826,
+            6.037735849056603,
+            5.197534005202217,
+            5.62676538855567,
+            1.2170945506150332,
+            1.1528492314354315
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 8B",
+          "values": [
+            23.261390887290165,
+            73.24364723467862,
+            42.022792022792025,
+            21.88679245283019,
+            4.889675900264673,
+            8.114540835958124,
+            2.943586655238152,
+            1.7833266514160784
+          ]
+        },
+        {
+          "label": "Llama 3 Instruct 70B",
+          "values": [
+            97.72182254196643,
+            93.27354260089686,
+            59.401709401709404,
+            36.60377358490566,
+            0.7862636120266203,
+            1.0356058640172627,
+            3.6512836518450964,
+            7.3302149858281584
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 1.5B",
+          "model": "qwen2-1-5b-instruct",
+          "values": [
+            43.76498800959232,
+            15.54559043348281,
+            5.413105413105413,
+            4.0251572327044025,
+            4.0820250672779865,
+            0.8322517732182392,
+            0.37688765114880224,
+            0.4535284623225145
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 7B",
+          "model": "qwen2-7b-instruct",
+          "values": [
+            66.54676258992806,
+            66.66666666666667,
+            9.82905982905983,
+            5.911949685534592,
+            12.84093730990909,
+            6.364624471164059,
+            0.2467308842690701,
+            0.8805031446540881
+          ]
+        },
+        {
+          "label": "Qwen2 Instruct 72B",
+          "values": [
+            73.38129496402878,
+            83.85650224215247,
+            26.210826210826212,
+            16.729559748427672,
+            8.754639969434928,
+            1.954663203381466,
+            0.7537753022976046,
+            1.1180118763918985
+          ]
+        },
+        {
+          "label": "GPT-4o mini (2024-07-18)",
+          "model": "gpt-4o-mini",
+          "values": [
+            93.88489208633094,
+            95.06726457399104,
+            38.74643874643875,
+            12.830188679245282,
+            0.2076799529459124,
+            0.6849888931174639,
+            1.8518518518518516,
+            0.9983967211564487
+          ]
+        }
+      ]
     }
   ],
   "germanpartiesqa": [
