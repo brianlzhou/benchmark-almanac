@@ -102660,6 +102660,53 @@
         }
       }
     },
+    "camact": {
+      "url": "https://hhankyangg.github.io/camact-page/leaderboard/index.html",
+      "feed": "https://hhankyangg.github.io/camact-page/data/leaderboard.js",
+      "terms": "The authors publish method results and task counts in two public data files on the project site.",
+      "headline": "Each system uses DeepSeek-V4.1-Flash as its agent. A task passes when every rubric check earns full credit. Qwen3.8-27B simulates users and judges semantic checks.",
+      "retrieved": "2026-12-18",
+      "rows": 10,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "singleTurn": {
+          "name": "Single-turn",
+          "group": "Interaction setting",
+          "note": "134 tasks give the requirements up front."
+        },
+        "historyDependent": {
+          "name": "History-dependent",
+          "group": "Interaction setting",
+          "note": "133 tasks refer to earlier conversations."
+        },
+        "multiTurn": {
+          "name": "Multi-turn",
+          "group": "Interaction setting",
+          "note": "133 tasks allow further replies from the user simulator."
+        }
+      },
+      "stats": {
+        "stepReward": {
+          "name": "Step reward",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean weighted rubric score per task, out of 100."
+        },
+        "tokensM": {
+          "name": "Agent tokens",
+          "unit": "millions",
+          "better": "lower",
+          "note": "Input and output tokens across the full run."
+        },
+        "requests": {
+          "name": "Successful model requests",
+          "unit": "count",
+          "better": "lower",
+          "note": "Total across the full run."
+        }
+      }
+    },
     "came-bench": {
       "url": "https://aclanthology.org/2026.findings-acl.584/",
       "feed": "https://aclanthology.org/2026.findings-acl.584.pdf",

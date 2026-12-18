@@ -149676,6 +149676,161 @@
       ]
     }
   ],
+  "camact": [
+    {
+      "key": "feedback",
+      "title": "CamAct-CLAR with and without feedback",
+      "source": "https://arxiv.org/html/2612.05205v1#S5.T3",
+      "retrieved": "2026-12-18",
+      "locator": "Table 3 and Section 5.4, online feedback.",
+      "condition": "Both runs use DeepSeek-V4.1-Flash with the same album tools and task history. The full harness adds an observer and feedback at each turn.",
+      "note": "The full harness also appears on the main leaderboard.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of evaluated tasks that earn full credit on every rubric check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Step reward",
+          "definition": "Average weighted rubric score out of 100.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single-turn",
+          "definition": "Pass rate for the 134 single-turn tasks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "History-dependent",
+          "definition": "Pass rate for the 133 tasks that refer to earlier messages.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multi-turn",
+          "definition": "Pass rate for the 133 tasks with further interaction.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Agent tokens",
+          "definition": "Cumulative input and output tokens for the run.",
+          "unit": "million tokens",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Requests",
+          "definition": "Successful model calls for the run.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CAMACT-CLAR (tools only)",
+          "setting": "DeepSeek-V4.1-Flash",
+          "values": [
+            63,
+            82.85,
+            61.19,
+            63.16,
+            64.66,
+            210.3,
+            6625
+          ]
+        },
+        {
+          "label": "CAMACT-CLAR (full)",
+          "setting": "DeepSeek-V4.1-Flash",
+          "values": [
+            69.25,
+            87.32,
+            58.96,
+            74.44,
+            74.44,
+            167.7,
+            5722
+          ]
+        }
+      ]
+    },
+    {
+      "key": "other-agents",
+      "title": "Harness comparisons with other agent models",
+      "source": "https://arxiv.org/html/2612.05205v1#S5.T4",
+      "retrieved": "2026-12-18",
+      "locator": "Table 4 and Section 5.4, comparison across agent models and harnesses.",
+      "condition": "The authors compare two harnesses for each agent model. Each result belongs to the named harness and model together.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of evaluated tasks that earn full credit on every rubric check.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Step reward",
+          "definition": "Average weighted rubric score out of 100.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Agent tokens",
+          "definition": "Cumulative input and output tokens for the run.",
+          "unit": "million tokens",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Code + Claude-5-Sonnet",
+          "values": [
+            41.5,
+            64.12,
+            543.9
+          ]
+        },
+        {
+          "label": "CAMACT-CLAR + Claude-5-Sonnet",
+          "values": [
+            70.25,
+            83.96,
+            182.06
+          ]
+        },
+        {
+          "label": "Codex + GPT-6.1-Terra",
+          "values": [
+            67.5,
+            75.98,
+            376.72
+          ]
+        },
+        {
+          "label": "CAMACT-CLAR + GPT-6.1-Terra",
+          "values": [
+            80.75,
+            91.04,
+            66.23
+          ]
+        }
+      ]
+    }
+  ],
   "camel-2": [
     {
       "key": "llama3-3-70b-qa-accuracy",
@@ -617305,6 +617460,857 @@
           "setting": "Question set unspecified",
           "values": [
             44.5
+          ]
+        }
+      ]
+    }
+  ],
+  "humanoid-world": [
+    {
+      "key": "table-3",
+      "title": "Standard simulation tasks",
+      "source": "https://arxiv.org/html/2612.11498v1#S5.T3",
+      "locator": "Table 3",
+      "retrieved": "2026-12-18",
+      "condition": "Six policies attempt eight G1 tasks and two H2 tasks. The authors run 50 simulation trials per policy and task.",
+      "columns": [
+        {
+          "name": "G1 / Fridge Opening",
+          "definition": "Success rate on Fridge Opening.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "G1 / Cabinet Closing",
+          "definition": "Success rate on Cabinet Closing.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "G1 / Trolley Pushing",
+          "definition": "Success rate on Trolley Pushing.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "G1 / Basket Transport",
+          "definition": "Success rate on Basket Transport.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "G1 / Table Wiping",
+          "definition": "Success rate on Table Wiping.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "G1 / Chair Positioning",
+          "definition": "Success rate on Chair Positioning.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "G1 / Garment Collection",
+          "definition": "Success rate on Garment Collection.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "G1 / Pedal-Bin Disposal",
+          "definition": "Success rate on Pedal-Bin Disposal.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "H2 / Bimanual Bottle Opening",
+          "definition": "Success rate on Bimanual Bottle Opening.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "H2 / Bimanual Pouring",
+          "definition": "Success rate on Bimanual Pouring.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ACT",
+          "values": [
+            70,
+            74,
+            46,
+            86,
+            6,
+            26,
+            84,
+            16,
+            78,
+            12
+          ]
+        },
+        {
+          "label": "FM-DiT",
+          "values": [
+            28,
+            12,
+            54,
+            72,
+            10,
+            74,
+            94,
+            32,
+            12,
+            50
+          ]
+        },
+        {
+          "label": "FLASH",
+          "values": [
+            34,
+            10,
+            48,
+            46,
+            46,
+            46,
+            90,
+            22,
+            8,
+            12
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "values": [
+            74,
+            84,
+            72,
+            88,
+            40,
+            58,
+            80,
+            66,
+            10,
+            26
+          ]
+        },
+        {
+          "label": "Ψ₀",
+          "values": [
+            58,
+            76,
+            66,
+            86,
+            66,
+            38,
+            74,
+            64,
+            42,
+            68
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            56,
+            94,
+            90,
+            88,
+            42,
+            28,
+            88,
+            42,
+            16,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-4",
+      "title": "Generalization in simulation",
+      "source": "https://arxiv.org/html/2612.11498v1#S5.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-18",
+      "condition": "Each policy attempts five tasks. Each task has 100 visual trials and 50 trials for each other variation. All gives the combined result printed in Table 4.",
+      "columns": [
+        {
+          "name": "Visual",
+          "definition": "Task success under visual variation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Spatial",
+          "definition": "Task success under spatial variation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Object geometry",
+          "definition": "Task success under object geometry variation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Robot initial state",
+          "definition": "Task success under robot initial state variation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cross scene",
+          "definition": "Task success under cross scene variation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "All",
+          "definition": "Task success across 300 trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ACT",
+          "setting": "Cabinet Closing",
+          "values": [
+            67,
+            36,
+            56,
+            60,
+            0,
+            47.7
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "Trolley Pushing",
+          "values": [
+            23,
+            16,
+            0,
+            36,
+            2,
+            16.7
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "Basket Transport",
+          "values": [
+            57,
+            64,
+            18,
+            54,
+            0,
+            41.7
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "Pedal-Bin Disposal",
+          "values": [
+            15,
+            4,
+            0,
+            18,
+            0,
+            8.7
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "Bimanual Pouring",
+          "values": [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0.7
+          ]
+        },
+        {
+          "label": "FM-DiT",
+          "setting": "Cabinet Closing",
+          "values": [
+            24,
+            8,
+            28,
+            28,
+            0,
+            18.7
+          ]
+        },
+        {
+          "label": "FM-DiT",
+          "setting": "Trolley Pushing",
+          "values": [
+            42,
+            18,
+            4,
+            66,
+            2,
+            29
+          ]
+        },
+        {
+          "label": "FM-DiT",
+          "setting": "Basket Transport",
+          "values": [
+            14,
+            22,
+            4,
+            20,
+            0,
+            12.3
+          ]
+        },
+        {
+          "label": "FM-DiT",
+          "setting": "Pedal-Bin Disposal",
+          "values": [
+            28,
+            18,
+            26,
+            46,
+            0,
+            24.3
+          ]
+        },
+        {
+          "label": "FM-DiT",
+          "setting": "Bimanual Pouring",
+          "values": [
+            17,
+            46,
+            0,
+            8,
+            0,
+            14.7
+          ]
+        },
+        {
+          "label": "FLASH",
+          "setting": "Cabinet Closing",
+          "values": [
+            11,
+            10,
+            16,
+            12,
+            0,
+            10
+          ]
+        },
+        {
+          "label": "FLASH",
+          "setting": "Trolley Pushing",
+          "values": [
+            28,
+            2,
+            2,
+            46,
+            0,
+            17.7
+          ]
+        },
+        {
+          "label": "FLASH",
+          "setting": "Basket Transport",
+          "values": [
+            2,
+            6,
+            0,
+            30,
+            0,
+            6.7
+          ]
+        },
+        {
+          "label": "FLASH",
+          "setting": "Pedal-Bin Disposal",
+          "values": [
+            6,
+            4,
+            0,
+            16,
+            0,
+            5.3
+          ]
+        },
+        {
+          "label": "FLASH",
+          "setting": "Bimanual Pouring",
+          "values": [
+            4,
+            2,
+            0,
+            12,
+            0,
+            3.7
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "setting": "Cabinet Closing",
+          "values": [
+            70,
+            38,
+            68,
+            70,
+            2,
+            53
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "setting": "Trolley Pushing",
+          "values": [
+            43,
+            44,
+            6,
+            68,
+            18,
+            37
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "setting": "Basket Transport",
+          "values": [
+            35,
+            34,
+            10,
+            14,
+            0,
+            21.3
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "setting": "Pedal-Bin Disposal",
+          "values": [
+            63,
+            34,
+            74,
+            78,
+            4,
+            52.7
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "setting": "Bimanual Pouring",
+          "values": [
+            30,
+            28,
+            2,
+            34,
+            40,
+            27.3
+          ]
+        },
+        {
+          "label": "Ψ₀",
+          "setting": "Cabinet Closing",
+          "values": [
+            74,
+            56,
+            74,
+            62,
+            4,
+            57.3
+          ]
+        },
+        {
+          "label": "Ψ₀",
+          "setting": "Trolley Pushing",
+          "values": [
+            51,
+            26,
+            0,
+            72,
+            0,
+            33.3
+          ]
+        },
+        {
+          "label": "Ψ₀",
+          "setting": "Basket Transport",
+          "values": [
+            52,
+            70,
+            16,
+            60,
+            0,
+            41.7
+          ]
+        },
+        {
+          "label": "Ψ₀",
+          "setting": "Pedal-Bin Disposal",
+          "values": [
+            50,
+            32,
+            64,
+            58,
+            0,
+            42.3
+          ]
+        },
+        {
+          "label": "Ψ₀",
+          "setting": "Bimanual Pouring",
+          "values": [
+            45,
+            84,
+            4,
+            64,
+            26,
+            44.7
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "setting": "Cabinet Closing",
+          "values": [
+            80,
+            62,
+            80,
+            80,
+            14,
+            66
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "setting": "Trolley Pushing",
+          "values": [
+            61,
+            30,
+            0,
+            72,
+            4,
+            38
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "setting": "Basket Transport",
+          "values": [
+            8,
+            4,
+            0,
+            16,
+            0,
+            6
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "setting": "Pedal-Bin Disposal",
+          "values": [
+            32,
+            20,
+            10,
+            48,
+            0,
+            23.7
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "setting": "Bimanual Pouring",
+          "values": [
+            18,
+            34,
+            0,
+            0,
+            0,
+            11.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-5",
+      "title": "Visual fidelity",
+      "source": "https://arxiv.org/html/2612.11498v1#A1.T5",
+      "locator": "Table 5",
+      "retrieved": "2026-12-18",
+      "condition": "The paper weights each scene equally within the category. PSNR uses decibels.",
+      "columns": [
+        {
+          "name": "Scenes",
+          "definition": "Number of scenes in the category.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "PSNR",
+          "definition": "Image fidelity of the reconstruction measured by PSNR.",
+          "unit": "dB",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "SSIM",
+          "definition": "Image fidelity of the reconstruction measured by SSIM.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "LPIPS",
+          "definition": "Image fidelity of the reconstruction measured by LPIPS.",
+          "unit": "score",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Commercial",
+          "values": [
+            26,
+            25.29,
+            0.901,
+            0.187
+          ]
+        },
+        {
+          "label": "Office",
+          "values": [
+            10,
+            26.14,
+            0.939,
+            0.169
+          ]
+        },
+        {
+          "label": "Residential",
+          "values": [
+            12,
+            26.34,
+            0.945,
+            0.174
+          ]
+        },
+        {
+          "label": "Industrial",
+          "values": [
+            2,
+            25.94,
+            0.923,
+            0.186
+          ]
+        },
+        {
+          "label": "All",
+          "values": [
+            50,
+            25.74,
+            0.92,
+            0.18
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cross-room",
+      "title": "Bottle retrieval across rooms",
+      "source": "https://arxiv.org/html/2612.11498v1#S5.SS4.p1.1",
+      "locator": "Section 5.4, cross-room task",
+      "retrieved": "2026-12-18",
+      "condition": "Both policies use the G1 robot for seven stages. The paper gives identical success counts and different average progress.",
+      "columns": [
+        {
+          "name": "Successes",
+          "definition": "Successful trials.",
+          "unit": "count",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Trials",
+          "definition": "Number of attempts.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Progress",
+          "definition": "Mean progress through the seven stages.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GR00T N1.7",
+          "values": [
+            2,
+            50,
+            31
+          ]
+        },
+        {
+          "label": "Ψ₀",
+          "values": [
+            2,
+            50,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "key": "real-deployment",
+      "title": "Transfer to a real G1 robot",
+      "source": "https://humanoidworld.github.io/data/leaderboard.json",
+      "locator": "sim2real.zero_shot and sim2real.few_shot, physical G1 results. Section 5.5 of the paper describes the runs.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors run 50 real G1 trials per task and policy. Cabinet closing, basket transport and chair positioning use simulation training only.",
+      "columns": [
+        {
+          "name": "Cabinet closing",
+          "definition": "Real success after training in simulation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Basket transport",
+          "definition": "Real success after training in simulation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Disposal after simulation and real training",
+          "definition": "Pedal-bin disposal after fine-tuning the simulation checkpoint on ten real demonstrations.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Chair positioning",
+          "definition": "Real success after training in simulation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Disposal after simulation only",
+          "definition": "Pedal-bin disposal with no real demonstrations.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Disposal after real training only",
+          "definition": "Pedal-bin disposal after training only on ten real demonstrations.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GR00T N1.7",
+          "values": [
+            78,
+            60,
+            40,
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Ψ₀",
+          "values": [
+            70,
+            54,
+            20,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "ACT",
+          "values": [
+            50,
+            50,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "note": "The paired simulation scores appear in Table 3. The three disposal columns compare distinct training conditions."
+    },
+    {
+      "key": "simulation-correlation",
+      "title": "Simulation and real task agreement",
+      "source": "https://arxiv.org/html/2612.11498v1#S5.SS5.p2.1",
+      "locator": "Section 5.5, transfer comparison",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare nine pairs of policy and task under zero shot transfer.",
+      "columns": [
+        {
+          "name": "Pearson correlation",
+          "definition": "Correlation between simulated and real success rates.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "MMRV",
+          "definition": "Mean maximum rank violation.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Real performance shortfall",
+          "definition": "The reported drop from simulation to physical execution.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Nine policy and task pairs",
+          "values": [
+            0.91,
+            0.004,
+            23.1
           ]
         }
       ]
