@@ -19,6 +19,7 @@ const board: Leaderboard = {
     wins: { name: 'Wins', unit: 'count', better: 'higher' },
     draws: { name: 'Draws', unit: 'count' },
     losses: { name: 'Losses', unit: 'count', better: 'lower' },
+    opponentCoverage: { name: 'Opponents played', unit: '%', better: 'higher' },
     pricedRuns: { name: 'Priced generation runs', unit: 'count' },
     firstTry: { name: 'Programs working on first try', unit: '%', better: 'higher' },
     afterRepair: { name: 'Programs working after repair', unit: '%' },
@@ -44,7 +45,11 @@ const board: Leaderboard = {
         const wdl = r[head.indexOf('W / D / L')]?.text.match(/([\d,]+)\s*\/\s*([\d,]+)\s*\/\s*([\d,]+)/);
         if (wdl) ['wins','draws','losses'].forEach((key, i) => { metrics[key] = Number(wdl[i + 1].replace(/,/g, '')); });
         const coverage = r[head.indexOf('Opponents played')]?.attrs['data-coverage'];
-        if (coverage && Number.isFinite(Number(coverage))) metrics.opponentCoverage = Number(coverage) * 100;
+        if (head.includes('Opponents played')) {
+          if (!coverage?.trim() || !Number.isFinite(Number(coverage)) || +coverage < 0 || +coverage > 1)
+            throw new Error('DuelLab opponent coverage changed');
+          metrics.opponentCoverage = Number(coverage) * 100;
+        }
         const costText = r[head.indexOf('Cost / player')]?.html ?? '';
         const observed = costText.match(/Based on (\d+) observed generation/);
         const totalCost = costText.match(/total for recorded runs \$([\d.,]+)/i);

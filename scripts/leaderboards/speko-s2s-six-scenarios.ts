@@ -4,7 +4,7 @@ import type { Leaderboard } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
 
 const feed = "https://speko.com/benchmarks/data.json";
-type Entry = { model: string; meta: string; measured: string; cells: Record<string, { v: string }> };
+type Entry = { provider: string; id: string; model: string; meta: string; measured: string; cells: Record<string, { v: string }> };
 
 const board: Leaderboard = {
   benchmark: "speko-s2s-six-scenarios",
@@ -28,6 +28,9 @@ const board: Leaderboard = {
     return board.rows.map(r => {
       const score = Number(r.cells.score.v || NaN);
       const ci = r.meta.match(/95% CI ([\d.]+)[–-]([\d.]+)/);
+      if (r.model === 'realtime-1-mini' &&
+          (r.provider !== 'Fish Audio' || r.id !== 'fishaudio:realtime-1-mini'))
+        throw new Error('Speko Realtime1-Mini provider changed');
       if (!r.model || !Number.isFinite(score) || !ci) throw new Error('Missing Speko overall score or interval');
       const metrics: Record<string, number> = {};
       for (const key of ['action','early','reliab','cap','lat','answer']) {

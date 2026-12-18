@@ -1,5 +1,5 @@
 // RoboMME-Plus (University of Michigan and Stanford University): 800 held-out manipulation episodes (16 tasks x 50).
-// Reads https://robomme.github.io/data/plus.json across all 16 evaluated policy and agentic adaptation methods.
+// Reads https://robomme.github.io/data/plus.json for policy and agentic adaptation methods.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 
 const PAGE = 'https://robomme.github.io/leaderboard.html?benchmark=plus';
@@ -86,22 +86,19 @@ const board: Leaderboard = {
     const data = (await res.json()) as { methods: PlusMethod[] };
 
     const rows: LeaderboardRow[] = [];
+    const keys = Object.values(SUITES).flat();
     for (const m of data.methods ?? []) {
-      const taskVals = Object.values(m.results ?? {}).filter((v) => typeof v === 'number' && Number.isFinite(v));
-      if (!m.name || taskVals.length === 0) continue;
-
-      const avg = r2((taskVals.reduce((a, b) => a + b, 0) / taskVals.length) * 100);
+      // The published Overall column requires every task. A partial average is a different measure.
+      const taskVals = keys.map(k => m.results?.[k]);
+      if (!m.name || Object.keys(m.results ?? {}).length !== keys.length ||
+          !taskVals.every(v => Number.isFinite(v) && v >= 0 && v <= 1))
+        throw new Error('Incomplete or invalid RoboMME-Plus task grid');
+      const avg = r2((taskVals.reduce((a, b) => a + b, 0) / taskVals.length + Number.EPSILON) * 100);
       const metrics: Record<string, number> = {};
       for (const [suiteKey, taskList] of Object.entries(SUITES)) {
-        const vals = taskList.map((t) => m.results[t]).filter((v) => typeof v === 'number' && Number.isFinite(v));
-        if (vals.length > 0) {
-          metrics[suiteKey] = r2((vals.reduce((a, b) => a + b, 0) / vals.length) * 100);
-        }
-        for (const t of taskList) {
-          if (typeof m.results[t] === 'number' && Number.isFinite(m.results[t])) {
-            metrics[t] = r2(m.results[t] * 100);
-          }
-        }
+        const vals = taskList.map((t) => m.results[t]);
+        metrics[suiteKey] = r2((vals.reduce((a, b) => a + b, 0) / vals.length) * 100);
+        for (const t of taskList) metrics[t] = r2(m.results[t] * 100);
       }
 
       const row: LeaderboardRow = {
@@ -123,7 +120,7 @@ const board: Leaderboard = {
       if (m.link && /^https?:\/\//.test(m.link)) row.link = m.link;
       rows.push(row);
     }
-    if (rows.length === 0) throw new Error('RoboMME-Plus: parsed zero rows');
+    if (rows.length < 30) throw new Error('RoboMME-Plus: incomplete leaderboard');
     return rows;
   },
 };
