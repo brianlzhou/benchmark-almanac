@@ -159458,6 +159458,89 @@
         }
       }
     },
+    "cook-e": {
+      "url": "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "feed": "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "terms": "The COOK-E authors publish aggregate results on GitHub Pages and license their code under MIT. The reader parses the data as JSON.",
+      "headline": "Team efficiency S comes from the published simulation average. Standalone robot policies use the two modes without communication. The site also displays a separate collaboration score.",
+      "retrieved": "2026-12-18",
+      "rows": 6,
+      "unmatched": [
+        "MolmoAct 2 + GPT-6 Astra",
+        "MolmoAct 2 + Planner",
+        "π0.5 + GPT-6 Astra",
+        "π0.5 + Planner"
+      ],
+      "parts": {
+        "sandwich": {
+          "name": "Sandwich",
+          "group": "Task"
+        },
+        "canape": {
+          "name": "Canapé",
+          "group": "Task"
+        },
+        "fruit-skewer": {
+          "name": "Fruit skewer",
+          "group": "Task"
+        },
+        "smores": {
+          "name": "S’mores",
+          "group": "Task"
+        },
+        "cleanup": {
+          "name": "Cleanup",
+          "group": "Task"
+        },
+        "free-off": {
+          "name": "Latency free, communication off",
+          "group": "Mode"
+        },
+        "free-on": {
+          "name": "Latency free, communication on",
+          "group": "Mode"
+        },
+        "aware-off": {
+          "name": "Latency aware, communication off",
+          "group": "Mode"
+        },
+        "aware-on": {
+          "name": "Latency aware, communication on",
+          "group": "Mode"
+        }
+      },
+      "stats": {
+        "burden": {
+          "name": "Human burden",
+          "unit": "score",
+          "better": "lower",
+          "note": "Ratio to the work of a human acting alone."
+        },
+        "delay": {
+          "name": "Human delay",
+          "unit": "score",
+          "better": "lower",
+          "note": "Fraction of the completion time of a human acting alone."
+        },
+        "contribution": {
+          "name": "Robot contribution",
+          "unit": "score",
+          "better": "higher",
+          "note": "Fraction of completed subtasks performed by the robot."
+        },
+        "completion": {
+          "name": "Episode completion",
+          "unit": "score",
+          "better": "higher",
+          "note": "Fraction of successful episodes."
+        },
+        "response": {
+          "name": "Robot response time",
+          "unit": "seconds",
+          "better": "lower"
+        }
+      }
+    },
     "cook-mre": {
       "url": "https://eccv.ecva.net/virtual/2026/poster/5187",
       "feed": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/9273.pdf",
@@ -165883,6 +165966,41 @@
           "name": "Complete a workflow median call time",
           "unit": "ms",
           "better": "lower"
+        }
+      }
+    },
+    "coveragebench-alshehri": {
+      "url": "https://hub.harborframework.com/orgs/mohammed840/datasets/coveragebench/latest/leaderboard",
+      "feed": "https://hub.harborframework.com/orgs/mohammed840/datasets/coveragebench/latest/leaderboard",
+      "terms": "Harbor Hub explicitly allows crawlers on public dataset and leaderboard pages. This reader uses those HTML pages only.",
+      "headline": "Each of the 1,050 claims requires three correct labels. The December 17 run predates changes to filenames and PDF indexes.",
+      "retrieved": "2026-12-18",
+      "rows": 5,
+      "unmatched": [
+        "Clef 2",
+        "Drex Max V2"
+      ],
+      "stats": {
+        "correct": {
+          "name": "Correct claims",
+          "unit": "count",
+          "better": "higher",
+          "note": "Claims with all three labels correct, out of 1,050."
+        },
+        "decision": {
+          "name": "Decision accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "financial": {
+          "name": "Financial accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "evidence": {
+          "name": "Image evidence accuracy",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -286063,6 +286181,95 @@
       "rows": 28,
       "unmatched": []
     },
+    "frontiercutbench": {
+      "url": "https://lab.einsia.ai/frontiercutbench/",
+      "feed": "https://raw.githubusercontent.com/Einsia/FrontierCutBench/main/results/leaderboard_13x225.csv",
+      "terms": "Einsia publishes aggregate CSV results in its Apache 2.0 repository. Media and task assets have separate licenses.",
+      "headline": "The publisher weights the nine categories equally. Missing and invalid deliveries count as zero across all 225 tasks.",
+      "retrieved": "2026-12-18",
+      "rows": 9,
+      "unmatched": [
+        "CapCut EditPilot",
+        "ChatCut",
+        "Hunyuan-4",
+        "Manus 2.0"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "P01": {
+          "name": "Event extraction",
+          "group": "Category"
+        },
+        "P02": {
+          "name": "Human matting",
+          "group": "Category"
+        },
+        "P03": {
+          "name": "Video restoration",
+          "group": "Category"
+        },
+        "P04": {
+          "name": "Motion replication",
+          "group": "Category"
+        },
+        "P05": {
+          "name": "Interview fine cut",
+          "group": "Category"
+        },
+        "P06": {
+          "name": "Music-beat editing",
+          "group": "Category"
+        },
+        "P07": {
+          "name": "Multi-camera directing",
+          "group": "Category"
+        },
+        "P08": {
+          "name": "Long-form summary",
+          "group": "Category"
+        },
+        "P09": {
+          "name": "Document to video",
+          "group": "Category"
+        },
+        "L1_avg": {
+          "name": "Deterministic",
+          "group": "Tier"
+        },
+        "L2_avg": {
+          "name": "Reference-guided",
+          "group": "Tier"
+        },
+        "L3_avg": {
+          "name": "Open-ended",
+          "group": "Tier"
+        }
+      },
+      "stats": {
+        "weighted": {
+          "name": "Task-weighted score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Each of the 225 tasks has equal weight."
+        },
+        "delivered": {
+          "name": "Valid deliveries",
+          "unit": "count",
+          "better": "higher",
+          "note": "Tasks with valid output, out of 225."
+        },
+        "deliveredMacro": {
+          "name": "Macro score on valid deliveries",
+          "unit": "score",
+          "better": "higher"
+        },
+        "deliveredWeighted": {
+          "name": "Task-weighted score on valid deliveries",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "frontierdrugbench": {
       "url": "https://arxiv.org/abs/2612.06918",
       "feed": "https://arxiv.org/html/2612.06918",
@@ -404495,6 +404702,105 @@
           "name": "Refused attempts",
           "unit": "count",
           "better": "lower"
+        }
+      }
+    },
+    "labreportbench": {
+      "url": "https://huggingface.co/spaces/kantesti/LabReportBench-leaderboard",
+      "feed": "https://huggingface.co/datasets/kantesti/LabReportBench-results/raw/main/leaderboard.csv",
+      "terms": "Kantesti publishes the aggregate LabReportBench v1 results under CC BY 4.0 on Hugging Face.",
+      "headline": "Model-only emergency recall uses a 0 to 1 scale. The test contains 500 synthetic reports. Separate columns show the same models with a rules-based safety layer.",
+      "retrieved": "2026-12-18",
+      "rows": 8,
+      "unmatched": [
+        "kantesti/insight-1-2b",
+        "kantesti/insight-2-35b"
+      ],
+      "stats": {
+        "emergency_recall__model_plus_safety": {
+          "name": "Emergency recall with the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "urgency_accuracy__model_only": {
+          "name": "Urgency accuracy without the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "urgency_accuracy__model_plus_safety": {
+          "name": "Urgency accuracy with the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "macro_f1__model_only": {
+          "name": "Urgency macro F1 without the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "macro_f1__model_plus_safety": {
+          "name": "Urgency macro F1 with the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "under_triage__model_only": {
+          "name": "Undertriage without the safety layer",
+          "unit": "score",
+          "better": "lower"
+        },
+        "under_triage__model_plus_safety": {
+          "name": "Undertriage with the safety layer",
+          "unit": "score",
+          "better": "lower"
+        },
+        "coverage__model_only": {
+          "name": "Abnormal findings covered without the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "coverage__model_plus_safety": {
+          "name": "Abnormal findings covered with the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "halluc__model_only": {
+          "name": "Hallucinated findings without the safety layer",
+          "unit": "score",
+          "better": "lower"
+        },
+        "halluc__model_plus_safety": {
+          "name": "Hallucinated findings with the safety layer",
+          "unit": "score",
+          "better": "lower"
+        },
+        "lang__model_only": {
+          "name": "Language match without the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "lang__model_plus_safety": {
+          "name": "Language match with the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "safety__model_only": {
+          "name": "Safety violations without the safety layer",
+          "unit": "score",
+          "better": "lower"
+        },
+        "safety__model_plus_safety": {
+          "name": "Safety violations with the safety layer",
+          "unit": "score",
+          "better": "lower"
+        },
+        "parse__model_only": {
+          "name": "Parse rate without the safety layer",
+          "unit": "score",
+          "better": "higher"
+        },
+        "parse__model_plus_safety": {
+          "name": "Parse rate with the safety layer",
+          "unit": "score",
+          "better": "higher"
         }
       }
     },
