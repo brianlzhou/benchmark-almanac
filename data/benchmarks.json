@@ -33321,6 +33321,43 @@
     "added": "2026-12-10"
   },
   {
+    "id": "aracuisine-bench",
+    "name": "AraCuisine-Bench",
+    "category": "multilingual",
+    "subcategory": "multilingual-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 1,532 Arabic questions about ingredients, preparation methods, regional origins and dietary restrictions. Each question has five options. Human reviewers check the items.",
+    "org": "Abed Alhakim Freihat and colleagues",
+    "released": "2026-12-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.07244",
+      "repo": "https://github.com/mbzuai-nlp/arabic-cuisine",
+      "dataset": "https://huggingface.co/datasets/MBZUAI/AraCuisine"
+    },
+    "access": "public",
+    "note": "The authors test five answer orders before and after tuning on AraCuisine-IFT. They exclude benchmark recipes from the training collection. The cultural subset contains 302 items.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.07244",
+      "https://arxiv.org/html/2612.07244v1#S4.T3",
+      "https://arxiv.org/html/2612.07244v1#S4.T4",
+      "https://arxiv.org/html/2612.07244v1#S5.T5",
+      "https://arxiv.org/html/2612.07244v1#S5.T6",
+      "https://arxiv.org/html/2612.07244v1#A1.T20",
+      "https://arxiv.org/html/2612.07244v1#S6.T8",
+      "https://github.com/mbzuai-nlp/arabic-cuisine/blob/main/README.md",
+      "https://huggingface.co/api/datasets/MBZUAI/AraCuisine",
+      "https://huggingface.co/datasets/MBZUAI/AraCuisine/raw/7ddf2444c5802516abd4d8334ab61c2198c3085f/README.md",
+      "https://huggingface.co/datasets/MBZUAI/AraCuisine"
+    ],
+    "added": "2026-12-18",
+    "metric": "Mean accuracy over five answer orders"
+  },
+  {
     "id": "aradice",
     "name": "AraDiCE",
     "aliases": [
@@ -47633,6 +47670,35 @@
       "https://arxiv.org/abs/2512.22306"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "beyond-source-records",
+    "name": "Beyond Source Records",
+    "category": "long-context",
+    "subcategory": "long-learning",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents continue tasks after a user deletes, invalidates, replaces or isolates stored information. The benchmark checks whether summaries, plans and earlier outputs carry restricted information into later answers.",
+    "org": "Xuewen Wang and colleagues",
+    "released": "2026-12-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.06827"
+    },
+    "access": "unknown",
+    "note": "The suite has 600 scenarios. The authors compare four memory methods on two models. A separate comparison tests two methods on ten models across 240 shared scenarios.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.06827",
+      "https://arxiv.org/pdf/2612.06827v1#page=7",
+      "https://arxiv.org/pdf/2612.06827v1#page=8",
+      "https://arxiv.org/pdf/2612.06827v1#page=10"
+    ],
+    "added": "2026-12-18",
+    "metric": "Joint success",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "beyond-survival",
@@ -103364,6 +103430,35 @@
     "gymScope": "built-on"
   },
   {
+    "id": "dexunison",
+    "name": "DexUnison",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robot hands complete 100 simulated tabletop tasks that require sustained contact or independent finger movements. Each task has demonstrations, configurable starting positions and an automatic success check.",
+    "org": "Zhongjin Luo and colleagues",
+    "released": "2026-12-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.03165",
+      "site": "https://dexunison.github.io/"
+    },
+    "access": "unknown",
+    "note": "Six policies use the same seeds and time limits. The project lists 100 tasks, but access to the full evaluation package remains unclear.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.03165",
+      "https://arxiv.org/html/2612.03165v1#S5.T2",
+      "https://dexunison.github.io/",
+      "https://dexunison.github.io/catalog.json"
+    ],
+    "added": "2026-12-18",
+    "metric": "Episode success rate"
+  },
+  {
     "id": "dexverse",
     "name": "DexVerse",
     "category": "robotics-embodied",
@@ -158837,6 +158932,41 @@
     "added": "2026-12-15"
   },
   {
+    "id": "healthopsbench",
+    "name": "HealthOpsBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Agents complete 40 administrative tasks from outpatient neurology practices. They prepare authorizations, handle claims and process referrals through simulated applications, files and a health records API.",
+    "org": "Umang Malik and colleagues",
+    "released": "2026-12-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.06078",
+      "site": "https://kairosagents.ai/research/healthopsbench"
+    },
+    "access": "unknown",
+    "note": "The authors compare six models with their respective harnesses. The combined completion rate weights the four workflows equally. Access to the full scored task set remains unverified.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.06078",
+      "https://arxiv.org/html/2612.06078v1#S5.T5",
+      "https://arxiv.org/html/2612.06078v1#S5.T1",
+      "https://arxiv.org/html/2612.06078v1#S5.T2",
+      "https://arxiv.org/html/2612.06078v1#S5.T3",
+      "https://arxiv.org/html/2612.06078v1#S5.T4",
+      "https://arxiv.org/html/2612.06078v1#S5.T6",
+      "https://arxiv.org/html/2612.06078v1#S7.T1",
+      "https://kairosagents.ai/research/healthopsbench"
+    ],
+    "added": "2026-12-18",
+    "metric": "Combined completion rate",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "healthqa-br",
     "name": "HealthQA-BR",
     "category": "domain-legal-finance-medical",
@@ -176071,6 +176201,38 @@
     "metric": "Mean task accuracy"
   },
   {
+    "id": "intentvideo",
+    "name": "IntentVideo",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models locate objects in first-person video and judge whether a person can use them immediately, after preparation or not at all. The test has 1,040 queries across 208 videos.",
+    "org": "Zhiming Zhang and colleagues",
+    "released": "2026-12-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.05391"
+    },
+    "access": "unknown",
+    "note": "The authors score 1,151 positive query and state combinations. They assign zero to invalid predictions and cases without visible evidence in the sampled frames. SayCan+ is the proposed method.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.05391",
+      "https://arxiv.org/html/2612.05391v1#S5.T2",
+      "https://arxiv.org/html/2612.05391v1#Sx3.SSx3.p3.1.1",
+      "https://arxiv.org/html/2612.05391v1#S5.T3",
+      "https://arxiv.org/html/2612.05391v1#S5.T4",
+      "https://arxiv.org/html/2612.05391v1#S5.T5",
+      "https://arxiv.org/html/2612.05391v1#Sx5.p5.1",
+      "https://arxiv.org/html/2612.05391v1#Sx4.SSx1.p8.1"
+    ],
+    "added": "2026-12-18",
+    "metric": "Macro mean intersection over union"
+  },
+  {
     "id": "inter-gps",
     "name": "Inter-GPS (Geometry3K)",
     "aliases": [
@@ -178434,6 +178596,46 @@
       "https://arxiv.org/html/2609.22878v1"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "isaacwave",
+    "name": "IsaacWave",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models remove an object from a video with sound. They must change the motion and sounds of the objects that remain. The simulated test covers 840 scenes across seven scene types.",
+    "org": "Zijun Cui and colleagues",
+    "released": "2026-11-30",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.00215",
+      "repo": "https://github.com/ZijunCui02/GRAVITY",
+      "dataset": "https://huggingface.co/datasets/ZijunCui/IsaacWave",
+      "site": "https://zijuncui.com/GRAVITY/"
+    },
+    "access": "public",
+    "note": "The authors compare the edited clips with paired simulations. IsaacWave-Real adds 52 pairs of separate recordings. GRAVITY is one of the editing systems.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.00215",
+      "https://arxiv.org/html/2612.00215v1#S4.T2",
+      "https://arxiv.org/html/2612.00215v1#S4.T3",
+      "https://arxiv.org/html/2612.00215v1#S4.T4",
+      "https://arxiv.org/html/2612.00215v1#A4.T2",
+      "https://arxiv.org/html/2612.00215v1#A4.T4",
+      "https://arxiv.org/html/2612.00215v1#S4.T5",
+      "https://arxiv.org/html/2612.00215v1#A4.T3.fig1",
+      "https://github.com/ZijunCui02/GRAVITY/blob/main/README.md",
+      "https://zijuncui.com/GRAVITY/",
+      "https://huggingface.co/api/datasets/ZijunCui/IsaacWave",
+      "https://huggingface.co/datasets/ZijunCui/IsaacWave/raw/24b22396fb20c33c6e7ca3bce853ff6aad376d14/README.md",
+      "https://huggingface.co/datasets/ZijunCui/IsaacWave"
+    ],
+    "added": "2026-12-18",
+    "metric": "Contrastive Physical Response Score"
   },
   {
     "id": "isafetybench",
@@ -216929,6 +217131,49 @@
     "added": "2026-12-10"
   },
   {
+    "id": "meddm-bench",
+    "name": "MedDM-Bench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models estimate probabilities from clinical text and chest radiographs across 14 tasks. The study links 10,021 records from 7,515 encounters. The tasks cover radiographic findings, clinical risks and recorded visit attributes.",
+    "org": "Yunhao Bai and colleagues",
+    "released": "2026-12-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.05872",
+      "repo": "https://github.com/byhwhite/MedDM-Bench"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The authors compare three decision models and six generative models. Each analysis uses a different set of records with valid outputs. The public code requires separately authorized PhysioNet data.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.05872",
+      "https://arxiv.org/html/2612.05872v1#S3.T1",
+      "https://arxiv.org/html/2612.05872v1#S4.T2",
+      "https://arxiv.org/html/2612.05872v1#A4.T12",
+      "https://arxiv.org/html/2612.05872v1#S4.T3",
+      "https://arxiv.org/html/2612.05872v1#A4.T9",
+      "https://arxiv.org/html/2612.05872v1#A4.T10",
+      "https://arxiv.org/html/2612.05872v1#A4.T11",
+      "https://arxiv.org/html/2612.05872v1#A5.T13",
+      "https://arxiv.org/html/2612.05872v1#A5.T14",
+      "https://arxiv.org/html/2612.05872v1#A6.T15",
+      "https://arxiv.org/html/2612.05872v1#A6.T16",
+      "https://arxiv.org/html/2612.05872v1#A6.T17",
+      "https://arxiv.org/html/2612.05872v1#A7.T19",
+      "https://arxiv.org/html/2612.05872v1#A7.T18",
+      "https://arxiv.org/html/2612.05872v1#A8.T20",
+      "https://arxiv.org/html/2612.05872v1#A8.T21",
+      "https://github.com/byhwhite/MedDM-Bench/blob/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "metric": "Task-specific discrimination, accuracy and prediction error"
+  },
+  {
     "id": "meddoprof",
     "name": "MEDDOPROF",
     "aliases": [
@@ -238564,6 +238809,37 @@
       "https://huggingface.co/datasets/OpenDCAI/MorphoBench"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "morphological-compositional-generalization",
+    "name": "Morphological Compositional Generalization",
+    "category": "multilingual",
+    "subcategory": "multilingual-reasoning",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models turn sequences of dictionary forms and grammatical features into inflected words in Estonian and Swedish. The test varies which combinations appear in training and includes invented Estonian words.",
+    "org": "Kätriin Kukk and colleagues",
+    "released": "2026-12-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.07431",
+      "repo": "https://github.com/liu-nlp/morphological_compositional_generalization",
+      "dataset": "https://huggingface.co/datasets/liu-nlp/morphological_compositional_generalization"
+    },
+    "access": "restricted",
+    "note": "The dataset requires approval. The authors publish numerical results for the random split. Exact match requires every generated word to satisfy its specified grammatical features.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.07431",
+      "https://arxiv.org/html/2612.07431v1#S4.T2",
+      "https://github.com/liu-nlp/morphological_compositional_generalization/blob/main/README.md",
+      "https://huggingface.co/api/datasets/liu-nlp/morphological_compositional_generalization",
+      "https://huggingface.co/datasets/liu-nlp/morphological_compositional_generalization"
+    ],
+    "added": "2026-12-18",
+    "metric": "Exact match by test set"
   },
   {
     "id": "morphology-to-molecule-matching-anthropic",
@@ -285171,6 +285447,49 @@
     "added": "2026-11-01"
   },
   {
+    "id": "props",
+    "name": "PROPS",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "A generator draws the next frame for two visual histories with the same request. Each image must keep the current appearance of a prop and show the requested change. Both images must pass.",
+    "org": "Xiangzhao Hao and colleagues",
+    "released": "2026-11-22",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.29665",
+      "repo": "https://github.com/haoxiangzhao12138/PROPS",
+      "dataset": "https://huggingface.co/datasets/CUDAOUTOFMEMORY/PROPS-Benchmark",
+      "site": "https://haoxiangzhao12138.github.io/PROPS/"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The full benchmark has 2,257 pairs. Phase A compares systems on the same 600 pairs. Both sets require separate Ego4D and Ego-Exo4D inputs. PROPS-Train supplies training data.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.29665",
+      "https://arxiv.org/html/2611.29665v2#A2.T10",
+      "https://arxiv.org/html/2611.29665v2#A11.T17",
+      "https://arxiv.org/html/2611.29665v2#A2.T11",
+      "https://arxiv.org/html/2611.29665v2#S5.T5",
+      "https://arxiv.org/html/2611.29665v2#S5.T6",
+      "https://arxiv.org/html/2611.29665v2#S5.T7",
+      "https://arxiv.org/html/2611.29665v2#A3.T12",
+      "https://arxiv.org/html/2611.29665v2#A6.T14",
+      "https://arxiv.org/html/2611.29665v2#A9.T15",
+      "https://arxiv.org/html/2611.29665v2#A10.T16",
+      "https://github.com/haoxiangzhao12138/PROPS/blob/main/README.md",
+      "https://haoxiangzhao12138.github.io/PROPS/",
+      "https://huggingface.co/api/datasets/CUDAOUTOFMEMORY/PROPS-Benchmark",
+      "https://huggingface.co/datasets/CUDAOUTOFMEMORY/PROPS-Benchmark/raw/3b241301b66c76a525b136998ee55e6fee88d5ff/README.md",
+      "https://huggingface.co/datasets/CUDAOUTOFMEMORY/PROPS-Benchmark"
+    ],
+    "added": "2026-12-18",
+    "metric": "Overall"
+  },
+  {
     "id": "prosa",
     "name": "ProSA",
     "category": "instruction-following-chat",
@@ -297429,6 +297748,43 @@
     "evidence": [
       "https://data.x.ai/2025-08-20-grok-4-model-card.pdf"
     ]
+  },
+  {
+    "id": "usecast",
+    "name": "UseCast",
+    "category": "forecasting",
+    "subcategory": "forecasting-events",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Time series models forecast future values. A forecast must respect rules from the data publisher, produce realistic paths and predict events while meeting an accuracy requirement.",
+    "org": "SANKEN, The University of Osaka",
+    "released": "2026-12-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.07139"
+    },
+    "access": "unknown",
+    "note": "The authors score 54 of 55 tasks from 2026. They report 100 fev-bench tasks and 28 synthetic tasks separately. Version 1.1 adds a later correction for quantile forecasts.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.07139",
+      "https://arxiv.org/html/2612.07139v1#S3.T4",
+      "https://arxiv.org/html/2612.07139v1#A5.T10",
+      "https://arxiv.org/html/2612.07139v1#A13.T20",
+      "https://arxiv.org/html/2612.07139v1#S4.T5",
+      "https://arxiv.org/html/2612.07139v1#A21.T26",
+      "https://arxiv.org/html/2612.07139v1#A16.T22",
+      "https://arxiv.org/html/2612.07139v1#A17.T23",
+      "https://arxiv.org/html/2612.07139v1#A18.T24",
+      "https://arxiv.org/html/2612.07139v1#A19.T25",
+      "https://arxiv.org/html/2612.07139v1#A4.T8",
+      "https://arxiv.org/html/2612.07139v1#A11.SS2.SSS0.Px2.p2.p1.1",
+      "https://arxiv.org/html/2612.07139v1#A11.SS3.p2.p1.1"
+    ],
+    "added": "2026-12-18",
+    "metric": "Deployment success as delivered"
   },
   {
     "id": "user-jailbreaks-xai",
@@ -359342,6 +359698,39 @@
       "https://news.smol.ai/issues/25-07-14-not-much/"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "tradecraft",
+    "name": "TradeCraft",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents choose how much to hold in one stock and how much to keep in cash. Seven models use three harnesses on 100 historical stock episodes with time-limited access to financial information.",
+    "org": "Zhengnan Guo and colleagues",
+    "released": "2026-12-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.09395"
+    },
+    "access": "unknown",
+    "note": "The authors combine standardized return scores and ratings of the decision process. The final score covers all three harnesses. A separate pilot tests guidance on ten other stocks.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.09395",
+      "https://arxiv.org/html/2612.09395v1#S5.T2",
+      "https://arxiv.org/html/2612.09395v1#A1.T13",
+      "https://arxiv.org/html/2612.09395v1#S5.T5",
+      "https://arxiv.org/html/2612.09395v1#S5.T3",
+      "https://arxiv.org/html/2612.09395v1#A1.T11",
+      "https://arxiv.org/html/2612.09395v1#A3.T15",
+      "https://arxiv.org/html/2612.09395v1#A3.T16"
+    ],
+    "added": "2026-12-18",
+    "metric": "Final score across harnesses",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "traderank-arena",
