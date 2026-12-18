@@ -130876,7 +130876,8 @@
       "https://foreverse.app/research/fiction-bench/data.json",
       "https://github.com/foreverseapp/webnovel-continuation-bench",
       "https://foreverse.app/blog/best-model-for-continuing-novels",
-      "https://raw.githubusercontent.com/foreverseapp/webnovel-continuation-bench/main/methodology.md"
+      "https://raw.githubusercontent.com/foreverseapp/webnovel-continuation-bench/main/methodology.md",
+      "https://foreverse.app/research/gpt-6-3-fiction-bench"
     ],
     "added": "2026-11-20"
   },
@@ -196857,24 +196858,31 @@
     "category": "tool-use",
     "subcategory": "tools-deep-research",
     "level": "expert",
-    "scoring": "verified",
+    "scoring": "model-judged",
     "format": "agent-task",
-    "description": "Questions about the news of the last day or so, each asking for one fact from a fresh article and filtered so background knowledge cannot answer it: 131 Standard questions with the answer near the top of the article, and 51 Deep ones with it further down th.",
+    "description": "You.com uses a language model to generate questions from recent news. On November 23, 2026, Standard had 131 questions about facts near the top of articles. Deep had 51 about facts farther down.",
     "org": "You.com",
-    "released": "2026-12",
+    "released": "2026-12-03",
     "links": {
       "leaderboard": "https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/liveqa",
-      "dataset": "https://huggingface.co/datasets/youdotcom/liveqa-standard"
+      "dataset": "https://huggingface.co/datasets/youdotcom/liveqa-standard",
+      "site": "https://you.com/resources/liveqa-benchmark",
+      "repo": "https://github.com/youdotcom-oss/liveqa-evals"
     },
-    "access": "private",
-    "note": "131 tasks. 8 models in the Fireworks Specialized Intelligence Index.",
+    "access": "public",
+    "note": "Fireworks lists eight models on Standard with search. You.com reports both sets with and without search. GPT-6 Luna graded three runs per condition.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/liveqa",
       "https://fireworks.ai/specialized-intelligence-index/api/index.json",
-      "https://huggingface.co/datasets/youdotcom/liveqa-standard"
+      "https://huggingface.co/datasets/youdotcom/liveqa-standard",
+      "https://you.com/resources/liveqa-benchmark",
+      "https://github.com/youdotcom-oss/liveqa-evals",
+      "https://huggingface.co/datasets/youdotcom/liveqa-deep",
+      "https://huggingface.co/datasets/youdotcom/liveqa-standard/blob/49a481a45489b051156e3d76e9f278faf5da5055/README.md",
+      "https://huggingface.co/datasets/youdotcom/liveqa-deep/blob/a17211d50de895a0857d766e86dd4f70f24eaa0f/README.md"
     ],
     "added": "2026-12-03"
   },
@@ -200591,6 +200599,32 @@
       "https://arxiv.org/abs/2511.10459"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "local-llm-amd-apu",
+    "name": "Local LLM Benchmarks on a 32 GB AMD APU",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Six models run local programming and tool tasks on a 32 GB AMD computer. The test includes instruction following in Turkish. Each primary configuration receives a quality score out of 35.",
+    "org": "Çağrı Taş",
+    "released": "2026-12",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/cagritas/local-llm-apu-benchmarks"
+    },
+    "access": "public",
+    "note": "The author tested eight primary configurations once each. Two models appear at different quantization levels. Five additional runs test log compression with a larger model still in memory.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Quality points out of 35",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/cagritas/local-llm-apu-benchmarks",
+      "https://huggingface.co/datasets/cagritas/local-llm-apu-benchmarks/blob/5338cef1a20c354bd293fe23bc82cf6b744f8965/README.md"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "local-search-bench-meituan",
@@ -294117,6 +294151,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "recall-eval",
+    "name": "recall-eval",
+    "category": "long-context",
+    "subcategory": "long-retrieval",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Memory tools retrieve messages from coding sessions and chats. The scorer checks whether any of the first eight hits contains an answer. The six sets span 676 questions in English, Chinese and Portuguese.",
+    "org": "Hugging Face",
+    "released": "2026-12",
+    "links": {
+      "site": "https://huggingface.co/blog/recall-eval",
+      "dataset": "https://huggingface.co/datasets/huggingface/recall-eval"
+    },
+    "access": "public",
+    "note": "Hugging Face compares five rerankers with BM25. It reports mean reciprocal rank and counts of questions found. The authors tuned funes on these questions, so its results do not establish performance on unseen data.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean reciprocal rank at eight hits",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/huggingface/recall-eval",
+      "https://huggingface.co/datasets/huggingface/recall-eval/blob/d2ae06c020a1e5b2ee07534b4ddc4b15ca4838aa/README.md",
+      "https://huggingface.co/blog/recall-eval"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "recap-prompt-adaptation",
     "name": "RECAP (Prompt Adaptation)",
     "category": "instruction-following-chat",
@@ -357829,7 +357891,8 @@
       "https://www.traderank.ai/ai-trading-leaderboard",
       "https://www.traderank.ai/data/traderank-facts.json",
       "https://www.traderank.ai/how-it-works",
-      "https://www.traderank.ai/llm-trading-benchmark"
+      "https://www.traderank.ai/llm-trading-benchmark",
+      "https://www.traderank.ai/all-time-leaderboard"
     ],
     "added": "2026-11-20"
   },
@@ -387740,6 +387803,9 @@
       "https://github.com/htihle/htihle.github.io/commits/main/weirdml.md",
       "https://github.com/htihle/htihle.github.io/blob/371654ee20e7d74709501f064a7e48bcda43b4ec/weirdml.md",
       "https://github.com/htihle/htihle.github.io/blob/f0a205d5299cda8cf68df8188e06fdf35f67d1ae/weirdml.md"
+    ],
+    "aliases": [
+      "WeirdML Benchmark v1 (Archived)"
     ]
   },
   {
