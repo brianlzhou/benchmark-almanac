@@ -435,6 +435,20 @@ test('resolveEntryMarks pairs harness + model marks cleanly and guards edge case
   assert.equal(copilotFusion[0].src, '/marks/github-copilot.svg');
 });
 
+test('a listed product run links to its product without redirecting ordinary model entries', () => {
+  const ctx = buildEntityMarkContext({ products, harnesses, labs });
+  for (const model of ['deep-research', 'o4-mini-deep-research']) {
+    const row = { model, product: 'openai-deep-research', benchmark: 'snakebench' };
+    assert.equal(resolveEntityHref(row, ctx), '/products/openai-deep-research/');
+    assert.equal(resolveEntityHref({ ...row, kaggleCompetition: true }, ctx), undefined);
+    assert.equal(resolveEntityHref({ ...row, product: 'chatgpt' }, ctx), undefined);
+  }
+  assert.equal(resolveEntityHref({ model: 'chatgpt-agent', product: 'chatgpt' }, ctx), '/products/chatgpt/');
+  assert.equal(resolveEntityHref({ model: 'gpt-5', product: 'chatgpt' }, ctx), undefined);
+  assert.equal(resolveEntityHref({ model: 'deep-research', name: 'OpenAI Deep Research' }, ctx), undefined);
+  assert.equal(resolveEntityHref({ model: 'gpt-5', system: 'Claude Code' }, ctx), '/harnesses/claude-code/');
+});
+
 test('resolveEntityHref routes products, harnesses, systems and Setting harnesses accurately', () => {
   const ctx = buildEntityMarkContext({ products, harnesses, labs });
 

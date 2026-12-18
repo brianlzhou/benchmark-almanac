@@ -1,7 +1,7 @@
 // Pure unified brand-mark resolver for products, personal agents, harnesses, systems and labs.
 // Imports zero JSON or Vite-only modules so plain Node tests (scripts/lib/marks.test.ts) can import it directly.
 import { COLOR_MARKS, MONO_MARKS, ENTITY_MARKS, type EntityMarkSpec } from './marks.ts';
-import { buildProductIndex, resolveProduct, type ProductIndex } from './product-analytics.ts';
+import { buildProductIndex, PRODUCT_MODEL_IDS, resolveProduct, type ProductIndex } from './product-analytics.ts';
 import { buildHarnessIndex, resolveHarness } from './harness-analytics.ts';
 import type { Harness, Lab, Product } from './types.ts';
 
@@ -437,6 +437,8 @@ export function resolveEntryMarks(query: EntryMarksQuery, ctx: EntityMarkContext
 }
 
 export interface EntityLinkQuery {
+  /** A tracked model can itself be a hosted product. Never infer that from its label. */
+  model?: string;
   /** Canonical product id when the row evaluates a hosted product. */
   product?: string | null;
   /** Agent/harness system label (excluding the 'Several models' sentinel). */
@@ -475,6 +477,7 @@ export function resolveEntityHref(query: EntityLinkQuery, ctx: EntityMarkContext
     return undefined;
   }
 
+  if (query.model && (query.kaggleCompetition || !query.product || PRODUCT_MODEL_IDS[query.model] !== query.product)) return undefined;
   if (query.product?.trim()) {
     const prod = ctx.productIndex.byId.get(query.product.trim());
     if (prod) return `/products/${prod.id}/`;

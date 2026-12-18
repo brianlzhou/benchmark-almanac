@@ -40,7 +40,7 @@ import LinkIcon from '../../components/LinkIcon.astro';
 import { makerParts, makerId, makers } from '../../lib/makers.ts';
 import { isArena } from '../../lib/counts.ts';
 import { familyOf } from '../../lib/reigns.ts';
-import { benchmarks, harnessById, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardRunsFor, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
+import { benchmarks, harnessById, productById, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardRunsFor, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
 import { poolViews, aheadElsewhere, firstPast, newerClaims } from '../../lib/pools.ts';
 import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
@@ -304,7 +304,10 @@ const refName = refNames.length && refNames.length <= 3 ? refNames.join(' or ') 
 const refHref = refNames.length === 1 ? resolveSiteEntityHref({ harness: refNames[0], benchmark: b.id }) : undefined;
 const modelsTip = `One row per model we track, at its best score on its own${LAB_AGENT_IS_MODEL ? ' or in its maker’s own agent, such as Claude Code with a Claude model' : ''}. Agents by other companies, blends and models we don’t track are left out. ${dedicatedHarness || productOnly ? `Because this is a dedicated ${productOnly ? 'product' : 'harness'} evaluation, it is excluded from raw-model leaders and model pages.` : 'Leaders and model pages use this score.'}`;
 const productTip = 'Only hosted AI product runs on this board (such as ChatGPT, Claude.ai, Gemini App, Perplexity, Harvey or coding IDEs). Hosted products update silently on the server and never count toward raw-model leaders.';
-const hasProductsTab = !productOnly && s.productBoard.length > 0 && s.productBoard.length < s.shown.length;
+// The entry switch only filters an official leaderboard. If a different source leads, keep the
+// product scores in their own table, even when the card ranking has fewer rows than the product board.
+const separateProducts = s.shownSource !== 'leaderboard' && s.productBoard.length > 0;
+const hasProductsTab = s.boardSource === 'leaderboard' && !productOnly && s.productBoard.length > 0 && s.productBoard.length < s.shown.length;
 const everyTip = dedicatedHarness
   ? `Every harness-and-model entry ${named?.preposition ?? (fixed ? 'in' : 'on')} ${boardName}, best per entry, including lab-native, standard-harness and pooled aggregate runs. Dedicated harness evaluations are excluded from raw-model leaders and model pages.`
   : `Every entry ${named?.preposition ?? (fixed ? 'in' : 'on')} ${boardName}, best per entry. Agents by other companies show in a pale shade of their model’s lab color, and blends in gray, each under its own name. They don’t count toward leaders.`;
@@ -528,8 +531,8 @@ const cite = {
             <span class="sl">Harness eval</span>
           </a>
         )}
-        {!productOnly && hasProductsTab && (
-          <a class="tag eval-tag eval-mixed" href="/products/" title="Scores hosted AI products alongside raw models; hosted products stay isolated from raw-model leaders">
+        {!productOnly && (hasProductsTab || separateProducts) && (
+          <a class="tag eval-tag eval-mixed" href={separateProducts ? '#hosted-products' : '/products/'} title="Scores hosted AI products alongside raw models; hosted products stay isolated from raw-model leaders">
             <span class="dot" />
             <span class="sl">Includes hosted products</span>
           </a>
@@ -764,7 +767,7 @@ const cite = {
               <div>
                 <dt>Hosted products</dt>
                 <dd>
-                  <a class="mk" href="/products/">{productEval.distinctProducts > 0 ? `${productEval.distinctProducts} ${productEval.distinctProducts === 1 ? 'hosted product' : 'hosted products'} scored` : 'Product evaluation'}</a>{productEval.scope === 'product-only' ? <span class="muted">{productEval.scopeSource === 'explicit' ? ', product-only eval' : ', all scored rows map to products'}</span> : productEval.maxApiLift !== null ? <span class="muted">, shifts up to {productEval.maxApiLiftUnit === 'elo' ? `${Math.round(Math.abs(productEval.maxApiLift))} Elo` : `${Math.round(Math.abs(productEval.maxApiLift) * 10) / 10} pp`} vs. raw API</span> : null}
+                  <a class="mk" href={separateProducts ? '#hosted-products' : '/products/'}>{productEval.distinctProducts > 0 ? `${productEval.distinctProducts} ${productEval.distinctProducts === 1 ? 'hosted product' : 'hosted products'} scored` : 'Product evaluation'}</a>{productEval.scope === 'product-only' ? <span class="muted">{productEval.scopeSource === 'explicit' ? ', product-only eval' : ', all scored rows map to products'}</span> : productEval.maxApiLift !== null ? <span class="muted">, shifts up to {productEval.maxApiLiftUnit === 'elo' ? `${Math.round(Math.abs(productEval.maxApiLift))} Elo` : `${Math.round(Math.abs(productEval.maxApiLift) * 10) / 10} pp`} vs. raw API</span> : null}
                 </dd>
               </div>
             )}
@@ -1196,6 +1199,43 @@ const cite = {
         </section>
       )
     }
+
+    {separateProducts && (
+      <section class="run-settings hosted-results" id="hosted-products" aria-labelledby="hosted-title">
+        <div class="sh">
+          <h2 id="hosted-title">Hosted product scores</h2>
+          <p>Best result per entry from <a href={official.url}>{boardIs}</a>. These results do not affect model rankings.</p>
+        </div>
+        <table class="t" data-sort>
+          <thead>
+            <tr>
+              <th scope="col">Product and entry</th>
+              <th scope="col" class="r">Score {sign < 0 && <span class="direction">Lower is better</span>}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.productBoard.map((r) => {
+              const product = productById.get(r.product!)!;
+              const entry = entryLabel(r);
+              const context = [
+                entry.toLowerCase() !== product.name.toLowerCase() && entry,
+                r.setting && r.setting !== 'unknown' && r.setting,
+                r.productRunDate && humanDate(r.productRunDate),
+              ].filter(Boolean).join(' · ');
+              return (
+                <tr>
+                  <th scope="row">
+                    <a href={`/products/${product.id}/`}>{product.name}</a>
+                    {context && <span class="run-context muted">{context}</span>}
+                  </th>
+                  <td class="r" data-v={r.value}>{fmt(r.value, unit)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </section>
+    )}
 
     {runViews.map(({ key, settings, hasCost, effort }) => settings.length > 0 && (
       <details class={`run-settings ent-${key}`}>
@@ -1639,6 +1679,7 @@ const cite = {
 </Base>
 
 <style>
+  .hosted-results { margin-block: 32px; padding-block: 16px; }
   .run-settings { border-block: 1px solid var(--grid); }
   .run-settings summary { cursor: pointer; padding: 14px 0; font-weight: 550; }
   .run-settings summary span { margin-left: 8px; font-size: 13px; font-weight: 400; }

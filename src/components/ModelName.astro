@@ -55,17 +55,19 @@ const blendItems =
 const blend = blendItems ? blendItems.map((x) => x.label).join(' + ') : undefined;
 const sysHref = link && sys ? resolveSiteEntityHref({ product, system: sys, harness, benchmark }) : undefined;
 const modelHref = link && !hasMultiModel && featuredIds.has(id) ? `/models/${id}/` : undefined;
-const unlistedHref = link && !sys && !hasMultiModel && !m ? resolveSiteEntityHref({ product, name, harness, kaggleCompetition, benchmark }) : undefined;
 const composite = !!(sys || hasMultiModel);
-const wholeHref = composite ? undefined : (modelHref ?? unlistedHref);
+const entryHref = link && !composite && (!m || product)
+  ? resolveSiteEntityHref({ model: m?.id, product, name, harness, kaggleCompetition, benchmark })
+  : undefined;
+const wholeHref = composite ? undefined : (entryHref ?? modelHref);
 const extra = [m?.version, setting && setting !== 'unknown' ? setting : null].filter(Boolean).join(', ');
 const Tag = wholeHref ? 'a' : 'span';
 const router = !!m?.router;
 const title = namedAggregate
   ? `${sys} (${name!.trim()}): ${blendNames!.join(', ')}`
   : unlisted
-    ? unlistedHref
-      ? `${name}: view ${unlistedHref.startsWith('/products/') ? 'hosted product' : 'harness'} page`
+    ? entryHref
+      ? `${name}: view ${entryHref.startsWith('/products/') ? 'hosted product' : 'harness'} page`
       : sys
         ? `${sys} on ${name}`
         : `${name}: not in our model list`

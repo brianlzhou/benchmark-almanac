@@ -80,9 +80,11 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
           const label = s.system ? entryLabel(s) : (m?.name ?? s.name ?? s.model);
           const sysHref = sys ? resolveSiteEntityHref({ product: s.product, system: sys, harness: s.harness, benchmark: s.benchmark }) : undefined;
           const modelHref = !blend && featuredIds.has(s.model) ? `/models/${s.model}/` : undefined;
-          const unlistedHref = !sys && !blend && !tracked ? resolveSiteEntityHref({ product: s.product, name: s.name ?? label, harness: s.harness, kaggleCompetition: isKaggle, benchmark: s.benchmark }) : undefined;
+          const entryHref = !sys && !blend && (!tracked || s.product)
+            ? resolveSiteEntityHref({ model: tracked?.id, product: s.product, name: s.name ?? label, harness: s.harness, kaggleCompetition: isKaggle, benchmark: s.benchmark })
+            : undefined;
           const splitLinks = Boolean(sys && sysHref && modelHref && !blend);
-          const href = splitLinks ? undefined : sys ? (sysHref ?? modelHref) : (modelHref ?? unlistedHref);
+          const href = splitLinks ? undefined : sys ? (sysHref ?? modelHref) : (entryHref ?? modelHref);
           const wk = whisker(s);
           const tipAttrs = {
             'data-tv': fmt(s.value, unit),
