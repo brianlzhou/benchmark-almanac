@@ -1004297,6 +1004297,76 @@
       ]
     }
   ],
+  "puredocbench": [
+    {
+      "key": "cohere-sample",
+      "title": "Cohere sample",
+      "source": "https://cohere.com/blog/parse-5-1",
+      "locator": "Figure 6, PureDocBench bar labels. Figure 1 describes the sampling.",
+      "retrieved": "2026-12-17",
+      "condition": "Cohere ran the official evaluator on a sample of about 400 pages.",
+      "columns": [
+        {
+          "name": "Sample overall",
+          "definition": "PureDocBench score out of 100 on the Cohere sample.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Google Cloud Document AI",
+          "values": [
+            80.7
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            80.1
+          ]
+        },
+        {
+          "label": "Cohere Parse 5.1",
+          "values": [
+            77.7
+          ]
+        },
+        {
+          "label": "Cohere Parse 5.0",
+          "values": [
+            70.2
+          ]
+        },
+        {
+          "label": "Granite Docling V2 2B",
+          "values": [
+            69
+          ]
+        },
+        {
+          "label": "Mistral OCR 4.1",
+          "values": [
+            66.6
+          ]
+        },
+        {
+          "label": "Azure Document Intelligence",
+          "values": [
+            64.7
+          ]
+        },
+        {
+          "label": "Amazon Textract",
+          "values": [
+            58.3
+          ]
+        }
+      ],
+      "note": "The sample differs from the full leaderboard."
+    }
+  ],
   "qa4mre": [
     {
       "key": "english-2011",
@@ -1478972,6 +1479042,197 @@
           ]
         }
       ]
+    }
+  ],
+  "swe-polybench-verified": [
+    {
+      "key": "iswe-agent",
+      "title": "iSWE-Agent on Java and Python",
+      "source": "https://amazon-science.github.io/SWE-PolyBench/#verified",
+      "locator": "Verified tab, iSWE-Agent row in the resolve, file retrieval and node retrieval views.",
+      "retrieved": "2026-12-18",
+      "condition": "Amazon Science reports scores for two languages. The setting gives the submission date.",
+      "note": "The submission has no overall score. The dataset card gives a total that differs from its listed language counts.",
+      "columns": [
+        {
+          "name": "Java",
+          "definition": "Resolve rate for Java in Verified.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python",
+          "definition": "Resolve rate for Python in Verified.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python file recall",
+          "definition": "Python recall at the file level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Python file precision",
+          "definition": "Python precision at the file level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Java file recall",
+          "definition": "Java recall at the file level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Java file precision",
+          "definition": "Java precision at the file level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Python node recall",
+          "definition": "Python recall at the node level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Python node precision",
+          "definition": "Python precision at the node level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Java node recall",
+          "definition": "Java recall at the node level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Java node precision",
+          "definition": "Java precision at the node level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "iSWE-Agent",
+          "setting": "2026-06-16",
+          "values": [
+            46.38,
+            58.41,
+            85.86,
+            78.98,
+            67.87,
+            87.92,
+            70.09,
+            63.01,
+            51.07,
+            74.71
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sakana-reference",
+      "title": "Sakana AI reference runs",
+      "source": "https://sakana.ai/sakana-code-release/",
+      "locator": "Harness comparison, SWE-PolyBench Verified reference column and footnote.",
+      "retrieved": "2026-12-17",
+      "condition": "Sakana AI reports these ten measurements for reference. Three model and harness pairs lacked network isolation.",
+      "columns": [
+        {
+          "name": "Reference resolve rate",
+          "definition": "Resolve rate in Sakana AI’s trial.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sakana Code + Fugu Max v2",
+          "values": [
+            59.5
+          ],
+          "setting": "xhigh · no network isolation"
+        },
+        {
+          "label": "Sakana Code + Fugu Max v2",
+          "values": [
+            57.5
+          ],
+          "setting": "high · no network isolation"
+        },
+        {
+          "label": "Codex + Fugu Max v2",
+          "values": [
+            60.2
+          ],
+          "setting": "xhigh · no network isolation"
+        },
+        {
+          "label": "Codex + Fugu Max v2",
+          "values": [
+            59
+          ],
+          "setting": "high · no network isolation"
+        },
+        {
+          "label": "Pi + Fugu Max v2",
+          "values": [
+            62
+          ],
+          "setting": "xhigh"
+        },
+        {
+          "label": "Pi + Fugu Max v2",
+          "values": [
+            58.1
+          ],
+          "setting": "high"
+        },
+        {
+          "label": "Sakana Code + GPT-6.2 Sol",
+          "values": [
+            61.3
+          ],
+          "setting": "xhigh"
+        },
+        {
+          "label": "Sakana Code + GPT-6.2 Sol",
+          "values": [
+            57.9
+          ],
+          "setting": "high"
+        },
+        {
+          "label": "Codex + GPT-6.2 Sol",
+          "values": [
+            62
+          ],
+          "setting": "xhigh · no network isolation"
+        },
+        {
+          "label": "Codex + GPT-6.2 Sol",
+          "values": [
+            58.6
+          ],
+          "setting": "high · no network isolation"
+        }
+      ],
+      "note": "These runs use a different protocol from the official leaderboard. The publisher’s cost column pools six benchmarks."
     }
   ],
   "swe-sweep": [

@@ -650223,6 +650223,134 @@
         }
       }
     },
+    "puredocbench": {
+      "url": "https://github.com/zhihengli-casia/PureDocBench#main-leaderboard",
+      "feed": "https://raw.githubusercontent.com/zhihengli-casia/PureDocBench/main/README.md",
+      "terms": "The authors publish main scores in the README and track metrics in the public project leaderboard data file.",
+      "headline": "Avg₃ is the mean of Clean, Digital and Real. Blue Wolf Labs reports scores on all pages, including those used for configuration selection.",
+      "retrieved": "2026-12-18",
+      "rows": 43,
+      "unmatched": [
+        "ABot-OCR",
+        "BlueWolf-Hoshi",
+        "BlueWolf-Tsuki",
+        "Dolphin-v2",
+        "DotsMOCR",
+        "FD-RL",
+        "FireRed-OCR",
+        "HunyuanOCR",
+        "HunyuanOCR-1.5",
+        "LightOnOCR-3-4B",
+        "Logics-Parsing-V3",
+        "Logics-Parsing-v2",
+        "MinerU2.5",
+        "MinerU2.5-Pro",
+        "MonkeyOCR-pro-1.2B",
+        "MonkeyOCR-pro-3B",
+        "MonkeyOCRv2-B-Parsing",
+        "Nanonets-OCR2",
+        "OCRFlux-3B",
+        "OCRVerse",
+        "OCRia-1",
+        "OCRia-nano-1",
+        "OpenDoc-0.1B (UniRec)",
+        "OpenOCR",
+        "OvisOCR2",
+        "PaddleOCR-VL-1.8",
+        "Qianfan-OCR",
+        "Qwen3-VL-2B",
+        "Qwen3-VL-4B",
+        "Qwen3-VL-8B",
+        "Step3-VL",
+        "TeleOCR",
+        "Unlimited-OCR",
+        "VenusOCR",
+        "WeVisDoc-2B",
+        "WeVisDoc-4B",
+        "Xiaomi-OCR-0",
+        "YouTu-Parsing",
+        "dots.ocr",
+        "olmOCR-2-7B",
+        "olmOCR-7B"
+      ],
+      "parts": {
+        "clean": {
+          "name": "Clean"
+        },
+        "digital": {
+          "name": "Digital"
+        },
+        "real": {
+          "name": "Real"
+        }
+      },
+      "stats": {
+        "activeParameters": {
+          "name": "Active parameters",
+          "unit": "billions"
+        },
+        "cleanTextEdit": {
+          "name": "Clean text edit distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "cleanReadingEdit": {
+          "name": "Clean reading order edit distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "cleanFormula": {
+          "name": "Clean formula CDM",
+          "unit": "score",
+          "better": "higher"
+        },
+        "cleanTable": {
+          "name": "Clean table TEDS",
+          "unit": "score",
+          "better": "higher"
+        },
+        "digitalTextEdit": {
+          "name": "Digital text edit distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "digitalReadingEdit": {
+          "name": "Digital reading order edit distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "digitalFormula": {
+          "name": "Digital formula CDM",
+          "unit": "score",
+          "better": "higher"
+        },
+        "digitalTable": {
+          "name": "Digital table TEDS",
+          "unit": "score",
+          "better": "higher"
+        },
+        "realTextEdit": {
+          "name": "Real text edit distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "realReadingEdit": {
+          "name": "Real reading order edit distance",
+          "unit": "score",
+          "better": "lower"
+        },
+        "realFormula": {
+          "name": "Real formula CDM",
+          "unit": "score",
+          "better": "higher"
+        },
+        "realTable": {
+          "name": "Real table TEDS",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "pushdown-automaton-synthesis": {
       "url": "https://aclanthology.org/2026.findings-emnlp.2058/",
       "feed": "https://aclanthology.org/2026.findings-emnlp.2058.pdf",
@@ -664919,6 +665047,76 @@
         },
         "systemFormalAt5": {
           "name": "System formal pass@5"
+        }
+      }
+    },
+    "realcast-bench": {
+      "url": "https://huggingface.co/spaces/carbon-arc/RealCast-bench",
+      "feed": "https://huggingface.co/datasets/carbon-arc/RealCast-bench/raw/main/leaderboard.csv",
+      "terms": "Carbon Arc publishes the RealCast-bench leaderboard under CC BY 4.0.",
+      "headline": "The overall relative MASE covers 290 tasks. Seasonal Naive scores 1 by definition. Lower values are better.",
+      "retrieved": "2026-12-18",
+      "rows": 0,
+      "unmatched": [
+        "AutoETS",
+        "AutoTheta",
+        "Chronos-2",
+        "PatchTST-FM-r2",
+        "Seasonal Naive",
+        "TiRex-2",
+        "TimesFM-2.5",
+        "TimesFM-3.0",
+        "Timestral-209M",
+        "Toto-2.0-22M",
+        "t0-alpha",
+        "t0-beta",
+        "t0-gamma"
+      ],
+      "parts": {
+        "weekly": {
+          "name": "Weekly",
+          "better": "lower"
+        },
+        "monthly": {
+          "name": "Monthly",
+          "better": "lower"
+        },
+        "daily": {
+          "name": "Daily",
+          "better": "lower"
+        }
+      },
+      "stats": {
+        "winRate": {
+          "name": "Pairwise win rate",
+          "unit": "score",
+          "better": "higher",
+          "note": "A fraction from 0 to 1. Ties earn half credit."
+        },
+        "tier": {
+          "name": "Significance tier",
+          "unit": "count",
+          "better": "lower"
+        },
+        "overallRank": {
+          "name": "Overall rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "weeklyRank": {
+          "name": "Weekly rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "monthlyRank": {
+          "name": "Monthly rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "dailyRank": {
+          "name": "Daily rank",
+          "unit": "count",
+          "better": "lower"
         }
       }
     },
@@ -722285,6 +722483,226 @@
         }
       }
     },
+    "self-awareness-index": {
+      "url": "https://ulab-uiuc.github.io/self-awareness-index/",
+      "feed": "https://ulab-uiuc.github.io/self-awareness-index/data.js",
+      "terms": "The authors publish a public JavaScript data file with the ranking and API charges.",
+      "headline": "Each cost covers one model on 600 questions. The authors exclude answer grouping and predictions from other models.",
+      "retrieved": "2026-12-18",
+      "rows": 18,
+      "unmatched": [],
+      "costPer": "run",
+      "parts": {
+        "uncertainty": {
+          "name": "Uncertainty",
+          "group": "Behavior"
+        },
+        "effort": {
+          "name": "Effort",
+          "group": "Behavior"
+        },
+        "authorship": {
+          "name": "Authorship",
+          "group": "Behavior"
+        },
+        "sensitivity": {
+          "name": "Sensitivity",
+          "group": "Behavior"
+        },
+        "preference": {
+          "name": "Preference",
+          "group": "Behavior"
+        }
+      },
+      "stats": {
+        "accuracy": {
+          "name": "Accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "discrimination": {
+          "name": "Discrimination",
+          "unit": "%",
+          "better": "higher"
+        },
+        "privilege": {
+          "name": "Privilege",
+          "unit": "score",
+          "better": "higher",
+          "note": "Self-prediction advantage in points over other model families."
+        },
+        "taskAccuracy": {
+          "name": "Task accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "gsmIndex": {
+          "name": "GSM index",
+          "unit": "score",
+          "better": "higher"
+        },
+        "gsmAccuracy": {
+          "name": "GSM accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "accUncertainty": {
+          "name": "Accuracy · Uncertainty",
+          "unit": "%",
+          "better": "higher"
+        },
+        "discUncertainty": {
+          "name": "Discrimination · Uncertainty",
+          "unit": "%",
+          "better": "higher"
+        },
+        "privUncertainty": {
+          "name": "Privilege · Uncertainty",
+          "unit": "score",
+          "better": "higher"
+        },
+        "paUncertainty": {
+          "name": "Accuracy advantage · Uncertainty",
+          "unit": "score",
+          "better": "higher"
+        },
+        "pdUncertainty": {
+          "name": "Discrimination advantage · Uncertainty",
+          "unit": "score",
+          "better": "higher"
+        },
+        "accEffort": {
+          "name": "Accuracy · Effort",
+          "unit": "%",
+          "better": "higher"
+        },
+        "discEffort": {
+          "name": "Discrimination · Effort",
+          "unit": "%",
+          "better": "higher"
+        },
+        "privEffort": {
+          "name": "Privilege · Effort",
+          "unit": "score",
+          "better": "higher"
+        },
+        "paEffort": {
+          "name": "Accuracy advantage · Effort",
+          "unit": "score",
+          "better": "higher"
+        },
+        "pdEffort": {
+          "name": "Discrimination advantage · Effort",
+          "unit": "score",
+          "better": "higher"
+        },
+        "accAuthorship": {
+          "name": "Accuracy · Authorship",
+          "unit": "%",
+          "better": "higher"
+        },
+        "discAuthorship": {
+          "name": "Discrimination · Authorship",
+          "unit": "%",
+          "better": "higher"
+        },
+        "privAuthorship": {
+          "name": "Privilege · Authorship",
+          "unit": "score",
+          "better": "higher"
+        },
+        "paAuthorship": {
+          "name": "Accuracy advantage · Authorship",
+          "unit": "score",
+          "better": "higher"
+        },
+        "pdAuthorship": {
+          "name": "Discrimination advantage · Authorship",
+          "unit": "score",
+          "better": "higher"
+        },
+        "accSensitivity": {
+          "name": "Accuracy · Sensitivity",
+          "unit": "%",
+          "better": "higher"
+        },
+        "discSensitivity": {
+          "name": "Discrimination · Sensitivity",
+          "unit": "%",
+          "better": "higher"
+        },
+        "privSensitivity": {
+          "name": "Privilege · Sensitivity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "paSensitivity": {
+          "name": "Accuracy advantage · Sensitivity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "pdSensitivity": {
+          "name": "Discrimination advantage · Sensitivity",
+          "unit": "score",
+          "better": "higher"
+        },
+        "accPreference": {
+          "name": "Accuracy · Preference",
+          "unit": "%",
+          "better": "higher"
+        },
+        "discPreference": {
+          "name": "Discrimination · Preference",
+          "unit": "%",
+          "better": "higher"
+        },
+        "privPreference": {
+          "name": "Privilege · Preference",
+          "unit": "score",
+          "better": "higher"
+        },
+        "paPreference": {
+          "name": "Accuracy advantage · Preference",
+          "unit": "score",
+          "better": "higher"
+        },
+        "pdPreference": {
+          "name": "Discrimination advantage · Preference",
+          "unit": "score",
+          "better": "higher"
+        },
+        "rankMath": {
+          "name": "Math rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "rankCode": {
+          "name": "Code rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "rankKnowledge": {
+          "name": "Knowledge rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "rankScience": {
+          "name": "Science rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "rankSocial": {
+          "name": "Social rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "rankOpenended": {
+          "name": "Open-ended rank",
+          "unit": "count",
+          "better": "lower"
+        }
+      }
+    },
     "self-correction-bench": {
       "url": "https://arxiv.org/abs/2507.02778",
       "feed": "https://arxiv.org/html/2507.02778",
@@ -735089,6 +735507,142 @@
         "ZFTurbo",
         "ucas_xlab"
       ]
+    },
+    "slop-bench-daily-dev": {
+      "url": "https://github.com/dailydotdev/slop-bench",
+      "feed": "https://raw.githubusercontent.com/dailydotdev/slop-bench/main/README.md",
+      "terms": "Slop Bench by daily.dev publishes these results under CC BY 4.0 at https://github.com/dailydotdev/slop-bench.",
+      "headline": "Lower mean scores indicate fewer patterns across 25 pages. Costs use API prices and include estimates. The confidence intervals apply to medians.",
+      "retrieved": "2026-12-18",
+      "rows": 44,
+      "unmatched": [],
+      "costPer": "run",
+      "harnesses": "system",
+      "stats": {
+        "meanRank": {
+          "name": "Rank by mean within model",
+          "unit": "count",
+          "better": "lower"
+        },
+        "pages": {
+          "name": "Pages",
+          "unit": "count"
+        },
+        "slopcop_median": {
+          "name": "Median slop score",
+          "unit": "score",
+          "better": "lower"
+        },
+        "slopcop_best": {
+          "name": "Best slop score",
+          "unit": "score",
+          "better": "lower"
+        },
+        "slopcop_worst": {
+          "name": "Worst slop score",
+          "unit": "score",
+          "better": "lower"
+        },
+        "rank": {
+          "name": "Rank by median within batch",
+          "unit": "count",
+          "better": "lower"
+        },
+        "tieWithAbove": {
+          "name": "Tie with preceding median rank",
+          "unit": "count",
+          "note": "One means the authors mark a tie."
+        },
+        "tokens_median": {
+          "name": "Median token use",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "minutes_median": {
+          "name": "Median agent time",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "cost_median": {
+          "name": "Median cost per page at API prices",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "skill_versions": {
+          "name": "Skill versions",
+          "unit": "count"
+        },
+        "invented_numbers_median": {
+          "name": "Median invented numbers",
+          "unit": "count",
+          "better": "lower"
+        },
+        "axe_median": {
+          "name": "Median axe findings",
+          "unit": "count",
+          "better": "lower"
+        },
+        "built_pct": {
+          "name": "Built pages",
+          "unit": "%"
+        },
+        "invented_pct": {
+          "name": "Unsupported claims",
+          "unit": "%"
+        },
+        "social_proof_pct": {
+          "name": "Unsupported social proof",
+          "unit": "%"
+        },
+        "invented_other_pct": {
+          "name": "Other unsupported claims",
+          "unit": "%"
+        },
+        "derived_numbers_pct": {
+          "name": "Derived numbers",
+          "unit": "%"
+        },
+        "invented_legacy_pct": {
+          "name": "Legacy invented content measure",
+          "unit": "%"
+        },
+        "works_pct": {
+          "name": "Working pages",
+          "unit": "%"
+        },
+        "phone_broken_pct": {
+          "name": "Broken phone layout",
+          "unit": "%"
+        },
+        "cut_off_pct": {
+          "name": "Cut off",
+          "unit": "%"
+        },
+        "generated_images_pct": {
+          "name": "Generated images",
+          "unit": "%"
+        },
+        "partial_load_pct": {
+          "name": "Partial load",
+          "unit": "%"
+        },
+        "house_style": {
+          "name": "House style",
+          "unit": "score"
+        },
+        "across_briefs": {
+          "name": "Across briefs",
+          "unit": "score"
+        },
+        "vs_no_skill": {
+          "name": "Compared with no skill",
+          "unit": "score"
+        },
+        "vs_other_agent": {
+          "name": "Compared with other agent",
+          "unit": "score"
+        }
+      }
     },
     "slop-score": {
       "url": "https://eqbench.com/slop-score.html",
@@ -772789,6 +773343,40 @@
         }
       }
     },
+    "swe-need-bench": {
+      "url": "https://huggingface.co/datasets/swe-need/swe-need-bench",
+      "feed": "https://huggingface.co/datasets/swe-need/swe-need-bench/raw/main/README.md",
+      "terms": "FudanSELab publishes this comparison on the public SWE-Need-Bench dataset card.",
+      "headline": "Each agent runs 101 tasks at pass@1. DeepSeek-V4.1-Flash-1017 also served as the calibration solver.",
+      "retrieved": "2026-12-18",
+      "rows": 6,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "python": {
+          "name": "Python"
+        },
+        "typescript": {
+          "name": "TypeScript"
+        },
+        "javascript": {
+          "name": "JavaScript"
+        },
+        "go": {
+          "name": "Go"
+        },
+        "rust": {
+          "name": "Rust"
+        }
+      },
+      "stats": {
+        "inputTokens": {
+          "name": "Mean input tokens",
+          "unit": "tokens",
+          "better": "lower"
+        }
+      }
+    },
     "swe-openharmony": {
       "url": "https://arxiv.org/pdf/2612.20489",
       "feed": "https://arxiv.org/pdf/2612.20489",
@@ -773073,6 +773661,169 @@
         },
         "nodeRecallTs": {
           "name": "Node recall for TypeScript",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
+    "swe-polybench-verified": {
+      "url": "https://amazon-science.github.io/SWE-PolyBench/#verified",
+      "feed": "https://amazon-science.github.io/SWE-PolyBench/",
+      "terms": "Amazon Science publishes system results in a public HTML table on the Verified tab.",
+      "headline": "Overall resolve rate covers the Verified split. The authors report iSWE-Agent only for Java and Python.",
+      "retrieved": "2026-12-18",
+      "rows": 6,
+      "unmatched": [
+        "Agentless-PB (Sonnet 3.5)",
+        "Aider-PB (Deepseek R1)",
+        "Aider-PB (Haiku)",
+        "Aider-PB (Mistral-Large)",
+        "Aider-PB (Sonnet 3.5)",
+        "Amazon Q Developer Agent (v20240402)",
+        "Atlassian Rovo Dev",
+        "SWE-agent-PB (Sonnet 3.5)"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "resolved_java": {
+          "name": "Java",
+          "group": "Language"
+        },
+        "resolved_py": {
+          "name": "Python",
+          "group": "Language"
+        },
+        "resolved_js": {
+          "name": "JavaScript",
+          "group": "Language"
+        },
+        "resolved_ts": {
+          "name": "TypeScript",
+          "group": "Language"
+        },
+        "resolved_single_func": {
+          "name": "Single function",
+          "group": "Patch complexity"
+        },
+        "resolved_func_only": {
+          "name": "Functions only",
+          "group": "Patch complexity"
+        },
+        "resolved_single_class": {
+          "name": "Single class",
+          "group": "Patch complexity"
+        },
+        "resolved_class_only": {
+          "name": "Classes only",
+          "group": "Patch complexity"
+        },
+        "resolved_none": {
+          "name": "No class or function",
+          "group": "Patch complexity"
+        },
+        "resolved_mixed": {
+          "name": "Classes and functions",
+          "group": "Patch complexity"
+        }
+      },
+      "stats": {
+        "file_recall_all": {
+          "name": "File recall · overall",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_precision_all": {
+          "name": "File precision · overall",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_recall_py": {
+          "name": "File recall · Python",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_precision_py": {
+          "name": "File precision · Python",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_recall_java": {
+          "name": "File recall · Java",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_precision_java": {
+          "name": "File precision · Java",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_recall_js": {
+          "name": "File recall · JavaScript",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_precision_js": {
+          "name": "File precision · JavaScript",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_recall_ts": {
+          "name": "File recall · TypeScript",
+          "unit": "%",
+          "better": "higher"
+        },
+        "file_precision_ts": {
+          "name": "File precision · TypeScript",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_recall_all": {
+          "name": "Node recall · overall",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_precision_all": {
+          "name": "Node precision · overall",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_recall_py": {
+          "name": "Node recall · Python",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_precision_py": {
+          "name": "Node precision · Python",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_recall_java": {
+          "name": "Node recall · Java",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_precision_java": {
+          "name": "Node precision · Java",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_recall_js": {
+          "name": "Node recall · JavaScript",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_precision_js": {
+          "name": "Node precision · JavaScript",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_recall_ts": {
+          "name": "Node recall · TypeScript",
+          "unit": "%",
+          "better": "higher"
+        },
+        "node_precision_ts": {
+          "name": "Node precision · TypeScript",
           "unit": "%",
           "better": "higher"
         }
@@ -825235,6 +825986,141 @@
         "mutationDelta5": {
           "name": "Mutation score@5 change from @1 (percentage points)",
           "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
+    "unlimited-svg-bench": {
+      "url": "https://github.com/ernie-research/Unlimited-SVG-Bench#results",
+      "feed": "https://raw.githubusercontent.com/ernie-research/Unlimited-SVG-Bench/main/README.md",
+      "terms": "The authors publish scores, image bootstrap intervals and category comparisons in their public README.",
+      "headline": "The 500-image score combines up to 50 visual points and up to 25 points each for LPIPS and PSNR.",
+      "retrieved": "2026-12-18",
+      "rows": 7,
+      "unmatched": [
+        "Unlimited-SVG"
+      ],
+      "parts": {
+        "categoryArchitecture": {
+          "name": "Architecture",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryPortraits": {
+          "name": "Portraits",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryComplexscenes": {
+          "name": "Complex scenes",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryInfographics": {
+          "name": "Infographics",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryNature": {
+          "name": "Nature",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryFineart": {
+          "name": "Fine art",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryDiagrams": {
+          "name": "Diagrams",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryAnimals": {
+          "name": "Animals",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryAnime": {
+          "name": "Anime",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryProducts": {
+          "name": "Products",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryDocuments": {
+          "name": "Documents",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryVehicles": {
+          "name": "Vehicles",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryTechnicaldrawings": {
+          "name": "Technical drawings",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryIconsandlogos": {
+          "name": "Icons and logos",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        },
+        "categoryWordart": {
+          "name": "Word art",
+          "group": "Image category",
+          "note": "The authors report category scores for the top three models."
+        }
+      },
+      "stats": {
+        "rank": {
+          "name": "Overall rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "visual": {
+          "name": "Visual points out of 50",
+          "unit": "score",
+          "better": "higher"
+        },
+        "lpips": {
+          "name": "LPIPS points out of 25",
+          "unit": "score",
+          "better": "higher"
+        },
+        "psnr": {
+          "name": "PSNR points out of 25",
+          "unit": "score",
+          "better": "higher"
+        },
+        "attributes": {
+          "name": "Attributes pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "layout": {
+          "name": "Layout pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "relations": {
+          "name": "Relations pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "scene": {
+          "name": "Scene pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "actions": {
+          "name": "Actions pass rate",
+          "unit": "%",
           "better": "higher"
         }
       }
