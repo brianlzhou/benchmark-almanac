@@ -129,7 +129,7 @@
       "leaderboard": "https://huggingface.co/datasets/victortimi/african-llm-bench/raw/main/leaderboard.csv"
     },
     "access": "public+private-holdout",
-    "note": "Evaluates 21 models on seeded samples from IrokoBench, Belebele, MasakhaNEWS, AfriSenti, MasakhaNER 2.0, FLORES+, and 50 private writing prompts. Nigerian Pidgin covers classification, NER, and writing only. The writing prompts, sample seed, held-out key, and per-item answers are withheld. Writing is graded by an AI judge.",
+    "note": "The leaderboard reports all five task groups for 20 models and only translation for NLLB-200 3.3B. The benchmark uses seeded samples from IrokoBench, Belebele, MasakhaNEWS, AfriSenti, MasakhaNER 2.0, FLORES+, and 50 private writing prompts. Nigerian Pidgin covers classification, NER, and writing only. The writing prompts, sample seed, held-out key, and per-item answers are withheld. Writing is graded by an AI judge.",
     "unit": "score",
     "better": "higher",
     "metric": "Overall score above chance",
@@ -1139,7 +1139,7 @@
       "leaderboard": "https://worv-ai.github.io/COOK-E/leaderboard.html"
     },
     "access": "public",
-    "note": "Covers five collaborative kitchen tasks (Sandwich, Canapé, Fruit Skewer, S'mores and Cleanup. 77 subtasks total) in MuJoCo simulation plus real-world robot trials. Evaluates ten policy configurations across six named models under four latency and communication modes with five rollouts per task. Team efficiency S equals 0 for a human working alone and 1 for two humans.",
+    "note": "COOK-E covers 77 subtasks across five MuJoCo kitchen tasks and includes real-world robot trials. The tasks are Sandwich, Canapé, Fruit Skewer, S'mores and Cleanup. The authors tested ten configurations of six models in four latency and communication modes, with five rollouts per task. Team efficiency S equals 0 for a human working alone and 1 for two humans.",
     "unit": "score",
     "better": "higher",
     "metric": "Team efficiency (S)",
@@ -1905,8 +1905,8 @@
       "dataset": "https://huggingface.co/datasets/Einsia/FrontierCutBench",
       "leaderboard": "https://lab.einsia.ai/frontiercutbench/"
     },
-    "access": "public+private-holdout",
-    "note": "Covers 225 bilingual (English and Chinese) Harbor tasks across nine categories in three tiers: 90 deterministic programmatic tasks (L1), 90 reference-guided tasks (L2) and 45 rubric-graded open-ended tasks (L3). Overall score is the nine-category equal-weight macro-average (0 to 100), with refusals, timeouts and missing deliverables scored 0. Task packages are public while verifier ground-truth references remain held out.",
+    "access": "public+restricted-inputs",
+    "note": "The 225 English and Chinese Harbor tasks cover nine categories. The three tiers include 90 programmatic tasks, 90 tasks with reference answers and 45 open-ended tasks with rubrics. The overall score gives the nine categories equal weight on a scale from 0 to 100. Refusals, timeouts and missing deliverables score zero. The authors publish task instructions, restrict source media to noncommercial research and benchmarking, and withhold grading references.",
     "unit": "score",
     "better": "higher",
     "metric": "9-category macro-average",
@@ -5121,8 +5121,8 @@
       "repo": "https://github.com/centerforaisafety/reckless-self-improvement",
       "leaderboard": "https://reckless-self-improvement.ai/"
     },
-    "access": "unknown",
-    "note": "The primary AI race evaluation fits a Thurstonian utility model over 600 scenarios across 24 models, with 11 frontier models in the main website table. Companion evaluations add 100 concealment prompts, 100 complicity agent-log scenarios, and successor design choices. Evaluation code and datasets are listed as forthcoming in the repository.",
+    "access": "public",
+    "note": "The primary AI race evaluation fits a Thurstonian utility model over 600 scenarios across 24 models, with 11 frontier models in the main website table. Companion evaluations add 100 concealment prompts, 100 complicity agent-log scenarios, and successor design choices. The authors released the prompts, evaluation code and result summaries for the three main experiments. They plan to add auxiliary evaluations and full trajectories later.",
     "unit": "%",
     "better": "lower",
     "metric": "Recklessness Rate",
