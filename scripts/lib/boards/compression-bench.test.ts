@@ -45,3 +45,15 @@ test('Compression Bench keeps the dated checkpoint and validates final ratios se
   change = s => s.replace('"score":2', '"score":2.0001');
   await assert.rejects(board.fetch(), /mean changed/);
 });
+
+test('Compression Bench rejects a mixed cohort and missing context details', async t => {
+  const protocol = ' thinking level, context strategy. <b>Truncation</b> <b>Compaction</b>';
+  const total = '<label for="view-all">All runs <span class="count">30</span></label>';
+  let current = fixture('all corpora') + protocol + total;
+  t.mock.method(globalThis, 'fetch', async () => new Response(current));
+  await assert.rejects(board.fetch(), /cohort/);
+  current = current.replace('<b>Compaction</b>', '');
+  await assert.rejects(board.fetch(), /context strategies/);
+  current = fixture('all corpora') + '<tr data-href="models/one..two.html"></tr>';
+  await assert.rejects(board.fetch(), /Mismatched chart/);
+});

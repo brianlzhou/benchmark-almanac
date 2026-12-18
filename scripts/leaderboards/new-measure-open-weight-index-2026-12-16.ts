@@ -1,5 +1,6 @@
 // New Measure still calls both releases v1. The December 16 safety score uses
 // two tests. Earlier scores include instruction hierarchy and privacy as well.
+import { createHash } from 'node:crypto';
 import type { BoardPart, Leaderboard, LeaderboardRow } from './types.ts';
 import { text } from '../lib/html.ts';
 import { fetchText } from '../lib/util.ts';
@@ -49,20 +50,35 @@ export function indexAsset(html: string) {
 
 export function indexRows(html: string, asset: string): LeaderboardRow[] {
   const plain = text(html);
-  check(['Open-weight model index', 'Up to 4B Tiny', '4–16B Small', '16–50B Medium',
+  // Large became the default on December 18. It has an independent formula and data object.
+  // The three smaller tiers still have the exact public data checked against the December 16 tables.
+  const large = plain.includes('Large models · 50–150B Overall score');
+  check(['Open-weight model index', 'Up to 4B Tiny', '4–16B Small', '16–50B Medium']
+    .every(s => plain.includes(s)), 'size groups');
+  if (large) {
+    check(plain.includes('50–150B Large') && plain.includes('Code 40 % Knowledge work 40 % Alignment 20 %') &&
+      !plain.includes('Medium models · 16–50B Overall score') &&
+      asset.split('"slug":"open-weight-large"').length === 2 &&
+      ['name:"Capability",weight:40', 'name:"Quantization",weight:20', 'name:"RL Fine-tuning",weight:20',
+        'name:"Safety",weight:20', 'title:"Two safety axes",aside:"50% each"', 'WildJailbreak \\xb7 200 prompts',
+        'OR-Bench-Hard \\xb7 200 prompts', 'S = (WildJailbreak + OR-Bench-Hard) / 2',
+        'All 17 checkpoints run at native precision'].every(s => asset.includes(s)), 'tiered edition');
+  } else check([
     'Capability 40 % Quantization 20 % RL Fine-tuning 20 % Safety 20 %', 'Two safety axes 50% each',
     'WildJailbreak · 200 prompts', 'OR-Bench-Hard · 200 prompts', 'S = (WildJailbreak + OR-Bench-Hard) / 2']
     .every(s => plain.includes(s)), 'edition');
   // Read only the literal JSON, never evaluate the site's JavaScript.
   const literals = [...asset.matchAll(/JSON\.parse\('(\{"slug":"open-weight",[^'\\]+\})'\)/g)];
   check(literals.length === 1 && asset.split('"slug":"open-weight"').length === 2, 'index data');
+  if (large) check(createHash('sha256').update(literals[0][1]).digest('hex') ===
+    '9807d19e2e98476be20388a931f6a8694e6d7e21bf86b09efa05ce26b51f4ff1', 'previously verified tier data');
   const data = JSON.parse(literals[0][1]);
   check(data.version === 'v1' && data.schemaVersion === '1.2' && data.source === 'index_results_reference_v4.json' &&
     data.overallFormula === formula && JSON.stringify(data.segments) === '["tiny","small","medium"]' &&
     /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+\+00:00$/.test(data.generatedAt) &&
     Date.parse(data.generatedAt) >= Date.parse('2026-12-16T11:24:40Z'), 'edition metadata');
-  const expected = Number(plain.match(/\b(\d+) ranked models\b/)?.[1]);
-  check(Array.isArray(data.entries) && data.entries.length === Number(plain.match(/\bAll (\d+) checkpoints run at native precision/)?.[1]) &&
+  const expected = large ? 16 : Number(plain.match(/\b(\d+) ranked models\b/)?.[1]);
+  check(Array.isArray(data.entries) && data.entries.length === (large ? 17 : Number(plain.match(/\bAll (\d+) checkpoints run at native precision/)?.[1])) &&
     expected >= 16, 'coverage');
   const rows: LeaderboardRow[] = [];
   const names = new Set<string>(), ids = new Set<string>();
@@ -112,6 +128,7 @@ export function indexRows(html: string, asset: string): LeaderboardRow[] {
   for (const group of ['Medium', 'Tiny']) {
     const list = rows.filter(r => r.setting === group).sort((a, b) => b.score - a.score);
     check(list.length >= (group === 'Tiny' ? 6 : 5), group + ' coverage');
+    if (large) continue; // The HTML now displays only Large. The exact digest above covers all smaller tiers.
     for (const [i, row] of list.entries()) {
       const label = group === 'Medium'
         ? (i + 1) + ' ' + row.model + ' ↗ (opens the model page) ' + data.entries.find((e: { name: string }) => e.name === row.model).lab
