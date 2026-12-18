@@ -92,12 +92,16 @@ const FILE_SOURCE: Record<string, string> = {
   'vending_bench_2_external.csv': 'Vending-Bench 2 leaderboard',
 };
 
-/**
- * Files Epoch AI copies from Artificial Analysis, by Epoch's own page ("We source results from the public CritPt
- * leaderboard, hosted by Artificial Analysis", checked 2026-11-11). The almanac never imports Artificial
- * Analysis data, so scripts/sync-epoch.ts skips them, like any row that names Artificial Analysis.
- */
-export const FROM_ARTIFICIAL_ANALYSIS = new Set(['critpt_external.csv']);
+// Epoch credits Artificial Analysis for both editions of CritPt at
+// https://epoch.ai/benchmarks/critpt and https://epoch.ai/benchmarks/critpt-v2.
+// Match the name as well as the file so a rename cannot restart imports.
+const excludedNames = new Set(['critpt', 'critptv2']);
+const excludedFiles = new Set(['critpt_external.csv', 'critpt_v2_external.csv']);
+
+export function excludedEpochFeed(name: string, file: string): boolean {
+  return excludedNames.has(name.toLowerCase().replace(/[\s_-]/g, '')) ||
+    excludedFiles.has(file.trim().toLowerCase().split('/').at(-1)!);
+}
 
 /** Where Epoch got one row. `file` is the CSV's name in Epoch's zip. */
 export function provenance(file: string, row: Record<string, string>): { via: Via; from: string | null } {
