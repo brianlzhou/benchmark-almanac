@@ -7822,6 +7822,725 @@
       ]
     }
   ],
+  "acl-60-60": [
+    {
+      "key": "livoice-quality-en-zh",
+      "title": "Translation quality · English → Chinese",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T2",
+      "locator": "LIVoice-Simul Table 2, ACL 60/60 English → Chinese. Sections 7.1 and 7.2 specify the settings.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent compared six streaming speech-to-speech systems on this direction.",
+      "note": "Tencent transcribed Chinese with Qwen3-ASR and English with Whisper. Qwen3.8-LiveTranslate used voice cloning with the default speaker detector.",
+      "columns": [
+        {
+          "name": "ASR-BLEU",
+          "definition": "N-gram overlap between the translated speech transcript and the reference.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ASR-COMET",
+          "definition": "Semantic agreement between the translated speech transcript and the reference.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 0.6B",
+          "setting": "640 ms chunks",
+          "values": [
+            40.22,
+            0.7648
+          ]
+        },
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            43.08,
+            0.8094
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "values": [
+            46.47,
+            0.767
+          ]
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            44.21,
+            0.8202
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            34.01,
+            0.7274
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine",
+          "values": [
+            47.74,
+            0.8041
+          ]
+        }
+      ]
+    },
+    {
+      "key": "livoice-latency-en-zh",
+      "title": "Streaming latency · English → Chinese",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T4",
+      "locator": "LIVoice-Simul Table 4, ACL 60/60 English → Chinese. Section 7.3 defines the three timing measures.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent reports sentence-level medians. Qwen and GPT first-audio timing uses the first retained packet. Other timing measures use the playback timeline.",
+      "note": "API timing includes network and server delay. LIVoice-Simul ran locally. The 0.6B model processed audio per chunk. The 4B estimate allocates synthesis time by token count.",
+      "columns": [
+        {
+          "name": "First audio",
+          "definition": "Time from the source onset to the first translated audio.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "LAAL-BOW",
+          "definition": "Length-adaptive average lagging at word onsets.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Completion offset",
+          "definition": "End of the final translated segment relative to the source end.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 0.6B",
+          "setting": "640 ms chunks",
+          "values": [
+            1.282,
+            2.145,
+            2.858
+          ]
+        },
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            2.425,
+            2.951,
+            3.421
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "values": [
+            3.45,
+            3.725,
+            4.199
+          ]
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            4.481,
+            4.452,
+            5.422
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            2.464,
+            2.778,
+            3.472
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine",
+          "values": [
+            2.758,
+            2.818,
+            2.698
+          ]
+        }
+      ]
+    },
+    {
+      "key": "livoice-acoustics-en-zh",
+      "title": "Voice and prosody · English → Chinese",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T7",
+      "locator": "LIVoice-Simul Table 7, ACL 60/60 English → Chinese. Section 7.5 describes the speaker and prosody measures.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent concatenated the translated segments without playback waits. Qwen and Seed used voice cloning.",
+      "note": "SIM-o uses WavLM embeddings from up to 30 seconds. AutoPCP Δ compares matched pairs with a mismatched control. Only four systems have acoustic results.",
+      "columns": [
+        {
+          "name": "SIM-o",
+          "definition": "Mean cosine similarity of the source and synthesized speaker embeddings.",
+          "unit": "cosine similarity",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "AutoPCP Δ",
+          "definition": "Prosody consistency for matching speech pairs minus the mismatched control.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            0.946,
+            0.631
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            0.924,
+            0.47
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            0.857,
+            0.206
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine · voice cloning",
+          "values": [
+            0.934,
+            0.627
+          ]
+        }
+      ]
+    },
+    {
+      "key": "acl-segmentation-asr",
+      "title": "English transcription by segmentation method",
+      "source": "https://aclanthology.org/2023.iwslt-1.2.pdf#page=7",
+      "locator": "ACL 60/60 Table 2, ASR columns. Section 4.1 describes the segmentation comparison.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors used the commercial speech recognizer from the dataset creation process. They compared three ways to divide English speech.",
+      "note": "The test column follows the label in Table 2. WER means word error rate. Each row uses a different segmentation method.",
+      "columns": [
+        {
+          "name": "Development WER",
+          "definition": "Word error rate on the development split.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Test WER",
+          "definition": "Word error rate on the test split.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Azure speech-to-text",
+          "setting": "Manual sentences",
+          "values": [
+            15.2,
+            21.4
+          ]
+        },
+        {
+          "label": "Azure speech-to-text",
+          "setting": "Commercial VAD",
+          "values": [
+            15.4,
+            22.4
+          ]
+        },
+        {
+          "label": "Azure speech-to-text",
+          "setting": "SHAS",
+          "values": [
+            16.4,
+            21.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "acl-segmentation-translation",
+      "title": "Cascaded translation by segmentation method",
+      "source": "https://aclanthology.org/2023.iwslt-1.2.pdf#page=16",
+      "locator": "ACL 60/60 Appendix A.6, Table 6, individual language columns. Section 4.1 describes the systems.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors applied speech recognition and machine translation to English talks. They realigned translations to reference boundaries before scoring.",
+      "note": "The authors used Azure speech recognition and ModernMT, with Azure translation for Farsi. Five printed chrF averages differ between Tables 2 and 6. This table omits averages.",
+      "columns": [
+        {
+          "name": "English → Arabic",
+          "definition": "Character n-gram F-score (chrF) for the translation into Arabic.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → German",
+          "definition": "Character n-gram F-score (chrF) for the translation into German.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → Farsi",
+          "definition": "Character n-gram F-score (chrF) for the translation into Farsi.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → French",
+          "definition": "Character n-gram F-score (chrF) for the translation into French.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → Japanese",
+          "definition": "Character n-gram F-score (chrF) for the translation into Japanese.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → Dutch",
+          "definition": "Character n-gram F-score (chrF) for the translation into Dutch.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → Portuguese",
+          "definition": "Character n-gram F-score (chrF) for the translation into Portuguese.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → Russian",
+          "definition": "Character n-gram F-score (chrF) for the translation into Russian.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → Turkish",
+          "definition": "Character n-gram F-score (chrF) for the translation into Turkish.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → Chinese",
+          "definition": "Character n-gram F-score (chrF) for the translation into Chinese.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Commercial cascade",
+          "setting": "Development · Manual sentences",
+          "values": [
+            66.9,
+            68.7,
+            53.4,
+            73.9,
+            47.8,
+            74.3,
+            74,
+            55,
+            62.4,
+            50.4
+          ]
+        },
+        {
+          "label": "Commercial cascade",
+          "setting": "Development · Commercial VAD",
+          "values": [
+            66.6,
+            68.5,
+            52.7,
+            74.1,
+            46.2,
+            73.6,
+            73.7,
+            53.9,
+            60.6,
+            49.8
+          ]
+        },
+        {
+          "label": "Commercial cascade",
+          "setting": "Development · SHAS",
+          "values": [
+            66.5,
+            68.6,
+            52.8,
+            73.7,
+            46.9,
+            73.8,
+            73.5,
+            54.3,
+            59.9,
+            49.7
+          ]
+        },
+        {
+          "label": "Commercial cascade",
+          "setting": "Evaluation · Manual sentences",
+          "values": [
+            64,
+            66.1,
+            51.3,
+            69,
+            43.9,
+            71,
+            71.9,
+            55.8,
+            63.8,
+            46
+          ]
+        },
+        {
+          "label": "Commercial cascade",
+          "setting": "Evaluation · Commercial VAD",
+          "values": [
+            63.5,
+            66.3,
+            51.1,
+            69,
+            43.7,
+            70.4,
+            72,
+            55.1,
+            62.9,
+            47.1
+          ]
+        },
+        {
+          "label": "Commercial cascade",
+          "setting": "Evaluation · SHAS",
+          "values": [
+            64.4,
+            66.4,
+            51.5,
+            69.6,
+            42,
+            71.4,
+            72.4,
+            55.7,
+            63.1,
+            45.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omni-dev-en-zh",
+      "title": "Long-form speech to text · English → Chinese",
+      "source": "https://arxiv.org/html/2607.19810v1#S4.SS4.p3.1",
+      "locator": "SimulS2ST-Omni Section 4.4, paragraph discussing Figure 5. Section 4.1 specifies the beam count.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors evaluated long-form speech-to-text translation on the ACL 60/60 development split.",
+      "note": "The authors give an exact BLEU value for m3. The latency comparison is approximate. The other points appear only in a chart.",
+      "columns": [
+        {
+          "name": "BLEU",
+          "definition": "Stream-side BLEU against Chinese reference translations.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "4 beams · m3",
+          "values": [
+            52.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cmu-dev-en-zh",
+      "title": "CMU development results · English → Chinese",
+      "source": "https://aclanthology.org/2025.iwslt-1.31.pdf#page=4",
+      "locator": "CMU IWSLT 2025 Table 2, English → Chinese. Sections 3.4 and 4.1 describe inference.",
+      "retrieved": "2026-12-18",
+      "condition": "The CMU speech-to-text system uses 960 ms input chunks, four beams and a latency multiplier of 3. These are ACL 60/60 development scores.",
+      "note": "The authors compared synthetic training data and language models. The reported latency scale implies milliseconds from the limits in Section 2. Table 2 omits the unit.",
+      "columns": [
+        {
+          "name": "BLEU",
+          "definition": "Overlap between the text translation and its reference.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "StreamLAAL",
+          "definition": "Length-adaptive average lagging for a continuous speech stream.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "StreamLAAL_CA",
+          "definition": "Length-adaptive average lagging for a continuous speech stream including computation time.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CMU · Llama-3.1-8B-Instruct",
+          "setting": "LibriSpeech + CommonVoice",
+          "values": [
+            39.3,
+            2092,
+            2691
+          ]
+        },
+        {
+          "label": "CMU · Llama-3.1-8B-Instruct",
+          "setting": "LibriSpeech + CommonVoice + VoxPopuli",
+          "values": [
+            40.8,
+            2159,
+            2673
+          ]
+        },
+        {
+          "label": "CMU · Qwen2.5-7B-Instruct",
+          "setting": "LibriSpeech + CommonVoice + VoxPopuli",
+          "values": [
+            44.3,
+            2189,
+            2739
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cmu-dev-en-de",
+      "title": "CMU development results · English → German",
+      "source": "https://aclanthology.org/2025.iwslt-1.31.pdf#page=4",
+      "locator": "CMU IWSLT 2025 Table 2, English → German. Sections 3.4 and 4.1 describe inference.",
+      "retrieved": "2026-12-18",
+      "condition": "The CMU speech-to-text system uses 960 ms input chunks, four beams and a latency multiplier of 2. These are ACL 60/60 development scores.",
+      "note": "The authors compared synthetic training data and language models. The reported latency scale implies milliseconds from the limits in Section 2. Table 2 omits the unit.",
+      "columns": [
+        {
+          "name": "BLEU",
+          "definition": "Overlap between the text translation and its reference.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "StreamLAAL",
+          "definition": "Length-adaptive average lagging for a continuous speech stream.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "StreamLAAL_CA",
+          "definition": "Length-adaptive average lagging for a continuous speech stream including computation time.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CMU · Llama-3.1-8B-Instruct",
+          "setting": "LibriSpeech + CommonVoice",
+          "values": [
+            21.1,
+            1430,
+            2183
+          ]
+        },
+        {
+          "label": "CMU · Llama-3.1-8B-Instruct",
+          "setting": "LibriSpeech + CommonVoice + VoxPopuli",
+          "values": [
+            23.7,
+            1503,
+            2109
+          ]
+        },
+        {
+          "label": "CMU · Qwen2.5-7B-Instruct",
+          "setting": "LibriSpeech + CommonVoice + VoxPopuli",
+          "values": [
+            25.1,
+            1689,
+            2306
+          ]
+        }
+      ]
+    },
+    {
+      "key": "beavertalk-dev-en-de",
+      "title": "BeaverTalk development results · English → German",
+      "source": "https://aclanthology.org/2025.iwslt-1.30.pdf#page=5",
+      "locator": "BeaverTalk IWSLT 2025 Table 1, English → German. Section 5.2 identifies the ACL 60/60 development split.",
+      "retrieved": "2026-12-18",
+      "condition": "BeaverTalk combines Whisper Large V2 with a fine-tuned Gemma 3. The authors scored quality and latency using words with the 13a tokenizer.",
+      "note": "Section 2 defines the low latency limit as 2 seconds and the high limit as 4 seconds. The table values imply milliseconds. StreamLAAL excludes computation time.",
+      "columns": [
+        {
+          "name": "BLEU",
+          "definition": "Overlap between the text translation and its reference.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "StreamLAAL",
+          "definition": "Length-adaptive average lagging for a continuous speech stream.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BeaverTalk · Gemma 3 4B",
+          "setting": "Low latency",
+          "values": [
+            23.64,
+            1958.22
+          ]
+        },
+        {
+          "label": "BeaverTalk · Gemma 3 4B",
+          "setting": "High latency",
+          "values": [
+            25.22,
+            3503.46
+          ]
+        },
+        {
+          "label": "BeaverTalk · Gemma 3 12B",
+          "setting": "Low latency",
+          "values": [
+            24.64,
+            1837.86
+          ]
+        },
+        {
+          "label": "BeaverTalk · Gemma 3 12B",
+          "setting": "High latency",
+          "values": [
+            27.83,
+            3343.73
+          ]
+        }
+      ]
+    },
+    {
+      "key": "beavertalk-dev-en-zh",
+      "title": "BeaverTalk development results · English → Chinese",
+      "source": "https://aclanthology.org/2025.iwslt-1.30.pdf#page=5",
+      "locator": "BeaverTalk IWSLT 2025 Table 1, English → Chinese. Section 5.2 identifies the ACL 60/60 development split.",
+      "retrieved": "2026-12-18",
+      "condition": "BeaverTalk combines Whisper Large V2 with a fine-tuned Gemma 3. The authors scored quality and latency using characters.",
+      "note": "Section 2 defines the low latency limit as 2.5 seconds and the high limit as 4 seconds. The table values imply milliseconds. StreamLAAL excludes computation time.",
+      "columns": [
+        {
+          "name": "BLEU",
+          "definition": "Overlap between the text translation and its reference.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "StreamLAAL",
+          "definition": "Length-adaptive average lagging for a continuous speech stream.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BeaverTalk · Gemma 3 4B",
+          "setting": "Low latency",
+          "values": [
+            32.81,
+            2249.32
+          ]
+        },
+        {
+          "label": "BeaverTalk · Gemma 3 4B",
+          "setting": "High latency",
+          "values": [
+            34.62,
+            3190.68
+          ]
+        },
+        {
+          "label": "BeaverTalk · Gemma 3 12B",
+          "setting": "Low latency",
+          "values": [
+            34.07,
+            2216.99
+          ]
+        },
+        {
+          "label": "BeaverTalk · Gemma 3 12B",
+          "setting": "High latency",
+          "values": [
+            37.23,
+            3521.35
+          ]
+        }
+      ]
+    }
+  ],
   "adapteval-ttl": [
     {
       "key": "domainbench-rouge-lsum",
@@ -328439,6 +329158,384 @@
       ]
     }
   ],
+  "decision-models-for-reporting-ramp": [
+    {
+      "key": "dataset",
+      "title": "Dataset Selection",
+      "source": "https://builders.ramp.com/post/decision-models-for-reporting",
+      "locator": "Benchmarking LLMs vs. decision models, Dataset Selection in the task menu.",
+      "retrieved": "2026-12-18",
+      "condition": "Each model chose a dataset from descriptions of 34 candidates. Ramp ran 20 trials on each of 52 reporting requests.",
+      "note": "GPT-6 Luna ran with both the Decisions API and structured output. Ramp estimated Jev costs from input tokens at December 9, 2026 prices. Its API gateway recorded the other costs.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of trials in which every answer matched the key.",
+          "kind": "score",
+          "better": "higher",
+          "unit": "%"
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median latency at the API client during concurrent calls.",
+          "kind": "stat",
+          "better": "lower",
+          "unit": "s"
+        },
+        {
+          "name": "Cost per 1,000 requests",
+          "definition": "Cost in US dollars per 1,000 requests.",
+          "kind": "stat",
+          "better": "lower",
+          "unit": "USD"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Jev 1.14",
+          "model": "jev-1-14-0",
+          "setting": "Decision model",
+          "values": [
+            92.3,
+            0.13,
+            0.32
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "model": "gemini-decision-1",
+          "setting": "Decisions API",
+          "values": [
+            80.8,
+            0.27,
+            0.721
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Decisions API",
+          "values": [
+            87.1,
+            0.22,
+            0.766
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Structured output",
+          "values": [
+            95.5,
+            1.08,
+            1.078
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Structured output",
+          "values": [
+            96.1,
+            1.14,
+            1.368
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite",
+          "model": "gemini-3-1-flash-lite",
+          "setting": "Structured output",
+          "values": [
+            84.5,
+            1.16,
+            1.994
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shape",
+      "title": "Report Configuration",
+      "source": "https://builders.ramp.com/post/decision-models-for-reporting",
+      "locator": "Benchmarking LLMs vs. decision models, Report Configuration in the task menu.",
+      "retrieved": "2026-12-18",
+      "condition": "Ramp supplied the correct dataset. All four report settings had to match the answer key. Ramp ran 20 trials on each of 52 reporting requests.",
+      "note": "GPT-6 Luna ran with both the Decisions API and structured output. Ramp estimated Jev costs from input tokens at December 9, 2026 prices. Its API gateway recorded the other costs.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of trials in which every answer matched the key.",
+          "kind": "score",
+          "better": "higher",
+          "unit": "%"
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median latency at the API client during concurrent calls.",
+          "kind": "stat",
+          "better": "lower",
+          "unit": "s"
+        },
+        {
+          "name": "Cost per 1,000 requests",
+          "definition": "Cost in US dollars per 1,000 requests.",
+          "kind": "stat",
+          "better": "lower",
+          "unit": "USD"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Jev 1.14",
+          "model": "jev-1-14-0",
+          "setting": "Decision model",
+          "values": [
+            86.9,
+            0.09,
+            0.048
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "model": "gemini-decision-1",
+          "setting": "Decisions API",
+          "values": [
+            84.6,
+            0.2,
+            0.078
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Decisions API",
+          "values": [
+            77.7,
+            0.22,
+            0.109
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Structured output",
+          "values": [
+            97.5,
+            1.1,
+            0.194
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Structured output",
+          "values": [
+            93.1,
+            0.83,
+            0.24
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite",
+          "model": "gemini-3-1-flash-lite",
+          "setting": "Structured output",
+          "values": [
+            87.7,
+            1.03,
+            0.359
+          ]
+        }
+      ]
+    },
+    {
+      "key": "day",
+      "title": "Day Extraction",
+      "source": "https://builders.ramp.com/post/decision-models-for-reporting",
+      "locator": "Benchmarking LLMs vs. decision models, Day Extraction in the task menu.",
+      "retrieved": "2026-12-18",
+      "condition": "The model identified the end day, even when the request contained other numbers. Ramp ran 20 trials on each of 52 reporting requests.",
+      "note": "GPT-6 Luna ran with both the Decisions API and structured output. Ramp estimated Jev costs from input tokens at December 9, 2026 prices. Its API gateway recorded the other costs.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of trials in which every answer matched the key.",
+          "kind": "score",
+          "better": "higher",
+          "unit": "%"
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median latency at the API client during concurrent calls.",
+          "kind": "stat",
+          "better": "lower",
+          "unit": "s"
+        },
+        {
+          "name": "Cost per 1,000 requests",
+          "definition": "Cost in US dollars per 1,000 requests.",
+          "kind": "stat",
+          "better": "lower",
+          "unit": "USD"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Jev 1.14",
+          "model": "jev-1-14-0",
+          "setting": "Decision model",
+          "values": [
+            100,
+            0.09,
+            0.033
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "model": "gemini-decision-1",
+          "setting": "Decisions API",
+          "values": [
+            98.1,
+            0.21,
+            0.045
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Decisions API",
+          "values": [
+            71.8,
+            0.2,
+            0.047
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Structured output",
+          "values": [
+            100,
+            0.87,
+            0.091
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Structured output",
+          "values": [
+            99.9,
+            0.59,
+            0.115
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite",
+          "model": "gemini-3-1-flash-lite",
+          "setting": "Structured output",
+          "values": [
+            100,
+            1.02,
+            0.207
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mixed",
+      "title": "Date Boundary Configuration",
+      "source": "https://builders.ramp.com/post/decision-models-for-reporting",
+      "locator": "Benchmarking LLMs vs. decision models, Date Boundary Configuration in the task menu.",
+      "retrieved": "2026-12-18",
+      "condition": "The model answered five questions about the end date together. All five answers had to match the key. Ramp ran 20 trials on each of 52 reporting requests.",
+      "note": "GPT-6 Luna ran with both the Decisions API and structured output. Ramp estimated Jev costs from input tokens at December 9, 2026 prices. Its API gateway recorded the other costs.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of trials in which every answer matched the key.",
+          "kind": "score",
+          "better": "higher",
+          "unit": "%"
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median latency at the API client during concurrent calls.",
+          "kind": "stat",
+          "better": "lower",
+          "unit": "s"
+        },
+        {
+          "name": "Cost per 1,000 requests",
+          "definition": "Cost in US dollars per 1,000 requests.",
+          "kind": "stat",
+          "better": "lower",
+          "unit": "USD"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Jev 1.14",
+          "model": "jev-1-14-0",
+          "setting": "Decision model",
+          "values": [
+            93,
+            0.09,
+            0.083
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "model": "gemini-decision-1",
+          "setting": "Decisions API",
+          "values": [
+            96.2,
+            0.21,
+            0.142
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Decisions API",
+          "values": [
+            59.5,
+            0.23,
+            0.164
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Structured output",
+          "values": [
+            100,
+            1.04,
+            0.3
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Structured output",
+          "values": [
+            99.5,
+            0.74,
+            0.33
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite",
+          "model": "gemini-3-1-flash-lite",
+          "setting": "Structured output",
+          "values": [
+            100,
+            1.1,
+            0.679
+          ]
+        }
+      ]
+    }
+  ],
   "deckbench-academic-slides": [
     {
       "key": "paper-to-slide-generation-slide-metrics",
@@ -497054,6 +498151,270 @@
         }
       ],
       "note": "SFT means supervised fine-tuning on the named training subset. Combined uses all six training subsets. Training and test diagrams are disjoint."
+    }
+  ],
+  "fluents2stbench": [
+    {
+      "key": "livoice-gap",
+      "title": "Grammar-Aware Pause Score by dataset and direction",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T6",
+      "locator": "LIVoice-Simul Table 6. Sections 7.2 and 7.4 give the settings and pause allowances.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent counts internal silence beyond the allowance for each syntactic boundary. It excludes startup delay and trailing silence. Compare systems within one direction.",
+      "note": "Blank 0.6B cells indicate unsupported directions. Other blanks indicate unavailable scores. The four pause allowances are 0.15, 0.30, 0.50 and 1.00 seconds.",
+      "columns": [
+        {
+          "name": "RealSI · English → Chinese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "RealSI · Chinese → English",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "ACL 60/60 · English → Chinese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · English → Chinese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · Chinese → English",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · English → Japanese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · English → Korean",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · Chinese → Japanese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · Chinese → Korean",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · Japanese → Chinese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · Japanese → English",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · Korean → Chinese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · Korean → English",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 0.6B",
+          "setting": "640 ms chunks · English–Chinese only",
+          "values": [
+            3.4155,
+            1.9268,
+            3.8957,
+            3.2787,
+            1.8067,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax for English–Chinese · threshold 0.2 for Japanese or Korean",
+          "values": [
+            2.8562,
+            1.0283,
+            3.7804,
+            2.5975,
+            0.6876,
+            1.957,
+            1.4324,
+            1.4843,
+            1.4946,
+            3.5877,
+            0.7584,
+            2.9375,
+            1.1443
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "values": [
+            3.7166,
+            1.5789,
+            5.3504,
+            4.1969,
+            0.9584,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            1.5011,
+            0.7452,
+            2.2796,
+            1.0732,
+            0.3572,
+            1.0166,
+            1.5538,
+            1.3843,
+            1.5153,
+            2.3027,
+            0.5423,
+            2.7295,
+            0.5618
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            4.13,
+            1.62,
+            4.31,
+            4.6302,
+            1.2656,
+            6.1409,
+            7.4358,
+            3.701,
+            4.1685,
+            8.5115,
+            2.7723,
+            8.0358,
+            3.5447
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine · English–Chinese only",
+          "values": [
+            3.669,
+            1.8555,
+            4.3028,
+            2.4967,
+            0.7761,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "livoice-argmax",
+      "title": "Pause score with fixed decoding",
+      "source": "https://arxiv.org/html/2612.26159v1#S9.SS1.p2.1",
+      "locator": "LIVoice-Simul Section 9.1, numerical examples in the paragraph after Figure 5.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent held the 4B weights and argmax decisions fixed while varying the input chunk size.",
+      "note": "Table 6 uses a 0.2 threshold in these directions. This comparison keeps only the two directions with exact published endpoints.",
+      "columns": [
+        {
+          "name": "FLEURS · Korean → Chinese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLEURS · English → Japanese",
+          "definition": "Excess internal silence per 100 non-whitespace characters.",
+          "unit": "s per 100 characters",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "640 ms chunks · argmax",
+          "values": [
+            4.8069,
+            0.5406
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            4.437,
+            1.2717
+          ],
+          "model": "livoice-simul-4b"
+        }
+      ]
     }
   ],
   "fmb-functional-manipulation": [
@@ -1020206,6 +1021567,1917 @@
           "setting": "Variant (Claude-3.7 heuristics)",
           "values": [
             0.86
+          ]
+        }
+      ]
+    }
+  ],
+  "realsi": [
+    {
+      "key": "livoice-quality-en-zh",
+      "title": "Translation quality · English → Chinese",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T2",
+      "locator": "LIVoice-Simul Table 2, RealSI English → Chinese. Sections 7.1 and 7.2 specify the settings.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent compared six streaming speech-to-speech systems on this direction.",
+      "note": "Tencent transcribed Chinese with Qwen3-ASR and English with Whisper. Qwen3.8-LiveTranslate used voice cloning with the default speaker detector.",
+      "columns": [
+        {
+          "name": "ASR-BLEU",
+          "definition": "N-gram overlap between the translated speech transcript and the reference.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ASR-COMET",
+          "definition": "Semantic agreement between the translated speech transcript and the reference.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 0.6B",
+          "setting": "640 ms chunks",
+          "values": [
+            23.9,
+            0.7446
+          ]
+        },
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            27.13,
+            0.7785
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "values": [
+            25.24,
+            0.7126
+          ]
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            25.69,
+            0.7716
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            23.13,
+            0.7014
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine",
+          "values": [
+            28.98,
+            0.7769
+          ]
+        }
+      ]
+    },
+    {
+      "key": "livoice-latency-en-zh",
+      "title": "Streaming latency · English → Chinese",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T4",
+      "locator": "LIVoice-Simul Table 4, RealSI English → Chinese. Section 7.3 defines the three timing measures.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent reports sentence-level medians. Qwen and GPT first-audio timing uses the first retained packet. Other timing measures use the playback timeline.",
+      "note": "API timing includes network and server delay. LIVoice-Simul ran locally. The 0.6B model processed audio per chunk. The 4B estimate allocates synthesis time by token count.",
+      "columns": [
+        {
+          "name": "First audio",
+          "definition": "Time from the source onset to the first translated audio.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "LAAL-BOW",
+          "definition": "Length-adaptive average lagging at word onsets.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Completion offset",
+          "definition": "End of the final translated segment relative to the source end.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 0.6B",
+          "setting": "640 ms chunks",
+          "values": [
+            1.333,
+            2.258,
+            3.407
+          ]
+        },
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            2.487,
+            3.144,
+            3.895
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "values": [
+            3.531,
+            3.78,
+            4.35
+          ]
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            4.42,
+            4.521,
+            6.231
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            2.428,
+            2.924,
+            4.312
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine",
+          "values": [
+            2.798,
+            2.644,
+            2.556
+          ]
+        }
+      ]
+    },
+    {
+      "key": "livoice-acoustics-en-zh",
+      "title": "Voice and prosody · English → Chinese",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T7",
+      "locator": "LIVoice-Simul Table 7, RealSI English → Chinese. Section 7.5 describes the speaker and prosody measures.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent concatenated the translated segments without playback waits. Qwen and Seed used voice cloning.",
+      "note": "SIM-o uses WavLM embeddings from up to 30 seconds. AutoPCP Δ compares matched pairs with a mismatched control. Only four systems have acoustic results.",
+      "columns": [
+        {
+          "name": "SIM-o",
+          "definition": "Mean cosine similarity of the source and synthesized speaker embeddings.",
+          "unit": "cosine similarity",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "AutoPCP Δ",
+          "definition": "Prosody consistency for matching speech pairs minus the mismatched control.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            0.79,
+            0.594
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            0.727,
+            0.462
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            0.73,
+            0.255
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine · voice cloning",
+          "values": [
+            0.812,
+            0.582
+          ]
+        }
+      ]
+    },
+    {
+      "key": "livoice-quality-zh-en",
+      "title": "Translation quality · Chinese → English",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T2",
+      "locator": "LIVoice-Simul Table 2, RealSI Chinese → English. Sections 7.1 and 7.2 specify the settings.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent compared six streaming speech-to-speech systems on this direction.",
+      "note": "Tencent transcribed Chinese with Qwen3-ASR and English with Whisper. Qwen3.8-LiveTranslate used voice cloning with the default speaker detector.",
+      "columns": [
+        {
+          "name": "ASR-BLEU",
+          "definition": "N-gram overlap between the translated speech transcript and the reference.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ASR-COMET",
+          "definition": "Semantic agreement between the translated speech transcript and the reference.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 0.6B",
+          "setting": "640 ms chunks",
+          "values": [
+            15.4,
+            0.7142
+          ]
+        },
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            19.44,
+            0.7475
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "values": [
+            20.44,
+            0.734
+          ]
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            21,
+            0.7774
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            15.43,
+            0.7229
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine",
+          "values": [
+            22.38,
+            0.7634
+          ]
+        }
+      ]
+    },
+    {
+      "key": "livoice-latency-zh-en",
+      "title": "Streaming latency · Chinese → English",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T4",
+      "locator": "LIVoice-Simul Table 4, RealSI Chinese → English. Section 7.3 defines the three timing measures.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent reports sentence-level medians. Qwen and GPT first-audio timing uses the first retained packet. Other timing measures use the playback timeline.",
+      "note": "API timing includes network and server delay. LIVoice-Simul ran locally. The 0.6B model processed audio per chunk. The 4B estimate allocates synthesis time by token count.",
+      "columns": [
+        {
+          "name": "First audio",
+          "definition": "Time from the source onset to the first translated audio.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "LAAL-BOW",
+          "definition": "Length-adaptive average lagging at word onsets.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Completion offset",
+          "definition": "End of the final translated segment relative to the source end.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 0.6B",
+          "setting": "640 ms chunks",
+          "values": [
+            1.376,
+            2.378,
+            3.846
+          ]
+        },
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            2.522,
+            2.984,
+            3.972
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "values": [
+            3.622,
+            3.737,
+            4.447
+          ]
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            4.099,
+            4.459,
+            6.253
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            2.46,
+            2.812,
+            3.627
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine",
+          "values": [
+            2.572,
+            2.511,
+            2.601
+          ]
+        }
+      ]
+    },
+    {
+      "key": "livoice-acoustics-zh-en",
+      "title": "Voice and prosody · Chinese → English",
+      "source": "https://arxiv.org/html/2612.26159v1#S8.T7",
+      "locator": "LIVoice-Simul Table 7, RealSI Chinese → English. Section 7.5 describes the speaker and prosody measures.",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent concatenated the translated segments without playback waits. Qwen and Seed used voice cloning.",
+      "note": "SIM-o uses WavLM embeddings from up to 30 seconds. AutoPCP Δ compares matched pairs with a mismatched control. Only four systems have acoustic results.",
+      "columns": [
+        {
+          "name": "SIM-o",
+          "definition": "Mean cosine similarity of the source and synthesized speaker embeddings.",
+          "unit": "cosine similarity",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "AutoPCP Δ",
+          "definition": "Prosody consistency for matching speech pairs minus the mismatched control.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LIVoice-Simul 4B",
+          "setting": "1,920 ms chunks · argmax",
+          "values": [
+            0.853,
+            0.549
+          ],
+          "model": "livoice-simul-4b"
+        },
+        {
+          "label": "Qwen3.8-LiveTranslate",
+          "setting": "Flash-Realtime · voice cloning · threshold 0.5 · silence 2,500 ms",
+          "values": [
+            0.86,
+            0.548
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Translate",
+          "values": [
+            0.657,
+            0.1
+          ]
+        },
+        {
+          "label": "Seed LiveInterpret 2.0",
+          "setting": "Volcengine · voice cloning",
+          "values": [
+            0.854,
+            0.523
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clasi-quality-zh-en",
+      "title": "Final translation quality · Chinese → English",
+      "source": "https://arxiv.org/html/2407.21646v2#S4.T3",
+      "locator": "CLASI Table 3 and its footnote, zh-en. Sections 4.2 and 4.3 describe the comparison.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors scored final translations after any revisions. The automatic metrics cover ten recordings. The document and sentence scores use different boundaries.",
+      "note": "VIP means Valid Information Proportion. Judges rated the same four recordings for each system. Only CLASI has an additional rating across all ten recordings.",
+      "columns": [
+        {
+          "name": "BLEU · document",
+          "definition": "SacreBLEU compares matching token sequences. Each recording counts as one translation.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "BLEU · sentence",
+          "definition": "SacreBLEU compares matching token sequences. Evaluators used human sentence boundaries.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "BLEURT · document",
+          "definition": "BLEURT estimates translation quality against a reference. Each recording counts as one translation.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "BLEURT · sentence",
+          "definition": "BLEURT estimates translation quality against a reference. Evaluators used human sentence boundaries.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "COMET · document",
+          "definition": "COMET estimates translation quality with a learned model. Each recording counts as one translation.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "COMET · sentence",
+          "definition": "COMET estimates translation quality with a learned model. Evaluators used human sentence boundaries.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "VIP · 4 samples",
+          "definition": "Human judges counted the share of valid semantic fragments in four randomly selected recordings.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "VIP · 10 samples",
+          "definition": "Human judges counted the share of valid semantic fragments in all ten recordings.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SeamlessStreaming",
+          "setting": "Final translation",
+          "values": [
+            11.3,
+            8.9,
+            33.9,
+            42.7,
+            75.9,
+            65.9,
+            13.2,
+            null
+          ]
+        },
+        {
+          "label": "Commercial 1",
+          "setting": "Final translation",
+          "values": [
+            15,
+            10.8,
+            30.6,
+            43.9,
+            72.4,
+            67.1,
+            10.4,
+            null
+          ]
+        },
+        {
+          "label": "Commercial 2",
+          "setting": "Final translation",
+          "values": [
+            19.6,
+            15,
+            37.7,
+            53.4,
+            79.8,
+            75.8,
+            14.6,
+            null
+          ]
+        },
+        {
+          "label": "Commercial 3",
+          "setting": "Final translation",
+          "values": [
+            24.5,
+            19.9,
+            40.2,
+            56.4,
+            81.8,
+            78.9,
+            25,
+            null
+          ]
+        },
+        {
+          "label": "Commercial 4",
+          "setting": "Final translation",
+          "values": [
+            25.2,
+            21.4,
+            40.8,
+            59.3,
+            82.9,
+            80.8,
+            35.4,
+            null
+          ]
+        },
+        {
+          "label": "CLASI",
+          "setting": "Final translation",
+          "values": [
+            32.6,
+            28.1,
+            44.4,
+            65.9,
+            84.6,
+            84.7,
+            81.3,
+            78
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clasi-lag-zh-en",
+      "title": "Final translation lag · Chinese → English",
+      "source": "https://arxiv.org/html/2407.21646v2#S4.T4",
+      "locator": "CLASI Table 4, RealSI zh-en. Section 4.4 discusses the limits of lag measurements.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors timed definite translations after any revisions. Table 4 gives no explicit time unit. The values retain the published scale.",
+      "note": "The authors caution that AL and LAAL can exaggerate lag on long speeches. They recommend FLAL for a more stable comparison.",
+      "columns": [
+        {
+          "name": "AL",
+          "definition": "Average lagging of the final translation.",
+          "unit": "reported lag",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "LAAL",
+          "definition": "Length-adaptive average lagging of the final translation.",
+          "unit": "reported lag",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLAL",
+          "definition": "First letter appearance lagging measures time to the first definite translation.",
+          "unit": "reported lag",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SeamlessStreaming",
+          "setting": "Final translation",
+          "values": [
+            3.5,
+            42.31,
+            2.65
+          ]
+        },
+        {
+          "label": "Commercial 1",
+          "setting": "Final translation",
+          "values": [
+            2.1,
+            13.22,
+            3.27
+          ]
+        },
+        {
+          "label": "Commercial 2",
+          "setting": "Final translation",
+          "values": [
+            2.92,
+            4.3,
+            5.9
+          ]
+        },
+        {
+          "label": "Commercial 3",
+          "setting": "Final translation",
+          "values": [
+            12.31,
+            12.65,
+            15.7
+          ]
+        },
+        {
+          "label": "Commercial 4",
+          "setting": "Final translation",
+          "values": [
+            26.59,
+            27.17,
+            6.62
+          ]
+        },
+        {
+          "label": "CLASI",
+          "setting": "Final translation",
+          "values": [
+            2.17,
+            6.34,
+            4.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clasi-quality-en-zh",
+      "title": "Final translation quality · English → Chinese",
+      "source": "https://arxiv.org/html/2407.21646v2#S4.T3",
+      "locator": "CLASI Table 3 and its footnote, en-zh. Sections 4.2 and 4.3 describe the comparison.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors scored final translations after any revisions. The automatic metrics cover ten recordings. The document and sentence scores use different boundaries.",
+      "note": "VIP means Valid Information Proportion. Judges rated the same four recordings for each system. Only CLASI has an additional rating across all ten recordings.",
+      "columns": [
+        {
+          "name": "BLEU · document",
+          "definition": "SacreBLEU compares matching token sequences. Each recording counts as one translation.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "BLEU · sentence",
+          "definition": "SacreBLEU compares matching token sequences. Evaluators used human sentence boundaries.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "BLEURT · document",
+          "definition": "BLEURT estimates translation quality against a reference. Each recording counts as one translation.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "BLEURT · sentence",
+          "definition": "BLEURT estimates translation quality against a reference. Evaluators used human sentence boundaries.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "COMET · document",
+          "definition": "COMET estimates translation quality with a learned model. Each recording counts as one translation.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "COMET · sentence",
+          "definition": "COMET estimates translation quality with a learned model. Evaluators used human sentence boundaries.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "VIP · 4 samples",
+          "definition": "Human judges counted the share of valid semantic fragments in four randomly selected recordings.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "VIP · 10 samples",
+          "definition": "Human judges counted the share of valid semantic fragments in all ten recordings.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SeamlessStreaming",
+          "setting": "Final translation",
+          "values": [
+            14.8,
+            10.4,
+            22.1,
+            27.8,
+            64.6,
+            60.6,
+            2,
+            null
+          ]
+        },
+        {
+          "label": "Commercial 1",
+          "setting": "Final translation",
+          "values": [
+            25.6,
+            20.4,
+            40.2,
+            38,
+            70.3,
+            70.9,
+            12.8,
+            null
+          ]
+        },
+        {
+          "label": "Commercial 2",
+          "setting": "Final translation",
+          "values": [
+            29.6,
+            26,
+            50.5,
+            46.8,
+            78.2,
+            75.8,
+            16.8,
+            null
+          ]
+        },
+        {
+          "label": "Commercial 3",
+          "setting": "Final translation",
+          "values": [
+            31.6,
+            28.7,
+            51.2,
+            52.8,
+            81,
+            79.9,
+            29.5,
+            null
+          ]
+        },
+        {
+          "label": "Commercial 4",
+          "setting": "Final translation",
+          "values": [
+            29.8,
+            26.4,
+            47,
+            48,
+            77.5,
+            76.7,
+            41.6,
+            null
+          ]
+        },
+        {
+          "label": "CLASI",
+          "setting": "Final translation",
+          "values": [
+            37.4,
+            32.8,
+            54.2,
+            61.3,
+            87.4,
+            85.6,
+            78,
+            74.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clasi-lag-en-zh",
+      "title": "Final translation lag · English → Chinese",
+      "source": "https://arxiv.org/html/2407.21646v2#S4.T4",
+      "locator": "CLASI Table 4, RealSI en-zh. Section 4.4 discusses the limits of lag measurements.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors timed definite translations after any revisions. Table 4 gives no explicit time unit. The values retain the published scale.",
+      "note": "The authors caution that AL and LAAL can exaggerate lag on long speeches. They recommend FLAL for a more stable comparison.",
+      "columns": [
+        {
+          "name": "AL",
+          "definition": "Average lagging of the final translation.",
+          "unit": "reported lag",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "LAAL",
+          "definition": "Length-adaptive average lagging of the final translation.",
+          "unit": "reported lag",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "FLAL",
+          "definition": "First letter appearance lagging measures time to the first definite translation.",
+          "unit": "reported lag",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SeamlessStreaming",
+          "setting": "Final translation",
+          "values": [
+            3.06,
+            16.02,
+            2.24
+          ]
+        },
+        {
+          "label": "Commercial 1",
+          "setting": "Final translation",
+          "values": [
+            4.53,
+            20.71,
+            1.88
+          ]
+        },
+        {
+          "label": "Commercial 2",
+          "setting": "Final translation",
+          "values": [
+            1.05,
+            8.02,
+            12.42
+          ]
+        },
+        {
+          "label": "Commercial 3",
+          "setting": "Final translation",
+          "values": [
+            8.45,
+            15.81,
+            9.68
+          ]
+        },
+        {
+          "label": "Commercial 4",
+          "setting": "Final translation",
+          "values": [
+            16.94,
+            24.47,
+            5.73
+          ]
+        },
+        {
+          "label": "CLASI",
+          "setting": "Final translation",
+          "values": [
+            0.34,
+            3.17,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omni-streaming",
+      "title": "Streaming speech translation · ASR-BLEU",
+      "source": "https://arxiv.org/html/2607.19810v1#S4.T3",
+      "locator": "SimulS2ST-Omni Table 3. Sections 4.1, 4.3 and 4.4 describe the latency tiers and evaluations.",
+      "retrieved": "2026-12-18",
+      "condition": "The Talker uses four beams. Each latency multiplier m sets how many input chunks the model reads at once. LiveInterpret has a separate reference setting.",
+      "note": "The authors used Whisper-large-v3 for English output and Paraformer-zh for Chinese. They scored LiveInterpret output from its official API.",
+      "columns": [
+        {
+          "name": "Sentence · English → Chinese",
+          "definition": "ASR-BLEU for translated speech at the sentence level.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sentence · Chinese → English",
+          "definition": "ASR-BLEU for translated speech at the sentence level.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Long form · English → Chinese",
+          "definition": "ASR-BLEU for translated speech at the document level.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Long form · Chinese → English",
+          "definition": "ASR-BLEU for translated speech at the document level.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m2",
+          "values": [
+            24.21,
+            19.55,
+            26.58,
+            22.4
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m3",
+          "values": [
+            25.01,
+            21.07,
+            28.42,
+            22.62
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m4",
+          "values": [
+            25.54,
+            22.47,
+            29.69,
+            24.37
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m5",
+          "values": [
+            25.92,
+            22.94,
+            30.04,
+            26.53
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m6",
+          "values": [
+            26.32,
+            23.47,
+            29.73,
+            25.6
+          ]
+        },
+        {
+          "label": "LiveInterpret 2.0",
+          "setting": "Reference setting",
+          "values": [
+            29.09,
+            22.19,
+            29.33,
+            26.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omni-asr-check",
+      "title": "Speech recognition comparison · ASR-BLEU",
+      "source": "https://arxiv.org/html/2607.19810v1#A7.T13",
+      "locator": "SimulS2ST-Omni Appendix G.2, Table 13. The final two columns report repeated LiveInterpret measurements.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors rescored generated speech with Qwen3-ASR-1.7B. The original recognizers were Whisper-large-v3 for English and Paraformer-zh for Chinese.",
+      "note": "LiveInterpret values give means and standard deviations across three API runs. The authors give single scores for the Talker. Table 3 reports a separate reference result.",
+      "columns": [
+        {
+          "name": "Sentence · English → Chinese",
+          "definition": "ASR-BLEU for translated speech at the sentence level.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sentence · English → Chinese SD",
+          "definition": "Standard deviation of Sentence · English → Chinese across three API runs.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Sentence · Chinese → English",
+          "definition": "ASR-BLEU for translated speech at the sentence level.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sentence · Chinese → English SD",
+          "definition": "Standard deviation of Sentence · Chinese → English across three API runs.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Long form · English → Chinese",
+          "definition": "ASR-BLEU for translated speech at the document level.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Long form · English → Chinese SD",
+          "definition": "Standard deviation of Long form · English → Chinese across three API runs.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Long form · Chinese → English",
+          "definition": "ASR-BLEU for translated speech at the document level.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Long form · Chinese → English SD",
+          "definition": "Standard deviation of Long form · Chinese → English across three API runs.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Qwen3-ASR-1.7B · m2",
+          "values": [
+            25.47,
+            null,
+            19.84,
+            null,
+            28.35,
+            null,
+            22.25,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Qwen3-ASR-1.7B · m3",
+          "values": [
+            26.4,
+            null,
+            20.93,
+            null,
+            30.3,
+            null,
+            22.56,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Qwen3-ASR-1.7B · m4",
+          "values": [
+            26.7,
+            null,
+            22.28,
+            null,
+            31.01,
+            null,
+            24.06,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Qwen3-ASR-1.7B · m5",
+          "values": [
+            27.3,
+            null,
+            23.06,
+            null,
+            31.43,
+            null,
+            26.55,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Qwen3-ASR-1.7B · m6",
+          "values": [
+            27.35,
+            null,
+            23.26,
+            null,
+            31.13,
+            null,
+            25.51,
+            null
+          ]
+        },
+        {
+          "label": "LiveInterpret 2.0",
+          "setting": "Qwen3-ASR-1.7B · 3 runs",
+          "values": [
+            29.38,
+            0.36,
+            22.34,
+            0.2,
+            30.59,
+            0.71,
+            28.03,
+            0.3
+          ]
+        },
+        {
+          "label": "LiveInterpret 2.0",
+          "setting": "Original recognizers · 3 runs",
+          "values": [
+            28.7,
+            0.37,
+            22.22,
+            0.14,
+            29.99,
+            0.72,
+            26.32,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omni-trajectories",
+      "title": "Long-form speech to text · BLEU",
+      "source": "https://arxiv.org/html/2607.19810v1#S4.T4",
+      "locator": "SimulS2ST-Omni Table 4. Section 4.5 compares training data selection and latency sampling.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors varied training data selection across 60,000 trajectories. The stream evaluator scored long-form translations at four latency multipliers.",
+      "note": "NIR means normalized inversion rate. Random and NIR use uniform sampling. Linear and Gaussian vary the sampling distribution after filtering.",
+      "columns": [
+        {
+          "name": "m1",
+          "definition": "Stream-side BLEU at latency multiplier 1.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m2",
+          "definition": "Stream-side BLEU at latency multiplier 2.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m3",
+          "definition": "Stream-side BLEU at latency multiplier 3.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m4",
+          "definition": "Stream-side BLEU at latency multiplier 4.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SimulS2ST-Omni",
+          "setting": "English → Chinese · Random",
+          "values": [
+            4.59,
+            24.86,
+            26.22,
+            26.54
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "setting": "English → Chinese · NIR",
+          "values": [
+            21.14,
+            26.44,
+            28,
+            28.53
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "setting": "English → Chinese · NIR+Linear",
+          "values": [
+            22.26,
+            26.94,
+            28.19,
+            28.33
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "setting": "English → Chinese · NIR+Gaussian",
+          "values": [
+            22.08,
+            26.91,
+            27.6,
+            27.9
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "setting": "Chinese → English · Random",
+          "values": [
+            3.56,
+            14.55,
+            17.32,
+            17.08
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "setting": "Chinese → English · NIR",
+          "values": [
+            11.98,
+            18.42,
+            19.89,
+            21.73
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "setting": "Chinese → English · NIR+Linear",
+          "values": [
+            12.83,
+            18.83,
+            20.4,
+            21.63
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni",
+          "setting": "Chinese → English · NIR+Gaussian",
+          "values": [
+            11.95,
+            17.78,
+            19.87,
+            21.46
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omni-paired-budget",
+      "title": "Paired speech training data · ASR-BLEU",
+      "source": "https://arxiv.org/html/2607.19810v1#S4.T5",
+      "locator": "SimulS2ST-Omni Table 5. Section 4.5 describes the data budgets.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors used greedy decoding and NIR+Linear training for sentence-level speech translation. The columns give four latency multipliers.",
+      "note": "Full and 10% include auxiliary tasks. The third setting uses 10% of paired speech data and drops auxiliary tasks. Each value comes from one training run.",
+      "columns": [
+        {
+          "name": "m1",
+          "definition": "ASR-BLEU at latency multiplier 1.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m2",
+          "definition": "ASR-BLEU at latency multiplier 2.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m3",
+          "definition": "ASR-BLEU at latency multiplier 3.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m4",
+          "definition": "ASR-BLEU at latency multiplier 4.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "English → Chinese · Full",
+          "values": [
+            17.3,
+            21.49,
+            23.02,
+            24.04
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "English → Chinese · 10%",
+          "values": [
+            15.5,
+            20,
+            21.49,
+            23.47
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "English → Chinese · 10% without auxiliary tasks",
+          "values": [
+            9.47,
+            18.46,
+            21.12,
+            21.9
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Dec-only",
+          "setting": "English → Chinese · Full",
+          "values": [
+            12.7,
+            14.98,
+            15.61,
+            17.44
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Dec-only",
+          "setting": "English → Chinese · 10%",
+          "values": [
+            13.02,
+            14.07,
+            15.38,
+            16.52
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Dec-only",
+          "setting": "English → Chinese · 10% without auxiliary tasks",
+          "values": [
+            12.96,
+            13.97,
+            14.22,
+            15.93
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Chinese → English · Full",
+          "values": [
+            12.49,
+            16.88,
+            17.55,
+            18.78
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Chinese → English · 10%",
+          "values": [
+            9.76,
+            15.57,
+            17.53,
+            18.59
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Chinese → English · 10% without auxiliary tasks",
+          "values": [
+            8.45,
+            14.62,
+            16.91,
+            18.24
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Dec-only",
+          "setting": "Chinese → English · Full",
+          "values": [
+            10.88,
+            12.94,
+            14.01,
+            15.45
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Dec-only",
+          "setting": "Chinese → English · 10%",
+          "values": [
+            10.29,
+            12.82,
+            14.16,
+            15.12
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Dec-only",
+          "setting": "Chinese → English · 10% without auxiliary tasks",
+          "values": [
+            10.24,
+            11.68,
+            13.83,
+            15.12
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omni-training-seeds",
+      "title": "Repeated training runs · ASR-BLEU",
+      "source": "https://arxiv.org/html/2607.19810v1#A7.T12",
+      "locator": "SimulS2ST-Omni Appendix G.1, Table 12. The authors repeated the reduced training condition from Table 5.",
+      "retrieved": "2026-12-18",
+      "condition": "The authors trained each system with three random seeds using 10% of paired speech data without auxiliary tasks. They tested sentence-level speech translation.",
+      "note": "The columns give the reported mean and standard deviation for each latency multiplier. Table 5 reports the single-run results separately.",
+      "columns": [
+        {
+          "name": "m1",
+          "definition": "ASR-BLEU at latency multiplier 1.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m1 SD",
+          "definition": "Standard deviation of m1 across three training seeds.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "m2",
+          "definition": "ASR-BLEU at latency multiplier 2.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m2 SD",
+          "definition": "Standard deviation of m2 across three training seeds.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "m3",
+          "definition": "ASR-BLEU at latency multiplier 3.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m3 SD",
+          "definition": "Standard deviation of m3 across three training seeds.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "m4",
+          "definition": "ASR-BLEU at latency multiplier 4.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "m4 SD",
+          "definition": "Standard deviation of m4 across three training seeds.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "English → Chinese · 10% without auxiliary tasks",
+          "values": [
+            9.04,
+            0.54,
+            18.67,
+            0.19,
+            20.9,
+            0.2,
+            21.99,
+            0.16
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Dec-only",
+          "setting": "English → Chinese · 10% without auxiliary tasks",
+          "values": [
+            12.83,
+            0.12,
+            14.16,
+            0.2,
+            14.96,
+            0.64,
+            16.4,
+            0.42
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Chinese → English · 10% without auxiliary tasks",
+          "values": [
+            8.88,
+            0.38,
+            14.89,
+            0.25,
+            17.31,
+            0.41,
+            18.41,
+            0.48
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Dec-only",
+          "setting": "Chinese → English · 10% without auxiliary tasks",
+          "values": [
+            10.34,
+            0.68,
+            12.34,
+            0.62,
+            13.9,
+            0.22,
+            15.24,
+            0.18
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omni-listening",
+      "title": "Human listening scores",
+      "source": "https://arxiv.org/html/2607.19810v1#A8.T14",
+      "locator": "SimulS2ST-Omni Appendix H.1, Table 14. Table 15 provides paired tests on the overall ratings.",
+      "retrieved": "2026-12-18",
+      "condition": "Five listeners rated 15 sentence-level items in each direction on a scale from one to five. The authors randomized system order.",
+      "note": "SD gives the sample standard deviation across rated items. The listeners were not professional interpreters. The m5 setting targets the latency of LiveInterpret.",
+      "columns": [
+        {
+          "name": "Naturalness",
+          "definition": "How natural and expressive the speech sounds.",
+          "unit": "rating (1–5)",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Naturalness SD",
+          "definition": "Standard deviation of Naturalness across 15 rated items.",
+          "unit": "rating (1–5)",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Fidelity",
+          "definition": "How clear the audio sounds.",
+          "unit": "rating (1–5)",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Fidelity SD",
+          "definition": "Standard deviation of Fidelity across 15 rated items.",
+          "unit": "rating (1–5)",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Adequacy",
+          "definition": "How accurately the speech conveys the original meaning.",
+          "unit": "rating (1–5)",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Adequacy SD",
+          "definition": "Standard deviation of Adequacy across 15 rated items.",
+          "unit": "rating (1–5)",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Overall",
+          "definition": "The published mean of the three rating dimensions.",
+          "unit": "rating (1–5)",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Overall SD",
+          "definition": "Standard deviation of Overall across 15 rated items.",
+          "unit": "rating (1–5)",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "English → Chinese · m5",
+          "values": [
+            4.04,
+            0.37,
+            4.24,
+            0.32,
+            4.18,
+            0.46,
+            4.15,
+            0.32
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "English → Chinese · m2",
+          "values": [
+            3.66,
+            0.41,
+            3.84,
+            0.33,
+            3.95,
+            0.44,
+            3.81,
+            0.32
+          ]
+        },
+        {
+          "label": "LiveInterpret 2.0",
+          "setting": "English → Chinese · Reference setting",
+          "values": [
+            4.22,
+            0.27,
+            4.18,
+            0.35,
+            3.96,
+            0.74,
+            4.12,
+            0.37
+          ]
+        },
+        {
+          "label": "Seamless-Streaming",
+          "setting": "English → Chinese · Threshold 0.9",
+          "values": [
+            3.02,
+            0.25,
+            3.27,
+            0.39,
+            2.76,
+            0.67,
+            3.02,
+            0.37
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Chinese → English · m5",
+          "values": [
+            4.53,
+            0.44,
+            4.63,
+            0.36,
+            4.75,
+            0.27,
+            4.64,
+            0.33
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Chinese → English · m2",
+          "values": [
+            3.84,
+            0.38,
+            4.06,
+            0.31,
+            4.31,
+            0.54,
+            4.07,
+            0.31
+          ]
+        },
+        {
+          "label": "LiveInterpret 2.0",
+          "setting": "Chinese → English · Reference setting",
+          "values": [
+            4.12,
+            0.46,
+            3.9,
+            0.34,
+            4.01,
+            1.17,
+            4.01,
+            0.5
+          ]
+        },
+        {
+          "label": "Seamless-Streaming",
+          "setting": "Chinese → English · Threshold 0.9",
+          "values": [
+            3.95,
+            0.29,
+            4.04,
+            0.3,
+            4.04,
+            0.56,
+            4.01,
+            0.34
+          ]
+        }
+      ]
+    },
+    {
+      "key": "omni-automated-vip",
+      "title": "Automated adequacy · VIP pass rate",
+      "source": "https://arxiv.org/html/2607.19810v1#A8.T16",
+      "locator": "SimulS2ST-Omni Appendix H.2, Table 16. The authors report fractions from zero to one.",
+      "retrieved": "2026-12-18",
+      "condition": "DeepSeek-V4-Pro judged sentence-level transcripts for key information, correctness and expression. Each m value specifies a latency multiplier.",
+      "note": "LiveInterpret scores give the mean and standard deviation across three API runs. The CLASI paper uses human judges and reports percentages separately.",
+      "columns": [
+        {
+          "name": "English → Chinese",
+          "definition": "Fraction of translations passing the automated adequacy evaluation.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "English → Chinese SD",
+          "definition": "Standard deviation of English → Chinese across three API runs.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Chinese → English",
+          "definition": "Fraction of translations passing the automated adequacy evaluation.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Chinese → English SD",
+          "definition": "Standard deviation of Chinese → English across three API runs.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m1",
+          "values": [
+            0.095,
+            null,
+            0.318,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m2",
+          "values": [
+            0.211,
+            null,
+            0.476,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m3",
+          "values": [
+            0.304,
+            null,
+            0.582,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m4",
+          "values": [
+            0.289,
+            null,
+            0.613,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m5",
+          "values": [
+            0.361,
+            null,
+            0.633,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m6",
+          "values": [
+            0.335,
+            null,
+            0.689,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m7",
+          "values": [
+            0.347,
+            null,
+            0.719,
+            null
+          ]
+        },
+        {
+          "label": "SimulS2ST-Omni · Talker",
+          "setting": "Latency tier m8",
+          "values": [
+            0.405,
+            null,
+            0.731,
+            null
+          ]
+        },
+        {
+          "label": "LiveInterpret 2.0",
+          "setting": "3 runs",
+          "values": [
+            0.436,
+            0.022,
+            0.646,
+            0.012
           ]
         }
       ]
