@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { scoreValues } from './score-precision.ts';
+import { intervalValue, scoreValues } from './score-precision.ts';
 
 test('printed paper scores, other metrics and costs keep the reported digits', () => {
   const row = { model: 'A', score: 0.600141, metrics: { stepScore: 0.596116, time: 135426, missing: NaN }, cost: 0.012345 };
@@ -45,5 +45,24 @@ test('an exact live score preserves distinct published values without changing c
   for (const row of [a, b]) {
     assert.deepEqual(scoreValues({ ...row, preserveScorePrecision: true }, false),
       { score: row.score, metrics: { other: 32.129 }, cost: 380.2 });
+  }
+});
+
+test('unscaled source numbers preserve both bounds and asymmetric offsets only on request', () => {
+  const score = 1407.2601822395143;
+  const metrics = { lowerOffset: 13.765981576183322, upperOffset: 13.765981576183094, pricePerSample: 0 };
+  const row = { model: 'A', score, metrics, cost: 0.123456789, preserveScorePrecision: true as const };
+  assert.deepEqual(scoreValues({ ...row, preserveSourceNumbers: true }, false), { score, metrics, cost: 0.1235 });
+  assert.equal(scoreValues(row, false).score, Number(score.toPrecision(15)));
+  assert.equal(scoreValues(row, false).metrics.lowerOffset, 13.766);
+  assert.equal(scoreValues(row, false, ['lowerOffset']).metrics.lowerOffset, Number(metrics.lowerOffset.toPrecision(15)));
+  for (const bound of [score - metrics.lowerOffset, score + metrics.upperOffset]) {
+    assert.equal(intervalValue(bound, false, true), bound);
+    assert.equal(intervalValue(bound, false), Number(bound.toPrecision(5)));
+    assert.equal(intervalValue(bound, true), Number(bound.toPrecision(15)));
+  }
+  for (const invalid of [null, undefined, NaN, Infinity, '1']) {
+    assert.equal(intervalValue(invalid, false, true), undefined);
+    assert.equal(intervalValue(invalid, true), undefined);
   }
 });
