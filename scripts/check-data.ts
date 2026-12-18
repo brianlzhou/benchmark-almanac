@@ -39,6 +39,8 @@ const CATEGORIES = new Set(
 );
 const ACCESS = new Set(Object.keys(TASK_ACCESS));
 const UNITS = new Set(['%', 'elo', 'rating', 'usd', 'minutes', 'score', 'index', 'brier', 'speedup']);
+// the keys of Links in src/lib/types.ts
+const LINK_KEYS = new Set(['repo', 'dataset', 'leaderboard', 'kaggle', 'paper', 'site']);
 const CHANGE_KINDS = new Set(['regrade', 'grader', 'subset', 'harness', 'scoring', 'questions', 'policy']);
 const HARNESS_SCOPES = new Set(['agent-harness', 'eval-framework', 'meta-leaderboard']);
 const HARNESS_KINDS = new Set(['reference', 'agent', 'eval-framework']);
@@ -135,6 +137,8 @@ for (const b of benchmarks) {
   }
   const links = (b.links ?? {}) as Record<string, string>;
   for (const [k, v] of Object.entries(links)) if (!/^https?:\/\//.test(v)) fail(`benchmark ${b.id}: ${k} link is not a web address: ${v}`);
+  // the pages render only the keys of Links in src/lib/types.ts, so a link under any other key never shows
+  for (const k of Object.keys(links)) if (!LINK_KEYS.has(k)) fail(`benchmark ${b.id}: "${k}" is not a link the site shows. Use site, or add the address to evidence.`);
 }
 const families = new Map<string, number>();
 for (const b of benchmarks) if (b.family) families.set(b.family as string, (families.get(b.family as string) ?? 0) + 1);
