@@ -473877,6 +473877,144 @@
         }
       }
     },
+    "memroi": {
+      "url": "https://huggingface.co/spaces/memroi/memroi-leaderboard",
+      "feed": "https://huggingface.co/datasets/memroi/memroi-benchmark/raw/main/leaderboard/leaderboard.json",
+      "terms": "MemROI by Stanislav publishes the dataset under CC BY 4.0 and the leaderboard Space under Apache 2.0. This adaptation selects aggregate results and labels simulated costs separately.",
+      "headline": "The dataset reports judged field accuracy on a 0–1 scale across five runs per memory system, including two reference systems. The setting identifies memory metering. The Space uses independent AI review for its indices. Recorded costs include judging and metered memory where available.",
+      "retrieved": "2026-12-18",
+      "rows": 0,
+      "unmatched": [
+        "claude_mem",
+        "cognee",
+        "graphiti",
+        "hindsight",
+        "honcho",
+        "langmem",
+        "ledgermind",
+        "letta",
+        "mem0_oss",
+        "memobase",
+        "no_memory",
+        "raw_history",
+        "reme",
+        "sqlite_fts5",
+        "supermemory"
+      ],
+      "costPer": "run",
+      "harnesses": "system",
+      "stats": {
+        "rank": {
+          "name": "Dataset rank by judged fields",
+          "unit": "count",
+          "better": "lower"
+        },
+        "judged_fields_correct_mean": {
+          "name": "Correct fields out of 110",
+          "unit": "count",
+          "better": "higher"
+        },
+        "judged_fields_correct_min": {
+          "name": "Fewest correct fields across five runs",
+          "unit": "count",
+          "better": "higher"
+        },
+        "judged_fields_correct_max": {
+          "name": "Most correct fields across five runs",
+          "unit": "count",
+          "better": "higher"
+        },
+        "judged_probes_passed_mean": {
+          "name": "Probes passed out of 24",
+          "unit": "count",
+          "better": "higher"
+        },
+        "manual_field_accuracy": {
+          "name": "AI review accuracy (0–1)",
+          "unit": "score",
+          "better": "higher",
+          "note": "DeepSeek-V4.1-Flash independently reviewed the original judgments."
+        },
+        "manual_fields_correct_mean": {
+          "name": "Correct fields after AI review",
+          "unit": "count",
+          "better": "higher"
+        },
+        "manual_probes_passed_mean": {
+          "name": "Probes passed after AI review",
+          "unit": "count",
+          "better": "higher"
+        },
+        "incorrect_mean": {
+          "name": "Incorrect fields after AI review",
+          "unit": "count",
+          "better": "lower"
+        },
+        "unknown_mean": {
+          "name": "Unknown fields after AI review",
+          "unit": "count"
+        },
+        "manual_delta_fields_mean": {
+          "name": "Net change in correct fields after review",
+          "unit": "count"
+        },
+        "literal_fields_correct_mean": {
+          "name": "Correct fields before semantic review",
+          "unit": "count",
+          "better": "higher"
+        },
+        "judge_upgraded_mean": {
+          "name": "Fields the semantic judge upgraded",
+          "unit": "count"
+        },
+        "cost_usd_min": {
+          "name": "Lowest recorded cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "cost_usd_max": {
+          "name": "Highest recorded cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "cost_agent_usd_mean": {
+          "name": "Recorded agent cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "cost_judge_usd_mean": {
+          "name": "Recorded judge cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "memory_cost_usd_mean": {
+          "name": "Recorded metered memory cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "cost_per_correct_field_usd": {
+          "name": "Recorded cost per correct field",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "simulated_memory_usd_mean": {
+          "name": "Simulated memory build cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "simulated_agent_usd_mean": {
+          "name": "Simulated agent cost per run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "simulated_total_usd_mean": {
+          "name": "Simulated total per run",
+          "unit": "usd",
+          "better": "lower",
+          "note": "The Space models an empty cache and excludes judging."
+        }
+      }
+    },
     "memsyco-bench": {
       "url": "https://xmudeeplit.github.io/MemSyco-Bench-Leaderboard/",
       "feed": "https://xmudeeplit.github.io/MemSyco-Bench-Leaderboard/script.js",
