@@ -1,0 +1,42 @@
+import { rapidataFit } from '../lib/boards/rapidata-fits.ts';
+
+export default rapidataFit({
+  benchmark: 'rapidata-robot-manipulation', slug: 'dreamgen',
+  benchmarkId: 'bmk_1ZC2FiIA9hXdp3', edition: 'Robot Manipulation v1',
+  summary: 'Rapidata combines judgments of task completion and physical plausibility.',
+  unit: 'UsdPerVideoSecond',
+  axes: [
+    ['rlb_1ZqdOzt4Woq7u9', 'Instruction Following', false, 1, [], []],
+    ['rlb_1ZqdP3mBB7C0sK', 'Physics Alignment', true, 1, [], []],
+  ],
+  // All scored participants on December 18, 2026. New active models can join the fit.
+  previous: [
+    ['par_1dLk01FZGoPI2Q', 'FLUX 3.1 Video', 'Black Forest Labs'],
+    ['par_1ZH8KB4Y1Rlg82', 'MiniMax H3 Max', 'Fal.ai'],
+    ['par_1ZN7Y1Yzs98Mf0', 'MiniMax H3', 'MiniMax'],
+    ['par_1ZMu5Jc5QR9V8b', 'Kling VIDEO 4.0', 'Kuaishou'],
+    ['par_1aUo6yPifVsG5C', 'Gemini Omni 1.2 Flash', 'Google'],
+    ['par_1dLhZY19zMWmL5', 'FLUX 3.1 Video Fast', 'Black Forest Labs'],
+    ['par_1e5oLOmF5rfUGw', 'Muse Video 2', 'Meta'],
+    ['par_1ZMyxC8hFWK4o0', 'Dreamina Seedance 2.5', 'ByteDance'],
+    ['par_1ZMn9LYszCrfDr', 'Grok Imagine Video 1.5', 'xAI'],
+    ['par_1b9ipccnLZ8tM4', 'SkyReels V4', 'Skywork AI'],
+    ['par_1ZTIdHEqY4RZpM', 'HiDream O1 Video', 'HiDream AI'],
+    ['par_1ZMneI9Gl6PAc6', 'HappyHorse 1.0', 'Alibaba'],
+    ['par_1d4FE4uuwf6aum', 'Happy Wan', 'Alibaba'],
+    ['par_1ZH8JgbgVcPZqa', 'Gemini Omni 1.1 Flash', 'Google'],
+    ['par_1aUuhZApFK34aS', 'HappyHorse 1.1', 'Alibaba'],
+    ['par_1ZH9A0t44NbW91', 'FLUX 3 Video', 'Black Forest Labs'],
+    ['par_1b9mKIFKh4pTzm', 'FLUX 3 Max', 'Fal.ai'],
+    ['par_1ZH8IzIjgWNCJm', 'Wan 3.0', 'Alibaba Cloud'],
+    ['par_1ZMo3uHQQZqymY', 'Vidu Q4', 'Shengshu'],
+    ['par_1a7P4ftrMiZorx', 'Cosmos 3 Nano', 'NVIDIA'],
+    ['par_1ZH9vqwYnpAWKQ', 'Cosmos 3 Super', 'NVIDIA'],
+    ['par_1a7PGXYsNnK4rP', 'LingBot-Video', 'Robbyant'],
+    ['par_1aPu2wQjk0beOr', 'Large Video Planner', 'Kempner Institute'],
+    ['par_1aWU0pChogLFj1', 'GR00T-Dreams GR1', 'NVIDIA'],
+    ['par_1aPu2i7AcvDcaI', 'WoW-1', 'X-Humanoid'],
+    ['par_1aPu38E6NLMl8d', 'Kairos 3.1', 'ACE Robotics'],
+    ['par_1aPu2zb26GqGv4', 'GigaWorld-0 GR1', 'GigaAI'],
+  ],
+});
