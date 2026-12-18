@@ -9,6 +9,13 @@ export function pausedHost(host: string): boolean {
   // Section 5.2(vi) restricts automated downloads from Higgsfield, including the Arena feed.
   // https://higgsfield.ai/terms-of-use-agreement
   if (h === 'higgsfield.ai' || h.endsWith('.higgsfield.ai')) return true;
+  // The website terms exclude automated collection. Independently hosted releases remain available.
+  // https://daloopa.com/terms-of-use (Other Use Restrictions)
+  if (h === 'daloopa.com' || h.endsWith('.daloopa.com')) return true;
+  // https://www.dualentry.com/legal/website-terms-of-use (Use Restrictions)
+  if (h === 'dualentry.com' || h.endsWith('.dualentry.com')) return true;
+  // https://www.bretton.com/legal/terms (User Representations and Prohibited Activities)
+  if (h === 'bretton.com' || h.endsWith('.bretton.com')) return true;
   // Raycaster's terms restrict automated access and extraction.
   // https://raycaster.ai/terms-and-conditions (checked 2026-12-17)
   if (h === 'raycaster.ai' || h.endsWith('.raycaster.ai')) return true;
