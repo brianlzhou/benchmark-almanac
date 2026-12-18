@@ -58,3 +58,17 @@ test('prices in any dollar column keep fractional cents and zero', () => {
   }
   for (const unit of ['count', 'cny', 'usd-per-mtok', 'tokens']) assert.equal(boardDetail(5.625, unit), undefined);
 });
+
+test('short board scores and indices keep their published precision across bars and tables', () => {
+  for (const unit of ['score', 'index']) {
+    for (const n of [4.305, 4.304, 4.1598, 44.06, -0.023, 0.0001]) {
+      assert.equal(boardDetail(n, unit), String(n));
+      assert.equal(boardScore(n, unit), String(n));
+    }
+    for (const n of [4, 4.3, 1 / 3, 4.15982964232515, NaN, Infinity]) {
+      assert.equal(boardDetail(n, unit), undefined);
+    }
+  }
+  assert.equal(score(44.06, 'index'), '44.1');
+  assert.equal(boardDetail(4.305, 'seconds'), undefined);
+});
