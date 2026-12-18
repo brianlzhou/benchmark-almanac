@@ -44202,14 +44202,14 @@
     "level": "university",
     "scoring": "outcome",
     "format": "agent-task",
-    "description": "Agents trade scarce goods to meet inventory targets. The hub port assigns one model-controlled trader to a marketplace of scripted opponents.",
+    "description": "Agents trade scarce goods to meet inventory targets. Version 2 tests models against one another and scripted opponents. It uses Bradley–Terry ratings.",
     "org": "James E. Ball",
     "released": "2026-03",
     "links": {
       "repo": "https://github.com/JamesEBall/BarterBench"
     },
     "access": "public",
-    "note": "As of November 19, 2026, the publisher lists no v2 model results and says v1 scores are incomparable because of harness defects.",
+    "note": "The publisher removed the Prime Intellect package in version 2. The earlier hub version used one model-controlled trader. The publisher provides no version 2 results and warns against comparisons with version 1.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -44218,7 +44218,8 @@
       "https://api.primeintellect.ai/api/v1/environmentshub/mead0w1ark/barterbench/@latest",
       "https://app.primeintellect.ai/dashboard/environments/mead0w1ark/barterbench/evals",
       "https://api.github.com/repos/JamesEBall/BarterBench",
-      "https://raw.githubusercontent.com/JamesEBall/BarterBench/main/README.md"
+      "https://raw.githubusercontent.com/JamesEBall/BarterBench/main/README.md",
+      "https://raw.githubusercontent.com/JamesEBall/BarterBench/8a4e56c7fce6afd436c3380864443d80ddfbbad5/README.md"
     ],
     "added": "2026-11-19"
   },
@@ -53710,13 +53711,14 @@
       "repo": "https://github.com/zirui-HIT/BraveATA"
     },
     "access": "public",
-    "note": "Published at NeurIPS 2026 (Evaluations & Datasets), evaluating 6 mainstream LLM families.",
+    "note": "The authors tested 14 models from six families on 178 claims. Their NeurIPS 2026 poster reports four task scores for six models. Formal proof Pass@16 counts theorems with at least one verified proof in up to 16 attempts.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://neurips.cc/virtual/2026/poster/139549",
-      "https://raw.githubusercontent.com/zirui-HIT/BraveATA/HEAD/README.md"
+      "https://raw.githubusercontent.com/zirui-HIT/BraveATA/HEAD/README.md",
+      "https://nips.cc/media/neurips-2026/Slides/139549.pdf"
     ],
     "added": "2026-12-10"
   },
@@ -120391,13 +120393,15 @@
       "repo": "https://github.com/chandar-lab/EpiK-Eval"
     },
     "access": "public",
-    "note": "Co-authored by Meta. 9 citations and 4 GitHub stars. Published at EMNLP.",
+    "note": "The authors tested 12 models on 18 tasks. They trained separate copies on complete stories and on story segments. Whole-answer accuracy requires an exact match, including story recall and any required reasoning.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2310.15372",
-      "https://github.com/chandar-lab/EpiK-Eval"
+      "https://github.com/chandar-lab/EpiK-Eval",
+      "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/generate_paper_plots.py",
+      "https://raw.githubusercontent.com/chandar-lab/EpiK-Eval/1df616fa071d562d3b8bce5704112f4c6be65e75/scripts/compute_paper_metrics.py"
     ],
     "added": "2026-12-10"
   },
@@ -147708,7 +147712,8 @@
     "org": "Carnegie Mellon University, Harvard University, University of Washington, George Mason University",
     "released": "2023-05",
     "links": {
-      "paper": "https://arxiv.org/abs/2305.14716"
+      "paper": "https://arxiv.org/abs/2305.14716",
+      "repo": "https://github.com/neulab/globalbench"
     },
     "access": "public",
     "note": "The paper summarizes results by task and language. Its coverage and inequality measures describe the submissions available at the time of the study.",
@@ -147716,7 +147721,9 @@
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2305.14716"
+      "https://arxiv.org/abs/2305.14716",
+      "https://github.com/neulab/globalbench",
+      "https://raw.githubusercontent.com/neulab/globalbench/ceae01a691d52ace9f45d56b09b06c4742484055/README.md"
     ],
     "added": "2026-12-10"
   },
@@ -160272,7 +160279,7 @@
     "format": "short-answer",
     "family": "hle",
     "version": "Rolling",
-    "description": "A dynamic fork of Humanity's Last Exam where the makers remove, fix and re-add questions over time and publish an update log.",
+    "description": "HLE-Rolling is a separate version of Humanity’s Last Exam. The authors revise questions and replace some easier questions with harder ones from a held-out set.",
     "org": "Center for AI Safety and Scale AI",
     "released": "2025-10",
     "links": {
@@ -160282,7 +160289,7 @@
       "dataset": "https://huggingface.co/datasets/cais/hle-rolling"
     },
     "access": "public",
-    "note": "The first release was October 8, 2025. The test changed on February 20, July 27 and September 17, 2026. Compare scores from the same release.",
+    "note": "The authors released HLE-Rolling on October 8, 2025. Their log covers February 20 and July 27, 2026. Scale announced another update on September 17, 2026. Standard HLE has 2,500 questions. Inspect pins Rolling revision 9437b15 with 2,689 questions. Its default Verified Gold filter retains 543 of them when Rolling is enabled. Compare results only when revisions and filters match.",
     "successor": "hle-diamond",
     "unit": "%",
     "better": "higher",
@@ -160292,7 +160299,11 @@
       "https://github.com/centerforaisafety/hle/blob/main/hle-rolling-changes.txt",
       "https://huggingface.co/api/datasets?author=cais&search=hle",
       "https://lastexam.ai/blog/hle-diamond",
-      "https://scale.com/leaderboard/humanitys_last_exam"
+      "https://scale.com/leaderboard/humanitys_last_exam",
+      "https://labs.scale.com/leaderboard/humanitys_last_exam",
+      "https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/10ee63ffcb7cb362c1604ad905e90d3d196c5f5f/src/inspect_evals/hle/README.md",
+      "https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/10ee63ffcb7cb362c1604ad905e90d3d196c5f5f/src/inspect_evals/hle/dataset.py",
+      "https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/10ee63ffcb7cb362c1604ad905e90d3d196c5f5f/src/inspect_evals/hle/run_configs/default.yaml"
     ],
     "added": "2026-11-01"
   },
@@ -207004,22 +207015,25 @@
     "scoring": "verified",
     "format": "short-answer",
     "description": "Models identify Malaysian Sign Language terms used in health care. The training and test lists share all seven signer names.",
-    "org": "Swinburne University of Technology Sarawak and Sarawak Society for the Deaf",
-    "released": "2023-07",
+    "org": "Swinburne University of Technology Sarawak, Sarawak Society for the Deaf, and Sarawak Deaf Community Services Association",
+    "released": "2023-07-30",
     "links": {
       "repo": "https://github.com/Arekku21/MSL-Medical",
       "site": "https://arekku21.github.io/MSL-Medical/",
       "dataset": "https://drive.google.com/drive/folders/16hE23IujNhQ1y4QalEYvule7EX-n9q3S"
     },
     "access": "public",
-    "note": "The test list contains 160 clips across 40 terms. EMPATH released its trained recognizer and preprocessed files for this test. The project lists a CC0 1.0 license.",
+    "note": "The test list contains 160 clips across 40 terms. EMPATH links trained models and preprocessed files for MSL Medical. Its README does not specify the 40-term split. The project lists a CC0 1.0 license.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arekku21.github.io/MSL-Medical/",
       "https://drive.google.com/drive/folders/16hE23IujNhQ1y4QalEYvule7EX-n9q3S",
-      "https://github.com/kreyazulh/EMPATH"
+      "https://github.com/kreyazulh/EMPATH",
+      "https://raw.githubusercontent.com/Arekku21/MSL-Medical/634ec7b7615893efc23c4b691cb295f76de8a3cb/CITATION.cff",
+      "https://raw.githubusercontent.com/Arekku21/MSL-Medical/634ec7b7615893efc23c4b691cb295f76de8a3cb/index.html",
+      "https://raw.githubusercontent.com/kreyazulh/EMPATH/HEAD/README.md"
     ],
     "added": "2026-11-20"
   },
@@ -231602,14 +231616,15 @@
       "dataset": "https://huggingface.co/datasets/giovanivaldrighi/mmlu"
     },
     "access": "public",
-    "note": "The date comes from the first commit for this evaluation in the harness.",
+    "note": "The authors selected the half of MMLU questions that showed an early learning signal. The prompt omits the answer choices. The model scores the complete text of each choice. The release date follows the first harness commit.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/EleutherAI/lm-evaluation-harness/tree/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/e2lmc/mmlu_early_training",
       "https://github.com/EleutherAI/lm-evaluation-harness/commit/cdb42533c74fe7417b7053c999997a0163af15f2",
-      "https://huggingface.co/api/datasets/giovanivaldrighi/mmlu"
+      "https://huggingface.co/api/datasets/giovanivaldrighi/mmlu",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/e2lmc/mmlu_early_training/README.md"
     ],
     "added": "2026-11-19"
   },
@@ -250453,7 +250468,7 @@
       "dataset": "https://huggingface.co/datasets/mdahba/noor_final2"
     },
     "access": "public",
-    "note": "The organizers compare three models for Team Noor. The plot gives no exact point values. The release month follows the dataset repository.",
+    "note": "The authors used the confidence margin to select questions that showed improvement across checkpoints. This margin compares the correct answer’s log probability with the highest log probability among incorrect answers. The organizers plot accuracy and confidence margin separately. The release month follows the dataset repository.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -250461,7 +250476,8 @@
       "https://github.com/EleutherAI/lm-evaluation-harness/tree/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/e2lmc/noor",
       "https://huggingface.co/api/datasets/mdahba/noor_final2",
       "https://huggingface.co/spaces/tiiuae/e2lmc-blog/resolve/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/assets/image/metric.png",
-      "https://huggingface.co/spaces/tiiuae/e2lmc-blog/raw/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/article.mdx"
+      "https://huggingface.co/spaces/tiiuae/e2lmc-blog/raw/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/article.mdx",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/e2lmc/noor/README.md"
     ],
     "added": "2026-11-19"
   },
@@ -348268,7 +348284,8 @@
     "released": "2025-09-01",
     "links": {
       "paper": "https://arxiv.org/abs/2509.01167",
-      "dataset": "https://huggingface.co/datasets/HJ-AILAB/TempCore"
+      "dataset": "https://huggingface.co/datasets/HJ-AILAB/TempCore",
+      "repo": "https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/tempcore"
     },
     "access": "public",
     "note": "The authors selected 2,560 questions from six video benchmarks. The lmms-eval tasks use videos from the original sources. The paper reports selection rates for each subset.",
@@ -348280,7 +348297,9 @@
       "https://huggingface.co/datasets/HJOK/TempCore",
       "https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/tempcore",
       "https://aclanthology.org/2026.emnlp-main.125.pdf#page=8",
-      "https://huggingface.co/datasets/HJ-AILAB/TempCore"
+      "https://huggingface.co/datasets/HJ-AILAB/TempCore",
+      "https://raw.githubusercontent.com/EvolvingLMMs-Lab/lmms-eval/main/docs/advanced/current_tasks.md",
+      "https://raw.githubusercontent.com/EvolvingLMMs-Lab/lmms-eval/main/lmms_eval/tasks/tempcore/README.md"
     ],
     "added": "2026-12-10"
   },
@@ -352008,10 +352027,11 @@
       "paper": "https://janpfander.github.io/llm_predictions_megastudy/preregistration_benchmark.html",
       "repo": "https://github.com/janpfander/silicon-sample-submission",
       "site": "https://janpfander.github.io/llm_predictions_megastudy/",
-      "dataset": "https://github.com/janpfander/silicon-sample-submission"
+      "dataset": "https://github.com/janpfander/silicon-sample-submission",
+      "leaderboard": "https://janpfander.github.io/llm_predictions_megastudy/explorer/index.html"
     },
     "access": "public+private-holdout",
-    "note": "The protocol specifies 13 outcomes. One team released 18,000 synthetic responses with a matching SHA-256 checksum. We found no official rankings.",
+    "note": "The December 17, 2026 explorer reports 66 submissions from 26 teams. The organizers scored 16 interventions across 13 outcomes against all 21,602 participants. The preregistration specified half the sample. The main measure is Pearson correlation across all effects. Two submissions arrived after the public presentation.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -352022,7 +352042,11 @@
       "https://raw.githubusercontent.com/janpfander/llm_predictions_megastudy/b1b25cf43a31a6/docs/index.html",
       "https://raw.githubusercontent.com/center-for-humans-and-machines/silicon_sample_submission_team_21_secondary_1/main/metadata.json",
       "https://raw.githubusercontent.com/janpfander/silicon-sample-submission/main/README.md",
-      "https://raw.githubusercontent.com/center-for-humans-and-machines/silicon_sample_submission_team_21_secondary_1/main/predictions/team_21_T1_secondary-1_v1.csv"
+      "https://raw.githubusercontent.com/center-for-humans-and-machines/silicon_sample_submission_team_21_secondary_1/main/predictions/team_21_T1_secondary-1_v1.csv",
+      "https://janpfander.github.io/llm_predictions_megastudy/explorer/index.html",
+      "https://janpfander.github.io/llm_predictions_megastudy/explorer/data/explorer.js",
+      "https://janpfander.github.io/llm_predictions_megastudy/explorer/js/view_about.js",
+      "https://janpfander.github.io/llm_predictions_megastudy/explorer/js/core.js"
     ],
     "added": "2026-11-20"
   },
