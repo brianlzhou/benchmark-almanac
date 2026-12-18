@@ -1,5 +1,6 @@
 // SuperGLEBer (University of Wurzburg): German NLU v1 leaderboard from results_new.json.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { requireBoard, unique, value } from '../lib/boards/published-rankings.ts';
 import { fetchJson } from '../lib/util.ts';
 import { guardModelSnapshot } from '../lib/boards/lb-w2-news-snapshot.ts';
 
@@ -18,8 +19,8 @@ const KEY_REST_SEQ = ['up_pos', 'up_dep', 'massive_seq', 'germeval_opinions'];
 const KEY_QA = ['mlqa', 'germanquad'];
 
 function meanOf(row: RawRow, keys: string[]): number {
-  const vals = keys.map((k) => Number.parseFloat(String(row[k] ?? ''))).filter((v) => Number.isFinite(v));
-  return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+  // Missing tasks cannot count as zero or change the denominator.
+  return keys.reduce((sum, key) => sum + value(row[key], 0, 1), 0) / keys.length;
 }
 
 const round3 = (v: number) => Math.round(v * 1000) / 1000;
@@ -35,6 +36,7 @@ const board: Leaderboard = {
   benchmark: 'supergleber',
   url: URL,
   feed: FEED,
+  headline: 'The v1 leaderboard now reports answer token F1 per question for MLQA and GermanQuAD. It combines question answering with classification, tagging and similarity.',
   terms: 'University of Wurzburg publishes this open-source leaderboard JSON on GitHub Pages with no robots.txt restrictions. The repository license applies.',
   parts: {
     classification: { name: 'Classification', unit: '%' },
@@ -47,35 +49,35 @@ const board: Leaderboard = {
     const data = await fetchJson<RawRow[]>(FEED);
     const rows: LeaderboardRow[] = [];
     for (const row of data) {
-      const rawModel = String(row.model ?? '').trim();
-      if (!rawModel) continue;
+      requireBoard(typeof row.model === 'string' && row.model.trim(), 'SuperGLEBer model');
+      requireBoard(typeof row.setting === 'string' && row.setting.trim(), 'SuperGLEBer setting');
+      const rawModel = row.model.trim();
 
       const avgToxic = round3(meanOf(row, KEY_TOXIC));
       const avgSentiment = round3(meanOf(row, KEY_SENTIMENT));
       const avgMatching = round3(meanOf(row, KEY_MATCHING));
       const avgWsd = round3(meanOf(row, KEY_WSD));
-      const restClass = KEY_REST_CLASS.map((k) => Number.parseFloat(String(row[k] ?? ''))).filter((v) => Number.isFinite(v));
+      const restClass = KEY_REST_CLASS.map(k => value(row[k], 0, 1));
       const clasVals = [avgToxic, avgSentiment, avgMatching, avgWsd, ...restClass];
       const avgClas = round3(clasVals.reduce((a, b) => a + b, 0) / clasVals.length);
 
       const avgNer = round3(meanOf(row, KEY_NER));
-      const restSeq = KEY_REST_SEQ.map((k) => Number.parseFloat(String(row[k] ?? ''))).filter((v) => Number.isFinite(v));
+      const restSeq = KEY_REST_SEQ.map(k => value(row[k], 0, 1));
       const seqVals = [avgNer, ...restSeq];
       const avgSeq = round3(seqVals.reduce((a, b) => a + b, 0) / seqVals.length);
 
       const avgQa = round3(meanOf(row, KEY_QA));
-      const similarity = Number.parseFloat(String(row.similarity_pawsx ?? ''));
-      if (!Number.isFinite(similarity)) continue;
+      // Sentence similarity is a Pearson correlation.
+      const similarity = value(row.similarity_pawsx, -1, 1);
 
       const overall = round3((avgClas + avgSeq + avgQa + similarity) / 4);
-      const setting = String(row.setting ?? '').trim() || undefined;
       const submitter = String(row.team ?? '').trim() || undefined;
       const params = parseParamsBillions(row.num_params);
 
       rows.push({
         model: guardModelSnapshot(rawModel),
         score: overall * 100,
-        ...(setting ? { setting } : {}),
+        setting: row.setting.trim(),
         ...(submitter ? { submitter } : {}),
         ...(params !== undefined ? { params } : {}),
         metrics: {
@@ -86,7 +88,7 @@ const board: Leaderboard = {
         },
       });
     }
-    return rows;
+    return unique(rows, 46);
   },
 };
 
