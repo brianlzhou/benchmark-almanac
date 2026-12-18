@@ -561705,6 +561705,525 @@
         }
       ],
       "note": "The model card already lists the three-pass result separately. The chart does not specify a tool setting."
+    },
+    {
+      "key": "tencent-hy4-flash-hle-tools",
+      "title": "Tencent · Full exam with tools and cost per task",
+      "source": "https://huggingface.co/tencent/Hy4-flash/resolve/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/assets/benchmark.png",
+      "locator": "Hy4 flash appendix, HLE-Full (with tools), Score and Cost per task columns",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent used the highest available reasoning setting for each model. The appendix gives no full-exam score for Hy4 preview.",
+      "note": "Tencent converted US dollars at 7.2 yuan per dollar. It used peak prices for DeepSeek and standard prices for GLM.",
+      "columns": [
+        {
+          "name": "HLE-Full",
+          "definition": "Tencent gives this score for the full exam with tools at each model’s highest available reasoning setting.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Tencent’s estimated cost per task in Chinese yuan, at the prices in its appendix.",
+          "unit": "CNY",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Hy4 flash",
+          "model": "tencent-hy4-flash",
+          "setting": "Full exam with tools",
+          "values": [
+            55.2,
+            0.06
+          ]
+        },
+        {
+          "label": "Hy4",
+          "model": "tencent-hy4",
+          "setting": "Full exam with tools",
+          "values": [
+            59.1,
+            2.3
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1017",
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "Full exam with tools",
+          "values": [
+            57.1,
+            0.657
+          ]
+        },
+        {
+          "label": "Qwen3.8-Flash-Next",
+          "model": "qwen3-8-flash-next",
+          "setting": "Full exam with tools",
+          "values": [
+            54.1,
+            0.275
+          ]
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Full exam with tools",
+          "values": [
+            52.2,
+            0.616
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Full exam with tools",
+          "values": [
+            49.7,
+            0.142
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tencent-hy4-hle-retests",
+      "title": "Tencent · Additional tests on the full exam with tools",
+      "source": "https://huggingface.co/tencent/Hy4/resolve/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/assets/benchmark-appendix.jpg",
+      "locator": "Hy4 appendix, HLE-Full (with tools), starred scores without daggers",
+      "retrieved": "2026-12-18",
+      "condition": "A star marks a test that Tencent ran at the highest available reasoning setting. A dagger marks the separate text subset.",
+      "note": "The Hy4 flash cost table also gives the DeepSeek-V4.1-Flash-1017 score. This table omits that repeat and the unstarred comparisons.",
+      "columns": [
+        {
+          "name": "HLE-Full",
+          "definition": "Tencent gives this score for the full exam with tools at each model’s highest available reasoning setting.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Tencent test",
+          "values": [
+            61.8
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Tencent test",
+          "values": [
+            60.6
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Tencent test",
+          "values": [
+            66.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tencent-hy4-hle-text-tools",
+      "title": "Tencent · Text questions with tools in the Hy4 report",
+      "source": "https://huggingface.co/tencent/Hy4/resolve/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/assets/benchmark-appendix.jpg",
+      "locator": "Hy4 appendix, HLE-Full (with tools), both dagger marks",
+      "retrieved": "2026-12-18",
+      "condition": "Both scores cover text questions only. Tencent reports the highest available reasoning setting.",
+      "note": "Tencent flags the GLM result as its own test. It notes changes to the evaluation software and judge since Hy4 preview.",
+      "columns": [
+        {
+          "name": "Text only",
+          "definition": "Tencent gives this score for the text-only subset with tools.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Hy4 preview",
+          "model": "tencent-hy4-preview",
+          "setting": "Hy4 report",
+          "values": [
+            57.3
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "Tencent test",
+          "values": [
+            57.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tencent-hy4-preview-hle-text-tools",
+      "title": "Tencent · Text questions with tools in the Hy4 preview report",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy4-preview/509799be8cc7bfeb63353e7322b2daddf7f73a28/assets/benchmark-appendix.jpg",
+      "locator": "Hy4 preview appendix, HLE (with tools, text-only), Hy3 and starred scores",
+      "retrieved": "2026-12-18",
+      "condition": "The appendix reports the highest available reasoning setting. A star identifies tests that Tencent ran.",
+      "note": "Tencent notes changes to the evaluation software and judge since Hy3. The original Hy3 and Hy4 preview cards retain their own release scores.",
+      "columns": [
+        {
+          "name": "Text only",
+          "definition": "Tencent gives this score for the text-only subset with tools.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Hy3",
+          "model": "tencent-hy3",
+          "setting": "Hy4 preview report",
+          "values": [
+            51.9
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro 0813",
+          "model": "deepseek-v4-pro-0813",
+          "setting": "Tencent test",
+          "values": [
+            55.8
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Max",
+          "model": "qwen-3-8-max",
+          "setting": "Tencent test",
+          "values": [
+            54.1
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "setting": "Tencent test",
+          "values": [
+            54.3
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "Tencent test",
+          "values": [
+            57
+          ]
+        },
+        {
+          "label": "GPT 5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "Tencent test",
+          "values": [
+            60.2
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Tencent test",
+          "values": [
+            60.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tencent-hy4-preview-hle-text-no-tools",
+      "title": "Tencent · Text questions without tools in the Hy4 preview report",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy4-preview/509799be8cc7bfeb63353e7322b2daddf7f73a28/assets/benchmark-appendix.jpg",
+      "locator": "Hy4 preview appendix, HLE (no tools, text-only), Hy3 and starred scores",
+      "retrieved": "2026-12-18",
+      "condition": "Tencent marks its tests with a star. The source specifies the highest available reasoning setting except where it identifies an exception.",
+      "note": "For Claude Opus 5, Tencent specifies high effort for this reasoning test. It reports truncation on 2.32% of HLE responses.",
+      "columns": [
+        {
+          "name": "Text only",
+          "definition": "Tencent gives this score for the text-only subset without tools.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Hy3",
+          "model": "tencent-hy3",
+          "setting": "Hy4 preview report",
+          "values": [
+            34.4
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro 0813",
+          "model": "deepseek-v4-pro-0813",
+          "setting": "Tencent test",
+          "values": [
+            40.5
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Max",
+          "model": "qwen-3-8-max",
+          "setting": "Tencent test",
+          "values": [
+            41.5
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "Tencent test",
+          "values": [
+            46.6
+          ]
+        },
+        {
+          "label": "GPT 5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "Tencent test",
+          "values": [
+            49.6
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "Tencent test · High effort",
+          "values": [
+            53.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "moonshot-k31-hle-full-tools",
+      "title": "Moonshot · Additional full-exam comparisons with tools",
+      "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/c51ef0766d2cef8b78c972f97710245f9866c939/README.md#L262",
+      "locator": "Kimi K3.1 Pro model card, HLE-Full w/ tools and model headings",
+      "retrieved": "2026-12-18",
+      "condition": "Moonshot labels each column with maximum reasoning effort. It reports the full exam of 2,500 questions.",
+      "note": "Moonshot marks two comparisons here as using a fallback. It does not identify the fallback in these columns.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage correct on the full exam with tools.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.1 + fallback",
+          "setting": "Max effort · Fallback unspecified",
+          "values": [
+            65.6
+          ]
+        },
+        {
+          "label": "GPT-6 Astra + fallback",
+          "setting": "Max effort · Fallback unspecified",
+          "values": [
+            57.2
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1017",
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "Max effort",
+          "values": [
+            58.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "moonshot-k31-hle-unmarked",
+      "title": "Moonshot · Other HLE comparisons at maximum effort",
+      "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/c51ef0766d2cef8b78c972f97710245f9866c939/README.md#L499",
+      "locator": "Kimi K3.1 Pro model card, HLE-Full, model headings and note 2",
+      "retrieved": "2026-12-18",
+      "condition": "This row gives no tool setting. Moonshot distinguishes the full exam from a text-only result with an asterisk.",
+      "note": "The full-exam results here use an unspecified fallback. The GLM-5.3 column covers text questions only.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage correct for the question set in each row. Compare only identical settings.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.1 + fallback",
+          "setting": "Full exam · Max effort · Fallback unspecified",
+          "values": [
+            57.6
+          ]
+        },
+        {
+          "label": "GPT-6 Astra + fallback",
+          "setting": "Full exam · Max effort · Fallback unspecified",
+          "values": [
+            53.6
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + fallback",
+          "setting": "Full exam · Max effort · Fallback unspecified",
+          "values": [
+            59.8
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "Text only · Max effort",
+          "values": [
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zai-glm53-hle-tools",
+      "title": "Z.ai · Additional HLE comparisons with tools",
+      "source": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/README.md#L38",
+      "locator": "GLM-5.3 model card, HLE w/ Tools row",
+      "retrieved": "2026-12-18",
+      "condition": "Z.ai lists these scores with tools. The row does not specify the question set or the reasoning effort for these comparisons.",
+      "note": "The Fable 5 column uses a fallback. The table does not identify the fallback model.",
+      "columns": [
+        {
+          "name": "HLE score",
+          "definition": "The GLM-5.3 comparison reports this score with tools.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "With tools",
+          "values": [
+            59.8
+          ]
+        },
+        {
+          "label": "Fable 5 + fallback",
+          "setting": "With tools · Fallback unspecified",
+          "values": [
+            63.9
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "With tools",
+          "values": [
+            64.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "deepseek-0813-hle-tools",
+      "title": "DeepSeek · Additional HLE results with and without tools",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/72e1d3230f6c080a530b0a1d46f8eb4602340597/README.md#L51",
+      "locator": "DeepSeek-V4-Pro-0813 model card, HLE (wo / w tools) row",
+      "retrieved": "2026-12-18",
+      "condition": "DeepSeek lists results without tools first in each pair. The table gives no question count for either result.",
+      "note": "The Fable 5 column uses a fallback. DeepSeek does not name the fallback in this table.",
+      "columns": [
+        {
+          "name": "Without tools",
+          "definition": "First score in the pair. DeepSeek specifies no tools.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "With tools",
+          "definition": "Second score in the pair. DeepSeek specifies tool use.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Flash-0731",
+          "model": "deepseek-v4-flash-0731",
+          "setting": "Question set unspecified",
+          "values": [
+            37.8,
+            51.5
+          ]
+        },
+        {
+          "label": "Fable 5 + fallback",
+          "setting": "Question set and fallback unspecified",
+          "values": [
+            53.3,
+            63
+          ]
+        }
+      ]
+    },
+    {
+      "key": "deepseek-1017-hle-no-tools",
+      "title": "DeepSeek · Additional HLE results without tools",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md#L51",
+      "locator": "DeepSeek-V4.1-Flash-1017 model card, HLE w/o tools and dagger note",
+      "retrieved": "2026-12-18",
+      "condition": "DeepSeek marks the GLM-5.3 result as text only. Its GPT-5.6 Sol result has no split label.",
+      "note": "The table gives no reasoning effort for either comparison.",
+      "columns": [
+        {
+          "name": "HLE score",
+          "definition": "Printed score without tools for the setting in each row.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "Text only",
+          "values": [
+            42
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "Question set unspecified",
+          "values": [
+            44.5
+          ]
+        }
+      ]
     }
   ],
   "humanpcr": [

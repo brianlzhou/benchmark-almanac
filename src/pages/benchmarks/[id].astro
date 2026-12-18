@@ -227,6 +227,10 @@ const reignNames = Object.fromEntries(reignRows.map((r) => [`${b.id}|${r.source}
 // the pools the page can switch between: the source it leads with, every independent run, and claims too
 const pools = poolViews(b.id, reignFrom);
 const poolOn = pools.length > 1;
+const examLeader = scaleExam ? pools.find((v) => v.pool === 'all')?.best : undefined;
+const examClaim = examLeader?.source === 'card' && examLeader.model !== s.best?.model
+  ? [...s.cites, ...s.docCites].find((c) => c.card.id === examLeader.card)?.card
+  : undefined;
 const ahead = aheadElsewhere(b.id, (v) => fmt(v, unit));
 const past85 = firstPast(s, 85);
 // how fast it passed 85%, next to the benchmarks that came out the same year (the survival curves on /insights/evals/)
@@ -330,6 +334,9 @@ const newerNote = (() => {
   const lastM = modelById.get(newer.last.model);
   const lastDate = lastM?.released ? longMonthYear(lastM.released) : '';
   const top = xs[0];
+  if (examClaim && examLeader?.model === top.model) {
+    return `Scale’s newest model by release date is ${lastM?.name ?? newer.last.model}${lastDate ? ` (${lastDate})` : ''}. Labs report scores for ${xs.length === 1 ? 'one newer model' : `${xs.length} newer models`}.`;
+  }
   return `${who} lists no model released after ${lastM?.name ?? newer.last.model}${lastDate ? ` (${lastDate})` : ''}. Labs report their own numbers for ${xs.length === 1 ? 'one newer model' : `${xs.length} newer models`}${xs.length > 1 ? ', such as' : ':'} ${modelById.get(top.model)?.name ?? top.model} at ${fmt(top.value, unit)}.`;
 })();
 const defaultPool = poolOn ? [...(openable.length ? openable : pools)].sort((a, c) => poolSize(c) - poolSize(a))[0].pool : 'headline';
@@ -596,6 +603,13 @@ const cite = {
               </div>
             )
           }
+          {examClaim && examLeader && s.best && (
+            <p class="pool-note">
+              {modelById.get(s.best.model)?.name ?? s.best.model} leads on <a href={official.url}>Scale</a> at {fmt(s.best.value, unit)}.
+              With lab claims included, {modelById.get(examLeader.model)?.name ?? examLeader.model} leads at <a href={examClaim.url}>{fmt(examLeader.value, unit)}</a>.
+              The two scores come from different models and separate evaluations.
+            </p>
+          )}
           {caisExam && (
             <p class="pool-note">
               CAIS reports <a href={'#results-' + caisExam.key}>{caisExam.rows.length} {caisExam.key === 'cais-hle' ? 'results without tools' : 'HLE-Diamond results'}</a> separately.
@@ -1517,7 +1531,11 @@ const cite = {
                   : `${myClaims.length} lab claims next to the leaderboard`}
             </h2>
             <p>
-              Each score a lab reported for its own model, beside the same model's best score {s.leaderboardBoard.length ? 'on the leaderboard' : 'from Epoch AI'}. Gaps mostly come from different harnesses, effort levels and task subsets.{claimSum.same > 0 && ` ${claimSum.same} of them match, which usually means one side copied the other.`} <a href="/claims/">Every benchmark</a>.
+              {scaleExam ? (
+                <>Each row compares the lab’s best result with Scale’s best result for the same model. The runs can differ in tool access, reasoning effort and which questions they cover.</>
+              ) : (
+                <>Each score a lab reported for its own model, beside the same model's best score {s.leaderboardBoard.length ? 'on the leaderboard' : 'from Epoch AI'}. Gaps mostly come from different harnesses, effort levels and task subsets.{claimSum.same > 0 && ` ${claimSum.same} of them match, which usually means one side copied the other.`}</>
+              )} <a href="/claims/">Every benchmark</a>.
             </p>
           </div>
           <ClaimTable pairs={myClaims} benchmark={false} />
