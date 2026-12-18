@@ -52332,6 +52332,35 @@
     "added": "2026-11-28"
   },
   {
+    "id": "biztrans-bench",
+    "name": "BizTrans-Bench",
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models translate business text between Chinese and English. Fourteen test sets cover meaning, formatting and instructions across 5,600 items. The inputs include noisy text from speech and image recognition.",
+    "org": "Yuanchang Luo and colleagues",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10447"
+    },
+    "access": "unknown",
+    "note": "The authors give each test set equal weight within each direction. Hy-MT2-7B helped select items. The authors plan to release the data and evaluation scripts.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.10447",
+      "https://arxiv.org/html/2612.10447v1#S6.T2",
+      "https://arxiv.org/html/2612.10447v1#S6.T3",
+      "https://arxiv.org/html/2612.10447v1#S6.T4",
+      "https://arxiv.org/html/2612.10447v1#S6.T5"
+    ],
+    "added": "2026-12-18",
+    "metric": "Pass rate by translation direction"
+  },
+  {
     "id": "black-box-rna-sequence-design-anthropic",
     "name": "Black-box RNA sequence modeling and design",
     "aliases": [
@@ -143308,6 +143337,41 @@
     "added": "2026-12-10"
   },
   {
+    "id": "gamerecon-bench",
+    "name": "GameRecon-Bench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents explore 32 interactive games through actions and observations. They have one hour per game to reconstruct its behavior and appearance without access to its source code.",
+    "org": "Hongmin Zhan and colleagues",
+    "released": "2026-12-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.08539",
+      "repo": "https://github.com/learnmorezhan/GameRecon"
+    },
+    "access": "unknown",
+    "note": "Ten model and harness combinations run the full comparison. The authors also report transfer to eight held-out games. The project README lists task packages and evaluation code as forthcoming.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.08539",
+      "https://arxiv.org/html/2612.08539v1#S4.T2",
+      "https://arxiv.org/html/2612.08539v1#A2.T5",
+      "https://arxiv.org/html/2612.08539v1#A2.T5a",
+      "https://arxiv.org/html/2612.08539v1#A2.T4",
+      "https://arxiv.org/html/2612.08539v1#S6.T3",
+      "https://arxiv.org/html/2612.08539v1#S6.T4",
+      "https://arxiv.org/html/2612.08539v1#A5.T7",
+      "https://github.com/learnmorezhan/GameRecon/blob/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "metric": "Intrinsic Logic and External Rendering",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "gamestation",
     "name": "GameStation",
     "category": "games-long-horizon",
@@ -151137,6 +151201,37 @@
       "https://arxiv.org/abs/2506.02404"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "graphtoolbench",
+    "name": "GraphToolBench",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Models plan subtasks, choose tools, supply arguments and identify conflicting results. GraphToolBench provides offline tools and 15,376 requests. Each stage receives correct information from the previous stage.",
+    "org": "Feiyang Li and colleagues",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10184"
+    },
+    "access": "unknown",
+    "note": "The authors sample 1,000 tasks per round over five rounds. A separate evaluation checks final answers on 300 tasks. The paper links code and data. Access to the full evaluation set remains unverified.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.10184",
+      "https://arxiv.org/html/2612.10184v1#S4.T15",
+      "https://arxiv.org/html/2612.10184v1#S4.T11",
+      "https://arxiv.org/html/2612.10184v1#S4.T12",
+      "https://arxiv.org/html/2612.10184v1#S4.T13",
+      "https://arxiv.org/html/2612.10184v1#S4.T16",
+      "https://arxiv.org/html/2612.10184v1#S3.T10"
+    ],
+    "added": "2026-12-18",
+    "metric": "Mean score by stage"
   },
   {
     "id": "graphwalks",
@@ -265422,6 +265517,33 @@
     "added": "2026-12-10"
   },
   {
+    "id": "orie-bench",
+    "name": "ORIE-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Image editors identify people by row and position, then edit the requested targets while preserving the rest of the image. A held-out test covers 718 single-target instructions and 47 compound cases across 12 edit categories.",
+    "org": "Xiaohaoyang Lei and colleagues",
+    "released": "2026-12-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.08699"
+    },
+    "access": "unknown",
+    "note": "Gemini 3.1 Pro helped generate candidate instructions and judges the final outputs. The authors count valid judgments. Compound success requires every edit to pass in the same output.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.08699",
+      "https://arxiv.org/html/2612.08699v1#Sx4.T2",
+      "https://arxiv.org/html/2612.08699v1#Sx5.T3"
+    ],
+    "added": "2026-12-18",
+    "metric": "Strict pass rate and compound All-Goals rate"
+  },
+  {
     "id": "origamispace",
     "name": "OrigamiSpace",
     "category": "multimodal-vision",
@@ -274506,6 +274628,39 @@
       "https://arxiv.org/abs/2611.29184"
     ],
     "added": "2026-11-28"
+  },
+  {
+    "id": "phyevo-bench",
+    "name": "PhyEvo-Bench",
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "World models predict future object states or generate videos from text. The benchmark checks whether objects remain consistent through occlusion and whether interactions follow plausible physical rules.",
+    "org": "Chongqing University",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10183",
+      "site": "https://1imingwan.github.io/phyevo/",
+      "repo": "https://github.com/1imingWan/PhyEvo-Bench",
+      "dataset": "https://huggingface.co/datasets/limingwan/PhyEvo-Bench"
+    },
+    "access": "registration",
+    "note": "The prediction track compares 600 video pairs. Three annotators rate each video in a separate 600-prompt generation track. The authors also test history-guided state rectification (HSR). Both tracks require registration.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.10183",
+      "https://arxiv.org/html/2612.10183v1#S4.T2",
+      "https://arxiv.org/html/2612.10183v1#S4.T4",
+      "https://1imingwan.github.io/phyevo/",
+      "https://github.com/1imingWan/PhyEvo-Bench",
+      "https://huggingface.co/datasets/limingwan/PhyEvo-Bench"
+    ],
+    "added": "2026-12-18",
+    "metric": "Joint pass rate by criterion and track"
   },
   {
     "id": "phygenbench",
@@ -301798,6 +301953,53 @@
       "https://huggingface.co/datasets/vharatian/Robo-SWE/raw/main/results/summary.json"
     ],
     "added": "2026-11-24"
+  },
+  {
+    "id": "robo3dsg",
+    "name": "Robo3DSG",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robot policies follow spatial instructions to select objects and place them relative to other objects. The benchmark tests a simulated Franka arm and a GR1 humanoid. Disturbing protected objects fails the task.",
+    "org": "Huy Hoang Nguyen and colleagues",
+    "released": "2026-12-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.09378",
+      "site": "https://robo3dsg.github.io/",
+      "dataset": "https://huggingface.co/datasets/Robo3DSG/Robo3DSG-Franka",
+      "repo": "https://github.com/Robo3DSG/Robo3DSG"
+    },
+    "access": "public",
+    "note": "The authors run 6,000 Franka episodes and 5,700 GR1 episodes per checkpoint. They publish separate evaluation sets for the two robots. The linked repository contains the Franka evaluation code.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.09378",
+      "https://arxiv.org/html/2612.09378v1#S5.T4",
+      "https://arxiv.org/html/2612.09378v1#S5.T5",
+      "https://arxiv.org/html/2612.09378v1#S5.T3",
+      "https://arxiv.org/html/2612.09378v1#A3.T10",
+      "https://arxiv.org/html/2612.09378v1#A3.T9",
+      "https://arxiv.org/html/2612.09378v1#A3.T11",
+      "https://arxiv.org/html/2612.09378v1#A3.T12",
+      "https://arxiv.org/html/2612.09378v1#A3.T13",
+      "https://arxiv.org/html/2612.09378v1#A3.T14",
+      "https://arxiv.org/html/2612.09378v1#A4.T15",
+      "https://arxiv.org/html/2612.09378v1#A4.T16",
+      "https://github.com/Robo3DSG/Robo3DSG/blob/main/README.md",
+      "https://robo3dsg.github.io/",
+      "https://huggingface.co/api/datasets/Robo3DSG/Robo3DSG-Franka",
+      "https://huggingface.co/datasets/Robo3DSG/Robo3DSG-Franka/raw/697018f94206df40a938e5faf643f5f5a3af9adb/README.md",
+      "https://huggingface.co/datasets/Robo3DSG/SpatialCasa-GR1"
+    ],
+    "added": "2026-12-18",
+    "metric": "Relational success rate by condition",
+    "aliases": [
+      "Robot 3D Scene Graph"
+    ]
   },
   {
     "id": "roboafford-eval",
@@ -366708,6 +366910,33 @@
     "added": "2026-12-10"
   },
   {
+    "id": "unigamebench",
+    "name": "UniGameBench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents implement 100 games across 18 genres and seven technologies. Separate agents play each game and check the recorded evidence against 2,198 requirements along 782 interaction sequences.",
+    "org": "Qixiang Yin and colleagues",
+    "released": "2026-12-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10323"
+    },
+    "access": "unknown",
+    "note": "The overall score weights each task by its checkpoint count. Playability measures launch success only. Claude Opus 5 serves as both an evaluated model and the evaluator.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.10323",
+      "https://arxiv.org/html/2612.10323v1#S3.T3"
+    ],
+    "added": "2026-12-18",
+    "metric": "Checkpoint pass rate",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "unigenbench",
     "name": "UniGenBench",
     "aliases": [
@@ -377065,6 +377294,35 @@
       "https://github.com/QuantaAlpha/VideoDR-Benchmark",
       "https://github.com/videodr-benchmark/videodr-benchmark.github.io/blob/main/leaderboard-config.json"
     ]
+  },
+  {
+    "id": "videodelta",
+    "name": "VideoDelta",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models identify visual changes over short intervals in seven video groups. Each change has two four-choice questions, one for each time direction. A pair scores only when both answers are correct.",
+    "org": "Kuniaki Saito and colleagues",
+    "released": "2026-12-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10121"
+    },
+    "access": "unknown",
+    "note": "The authors report separate results for still frames and video. Section 3.3 and Appendix Table A disagree on the number of question pairs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.10121",
+      "https://arxiv.org/html/2612.10121v1#S3.T2",
+      "https://arxiv.org/html/2612.10121v1#S4.T3",
+      "https://arxiv.org/html/2612.10121v1#S3.T2a",
+      "https://arxiv.org/html/2612.10121v1#S3.T3"
+    ],
+    "added": "2026-12-18",
+    "metric": "Paired accuracy by input format"
   },
   {
     "id": "videodr-bench",
