@@ -15,7 +15,11 @@ export function scoreValues(row: LeaderboardRow, fixed: boolean, exactMetrics: r
       .map(([key, value]) => [key, row.preserveSourceNumbers ? value
         : Number(value.toPrecision(fixed || exactMetrics.includes(key) ? 15 : 5))]),
   );
-  const cost = typeof row.cost === 'number' && row.cost > 0 ? Number(row.cost.toPrecision(fixed || row.preserveCostPrecision ? 15 : 4)) : null;
+  // A cost quoted directly in USD can carry more than 15 significant digits.
+  // Only opt in for unscaled costs. Other readers convert prices or publish estimates.
+  const cost = typeof row.cost !== 'number' || !Number.isFinite(row.cost) || row.cost <= 0 ? null
+    : row.preserveCostPrecision && row.preserveSourceNumbers ? row.cost
+    : Number(row.cost.toPrecision(fixed || row.preserveCostPrecision ? 15 : 4));
   return { score, metrics, cost };
 }
 
