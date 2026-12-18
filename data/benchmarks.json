@@ -206094,17 +206094,29 @@
     "org": "ByteDance Seed",
     "released": "2025-09-19",
     "links": {
-      "dataset": "https://huggingface.co/datasets/ByteDance-Seed/MagicBench"
+      "dataset": "https://huggingface.co/datasets/ByteDance-Seed/MagicBench",
+      "paper": "https://arxiv.org/abs/2509.17907"
     },
     "access": "public",
-    "note": "The public release provides prompts and capability labels but no model score table or grading implementation. Distinct from MagicBench for deception.",
+    "note": "The authors report separate Elo ratings from experts and the public. Experts also rate three qualities on a scale from 1 to 5. A different MagicBench tests deception.",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/datasets/ByteDance-Seed/MagicBench",
       "https://huggingface.co/api/datasets/ByteDance-Seed/MagicBench/commits/main",
-      "https://huggingface.co/datasets/ByteDance-Seed/MagicBench/raw/main/README.md"
+      "https://huggingface.co/datasets/ByteDance-Seed/MagicBench/raw/main/README.md",
+      "https://arxiv.org/abs/2509.17907",
+      "https://seed.bytedance.com/en/public_papers/mef-a-systematic-evaluation-framework-for-text-to-image-models",
+      "https://arxiv.org/html/2509.17907v1#S5.SS1.SSS1",
+      "https://arxiv.org/html/2509.17907v1#S6.T4",
+      "https://arxiv.org/html/2509.17907v1#S6.T5",
+      "https://arxiv.org/html/2509.17907v1#S6.T7",
+      "https://arxiv.org/html/2509.17907v1#S6.T8"
     ],
-    "added": "2026-12-05"
+    "added": "2026-12-05",
+    "scoring": "preference",
+    "metric": "Bradley-Terry Elo",
+    "unit": "elo",
+    "better": "higher"
   },
   {
     "id": "magicbench-deception",
@@ -224170,14 +224182,15 @@
       "repo": "https://github.com/StanfordVL/mini_behavior"
     },
     "access": "public",
-    "note": "The paper reports zero sparse reward throughout training on two household tasks. Its dense reward experiments give partial credit for progress.",
+    "note": "The original study reports zero sparse reward during training on two tasks. Its dense rewards give partial credit. Xu and colleagues evaluated language model planners across all 20 environments.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2310.01824",
       "https://github.com/StanfordVL/mini_behavior",
-      "https://arxiv.org/html/2310.01824"
+      "https://arxiv.org/html/2310.01824",
+      "https://arxiv.org/html/2409.11279v1#S4.T2"
     ],
     "added": "2026-12-10"
   },
@@ -233248,7 +233261,8 @@
       "https://github.com/X-PLUG/MobileAgent/tree/main/Mobile-Agent-v1",
       "https://opus.lib.uts.edu.au/bitstream/10453/192525/1/thesis.pdf"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "Instruction success rate"
   },
   {
     "id": "mobile-eval-e",
@@ -234684,18 +234698,19 @@
       "repo": "https://github.com/allenai/molmoact2/tree/main/sim_eval",
       "dataset": "https://huggingface.co/datasets/TreeePlanter/molmoact2-sim-eval-assets",
       "paper": "https://arxiv.org/abs/2605.02881",
-      "site": "https://allenai.org/blog/molmoact2",
-      "leaderboard": "https://molmospaces.allen.ai/leaderboard"
+      "site": "https://allenai.org/blog/molmoact2"
     },
     "access": "public",
-    "note": "Two tasks, used as a sim harness. Assets come from a third-party HF account. No leaderboard.",
+    "note": "The simulator provides two tasks. A third party hosts the assets on Hugging Face. The MolmoSpaces leaderboard covers different tasks.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2605.02881",
       "https://github.com/allenai/molmoact2/tree/main/sim_eval",
-      "https://huggingface.co/datasets/TreeePlanter/molmoact2-sim-eval-assets"
+      "https://huggingface.co/datasets/TreeePlanter/molmoact2-sim-eval-assets",
+      "https://molmospaces.allen.ai/leaderboard",
+      "https://raw.githubusercontent.com/allenai/molmoact2/main/sim_eval/README.md"
     ],
     "envId": "maniskill",
     "gymScope": "built-on"
@@ -342480,19 +342495,24 @@
     "level": "expert",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Language and vision-language models answer 9,798 enterprise document QA queries over 100 synthetically generated multi-page PDFs spanning 41 enterprise domains with physical layout perturbations. Scored by multi-judge accuracy.",
+    "description": "Models answer questions about 100 synthetic enterprise PDFs across 41 domains. The reference collection contains 9,798 questions. The authors tested 14 models on a sample of 505 questions.",
     "org": "Arijit Banerjee et al.",
     "released": "2026-12",
     "links": {
-      "paper": "https://neurips.cc/virtual/2026/poster/139327"
+      "paper": "https://arxiv.org/abs/2612.17476",
+      "repo": "https://github.com/microsoft/SynthDocQA"
     },
     "access": "public",
-    "note": "Published at NeurIPS 2026 (Evaluations & Datasets), evaluating 14 models on enterprise PDF QA.",
+    "note": "NeurIPS 2026. Judges gave partial credit for most answers. The authors used strict scoring for Claude on PDFs. Coverage varies by model and input format.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://neurips.cc/virtual/2026/poster/139327"
+      "https://neurips.cc/virtual/2026/poster/139327",
+      "https://arxiv.org/abs/2612.17476",
+      "https://github.com/microsoft/SynthDocQA",
+      "https://arxiv.org/html/2612.17476#S6.SS2",
+      "https://arxiv.org/html/2612.17476#S6.T2"
     ],
     "added": "2026-12-10"
   },
@@ -385921,22 +385941,27 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "open-ended",
-    "description": "Social-deduction belief-shift benchmark of 1,224 annotated suspicion and accusation messages from LLM-played Werewolf games measuring how observing village-side models update suspicion beliefs based on accusation content versus accuser trustworthiness. Scored by belief calibration and wolf-identification accuracy.",
+    "description": "Models judge hidden roles in Werewolf games before and after 1,224 messages. The authors measure how well prior suspicion separates wolves from villagers. They also track how each message changes suspicion.",
     "org": "National Yang Ming Chiao Tung University and Academia Sinica",
     "released": "2026-09",
     "links": {
       "paper": "https://arxiv.org/abs/2609.12446",
-      "site": "https://rlg.iis.sinica.edu.tw/papers/werewolf-accusation-benchmark"
+      "site": "https://rlg.iis.sinica.edu.tw/papers/werewolf-accusation-benchmark",
+      "repo": "https://github.com/rlglab/werewolf-accusation-benchmark"
     },
     "access": "public",
-    "note": "EMNLP 2026. Evaluates 40 open-weight LLM configurations up to 120B parameters.",
-    "unit": "%",
+    "note": "EMNLP 2026. The authors tested 40 open-weight configurations up to 120 billion parameters. They report prior separation in points and describe later changes by message type and trust.",
+    "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://aclanthology.org/2026.emnlp-main.1628/",
       "https://arxiv.org/abs/2609.12446",
-      "https://rlg.iis.sinica.edu.tw/papers/werewolf-accusation-benchmark"
+      "https://rlg.iis.sinica.edu.tw/papers/werewolf-accusation-benchmark",
+      "https://github.com/rlglab/werewolf-accusation-benchmark",
+      "https://arxiv.org/html/2609.12446#S4.SS1",
+      "https://aclanthology.org/2026.emnlp-main.1628.pdf#page=3",
+      "https://raw.githubusercontent.com/rlglab/werewolf-accusation-benchmark/emnlp2026/outputs/exp1_per_model.csv"
     ],
     "added": "2026-12-10"
   },
