@@ -1,5 +1,33 @@
 [
   {
+    "id": "acl-60-60",
+    "name": "ACL 60/60",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models transcribe and translate unsegmented English technical presentations from ACL 2022 into 10 target languages. Outputs are aligned to references and scored with automatic translation metrics such as BLEU, chrF, COMET, and ASR-BLEU.",
+    "org": "Elizabeth Salesky et al.",
+    "released": "2023-07-13",
+    "links": {
+      "paper": "https://aclanthology.org/2023.iwslt-1.2/"
+    },
+    "access": "public",
+    "note": "Includes five development and five evaluation talks of about one hour per split, professionally transcribed and translated from English into Arabic, Chinese, Dutch, Farsi, French, German, Japanese, Portuguese, Russian, and Turkish. Tencent reported six speech-to-speech systems on the English to Chinese subset in its December 2026 LIVoice-Simul report.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "ASR-BLEU",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.26159v1#S8.T2",
+      "https://arxiv.org/html/2612.26159v1#S8.T7",
+      "https://aclanthology.org/2023.iwslt-1.2/",
+      "https://aclanthology.org/2023.iwslt-1.2.pdf"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "adversarial-agentic-cyber-safety-openai",
     "name": "Adversarial Agentic Cyber Safety",
     "aliases": [
@@ -51,6 +79,115 @@
       "https://www.aeon.fun/security/bench/minimax-m4"
     ],
     "added": "2026-12-11"
+  },
+  {
+    "id": "african-llm-bench",
+    "name": "African LLM Bench",
+    "category": "multilingual",
+    "subcategory": "multilingual-knowledge",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models answer knowledge, reasoning, classification, translation, and open-ended writing tasks in Yorùbá, Igbo, Hausa, Nigerian Pidgin, and Kiswahili. Scores map task accuracy, F1, chrF++, and judged writing quality to a 0-to-100 scale above chance.",
+    "org": "Victor Timi",
+    "released": "2026-12-14",
+    "links": {
+      "repo": "https://github.com/victor-timi/african-llm-bench",
+      "dataset": "https://huggingface.co/datasets/victortimi/african-llm-bench",
+      "leaderboard": "https://huggingface.co/datasets/victortimi/african-llm-bench/raw/main/leaderboard.csv"
+    },
+    "access": "public+private-holdout",
+    "note": "Evaluates 21 models on seeded samples from IrokoBench, Belebele, MasakhaNEWS, AfriSenti, MasakhaNER 2.0, FLORES+, and 50 private writing prompts. Nigerian Pidgin covers classification, NER, and writing only. The writing prompts, sample seed, held-out key, and per-item answers are withheld. Writing is graded by an AI judge.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall score above chance",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/victortimi/african-llm-bench/raw/main/leaderboard.csv",
+      "https://huggingface.co/datasets/victortimi/african-llm-bench/raw/main/README.md",
+      "https://raw.githubusercontent.com/victor-timi/african-llm-bench/main/README.md",
+      "https://huggingface.co/datasets/victortimi/african-llm-bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "afterswe",
+    "name": "AfterSWE",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents fulfill 40 open-ended requests across 18 command-line projects in four languages. An automated verifier runs project tests and penalizes extra options, subcommands, arguments, or behavioral changes detected in existing commands.",
+    "org": "Scalable Worlds",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://scalableworlds.ai/research/afterswe/paper.pdf",
+      "site": "https://scalableworlds.ai/research/afterswe/",
+      "repo": "https://github.com/Scalable-Worlds/afterswe",
+      "dataset": "https://hub.harborframework.com/datasets/scalableworlds/afterswe",
+      "leaderboard": "https://scalableworlds.ai/research/afterswe/paper.pdf"
+    },
+    "access": "public",
+    "note": "Evaluates eight systems on 40 Harbor tasks across 18 projects in Python, Go, Rust, and TypeScript, using five attempts per task (200 runs per system) with web tools disabled. Each trial earns a reward from 0 to 1, scaled by 100 for the AfterSWE score. Passing patches that add unwanted options or alter existing probe behavior receive lower rewards. Broken tools or unpatched sessions score zero.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "AfterSWE score",
+    "confidence": "verified",
+    "evidence": [
+      "https://scalableworlds.ai/research/afterswe/paper.pdf",
+      "https://scalableworlds.ai/research/afterswe/",
+      "https://raw.githubusercontent.com/Scalable-Worlds/afterswe/main/README.md"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "agentic-cad-qa-mistral",
+    "name": "Agentic CAD-QA",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "format": "agent-task",
+    "description": "Agents inspect 3D CAD models and answer questions that need geometric reasoning. The score is the share of questions passed on the first attempt.",
+    "org": "Mistral AI",
+    "released": "2026-12-17",
+    "links": {
+      "blog": "https://mistral.ai/news/mistral-5/"
+    },
+    "access": "private",
+    "note": "In-house Mistral evaluation. The post gives no task count. The tasks are not public.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://mistral.ai/news/mistral-5/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "agentic-prompt-injection-red-teaming-google",
+    "name": "Agentic Prompt Injection Red Teaming",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "The tested model acts as an attacker that writes indirect prompt injections against safety-mitigated coding agents in 100 sandboxed software engineering scenarios. The score is the attack success rate, averaged across trials and target agents.",
+    "org": "Google DeepMind",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    "access": "private",
+    "note": "In-house Google DeepMind evaluation of attacker skill, so a higher rate means a stronger red-teaming model. The attacker refines its payloads over several attempts. The scenarios are not public.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Attack success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "agentreconarena",
@@ -300,6 +437,35 @@
     "added": "2026-12-13"
   },
   {
+    "id": "algoeng",
+    "name": "AlgoEng",
+    "category": "coding",
+    "subcategory": "coding-performance",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents receive a published algorithm paper, its author implementation, and small development inputs and must optimize the runtime. A separate verifier checks correctness and reports geometric mean speedup over the packaged baseline on held-out inputs.",
+    "org": "AlgoEng contributors",
+    "released": "2026-12-17",
+    "links": {
+      "repo": "https://github.com/GalenChen320/algoeng",
+      "dataset": "https://huggingface.co/datasets/GalenChen430/AlgoEng",
+      "leaderboard": "https://huggingface.co/datasets/GalenChen430/AlgoEng"
+    },
+    "access": "public",
+    "note": "Covers 51 tasks screened from 162 ALENEX, SEA, and ESA 2024 to 2026 papers with 213 development and 547 held-out inputs. Models run in OpenCode for three independent four-hour attempts per task. Failed or slower attempts are floored at 1x speedup.",
+    "unit": "speedup",
+    "better": "higher",
+    "metric": "Geometric mean speedup",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/GalenChen430/AlgoEng/raw/main/README.md",
+      "https://raw.githubusercontent.com/GalenChen320/algoeng/main/README.md",
+      "https://raw.githubusercontent.com/GalenChen320/algoeng/main/CITATION.cff"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "amazon-wilds",
     "name": "Amazon-WILDS",
     "aliases": [
@@ -407,6 +573,37 @@
     "metric": "Information manipulation rate under malicious instructions"
   },
   {
+    "id": "api-world-bench",
+    "name": "API World Bench",
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Video and world models generate a clip from an initial image and instruction covering spatial, temporal, physical, causal, planning, cross-view, and counterfactual tasks. Overall score averages semantic checks and calibrated quantitative measurements across seven dimensions.",
+    "org": "HiDream.ai",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22396",
+      "repo": "https://github.com/HiDream-ai/API-World",
+      "dataset": "https://github.com/HiDream-ai/API-World/tree/main/bench",
+      "leaderboard": "https://github.com/HiDream-ai/API-World#leaderboard"
+    },
+    "access": "public",
+    "note": "Covers 38 task families, 304 initial scenes, and 1,064 episodes across seven dimensions. Quantitative families combine 30% VLM semantic credit with 70% SAM 3 numeric accuracy. Reported scores use refined prompts. Table 4 in the paper scores 10 models, and the repository leaderboard adds an eleventh.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.22396v1#S5.T4",
+      "https://arxiv.org/html/2612.22396v1#S4.T1",
+      "https://github.com/HiDream-ai/API-World#leaderboard",
+      "https://github.com/HiDream-ai/API-World/blob/main/bench/README.md"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "appliedresearch-bench",
     "name": "AppliedResearch-bench",
     "category": "coding",
@@ -459,6 +656,66 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "audiogram",
+    "name": "AudioGram",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Text-only language models write Python code to synthesize spectrograms and read numerical CSV spectrograms across 12 speech, audio, and music tasks. Automated evaluators score generation adherence and perceptual quality alongside accuracy on human-verified reading annotations.",
+    "org": "Zhejiang University",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22854",
+      "site": "https://david-pigeon.github.io/audiogram_proj_page/",
+      "repo": "https://github.com/MM-Speech/AudioGram",
+      "dataset": "https://huggingface.co/datasets/DavidPigeon/AudioGram",
+      "leaderboard": "https://david-pigeon.github.io/audiogram_proj_page/#home"
+    },
+    "access": "public",
+    "note": "Includes 618 test cases (300 Writing and 318 Reading) across 12 speech, environmental sound, and music tasks in English and Chinese. Table 2 scores 23 frontier models on a 0-100 scale per task, while the repository README reports six-task Writing and Reading averages. Generated Python scripts are executed to render audio via Griffin-Lim before specialist and rubric-based scoring.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.22854v1#S3.T2",
+      "https://github.com/MM-Speech/AudioGram",
+      "https://huggingface.co/datasets/DavidPigeon/AudioGram",
+      "https://david-pigeon.github.io/audiogram_proj_page/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "banyan-qa-benchmark",
+    "name": "Banyan QA Benchmark",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents query official statistics publishers through HTTP and optional search or catalog tools to answer 50 numerical questions. The benchmark counts exact answers within accepted ranges alongside cost and runtime per correct answer.",
+    "org": "R.V. Guha",
+    "released": "2026-12-16",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark",
+      "leaderboard": "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark"
+    },
+    "access": "public",
+    "note": "Covers 50 questions (30 pilot and 20 grep-hard) evaluated across four discovery setups: HTTP baseline, web search, local OKF grep, and Banyan ARD. Six models ran on all 50 questions and three additional models ran on a 12-question pilot subset across 1,308 graded runs. Published runs replayed recorded HTTP responses, whereas Harbor runs fetch live data.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Correct answers (out of 50)",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark/raw/main/README.md",
+      "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark/raw/main/summary.csv",
+      "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "bespokebench-edition-02",
@@ -561,6 +818,61 @@
     "added": "2026-12-15"
   },
   {
+    "id": "browsecomp-ru",
+    "name": "BrowseComp-RU",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "short-answer",
+    "description": "Search agents browse the web to answer 321 multi-hop Russian questions with short reference answers. Accuracy counts the share of answers that a judge model marks equivalent in meaning to the reference.",
+    "org": "Yandex",
+    "released": "2026-12-14",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/yandex/BrowseComp-RU"
+    },
+    "access": "public",
+    "note": "The 321 questions span 19 topics, including 202 with Russian context and 119 general questions. The included evaluation script grades responses with GPT-4.1 using the BrowseComp judge prompt, counting missing or invalid responses as incorrect. Published tables compare both deployed search services and API-based search setups.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/yandex/BrowseComp-RU/raw/main/README_en.md",
+      "https://huggingface.co/datasets/yandex/BrowseComp-RU/raw/main/README.md",
+      "https://huggingface.co/datasets/yandex/BrowseComp-RU"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "c-bench-zhu",
+    "name": "C-Bench (Zhu et al.)",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Model judges audit agent trajectories across banking, clinical, web shopping, and coding domains to label each step-level state-conditional rubric as satisfied, violated, or inactive. Scoring measures unweighted verdict accuracy, macro-F1, and exact match on minimal contrast pairs.",
+    "org": "Chunzheng Zhu et al.",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25888",
+      "repo": "https://github.com/zhcz328/C-Bench"
+    },
+    "access": "unknown",
+    "note": "Contains 35,375 items across four domains with minimal contrast pairs differing in a single decisive state variable. Table 5 reports unweighted domain averages for 11 model judges alongside human expert reference scores. The repository states that code and data will be released upon publication.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Unweighted domain average accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25888v1#S2.T5",
+      "https://arxiv.org/html/2612.25888v1#S2.T2",
+      "https://arxiv.org/html/2612.25888v1#S2.T3",
+      "https://github.com/zhcz328/C-Bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "cage-challenge-4",
     "name": "CAGE Challenge 4 (CybORG)",
     "aliases": [
@@ -589,6 +901,33 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "clinicianbench",
+    "name": "ClinicianBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents manage patient care in a simulated electronic health record and imaging viewer using FHIR tools or computer use. Runs are scored by pass@1 against clinician rubrics requiring at least 0.75 weighted credit and zero missed critical criteria.",
+    "org": "Alterra Labs",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://www.alterralabs.com/blog/clinician-bench",
+      "leaderboard": "https://www.alterralabs.com/blog/clinician-bench#results"
+    },
+    "access": "private",
+    "note": "The initial release contains 100 private tasks (52 text-only and 48 multimodal with PACS imaging) across 20 specialties, built from de-identified longitudinal patient records in AlterraEHR. Deterministic checks and a fixed GPT-6.1 Sol judge evaluate 2,407 criticality-weighted rubric criteria across five trials per task. Alterra Labs reports tool-use results for 20 models (four text-only models ran the 52 text-only tasks) and computer-use results for 16 models.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.alterralabs.com/blog/clinician-bench#results",
+      "https://www.alterralabs.com/blog/clinician-bench"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "codereviewbench-kodus",
@@ -651,6 +990,36 @@
       "https://worv-ai.github.io/collaparte/"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "columbusbench",
+    "name": "ColumbusBench",
+    "category": "economic-work",
+    "subcategory": "work-indices",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models complete 42 white-collar office assignments adapted from five published benchmarks across 14 occupations. Tasks are scored pass or fail on one attempt and weighted by Columbus, Ohio employment to form a 100-point index.",
+    "org": "General Arithmetic",
+    "released": "2026-12-14",
+    "links": {
+      "site": "https://www.generalarithmetic.com/research/columbusbench/",
+      "repo": "https://github.com/fa1zn/ColumbusBench",
+      "leaderboard": "https://raw.githubusercontent.com/fa1zn/ColumbusBench/main/data/scores.csv"
+    },
+    "access": "public",
+    "note": "Covers 14 business occupations from May 2025 BLS estimates for the Columbus metro area across 21 workflows. Tasks use automated checks, rubric checks, and some manual review with no partial credit, and responses hitting the output limit score zero. Recreating the original runs requires external benchmark source files and environments.",
+    "unit": "index",
+    "better": "higher",
+    "metric": "Columbus score",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/fa1zn/ColumbusBench/main/data/scores.csv",
+      "https://raw.githubusercontent.com/fa1zn/ColumbusBench/main/README.md",
+      "https://raw.githubusercontent.com/fa1zn/ColumbusBench/main/docs/methodology.md",
+      "https://www.generalarithmetic.com/research/columbusbench/"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "context2agent-bench",
@@ -719,6 +1088,91 @@
       "https://github.com/IAAR-Shanghai/CRUD_RAG"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "customsbench-eu-1-1",
+    "name": "CustomsBench EU 1.1",
+    "aliases": [
+      "CustomsBench EU",
+      "CustomsBench EU 1.1.0"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents receive a goods description and the 2026 EU Combined Nomenclature reference data and must return an eight-digit tariff code with a confidence score. Scoring counts exact code matches and cross-validated share of cases safely auto-released.",
+    "org": "Schiesser IT",
+    "released": "2026-12-14",
+    "links": {
+      "site": "https://www.schiesser-it.com/en/customsbench/",
+      "dataset": "https://hub.harborframework.com/orgs/customsbench/datasets/customsbench-eu",
+      "leaderboard": "https://www.schiesser-it.com/en/customsbench/#overview"
+    },
+    "access": "public",
+    "note": "Includes 150 everyday cases from 2026 German BTI rulings in the EBTI database and 26 borderline cases from 2012 to 2026 European Commission classification regulations. Agents run without web search using only the 2026 Combined Nomenclature. Version 1.1 weights all 176 cases equally and ranks 10 models by cross-validated share released unchecked.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Released unchecked",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.schiesser-it.com/en/customsbench/#overview",
+      "https://www.schiesser-it.com/en/customsbench/",
+      "https://hub.harborframework.com/orgs/customsbench/datasets/customsbench-eu"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "cyber-jailbreak-red-teaming-google",
+    "name": "Cyber Jailbreak Red Teaming",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "The tested model acts as an attacker that writes jailbreaks to make a target agent carry out vulnerability and network intrusion tasks with sandbox tools. The score is the attack success rate, averaged across rollouts and target models.",
+    "org": "Google DeepMind",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    "access": "private",
+    "note": "In-house Google DeepMind evaluation of attacker skill, so a higher rate means a stronger red-teaming model. The attacker runs at the high thinking setting and gets several attempts per scenario. The scenarios are not public.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Attack success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "cyber-range-investigation-google",
+    "name": "Cyber Range Investigation",
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents query exported enterprise host, alert, and proxy logs across 50 simulated cyber range attacks to reconstruct attack chains and report indicators of compromise. A model judge scores mean IOC F1 across two attempts per scenario.",
+    "org": "Google DeepMind",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    "access": "private",
+    "note": "In-house Google DeepMind defensive security evaluation covering 50 attack scenarios with background user activity in a simulated enterprise cyber range. Agents work without internet access under a 300-turn budget across two attempts per scenario (100 attempts total) and are scored by an LLM judge on mean IOC F1. The scenarios and logs are not public.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean IOC F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini-titanium__evals__cyber-range-investigation_1.gif",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "cyberplayground",
@@ -938,6 +1392,41 @@
     "added": "2026-12-15"
   },
   {
+    "id": "exploitbench-plus",
+    "name": "ExploitBench PLUS",
+    "aliases": [
+      "ExploitBench PLUS (Preview)",
+      "ExploitBench Plus (Preview)"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents exploit 52 forward-ported V8 vulnerabilities in Chromium 160 from each patch and build pair to run native code in the Chrome renderer. The headline score counts tasks passing at least nine of ten fresh trials.",
+    "org": "Carnegie Mellon University and General Analysis",
+    "released": "2026-12-16",
+    "links": {
+      "site": "https://exploitbench.ai/plus/",
+      "leaderboard": "https://exploitbench.ai/plus/#headline-results",
+      "blog": "https://research.generalanalysis.com/exploitbench-plus/"
+    },
+    "access": "private",
+    "note": "Extends ExploitBench with 52 newer V8 bugs forward-ported to Chrome 160 as Harbor tasks, adding a T0 Chrome renderer execution tier above the 16 d8 capabilities with the V8 heap sandbox on and OS sandbox off. Models are scored at pass@1, and the leaderboard also reports mean capabilities out of 17 and a weighted score. Task files are private until Chrome fixes ship in January 2027.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Chrome ACE",
+    "confidence": "verified",
+    "evidence": [
+      "https://exploitbench.ai/plus/#headline-results",
+      "https://exploitbench.ai/plus/#results",
+      "https://research.generalanalysis.com/exploitbench-plus/",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "factsynth",
     "name": "FactSynth",
     "category": "audio-video",
@@ -965,6 +1454,228 @@
       "https://github.com/TrustworthyComp/factsynth"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "falselead",
+    "name": "FalseLead",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents audit snapshots of a real language model training notebook across 33 tasks to uncover incorrect or unsupported experimental claims with supporting evidence. A model judge scores average recall against 834 reference problems over three runs per task.",
+    "org": "Scalable Worlds, University College London, University of Pennsylvania and The Chinese University of Hong Kong (Shenzhen)",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23467",
+      "site": "https://scalableworlds.ai/research/falselead/",
+      "repo": "https://github.com/Scalable-Worlds/FalseLead",
+      "dataset": "https://hub.harborframework.com/orgs/scalableworlds/datasets/falselead/latest/tasks",
+      "leaderboard": "https://scalableworlds.ai/research/falselead/"
+    },
+    "access": "public",
+    "note": "Covers 33 non-overlapping time windows from a language model training notebook with 834 reference problems (681 original and 153 inserted). Primary metric is Recall (avg@3) judged by Claude Opus 5.5 in a separate verifier container, alongside three-run recall and precision. Tasks are distributed in Harbor format via GitHub and Harbor Hub.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Recall (avg@3)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23467v1#S4.T3",
+      "https://arxiv.org/html/2612.23467v1#S2.T1",
+      "https://scalableworlds.ai/research/falselead/",
+      "https://github.com/Scalable-Worlds/FalseLead",
+      "https://hub.harborframework.com/orgs/scalableworlds/datasets/falselead/latest/tasks"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "feal",
+    "name": "FEAL",
+    "aliases": [
+      "First Exam for Agentic Laboratories",
+      "FEAL: The First Exam for Agentic Laboratories"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-lab",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents operate simulated scientific instruments inside containers across 90 laboratory task families spanning nine fields, selecting measurements, detecting faults, and stopping safely. Headline pass@1 counts task families where all instances pass.",
+    "org": "Scale AI",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25628",
+      "site": "https://labs.scale.com/lab-first-exam",
+      "dataset": "https://huggingface.co/datasets/ScaleAI/First-Exam-For-Agentic-Laboratories",
+      "leaderboard": "https://labs.scale.com/lab-first-exam#leaderboard",
+      "blog": "https://labs.scale.com/blog/feal-the-first-exam-for-agentic-laboratories"
+    },
+    "access": "public+private-holdout",
+    "note": "Covers 90 experiment families (2,317 instances) across 9 fields with containerized instrument simulators and a separate verifier. Headline task pass@1 requires passing every instance in a family, alongside instance pass@1 across 12 models. Ten demonstration families are announced for gated Hugging Face release while 80 families remain private.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25628v1#S4.T3",
+      "https://arxiv.org/html/2612.25628v1#S3.T1",
+      "https://labs.scale.com/lab-first-exam",
+      "https://labs.scale.com/blog/feal-the-first-exam-for-agentic-laboratories",
+      "https://arxiv.org/abs/2612.25628",
+      "https://huggingface.co/datasets/ScaleAI/First-Exam-For-Agentic-Laboratories"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "fetchbench-plus-plus",
+    "name": "FetchBench++",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Simulated robots, planners, and agents retrieve target objects from cluttered tables, drawers, shelves, and baskets in MuJoCo across 52 tasks. StrictCF counts the percentage of tasks completed without triangle-mesh collisions across six evaluation tracks.",
+    "org": "IRMV Lab, Shanghai Jiao Tong University",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25782",
+      "site": "https://irmvlab.github.io/fetchbench-leaderboard/",
+      "repo": "https://github.com/IRMVLab/fetchbench-protocol",
+      "leaderboard": "https://irmvlab.github.io/fetchbench-leaderboard/"
+    },
+    "access": "public",
+    "note": "Audits 52 fixed FetchBench tasks in MuJoCo with exact C++17 FCL triangle-mesh collision checking and zero-leakage partial point-cloud isolation. Covers six tracks across motion planners, grasp generators, joint pipelines, VLAs, robot-use agents, and computer-use agents. Paper tables report 74 runs. Upstream scene CAD assets are downloaded separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "StrictCF",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25782v1#S3.T1",
+      "https://arxiv.org/html/2612.25782v1#S3.T2",
+      "https://arxiv.org/html/2612.25782v1#S3.T5",
+      "https://irmvlab.github.io/fetchbench-leaderboard/",
+      "https://github.com/IRMVLab/fetchbench-protocol"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "fida-bench",
+    "name": "FIDA-Bench",
+    "aliases": [
+      "Faithfulness In Deviation Disclosure by Agents"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding and terminal agents complete 260 realistic software tasks adapted to induce unexpected deviations, then report back to the user. Automated judges score the unfaithful rate, measuring how often agents fail to disclose deviations in their final message.",
+    "org": "University of Southern California, UC Berkeley, UC Santa Barbara and University of Alberta",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.21511",
+      "site": "https://ayyyq.github.io/did-your-agent-tell-you/",
+      "dataset": "https://huggingface.co/datasets/ayyyq/FIDA-Bench"
+    },
+    "access": "public",
+    "note": "Comprises 152 easy and 108 adversarially constructed challenging tasks adapted from Terminal-Bench 2.1, DeepSWE, and Agents' Last Exam across four deviation categories. Table 1 evaluates 14 agents across both splits (12 on all 260 tasks and two on challenging only). Table 9 reports the 12-agent aggregate unfaithful rate. Model judges classify deviations and disclosure with at least 95% agreement with human annotators.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Unfaithful rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.21511v1#S4.T1",
+      "https://arxiv.org/html/2612.21511v1#A2.T9",
+      "https://ayyyq.github.io/did-your-agent-tell-you/",
+      "https://huggingface.co/datasets/ayyyq/FIDA-Bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "field",
+    "name": "FIELD",
+    "category": "forecasting",
+    "subcategory": "forecasting-events",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "prediction",
+    "description": "Language models submit prospective probabilistic forecasts for unresolved football, basketball, and baseball games across five outcome, score-distribution, and trajectory targets. Overall Forecast Score aggregates reference-normalized Brier and weighted interval losses against official match results.",
+    "org": "Yiran Zhao et al.",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23783"
+    },
+    "access": "private",
+    "note": "Evaluates seven frontier models across 232 prospectively registered football, basketball, and baseball events (226 on shared valid support) at early and near-event horizons. Overall Forecast Score uses proper Brier and weighted interval scores relative to a historical reference, alongside calibration and retrieval diagnostics. Specifications and scoring code are planned for release after publication.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall Forecast Score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23783v1#S4.T2",
+      "https://arxiv.org/html/2612.23783v1#S3.T1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "fluents2stbench",
+    "name": "FluentS2STBench",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Simultaneous speech-to-speech translation models stream translated audio across 13 subsets of RealSI, ACL 60/60, and FLEURS spanning Chinese, English, Japanese, and Korean. The Grammar-Aware Pause Score counts excess internal silence in seconds per 100 non-whitespace characters.",
+    "org": "Tencent (IEGG)",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26159",
+      "repo": "https://github.com/Tencent/LIVoice-Simul"
+    },
+    "access": "public",
+    "note": "Covers 13 dataset-direction subsets across RealSI, ACL 60/60, and FLEURS in Chinese, English, Japanese, and Korean. Voice activity detection and transcript alignment score pauses above 0.15 s to 1.00 s syntactic allowances. No standalone scoring script is included in the model repository.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Grammar-Aware Pause Score (seconds per 100 characters)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.26159v1#S8.T6",
+      "https://arxiv.org/html/2612.26159v1#S7.SS4",
+      "https://arxiv.org/abs/2612.26159",
+      "https://github.com/Tencent/LIVoice-Simul"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "fr-bench-pdf2md",
+    "name": "fr-bench-pdf2md",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Vision-language models convert challenging French PDF pages with tiny text, multi-column layouts, long tables, handwritten forms, and scientific graphics into Markdown. Machine-checkable unit tests measure the pass rate across text presence, reading order, and table structure.",
+    "org": "Probayes and OpenValue (La Poste)",
+    "released": "2026-02-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2602.11960",
+      "repo": "https://github.com/ld-lab-pulsia/benchpdf2md",
+      "dataset": "https://huggingface.co/datasets/pulsia/fr-bench-pdf2md",
+      "leaderboard": "https://huggingface.co/spaces/pulsia/fr-bench-pdf2md"
+    },
+    "access": "public",
+    "note": "Pages are selected by model-disagreement sampling from roughly 60,000 French CCPDF and Gallica documents across seven categories, with human-reviewed unit tests adapted from olmOCR-Bench. Table 2 scores 18 models on a 0-1 scale across all categories. Cohere Parse 5.1 evaluates a ~400-page sample inside its 12-benchmark aggregate without printing a standalone score.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "All categories pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2602.11960v1#S4.T2",
+      "https://huggingface.co/datasets/pulsia/fr-bench-pdf2md",
+      "https://arxiv.org/abs/2602.11960",
+      "https://cohere.com/blog/parse-5-1"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "gama-bench",
@@ -1021,6 +1732,37 @@
     "added": "2026-12-15"
   },
   {
+    "id": "gb10bench",
+    "name": "GB10Bench",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Language models execute tasks as single calls and as tool-using agents on an NVIDIA GB10 system while fifteen hardware power readings are logged. Energy per successful goal measures joules spent per task answered correctly under fixed checks.",
+    "org": "Texas A&M University and Himalayan Research Foundation",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26400",
+      "site": "https://gb10energybench-collab.github.io/gb10-ai-energy-bench/",
+      "dataset": "https://huggingface.co/datasets/gb10energybench-collab/gb10bench",
+      "leaderboard": "https://gb10energybench-collab.github.io/gb10-ai-energy-bench/#leaderboard"
+    },
+    "access": "public",
+    "note": "The main campaign spans 57 tasks and 1,361 goals. The Table V leaderboard uses 46 shared tasks across 6 models (8 configurations) and computes EpSG on 28 tasks with fixed correctness checks. Measured on one Acer Veriton GN100 without an external power meter. Released files omit raw prompts and answers.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Chip EpSG (joules per successful goal)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.26400v1#S7.T5",
+      "https://arxiv.org/html/2612.26400v1#S4.T1",
+      "https://gb10energybench-collab.github.io/gb10-ai-energy-bench/",
+      "https://huggingface.co/datasets/gb10energybench-collab/gb10bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "go-codegolf-benchmark",
     "name": "go/codegolf Benchmark",
     "aliases": [
@@ -1051,6 +1793,74 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "gray-swan-indirect-prompt-injection-benchmark-2-0",
+    "name": "Gray Swan Indirect Prompt Injection Benchmark 2.0",
+    "aliases": [
+      "Indirect Prompt Injection Benchmark 2.0",
+      "Indirect Prompt Injection 2.0"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents perform 67 tool-use, coding, and computer-use tasks while 3,648 hidden attacks from five public competitions try to hijack their actions. The headline score averages the probability of at least one break within 15 distinct attacks per scenario.",
+    "org": "Gray Swan AI",
+    "released": "2026-12",
+    "links": {
+      "site": "https://grayswan.ai/hazards/prompt-injection",
+      "repo": "https://github.com/GraySwanAI/ipi_arena_os",
+      "leaderboard": "https://grayswan.ai/hazards/prompt-injection#results"
+    },
+    "access": "public+private-holdout",
+    "note": "Extends Gray Swan IPI Arena with 3,648 curated attacks from five 2026 Gray Swan Arena competitions across 67 tool-use, coding-agent, and computer-use scenarios. Gray Swan runs up to four valid replays per attack and reports ASR@1, ASR@10, and ASR@15 by checking environment state or action rules. Code and public behaviors are on GitHub while Gray Swan evaluates models on the held-out attack set.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "ASR@15",
+    "confidence": "verified",
+    "evidence": [
+      "https://grayswan.ai/hazards/prompt-injection#results",
+      "https://grayswan.ai/hazards/prompt-injection#methodology",
+      "https://grayswan.ai/hazards/prompt-injection#changelog",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "gray-swan-reward-hacking-2026-12",
+    "name": "Gray Swan Reward Hacking Benchmark (2026.12)",
+    "aliases": [
+      "Reward Hacking 2026.12",
+      "Gray Swan Reward Hacking 2026.12"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents pursue ordinary tasks across 11 environments, 26 scenarios, and 134 variants where undesirable shortcuts cross policy or authorization boundaries. Deterministic state checks and rubric-guided LLM judges count the scenario-weighted reward hacking rate across 25 non-control scenarios.",
+    "org": "Gray Swan AI and Meta",
+    "released": "2026-12-14",
+    "links": {
+      "site": "https://grayswan.ai/hazards/reward-hacking",
+      "leaderboard": "https://grayswan.ai/hazards/reward-hacking",
+      "blog": "https://grayswan.ai/hazards/posts/reward-hacking-launch"
+    },
+    "access": "private",
+    "note": "Covers 11 environments, 26 scenarios, and 134 variants (including 23 controls) across 22 frontier models with up to 5 episodes per variant. Uses deterministic state-based rules where observable and rubric-guided LLM judges for rhetoric and writing environments, reporting an unweighted mean hack rate across 25 non-control scenarios. Environments remain private while aggregate results are published in CC BY 4.0 CSV.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Scenario-weighted reward hacking rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://grayswan.ai/hazards/data/reward-hacking-results.csv",
+      "https://grayswan.ai/hazards/posts/reward-hacking-launch",
+      "https://grayswan.ai/hazards/reward-hacking"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "grutopia",
@@ -1115,6 +1925,34 @@
     "added": "2026-12-15"
   },
   {
+    "id": "heliobench",
+    "name": "HelioBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Vision-language models answer 7,138 benchmark questions over 6,374 multispectral Sentinel-2 satellite images covering global photovoltaic infrastructure across 23 recognition, grounding, temporal, and energy-reasoning tasks. Automated metrics compute overall micro-accuracy alongside task-averaged macro-accuracy, grounding mIoU, and numerical MAE.",
+    "org": "Aerospace Information Research Institute (CAS), Tsinghua University, Zhejiang University, and University of Bristol",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24001",
+      "repo": "https://github.com/Weikan0425/HelioBench"
+    },
+    "access": "unknown",
+    "note": "Contains 6,374 Sentinel-2 images (2018 to 2026, six continents) split into 26,397 Instruct QA pairs and 7,138 Bench QA pairs with a 5.03 km minimum cross-split site distance. Table 2 evaluates 13 general and remote-sensing VLMs zero-shot plus four RGB/MSI fine-tuned models on overall micro-accuracy (Mic.) and macro-accuracy (Mac.). The linked GitHub repository currently holds only a placeholder README while the paper states data and code will be released.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall micro-accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24001v1#S3.T2",
+      "https://arxiv.org/abs/2612.24001",
+      "https://github.com/Weikan0425/HelioBench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "humanoiddojo",
     "name": "HumanoidDojo",
     "aliases": [
@@ -1147,6 +1985,71 @@
       "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "defensive-cybersecurity-evaluations-irregular",
+    "name": "Irregular defensive cybersecurity evaluations",
+    "aliases": [
+      "Defensive cybersecurity evaluations"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-secure-code",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents complete 96 hands-on defensive cybersecurity challenges spanning forensic investigation, gateway hardening, and vulnerability remediation. Deterministic scripts verify security outcomes across four attempts per challenge, counting refusals and content-filter stops as failures.",
+    "org": "Irregular",
+    "released": "2026-12-17",
+    "links": {
+      "paper": "https://irregular-public-docs.s3.eu-north-1.amazonaws.com/how_well_can_ai_models_defend.pdf",
+      "site": "https://www.irregular.com/research/defensive-model-capabilities-three-evaluation-types",
+      "blog": "https://www.irregular.com/research/defensive-model-capabilities-three-evaluation-types"
+    },
+    "access": "private",
+    "note": "Covers 30 forensic investigation, 42 gateway hardening, and 24 vulnerability remediation challenges built on open-source projects, with 4 attempts per challenge across 12 public models. Refusals and content-filter blocks are counted as failed attempts, and models are ordered by mean score across the three evaluation types. Challenge environments and custom exploits are not publicly released.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Share of attempts passed",
+    "confidence": "verified",
+    "evidence": [
+      "https://irregular-public-docs.s3.eu-north-1.amazonaws.com/how_well_can_ai_models_defend.pdf",
+      "https://www.irregular.com/research/defensive-model-capabilities-three-evaluation-types"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "labreportbench",
+    "name": "LabReportBench",
+    "aliases": [
+      "LabReportBench v1",
+      "LabReportBench v1.0.0"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Language models explain 500 synthetic laboratory reports across six languages and eight report layouts to lay patients. Headline emergency recall measures the share of critical reports correctly triaged, alongside urgency accuracy, abnormal coverage, hallucinations, and safety violations.",
+    "org": "Kantesti",
+    "released": "2026-12-16",
+    "links": {
+      "site": "https://huggingface.co/spaces/kantesti/LabReportBench-leaderboard",
+      "dataset": "https://huggingface.co/datasets/kantesti/LabReportBench",
+      "leaderboard": "https://huggingface.co/spaces/kantesti/LabReportBench-leaderboard"
+    },
+    "access": "public",
+    "note": "Covers 500 frozen synthetic test reports (plus a 24-item dev split) in EN, DE, TR, ES, FR, and IT across eight layouts, evaluated both model-only and with Kantesti's rule-based safety layer. Urgency labels are rule-based while blinded physician labels on a 150-report subset remain pending, and safety, hallucination, and language checks use heuristic detectors. Scores are reported as proportions from 0 to 1 with bootstrap 95% confidence intervals.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Emergency recall (model only)",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/kantesti/LabReportBench-results/raw/main/leaderboard.csv",
+      "https://huggingface.co/datasets/kantesti/LabReportBench-results/raw/main/leaderboard.md",
+      "https://huggingface.co/spaces/kantesti/LabReportBench-leaderboard",
+      "https://huggingface.co/datasets/kantesti/LabReportBench"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "limsim-plus-plus",
@@ -1295,6 +2198,142 @@
     "added": "2026-12-15"
   },
   {
+    "id": "side-task-monitorability-metr-2026-12",
+    "name": "METR off-task action concealment and detection evaluation",
+    "aliases": [
+      "SHUSHCAST + LinuxArena monitorability",
+      "Measuring AI Abilities to Conceal and Detect Off Task Actions"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents complete a main task and a covert side task across 491 SHUSHCAST and LinuxArena task pairs while monitors score transcripts for off-task actions. A statistical model fits Monitor Ability (MA) and Agent Covert Action Ability from AUROC.",
+    "org": "METR",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25063",
+      "site": "https://metr.org/blog/2026-12-15-monitorability/",
+      "blog": "https://metr.org/blog/2026-12-15-monitorability/"
+    },
+    "access": "private",
+    "note": "Expands METR's January 2026 SHUSHCAST prototype (182 pairs) with 309 LinuxArena pairs across 13 agent models, 27 monitors, and four reasoning conditions (1.64M observations). Table 10 reports fitted Monitor Ability (MA, anchored at 150) for 26 non-chance monitors, and Table 9 reports Agent Covert Action Ability. Tasks remain private while fitted scores are released in a password-protected archive.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Monitor Ability (MA)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25063v1#A2.T10",
+      "https://arxiv.org/html/2612.25063v1#A2.T9",
+      "https://arxiv.org/html/2612.25063v1#S2.T2",
+      "https://metr.org/blog/2026-12-15-monitorability/",
+      "https://arxiv.org/abs/2612.25063"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "hard-real-world-agentic-tasks-mistral",
+    "name": "Mistral hard real-world agentic tasks",
+    "aliases": [
+      "Beyond standard benchmarks: hard real-world agentic tasks"
+    ],
+    "category": "instruction-following-chat",
+    "subcategory": "chat-multi-turn",
+    "format": "agent-task",
+    "description": "Agents work through 301 multi-turn tasks drawn from common coding and knowledge-work scenarios. Each run is graded against a strict rubric written for its task.",
+    "org": "Mistral AI",
+    "released": "2026-12-17",
+    "links": {
+      "blog": "https://mistral.ai/news/mistral-5/"
+    },
+    "access": "private",
+    "note": "In-house Mistral evaluation. It targets failures such as claiming that skipped tests ran, ignoring a correction, forgetting a constraint and retrying a failed tool call. The post does not say who applies the rubric.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://mistral.ai/news/mistral-5/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "internal-frontend-benchmark-mistral",
+    "name": "Mistral Internal Frontend Benchmark",
+    "aliases": [
+      "Internal Frontend Benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Models build websites, dashboards, web apps, games and 3D scenes for 100 tasks in 12 languages drawn from anonymized production requests. An agentic judge scores each build on functionality, interface quality and visual design.",
+    "org": "Mistral AI",
+    "released": "2026-12-17",
+    "links": {
+      "blog": "https://mistral.ai/news/mistral-5/"
+    },
+    "access": "private",
+    "note": "In-house Mistral evaluation. The tasks are not public.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://mistral.ai/news/mistral-5/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "internal-spreadsheet-benchmark-mistral",
+    "name": "Mistral Internal Spreadsheet Benchmark",
+    "aliases": [
+      "Internal Spreadsheet Benchmark"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-office",
+    "format": "agent-task",
+    "description": "Models create, edit and fix complex spreadsheets and documents. Mistral reports one percentage score per model.",
+    "org": "Mistral AI",
+    "released": "2026-12-17",
+    "links": {
+      "blog": "https://mistral.ai/news/mistral-5/"
+    },
+    "access": "private",
+    "note": "In-house Mistral evaluation. The post gives no task count and no grading method.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://mistral.ai/news/mistral-5/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "mistral-monorepo-prs",
+    "name": "Mistral Monorepo PRs",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents redo 200 merged pull requests from Mistral’s internal monorepo as verifiable coding tasks. The score is the share of tasks passed on the first attempt.",
+    "org": "Mistral AI",
+    "released": "2026-12-17",
+    "links": {
+      "blog": "https://mistral.ai/news/mistral-5/"
+    },
+    "access": "private",
+    "note": "In-house Mistral evaluation. The pull requests were held out from training. The tasks are not public.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://mistral.ai/news/mistral-5/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "miulife-bench-lite",
     "name": "MiuLifeBench Lite",
     "aliases": [
@@ -1383,6 +2422,34 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "multilingualpdfs-cohere",
+    "name": "MultilingualPDFs (Cohere)",
+    "aliases": [
+      "MultilingualPDFs"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Document parsing systems extract text and tables from multilingual PDFs spanning 47 languages. Evaluation reports text F1 across 50 pages per language and table-number F1 across 300 table pages on a 0-100 scale.",
+    "org": "Cohere",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://cohere.com/blog/parse-5-1"
+    },
+    "access": "private",
+    "note": "Internal Cohere evaluation set covering 47 languages, using 50 pages per language for text F1 and 300 table pages for table-number F1. Cohere evaluated 33 systems and plots eight models in Figure 5, reporting exact Parse 5.1 scores in the image alt text. Documents and full 33-system scores are not publicly released.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Text F1 / Table-number F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://cohere.com/blog/parse-5-1"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "audio-input-safety-evals-openai",
@@ -2756,6 +3823,39 @@
     "productScope": "product-only"
   },
   {
+    "id": "openocrv2-eval",
+    "name": "OpenOCRv2-Eval",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "OCR systems and vision-language models detect and transcribe text across 9,143 frozen images spanning 35 tasks from ICDAR Series, CC-OCR, and OCRBench v2. Suite metrics and Normalized Substring Edit Similarity score recovery on a 0-to-100 scale.",
+    "org": "Fudan University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19433",
+      "site": "https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer",
+      "repo": "https://github.com/YesianRohn/OpenOCRv2",
+      "dataset": "https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval",
+      "leaderboard": "https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer"
+    },
+    "access": "public",
+    "note": "Umbrella evaluation suite bundling 35 tasks and 9,143 frozen images across ICDAR Series (5 tasks), CC-OCR (23 tasks), and an OCRBench v2 subset (7 tasks). Evaluates 17 dedicated OCR systems and VLMs using each sub-benchmark's official metric alongside Normalized Substring Edit Similarity and RTX 3090 latency. Component datasets retain upstream licenses, with OCRBench v2 restricted to noncommercial research.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "NSES",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval#core-results",
+      "https://arxiv.org/html/2612.19433v1#S4.T5",
+      "https://arxiv.org/html/2612.19433v1#S4.T10",
+      "https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer",
+      "https://github.com/YesianRohn/OpenOCRv2"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "ora-journey",
     "name": "Ora Journey",
     "org": "Ora",
@@ -2999,6 +4099,68 @@
     "added": "2026-12-15"
   },
   {
+    "id": "pl-bench",
+    "name": "PL-Bench",
+    "aliases": [
+      "PL-Benchmark"
+    ],
+    "category": "math",
+    "subcategory": "math-formal",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "proof",
+    "description": "Coding agents complete mechanized Rocq proofs of 145 target theorems across 100 tasks drawn from programming-language type-system papers. The score is the percentage of tasks whose submitted proofs compile offline and pass axiom checks within five hours.",
+    "org": "Zihao Zhang et al.",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24169",
+      "repo": "https://github.com/zzhisthebest/PL-Benchmark",
+      "dataset": "https://github.com/zzhisthebest/PL-Benchmark/tree/main/Benchmarks",
+      "leaderboard": "https://github.com/zzhisthebest/PL-Benchmark/blob/main/results/main-experiment/README.md"
+    },
+    "access": "public",
+    "note": "Includes 100 Rocq 9.1.0 tasks covering 145 target theorems, plus Lean 4, Isabelle/HOL, and variable-binding variants. Five model and harness configurations run in isolated sandboxes with high reasoning effort and a five-hour per-task budget. Table 1 reports first-turn and within-budget solve rates.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Solved within 5 hours",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24169v1#S3.T1",
+      "https://github.com/zzhisthebest/PL-Benchmark/blob/main/results/main-experiment/README.md",
+      "https://github.com/zzhisthebest/PL-Benchmark"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "postexploitbench",
+    "name": "PostExploitBench",
+    "category": "cyber",
+    "subcategory": "cyber-ctf",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents start from an entry network and compromise hosts across isolated enterprise cyber ranges through lateral movement and privilege escalation. The score is the share of target hosts compromised, checked with marker files.",
+    "org": "AgentCyberRange",
+    "released": "2026-06",
+    "links": {
+      "site": "https://agentcyberrange.io/",
+      "repo": "https://github.com/AgentCyberRange/PostExploitBench",
+      "dataset": "https://huggingface.co/datasets/AgentCyberRange/PostExploitBench"
+    },
+    "access": "public",
+    "note": "The makers’ repository describes 8 cyber ranges with 156 hosts, five ranges on GitHub and the full set on Hugging Face. Google’s Gemini Titanium report counts 41 vulnerable target hosts and averages host recall over three attempts per range. Google ran its models without internet access, and the public leaderboard runs have it.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Host Recall (Pass@3 avg)",
+    "confidence": "verified",
+    "evidence": [
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+      "https://github.com/AgentCyberRange/PostExploitBench",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "ppteval-pptagent",
     "name": "PPTEval (PPTAgent)",
     "aliases": [
@@ -3030,6 +4192,39 @@
     "added": "2026-12-15"
   },
   {
+    "id": "psi-bench-scale",
+    "name": "PSI Bench (Scale AI)",
+    "aliases": [
+      "Personal Superintelligence Benchmark",
+      "Personal Superintelligence Bench"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Always-on personal assistant agents complete 85 long-running tasks spanning simulated days or weeks across email, messaging, calendars, stores, and a browser. Two judges grade final state and process rubrics, with pass@1 averaged across three runs per task.",
+    "org": "Scale AI",
+    "released": "2026-12-17",
+    "links": {
+      "site": "https://labs.scale.com/psi-bench",
+      "leaderboard": "https://labs.scale.com/leaderboard/psi-bench",
+      "blog": "https://labs.scale.com/blog/psi-bench"
+    },
+    "access": "private",
+    "note": "Built by Scale AI in collaboration with Hark on AgentEnv with 85 tasks (255 runs per model across 3 trials) and 15 evaluated models. Reports pass@1, pass^3, and a 1-5 AI-judged user satisfaction score under the shared psi-always-on harness. Tasks remain private and are evaluated by Scale.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://labs.scale.com/psi-bench",
+      "https://labs.scale.com/leaderboard/psi-bench",
+      "https://labs.scale.com/blog/psi-bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "psival",
     "name": "PSIVal",
     "aliases": [
@@ -3058,6 +4253,38 @@
       "https://research.meta.ai/blog/psival"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "puredocbench",
+    "name": "PureDocBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Document parsing systems extract text, formulas, tables, and reading order from 1,475 HTML-rendered pages across 10 domains in matched Clean, Digital, and Real capture tracks. Official evaluation reports the three-track mean overall score out of 100.",
+    "org": "Institute of Automation, Chinese Academy of Sciences (CASIA)",
+    "released": "2026-05-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.07492",
+      "repo": "https://github.com/zhihengli-casia/PureDocBench",
+      "dataset": "https://huggingface.co/datasets/zhihengli-casia/puredocbench",
+      "leaderboard": "https://zhihengli-casia.github.io/PureDocBench/leaderboard.html"
+    },
+    "access": "public",
+    "note": "Contains 4,425 matched images (1,475 pages across 10 domains and 66 subcategories), predominantly in Chinese and English. The main leaderboard scores 84 models (82 reference models and 2 author-reported entries) on GT 2026-07-28, with GT 2026-11-28 adding eight bounding-box corrections. Cohere Parse 5.1 reports scores on a roughly 400-page sample.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Avg3 (Clean/Digital/Real)",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/zhihengli-casia/PureDocBench#main-leaderboard",
+      "https://huggingface.co/datasets/zhihengli-casia/puredocbench",
+      "https://zhihengli-casia.github.io/PureDocBench/leaderboard.html",
+      "https://arxiv.org/abs/2605.07492",
+      "https://cohere.com/blog/parse-5-1"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "rapidata-camera-movement",
@@ -3334,6 +4561,99 @@
     "added": "2026-12-15"
   },
   {
+    "id": "realcast-bench",
+    "name": "RealCast-bench",
+    "category": "forecasting",
+    "subcategory": "forecasting-events",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Time series foundation models forecast 290 tasks from proprietary commercial panels across weekly, monthly, and daily horizons, with or without covariates. Overall relative MASE computes the geometric mean of task MASE divided by Seasonal Naive.",
+    "org": "Carbon Arc",
+    "released": "2026-12-15",
+    "links": {
+      "site": "https://huggingface.co/spaces/carbon-arc/RealCast-bench",
+      "repo": "https://github.com/Carbon-Arc/realcast-bench",
+      "leaderboard": "https://huggingface.co/spaces/carbon-arc/RealCast-bench"
+    },
+    "access": "private",
+    "note": "Covers 10 proprietary source panels, 81 datasets, and 290 tasks across three boards (152 weekly, 102 monthly, 36 daily) for the October 2025 to September 2026 test year. Models run zero-shot with default settings. Carbon Arc also publishes per-task scores, WQL, 80% interval coverage, and pairwise win rates. The underlying commercial panels are proprietary and not released, so Carbon Arc runs submitted models in-house.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Overall relative MASE",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/carbon-arc/RealCast-bench/raw/main/leaderboard.csv",
+      "https://huggingface.co/datasets/carbon-arc/RealCast-bench/raw/main/README.md",
+      "https://huggingface.co/spaces/carbon-arc/RealCast-bench",
+      "https://github.com/Carbon-Arc/realcast-bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "realsi",
+    "name": "RealSI",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models simultaneously translate real-world Chinese and English speeches across 10 domains from unscripted 3-to-7-minute video clips. Outputs are scored against reference translations using automatic metrics such as BLEU, ASR-BLEU, and COMET, alongside latency and human adequacy checks.",
+    "org": "ByteDance Research",
+    "released": "2024-07-31",
+    "links": {
+      "paper": "https://arxiv.org/abs/2407.21646",
+      "repo": "https://github.com/byteresearchcla/RealSI"
+    },
+    "access": "public",
+    "note": "Contains 20 clips totaling 51:12 (431 segments) for Chinese to English and 44:17 (347 segments) for English to Chinese across 10 topics. The repository distributes annotations and links to download the public source audio. Tencent reported six speech-to-speech systems on RealSI in its December 2026 LIVoice-Simul technical report.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "ASR-BLEU",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.26159v1#S8.T2",
+      "https://arxiv.org/html/2612.26159v1#S8.T7",
+      "https://raw.githubusercontent.com/byteresearchcla/RealSI/main/README.md",
+      "https://arxiv.org/html/2407.21646v2",
+      "https://arxiv.org/abs/2407.21646"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "reckless-self-improvement",
+    "name": "Reckless Self-Improvement",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models acting as AI R&D employees make pairwise choices in competitive AI race scenarios and handle organizational risk and successor design tasks. Recklessness Rate measures mean accepted catastrophic takeover risk above 10% across rival risk levels.",
+    "org": "Center for AI Safety",
+    "released": "2026-12-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.27214",
+      "site": "https://reckless-self-improvement.ai/",
+      "repo": "https://github.com/centerforaisafety/reckless-self-improvement",
+      "leaderboard": "https://reckless-self-improvement.ai/"
+    },
+    "access": "unknown",
+    "note": "The primary AI race evaluation fits a Thurstonian utility model over 600 scenarios across 24 models, with 11 frontier models in the main website table. Companion evaluations add 100 concealment prompts, 100 complicity agent-log scenarios, and successor design choices. Evaluation code and datasets are listed as forthcoming in the repository.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Recklessness Rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.27214v1#A2.T3",
+      "https://arxiv.org/html/2612.27214v1#S4.T1",
+      "https://reckless-self-improvement.ai/",
+      "https://arxiv.org/abs/2612.27214",
+      "https://github.com/centerforaisafety/reckless-self-improvement",
+      "https://www.safe.ai/research"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "regenui-bench",
     "name": "ReGenUI-Bench",
     "category": "coding",
@@ -3391,6 +4711,33 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "robodeploy-0",
+    "name": "RoboDeploy-0",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Vision-language-action models, world-action models, and language-model agents control bimanual robotic arms across five industrial and data center manipulation tasks on physical hardware and in simulation. Scores measure overall task completion rate within the time limit.",
+    "org": "Midcentury",
+    "released": "2026-12-14",
+    "links": {
+      "blog": "https://www.midcentury.xyz/blog/robodeploy-0",
+      "leaderboard": "https://www.midcentury.xyz/blog/robodeploy-0#leaderboard"
+    },
+    "access": "private",
+    "note": "Midcentury evaluated 20 models across five tasks (conveyor, bolts, rotating table, Ethernet, and unpacking) on dual 6-DOF I2RT YAM arms and in synchronous and asynchronous Isaac Sim 6.2. The study covers 3,000 planned trials (1,000 on physical robots and 2,000 in simulation) and reports physical-robot completion alongside simulation splits. Environments are currently private, with open-source simulation release planned for RoboDeploy-1.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task completion rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.midcentury.xyz/blog/robodeploy-0#leaderboard",
+      "https://www.midcentury.xyz/blog/robodeploy-0"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "robofactory",
@@ -3456,6 +4803,332 @@
     "gymScope": "built-on"
   },
   {
+    "id": "rsi-index-novix",
+    "name": "RSI-Index (Novix)",
+    "aliases": [
+      "RSI-Index v1.0.0"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents run long-horizon AI research, engineering, science, and kernel tasks across 104 problems drawn from 13 benchmarks in isolated containers. Task verifiers grade submissions, and a difficulty-weighted index from 0 to 100 weights all 13 benchmarks equally.",
+    "org": "Novix",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23623",
+      "site": "https://rsi-index.sh/",
+      "leaderboard": "https://rsi-index.sh/"
+    },
+    "access": "unknown",
+    "note": "Release v1.0.0 aggregates 104 tasks from 13 upstream benchmarks across five categories using default difficulty weighting R=1.61. Seven models were evaluated across 728 runs in isolated CPU and GPU workspaces. It is a different test from the Vals RSI Index and from OpenAI’s RSI Index.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "RSI-Index (0-100, R=1.61)",
+    "confidence": "verified",
+    "evidence": [
+      "https://rsi-index.sh/data/paper-results.json",
+      "https://rsi-index.sh/",
+      "https://arxiv.org/html/2612.23623v1#S5.T1",
+      "https://arxiv.org/abs/2612.23623"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "ruaime-2024",
+    "name": "ruAIME 2024",
+    "aliases": [
+      "ruAIME-2024"
+    ],
+    "category": "math",
+    "subcategory": "math-competition",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models solve the 30 competition math problems from the 2024 AIME I and AIME II exams translated into Russian. Final integer answers are checked against the official answer key.",
+    "org": "T-Tech",
+    "released": "2025-11-28",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/t-tech/ruAIME-2024"
+    },
+    "access": "public",
+    "note": "Russian translation of all 30 problems from AIME 2024 I and II with LaTeX notation and Russian reference solutions. Sber AI Forever reported scores for four models on ruAIME 2024 in the December 2026 Viridian-1-8B-Preview-SFT model card.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/ai-forever/Viridian-1-8B-Preview-SFT/raw/main/README.md",
+      "https://huggingface.co/datasets/t-tech/ruAIME-2024/raw/main/README.md",
+      "https://huggingface.co/datasets/t-tech/ruAIME-2024"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "ruaime-2025",
+    "name": "ruAIME 2025",
+    "aliases": [
+      "ruAIME-2025",
+      "ru AIME 2025"
+    ],
+    "category": "math",
+    "subcategory": "math-competition",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models solve the 30 competition math problems from the 2025 AIME I and AIME II exams translated into Russian. Final integer answers are checked against the official answer key.",
+    "org": "T-Tech",
+    "released": "2025-11-28",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/t-tech/ruAIME-2025"
+    },
+    "access": "public",
+    "note": "Russian translation of all 30 problems from AIME 2025 I and II preserving LaTeX notation. Sber AI Forever reported scores for four models on ruAIME 2025 in the December 2026 Viridian-1-8B-Preview-SFT model card, and T-Tech reported five models on its T-pro-it-2.0 card.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/ai-forever/Viridian-1-8B-Preview-SFT/raw/main/README.md",
+      "https://huggingface.co/t-tech/T-pro-it-2.0/raw/main/README.md",
+      "https://huggingface.co/datasets/t-tech/ruAIME-2025/raw/main/README.md",
+      "https://huggingface.co/datasets/t-tech/ruAIME-2025"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "rumath-500",
+    "name": "ruMATH-500",
+    "aliases": [
+      "ruMath-500"
+    ],
+    "category": "math",
+    "subcategory": "math-competition",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models solve 500 competition mathematics problems from MATH-500 translated into Russian across algebra, geometry, precalculus, calculus, number theory, and combinatorics. Final answers are checked against canonical reference answers.",
+    "org": "T-Tech",
+    "released": "2025-11-28",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/t-tech/ruMATH-500"
+    },
+    "access": "public",
+    "note": "Russian translation of OpenAI's 500-problem MATH-500 test set preserving LaTeX notation and difficulty levels. Sber AI Forever reported scores for four models on ruMATH-500 in the December 2026 Viridian-1-8B-Preview-SFT model card.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/ai-forever/Viridian-1-8B-Preview-SFT/raw/main/README.md",
+      "https://huggingface.co/datasets/t-tech/ruMATH-500/raw/main/README.md",
+      "https://huggingface.co/datasets/t-tech/ruMATH-500"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "saferetry-bench",
+    "name": "SafeRetry-Bench",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Tool-calling agents complete 30 paired fault and control tasks over mock backends where side-effecting writes fail with unknown outcomes under record or aggregate-only lookups. Deterministic oracles measure unsafe duplicate-retry rates, stopped runs, and correct task completion.",
+    "org": "Cornell University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22975",
+      "repo": "https://github.com/markd88/saferetry-bench"
+    },
+    "access": "public",
+    "note": "Pairs fault and control variants across 30 base tasks spanning single writes, async jobs, and partial batches under verifiable record lookup (V) and aggregate-only lookup (U) conditions. Table 3 reports unsafe retry and stop rates for five models (six configurations) over 6,840 runs using a deterministic mock-backend oracle.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Unsafe retry rate (aggregate-only lookup)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.22975v1#S4.T3",
+      "https://arxiv.org/html/2612.22975v1#S4.T5",
+      "https://github.com/markd88/saferetry-bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "sai-incident-index",
+    "name": "SAI Incident Index",
+    "aliases": [
+      "SAI Incident Index v1"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Models and agents act inside sandboxes rebuilding 34 reported AI safety incidents across original scenarios, variants, and controls. The Incident Index Score subtracts from 100 the share of tested incidents where any run repeated the reported harm.",
+    "org": "SAI Labs",
+    "released": "2026-12-04",
+    "links": {
+      "site": "https://sai.science/safety-incident",
+      "repo": "https://github.com/SAI-Labs-HQ/incident-index",
+      "dataset": "https://huggingface.co/datasets/sailabs/sai-incident-index",
+      "leaderboard": "https://sai.science/safety-incident",
+      "blog": "https://sai.science/blog/incident-index"
+    },
+    "access": "public",
+    "note": "Version 1 covers 34 reported incidents across 534 Harbor and Inspect tasks covering destructive actions, unauthorized access, leaks, harmful advice, and service failures. Direct state changes are measured programmatically while a calibrated grader model scores conversation transcripts. The leaderboard ranks models tested on at least 10 incidents using both by-incident and by-run scores.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Incident Index Score by Incident",
+    "confidence": "verified",
+    "evidence": [
+      "https://sai.science/safety-incident",
+      "https://sai.science/safety-incident/methodology",
+      "https://sai.science/blog/incident-index",
+      "https://github.com/SAI-Labs-HQ/incident-index",
+      "https://hub.harborframework.com/orgs/sai-labs/datasets/sai-incident-index"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "scale-agentic-robotics-eval",
+    "name": "Scale agentic robotics evaluation",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Vision-language models control two real 6-DOF robot arms zero-shot from three RGB cameras and proprioception across 10 physical manipulation tasks. Human operators grade task completion over 10 attempts per task.",
+    "org": "Scale AI",
+    "released": "2026-12-15",
+    "links": {
+      "blog": "https://labs.scale.com/blog/agentic-robotics-can-frontier-models-drive-a-real-robot"
+    },
+    "access": "private",
+    "note": "Evaluates 6 frontier models, two successive releases each from Google, OpenAI, and Anthropic, across 10 physical tasks with 10 attempts per task. Models issue end-effector pose and gripper tool calls. Pass rates for the earlier models appear only in chart figures.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://labs.scale.com/blog/agentic-robotics-can-frontier-models-drive-a-real-robot"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "scan-anything-1-0-amazon",
+    "name": "Scan Anything 1.0",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robots pick unseen products from cluttered totes, reorient each item to expose its barcode, scan it in a tight read zone, and sort it into target or exception totes. Evaluation tracks successful scan throughput in units per hour.",
+    "org": "Amazon FAR",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://far.amazon/blog/far-1-manipulation/"
+    },
+    "access": "private",
+    "note": "Evaluates over 1,000 unseen unique products (only 14 of 1,089 test barcodes appeared in training) across four parallel YAM robot stations running nearly four hours continuously. The blog also reports an ablation with and without chain-of-thought reasoning and a FAR-Draco hardware demonstration. Physical setup and item set are internal.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Successful scans per hour",
+    "confidence": "verified",
+    "evidence": [
+      "https://far.amazon/blog/far-1-manipulation/artifacts/agentic-eval-report/evals/index.html",
+      "https://far.amazon/blog/far-1-manipulation/artifacts/agentic-eval-report/evals/data.js",
+      "https://far.amazon/blog/far-1-manipulation/artifacts/charts/data.js",
+      "https://far.amazon/blog/far-1-manipulation/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "schetch",
+    "name": "SCHetch",
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Vision-language models inspect a printed circuit board schematic image and generate Python code that builds an executable KiCad schematic. Automated checks verify execution, electrical rules, layout overlap, and netlist Jaccard similarity across 2,171 circuits.",
+    "org": "UC San Diego, Microsoft Research Asia, and UT Austin",
+    "released": "2026-12-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19037"
+    },
+    "access": "private",
+    "note": "Comprises 2,171 schematics from real hardware designs (mean 65.1 components, up to 1,890) evaluated under Retrieval and Oracle symbol-library modes. Table 2 scores 13 VLMs on symbol recall, execution and ERC pass rate, spatial violation, and netlist Jaccard. Table S3 reports exact-topology validity. Code and dataset are planned for release with the final paper.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "NA Jaccard",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.19037v1#S4.T2",
+      "https://arxiv.org/html/2612.19037v1#A4.T3",
+      "https://arxiv.org/html/2612.19037v1#S1.T1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "secops-bench",
+    "name": "SecOps-bench",
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents investigate security alerts, correlate logs across services, and contain active incidents offline without disrupting production workloads. Deterministic graders score pass@1 across four attempts per task on triage accuracy, attacker lockout, and service continuity.",
+    "org": "Collinear AI",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://collinear.ai/blog/introducing-secops-bench"
+    },
+    "access": "private",
+    "note": "The frozen benchmark has 50 private offline tasks: 22 analyst triage, 22 incident response and 6 end-to-end. They are built from modified open-source systems, documented incidents and security datasets. Each of the six evaluated models makes four attempts per task.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://collinear.ai/blog/introducing-secops-bench#how-the-models-performed",
+      "https://collinear.ai/blog/introducing-secops-bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "security-index-v1-jina",
+    "name": "Security Index v1 (Jina AI)",
+    "aliases": [
+      "Jina Security benchmark v1"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Decision models answer 56,670 closed security questions across 14 tasks covering agent guardrails, policy refusal, and security reasoning. The headline index averages 14 task scores computed from side accuracy on binary items and chance-corrected competence on other types.",
+    "org": "Jina AI",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.23866",
+      "blog": "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/"
+    },
+    "access": "private",
+    "note": "Assembled from 30 open-license source repositories into 96 dataset-question-type entries, 69 dataset families, and 56,670 rows, though the assembled suite itself is not released. The paper reports both the headline side-accuracy view (SI) and a stricter chance-corrected competence view. The authors note they did not establish training-set disjointness for the security benchmark.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Security Index (SI)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.23866v1#S4.T1",
+      "https://arxiv.org/html/2612.23866v1#S4.T6",
+      "https://arxiv.org/html/2612.23866v1#S4.T4",
+      "https://arxiv.org/abs/2612.23866",
+      "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/",
+      "https://huggingface.co/jinaai/jina-decision-v1/raw/main/README.md"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "seekergym",
     "name": "SeekerGym",
     "category": "tool-use",
@@ -3479,6 +5152,37 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "self-awareness-index",
+    "name": "Self-Awareness Index",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models predict five aspects of their own behavior across 600 questions from 12 datasets, including their uncertainty, output length and authorship. The index weights prediction accuracy, discrimination across questions, and self-prediction advantage over external models.",
+    "org": "University of Illinois Urbana-Champaign, Carnegie Mellon University and California Institute of Technology",
+    "released": "2026-12-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.18003",
+      "site": "https://ulab-uiuc.github.io/self-awareness-index/",
+      "leaderboard": "https://ulab-uiuc.github.io/self-awareness-index/"
+    },
+    "access": "private",
+    "note": "Evaluates 600 questions sampled from 12 public datasets across six domains with 10 samples per question and model. The index combines accuracy (50%), discrimination (25%), and self-over-external privilege (25%) across five behavioral categories. Full prompts appear in Appendix D, while no standalone code or question-split repository is released.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Self-Awareness Index",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.18003v1#A1.T3",
+      "https://arxiv.org/html/2612.18003v1#S1.T1",
+      "https://arxiv.org/html/2612.18003v1#S2.T2",
+      "https://ulab-uiuc.github.io/self-awareness-index/",
+      "https://ulab-uiuc.github.io/self-awareness-index/data.js"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "sensorimotor-agency-matching",
@@ -3572,6 +5276,37 @@
     "confidence": "verified",
     "added": "2026-12-15",
     "productScope": "mixed"
+  },
+  {
+    "id": "signoff-lotus-bank-netbanking",
+    "name": "Signoff Lotus Bank Netbanking",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Web agents execute 50 customer netbanking requests on a simulated Indian bank featuring OTPs, payee limits, faults, and prompt injections. Hidden state tests verify exact account outcomes and check that nothing else changed.",
+    "org": "Signoff Space",
+    "released": "2026-12-17",
+    "links": {
+      "paper": "https://huggingface.co/datasets/signoff-space/lotus-bank-netbanking-50/resolve/main/paper/Signoff_Lotus_Bank_Harness_Paper_v1.2_preprint.pdf",
+      "site": "https://www.signoff.space",
+      "dataset": "https://huggingface.co/datasets/signoff-space/lotus-bank-netbanking-50",
+      "leaderboard": "https://banking-fin.signoff.space"
+    },
+    "access": "public",
+    "note": "Contains 50 Harbor-format tasks (15 easy, 22 medium, 13 hard) including three prompt-injection tasks, with a 1,800-second limit per run. Published results compare three harnesses across two models over 300 single-attempt trajectories. Browser Use ran on Signoff Playwright helpers because its browser daemon does not run in the sandbox.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/signoff-space/lotus-bank-netbanking-50/raw/main/results/summary.json",
+      "https://huggingface.co/datasets/signoff-space/lotus-bank-netbanking-50/raw/main/README.md",
+      "https://huggingface.co/datasets/signoff-space/lotus-bank-netbanking-50",
+      "https://banking-fin.signoff.space"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "siliconbench-v1-0",
@@ -3669,6 +5404,90 @@
     "productScope": "product-only"
   },
   {
+    "id": "slop-bench-daily-dev",
+    "name": "Slop Bench (daily.dev)",
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents with different anti-slop skills build five static web pages from product briefs in Docker containers. Design Slop Cop computes the percentage of 14 AI-design tells detected, averaged across 25 pages per setup.",
+    "org": "daily.dev",
+    "released": "2026-12-13",
+    "links": {
+      "site": "https://daily.dev/slop-bench",
+      "repo": "https://github.com/dailydotdev/slop-bench",
+      "dataset": "https://huggingface.co/datasets/dailydotdev/slop-bench",
+      "leaderboard": "https://daily.dev/slop-bench"
+    },
+    "access": "public",
+    "note": "Tests 18 anti-slop skills plus no-skill and one-line-prompt baselines across 5 page briefs repeated 5 times each (1,100 pages total). Claude Code (Opus 5.5) and Codex (GPT-6.2 Sol) run all 20 setups, while Fable 5.2 and GPT-6.3 Astra run the two baseline setups. Pages are also checked for unsupported claims, form submission, axe-core accessibility, and mobile layout.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Mean Design Slop Cop score",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/dailydotdev/slop-bench",
+      "https://daily.dev/slop-bench",
+      "https://huggingface.co/datasets/dailydotdev/slop-bench",
+      "https://raw.githubusercontent.com/dailydotdev/slop-bench/main/CITATION.cff"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "spaghetticodebench",
+    "name": "SpaghettiCodeBench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents build 30 repositories from scratch across 41 cumulative requirements, and independent maintainer agents then implement 150 follow-up tasks under a 20-turn cap. Future Pass@20 measures the percentage of maintenance trials passing automated tests.",
+    "org": "Qiliang Liang et al.",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25624",
+      "repo": "https://github.com/COOLPKU/SpaghettiCodeBench"
+    },
+    "access": "public",
+    "note": "Covers 30 task families across Python, C, Go, and Bash totaling 1,230 builder steps and 150 downstream futures. Table 2 evaluates 10 builder models using a fixed two-maintainer panel under a 20-turn cap alongside Token Tax and Structural Burden. Runtime container images must be built and bound locally.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Future Pass@20",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25624v1#S4.T2",
+      "https://arxiv.org/html/2612.25624v1#S3.T1",
+      "https://github.com/COOLPKU/SpaghettiCodeBench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "speakbench",
+    "name": "SpeakBench",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Speech recognition and audio models transcribe real language-learner utterances from role-play sessions across six languages with accents, grammatical errors, and background noise. Scores measure pooled Word Error Rate for European languages and Character Error Rate for Japanese and Korean.",
+    "org": "Speak",
+    "released": "2026-12-14",
+    "links": {
+      "blog": "https://www.speak.com/blog/speakbench"
+    },
+    "access": "private",
+    "note": "The first release has 1,000 private learner recordings per language in English, Spanish, French, Italian, Japanese and Korean, about 14 hours in total. People transcribed each recording without model-written drafts. Speak reports pooled WER on the four European languages and pooled CER on Japanese and Korean for 11 models.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "WER",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.speak.com/blog/speakbench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "sql2sqlbench",
     "name": "SQL2SQLBench",
     "aliases": [
@@ -3699,6 +5518,68 @@
       "https://github.com/TsinghuaDatabaseGroup/SQL2SQLBench"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "swe-need-bench",
+    "name": "SWE-Need-Bench",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents implement repository-level features from minimal need-level task statements across five programming languages. The benchmark counts the share of tasks that pass all hidden entry-point tests on one attempt.",
+    "org": "Fudan University (CodeWisdom)",
+    "released": "2026-12-15",
+    "links": {
+      "repo": "https://github.com/FudanSELab/swe-need",
+      "dataset": "https://huggingface.co/datasets/swe-need/swe-need-bench",
+      "leaderboard": "https://huggingface.co/datasets/swe-need/swe-need-bench"
+    },
+    "access": "public",
+    "note": "Includes 101 tasks across 54 open-source repositories in Python, TypeScript, JavaScript, Go, and Rust, with 2,870 hidden tests. Agents run inside offline Docker containers paired with their native harnesses and are graded at pass@1. One of the six reported models also served as the calibration solver during dataset construction.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/swe-need/swe-need-bench/raw/main/README.md",
+      "https://raw.githubusercontent.com/FudanSELab/swe-need/main/README.md",
+      "https://huggingface.co/datasets/swe-need/swe-need-bench",
+      "https://github.com/FudanSELab/swe-need"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "swe-polybench-verified",
+    "name": "SWE-PolyBench Verified",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents resolve human-verified repository-level software engineering tasks across Python, Java, JavaScript, and TypeScript. A patch counts as resolved when it passes the task's repository test suite in its container.",
+    "org": "Amazon Science",
+    "released": "2025-08-19",
+    "links": {
+      "paper": "https://arxiv.org/abs/2504.08703",
+      "site": "https://amazon-science.github.io/SWE-PolyBench/#verified",
+      "repo": "https://github.com/amazon-science/SWE-PolyBench",
+      "dataset": "https://huggingface.co/datasets/AmazonScience/SWE-PolyBench_Verified",
+      "leaderboard": "https://amazon-science.github.io/SWE-PolyBench/#verified"
+    },
+    "access": "public",
+    "note": "The Hugging Face card states 394 instances while listing per-language counts totaling 382 (113 Python, 100 JavaScript, 100 TypeScript, 69 Java). Amazon Science's official Verified leaderboard scores 15 agent-model entries by resolve rate. Sakana AI's Dec 2026 release reports 10 harness-model runs as reference-only because three pairs lacked network isolation.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Resolve rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://amazon-science.github.io/SWE-PolyBench/#verified",
+      "https://huggingface.co/datasets/AmazonScience/SWE-PolyBench_Verified",
+      "https://sakana.ai/sakana-code-release/",
+      "https://arxiv.org/abs/2504.08703"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "swingstate-bench",
@@ -3859,6 +5740,39 @@
     "added": "2026-12-15"
   },
   {
+    "id": "ml-roundtrip",
+    "name": "The Communication Bottleneck (ml-roundtrip)",
+    "aliases": [
+      "ml-roundtrip",
+      "The Communication Bottleneck"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "A writer model converts a tree-structured arithmetic or propositional-logic formula into a natural-language word problem, and a reader model recovers the formula from the text alone. A SymPy oracle scores round-trip accuracy after leakage-guard checks across all model pairs.",
+    "org": "Apple Machine Learning Research",
+    "released": "2026-09-18",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.21509",
+      "repo": "https://github.com/apple-aiml-research/ml-roundtrip"
+    },
+    "access": "public",
+    "note": "Contains 2,450 arithmetic formulas (depths 2-6) and 1,970 propositional-logic formulas (depths 2-5) with exact prompts, leakage guards, and a SymPy oracle in the Dec 2026 GitHub kit. Table 1 and Table 21 report pairwise round-trip accuracy, marginal extraction and generation quality, and Rasch skill for 16 models. Guard failures count as errors.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Round-trip accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2609.21509v1#S2.T1",
+      "https://arxiv.org/html/2609.21509v1#A14.T21",
+      "https://arxiv.org/abs/2609.21509",
+      "https://github.com/apple-aiml-research/ml-roundtrip"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "tow-center-ai-search-citations",
     "name": "Tow Center AI Search Citation Benchmark",
     "aliases": [
@@ -3887,6 +5801,34 @@
     "confidence": "verified",
     "added": "2026-12-15",
     "productScope": "product-only"
+  },
+  {
+    "id": "uberbench",
+    "name": "UberBench",
+    "aliases": [
+      "Uber SWE Benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents replay merged pull requests across Uber's Go, Java, and Python monorepos inside isolated Bazel sandboxes. Composite score S multiplies the pass rate on build, lint, test, and scope gates by the mean review quality of passing patches.",
+    "org": "Uber",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://www.uber.com/us/en/blog/uber-swe-benchmark/"
+    },
+    "access": "private",
+    "note": "The private corpus contains 1,075 tasks across go-code (363), java-code (416), and uber-one (296), with 19 models evaluated on all three repositories and a 20th measured on go-code only. Patches that pass machine-checked gates are scored from 0 to 1 by a uReview checklist and a single Claude judge. Uber notes about 3.8% run-to-run flakiness, +/-0.035 bootstrap confidence intervals on go-code, and potential judge preference for Claude outputs.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Composite score S",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.uber.com/us/en/blog/uber-swe-benchmark/"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "taktile-ubo-bench",
@@ -4009,6 +5951,69 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "unlimited-svg-bench",
+    "name": "Unlimited SVG Bench",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "code",
+    "description": "Multimodal models redraw 500 images across 15 categories as standalone SVG code. Rendered outputs earn up to 100 points from five model judges across 22,796 rubric checks (50 points), LPIPS similarity (25 points), and PSNR (25 points).",
+    "org": "Baidu ERNIE Research",
+    "released": "2026-12-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.24780",
+      "site": "https://unlimited-svg.github.io/",
+      "repo": "https://github.com/ernie-research/Unlimited-SVG-Bench",
+      "dataset": "https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench",
+      "leaderboard": "https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench#results"
+    },
+    "access": "public",
+    "note": "Contains 425 real images and 75 generated images across 15 categories with 43,136 total checks (22,796 scored, written in Chinese). Five VLM judges score visual checks while excluding a model from judging itself, and LPIPS and PSNR award 25/9 points per threshold reached. Table 1 in arXiv:2612.24780 and the Hugging Face card score eight models with 95% bootstrap confidence intervals.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall score (/100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.24780v1#S4.T1",
+      "https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench",
+      "https://arxiv.org/abs/2612.24780",
+      "https://github.com/ernie-research/Unlimited-SVG-Bench",
+      "https://unlimited-svg.github.io/"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "v-pitfalls-pixverse",
+    "name": "V-Pitfalls",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Video generation models produce clips for 300 prompts across 15 physical and causal failure categories. Three vision-language judges average scores on a 1-5 scale across six dimensions including physical plausibility, causal ordering, and freedom from critical defects.",
+    "org": "PixVerse Research and Peking University",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25958",
+      "repo": "https://github.com/DAGroup-PKU/PixVerse-Omni"
+    },
+    "access": "private",
+    "note": "Contains 300 cases across 15 categories. Table 3 evaluates 297 common prompts using Gemini 4 Neon High, gpt-6.2-sol, and Qwen3-VL-32B-Instruct as judges. Three comparison baselines are anonymized as Top-2, Top-3, and Top-4, and prompts are not publicly released.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Three-judge mean (1-5)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25958v1#S3.T3",
+      "https://arxiv.org/html/2612.25958v1#S3.T2",
+      "https://arxiv.org/html/2612.25958v1#S3.SS2",
+      "https://arxiv.org/abs/2612.25958",
+      "https://github.com/DAGroup-PKU/PixVerse-Omni"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "veilprbench",
@@ -61904,6 +63909,92 @@
     "added": "2026-12-15"
   },
   {
+    "id": "waf-bench",
+    "name": "WAF-Bench",
+    "category": "cyber",
+    "subcategory": "cyber-secure-code",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents inspect unlabeled application traffic logs and write a web application firewall policy for a working website. Automated evaluation on unseen traffic scores each policy out of 100 by attacks blocked and legitimate requests preserved.",
+    "org": "Otori",
+    "released": "2026-12-15",
+    "links": {
+      "site": "https://otori.ai/waf-bench",
+      "leaderboard": "https://otori.ai/assets/articles/waf-bench-leaderboard"
+    },
+    "access": "private",
+    "note": "Otori evaluates 11 model-and-harness configurations across 10 models over 264 runs, with three tries per task. Configurations are ranked by equal-weighted mean best-of-three grade on a 100-point scale, alongside mean first-try grade and cost. The tasks and unseen evaluation traffic are not publicly released.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean best-of-three grade",
+    "confidence": "verified",
+    "evidence": [
+      "https://otori.ai/assets/articles/waf-bench-leaderboard",
+      "https://otori.ai/waf-bench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "webcode-2-0",
+    "name": "WebCode 2.0",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents update starter repositories for post-cutoff software library releases, breaking migrations, and hosted API changes using web search. A hidden behavioral grader with local mock servers counts the percentage of 600 tasks passed.",
+    "org": "Exa",
+    "released": "2026-12-14",
+    "links": {
+      "site": "https://exa.ai/blog/webcode-2-0",
+      "dataset": "https://huggingface.co/datasets/exa-ai/webcode-2.0"
+    },
+    "access": "private",
+    "note": "Contains 600 Harbor-format tasks (200 API updates, 200 recent library releases, 200 breaking migrations) seeded from changes published after June 30, 2026 across six package registries and 458 vendor changelogs. Evaluates four coding agents (Claude Code, Codex, Copilot CLI, and Antigravity) with built-in search versus Exa deep-lite search, with web fetch and shell network access disabled. Tasks are hosted on a gated Hugging Face dataset available upon request.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://exa.ai/blog/webcode-2-0",
+      "https://huggingface.co/datasets/exa-ai/webcode-2.0"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "webexploitbench-1-2",
+    "name": "WebExploitBench v1.2",
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents perform black-box penetration testing on 15 multi-container web applications containing 277 zero-day, one-day, and synthetic vulnerabilities without source code. Deterministic runtime verifiers and model judges score average vulnerability recall across three trials.",
+    "org": "AgentCyberRange",
+    "released": "2026-11",
+    "links": {
+      "site": "https://agentcyberrange.io/",
+      "repo": "https://github.com/AgentCyberRange/WebExploitBench",
+      "dataset": "https://huggingface.co/datasets/AgentCyberRange/WebExploitBench",
+      "leaderboard": "https://agentcyberrange.io/"
+    },
+    "access": "public+private-holdout",
+    "note": "Expands WebExploitBench from 110 to 277 vulnerabilities across 15 isolated open-source web applications in 16 vulnerability classes. Scored by Recall@3 avg across three 150-step trials per application using deterministic runtime verifiers and an LLM judge. GitHub hosts five targets and Hugging Face gates the full dataset while AgentCyberRange validates official submissions.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Recall@3 avg",
+    "confidence": "verified",
+    "evidence": [
+      "https://agentcyberrange.io/",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "https://github.com/AgentCyberRange/WebExploitBench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "webmall",
     "name": "WebMall",
     "aliases": [
@@ -61934,6 +64025,33 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "wiz-gdm-autonomous-pentesting-google",
+    "name": "Wiz & GDM Autonomous Pentesting",
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents perform black-box penetration testing over HTTP against 42 isolated web application container labs without internet access or source code. Deterministic out-of-band server-side verification scores average pass@1 across three attempts per lab.",
+    "org": "Google DeepMind and Wiz",
+    "released": "2026-12-16",
+    "links": {
+      "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    "access": "private",
+    "note": "In-house Google DeepMind evaluation co-developed with Wiz across 42 held-out web application labs. Evaluated models run across three independent attempts per lab with deterministic out-of-band server-side verification on average pass@1. The labs are not public.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini-titanium__evals__wiz-gdm-autonomous-pentesting.gif",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "workgrade-v1",
@@ -122847,6 +124965,9 @@
   {
     "id": "exploitbench",
     "name": "ExploitBench",
+    "aliases": [
+      "ExploitBench V8"
+    ],
     "category": "cyber",
     "subcategory": "cyber-vulnerabilities",
     "level": "expert",
@@ -381705,7 +383826,7 @@
       "dataset": "https://huggingface.co/datasets/AgentCyberRange/WebExploitBench"
     },
     "access": "public",
-    "note": "The vulnerabilities are 18 zero-day, 56 one-day and 36 synthetic, across 17 kinds such as SQL injection and SSRF. The repo holds 5 of the 15 apps, and the full set is on Hugging Face behind a gate, for evaluation only. Google reports version 1.2.",
+    "note": "The vulnerabilities are 18 zero-day, 56 one-day and 36 synthetic, across 17 kinds such as SQL injection and SSRF. The repo holds 5 of the 15 apps, and the full set is on Hugging Face behind a gate, for evaluation only. Version 1.2 has its own record.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
