@@ -40235,6 +40235,36 @@
     "added": "2026-11-01"
   },
   {
+    "id": "autocv-bench",
+    "name": "AutoCV-Bench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents build computer vision pipelines for 46 problems in six domains. The evaluation compares independent agents with expert planners that direct a fixed coding agent.",
+    "org": "Hanoona Rasheed et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29408",
+      "repo": "https://github.com/mbzuai-oryx/autocv-bench",
+      "site": "https://mbzuai-oryx.github.io/autocv-bench/"
+    },
+    "access": "unknown",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://arxiv.org/abs/2612.29408",
+      "https://arxiv.org/html/2612.29408v1",
+      "https://github.com/mbzuai-oryx/autocv-bench/blob/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "note": "Four primary models run through OpenHands independently or direct Claude Code with Claude Sonnet 5.5. Table 1 also reports Claude Code with Sonnet 5.5 alone. The settings have different costs. The repository lists the code and benchmark release as forthcoming.",
+    "released": "2026-12-17",
+    "metric": "Mean normalized score",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "autodcworkflow",
     "name": "AutoDCWorkflow",
     "category": "coding",
@@ -93635,6 +93665,34 @@
     "added": "2026-12-11"
   },
   {
+    "id": "dal-pcqa-plus-plus",
+    "name": "DAL-PCQA++",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models identify and describe distortions in 3,542 point clouds. The evaluation compares predicted categories and quality levels with annotations. A model judge rates descriptions.",
+    "org": "Swarna Chakraborty et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.27810",
+      "repo": "https://github.com/swarna96/DAL-PCQA-PP"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://arxiv.org/abs/2612.27810",
+      "https://arxiv.org/html/2612.27810v1",
+      "https://raw.githubusercontent.com/swarna96/DAL-PCQA-PP/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "note": "The paper reports 46,046 question and answer pairs. Its test split has 7,865 pairs covering 605 point clouds. The repository lists 45,630 pairs and distributes annotations and questions. Researchers obtain point clouds separately from the four source collections. The table uses the paper split.",
+    "released": "2026-12-17",
+    "metric": "Distortion classification and description quality"
+  },
+  {
     "id": "dala",
     "name": "DaLA",
     "aliases": [
@@ -127982,6 +128040,36 @@
       "https://github.com/vectara/FaithJudge",
       "https://aclanthology.org/2025.emnlp-industry.54/"
     ]
+  },
+  {
+    "id": "faithprofile-bench",
+    "name": "FaithProfile-Bench",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Evaluators identify unsupported claims in natural language profiles derived from recommendation histories. Expert labels supply a reference for binary profile judgments.",
+    "org": "Xiao Chen et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28814",
+      "repo": "https://github.com/ShawnChenn/FaithProfileBench",
+      "dataset": "https://huggingface.co/datasets/chrisCCC/FaithProfile"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28814",
+      "https://arxiv.org/html/2612.28814v1",
+      "https://raw.githubusercontent.com/ShawnChenn/FaithProfileBench/main/README.md",
+      "https://huggingface.co/datasets/chrisCCC/FaithProfile/raw/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "note": "The public v1.0 release contains 1,021 profiles from 386 histories across three review datasets. Ten models generated the profiles. Table 4 evaluates detection methods separately. Three judge protocols use GPT-4o at temperature zero.",
+    "released": "2026-12-17",
+    "metric": "Balanced accuracy and macro F1"
   },
   {
     "id": "fake-alignment",
@@ -243411,6 +243499,36 @@
     ]
   },
   {
+    "id": "multivariate-scoringbench",
+    "name": "Multivariate ScoringBench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict joint distributions for several numeric targets. The authors screen datasets for dependence and evaluate forecasts with multivariate scoring rules and calibration tests.",
+    "org": "Jonas Landsgesell et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28489",
+      "repo": "https://github.com/jonaslandsgesell/ScoringBench",
+      "dataset": "https://github.com/jonaslandsgesell/multitarget_datasets"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "likely",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28489",
+      "https://arxiv.org/html/2612.28489v1",
+      "https://raw.githubusercontent.com/jonaslandsgesell/multitarget_datasets/main/README.md",
+      "https://raw.githubusercontent.com/jonaslandsgesell/ScoringBench/master/README.md"
+    ],
+    "added": "2026-12-18",
+    "note": "The authors screened 102 datasets and retained 47 across nine domains. Table 6 compares 11 configurations of five model backbones using two targets per dataset. Calibration errors, Energy Scores and Variogram Scores measure different outcomes.",
+    "released": "2026-12-16",
+    "metric": "Calibration error"
+  },
+  {
     "id": "multivationbench",
     "name": "MulTivationBench",
     "category": "multimodal-vision",
@@ -349545,6 +349663,36 @@
       "https://tetrisbench.com/api/benchmark-stats"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "texagentbench",
+    "name": "TexAgentBench",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents revise LaTeX projects and verify the resulting files. The 750 cases test whether the project runs, linked files agree, the requested change arrives and previous work survives.",
+    "org": "Ruohan Xu et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28517",
+      "repo": "https://github.com/xrh917/Texagent-aaai"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28517",
+      "https://arxiv.org/html/2612.28517v1",
+      "https://arxiv.org/html/2612.28517v1/test750-completion.svg",
+      "https://github.com/xrh917/Texagent-aaai/blob/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "note": "The repository publishes all 750 task prompts. Six examples include source snapshots and evaluation configurations. Completion combines deterministic checks with some model judgments. The main result averages three configurations. The separate Codex and DeepSeek-V4-Pro comparison weights all six task families equally.",
+    "released": "2026-12-17",
+    "metric": "Completion",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "texfix-bench",
