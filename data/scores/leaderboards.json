@@ -689931,6 +689931,108 @@
         }
       }
     },
+    "robots-last-exam": {
+      "url": "https://robots-last-exam.com/leaderboard/",
+      "feed": "https://robots-last-exam.com/leaderboard/long-horizon.json",
+      "terms": "The authors publish three public JSON files alongside the Robots’ Last Exam leaderboard.",
+      "headline": "The board ranks models by agent-mode success on 16 complete workflows in eight workplaces. The authors report independent subtasks and embodied workflows separately.",
+      "retrieved": "2026-12-18",
+      "rows": 9,
+      "unmatched": [],
+      "chart": {
+        "title": "Subtask success vs cost",
+        "x": {
+          "key": "subtaskCost",
+          "label": "Estimated mean cost per subtask",
+          "unit": "$",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "subtaskSuccess",
+          "label": "Subtask success",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Both axes use independent subtasks in agent mode."
+      },
+      "parts": {
+        "subtaskSuccess": {
+          "name": "Independent subtasks",
+          "unit": "%",
+          "better": "higher",
+          "note": "Each stage starts on its own in agent mode."
+        }
+      },
+      "stats": {
+        "cost": {
+          "name": "Estimated cost per workflow",
+          "unit": "usd",
+          "better": "lower",
+          "note": "The authors estimate costs from API prices. Gemini 4 Carbon uses a list-price estimate from recorded SDK tokens."
+        },
+        "workflowTokens": {
+          "name": "Tokens per workflow",
+          "unit": "millions"
+        },
+        "workflowMinutes": {
+          "name": "Wall time per workflow",
+          "unit": "minutes",
+          "better": "lower",
+          "note": "Gemini 4 Carbon combines six terminal reports and two last observed clocks."
+        },
+        "workflowSimMinutes": {
+          "name": "Simulation time per workflow",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "workflowCount": {
+          "name": "Complete workflows attempted",
+          "unit": "count"
+        },
+        "costReports": {
+          "name": "Workflows reporting cost",
+          "unit": "count",
+          "note": "Counts reflect reporting coverage. The board can publish an estimate even with no reports."
+        },
+        "tokenReports": {
+          "name": "Workflows reporting tokens",
+          "unit": "count"
+        },
+        "wallReports": {
+          "name": "Workflows reporting wall time",
+          "unit": "count"
+        },
+        "simReports": {
+          "name": "Workflows reporting simulation time",
+          "unit": "count"
+        },
+        "recordedSdkTokens": {
+          "name": "Recorded SDK tokens",
+          "unit": "tokens",
+          "note": "The recorded total for Gemini 4 Carbon covers eight runs."
+        },
+        "subtaskCost": {
+          "name": "Estimated cost per subtask",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "subtaskTokens": {
+          "name": "Tokens per subtask",
+          "unit": "millions"
+        },
+        "subtaskMinutes": {
+          "name": "Wall time per subtask",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "subtaskSimMinutes": {
+          "name": "Simulation time per subtask",
+          "unit": "minutes",
+          "better": "lower"
+        }
+      }
+    },
     "robots-txt-benchmark": {
       "url": "https://www.kaggle.com/benchmarks/oldjard/robots-txt-benchmark-can-llms-read-and-write-robo",
       "feed": "https://www.kaggle.com/api/v1/benchmarks/oldjard/robots-txt-benchmark-can-llms-read-and-write-robo/leaderboard",
