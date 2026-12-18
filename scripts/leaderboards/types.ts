@@ -59,6 +59,8 @@ export interface LeaderboardRow {
   cost?: number;
   /** Keep a live board's published score precision when rounding can collapse nearby values. */
   preserveScorePrecision?: true;
+  /** Store unscaled source numbers without rounding the score, interval or metrics. */
+  preserveSourceNumbers?: true;
   /** Keep the digits the source publishes for this cost, including cents on three-digit totals. */
   preserveCostPrecision?: true;
   /** Average output tokens for one task, when the board reports it. */

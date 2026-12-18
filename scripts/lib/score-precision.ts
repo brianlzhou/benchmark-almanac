@@ -4,7 +4,7 @@ import type { LeaderboardRow } from '../leaderboards/types.ts';
  * decimal place. Remove floating-point noise from scaling a fraction to percent.
  * Live feeds keep the established rounding for frequently changing estimates. */
 export function scoreValues(row: LeaderboardRow, fixed: boolean, exactMetrics: readonly string[] = []) {
-  const score = fixed || row.preserveScorePrecision
+  const score = row.preserveSourceNumbers ? row.score : fixed || row.preserveScorePrecision
     ? Number(row.score.toPrecision(15))
     : Math.abs(row.score) < 10
       ? Math.round(row.score * 1e4) / 1e4
@@ -12,8 +12,15 @@ export function scoreValues(row: LeaderboardRow, fixed: boolean, exactMetrics: r
   const metrics = Object.fromEntries(
     Object.entries(row.metrics ?? {})
       .filter(([, value]) => Number.isFinite(value))
-      .map(([key, value]) => [key, Number(value.toPrecision(fixed || exactMetrics.includes(key) ? 15 : 5))]),
+      .map(([key, value]) => [key, row.preserveSourceNumbers ? value
+        : Number(value.toPrecision(fixed || exactMetrics.includes(key) ? 15 : 5))]),
   );
   const cost = typeof row.cost === 'number' && row.cost > 0 ? Number(row.cost.toPrecision(fixed || row.preserveCostPrecision ? 15 : 4)) : null;
   return { score, metrics, cost };
+}
+
+/** The interval and the score used to check its bounds must share a precision. */
+export function intervalValue(value: unknown, fixed: boolean, preserveSourceNumbers?: boolean): number | undefined {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return undefined;
+  return preserveSourceNumbers ? value : Number(value.toPrecision(fixed ? 15 : 5));
 }

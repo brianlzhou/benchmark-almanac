@@ -4852,6 +4852,36 @@
     "added": "2026-12-15"
   },
   {
+    "id": "rapidata-output-diversity",
+    "name": "Rapidata Output Diversity (Mode Collapse)",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Image generators receive 299 prompts. People compare two grids of images made from the same prompt and choose the grid with more variety.",
+    "org": "Rapidata",
+    "released": "2026-10-29",
+    "links": {
+      "site": "https://www.benchmark.ai/output-diversity",
+      "leaderboard": "https://www.benchmark.ai/output-diversity",
+      "paper": "https://www.benchmark.ai/output-diversity/methodology"
+    },
+    "access": "public",
+    "note": "Rapidata generated the prompts with a language model and checked them by hand. The December snapshot ranks 29 models. Rapidata has no downloadable dataset for this release.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Human preference rating",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/output-diversity",
+      "https://www.benchmark.ai/output-diversity/methodology",
+      "https://www.benchmark.ai/benchmarks"
+    ],
+    "added": "2026-12-18",
+    "version": "1"
+  },
+  {
     "id": "rapidata-relative-camera-movement",
     "name": "Rapidata Relative Camera Movement",
     "aliases": [
@@ -4884,6 +4914,38 @@
       "https://huggingface.co/datasets/Rapidata/image-to-video-relative-camera-movement-human-feedback-benchmark"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-robot-manipulation",
+    "name": "Rapidata World Model Robot Manipulation",
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Models receive a robot camera image and an instruction for each of 126 DreamGen Bench tasks. People compare pairs of videos for task completion and physical plausibility.",
+    "org": "Rapidata",
+    "released": "2026-11-11",
+    "links": {
+      "site": "https://www.benchmark.ai/dreamgen",
+      "leaderboard": "https://www.benchmark.ai/dreamgen",
+      "paper": "https://www.benchmark.ai/dreamgen/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/image-to-video-robot-manipulation-human-feedback-benchmark"
+    },
+    "access": "public+private-holdout",
+    "note": "Rapidata uses human comparisons on 126 public GR1 inputs. The original DreamGen Bench uses model judges. Rapidata also checked 23 models on 33 unpublished inputs. The table covers the public inputs.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Human preference rating",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/dreamgen",
+      "https://www.benchmark.ai/dreamgen/methodology",
+      "https://www.benchmark.ai/benchmarks",
+      "https://huggingface.co/datasets/Rapidata/image-to-video-robot-manipulation-human-feedback-benchmark"
+    ],
+    "added": "2026-12-18",
+    "version": "1"
   },
   {
     "id": "rapidata-svg",
@@ -4988,6 +5050,70 @@
       "https://huggingface.co/datasets/Rapidata/text-to-image-human-feedback-benchmark"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "rapidata-world-model-physics-v1",
+    "name": "Rapidata World Model Physics v1",
+    "category": "world-models",
+    "subcategory": "world-physics",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Video models predict what happens next in 65 Physics-IQ scenarios. Viewers compare clips with and without the original recording. Each scenario uses one camera angle.",
+    "org": "Rapidata",
+    "released": "2026-09-30",
+    "links": {
+      "site": "https://www.benchmark.ai/world-model-physics",
+      "leaderboard": "https://www.benchmark.ai/world-model-physics",
+      "paper": "https://www.benchmark.ai/world-model-physics/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/physics"
+    },
+    "access": "public",
+    "note": "Rapidata archived this round on November 3, 2026. The snapshot shows the 31-model ranking that excludes reference footage. Some systems produced fewer than 260 clips.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Human preference rating",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/world-model-physics",
+      "https://www.benchmark.ai/world-model-physics/methodology",
+      "https://www.benchmark.ai/benchmarks",
+      "https://huggingface.co/datasets/Rapidata/physics"
+    ],
+    "added": "2026-12-18",
+    "version": "1"
+  },
+  {
+    "id": "rapidata-world-model-physics-v2",
+    "name": "Rapidata World Model Physics v2",
+    "category": "world-models",
+    "subcategory": "world-physics",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Video models continue 198 recordings from 66 Physics-IQ scenarios. Viewers compare pairs of clips for realism and for agreement with the original event. Each judgment has equal weight.",
+    "org": "Rapidata",
+    "released": "2026-11-03",
+    "links": {
+      "site": "https://www.benchmark.ai/world-model-physics-v2",
+      "leaderboard": "https://www.benchmark.ai/world-model-physics-v2",
+      "paper": "https://www.benchmark.ai/world-model-physics-v2/methodology",
+      "dataset": "https://huggingface.co/datasets/Rapidata/world-models-physics-generation-human-feedback-benchmark"
+    },
+    "access": "public",
+    "note": "Rapidata used Physics-IQ Verified prompts and three camera angles. Its December snapshot ranks 33 models. Some models generated fewer clips than others.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Human preference rating",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/world-model-physics-v2",
+      "https://www.benchmark.ai/world-model-physics-v2/methodology",
+      "https://www.benchmark.ai/benchmarks",
+      "https://huggingface.co/datasets/Rapidata/world-models-physics-generation-human-feedback-benchmark"
+    ],
+    "added": "2026-12-18",
+    "version": "2"
   },
   {
     "id": "rapidata-world-models-realism",
@@ -290827,6 +290953,36 @@
       "https://app.primeintellect.ai/dashboard/environments/akashdeepjassal/range-repair-agent/evals"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "rapidata-llm-to-minecraft",
+    "name": "Rapidata LLM to Minecraft",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Language models write code to build structures from 100 prompts. They get one attempt and cannot see their work. People compare videos of the interiors and exteriors.",
+    "org": "Rapidata",
+    "released": "2026-11-16",
+    "links": {
+      "site": "https://www.benchmark.ai/llm-to-minecraft",
+      "leaderboard": "https://www.benchmark.ai/llm-to-minecraft",
+      "paper": "https://www.benchmark.ai/llm-to-minecraft/methodology"
+    },
+    "access": "public",
+    "note": "Rapidata compared appearance, coherence, interiors and adherence to the request. The authors used Claude to draft prompts and also ranked Claude models. The publisher provides no downloadable dataset.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Human preference rating",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.benchmark.ai/llm-to-minecraft",
+      "https://www.benchmark.ai/llm-to-minecraft/methodology",
+      "https://www.benchmark.ai/benchmarks"
+    ],
+    "added": "2026-12-18",
+    "version": "1"
   },
   {
     "id": "rapidata-multi-step-image-edit",
