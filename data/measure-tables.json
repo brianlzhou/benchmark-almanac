@@ -1556400,6 +1556400,114 @@
       "note": "The authors test strings under both protocols. Section 4 identifies GPT-3.5 as GPT-3.5-turbo."
     }
   ],
+  "firmmem-bench": [
+    {
+      "key": "previous-prices",
+      "title": "FirmMem-Bench before the price revision",
+      "source": "https://endex.ai/research/firmmem-bench",
+      "locator": "Endex Results, five entries whose cost or frontier status changed. The Almanac recorded the earlier table on December 16.",
+      "retrieved": "2026-12-16",
+      "condition": "Endex used one agent loop at default reasoning effort. F1 averages the individual runs. Cost covers one user and excludes grading.",
+      "note": "The Almanac recorded these values on December 16 before Endex revised the table. The revision uses December 16 prices. The earlier table did not identify the DeepSeek checkpoint.",
+      "columns": [
+        {
+          "name": "F1",
+          "definition": "Mean F1 across runs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Precision",
+          "definition": "Share of sampled claims that match the conversations.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Recall",
+          "definition": "Share of reference facts the model retrieved.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per user",
+          "definition": "US dollars per user before grading.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "On frontier",
+          "definition": "One identifies a model that Endex marked on its price and performance frontier. Zero identifies all others.",
+          "unit": "indicator",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "default",
+          "values": [
+            86.8,
+            97.8,
+            78.3,
+            8.46,
+            1
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "setting": "default, Bedrock list price estimate",
+          "values": [
+            78.6,
+            97.8,
+            65.9,
+            1.03,
+            1
+          ]
+        },
+        {
+          "label": "Mistral Large 4 (snapshot unspecified)",
+          "setting": "default",
+          "values": [
+            76.5,
+            93.3,
+            64.9,
+            0.93,
+            1
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash (snapshot unspecified)",
+          "setting": "default",
+          "values": [
+            72.7,
+            91.1,
+            61.7,
+            0.58,
+            1
+          ]
+        },
+        {
+          "label": "Muse Ember 1.0",
+          "model": "muse-ember",
+          "setting": "default",
+          "values": [
+            71.6,
+            95.6,
+            57.4,
+            0.09,
+            1
+          ]
+        }
+      ]
+    }
+  ],
   "fiubench": [
     {
       "key": "averages",
