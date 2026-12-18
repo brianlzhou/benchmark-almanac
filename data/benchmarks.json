@@ -341363,7 +341363,7 @@
       "leaderboard": "https://swe-rebench.com/leaderboard"
     },
     "access": "public",
-    "note": "Scores depend on the monthly task window, so results from different months are not directly comparable. Published at NeurIPS 2025 (Datasets & Benchmarks).",
+    "note": "The May–June 2026 window covers 111 issues in five programming languages. The December release uses 100 different issues. The original benchmark appeared at NeurIPS 2025.",
     "successor": "swe-rebench-v2",
     "unit": "%",
     "better": "higher",
@@ -341374,10 +341374,57 @@
       "https://hub.harborframework.com/datasets/swe-rebench/swe-rebench-leaderboard",
       "https://arxiv.org/abs/2602.23866",
       "https://arxiv.org/html/2602.23866v2",
-      "https://neurips.cc/virtual/2025/poster/121472"
+      "https://neurips.cc/virtual/2025/poster/121472",
+      "https://swe-rebench.com/leaderboard"
     ],
     "envId": "r2e-gym",
-    "gymScope": "paired-training-gym"
+    "gymScope": "paired-training-gym",
+    "measures": [
+      {
+        "id": "january-2026",
+        "name": "January 2026",
+        "kind": "metric",
+        "note": "The January window has 48 Python issues. GLM-5 Table 9 reports this window. The May and June comparison uses 111 different issues."
+      }
+    ],
+    "metric": "Resolved rate, May–June 2026",
+    "changes": [
+      {
+        "date": "2026-12-15",
+        "kind": "questions",
+        "text": "The December release added 100 issues from July through October. The site keeps the May and June results under a separate date range.",
+        "url": "https://swe-rebench.com/leaderboard"
+      }
+    ]
+  },
+  {
+    "id": "swe-rebench-2026-12",
+    "name": "SWE-rebench (December 2026)",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "family": "swe-rebench",
+    "version": "2026-12-15",
+    "description": "Coding agents address 100 GitHub issues from July through October 2026. The evaluation measures the share of issues they resolve across three runs.",
+    "org": "Nebius",
+    "released": "2026-12-15",
+    "links": {
+      "site": "https://swe-rebench.com/",
+      "leaderboard": "https://swe-rebench.com/leaderboard"
+    },
+    "access": "public",
+    "note": "The task set includes 28 Rust, 26 TypeScript, 17 Go, 16 Python and 13 Java issues. The release notes and table disagree about the secondary pass rate.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Resolved rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-rebench.com/leaderboard",
+      "https://swe-rebench.com/"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "swe-rebench-v2",
