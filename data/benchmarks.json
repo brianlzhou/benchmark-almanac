@@ -26397,6 +26397,37 @@
     "added": "2026-11-20"
   },
   {
+    "id": "alibi-bench",
+    "name": "ALiBi-Bench",
+    "category": "audio-video",
+    "subcategory": "video-long",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models use a map and a city video to find every interval that meets a description. The 3,509 questions cover 457 videos and 69 hours of footage.",
+    "org": "Kei Katsumata et al.",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.13455",
+      "site": "https://alibibenchprojectpage.vercel.app/",
+      "leaderboard": "https://alibibenchprojectpage.vercel.app/#results"
+    },
+    "access": "unknown",
+    "note": "Table S3 covers 23 models. The project page lists 15 of them. The human reference covers 200 queries.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.13455",
+      "https://arxiv.org/html/2612.13455v1",
+      "https://alibibenchprojectpage.vercel.app/#results",
+      "https://arxiv.org/html/2612.13455v1#A2.T3",
+      "https://arxiv.org/html/2612.13455v1#S3.SS4.p1.1"
+    ],
+    "added": "2026-12-18",
+    "metric": "Grounding accuracy at 0.5 overlap",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
     "id": "alienbench",
     "name": "AlienBench",
     "category": "writing-creative-taste",
@@ -38400,6 +38431,36 @@
     "added": "2026-12-10",
     "envId": "ale-atari",
     "gymScope": "built-on"
+  },
+  {
+    "id": "ataua",
+    "name": "AτA",
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents book flights for travelers and airlines in a shared market. The benchmark measures how well each side meets its goals when seats are scarce or abundant.",
+    "org": "Dheeraj Vattikonda et al.",
+    "released": "2026-12-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19026",
+      "site": "https://dvattk.github.io/ataua/",
+      "repo": "https://github.com/dvattk/AtauA-bench"
+    },
+    "access": "unknown",
+    "note": "Each supply setting has 100 tasks. The authors also test cooperation among travelers and report separate rewards for each side.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.19026",
+      "https://arxiv.org/html/2612.19026v1",
+      "https://github.com/dvattk/AtauA-bench",
+      "https://dvattk.github.io/ataua/"
+    ],
+    "added": "2026-12-18",
+    "aliases": [
+      "AtauA"
+    ]
   },
   {
     "id": "atbench",
@@ -82680,6 +82741,33 @@
     "added": "2026-11-01"
   },
   {
+    "id": "continual-orchestration-bench",
+    "name": "Continual Orchestration Bench",
+    "category": "tool-use",
+    "subcategory": "tools-apps",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents repeat enterprise workflows under changing policies. The test measures whether agents can reuse earlier work while keeping the final state correct and limiting tool calls.",
+    "org": "University of California, Los Angeles and Amazon Web Services",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.00604"
+    },
+    "access": "unknown",
+    "note": "The authors build 128 episodes from AutomationBench workflows. Each stream uses a fixed order. The retrieval control can select earlier successes by the hidden family and policy.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean reward for each 64-episode stream",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.00604",
+      "https://arxiv.org/html/2612.00604v1"
+    ],
+    "added": "2026-12-18",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "continualskillbench",
     "name": "ContinualSkillBench",
     "category": "long-context",
@@ -124887,6 +124975,40 @@
     "note": "Of the 14 published results in the Almanac, 3 lack a value for “Mix description accuracy”."
   },
   {
+    "id": "eventpilot",
+    "name": "EventPilot",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models use camera frames and event streams to reason about motion and predict driving trajectories. The benchmark spans eight real and simulated driving datasets.",
+    "org": "Dongyue Lu et al.",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.13599",
+      "site": "https://eventpilot-drive.github.io/",
+      "repo": "https://github.com/DylanOrange/EventPilot",
+      "dataset": "https://huggingface.co/datasets/dylanorange/EventPilot",
+      "leaderboard": "https://eventpilot-drive.github.io/#leaderboard"
+    },
+    "access": "public",
+    "note": "The balanced test covers six question families. The authors report imaging conditions and trajectory errors separately. The source datasets have noncommercial research terms.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.13599",
+      "https://arxiv.org/html/2612.13599v1",
+      "https://eventpilot-drive.github.io/#leaderboard",
+      "https://github.com/DylanOrange/EventPilot",
+      "https://huggingface.co/datasets/dylanorange/EventPilot",
+      "https://eventpilot-drive.github.io/#planning"
+    ],
+    "added": "2026-12-18",
+    "metric": "Balanced test accuracy",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
     "id": "evermembench",
     "name": "EverMemBench",
     "category": "long-context",
@@ -161479,6 +161601,40 @@
     "added": "2026-11-19"
   },
   {
+    "id": "hispace",
+    "name": "HiSpace",
+    "aliases": [
+      "HiSpace-Bench",
+      "Humans in Space"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models follow a person’s movements in video and answer spatial questions. The authors compute reference answers from 3D annotations of people and scenes.",
+    "org": "Jiacheng Hua and colleagues",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.00948",
+      "site": "https://hispace-bench.github.io",
+      "repo": "https://github.com/fleurs03/humans-in-space"
+    },
+    "access": "unknown",
+    "note": "The 6,000 questions cover 16 tasks across 11 video datasets. The paper reports detailed results for 14 of 33 configurations. Scores can fall below zero.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Chance-normalized mean over 16 tasks",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.00948",
+      "https://hispace-bench.github.io",
+      "https://arxiv.org/html/2612.00948v1",
+      "https://github.com/fleurs03/humans-in-space"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "hist-llm",
     "name": "HiST-LLM",
     "category": "knowledge-qa",
@@ -175180,6 +175336,35 @@
     ],
     "added": "2026-12-10",
     "metric": "Mean accuracy across four tasks"
+  },
+  {
+    "id": "insite-bench",
+    "name": "InSite-Bench",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents start from a given URL and find evidence inside the designated site. They answer questions that can require images, audio and interactive views.",
+    "org": "HKUST and collaborators",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02456",
+      "dataset": "https://huggingface.co/datasets/John1208/InSite-Bench"
+    },
+    "access": "public",
+    "note": "The authors test 802 questions across 145 websites. They use a fixed 400-task subset to compare four agent harnesses, tools and a multimodal skill.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy including semantic grading",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.02456",
+      "https://huggingface.co/datasets/John1208/InSite-Bench",
+      "https://arxiv.org/html/2612.02456v1"
+    ],
+    "added": "2026-12-18",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "insitu-bench",
@@ -215832,6 +216017,37 @@
     "added": "2026-12-11"
   },
   {
+    "id": "meander-motion",
+    "name": "MEANDER-bench",
+    "aliases": [
+      "MEANDER"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models match video trajectories across environments and camera angles. Other questions require matching movements to text descriptions in either direction.",
+    "org": "Raphi Kang and colleagues",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02737",
+      "site": "https://raphoo.github.io/MEANDER/"
+    },
+    "access": "unknown",
+    "note": "The full test contains 11,998 questions across 11 categories. The authors compare models with motion maps on a smaller, balanced subset.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall accuracy without maps",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.02737",
+      "https://raphoo.github.io/MEANDER/",
+      "https://arxiv.org/html/2612.02737v2"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "measeval",
     "name": "MeasEval",
     "aliases": [
@@ -243902,6 +244118,34 @@
     "added": "2026-11-01"
   },
   {
+    "id": "multichartnet",
+    "name": "MultiChartNet",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models read multi-panel charts, recover tables and summarize numerical evidence. They answer questions across panels and decide when a missing panel prevents an answer.",
+    "org": "MIT-IBM Computing Research Lab and collaborators",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02690",
+      "dataset": "https://huggingface.co/datasets/ibm-granite/ChartNet/viewer/multichart"
+    },
+    "access": "unknown",
+    "note": "The test isolates 854 source tables from training. The paper reports 11 measures for five base models. Joint training uses two seeds per configuration. The public ChartNet files do not identify the held-out test split.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task-specific scores on the held-out test",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.02690",
+      "https://huggingface.co/datasets/ibm-granite/ChartNet/viewer/multichart",
+      "https://arxiv.org/html/2612.02690v1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "multichartqa",
     "name": "MultiChartQA",
     "category": "multimodal-vision",
@@ -254524,6 +254768,34 @@
       "https://arxiv.org/abs/2204.05660"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "numina-hard-guess",
+    "name": "Numina-HARD-guess",
+    "category": "math",
+    "subcategory": "math-competition",
+    "level": "competition",
+    "scoring": "model-judged",
+    "format": "proof",
+    "description": "Models solve 881 olympiad problems selected from NuminaMath-1.5. Judges check the final answer and the reasoning in the solution.",
+    "org": "EPFL",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02543",
+      "repo": "https://github.com/santiagorq2405/numina-hard-guess-benchmark"
+    },
+    "access": "public",
+    "note": "The authors filter questions that allow easy guesses. The final filter also uses the evaluated models’ outputs, so the test selection depends on those models.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Solution accuracy under strict grading",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.02543",
+      "https://github.com/santiagorq2405/numina-hard-guess-benchmark",
+      "https://arxiv.org/html/2612.02543v1"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "nuplan-closed-loop-planning-benchmark",
@@ -274709,6 +274981,34 @@
     "evidence": [
       "https://arxiv.org/abs/2412.08905"
     ]
+  },
+  {
+    "id": "philivebench",
+    "name": "PhiLiveBench",
+    "category": "tool-use",
+    "subcategory": "tools-apps",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents use Earth observation services to retrieve data, perform analyses and explain results. The authors score the answers and the tool sequences separately.",
+    "org": "European Space Agency and collaborators",
+    "released": "2026-12-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.03735",
+      "repo": "https://github.com/Riccardo7-DS/agenticeoecosystem"
+    },
+    "access": "public",
+    "note": "The 261 tasks combine live services with fixed data and snapshots. The overall score averages checks for each question on a zero-to-two scale.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean outcome score out of 2",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.03735",
+      "https://github.com/Riccardo7-DS/agenticeoecosystem",
+      "https://arxiv.org/html/2612.03735v1"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "phinc",
@@ -304592,6 +304892,43 @@
       "https://hub.harborframework.com/datasets/suryanshsh/robotsevolved-gui-lessons-v1"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "robots-last-exam",
+    "name": "Robots’ Last Exam",
+    "aliases": [
+      "RLE"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Models control simulated grippers and a camera to complete work orders. A verifier checks the final state, processing history and stability.",
+    "org": "Yutao Ouyang and colleagues",
+    "released": "2026-12-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.04318",
+      "site": "https://robots-last-exam.com/",
+      "leaderboard": "https://robots-last-exam.com/leaderboard/"
+    },
+    "access": "unknown",
+    "note": "The paper tests 16 workflows and 80 independent subtasks in eight workplaces. The leaderboard ranks workflows in agent mode and reports embodied results separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Workflow success in agent mode",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.04318",
+      "https://robots-last-exam.com/",
+      "https://arxiv.org/html/2612.04318v1",
+      "https://robots-last-exam.com/leaderboard/",
+      "https://robots-last-exam.com/leaderboard/long-horizon.json",
+      "https://robots-last-exam.com/leaderboard/models.json",
+      "https://robots-last-exam.com/leaderboard/embodied.json",
+      "https://robots-last-exam.com/leaderboard/redesign/redesign.js"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "robots-txt-benchmark",
@@ -336836,6 +337173,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "streamdrivebench",
+    "name": "StreamDriveBench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models watch driving videos and answer linked questions about earlier and future events. They also decide when to answer as an event unfolds.",
+    "org": "Wuhan University and collaborators",
+    "released": "2026-12-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.03793",
+      "repo": "https://github.com/HelloWorld416/StreamDriveBench"
+    },
+    "access": "unknown",
+    "note": "The 1,935 questions cover 815 event groups. The authors measure joint accuracy on 444 complete groups and give separate scores for response timing. The authors distribute the evaluation metadata separately. Some source videos require registration or a license.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall accuracy across all questions",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.03793",
+      "https://github.com/HelloWorld416/StreamDriveBench",
+      "https://arxiv.org/html/2612.03793v1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "streameval",
     "name": "StreamEval",
     "aliases": [
@@ -337566,6 +337931,32 @@
       "https://arxiv.org/abs/2609.13916v1"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "swaybench",
+    "name": "SwayBench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "A simulated user challenges an assistant’s answer for up to five turns. The test measures when assistants abandon correct answers and when they accept corrections.",
+    "org": "Eternal",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02296"
+    },
+    "access": "unknown",
+    "note": "The authors test 1,000 items with two user personas in the Pi harness. GPT-6.1 Sol simulates the user and judges replies, including its own.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Factual caving rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.02296",
+      "https://arxiv.org/html/2612.02296v1"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "swde",
@@ -365946,6 +366337,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "ui-redline-bench",
+    "name": "UI-Redline-bench",
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "code",
+    "description": "Models edit HTML and CSS from screenshots marked with handwritten or digital changes. Three vision models grade the resulting pages.",
+    "org": "Future Corporation",
+    "released": "2026-12-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.03171",
+      "dataset": "https://huggingface.co/datasets/future-architect/UI-Redline-bench"
+    },
+    "access": "public",
+    "note": "The authors annotate 175 synthetic and 61 real website revisions in two styles. They report edits to existing files separately from complete file outputs.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean score out of 100",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.03171",
+      "https://huggingface.co/datasets/future-architect/UI-Redline-bench",
+      "https://arxiv.org/html/2612.03171v1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "ui-tars-15-games-bytedance",
     "name": "UI-TARS 15 Games Collection",
     "aliases": [
@@ -368419,6 +368838,32 @@
       "https://github.com/huangd1999/UnLeakedTestBench"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "unloadbench",
+    "name": "UnloadBench",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robotic systems move mixed loads from trucks and pallets in simulation. The benchmark checks deliveries, damage and physical validity over each complete job.",
+    "org": "Haohua Que and colleagues",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02100"
+    },
+    "access": "public",
+    "note": "The full test contains 1,000 scenes. All systems run a 160-scene subset. The authors rank truck unloading and depalletizing separately and exclude privileged controls. The authors report releasing the simulated scenes in the supplement. Access to real warehouse frames depends on partner approval.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "UnloadBench Score across four tiers for each task",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.02100",
+      "https://arxiv.org/html/2612.02100v2"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "uno-bench",
@@ -378739,6 +379184,34 @@
     "evidence": [
       "https://github.com/Hritikbansal/videophy"
     ]
+  },
+  {
+    "id": "videoqa-verified",
+    "name": "VideoQA-Verified",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Human reviewers screen video questions for defective answer choices and shortcuts. Models choose an answer on the retained questions from established video benchmarks.",
+    "org": "Carnegie Mellon University and collaborators",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02628",
+      "site": "https://henrytsui000.github.io/AuditVideoQA/"
+    },
+    "access": "unknown",
+    "note": "The authors audit 500 questions from each of seven benchmarks. They rescore six verified subsets and omit LongVideoBench because of frame limits. The paper announces a future release of the sample identifiers and audit labels.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Reported average accuracy on six verified subsets",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.02628",
+      "https://henrytsui000.github.io/AuditVideoQA/",
+      "https://arxiv.org/html/2612.02628v2"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "videorealbench",
@@ -390993,6 +391466,32 @@
     "metric": "Identification, explanation and vision scores"
   },
   {
+    "id": "whos-asking",
+    "name": "Who’s Asking?",
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents investigate incidents in a simulated service management system. The correct diagnosis and evidence depend on which of three roles requests the investigation.",
+    "org": "Fujitsu Research of America",
+    "released": "2026-12-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.03696"
+    },
+    "access": "unknown",
+    "note": "The authors test four scenarios with the role defined, named or withheld. Each agent receives one attempt. The withheld-role control uses a different success rule.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Tasks solved with the role defined or named, out of 24",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.03696",
+      "https://arxiv.org/html/2612.03696v1"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "whu-cdc",
     "name": "WHU-CDC",
     "category": "multimodal-vision",
@@ -395071,6 +395570,43 @@
       "https://github.com/World-In-World/world-in-world",
       "https://iclr.cc/virtual/2026/oral/10006575"
     ]
+  },
+  {
+    "id": "worldaa",
+    "name": "WorldAA",
+    "category": "world-models",
+    "subcategory": "world-interactive",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "The World Artificial Analysis suite compares how models understand, generate and interact with simulated worlds. Its 24 benchmarks also test planning and physical task execution.",
+    "org": "Junshu Pan et al.",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.13258",
+      "site": "https://worldaa.sii.sh.cn/",
+      "repo": "https://github.com/MassLab-SII/WorldAAKit",
+      "leaderboard": "https://worldaa.sii.sh.cn/#leaderboard"
+    },
+    "access": "unknown",
+    "note": "The leaderboard includes models with results on at least four of 24 benchmarks. Only the three Cosmos 3 models completed all 24. Figure 6 gives three slightly different Versatility scores.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.13258",
+      "https://arxiv.org/html/2612.13258v1",
+      "https://worldaa.sii.sh.cn/#leaderboard",
+      "https://github.com/MassLab-SII/WorldAAKit",
+      "https://worldaa.sii.sh.cn/legacy/en?full=1",
+      "https://arxiv.org/html/2612.13258v1#S4.F6"
+    ],
+    "added": "2026-12-18",
+    "aliases": [
+      "World Artificial Analysis"
+    ],
+    "harnessScope": "eval-framework",
+    "metric": "Balanced WorldAA Index",
+    "unit": "index",
+    "better": "higher"
   },
   {
     "id": "worldarena",
