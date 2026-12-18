@@ -15458,6 +15458,35 @@
     "added": "2026-11-20"
   },
   {
+    "id": "acon",
+    "name": "ACON",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "ACON tests whether image and text conversions retain the same information. Models transform an image into text and back, or start with text and reverse the sequence.",
+    "org": "Yonsei University",
+    "released": "2025-05",
+    "links": {
+      "paper": "https://aclanthology.org/2025.acl-long.130/",
+      "repo": "https://github.com/JiwanChung/ACON",
+      "dataset": "https://huggingface.co/datasets/jiwan-chung/ACON"
+    },
+    "access": "public",
+    "note": "The authors test 36 ordered model pairs per direction. Ten binary questions per output measure whether the reconstructed content retains the original information.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.acl-long.130/",
+      "https://aclanthology.org/2025.acl-long.130.pdf",
+      "https://github.com/JiwanChung/ACON",
+      "https://huggingface.co/datasets/jiwan-chung/ACON"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "acpbench",
     "name": "ACPBench",
     "aliases": [
@@ -103789,6 +103818,37 @@
     "added": "2026-11-01"
   },
   {
+    "id": "digitalcoach",
+    "name": "DigitalCoach",
+    "category": "computer-use-browser",
+    "subcategory": "computer-desktop",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models use screen recordings and dialogue to coach a person through software tasks. The dataset covers 22,752 turns in Blender, Excel, Figma, FL Studio and Onshape.",
+    "org": "University of California, Berkeley and Technical University of Munich",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://aclanthology.org/2026.emnlp-main.770/",
+      "site": "https://project-digital-coach.vercel.app/",
+      "repo": "https://github.com/Casardo-Chen/digital-coach-code",
+      "dataset": "https://huggingface.co/datasets/berkeley-hci/digital-coach"
+    },
+    "access": "public",
+    "note": "The paper uses GPT-4.1 to judge 1,427 sampled coaching responses per run. The current code documents GPT-5.1 as the judge. MAUVE compares response distributions.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-main.770/",
+      "https://aclanthology.org/2026.emnlp-main.770.pdf",
+      "https://project-digital-coach.vercel.app/",
+      "https://github.com/Casardo-Chen/digital-coach-code",
+      "https://huggingface.co/datasets/berkeley-hci/digital-coach"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "dihard-iii",
     "name": "DIHARD III",
     "aliases": [
@@ -106985,6 +107045,35 @@
       "https://github.com/JaehyeokLee-119/DOVE"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "dovebench",
+    "name": "DoveBench",
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models translate English video into timed Chinese subtitles. DoveBench uses about 17 hours of video with professional Chinese references.",
+    "org": "Pigeon AI and collaborators",
+    "released": "2025-07",
+    "links": {
+      "paper": "https://aclanthology.org/2025.emnlp-demos.17/",
+      "repo": "https://github.com/pigeonai-org/ViDove",
+      "dataset": "https://huggingface.co/datasets/StarPigeon/DoveBench"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The paper reports four translation and subtitle measures separately. The release includes aligned segments. Users obtain the original videos separately.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.emnlp-demos.17/",
+      "https://aclanthology.org/2025.emnlp-demos.17.pdf",
+      "https://github.com/pigeonai-org/ViDove",
+      "https://huggingface.co/datasets/StarPigeon/DoveBench"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "dp-bench",
@@ -121779,6 +121868,31 @@
     "added": "2026-12-10"
   },
   {
+    "id": "estbook",
+    "name": "ESTBOOK",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-exams",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "ESTBOOK tests how models solve standardized exam questions. It contains 10,576 questions across 29 task types and five exams.",
+    "org": "Binghamton University and collaborators",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://aclanthology.org/2026.emnlp-main.149/"
+    },
+    "access": "unknown",
+    "note": "The authors compare three prompting methods on six models. They report mean accuracy and standard deviations by task. Listening tasks use Whisper transcripts.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-main.149/",
+      "https://aclanthology.org/2026.emnlp-main.149.pdf"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "estner",
     "name": "EstNER",
     "category": "multilingual",
@@ -131112,6 +131226,33 @@
       "https://aclanthology.org/2026.finnlp-1.42.pdf"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "fin-force",
+    "name": "FIN-FORCE",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models generate one risk scenario and one opportunity scenario for each of 1,368 financial headlines. The test asks whether each outcome could plausibly follow the original event.",
+    "org": "National University of Singapore, MIT and Nanyang Technological University",
+    "released": "2025-11",
+    "links": {
+      "paper": "https://aclanthology.org/2025.emnlp-main.575/",
+      "repo": "https://github.com/keanepotato/fin_force"
+    },
+    "access": "public",
+    "note": "A model judge checks plausibility and direction of change. The authors also measure fluency with perplexity.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.emnlp-main.575/",
+      "https://aclanthology.org/2025.emnlp-main.575.pdf",
+      "https://github.com/keanepotato/fin_force"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "fin-rate",
@@ -170749,6 +170890,35 @@
     "added": "2026-11-19"
   },
   {
+    "id": "dis2pat",
+    "name": "Dis2Pat",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models draft patent specifications and claims from inventor-style descriptions. Some conditions include figures. The dataset contains 9,433 disclosure and patent pairs.",
+    "org": "University of Cambridge and Chinese Academy of Sciences",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://aclanthology.org/2026.emnlp-main.1311/",
+      "repo": "https://github.com/scylj1/Patent-MAF",
+      "dataset": "https://huggingface.co/datasets/lj408/Dis2Pat"
+    },
+    "access": "public",
+    "note": "The authors report overlap and semantic similarity alongside content quality. The model judge evaluates claims and specifications with different criteria.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-main.1311/",
+      "https://aclanthology.org/2026.emnlp-main.1311.pdf",
+      "https://github.com/scylj1/Patent-MAF",
+      "https://huggingface.co/datasets/lj408/Dis2Pat"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "disallowed-and-sensitive-content-openai",
     "name": "Incorrect behavior rate on disallowed and sensitive content",
     "category": "safety-alignment",
@@ -171885,6 +172055,35 @@
       "https://www.kaggle.com/api/v1/benchmarks/indraagustian/inductive-arithmetic-pattern-reasoning/leaderboard"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "induocrbench",
+    "name": "InduOCRBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models transcribe industrial documents into structured Markdown. The benchmark covers 570 documents and 3,402 pages, including handwriting and tables that span multiple pages.",
+    "org": "Beijing Qiyuan Technology",
+    "released": "2026-04",
+    "links": {
+      "paper": "https://aclanthology.org/2026.acl-industry.60/",
+      "repo": "https://github.com/Qihoo360/InduOCRBench",
+      "dataset": "https://huggingface.co/datasets/qihoo360/InduOCRBench"
+    },
+    "access": "public",
+    "note": "The paper reports OCR fidelity and results by document type. The public release adds systems and a table structure measure. A separate evaluation tests downstream question answering.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.acl-industry.60/",
+      "https://aclanthology.org/2026.acl-industry.60.pdf",
+      "https://github.com/Qihoo360/InduOCRBench",
+      "https://huggingface.co/datasets/qihoo360/InduOCRBench"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "induscp",
@@ -174892,6 +175091,33 @@
     "added": "2026-12-07",
     "envId": "igibson",
     "gymScope": "eval-split"
+  },
+  {
+    "id": "interactive-visual-grounding",
+    "name": "Interactive Visual Grounding",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models identify visual targets in sets of dogs, baskets and tangrams. The benchmark varies the initial description and the questions each model can ask.",
+    "org": "Stony Brook University",
+    "released": "2026-08",
+    "links": {
+      "paper": "https://aclanthology.org/2026.emnlp-main.488/",
+      "repo": "https://github.com/jaaack-wang/benchmarking-interative-visual-grounding"
+    },
+    "access": "public",
+    "note": "The authors evaluate eight models under four protocols. The interactive settings let a model refine its choice through dialogue.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-main.488/",
+      "https://aclanthology.org/2026.emnlp-main.488.pdf",
+      "https://github.com/jaaack-wang/benchmarking-interative-visual-grounding"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "interactivebench",
@@ -186219,6 +186445,33 @@
       "https://huggingface.co/datasets/black-forest-labs/kontext-bench"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "kopa-bench",
+    "name": "KOPA-Bench",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "Models chain calls to Korean public service APIs. The benchmark tests 145 tasks across six areas of government services.",
+    "org": "LG CNS",
+    "released": "2026-09",
+    "links": {
+      "paper": "https://aclanthology.org/2026.emnlp-industry.237/",
+      "repo": "https://github.com/dneirfi/EDGE-KOPA"
+    },
+    "access": "unknown",
+    "note": "The authors score successful task completion and the accuracy of tool calls separately. They compare nine baseline models and two fine-tuned systems.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.emnlp-industry.237/",
+      "https://aclanthology.org/2026.emnlp-industry.237.pdf",
+      "https://github.com/dneirfi/EDGE-KOPA"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "kor-bench",
@@ -210611,6 +210864,39 @@
       "https://google-deepmind.github.io/alphaevolve_repository_of_problems/"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "mathgames",
+    "name": "MathGames",
+    "category": "math",
+    "subcategory": "math-competition",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models solve 2,183 open-ended problems from an international mathematics competition. The benchmark includes text-only questions and questions with images.",
+    "org": "University of Bologna",
+    "released": "2025-11",
+    "links": {
+      "paper": "https://aclanthology.org/2025.emnlp-main.488/",
+      "site": "https://disi-unibo-nlp.github.io/math-games/",
+      "repo": "https://github.com/disi-unibo-nlp/math-games",
+      "dataset": "https://huggingface.co/datasets/disi-unibo-nlp/MathGames",
+      "leaderboard": "https://disi-unibo-nlp.github.io/math-games/#leaderboard"
+    },
+    "access": "public",
+    "note": "The authors translate Italian competition problems into English. They report results separately for seven competition groups, two input formats and several inference settings.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.emnlp-main.488/",
+      "https://aclanthology.org/2025.emnlp-main.488.pdf",
+      "https://disi-unibo-nlp.github.io/math-games/",
+      "https://github.com/disi-unibo-nlp/math-games",
+      "https://huggingface.co/datasets/disi-unibo-nlp/MathGames",
+      "https://disi-unibo-nlp.github.io/math-games/#leaderboard"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "mathhay",
@@ -237657,6 +237943,37 @@
     ],
     "added": "2026-12-10",
     "metric": "Mean global and breakpoint accuracy"
+  },
+  {
+    "id": "moviecore",
+    "name": "MovieCORE",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer questions about movie clips and justify their conclusions with evidence from the video. MovieCORE uses 1,000 clips averaging ten minutes.",
+    "org": "National Taiwan University, NVIDIA and National Tsing Hua University",
+    "released": "2025-08",
+    "links": {
+      "paper": "https://aclanthology.org/2025.emnlp-main.66/",
+      "repo": "https://github.com/joslefaure/moviecore",
+      "dataset": "https://huggingface.co/datasets/MovieCORE/MovieCORE",
+      "site": "https://joslefaure.github.io/assets/html/moviecore.html"
+    },
+    "access": "public",
+    "note": "The authors compare answers on five criteria and report an average. They also test supervised models with the ACE method.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.emnlp-main.66/",
+      "https://aclanthology.org/2025.emnlp-main.66.pdf",
+      "https://github.com/joslefaure/moviecore",
+      "https://huggingface.co/datasets/MovieCORE/MovieCORE",
+      "https://joslefaure.github.io/assets/html/moviecore.html"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "movierecapsqa",
@@ -276986,6 +277303,33 @@
       "https://github.com/PoETaV2/PoETaV2#poeta-v2-leaderboard"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "poetmt",
+    "name": "PoetMT",
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models translate classical Chinese poetry into English. The benchmark contains 608 poems from the Tang, Song and Yuan periods.",
+    "org": "Harbin Institute of Technology",
+    "released": "2025-11",
+    "links": {
+      "paper": "https://aclanthology.org/2025.emnlp-main.1678/",
+      "repo": "https://github.com/andongBlue/PoetMT"
+    },
+    "access": "public",
+    "note": "The evaluation combines automatic translation metrics with separate ratings for meaning, sound and form. Each rating uses a five-point scale.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2025.emnlp-main.1678/",
+      "https://aclanthology.org/2025.emnlp-main.1678.pdf",
+      "https://github.com/andongBlue/PoetMT"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "point-bench",
@@ -356589,6 +356933,37 @@
     "added": "2026-11-29"
   },
   {
+    "id": "tpi-bench",
+    "name": "TPI-Bench",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Voice assistants respond to interruptions from another speaker. A paired test uses single-speaker audio to check whether the assistant invents an interruption.",
+    "org": "Seoul National University and collaborators",
+    "released": "2026-04",
+    "links": {
+      "paper": "https://aclanthology.org/2026.acl-long.1902/",
+      "repo": "https://github.com/pleasedpenguin/tpi-va",
+      "site": "https://tpi-va.github.io/",
+      "dataset": "https://huggingface.co/datasets/PleasedPenguin/tpi-va-corpus"
+    },
+    "access": "public",
+    "note": "The paper describes about 2,000 examples per test. The public release lists 2,000 TPI-Test examples and 1,959 Janus-Test examples. The evaluation checks response strategy and helpfulness.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.acl-long.1902/",
+      "https://aclanthology.org/2026.acl-long.1902.pdf",
+      "https://github.com/pleasedpenguin/tpi-va",
+      "https://tpi-va.github.io/",
+      "https://huggingface.co/datasets/PleasedPenguin/tpi-va-corpus"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "tr-gender-bias",
     "name": "tr_gender_bias",
     "aliases": [
@@ -376802,6 +377177,33 @@
       "https://huggingface.co/datasets/kaistdata/ViMDoc"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "vimet",
+    "name": "ViMET",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models infer an intended concept from a related visual cue. ViMET uses 2,000 multiple-choice questions with naturalistic and stylized images.",
+    "org": "University of Cincinnati",
+    "released": "2026-03",
+    "links": {
+      "paper": "https://aclanthology.org/2026.eacl-long.92/",
+      "repo": "https://github.com/cincynlp/ViMET"
+    },
+    "access": "public",
+    "note": "The authors report accuracy for each image style and across both styles.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.eacl-long.92/",
+      "https://aclanthology.org/2026.eacl-long.92.pdf",
+      "https://github.com/cincynlp/ViMET"
+    ],
+    "added": "2026-12-18"
   },
   {
     "id": "vimu",
