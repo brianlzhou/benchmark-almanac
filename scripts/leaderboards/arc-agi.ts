@@ -4,16 +4,13 @@
 import type { Leaderboard } from './types.ts';
 import arc2, { arcFeed, arcRows } from './arc-agi-2.ts';
 
-// arcRows is typed for v2 and v3, but the feed layout is the same for v1
-const V1 = 'v1' as 'v2';
-
 const board: Leaderboard = {
   benchmark: 'arc-agi',
   harnesses: 'system',
   url: 'https://arcprize.org/leaderboard',
-  feed: arcFeed(V1),
+  feed: arcFeed('v1'),
   terms: 'Public JSON file the ARC Prize leaderboard page loads; robots.txt allows all paths.',
   aliases: { ...arc2.aliases },
-  fetch: () => arcRows(V1),
+  fetch: () => arcRows('v1'),
 };
 export default board;

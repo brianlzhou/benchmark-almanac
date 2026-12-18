@@ -196,6 +196,9 @@ for (const [id, field] of [['decision-index', 'balanced_skill'], ['decision-inde
     'https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/main/data/index.json (scores.' + field + ')',
     ['~Nemotron-3.5-Decision-8B', null, null], ['nemotron-3-5-decision-8b', 'NVFP4', null]]);
 }
+// The publisher clarified that the original checkpoint used twice the training data.
+corrections.push(['robomme-plus', 'https://robomme.github.io/data/plus.json',
+  ['~SimpleMemVLA', 'ZS', null], ['~SimpleMemVLA (2×)', 'ZS', null]]);
 // The same RPent submission now includes its team name.
 corrections.push(['robodojo', 'https://robodojo-benchmark.com/data/leaderboard.generated.json (sim, average score)',
   ['~HarnessVLA', null, null], ['~RPent-HarnessVLA', null, null]]);
@@ -277,7 +280,8 @@ const researchKey = rowKey(research, '~' + researchName, '网页', null);
 const maze = 'maze-bench', legacyMaze = 'maze-bench-1-0', zero = 'zerobench';
 const agri = 'agrieval-harbin';
 const plotly = 'dataanalyticsbench-plotly';
-const correctedBoards = new Set([plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri]);
+const beyondArena = 'beyondarena-tabular';
+const correctedBoards = new Set([beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri]);
 
 // The AgriEval paper names the API products without dates. Moving the original
 // scores to those names must not date them as new posts when pinning revision 1.
@@ -432,7 +436,29 @@ function plotlyFlashMove(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
         { reportedRelease: '2026-11-16', open: true }])) moved.set(key, old);
 }
 
+// BeyondArena includes the imputation rate in the key. Check both observations before carrying the date.
+function tabDptMove(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  function pair(id: string, old: string, key: string, feed: string) {
+    if (cur.boards[id]?.feed !== feed || !sameSource(prev.boards[id], cur.boards[id]) ||
+        prev.entries.has(key) || cur.entries.has(old) || candidates.has(key) ||
+        !prev.entries.get(old) || !cur.entries.get(key)) return;
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (a && b) return [a, b];
+  }
+  // TabDPT's measured imputation fraction changed. Its variant, hardware and submitter agree.
+  const tab = (pct: string) => rowKey(beyondArena, '~TabDPT', 'default, GPU, ' + pct + '% imputed', null);
+  const before = tab('14.65'), after = tab('15.35');
+  const arena = pair(beyondArena, before, after,
+    'https://huggingface.co/spaces/TabArena/leaderboard/raw/main/data_beyondarena/entrants_models/split_all/size_all/features_all/tasks_all/website_leaderboard.csv');
+  if (arena && cur.boards[beyondArena].url === 'https://huggingface.co/spaces/TabArena/leaderboard?tab=beyondarena' &&
+      arena.every((r, i) => r[4] === [1030, 1028][i] && r[5] === null && r[6] === null && r[7] === null &&
+        (r[8] as Record<string, number> | undefined)?.imputedPct === [14.65, 15.35][i] &&
+        isDeepStrictEqual(r[9], { submitter: 'Layer 6 AI', verified: true, license: 'Apache-2.0',
+          low: [993, 991][i], high: [1057, 1056][i] }))) moved.set(after, before);
+}
+
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  tabDptMove(prev, cur, moved, candidates);
   plotlyFlashMove(prev, cur, moved, candidates);
   agriMoves(prev, cur, moved, candidates);
   previewCostChange(prev, cur, moved, candidates);
@@ -470,6 +496,11 @@ function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
       }
     } else if (id === 'molmospaces') {
       if (cur.boards[id].url !== molmoPage || !isDeepStrictEqual(a.slice(4), b.slice(4))) continue;
+    } else if (id === 'robomme-plus') {
+      if (cur.boards[id].url !== 'https://robomme.github.io/leaderboard.html?benchmark=plus' ||
+          a[4] !== 1.75 || a[5] !== '2026-11-15' || Object.keys(a[8] ?? {}).length !== 20 ||
+          !isDeepStrictEqual(a[9], { link: 'https://arxiv.org/abs/2609.05533', open: true, params: 5.71 }) ||
+          !isDeepStrictEqual(a.slice(4), b.slice(4))) continue;
     } else if (id === 'robodojo') {
       if (cur.boards[id].url !== 'https://robodojo-benchmark.com/leaderboard' || a[4] !== 76.85 ||
           a[5] !== null || Object.keys(a[8] ?? {}).length !== 15 || !isDeepStrictEqual(a[9], { submitter: 'RPent Team' }) ||

@@ -21,15 +21,20 @@ export interface ArcEval {
   display?: boolean;
 }
 
-export const arcFeed = (v: 'v2' | 'v3') => `https://arcprize.org/media/data/leaderboard/${v}.json`;
+export const arcFeed = (v: 'v1' | 'v2' | 'v3') => `https://arcprize.org/media/data/leaderboard/${v}.json`;
 
 /** Rows the page shows for models: no human panel and no Kaggle competition entries. */
-export async function arcRows(v: 'v2' | 'v3'): Promise<LeaderboardRow[]> {
+export async function arcRows(v: 'v1' | 'v2' | 'v3'): Promise<LeaderboardRow[]> {
   const { evaluations } = await fetchJson<{ evaluations: ArcEval[] }>(arcFeed(v));
   const rows: LeaderboardRow[] = [];
   for (const e of evaluations) {
     if (e.display === false || e.score == null) continue;
-    if (e.providerId === 'Human' || e.modelType === 'Custom') continue;
+    // The ARC Prize now marks the standalone Tiny Recursion Model as Custom.
+    // Match its exact entry on v1 and v2. Competition systems stay excluded.
+    const trm = v !== 'v3' && e.datasetId === v + '_Semi_Private' &&
+      e.modelId === 'trm-2025-10-07' && e.providerId === 'bespoke' &&
+      e.modelDisplayName === 'Tiny Recursion Model (TRM)' && e.display === true;
+    if (e.providerId === 'Human' || (e.modelType === 'Custom' && !trm)) continue;
     let model = e.modelDisplayName.replace(/\s*[¹²³⁴⁵⁶⁷⁸⁹]+\s*$/, '').trim();
     let harness: string | undefined;
     let agentOrg: string | undefined;
