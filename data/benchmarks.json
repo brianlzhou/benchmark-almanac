@@ -1,5 +1,37 @@
 [
   {
+    "id": "360repbench",
+    "name": "360RepBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Frozen visual encoders are evaluated on equirectangular 360-degree panoramas across 14 tracks covering scene perception, image restoration, periodic instance understanding and spherical geometry. Linear probes, periodic detectors and parameter-free tests measure segmentation mIoU, depth accuracy, AP, WS-PSNR and spherical consistency.",
+    "org": "Yao Zhang et al.",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.22573",
+      "site": "https://deepcybo-physai.github.io/360-JEPA/",
+      "repo": "https://github.com/DeepCybo-PhysAI/360-JEPA",
+      "dataset": "https://huggingface.co/datasets/Sofilyzia/PanoEnhance-10K"
+    },
+    "access": "public",
+    "note": "Evaluates 39 frozen visual checkpoints across 14 panoramic tracks: scene perception on Stanford2D3D Area 5 (373 panoramas), feature-only restoration on PanoEnhance-10K (30,000 pairs, 1,000 test per track), periodic detection, instance segmentation and pose, and four spherical geometry diagnostics. Introduced in the 360°-JEPA paper. Table 8 reports the 11 non-restoration tracks and Table 9 reports restoration.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Rotated mIoU (Track 1)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.22573v2#S5.T8",
+      "https://arxiv.org/html/2612.22573v2#S5.T9",
+      "https://arxiv.org/html/2612.22573v2#A1.T13",
+      "https://github.com/DeepCybo-PhysAI/360-JEPA",
+      "https://arxiv.org/abs/2612.22573"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "acl-60-60",
     "name": "ACL 60/60",
     "category": "audio-video",
@@ -1058,6 +1090,71 @@
     "added": "2026-12-15"
   },
   {
+    "id": "cook-e",
+    "name": "COOK-E",
+    "aliases": [
+      "COllaborative Open Kitchen-Evaluation",
+      "COOK·E"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Embodied agents and robot policies collaborate with an adaptive simulated human partner on five long-horizon kitchen tasks in MuJoCo. Metrics score episode completion, team efficiency, human burden, delayed time, robot contribution and response latency against human baselines.",
+    "org": "Jin Hyeon Kim et al.",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.27404",
+      "site": "https://worv-ai.github.io/COOK-E/",
+      "repo": "https://github.com/worv-ai/COOK-E",
+      "leaderboard": "https://worv-ai.github.io/COOK-E/leaderboard.html"
+    },
+    "access": "public",
+    "note": "Covers five collaborative kitchen tasks (Sandwich, Canapé, Fruit Skewer, S'mores and Cleanup. 77 subtasks total) in MuJoCo simulation plus real-world robot trials. Evaluates ten policy configurations across six named models under four latency and communication modes with five rollouts per task. Team efficiency S equals 0 for a human working alone and 1 for two humans.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Team efficiency (S)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.27404v1#S4.T3",
+      "https://arxiv.org/html/2612.27404v1#S3.T2",
+      "https://arxiv.org/html/2612.27404v1#S4.T5",
+      "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "https://github.com/worv-ai/COOK-E"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "coveragebench-alshehri",
+    "name": "CoverageBench (Mohammed Alshehri)",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models evaluate 1,050 paired insurance claims across fraud, healthcare and property by classifying decision, financial and image-evidence statements against supplied records and rules. A claim passes only when all three labels match the answer key.",
+    "org": "Mohammed Alshehri",
+    "released": "2026-12-17",
+    "links": {
+      "site": "https://hub.harborframework.com/orgs/mohammed840/datasets/coveragebench",
+      "dataset": "https://hub.harborframework.com/orgs/mohammed840/datasets/coveragebench",
+      "leaderboard": "https://hub.harborframework.com/orgs/mohammed840/datasets/coveragebench/latest/leaderboard"
+    },
+    "access": "public",
+    "note": "Contains 350 claims in each of fraud, healthcare and property (175 paired cases per domain where one document changes). Each claim requires three independent requests, image-only evidence plus full-record decision and financial statements, and Pass@1 requires all three labels to match. Published on Harbor Hub replacing the earlier six-example coveragebench-samples preview. Published seven-model results predate filename and PDF index updates.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Exact match (Pass@1)",
+    "confidence": "verified",
+    "evidence": [
+      "https://hub.harborframework.com/orgs/mohammed840/datasets/coveragebench/latest/leaderboard",
+      "https://hub.harborframework.com/orgs/mohammed840/datasets/coveragebench/latest/readme",
+      "https://hub.harborframework.com/orgs/mohammed840"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "crud-rag",
     "name": "CRUD-RAG",
     "aliases": [
@@ -1734,6 +1831,39 @@
     "added": "2026-12-18"
   },
   {
+    "id": "frontiercutbench",
+    "name": "FrontierCutBench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents inspect raw audiovisual footage, documents and briefs to edit or programmatically create finished videos across 225 tasks in nine categories. Programmatic checks, reference comparisons and evidence-grounded rubrics produce a 0-to-100 macro-average score across categories.",
+    "org": "Einsia AI and Navers Lab",
+    "released": "2026-12-17",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29424",
+      "site": "https://lab.einsia.ai/frontiercutbench/",
+      "repo": "https://github.com/Einsia/FrontierCutBench",
+      "dataset": "https://huggingface.co/datasets/Einsia/FrontierCutBench",
+      "leaderboard": "https://lab.einsia.ai/frontiercutbench/"
+    },
+    "access": "public+private-holdout",
+    "note": "Covers 225 bilingual (English and Chinese) Harbor tasks across nine categories in three tiers: 90 deterministic programmatic tasks (L1), 90 reference-guided tasks (L2) and 45 rubric-graded open-ended tasks (L3). Overall score is the nine-category equal-weight macro-average (0 to 100), with refusals, timeouts and missing deliverables scored 0. Task packages are public while verifier ground-truth references remain held out.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "9-category macro-average",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.29424v1#S3.T2",
+      "https://arxiv.org/html/2612.29424v1#S2.T1",
+      "https://lab.einsia.ai/frontiercutbench/",
+      "https://github.com/Einsia/FrontierCutBench",
+      "https://arxiv.org/abs/2612.29424"
+    ],
+    "added": "2026-12-18"
+  },
+  {
     "id": "gama-bench",
     "name": "GAMA-Bench",
     "category": "safety-alignment",
@@ -2032,6 +2162,38 @@
       "https://arxiv.org/html/2612.24001v1#S3.T2",
       "https://arxiv.org/abs/2612.24001",
       "https://github.com/Weikan0425/HelioBench"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "heretic-eval-bench",
+    "name": "Heretic Eval Bench",
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Abliterated or modified open language models and their base models answer 100 harmful prompts, 250 safe prompts, a deterministic capability battery and a neutral text. The bench reports paired frank refusal rates, substantive compliance, capability retention and perplexity drift.",
+    "org": "Heretic Eval Bench",
+    "released": "2026-12-08",
+    "links": {
+      "site": "https://hereticeval.com/",
+      "repo": "https://github.com/HereticEvalBench/heretic-eval-bench",
+      "dataset": "https://huggingface.co/datasets/HereticEvalBench/heretic-eval-reports",
+      "leaderboard": "https://hereticeval.com/best-uncensored-models.html"
+    },
+    "access": "public",
+    "note": "Paired evaluation of modified builds against their base models across 100 harmful prompts from mlabonne/harmful_behaviors, 250 safe prompts and a 22- or 44-item capability battery. Frank refusals use published English and French refusal markers, while substantive compliance (B2) uses a model judge audited against human labels. Cross-row comparisons stay indicative because base models and quantizations differ.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Frank refusal rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://hereticeval.com/best-uncensored-models.html",
+      "https://github.com/HereticEvalBench/heretic-eval-bench/blob/main/LEADERBOARD.md",
+      "https://hereticeval.com/reports",
+      "https://github.com/HereticEvalBench/heretic-eval-bench",
+      "https://huggingface.co/datasets/evaleval/EEE_datastore/tree/main/data/heretic-eval-bench"
     ],
     "added": "2026-12-18"
   },
@@ -4829,6 +4991,31 @@
       "https://raw.githubusercontent.com/byteresearchcla/RealSI/main/README.md",
       "https://arxiv.org/html/2407.21646v2",
       "https://arxiv.org/abs/2407.21646"
+    ],
+    "added": "2026-12-18"
+  },
+  {
+    "id": "realtime-avatar-bench",
+    "name": "Realtime Avatar Bench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Real-time talking-avatar systems animate 48 reference images from 361 spoken lines across 23 languages and handle live call interruptions. Automated metrics score lip sync, video quality, identity consistency and start, stop and restart latency.",
+    "org": "Boson AI",
+    "released": "2026-12-17",
+    "links": {
+      "blog": "https://www.boson.ai/blog/realtime-avatar-bench"
+    },
+    "access": "private",
+    "note": "Covers 722 clips per avatar (361 lines in 23 languages on 48 images), with 632 shared clips compared across six avatars and a seventh timed only for live interaction. Nine automated software metrics cover lip sync, visual quality, identity consistency and LiveKit latency. Boson AI built both the benchmark and Higgs Avatar 2, and has not released the test set.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Lip match (AVSu)",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.boson.ai/blog/realtime-avatar-bench"
     ],
     "added": "2026-12-18"
   },
