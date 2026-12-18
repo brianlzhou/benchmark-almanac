@@ -3956,15 +3956,19 @@
     "added": "2026-12-14",
     "links": {
       "leaderboard": "https://hub.harborframework.com/orgs/vespperhq/datasets/docx-bench",
-      "dataset": "https://hub.harborframework.com/orgs/vespperhq/datasets/docx-bench"
+      "dataset": "https://hub.harborframework.com/orgs/vespperhq/datasets/docx-bench",
+      "repo": "https://github.com/vespperhq/docx-bench"
     },
     "evidence": [
       "https://hub.harborframework.com/orgs/vespperhq/datasets/docx-bench",
-      "https://raw.githubusercontent.com/vespperhq/docx-bench/main/SYNTHESIS.md"
+      "https://raw.githubusercontent.com/vespperhq/docx-bench/main/SYNTHESIS.md",
+      "https://raw.githubusercontent.com/vespperhq/docx-bench/31a2612fe7d41a8736fc3af9e9cf530b240cacbc/LEADERBOARD.md",
+      "https://raw.githubusercontent.com/vespperhq/docx-bench/31a2612fe7d41a8736fc3af9e9cf530b240cacbc/SYNTHESIS.md"
     ],
     "description": "Agents complete 919 Word document tasks across eight tracks and six modes. The leaderboard ranks agents by the percentage of tasks they pass.",
-    "note": "Vespper reports the mean rubric score separately. The three baselines use pi v1.7.0 with python-docx 1.2.0 and LibreOffice in Harbor 1.4 sandboxes.",
-    "metric": "Task pass rate"
+    "note": "A document must pass automated integrity checks. At least two of three model judges must approve each rubric criterion. Vespper reports the mean rubric score separately. The three baselines use pi v1.7.0 with python-docx 1.2.0 and LibreOffice in Harbor 1.4 sandboxes.",
+    "metric": "Task pass rate",
+    "scoring": "model-judged"
   },
   {
     "category": "economic-work",
@@ -6724,11 +6728,10 @@
     "org": "Liva AI",
     "released": "2026-12",
     "links": {
-      "site": "https://eqarena.ai",
-      "leaderboard": "https://eqarena.ai/category/humor-banter"
+      "site": "https://eqarena.ai"
     },
     "access": "public+private-holdout",
-    "note": "Each category uses its own score and sample. For example, Banter-Bench uses 200 humor segments and 200 controls. The humor score covers valid replies to the humor segments.",
+    "note": "Each category uses its own score and sample. For example, Banter-Bench uses 200 humor segments and 200 controls. The humor score covers valid replies to the humor segments. The humor leaderboard covers one skill. EQ Arena reports separate standings by skill.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -31958,7 +31961,8 @@
       "https://arxiv.org/abs/2312.13771",
       "https://opus.lib.uts.edu.au/bitstream/10453/192525/1/thesis.pdf"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "Task success rate within ten steps"
   },
   {
     "id": "appbench-api-planning",
@@ -47699,11 +47703,10 @@
       "paper": "https://arxiv.org/abs/2510.25409",
       "site": "https://evalscope.readthedocs.io/en/v1.14.0/benchmarks/bhasha_bench_multi_krishi.html",
       "dataset": "https://huggingface.co/datasets/bharatgenai/BhashaBench-Multi/tree/main/bhashabench_krishi",
-      "repo": "https://github.com/BharatGen-IITB-TIH/BhashaBench",
-      "leaderboard": "https://huggingface.co/spaces/bharatgenai/BhashaBench-Leaderboard"
+      "repo": "https://github.com/BharatGen-IITB-TIH/BhashaBench"
     },
     "access": "public",
-    "note": "The agriculture source set contains 12,648 English and 2,757 Hindi questions. BharatGen translated the combined set into 22 Indian languages. The current leaderboard gives separate results only for English and Hindi.",
+    "note": "The agriculture source set contains 12,648 English and 2,757 Hindi questions. BharatGen translated the combined set into 22 Indian languages. The original Krishi leaderboard reports English and Hindi results without the other languages.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -47714,7 +47717,8 @@
       "https://arxiv.org/html/2510.25409",
       "https://huggingface.co/spaces/bharatgenai/BhashaBench-Leaderboard/raw/main/backend/app/services/leaderboard.py",
       "https://huggingface.co/datasets/bharatgenai/BhashaBench-Multi/raw/main/README.md",
-      "https://bharatgenai-bhashabench-leaderboard.hf.space/api/leaderboard/formatted"
+      "https://bharatgenai-bhashabench-leaderboard.hf.space/api/leaderboard/formatted",
+      "https://huggingface.co/spaces/bharatgenai/BhashaBench-Leaderboard"
     ],
     "added": "2026-11-20"
   },
@@ -90616,11 +90620,10 @@
     "org": "Cursor",
     "released": "2025-10",
     "links": {
-      "site": "https://cursor.com/blog/composer",
-      "leaderboard": "https://cursor.com/cursorbench"
+      "site": "https://cursor.com/blog/composer"
     },
     "access": "private",
-    "note": "Cursor introduced it in the Composer post of 2025-10-29 and used it again for Composer 1.5 in 2026-02. Cursor says CursorBench 3 roughly doubled the problem scope of the initial version, so scores are not comparable.",
+    "note": "Cursor introduced it in the Composer post of 2025-10-29 and used it again for Composer 1.5 in 2026-02. Cursor says CursorBench 3 roughly doubled the problem scope of the initial version, so scores are not comparable. The public leaderboard now shows CursorBench 4.1.",
     "successor": "cursorbench",
     "unit": "%",
     "better": "higher",
@@ -184837,7 +184840,7 @@
       "paper": "https://arxiv.org/abs/2507.08924"
     },
     "access": "public",
-    "note": "The dataset also includes a nursing exam. The authors explain how to exclude nursing for comparisons with the original 14 licenses.",
+    "note": "The first release covered 2,889 questions from 14 licensing exams. The authors recommend excluding nursing for comparisons with the 2024 edition.",
     "successor": "kmmlu-pro-2026",
     "unit": "%",
     "better": "higher",
@@ -184845,9 +184848,19 @@
     "evidence": [
       "https://huggingface.co/datasets/HAERAE-HUB/KMMLU-Pro-2025",
       "https://huggingface.co/api/datasets/HAERAE-HUB/KMMLU-Pro-2025",
-      "https://arxiv.org/abs/2507.08924"
+      "https://arxiv.org/abs/2507.08924",
+      "https://huggingface.co/datasets/HAERAE-HUB/KMMLU-Pro-2025/raw/6e4e762c8f71e48e8daa46a45cdfa14705d94804/README.md",
+      "https://huggingface.co/datasets/HAERAE-HUB/KMMLU-Pro-2025/raw/49d86e5008f328e02bed4ca4cb6ef656168d1b54/README.md"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "changes": [
+      {
+        "date": "2026-10-24",
+        "kind": "questions",
+        "text": "The authors added 291 nursing questions to both test configurations, bringing the total to 3,180.",
+        "url": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU-Pro-2025/raw/49d86e5008f328e02bed4ca4cb6ef656168d1b54/README.md"
+      }
+    ]
   },
   {
     "id": "kmmlu-pro-2026",
@@ -232111,7 +232124,7 @@
     "level": "university",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Models answer corrected MMLU questions in Spanish across 57 subjects. The evaluation compares each selected option with the answer key.",
+    "description": "Models answer multiple-choice questions from a machine translation of MMLU-Redux 2.0 into Spanish. The dataset covers 57 subjects.",
     "org": "amias-mx (Spanish dataset)",
     "released": "2025-02",
     "links": {
@@ -232119,13 +232132,17 @@
       "dataset": "https://huggingface.co/datasets/amias-mx/mmlu-redux-2.0-spanish"
     },
     "access": "public",
-    "note": "The release month uses the dataset repository creation date.",
+    "note": "The release month marks the creation of the dataset repository. The harness scores only abstract algebra in its multiple-choice task. Its generative task weights exact matches by sample count across three subject groups and excludes humanities.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/EleutherAI/lm-evaluation-harness/tree/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/mmlu-redux-spanish",
-      "https://huggingface.co/api/datasets/amias-mx/mmlu-redux-2.0-spanish"
+      "https://huggingface.co/api/datasets/amias-mx/mmlu-redux-2.0-spanish",
+      "https://huggingface.co/datasets/amias-mx/mmlu-redux-2.0-spanish/raw/fd89d99600684da66c6873ec5007653bd1ba7699/README.md",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/mmlu-redux-spanish/mmlu-redux-2.0-spanish.yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/mmlu-redux-spanish/generative/_mmlu.yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/mmlu-redux-spanish/generative/_default_template_spanish_yaml"
     ],
     "added": "2026-11-19"
   },
@@ -233817,7 +233834,8 @@
       "https://huggingface.co/api/papers/2406.01014",
       "https://arxiv.org/abs/2501.11733"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "Instruction success rate"
   },
   {
     "id": "mobile-mmlu",
@@ -242160,10 +242178,10 @@
     "links": {
       "repo": "https://github.com/techwolf-ai/workrb/blob/main/src/workrb/tasks/ranking/mels.py",
       "dataset": "https://huggingface.co/datasets/Avature/MELS-Benchmark",
-      "paper": "https://arxiv.org/abs/2511.07969"
+      "paper": "https://arxiv.org/abs/2604.13055"
     },
     "access": "public",
-    "note": "WorkRB evaluated Qwen3-Embedding and JobBERT-v3 on the multilingual tasks. Its paper combines MELS with another task in the skill normalization score.",
+    "note": "Avature lists eight datasets across three countries. The WorkRB evaluation combines MELS with ESCO Alternatives in its skill normalization results.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -242173,7 +242191,11 @@
       "https://github.com/techwolf-ai/workrb/blob/main/src/workrb/tasks/ranking/mels.py",
       "https://github.com/techwolf-ai/workrb/blob/main/examples/run_paper_results.py",
       "https://huggingface.co/datasets/federetyk/MELS-Benchmark/commits/main",
-      "https://arxiv.org/abs/2511.07969"
+      "https://arxiv.org/abs/2511.07969",
+      "https://arxiv.org/abs/2604.13055",
+      "https://arxiv.org/html/2604.13055v1#S2.T1",
+      "https://arxiv.org/html/2604.13055v1#S2.T2",
+      "https://huggingface.co/datasets/Avature/MELS-Benchmark/blob/main/README.md"
     ],
     "added": "2026-11-20"
   },
@@ -366510,22 +366532,28 @@
     "level": "school",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Models answer crowdsourced Uyghur language and literature questions. The suite includes reading comprehension, language exercises and exam questions at different proficiency levels.",
+    "description": "Models answer Uyghur language and literature questions at three skill levels. The suite includes multiple-choice questions and tasks that require models to write an answer.",
     "org": "keramjan (Uyghur evaluation datasets)",
     "released": "2026-01",
     "links": {
       "repo": "https://github.com/EleutherAI/lm-evaluation-harness/tree/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa",
-      "dataset": "https://huggingface.co/datasets/keramjan/uleval"
+      "dataset": "https://huggingface.co/datasets/keramjan/ulqa"
     },
     "access": "public",
-    "note": "The date comes from the first commit for this evaluation in the harness.",
+    "note": "The release month marks the first harness commit. The harness checks exact matches on 171 ULQA questions and scores 217 multiple-choice questions separately in ULEval. It specifies no overall score for the six entries.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/EleutherAI/lm-evaluation-harness/tree/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa",
       "https://github.com/EleutherAI/lm-evaluation-harness/commit/4b74ec1268267ea2ea83893400d7013df30507af",
-      "https://huggingface.co/api/datasets/keramjan/uleval"
+      "https://huggingface.co/api/datasets/keramjan/uleval",
+      "https://huggingface.co/api/datasets/keramjan/ulqa",
+      "https://huggingface.co/datasets/keramjan/ulqa/raw/8506aaf4b7e1c2e0f7e9fd737f5a155d3598a57b/README.md",
+      "https://huggingface.co/datasets/keramjan/uleval/raw/e6e8c887cbd09d4cc23ee687be99cc0bb0e30326/README.md",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa/ulqa.yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa/ulqa_.yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa/uleval.yaml"
     ],
     "added": "2026-11-19"
   },
@@ -383761,7 +383789,7 @@
     "scoring": "verified",
     "format": "multiple-choice",
     "description": "Models answer questions based on the West African Senior School Certificate Examination. The harness compares models across mathematics, English, science, and social studies.",
-    "org": "acheamponge",
+    "org": "Emmanuel Acheampong",
     "released": "2026-04",
     "links": {
       "paper": "https://news.algorythm.org/p/how-to-build-your-own-llm-benchmark",
@@ -383772,9 +383800,11 @@
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://github.com/acheamponge/wassce-benchmark"
+      "https://github.com/acheamponge/wassce-benchmark",
+      "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/README.md"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "note": "The benchmark uses past exam papers. Core Mathematics serves as a control. Social Studies tests knowledge of West African institutions and regional issues."
   },
   {
     "id": "watchact",
@@ -391813,11 +391843,10 @@
     "org": "Reka Labs",
     "released": "2026-07",
     "links": {
-      "leaderboard": "https://wm-gym.labs.reka.ai",
       "paper": "https://reka.ai/labs/research/worldmodelgym"
     },
     "access": "unknown",
-    "note": "Measures decision fidelity, not visual realism. A fixed argmax rule isolates prediction quality. Entrants host a /score endpoint and Reka computes the score. Reka entered its own Dreamer-v3 at launch. Open-loop only.",
+    "note": "Measures decision fidelity, not visual realism. A fixed argmax rule isolates prediction quality. Entrants host a /score endpoint and Reka computes the score. Reka entered its own Dreamer-v3 at launch. Open-loop only. On December 18, 2026, the original leaderboard redirected to Reka’s home page.",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
