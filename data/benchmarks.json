@@ -33546,6 +33546,39 @@
     ]
   },
   {
+    "id": "arc-agi-3d",
+    "name": "ARC-AGI-3D",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents infer goals and operate in 12 simulated scenes. Each of 48 tasks has standard and abstract instructions. A separate test measures transfer between consecutive tasks.",
+    "org": "Haoyuan Chen et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28817",
+      "site": "https://arc-agi-3d.com/",
+      "repo": "https://github.com/Tulirous/ARC-AGI-3D",
+      "dataset": "https://huggingface.co/datasets/Tulirous/ARC-AGI-3D"
+    },
+    "access": "public+private-holdout",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28817",
+      "https://arxiv.org/html/2612.28817v1",
+      "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
+      "https://arc-agi-3d.com/",
+      "https://raw.githubusercontent.com/Tulirous/ARC-AGI-3D/main/README.md",
+      "https://huggingface.co/api/datasets/Tulirous/ARC-AGI-3D"
+    ],
+    "added": "2026-12-18",
+    "note": "The high-level track has 96 independent variants and 24 transfer targets. The official evaluation reserves six of the 12 scenes. Human participants attempted only independent tasks.",
+    "released": "2026-12-17",
+    "metric": "High-level completion rate"
+  },
+  {
     "id": "arc-challenge",
     "name": "ARC-Challenge",
     "aliases": [
@@ -72072,6 +72105,37 @@
       "https://huggingface.co/datasets/yifeis02/CLINSQL"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "clintrace",
+    "name": "ClinTRACE",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models revise diagnoses, plans and explanations as clinicians reveal more evidence. The evaluation compares model responses with reasoning recorded during expert case discussions.",
+    "org": "Zhiwen You et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29148",
+      "site": "https://fairhealth.github.io/clintrace/",
+      "leaderboard": "https://fairhealth.github.io/clintrace/leaderboard.html"
+    },
+    "access": "private",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.29148",
+      "https://arxiv.org/html/2612.29148v1",
+      "https://fairhealth.github.io/clintrace/",
+      "https://fairhealth.github.io/clintrace/leaderboard.html",
+      "https://fairhealth.github.io/clintrace/dataset.html"
+    ],
+    "added": "2026-12-18",
+    "note": "The authors share the 1,464 VMR cases by request and protect 184 RLR cases. Some measures use a model judge. This table covers the VMR test split.",
+    "released": "2026-12-17",
+    "metric": "Task-specific clinical reasoning measures"
   },
   {
     "id": "clinvar-vep-hf",
@@ -111404,6 +111468,32 @@
     "added": "2026-12-15"
   },
   {
+    "id": "earthdatabench",
+    "name": "EarthDataBench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents build scientific data products for 40 tasks drawn from Earth science papers. Private checks assess delivery, scientific consistency and agreement with expert reference products.",
+    "org": "Hao Chen et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29183"
+    },
+    "access": "unknown",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.29183",
+      "https://arxiv.org/html/2612.29183v1"
+    ],
+    "added": "2026-12-18",
+    "note": "The Base protocol gives method guidance. Four configurations report three-run means. The source withholds reference products, validation data and evaluators.",
+    "released": "2026-12-17",
+    "metric": "Scientific quality score"
+  },
+  {
     "id": "earthmind-bench",
     "name": "EarthMind-Bench",
     "category": "multimodal-vision",
@@ -134738,6 +134828,39 @@
     "added": "2026-12-10"
   },
   {
+    "id": "flint-embodied",
+    "name": "Flint",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "description": "An agent sees a three-dimensional puzzle from a first-person view. It must infer the objective and manipulate the mechanism in each of 283 rooms.",
+    "org": "Boyang Deng et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29393",
+      "site": "https://apple-aiml-research.github.io/ml-flint/",
+      "repo": "https://github.com/apple-aiml-research/ml-flint"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.29393",
+      "https://arxiv.org/html/2612.29393v1",
+      "https://apple-aiml-research.github.io/ml-flint/",
+      "https://raw.githubusercontent.com/apple-aiml-research/ml-flint/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "note": "The authors compare per-room cost limits of $20 and $500. An episode also ends after eight hours of model calls. The benchmark is distinct from the catalog model named Flint.",
+    "released": "2026-12-17",
+    "aliases": [
+      "Benchmarking Embodied Fluid Intelligence"
+    ],
+    "metric": "Solve rate"
+  },
+  {
     "id": "flip-v1",
     "name": "FLIP v1",
     "aliases": [
@@ -146520,6 +146643,35 @@
     "added": "2026-12-10"
   },
   {
+    "id": "gettier-event-benchmark",
+    "name": "Gettier Event Benchmark",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models decide whether several videos jointly support an event claim. Human annotators supply a verdict for each combination of claim, evidence and additional facts.",
+    "org": "Tyler Skow et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28950"
+    },
+    "access": "unknown",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28950",
+      "https://arxiv.org/html/2612.28950v1"
+    ],
+    "added": "2026-12-18",
+    "note": "The paper compares three levels of context. Its abstract mentions eight models but the main table prints twelve rows. The authors plan to release the dataset after publication.",
+    "released": "2026-12-17",
+    "aliases": [
+      "Gettier Event Benchmark (GEB)"
+    ],
+    "metric": "Verdict accuracy"
+  },
+  {
     "id": "gg-bench",
     "name": "gg-bench",
     "category": "games-long-horizon",
@@ -155994,6 +156146,41 @@
       "https://github.com/harveyai/harvey-labs/releases"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "harvey-lab-2-0",
+    "name": "Harvey Legal Agent Benchmark 2.0",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Agents use synthetic case files and archived web search to complete 100 legal assignments. Harvey trains a grader to predict which of two work products a lawyer prefers.",
+    "org": "Harvey",
+    "links": {
+      "site": "https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0",
+      "dataset": "https://huggingface.co/datasets/harveyai/legalagentbenchmark-2.0"
+    },
+    "access": "public+private-holdout",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0",
+      "https://huggingface.co/datasets/harveyai/legalagentbenchmark-2.0/raw/main/README.md",
+      "https://huggingface.co/api/datasets/harveyai/legalagentbenchmark-2.0",
+      "https://cdn.sanity.io/images/07s0r5r6/production/f2f2ef42493c24783c96c84ddd17789688941ea2-3200x2552.png"
+    ],
+    "added": "2026-12-18",
+    "note": "All tasks changed since the first edition. Harvey released two examples with rubrics. The private comparison grader and the human review rates measure different outcomes.",
+    "released": "2026-12-17",
+    "aliases": [
+      "LAB 2.0",
+      "Harvey LAB 2.0"
+    ],
+    "metric": "Pairwise preference",
+    "family": "harvey-lab",
+    "version": "2.0"
   },
   {
     "id": "harvey-lab-aa",
@@ -168881,6 +169068,32 @@
     ],
     "added": "2026-11-19",
     "note": "The Almanac records 15 published overall scores, from 51.08% to 97%. The median is 90.86%."
+  },
+  {
+    "id": "imdisbench",
+    "name": "IMDisBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-general",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models identify misleading news pairs and classify their intended effect. The test includes 10,000 image and text pairs, half of which the authors changed.",
+    "org": "Junfei Zhang et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28186"
+    },
+    "access": "private",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28186",
+      "https://arxiv.org/html/2612.28186v1"
+    ],
+    "added": "2026-12-18",
+    "note": "Access requires researcher verification and an agreement. The table uses the standard prompt. The authors also test a different prompting strategy separately.",
+    "released": "2026-12-17",
+    "metric": "Detection and intent macro F1"
   },
   {
     "id": "imgedit-bench",
@@ -203121,6 +203334,32 @@
     "added": "2026-12-10"
   },
   {
+    "id": "lotustea-bench",
+    "name": "LotusTea-Bench",
+    "category": "world-models",
+    "subcategory": "world-interactive",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "prediction",
+    "description": "Video world models reconstruct how a scene changes after an interaction. The test checks whether objects keep the right appearance, position and state after a delay or distraction.",
+    "org": "Meihao Fan et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28941"
+    },
+    "access": "unknown",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28941",
+      "https://arxiv.org/html/2612.28941v1"
+    ],
+    "added": "2026-12-18",
+    "note": "Text control, direct action and visual signals cover different settings. A judge tests physical plausibility and observability before scoring memory.",
+    "released": "2026-12-17",
+    "metric": "Memory score"
+  },
+  {
     "id": "loveda",
     "name": "LoveDA",
     "category": "multimodal-vision",
@@ -210379,6 +210618,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "mathtrace",
+    "name": "MathTrace",
+    "category": "multimodal-vision",
+    "subcategory": "vision-math",
+    "level": "school",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models diagnose mistakes in 1,419 student math submissions. They use problem figures and handwritten work to explain the error and give feedback. Two judges apply 18 criteria.",
+    "org": "Squirrel Ai Learning",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28730",
+      "site": "https://ai-for-edu.github.io/LAM-MathDiag/",
+      "repo": "https://github.com/ai-for-edu/LAM-MathDiag"
+    },
+    "access": "unknown",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28730",
+      "https://arxiv.org/html/2612.28730v1",
+      "https://ai-for-edu.github.io/LAM-MathDiag/",
+      "https://huggingface.co/easylearning/LAM-MathDiag/raw/main/README.md",
+      "https://raw.githubusercontent.com/ai-for-edu/LAM-MathDiag/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "note": "The paper also reports a suite of 8,718 items across six benchmarks. Only the MathTrace column measures the new dataset. LAM-MathDiag is the model.",
+    "released": "2026-12-17",
+    "metric": "PRECDU dual-judge mean"
+  },
+  {
     "id": "mathtutorbench",
     "name": "MathTutorBench",
     "category": "math",
@@ -213145,6 +213415,33 @@
     "added": "2026-11-19"
   },
   {
+    "id": "mdobench",
+    "name": "MDOBench",
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents write numerical models and derivatives, then solve 66 multidisciplinary design problems. Reference implementations check correctness and measure speed.",
+    "org": "Tianyang Huang et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.27619",
+      "site": "https://mdobench.pages.dev/"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.27619",
+      "https://arxiv.org/html/2612.27619v1"
+    ],
+    "added": "2026-12-18",
+    "note": "The single-shot setting averages three draws. Each agent session lasts up to one hour. The first two tasks use 50 models and the optimization task uses 66 problems.",
+    "released": "2026-12-16",
+    "metric": "T3 optimization score"
+  },
+  {
     "id": "mdolly",
     "name": "mDolly",
     "aliases": [
@@ -215784,6 +216081,32 @@
     "evidence": [
       "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf"
     ]
+  },
+  {
+    "id": "medicinequad",
+    "name": "MedicineQuAD",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models answer six standard questions per medication for 1,466 medications. The authors compare short and long answers with separate references across 14 similarity and coverage measures.",
+    "org": "Ella Zarandi et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28533"
+    },
+    "access": "private",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28533",
+      "https://arxiv.org/pdf/2612.28533"
+    ],
+    "added": "2026-12-18",
+    "note": "The authors cannot redistribute the compiled dataset. The results measure agreement with the references. They do not establish clinical safety.",
+    "released": "2026-12-17",
+    "metric": "Reference similarity and medical term coverage"
   },
   {
     "id": "mediconfusion",
@@ -224770,6 +225093,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "mira-mint",
+    "name": "MIRA-MINT",
+    "category": "multilingual",
+    "subcategory": "multilingual-reasoning",
+    "level": "school",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models write and check German teaching materials for grades 7 to 10. They explain concepts, diagnose misconceptions, correct passages and match exercises to learning objectives.",
+    "org": "Stefan Pietrusky, Heidelberg University",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29149",
+      "repo": "https://github.com/stefanpietrusky/mira-mint",
+      "dataset": "https://huggingface.co/datasets/pietrusky/mira-mint"
+    },
+    "access": "public+private-holdout",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.29149",
+      "https://arxiv.org/html/2612.29149v1",
+      "https://raw.githubusercontent.com/stefanpietrusky/mira-mint/main/README.md",
+      "https://huggingface.co/datasets/pietrusky/mira-mint/raw/main/README.md",
+      "https://raw.githubusercontent.com/stefanpietrusky/mira-mint/main/06_ergebnisse/hauptlauf/genauigkeit_20261122-1120.csv"
+    ],
+    "added": "2026-12-18",
+    "note": "The published results use 280 reviewed items. The authors withhold 40. A judge panel scores open answers and strict criteria determine correctness for the final two tasks.",
+    "released": "2026-12-17",
+    "metric": "Criteria met and strict accuracy"
+  },
+  {
     "id": "mira-visual-cot",
     "name": "MIRA",
     "aliases": [
@@ -229136,6 +229490,32 @@
       "https://ojs.aaai.org/index.php/AAAI/article/view/39430"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "mmax-ja",
+    "name": "MMAX-ja",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models answer Japanese audio questions drawn from MMAR, MMAU and MMAU-Pro. The authors translate 7,305 items and add 775 items based on Japanese audio.",
+    "org": "Daisuke Niizumi et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28201"
+    },
+    "access": "unknown",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28201",
+      "https://arxiv.org/html/2612.28201v1"
+    ],
+    "added": "2026-12-18",
+    "note": "The authors compare full Japanese scores with matched translations and English originals. The open responses use a model judge.",
+    "released": "2026-12-17",
+    "metric": "Audio task measures"
   },
   {
     "id": "mmbench",
@@ -255014,6 +255394,35 @@
       "https://openreview.net/forum?id=yaqPf0KAlN",
       "https://raw.githubusercontent.com/KbsdJames/Omni-MATH/HEAD/README.md"
     ]
+  },
+  {
+    "id": "omni-psybench",
+    "name": "Omni-PsyBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Text and speech models conduct simulated counseling in Chinese across multiple sessions. Model judges score counseling skills, goal attainment and conduct at three stages.",
+    "org": "Shihao Xu et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28948"
+    },
+    "access": "unknown",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.28948",
+      "https://arxiv.org/html/2612.28948v1"
+    ],
+    "added": "2026-12-18",
+    "note": "The text and speech tracks use different judges and interaction rules. The authors score available stages. These simulations do not measure patient outcomes.",
+    "released": "2026-12-17",
+    "aliases": [
+      "OmniPsyBench"
+    ],
+    "metric": "Overall counseling score"
   },
   {
     "id": "omni-rewardbench",
@@ -344274,6 +344683,37 @@
       "https://github.com/TAG-Research/TAG-Bench"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "tail2drive",
+    "name": "Tail2Drive",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Driving policies face 75 rare situations in CARLA. Each run ends in success or one of four failure categories. A scenario-specific grader also checks compliance with the required maneuver.",
+    "org": "Éloi Zablocki et al.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29206",
+      "repo": "https://github.com/valeoai/tail2drive",
+      "site": "https://valeoai.github.io/tail2drive/"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.29206",
+      "https://arxiv.org/html/2612.29206v1",
+      "https://valeoai.github.io/tail2drive/",
+      "https://raw.githubusercontent.com/valeoai/tail2drive/main/README.md"
+    ],
+    "added": "2026-12-18",
+    "note": "The first release uses one run per policy and scenario with the same seed for all policies. The paper reports Bench2Drive separately.",
+    "released": "2026-12-17",
+    "metric": "Harmonic mean of success and driving scores",
+    "version": "First generation"
   },
   {
     "id": "tailor-bench",
