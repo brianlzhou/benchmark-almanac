@@ -1,7 +1,7 @@
 // Tests for the model discovery helpers: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, pageTitles, postsOf, LAB_SITES, type ModelFind } from './models.ts';
+import { modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, dateName, pageTitles, postsOf, labSites, LAB_SITES, SITE_RULES, type ModelFind, type ModelReader } from './models.ts';
 
 test("a lab's launch post names its model", () => {
   const lead = 'Today we are introducing our second model generation with Inkling 2 Small. It is a Mixture-of-Experts model with 594B total parameters.';
@@ -153,4 +153,89 @@ test('only exact phrases backed solely by AINews retire from the existing queue'
     assert.equal(newsLabelOnly({ name: name + ' Preview', sources: [article] }), false);
   }
   assert.equal(newsLabelOnly({ name: 'AA-Video-I2V v2.2', sources: [article] }), false);
+});
+
+// ---- the lab site reader's memory of what it has read ----------------------------------------------------
+/** A reader over canned pages. A URL with no page fails like a network error. */
+function siteReader(pages: Record<string, string>, seen: Record<string, string[]>) {
+  const found: string[] = [];
+  const fetched: string[] = [];
+  const x = {
+    r: {
+      text: async (url: string) => {
+        fetched.push(url);
+        if (pages[url] === undefined) throw new Error('fetch failed');
+        return pages[url];
+      },
+      read() {},
+      note() {},
+    },
+    from: '2026-12-15',
+    add: (f: { name: string }) => found.push(f.name),
+    known: () => false,
+    labOf: () => undefined,
+    hfAccounts: [],
+    seen,
+    finds: new Map(),
+    pause: 0,
+  } as unknown as ModelReader;
+  return { x, found, fetched };
+}
+const metaItem = (title: string, link: string, date: string, body: string) => `<item><title>${title}</title><link>${link}</link><pubDate>${date}</pubDate><content:encoded><![CDATA[${body}]]></content:encoded></item>`;
+const META = 'https://about.fb.com/news/feed/';
+const REFLECTION = 'https://reflection.ai/sitemap.xml';
+
+test('after a change of rules the site reader reads the last two weeks once more', async () => {
+  const launch = 'https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/';
+  const old = 'https://about.fb.com/news/2026/11/an-older-model-post/';
+  const feed =
+    '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>' +
+    metaItem('Tell Your Story With New Muse Image and Video Features', launch, 'Wed, 09 Dec 2026 10:00:38 +0000', '<p>Today, we’re introducing new ways to create with Muse, powered by Muse Video 2 and Muse Image 2, our most capable models for creating and editing video and images.</p>') +
+    metaItem('Introducing Muse Audio 1', old, 'Mon, 02 Nov 2026 10:00:00 +0000', '<p>Muse Audio 1 is our new model for speech.</p>') +
+    '</channel></rss>';
+  // both posts were read under the old rules, which named neither model
+  const seen: Record<string, string[]> = { [`site:${META}`]: [launch, old] };
+  const first = siteReader({ [META]: feed }, seen);
+  await labSites(first.x);
+  // the post from six days before the window is read again, and the one from November stays read
+  assert.deepEqual(first.found, ['Muse Video 2', 'Muse Image 2']);
+  assert.deepEqual(seen[`rules:${META}`], [SITE_RULES]);
+  assert.deepEqual(seen[`site:${META}`], [launch, old]);
+  const second = siteReader({ [META]: feed }, seen);
+  await labSites(second.x);
+  assert.deepEqual(second.found, []);
+});
+
+test('a post page that fails stays due, and so does a post past the cap of six', async () => {
+  const post = (n: number, date: string) => `<url><loc>https://reflection.ai/blog/post-${n}</loc><lastmod>${date}</lastmod></url>`;
+  const page = '<html><head><title>Introducing Asimov 2 Mini</title></head><body><main><h1>Introducing Asimov 2 Mini</h1><p>Asimov 2 Mini is our new open-weights model.</p></main></body></html>';
+  const url = (n: number) => `https://reflection.ai/blog/post-${n}`;
+  const sitemap = `<urlset>${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => post(n, '2026-12-16')).join('')}${post(9, '2026-11-01')}</urlset>`;
+  const key = `site:${REFLECTION}`;
+  // an earlier run read nothing but an older page, so all nine posts are new. Post 1 fails in the first run.
+  const seen: Record<string, string[]> = { [key]: ['https://reflection.ai/blog/older'], [`rules:${REFLECTION}`]: [SITE_RULES] };
+  const pages: Record<string, string> = { [REFLECTION]: sitemap };
+  for (const n of [2, 3, 4, 5, 6]) pages[url(n)] = '<html><main><p>Company news.</p></main></html>';
+  const first = siteReader(pages, seen);
+  await labSites(first.x);
+  assert.deepEqual(first.fetched.filter((u) => u.startsWith('https://reflection.ai/blog/')), [1, 2, 3, 4, 5, 6].map(url));
+  assert.deepEqual(first.found, []);
+  // post 1 failed inside the window, and posts 7, 8 and 9 were past the cap: all four are still due
+  assert.deepEqual(seen[key], [2, 3, 4, 5, 6].map(url));
+  pages[url(1)] = page;
+  pages[url(7)] = pages[url(8)] = '<html><main><p>Company news.</p></main></html>';
+  const second = siteReader(pages, seen);
+  await labSites(second.x);
+  assert.deepEqual(second.fetched.filter((u) => u.startsWith('https://reflection.ai/blog/')), [1, 7, 8, 9].map(url));
+  assert.deepEqual(second.found, ['Asimov 2 Mini']);
+  // post 9 failed too, and its date is before the window, so the reader does not try it again
+  assert.deepEqual(seen[key], [1, 2, 3, 4, 5, 6, 7, 8, 9].map(url));
+});
+
+test('a date beside a title is not a model name', () => {
+  // the three names a second read of December's posts gave on 2026-12-18
+  for (const name of ['Reflection October 16', 'December 11', 'CLI 2026.09.11 Fusion']) assert.equal(dateName(name), true, name);
+  for (const name of ['Gemini Titanium', 'DeepSeek V4.1 Flash 1214', 'Mistral 5 Flash', 'May 2', 'gpt-4o-2024-08-06']) assert.equal(dateName(name), false, name);
+  const lead = 'Introducing Fusion in Devin Desktop & CLI 2026.09.11 Fusion is the most efficient frontier harness for Opus, Fable and GPT models. It routes each step to the model that fits it.';
+  assert.deepEqual(launchedModels(['Introducing Fusion in Devin Desktop & CLI | Cognition'], lead), []);
 });

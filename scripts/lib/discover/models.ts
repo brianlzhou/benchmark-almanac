@@ -55,6 +55,8 @@ export interface ModelReader {
   hfAccounts: string[];
   /** Name keys from the last run, by list. */
   seen: Record<string, string[]>;
+  /** Milliseconds to wait before each page of a lab's site. One second when left out. */
+  pause?: number;
   /** The finds so far, by name key. */
   finds: Map<string, ModelFind>;
 }
@@ -444,11 +446,34 @@ export function launchedModels(titles: string[], lead: string): string[] {
   if (!first && WE_LAUNCH.test(text.slice(0, 1500))) first = opening[0];
   if (!first) return [];
   const family = first.split(/[\s-]/)[0];
-  return [first, ...opening.filter((n) => n !== first && n.split(/[\s-]/)[0] === family)].slice(0, 4);
+  return [first, ...opening.filter((n) => n !== first && n.split(/[\s-]/)[0] === family)].filter((n) => !dateName(n)).slice(0, 4);
 }
 
-/** New launch posts on labs' own sites. A post counts once its URL is new since the last run. */
+const DATE_NAME = /\b(?:January|February|March|April|June|July|August|September|October|November|December)\s+\d{1,2}\b|\b20\d\d\.\d{1,2}\.\d{1,2}\b/;
+/**
+ * True when a name is a date that a page prints beside its title: a byline ("Reflection October 16, 2026") or a
+ * dated release ("CLI 2026.09.11 Fusion"). The number reads as a version, so the name passes the other checks.
+ */
+export const dateName = (name: string) => DATE_NAME.test(name);
+
+/**
+ * The version of the launch-post rules: launchedModel, launchedModels and the site list. Raise it when a change lets
+ * the reader name launches it used to skip. Each site's posts dated in the last two weeks are then read once more.
+ * Gemini Titanium (2026-12-16) stayed out of the queue because its post was read a day before the rule that names it.
+ */
+export const SITE_RULES = '2';
+/** Page fetches one run may make across all sites. The rest wait for the next run, so the reader ends in time. */
+const SITE_PAGES = 24;
+const daysBefore = (iso: string, days: number) => new Date(Date.parse(`${iso}T00:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * New launch posts on labs' own sites. A post counts once its URL is new since the last run. A post that a run could
+ * not read stays due: one past the cap of six for each site, one past the run's page budget, and one whose page
+ * failed while its date is inside the window. On 2026-12-18 a second read of two weeks came to 42 pages on all sites.
+ */
 export async function labSites(x: ModelReader) {
+  let pages = SITE_PAGES;
+  const rereadFrom = daysBefore(x.from, 11);
   for (const site of LAB_SITES) {
     const text = await x.r.text(site.list).catch((e: Error) => (x.r.note(`${site.lab}: ${e.message}`), ''));
     if (!text) continue;
@@ -468,23 +493,38 @@ export async function labSites(x: ModelReader) {
     }
     x.r.read(posts.length);
     const prev = x.seen[k] ? new Set(x.seen[k]) : null;
-    // the first run takes posts dated inside the window; an undated list starts as a baseline
-    const fresh = posts.filter((p) => (prev ? !prev.has(p.url) : !!p.date && p.date >= x.from)).slice(0, 6);
+    const rules = `rules:${site.list}`;
+    const again = !!prev && x.seen[rules]?.[0] !== SITE_RULES;
+    // the first run takes posts dated inside the window; an undated list starts as a baseline. After a change of
+    // rules, the posts of the last two weeks are due once more, behind the new ones.
+    const isNew = (p: LabPost) => (prev ? !prev.has(p.url) : !!p.date && p.date >= x.from);
+    const due = [...posts.filter(isNew), ...(again ? posts.filter((p) => !isNew(p) && !!p.date && p.date >= rereadFrom) : [])];
+    const fresh = due.slice(0, 6);
+    const unread = new Set(due.slice(6).map((p) => p.url));
     for (const p of fresh) {
       let found: string[];
       if (site.pages === false) {
         // the page refuses scripts, so the feed's own words stand in for it
         found = launchedModels(pageTitles('', p.title), `${p.title ?? ''}. ${p.summary ?? ''}`);
       } else {
-        await new Promise((r) => setTimeout(r, 1000));
+        if (pages <= 0) {
+          unread.add(p.url);
+          continue;
+        }
+        pages--;
+        await new Promise((r) => setTimeout(r, x.pause ?? 1000));
         const html = await x.r.text(p.url).catch(() => '');
-        if (!html) continue;
+        if (!html) {
+          if (p.date && p.date >= (again ? rereadFrom : x.from)) unread.add(p.url);
+          continue;
+        }
         const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? html;
         found = launchedModels(pageTitles(html, p.title), stripTags(main).slice(0, 4000));
       }
       for (const name of found) x.add({ name, url: p.url, org: site.lab, created: p.date }, { source: `${site.lab} site`, kind: 'lab-post', url: p.url });
     }
-    x.seen[k] = posts.map((p) => p.url);
+    x.seen[k] = posts.filter((p) => !unread.has(p.url)).map((p) => p.url);
+    x.seen[rules] = [SITE_RULES];
   }
 }
 
