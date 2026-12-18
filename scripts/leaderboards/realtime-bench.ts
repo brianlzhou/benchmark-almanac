@@ -2,18 +2,19 @@
 // /assets/index-<hash>.js, holds each configuration's first three Wall Clock runs of every task as a JSON string,
 // `km=JSON.parse(`{"gpt-6-astra--high":{"tasks":{"task":[1,1,0],...},"entry":{name, effort, latencyMean, ...}}}`)`,
 // and sometimes its retrieval date. The bundle's file name changes with each release, so the
-// home page is read first to find it. The bundle is read as text, never run.
+// versioned leaderboard is read first to find it. The bundle is read as text, never run.
 //
 // The headline score is pass^1, the average success over the three runs, the board's default and the paper's
 // Table 3. Each row also carries pass^3 (the share of tasks solved in all three runs) and the mean decision
 // latency in seconds, which the board's Pareto chart plots against each other. Jev ran the 30 web tasks only,
 // and is excluded from the full-benchmark leaderboard.
 import { createHash } from 'node:crypto';
+import { today } from '../lib/util.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { realtimeTables, type Config } from '../lib/boards/realtime-measures.ts';
-import { fetchText } from '../lib/util.ts';
+import { realtimeBundle, realtimeDate, realtimePage } from '../lib/boards/realtime-bundle.ts';
 
-const PAGE = 'https://realtimeagents.org/';
+const PAGE = realtimePage('1.0');
 // The authors' /assets/index-D8NB8Jz_.js binds retrieved: 2026-11-13 to this exact JSON literal.
 // The December bundle moved the update date to a separate single-run list. It leaves all 23
 // three-run configurations byte-for-byte unchanged. Never apply that page date to these runs.
@@ -21,8 +22,8 @@ const novemberConfigurations = 'd3529ee44a61b0d55b5dbfc0df752068be2174b4014a5690
 
 const board: Leaderboard = {
   benchmark: 'realtime-bench',
-  url: 'https://realtimeagents.org/#/leaderboard',
-  feed: `${PAGE}assets/index-<hash>.js (the configurations JSON: three Wall Clock runs per task, and latency)`,
+  url: PAGE,
+  feed: 'https://realtimeagents.org/assets/index-<hash>.js (1.0 Wall Clock configurations and separate single-run results)',
   terms: 'The site’s robots.txt allows the leaderboard. The project code is MIT-licensed (github.com/RealtimeAgents/Realtime-Bench).',
   aliases: {},
   chart: {
@@ -35,17 +36,14 @@ const board: Leaderboard = {
     return (await readBoard()).rows;
   },
   async fetchWithTables(resolve, retrieved) {
-    const { rows, configs, js, date } = await readBoard();
+    const { rows, configs, js, date } = await readBoard(retrieved);
     const tables = realtimeTables(configs, js, date, retrieved, resolve);
     return { rows, tables: { [board.benchmark]: tables } };
   },
 };
 
-async function readBoard() {
-  const home = await fetchText(PAGE);
-  const asset = home.match(/\/assets\/index-[\w-]+\.js/)?.[0];
-  if (!asset) throw new Error('no script bundle linked from the home page');
-  const js = await fetchText(new URL(asset, PAGE).href);
+async function readBoard(retrieved = today()) {
+  const { js } = await realtimeBundle(PAGE);
   // Select the configurations by their schema, not a minifier's variable name.
   let configs: Record<string, Config> | undefined;
   let date: string | undefined;
@@ -71,7 +69,7 @@ async function readBoard() {
   if (!configs) throw new Error('no configurations in the bundle');
   // A changed bundle once removed the date from every entry. Keep the previous
   // capture until the source identifies the snapshot, even if scores match.
-  if (!date || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) {
+  if (!date || !realtimeDate(date, '2026-11-13', retrieved)) {
     throw new Error('Realtime-Bench snapshot date missing or invalid');
   }
   const rows: LeaderboardRow[] = [];

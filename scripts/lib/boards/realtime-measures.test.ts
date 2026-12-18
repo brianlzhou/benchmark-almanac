@@ -37,6 +37,7 @@ function fixture() {
 
 const separate = 'd="2026-12-16",runs=[{id:"skydive",model:"skydive",name:"Skydive",effort:"default",' +
   'cohort:"single-run",singleRun:!0,solved:25,scored:50,total:50,score:50,latencyMean:3,latencySamples:14,' +
+  'outcomes:{' + Array.from({ length: 50 }, (_, i) => 'task' + i + ':{solved:!' + i % 2 + '}').join(',') + '},' +
   'categories:{web:{total:30,solved:15,latencyMean:3,latencySamples:10},game:{total:20,solved:10,latencyMean:3,latencySamples:4}}}],' +
   'table={updated:d,entries:runs}';
 const read = (c: Record<string, Config>, js = separate) =>
@@ -45,7 +46,7 @@ const read = (c: Record<string, Config>, js = separate) =>
 test('Realtime-Bench separates the web subset and the single-run result', () => {
   const tables = read(fixture());
   const [all, web, tasks, game, games, single] = tables;
-  assert.deepEqual(tables.map(t => t.rows.length), [22, 23, 23, 22, 22, 1]);
+  assert.deepEqual(tables.map(t => t.rows.length), [22, 23, 23, 22, 22, 1, 1]);
   assert.deepEqual(all.rows[0].values.slice(0, 3), [40, 80, 100]);
   assert.deepEqual(web.rows[22].values.slice(0, 5), [33.33, 0, 0, 66.67, 100]);
   assert.equal(web.rows[22].model, undefined);
@@ -53,6 +54,8 @@ test('Realtime-Bench separates the web subset and the single-run result', () => 
   assert.equal(game.rows[0].values[0], 100);
   assert.deepEqual(games.rows[0].values, Array(20).fill(3));
   assert.deepEqual(single.rows[0].values, [50, 25, 15, 10, 3, 14, 3, 10, 3, 4]);
+  assert.equal(tables[6].rows[0].values.length, 50);
+  assert.equal(tables[6].rows[0].values.filter(Boolean).length, 25);
   assert.match(single.locator, /2026-12-16/);
   assert.match(all.locator, /2026-11-13/);
 });
@@ -75,6 +78,8 @@ test('Realtime-Bench refuses partial runs, contradictory trials and unrelated da
   const c = fixture();
   for (const js of ['', separate + ',' + separate, separate.replace('updated:d', 'updated:b'),
     separate.replace('entries:runs', 'entries:other'), separate.replace('12-16', '12-21'),
-    separate.replace('solved:25', 'solved:24'), separate.replace('singleRun:!0', 'singleRun:false')])
+    separate.replace('solved:25', 'solved:24'), separate.replace('singleRun:!0', 'singleRun:false'),
+    separate.replace('task0:{solved:!0}', 'task0:{solved:!1}'), separate.replace('task0:', 'foreign:'), separate.replace('id:"skydive"', 'id:"other"'),
+    separate.replace('singleRun:!0', 'domains:{},singleRun:!0')])
     assert.throws(() => read(c, js), /Realtime-Bench/);
 });
