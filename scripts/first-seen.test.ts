@@ -722,3 +722,27 @@ test('a named result keeps its board-reported model release when the model joins
   updateLedger(data, start, end, day);
   assert.deepEqual(data.rows.at(-1), [board, current[1], 'max', null, first]);
 });
+
+test('FirmMem carries the old Flash date only for the confirmed October result', () => {
+  const id = 'firmmem-bench', url = 'https://endex.ai/research/firmmem-bench';
+  const src = { url, feed: url };
+  const view = (rows: Row[], others: Row[], facts = src) => snapshot({ boards: { [id]: facts }, rows, others }, checkpoints);
+  const old: Row = [id, 'DeepSeek V4.1 Flash (snapshot unspecified)', 'default', null, 72.7, '2026-11-29', 0.58,
+    null, { precision: 91.1, recall: 61.7, pareto: 1 }, { open: true }];
+  const revised: Row = [id, october, 'default', null, 72.7, '2026-10-17', 0.58,
+    null, { precision: 91.1, recall: 61.7, pareto: 0 }, { open: true, run: '2026-11-29' }];
+  const later: Row = [id, december, 'default', null, 76.4, '2026-12-14', 0.14,
+    null, { precision: 88.9, recall: 68, pareto: 0 }, { open: true }];
+  const before = view([], [old]), after = view([revised, later], []);
+  const state = ledger([id, '~' + old[1], 'default', null, first]);
+  assert.deepEqual(updateLedger(state, before, after, day).rows, [key(later)]);
+  assert.deepEqual(state.rows.slice(1), [[id, october, 'default', null, first], [id, december, 'default', null, day]]);
+  assert.deepEqual(updateLedger(state, before, after, day).rows, []);
+  assert.deepEqual(posts(before, view([revised], [old])), [key(revised)]);
+  assert.deepEqual(posts(before, view([revised], [], { ...src, feed: url + '/archive' })), [key(revised)]);
+  assert.deepEqual(posts(view([], [old, old]), view([revised], [])), [key(revised)]);
+  for (const change of [{ 2: 'high' }, { 4: 72.8 }, { 6: 0.6 }, { 8: {} }, { 9: { open: true, run: day } }]) {
+    const row: Row = Object.assign([...revised] as Row, change);
+    assert.deepEqual(posts(before, view([row], [])), [key(row)]);
+  }
+});

@@ -281,7 +281,8 @@ const maze = 'maze-bench', legacyMaze = 'maze-bench-1-0', zero = 'zerobench';
 const agri = 'agrieval-harbin';
 const plotly = 'dataanalyticsbench-plotly';
 const beyondArena = 'beyondarena-tabular';
-const correctedBoards = new Set([beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri]);
+const firmMem = 'firmmem-bench';
+const correctedBoards = new Set([firmMem, beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri]);
 
 // The AgriEval paper names the API products without dates. Moving the original
 // scores to those names must not date them as new posts when pinning revision 1.
@@ -436,8 +437,8 @@ function plotlyFlashMove(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
         { reportedRelease: '2026-11-16', open: true }])) moved.set(key, old);
 }
 
-// BeyondArena includes the imputation rate in the key. Check both observations before carrying the date.
-function tabDptMove(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+// A rolling metric changed with the label. Check both observations before carrying the date.
+function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
   function pair(id: string, old: string, key: string, feed: string) {
     if (cur.boards[id]?.feed !== feed || !sameSource(prev.boards[id], cur.boards[id]) ||
         prev.entries.has(key) || cur.entries.has(old) || candidates.has(key) ||
@@ -455,10 +456,21 @@ function tabDptMove(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, c
         (r[8] as Record<string, number> | undefined)?.imputedPct === [14.65, 15.35][i] &&
         isDeepStrictEqual(r[9], { submitter: 'Layer 6 AI', verified: true, license: 'Apache-2.0',
           low: [993, 991][i], high: [1057, 1056][i] }))) moved.set(after, before);
+
+  // Endex now names the October checkpoint and reprices the frontier.
+  const old = rowKey(firmMem, '~DeepSeek V4.1 Flash (snapshot unspecified)', 'default', null);
+  const key = rowKey(firmMem, 'deepseek-v4-1-flash-1017', 'default', null);
+  const feed = 'https://endex.ai/research/firmmem-bench';
+  const firm = pair(firmMem, old, key, feed);
+  if (firm && cur.boards[firmMem].url === feed && cur.released.get('deepseek-v4-1-flash-1017') === '2026-10-17' &&
+      isDeepStrictEqual(firm[0].slice(4), [72.7, '2026-11-29', 0.58, null,
+        { precision: 91.1, recall: 61.7, pareto: 1 }, { open: true }]) &&
+      isDeepStrictEqual(firm[1].slice(4), [72.7, '2026-10-17', 0.58, null,
+        { precision: 91.1, recall: 61.7, pareto: 0 }, { open: true, run: '2026-11-29' }])) moved.set(key, old);
 }
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
-  tabDptMove(prev, cur, moved, candidates);
+  reviewedChanges(prev, cur, moved, candidates);
   plotlyFlashMove(prev, cur, moved, candidates);
   agriMoves(prev, cur, moved, candidates);
   previewCostChange(prev, cur, moved, candidates);
