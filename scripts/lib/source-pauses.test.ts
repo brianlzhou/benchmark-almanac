@@ -227,3 +227,24 @@ test('Higgsfield pauses the Arena and its feed before any network access', async
   await assert.rejects(reader.text(higgsfield.url), /paused/);
   assert.equal(net.mock.callCount(), 0);
 });
+
+test('Daloopa, DualEntry and Bretton stop before network access and retain independent feeds', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const discovery = makeReader('test', new AbortController().signal);
+  for (const host of ['daloopa.com', 'dualentry.com', 'bretton.com']) {
+    assert.ok(pausedURL('https://' + host + '/'));
+    assert.ok(!pausedURL('https://' + host + '.example.org/'));
+    assert.ok(!pausedURL('https://not' + host + '/'));
+    await assert.rejects(discovery.text('https://WWW2.' + host.toUpperCase() + '.:443/benchmark'), /paused/);
+  }
+  for (const id of ['daloopa-financial-retrieval', 'dualentry-accounting-ai-benchmark']) {
+    const board = (await import('../leaderboards/' + id + '.ts')).default;
+    assert.ok(pausedBoard(board));
+    assert.ok(pausedURL(board.feed));
+    await assert.rejects(board.fetch(), /paused/);
+  }
+  const release = (await import('../leaderboards/finretrieval-v2.ts')).default;
+  assert.ok(!pausedBoard(release));
+  assert.ok(!pausedURL('https://github.com/daloopa/finretrieval-v2'));
+  assert.equal(net.mock.callCount(), 0);
+});
