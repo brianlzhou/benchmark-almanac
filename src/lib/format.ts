@@ -79,6 +79,11 @@ export function boardCost(value: number | null | undefined): string | undefined 
 export function boardDetail(value: number, unit?: string): string | undefined {
   if (!Number.isFinite(value)) return;
   if (unit === 'usd' || unit === '$') return boardCost(value);
+  // A short score such as 4.305 can otherwise round in opposite directions in bars and tables.
+  if (unit === 'score' || unit === 'index') {
+    const digits = String(value);
+    return /\.\d{2,4}$/.test(digits) ? digits : undefined;
+  }
   if (unit !== '%') return;
   // A difference of two thousandths separates the leading Vals voices. Keep short decimals
   // intact, but leave long computed fractions to the usual formatter.
