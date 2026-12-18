@@ -1,4 +1,918 @@
 {
+  "360repbench": [
+    {
+      "key": "panoramic-readouts",
+      "title": "Scene and geometric readouts",
+      "source": "https://arxiv.org/html/2612.22573v2",
+      "locator": "Table 8 (S5.T8)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors use the same frozen readout protocol for tracks 1 to 4 and 8 to 14.",
+      "columns": [
+        {
+          "name": "Upright mIoU",
+          "definition": "Mean intersection over union for upright segmentation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rotated mIoU",
+          "definition": "Mean intersection over union after rotation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Depth δ1",
+          "definition": "Fraction of pixels within the first depth threshold.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Normal error",
+          "definition": "Mean surface normal angle error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Scene",
+          "definition": "Top-one room classification accuracy.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Box AP",
+          "definition": "Longitude-periodic object detection.",
+          "unit": "AP",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mask AP",
+          "definition": "Longitude-periodic instance segmentation.",
+          "unit": "AP",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pose",
+          "definition": "Correct keypoints at the 0.10 threshold.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Polar mIoU",
+          "definition": "Semantic retention after moving content toward a pole.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Match error",
+          "definition": "Solid-angle weighted median ray error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Heading error",
+          "definition": "Mean angular error from a partial view.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 1",
+          "definition": "Cross-camera top result retrieved the correct room.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NEPA-L",
+          "values": [
+            7.01,
+            6.04,
+            37.13,
+            73.95,
+            62.2,
+            1.07,
+            0.91,
+            63.77,
+            4.81,
+            55.33,
+            2.89,
+            8.88
+          ]
+        },
+        {
+          "label": "AIM-600M",
+          "values": [
+            29.49,
+            18.42,
+            47.98,
+            34.58,
+            71.31,
+            7.41,
+            5.47,
+            67,
+            7.31,
+            77.54,
+            57.36,
+            12.26
+          ]
+        },
+        {
+          "label": "AIMv2-L",
+          "values": [
+            31.2,
+            18.42,
+            49.83,
+            39.6,
+            82.84,
+            2.66,
+            2.07,
+            69.23,
+            4.97,
+            81.6,
+            14.3,
+            2.85
+          ]
+        },
+        {
+          "label": "Web-MAE",
+          "values": [
+            32.13,
+            19.58,
+            54.95,
+            32.76,
+            81.77,
+            10.43,
+            8.17,
+            67.99,
+            5.36,
+            52.4,
+            1.34,
+            13.89
+          ]
+        },
+        {
+          "label": "STELLAR-L",
+          "values": [
+            30.17,
+            18.38,
+            57.13,
+            34.24,
+            82.04,
+            9.72,
+            7.39,
+            72.95,
+            5.8,
+            63.48,
+            1.38,
+            9.35
+          ]
+        },
+        {
+          "label": "DSeq-JEPA-B",
+          "values": [
+            30.98,
+            18.86,
+            50.4,
+            34.02,
+            83.65,
+            9.07,
+            7.32,
+            69.73,
+            7.12,
+            72.59,
+            8.48,
+            10.09
+          ]
+        },
+        {
+          "label": "LeVLJEPA-B",
+          "values": [
+            34.88,
+            22.43,
+            54.68,
+            34.72,
+            82.84,
+            9.57,
+            7.33,
+            74.94,
+            6.17,
+            49.36,
+            1.55,
+            12.6
+          ]
+        },
+        {
+          "label": "ResNeXt-101 (64×4d)",
+          "values": [
+            24.81,
+            17.16,
+            46.85,
+            49.06,
+            83.11,
+            6.55,
+            4.32,
+            71.96,
+            7.03,
+            45.38,
+            3.53,
+            15.92
+          ]
+        },
+        {
+          "label": "ALPS-B",
+          "values": [
+            37.87,
+            24.29,
+            44.79,
+            34,
+            85.52,
+            9.04,
+            6.88,
+            70.97,
+            6.19,
+            69.8,
+            1.96,
+            5.49
+          ]
+        },
+        {
+          "label": "KoPE-L",
+          "values": [
+            39.71,
+            26.57,
+            60.58,
+            33.68,
+            86.86,
+            9.82,
+            7.73,
+            72.46,
+            8.17,
+            44.96,
+            1.42,
+            9.15
+          ]
+        },
+        {
+          "label": "Pixio-B",
+          "values": [
+            40.42,
+            23.76,
+            65.72,
+            29.93,
+            84.18,
+            11.07,
+            8.56,
+            75.43,
+            3.77,
+            82.87,
+            11.05,
+            1.56
+          ]
+        },
+        {
+          "label": "Pixio-L",
+          "values": [
+            44.3,
+            28.45,
+            77.51,
+            29.36,
+            84.45,
+            12.5,
+            10.05,
+            75.93,
+            3.79,
+            78.52,
+            9.54,
+            0.41
+          ]
+        },
+        {
+          "label": "SigLIP2 NaFlex",
+          "values": [
+            40.39,
+            30.62,
+            59.61,
+            34.33,
+            85.25,
+            16.82,
+            12.94,
+            74.94,
+            7.8,
+            70.25,
+            4.46,
+            24.59
+          ]
+        },
+        {
+          "label": "Web-DINO",
+          "values": [
+            44.44,
+            31.32,
+            65.97,
+            28.7,
+            86.6,
+            11.28,
+            8.35,
+            74.69,
+            5.74,
+            64.42,
+            2.6,
+            8.06
+          ]
+        },
+        {
+          "label": "PE-Spatial-L",
+          "values": [
+            44.61,
+            35.24,
+            52.84,
+            38.43,
+            81.23,
+            14.27,
+            10.99,
+            72.46,
+            8.77,
+            30.12,
+            1.82,
+            36.04
+          ]
+        },
+        {
+          "label": "SAM 3.1",
+          "values": [
+            48.98,
+            38.74,
+            66.91,
+            33.82,
+            85.79,
+            17.55,
+            12.99,
+            78.16,
+            10.28,
+            56.16,
+            1.77,
+            11.65
+          ]
+        },
+        {
+          "label": "C-RADIOv4-SO400M",
+          "values": [
+            51.54,
+            44.75,
+            74.65,
+            28.75,
+            87.13,
+            21.09,
+            16.47,
+            76.18,
+            17.55,
+            33.35,
+            1.96,
+            32.45
+          ]
+        },
+        {
+          "label": "EquiSSL (icosahedral SSL)",
+          "values": [
+            7.7,
+            7.34,
+            34.6,
+            70.68,
+            43.7,
+            0.11,
+            0.08,
+            52.61,
+            5.85,
+            7.97,
+            54.85,
+            15.45
+          ]
+        },
+        {
+          "label": "Depth Anything 3 Base",
+          "values": [
+            30.41,
+            17.47,
+            64.96,
+            28.38,
+            72.39,
+            14.21,
+            10.88,
+            73.7,
+            2.04,
+            84.78,
+            78.52,
+            3.73
+          ]
+        },
+        {
+          "label": "Depth Anything 3 Large 1.1",
+          "values": [
+            31.75,
+            17.55,
+            44.48,
+            27.79,
+            78.55,
+            15.08,
+            12.1,
+            72.21,
+            2.46,
+            84.25,
+            88.31,
+            3.32
+          ]
+        },
+        {
+          "label": "VGGT-Ω 416",
+          "values": [
+            46.07,
+            32.74,
+            68.71,
+            29.35,
+            85.25,
+            17.7,
+            13.76,
+            74.94,
+            5.29,
+            47.38,
+            2.34,
+            5.08
+          ]
+        },
+        {
+          "label": "OOOPS",
+          "values": [
+            33.05,
+            21.62,
+            53.84,
+            34.19,
+            83.38,
+            10.31,
+            7.86,
+            76.43,
+            4.48,
+            70.57,
+            3.11,
+            6.44
+          ]
+        },
+        {
+          "label": "PanoSAMic",
+          "values": [
+            44.39,
+            26.94,
+            42.31,
+            39.15,
+            83.65,
+            12.06,
+            9.71,
+            74.44,
+            5.04,
+            76.61,
+            8.55,
+            2.98
+          ]
+        },
+        {
+          "label": "PaGeR (6-face panoramic)",
+          "values": [
+            27.16,
+            18.12,
+            13.63,
+            23.91,
+            66.49,
+            16.58,
+            12.79,
+            75.43,
+            4.18,
+            83.98,
+            84.94,
+            1.56
+          ]
+        },
+        {
+          "label": "PaGeR depth",
+          "values": [
+            27.73,
+            19.25,
+            34.16,
+            24.88,
+            56.57,
+            16.72,
+            12.72,
+            75.68,
+            6.63,
+            84.2,
+            87.6,
+            1.15
+          ]
+        },
+        {
+          "label": "PaGeR normals",
+          "values": [
+            26.2,
+            17.37,
+            3.25,
+            23.7,
+            64.88,
+            15.74,
+            12.12,
+            70.47,
+            7.14,
+            85.52,
+            88.78,
+            3.05
+          ]
+        },
+        {
+          "label": "PanDA-L",
+          "values": [
+            46.8,
+            35.43,
+            83.86,
+            27.88,
+            84.18,
+            15.95,
+            12.25,
+            76.43,
+            5.76,
+            68.51,
+            12.54,
+            3.79
+          ]
+        },
+        {
+          "label": "PanoVGGT",
+          "values": [
+            40.38,
+            25.95,
+            87.11,
+            25.07,
+            84.72,
+            15.41,
+            12.09,
+            77.92,
+            2.99,
+            77.65,
+            80.12,
+            2.1
+          ]
+        },
+        {
+          "label": "DAP",
+          "values": [
+            46.14,
+            32.51,
+            76.71,
+            27.39,
+            83.91,
+            18.61,
+            14.94,
+            78.41,
+            2.63,
+            73.48,
+            3.95,
+            4.95
+          ]
+        },
+        {
+          "label": "V-JEPA 2.1-L (host)",
+          "values": [
+            43.26,
+            28.88,
+            69.99,
+            28.44,
+            86.33,
+            15.9,
+            12.89,
+            76.18,
+            3.66,
+            64.07,
+            2.05,
+            4.4
+          ]
+        },
+        {
+          "label": "V-JEPA 2.1-L + Shared-rotation JEPA",
+          "values": [
+            44.08,
+            33.63,
+            70.85,
+            25.65,
+            85.52,
+            15.15,
+            11.95,
+            78.16,
+            5.95,
+            58.12,
+            5.56,
+            2.1
+          ]
+        },
+        {
+          "label": "V-JEPA 2.1-L + 360°-JEPA-C",
+          "values": [
+            47.85,
+            46.13,
+            76.82,
+            28.99,
+            88.2,
+            16.02,
+            12.51,
+            77.42,
+            38.65,
+            19.47,
+            1.41,
+            41.46
+          ]
+        },
+        {
+          "label": "DINOv3-L (host)",
+          "values": [
+            51,
+            46.08,
+            67.25,
+            28.66,
+            84.99,
+            17.31,
+            13.61,
+            77.42,
+            19.72,
+            43.06,
+            4.32,
+            35.77
+          ]
+        },
+        {
+          "label": "DINOv3-L + 360°-JEPA-P",
+          "values": [
+            52.12,
+            50.95,
+            75.86,
+            27.73,
+            86.33,
+            17.01,
+            13.5,
+            76.92,
+            46.78,
+            29.76,
+            2.93,
+            44.44
+          ]
+        },
+        {
+          "label": "DINOv3-L + 360°-JEPA-C",
+          "values": [
+            51.8,
+            50.07,
+            78.09,
+            26.83,
+            85.79,
+            17.29,
+            13.71,
+            75.19,
+            45.36,
+            26.99,
+            3.17,
+            45.87
+          ]
+        },
+        {
+          "label": "MTPano-140k (task-distilled host)",
+          "values": [
+            52.68,
+            46.05,
+            80.29,
+            25,
+            87.13,
+            19.1,
+            15.23,
+            79.4,
+            15,
+            42.01,
+            3.38,
+            26.56
+          ]
+        },
+        {
+          "label": "MTPano-140k + 360°-JEPA-C",
+          "values": [
+            53.19,
+            51.82,
+            84.09,
+            24.76,
+            86.86,
+            18.8,
+            15.2,
+            79.16,
+            40.51,
+            28.57,
+            3.34,
+            40.18
+          ]
+        },
+        {
+          "label": "MTPano-408k (task-distilled host)",
+          "values": [
+            52.86,
+            44.83,
+            80.64,
+            25.32,
+            86.33,
+            19.31,
+            15.37,
+            78.41,
+            13.25,
+            46.1,
+            2.89,
+            22.36
+          ]
+        },
+        {
+          "label": "MTPano-408k + 360°-JEPA-C",
+          "values": [
+            53.08,
+            50.92,
+            81.05,
+            24.61,
+            85.79,
+            18.93,
+            15.65,
+            78.66,
+            39.34,
+            29.34,
+            2.92,
+            38.89
+          ]
+        }
+      ]
+    },
+    {
+      "key": "restoration",
+      "title": "Image restoration",
+      "source": "https://arxiv.org/html/2612.22573v2",
+      "locator": "Table 9 (S5.T9)",
+      "retrieved": "2026-12-18",
+      "condition": "Each restoration task uses 1,000 held-out panoramas and a frozen representation. The degraded input is a reference.",
+      "columns": [
+        {
+          "name": "Deraining WS-PSNR",
+          "definition": "Deraining with a solid-angle weighted peak signal to noise ratio.",
+          "unit": "dB",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Deraining WS-SSIM",
+          "definition": "Deraining with a solid-angle weighted luminance similarity score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dehazing WS-PSNR",
+          "definition": "Dehazing with a solid-angle weighted peak signal to noise ratio.",
+          "unit": "dB",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dehazing WS-SSIM",
+          "definition": "Dehazing with a solid-angle weighted luminance similarity score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Denoising WS-PSNR",
+          "definition": "Denoising with a solid-angle weighted peak signal to noise ratio.",
+          "unit": "dB",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Denoising WS-SSIM",
+          "definition": "Denoising with a solid-angle weighted luminance similarity score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Degraded input (pixel reference)",
+          "values": [
+            20.97,
+            0.8079,
+            11.12,
+            0.7027,
+            29.62,
+            0.8243
+          ]
+        },
+        {
+          "label": "EquiSSL (icosahedral SSL)",
+          "values": [
+            18.81,
+            0.6363,
+            14.98,
+            0.6026,
+            19.66,
+            0.6472
+          ]
+        },
+        {
+          "label": "DINOv3-L (host)",
+          "values": [
+            20.97,
+            0.6628,
+            19.98,
+            0.653,
+            21.21,
+            0.6668
+          ]
+        },
+        {
+          "label": "DINOv3-L + 360°-JEPA-P",
+          "values": [
+            21.27,
+            0.6651,
+            20.12,
+            0.6553,
+            21.63,
+            0.6705
+          ]
+        },
+        {
+          "label": "DINOv3-L + 360°-JEPA-C",
+          "values": [
+            21.32,
+            0.6656,
+            20.18,
+            0.6558,
+            21.63,
+            0.6704
+          ]
+        },
+        {
+          "label": "MTPano-140k (task-distilled host)",
+          "values": [
+            21.22,
+            0.6648,
+            20.06,
+            0.6536,
+            21.55,
+            0.6704
+          ]
+        },
+        {
+          "label": "MTPano-140k + 360°-JEPA-C",
+          "values": [
+            21.11,
+            0.6653,
+            20.06,
+            0.6541,
+            21.48,
+            0.6709
+          ]
+        },
+        {
+          "label": "MTPano-408k (task-distilled host)",
+          "values": [
+            21.28,
+            0.6669,
+            19.99,
+            0.6534,
+            21.5,
+            0.6708
+          ]
+        },
+        {
+          "label": "MTPano-408k + 360°-JEPA-C",
+          "values": [
+            21.14,
+            0.666,
+            20.15,
+            0.6553,
+            21.54,
+            0.6714
+          ]
+        }
+      ]
+    }
+  ],
   "3dbench": [
     {
       "key": "lamm",
@@ -293882,6 +294796,4506 @@
             52.2
           ],
           "setting": "Long context"
+        }
+      ]
+    }
+  ],
+  "cook-e": [
+    {
+      "key": "simulation",
+      "title": "Simulated kitchen",
+      "source": "https://arxiv.org/html/2612.27404v1",
+      "locator": "Table 3 (S4.T3)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors averaged five simulation rollouts per task across five tasks and both communication modes.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Episodes completed before the time limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Team efficiency",
+          "definition": "Relative speed on the human reference scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human burden",
+          "definition": "Work by the human relative to working alone.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Human delay",
+          "definition": "Waiting time relative to the completion time of one human.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Robot contribution",
+          "definition": "Share of completed subtasks performed by the robot.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot response",
+          "definition": "Response time of the agent or its instructing model.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "H (human alone)",
+          "values": [
+            100,
+            0,
+            1,
+            0,
+            null,
+            null
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "H-H (two humans)",
+          "values": [
+            100,
+            1,
+            0.57,
+            0,
+            null,
+            null
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            64,
+            -2.28,
+            1.26,
+            39.9,
+            9.9,
+            5.3
+          ],
+          "setting": "Latency free",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            72,
+            -2.6,
+            1.3,
+            44.8,
+            10.6,
+            24.1
+          ],
+          "setting": "Latency free",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            66,
+            -3.06,
+            1.29,
+            53.2,
+            8,
+            5.7
+          ],
+          "setting": "Latency free",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            70,
+            -2.32,
+            1.29,
+            49.1,
+            13.3,
+            9.2
+          ],
+          "setting": "Latency free",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            100,
+            -0.36,
+            1.06,
+            4.6,
+            0,
+            0.04
+          ],
+          "setting": "Latency free, no communication",
+          "model": "pi0-5"
+        },
+        {
+          "label": "π0.5 + Planner",
+          "values": [
+            96,
+            -0.82,
+            1.08,
+            1.5,
+            0,
+            13
+          ],
+          "setting": "Latency free"
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "values": [
+            96,
+            -0.87,
+            1.07,
+            4.5,
+            0,
+            3.8
+          ],
+          "setting": "Latency free"
+        },
+        {
+          "label": "MolmoAct 2",
+          "values": [
+            52,
+            -2.34,
+            1.47,
+            44.6,
+            0,
+            0.16
+          ],
+          "setting": "Latency free, no communication",
+          "model": "molmoact-2"
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "values": [
+            74,
+            -2.12,
+            1.19,
+            21.3,
+            0,
+            13.6
+          ],
+          "setting": "Latency free"
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "values": [
+            84,
+            -1.54,
+            1.18,
+            20.6,
+            0,
+            4.1
+          ],
+          "setting": "Latency free"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            58,
+            -3.39,
+            1.25,
+            47.5,
+            2,
+            4.8
+          ],
+          "setting": "Latency aware",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            60,
+            -2.14,
+            1.29,
+            36,
+            0.1,
+            23.7
+          ],
+          "setting": "Latency aware",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            58,
+            -2.36,
+            1.25,
+            43.8,
+            2.1,
+            5.5
+          ],
+          "setting": "Latency aware",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            64,
+            -2.25,
+            1.26,
+            39.3,
+            0.3,
+            17.8
+          ],
+          "setting": "Latency aware",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            96,
+            -0.42,
+            1.05,
+            4.3,
+            0,
+            0.04
+          ],
+          "setting": "Latency aware, no communication",
+          "model": "pi0-5"
+        },
+        {
+          "label": "π0.5 + Planner",
+          "values": [
+            98,
+            -0.51,
+            1.07,
+            1.6,
+            0,
+            12.6
+          ],
+          "setting": "Latency aware"
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "values": [
+            92,
+            -1.21,
+            1.1,
+            1.3,
+            0,
+            3.6
+          ],
+          "setting": "Latency aware"
+        },
+        {
+          "label": "MolmoAct 2",
+          "values": [
+            72,
+            -1.55,
+            1.28,
+            21.9,
+            0,
+            0.16
+          ],
+          "setting": "Latency aware, no communication",
+          "model": "molmoact-2"
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "values": [
+            90,
+            -0.71,
+            1.11,
+            13.9,
+            0,
+            12.8
+          ],
+          "setting": "Latency aware"
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "values": [
+            76,
+            -2.01,
+            1.18,
+            31.5,
+            0,
+            4
+          ],
+          "setting": "Latency aware"
+        }
+      ],
+      "note": "Standalone robot policies ran without communication. Human references have no robot response time. Blank cells mark measures that do not apply."
+    },
+    {
+      "key": "physical",
+      "title": "Physical kitchen",
+      "source": "https://arxiv.org/html/2612.27404v1",
+      "locator": "Table 5 (S4.T5)",
+      "retrieved": "2026-12-18",
+      "condition": "The authors averaged three physical trials per task across five tasks and both communication modes. Robot runs include latency.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Episodes completed before the time limit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Team efficiency",
+          "definition": "Relative speed on the human reference scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human burden",
+          "definition": "Work by the human relative to working alone.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Human delay",
+          "definition": "Waiting time relative to the completion time of one human.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Robot contribution",
+          "definition": "Share of completed subtasks performed by the robot.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot response",
+          "definition": "Response time of the agent or its instructing model.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "H (human alone)",
+          "values": [
+            100,
+            0,
+            1,
+            0,
+            null,
+            null
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "H-H (two humans)",
+          "values": [
+            100,
+            1,
+            0.65,
+            0,
+            null,
+            null
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "H-R (teleop.)",
+          "values": [
+            100,
+            0.69,
+            0.78,
+            7.5,
+            27.6,
+            null
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            80,
+            -2.69,
+            1.32,
+            49.5,
+            5.1,
+            7
+          ],
+          "setting": "Latency aware",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            70,
+            -2.4,
+            1.23,
+            52.9,
+            0,
+            35.9
+          ],
+          "setting": "Latency aware",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            80,
+            -2.05,
+            1.34,
+            32.7,
+            0.6,
+            6.6
+          ],
+          "setting": "Latency aware",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            90,
+            -2.4,
+            1.25,
+            43.1,
+            3.1,
+            11
+          ],
+          "setting": "Latency aware",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            100,
+            -0.23,
+            1.03,
+            1.4,
+            0,
+            0.6
+          ],
+          "setting": "Latency aware, no communication",
+          "model": "pi0-5"
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "values": [
+            100,
+            -0.46,
+            1.08,
+            0.1,
+            0,
+            4.9
+          ],
+          "setting": "Latency aware"
+        },
+        {
+          "label": "MolmoAct 2",
+          "values": [
+            80,
+            -1.16,
+            1.12,
+            36.9,
+            0,
+            0.6
+          ],
+          "setting": "Latency aware, no communication",
+          "model": "molmoact-2"
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "values": [
+            100,
+            -1.12,
+            1.08,
+            18,
+            0,
+            5
+          ],
+          "setting": "Latency aware"
+        }
+      ],
+      "note": "Standalone robot policies ran without communication. Human references have no robot response time. Blank cells mark measures that do not apply."
+    },
+    {
+      "key": "board-all",
+      "title": "Simulation by mode across all five tasks",
+      "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "retrieved": "2026-12-18",
+      "columns": [
+        {
+          "name": "Team efficiency",
+          "definition": "Progress over time. One human scores 0 and two humans score 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human burden",
+          "definition": "Work left to the human relative to working alone.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Human delay",
+          "definition": "Time lost to the robot as a fraction of the time a human needs alone.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Simulation episodes in this result.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Robot contribution",
+          "definition": "Fraction of completed subtasks that the robot performed.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Completion",
+          "definition": "Fraction of episodes that finished within the time limit.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Robot response",
+          "definition": "Time per decision, using the median for each episode.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "locator": "leaderboard-board.js, models[].modes, all",
+      "condition": "The authors ran five episodes per task in each available mode. Standalone robot policies run without communication only.",
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.852,
+            1.28,
+            0.576,
+            25,
+            0.105,
+            0.56,
+            5.487
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.698,
+            1.233,
+            0.222,
+            25,
+            0.093,
+            0.72,
+            5.195
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -3.465,
+            1.202,
+            0.551,
+            25,
+            0.025,
+            0.56,
+            4.668
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -3.306,
+            1.295,
+            0.398,
+            25,
+            0.014,
+            0.6,
+            5.001
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication off",
+          "values": [
+            -3.327,
+            1.32,
+            0.613,
+            25,
+            0.153,
+            0.64,
+            28.305
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.878,
+            1.287,
+            0.282,
+            25,
+            0.06,
+            0.8,
+            19.798
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.237,
+            1.328,
+            0.392,
+            25,
+            0,
+            0.56,
+            23.165
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.043,
+            1.246,
+            0.328,
+            25,
+            0.002,
+            0.64,
+            24.271
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -4.268,
+            1.296,
+            0.646,
+            25,
+            0.082,
+            0.56,
+            5.594
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.856,
+            1.283,
+            0.417,
+            25,
+            0.077,
+            0.76,
+            5.724
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.903,
+            1.285,
+            0.618,
+            25,
+            0.017,
+            0.4,
+            5.318
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -1.817,
+            1.224,
+            0.258,
+            25,
+            0.026,
+            0.76,
+            5.627
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.551,
+            1.291,
+            0.62,
+            25,
+            0.16,
+            0.6,
+            9.376
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication on",
+          "values": [
+            -2.092,
+            1.288,
+            0.362,
+            25,
+            0.107,
+            0.8,
+            9.076
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.259,
+            1.265,
+            0.481,
+            25,
+            0.007,
+            0.6,
+            17.129
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.242,
+            1.247,
+            0.305,
+            25,
+            0,
+            0.68,
+            18.402
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.341,
+            1.466,
+            0.446,
+            25,
+            0,
+            0.52,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.552,
+            1.279,
+            0.219,
+            25,
+            0,
+            0.72,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.958,
+            1.166,
+            0.175,
+            25,
+            0,
+            0.88,
+            3.872
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -2.126,
+            1.196,
+            0.236,
+            25,
+            0,
+            0.8,
+            4.254
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.897,
+            1.19,
+            0.358,
+            25,
+            0,
+            0.76,
+            3.823
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.116,
+            1.173,
+            0.271,
+            25,
+            0,
+            0.76,
+            4.19
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.686,
+            1.17,
+            0.199,
+            25,
+            0,
+            0.76,
+            13.376
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -2.561,
+            1.213,
+            0.226,
+            25,
+            0,
+            0.72,
+            13.827
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.74,
+            1.108,
+            0.135,
+            25,
+            0,
+            0.92,
+            12.466
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.685,
+            1.104,
+            0.143,
+            25,
+            0,
+            0.88,
+            13.218
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.365,
+            1.057,
+            0.046,
+            25,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.416,
+            1.049,
+            0.043,
+            25,
+            0,
+            0.96,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.358,
+            1.043,
+            0.008,
+            25,
+            0,
+            1,
+            3.584
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.388,
+            1.101,
+            0.081,
+            25,
+            0,
+            0.92,
+            3.918
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.38,
+            1.034,
+            0.005,
+            25,
+            0,
+            1,
+            3.457
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.036,
+            1.171,
+            0.022,
+            25,
+            0,
+            0.84,
+            3.814
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.346,
+            1.043,
+            0.007,
+            25,
+            0,
+            1,
+            12.802
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.295,
+            1.11,
+            0.022,
+            25,
+            0,
+            0.92,
+            13.116
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.552,
+            1.076,
+            0.016,
+            25,
+            0,
+            0.96,
+            11.953
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.472,
+            1.061,
+            0.015,
+            25,
+            0,
+            1,
+            13.183
+          ]
+        }
+      ]
+    },
+    {
+      "key": "board-sandwich",
+      "title": "Sandwich by mode",
+      "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "retrieved": "2026-12-18",
+      "columns": [
+        {
+          "name": "Team efficiency",
+          "definition": "Progress over time. One human scores 0 and two humans score 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human burden",
+          "definition": "Work left to the human relative to working alone.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Human delay",
+          "definition": "Time lost to the robot as a fraction of the time a human needs alone.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Simulation episodes in this result.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Robot contribution",
+          "definition": "Fraction of completed subtasks that the robot performed.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Completion",
+          "definition": "Fraction of episodes that finished within the time limit.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Robot response",
+          "definition": "Time per decision, using the median for each episode.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "locator": "leaderboard-board.js, models[].modes, tasks.sandwich",
+      "condition": "The authors ran five episodes per task in each available mode. Standalone robot policies run without communication only.",
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Available modes combined",
+          "values": [
+            -9.432,
+            1.377,
+            0.633,
+            20,
+            0.077,
+            0.4,
+            4.949
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -8.785,
+            1.31,
+            0.759,
+            5,
+            0.158,
+            0.6,
+            5.266
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -5.415,
+            1.304,
+            0.305,
+            5,
+            0.116,
+            0.8,
+            4.942
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -11.636,
+            1.317,
+            0.938,
+            5,
+            0.036,
+            0.2,
+            4.704
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -11.89,
+            1.575,
+            0.53,
+            5,
+            0,
+            0,
+            4.885
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Available modes combined",
+          "values": [
+            -5.579,
+            1.322,
+            0.328,
+            20,
+            0.046,
+            0.7,
+            19.747
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication off",
+          "values": [
+            -9.962,
+            1.478,
+            0.651,
+            5,
+            0.148,
+            0.6,
+            26.672
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication on",
+          "values": [
+            -5.245,
+            1.285,
+            0.31,
+            5,
+            0.036,
+            0.8,
+            22.298
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.556,
+            1.218,
+            0.07,
+            5,
+            0,
+            0.8,
+            20.267
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -4.552,
+            1.306,
+            0.283,
+            5,
+            0,
+            0.6,
+            9.752
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Available modes combined",
+          "values": [
+            -7.598,
+            1.406,
+            0.519,
+            20,
+            0.059,
+            0.4,
+            5.939
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -13.756,
+            1.603,
+            0.751,
+            5,
+            0.117,
+            0.2,
+            5.989
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication on",
+          "values": [
+            -4.886,
+            1.303,
+            0.442,
+            5,
+            0.061,
+            0.8,
+            5.289
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -7.082,
+            1.428,
+            0.639,
+            5,
+            0.018,
+            0,
+            5.85
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -4.667,
+            1.291,
+            0.244,
+            5,
+            0.04,
+            0.6,
+            6.63
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Available modes combined",
+          "values": [
+            -5.206,
+            1.232,
+            0.378,
+            20,
+            0.085,
+            0.8,
+            11.195
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -7.436,
+            1.255,
+            0.815,
+            5,
+            0.215,
+            0.6,
+            8.935
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication on",
+          "values": [
+            -6.519,
+            1.256,
+            0.473,
+            5,
+            0.125,
+            0.6,
+            8.358
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.761,
+            1.108,
+            0.086,
+            5,
+            0,
+            1,
+            16.855
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -5.107,
+            1.309,
+            0.137,
+            5,
+            0,
+            1,
+            10.631
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Available modes combined",
+          "values": [
+            -3.744,
+            1.197,
+            0.292,
+            10,
+            0,
+            0.8,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -4.502,
+            1.274,
+            0.355,
+            5,
+            0,
+            0.8,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.986,
+            1.119,
+            0.23,
+            5,
+            0,
+            0.8,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -4.675,
+            1.261,
+            0.192,
+            20,
+            0,
+            0.75,
+            4.079
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.555,
+            1.105,
+            0.052,
+            5,
+            0,
+            1,
+            4.172
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -6.441,
+            1.566,
+            0.151,
+            5,
+            0,
+            0.6,
+            3.931
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -4.499,
+            1.149,
+            0.392,
+            5,
+            0,
+            0.8,
+            4.468
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -6.206,
+            1.225,
+            0.174,
+            5,
+            0,
+            0.6,
+            3.746
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -4.065,
+            1.268,
+            0.191,
+            20,
+            0,
+            0.75,
+            13.803
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -4.569,
+            1.348,
+            0.419,
+            5,
+            0,
+            0.6,
+            13.566
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -8.118,
+            1.522,
+            0.285,
+            5,
+            0,
+            0.4,
+            14.042
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.679,
+            1.069,
+            0.04,
+            5,
+            0,
+            1,
+            14.322
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -1.896,
+            1.132,
+            0.021,
+            5,
+            0,
+            1,
+            13.284
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Available modes combined",
+          "values": [
+            -1.233,
+            1.088,
+            0.026,
+            10,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.11,
+            1.091,
+            0.015,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.357,
+            1.086,
+            0.037,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -3.844,
+            1.222,
+            0.076,
+            20,
+            0,
+            0.9,
+            3.492
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.623,
+            1.085,
+            0.041,
+            5,
+            0,
+            1,
+            3.187
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -4.982,
+            1.205,
+            0.128,
+            5,
+            0,
+            1,
+            3.723
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.43,
+            1.069,
+            0.025,
+            5,
+            0,
+            1,
+            3.414
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -7.343,
+            1.529,
+            0.108,
+            5,
+            0,
+            0.6,
+            3.642
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -2.428,
+            1.164,
+            0.037,
+            20,
+            0,
+            0.9,
+            13.37
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.366,
+            1.083,
+            0.016,
+            5,
+            0,
+            1,
+            13.348
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -5.605,
+            1.407,
+            0.099,
+            5,
+            0,
+            0.6,
+            12.842
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.454,
+            1.1,
+            0.021,
+            5,
+            0,
+            1,
+            12.914
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -1.288,
+            1.066,
+            0.011,
+            5,
+            0,
+            1,
+            14.375
+          ]
+        }
+      ]
+    },
+    {
+      "key": "board-canape",
+      "title": "Canapé by mode",
+      "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "retrieved": "2026-12-18",
+      "columns": [
+        {
+          "name": "Team efficiency",
+          "definition": "Progress over time. One human scores 0 and two humans score 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human burden",
+          "definition": "Work left to the human relative to working alone.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Human delay",
+          "definition": "Time lost to the robot as a fraction of the time a human needs alone.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Simulation episodes in this result.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Robot contribution",
+          "definition": "Fraction of completed subtasks that the robot performed.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Completion",
+          "definition": "Fraction of episodes that finished within the time limit.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Robot response",
+          "definition": "Time per decision, using the median for each episode.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "locator": "leaderboard-board.js, models[].modes, tasks.canape",
+      "condition": "The authors ran five episodes per task in each available mode. Standalone robot policies run without communication only.",
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.243,
+            1.055,
+            0.316,
+            20,
+            0.089,
+            0.95,
+            5.333
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            0.044,
+            0.984,
+            0.27,
+            5,
+            0.122,
+            1,
+            5.877
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.201,
+            1.062,
+            0.411,
+            5,
+            0.144,
+            1,
+            5.79
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.299,
+            1.061,
+            0.192,
+            5,
+            0.044,
+            1,
+            4.304
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.515,
+            1.113,
+            0.39,
+            5,
+            0.044,
+            0.8,
+            5.359
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Available modes combined",
+          "values": [
+            -0.503,
+            1.124,
+            0.273,
+            20,
+            0.058,
+            1,
+            28.191
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.755,
+            1.207,
+            0.539,
+            5,
+            0.178,
+            1,
+            52.034
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.486,
+            1.18,
+            0.332,
+            5,
+            0.044,
+            1,
+            20.696
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.526,
+            1.065,
+            0.109,
+            5,
+            0,
+            1,
+            18.881
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.243,
+            1.043,
+            0.111,
+            5,
+            0.011,
+            1,
+            21.152
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Available modes combined",
+          "values": [
+            -0.751,
+            1.17,
+            0.447,
+            20,
+            0.088,
+            0.8,
+            6.249
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.596,
+            1.234,
+            0.476,
+            5,
+            0.122,
+            1,
+            6.422
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.087,
+            1.277,
+            0.735,
+            5,
+            0.153,
+            0.6,
+            7.088
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.562,
+            1.098,
+            0.315,
+            5,
+            0.033,
+            0.8,
+            5.631
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.758,
+            1.07,
+            0.26,
+            5,
+            0.044,
+            0.8,
+            5.856
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Available modes combined",
+          "values": [
+            -0.705,
+            1.185,
+            0.462,
+            20,
+            0.074,
+            0.8,
+            12.322
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.558,
+            1.211,
+            0.651,
+            5,
+            0.186,
+            0.8,
+            12.056
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.74,
+            1.174,
+            0.627,
+            5,
+            0.111,
+            1,
+            12.425
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.393,
+            1.146,
+            0.265,
+            5,
+            0,
+            0.8,
+            10.528
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -1.131,
+            1.208,
+            0.304,
+            5,
+            0,
+            0.6,
+            14.278
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Available modes combined",
+          "values": [
+            -1.707,
+            1.225,
+            0.545,
+            10,
+            0,
+            0.7,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.717,
+            1.36,
+            0.923,
+            5,
+            0,
+            0.4,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.696,
+            1.09,
+            0.167,
+            5,
+            0,
+            1,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.669,
+            1.11,
+            0.165,
+            20,
+            0,
+            0.95,
+            3.881
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.513,
+            1.118,
+            0.208,
+            5,
+            0,
+            1,
+            3.457
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.339,
+            1.041,
+            0.033,
+            5,
+            0,
+            1,
+            4.659
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.215,
+            1.03,
+            0.083,
+            5,
+            0,
+            1,
+            3.128
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -1.609,
+            1.251,
+            0.335,
+            5,
+            0,
+            0.8,
+            4.28
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -0.572,
+            1.085,
+            0.138,
+            20,
+            0,
+            0.9,
+            14.209
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.305,
+            1.039,
+            0.048,
+            5,
+            0,
+            1,
+            14.056
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.639,
+            1.171,
+            0.381,
+            5,
+            0,
+            0.8,
+            14.207
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.131,
+            1.037,
+            0,
+            5,
+            0,
+            1,
+            13.147
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.213,
+            1.094,
+            0.122,
+            5,
+            0,
+            0.8,
+            15.427
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Available modes combined",
+          "values": [
+            -0.405,
+            1.072,
+            0.192,
+            10,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.404,
+            1.079,
+            0.213,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.406,
+            1.065,
+            0.171,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.165,
+            1.03,
+            0,
+            20,
+            0,
+            1,
+            3.613
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.134,
+            1.033,
+            0,
+            5,
+            0,
+            1,
+            3.073
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.2,
+            1.028,
+            0,
+            5,
+            0,
+            1,
+            4.396
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.105,
+            1.03,
+            0,
+            5,
+            0,
+            1,
+            3.034
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.221,
+            1.028,
+            0,
+            5,
+            0,
+            1,
+            3.949
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -0.147,
+            1.036,
+            0.003,
+            20,
+            0,
+            1,
+            12.579
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.135,
+            1.039,
+            0,
+            5,
+            0,
+            1,
+            12.908
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.195,
+            1.037,
+            0.012,
+            5,
+            0,
+            1,
+            13.065
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.122,
+            1.034,
+            0,
+            5,
+            0,
+            1,
+            11.21
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.134,
+            1.035,
+            0,
+            5,
+            0,
+            1,
+            13.134
+          ]
+        }
+      ]
+    },
+    {
+      "key": "board-fruit-skewer",
+      "title": "Fruit skewer by mode",
+      "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "retrieved": "2026-12-18",
+      "columns": [
+        {
+          "name": "Team efficiency",
+          "definition": "Progress over time. One human scores 0 and two humans score 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human burden",
+          "definition": "Work left to the human relative to working alone.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Human delay",
+          "definition": "Time lost to the robot as a fraction of the time a human needs alone.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Simulation episodes in this result.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Robot contribution",
+          "definition": "Fraction of completed subtasks that the robot performed.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Completion",
+          "definition": "Fraction of episodes that finished within the time limit.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Robot response",
+          "definition": "Time per decision, using the median for each episode.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "locator": "leaderboard-board.js, models[].modes, tasks.fruit-skewer",
+      "condition": "The authors ran five episodes per task in each available mode. Standalone robot policies run without communication only.",
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Available modes combined",
+          "values": [
+            -1.557,
+            1.231,
+            0.42,
+            20,
+            0,
+            0.65,
+            4.723
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.676,
+            1.241,
+            0.408,
+            5,
+            0,
+            0.8,
+            4.931
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.904,
+            1.234,
+            0.109,
+            5,
+            0,
+            0.8,
+            4.738
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.716,
+            1.347,
+            0.773,
+            5,
+            0,
+            0.2,
+            4.76
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.933,
+            1.103,
+            0.388,
+            5,
+            0,
+            0.8,
+            4.462
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Available modes combined",
+          "values": [
+            -1.989,
+            1.174,
+            0.56,
+            20,
+            0,
+            0.55,
+            21.239
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.72,
+            1.208,
+            0.456,
+            5,
+            0,
+            0.8,
+            13.68
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.459,
+            1.128,
+            0.068,
+            5,
+            0,
+            1,
+            16.463
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.963,
+            1.171,
+            0.893,
+            5,
+            0,
+            0.2,
+            24.802
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.814,
+            1.19,
+            0.821,
+            5,
+            0,
+            0.2,
+            30.013
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Available modes combined",
+          "values": [
+            -1.687,
+            1.15,
+            0.572,
+            20,
+            0,
+            0.75,
+            4.9
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -3.04,
+            1.213,
+            0.986,
+            5,
+            0,
+            0.6,
+            4.777
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.002,
+            1.145,
+            0.23,
+            5,
+            0,
+            1,
+            5.708
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.763,
+            1.113,
+            0.819,
+            5,
+            0,
+            0.4,
+            4.354
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.942,
+            1.129,
+            0.255,
+            5,
+            0,
+            1,
+            4.762
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Available modes combined",
+          "values": [
+            -2.132,
+            1.152,
+            0.632,
+            20,
+            0,
+            0.65,
+            8.269
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.094,
+            1.104,
+            0.321,
+            5,
+            0,
+            1,
+            7.768
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.634,
+            1.139,
+            0.131,
+            5,
+            0,
+            1,
+            7.979
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -4.296,
+            1.171,
+            1.303,
+            5,
+            0,
+            0.2,
+            9.347
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.502,
+            1.194,
+            0.771,
+            5,
+            0,
+            0.4,
+            7.983
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Available modes combined",
+          "values": [
+            -1.545,
+            1.283,
+            0.391,
+            10,
+            0,
+            0.6,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.378,
+            1.289,
+            0.411,
+            5,
+            0,
+            0.6,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.712,
+            1.277,
+            0.37,
+            5,
+            0,
+            0.6,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -2.488,
+            1.254,
+            0.8,
+            20,
+            0,
+            0.35,
+            3.9
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.129,
+            1.431,
+            0.45,
+            5,
+            0,
+            0.4,
+            3.747
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -3.344,
+            1.185,
+            0.914,
+            5,
+            0,
+            0.4,
+            3.973
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.932,
+            1.242,
+            1.079,
+            5,
+            0,
+            0.2,
+            3.725
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -1.545,
+            1.159,
+            0.758,
+            5,
+            0,
+            0.4,
+            4.155
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -1.481,
+            1.159,
+            0.416,
+            20,
+            0,
+            0.5,
+            13.454
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.118,
+            1.101,
+            0.33,
+            5,
+            0,
+            0.4,
+            13.958
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -2.145,
+            1.244,
+            0.365,
+            5,
+            0,
+            0.4,
+            14.276
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.186,
+            1.196,
+            0.534,
+            5,
+            0,
+            0.6,
+            11.943
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.476,
+            1.094,
+            0.436,
+            5,
+            0,
+            0.6,
+            13.641
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Available modes combined",
+          "values": [
+            -0.198,
+            1.107,
+            0.002,
+            10,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.207,
+            1.114,
+            0.003,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.189,
+            1.1,
+            0,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.343,
+            1.113,
+            0.069,
+            20,
+            0,
+            0.95,
+            3.655
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.222,
+            1.123,
+            0,
+            5,
+            0,
+            1,
+            3.776
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.593,
+            1.104,
+            0.277,
+            5,
+            0,
+            0.8,
+            3.76
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.196,
+            1.101,
+            0,
+            5,
+            0,
+            1,
+            3.329
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.363,
+            1.123,
+            0,
+            5,
+            0,
+            1,
+            3.756
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -0.225,
+            1.105,
+            0.001,
+            20,
+            0,
+            1,
+            12.711
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.273,
+            1.113,
+            0.004,
+            5,
+            0,
+            1,
+            12.476
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.131,
+            1.097,
+            0.001,
+            5,
+            0,
+            1,
+            13.813
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.274,
+            1.113,
+            0,
+            5,
+            0,
+            1,
+            11.598
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.221,
+            1.097,
+            0,
+            5,
+            0,
+            1,
+            12.955
+          ]
+        }
+      ]
+    },
+    {
+      "key": "board-smores",
+      "title": "S’mores by mode",
+      "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "retrieved": "2026-12-18",
+      "columns": [
+        {
+          "name": "Team efficiency",
+          "definition": "Progress over time. One human scores 0 and two humans score 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human burden",
+          "definition": "Work left to the human relative to working alone.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Human delay",
+          "definition": "Time lost to the robot as a fraction of the time a human needs alone.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Simulation episodes in this result.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Robot contribution",
+          "definition": "Fraction of completed subtasks that the robot performed.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Completion",
+          "definition": "Fraction of episodes that finished within the time limit.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Robot response",
+          "definition": "Time per decision, using the median for each episode.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "locator": "leaderboard-board.js, models[].modes, tasks.smores",
+      "condition": "The authors ran five episodes per task in each available mode. Standalone robot policies run without communication only.",
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.778,
+            1.218,
+            0.328,
+            20,
+            0.11,
+            0.6,
+            5.691
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.65,
+            1.504,
+            0.813,
+            5,
+            0.217,
+            0,
+            6.488
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.298,
+            1.285,
+            0.138,
+            5,
+            0.152,
+            0.6,
+            5.594
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.184,
+            0.972,
+            0.054,
+            5,
+            0.044,
+            1,
+            4.662
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.979,
+            1.11,
+            0.308,
+            5,
+            0.028,
+            0.8,
+            6.02
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Available modes combined",
+          "values": [
+            -1.26,
+            1.292,
+            0.385,
+            20,
+            0.137,
+            0.55,
+            29.804
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.241,
+            1.476,
+            0.771,
+            5,
+            0.357,
+            0.2,
+            31.836
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.137,
+            1.395,
+            0.385,
+            5,
+            0.193,
+            0.6,
+            21.766
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.234,
+            1.309,
+            0.304,
+            5,
+            0,
+            0.6,
+            31.899
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.43,
+            0.989,
+            0.08,
+            5,
+            0,
+            0.8,
+            33.713
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Available modes combined",
+          "values": [
+            -1.193,
+            1.249,
+            0.41,
+            20,
+            0.061,
+            0.65,
+            5.858
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.247,
+            1.146,
+            0.308,
+            5,
+            0.1,
+            0.8,
+            5.418
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.933,
+            1.642,
+            0.476,
+            5,
+            0.087,
+            0.6,
+            5.689
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.897,
+            1.045,
+            0.664,
+            5,
+            0.035,
+            0.4,
+            6.4
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.694,
+            1.164,
+            0.191,
+            5,
+            0.024,
+            0.8,
+            5.924
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Available modes combined",
+          "values": [
+            -1.34,
+            1.364,
+            0.346,
+            20,
+            0.116,
+            0.6,
+            27.893
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.397,
+            1.672,
+            0.832,
+            5,
+            0.224,
+            0,
+            10.239
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication on",
+          "values": [
+            -2.521,
+            1.846,
+            0.52,
+            5,
+            0.238,
+            0.4,
+            9.731
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.25,
+            0.995,
+            0.033,
+            5,
+            0,
+            1,
+            40.168
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.194,
+            0.943,
+            0,
+            5,
+            0,
+            1,
+            51.436
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Available modes combined",
+          "values": [
+            -0.792,
+            1.284,
+            0.157,
+            10,
+            0,
+            0.7,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.097,
+            1.439,
+            0.254,
+            5,
+            0,
+            0.6,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.486,
+            1.128,
+            0.06,
+            5,
+            0,
+            0.8,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.35,
+            0.992,
+            0.003,
+            20,
+            0,
+            1,
+            4.04
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.189,
+            0.972,
+            0,
+            5,
+            0,
+            1,
+            3.669
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.351,
+            1.014,
+            0.012,
+            5,
+            0,
+            1,
+            4.347
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.194,
+            0.955,
+            0,
+            5,
+            0,
+            1,
+            3.57
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.667,
+            1.027,
+            0,
+            5,
+            0,
+            1,
+            4.572
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -0.222,
+            1,
+            0.017,
+            20,
+            0,
+            1,
+            11.463
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.339,
+            1.054,
+            0.023,
+            5,
+            0,
+            1,
+            12.034
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.174,
+            1.011,
+            0.032,
+            5,
+            0,
+            1,
+            13.007
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.213,
+            0.987,
+            0.003,
+            5,
+            0,
+            1,
+            10.04
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.16,
+            0.949,
+            0.009,
+            5,
+            0,
+            1,
+            10.771
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Available modes combined",
+          "values": [
+            -0.194,
+            0.952,
+            0,
+            10,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.219,
+            0.95,
+            0,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.169,
+            0.955,
+            0,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.484,
+            1.007,
+            0,
+            20,
+            0,
+            1,
+            4.104
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.152,
+            0.945,
+            0,
+            5,
+            0,
+            1,
+            4.292
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.973,
+            1.102,
+            0,
+            5,
+            0,
+            1,
+            4.07
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.179,
+            0.955,
+            0,
+            5,
+            0,
+            1,
+            4.052
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.634,
+            1.024,
+            0,
+            5,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -0.17,
+            0.948,
+            0,
+            20,
+            0,
+            1,
+            12.666
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.111,
+            0.93,
+            0,
+            5,
+            0,
+            1,
+            13.134
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.201,
+            0.963,
+            0,
+            5,
+            0,
+            1,
+            13.103
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.183,
+            0.946,
+            0,
+            5,
+            0,
+            1,
+            11.602
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.185,
+            0.953,
+            0,
+            5,
+            0,
+            1,
+            12.824
+          ]
+        }
+      ]
+    },
+    {
+      "key": "board-cleanup",
+      "title": "Cleanup by mode",
+      "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
+      "retrieved": "2026-12-18",
+      "columns": [
+        {
+          "name": "Team efficiency",
+          "definition": "Progress over time. One human scores 0 and two humans score 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human burden",
+          "definition": "Work left to the human relative to working alone.",
+          "unit": "ratio",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Human delay",
+          "definition": "Time lost to the robot as a fraction of the time a human needs alone.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Simulation episodes in this result.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Robot contribution",
+          "definition": "Fraction of completed subtasks that the robot performed.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Completion",
+          "definition": "Fraction of episodes that finished within the time limit.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Robot response",
+          "definition": "Time per decision, using the median for each episode.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "locator": "leaderboard-board.js, models[].modes, tasks.cleanup",
+      "condition": "The authors ran five episodes per task in each available mode. Standalone robot policies run without communication only.",
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Available modes combined",
+          "values": [
+            -2.142,
+            1.383,
+            0.489,
+            20,
+            0.02,
+            0.45,
+            4.743
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.19,
+            1.362,
+            0.63,
+            5,
+            0.029,
+            0.4,
+            4.874
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -1.674,
+            1.281,
+            0.149,
+            5,
+            0.053,
+            0.4,
+            4.909
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -2.491,
+            1.316,
+            0.8,
+            5,
+            0,
+            0.4,
+            4.911
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.214,
+            1.574,
+            0.375,
+            5,
+            0,
+            0.6,
+            4.28
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Available modes combined",
+          "values": [
+            -2.526,
+            1.564,
+            0.473,
+            20,
+            0.027,
+            0.5,
+            20.443
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.959,
+            1.232,
+            0.648,
+            5,
+            0.08,
+            0.6,
+            17.304
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency free, communication on",
+          "values": [
+            -2.062,
+            1.445,
+            0.317,
+            5,
+            0.029,
+            0.6,
+            17.765
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -3.906,
+            1.876,
+            0.583,
+            5,
+            0,
+            0.2,
+            19.978
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.176,
+            1.701,
+            0.343,
+            5,
+            0,
+            0.6,
+            26.725
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Available modes combined",
+          "values": [
+            -2.326,
+            1.385,
+            0.476,
+            20,
+            0.045,
+            0.5,
+            4.883
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.7,
+            1.283,
+            0.709,
+            5,
+            0.073,
+            0.2,
+            5.367
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.37,
+            1.049,
+            0.202,
+            5,
+            0.085,
+            0.8,
+            4.847
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -4.21,
+            1.742,
+            0.654,
+            5,
+            0,
+            0.4,
+            4.357
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.025,
+            1.466,
+            0.339,
+            5,
+            0.02,
+            0.6,
+            4.962
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Available modes combined",
+          "values": [
+            -2.047,
+            1.43,
+            0.392,
+            20,
+            0.067,
+            0.5,
+            7.798
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.273,
+            1.214,
+            0.48,
+            5,
+            0.174,
+            0.6,
+            7.88
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.046,
+            1.023,
+            0.058,
+            5,
+            0.06,
+            1,
+            6.885
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -4.596,
+            1.904,
+            0.717,
+            5,
+            0.033,
+            0,
+            8.746
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -2.274,
+            1.579,
+            0.313,
+            5,
+            0,
+            0.4,
+            7.679
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Available modes combined",
+          "values": [
+            -1.945,
+            1.875,
+            0.275,
+            10,
+            0,
+            0.3,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency free, communication off",
+          "values": [
+            -2.01,
+            1.968,
+            0.285,
+            5,
+            0,
+            0.2,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2",
+          "model": "molmoact-2",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.88,
+            1.781,
+            0.266,
+            5,
+            0,
+            0.4,
+            0.16
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.689,
+            1.289,
+            0.14,
+            20,
+            0,
+            0.95,
+            4.274
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            -0.404,
+            1.203,
+            0.166,
+            5,
+            0,
+            1,
+            4.315
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.153,
+            1.174,
+            0.071,
+            5,
+            0,
+            1,
+            4.36
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -1.645,
+            1.575,
+            0.236,
+            5,
+            0,
+            0.8,
+            4.222
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.553,
+            1.203,
+            0.088,
+            5,
+            0,
+            1,
+            4.199
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -0.75,
+            1.232,
+            0.117,
+            20,
+            0,
+            0.95,
+            13.178
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            -1.1,
+            1.305,
+            0.176,
+            5,
+            0,
+            0.8,
+            13.264
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.728,
+            1.118,
+            0.067,
+            5,
+            0,
+            1,
+            13.601
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.49,
+            1.254,
+            0.099,
+            5,
+            0,
+            1,
+            12.876
+          ]
+        },
+        {
+          "label": "MolmoAct 2 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.682,
+            1.252,
+            0.126,
+            5,
+            0,
+            1,
+            12.968
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Available modes combined",
+          "values": [
+            0.078,
+            1.045,
+            0.003,
+            10,
+            0,
+            0.9,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency free, communication off",
+          "values": [
+            0.117,
+            1.051,
+            0,
+            5,
+            0,
+            1,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Latency aware, communication off",
+          "values": [
+            0.039,
+            1.039,
+            0.006,
+            5,
+            0,
+            0.8,
+            0.04
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Available modes combined",
+          "values": [
+            -0.366,
+            1.064,
+            0,
+            20,
+            0,
+            0.85,
+            3.602
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication off",
+          "values": [
+            0.34,
+            1.026,
+            0,
+            5,
+            0,
+            1,
+            3.59
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.191,
+            1.066,
+            0,
+            5,
+            0,
+            0.8,
+            3.639
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication off",
+          "values": [
+            0.007,
+            1.013,
+            0,
+            5,
+            0,
+            1,
+            3.454
+          ]
+        },
+        {
+          "label": "π0.5 + GPT-6 Astra",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -1.622,
+            1.152,
+            0,
+            5,
+            0,
+            0.6,
+            3.725
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Available modes combined",
+          "values": [
+            -0.362,
+            1.108,
+            0.036,
+            20,
+            0,
+            0.95,
+            12.491
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication off",
+          "values": [
+            0.154,
+            1.047,
+            0.015,
+            5,
+            0,
+            1,
+            12.142
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency free, communication on",
+          "values": [
+            -0.343,
+            1.045,
+            0,
+            5,
+            0,
+            1,
+            12.756
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication off",
+          "values": [
+            -0.728,
+            1.185,
+            0.061,
+            5,
+            0,
+            0.8,
+            12.442
+          ]
+        },
+        {
+          "label": "π0.5 + Planner",
+          "setting": "Latency aware, communication on",
+          "values": [
+            -0.531,
+            1.156,
+            0.066,
+            5,
+            0,
+            1,
+            12.624
+          ]
         }
       ]
     }
@@ -1037586,6 +1043000,231 @@
       ]
     }
   ],
+  "realtime-avatar-bench": [
+    {
+      "key": "same-images",
+      "title": "Lip sync and video quality",
+      "source": "https://www.boson.ai/blog/realtime-avatar-bench",
+      "locator": "01 Results, Same images",
+      "retrieved": "2026-12-18",
+      "condition": "The comparison uses the common 632 clips. Quality uses 32 images and words read uses only English lines.",
+      "columns": [
+        {
+          "name": "Words read",
+          "definition": "Script words recovered by two silent lip readers on English lines.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lip match",
+          "definition": "Agreement of audio and visual features across 23 languages.",
+          "unit": "AVSu",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Timing",
+          "definition": "Share of comparisons favoring the delivered timing over shifted copies, with ties split equally.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lag",
+          "definition": "90th percentile audiovisual offset.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Quality",
+          "definition": "Detail retained relative to a reference image valued at 100.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Consistency",
+          "definition": "Reference identity retained across visible body regions.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Higgs Avatar 2",
+          "values": [
+            25.7,
+            0.317,
+            96.8,
+            40,
+            88.1,
+            88.3
+          ],
+          "setting": "640 × 1152"
+        },
+        {
+          "label": "Anam Cara-4.1 Express",
+          "values": [
+            18,
+            0.261,
+            87.1,
+            120,
+            79.9,
+            79
+          ],
+          "setting": "768 × 1152"
+        },
+        {
+          "label": "LemonSlice-2.1",
+          "values": [
+            5.1,
+            0.243,
+            90.5,
+            120,
+            84.1,
+            84.4
+          ],
+          "setting": "756 × 1220"
+        },
+        {
+          "label": "Runway Characters",
+          "values": [
+            18.6,
+            0.242,
+            75.2,
+            160,
+            86.6,
+            74.6
+          ],
+          "setting": "1088 × 704, landscape only"
+        },
+        {
+          "label": "Vidu S3-Avatar",
+          "values": [
+            19,
+            0.224,
+            76,
+            200,
+            89.5,
+            85.7
+          ],
+          "setting": "720 × 1296, its platform's recording"
+        },
+        {
+          "label": "Atmee V2",
+          "values": [
+            4.4,
+            0.208,
+            84,
+            200,
+            80.3,
+            77.7
+          ],
+          "setting": "512 × 512"
+        }
+      ],
+      "note": "Runway used landscape format. Vidu supplied a platform recording."
+    },
+    {
+      "key": "call-latency",
+      "title": "Median interaction latency",
+      "source": "https://www.boson.ai/blog/realtime-avatar-bench",
+      "locator": "01 Results, Interaction and Stock avatars",
+      "retrieved": "2026-12-18",
+      "condition": "The authors measured several starts and interruptions with the same lines. Tavus used its own faces.",
+      "columns": [
+        {
+          "name": "Start",
+          "definition": "First audio to voice and lip movement.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Stop",
+          "definition": "Interruption to voice and lips stopping.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Restart",
+          "definition": "Next line to renewed voice and lip movement.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Higgs Avatar 2",
+          "values": [
+            627,
+            467,
+            655
+          ],
+          "setting": "Live interaction"
+        },
+        {
+          "label": "Anam Cara-4.1 Express",
+          "values": [
+            735,
+            449,
+            679
+          ],
+          "setting": "Live interaction"
+        },
+        {
+          "label": "LemonSlice-2.1",
+          "values": [
+            1499,
+            1084,
+            1458
+          ],
+          "setting": "Live interaction"
+        },
+        {
+          "label": "Runway Characters",
+          "values": [
+            839,
+            775,
+            756
+          ],
+          "setting": "Live interaction"
+        },
+        {
+          "label": "Vidu S3-Avatar",
+          "values": [
+            1661,
+            1403,
+            1576
+          ],
+          "setting": "Live interaction"
+        },
+        {
+          "label": "Atmee V2",
+          "values": [
+            1530,
+            1097,
+            1392
+          ],
+          "setting": "Live interaction"
+        },
+        {
+          "label": "Tavus Phoenix",
+          "values": [
+            1185,
+            430,
+            1034
+          ],
+          "setting": "Stock faces"
+        }
+      ]
+    }
+  ],
   "realtime-bench": [
     {
       "source": "https://realtimeagents.org/#/leaderboard",
@@ -1571994,6 +1577633,457 @@
           ]
         }
       ]
+    }
+  ],
+  "frontiercutbench": [
+    {
+      "key": "frontiercut-paper-cost",
+      "title": "Score uncertainty and cost per task",
+      "source": "https://arxiv.org/html/2612.29424v1",
+      "locator": "Table 7, Macro-9 (95% CI) and Cost / Task",
+      "retrieved": "2026-12-18",
+      "condition": "The authors used all 225 tasks for the score. They report task bootstrap intervals and mean cost per task.",
+      "columns": [
+        {
+          "name": "Macro-9",
+          "definition": "The source gives all nine categories equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "95% lower limit",
+          "definition": "Lower limit of the published score interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "95% upper limit",
+          "definition": "Upper limit of the published score interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean cost",
+          "definition": "Cost per task from reported API rates or commercial charges.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Manus 2.0",
+          "values": [
+            56.82,
+            54.96,
+            58.64,
+            15.12
+          ],
+          "setting": "Native App"
+        },
+        {
+          "label": "GPT-6.3-astra",
+          "values": [
+            56.79,
+            54.67,
+            58.87,
+            10.34
+          ],
+          "model": "gpt-6-3-astra",
+          "setting": "Codex, max"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            55.87,
+            53.54,
+            58.13,
+            5.43
+          ],
+          "model": "gemini-4-neon",
+          "setting": "Antigravity, xhigh"
+        },
+        {
+          "label": "GPT-6.2-astra",
+          "values": [
+            48.41,
+            46.06,
+            50.72,
+            7.86
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Codex, max"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            47.14,
+            45.05,
+            49.12,
+            2.96
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code, high"
+        },
+        {
+          "label": "GPT-6.2-sol",
+          "values": [
+            46.92,
+            44.67,
+            49.18,
+            2.34
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "Codex, max"
+        },
+        {
+          "label": "GLM-5.4",
+          "values": [
+            40.49,
+            38.51,
+            42.43,
+            6.77
+          ],
+          "model": "glm-5-4",
+          "setting": "ZCode, max"
+        },
+        {
+          "label": "Kimi-K3.1-Pro",
+          "values": [
+            40.45,
+            38.59,
+            42.3,
+            3.2
+          ],
+          "model": "kimi-k3-1-pro",
+          "setting": "Kimi CLI, max"
+        },
+        {
+          "label": "Qwen4-Max",
+          "values": [
+            39.57,
+            37.76,
+            41.36,
+            2.16
+          ],
+          "model": "qwen4-max",
+          "setting": "Qwen Code, max"
+        },
+        {
+          "label": "DeepSeek-v4.1-Flash",
+          "values": [
+            38.24,
+            36.32,
+            40.16,
+            0.52
+          ],
+          "model": "deepseek-v4-1-flash",
+          "setting": "CLI, max, harness disputed"
+        },
+        {
+          "label": "Hunyuan-4",
+          "values": [
+            32.69,
+            30.89,
+            34.49,
+            1.61
+          ],
+          "setting": "CodeBuddy, max"
+        },
+        {
+          "label": "ChatCut",
+          "values": [
+            32.48,
+            30.63,
+            34.33,
+            1.13
+          ],
+          "setting": "Native App"
+        },
+        {
+          "label": "CapCut EditPilot",
+          "values": [
+            4.03,
+            2.9,
+            5.27,
+            0.14
+          ],
+          "setting": "Native App"
+        }
+      ],
+      "note": "The project page and paper identify DSH for DeepSeek. The repository README identifies ZCode. The CSV does not identify the harness. Token records cover 149 tasks for Qwen4-Max and 224 for Hunyuan-4."
+    },
+    {
+      "key": "frontiercut-usage",
+      "title": "Recorded token use and duration",
+      "source": "https://raw.githubusercontent.com/Einsia/FrontierCutBench/main/results/pareto_summary_by_model.csv",
+      "locator": "pareto_summary_by_model.csv, rows with token coverage",
+      "retrieved": "2026-12-18",
+      "condition": "The authors report token data for ten command-line agents. Qwen4-Max covers 149 tasks. Hunyuan-4 covers 224. Eight agents cover all 225 tasks.",
+      "columns": [
+        {
+          "name": "Tasks with token records",
+          "definition": "Tasks with usage data out of 225.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean total",
+          "definition": "Mean total tokens per recorded task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median total",
+          "definition": "Median total tokens per recorded task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Total",
+          "definition": "All tokens across recorded tasks.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean input",
+          "definition": "Mean input tokens per recorded task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean cached input",
+          "definition": "Mean cached input tokens per recorded task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean uncached input",
+          "definition": "Mean uncached input tokens per recorded task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean output",
+          "definition": "Mean generated tokens per recorded task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean uncached and output",
+          "definition": "Mean combined uncached input and output tokens per recorded task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cache hit rate",
+          "definition": "Fraction of input tokens served from cache.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean duration",
+          "definition": "Mean time per task from the published usage summary.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3-astra",
+          "values": [
+            225,
+            6446706,
+            6280370,
+            1450508860,
+            6417088.3,
+            5549830.8,
+            867257.5,
+            29617.7,
+            896875.2,
+            0.8649,
+            1879.1
+          ],
+          "model": "gpt-6-3-astra",
+          "setting": "Codex, max"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            225,
+            11803256,
+            8442928,
+            2655732608,
+            11660210.7,
+            11120622.2,
+            539588.5,
+            143045.3,
+            682633.8,
+            0.9537,
+            3428.1
+          ],
+          "model": "gemini-4-neon",
+          "setting": "Antigravity, xhigh"
+        },
+        {
+          "label": "GPT-6.2-astra",
+          "values": [
+            225,
+            4419691.9,
+            2834985,
+            994430675,
+            4396061.7,
+            3717546.8,
+            678515,
+            23630.2,
+            702145.1,
+            0.8457,
+            1801.1
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Codex, max"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            225,
+            6091296.8,
+            4126057,
+            1370541791,
+            6037886.6,
+            5858119.7,
+            179766.8,
+            53410.3,
+            233177.1,
+            0.9702,
+            3217.7
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code, high"
+        },
+        {
+          "label": "GPT-6.2-sol",
+          "values": [
+            225,
+            5116071.3,
+            3647021,
+            1151116038,
+            5086561.1,
+            4276241.2,
+            810319.9,
+            29510.1,
+            839830.1,
+            0.8407,
+            1648.6
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "Codex, max"
+        },
+        {
+          "label": "GLM-5.4",
+          "values": [
+            225,
+            18431036.4,
+            14796606,
+            4146983193,
+            18261543.4,
+            17137759.6,
+            1123783.8,
+            169493,
+            1293276.8,
+            0.9385,
+            8745.3
+          ],
+          "model": "glm-5-4",
+          "setting": "ZCode, max"
+        },
+        {
+          "label": "Kimi-K3.1-Pro",
+          "values": [
+            225,
+            9204277.2,
+            6991573,
+            2070962368,
+            9135941.7,
+            8754448.2,
+            381493.5,
+            68335.5,
+            449829,
+            0.9582,
+            4448.2
+          ],
+          "model": "kimi-k3-1-pro",
+          "setting": "Kimi CLI, max"
+        },
+        {
+          "label": "Qwen4-Max",
+          "values": [
+            149,
+            14436266.3,
+            10774574,
+            2151003680,
+            14309677.2,
+            13943592.4,
+            366084.8,
+            126589.1,
+            492673.9,
+            0.9744,
+            5535.2
+          ],
+          "model": "qwen4-max",
+          "setting": "Qwen Code, max"
+        },
+        {
+          "label": "DeepSeek-v4.1-Flash",
+          "values": [
+            225,
+            27829686.8,
+            24247685,
+            6261679538,
+            27657350.4,
+            27168748.1,
+            488602.4,
+            172336.4,
+            660938.7,
+            0.9823,
+            5699.3
+          ],
+          "model": "deepseek-v4-1-flash",
+          "setting": "CLI, max, harness disputed"
+        },
+        {
+          "label": "Hunyuan-4",
+          "values": [
+            224,
+            15104764.2,
+            13584378,
+            3383467179,
+            14807443.8,
+            14492584.3,
+            314859.5,
+            297320.4,
+            612179.9,
+            0.9787,
+            10890.1
+          ],
+          "setting": "CodeBuddy, max"
+        }
+      ],
+      "note": "The project page and paper identify DSH for DeepSeek. The repository README identifies ZCode. The CSV does not identify the harness."
     }
   ],
   "frontiermath": [
