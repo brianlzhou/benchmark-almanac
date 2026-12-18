@@ -5,6 +5,21 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
 
 const FEED = "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/ViDoRe%28v3%29/scores";
+// The API can reorder object keys across reads. Keep the previously published
+// dense and multi-vector settings in their original order.
+function experimentKey(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(experimentKey);
+  if (!value || typeof value !== 'object') return value;
+  const entries = Object.entries(value);
+  const order = ['vector_type', 'model_type'];
+  function index(k: string) {
+    const i = order.indexOf(k);
+    return i === -1 ? order.length : i;
+  }
+  entries.sort(([a], [b]) => index(a) - index(b) || (a < b ? -1 : a > b ? 1 : 0));
+  return Object.fromEntries(entries.map(([k, v]) => [k, experimentKey(v)]));
+}
+
 const board: Leaderboard = {
  stats: { activeParamsB: { name: 'Active parameters', unit: 'billions' }, maxTokens: { name: 'Maximum tokens', unit: 'tokens' }, embeddingDim: { name: 'Embedding dimensions', unit: 'count' }, opennessScore: { name: 'Openness score', unit: 'score', better: 'higher' }, memoryUsageMb: { name: 'Memory usage', unit: 'count', better: 'lower', note: 'Memory usage in megabytes.' } },
  benchmark: "vidore-v3", parts: {
@@ -31,7 +46,7 @@ for(const r of data.rows){if(!r.model?.name||!Number.isFinite(r.meanTask))contin
    opennessScore:r.model.opennessScore, memoryUsageMb:r.model.memoryUsageMb})) {
    if (typeof value === 'number' && Number.isFinite(value) && value >= 0) metrics[key] = value;
  }
- rows.push({model:r.model.name,params:r.totalParamsB ?? undefined,open:r.model.openWeights ?? undefined,license:r.model.license || undefined,score:r.meanTask,setting:['NDCG@10',r.model.modelType,r.embeddingDim?'embedding dimensions '+r.embeddingDim:undefined,r.experiments?JSON.stringify(r.experiments):undefined].filter(Boolean).join(', '),metrics});}return rows;
+ rows.push({model:r.model.name,params:r.totalParamsB ?? undefined,open:r.model.openWeights ?? undefined,license:r.model.license || undefined,score:r.meanTask,setting:['NDCG@10',r.model.modelType,r.embeddingDim?'embedding dimensions '+r.embeddingDim:undefined,r.experiments?JSON.stringify(experimentKey(r.experiments)):undefined].filter(Boolean).join(', '),metrics});}return rows;
  },
 };
 export default board;
