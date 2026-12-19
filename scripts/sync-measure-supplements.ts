@@ -8,13 +8,14 @@ import { refreshBoardTables } from './lib/board-tables.ts';
 import { makeResolver } from './lib/models.ts';
 import { cliFeed, cliTable } from './lib/boards/ale-cli.ts';
 import { oroPage, oroReport, oroTable } from './lib/boards/oro-extra.ts';
+import { lumenfallTables } from './lib/boards/lumenfall-arena.ts';
 import { escapePage, escapeScript, escapeOutcomes, escapeTables } from './lib/boards/roboescape-fudan.ts';
 import { sciencePage, valsTable } from './lib/boards/vals-science.ts';
 
 const [only, id, write, ...extra] = process.argv.slice(2);
-if (only !== '--only' || !['agents-last-exam', 'smb-bench', 'roboescape-fudan', 'terminal-bench-science'].includes(id) ||
+if (only !== '--only' || !['agents-last-exam', 'smb-bench', 'lumenfall-arena', 'roboescape-fudan', 'terminal-bench-science'].includes(id) ||
     (write !== undefined && write !== '--write') || extra.length) {
-  throw new Error('Usage: --only agents-last-exam|smb-bench|roboescape-fudan|terminal-bench-science [--write]');
+  throw new Error('Usage: --only agents-last-exam|smb-bench|lumenfall-arena|roboescape-fudan|terminal-bench-science [--write]');
 }
 const path = dataPath('measure-tables.json');
 const input = readFileSync(path, 'utf8');
@@ -24,11 +25,17 @@ const benchmarks = catalog('benchmarks.json'), models = catalog('models.json');
 const resolver = makeResolver({});
 const resolve = (name: string) => resolver(name)?.id;
 const read = (url: string) => fetchText(url, {}, 1);
-const tables = id === 'roboescape-fudan'
-  ? escapeTables(await read(escapePage), await read(escapeScript), await read(escapeOutcomes), retrieved, resolve)
-  : [id === 'agents-last-exam' ? cliTable(await read(cliFeed), retrieved, resolve) :
-    id === 'smb-bench' ? oroTable(await read(oroPage), await read(oroReport), retrieved, resolve) :
-      valsTable(await read(sciencePage), retrieved, resolve)];
+async function readTables() {
+  if (id === 'lumenfall-arena') return lumenfallTables(retrieved);
+  if (id === 'roboescape-fudan') {
+    return escapeTables(await read(escapePage), await read(escapeScript), await read(escapeOutcomes), retrieved, resolve);
+  }
+  if (id === 'agents-last-exam') return [cliTable(await read(cliFeed), retrieved, resolve)];
+  if (id === 'smb-bench') return [oroTable(await read(oroPage), await read(oroReport), retrieved, resolve)];
+  return [valsTable(await read(sciencePage), retrieved, resolve)];
+}
+
+const tables = await readTables();
 const output = refreshBoardTables(input, { [id]: tables }, benchmarks, models);
 const changed = output !== input;
 if (write && changed) {
