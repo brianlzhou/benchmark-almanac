@@ -39514,6 +39514,55 @@
         }
       }
     },
+    "apex-agents-pro": {
+      "url": "https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf#page=12",
+      "feed": "https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf",
+      "terms": "Mercor, APEX-Agents Pro (December 2026), Tables 2, 4 and 5. The reader uses only the public research PDF.",
+      "headline": "Mercor averages four attempts per task, then all 100 public tasks. A missed critical criterion makes that attempt score zero.",
+      "static": "paper",
+      "retrieved": "2026-12-18",
+      "rows": 16,
+      "unmatched": [
+        "Beam"
+      ],
+      "reference": [
+        "ReAct Toolbelt"
+      ],
+      "parts": {
+        "privateScore": {
+          "name": "Private set",
+          "group": "Evaluation set",
+          "note": "100 tasks in separate simulated companies."
+        }
+      },
+      "stats": {
+        "cost": {
+          "name": "Cost per attempt",
+          "unit": "usd",
+          "better": "lower",
+          "note": "Mean cost per public task attempt, excluding grading. Figure 1 dates the token prices to December 15, 2026."
+        },
+        "totalTokensMillions": {
+          "name": "Tokens per attempt",
+          "unit": "millions",
+          "better": "lower",
+          "note": "Mean input plus output tokens for one public task attempt."
+        },
+        "publicMargin": {
+          "name": "Public 95% margin",
+          "unit": "score",
+          "note": "Percentage points from a task-level cluster bootstrap with 10,000 samples."
+        },
+        "privateMargin": {
+          "name": "Private 95% margin",
+          "unit": "score",
+          "note": "Percentage points from a separate task-level cluster bootstrap with 10,000 samples."
+        }
+      },
+      "measures": {
+        "privateScore": "private"
+      }
+    },
     "apex-swe": {
       "url": "https://www.mercor.com/apex/apex-swe-leaderboard/",
       "feed": "https://www.mercor.com/apex/apex-swe-leaderboard/ (__NEXT_DATA__.props.pageProps.leaderboardData), read from the Wayback Machine capture of 2026-12-09 (https://web.archive.org/web/20261209215335id_/https://www.mercor.com/apex/apex-swe-leaderboard/) because the site refused the sync's read",
@@ -202217,6 +202266,42 @@
         "vlm": {
           "name": "Vision-language model parameters",
           "unit": "billions"
+        }
+      }
+    },
+    "dexunison": {
+      "url": "https://dexunison.github.io/#results",
+      "feed": "https://dexunison.github.io/app.js?v=20261128-preview-control",
+      "terms": "The authors publish policy results and a task catalog on the public project site.",
+      "headline": "Each policy attempts 100 Isaac Sim tasks with three seeds per task. The success rate counts successful episodes out of 300.",
+      "retrieved": "2026-12-18",
+      "rows": 3,
+      "unmatched": [
+        "Diffusion Policy",
+        "Fast-WAM",
+        "OpenWAM"
+      ],
+      "stats": {
+        "successes": {
+          "name": "Successful episodes",
+          "unit": "count",
+          "better": "higher"
+        },
+        "episodes": {
+          "name": "Evaluation episodes",
+          "unit": "count"
+        },
+        "coverage": {
+          "name": "Task coverage",
+          "unit": "count",
+          "better": "higher",
+          "note": "Tasks solved on at least one seed."
+        },
+        "all": {
+          "name": "All seeds",
+          "unit": "count",
+          "better": "higher",
+          "note": "Tasks solved on all three seeds."
         }
       }
     },
@@ -462441,6 +462526,49 @@
         }
       }
     },
+    "meander-motion": {
+      "url": "https://raphoo.github.io/MEANDER/#findings",
+      "feed": "https://raphoo.github.io/MEANDER/main.js?v=6",
+      "terms": "The authors publish model accuracies in the public script for their project page.",
+      "headline": "Overall covers 11,998 questions across 11 categories without motion maps. The project page gives seven category scores. The authors flag repeated single-letter answers from Qwen2.5-VL-7B.",
+      "retrieved": "2026-12-18",
+      "rows": 16,
+      "unmatched": [
+        "Qwen3-VL-30B-A3B",
+        "Qwen3-VL-4B",
+        "Qwen3-VL-8B"
+      ],
+      "parts": {
+        "appearance": {
+          "name": "Appearance",
+          "group": "Synthetic video matching"
+        },
+        "camera": {
+          "name": "Camera",
+          "group": "Synthetic video matching"
+        },
+        "egoExo": {
+          "name": "Ego-exo",
+          "group": "Synthetic video matching"
+        },
+        "realCamera": {
+          "name": "Camera",
+          "group": "Real video matching"
+        },
+        "realEgoExo": {
+          "name": "Ego-exo",
+          "group": "Real video matching"
+        },
+        "textCamera": {
+          "name": "Camera",
+          "group": "Video to text"
+        },
+        "textEgo": {
+          "name": "Ego",
+          "group": "Video to text"
+        }
+      }
+    },
     "measeval": {
       "url": "https://competitions.codalab.org/competitions/25770#results",
       "feed": "https://aclanthology.org/2021.semeval-1.38.pdf",
@@ -648442,6 +648570,90 @@
         "events": {
           "name": "Events",
           "unit": "count"
+        }
+      }
+    },
+    "props": {
+      "url": "https://haoxiangzhao12138.github.io/PROPS/#leaderboard",
+      "feed": "https://raw.githubusercontent.com/haoxiangzhao12138/PROPS/main/leaderboard/README.md",
+      "terms": "The authors publish both leaderboard tables in their public repository.",
+      "headline": "The full test covers 2,257 pairs. Both images must preserve the prop and carry out the request. Overall gives equal weight to Recall, Resist and Reuse. Phase A covers 600 of those pairs.",
+      "retrieved": "2026-12-18",
+      "rows": 13,
+      "unmatched": [
+        "BAGEL + PROPS-Train",
+        "Emu3.5",
+        "FireRed-Edit",
+        "HunyuanVideo-I2V",
+        "LLaDA2-Uni",
+        "LTX-2.5 (22B dev + distilled LoRA + 2× upscaler)",
+        "Lumina-DiMOO",
+        "OmniGen2",
+        "Qwen-Image-2.1 + PROPS-Train (LoRA)",
+        "Qwen-Image-Edit + PROPS-Train (LoRA)",
+        "SenseNova-U1.5",
+        "SenseNova-U1.5 + PROPS-Train",
+        "Show-o2",
+        "StoryMem",
+        "VINCIE",
+        "Wan-VACE"
+      ],
+      "parts": {
+        "recall": {
+          "name": "Recall",
+          "group": "Requirement"
+        },
+        "resist": {
+          "name": "Resist",
+          "group": "Requirement"
+        },
+        "reuse": {
+          "name": "Reuse",
+          "group": "Requirement"
+        },
+        "start": {
+          "name": "Start",
+          "group": "Recall"
+        },
+        "mid": {
+          "name": "Mid",
+          "group": "Recall"
+        },
+        "far": {
+          "name": "Far",
+          "group": "Recall"
+        },
+        "stale": {
+          "name": "Stale",
+          "group": "Resist"
+        },
+        "intercut": {
+          "name": "Intercut",
+          "group": "Resist"
+        },
+        "lookalike": {
+          "name": "Lookalike",
+          "group": "Resist"
+        },
+        "own": {
+          "name": "Own",
+          "group": "Reuse"
+        },
+        "replaced": {
+          "name": "Replaced",
+          "group": "Reuse"
+        }
+      },
+      "stats": {
+        "follow": {
+          "name": "Follow",
+          "unit": "%",
+          "note": "Sides that show the correct appearance."
+        },
+        "exec": {
+          "name": "Exec",
+          "unit": "%",
+          "note": "Sides that carry out the request."
         }
       }
     },

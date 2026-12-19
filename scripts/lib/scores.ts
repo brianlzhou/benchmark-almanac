@@ -78,3 +78,62 @@ export function writeScores(store: Store) {
     `{\n  "retrieved": ${JSON.stringify(index.retrieved)},\n  "rowsIn": "${ROWS_DIR}/<first character of the board id>.json",\n  "boards": ${JSON.stringify(index.boards, null, 2).replace(/\n/g, '\n  ')},\n${index.unread && Object.keys(index.unread).length ? `  "unread": ${JSON.stringify(index.unread, null, 2).replace(/\n/g, '\n  ')},\n` : ''}  "columns": ${JSON.stringify(index.columns)},\n  "otherColumns": ${JSON.stringify(index.otherColumns ?? [])}\n}\n`,
   );
 }
+
+// Each score file has top-level sections. Split just one level of an already
+// parsed JSON object or array, keeping each entry's original spelling and order.
+function entries(text: string) {
+  const start = text.search(/[\[{]/) + 1;
+  const end = text.slice(0, text.trimEnd().length - 1).trimEnd().length;
+  const list: { id: string; raw: string }[] = [];
+  let depth = 0, from = start;
+  const add = (to: number) => {
+    const raw = text.slice(from, to);
+    // Object keys and the first item in each row are both strings.
+    const id = JSON.parse(raw.match(/^\s*\[?\s*("[^"\\]*(?:\\.[^"\\]*)*")/)![1]) as string;
+    list.push({ id, raw });
+    from = to + 1;
+  };
+  for (const token of text.matchAll(/"[^"\\]*(?:\\.[^"\\]*)*"|[\[\]{},]/g)) {
+    if (token[0] === '[' || token[0] === '{') depth++;
+    if (token[0] === ']' || token[0] === '}') depth--;
+    if (depth === 1 && token[0] === ',') add(token.index);
+  }
+  if (from < end) add(end);
+  return { list, join() { return text.slice(0, start) + this.list.map(e => e.raw).join(',') + text.slice(end); } };
+}
+
+// A scoped read must not round-trip a neighbor's numbers, reorder manual
+// matches in the same shard, or normalize metadata from an unrelated importer.
+export function updateScoreSections(input: string, sections: Record<string, Map<string, string | undefined>>): string {
+  const doc = entries(input);
+  for (const [name, changes] of Object.entries(sections)) {
+    if (!changes.size) continue;
+    const index = doc.list.findIndex(e => e.id === name);
+    const isArray = name === 'rows' || name === 'others';
+    const field = doc.list[index]?.raw ?? '\n  ' + JSON.stringify(name) + ': ' + (isArray ? '[\n  ]' : '{\n  }');
+    const items = entries(field.slice(field.indexOf(':') + 1));
+    const hadEntries = items.list.length > 0;
+    const added = new Set<string>();
+    items.list = items.list.filter(entry => {
+      if (!changes.has(entry.id)) return true;
+      const raw = changes.get(entry.id);
+      if (!raw || added.has(entry.id)) return false;
+      entry.raw = entry.raw.match(/^\s*/)![0] + raw;
+      added.add(entry.id);
+      return true;
+    });
+    for (const [id, raw] of changes) {
+      if (!raw || added.has(id)) continue;
+      const at = items.list.findIndex(e => id.localeCompare(e.id) < 0);
+      items.list.splice(at < 0 ? items.list.length : at, 0, { id, raw: '\n    ' + raw });
+    }
+    if (!items.list.length && (index < 0 || (name === 'unread' && hadEntries))) {
+      if (index >= 0) doc.list.splice(index, 1);
+      continue;
+    }
+    const raw = field.slice(0, field.indexOf(':') + 1) + items.join();
+    if (index < 0) doc.list.push({ id: name, raw });
+    else doc.list[index].raw = raw;
+  }
+  return doc.join();
+}

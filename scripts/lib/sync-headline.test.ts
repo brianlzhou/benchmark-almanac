@@ -180,3 +180,155 @@ test('colliding aliases keep the old rows and do not prevent a second board from
   assert.match(read('leaderboards').boards.dynamic.failed.error, /example, 1 to 2/);
   assert.deepEqual(read('rows/d'), initial);
 });
+
+function scopedFixture(t: TestContext) {
+  const { root, put, read } = fixture(t);
+  const text = (file: string) => readFileSync(join(root, 'data/scores', file + '.json'), 'utf8');
+  const save = (file: string, value: string) => put('data/scores/' + file + '.json', value);
+  mkdirSync(join(root, 'data/scores/rows'));
+  put('scripts/leaderboards/alias.ts', `import { bodyHooks } from '../lib/util.ts';
+    export default {
+      benchmark: 'dynamic', url: 'https://example.org/new', feed: 'new',
+      host: 'Updated', sources: { current: { url: 'https://example.org/current' } },
+      async fetch() {
+        if (process.env.FAIL) throw new Error('unavailable');
+        for (const hook of bodyHooks) hook(this.url, JSON.stringify([1,2,3].map(n => ({ model: 'Name ' + n, cost: n }))));
+        return [{ model: 'Example', score: 8, source: 'current' },
+          { model: 'Other A', score: 1 }, { model: 'Other B', score: 4 }];
+      }
+    };`);
+  put('scripts/leaderboards/fixed.ts', `export default {
+    benchmark: 'fixed', host: 'Changed elsewhere', headline: 'Changed elsewhere',
+    async fetch() { return [{ model: 'Example', score: 9 }]; }
+  };`);
+  const run = (args: string[], fail = false, status = fail ? 1 : 0) => {
+    const result = spawnSync(process.execPath, ['scripts/sync-leaderboards.ts', ...args], {
+      cwd: root, env: { ...process.env, FAIL: fail ? 'yes' : '' }, encoding: 'utf8',
+    });
+    assert.equal(result.status, status, result.stdout + result.stderr);
+    return result.stdout;
+  };
+  return { root, put, read, text, save, run };
+}
+
+test('--only preserves raw neighboring entries, manual matches, stale files and global dates', t => {
+  const { put, read, text, save, run } = scopedFixture(t);
+  const old = '2001-01-01';
+  const fixed = '"fixed": { "host":"Original", "rows":2, "stats":{"cost":{"n":1.00}} }';
+  const other = '["detached","Z",null,null,7.100,null], ["detached","A",null,null,5e-2,null]';
+  const paused = '["disabled","Paused",null,null,3.20,null]';
+  const watch = '"fixed": [ { "share":0.500, "sample":"} , ] \\" [" } ]';
+  const neighbor = '{"others":[],"rows":[["fixed","z",null,null,7.12300,null],["fixed","a",null,null,2,null]]}';
+  save('leaderboards', `{"retrieved":"${old}","boards":{${fixed},"disabled":{"url":"https://voicearena.com/","failed":{"error":"prior"}},"dynamic":{"retrieved":"${old}"}},"columns":[],"unread":{"missing":{"error":"keep"}}}`);
+  save('rows/d', `{"rows":[${other},["dynamic","old",null,null,2,null],${paused}],"others":[${other}]}`);
+  save('rows/f', neighbor);
+  save('rows/q', '{"rows":[],"others":[]}');
+  save('feed-fields', '{"note":"keep","boards":{"missing":["unknown"],"fixed":[ "amount" ]}}');
+  save('field-review', `{"updated":"${old}","boards":{${watch}}}`);
+  put('scripts/leaderboards/disabled.ts', `export default {
+    benchmark: 'disabled', async fetch() { throw new Error('paused'); }
+  };`);
+  const files = ['leaderboards', 'rows/d', 'rows/f', 'rows/q', 'feed-fields', 'field-review'];
+  const before = files.map(text);
+  run(['--only', 'alias,disabled', '--dry']);
+  run(['--only', 'disabled']);
+  run(['--only', 'alias,missing'], false, 1);
+  assert.deepEqual(files.map(text), before);
+  run(['--only', 'alias,disabled']);
+  const index = read('leaderboards');
+  assert.equal(index.retrieved, old);
+  assert.notEqual(index.boards.dynamic.retrieved, old);
+  assert.equal(index.unread.missing.error, 'keep');
+  assert.equal(index.boards.disabled.failed.error, 'prior');
+  assert.ok(text('leaderboards').includes(fixed));
+  assert.equal(text('rows/f'), neighbor);
+  assert.equal(text('rows/q'), before[3]);
+  assert.ok(text('rows/d').includes(paused));
+  assert.equal(text('rows/d').split(other).length, 3);
+  assert.deepEqual(read('rows/d').rows[2].slice(0, 5), ['dynamic', 'example', null, null, 8]);
+  assert.deepEqual(read('rows/d').others.slice(-2).map((row: unknown[]) => row[4]), [4, 1]);
+  assert.equal(read('field-review').updated, old);
+  assert.ok(text('field-review').includes(watch));
+  assert.equal(read('field-review').boards.dynamic[0].field, 'cost');
+  assert.deepEqual(read('feed-fields').boards.dynamic, ['cost', 'model']);
+  assert.deepEqual(read('feed-fields').boards.missing, ['unknown']);
+  const once = files.map(text);
+  run(['--only', 'dynamic']);
+  assert.deepEqual(files.map(text), once);
+  put('data/field-decisions.json', '{"boards":{"dynamic":{"cost":"reviewed"}}}');
+  run(['--only', 'dynamic']);
+  assert.equal(read('field-review').boards.dynamic, undefined);
+  assert.ok(text('field-review').includes(watch));
+  run(['--only'], false, 1);
+  run(['--only', 'alias', '--local'], false, 1);
+});
+
+test('--only keeps source metadata with failed rows and clears an unread failure on recovery', t => {
+  const { read, text, save, run } = scopedFixture(t);
+  const old = { host: 'Previous', feed: 'old', sources: { prior: { url: 'https://example.org/prior' } }, retrieved: '2001-01-01' };
+  save('leaderboards', JSON.stringify({ retrieved: '2000-01-01', boards: { dynamic: old }, columns: [] }));
+  const shard = '{"rows":[["dynamic","example",null,null,3.120,null,null,null,null,{"source":"prior"}]],"others":[]}';
+  save('rows/d', shard);
+  run(['--only', 'dynamic'], true);
+  const { failed, ...kept } = read('leaderboards').boards.dynamic;
+  assert.equal(failed.error, 'unavailable');
+  assert.deepEqual(kept, old);
+  assert.equal(text('rows/d'), shard);
+  run(['--only', 'dynamic']);
+  assert.equal(read('leaderboards').boards.dynamic.sources.current.url, 'https://example.org/current');
+  assert.equal(read('rows/d').rows[0][9].source, 'current');
+  assert.equal(read('leaderboards').boards.dynamic.failed, undefined);
+  save('leaderboards', '{"retrieved":null,"boards":{},"columns":[]}');
+  run(['--only', 'dynamic'], true);
+  assert.equal(read('leaderboards').unread.dynamic.error, 'unavailable');
+  run(['--only', 'dynamic']);
+  assert.equal(read('leaderboards').unread, undefined);
+  assert.equal(read('leaderboards').retrieved, null);
+  run([]);
+  assert.ok(read('leaderboards').retrieved);
+  assert.equal(read('leaderboards').boards.fixed.host, 'Changed elsewhere');
+  assert.equal(read('field-review').updated, read('leaderboards').retrieved);
+  assert.equal(text('feed-fields').split('\n')[1],
+    `  "note": "The record fields each board's feed published at the last sync (scripts/lib/feed-fields.ts).",`);
+  assert.equal(text('field-review').split('\n')[1],
+    `  "note": "Fields a board publishes that its importer may drop, or that the board added since the last sync. Wire them into the importer, or mark them reviewed in data/field-decisions.json.",`);
+});
+
+test('--only respects the chosen IDs during offline rematching and metadata updates', t => {
+  const { put, read, save, run } = scopedFixture(t);
+  save('leaderboards', '{"retrieved":"2001-01-01","boards":{"dynamic":{"rows":0},"fixed":{"rows":0,"host":"First"}},"columns":[]}');
+  for (const id of ['fixed', 'dynamic']) save('rows/' + id[0], JSON.stringify({ rows: [], others: [[id, 'Alias', null, null, 4, '2020-01-02']] }));
+  put('data/models.json', '[{"id":"example","name":"Example","aliases":["Alias"],"released":"2019-01-01"}]');
+  run(['--only', 'alias', '--parts-only']);
+  assert.equal(read('leaderboards').boards.dynamic.host, 'Updated');
+  assert.equal(read('leaderboards').boards.fixed.host, 'First');
+  run(['--only', 'dynamic', '--rematch']);
+  assert.equal(read('rows/d').rows[0][9].run, '2020-01-02');
+  assert.equal(read('rows/d').rows[0][5], '2019-01-01');
+  assert.equal(read('rows/d').others.length, 0);
+  assert.equal(read('rows/f').others.length, 1);
+  assert.equal(read('leaderboards').retrieved, '2001-01-01');
+});
+
+test('--only updates two IDs in a legacy index without moving other rows or bypassing the drop guard', t => {
+  const { put, read, save, text, run } = scopedFixture(t);
+  put('data/benchmarks.json', '[{"id":"dynamic"},{"id":"delta"},{"id":"fixed"}]');
+  put('scripts/leaderboards/delta.ts', `export default {
+    benchmark: 'delta', async fetch() { return [{ model: 'Example', score: 6 }]; }
+  };`);
+  const before = Array.from({ length: 20 }, (_, i) => ['dynamic', 'example', String(i), null, i, null]);
+  const preserved = '["fixed","example",null,null,3.000,null]';
+  save('leaderboards', `{"retrieved":"2000-01-01","columns":[],"boards":{"dynamic":{"rows":20},"fixed":{"rows":1}},"rows":[${preserved},${before.map(r => JSON.stringify(r)).join(',')}],"others":[]}`);
+  assert.match(run(['--only', 'dynamic,delta'], false, 1), /3 entries against 20/);
+  let index = read('leaderboards');
+  assert.equal(index.boards.delta.rows, 1);
+  assert.equal(index.rows.length, 22);
+  assert.deepEqual(index.rows.filter((r: string[]) => r[0] === 'dynamic'), before);
+  run(['--only', 'dynamic,delta', '--allow-drop']);
+  index = read('leaderboards');
+  assert.equal(index.rows.length, 3);
+  assert.equal(index.others.length, 2);
+  assert.equal(index.boards.dynamic.failed, undefined);
+  assert.equal(index.retrieved, '2000-01-01');
+  assert.ok(text('leaderboards').includes(preserved));
+});

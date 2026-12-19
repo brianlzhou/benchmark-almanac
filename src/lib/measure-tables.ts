@@ -141,6 +141,7 @@ export function checkMeasureTables(data: unknown, benchmarks: ReadonlySet<string
 // identify separate papers. Keep explicit preprint versions and different sources apart.
 // These project and university hosts also publish data and code. Match only the reviewed paper URLs.
 const paperUrls = new Set([
+  'https://cdn.sanity.io/files/h6s14f4z/production/3e1de4b8b88beab45edff6c4342989a35483788b.pdf',
   'https://papers.neurips.cc/paper_files/paper/2025/file/96a9caf416c8951812a666eca742e050-Paper-Datasets_and_Benchmarks_Track.pdf',
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC10272508/',
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC12443230/',

@@ -14,12 +14,12 @@
 // With --dry and SYNC_DUMP=<file>, each board's full rows, others and harness declarations are appended to that
 // file as one JSON line, so a change to an importer can be compared with the rows it gave before.
 import { refreshBoardTables } from './lib/board-tables.ts';
-import { readdirSync, readFileSync, existsSync, writeFileSync, appendFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, existsSync, writeFileSync, appendFileSync } from 'node:fs';
 import { begin, observe, review, type Flag } from './lib/feed-fields.ts';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
-import { readScores, writeScores } from './lib/scores.ts';
+import { ROWS_DIR, readScores, shardOf, updateScoreSections, writeScores } from './lib/scores.ts';
 import { intervalValue, scoreValues } from './lib/score-precision.ts';
 import { checkBoardIdentities } from './lib/board-identities.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
@@ -87,7 +87,10 @@ const arg = (k: string) => {
 // importer, so a new declaration shows without fetching anything
 const partsOnly = process.argv.includes('--parts-only');
 const rematch = process.argv.includes('--rematch');
-const only = partsOnly || rematch ? [] : process.argv.includes('--local') ? Object.keys(LOCAL_BOARDS) : arg('--only')?.split(',');
+const scoped = process.argv.includes('--only') ? (arg('--only') ?? '').split(',') : undefined;
+if (scoped && (scoped.some(id => !id || id.startsWith('--')) || process.argv.includes('--local')))
+  throw new Error('Use --only id,id or --local');
+const only = scoped ?? (partsOnly || rematch ? [] : process.argv.includes('--local') ? Object.keys(LOCAL_BOARDS) : undefined);
 const dry = process.argv.includes('--dry');
 
 const clean = (s: string | undefined) => s?.replace(/\s+/g, ' ').trim() || undefined;
@@ -174,6 +177,9 @@ function statsOf(board: Leaderboard, rows: Row[], parts: Record<string, unknown>
 // Each importer reads one board. Index its prior rows once, before any writes.
 // Keep unlisted labels separate even when a label looks like a catalog ID.
 type StoredBoard = { rows: Row[]; others: Row[] };
+const selected = new Set<string>();
+const observed = new Set<string>();
+const replaced = new Map<string, StoredBoard>();
 let byBoard: Map<string, StoredBoard> | undefined;
 function previousRows(id: string): StoredBoard {
   if (!byBoard) {
@@ -243,6 +249,7 @@ function rematchBoard(board: Leaderboard) {
     console.log(`  Skipping rematch: ${(error as Error).message}`);
     return;
   }
+  if (scoped) replaced.set(board.benchmark, { rows: previous.rows.concat(moved), others: left });
   rematched += moved.length;
   store.rows = store.rows.concat(moved);
   store.others = (store.others ?? []).filter((r) => r[0] !== board.benchmark).concat(left);
@@ -294,9 +301,13 @@ for (const f of files) {
       console.log(`  ${board.benchmark}: paused pending permission for automated reads`);
     continue;
   }
-  // who runs a board is the importer's own fact, so every run refreshes it, also for boards it does not read
+  const chosen = !only || only.includes(board.benchmark) || only.includes(f.replace(/\.ts$/, ''));
+  if (scoped && !chosen) continue;
+  if (scoped) selected.add(board.benchmark);
   const kept = store.boards[board.benchmark];
-  if (!dry && kept) {
+  // Scoped reads commit new source declarations with the results. A failed
+  // attempt must keep the sources, headline and parts describing its old rows.
+  if (!dry && kept && (!scoped || partsOnly || rematch)) {
     if (board.host) kept.host = board.host;
     else delete kept.host;
     // A feed can change its scoring rule. Refresh that explanation only with its results.
@@ -336,7 +347,7 @@ for (const f of files) {
     }
   }
   if (rematch && !dry && kept) rematchBoard(board);
-  if (only && !only.includes(board.benchmark) && !only.includes(f.replace(/\.ts$/, ''))) continue;
+  if (partsOnly || rematch || !chosen) continue;
   // a paper's table read beside a live source, such as Kaggle's runs, is read every run so the live rows stay current
   if (!only && kept && board.static && !board.sources && !readsStaticToday(board.benchmark, kept.retrieved)) continue;
   if (!only && process.env.GITHUB_ACTIONS && LOCAL_BOARDS[f.replace(/\.ts$/, '')]) continue;
@@ -360,6 +371,7 @@ for (const f of files) {
     }
     {
       const watched = review(raw, feedFields[board.benchmark], new Set(Object.keys(decided[board.benchmark] ?? {})));
+      if (scoped) observed.add(board.benchmark);
       if (watched.fields.length) feedFields[board.benchmark] = watched.fields;
       if (watched.flags.length) fieldReview[board.benchmark] = watched.flags;
       else delete fieldReview[board.benchmark];
@@ -434,6 +446,7 @@ for (const f of files) {
     const stats = statsOf(board, [...rows, ...others], parts);
     const measures = measuresOf(board, [...rows, ...others]);
     store.boards[board.benchmark] = { url: board.url, feed: archived && !directCapture ? `${board.feed}, read from the Wayback Machine capture of ${archived.date} (${archived.url}) because the site refused the sync's read` : board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: archived?.date ?? today(), ...(archived ? { archived } : {}), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
+    if (scoped) replaced.set(board.benchmark, { rows, others });
     if (nextTables !== undefined) tablesOutput = nextTables;
     if (store.unread) delete store.unread[board.benchmark];
   } catch (e) {
@@ -459,11 +472,72 @@ if (unknown.length) {
 // An explicit request containing only paused boards must not advance the store date.
 if (only?.length && only.every((id) => paused.has(id))) process.exit(0);
 
+const fieldsNote = "The record fields each board's feed published at the last sync (scripts/lib/feed-fields.ts).";
+const reviewNote = "Fields a board publishes that its importer may drop, or that the board added since the last sync. Wire them into the importer, or mark them reviewed in data/field-decisions.json.";
+const byRelease = (a: Row, b: Row) => (a[5] ?? '').localeCompare(b[5] ?? '') || a[1].localeCompare(b[1]);
+const byScore = (a: Row, b: Row) => b[4] - a[4] || a[1].localeCompare(b[1]);
+
+// A targeted read leaves the full-sync timestamps and every unselected
+// entry intact, including other boards in the very same rows file.
+function scopedWrites() {
+  const writes = new Map<string, string>();
+  type Changes = Map<string, string | undefined>;
+  const stage = (path: string, initial: string, sections: Record<string, Changes>) => {
+    const before = existsSync(path) ? readFileSync(path, 'utf8') : initial;
+    const after = updateScoreSections(before, sections);
+    if (before !== after) writes.set(path, after);
+  };
+  const facts = (ids: Set<string>, values: Record<string, unknown>, pretty = false): Changes => {
+    const changes: Changes = new Map();
+    for (const id of ids) {
+      const json = JSON.stringify(values[id], null, pretty ? 2 : 0);
+      changes.set(id, json === undefined ? undefined : JSON.stringify(id) + ': ' + json.replace(/\n/g, '\n    '));
+    }
+    return changes;
+  };
+  const index = existsSync(outPath) ? readFileSync(outPath, 'utf8') : JSON.stringify({
+    retrieved: null, rowsIn: ROWS_DIR + '/<first character of the board id>.json', boards: {}, columns: COLUMNS, otherColumns: OTHER_COLUMNS,
+  }, null, 2) + '\n';
+  const indexChanges: Record<string, Changes> = {
+    boards: facts(selected, store.boards, true), unread: facts(selected, store.unread ?? {}, true),
+  };
+  // Some earlier snapshots still keep their rows in the index.
+  const inline = Array.isArray(JSON.parse(index).rows);
+  const shards = new Map<string, { rows: Changes; others: Changes }>();
+  for (const [id, result] of replaced) {
+    const shard = inline ? outPath : dataPath('scores', 'rows', shardOf(id) + '.json');
+    if (!shards.has(shard)) shards.set(shard, { rows: new Map(), others: new Map() });
+    const next = shards.get(shard)!;
+    for (const kind of ['rows', 'others'] as const) {
+      const rows = result[kind].sort(kind === 'rows' ? byRelease : byScore);
+      next[kind].set(id, rows.map(r => JSON.stringify(r)).join(',\n    ') || undefined);
+    }
+  }
+  for (const [path, changes] of shards) {
+    if (inline) Object.assign(indexChanges, changes);
+    else stage(path, '{\n  "rows": [\n  ],\n  "others": [\n  ]\n}\n', changes);
+  }
+  const after = updateScoreSections(index, indexChanges);
+  if (index !== after) writes.set(outPath, after);
+  const watched = new Set([...observed].filter(id => store.boards[id]));
+  stage(fieldsPath, JSON.stringify({ note: fieldsNote, boards: {} }, null, 2) + '\n', { boards: facts(watched, feedFields) });
+  stage(reviewPath, JSON.stringify({ note: reviewNote, updated: null, boards: {} }, null, 2) + '\n', { boards: facts(watched, fieldReview) });
+  return writes;
+}
+
 if (!dry) {
+  const writes = scoped ? scopedWrites() : undefined;
   if (tablesOutput !== undefined && tablesOutput !== tablesInput) {
     if (readFileSync(tablesPath, 'utf8') !== tablesInput) throw new Error('Measure tables changed during sync');
     writeFileSync(tablesPath, tablesOutput);
   }
+  if (writes) {
+    if (replaced.size) mkdirSync(dataPath('scores', 'rows'), { recursive: true });
+    for (const [path, text] of writes) writeFileSync(path, text);
+    console.log(`Updated ${replaced.size} selected boards.${failed ? ` ${failed} failed.` : ''}`);
+  }
+}
+if (!dry && !scoped) {
   // on a full run, a board whose importer file is gone loses its rows
   if (!only)
     for (const id of Object.keys(store.boards))
@@ -478,15 +552,15 @@ if (!dry) {
   // rows kept from a board that failed may predate the cost and tokens columns
   store.rows = store.rows.map((r) => paused.has(r[0]) ? r : [...r.slice(0, 6), r[6] ?? null, r[7] ?? null, ...(r[9] ? [r[8] ?? null, r[9]] : r[8] ? [r[8]] : [])] as Row);
   // Preserve the published row order within paused boards, including later manual matches.
-  store.rows.sort((a, b) => a[0].localeCompare(b[0]) || (paused.has(a[0]) ? 0 : (a[5] ?? '').localeCompare(b[5] ?? '') || a[1].localeCompare(b[1])));
+  store.rows.sort((a, b) => a[0].localeCompare(b[0]) || (paused.has(a[0]) ? 0 : byRelease(a, b)));
   const others = (store.others ?? []).filter((r) => store.boards[r[0]]);
-  others.sort((a, b) => a[0].localeCompare(b[0]) || (paused.has(a[0]) ? 0 : b[4] - a[4] || a[1].localeCompare(b[1])));
+  others.sort((a, b) => a[0].localeCompare(b[0]) || (paused.has(a[0]) ? 0 : byScore(a, b)));
   const boards = Object.fromEntries(Object.entries(store.boards).sort(([a], [b]) => a.localeCompare(b)));
   // the field watch's two files: what each feed publishes, and what to review
   const sortKeys = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).filter(([id]) => store.boards[id]).sort(([a], [b]) => a.localeCompare(b)));
-  writeFileSync(fieldsPath, `{\n  "note": "The record fields each board's feed published at the last sync (scripts/lib/feed-fields.ts).",\n  "boards": {\n${Object.entries(sortKeys(feedFields)).map(([id, f]) => `    ${JSON.stringify(id)}: ${JSON.stringify(f)}`).join(',\n')}\n  }\n}\n`);
+  writeFileSync(fieldsPath, `{\n  "note": ${JSON.stringify(fieldsNote)},\n  "boards": {\n${Object.entries(sortKeys(feedFields)).map(([id, f]) => `    ${JSON.stringify(id)}: ${JSON.stringify(f)}`).join(',\n')}\n  }\n}\n`);
   const flagged = sortKeys(fieldReview);
-  writeFileSync(reviewPath, `{\n  "note": "Fields a board publishes that its importer may drop, or that the board added since the last sync. Wire them into the importer, or mark them reviewed in data/field-decisions.json.",\n  "updated": ${JSON.stringify(today())},\n  "boards": {\n${Object.entries(flagged).map(([id, f]) => `    ${JSON.stringify(id)}: ${JSON.stringify(f)}`).join(',\n')}\n  }\n}\n`);
+  writeFileSync(reviewPath, `{\n  "note": ${JSON.stringify(reviewNote)},\n  "updated": ${JSON.stringify(today())},\n  "boards": {\n${Object.entries(flagged).map(([id, f]) => `    ${JSON.stringify(id)}: ${JSON.stringify(f)}`).join(',\n')}\n  }\n}\n`);
   console.log(`Field watch: ${Object.keys(flagged).length} boards with fields to review (data/scores/field-review.json).`);
   const unread = Object.fromEntries(Object.entries(store.unread ?? {}).sort(([a], [b]) => a.localeCompare(b)));
   writeScores({ retrieved: store.retrieved, boards, unread, columns: store.columns, rows: store.rows, otherColumns: OTHER_COLUMNS, others });
