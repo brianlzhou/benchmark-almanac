@@ -11,6 +11,10 @@ export interface MeasureColumn {
 export interface MeasureRow {
   label: string;
   model?: string;
+  /** The source explicitly identifies this row's harness or hosted product.
+   * These links are independent of model identity and never create a leaderboard entry. */
+  harnessId?: string;
+  productId?: string;
   setting?: string;
   values: (number | null)[];
 }
@@ -28,6 +32,11 @@ export interface MeasureTable {
   rows: MeasureRow[];
 }
 export type MeasureTables = Record<string, MeasureTable[]>;
+
+/** The row number is one-based in links and zero-based in the table array. */
+export function measureRowAnchor(key: string, index: number): string {
+  return 'measure-' + key + '-row-' + (index + 1);
+}
 
 /** JSON.parse keeps only the last value when two branches add the same benchmark.
  * Inspect keys in the original text before validating the resulting tables. */
@@ -79,7 +88,12 @@ function sourceUrl(s: string): boolean {
 }
 
 // Both the site and SQLite use column position. Fail the build before a shifted row could change meaning.
-export function checkMeasureTables(data: unknown, benchmarks: ReadonlySet<string>, models: ReadonlySet<string>): asserts data is MeasureTables {
+export function checkMeasureTables(
+  data: unknown,
+  benchmarks: ReadonlySet<string>,
+  models: ReadonlySet<string>,
+  registries?: { harnessIds: ReadonlySet<string>; productIds: ReadonlySet<string> },
+): asserts data is MeasureTables {
   if (!object(data)) throw new Error('measure-tables.json must be an object');
   for (const [id, tables] of Object.entries(data)) {
     if (!benchmarks.has(id)) throw new Error('unknown benchmark ' + id);
@@ -116,6 +130,15 @@ export function checkMeasureTables(data: unknown, benchmarks: ReadonlySet<string
       for (const r of t.rows) {
         if (!object(r) || !text(r.label) || (r.setting !== undefined && !text(r.setting))) throw new Error(at + 'has a missing system or setting');
         if (r.model !== undefined && (!text(r.model) || !models.has(r.model))) throw new Error(at + 'has an unknown model');
+        // Importers can validate a standalone table before the full registry check in check-data.
+        for (const field of ['harnessId', 'productId'] as const) {
+          const id = r[field];
+          if (id === undefined) continue;
+          const ids = field === 'harnessId' ? registries?.harnessIds : registries?.productIds;
+          if (!text(id) || !/^[a-z0-9][a-z0-9-]*$/.test(id) || (ids && !ids.has(id))) {
+            throw new Error(at + ' has an invalid or unknown ' + field + ' for ' + r.label);
+          }
+        }
         const key = JSON.stringify([r.label, r.setting]);
         if (seen.has(key)) throw new Error(at + 'has a duplicate system and setting ' + key);
         seen.add(key);

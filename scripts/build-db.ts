@@ -41,7 +41,6 @@ const labs = readJson<Json[]>(dataPath('labs.json'));
 const models = readJson<Json[]>(dataPath('models.json'));
 const benchmarks = readJson<Json[]>(dataPath('benchmarks.json'));
 const measureTables = parseMeasureTables(readFileSync(dataPath('measure-tables.json'), 'utf8'));
-checkMeasureTables(measureTables, new Set(benchmarks.map((b) => b.id)), new Set(models.map((m) => m.id)));
 const launch = readJson<Json[]>(dataPath('cards.json'));
 const docs = readJson<Json[]>(dataPath('system-cards.json'));
 const epoch = readJson<Json>(dataPath('scores', 'epoch.json'));
@@ -51,6 +50,10 @@ const github = readJson<Record<string, Json>>(dataPath('github.json'));
 const harnesses = readJson<Harness[]>(dataPath('harnesses.json'));
 const products = readJson<Product[]>(dataPath('products.json'));
 const gyms = readJson<Json[]>(dataPath('gyms.json'));
+checkMeasureTables(measureTables, new Set(benchmarks.map((b) => b.id)), new Set(models.map((m) => m.id)), {
+  harnessIds: new Set(harnesses.map(h => h.id)),
+  productIds: new Set(products.map(p => p.id)),
+});
 const productIndex = buildProductIndex(products);
 const harnessByKey = buildHarnessIndex(harnesses);
 const labByKey = buildLabIndex(labs as Lab[]);
@@ -264,15 +267,19 @@ for (const [benchmark, f] of Object.entries(facetFile.benchmarks)) {
 
 // The source reports each task separately. Never promote one of these columns to an overall score.
 const putMeasure = insert('measure_results');
+let harnessMeasureValues = 0;
+let productMeasureValues = 0;
 for (const [benchmark, tables] of Object.entries(measureTables)) {
   for (const t of tables) {
     for (const r of t.rows) {
       for (const [i, value] of r.values.entries()) {
         if (value === null) continue;
         const c = t.columns[i];
+        if (r.harnessId) harnessMeasureValues++;
+        if (r.productId) productMeasureValues++;
         putMeasure({
           benchmark, table_id: t.key, title: t.title, conditions: t.condition, note: t.note,
-          label: r.label, model: r.model, setting: r.setting,
+          label: r.label, model: r.model, setting: r.setting, harness_id: r.harnessId, product_id: r.productId,
           measure: c.name, definition: c.definition, kind: c.kind, unit: c.unit, better: c.better, target: c.target, value,
           source: t.source, locator: t.locator, retrieved: t.retrieved,
         });
@@ -402,6 +409,8 @@ if (process.argv.includes('--check')) {
   }
   const checks: [string, number, number][] = [
     ['benchmark sources checked', sources.length, benchmarks.length],
+    ['harness links on task results', countOf('select count(*) as n from measure_results m join harnesses h on h.id = m.harness_id'), harnessMeasureValues],
+    ['product links on task results', countOf('select count(*) as n from measure_results m join products p on p.id = m.product_id'), productMeasureValues],
     ['scores total preserved', countOf('select count(*) as n from scores'), expectedScores],
     ['unknown scores.entry_kind', countOf("select count(*) as n from scores where entry_kind not in ('model','lab','agent','product','blend','unlisted')"), 0],
     ['product-only rows in model_scores', countOf("select count(*) as n from model_scores ms join benchmarks b on b.id = ms.benchmark where b.product_scope = 'product-only'"), 0],

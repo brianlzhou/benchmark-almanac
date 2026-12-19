@@ -1,5 +1,7 @@
 ---
 // Individual detail page for every canonical hosted AI product in data/products.json.
+import ParticipantStudies from '../../components/ParticipantStudies.astro';
+import { studiesFor } from '../../lib/measure-table-data.ts';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import AreaMark from '../../components/AreaMark.astro';
@@ -24,7 +26,9 @@ const { id } = Astro.params;
 const detail = productDetail(id!)!;
 const { product: p, scorecard: sc, makerHasLabPage, linkedHarness, lifts, benchmarks: benchRows, peers } = detail;
 
+const studies = studiesFor('product', p.id);
 const labResults = productReportsFor(p, [...cards, ...systemCards]);
+const hasOtherResults = Boolean(studies.length || labResults.length);
 const { label: kindLabel, plural: kindPlural } = PRODUCT_KINDS[p.kind];
 const backingLabel = PRODUCT_BACKING_LABEL[p.backing] ?? p.backing;
 const toolsText = sc.tools.map((t) => PRODUCT_TOOL_LABEL[t] ?? t).join(', ');
@@ -84,7 +88,7 @@ const benchCaption = (() => {
 })();
 
 const trail = [{ href: '/products/', label: 'Products' }];
-const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): verified scores across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'}${sc.avgApiLift !== null ? `, averaging ${fmtSigned(sc.avgApiLift)} vs. raw API` : ''}.`;
+const metaDescription = hasOtherResults && !sc.benchmarksCovered ? lede : `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): verified scores across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'}${sc.avgApiLift !== null ? `, averaging ${fmtSigned(sc.avgApiLift)} vs. raw API` : ''}.`;
 ---
 
 <Base
@@ -123,7 +127,9 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
         <span>Kind <b>{kindLabel}</b></span>
         <span>Backing <b>{backingLabel}</b></span>
         {toolsText && <span>Tools <b>{toolsText}</b></span>}
-        <span><b>{sc.benchmarksCovered}</b> {sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} scored</span>
+        {(sc.benchmarksCovered > 0 || !hasOtherResults) && (
+          <span><b>{sc.benchmarksCovered}</b> {hasOtherResults ? (sc.benchmarksCovered === 1 ? 'leaderboard' : 'leaderboards') : (sc.benchmarksCovered === 1 ? 'benchmark scored' : 'benchmarks scored')}</span>
+        )}
         {sc.wins > 0 && (
           <span><b>{sc.wins}</b> #1 {sc.wins === 1 ? 'finish' : 'finishes'} among products</span>
         )}
@@ -142,6 +148,7 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
             Latest run <b>{shortDate(sc.latestRunDate)}{sc.latestRunDateApprox ? '*' : ''}</b>
           </span>
         )}
+        {studies.length > 0 && <a href="#study-results"><b>{studies.length}</b> {studies.length === 1 ? 'task table' : 'task tables'}</a>}
         {labResults.length > 0 && <a href="#lab-results"><b>{labResults.length}</b> {labResults.length === 1 ? 'lab result' : 'lab results'}</a>}
         {p.url && <a href={p.url}>{hostname(p.url)}</a>}
         {linkedHarness && (
@@ -240,9 +247,10 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
       )
     }
 
+    {(benchRows.length > 0 || !hasOtherResults) && (
     <section id="benchmarks">
       <div class="sh">
-        <h2>{labResults.length ? 'Leaderboard scores for' : 'Every benchmark score for'} {p.name}</h2>
+        <h2>{hasOtherResults ? 'Leaderboard scores for' : 'Every benchmark score for'} {p.name}</h2>
         <p>{benchCaption}</p>
       </div>
       {
@@ -319,6 +327,7 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
         )
       }
     </section>
+    )}
 
     {
       labResults.length > 0 && (
@@ -361,6 +370,8 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
         </section>
       )
     }
+
+    <ParticipantStudies studies={studies} />
 
     {
       peers.length > 0 && (

@@ -22,6 +22,7 @@ const systemCards = readJson<{ id: string; lab: string; model: string; date: str
 const epoch = readJson<{ rows: [string, string, ...unknown[]][]; eci: { model: string }[] }>(dataPath('scores', 'epoch.json'));
 const boards = readScores();
 const seenHarnessIds = new Set<string>();
+const seenProductIds = new Set<string>();
 const sources = readJson<Rec[]>(dataPath('sources.json'));
 
 const taxonomy = readJson<{ levels: { id: string }[]; scoring: { id: string }[]; formats: { id: string }[]; subcategories: Record<string, { id: string }[]> }>(dataPath('taxonomy.json'));
@@ -382,7 +383,6 @@ for (const r of boards.rows) {
   if (existsSync(dataPath('products.json'))) {
     const products = readJson<Product[]>(dataPath('products.json'));
     const seenBoardRows = new Set<string>();
-    const seenProductIds = new Set<string>();
     const seenProdNames = new Map<string, string>();
     for (const p of products) {
       if (!p.id || !/^[a-z0-9][a-z0-9-]*$/.test(p.id)) fail(`product ${p.id}: bad id`);
@@ -614,7 +614,7 @@ if (existsSync(arenaPath)) {
 // Scores whose source reports individual tasks without a comparable overall ranking.
 try {
   const tables = parseMeasureTables(readFileSync(dataPath('measure-tables.json'), 'utf8'));
-  checkMeasureTables(tables, benchIds, modelIds);
+  checkMeasureTables(tables, benchIds, modelIds, { harnessIds: seenHarnessIds, productIds: seenProductIds });
   for (const b of benchmarks) checkHarnessComparison(b, tables, seenHarnessIds, !!boards.boards[b.id]);
 } catch (err) {
   fail('measure-tables.json: ' + (err instanceof Error ? err.message : String(err)));
