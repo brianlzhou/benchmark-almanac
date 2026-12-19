@@ -12,6 +12,13 @@ const domains = {
 };
 const header = ['#', 'ID', 'Model', 'Harness', 'Score R (20 tasks)', 'Mean (22 configs)', 'Full Credit'];
 
+// The leaderboard names the launcher in its own column, independently of the model.
+const harnessIds = new Map([
+  ['Codex', 'codex'], ['Antigravity CLI', 'antigravity'], ['Claude Code', 'claude-code'],
+  ['DeepSeek Harness', 'deepseek-harness'], ['Qwen Code', 'qwen-code'],
+  ['Grok Build', 'grok-build'], ['MiniMax Code', 'minimax-code'],
+]);
+
 function check(ok: unknown, why: string): asserts ok {
   if (!ok) throw new Error('RealQuanBench changed ' + why);
 }
@@ -95,10 +102,12 @@ export function readRealQuan(card: string, retrieved: string, resolve: (name: st
       ...Object.fromEntries(Object.keys(domains).map((name, j) => [name, values[j]])),
     };
     records.push({ model, harness, setting, score: value, metrics, preserveSourceNumbers: true });
+    const harnessId = harnessIds.get(harness);
+    check(harnessId, 'harness identity');
     const matched = resolve(model);
     const row = { label: model, setting: harness + ' · ' + setting, ...(matched ? { model: matched } : {}) };
-    measures[0].rows.push({ ...row, values: [value, metrics.configurationMean, metrics.fullCredit, metrics.rank] });
-    measures[1].rows.push({ ...row, values });
+    measures[0].rows.push({ ...row, values: [value, metrics.configurationMean, metrics.fullCredit, metrics.rank], harnessId });
+    measures[1].rows.push({ ...row, values, harnessId });
   }
   check(!byId.size && records.some(r => r.setting?.startsWith('T02 ')), 'missing configuration');
   return { rows: records, tables: { realquanbench: measures } };

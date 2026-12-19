@@ -42,6 +42,7 @@ test('SWE-rebench keeps ranges apart and preserves precision, languages and the 
   for (const t of tables[id]) {
     assert.equal(t.rows.length, 10);
     assert.equal(t.rows[1].model, undefined);
+    assert.ok(t.rows.every(r => !r.harnessId && !r.productId));
   }
   assert.deepEqual(tables[id][0].rows[0].values, Object.values(items[0].rangeStats.all[key]));
 });
@@ -73,4 +74,59 @@ test('SWE-rebench rejects incomplete, ambiguous or malformed data', () => {
   const push = 'self.__next_f.push([1,' + JSON.stringify(altered) + '])';
   assert.throws(() => sweWindow(push, id, () => undefined, release), /task set changed/);
   assert.throws(() => sweWindow(push + push, id, () => undefined, release), /duplicate/);
+});
+
+const may = Date.parse('2026-05-15');
+const previous = () => {
+  const items = sample(17);
+  for (const item of items) {
+    item.taskRangeTimestamp = { from: may, to: from };
+    for (const stats of Object.values(item.rangeStats)) {
+      stats[may + ':' + from] = stats[key];
+      delete stats[key];
+    }
+  }
+  for (const [i, [name, developer, date]] of [
+    ['Claude Code', 'anthropic', '2025-11-24'], ['Codex', 'openai', '2025-12-18'],
+    ['Cursor', 'anysphere', '2026-03-19'], ['Junie', 'jetbrains', '2025-12-17'],
+  ].entries()) {
+    Object.assign(items[i], {
+      modelId: name + '__tools', modelName: name, meta: { developer, instance_type: 'agent' },
+      release: { date, timestamp: Date.parse(date) },
+    });
+  }
+  return items;
+};
+const readPrevious = (items: ReturnType<typeof previous>) =>
+  sweRows(items, [], 'swe-rebench', () => 'resolved-model', release);
+
+test('SWE-rebench links only the reviewed agent releases on all six May–June tables', () => {
+  const items = previous();
+  items[4].modelName = 'Codex Pro';
+  items[4].modelId = 'Codex Pro__tools';
+  const result = readPrevious(items.reverse());
+  assert.equal(result.tables['swe-rebench'].length, 6);
+  for (const t of result.tables['swe-rebench']) {
+    assert.deepEqual(t.rows.filter(r => r.harnessId).map(r => [r.label, r.harnessId]),
+      [['Codex', 'codex'], ['Claude Code', 'claude-code']]);
+    assert.deepEqual(t.rows.filter(r => r.productId).map(r => [r.label, r.productId]),
+      [['Junie', 'junie'], ['Cursor', 'cursor']]);
+    for (const r of t.rows) {
+      assert.equal(r.model, r.harnessId || r.productId ? undefined : 'resolved-model');
+      assert.ok(!(r.harnessId && r.productId));
+    }
+  }
+});
+
+test('SWE-rebench checks publisher, type, release and exact name before linking a May–June agent', () => {
+  for (const change of [
+    { meta: { developer: 'other', instance_type: 'agent' } },
+    { meta: { developer: 'anthropic', instance_type: 'model' } },
+    { release: { date: '2025-11-25', timestamp: Date.parse('2025-11-25') } },
+    { modelName: 'Claude Code Pro', modelId: 'Claude Code Pro__tools' },
+  ]) {
+    const items = previous();
+    Object.assign(items[0], change);
+    assert.throws(() => readPrevious(items), /agent identity/);
+  }
 });

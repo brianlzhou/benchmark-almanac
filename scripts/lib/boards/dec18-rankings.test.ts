@@ -69,6 +69,28 @@ test('RealQuanBench joins shuffled domain results by ID and keeps the two report
   assert.equal(rows[0].metrics?.calibration, 0.1234);
   assert.equal(rows[1].setting, 'T02 · High reasoning effort');
 });
+test('RealQuanBench links both tables by the published harness even when the model is unchanged', () => {
+  const cases = [
+    ['Claude Code', 'claude-code'], ['Codex', 'codex'], ['Antigravity CLI', 'antigravity'],
+    ['DeepSeek Harness', 'deepseek-harness'], ['Qwen Code', 'qwen-code'],
+    ['Grok Build', 'grok-build'], ['MiniMax Code', 'minimax-code'],
+  ];
+  for (const [launcher, id] of cases) {
+    const input = card.replace('| Claude Code |', '| ' + launcher + ' |');
+    const { rows, tables } = readRealQuan(input, day, () => 'same-model');
+    assert.equal(rows[0].harness, launcher);
+    for (const t of tables.realquanbench) {
+      assert.equal(t.rows[0].harnessId, id);
+      assert.equal(t.rows[0].model, 'same-model');
+      assert.equal(t.rows[1].harnessId, 'claude-code');
+      assert.equal(t.rows[0].productId, undefined);
+    }
+  }
+  for (const label of ['Claude', 'Codex Extra', 'claude code', 'Other']) {
+    assert.throws(() => readRealQuan(card.replace('| Claude Code |', '| ' + label + ' |'), day), /harness identity/);
+  }
+});
+
 test('RealQuanBench rejects shifts in effort, coverage, IDs, denominators, units and precision', () => {
   for (const [before, after] of [['high reasoning', 'low reasoning'], ['14 model', '15 model'], ['C01', 'T02'],
     ['4/20', '4/22'], ['0.5251', '0.525'], ['0.2222', '1.2000'], ['0.4310', '43.10%'],
