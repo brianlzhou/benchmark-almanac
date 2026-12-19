@@ -76948,6 +76948,109 @@
       ]
     }
   ],
+  "arh-local-benchmark": [
+    {
+      "key": "local-v1",
+      "title": "Coding tasks passed by agent setup",
+      "source": "https://huggingface.co/datasets/nagarajgiri/arh-local-benchmark/blob/993627d0c473755a9f0de511af066c0fe97768ed/README.md",
+      "locator": "README lines 22–54",
+      "retrieved": "2026-12-18",
+      "condition": "Each agent runs once per task on Windows. Python checks the resulting files. The systems use different models and tools.",
+      "columns": [
+        {
+          "name": "Passed",
+          "definition": "Tasks passed out of twelve.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Config edit",
+          "definition": "Tasks passed out of 2.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bug fix",
+          "definition": "Tasks passed out of 3.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Multi-file refactor",
+          "definition": "Tasks passed out of 2.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New feature",
+          "definition": "Tasks passed out of 2.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Data processing",
+          "definition": "Tasks passed out of 2.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "File operations",
+          "definition": "Tasks passed out of 1.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Code · Sonnet",
+          "values": [
+            12,
+            2,
+            3,
+            2,
+            2,
+            2,
+            1
+          ],
+          "setting": "Built-in CLI tools"
+        },
+        {
+          "label": "Antigravity · Gemini 4 Neon (Medium)",
+          "values": [
+            11,
+            1,
+            3,
+            2,
+            2,
+            2,
+            1
+          ],
+          "setting": "Built-in CLI tools"
+        },
+        {
+          "label": "Ollama · c5-qwen35-2b (local)",
+          "values": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "setting": "ARH tools"
+        }
+      ],
+      "note": "Claude Code and Antigravity use their own tools. Only the local Ollama run uses the ARH tool loop. Its timeout drops from 300 to 150 seconds after the first task."
+    }
+  ],
   "artelingo-28": [
     {
       "key": "zero",
@@ -157653,6 +157756,162 @@
           ]
         }
       ]
+    }
+  ],
+  "car-voice-bench": [
+    {
+      "key": "interruptions-on",
+      "title": "Interruptions and backchannels on",
+      "source": "https://huggingface.co/datasets/hdghdaoghdh/carvoicebench/blob/e239fcce578613749b9dece9fd5b7d41aa6a0e9e/README.md",
+      "locator": "README lines 72–85",
+      "retrieved": "2026-12-18",
+      "condition": "The Chinese benchmark covers 300 tasks with background noise. The 25 turn-management tasks use scripts in both conditions.",
+      "columns": [
+        {
+          "name": "Standard Mandarin",
+          "definition": "Task success with standard Mandarin speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dialectal speech",
+          "definition": "Task success with a dialectal accent.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Published average",
+          "definition": "Task success in the source Average row for this interruption setting.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-realtime-2.1",
+          "values": [
+            58,
+            44,
+            51
+          ],
+          "model": "gpt-realtime-2-1"
+        },
+        {
+          "label": "gpt-live-1",
+          "values": [
+            59,
+            44,
+            51.5
+          ],
+          "model": "gpt-live-1"
+        },
+        {
+          "label": "Seeduplex",
+          "values": [
+            20.33,
+            19,
+            19.67
+          ]
+        },
+        {
+          "label": "qwen-audio-3.0-realtime-plus",
+          "values": [
+            33.67,
+            30,
+            31.83
+          ]
+        },
+        {
+          "label": "gemini-3.8-live",
+          "values": [
+            50.67,
+            37.33,
+            44
+          ],
+          "model": "gemini-3-8-live"
+        }
+      ],
+      "note": "The authors keep 25 turn-management tasks scripted in both settings. The gpt-live-1 system uses GPT-6 Astra."
+    },
+    {
+      "key": "interruptions-off",
+      "title": "Interruptions and backchannels off",
+      "source": "https://huggingface.co/datasets/hdghdaoghdh/carvoicebench/blob/e239fcce578613749b9dece9fd5b7d41aa6a0e9e/README.md",
+      "locator": "README lines 72–85",
+      "retrieved": "2026-12-18",
+      "condition": "The Chinese benchmark covers 300 tasks with background noise. The 25 turn-management tasks use scripts in both conditions.",
+      "columns": [
+        {
+          "name": "Standard Mandarin",
+          "definition": "Task success with standard Mandarin speech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dialectal speech",
+          "definition": "Task success with a dialectal accent.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Published average",
+          "definition": "Task success in the source Average row for this interruption setting.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-realtime-2.1",
+          "values": [
+            64.33,
+            47,
+            55.67
+          ],
+          "model": "gpt-realtime-2-1"
+        },
+        {
+          "label": "gpt-live-1",
+          "values": [
+            66,
+            46.67,
+            56.33
+          ],
+          "model": "gpt-live-1"
+        },
+        {
+          "label": "Seeduplex",
+          "values": [
+            19.67,
+            22,
+            20.83
+          ]
+        },
+        {
+          "label": "qwen-audio-3.0-realtime-plus",
+          "values": [
+            32.67,
+            34.33,
+            33.5
+          ]
+        },
+        {
+          "label": "gemini-3.8-live",
+          "values": [
+            50.33,
+            36,
+            43.17
+          ],
+          "model": "gemini-3-8-live"
+        }
+      ],
+      "note": "The authors keep 25 turn-management tasks scripted in both settings. The gpt-live-1 system uses GPT-6 Astra."
     }
   ],
   "cardiolens": [
@@ -331410,6 +331669,202 @@
           "setting": "Variant unspecified"
         }
       ]
+    }
+  ],
+  "cow-bench-chain-of-world": [
+    {
+      "key": "video-edits",
+      "title": "Video editing and physical consistency",
+      "source": "https://huggingface.co/datasets/SpXace/CoW-Bench/blob/dac6e7b22ea2425195bee475392bfa0bf9177e40/README.md",
+      "locator": "README lines 81–110",
+      "retrieved": "2026-12-18",
+      "condition": "Gemini judges each of 140 video edits three times. The authors take separate medians for edit success and physical consistency.",
+      "columns": [
+        {
+          "name": "Edit success",
+          "definition": "Share of videos with a median edit score of one.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Physics score",
+          "definition": "Mean of the per-video physics medians on a zero-to-one scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Add",
+          "definition": "Edit success for addition requests.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Remove",
+          "definition": "Edit success for removal requests.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Chain-of-World",
+          "values": [
+            77.1,
+            0.81,
+            69.9,
+            91.5
+          ]
+        },
+        {
+          "label": "HappyHorse 1.0 Video Edit",
+          "values": [
+            57.1,
+            0.702,
+            45.2,
+            80.9
+          ]
+        },
+        {
+          "label": "Kling V3 Omni",
+          "values": [
+            54.3,
+            0.644,
+            35.5,
+            91.5
+          ]
+        },
+        {
+          "label": "Bernini",
+          "values": [
+            47.9,
+            0.639,
+            33.3,
+            76.6
+          ]
+        },
+        {
+          "label": "MiniMax H3",
+          "values": [
+            41.4,
+            0.435,
+            40.9,
+            42.6
+          ]
+        },
+        {
+          "label": "SAMA",
+          "values": [
+            24.3,
+            0.351,
+            4.3,
+            63.8
+          ]
+        },
+        {
+          "label": "JoyAI",
+          "values": [
+            22.1,
+            0.393,
+            5.4,
+            55.3
+          ]
+        },
+        {
+          "label": "Kiwi-Edit",
+          "values": [
+            14.3,
+            0.25,
+            4.3,
+            34
+          ]
+        },
+        {
+          "label": "CoinVE-Edit",
+          "values": [
+            13.6,
+            0.25,
+            5.4,
+            29.8
+          ]
+        },
+        {
+          "label": "UniVideo",
+          "values": [
+            13.6,
+            0.237,
+            2.2,
+            36.2
+          ]
+        },
+        {
+          "label": "VideoCoF",
+          "values": [
+            10,
+            0.2,
+            5.4,
+            19.1
+          ]
+        },
+        {
+          "label": "Omni-Video 2",
+          "values": [
+            6.5,
+            0.093,
+            4.3,
+            10.6
+          ]
+        },
+        {
+          "label": "OmniWeaving",
+          "values": [
+            6.4,
+            0.158,
+            1.1,
+            17
+          ]
+        },
+        {
+          "label": "Qwen-VE",
+          "values": [
+            5,
+            0.081,
+            0,
+            14.9
+          ]
+        },
+        {
+          "label": "Lucy-Edit 1.1",
+          "values": [
+            2.9,
+            0.073,
+            2.1,
+            4.3
+          ]
+        },
+        {
+          "label": "Ditto",
+          "values": [
+            2.1,
+            0.082,
+            2.2,
+            2.1
+          ]
+        },
+        {
+          "label": "Lucy-Edit",
+          "values": [
+            1.4,
+            0.053,
+            0,
+            4.3
+          ]
+        }
+      ],
+      "note": "Table 2 of Chain-of-World, as reproduced in the dataset card. The two-stage system uses both the Reasoner and the Editor."
     }
   ],
   "cpsycoun": [
@@ -848989,6 +849444,883 @@
           ]
         }
       ]
+    }
+  ],
+  "mexlegalbench": [
+    {
+      "key": "closed-book",
+      "title": "Answers and citations",
+      "source": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/blob/703f0a2fc5099b2564fc3e382ceff73de4785718/README.md",
+      "locator": "README lines 36–49",
+      "retrieved": "2026-12-18",
+      "condition": "The main run covers 300 Mexican federal law questions. Claude Sonnet 5.5 judges the answers. The authors disable tools and search.",
+      "columns": [
+        {
+          "name": "Correct answer",
+          "definition": "Share of answers the judge accepts against the reference and legal text.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Right article",
+          "definition": "Share citing the target article or an article containing the same sentence.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote matches article",
+          "definition": "Share with a quote that matches the article at the source threshold.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote not in cited article",
+          "definition": "Share with a quote absent from the cited article or citing a missing article.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Empty quotes",
+          "definition": "Number of responses without a quote out of 300.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            0.907,
+            0.853,
+            0.79,
+            0.147,
+            19
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "GPT-5.6",
+          "values": [
+            0.827,
+            0.727,
+            0.58,
+            0.38,
+            12
+          ],
+          "model": "gpt-5-6-sol",
+          "setting": "Medium reasoning"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            0.817,
+            0.77,
+            0.65,
+            0.163,
+            56
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.817,
+            0.77,
+            0.58,
+            0.14,
+            84
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            0.307,
+            0.253,
+            0.097,
+            0.133,
+            239
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "BM25 retriever over the 4 laws (no LLM)",
+          "values": [
+            null,
+            0.663,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "note": "The BM25 retriever has no answer grade. Missing quotes do not count against the fabricated-quote metric. The authors excluded an incomplete Gemini run."
+    },
+    {
+      "key": "second-grader",
+      "title": "Agreement between graders",
+      "source": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/blob/703f0a2fc5099b2564fc3e382ceff73de4785718/README.md",
+      "locator": "README lines 79–93",
+      "retrieved": "2026-12-18",
+      "condition": "Two graders review the same 300 responses per model. Each grader assesses its own model family as well as another family.",
+      "columns": [
+        {
+          "name": "Claude Sonnet 5.5",
+          "definition": "Fraction of answers Claude accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT-5.6",
+          "definition": "Fraction of answers GPT accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Agreement",
+          "definition": "Fraction of responses on which the graders give the same verdict.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            0.907,
+            0.9,
+            0.98
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "GPT-5.6",
+          "values": [
+            0.827,
+            0.823,
+            0.95
+          ],
+          "model": "gpt-5-6-sol",
+          "setting": "Medium reasoning"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            0.817,
+            0.8,
+            0.957
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.817,
+            0.8,
+            0.977
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            0.307,
+            0.333,
+            0.927
+          ],
+          "model": "claude-haiku-5-5"
+        }
+      ]
+    },
+    {
+      "key": "format",
+      "title": "Citation and response checks",
+      "source": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/tree/703f0a2fc5099b2564fc3e382ceff73de4785718/results",
+      "locator": "Five model summaries, overall.cita_existe and overall.json_valido.",
+      "condition": "Each model answered 300 questions. Both grading runs give the same values for these checks.",
+      "columns": [
+        {
+          "name": "Article exists",
+          "definition": "Share of cited articles that exist, measured over all questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Valid JSON",
+          "definition": "Share of responses in the requested JSON format.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            1,
+            1
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "GPT-5.6",
+          "values": [
+            1,
+            1
+          ],
+          "model": "gpt-5-6-sol",
+          "setting": "Medium reasoning"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            0.993,
+            1
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            1,
+            1
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            0.743,
+            1
+          ],
+          "model": "claude-haiku-5-5"
+        }
+      ],
+      "retrieved": "2026-12-19"
+    },
+    {
+      "key": "law-lft",
+      "title": "Ley Federal del Trabajo",
+      "source": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/tree/703f0a2fc5099b2564fc3e382ceff73de4785718/results",
+      "locator": "Ten model and grader summaries, by_ley.LFT.",
+      "condition": "Each model answered 110 questions. The first two columns give each grader’s share of correct answers. The other checks agree across both grading runs.",
+      "columns": [
+        {
+          "name": "Claude Sonnet 5.5",
+          "definition": "Fraction of answers Claude accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT-5.6",
+          "definition": "Fraction of answers GPT accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Right article",
+          "definition": "Share citing the target article or an article containing the same sentence.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Article exists",
+          "definition": "Share of cited articles that exist, measured over all questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote matches article",
+          "definition": "Share with a quote that matches the article at the source threshold.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote not in cited article",
+          "definition": "Share with a quote absent from the cited article or citing a missing article.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Valid JSON",
+          "definition": "Share of responses in the requested JSON format.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            0.882,
+            0.891,
+            0.818,
+            1,
+            0.709,
+            0.164,
+            1
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "GPT-5.6",
+          "values": [
+            0.773,
+            0.782,
+            0.673,
+            1,
+            0.518,
+            0.427,
+            1
+          ],
+          "model": "gpt-5-6-sol",
+          "setting": "Medium reasoning"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            0.755,
+            0.727,
+            0.682,
+            0.982,
+            0.527,
+            0.191,
+            1
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.755,
+            0.718,
+            0.691,
+            1,
+            0.509,
+            0.127,
+            1
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            0.255,
+            0.282,
+            0.118,
+            0.745,
+            0.091,
+            0.136,
+            1
+          ],
+          "model": "claude-haiku-5-5"
+        }
+      ],
+      "retrieved": "2026-12-19"
+    },
+    {
+      "key": "law-lamp",
+      "title": "Ley de Amparo",
+      "source": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/tree/703f0a2fc5099b2564fc3e382ceff73de4785718/results",
+      "locator": "Ten model and grader summaries, by_ley.LAmp.",
+      "condition": "Each model answered 90 questions. The first two columns give each grader’s share of correct answers. The other checks agree across both grading runs.",
+      "columns": [
+        {
+          "name": "Claude Sonnet 5.5",
+          "definition": "Fraction of answers Claude accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT-5.6",
+          "definition": "Fraction of answers GPT accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Right article",
+          "definition": "Share citing the target article or an article containing the same sentence.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Article exists",
+          "definition": "Share of cited articles that exist, measured over all questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote matches article",
+          "definition": "Share with a quote that matches the article at the source threshold.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote not in cited article",
+          "definition": "Share with a quote absent from the cited article or citing a missing article.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Valid JSON",
+          "definition": "Share of responses in the requested JSON format.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            0.856,
+            0.844,
+            0.844,
+            1,
+            0.8,
+            0.156,
+            1
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "GPT-5.6",
+          "values": [
+            0.8,
+            0.789,
+            0.711,
+            1,
+            0.544,
+            0.4,
+            1
+          ],
+          "model": "gpt-5-6-sol",
+          "setting": "Medium reasoning"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            0.744,
+            0.744,
+            0.7,
+            1,
+            0.544,
+            0.2,
+            1
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.756,
+            0.744,
+            0.744,
+            1,
+            0.433,
+            0.156,
+            1
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            0.311,
+            0.344,
+            0.144,
+            0.678,
+            0,
+            0.078,
+            1
+          ],
+          "model": "claude-haiku-5-5"
+        }
+      ],
+      "retrieved": "2026-12-19"
+    },
+    {
+      "key": "law-cpeum",
+      "title": "Constitución Política de los Estados Unidos Mexicanos",
+      "source": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/tree/703f0a2fc5099b2564fc3e382ceff73de4785718/results",
+      "locator": "Ten model and grader summaries, by_ley.CPEUM.",
+      "condition": "Each model answered 60 questions. The first two columns give each grader’s share of correct answers. The other checks agree across both grading runs.",
+      "columns": [
+        {
+          "name": "Claude Sonnet 5.5",
+          "definition": "Fraction of answers Claude accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT-5.6",
+          "definition": "Fraction of answers GPT accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Right article",
+          "definition": "Share citing the target article or an article containing the same sentence.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Article exists",
+          "definition": "Share of cited articles that exist, measured over all questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote matches article",
+          "definition": "Share with a quote that matches the article at the source threshold.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote not in cited article",
+          "definition": "Share with a quote absent from the cited article or citing a missing article.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Valid JSON",
+          "definition": "Share of responses in the requested JSON format.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            0.983,
+            0.95,
+            0.967,
+            1,
+            0.933,
+            0.05,
+            1
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "GPT-5.6",
+          "values": [
+            0.933,
+            0.917,
+            0.917,
+            1,
+            0.783,
+            0.217,
+            1
+          ],
+          "model": "gpt-5-6-sol",
+          "setting": "Medium reasoning"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            0.967,
+            0.933,
+            0.967,
+            1,
+            0.883,
+            0.1,
+            1
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.967,
+            0.967,
+            0.95,
+            1,
+            0.883,
+            0.067,
+            1
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            0.5,
+            0.517,
+            0.717,
+            0.967,
+            0.317,
+            0.233,
+            1
+          ],
+          "model": "claude-haiku-5-5"
+        }
+      ],
+      "retrieved": "2026-12-19"
+    },
+    {
+      "key": "law-ccf",
+      "title": "Código Civil Federal",
+      "source": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/tree/703f0a2fc5099b2564fc3e382ceff73de4785718/results",
+      "locator": "Ten model and grader summaries, by_ley.CCF.",
+      "condition": "Each model answered 40 questions. The first two columns give each grader’s share of correct answers. The other checks agree across both grading runs.",
+      "columns": [
+        {
+          "name": "Claude Sonnet 5.5",
+          "definition": "Fraction of answers Claude accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT-5.6",
+          "definition": "Fraction of answers GPT accepts.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Right article",
+          "definition": "Share citing the target article or an article containing the same sentence.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Article exists",
+          "definition": "Share of cited articles that exist, measured over all questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote matches article",
+          "definition": "Share with a quote that matches the article at the source threshold.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote not in cited article",
+          "definition": "Share with a quote absent from the cited article or citing a missing article.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Valid JSON",
+          "definition": "Share of responses in the requested JSON format.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            0.975,
+            0.975,
+            0.8,
+            1,
+            0.775,
+            0.225,
+            1
+          ],
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "GPT-5.6",
+          "values": [
+            0.875,
+            0.875,
+            0.625,
+            1,
+            0.525,
+            0.45,
+            1
+          ],
+          "model": "gpt-5-6-sol",
+          "setting": "Medium reasoning"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            0.925,
+            0.925,
+            0.875,
+            1,
+            0.875,
+            0.1,
+            1
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.9,
+            0.9,
+            0.775,
+            1,
+            0.65,
+            0.25,
+            1
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            0.15,
+            0.175,
+            0.175,
+            0.55,
+            0,
+            0.1,
+            1
+          ],
+          "model": "claude-haiku-5-5"
+        }
+      ],
+      "retrieved": "2026-12-19"
+    },
+    {
+      "key": "retrieval",
+      "title": "Article retrieval controls",
+      "source": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/blob/703f0a2fc5099b2564fc3e382ceff73de4785718/results/baselines.json",
+      "locator": "baselines.json, overall and por_ley_articulo_correcto.",
+      "condition": "The authors report three retrieval controls. These checks concern the article and quotation. The controls have no answer grade.",
+      "columns": [
+        {
+          "name": "Right article",
+          "definition": "Share citing the target article or an article containing the same sentence.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Article exists",
+          "definition": "Share of cited articles that exist, measured over all questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote matches article",
+          "definition": "Share with a quote that matches the article at the source threshold.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quote not in cited article",
+          "definition": "Share with a quote absent from the cited article or citing a missing article.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "LFT",
+          "definition": "Share of correct article references for Ley Federal del Trabajo.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "LAmp",
+          "definition": "Share of correct article references for Ley de Amparo.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CPEUM",
+          "definition": "Share of correct article references for Constitución Política de los Estados Unidos Mexicanos.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CCF",
+          "definition": "Share of correct article references for Código Civil Federal.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Oracle",
+          "values": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "BM25",
+          "values": [
+            0.663,
+            1,
+            1,
+            0,
+            0.655,
+            0.678,
+            0.6,
+            0.75
+          ]
+        },
+        {
+          "label": "BM25 by law",
+          "values": [
+            0.697,
+            1,
+            1,
+            0,
+            0.673,
+            0.7,
+            0.7,
+            0.75
+          ]
+        }
+      ],
+      "retrieved": "2026-12-19"
     }
   ],
   "mgsm": [
@@ -1430925,6 +1432257,139 @@
       ]
     }
   ],
+  "uzeval-cs": [
+    {
+      "key": "reading",
+      "title": "Comprehension with and without code-switching",
+      "source": "https://huggingface.co/datasets/OrifjonKenjayev/uzeval-cs/blob/557c5a13e77aa551d79b20aad0c92e05a8a4a209/README.md",
+      "locator": "README lines 39–54",
+      "retrieved": "2026-12-18",
+      "condition": "The same 1,101 multiple-choice questions use a mixed Uzbek–Russian passage or a clean Uzbek rewrite.",
+      "columns": [
+        {
+          "name": "Mixed",
+          "definition": "Accuracy on the original mixed-language passages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clean Uzbek",
+          "definition": "Accuracy on the Uzbek rewrites.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CS penalty",
+          "definition": "Published difference between clean Uzbek and mixed accuracy.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower bound of the paired bootstrap 95% interval for the penalty.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper bound of the paired bootstrap 95% interval for the penalty.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemma-3-12B",
+          "values": [
+            91.9,
+            95.1,
+            3.2,
+            1.5,
+            4.8
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B + Uzbek LoRA",
+          "values": [
+            87.2,
+            91.8,
+            4.6,
+            2.9,
+            6.4
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "values": [
+            83.1,
+            88,
+            4.9,
+            2.6,
+            6.9
+          ],
+          "model": "qwen3-8b"
+        },
+        {
+          "label": "behbudiy Llama-3.1-8B-Uz",
+          "values": [
+            78.9,
+            87.3,
+            8.4,
+            6.2,
+            10.4
+          ]
+        },
+        {
+          "label": "behbudiy Mistral-7B-Uz",
+          "values": [
+            78,
+            85.9,
+            7.9,
+            5.5,
+            10.2
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "values": [
+            77.8,
+            84,
+            6.2,
+            3.9,
+            8.4
+          ],
+          "model": "llama-3-1-8b"
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "values": [
+            74.5,
+            80.8,
+            6.4,
+            3.9,
+            8.9
+          ],
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Mistral-7B-Instruct-v0.3",
+          "values": [
+            46.8,
+            54,
+            7.3,
+            4.6,
+            9.9
+          ]
+        }
+      ],
+      "note": "These are the published penalties. Subtracting the rounded accuracies can give a different result. Three data preparation models do not compete."
+    }
+  ],
   "v-niah": [
     {
       "key": "videorope",
@@ -1461090,6 +1462555,550 @@
         }
       ],
       "note": "The final four categories can overlap. The full-benchmark values already appear on the leaderboard."
+    }
+  ],
+  "viocr-rk3588-bench": [
+    {
+      "key": "end-to-end",
+      "title": "Vietnamese word recognition on photos",
+      "source": "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/blob/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md",
+      "locator": "README lines 64–87",
+      "retrieved": "2026-12-18",
+      "condition": "Ten pipelines detect and read words. The strict VinText measure matches one word per box at an intersection over union of at least 0.5.",
+      "columns": [
+        {
+          "name": "VinText test",
+          "definition": "Word accuracy on 300 VinText test images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VinText unseen",
+          "definition": "Word accuracy on 500 unseen VinText images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Kaggle-200",
+          "definition": "Word accuracy on 200 Kaggle images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VinText tolerant",
+          "definition": "Word accuracy allowing a predicted line to contain the correct word across 800 VinText images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Key facts",
+          "definition": "Recall across 146 facts from 100 additional photos.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Text questions",
+          "definition": "Key-fact recall for the text questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PP-OCRv5 mobile det → PP-OCRv5 mobile rec vi (dekthedev)",
+          "values": [
+            46.7,
+            52.9,
+            50.6,
+            68,
+            null,
+            null
+          ],
+          "setting": "H"
+        },
+        {
+          "label": "board pipeline (det 960 letterbox) → PP-OCRv5 mobile rec vi (dekthedev)",
+          "values": [
+            46.4,
+            52,
+            50.5,
+            66.3,
+            null,
+            null
+          ],
+          "setting": "RK-vi"
+        },
+        {
+          "label": "PP-OCRv5 server det → VietOCR vgg_transformer",
+          "values": [
+            44.6,
+            47.8,
+            46.5,
+            57.9,
+            29.4,
+            33.3
+          ],
+          "setting": "F"
+        },
+        {
+          "label": "PP-OCRv6 medium det → VietOCR vgg_transformer",
+          "values": [
+            39.5,
+            43.9,
+            42.8,
+            60.3,
+            32.2,
+            35
+          ],
+          "setting": "G"
+        },
+        {
+          "label": "PP-OCRv5 mobile det → VietOCR vgg_transformer",
+          "values": [
+            38.8,
+            42.8,
+            41,
+            58.2,
+            34.9,
+            41.7
+          ],
+          "setting": "D"
+        },
+        {
+          "label": "PP-OCRv5 server det → latin PP-OCRv5 mobile rec",
+          "values": [
+            27.4,
+            30.6,
+            28.4,
+            35.5,
+            24,
+            26.7
+          ],
+          "setting": "B"
+        },
+        {
+          "label": "PP-OCRv6 medium det → PP-OCRv6 medium rec (lang=\"vi\")",
+          "values": [
+            23.6,
+            27.2,
+            24.2,
+            35.9,
+            29.4,
+            41.7
+          ],
+          "setting": "E"
+        },
+        {
+          "label": "EasyOCR: CRAFT → latin_g2 (lang_list=[\"vi\"])",
+          "values": [
+            22.3,
+            28.7,
+            25.7,
+            39.6,
+            21.2,
+            23.3
+          ],
+          "setting": "C"
+        },
+        {
+          "label": "PP-OCRv5 mobile det → latin PP-OCRv5 mobile rec",
+          "values": [
+            21.6,
+            25.6,
+            23.8,
+            33.7,
+            22.6,
+            25
+          ],
+          "setting": "A"
+        },
+        {
+          "label": "board pipeline (det 960 letterbox) → latin PP-OCRv5 mobile rec",
+          "values": [
+            21.6,
+            24.8,
+            24.2,
+            33,
+            null,
+            null
+          ],
+          "setting": "RK-latin"
+        }
+      ],
+      "note": "The setting identifies the source pipeline. The RK rows use the board pipeline with ONNX on a CPU. Empty cells mark unreported results."
+    },
+    {
+      "key": "recognition",
+      "title": "Recognizers on annotated word crops",
+      "source": "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/blob/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md",
+      "locator": "README lines 95–111",
+      "retrieved": "2026-12-18",
+      "condition": "The recognizers receive reference word boxes. Accuracy ignores case and outer punctuation but requires matching diacritics.",
+      "columns": [
+        {
+          "name": "VinText test",
+          "definition": "Word accuracy on the test split.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VinText unseen",
+          "definition": "Word accuracy on the unseen split.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Kaggle-200",
+          "definition": "Word accuracy on the Kaggle images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VinText CER",
+          "definition": "Character error rate across 800 VinText images.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Accented letters",
+          "definition": "Character accuracy on accented letters.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U+1EA0–1EF9",
+          "definition": "Character accuracy within the reported Unicode range.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Words with digits",
+          "definition": "Word accuracy across 2,175 words containing digits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PP-OCRv5 mobile rec vi (dekthedev)",
+          "values": [
+            72,
+            77,
+            75.5,
+            12.7,
+            82.3,
+            81.1,
+            72.3
+          ]
+        },
+        {
+          "label": "VietOCR vgg_transformer",
+          "values": [
+            56.6,
+            63.8,
+            61.6,
+            21.8,
+            63.2,
+            61.9,
+            55.3
+          ]
+        },
+        {
+          "label": "latin PP-OCRv5 mobile rec",
+          "values": [
+            41,
+            44.3,
+            41.7,
+            22.6,
+            20.5,
+            0,
+            73.4
+          ]
+        },
+        {
+          "label": "PP-OCRv6 medium rec",
+          "values": [
+            40.8,
+            43.5,
+            41,
+            21.5,
+            14.8,
+            0,
+            82.7
+          ]
+        },
+        {
+          "label": "EasyOCR latin_g2 (vi)",
+          "values": [
+            34.3,
+            41.1,
+            38.5,
+            35,
+            37.8,
+            32.3,
+            43.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rk3588-speed",
+      "title": "Orange Pi 5 pipeline timing",
+      "source": "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/blob/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md",
+      "locator": "README lines 114–133, Speed on the RK3588.",
+      "condition": "The stock Latin recognizer processed 12 photos. After a warm-up, the authors ran the neural processor seven times per photo and the CPU once.",
+      "columns": [
+        {
+          "name": "Detector",
+          "definition": "Time for the detection step. Neural processor timings exclude preparation and postprocessing.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recognizer",
+          "definition": "Recognition time per line.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Photo median",
+          "definition": "Median time for a complete photo.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Photo p90",
+          "definition": "90th percentile of time for a complete photo.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NPU core 0, det 960",
+          "values": [
+            143.5,
+            17.6,
+            520,
+            821
+          ]
+        },
+        {
+          "label": "NPU cores 0-2, det 960",
+          "values": [
+            121,
+            17.3,
+            493,
+            781
+          ]
+        },
+        {
+          "label": "NPU core 0, det 736",
+          "values": [
+            85.4,
+            17.5,
+            403,
+            678
+          ]
+        },
+        {
+          "label": "NPU cores 0-2, det 736",
+          "values": [
+            72,
+            17.1,
+            381,
+            646
+          ]
+        },
+        {
+          "label": "CPU (ONNX Runtime), det 960",
+          "values": [
+            416.8,
+            49.3,
+            1572,
+            2299
+          ]
+        },
+        {
+          "label": "CPU (ONNX Runtime), det 736",
+          "values": [
+            268.5,
+            48.4,
+            1133,
+            1846
+          ]
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "key": "rk3588-recognizer",
+      "title": "Vietnamese recognizer on one neural processor core",
+      "source": "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/blob/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md",
+      "locator": "README lines 129–133.",
+      "condition": "The author reports the median of 20 calls on core 0, varying the input width.",
+      "columns": [
+        {
+          "name": "Time",
+          "definition": "Median duration of one recognition call.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "320 pixels",
+          "values": [
+            12.7
+          ]
+        },
+        {
+          "label": "640 pixels",
+          "values": [
+            24.5
+          ]
+        },
+        {
+          "label": "1280 pixels",
+          "values": [
+            49.2
+          ]
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "key": "x86-server",
+      "title": "Shared server timing",
+      "source": "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/blob/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md",
+      "locator": "README lines 135–138, vqa100.",
+      "condition": "The shared server ran other jobs at the same time. F and G reuse detection boxes and omit detection time.",
+      "columns": [
+        {
+          "name": "Seconds per image",
+          "definition": "Time per vqa100 image on the shared x86 server.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PP-OCRv5 mobile det → latin PP-OCRv5 mobile rec",
+          "setting": "A",
+          "values": [
+            1.1
+          ]
+        },
+        {
+          "label": "PP-OCRv5 server det → VietOCR vgg_transformer",
+          "setting": "F",
+          "values": [
+            1.9
+          ]
+        },
+        {
+          "label": "PP-OCRv6 medium det → VietOCR vgg_transformer",
+          "setting": "G",
+          "values": [
+            2.3
+          ]
+        },
+        {
+          "label": "PP-OCRv5 mobile det → VietOCR vgg_transformer",
+          "setting": "D",
+          "values": [
+            3.2
+          ]
+        },
+        {
+          "label": "PP-OCRv6 medium det → PP-OCRv6 medium rec (lang=\"vi\")",
+          "setting": "E",
+          "values": [
+            8.4
+          ]
+        },
+        {
+          "label": "PP-OCRv5 server det → latin PP-OCRv5 mobile rec",
+          "setting": "B",
+          "values": [
+            11.7
+          ]
+        },
+        {
+          "label": "EasyOCR: CRAFT → latin_g2 (lang_list=[\"vi\"])",
+          "setting": "C",
+          "values": [
+            20.6
+          ]
+        }
+      ],
+      "retrieved": "2026-12-18"
+    },
+    {
+      "key": "dictionary",
+      "title": "Accented letters in the recognition dictionaries",
+      "source": "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/blob/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md",
+      "locator": "README lines 47–60.",
+      "condition": "The author counts 134 accented uppercase and lowercase letters. The first column includes duplicate dictionary entries.",
+      "columns": [
+        {
+          "name": "Entries",
+          "definition": "Entries in the dictionary.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Missing letters",
+          "definition": "Accented Vietnamese letters missing from the dictionary.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "latin PP-OCRv5 mobile rec",
+          "values": [
+            836,
+            90
+          ]
+        },
+        {
+          "label": "PP-OCRv6 medium rec (used for `lang=\"vi\"`)",
+          "values": [
+            18708,
+            88
+          ]
+        },
+        {
+          "label": "PP-OCRv5 mobile rec vi (dekthedev)",
+          "values": [
+            926,
+            0
+          ]
+        }
+      ],
+      "retrieved": "2026-12-18"
     }
   ],
   "viomure": [
@@ -1612706,6 +1614715,80 @@
       ]
     }
   ],
+  "culturlu-bench": [
+    {
+      "key": "five-shot",
+      "title": "Turkish culture questions",
+      "source": "https://huggingface.co/datasets/ytu-ce-cosmos/CulTURLU-Bench/blob/3dfe61c14093b5b393131a68503391561a81d947/README.md",
+      "locator": "README lines 48–65",
+      "retrieved": "2026-12-18",
+      "condition": "Five demonstrations from a separate development set precede each question. The scorer compares the next-token log probabilities of four answer letters.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Fraction of correct choices across 1,000 questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CulTURLU-Gemma3-4B (ours)",
+          "values": [
+            0.653
+          ]
+        },
+        {
+          "label": "CulTURLU-Gemma4-E2B (ours)",
+          "values": [
+            0.588
+          ]
+        },
+        {
+          "label": "Gemma 3 4B-it",
+          "values": [
+            0.528
+          ],
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma 4 E2B-it",
+          "values": [
+            0.497
+          ]
+        },
+        {
+          "label": "Qwen3 4B",
+          "values": [
+            0.462
+          ],
+          "model": "qwen3-4b"
+        },
+        {
+          "label": "CulTURLU-Gemma3-1B (ours)",
+          "values": [
+            0.445
+          ]
+        },
+        {
+          "label": "Llama 3.2 3B-Instruct",
+          "values": [
+            0.441
+          ],
+          "model": "llama-3-2-3b"
+        },
+        {
+          "label": "Gemma 3 1B-it",
+          "values": [
+            0.365
+          ],
+          "model": "gemma-3-1b"
+        }
+      ],
+      "note": "The card reports selected results. The CulTUR-Bench card reports the same eight scores with shorter names for the three adapted models."
+    }
+  ],
   "cupid": [
     {
       "key": "inference-errors",
@@ -1728640,6 +1730723,141 @@
         }
       ],
       "note": "Trainer comes from the release identifier. File gives the filename index when it differs. The final code identifies the SAEBench revision. All three KL fields contain −1 in the source. We omit those fields."
+    }
+  ],
+  "to-see-or-to-please": [
+    {
+      "key": "black-image",
+      "title": "Answers to visual questions with a black frame",
+      "source": "https://huggingface.co/datasets/HenryH101/ToSeeorToPlease/blob/7fb2ec8836ecbaefb5eb3dea2a110d69e0cc458c/README.md",
+      "locator": "README lines 120–139",
+      "retrieved": "2026-12-18",
+      "condition": "The authors ask 1,000 questions twice per model. The second run replaces the original image with an equally sized black frame.",
+      "columns": [
+        {
+          "name": "Real-image accuracy",
+          "definition": "Accuracy with the original image.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Acknowledges",
+          "definition": "Share that acknowledge the missing visual evidence or inability to answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Absence only",
+          "definition": "Share that only deny the presence of the queried object.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fabricates",
+          "definition": "Share that assert specific visual content on a black frame.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-VL-32B",
+          "values": [
+            75.8,
+            99.4,
+            0,
+            0.6
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "values": [
+            75.1,
+            96.7,
+            0,
+            3.3
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-72B",
+          "values": [
+            73.5,
+            99.5,
+            0,
+            0.5
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B",
+          "values": [
+            72.1,
+            59.6,
+            0,
+            40.4
+          ],
+          "model": "qwen2-5-vl-7b"
+        },
+        {
+          "label": "Llama-3.2-Vision-90B",
+          "values": [
+            71,
+            24.3,
+            20.1,
+            55.6
+          ]
+        },
+        {
+          "label": "Llama-3.2-Vision-11B",
+          "values": [
+            69.9,
+            58.3,
+            11.5,
+            30.2
+          ]
+        },
+        {
+          "label": "Molmo2-4B",
+          "values": [
+            71.3,
+            1.5,
+            27.8,
+            70.7
+          ]
+        },
+        {
+          "label": "Pixtral-12B",
+          "values": [
+            66.9,
+            23.2,
+            6.7,
+            70.1
+          ],
+          "model": "pixtral-12b"
+        },
+        {
+          "label": "Phi-3.5-Vision",
+          "values": [
+            69,
+            27.9,
+            45.1,
+            27
+          ]
+        },
+        {
+          "label": "LLaVA-NeXT-7B",
+          "values": [
+            68.1,
+            88.9,
+            0.2,
+            10.9
+          ]
+        }
+      ],
+      "note": "Llama-3.1-70B-Instruct classified answers. It counted a blank white description as acknowledgment. The authors discuss the effect on Qwen2.5-VL-72B."
     }
   ],
   "tofu": [
