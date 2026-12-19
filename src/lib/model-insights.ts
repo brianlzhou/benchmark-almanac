@@ -12,7 +12,7 @@ import { makerParts } from './makers.ts';
 import { claimPairs, claimStats, labOfPair, type ClaimPair } from './claims.ts';
 import { leadTrend, carried, type Period, type Carried } from './insights.ts';
 import { RANKED_BY_PEOPLE_OR_MATCHES, AREAS } from './taxonomy.ts';
-import { featuredIds } from './routes.ts';
+import { scoredIds } from './routes.ts';
 import { labColor, LAB_SLOTS } from './palette.ts';
 import type { Benchmark, Score } from './types.ts';
 
@@ -141,7 +141,7 @@ export const RIVAL_MIN = 8;
 const NEAR_DAYS = 183;
 
 /**
- * Up to `n` rivals: models with their own page, from other labs, released within six months of this one, sharing at
+ * Up to `n` rivals: models with enough scores to compare (scoredIds), from other labs, released within six months of this one, sharing at
  * least RIVAL_MIN benchmarks and at least a third as many as the most shared rival. Of those, the most evenly matched
  * (the smallest gap between wins and losses for each shared benchmark), listed by win share.
  */
@@ -156,7 +156,7 @@ export function headToHead(id: string, n = 6): Rival[] {
     const mine = board.get(id)!;
     const sg = sign(benchById.get(bid)!);
     for (const [other, v] of board) {
-      if (other === id || !featuredIds.has(other)) continue;
+      if (other === id || !scoredIds.has(other)) continue;
       const o = modelById.get(other);
       if (!o?.released || !o.lab || o.lab === m.lab || Math.abs(Date.parse(o.released) - t) > NEAR_DAYS * DAY) continue;
       const r = tally.get(other) ?? { model: other, shared: 0, wins: 0, losses: 0, ties: 0 };

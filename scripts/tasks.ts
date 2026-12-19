@@ -35,23 +35,20 @@ const reviewed = readJson<{ rejected: { name: string }[] }>(dataPath('reviewed.j
 const audits = readJson<{ items: AuditFind[] }>(dataPath('discovered-audits.json'));
 const levels = readJson<{ levels: { name: string }[] }>(dataPath('taxonomy.json')).levels.map((l) => l.name);
 
-// which models have a page, the same rule as featuredModels in src/lib/data.ts
+// how many scores each model has
 const scores = new Map<string, number>();
-const benchesOf = new Map<string, Set<string>>();
-const add = (model: string | undefined | null, bench: string) => {
+const add = (model: string | undefined | null) => {
   if (!model) return;
   scores.set(model, (scores.get(model) ?? 0) + 1);
-  (benchesOf.get(model) ?? benchesOf.set(model, new Set()).get(model)!).add(bench);
 };
-for (const r of epoch.rows) add(r[1] as string, r[0] as string);
+for (const r of epoch.rows) add(r[1] as string);
 for (const r of lb.rows) {
   const info = r[9] as { verified?: boolean; models?: string[] } | undefined;
-  if (!voidHeadline(r[0] as string, info?.verified) && (info?.models?.length ?? 0) < 2) add(r[1] as string, r[0] as string);
+  if (!voidHeadline(r[0] as string, info?.verified) && (info?.models?.length ?? 0) < 2) add(r[1] as string);
 }
-for (const d of docs) for (const r of d.results) add(d.model, r.benchmark);
-const eci = new Set(epoch.eci.filter((e) => e.eci !== null).map((e) => e.model));
-const launched = new Set(cards.map((c) => c.model));
-const modelPages = new Set(models.filter((m) => eci.has(m.id) || launched.has(m.id) || (benchesOf.get(m.id)?.size ?? 0) >= 3).map((m) => m.id));
+for (const d of docs) for (const _ of d.results) add(d.model);
+// every model record has a page, the same rule as featuredModels in src/lib/data.ts
+const modelPages = new Set(models.map((m) => m.id));
 
 const groups = openTasks({
   site: SITE,
