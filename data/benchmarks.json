@@ -3514,7 +3514,11 @@
       "https://compressionbench.ai"
     ],
     "added": "2026-12-11",
-    "metric": "Harmonic mean of final compression ratios"
+    "metric": "Harmonic mean of final compression ratios",
+    "referenceHarness": {
+      "id": "mini-swe-agent",
+      "source": "https://facebookresearch.github.io/compression_bench/"
+    }
   },
   {
     "id": "conditionalqa",
@@ -3968,7 +3972,9 @@
     "description": "Agents complete 919 Word document tasks across eight tracks and six modes. The leaderboard ranks agents by the percentage of tasks they pass.",
     "note": "A document must pass automated integrity checks. At least two of three model judges must approve each rubric criterion. Vespper reports the mean rubric score separately. The three baselines use pi v1.7.0 with python-docx 1.2.0 and LibreOffice in Harbor 1.4 sandboxes.",
     "metric": "Task pass rate",
-    "scoring": "model-judged"
+    "scoring": "model-judged",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "category": "economic-work",
@@ -11068,7 +11074,9 @@
       "https://www.robot-daily-exam.com/assets/js/main.js?v=20261211b",
       "https://www.robot-daily-exam.com/data/leaderboard.json",
       "https://www.robot-daily-exam.com/data/execution.json"
-    ]
+    ],
+    "envId": "mujoco",
+    "gymScope": "built-on"
   },
   {
     "id": "rsigames-playbench",
@@ -11957,7 +11965,13 @@
       "https://awslabs.github.io/swe-cloud/site/data/leaderboard.json",
       "https://github.com/awslabs/swe-cloud"
     ],
-    "added": "2026-12-11"
+    "added": "2026-12-11",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "referenceHarness": {
+      "id": "terminus-2",
+      "source": "https://github.com/awslabs/swe-cloud"
+    }
   },
   {
     "category": "coding",
@@ -14054,7 +14068,9 @@
       "https://hub.harborframework.com/datasets/aarr/aarri-bench",
       "https://github.com/AARR-bench/AARRI-bench/commit/de5c6e4154f8fe134bb33900a42abd2f0c0a7adf"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "aav-capsid-packaging-prediction-anthropic",
@@ -22693,7 +22709,11 @@
       "https://aclanthology.org/2026.emnlp-main.1237/",
       "https://arxiv.org/abs/2606.24526"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "referenceHarness": {
+      "id": "mini-swe-agent",
+      "source": "https://arxiv.org/abs/2606.24526"
+    }
   },
   {
     "id": "agorabench",
@@ -31050,7 +31070,9 @@
       "https://anyappbench.github.io/static/js/data.js",
       "https://aclanthology.org/2026.findings-emnlp.1909/"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "envId": "androidworld",
+    "gymScope": "built-on"
   },
   {
     "id": "anyaudio-judge-bench",
@@ -35812,7 +35834,9 @@
     "evidence": [
       "https://artifactarena.ai",
       "https://artifactarena.ai/api/v1/leaderboard"
-    ]
+    ],
+    "envId": "mujoco",
+    "gymScope": "built-on"
   },
   {
     "id": "artifactsbench",
@@ -37171,7 +37195,9 @@
       "https://www.microsoft.com/en-us/research/publication/asgardbench-evaluating-visually-grounded-interactive-planning-under-minimal-feedback/",
       "https://github.com/microsoft/AsgardBench"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "envId": "procthor",
+    "gymScope": "built-on"
   },
   {
     "id": "asi-bench",
@@ -43295,7 +43321,9 @@
       "https://quesma.com/benchmarks/babaisbench/",
       "https://github.com/stared/baba-is-harbor"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "babe",
@@ -44562,7 +44590,9 @@
       "https://neurips.cc/virtual/2026/poster/139094",
       "https://raw.githubusercontent.com/Handshake-AI-Research/bankertoolbench/HEAD/README.md",
       "https://arxiv.org/pdf/2604.11304"
-    ]
+    ],
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "bankertoolbench-1-1",
@@ -44597,7 +44627,9 @@
       "https://huggingface.co/api/datasets/handshake-ai-research/bankertoolbench/refs",
       "https://raw.githubusercontent.com/Handshake-AI-Research/bankertoolbench/HEAD/README.md"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "bankerverifierbench",
@@ -46814,7 +46846,9 @@
       "https://raw.githubusercontent.com/Bench2Dex/Bench2Dex/HEAD/main.py",
       "https://bench2dex.github.io/Bench2Dex-Leaderboard/assets/data/leaderboard.json"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "bench2drive",
@@ -48941,7 +48975,9 @@
       "https://robbyant-research.github.io/BiDex-100/",
       "https://huggingface.co/datasets/Robbyant-Research/BiDex-100"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "mujoco",
+    "gymScope": "built-on"
   },
   {
     "id": "big-bench-audio",
@@ -50004,7 +50040,9 @@
       "https://arxiv.org/abs/2602.08392",
       "https://github.com/stbibench/ST-BiBench"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "robotwin",
+    "gymScope": "built-on"
   },
   {
     "id": "bimanual-chore-scheduling",
@@ -63535,7 +63573,9 @@
       "https://labs.scale.com/papers/chainworld",
       "https://arxiv.org/abs/2606.21654"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "envId": "osworld",
+    "gymScope": "built-on"
   },
   {
     "id": "bio-red-teamer-challenging-prompts-openai",
@@ -75572,7 +75612,9 @@
     "evidence": [
       "https://arxiv.org/abs/2608.28266"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "procthor",
+    "gymScope": "built-on"
   },
   {
     "id": "coconot",
@@ -88845,7 +88887,9 @@
     "evidence": [
       "https://arxiv.org/abs/2611.05080"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "maniskill",
+    "gymScope": "built-on"
   },
   {
     "id": "cronos-video-physics",
@@ -90808,7 +90852,9 @@
       "https://github.com/trycua/cua",
       "https://cua.ai/cuabench/leaderboard"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "envId": "cua",
+    "gymScope": "built-on"
   },
   {
     "id": "cua-bench-work",
@@ -95954,7 +96000,9 @@
       "https://huggingface.co/datasets/birdsql/dii-v1-muscle/raw/main/results/leaderboard.jsonl",
       "https://github.com/bird-bench/Data-Intelligence-Index"
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "data-science-tasks-openai",
@@ -100268,7 +100316,11 @@
     ],
     "added": "2026-11-01",
     "envId": "harbor",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "referenceHarness": {
+      "id": "terminus-2",
+      "source": "https://unipat.ai/blog/TerminalX"
+    }
   },
   {
     "id": "deeptumorvqa",
@@ -110837,7 +110889,9 @@
     "evidence": [
       "https://www.micro1.ai/benchmark/dual-arm-sim"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "dual-bench",
@@ -111424,7 +111478,9 @@
       "https://arxiv.org/abs/2606.11901",
       "https://github.com/RobotControlStack/duobench",
       "https://huggingface.co/datasets/RobotControlStack/duobench"
-    ]
+    ],
+    "envId": "mujoco",
+    "gymScope": "built-on"
   },
   {
     "id": "duplex-mpe",
@@ -112738,7 +112794,13 @@
       "https://github.com/facebookresearch/E2E-SWE",
       "https://github.com/facebookresearch/E2E-SWE"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "referenceHarness": {
+      "id": "react",
+      "source": "https://arxiv.org/abs/2609.38335"
+    }
   },
   {
     "id": "e3d-bench",
@@ -112927,7 +112989,11 @@
       "https://github.com/opendatalab/Earth-Agent/blob/main/README.MD",
       "https://github.com/opendatalab/Earth-Agent/blob/main/evaluate/end_to_end.py"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "referenceHarness": {
+      "id": "earth-agent",
+      "source": "https://arxiv.org/abs/2509.23141"
+    }
   },
   {
     "id": "earth-bench-2",
@@ -118513,7 +118579,9 @@
       "https://github.com/mll-lab-nu/embodied-first-exam",
       "https://www.embodied-first-exam.ai"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "embodied-olympics",
@@ -125829,7 +125897,9 @@
     "evidence": [
       "https://arxiv.org/abs/2610.21180"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "maniskill",
+    "gymScope": "built-on"
   },
   {
     "id": "evo-memory",
@@ -128167,7 +128237,9 @@
     "evidence": [
       "https://arxiv.org/abs/2611.31577"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "newton",
+    "gymScope": "built-on"
   },
   {
     "id": "face-human-bench",
@@ -134756,7 +134828,9 @@
       "https://huggingface.co/api/datasets?author=snorkelai",
       "https://snorkel.ai/blog/building-finqa-an-open-rl-environment-for-financial-reasoning-agents/",
       "https://snorkel.ai/blog/building-finqa-an-open-rl-environment-for-financial-reasoning-agents/#h-beyond-accuracy-multi-axis-evaluation"
-    ]
+    ],
+    "envId": "openenv",
+    "gymScope": "built-on"
   },
   {
     "id": "finragbench-v",
@@ -138044,7 +138118,9 @@
     "evidence": [
       "https://arxiv.org/abs/2610.19604"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "forcebench-rag",
@@ -144649,7 +144725,9 @@
       "https://arxiv.org/abs/2411.01200",
       "https://arxiv.org/html/2411.01200"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "gasa",
@@ -145187,7 +145265,9 @@
       "https://surgehq.ai/benchmarks/gdp-xlsx",
       "https://arxiv.org/abs/2611.17766"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "gdpevo",
@@ -147931,7 +148011,9 @@
       "https://arxiv.org/abs/2611.12175",
       "https://neurips.cc/virtual/2026/poster/153923"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "geomlama",
@@ -156756,7 +156838,9 @@
       "https://arxiv.org/abs/2607.25398",
       "https://arxiv.org/html/2607.25398v3"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "handedit",
@@ -156869,7 +156953,9 @@
       "https://llltttwww.github.io/HandsOn-website/",
       "https://huggingface.co/datasets/Cyan666/HandsOn-Datasets"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "handvqa",
@@ -158063,7 +158149,9 @@
       "https://arxiv.org/abs/2611.11123",
       "https://github.com/UMass-Embodied-AGI/harp"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "genesis",
+    "gymScope": "built-on"
   },
   {
     "id": "harvest-rush-train",
@@ -159950,7 +160038,9 @@
     "evidence": [
       "https://github.com/Trata-Inc/trata-hedge-bench"
     ],
-    "added": "2026-11-15"
+    "added": "2026-11-15",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "heim",
@@ -161339,7 +161429,9 @@
       "https://github.com/nanamma/HIDE-SEEK",
       "https://nanamma.github.io/HIDE-SEEK/"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "rlbench",
+    "gymScope": "built-on"
   },
   {
     "id": "hiding-a-secret-password-anthropic",
@@ -161387,7 +161479,9 @@
     "evidence": [
       "https://arxiv.org/abs/2605.09972"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "carla",
+    "gymScope": "built-on"
   },
   {
     "id": "hiertext",
@@ -162597,7 +162691,9 @@
     "evidence": [
       "https://flageval-baai.github.io/LifelongCrossNavPage/"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "envId": "habitat",
+    "gymScope": "built-on"
   },
   {
     "id": "hm3d-ovon",
@@ -166201,7 +166297,9 @@
       "https://huggingface.co/papers/2610.02089",
       "https://arxiv.org/abs/2610.02089"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "mujoco",
+    "gymScope": "built-on"
   },
   {
     "id": "humanpcr",
@@ -174996,7 +175094,9 @@
       "https://raw.githubusercontent.com/sammysun0711/InfraBench/HEAD/README.md",
       "https://hub.harborframework.com/datasets/infra-bench/infra-bench-v1"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "infradev",
@@ -195662,7 +195762,9 @@
       "https://arxiv.org/pdf/2609.36730v1",
       "https://raw.githubusercontent.com/SprocketLab/librarydesignbench/HEAD/README.md"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "libricount",
@@ -196590,7 +196692,9 @@
       "https://huggingface.co/datasets/KD-Lingee/lingee-bench",
       "https://bench.lingee.com/lingee-bench/en/whitepaper"
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "linggym",
@@ -217882,7 +217986,9 @@
       "https://arxiv.org/abs/2606.03203",
       "https://github.com/Jia7878/MedCUA-BenchMark"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "browsergym",
+    "gymScope": "built-on"
   },
   {
     "id": "meddiagnose",
@@ -223088,7 +223194,9 @@
     "evidence": [
       "https://arxiv.org/abs/2611.05567"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "mujoco",
+    "gymScope": "built-on"
   },
   {
     "id": "mess-segmentation",
@@ -226721,7 +226829,9 @@
       "https://arxiv.org/abs/2611.26444",
       "https://huggingface.co/papers/2611.26444",
       "https://github.com/Mind2Act/Mind2Act_World"
-    ]
+    ],
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "mind2web",
@@ -227571,7 +227681,9 @@
       "https://arxiv.org/html/2310.01824",
       "https://arxiv.org/html/2409.11279v1#S4.T2"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "minigrid",
+    "gymScope": "built-on"
   },
   {
     "id": "miniappbench",
@@ -256066,7 +256178,9 @@
       "https://github.com/grafana/o11y-bench",
       "https://grafana.com/blog/evaluate-ai-models-for-observability-o11y-bench-joins-fireworks-specialized-intelligence-index-and-reaches-v1-1/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "oab-exams",
@@ -256540,7 +256654,9 @@
       "https://arxiv.org/abs/2610.07056",
       "https://github.com/seohongpark/ocbench",
       "https://huggingface.co/datasets/seohongpark/ocbench"
-    ]
+    ],
+    "envId": "mujoco",
+    "gymScope": "built-on"
   },
   {
     "id": "occluded-video-instance-segmentation",
@@ -265471,7 +265587,9 @@
       "https://www.openthoughts.ai/blog/openthoughts-tblite",
       "https://huggingface.co/allenai/tmax-27b"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "opentom",
@@ -265934,7 +266052,11 @@
     "evidence": [
       "https://github.com/OliverLeeXZ/OPT-BENCH"
     ],
-    "added": "2026-11-15"
+    "added": "2026-11-15",
+    "referenceHarness": {
+      "id": "opt-agent",
+      "source": "https://github.com/OliverLeeXZ/OPT-BENCH"
+    }
   },
   {
     "id": "opt-iml-bench",
@@ -266704,7 +266826,9 @@
       "https://raw.githubusercontent.com/ORCA-bench/ORCA-bench/HEAD/README.md",
       "https://hub.harborframework.com/datasets/orca-bench/orca-bench-private"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "orchestra-bench",
@@ -288772,7 +288896,9 @@
       "https://github.com/ETH-DISCO/rlp",
       "https://arxiv.org/html/2407.00401"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "gymnasium",
+    "gymScope": "built-on"
   },
   {
     "id": "puzzleworld",
@@ -289975,7 +290101,9 @@
       "https://qfbench.com/qfbench_paper_v0.pdf",
       "https://github.com/QF-Bench/QuantitativeFinance-Bench"
     ],
-    "added": "2026-11-05"
+    "added": "2026-11-05",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "qfrcore",
@@ -294393,7 +294521,9 @@
       "https://www.reactbench.com/",
       "https://github.com/millionco/reactbench"
     ],
-    "added": "2026-11-05"
+    "added": "2026-11-05",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "reacthuman",
@@ -303610,7 +303740,9 @@
       "https://github.com/rxjfighting/ROAM-Bench",
       "https://arxiv.org/abs/2611.33143"
     ],
-    "added": "2026-11-28"
+    "added": "2026-11-28",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "roark-live-bench-1-3",
@@ -303732,7 +303864,9 @@
       "https://huggingface.co/datasets/vharatian/Robo-SWE",
       "https://huggingface.co/datasets/vharatian/Robo-SWE/raw/main/results/summary.json"
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "robo3dsg",
@@ -304244,7 +304378,9 @@
       "https://raw.githubusercontent.com/roboclockai/roboclock/HEAD/README.md",
       "https://arxiv.org/pdf/2611.32233"
     ],
-    "added": "2026-12-07"
+    "added": "2026-12-07",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "roboclutter",
@@ -305616,7 +305752,9 @@
     "evidence": [
       "https://arxiv.org/abs/2611.22138"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "mujoco",
+    "gymScope": "built-on"
   },
   {
     "id": "robothor-challenge-2020",
@@ -306041,7 +306179,11 @@
     ],
     "added": "2026-11-24",
     "envId": "isaac-sim",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "referenceHarness": {
+      "id": "react",
+      "source": "https://github.com/xlang-ai/RoboWild"
+    }
   },
   {
     "id": "robowits",
@@ -306068,7 +306210,9 @@
     "evidence": [
       "https://neurips.cc/virtual/2026/poster/139850"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "envId": "genesis",
+    "gymScope": "built-on"
   },
   {
     "id": "robowm-bench",
@@ -307790,7 +307934,9 @@
       "https://www.rsi-benchmark.com/tasks",
       "https://github.com/scaleapi/rsi-benchmark"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "rsi-compass",
@@ -308141,7 +308287,9 @@
       "https://github.com/evolvent-ai/RSIBench-Data",
       "https://latent.space/p/ainews-qwen-38-max24t-and-27b-new/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "rsibench-infra",
@@ -309652,7 +309800,9 @@
       "https://maxbittker.github.io/runebench/",
       "https://github.com/MaxBittker/RuneBench"
     ],
-    "added": "2026-11-05"
+    "added": "2026-11-05",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "runway-model-router-benchmark",
@@ -322277,7 +322427,9 @@
       "https://fireworks.ai/specialized-intelligence-index/api/index.json",
       "https://app.notion.com/p/SheetBench-50-HUD-results-for-the-Fireworks-Specialized-Intelligence-Index-3f40ab86437b8065bf3eca902043e9f4"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "hud",
+    "gymScope": "built-on"
   },
   {
     "id": "sheetcopilot-benchmark",
@@ -327894,7 +328046,9 @@
     "evidence": [
       "https://snorkel.ai/leaderboard/agentic-coding-2/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "swim-snorkel",
@@ -327959,7 +328113,11 @@
     "evidence": [
       "https://snorkel.ai/leaderboard/snorkel-finance/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "referenceHarness": {
+      "id": "react",
+      "source": "https://snorkel.ai/leaderboard/snorkel-finance/"
+    }
   },
   {
     "id": "snorkelfinance-2",
@@ -334535,7 +334693,13 @@
       "https://spreadsheetbench.github.io/data/leaderboard-v2-verified-sheets.json",
       "https://spreadsheetbench.github.io/leaderboard/sheets.js?v=e32835e7"
     ],
-    "added": "2026-12-15"
+    "added": "2026-12-15",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "referenceHarness": {
+      "id": "mini-swe-agent",
+      "source": "https://github.com/RUCKBReasoning/SpreadsheetBench-2"
+    }
   },
   {
     "id": "spreadsheetbench-verified",
@@ -343665,7 +343829,9 @@
     "evidence": [
       "https://labs.scale.com/leaderboard/swe-atlas"
     ],
-    "added": "2026-11-10"
+    "added": "2026-11-10",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "swe-context-bench",
@@ -343862,7 +344028,9 @@
     "evidence": [
       "https://snorkel.ai/leaderboard/swe-bench-cli/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "swe-bench-lite",
@@ -344450,7 +344618,11 @@
     "evidence": [
       "https://www.swebench.com",
       "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
-    ]
+    ],
+    "referenceHarness": {
+      "id": "mini-swe-agent",
+      "source": "https://www.swebench.com"
+    }
   },
   {
     "id": "swe-bench-verified-extended-mercor",
@@ -345167,7 +345339,9 @@
       "https://github.com/scaleapi/SWE-Interact",
       "https://arxiv.org/abs/2606.30573"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "swe-kernel-bench",
@@ -345951,7 +346125,13 @@
       "https://research.nvidia.com/benchmarks",
       "https://github.com/NVIDIA/swe-serve"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "referenceHarness": {
+      "id": "mini-swe-agent",
+      "source": "https://github.com/NVIDIA/swe-serve"
+    }
   },
   {
     "id": "swe-skills-bench",
@@ -346037,7 +346217,13 @@
       "https://swesweep.com",
       "https://github.com/facebookresearch/swe-sweep"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "referenceHarness": {
+      "id": "mini-swe-agent",
+      "source": "https://swesweep.com"
+    },
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "swe-sweep-gui",
@@ -349381,7 +349567,9 @@
       "https://arxiv.org/abs/2611.00455",
       "https://tacmind-bench.github.io/#leaderboard"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "taco",
@@ -349788,7 +349976,9 @@
       "https://raw.githubusercontent.com/handoffai/residential-takeoff-benchmark/main/docs/images/leaderboard.svg",
       "https://www.handoff.ai/blog/handoff-h1-ai-takeoffs"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "talentclef-2025-job-skill-prediction",
@@ -353605,7 +353795,9 @@
         "kind": "metric",
         "note": "Maincode ran 89 tasks with three attempts per task and a 300,000-token output limit per attempt. The board uses five trials."
       }
-    ]
+    ],
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "terminal-bench-2-1-extended-mercor",
@@ -354017,7 +354209,9 @@
       "https://raw.githubusercontent.com/UniPat-AI/Terminal-X/main/README.md",
       "https://unipat.ai/blog/TerminalX"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "terminalbench-o",
@@ -354081,7 +354275,11 @@
       "https://terminalworld.ai/",
       "https://neurips.cc/virtual/2026/poster/139224"
     ],
-    "added": "2026-11-15"
+    "added": "2026-11-15",
+    "referenceHarness": {
+      "id": "terminus-2",
+      "source": "https://terminalworld.ai/"
+    }
   },
   {
     "id": "terminalworld-multimodal",
@@ -356091,7 +356289,9 @@
       "https://arxiv.org/abs/2604.10261",
       "https://hub.harborframework.com/datasets/minnesotanlp/aar"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "arabic-rag-leaderboard-navid",
@@ -365428,7 +365628,9 @@
       "https://raw.githubusercontent.com/aim-uofa/TVRBench/main/README.md",
       "https://huggingface.co/api/papers/2606.01247"
     ],
-    "added": "2026-11-15"
+    "added": "2026-11-15",
+    "envId": "procthor",
+    "gymScope": "built-on"
   },
   {
     "id": "tvworld",
@@ -372192,7 +372394,11 @@
       "https://github.com/IBM/vakra",
       "https://ibm-research-vakra.hf.space/api/leaderboard"
     ],
-    "added": "2026-11-05"
+    "added": "2026-11-05",
+    "referenceHarness": {
+      "id": "react",
+      "source": "https://github.com/IBM/vakra"
+    }
   },
   {
     "id": "val-bench",
@@ -393642,7 +393848,9 @@
       "https://arxiv.org/abs/2605.10912",
       "https://github.com/InternLM/WildClawBench",
       "https://huggingface.co/datasets/internlm/WildClawBench"
-    ]
+    ],
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "wildgraphbench",
@@ -396169,7 +396377,11 @@
       "https://arxiv.org/abs/2405.00823",
       "https://github.com/olly-styles/WorkBench"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "referenceHarness": {
+      "id": "react",
+      "source": "https://arxiv.org/abs/2405.00823"
+    }
   },
   {
     "id": "workbuddy-user-blind-evaluation-tencent",
@@ -396405,7 +396617,9 @@
     "evidence": [
       "https://snorkel.ai/leaderboard/workplace-agents/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "harbor",
+    "gymScope": "built-on"
   },
   {
     "id": "workrb-skill-extraction-challenge-2026",
@@ -401822,7 +402036,9 @@
       "https://taubench.com/",
       "https://huggingface.co/papers/2603.13686"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "envId": "tau-bench-env",
+    "gymScope": "built-on"
   },
   {
     "id": "tau-tau-bench",
