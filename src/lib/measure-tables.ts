@@ -14,6 +14,8 @@ export interface MeasureRow {
   /** The source explicitly identifies this row's harness or hosted product.
    * These links are independent of model identity and never create a leaderboard entry. */
   harnessId?: string;
+  /** If the row includes a control, only these named columns used the harness. */
+  harnessMeasures?: string[];
   productId?: string;
   setting?: string;
   values: (number | null)[];
@@ -36,6 +38,10 @@ export type MeasureTables = Record<string, MeasureTable[]>;
 /** The row number is one-based in links and zero-based in the table array. */
 export function measureRowAnchor(key: string, index: number): string {
   return 'measure-' + key + '-row-' + (index + 1);
+}
+
+export function harnessForMeasure(row: MeasureRow, name: string): string | undefined {
+  return !row.harnessMeasures || row.harnessMeasures.includes(name) ? row.harnessId : undefined;
 }
 
 /** JSON.parse keeps only the last value when two branches add the same benchmark.
@@ -143,6 +149,15 @@ export function checkMeasureTables(
         if (seen.has(key)) throw new Error(at + 'has a duplicate system and setting ' + key);
         seen.add(key);
         if (!Array.isArray(r.values) || r.values.length !== cols.length) throw new Error(at + 'has a row of the wrong width');
+        if (r.harnessMeasures !== undefined) {
+          const scope = r.harnessMeasures;
+          const values = r.values;
+          if (!r.harnessId || !Array.isArray(scope) || !scope.length || new Set(scope).size !== scope.length ||
+              scope.some(name => !names.has(name)) ||
+              !cols.some((c, i) => scope.includes(c.name) && values[i] !== null)) {
+            throw new Error(at + 'has invalid harnessMeasures for ' + r.label);
+          }
+        }
         let scored = false;
         for (const [i, v] of r.values.entries()) {
           if (v === null) continue;

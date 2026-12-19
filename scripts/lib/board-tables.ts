@@ -24,6 +24,7 @@ export function refreshBoardTables(
           old.retrieved > table.retrieved || old.rows.some(r => !table.rows.some(v =>
             v.label === r.label && v.setting === r.setting && v.model === r.model &&
             v.harnessId === r.harnessId && v.productId === r.productId &&
+            isDeepStrictEqual(v.harnessMeasures, r.harnessMeasures) &&
             r.values.every((x, i) => x === null || v.values[i] !== null)))) {
         throw new Error('Review changed scope for ' + id + '/' + table.key);
       }
