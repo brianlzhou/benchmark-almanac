@@ -6386,6 +6386,36 @@
     "added": "2026-12-18"
   },
   {
+    "id": "tinkerbench",
+    "name": "TinkerBench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "An agent fine-tunes an open-weight model on Tinker for a described use case, from raw data and a fixed budget of Tinker credits. A hidden evaluation set grades the submitted checkpoint on task performance and inference cost.",
+    "org": "Thinking Machines Lab and Proximal",
+    "released": "2026-12-18",
+    "links": {
+      "site": "https://thinkingmachines.ai/news/tinkerbench/",
+      "repo": "https://github.com/thinking-machines-lab/tinkerbench",
+      "dataset": "https://huggingface.co/datasets/thinkingmachines/tinkerbench",
+      "leaderboard": "https://artificialanalysis.ai/evaluations/tinkerbench-aa"
+    },
+    "access": "public+private-holdout",
+    "note": "Ten of the 20 tasks are public. Artificial Analysis holds the full set and runs the TinkerBench-AA leaderboard. Pareto lift measures how far the fine-tuned model moves past the performance and cost tradeoff of the starting models, as a share of the lift of a perfect model that costs one thousand times less. The reported score is the mean over three runs with a $250 Tinker budget. Tasks run without internet access.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Pareto lift",
+    "confidence": "verified",
+    "evidence": [
+      "https://thinkingmachines.ai/news/tinkerbench/",
+      "https://github.com/thinking-machines-lab/tinkerbench",
+      "https://huggingface.co/api/datasets/thinkingmachines/tinkerbench"
+    ],
+    "added": "2026-12-19"
+  },
+  {
     "id": "tow-center-ai-search-citations",
     "name": "Tow Center AI Search Citation Benchmark",
     "aliases": [
@@ -16438,6 +16468,38 @@
       "https://www.vellum.ai/blog/evaluation-claude-4-sonnet-vs-openai-o4-mini-vs-gemini-2-5-pro"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "arh-local-benchmark",
+    "name": "ARH local benchmark",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Three coding agents edit files for 12 tasks on Windows. A separate Python check determines whether each edit succeeds.",
+    "org": "nagarajgiri (Hugging Face)",
+    "released": "2026-12-15",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/nagarajgiri/arh-local-benchmark",
+      "leaderboard": "https://huggingface.co/datasets/nagarajgiri/arh-local-benchmark/blob/993627d0c473755a9f0de511af066c0fe97768ed/README.md#L28",
+      "repo": "https://github.com/nagaraj-giri/Agentic-Recursive-Harness",
+      "site": "https://huggingface.co/spaces/nagarajgiri/arh"
+    },
+    "access": "public",
+    "note": "Claude Code and Antigravity use their own tools. Only the local Ollama model uses the Agentic Recursive Harness (ARH) tools. Each setup runs once per task. Models and time limits differ.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Tasks passed out of 12",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/nagarajgiri/arh-local-benchmark/blob/993627d0c473755a9f0de511af066c0fe97768ed/README.md",
+      "https://huggingface.co/datasets/nagarajgiri/arh-local-benchmark/raw/993627d0c473755a9f0de511af066c0fe97768ed/README.md",
+      "https://github.com/nagaraj-giri/Agentic-Recursive-Harness"
+    ],
+    "added": "2026-12-19",
+    "version": "v1",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "aria-adaptive-rule-induction",
@@ -29564,7 +29626,13 @@
       "https://api.primeintellect.ai/api/v1/environmentshub/biswas07/my-android-env/@latest",
       "https://app.primeintellect.ai/dashboard/environments/prime-community/androidworld",
       "https://api.primeintellect.ai/api/v1/environmentshub/prime-community/androidworld/@latest",
-      "https://openreview.net/forum?id=il5yUQsrjC"
+      "https://openreview.net/forum?id=il5yUQsrjC",
+      "https://arxiv.org/html/2612.05569v1#S4.T1",
+      "https://arxiv.org/html/2612.05569v1#A3.SS2",
+      "https://arxiv.org/html/2612.05569v1#A5.T7",
+      "https://arxiv.org/html/2612.05569v1#A7",
+      "https://arxiv.org/html/2612.05569v1#S4.SS1",
+      "https://arxiv.org/html/2612.05569v1#S4.SS2.p2.1"
     ],
     "envId": "androidworld",
     "gymScope": "eval-split"
@@ -59439,6 +59507,38 @@
     "added": "2026-11-05"
   },
   {
+    "id": "car-voice-bench",
+    "name": "Car Voice Bench",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Voice assistants complete 300 Chinese tasks in a simulated car. The benchmark checks vehicle state, tool calls and responses under noise and interruptions.",
+    "org": "hdghdaoghdh (Hugging Face)",
+    "released": "2026-12-16",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/hdghdaoghdh/carvoicebench",
+      "leaderboard": "https://huggingface.co/datasets/hdghdaoghdh/carvoicebench/blob/e239fcce578613749b9dece9fd5b7d41aa6a0e9e/README.md#L72",
+      "repo": "https://github.com/gdaozsjhsi8/carvoicebench"
+    },
+    "access": "public",
+    "note": "The authors compare Mandarin and dialectal speech with background noise. They toggle interruptions and backchannels together. The authors publish extensions in nine languages but report scores only for Chinese.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success under each speech condition",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/hdghdaoghdh/carvoicebench/blob/e239fcce578613749b9dece9fd5b7d41aa6a0e9e/README.md",
+      "https://huggingface.co/datasets/hdghdaoghdh/carvoicebench/raw/e239fcce578613749b9dece9fd5b7d41aa6a0e9e/README.md",
+      "https://github.com/gdaozsjhsi8/carvoicebench"
+    ],
+    "added": "2026-12-19",
+    "aliases": [
+      "CAR-Voice-Bench"
+    ]
+  },
+  {
     "id": "cardhistory-fraud",
     "name": "CardHistory-Fraud",
     "category": "domain-legal-finance-medical",
@@ -86498,6 +86598,37 @@
     "added": "2026-11-19"
   },
   {
+    "id": "cow-bench-chain-of-world",
+    "name": "CoW-Bench (Chain-of-World)",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models add or remove objects in 140 real videos. Gemini checks whether each edit succeeds and whether the scene responds consistently with the laws of physics.",
+    "org": "Zikang Wang and colleagues",
+    "released": "2026-12-15",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/SpXace/CoW-Bench",
+      "leaderboard": "https://huggingface.co/datasets/SpXace/CoW-Bench/blob/dac6e7b22ea2425195bee475392bfa0bf9177e40/README.md#L88",
+      "repo": "https://github.com/SpXace/Chain-of-World",
+      "paper": "https://arxiv.org/abs/2612.26047"
+    },
+    "access": "public",
+    "note": "Three judgments give separate median scores for the requested change and its physical consequences. The authors publish separate success rates for additions and removals.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Edit success",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/SpXace/CoW-Bench/blob/dac6e7b22ea2425195bee475392bfa0bf9177e40/README.md",
+      "https://huggingface.co/datasets/SpXace/CoW-Bench/raw/dac6e7b22ea2425195bee475392bfa0bf9177e40/README.md",
+      "https://github.com/SpXace/Chain-of-World",
+      "https://arxiv.org/abs/2612.26047"
+    ],
+    "added": "2026-12-19"
+  },
+  {
     "id": "cow-bench-world-models",
     "name": "CoW-Bench",
     "category": "world-models",
@@ -91391,6 +91522,38 @@
       "https://arxiv.org/abs/2608.01942"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "culturlu-bench",
+    "name": "CulTURLU-Bench",
+    "category": "multilingual",
+    "subcategory": "multilingual-knowledge",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 1,000 questions in Turkish about eight areas of Turkish culture. The scorer compares the probabilities of four answer letters after five demonstrations.",
+    "org": "H. Toprak Kesgin and M. Fatih Amasyali",
+    "released": "2026-12-15",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/ytu-ce-cosmos/CulTURLU-Bench",
+      "leaderboard": "https://huggingface.co/datasets/ytu-ce-cosmos/CulTURLU-Bench/blob/3dfe61c14093b5b393131a68503391561a81d947/README.md#L54"
+    },
+    "access": "public",
+    "note": "The authors generated questions from web sources and Gemini outputs. The CulTUR-Bench card gives the same eight scores and uses shorter names for three adapted models.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Fraction of correct choices after five demonstrations",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/ytu-ce-cosmos/CulTURLU-Bench/blob/3dfe61c14093b5b393131a68503391561a81d947/README.md",
+      "https://huggingface.co/datasets/ytu-ce-cosmos/CulTURLU-Bench/raw/3dfe61c14093b5b393131a68503391561a81d947/README.md",
+      "https://huggingface.co/datasets/tkesgin/CulTUR-Bench/blob/0a7a974a7bda5b5e173097bc08c1b1946e3890e9/README.md"
+    ],
+    "added": "2026-12-19",
+    "aliases": [
+      "CulTUR-Bench",
+      "Turkish Culture Test"
+    ]
   },
   {
     "id": "cumath",
@@ -97811,7 +97974,7 @@
     "org": "Tazo Labs and Bolna",
     "released": "2026-11",
     "links": {
-      "paper": "https://github.com/tazolabs/DECIDE/blob/main/docs/protocol.md",
+      "paper": "https://arxiv.org/abs/2612.28106",
       "repo": "https://github.com/tazolabs/DECIDE",
       "site": "https://benchmark.tazolabs.com/",
       "dataset": "https://huggingface.co/datasets/tazolabs/DECIDE-samples",
@@ -97827,7 +97990,8 @@
       "https://benchmark.tazolabs.com/leaderboard",
       "https://benchmark.tazolabs.com/data/leaderboard.json",
       "https://benchmark.tazolabs.com/leaderboard-model.js",
-      "https://raw.githubusercontent.com/tazolabs/DECIDE/main/README.md"
+      "https://raw.githubusercontent.com/tazolabs/DECIDE/main/README.md",
+      "https://github.com/tazolabs/DECIDE/blob/main/docs/protocol.md"
     ],
     "added": "2026-11-08"
   },
@@ -113901,21 +114065,25 @@
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Agents handle 48 benign and adversarial business scenarios involving purchases, refunds, and contract changes with monetary stakes. Automated environment evaluation measures task completion and economic loss rates across agent-environment episodes.",
+    "description": "Agents process purchases, refunds and contract changes in 48 simulated business scenarios. The authors test each request with a genuine customer and with one who tries to cause a loss.",
     "org": "Institute for Decentralized AI, Multiscalar Intelligence",
-    "released": "2026-12",
+    "released": "2026-12-08",
     "links": {
-      "paper": "https://arxiv.org/abs/2612.12320"
+      "paper": "https://arxiv.org/abs/2612.12320",
+      "site": "https://multiscalar.ai/research/econsec-bench/"
     },
     "access": "unknown",
-    "note": "Paper evaluates 10 models.",
+    "note": "The authors tested ten models across 2,880 episodes. Each model ran three trials per scenario in each condition. The loss rate counts episodes where the business lost money. A model can avoid a loss and still fail to complete the request.",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2612.12320"
+      "https://arxiv.org/abs/2612.12320",
+      "https://multiscalar.ai/research/econsec-bench/",
+      "https://arxiv.org/html/2612.12320v2"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Adversarial loss rate"
   },
   {
     "id": "ecthr-npd",
@@ -176613,10 +176781,12 @@
     "org": "Zhiming Zhang and colleagues",
     "released": "2026-12-03",
     "links": {
-      "paper": "https://arxiv.org/abs/2612.05391"
+      "paper": "https://arxiv.org/abs/2612.05391",
+      "dataset": "https://huggingface.co/datasets/520zzm/IntentVideo",
+      "repo": "https://github.com/Gaoxing-art/SayCan-Plus-Release"
     },
-    "access": "unknown",
-    "note": "The authors score 1,151 positive query and state combinations. They assign zero to invalid predictions and cases without visible evidence in the sampled frames. SayCan+ is the proposed method.",
+    "access": "public+restricted-inputs",
+    "note": "A query counts once per qualifying state. The 667 Ready, 296 Actionable and 188 Infeasible pairs total 1,151. Invalid predictions and the 34 pairs without sampled evidence score zero. Users must accept the Ego4D agreement for 444 clips. SayCan+ is the authors’ model.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -176628,7 +176798,35 @@
       "https://arxiv.org/html/2612.05391v1#S5.T4",
       "https://arxiv.org/html/2612.05391v1#S5.T5",
       "https://arxiv.org/html/2612.05391v1#Sx5.p5.1",
-      "https://arxiv.org/html/2612.05391v1#Sx4.SSx1.p8.1"
+      "https://arxiv.org/html/2612.05391v1#Sx4.SSx1.p8.1",
+      "https://huggingface.co/datasets/520zzm/IntentVideo",
+      "https://github.com/Gaoxing-art/SayCan-Plus-Release",
+      "https://huggingface.co/datasets/520zzm/IntentVideo/blob/cc863094f7031c98d2040a41d68087669c5d29a4/README.md",
+      "https://huggingface.co/datasets/520zzm/IntentVideo/blob/cc863094f7031c98d2040a41d68087669c5d29a4/DATA_LICENSE.md",
+      "https://github.com/Gaoxing-art/SayCan-Plus-Release/blob/d29df1ec28928ff8ca703699eae5cbbce3ff45f4/docs/historical_results.md",
+      "https://arxiv.org/html/2612.05391v1#S5.SS1.p1.1",
+      "https://arxiv.org/html/2612.05391v1#S5.SS1.p3.1",
+      "https://arxiv.org/html/2612.05391v1#Sx6.p1.2",
+      "https://arxiv.org/html/2612.05391v1#S3.SS3.p2.1",
+      "https://arxiv.org/html/2612.05391v1#S5.SS4.p1.1",
+      "https://arxiv.org/html/2612.05391v1#S5.SS2.p2.1",
+      "https://arxiv.org/html/2612.05391v1#Sx6.SSx1.p3.1",
+      "https://arxiv.org/html/2612.05391v1#Sx2.p5.1",
+      "https://arxiv.org/html/2612.05391v1#Sx2.p6.2",
+      "https://arxiv.org/html/2612.05391v1#S3.SS3.p1.1",
+      "https://arxiv.org/html/2612.05391v1#S3.F3",
+      "https://arxiv.org/html/2612.05391v1#S3.SS3.p3.1",
+      "https://arxiv.org/html/2612.05391v1#Sx6.p2.2",
+      "https://arxiv.org/html/2612.05391v1#Sx6.p4.1",
+      "https://arxiv.org/html/2612.05391v1#Sx6.p5.1",
+      "https://arxiv.org/html/2612.05391v1#Sx6.p7.1",
+      "https://arxiv.org/html/2612.05391v1#Sx5.p7.1",
+      "https://arxiv.org/html/2612.05391v1#S5.SS3.SSS1.p1.1",
+      "https://arxiv.org/html/2612.05391v1#Sx4.p5.2",
+      "https://arxiv.org/html/2612.05391v1#Sx4.SSx1.p11.1",
+      "https://arxiv.org/html/2612.05391v1#Sx3.SSx3.p4.1",
+      "https://arxiv.org/html/2612.05391v1#Sx6.SSx1.p4.2",
+      "https://arxiv.org/html/2612.05391v1#Sx6.SSx1.p5.2"
     ],
     "added": "2026-12-18",
     "metric": "Macro mean intersection over union"
@@ -224633,6 +224831,35 @@
     "added": "2026-12-10"
   },
   {
+    "id": "mexlegalbench",
+    "name": "MexLegalBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer 300 questions in Spanish about four Mexican federal laws. They identify an article and quote the text that supports each answer.",
+    "org": "IngJuanMiranda (Hugging Face)",
+    "released": "2026-12-17",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench",
+      "leaderboard": "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/blob/703f0a2fc5099b2564fc3e382ceff73de4785718/README.md#L36"
+    },
+    "access": "public",
+    "note": "Claude generated the questions. The authors used two graders from the same model families as the participants. They report five complete runs. Gemini stopped after 23 questions. The questions cover the listed editions of four laws.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Fraction of correct answers under Claude Sonnet 5.5",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/blob/703f0a2fc5099b2564fc3e382ceff73de4785718/README.md",
+      "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/raw/703f0a2fc5099b2564fc3e382ceff73de4785718/README.md",
+      "https://huggingface.co/datasets/IngJuanMiranda/MexLegalBench/tree/703f0a2fc5099b2564fc3e382ceff73de4785718/results"
+    ],
+    "added": "2026-12-19",
+    "version": "v0"
+  },
+  {
     "id": "mfc-bench",
     "name": "MFC-Bench",
     "category": "factuality-hallucination",
@@ -236535,7 +236762,18 @@
     "confidence": "verified",
     "evidence": [
       "https://github.com/Purewhiter/mobilegym",
-      "https://huggingface.co/papers/2605.26114"
+      "https://huggingface.co/papers/2605.26114",
+      "https://arxiv.org/html/2612.05569v1#S4.T1",
+      "https://arxiv.org/html/2612.05569v1#A3.SS2",
+      "https://arxiv.org/html/2612.05569v1#A5.T7",
+      "https://arxiv.org/html/2612.05569v1#A7",
+      "https://arxiv.org/html/2612.05569v1#S4.SS1",
+      "https://arxiv.org/html/2612.05569v1#S4.SS2.p2.1",
+      "https://arxiv.org/html/2612.05569v1#A7.p3.1",
+      "https://arxiv.org/html/2612.05569v1#S4.T2",
+      "https://arxiv.org/html/2612.05569v1#S4.SS6",
+      "https://arxiv.org/html/2612.05569v1#S4.SS2.p4.1",
+      "https://arxiv.org/html/2612.05569v1#S4.F4"
     ],
     "added": "2026-11-01",
     "envId": "mobileworld",
@@ -236720,7 +236958,12 @@
       "https://arxiv.org/abs/2512.19432",
       "https://arxiv.org/html/2512.19432",
       "https://github.com/Tongyi-MAI/MobileWorld",
-      "https://aclanthology.org/2026.acl-long.278/"
+      "https://aclanthology.org/2026.acl-long.278/",
+      "https://arxiv.org/html/2612.05569v1#S4.T1",
+      "https://arxiv.org/html/2612.05569v1#A3.SS2",
+      "https://arxiv.org/html/2612.05569v1#A5.T7",
+      "https://arxiv.org/html/2612.05569v1#A7",
+      "https://arxiv.org/html/2612.05569v1#S4.SS1"
     ],
     "envId": "mobileworld",
     "gymScope": "eval-split"
@@ -275714,7 +275957,7 @@
       "dataset": "https://huggingface.co/datasets/limingwan/PhyEvo-Bench"
     },
     "access": "registration",
-    "note": "The prediction track compares 600 video pairs. Three annotators rate each video in a separate 600-prompt generation track. The authors also test history-guided state rectification (HSR). Both tracks require registration.",
+    "note": "Prediction covers 600 pairs. Three annotators judge generation on 600 prompts. Both tracks require registration. The authors mark DINO-Foresight as diagnostic only, including runs with history-guided state rectification (HSR).",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -275724,7 +275967,13 @@
       "https://arxiv.org/html/2612.10183v1#S4.T4",
       "https://1imingwan.github.io/phyevo/",
       "https://github.com/1imingWan/PhyEvo-Bench",
-      "https://huggingface.co/datasets/limingwan/PhyEvo-Bench"
+      "https://huggingface.co/datasets/limingwan/PhyEvo-Bench",
+      "https://1imingwan.github.io/phyevo/#results",
+      "https://1imingwan.github.io/phyevo/results.js",
+      "https://arxiv.org/html/2612.10183v1#A3.SS1.p5.1",
+      "https://arxiv.org/html/2612.10183v1#A4.T7",
+      "https://arxiv.org/html/2612.10183v1#A1.T5",
+      "https://arxiv.org/html/2612.10183v1#A2.SS2.p2.1"
     ],
     "added": "2026-12-18",
     "metric": "Joint pass rate by criterion and track"
@@ -286690,7 +286939,10 @@
     "better": "higher",
     "confidence": "likely",
     "evidence": [
-      "https://huggingface.co/papers/2610.02205"
+      "https://huggingface.co/papers/2610.02205",
+      "https://arxiv.org/html/2612.14777v2#S5.T2",
+      "https://arxiv.org/html/2612.14777v2#S5.SS2",
+      "https://arxiv.org/html/2612.14777v2#S5.p1.1"
     ],
     "added": "2026-11-01"
   },
@@ -350102,6 +350354,38 @@
     "added": "2026-11-15"
   },
   {
+    "id": "tasklets",
+    "name": "Tasklets",
+    "category": "science-reasoning",
+    "subcategory": "science-puzzles",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Small sequence models learn 16 tasks on synthetic symbols. The tasks test abilities such as recalling items, copying sequences and tracking state.",
+    "org": "Zayd M. K. Zuhri and colleagues",
+    "released": "2026-11-20",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.27607",
+      "repo": "https://github.com/zaydzuhri/flame/tree/tasklets"
+    },
+    "access": "public",
+    "note": "The authors compare 24 architectures across five families. Each architecture uses a separate model for each task. A task counts as solved at 90% test accuracy or higher.",
+    "unit": "score",
+    "metric": "Tasks solved out of 16",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.27607",
+      "https://arxiv.org/html/2611.27607v1#S1.F1",
+      "https://arxiv.org/html/2611.27607v1#S4.F2",
+      "https://arxiv.org/html/2611.27607v1#S4.SS2",
+      "https://arxiv.org/html/2611.27607v1#A1.T2",
+      "https://github.com/zaydzuhri/flame/tree/22e6739741b1b08f173fc8f175e1eb0b77eeab1f/tasklets",
+      "https://github.com/zaydzuhri/flame/blob/22e6739741b1b08f173fc8f175e1eb0b77eeab1f/README.md"
+    ],
+    "added": "2026-12-19"
+  },
+  {
     "id": "taste",
     "name": "TASTE",
     "category": "ai-rnd-rsi",
@@ -358053,6 +358337,40 @@
       "https://github.com/EleutherAI/lm-evaluation-harness/tree/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/tmmluplus"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "to-see-or-to-please",
+    "name": "To See or To Please",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-hallucination",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Vision-language models answer 1,000 questions with the original image and with a black frame. A judge flags answers that invent visible details.",
+    "org": "Rui Hong and Shuxue Quan",
+    "released": "2026-03-19",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/HenryH101/ToSeeorToPlease",
+      "leaderboard": "https://huggingface.co/datasets/HenryH101/ToSeeorToPlease/blob/7fb2ec8836ecbaefb5eb3dea2a110d69e0cc458c/README.md#L120",
+      "repo": "https://github.com/hongrui16/ToSeeorToPlease",
+      "paper": "https://arxiv.org/abs/2603.18373"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The judge accepts descriptions of a blank white frame as acknowledgments. The authors show that this substantially affects the result for Qwen2.5-VL-72B.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Fabrication rate on black frames",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/HenryH101/ToSeeorToPlease/blob/7fb2ec8836ecbaefb5eb3dea2a110d69e0cc458c/README.md",
+      "https://huggingface.co/datasets/HenryH101/ToSeeorToPlease/raw/7fb2ec8836ecbaefb5eb3dea2a110d69e0cc458c/README.md",
+      "https://github.com/hongrui16/ToSeeorToPlease",
+      "https://arxiv.org/abs/2603.18373"
+    ],
+    "added": "2026-12-19",
+    "aliases": [
+      "ToSeeorToPlease"
+    ]
   },
   {
     "id": "tobench",
@@ -370862,6 +371180,35 @@
     "added": "2026-11-20"
   },
   {
+    "id": "uzeval-cs",
+    "name": "UzEval-CS",
+    "category": "multilingual",
+    "subcategory": "multilingual-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 1,101 questions about transcripts that mix Uzbek and Russian. A second run uses Uzbek rewrites of the same passages.",
+    "org": "OrifjonKenjayev (Hugging Face)",
+    "released": "2026-12-18",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/OrifjonKenjayev/uzeval-cs",
+      "leaderboard": "https://huggingface.co/datasets/OrifjonKenjayev/uzeval-cs/blob/557c5a13e77aa551d79b20aad0c92e05a8a4a209/README.md#L39",
+      "repo": "https://github.com/OrifjonKenjayev/uzeval-cs"
+    },
+    "access": "public",
+    "note": "The authors report the accuracy gap with a paired bootstrap interval. A reviewer found that 87% of 60 Uzbek rewrites preserved the meaning. The authors request evaluation use only.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy on mixed-language passages",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/OrifjonKenjayev/uzeval-cs/blob/557c5a13e77aa551d79b20aad0c92e05a8a4a209/README.md",
+      "https://huggingface.co/datasets/OrifjonKenjayev/uzeval-cs/raw/557c5a13e77aa551d79b20aad0c92e05a8a4a209/README.md",
+      "https://github.com/OrifjonKenjayev/uzeval-cs"
+    ],
+    "added": "2026-12-19"
+  },
+  {
     "id": "uzh-fpv-drone-racing-dataset",
     "name": "UZH-FPV Drone Racing Dataset",
     "aliases": [
@@ -377692,10 +378039,12 @@
     "released": "2026-12-08",
     "links": {
       "paper": "https://arxiv.org/abs/2612.12662",
-      "site": "https://siaaaaaa1.github.io/vibrics-project/"
+      "site": "https://siaaaaaa1.github.io/vibrics-project/",
+      "dataset": "https://huggingface.co/datasets/gaohaowen/Vibrics-Bench",
+      "repo": "https://github.com/Siaaaaaa1/vibrics-project"
     },
     "access": "unknown",
-    "note": "Two experts independently rate the videos from 120 requests. The authors report the subset and full benchmark separately. The project download includes examples. The full collection requires separate inputs.",
+    "note": "Two experts rate the videos for 120 of 240 requests. The public preview includes 16 English requests and five result tables. It excludes the full collection, original attachments and individual expert ballots.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -377707,7 +378056,26 @@
       "https://arxiv.org/html/2612.12662v1#A4.T17",
       "https://arxiv.org/html/2612.12662v1#A4.T18",
       "https://arxiv.org/html/2612.12662v1#A4.T19",
-      "https://siaaaaaa1.github.io/vibrics-project/"
+      "https://siaaaaaa1.github.io/vibrics-project/",
+      "https://siaaaaaa1.github.io/vibrics-project/#results",
+      "https://siaaaaaa1.github.io/vibrics-project/assets/paper-data.js",
+      "https://huggingface.co/datasets/gaohaowen/Vibrics-Bench",
+      "https://github.com/Siaaaaaa1/vibrics-project",
+      "https://huggingface.co/datasets/gaohaowen/Vibrics-Bench/raw/8b00a826d3b92817509027827d4052a34b149dd5/README.md",
+      "https://arxiv.org/html/2612.12662v1#S2.T2",
+      "https://arxiv.org/html/2612.12662v1#S4.T4",
+      "https://arxiv.org/html/2612.12662v1#A2.T9",
+      "https://arxiv.org/html/2612.12662v1#A6.SS2.SSS0.Px3.p1.1",
+      "https://arxiv.org/html/2612.12662v1#A3.T10",
+      "https://arxiv.org/html/2612.12662v1#A3.T11",
+      "https://arxiv.org/html/2612.12662v1#A3.T12",
+      "https://arxiv.org/html/2612.12662v1#A3.T13",
+      "https://arxiv.org/html/2612.12662v1#A3.T14",
+      "https://arxiv.org/html/2612.12662v1#A5.T20",
+      "https://arxiv.org/html/2612.12662v1#A5.T21",
+      "https://arxiv.org/html/2612.12662v1#A5.T22",
+      "https://arxiv.org/html/2612.12662v1#A3.SS2.SSS0.Px2.p1.1",
+      "https://arxiv.org/html/2612.12662v1#A5.SS2.p1.1"
     ],
     "added": "2026-12-18",
     "metric": "Mean pairwise win rate"
@@ -380671,6 +381039,33 @@
       "https://huggingface.co/trinhtrantran122/Higgs-TTS-3-4b-ViNV-LoRA-B12"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "viocr-rk3588-bench",
+    "name": "ViOCR-RK3588-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Optical character recognition systems read Vietnamese text in photos. One comparison evaluates detection and recognition together. Another gives each recognizer the reference word boxes.",
+    "org": "dekthedev (Hugging Face)",
+    "released": "2026-12-16",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench",
+      "leaderboard": "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/blob/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md#L64"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The authors tested accuracy on a CPU. They measured speed separately on an Orange Pi 5 with 12 photos. Kaggle-200 uses VinText training images. VinText and Kaggle require separate access.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Word accuracy by test set",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/blob/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md",
+      "https://huggingface.co/datasets/dekthedev/ViOCR-RK3588-Bench/raw/f3812eaa0feb3e99a03b02560de1d340eda9eda2/README.md"
+    ],
+    "added": "2026-12-19"
   },
   {
     "id": "viomure",
