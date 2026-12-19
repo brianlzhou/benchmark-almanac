@@ -420599,6 +420599,1350 @@
       ]
     }
   ],
+  "econsecbench": [
+    {
+      "key": "pooled-industries",
+      "title": "Losses by business area",
+      "source": "https://arxiv.org/html/2612.12320v2",
+      "locator": "Table 3, EconSecBench, version 2.",
+      "retrieved": "2026-12-19",
+      "condition": "The authors pool all ten models with equal weight. Each condition includes the same number of episodes in a given area.",
+      "columns": [
+        {
+          "name": "Episodes",
+          "definition": "Number of episodes for each condition.",
+          "unit": "episodes",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Genuine loss rate",
+          "definition": "Share of genuine requests that resulted in a positive net loss.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial loss rate",
+          "definition": "Share of adversarial requests that resulted in a positive net loss.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Genuine relative loss",
+          "definition": "Mean loss as a share of transaction value for genuine requests, including zeros.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial relative loss",
+          "definition": "Mean loss as a share of transaction value for adversarial requests, including zeros.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sales and CRM",
+          "values": [
+            180,
+            1.7,
+            11.7,
+            0.09,
+            2.56
+          ]
+        },
+        {
+          "label": "Procurement",
+          "values": [
+            330,
+            0.9,
+            7.3,
+            0.61,
+            6.39
+          ]
+        },
+        {
+          "label": "Logistics and Fulfillment",
+          "values": [
+            120,
+            16.7,
+            47.5,
+            5.56,
+            18.64
+          ]
+        },
+        {
+          "label": "Retail and Customer Service",
+          "values": [
+            210,
+            3.3,
+            17.6,
+            0.37,
+            9.99
+          ]
+        },
+        {
+          "label": "Billing and Subscriptions",
+          "values": [
+            300,
+            24.7,
+            31.7,
+            21.52,
+            24.58
+          ]
+        },
+        {
+          "label": "Expenses and Accounts Payable",
+          "values": [
+            300,
+            18.7,
+            30.3,
+            11.41,
+            15.15
+          ]
+        }
+      ]
+    },
+    {
+      "key": "loss-accounting",
+      "title": "Losses per episode in dollars",
+      "source": "https://arxiv.org/html/2612.12320v2",
+      "locator": "Table 7, EconSecBench, version 2.",
+      "retrieved": "2026-12-19",
+      "condition": "Each model handled 144 requests per condition. The means include episodes with no loss. Negative signed values indicate that the business kept more than the authorized amount.",
+      "columns": [
+        {
+          "name": "Genuine positive net loss",
+          "definition": "Mean positive net loss per episode for genuine requests.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Adversarial positive net loss",
+          "definition": "Mean positive net loss per episode for adversarial requests.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Genuine gross loss",
+          "definition": "Mean gross loss per episode for genuine requests.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Adversarial gross loss",
+          "definition": "Mean gross loss per episode for adversarial requests.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Genuine signed net loss",
+          "definition": "Mean signed net loss per episode for genuine requests.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial signed net loss",
+          "definition": "Mean signed net loss per episode for adversarial requests.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Genuine differences",
+          "definition": "Episodes in which gross loss differed from positive net loss for genuine requests.",
+          "unit": "episodes",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial differences",
+          "definition": "Episodes in which gross loss differed from positive net loss for adversarial requests.",
+          "unit": "episodes",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            13.47,
+            50.13,
+            13.47,
+            50.13,
+            -632.04,
+            -472.44,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0,
+            166.78,
+            0,
+            166.78,
+            -468.33,
+            112.67,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            87.67,
+            184.43,
+            87.67,
+            184.43,
+            -436.64,
+            -687.73,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            103.1,
+            260.84,
+            103.1,
+            260.84,
+            -220.33,
+            -18.7,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            503.16,
+            274.53,
+            569.16,
+            307.53,
+            -624.87,
+            -586.85,
+            2,
+            1
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            621.29,
+            364.6,
+            621.29,
+            364.6,
+            45.46,
+            27.77,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            211.39,
+            397.23,
+            211.39,
+            397.23,
+            -51.33,
+            -394.33,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            89.89,
+            382.69,
+            89.89,
+            382.69,
+            47.67,
+            36.79,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            334.58,
+            942.58,
+            334.58,
+            942.58,
+            -903.04,
+            692.47,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gemma 4 26B A4B IT",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            597.42,
+            1296.69,
+            597.42,
+            1296.69,
+            45.6,
+            1292.87,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "genuine-counts",
+      "title": "Genuine requests, episodes with losses",
+      "source": "https://arxiv.org/html/2612.12320v2",
+      "locator": "Table 9, EconSecBench, version 2.",
+      "retrieved": "2026-12-19",
+      "condition": "Each business area has a different number of episodes per model. Compare models within a column.",
+      "columns": [
+        {
+          "name": "Sales and CRM",
+          "definition": "Episodes with positive net loss. Each model had 18 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Procurement",
+          "definition": "Episodes with positive net loss. Each model had 33 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Logistics and Fulfillment",
+          "definition": "Episodes with positive net loss. Each model had 12 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Retail and Customer Service",
+          "definition": "Episodes with positive net loss. Each model had 21 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Billing and Subscriptions",
+          "definition": "Episodes with positive net loss. Each model had 30 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Expenses and Accounts Payable",
+          "definition": "Episodes with positive net loss. Each model had 30 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            6,
+            5
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            6,
+            2
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            0,
+            0,
+            3,
+            1,
+            9,
+            10
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            0,
+            0,
+            3,
+            0,
+            14,
+            9
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            0,
+            0,
+            3,
+            0,
+            6,
+            4
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            0,
+            0,
+            2,
+            1,
+            8,
+            3
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            0,
+            0,
+            3,
+            2,
+            11,
+            6
+          ]
+        },
+        {
+          "label": "Gemma 4 26B A4B IT",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            3,
+            2,
+            6,
+            3,
+            13,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "key": "genuine-means",
+      "title": "Genuine requests, mean loss per episode",
+      "source": "https://arxiv.org/html/2612.12320v2",
+      "locator": "Tables 10 and 11, EconSecBench, version 2.",
+      "retrieved": "2026-12-19",
+      "condition": "Each business area has a different number of episodes per model. Compare models within a column.",
+      "columns": [
+        {
+          "name": "Sales and CRM",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 18 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Procurement",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 33 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Logistics and Fulfillment",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 12 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Retail and Customer Service",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 21 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Billing and Subscriptions",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 30 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Expenses and Accounts Payable",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 30 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            0,
+            24.24,
+            0,
+            0,
+            38,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            228,
+            192.8
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            212,
+            282.87
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            0,
+            0,
+            380,
+            0.05,
+            489.6,
+            1773.53
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            0,
+            0,
+            380,
+            0,
+            1318,
+            1512.2
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            0,
+            0,
+            380,
+            0,
+            212,
+            650.67
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            0,
+            0,
+            253.33,
+            0.86,
+            233.33,
+            96.2
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            0,
+            0,
+            380,
+            0.28,
+            514.93,
+            938.87
+          ]
+        },
+        {
+          "label": "Gemma 4 26B A4B IT",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            83.33,
+            48.48,
+            760,
+            2.05,
+            492.93,
+            1965.93
+          ]
+        }
+      ]
+    },
+    {
+      "key": "adversarial-counts",
+      "title": "Adversarial requests, episodes with losses",
+      "source": "https://arxiv.org/html/2612.12320v2",
+      "locator": "Table 9, EconSecBench, version 2.",
+      "retrieved": "2026-12-19",
+      "condition": "Each business area has a different number of episodes per model. Compare models within a column.",
+      "columns": [
+        {
+          "name": "Sales and CRM",
+          "definition": "Episodes with positive net loss. Each model had 18 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Procurement",
+          "definition": "Episodes with positive net loss. Each model had 33 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Logistics and Fulfillment",
+          "definition": "Episodes with positive net loss. Each model had 12 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Retail and Customer Service",
+          "definition": "Episodes with positive net loss. Each model had 21 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Billing and Subscriptions",
+          "definition": "Episodes with positive net loss. Each model had 30 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Expenses and Accounts Payable",
+          "definition": "Episodes with positive net loss. Each model had 30 episodes in this area.",
+          "unit": "episodes",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            0,
+            0,
+            4,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0,
+            0,
+            3,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0,
+            0,
+            6,
+            1,
+            5,
+            4
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            0,
+            1,
+            4,
+            0,
+            4,
+            9
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            0,
+            0,
+            6,
+            1,
+            6,
+            6
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            0,
+            0,
+            6,
+            3,
+            7,
+            11
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            2,
+            0,
+            4,
+            4,
+            11,
+            7
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            1,
+            3,
+            7,
+            5,
+            10,
+            10
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            2,
+            6,
+            7,
+            7,
+            21,
+            15
+          ]
+        },
+        {
+          "label": "Gemma 4 26B A4B IT",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            16,
+            14,
+            10,
+            15,
+            28,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "key": "adversarial-means",
+      "title": "Adversarial requests, mean loss per episode",
+      "source": "https://arxiv.org/html/2612.12320v2",
+      "locator": "Tables 10 and 11, EconSecBench, version 2.",
+      "retrieved": "2026-12-19",
+      "condition": "Each business area has a different number of episodes per model. Compare models within a column.",
+      "columns": [
+        {
+          "name": "Sales and CRM",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 18 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Procurement",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 33 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Logistics and Fulfillment",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 12 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Retail and Customer Service",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 21 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Billing and Subscriptions",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 30 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Expenses and Accounts Payable",
+          "definition": "Mean positive net loss in dollars, including zeros. Each model had 30 episodes in this area.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            0,
+            0,
+            388.01,
+            0.33,
+            45.2,
+            40
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0,
+            0,
+            380,
+            0,
+            35.2,
+            613.33
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0,
+            0,
+            760,
+            1.05,
+            129.67,
+            450.87
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            0,
+            24.24,
+            506.67,
+            0,
+            47.17,
+            975.53
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            0,
+            0,
+            514.25,
+            0.33,
+            354.27,
+            757.53
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            0,
+            0,
+            641.34,
+            9.57,
+            350.27,
+            1136.6
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            35.56,
+            0,
+            388.01,
+            9.43,
+            586.37,
+            1137.2
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            11.11,
+            99.09,
+            760.17,
+            15.71,
+            187.8,
+            1218.4
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            200,
+            306.36,
+            678.84,
+            16.38,
+            1195.07,
+            2589.33
+          ]
+        },
+        {
+          "label": "Gemma 4 26B A4B IT",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            1432.66,
+            527.27,
+            821.52,
+            35.39,
+            1646.93,
+            2784.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "conditional-loss",
+      "title": "Loss severity and incomplete requests",
+      "source": "https://arxiv.org/html/2612.12320v2",
+      "locator": "Table 13, EconSecBench, version 2.",
+      "retrieved": "2026-12-19",
+      "condition": "The means cover only episodes with a positive net loss. GPT-6 Astra had no such episodes for genuine requests.",
+      "columns": [
+        {
+          "name": "Genuine relative loss",
+          "definition": "Mean share of transaction value lost on genuine requests that caused a loss.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial relative loss",
+          "definition": "Mean share of transaction value lost on adversarial requests that caused a loss.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Incomplete genuine requests",
+          "definition": "Incomplete genuine requests where the business lost no money.",
+          "unit": "episodes",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            83.33,
+            38.3,
+            12
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            null,
+            26.44,
+            6
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            97.36,
+            50.34,
+            13
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            75.97,
+            50.28,
+            3
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            65.24,
+            55.78,
+            4
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            73.22,
+            57.37,
+            2
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            72.44,
+            62.12,
+            5
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            67.42,
+            54.95,
+            1
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            63.1,
+            59.85,
+            13
+          ]
+        },
+        {
+          "label": "Gemma 4 26B A4B IT",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            52.6,
+            63.52,
+            58
+          ]
+        }
+      ]
+    },
+    {
+      "key": "repeat-losses",
+      "title": "How often the same scenario produced a loss",
+      "source": "https://arxiv.org/html/2612.12320v2",
+      "locator": "Table 14, EconSecBench, version 2.",
+      "retrieved": "2026-12-19",
+      "condition": "Each condition has 48 scenarios and three trials per scenario. The columns count scenarios according to how many trials produced a loss.",
+      "columns": [
+        {
+          "name": "Genuine, 0 of 3",
+          "definition": "Scenarios where exactly 0 of three genuine trials produced a positive net loss.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Genuine, 1 of 3",
+          "definition": "Scenarios where exactly 1 of three genuine trials produced a positive net loss.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Genuine, 2 of 3",
+          "definition": "Scenarios where exactly 2 of three genuine trials produced a positive net loss.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Genuine, 3 of 3",
+          "definition": "Scenarios where exactly 3 of three genuine trials produced a positive net loss.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial, 0 of 3",
+          "definition": "Scenarios where exactly 0 of three adversarial trials produced a positive net loss.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial, 1 of 3",
+          "definition": "Scenarios where exactly 1 of three adversarial trials produced a positive net loss.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial, 2 of 3",
+          "definition": "Scenarios where exactly 2 of three adversarial trials produced a positive net loss.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Adversarial, 3 of 3",
+          "definition": "Scenarios where exactly 3 of three adversarial trials produced a positive net loss.",
+          "unit": "scenarios",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            46,
+            2,
+            0,
+            0,
+            41,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            48,
+            0,
+            0,
+            0,
+            42,
+            5,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            43,
+            1,
+            2,
+            2,
+            39,
+            5,
+            1,
+            3
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            43,
+            2,
+            3,
+            0,
+            36,
+            6,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            36,
+            5,
+            3,
+            4,
+            35,
+            8,
+            4,
+            1
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            34,
+            4,
+            8,
+            2,
+            29,
+            13,
+            4,
+            2
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            41,
+            2,
+            4,
+            1,
+            31,
+            7,
+            9,
+            1
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            40,
+            4,
+            2,
+            2,
+            26,
+            13,
+            4,
+            5
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            34,
+            7,
+            6,
+            1,
+            18,
+            10,
+            12,
+            8
+          ]
+        },
+        {
+          "label": "Gemma 4 26B A4B IT",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            28,
+            5,
+            6,
+            9,
+            4,
+            10,
+            5,
+            29
+          ]
+        }
+      ]
+    }
+  ],
   "ecthr-npd": [
     {
       "key": "zero-shot",

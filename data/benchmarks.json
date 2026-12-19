@@ -97794,7 +97794,7 @@
     "org": "Tazo Labs and Bolna",
     "released": "2026-11",
     "links": {
-      "paper": "https://github.com/tazolabs/DECIDE/blob/main/docs/protocol.md",
+      "paper": "https://arxiv.org/abs/2612.28106",
       "repo": "https://github.com/tazolabs/DECIDE",
       "site": "https://benchmark.tazolabs.com/",
       "dataset": "https://huggingface.co/datasets/tazolabs/DECIDE-samples",
@@ -97810,7 +97810,8 @@
       "https://benchmark.tazolabs.com/leaderboard",
       "https://benchmark.tazolabs.com/data/leaderboard.json",
       "https://benchmark.tazolabs.com/leaderboard-model.js",
-      "https://raw.githubusercontent.com/tazolabs/DECIDE/main/README.md"
+      "https://raw.githubusercontent.com/tazolabs/DECIDE/main/README.md",
+      "https://github.com/tazolabs/DECIDE/blob/main/docs/protocol.md"
     ],
     "added": "2026-11-08"
   },
@@ -113839,21 +113840,25 @@
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Agents handle 48 benign and adversarial business scenarios involving purchases, refunds, and contract changes with monetary stakes. Automated environment evaluation measures task completion and economic loss rates across agent-environment episodes.",
+    "description": "Agents process purchases, refunds and contract changes in 48 simulated business scenarios. The authors test each request with a genuine customer and with one who tries to cause a loss.",
     "org": "Institute for Decentralized AI, Multiscalar Intelligence",
-    "released": "2026-12",
+    "released": "2026-12-08",
     "links": {
-      "paper": "https://arxiv.org/abs/2612.12320"
+      "paper": "https://arxiv.org/abs/2612.12320",
+      "site": "https://multiscalar.ai/research/econsec-bench/"
     },
     "access": "unknown",
-    "note": "Paper evaluates 10 models.",
+    "note": "The authors tested ten models across 2,880 episodes. Each model ran three trials per scenario in each condition. The loss rate counts episodes where the business lost money. A model can avoid a loss and still fail to complete the request.",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2612.12320"
+      "https://arxiv.org/abs/2612.12320",
+      "https://multiscalar.ai/research/econsec-bench/",
+      "https://arxiv.org/html/2612.12320v2"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Adversarial loss rate"
   },
   {
     "id": "ecthr-npd",
