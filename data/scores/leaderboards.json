@@ -202223,6 +202223,42 @@
         }
       }
     },
+    "dexunison": {
+      "url": "https://dexunison.github.io/#results",
+      "feed": "https://dexunison.github.io/app.js?v=20261128-preview-control",
+      "terms": "The authors publish policy results and a task catalog on the public project site.",
+      "headline": "Each policy attempts 100 Isaac Sim tasks with three seeds per task. The success rate counts successful episodes out of 300.",
+      "retrieved": "2026-12-18",
+      "rows": 3,
+      "unmatched": [
+        "Diffusion Policy",
+        "Fast-WAM",
+        "OpenWAM"
+      ],
+      "stats": {
+        "successes": {
+          "name": "Successful episodes",
+          "unit": "count",
+          "better": "higher"
+        },
+        "episodes": {
+          "name": "Evaluation episodes",
+          "unit": "count"
+        },
+        "coverage": {
+          "name": "Task coverage",
+          "unit": "count",
+          "better": "higher",
+          "note": "Tasks solved on at least one seed."
+        },
+        "all": {
+          "name": "All seeds",
+          "unit": "count",
+          "better": "higher",
+          "note": "Tasks solved on all three seeds."
+        }
+      }
+    },
     "dexverse": {
       "url": "https://ycyao216.github.io/DexVerse.site/",
       "feed": "https://ycyao216.github.io/DexVerse.site/",
@@ -462444,6 +462480,49 @@
         }
       }
     },
+    "meander-motion": {
+      "url": "https://raphoo.github.io/MEANDER/#findings",
+      "feed": "https://raphoo.github.io/MEANDER/main.js?v=6",
+      "terms": "The authors publish model accuracies in the public script for their project page.",
+      "headline": "Overall covers 11,998 questions across 11 categories without motion maps. The project page gives seven category scores. The authors flag repeated single-letter answers from Qwen2.5-VL-7B.",
+      "retrieved": "2026-12-18",
+      "rows": 16,
+      "unmatched": [
+        "Qwen3-VL-30B-A3B",
+        "Qwen3-VL-4B",
+        "Qwen3-VL-8B"
+      ],
+      "parts": {
+        "appearance": {
+          "name": "Appearance",
+          "group": "Synthetic video matching"
+        },
+        "camera": {
+          "name": "Camera",
+          "group": "Synthetic video matching"
+        },
+        "egoExo": {
+          "name": "Ego-exo",
+          "group": "Synthetic video matching"
+        },
+        "realCamera": {
+          "name": "Camera",
+          "group": "Real video matching"
+        },
+        "realEgoExo": {
+          "name": "Ego-exo",
+          "group": "Real video matching"
+        },
+        "textCamera": {
+          "name": "Camera",
+          "group": "Video to text"
+        },
+        "textEgo": {
+          "name": "Ego",
+          "group": "Video to text"
+        }
+      }
+    },
     "measeval": {
       "url": "https://competitions.codalab.org/competitions/25770#results",
       "feed": "https://aclanthology.org/2021.semeval-1.38.pdf",
@@ -648445,6 +648524,90 @@
         "events": {
           "name": "Events",
           "unit": "count"
+        }
+      }
+    },
+    "props": {
+      "url": "https://haoxiangzhao12138.github.io/PROPS/#leaderboard",
+      "feed": "https://raw.githubusercontent.com/haoxiangzhao12138/PROPS/main/leaderboard/README.md",
+      "terms": "The authors publish both leaderboard tables in their public repository.",
+      "headline": "The full test covers 2,257 pairs. Both images must preserve the prop and carry out the request. Overall gives equal weight to Recall, Resist and Reuse. Phase A covers 600 of those pairs.",
+      "retrieved": "2026-12-18",
+      "rows": 13,
+      "unmatched": [
+        "BAGEL + PROPS-Train",
+        "Emu3.5",
+        "FireRed-Edit",
+        "HunyuanVideo-I2V",
+        "LLaDA2-Uni",
+        "LTX-2.5 (22B dev + distilled LoRA + 2× upscaler)",
+        "Lumina-DiMOO",
+        "OmniGen2",
+        "Qwen-Image-2.1 + PROPS-Train (LoRA)",
+        "Qwen-Image-Edit + PROPS-Train (LoRA)",
+        "SenseNova-U1.5",
+        "SenseNova-U1.5 + PROPS-Train",
+        "Show-o2",
+        "StoryMem",
+        "VINCIE",
+        "Wan-VACE"
+      ],
+      "parts": {
+        "recall": {
+          "name": "Recall",
+          "group": "Requirement"
+        },
+        "resist": {
+          "name": "Resist",
+          "group": "Requirement"
+        },
+        "reuse": {
+          "name": "Reuse",
+          "group": "Requirement"
+        },
+        "start": {
+          "name": "Start",
+          "group": "Recall"
+        },
+        "mid": {
+          "name": "Mid",
+          "group": "Recall"
+        },
+        "far": {
+          "name": "Far",
+          "group": "Recall"
+        },
+        "stale": {
+          "name": "Stale",
+          "group": "Resist"
+        },
+        "intercut": {
+          "name": "Intercut",
+          "group": "Resist"
+        },
+        "lookalike": {
+          "name": "Lookalike",
+          "group": "Resist"
+        },
+        "own": {
+          "name": "Own",
+          "group": "Reuse"
+        },
+        "replaced": {
+          "name": "Replaced",
+          "group": "Reuse"
+        }
+      },
+      "stats": {
+        "follow": {
+          "name": "Follow",
+          "unit": "%",
+          "note": "Sides that show the correct appearance."
+        },
+        "exec": {
+          "name": "Exec",
+          "unit": "%",
+          "note": "Sides that carry out the request."
         }
       }
     },
