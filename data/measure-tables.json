@@ -1367869,6 +1367869,849 @@
       ]
     }
   ],
+  "tasklets": [
+    {
+      "key": "solved",
+      "title": "Tasks solved by architecture",
+      "source": "https://arxiv.org/html/2611.27607v1#S1.F1",
+      "locator": "Figure 1 and Section 4.2",
+      "retrieved": "2026-12-18",
+      "condition": "The authors train a separate model for each task. An architecture solves a task when test accuracy reaches at least 0.90.",
+      "note": "The figure reports these counts directly. Ties follow the authors’ ordering by mean accuracy.",
+      "columns": [
+        {
+          "name": "Tasks solved",
+          "definition": "Number of the 16 tasks that meet the accuracy threshold.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PaTH Attention",
+          "setting": "Softmax attention",
+          "values": [
+            12
+          ]
+        },
+        {
+          "label": "Transformer",
+          "setting": "Softmax attention",
+          "values": [
+            11
+          ]
+        },
+        {
+          "label": "Gated DeltaProduct",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "DeltaNet",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "Comba",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            8
+          ]
+        },
+        {
+          "label": "Gated DeltaNet",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            8
+          ]
+        },
+        {
+          "label": "Samba",
+          "setting": "Hybrid",
+          "values": [
+            8
+          ]
+        },
+        {
+          "label": "RetNet",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            7
+          ]
+        },
+        {
+          "label": "LSTM",
+          "setting": "Nonlinear RNNs",
+          "values": [
+            7
+          ]
+        },
+        {
+          "label": "Mamba",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            7
+          ]
+        },
+        {
+          "label": "KDA",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "GRU",
+          "setting": "Nonlinear RNNs",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "FoX",
+          "setting": "Softmax attention",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "MLA",
+          "setting": "Softmax attention",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "Rodimus+",
+          "setting": "Hybrid",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "GLA",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "MesaNet",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "Mamba2",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "MoM",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "RWKV6",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "HGRN2",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "ABC",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            4
+          ]
+        },
+        {
+          "label": "HGRN",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            4
+          ]
+        },
+        {
+          "label": "LightNet",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-accuracy",
+      "title": "Held-out accuracy on each task",
+      "source": "https://arxiv.org/html/2611.27607v1#S4.F2",
+      "locator": "Figure 2 and Section 4.2",
+      "retrieved": "2026-12-18",
+      "condition": "For each architecture and task, the authors select the lowest validation loss among three learning rates. They evaluate 3,000 held-out samples per task.",
+      "note": "One forward pass predicts each sample. The figure rounds the displayed fractions.",
+      "columns": [
+        {
+          "name": "Multi recall",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fuzzy recall",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Noisy recall",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full copy",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reverse copy",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Selective copy",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Memorization",
+          "definition": "Fraction of unmasked tokens predicted correctly.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Counting",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sorting",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Single stack ops",
+          "definition": "Fraction of unmasked tokens predicted correctly.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Multi stack ops",
+          "definition": "Fraction of unmasked tokens predicted correctly.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flip-flop",
+          "definition": "Fraction of unmasked tokens predicted correctly.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dyck language",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "aⁿbⁿcⁿ language",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Modular addition",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Permutation comp.",
+          "definition": "Fraction of samples with every unmasked token correct.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PaTH Attention",
+          "setting": "Softmax attention",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.77,
+            0.32,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Transformer",
+          "setting": "Softmax attention",
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            0.99,
+            0.99,
+            1,
+            0.77,
+            0.02,
+            1,
+            0.88,
+            1,
+            1,
+            1,
+            0.01,
+            0
+          ]
+        },
+        {
+          "label": "FoX",
+          "setting": "Softmax attention",
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.67,
+            0,
+            0.99,
+            0.99,
+            1,
+            0.52,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "MLA",
+          "setting": "Softmax attention",
+          "values": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0.58,
+            1,
+            0.41,
+            0,
+            0.91,
+            0.22,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Comba",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            0.85,
+            0.74,
+            0.98,
+            0.99,
+            0.88,
+            0.99,
+            1,
+            0.69,
+            0.36,
+            1,
+            1,
+            1,
+            0.26,
+            1,
+            0.03,
+            0
+          ]
+        },
+        {
+          "label": "Gated DeltaProduct",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            0.74,
+            0,
+            1,
+            0.78,
+            0.99,
+            0.98,
+            1,
+            0.53,
+            0.45,
+            1,
+            1,
+            1,
+            0.95,
+            1,
+            0.05,
+            0
+          ]
+        },
+        {
+          "label": "DeltaNet",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            0.97,
+            0.96,
+            0.36,
+            0.94,
+            0.73,
+            0.85,
+            1,
+            0.42,
+            0.08,
+            1,
+            1,
+            1,
+            0.98,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gated DeltaNet",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            0.8,
+            0.55,
+            0.98,
+            0,
+            0.67,
+            0.95,
+            1,
+            0.51,
+            0.09,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.01,
+            0
+          ]
+        },
+        {
+          "label": "KDA",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            0.76,
+            0,
+            0,
+            0.89,
+            0.54,
+            0.13,
+            1,
+            0.77,
+            0.07,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "MoM",
+          "setting": "Delta-rule linear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.48,
+            0.12,
+            0.99,
+            0.99,
+            1,
+            0.51,
+            1,
+            0.01,
+            0
+          ]
+        },
+        {
+          "label": "RetNet",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0.16,
+            0,
+            0.47,
+            0.99,
+            0,
+            0.42,
+            1,
+            0.55,
+            0.27,
+            1,
+            0.97,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Mamba",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0.95,
+            0.01,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.42,
+            0.03,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "MesaNet",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0.87,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.24,
+            0.25,
+            1,
+            1,
+            1,
+            0.52,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Mamba2",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0.39,
+            0,
+            1,
+            0.52,
+            0.42,
+            1,
+            1,
+            1,
+            0.51,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLA",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.55,
+            0.02,
+            1,
+            0.98,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "RWKV6",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.48,
+            0.03,
+            1,
+            1,
+            1,
+            0.51,
+            1,
+            0.04,
+            0
+          ]
+        },
+        {
+          "label": "ABC",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.35,
+            0,
+            0.88,
+            0.78,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "HGRN2",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.26,
+            0.01,
+            0.99,
+            0.99,
+            1,
+            0.51,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "HGRN",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.23,
+            0,
+            0.99,
+            0.61,
+            1,
+            0.51,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "LightNet",
+          "setting": "Diagonal linear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.55,
+            0.37,
+            0.07,
+            0.78,
+            0.22,
+            0.99,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "LSTM",
+          "setting": "Nonlinear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.24,
+            0,
+            1,
+            0.27,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "GRU",
+          "setting": "Nonlinear RNNs",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0.2,
+            0,
+            1,
+            0.51,
+            1,
+            1,
+            1,
+            1,
+            0.77
+          ]
+        },
+        {
+          "label": "Samba",
+          "setting": "Hybrid",
+          "values": [
+            0.62,
+            0,
+            0.78,
+            1,
+            0,
+            1,
+            1,
+            0.48,
+            0.01,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Rodimus+",
+          "setting": "Hybrid",
+          "values": [
+            0,
+            0,
+            0,
+            0.05,
+            0,
+            0,
+            1,
+            0.69,
+            0.04,
+            0.98,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
   "tatoeba-translation-challenge": [
     {
       "key": "baseline",
@@ -1605782,6 +1606625,1127 @@
             71.33,
             33.62,
             33.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "partitions",
+      "title": "Videos, queries and positive query–state pairs",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx2.p5.1",
+      "locator": "Table S1 and the paragraph that follows it",
+      "retrieved": "2026-12-18",
+      "condition": "Each video belongs to one split. A query can count once in each state, even if several objects qualify in that state.",
+      "note": "The test has 667 Ready, 296 Actionable and 188 Infeasible pairs. The authors score all 1,151 pairs across 1,040 queries.",
+      "columns": [
+        {
+          "name": "Videos",
+          "definition": "Number of video tasks.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Queries",
+          "definition": "Number of original queries.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ready",
+          "definition": "Queries with at least one qualifying Ready object.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actionable",
+          "definition": "Queries with at least one qualifying Actionable object.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Infeasible",
+          "definition": "Queries with at least one qualifying Infeasible object.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Train",
+          "values": [
+            416,
+            1958,
+            1285,
+            555,
+            336
+          ]
+        },
+        {
+          "label": "Validation",
+          "values": [
+            208,
+            918,
+            615,
+            261,
+            147
+          ]
+        },
+        {
+          "label": "Test",
+          "values": [
+            208,
+            1040,
+            667,
+            296,
+            188
+          ]
+        },
+        {
+          "label": "Total",
+          "values": [
+            832,
+            3916,
+            2567,
+            1112,
+            671
+          ]
+        }
+      ]
+    },
+    {
+      "key": "video-sources",
+      "title": "Source videos and duration",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx2.p6.2",
+      "locator": "Supplement, benchmark composition after Table S1",
+      "retrieved": "2026-12-18",
+      "condition": "The authors describe the processed videos across all three splits.",
+      "columns": [
+        {
+          "name": "EPIC-KITCHENS",
+          "definition": "Videos from EPIC-KITCHENS.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ego4D",
+          "definition": "Videos from Ego4D.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "HD-EPIC",
+          "definition": "Videos from HD-EPIC.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Total duration",
+          "definition": "Combined duration across videos.",
+          "unit": "hours",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Minimum length",
+          "definition": "Shortest video.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median length",
+          "definition": "Median video length.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "IntentVideo",
+          "values": [
+            351,
+            444,
+            37,
+            99.65,
+            6.33,
+            338.75
+          ]
+        }
+      ]
+    },
+    {
+      "key": "object-states",
+      "title": "Object states across the dataset",
+      "source": "https://arxiv.org/html/2612.05391v1#S3.SS3.p1.1",
+      "locator": "Section 3.3, benchmark composition and state distribution",
+      "retrieved": "2026-12-18",
+      "condition": "The authors group objects by query and state. A query can have several objects in one state.",
+      "note": "The 5,281 groups count objects separately. Test scoring counts each positive query and state once.",
+      "columns": [
+        {
+          "name": "Groups",
+          "definition": "Query-specific object and state groups.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ready",
+          "definition": "Share of all groups in the Ready state.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actionable",
+          "definition": "Share of all groups in the Actionable state.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Infeasible",
+          "definition": "Share of all groups in the Infeasible state.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Unavailable immediately",
+          "definition": "Share of groups that require preparation or cannot serve the intention.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Infeasible groups",
+          "definition": "Groups with infeasible objects.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hard-occupied groups",
+          "definition": "Infeasible groups in which someone else occupies the object.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hard-occupied share",
+          "definition": "Share of Infeasible groups that count as hard-occupied.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Kitchen or workshop",
+          "definition": "Share of videos in Kitchen and Factory & Workshop.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All splits",
+          "values": [
+            5281,
+            61.5,
+            23.71,
+            14.79,
+            38.5,
+            781,
+            668,
+            85.5,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "key": "state-subtypes",
+      "title": "Preparation and constraints",
+      "source": "https://arxiv.org/html/2612.05391v1#S3.F3",
+      "locator": "Figure 3, right panel",
+      "retrieved": "2026-12-18",
+      "condition": "Each share uses all 5,281 object–state groups as its denominator. The authors classify the first three subtypes as Actionable and the last two as Infeasible.",
+      "columns": [
+        {
+          "name": "1 hop",
+          "definition": "Share of all groups in the “1 hop” subtype.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "2 hops",
+          "definition": "Share of all groups in the “2 hops” subtype.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "single-multi hops",
+          "definition": "Share of all groups in the “single-multi hops” subtype.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "hard-occupied",
+          "definition": "Share of all groups in the “hard-occupied” subtype.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "irreversible",
+          "definition": "Share of all groups in the “irreversible” subtype.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All splits",
+          "values": [
+            20.79,
+            2.33,
+            0.59,
+            12.65,
+            2.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evidence-coverage",
+      "title": "Available evidence in the sampled frames",
+      "source": "https://arxiv.org/html/2612.05391v1#S3.SS3.p3.1",
+      "locator": "Section 3.3, Figure 4, Section 5.4 and the supplement before Figure S9",
+      "retrieved": "2026-12-18",
+      "condition": "The authors supply up to 32 frames over the 135 seconds ending at the query. The denominator includes every positive test pair.",
+      "note": "The authors score the 34 pairs without supplied evidence as zero. These coverage figures describe the input, independently of model choices.",
+      "columns": [
+        {
+          "name": "Query frame",
+          "definition": "Pairs with valid evidence in the query frame.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "History required",
+          "definition": "Additional pairs with valid evidence in earlier frames only.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "No evidence",
+          "definition": "Pairs without valid evidence in any supplied frame.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reachable",
+          "definition": "Pairs with at least one valid supplied frame.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Query coverage",
+          "definition": "Share with valid evidence in the query frame.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full coverage",
+          "definition": "Share with evidence in the full window.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Uniform sampling",
+          "values": [
+            659,
+            458,
+            34,
+            1117,
+            57.25,
+            97.05
+          ]
+        }
+      ]
+    },
+    {
+      "key": "frame-references",
+      "title": "Frame selection references",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx6.p2.2",
+      "locator": "Supplement, paragraph before Figure S9",
+      "retrieved": "2026-12-18",
+      "condition": "FrameHit checks whether a selected frame contains at least one valid box for the requested state.",
+      "note": "Uniform selection gives every supplied frame in each actual frame list the same probability.",
+      "columns": [
+        {
+          "name": "FrameHit",
+          "definition": "Share of the 1,151 positive test pairs with a valid selected frame.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Query frame",
+          "values": [
+            57.25
+          ]
+        },
+        {
+          "label": "Uniform selection",
+          "setting": "Analytic expectation",
+          "values": [
+            39.65
+          ]
+        }
+      ]
+    },
+    {
+      "key": "frame-subsets",
+      "title": "Frame selection by evidence availability",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx6.p4.1",
+      "locator": "Figure S9, right panel, its following paragraph and Section 5.4",
+      "retrieved": "2026-12-18",
+      "condition": "The two subsets contain 659 pairs with valid query frames and 458 that require earlier frames.",
+      "note": "The paper reports the history percentages at higher precision in the text. It gives no exact count for GRPO.",
+      "columns": [
+        {
+          "name": "Query frame valid",
+          "definition": "FrameHit on pairs with valid evidence at the query time.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "History required",
+          "definition": "FrameHit on pairs that require evidence from earlier frames.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "History hits",
+          "definition": "Valid selections among the 458 pairs that require history.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SFT with insertion",
+          "values": [
+            80.1,
+            59.83,
+            274
+          ]
+        },
+        {
+          "label": "GRPO",
+          "values": [
+            79.1,
+            57.42,
+            null
+          ]
+        },
+        {
+          "label": "ReFiD-GRPO",
+          "values": [
+            82.9,
+            62.23,
+            285
+          ]
+        }
+      ]
+    },
+    {
+      "key": "missed-evidence",
+      "title": "Valid selections and missed evidence",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx6.p5.1",
+      "locator": "Supplement after Figure S9 and Section 5.4",
+      "retrieved": "2026-12-18",
+      "condition": "The authors check each predicted frame against valid boxes for all 1,151 positive test pairs.",
+      "columns": [
+        {
+          "name": "Valid selections",
+          "definition": "Pairs with a valid selected frame.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Unresolved",
+          "definition": "Pairs without a valid selection.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Missed evidence",
+          "definition": "Unresolved pairs with valid evidence elsewhere in the supplied frames.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "No evidence",
+          "definition": "Pairs without valid evidence anywhere in the sampled input.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReFiD-GRPO",
+          "values": [
+            831,
+            320,
+            286,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evidence-age-counts",
+      "title": "Positive pairs by age of evidence",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx6.p7.1",
+      "locator": "Figure S10, both panels",
+      "retrieved": "2026-12-18",
+      "condition": "Age measures seconds from the most recent supplied frame with valid evidence to the query. Both models use the same 1,117 pairs.",
+      "note": "The 34 pairs without evidence have no age. The figure gives only counts for groups smaller than ten.",
+      "columns": [
+        {
+          "name": "0 s",
+          "definition": "Positive pairs in this age interval.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "(0, 5) s",
+          "definition": "Positive pairs in this age interval.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "[5, 15) s",
+          "definition": "Positive pairs in this age interval.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "[15, 30) s",
+          "definition": "Positive pairs in this age interval.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "[30, 60) s",
+          "definition": "Positive pairs in this age interval.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "[60, 135] s",
+          "definition": "Positive pairs in this age interval.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Ready",
+          "values": [
+            340,
+            115,
+            79,
+            33,
+            43,
+            34
+          ]
+        },
+        {
+          "label": "Actionable",
+          "values": [
+            182,
+            42,
+            25,
+            18,
+            9,
+            11
+          ]
+        },
+        {
+          "label": "Infeasible",
+          "values": [
+            137,
+            19,
+            13,
+            6,
+            8,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evidence-age-miou",
+      "title": "Grounding accuracy by age of evidence",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx6.p7.1",
+      "locator": "Figure S10, both panels",
+      "retrieved": "2026-12-18",
+      "condition": "Age measures seconds from the most recent supplied frame with valid evidence to the query. Both models use the same 1,117 pairs.",
+      "note": "The 34 pairs without evidence have no age. The figure gives only counts for groups smaller than ten.",
+      "columns": [
+        {
+          "name": "0 s",
+          "definition": "Mean intersection over union for this age interval.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "(0, 5) s",
+          "definition": "Mean intersection over union for this age interval.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "[5, 15) s",
+          "definition": "Mean intersection over union for this age interval.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "[15, 30) s",
+          "definition": "Mean intersection over union for this age interval.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "[30, 60) s",
+          "definition": "Mean intersection over union for this age interval.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "[60, 135] s",
+          "definition": "Mean intersection over union for this age interval.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SFT with insertion",
+          "setting": "Ready",
+          "values": [
+            42.6,
+            36.9,
+            31.3,
+            26.1,
+            24.5,
+            32.2
+          ]
+        },
+        {
+          "label": "SFT with insertion",
+          "setting": "Actionable",
+          "values": [
+            39.2,
+            37.2,
+            16.6,
+            21.5,
+            null,
+            11.4
+          ]
+        },
+        {
+          "label": "SFT with insertion",
+          "setting": "Infeasible",
+          "values": [
+            38.4,
+            44.3,
+            29.3,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "ReFiD-GRPO",
+          "setting": "Ready",
+          "values": [
+            43.7,
+            37.3,
+            31.3,
+            28,
+            23.8,
+            32.2
+          ]
+        },
+        {
+          "label": "ReFiD-GRPO",
+          "setting": "Actionable",
+          "values": [
+            43.5,
+            36,
+            16,
+            21.5,
+            null,
+            11.4
+          ]
+        },
+        {
+          "label": "ReFiD-GRPO",
+          "setting": "Infeasible",
+          "values": [
+            36.5,
+            47.4,
+            29.3,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-intervals",
+      "title": "Paired changes in macro mIoU",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx5.p7.1",
+      "locator": "Figure S8 and its caption",
+      "retrieved": "2026-12-18",
+      "condition": "The authors resample 208 test videos with replacement 10,000 times. Both systems use each draw and keep all pairs from each sampled video.",
+      "note": "The intervals describe video sampling at fixed checkpoints. They exclude variation across training runs.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Difference in macro mean intersection over union, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower 95%",
+          "definition": "Lower endpoint of the 95% percentile interval.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95%",
+          "definition": "Upper endpoint of the 95% percentile interval.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SFT with insertion",
+          "setting": "Compared with Base SFT",
+          "values": [
+            3.21,
+            0.85,
+            5.57
+          ]
+        },
+        {
+          "label": "SayCan+",
+          "setting": "Compared with Base SFT",
+          "values": [
+            3.95,
+            1.77,
+            6.21
+          ]
+        },
+        {
+          "label": "ReFiD",
+          "setting": "Compared with SFT with insertion",
+          "values": [
+            0.74,
+            -0.43,
+            1.93
+          ]
+        },
+        {
+          "label": "ReFiD",
+          "setting": "Compared with GRPO",
+          "values": [
+            1.21,
+            -0.12,
+            2.51
+          ]
+        },
+        {
+          "label": "ReFiD",
+          "setting": "Compared with Reg-GRPO",
+          "values": [
+            0.91,
+            -0.16,
+            2.03
+          ]
+        },
+        {
+          "label": "ReFiD",
+          "setting": "Compared with GRPO + GT-NLL",
+          "values": [
+            0.75,
+            -0.35,
+            1.8
+          ]
+        },
+        {
+          "label": "ReFiD",
+          "setting": "Compared with repair without deletion",
+          "values": [
+            1.17,
+            0.09,
+            2.24
+          ]
+        }
+      ]
+    },
+    {
+      "key": "state-changes",
+      "title": "Reported changes by state",
+      "source": "https://arxiv.org/html/2612.05391v1#S5.SS3.SSS1.p1.1",
+      "locator": "Sections 5.2 and 5.3 and Figure S11, right panel",
+      "retrieved": "2026-12-18",
+      "condition": "Each row compares the named system with the baseline in that row. The authors use unrounded scores to calculate changes.",
+      "note": "Blank cells indicate that the paper gives no explicit change for that state and comparison.",
+      "columns": [
+        {
+          "name": "Ready",
+          "definition": "Change in Ready mean intersection over union, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actionable",
+          "definition": "Change in Actionable mean intersection over union, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Infeasible",
+          "definition": "Change in Infeasible mean intersection over union, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SFT with insertion",
+          "setting": "Compared with Base SFT",
+          "values": [
+            2.01,
+            4.47,
+            3.14
+          ]
+        },
+        {
+          "label": "SayCan+",
+          "setting": "Compared with Base SFT",
+          "values": [
+            null,
+            6.92,
+            null
+          ]
+        },
+        {
+          "label": "ReFiD-GRPO",
+          "setting": "Compared with SFT with insertion",
+          "values": [
+            0.73,
+            2.45,
+            -0.96
+          ]
+        }
+      ]
+    },
+    {
+      "key": "spatial-validity",
+      "title": "Effect of valid spatial responses",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx4.p5.2",
+      "locator": "Supplement, fixed-frame spatial analysis",
+      "retrieved": "2026-12-18",
+      "condition": "The authors keep Base SFT frame choices and replace only the spatial checkpoint.",
+      "note": "This contribution forms part of the 2.36 percentage point gain in Table 4.",
+      "columns": [
+        {
+          "name": "Invalid to valid",
+          "definition": "Contribution to the macro mIoU gain from responses that became valid, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Augmented spatial checkpoint",
+          "setting": "Base SFT frames",
+          "values": [
+            2.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "verification-changes",
+      "title": "Change after state verification",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx4.SSx1.p11.1",
+      "locator": "Supplement, results following Table S3",
+      "retrieved": "2026-12-18",
+      "condition": "Each row compares a training pipeline with Base SFT. The verifier helps prepare training data and does not perform the test.",
+      "note": "The accepted data differ in size and content across verification methods.",
+      "columns": [
+        {
+          "name": "Macro mIoU change",
+          "definition": "Change in macro mean intersection over union, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SFT with insertion",
+          "setting": "Human verification",
+          "values": [
+            3.21
+          ]
+        },
+        {
+          "label": "SFT with insertion",
+          "setting": "Gemini-4-Argon verification",
+          "values": [
+            0.62
+          ]
+        },
+        {
+          "label": "SFT with insertion",
+          "setting": "Claude Opus 5.5 verification",
+          "values": [
+            1.46
+          ]
+        },
+        {
+          "label": "SFT with insertion",
+          "setting": "Kimi-K3 verification",
+          "values": [
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "separate-change",
+      "title": "Separate and joint prediction",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx3.SSx3.p4.1",
+      "locator": "Supplement, comparison following Table S2",
+      "retrieved": "2026-12-18",
+      "condition": "Separate prediction asks for one target state at a time. Joint prediction requests the three states together.",
+      "note": "The paper gives an explicit gain for this model. The separate and joint tables show absolute results for the other models.",
+      "columns": [
+        {
+          "name": "Macro mIoU change",
+          "definition": "Separate minus joint macro mean intersection over union, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6-Sol",
+          "values": [
+            8.83
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hit-changes",
+      "title": "Changes in selected frames",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx6.SSx1.p4.2",
+      "locator": "Supplement, text following Figure S11",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare ReFiD-GRPO with SFT with insertion on the same 1,151 positive pairs.",
+      "columns": [
+        {
+          "name": "New hits",
+          "definition": "Pairs where only ReFiD selects a valid frame.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lost hits",
+          "definition": "Pairs where only SFT with insertion selects a valid frame.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReFiD-GRPO",
+          "values": [
+            40,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "new-frame-hits",
+      "title": "Grounding after recovering valid frames",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx6.SSx1.p4.2",
+      "locator": "Supplement, text following Figure S11",
+      "retrieved": "2026-12-18",
+      "condition": "Each subset contains pairs where ReFiD-GRPO selects a valid frame and SFT with insertion does not.",
+      "columns": [
+        {
+          "name": "New hits",
+          "definition": "Number of newly recovered valid frame selections.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean IoU",
+          "definition": "Mean intersection over union on newly recovered pairs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReFiD-GRPO",
+          "setting": "Actionable",
+          "values": [
+            9,
+            61.66
+          ]
+        },
+        {
+          "label": "ReFiD-GRPO",
+          "setting": "Infeasible",
+          "values": [
+            8,
+            28.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "infeasible-change",
+      "title": "Contributions to the Infeasible score",
+      "source": "https://arxiv.org/html/2612.05391v1#Sx6.SSx1.p5.2",
+      "locator": "Supplement, second results paragraph after Figure S11",
+      "retrieved": "2026-12-18",
+      "condition": "The authors compare ReFiD-GRPO with SFT with insertion on 188 Infeasible pairs.",
+      "note": "The authors compute differences before rounding. Figure S11 reports a net change of −0.96 percentage points.",
+      "columns": [
+        {
+          "name": "SFT hits",
+          "definition": "Valid selections by SFT with insertion.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ReFiD hits",
+          "definition": "Valid selections by ReFiD-GRPO.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lost hits",
+          "definition": "Pairs where only SFT with insertion selects a valid frame.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "New hit contribution",
+          "definition": "Contribution of new hits to state mIoU, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lost hit contribution",
+          "definition": "Contribution of lost hits to state mIoU, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Shared hit contribution",
+          "definition": "Contribution of pairs with two valid selections to state mIoU, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReFiD-GRPO",
+          "values": [
+            137,
+            141,
+            4,
+            1.2,
+            -0.94,
+            -1.23
           ]
         }
       ]
