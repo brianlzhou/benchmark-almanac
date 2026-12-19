@@ -579079,6 +579079,43 @@
       "note": "Each row includes the model release month."
     }
   ],
+  "full-duplex-bench-1-5": [
+    {
+      "key": "gemini-live-four-task-average",
+      "title": "Google’s Full-Duplex-Bench v1.5 comparison",
+      "source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf#page=6",
+      "locator": "Gemini Live Duplex 1 evaluation, page 4 for the definition and page 6 for the chart.",
+      "retrieved": "2026-12-19",
+      "condition": "Google reports a four-task average for user interruption, backchannel, background speech and talking to others.",
+      "note": "The paper leaderboard calculates its own mean from four response rates. Google does not print the four underlying rates.",
+      "columns": [
+        {
+          "name": "Four-task average",
+          "definition": "Google’s published average across four interaction scenarios.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Live Duplex 1",
+          "model": "gemini-live-duplex-1",
+          "setting": "Medium",
+          "values": [
+            88.4
+          ]
+        },
+        {
+          "label": "GPT-Live-1",
+          "model": "gpt-live-1",
+          "values": [
+            80.1
+          ]
+        }
+      ]
+    }
+  ],
   "fullfront": [
     {
       "key": "webpage-design",
@@ -1394697,6 +1394734,98 @@
       ]
     }
   ],
+  "tau-voice": [
+    {
+      "key": "gemini-live-launch-overall",
+      "title": "Sierra Tau Voice 3.0 at the Gemini Live launch",
+      "source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf#page=4",
+      "locator": "Gemini Live 1 evaluation, page 4, upper chart. Gemini Live Duplex 1 repeats the chart on page 6.",
+      "retrieved": "2026-12-19",
+      "condition": "Google reports the overall pass rate for one attempt. Each setting gives the thinking effort that Google lists.",
+      "note": "These are Google’s December comparison figures. Other releases and Sierra’s own results may differ.",
+      "columns": [
+        {
+          "name": "Overall Pass@1",
+          "definition": "Percentage of tasks completed in one attempt.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Live 1",
+          "model": "gemini-live-1",
+          "setting": "High",
+          "values": [
+            88.0
+          ]
+        },
+        {
+          "label": "Ava Zero",
+          "setting": "Max",
+          "values": [
+            87.3
+          ]
+        },
+        {
+          "label": "Phonic 1.1",
+          "model": "phonic-1-1",
+          "setting": "High",
+          "values": [
+            87.3
+          ]
+        },
+        {
+          "label": "Phonic 1",
+          "model": "phonic-1",
+          "setting": "High",
+          "values": [
+            83.2
+          ]
+        },
+        {
+          "label": "Gemini Live Duplex 1",
+          "model": "gemini-live-duplex-1",
+          "setting": "Medium",
+          "values": [
+            82.0
+          ]
+        },
+        {
+          "label": "GPT-Live-1",
+          "model": "gpt-live-1",
+          "setting": "Medium",
+          "values": [
+            79.9
+          ]
+        },
+        {
+          "label": "Gemini 4 Live",
+          "model": "gemini-4-live",
+          "setting": "High",
+          "values": [
+            79.2
+          ]
+        },
+        {
+          "label": "Grok Voice 2.0 Think Fast",
+          "setting": "High",
+          "values": [
+            71.4
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Live Extended Thinking",
+          "model": "gemini-3-8-live-extended-thinking",
+          "setting": "High",
+          "values": [
+            68.5
+          ]
+        }
+      ]
+    }
+  ],
   "tau2-bench": [
     {
       "key": "anthropic-optimization-cost",
@@ -1739610,6 +1739739,104 @@
       "note": "The authors skipped iterative PG-Coevolve. Two independent extrapolative runs with RLHF failed on PG-Coevolve. Both cases have empty cells."
     }
   ],
+  "rw-voice-eq": [
+    {
+      "key": "gemini-live-speech-mean",
+      "title": "Speech-to-speech ratings across five categories",
+      "source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf#page=4",
+      "locator": "Gemini Live 1 evaluation, page 2 for the scale and page 4 for the lower chart. The Duplex report repeats it on page 7.",
+      "retrieved": "2026-12-19",
+      "condition": "Google reports a mean human rating across five categories of speech-to-speech conversation. Hume adjusts the 1 to 5 scale using anchors.",
+      "note": "The main leaderboard measures text-to-speech quality on a different scale.",
+      "columns": [
+        {
+          "name": "Overall mean",
+          "definition": "Mean human rating across five conversational categories.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Live Duplex 1",
+          "model": "gemini-live-duplex-1",
+          "setting": "Medium",
+          "values": [
+            4.09
+          ]
+        },
+        {
+          "label": "Gemini Live 1",
+          "model": "gemini-live-1",
+          "setting": "High",
+          "values": [
+            4.01
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Live",
+          "model": "gemini-3-1-flash-live",
+          "values": [
+            3.93
+          ]
+        },
+        {
+          "label": "GPT-Live-1",
+          "model": "gpt-live-1",
+          "values": [
+            3.93
+          ]
+        },
+        {
+          "label": "GPT-Realtime-2",
+          "model": "gpt-realtime-2",
+          "values": [
+            3.52
+          ]
+        },
+        {
+          "label": "Grok Voice 2.0",
+          "model": "grok-voice-2",
+          "values": [
+            3.52
+          ]
+        },
+        {
+          "label": "Grok Voice 3.0",
+          "model": "grok-voice-3",
+          "values": [
+            3.49
+          ]
+        },
+        {
+          "label": "GPT-Realtime-2.1",
+          "model": "gpt-realtime-2-1",
+          "values": [
+            3.47
+          ]
+        },
+        {
+          "label": "Deepgram Cascade-2",
+          "values": [
+            3.46
+          ]
+        },
+        {
+          "label": "GPT-Realtime-Mini",
+          "values": [
+            3.44
+          ]
+        },
+        {
+          "label": "Inworld Cascade-3",
+          "values": [
+            3.06
+          ]
+        }
+      ]
+    }
+  ],
   "rwku": [
     {
       "key": "llama3",
@@ -1812294,6 +1812521,99 @@
             78.7,
             81.4,
             null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gemini-live-launch-index",
+      "title": "LiveAV-Bench at the Gemini Live launch",
+      "source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf#page=5",
+      "locator": "Gemini Live 1 evaluation, page 5. Gemini Live Duplex 1 repeats the chart on page 7.",
+      "retrieved": "2026-12-19",
+      "condition": "Google evaluates the three Gemini systems at medium thinking effort. The launch chart includes Gemini 4 Live in addition to the four paper entries.",
+      "note": "Google prints the index directly. The chart gives no interval for Gemini 4 Live.",
+      "columns": [
+        {
+          "name": "LiveAV Index",
+          "definition": "Overall index as printed in the launch chart.",
+          "unit": "index",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Natural",
+          "definition": "Conversational turn-taking score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Smart",
+          "definition": "Visual answers and proactive responses.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Fast",
+          "definition": "Response latency score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Live Duplex 1",
+          "model": "gemini-live-duplex-1",
+          "setting": "Medium",
+          "values": [
+            72.8,
+            75.2,
+            62.3,
+            93.2
+          ]
+        },
+        {
+          "label": "Gemini Live 1",
+          "model": "gemini-live-1",
+          "setting": "Medium",
+          "values": [
+            66.6,
+            60.2,
+            63.7,
+            88.7
+          ]
+        },
+        {
+          "label": "Gemini 4 Live",
+          "model": "gemini-4-live",
+          "setting": "Medium",
+          "values": [
+            62.3,
+            56.8,
+            60.9,
+            78.3
+          ]
+        },
+        {
+          "label": "Qwen3.8-Omni",
+          "values": [
+            47.6,
+            44.9,
+            45.4,
+            58.4
+          ]
+        },
+        {
+          "label": "GPT-Realtime-2.1",
+          "model": "gpt-realtime-2-1",
+          "values": [
+            47.1,
+            48.7,
+            51.0,
+            37.6
           ]
         }
       ]
