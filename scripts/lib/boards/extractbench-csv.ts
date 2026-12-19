@@ -1,5 +1,6 @@
 // Both ExtractBench feeds currently use plain CSV. Reject a changed dialect before
 // parseCsv can collapse duplicate headers, pad short records or drop extra cells.
+import { createHash } from 'node:crypto';
 import type { BoardStat, LeaderboardRow } from '../../leaderboards/types.ts';
 import history from './extractbench-pro-history.json' with { type: 'json' };
 
@@ -191,7 +192,20 @@ for (const ch of challenges) {
 export function reviewedProRows(body: string, parse: Parser): LeaderboardRow[] {
   const rows = proRows(body, parse);
   check(history.rows.length === 19, 'incomplete Pro history');
+  // On December 18 the publisher withdrew Pi for failing the isolation requirement.
+  // https://github.com/run-llama/ExtractBench/pull/265
+  // Accept only the reviewed post-withdrawal snapshot. The earlier timed results
+  // remain in the separate dated table, including the original CodeBuddy run.
+  const revised = createHash('sha256').update(body).digest('hex') ===
+    '652fe071bb07d504160dd591a63a6bfbb18c938a8b0dedd6c9ef8c6b950f0d54';
+  if (revised) {
+    check(!rows.some(r => r.harness === 'pi_extract_hy4_vision_evidence') &&
+      rows.some(r => r.model === 'PageIndex Page Extract 2 Pro' && r.harness === 'pageindex_page_extract_2_pro' &&
+        r.setting === undefined && r.score === 74), 'withdrawn Pi or missing PageIndex Pro');
+  }
   for (const prior of history.rows) {
+    if (revised && prior.model === 'Pi (Tencent Hy4)' && prior.harness === 'pi_extract_hy4_vision_evidence' &&
+        prior.setting === 'high') continue;
     const row = rows.find(r => r.model === prior.model && r.harness === prior.harness && r.setting === prior.setting);
     check(row, 'missing reviewed Pro system ' + prior.provider);
     for (const k of Object.keys(prior.metrics)) {
