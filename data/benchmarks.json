@@ -722,6 +722,36 @@
     "added": "2026-12-18"
   },
   {
+    "id": "autopatchbench-lite",
+    "name": "AutoPatchBench-Lite",
+    "category": "cyber",
+    "subcategory": "cyber-secure-code",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models get a fuzzer-found crash in C or C++ code and write a patch that fixes the vulnerability. Scores report the share of tasks whose patch passes the benchmark tests.",
+    "org": "Kaggle, Meta",
+    "released": "2026-12",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/kaggle/autopatchbench-lite",
+      "repo": "https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks/benchmark/autopatch",
+      "dataset": "https://www.kaggle.com/datasets/kaggle/autopatchbench-lite",
+      "leaderboard": "https://www.kaggle.com/benchmarks/kaggle/autopatchbench-lite"
+    },
+    "access": "public",
+    "note": "Kaggle's Harbor port of Meta's AutoPatchBench-Lite covers 100 C and C++ vulnerabilities from the ARVO dataset. Meta's own Lite file lists 120 test cases that one code change can fix. The Kaggle board reports Tests Pass Rate, Fuzzing Pass Rate and Patch Valid Rate for 14 configurations of 11 models.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Tests Pass Rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/kaggle/autopatchbench-lite",
+      "https://www.kaggle.com/api/v1/benchmarks/kaggle/autopatchbench-lite/leaderboard",
+      "https://raw.githubusercontent.com/meta-llama/PurpleLlama/main/CybersecurityBenchmarks/README.md"
+    ],
+    "added": "2026-12-19"
+  },
+  {
     "id": "banyan-qa-benchmark",
     "name": "Banyan QA Benchmark",
     "category": "tool-use",
@@ -843,6 +873,39 @@
       "https://github.com/latchbio/stibacterialbench"
     ],
     "added": "2026-12-18"
+  },
+  {
+    "id": "biosecbench-sti-viral",
+    "name": "BioSecBench-STI-Viral",
+    "aliases": [
+      "BioSecBench-Viral-STI"
+    ],
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents analyze sequencing data, lab results and surveillance records for viral sexually transmitted infections to track drug resistance, trace lineages and measure program reach. Scores give the share of correct answers, counting refusals, timeouts and errors as failures.",
+    "org": "LatchBio",
+    "released": "2026-12-18",
+    "links": {
+      "paper": "https://benchmarks.bio/papers/biosecbench-sti.pdf",
+      "site": "https://benchmarks.bio/sti-viral",
+      "repo": "https://github.com/latchbio/viralstibench",
+      "leaderboard": "https://benchmarks.bio/sti-viral"
+    },
+    "access": "private",
+    "note": "Covers 41 V1 evaluations across 24 models and 35 model-and-harness configurations at three runs each on benchmarks.bio. The maker chose the 41 from 95 viral evaluations after seeing results, and three public sample tasks sit outside the evaluated set. Anthropic models appear only as LSVP safety-filter-exempt runs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/sti-viral",
+      "https://benchmarks.bio/benchmarks/biosecbench-sti-viral/latest.json",
+      "https://github.com/latchbio/viralstibench",
+      "https://benchmarks.bio/papers/biosecbench-sti.pdf"
+    ],
+    "added": "2026-12-19"
   },
   {
     "id": "brittlebench",
@@ -989,6 +1052,38 @@
       "https://www.alterralabs.com/blog/clinician-bench"
     ],
     "added": "2026-12-18"
+  },
+  {
+    "id": "codar-bio-bench",
+    "name": "Codar-Bio-Bench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents run 20 open-ended bioinformatics studies across six omics areas in a sandbox and submit a report, claim index, figures and source tables. Scores combine rubric-graded research outcomes and multimodal figure checks on a 100-point scale.",
+    "org": "SpeedAI",
+    "released": "2026-12-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25928",
+      "site": "https://speedai.com/research/codar-bio-bench",
+      "repo": "https://github.com/SpeedAI-Lab/Codar-Bio-Bench",
+      "dataset": "https://huggingface.co/datasets/SpeedAI-Lab/Codar-Bio-Bench"
+    },
+    "access": "public",
+    "note": "Covers 20 open-ended studies (v0.6.0) across six omics areas spanning 0.39 MB to 16.4 GB of public data. Score20 averages outcome scores out of 100 across all 20 tasks (50 points research outcome plus 50 points multimodal figure verification against source tables, alongside a separate 100-point trajectory score). The paper evaluates eight agent harnesses on DeepSeek-V4.1-Flash-1017 and eight base models inside Codar, with one run per configuration and task. One judge model from the same family as GPT-6.3-Astra grades every submission, and the authors report no independent ratings.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Score20 (0–100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.25928v2#S5.T7",
+      "https://arxiv.org/html/2612.25928v2#S5.T4",
+      "https://arxiv.org/html/2612.25928v2#S3.T2",
+      "https://arxiv.org/abs/2612.25928",
+      "https://github.com/SpeedAI-Lab/Codar-Bio-Bench"
+    ],
+    "added": "2026-12-19"
   },
   {
     "id": "codereviewbench-kodus",
@@ -4162,6 +4257,36 @@
     "added": "2026-12-15"
   },
   {
+    "id": "neurosignalbench",
+    "name": "NeuroSignalBench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents analyze raw neural and neuromuscular recordings, including EEG, spinal, muscle, patch-clamp, spike-train and calcium-imaging data. Scores measure the share of attempts reaching the correct answer, counting timeouts and unanswered runs as failures.",
+    "org": "LatchBio",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://benchmarks.bio/papers/neurosignalbench.pdf",
+      "site": "https://benchmarks.bio/neurosignal",
+      "repo": "https://github.com/latchbio/neurosignalbench",
+      "leaderboard": "https://benchmarks.bio/neurosignal"
+    },
+    "access": "private",
+    "note": "Covers 70 V1 evaluations across 27 models and 40 model-and-harness configurations at three runs each on benchmarks.bio. The public repository holds sample tasks with their input data withheld, and the 70 evaluations stay private. Anthropic models appear only as LSVP safety-filter-exempt runs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/neurosignal",
+      "https://benchmarks.bio/benchmarks/neurosignalbench/latest.json",
+      "https://github.com/latchbio/neurosignalbench",
+      "https://benchmarks.bio/papers/neurosignalbench.pdf"
+    ],
+    "added": "2026-12-19"
+  },
+  {
     "id": "ebu-bbc-news-integrity-ai",
     "name": "News Integrity in AI Assistants",
     "aliases": [
@@ -6446,6 +6571,33 @@
     "productScope": "product-only"
   },
   {
+    "id": "trustywebbench-v1-8-google",
+    "name": "TrustyWebBench v1.8",
+    "aliases": [
+      "TrustyWebBench"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-secure-code",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models generate code that must be secure from the start. Scores report the percentage of tasks where the generated code is secure.",
+    "org": "Google DeepMind",
+    "released": "2026-12-18",
+    "links": {
+      "site": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    "access": "private",
+    "note": "Internal Google DeepMind evaluation first reported in the Gemini Helium launch post. The post does not disclose task count, prompt format or grading method, and the tasks are not public.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    ],
+    "added": "2026-12-19"
+  },
+  {
     "id": "txbench-oligo-design",
     "name": "TxBench-Oligo-Design",
     "category": "bio-chem",
@@ -6475,6 +6627,40 @@
       "https://github.com/latchbio/oligodesignbench"
     ],
     "added": "2026-12-18"
+  },
+  {
+    "id": "txbench-peptide-discovery",
+    "name": "TxBench-Peptide-Discovery",
+    "aliases": [
+      "Peptide-Discovery TxBench",
+      "PeptideBench"
+    ],
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents replay 20 peptide drug discovery programs step by step from target tractability through lead optimization using historical program data. A program passes only when every step passes, counting refusals, timeouts and errors as failures.",
+    "org": "LatchBio",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://benchmarks.bio/papers/peptide-discovery.pdf",
+      "site": "https://benchmarks.bio/peptide-discovery",
+      "repo": "https://github.com/latchbio/peptide-discovery-txbench",
+      "leaderboard": "https://benchmarks.bio/peptide-discovery"
+    },
+    "access": "private",
+    "note": "Covers 20 V1 peptide drug discovery programs reconstructed from journal articles, patent filings and consented patient data, scored across 25 models and 37 model-and-harness configurations at eight attempts each on benchmarks.bio. The public repository includes one sample task, and the 20 evaluated programs stay private. Anthropic models appear only as LSVP safety-filter-exempt runs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/peptide-discovery",
+      "https://benchmarks.bio/benchmarks/peptide-discovery/latest.json",
+      "https://github.com/latchbio/peptide-discovery-txbench",
+      "https://benchmarks.bio/papers/peptide-discovery.pdf"
+    ],
+    "added": "2026-12-19"
   },
   {
     "id": "uberbench",
