@@ -81,6 +81,8 @@ const vals = '"dateModified":"2026-12-11" all 70 tasks from upstream v0.1.0 neve
 
 test('Vals keeps one missing cost, separates variants and checks task count, harness, date and units', () => {
   const { rows } = valsTable(vals, retrieved, resolve);
+  assert.equal(rows.length, 52);
+  assert.ok(rows.every(r => r.setting === 'Mini-SWE-agent' && r.harnessId === 'mini-swe-agent' && !r.productId));
   assert.deepEqual(rows[4].values, [81.43, null, 17, 3723]);
   assert.equal(rows[0].model, 'muse wonder');
   assert.equal(rows[1].model, undefined);

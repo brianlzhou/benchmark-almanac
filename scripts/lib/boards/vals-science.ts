@@ -35,7 +35,7 @@ export function valsTable(html: string, retrieved: string, resolve: (label: stri
       label === 'Ergo 1.0 (12/11/26)' || label === 'Gemini 3.1 Pro Preview (02/26)' ? undefined : resolve(label);
     return {
       label, values: [rate, fee === '-' ? null : Number(fee.slice(1)), Number(tokens.slice(0, -1)), seconds],
-      ...(model ? { model } : {}), setting,
+      ...(model ? { model } : {}), setting, harnessId: 'mini-swe-agent',
     };
   });
   check(['Beam 1.0', 'Ergo 1.0', 'Ergo 1.0 (12/11/26)'].every(label => seen.has(label)), 'distinct configurations');

@@ -63,6 +63,26 @@ function checked(s: Stats | undefined, model: string): number[] {
   return [s.resolvedRate, s.sem, s.passN, s.instanceCosts, s.totalTokenUsage, s.cachedTokenPercentage];
 }
 
+// The May–June window lists four agents under their own names. Cursor and
+// Junie name the products here. The publisher does not specify a CLI for either.
+const agents = new Map<string, {
+  developer: string; date: string; link: { harnessId: string } | { productId: string };
+}>([
+  ['Claude Code', { developer: 'anthropic', date: '2025-11-24', link: { harnessId: 'claude-code' } }],
+  ['Codex', { developer: 'openai', date: '2025-12-18', link: { harnessId: 'codex' } }],
+  ['Cursor', { developer: 'anysphere', date: '2026-03-19', link: { productId: 'cursor' } }],
+  ['Junie', { developer: 'jetbrains', date: '2025-12-17', link: { productId: 'junie' } }],
+]);
+
+function participant(id: Id, item: Item) {
+  if (id !== 'swe-rebench') return;
+  const agent = agents.get(item.modelName);
+  if (!agent && item.meta.instance_type === 'model') return;
+  if (!agent || item.meta.instance_type !== 'agent' || item.meta.developer !== agent.developer ||
+      item.release.date !== agent.date) throw new Error('Review SWE-rebench agent identity for ' + item.modelName);
+  return agent.link;
+}
+
 function identity(item: Item) {
   const effort = item.modelName.match(/\s*\[([^\]]+)\]$/);
   let model = effort ? item.modelName.slice(0, effort.index).trim() : item.modelName;
@@ -123,13 +143,14 @@ export function sweRows(items: Item[], tasks: Page['problems'], id: Id, resolve:
         new Date(item.release.timestamp).toISOString().slice(0, 10) !== item.release.date)
       throw new Error('Ambiguous SWE-rebench release');
     seen.add(item.modelName);
+    const reviewed = participant(id, item);
     const { model, setting } = identity(item);
     const link = item.meta.instance_type === 'model' ? resolve(model) : undefined;
     const metrics: Record<string, number> = {};
     for (const [i, track] of Object.keys(tracks).entries()) {
       const values = checked(item.rangeStats[track]?.[key], item.modelName);
       if (track !== 'all') metrics[track] = values[0];
-      tables[i].rows.push({ label: item.modelName, setting: `Listed release ${item.release.date}`, ...(link && { model: link }), values });
+      tables[i].rows.push({ label: item.modelName, setting: `Listed release ${item.release.date}`, ...(link && { model: link }), values, ...reviewed });
     }
     const all = item.rangeStats.all[key];
     // Preserve the published table precision on the board and the source values in each task table.
