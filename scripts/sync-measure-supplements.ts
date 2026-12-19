@@ -8,12 +8,13 @@ import { refreshBoardTables } from './lib/board-tables.ts';
 import { makeResolver } from './lib/models.ts';
 import { cliFeed, cliTable } from './lib/boards/ale-cli.ts';
 import { oroPage, oroReport, oroTable } from './lib/boards/oro-extra.ts';
+import { escapePage, escapeScript, escapeOutcomes, escapeTables } from './lib/boards/roboescape-fudan.ts';
 import { sciencePage, valsTable } from './lib/boards/vals-science.ts';
 
 const [only, id, write, ...extra] = process.argv.slice(2);
-if (only !== '--only' || !['agents-last-exam', 'smb-bench', 'terminal-bench-science'].includes(id) ||
+if (only !== '--only' || !['agents-last-exam', 'smb-bench', 'roboescape-fudan', 'terminal-bench-science'].includes(id) ||
     (write !== undefined && write !== '--write') || extra.length) {
-  throw new Error('Usage: --only agents-last-exam|smb-bench|terminal-bench-science [--write]');
+  throw new Error('Usage: --only agents-last-exam|smb-bench|roboescape-fudan|terminal-bench-science [--write]');
 }
 const path = dataPath('measure-tables.json');
 const input = readFileSync(path, 'utf8');
@@ -23,14 +24,16 @@ const benchmarks = catalog('benchmarks.json'), models = catalog('models.json');
 const resolver = makeResolver({});
 const resolve = (name: string) => resolver(name)?.id;
 const read = (url: string) => fetchText(url, {}, 1);
-const table = id === 'agents-last-exam' ? cliTable(await read(cliFeed), retrieved, resolve) :
-  id === 'smb-bench' ? oroTable(await read(oroPage), await read(oroReport), retrieved, resolve) :
-    valsTable(await read(sciencePage), retrieved, resolve);
-const output = refreshBoardTables(input, { [id]: [table] }, benchmarks, models);
+const tables = id === 'roboescape-fudan'
+  ? escapeTables(await read(escapePage), await read(escapeScript), await read(escapeOutcomes), retrieved, resolve)
+  : [id === 'agents-last-exam' ? cliTable(await read(cliFeed), retrieved, resolve) :
+    id === 'smb-bench' ? oroTable(await read(oroPage), await read(oroReport), retrieved, resolve) :
+      valsTable(await read(sciencePage), retrieved, resolve)];
+const output = refreshBoardTables(input, { [id]: tables }, benchmarks, models);
 const changed = output !== input;
 if (write && changed) {
   if (readFileSync(path, 'utf8') !== input) throw new Error('Measure tables changed during sync');
   writeFileSync(path, output);
 }
 const status = !changed ? 'unchanged' : write ? 'updated' : 'would update';
-console.log(id, table.key, table.rows.length + ' rows, ' + table.columns.length + ' columns, ' + status);
+for (const table of tables) console.log(id, table.key, table.rows.length + ' rows, ' + table.columns.length + ' columns, ' + status);
