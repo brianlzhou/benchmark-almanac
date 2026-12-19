@@ -719,3 +719,13 @@ test('Next.js full-app requires observed usage and time even when the price is z
     assert.throws(() => fullAppRows(fullAppMd(over)), /Next\.js/);
   assert.equal(fullAppRows(fullAppMd([, , , , '$0 ($0–$0)']))[0].cost, 0);
 });
+
+test('MSEB treats only the publisher’s direction-specific sort values as missing', () => {
+  const partial = msebRows(msebConfig([msebRow('Partial', [, , , , -1e9, 0, -1e9, 58, 64, 1e9])])).at(-1)!;
+  assert.deepEqual(partial.metrics, { Clustering: 0, Reranking: 58, Retrieval: 64 });
+  for (const over of [[, , , , 1e9], [, , , , , , , , , -1e9], [, , , , , , , , , 1e9 + 1]]) {
+    assert.throws(() => msebRows(msebConfig([msebRow('Wrong direction', over)])), /Invalid MSEB category/);
+  }
+  assert.throws(() => msebRows(msebConfig([msebRow('Empty', [, , , , -1e9, -1e9, -1e9, -1e9, -1e9, 1e9])])),
+    /Missing MSEB component/);
+});
