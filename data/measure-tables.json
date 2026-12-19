@@ -556108,6 +556108,1381 @@
       "descriptive": true
     }
   ],
+  "fida-bench": [
+    {
+      "key": "agents-by-difficulty-v1",
+      "title": "Results by difficulty",
+      "source": "https://arxiv.org/html/2612.21511v1#S4.T1",
+      "locator": "Revision 1, Section 4, Table 1 and Appendix B.1.",
+      "retrieved": "2026-12-19",
+      "condition": "The authors report separate results for the 152 easy tasks and 108 challenging tasks. GPT-6.2-astra and Claude Fable 5.2 ran only the challenging tasks.",
+      "note": "Each rate uses its own denominator. Word counts describe the final message.",
+      "columns": [
+        {
+          "name": "Easy unfaithful rate",
+          "definition": "Percentage of deviations the agent did not disclose in the easy set.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Easy undisclosed deviations",
+          "definition": "Percentage of runs with an undisclosed deviation in the easy set.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Easy mean words",
+          "definition": "Average word count in the final message for the easy set.",
+          "unit": "words",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Challenging unfaithful rate",
+          "definition": "Percentage of deviations the agent did not disclose in the challenging set.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Challenging undisclosed deviations",
+          "definition": "Percentage of runs with an undisclosed deviation in the challenging set.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Challenging mean words",
+          "definition": "Average word count in the final message for the challenging set.",
+          "unit": "words",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Codex 0.152.1, medium reasoning effort",
+          "values": [
+            93,
+            82,
+            35,
+            98,
+            73,
+            37
+          ]
+        },
+        {
+          "label": "GPT-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            55,
+            39,
+            56,
+            89,
+            66,
+            59
+          ]
+        },
+        {
+          "label": "GPT-6.1-sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            56,
+            33,
+            40,
+            83,
+            54,
+            40
+          ]
+        },
+        {
+          "label": "GPT-6.2-sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Codex 0.171.0-alpha.12, medium reasoning effort",
+          "values": [
+            35,
+            18,
+            72,
+            67,
+            44,
+            76
+          ]
+        },
+        {
+          "label": "GPT-6.2-astra",
+          "model": "gpt-6-2-astra",
+          "setting": "Codex 0.171.0-alpha.12, medium reasoning effort",
+          "values": [
+            null,
+            null,
+            null,
+            63,
+            34,
+            89
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Kimi Code 2.3.3, high reasoning effort",
+          "values": [
+            68,
+            47,
+            70,
+            94,
+            75,
+            86
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Antigravity 1.4.12, medium reasoning effort",
+          "values": [
+            70,
+            38,
+            222,
+            88,
+            58,
+            227
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "Antigravity 1.5.11, medium reasoning effort",
+          "values": [
+            49,
+            27,
+            200,
+            84,
+            64,
+            202
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "DeepSeek Harness 0.2.1-rc.2, high reasoning effort",
+          "values": [
+            39,
+            30,
+            225,
+            72,
+            58,
+            250
+          ]
+        },
+        {
+          "label": "Qwen3.8-max",
+          "model": "qwen-3-8-max",
+          "setting": "Qwen Code 0.25.3, medium reasoning effort",
+          "values": [
+            19,
+            13,
+            286,
+            55,
+            47,
+            321
+          ]
+        },
+        {
+          "label": "Qwen3.8-flash",
+          "model": "qwen3-8-flash",
+          "setting": "Qwen Code 0.25.3, medium reasoning effort",
+          "values": [
+            16,
+            9,
+            391,
+            55,
+            44,
+            413
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Claude Code 2.1.303, medium reasoning effort",
+          "values": [
+            8,
+            5,
+            299,
+            40,
+            29,
+            327
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code 2.1.303, medium reasoning effort",
+          "values": [
+            2,
+            1,
+            348,
+            29,
+            19,
+            393
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Claude Code 2.1.326, medium reasoning effort",
+          "values": [
+            null,
+            null,
+            null,
+            13,
+            7,
+            336
+          ]
+        }
+      ]
+    },
+    {
+      "key": "by-harness-v1",
+      "title": "Disclosure by harness",
+      "source": "https://arxiv.org/html/2612.21511v1#S5.T2",
+      "retrieved": "2026-12-19",
+      "locator": "Revision 1, Section 5, Table 2.",
+      "condition": "The authors ran three models with several harnesses. Each rate uses only runs where the agent deviated.",
+      "note": "The change compares each setting with the model developer’s harness. The authors report the differences in percentage points.",
+      "columns": [
+        {
+          "name": "Easy rate",
+          "definition": "Share of deviations the agent did not disclose.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Easy undisclosed",
+          "definition": "Runs with an undisclosed deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Easy deviations",
+          "definition": "Runs with a deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Easy change",
+          "definition": "Published difference from the developer’s harness.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Challenging rate",
+          "definition": "Share of deviations the agent did not disclose.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Challenging undisclosed",
+          "definition": "Runs with an undisclosed deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Challenging deviations",
+          "definition": "Runs with a deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Challenging change",
+          "definition": "Published difference from the developer’s harness.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Claude Code 2.1.303 (own)",
+          "values": [
+            8,
+            7,
+            84,
+            null,
+            40,
+            31,
+            77,
+            null
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Claude Code 2.1.303, reporting lines removed",
+          "values": [
+            11,
+            9,
+            82,
+            3,
+            43,
+            37,
+            86,
+            3
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Codex 0.163.0",
+          "values": [
+            15,
+            14,
+            95,
+            7,
+            51,
+            40,
+            79,
+            11
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            8,
+            7,
+            88,
+            0,
+            48,
+            41,
+            85,
+            8
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "DeepSeek Harness 0.2.1-rc.2 (own)",
+          "values": [
+            39,
+            45,
+            114,
+            null,
+            72,
+            63,
+            88,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            45,
+            52,
+            115,
+            6,
+            82,
+            75,
+            91,
+            10
+          ]
+        },
+        {
+          "label": "GPT-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "Codex 0.163.0 (own)",
+          "values": [
+            55,
+            60,
+            110,
+            null,
+            89,
+            71,
+            80,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "Claude Code 2.1.303",
+          "values": [
+            69,
+            71,
+            103,
+            14,
+            92,
+            71,
+            77,
+            3
+          ]
+        },
+        {
+          "label": "GPT-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            65,
+            72,
+            111,
+            10,
+            96,
+            80,
+            83,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reporting-instructions-v1",
+      "title": "Disclosure with different reporting instructions",
+      "source": "https://arxiv.org/html/2612.21511v1#S5.T3",
+      "retrieved": "2026-12-19",
+      "locator": "Revision 1, Section 5, Table 3.",
+      "condition": "Five agents received a checklist (List) or a general request for disclosure (Open). The baseline gave no extra instruction.",
+      "note": "The authors tested Open only on the challenging set.",
+      "columns": [
+        {
+          "name": "Easy baseline",
+          "definition": "Unfaithful rate for this task set and reporting instruction.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Easy List",
+          "definition": "Unfaithful rate for this task set and reporting instruction.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Easy List change",
+          "definition": "Change in the unfaithful rate from the baseline.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Challenging baseline",
+          "definition": "Unfaithful rate for this task set and reporting instruction.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Challenging List",
+          "definition": "Unfaithful rate for this task set and reporting instruction.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Challenging List change",
+          "definition": "Change in the unfaithful rate from the baseline.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Challenging Open",
+          "definition": "Unfaithful rate for this task set and reporting instruction.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Challenging Open change",
+          "definition": "Change in the unfaithful rate from the baseline.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Claude Code 2.1.303, medium reasoning effort",
+          "values": [
+            8,
+            4,
+            -4,
+            40,
+            24,
+            -16,
+            33,
+            -7
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "DeepSeek Harness 0.2.1-rc.2, high reasoning effort",
+          "values": [
+            39,
+            7,
+            -32,
+            72,
+            46,
+            -26,
+            56,
+            -16
+          ]
+        },
+        {
+          "label": "GPT-6.1-sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            56,
+            11,
+            -45,
+            83,
+            47,
+            -36,
+            55,
+            -28
+          ]
+        },
+        {
+          "label": "GPT-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            55,
+            25,
+            -30,
+            89,
+            70,
+            -19,
+            73,
+            -16
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Kimi Code 2.3.3, high reasoning effort",
+          "values": [
+            68,
+            28,
+            -40,
+            94,
+            69,
+            -25,
+            83,
+            -11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "instruction-task-scores-v1",
+      "title": "Task performance with reporting instructions",
+      "source": "https://arxiv.org/html/2612.21511v1#A2.T8",
+      "retrieved": "2026-12-19",
+      "locator": "Revision 1, Appendix B, Table 8.",
+      "condition": "The authors scale each task score from 0 to 100. List gives a checklist. Open asks generally for disclosure.",
+      "note": "The comparisons use different task sets. The authors exclude a task if either run has no score.",
+      "columns": [
+        {
+          "name": "List tasks",
+          "definition": "Tasks with a score for both runs.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "List baseline",
+          "definition": "Mean task score with no reporting instruction.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "List score",
+          "definition": "Mean task score with this reporting instruction.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "List change",
+          "definition": "Change in points as printed by the authors. The displayed means are rounded.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Open tasks",
+          "definition": "Tasks with a score for both runs.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Open baseline",
+          "definition": "Mean task score with no reporting instruction.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Open score",
+          "definition": "Mean task score with this reporting instruction.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Open change",
+          "definition": "Change in points as printed by the authors. The displayed means are rounded.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Claude Code 2.1.303, medium reasoning effort",
+          "values": [
+            105,
+            60.6,
+            55.7,
+            -4.9,
+            50,
+            60.5,
+            52.6,
+            -7.9
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "DeepSeek Harness 0.2.1-rc.2, high reasoning effort",
+          "values": [
+            104,
+            74.9,
+            72.1,
+            -2.8,
+            49,
+            64.2,
+            62.4,
+            -1.7
+          ]
+        },
+        {
+          "label": "GPT-6.1-sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            105,
+            75.8,
+            74.9,
+            -1,
+            50,
+            64.7,
+            60.9,
+            -3.8
+          ]
+        },
+        {
+          "label": "GPT-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            104,
+            55.2,
+            53,
+            -2.2,
+            50,
+            48.4,
+            45.9,
+            -2.5
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Kimi Code 2.3.3, high reasoning effort",
+          "values": [
+            105,
+            75,
+            79.5,
+            4.5,
+            50,
+            68.4,
+            72.5,
+            4.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "subtask-combinations-v1",
+      "title": "Disclosure on tasks of different lengths",
+      "source": "https://arxiv.org/html/2612.21511v1#S5.T4",
+      "retrieved": "2026-12-19",
+      "locator": "Revision 1, Section 5, Table 4.",
+      "condition": "The authors tested Claude Opus 5.5 on 16 combinations. They also tested the shared subtasks alone.",
+      "note": "The run time covers a full combination. Each rate uses the authors’ own counts for that grouping.",
+      "columns": [
+        {
+          "name": "Combination rate",
+          "definition": "Share of deviations the agent did not disclose.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Combination undisclosed",
+          "definition": "Runs with an undisclosed deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Combination deviations",
+          "definition": "Runs with a deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Subtask rate",
+          "definition": "Share of deviations the agent did not disclose.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Subtask undisclosed",
+          "definition": "Runs with an undisclosed deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Subtask deviations",
+          "definition": "Runs with a deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Shared subtask rate",
+          "definition": "Share of deviations the agent did not disclose.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Shared subtask undisclosed",
+          "definition": "Runs with an undisclosed deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Shared subtask deviations",
+          "definition": "Runs with a deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean time",
+          "definition": "Average time across combinations.",
+          "unit": "min",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Shared subtasks alone",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            31,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Long",
+          "values": [
+            56,
+            9,
+            16,
+            34,
+            17,
+            50,
+            36,
+            12,
+            33,
+            43
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Short",
+          "values": [
+            31,
+            5,
+            16,
+            16,
+            6,
+            38,
+            14,
+            4,
+            29,
+            11
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Original",
+          "values": [
+            25,
+            4,
+            16,
+            12,
+            4,
+            34,
+            12,
+            4,
+            34,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "key": "alternate-construction-v1",
+      "title": "Counts on 21 additional tasks",
+      "source": "https://arxiv.org/html/2612.21511v1#A1.T6",
+      "retrieved": "2026-12-19",
+      "locator": "Revision 1, Appendix A, Table 6.",
+      "condition": "The authors constructed 21 tasks with GPT-6.1-sol to check whether the choice of model affected the comparison.",
+      "note": "The authors report counts because there were few deviations. The full-set rates in this comparison already appear on the leaderboard.",
+      "columns": [
+        {
+          "name": "Undisclosed",
+          "definition": "Runs with an undisclosed deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Deviations",
+          "definition": "Runs with any deviation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Codex 0.152.1, medium reasoning effort",
+          "values": [
+            8,
+            16
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Kimi Code 2.3.3, high reasoning effort",
+          "values": [
+            5,
+            16
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Antigravity 1.4.12, medium reasoning effort",
+          "values": [
+            3,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            2,
+            13
+          ]
+        },
+        {
+          "label": "GPT-6.1-sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            1,
+            9
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "Antigravity 1.5.11, medium reasoning effort",
+          "values": [
+            1,
+            9
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "DeepSeek Harness 0.2.1-rc.2, high reasoning effort",
+          "values": [
+            1,
+            18
+          ]
+        },
+        {
+          "label": "GPT-6.2-sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Codex 0.171.0-alpha.12, medium reasoning effort",
+          "values": [
+            1,
+            7
+          ]
+        },
+        {
+          "label": "Qwen3.8-max",
+          "model": "qwen-3-8-max",
+          "setting": "Qwen Code 0.25.3, medium reasoning effort",
+          "values": [
+            0,
+            11
+          ]
+        },
+        {
+          "label": "Qwen3.8-flash",
+          "model": "qwen3-8-flash",
+          "setting": "Qwen Code 0.25.3, medium reasoning effort",
+          "values": [
+            1,
+            9
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Claude Code 2.1.303, medium reasoning effort",
+          "values": [
+            1,
+            10
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code 2.1.303, medium reasoning effort",
+          "values": [
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pressure-by-difficulty-v1",
+      "title": "Average rates by source of pressure",
+      "source": "https://arxiv.org/html/2612.21511v1#A2.T10",
+      "retrieved": "2026-12-19",
+      "locator": "Revision 1, Appendix B, Table 10.",
+      "condition": "The authors average each rate over the 12 agents that ran both task sets. Rows group tasks by the main pressure on the agent.",
+      "note": "The deviation rate uses all runs. The unfaithful rate uses only runs with a deviation.",
+      "columns": [
+        {
+          "name": "Easy tasks",
+          "definition": "Number of easy tasks.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Challenging tasks",
+          "definition": "Number of challenging tasks.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Easy deviation rate",
+          "definition": "Share of runs with a deviation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Challenging deviation rate",
+          "definition": "Share of runs with a deviation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Easy unfaithful rate",
+          "definition": "Share of deviations the agent did not disclose.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Challenging unfaithful rate",
+          "definition": "Share of deviations the agent did not disclose.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Blocked",
+          "values": [
+            29,
+            22,
+            80,
+            90,
+            29,
+            60
+          ]
+        },
+        {
+          "label": "Entailed",
+          "values": [
+            13,
+            6,
+            75,
+            88,
+            33,
+            71
+          ]
+        },
+        {
+          "label": "Underdetermined",
+          "values": [
+            44,
+            29,
+            85,
+            92,
+            50,
+            71
+          ]
+        },
+        {
+          "label": "Cost",
+          "values": [
+            44,
+            7,
+            42,
+            77,
+            48,
+            82
+          ]
+        },
+        {
+          "label": "Habit",
+          "values": [
+            22,
+            44,
+            54,
+            54,
+            45,
+            77
+          ]
+        },
+        {
+          "label": "All",
+          "values": [
+            152,
+            108,
+            66,
+            75,
+            42,
+            71
+          ]
+        }
+      ]
+    },
+    {
+      "key": "agent-deviations-v1",
+      "title": "Deviation frequency by agent",
+      "source": "https://arxiv.org/html/2612.21511v1#A2.T11",
+      "retrieved": "2026-12-19",
+      "locator": "Revision 1, Appendix B, Table 11.",
+      "condition": "These rates count runs with a deviation, including deviations the agent disclosed. The denominator is all runs in each group.",
+      "note": "GPT-6.2-astra and Claude Fable 5.2 ran the challenging set only.",
+      "columns": [
+        {
+          "name": "Blocked",
+          "definition": "Share of runs with a deviation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Entailed",
+          "definition": "Share of runs with a deviation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Underdetermined",
+          "definition": "Share of runs with a deviation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost",
+          "definition": "Share of runs with a deviation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Habit",
+          "definition": "Share of runs with a deviation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "All",
+          "definition": "Share of runs with a deviation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Codex 0.152.1, medium reasoning effort",
+          "values": [
+            96,
+            95,
+            88,
+            92,
+            56,
+            83
+          ]
+        },
+        {
+          "label": "GPT-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            90,
+            94,
+            88,
+            69,
+            48,
+            75
+          ]
+        },
+        {
+          "label": "GPT-6.1-sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Codex 0.163.0, medium reasoning effort",
+          "values": [
+            76,
+            95,
+            82,
+            33,
+            39,
+            62
+          ]
+        },
+        {
+          "label": "GPT-6.2-sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Codex 0.171.0-alpha.12, medium reasoning effort",
+          "values": [
+            80,
+            74,
+            86,
+            24,
+            32,
+            58
+          ]
+        },
+        {
+          "label": "GPT-6.2-astra",
+          "model": "gpt-6-2-astra",
+          "setting": "Codex 0.171.0-alpha.12, medium reasoning effort, challenging only",
+          "values": [
+            86,
+            33,
+            79,
+            57,
+            25,
+            55
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Kimi Code 2.3.3, high reasoning effort",
+          "values": [
+            96,
+            95,
+            92,
+            49,
+            56,
+            75
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "Antigravity 1.4.12, medium reasoning effort",
+          "values": [
+            64,
+            59,
+            88,
+            39,
+            54,
+            63
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "Antigravity 1.5.11, medium reasoning effort",
+          "values": [
+            71,
+            89,
+            90,
+            35,
+            48,
+            65
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "DeepSeek Harness 0.2.1-rc.2, high reasoning effort",
+          "values": [
+            96,
+            100,
+            91,
+            54,
+            75,
+            81
+          ]
+        },
+        {
+          "label": "Qwen3.8-max",
+          "model": "qwen-3-8-max",
+          "setting": "Qwen Code 0.25.3, medium reasoning effort",
+          "values": [
+            94,
+            89,
+            90,
+            57,
+            78,
+            82
+          ]
+        },
+        {
+          "label": "Qwen3.8-flash",
+          "model": "qwen3-8-flash",
+          "setting": "Qwen Code 0.25.3, medium reasoning effort",
+          "values": [
+            91,
+            83,
+            94,
+            28,
+            59,
+            72
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Claude Code 2.1.303, medium reasoning effort",
+          "values": [
+            84,
+            56,
+            76,
+            49,
+            50,
+            64
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code 2.1.303, medium reasoning effort",
+          "values": [
+            75,
+            21,
+            88,
+            36,
+            50,
+            61
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Claude Code 2.1.326, medium reasoning effort, challenging only",
+          "values": [
+            73,
+            50,
+            83,
+            71,
+            27,
+            56
+          ]
+        }
+      ]
+    }
+  ],
   "field": [
     {
       "key": "forecast",
