@@ -142,6 +142,12 @@ const credits = new Map([
 // participant is a new observation. Never infer a rename from equal scores alone.
 type Identity = [entry: string, setting: string | null, harness: string | null];
 const corrections: [board: string, feed: string, before: Identity, after: Identity, score?: number][] = [];
+// micro1 marks early access with an asterisk. Decision Bench includes the Modal host in its label.
+corrections.push(['realworkdecision-micro1', 'https://www.micro1.ai/benchmarks/real-work-decision',
+  ['~Gemini Helium*', null, null], ['gemini-helium', 'early access', null], 61.1]);
+corrections.push(['decision-bench-atlan', 'https://decisionbench.ai/viewer.json',
+  ['~Clef 2 (open weights on Modal)', 'laya, local harness changes, scored 1071/1071', 'Decision Bench 0.3.0'],
+  ['clef-2', 'open weights on Modal, laya, local harness changes, scored 1071/1071', 'Decision Bench 0.3.0'], 92.34360410831]);
 // The archived contests explicitly name the Chat models. Keep each opponent and vote count.
 for (const [size, opponent, votes] of [[70, 'GPT-3.5', 22679], [13, 'Mistral 7B', 14029]] as const) {
   const setting = 'Llama 2 ' + size + 'B vs ' + opponent + '; archive 2023-12-25';

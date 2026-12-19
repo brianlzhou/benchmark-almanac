@@ -35,7 +35,8 @@ const board: Leaderboard = {
     passK3: { name: 'Pass^3', unit: '%', better: 'higher', note: 'Share of tasks passed in all three runs.' },
   },
   async fetch(): Promise<LeaderboardRow[]> {
-    const tabs = readTabs(await fetchText(PAGE));
+    const source = await fetchText(PAGE);
+    const tabs = readTabs(source);
     const avg = tabs.get('Avg@3');
     if (!avg || avg.size < 10) throw new Error('RealWorkDecision: the Avg@3 rows are missing');
     return [...avg].map(([model, score]) => {
@@ -43,6 +44,12 @@ const board: Leaderboard = {
       for (const [label, key] of Object.entries(TABS)) {
         const v = tabs.get(label)?.get(model);
         if (key !== 'score' && v !== undefined) metrics[key] = v;
+      }
+      // The asterisk identifies early access on this board. Keep it out of the ordinary release results.
+      if (model === 'Gemini Helium*') {
+        if (!source.includes('Gemini Helium* results were calculated using early-access mode.'))
+          throw new Error('Review the Gemini Helium footnote on RealWorkDecision');
+        return { model: 'Gemini Helium', setting: 'early access', score, trials: 3, metrics };
       }
       return { model, score, trials: 3, ...(Object.keys(metrics).length ? { metrics } : {}) };
     });
