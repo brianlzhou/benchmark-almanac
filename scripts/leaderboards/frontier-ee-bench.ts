@@ -3,10 +3,9 @@
 // interval ("Claude Fable 5.2: $4.44 per run, 11/30 passed (37%, 95% interval 28–53%)").
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
+import { tables, text } from '../lib/html.ts';
 
 const URL = 'https://evidentmachines.com/frontier-ee-bench/';
-const text = (s: string) => s.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
-
 const board: Leaderboard = {
   benchmark: 'frontier-ee-bench',
   url: URL,
@@ -20,38 +19,49 @@ const board: Leaderboard = {
     y: { key: 'score', label: 'Pass@1', unit: '%', better: 'higher' },
   },
   async fetch() {
-    const html = await fetchText(URL);
-    const body = html.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1];
-    if (!body) throw new Error('FrontierEE Bench: results table missing');
-    const asOf = html.match(/As of (\d{1,2}) (\w+) (\d{4})/);
-    const date = asOf ? new Date(`${asOf[2]} ${asOf[1]}, ${asOf[3]} UTC`).toISOString().slice(0, 10) : undefined;
-    // the chart's titles: name -> passed, attempts, interval
-    const detail = new Map(
-      [...html.matchAll(/<title>([^<:]+): \$([\d.]+) per run, (\d+)\/(\d+) passed \((\d+)%, 95% interval (\d+)[–-](\d+)%\)/g)].map((m) => [
-        m[1].trim(),
-        { passed: Number(m[3]), runs: Number(m[4]), low: Number(m[6]), high: Number(m[7]) },
-      ]),
-    );
-    const rows: LeaderboardRow[] = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, tr]) => {
-      const name = text(tr.match(/<span>([^<]+)<\/span>/)?.[1] ?? '');
-      const effort = text(tr.match(/__effort">([^<]+)</)?.[1] ?? '');
-      const score = Number(text(tr.match(/__score">([\s\S]*?)<\/td>/)?.[1] ?? '').replace('%', ''));
-      const cost = Number(text(tr.match(/__cost">([\s\S]*?)<\/td>/)?.[1] ?? '').replace('$', ''));
+    const html = (await fetchText(URL)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    // CSS modules change their prefix and delimiter. Match the visible column headings instead.
+    const results = tables(html.replace(/<tfoot\b[^>]*>[\s\S]*?<\/tfoot>/gi, '')).filter(([head]) => head?.length === 3 && head[0].text === 'Model' &&
+      head[1].text === 'Pass@1' && head[2].text.startsWith('Cost per trial ($)'));
+    if (results.length !== 1 || !results[0][0][2].text.includes('over all 10 tasks'))
+      throw new Error('FrontierEE Bench: review table or trial scope');
+    const dates = [...html.matchAll(/As of (\d{1,2}) ([A-Za-z]+) (\d{4})\b/g)];
+    if (!dates.length || dates.some(m => m[0] !== dates[0][0]))
+      throw new Error('FrontierEE Bench: missing or conflicting date');
+    const asOf = dates[0];
+    const day = new Date(`${asOf[2]} ${asOf[1]}, ${asOf[3]} UTC`);
+    if (!Number.isFinite(day.getTime()) || day.getUTCDate() !== Number(asOf[1]) ||
+        day.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' }) !== asOf[2])
+      throw new Error('FrontierEE Bench: invalid date');
+    const date = day.toISOString().slice(0, 10);
+
+    const detail = new Map<string, { cost: number; passed: number; runs: number; rounded: number; low: number; high: number }>();
+    for (const [, title] of html.matchAll(/<title\b[^>]*>([^<]*)<\/title>/gi)) {
+      const m = text(title).match(/^(.+?): \$(\d+(?:\.\d+)?) per run, (\d+)\/(\d+) passed \((\d+)%, 95% interval (\d+)[–-](\d+)%\)(?:, on the Pareto frontier)?$/);
+      if (!m) continue;
+      if (detail.has(m[1])) throw new Error('FrontierEE Bench: duplicate chart point');
+      const [cost, passed, runs, rounded, low, high] = m.slice(2).map(Number);
+      detail.set(m[1], { cost, passed, runs, rounded, low, high });
+    }
+    const rows: LeaderboardRow[] = results[0].slice(1).map(cells => {
+      // The middle cell contains the score bar. The first cell includes the effort after the model.
+      const model = cells[0]?.text.match(/^(.+) (high)$/);
+      const pct = cells[1]?.text.match(/^(\d+(?:\.\d+)?)%$/);
+      const price = cells[3]?.text.match(/^\$(\d+(?:\.\d+)?)$/);
+      if (cells.length !== 4 || !model || !pct || !price)
+        throw new Error('FrontierEE Bench: missing model, effort, pass rate or cost');
+      const [, name, setting] = model;
+      const score = Number(pct[1]), cost = Number(price[1]);
       const d = detail.get(name);
-      if (!name || !Number.isFinite(score) || !d) throw new Error(`FrontierEE Bench: cannot read the row for "${name}"`);
-      return {
-        model: name,
-        score,
-        setting: effort || undefined,
-        date,
-        cost: Number.isFinite(cost) ? cost : undefined,
-        trials: 3,
-        low: d.low,
-        high: d.high,
-        metrics: { passed: d.passed, runs: d.runs },
-      };
+      if (!d || d.runs !== 30 || d.passed > d.runs || d.rounded !== Math.round(100 * d.passed / d.runs) ||
+          score !== Math.round(1000 * d.passed / d.runs) / 10 || !Number.isFinite(cost) || cost <= 0 || cost !== d.cost ||
+          d.low >= d.high || d.high > 100 || d.low > score || d.high < score)
+        throw new Error('FrontierEE Bench: table and chart disagree for ' + name);
+      detail.delete(name);
+      return { model: name, setting, score, date, cost, trials: 3, low: d.low, high: d.high,
+        metrics: { passed: d.passed, runs: d.runs } };
     });
-    if (rows.length < 5) throw new Error(`FrontierEE Bench: ${rows.length} rows, expected at least 5`);
+    if (rows.length < 5 || detail.size) throw new Error('FrontierEE Bench: incomplete results');
     return rows;
   },
 };
