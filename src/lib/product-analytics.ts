@@ -1,7 +1,7 @@
 // Pure analytics for hosted AI product evaluations, product scorecards and product-vs-raw-API lifts.
 // Imports no JSON directly so plain Node unit tests and scripts can import and test every helper.
 import { boardKindOf, type BoardKind, type BoardRead } from './board-updates.ts';
-import type { Benchmark, Lab, Model, Product, ProductBacking, ProductKind, Score } from './types.ts';
+import type { Benchmark, Card, CardResult, Lab, Model, Product, ProductBacking, ProductKind, Score } from './types.ts';
 
 export type BoardPolicy = BoardRead & {
   harnesses?: 'system';
@@ -133,6 +133,23 @@ export const PRODUCT_MODEL_IDS: Readonly<Record<string, string>> = {
   'deep-research': 'openai-deep-research',
   'o4-mini-deep-research': 'openai-deep-research',
 };
+
+type ReportProduct = Pick<Product, 'id' | 'harnessId'>;
+
+/** The same rule governs the product page and the link back from a benchmark citation. */
+export function matchesProductReport(product: ReportProduct | undefined, model: string, result: CardResult) {
+  return !!product && PRODUCT_MODEL_IDS[model] === product.id && Number.isFinite(result.score) &&
+    !result.mixedHarnesses && (result.harnessId === undefined || result.harnessId === product.harnessId);
+}
+
+export function productReportsFor(product: ReportProduct, cards: readonly Card[]) {
+  return cards
+    .filter((card) => PRODUCT_MODEL_IDS[card.model] === product.id)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .flatMap((card) => card.results
+      .filter((r) => matchesProductReport(product, card.model, r))
+      .map((result) => ({ card, result })));
+}
 
 export interface ProductIndex {
   byId: Map<string, Product>;
