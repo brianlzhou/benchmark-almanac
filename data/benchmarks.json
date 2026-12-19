@@ -113542,14 +113542,16 @@
     "released": "2026-12-03",
     "links": {
       "paper": "https://arxiv.org/abs/2612.05000",
-      "site": "https://guangyuankk.github.io/easyswitch/"
+      "site": "https://guangyuankk.github.io/easyswitch/",
+      "dataset": "https://huggingface.co/datasets/LuckyLiGY/EasySwitch-Bench"
     },
-    "access": "unknown",
+    "access": "public",
     "note": "The main comparison uses 500 cases with 60 seconds of video each. Other tests revisit earlier objects and switch two objects at once.",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2612.05000",
-      "https://arxiv.org/html/2612.05000v1"
+      "https://arxiv.org/html/2612.05000v1",
+      "https://huggingface.co/datasets/LuckyLiGY/EasySwitch-Bench/blob/ce231cee3ae7901d8051ac294ad855788fe3062c/README.md#L3"
     ],
     "added": "2026-12-18"
   },
@@ -206393,18 +206395,20 @@
     "description": "Video world models reconstruct how a scene changes after an interaction. The test checks whether objects keep the right appearance, position and state after a delay or distraction.",
     "org": "Meihao Fan et al.",
     "links": {
-      "paper": "https://arxiv.org/abs/2612.28941"
+      "paper": "https://arxiv.org/abs/2612.28941",
+      "dataset": "https://huggingface.co/datasets/EvoPhys-AI/LotusTea"
     },
-    "access": "unknown",
+    "access": "public",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2612.28941",
-      "https://arxiv.org/html/2612.28941v1"
+      "https://arxiv.org/html/2612.28941v1",
+      "https://huggingface.co/datasets/EvoPhys-AI/LotusTea/blob/afc4f0fe9fdcbb8291efd452d835549575a941b5/README.md#L34"
     ],
     "added": "2026-12-18",
-    "note": "Text control, direct action and visual signals cover different settings. A judge tests physical plausibility and observability before scoring memory.",
+    "note": "Text control, direct action and visual signals cover different settings. A judge tests physical plausibility and observability before scoring memory. The authors publish all 1,947 test inputs. They withhold reference answers and annotations for 1,797 cases for leaderboard scoring.",
     "released": "2026-12-17",
     "metric": "Memory score"
   },
@@ -328149,9 +328153,9 @@
     "level": "expert",
     "scoring": "verified",
     "format": "prediction",
-    "access": "public",
+    "access": "public+restricted-inputs",
     "description": "Models predict the path of a cue ball from broadcast footage. The authors evaluate 256 strokes and separately test camera classification on one match.",
-    "note": "Position errors use pixels. The pass measures align routes at first contact. The project reports a separate three-expert reference.",
+    "note": "Position errors use pixels. The pass measures align routes at first contact. The project reports a separate three-expert reference. The annotations are public. Rebuilding the 256 test images requires access to the World Snooker Tour broadcasts through a membership.",
     "metric": "Physics and reference agreement after alignment",
     "unit": "%",
     "better": "higher",
@@ -328164,7 +328168,9 @@
       "https://arxiv.org/abs/2612.28594",
       "https://snookerai.github.io/snookerbench/",
       "https://api.github.com/repos/snookerai/snookerbench",
-      "https://github.com/snookerai/snookerbench"
+      "https://github.com/snookerai/snookerbench",
+      "https://github.com/snookerai/snookerbench#data",
+      "https://github.com/snookerai/snookerbench/blob/main/data/prompts/trajectory.txt"
     ],
     "confidence": "verified",
     "added": "2026-12-19",
