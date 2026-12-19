@@ -323078,7 +323078,7 @@
     "level": "frontier",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Evaluates automated agent-harness optimizers directly via priority ranking of proposed harness improvements rather than costly end-to-end target re-execution.",
+    "description": "Harness optimizers rank the components they would change to improve an agent. SHOR measures how often the first choice matches the best change.",
     "org": "Yonsei University, Microsoft Research Asia, and Texas A&M University",
     "released": "2026-05-21",
     "links": {
@@ -323087,7 +323087,7 @@
       "dataset": "https://huggingface.co/datasets/LangAGI-Lab/SHOR"
     },
     "access": "public",
-    "note": "Evaluates twelve harness optimizer configurations across frontier LLMs in Table 2. Public dataset on Hugging Face.",
+    "note": "Table 2 compares 12 optimizer configurations across four benchmarks. The headline score is their reported average top-choice accuracy.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -323096,7 +323096,8 @@
       "https://github.com/k59118/Harness_Optimizer_Evaluation",
       "https://huggingface.co/datasets/LangAGI-Lab/SHOR"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "short-form-bench",
@@ -361471,24 +361472,27 @@
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Agent harnesses, not only models, are tested on reliability across seven components, with traces used to attribute each failure to its cause.",
+    "description": "TraceTrial-Bench compares four agent harnesses across nine models and 95 tasks. Execution traces show which of seven harness components failed.",
     "org": "TraceLite AI",
     "released": "2026-10",
     "links": {
       "paper": "https://arxiv.org/abs/2610.32285",
       "repo": "https://github.com/TraceLite-AI/TraceTrial-Bench",
       "site": "https://tracelite.ai/trial-by-trace.html",
-      "leaderboard": "https://tracelite.ai/trial-by-trace.html"
+      "leaderboard": "https://tracelite.ai/leaderboard.html"
     },
     "access": "public",
-    "note": "203 upvotes on Hugging Face papers.",
+    "note": "The overall score gives equal weight to agent performance and harness reliability. The authors report that 31.1% of runs completed the task despite a harness failure.",
     "unit": "%",
     "better": "higher",
-    "confidence": "likely",
+    "confidence": "verified",
     "evidence": [
+      "https://arxiv.org/abs/2610.32285",
+      "https://tracelite.ai/leaderboard.html",
       "https://huggingface.co/papers/2610.32285"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "track-knowledge-conflict",
