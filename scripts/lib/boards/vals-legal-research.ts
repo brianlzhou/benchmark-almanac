@@ -291,7 +291,11 @@ export function legalResearchRows(
 
     // Short preview months are display annotations. Keep the full Ergo date.
     const model = cell.text.replace(/\s+\(\d\d\/\d\d\)$/, '');
-    const setting = linkedLaw ? 'max' : key.endsWith('-thinking') && !/think|reason/i.test(model) ? 'thinking' : undefined;
+    // Vals labels this run's effort only in the second chart.
+    const helium = !legacy && key === 'google/gemini-helium';
+    if (helium) check(model === 'Gemini Helium' && other.provider === 'Google' &&
+      other.reasoning_effort === 'high', 'Gemini Helium configuration');
+    const setting = linkedLaw ? 'max' : helium ? 'high' : key.endsWith('-thinking') && !/think|reason/i.test(model) ? 'thinking' : undefined;
     seed?.push(JSON.stringify([key, cell.text, headline.text, price.text, run.accuracy, run.stderr, run.latency,
       run.cost_per_test, measured, output, turns, other.provider, other.temperature, other.top_p, other.max_output_tokens,
       other.reasoning, other.reasoning_effort, other.compute_effort, other.verbosity]));

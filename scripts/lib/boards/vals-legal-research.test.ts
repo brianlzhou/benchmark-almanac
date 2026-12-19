@@ -228,3 +228,19 @@ for (const id of [v1, v2] as const) {
     assert.throws(() => f.read(), /initial heatmap snapshot/);
   });
 }
+
+test('v2 keeps the Helium reasoning effort and rejects a changed provider or effort', () => {
+  const f = fixture(v2);
+  const key = 'google/gemini-helium';
+  f.add(key, 'Gemini Helium', 62.02, false);
+  const other = structuredClone({ metadata: f.metadata, tasks: f.tasks });
+  const detail = other.tasks.overall[key];
+  const read = () => f.read(v2, f.previous, other);
+  assert.throws(read, /Helium configuration/);
+  Object.assign(detail, { provider: 'Google', reasoning_effort: 'high' });
+  assert.equal(read().at(-1)?.setting, 'high');
+  Object.assign(detail, { reasoning_effort: 'low' });
+  assert.throws(read, /Helium configuration/);
+  Object.assign(detail, { provider: 'Other', reasoning_effort: 'high' });
+  assert.throws(read, /Helium configuration/);
+});
