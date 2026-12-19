@@ -10,15 +10,15 @@
 //
 // The file (chunk). Search Console reports indexing for each sitemap file, so the pages are split by kind. Benchmark
 // pages with no scores are on their own because they are the shortest pages, and it shows whether a search engine
-// treats them differently.
+// treats them differently. Model pages with no scores are on their own for the same reason.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { isHeadlineScore, normUnit } from '../../src/lib/score-units.ts';
 import { isScoredTable, type MeasureTables } from '../../src/lib/measure-tables.ts';
 import { buildLabLookup, makerIdWith, makerPartsWith } from '../../src/lib/maker-slug.ts';
 
-/** The sitemap files, by name: sitemap-<name>-0.xml. Pages that fit none of the first four go in "pages". */
-export const SITEMAP_CHUNKS = ['benchmarks', 'benchmarks-no-scores', 'models', 'makers', 'pages'] as const;
+/** The sitemap files, by name: sitemap-<name>-0.xml. Pages that fit none of the others go in "pages". */
+export const SITEMAP_CHUNKS = ['benchmarks', 'benchmarks-no-scores', 'models', 'models-no-scores', 'makers', 'pages'] as const;
 export type SitemapChunk = (typeof SITEMAP_CHUNKS)[number];
 
 export interface SitemapMeta {
@@ -87,6 +87,8 @@ export function buildSitemapMeta(dataDir: string): SitemapMeta {
   };
 
   const scored = new Set<string>();
+  // models with a score on a board, an Epoch run, a launch post or a system card
+  const scoredModels = new Set<string>();
   // rows name a model we track, "others" an entry we don't: both are scores on the benchmark's page
   const readRows = (columns: string[], rows: unknown[][], named: boolean) => {
     const [bi, mi, di, si] = ['benchmark', 'model', 'date', 'score'].map((c) => columns.indexOf(c));
@@ -95,6 +97,7 @@ export function buildSitemapMeta(dataDir: string): SitemapMeta {
       if (Number.isFinite(r[si])) scored.add(b);
       bump(`/benchmarks/${b}/`, r[di] as string | null);
       if (named) bump(`/models/${r[mi]}/`, r[di] as string | null);
+      if (named && Number.isFinite(r[si])) scoredModels.add(r[mi] as string);
     }
   };
   readRows(lb.columns, boardRows, true);
@@ -103,6 +106,7 @@ export function buildSitemapMeta(dataDir: string): SitemapMeta {
   readRows(epoch.otherColumns ?? epoch.columns, epoch.others ?? [], false);
   for (const d of docs) {
     if (d.model) bump(`/models/${d.model}/`, d.date);
+    if (d.model && (d.results ?? []).some((r) => Number.isFinite(r.score))) scoredModels.add(d.model);
     if (d.lab) bump(`/labs/${d.lab}/`, d.date);
     for (const r of d.results ?? []) {
       // A citation can mention a benchmark without giving a numeric result.
@@ -138,6 +142,7 @@ export function buildSitemapMeta(dataDir: string): SitemapMeta {
   for (const m of models) if (m.lab) bump(`/labs/${m.lab}/`, newest.get(`/models/${m.id}/`));
 
   const benchIds = new Set(benchmarks.map((b) => b.id));
+  const modelIds = new Set(models.map((m) => m.id));
   const ONE_RECORD = /^\/(benchmarks|models|makers|labs|categories)\/[^/]+\/$/;
   return {
     asOf,
@@ -149,7 +154,8 @@ export function buildSitemapMeta(dataDir: string): SitemapMeta {
       const [, section, id, rest] = new URL(url).pathname.split('/');
       if (!id || rest) return 'pages';
       if (section === 'benchmarks') return benchIds.has(id) && !scored.has(id) ? 'benchmarks-no-scores' : 'benchmarks';
-      if (section === 'models' || section === 'makers') return section;
+      if (section === 'models') return modelIds.has(id) && !scoredModels.has(id) ? 'models-no-scores' : 'models';
+      if (section === 'makers') return section;
       return 'pages';
     },
   };

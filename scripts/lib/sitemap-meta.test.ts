@@ -106,3 +106,28 @@ test('the sitemap counts numeric scores, including zero, named measures and sepa
   assert.equal(sample.lastmodOf(SITE + '/benchmarks/stats/'), '2026-12-02');
   assert.equal(sample.lastmodOf(SITE + '/benchmarks/mention/'), '2026-11-10');
 });
+
+test('a model record with no scores goes in its own sitemap file', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'almanac-models-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const save = (name: string, data: unknown) => writeFileSync(join(root, name + '.json'), JSON.stringify(data));
+  mkdirSync(join(root, 'scores/rows'), { recursive: true });
+  save('benchmarks', [{ id: 'b', unit: '%' }]);
+  save('models', ['on-board', 'epoch-run', 'in-post', 'mention', 'new'].map((id) => ({ id })));
+  for (const file of ['labs', 'system-cards']) save(file, []);
+  save('reviewed', {});
+  save('measure-tables', {});
+  const columns = ['benchmark', 'model', 'date', 'score'];
+  save('scores/leaderboards', { columns, retrieved: '2026-12-01' });
+  save('scores/rows/b', { rows: [['b', 'on-board', null, 0]] });
+  save('scores/epoch', { columns, rows: [['b', 'epoch-run', null, 41.5]] });
+  save('cards', [
+    { model: 'in-post', date: '2026-11-10', results: [{ benchmark: 'b', score: 12 }] },
+    { model: 'mention', date: '2026-11-10', results: [{ benchmark: 'b', score: null }] },
+  ]);
+  const sample = buildSitemapMeta(root);
+  for (const id of ['on-board', 'epoch-run', 'in-post']) assert.equal(sample.chunkOf(`${SITE}/models/${id}/`), 'models', id);
+  for (const id of ['mention', 'new']) assert.equal(sample.chunkOf(`${SITE}/models/${id}/`), 'models-no-scores', id);
+  // a model we hold no record for is not ours to call empty
+  assert.equal(sample.chunkOf(`${SITE}/models/no-such-model/`), 'models');
+});

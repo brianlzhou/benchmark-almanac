@@ -915,7 +915,8 @@ export function modelSummary(id: string): ModelSummary {
   return out;
 }
 
-/** Models worth a page: anything with a launch post, an ECI score, or scores on three or more benchmarks from any source. */
+/** Models with enough scores to compare with others: a launch post, an ECI score, or scores on three or more
+ * benchmarks from any source. Until 2026-12-19 only these had a page. */
 const benchesByModel = new Map<string, Set<string>>();
 for (const s of [...epochScores, ...collectedScores, ...leaderboardScores, ...cardScores]) {
   if (!isModelRankableBenchmark(benchById.get(s.benchmark))) continue;
@@ -924,8 +925,11 @@ for (const s of [...epochScores, ...collectedScores, ...leaderboardScores, ...ca
   set.add(s.benchmark);
 }
 const launched = new Set(cards.map((c) => c.model));
-export const featuredModels = models.filter((m) => eciByModel.has(m.id) || launched.has(m.id) || (benchesByModel.get(m.id)?.size ?? 0) >= 3);
-/** Labs with a page of their own: those with at least one model that has a page (see pages/labs/[id].astro). */
+export const scoredModels = models.filter((m) => eciByModel.has(m.id) || launched.has(m.id) || (benchesByModel.get(m.id)?.size ?? 0) >= 3);
+/** Models with a page: every model record (pages/models/[id].astro). A new model has a page the day its record is
+ * added. With no scores yet the page says so, and it fills in as leaderboards and the lab publish them. */
+export const featuredModels = models;
+/** Labs with a page of their own: those with at least one model record (see pages/labs/[id].astro). */
 export const labPages = new Set(featuredModels.map((m) => m.lab).filter((l): l is string => !!l));
 
 export { eciOrder };

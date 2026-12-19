@@ -1,8 +1,9 @@
 // The Compare page's data: a small list of models for the picker (/compare/models.json) and one small file per
 // model with its best score on each benchmark from each source (/compare/m/<id>.json). The page fetches only the
-// files of the models it shows. Every model with a page of its own gets a file when it has any score. Models
-// without a page have too few scores to share more than a test or two with anything. The math is in compare.ts.
-import { benchmarks, labs, modelById, eciByModel, cards, systemCards, benchSummary, featuredModels, measureScores, AS_OF } from './data.ts';
+// files of the models it shows. A model gets a file when it has a launch post, an ECI score or scores on three or
+// more benchmarks (scoredModels). The others have too few scores to share more than a test or two with anything.
+// The math is in compare.ts.
+import { benchmarks, labs, modelById, eciByModel, cards, systemCards, benchSummary, scoredModels, measureScores, AS_OF } from './data.ts';
 import { areaOf } from './taxonomy.ts';
 import { isInternalEval } from './eval-kind.ts';
 import { isModelRankableBenchmark } from './entry-kind.ts';
@@ -18,7 +19,7 @@ let built: { files: Map<string, ModelFile>; index: ModelIndex } | null = null;
 
 function build() {
   if (built) return built;
-  const featured = new Set(featuredModels.map((m) => m.id));
+  const featured = new Set(scoredModels.map((m) => m.id));
   // the benchmarks each model's own launch posts and system cards report, with or without a number
   const cited = new Map<string, Set<string>>();
   for (const d of [...cards, ...systemCards]) {
