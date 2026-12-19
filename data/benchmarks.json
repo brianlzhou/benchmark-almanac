@@ -16281,6 +16281,37 @@
     "added": "2026-11-15"
   },
   {
+    "id": "ada-tamil-translate-bench",
+    "name": "ADA Tamil-English translation benchmark",
+    "org": "abishek-aiml",
+    "released": "2026-12-18",
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "access": "public",
+    "description": "Six models translate between Tamil and English on three test sets. Each model sees both clean sentences and copies that mimic speech recognition output.",
+    "note": "A separate comparison uses transcripts of FLEURS recordings. Only ADA and IndicTrans2 enter that comparison. The publisher reports no COMET scores for those inputs.",
+    "metric": "chrF++",
+    "unit": "score",
+    "better": "higher",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/abishek-aiml/ada-tamil-translate-bench",
+      "site": "https://huggingface.co/abishek-aiml/ada-translate-ta-en-200m",
+      "leaderboard": "https://huggingface.co/datasets/abishek-aiml/ada-tamil-translate-bench/raw/9908a3bb8bd79468599415d6afd4b0769ab95491/scores.csv"
+    },
+    "evidence": [
+      "https://huggingface.co/datasets/abishek-aiml/ada-tamil-translate-bench/raw/9908a3bb8bd79468599415d6afd4b0769ab95491/README.md",
+      "https://huggingface.co/abishek-aiml/ada-translate-ta-en-200m/raw/fa5e3aa515098a7a5b7da458af69f4b8145f0303/README.md",
+      "https://huggingface.co/datasets/abishek-aiml/ada-tamil-translate-bench",
+      "https://huggingface.co/abishek-aiml/ada-translate-ta-en-200m",
+      "https://huggingface.co/datasets/abishek-aiml/ada-tamil-translate-bench/raw/9908a3bb8bd79468599415d6afd4b0769ab95491/scores.csv"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19"
+  },
+  {
     "id": "adabner",
     "name": "AdabNER",
     "category": "multilingual",
@@ -119214,6 +119245,45 @@
       "https://huggingface.co/api/datasets/open-cn-llm-leaderboard/EmbodiedVerse_results/tree/main"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "embodigrade",
+    "name": "EmbodiGrade",
+    "org": "Meituan and Beihang University",
+    "released": "2026-12-18",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "access": "public",
+    "description": "Agents control simulated robots on 60 lab tasks and 50 tabletop jobs without demonstrations. A separate test gives policies ten demonstrations per training task and checks whether they generalize. Eight policies also control a physical robot.",
+    "note": "The zero-shot comparison weights lab tasks at 30% and tabletop jobs at 70%. It excludes 50 planned mobile tasks. The live leaderboard also factors in safety.",
+    "metric": "Success rate",
+    "unit": "%",
+    "better": "higher",
+    "links": {
+      "site": "https://meituan-longcat.github.io/EmbodiGrade/",
+      "leaderboard": "https://meituan-longcat.github.io/EmbodiGrade/leaderboard.html",
+      "paper": "https://raw.githubusercontent.com/meituan-longcat/EmbodiGrade/0270aca229256b91cf04bb4999120b6659f24453/assets/EmbodiGrade.pdf",
+      "repo": "https://github.com/meituan-longcat/EmbodiGrade",
+      "dataset": "https://huggingface.co/datasets/meituan-longcat/EmbodiGrade"
+    },
+    "evidence": [
+      "https://huggingface.co/datasets/meituan-longcat/EmbodiGrade/raw/2b61a2ceaa6ed9a09a224a7d03f44d60d5c1088a/README.md",
+      "https://meituan-longcat.github.io/EmbodiGrade/data/results.js",
+      "https://meituan-longcat.github.io/EmbodiGrade/js/leaderboard.js",
+      "https://raw.githubusercontent.com/meituan-longcat/EmbodiGrade/0270aca229256b91cf04bb4999120b6659f24453/README.md",
+      "https://meituan-longcat.github.io/EmbodiGrade/",
+      "https://meituan-longcat.github.io/EmbodiGrade/leaderboard.html",
+      "https://raw.githubusercontent.com/meituan-longcat/EmbodiGrade/0270aca229256b91cf04bb4999120b6659f24453/assets/EmbodiGrade.pdf",
+      "https://github.com/meituan-longcat/EmbodiGrade",
+      "https://huggingface.co/datasets/meituan-longcat/EmbodiGrade"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "embodiverse",
@@ -304033,6 +304103,43 @@
     "metric": "Mean success rate across six conditions",
     "envId": "libero",
     "gymScope": "built-on"
+  },
+  {
+    "id": "robocha-40",
+    "name": "RoboCha-40",
+    "org": "Adobe Research and Stanford University",
+    "released": "2026-12",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "access": "public",
+    "description": "Ten models control simulated robots on 40 tasks. Each task tests reasoning, dynamic manipulation, precision or cooperation. The leaderboard reports both success and partial credit.",
+    "note": "The main comparison covers 400 episodes. Separate studies vary the thinking effort of GPT-6.1 Sol and the difficulty of three tasks.",
+    "metric": "Success rate",
+    "unit": "%",
+    "better": "higher",
+    "links": {
+      "site": "https://ys-imtech.github.io/projects/EmbodiedStudio/",
+      "leaderboard": "https://ys-imtech.github.io/projects/EmbodiedStudio/#leaderboard",
+      "dataset": "https://huggingface.co/datasets/ysmikey/RoboCha-40"
+    },
+    "evidence": [
+      "https://huggingface.co/datasets/ysmikey/Embodied_studio/raw/5c12cd7fc370bafb2a06739133195a0a4556c86e/README.md",
+      "https://huggingface.co/datasets/ysmikey/RoboCha-40/raw/f2fbbdfdb3a9bc97be53cfa00dac6a8a52c29678/README.md",
+      "https://ys-imtech.github.io/projects/EmbodiedStudio/assets/data.js",
+      "https://ys-imtech.github.io/projects/EmbodiedStudio/assets/site.js",
+      "https://huggingface.co/datasets/ysmikey/Embodied_studio",
+      "https://ys-imtech.github.io/projects/EmbodiedStudio/",
+      "https://ys-imtech.github.io/projects/EmbodiedStudio/#leaderboard",
+      "https://huggingface.co/datasets/ysmikey/RoboCha-40"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "aliases": [
+      "Embodied Studio RoboCha-40"
+    ]
   },
   {
     "id": "robochallenge",
