@@ -47,8 +47,11 @@ export function msebRows(config: Config): LeaderboardRow[] {
     seen.add(key);
     const metrics: Record<string, number> = {};
     values.forEach((v, i) => {
-      if (v === null) return;
-      if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || (headings[i] !== 'Transcription' && v > 100))
+      // Google sorts missing values last. Its formatting.py uses the opposite
+      // sentinel for Transcription, the only column where lower is better.
+      const missing = headings[i] === 'Transcription' ? 1e9 : -1e9;
+      if (v === null || v === missing) return;
+      if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v >= 1e9 || (headings[i] !== 'Transcription' && v > 100))
         throw new Error('Invalid MSEB category average');
       metrics[headings[i]] = v;
     });

@@ -20,6 +20,9 @@ const board: Leaderboard = {
   aliases: { 'Gemini CLI (Gemini 4 Argon Medium)': 'gemini-4-argon' },
   async fetch() {
     const rows = reviewedProRows(await fetchText(FEED), parseCsv);
+    // Reject a stale feed even when it passes all pre-withdrawal history checks.
+    if (rows.some(r => r.harness === 'pi_extract_hy4_vision_evidence' || r.model === 'Pi (Tencent Hy4)'))
+      throw new Error('ExtractBench: publisher withdrew Pi from the live ranking');
     board.stats = proStats;
     return rows;
   },

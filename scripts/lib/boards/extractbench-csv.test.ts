@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { checkKaggle, proRows, proStats, reviewedProRows, standardRows } from './extractbench-csv.ts';
 import history from './extractbench-pro-history.json' with { type: 'json' };
 
+import pro from '../../leaderboards/extractbench-pro.ts';
 import { parseCsv as parse } from '../util.ts';
 type RecordRow = Record<string, string>;
 function table(rs: RecordRow[]) {
@@ -160,7 +161,7 @@ test('The two ExtractBench sources have separate coverage guards', () => {
   assert.throws(() => checkKaggle([...both, { source: 'kaggle', model: 'Extra', score: NaN }]), /incomplete Kaggle/);
 });
 
-test('Retained measurements remain separate, with no silent replacement of reviewed Pro systems', () => {
+test('Retained measurements remain separate, with no silent replacement of reviewed Pro systems', async t => {
   assert.equal(history.rows.length, 19);
   assert.equal(history.rows.flatMap(r => Object.keys(r.metrics)).filter(k => k.endsWith('_No_Time_Limit')).length, 76);
   assert.equal(history.rows.reduce((n, r) => n + Object.keys(r.metrics).length, 0), 332);
@@ -176,6 +177,13 @@ test('Retained measurements remain separate, with no silent replacement of revie
     r.Confidence_Added_Cost_Per_Page = '0';
     r.Latency_S_Per_Doc = '3.125';
   }
+  // The historical input remains reproducible, but it is no longer a valid live ranking.
+  t.mock.method(globalThis, 'fetch', async () => new Response(table(fixture)));
+  await assert.rejects(pro.fetch(), /withdrew Pi/);
+  const unreviewed = fixture.map(r => r.Pipeline === 'pi_extract_hy4_vision_evidence'
+    ? { ...r, Provider: 'PageIndex Page Extract 2 Pro', Pipeline: 'pageindex_page_extract_2_pro', Reasoning: '' }
+    : r);
+  assert.throws(() => reviewedProRows(table(unreviewed), parse), /missing reviewed Pro system Pi/);
   const current = reviewedProRows(table(fixture), parse);
   const missing = fixture.map(r => r.Provider === 'Datalab Fast' ? { ...r, Provider: 'Replacement' } : r);
   assert.throws(() => reviewedProRows(table(missing), parse), /missing new Pro system/);
