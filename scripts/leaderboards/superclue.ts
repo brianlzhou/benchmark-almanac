@@ -190,7 +190,7 @@ const board: Leaderboard = {
   async fetch() {
     const round = (await scChunk('GeneralBoardPage-')).match(/selectedDate:"([^"]+)"/)?.[1];
     if (!round) throw new Error('current round not found');
-    return scRows(`/data/generalboard/${round}.xlsx`, '总排行榜', '模型名称', {
+    const rows = await scRows(`/data/generalboard/${round}.xlsx`, '总排行榜', '模型名称', {
       parts: {
         agenticCoding: '智能体编程',
         mathReasoning: '数理推理',
@@ -199,6 +199,16 @@ const board: Leaderboard = {
         longContext: '超长上下文',
       },
     });
+    // The November sheet changed two access flags without a corresponding public checkpoint.
+    // The open 2.4T Qwen base and final LongCat release do not establish access to these snapshots.
+    if (round === '2026年11月') {
+      for (const name of ['Qwen3.8-Max-0902', 'LongCat-2.5-Preview']) {
+        const matches = rows.filter(r => r.model === name);
+        if (matches.length !== 1 || matches[0].open === undefined) throw new Error('Review SuperCLUE access for ' + name);
+        matches[0].open = false;
+      }
+    }
+    return rows;
   },
 };
 export default board;
