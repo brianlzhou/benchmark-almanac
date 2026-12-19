@@ -1,9 +1,9 @@
-// Both version URLs serve the same bundle. The two editions even share an agent
+// All version URLs serve the same bundle. The two editions even share an agent
 // called Skydive. Select data by structure and binding, never by list order.
 import { jsLiteral } from '../html.ts';
 import { fetchText } from '../util.ts';
 
-export const realtimePage = (edition: '1.0' | '2.0') => 'https://realtimeagents.org/leaderboard/?version=' + edition;
+export const realtimePage = (edition: '1.0' | '1.5' | '2.0') => 'https://realtimeagents.org/leaderboard/?version=' + edition;
 
 export async function realtimeBundle(page: string) {
   const html = await fetchText(page, {}, 1);
@@ -19,7 +19,7 @@ export function realtimeDate(date: string, first: string, retrieved: string) {
 
 // Only the minifier's Boolean constants require normalization. Leave strings
 // untouched. A list cannot continue through another variable assignment.
-export function realtimeEntries<T>(js: string, edition: '1.0' | '2.0', retrieved: string) {
+export function realtimeEntries<T>(js: string, edition: '1.0' | '1.5' | '2.0', retrieved: string) {
   const lists = [];
   const pattern = /([\w$]+)\s*=\s*"(\d{4}-\d\d-\d\d)"\s*,\s*([\w$]+)\s*=\s*(\[\s*\{[^;=]{1,250000}?\}\s*\])\s*,\s*[\w$]+\s*=\s*\{\s*updated\s*:\s*([\w$]+)\s*,\s*entries\s*:\s*([\w$]+)\s*\}/g;
   for (const [, dateVar, date, listVar, literal, updated, entries] of js.matchAll(pattern)) {
