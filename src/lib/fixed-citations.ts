@@ -364,6 +364,7 @@ export const reportSources = new Map<string, string>([
   ['tow-center-ai-search-citations', 'https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php'],
   ['toxigen-discriminative', 'https://eval.cards/evals/swissai-apertus-evals/toxigen'],
   ['transluce-user-awareness', 'https://transluce.org/user-awareness'],
+  ['trustywebbench-v1-8-google', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/'],
   ['turing-ui', 'https://21st.dev/benchmarks/turing-ui'],
   ['twitter-financial-news-sentiment', 'https://github.com/AI4Finance-Foundation/FinGPT/tree/master/fingpt/FinGPT_Sentiment_Analysis_v3'],
   ['u-artifacts-bytedance', 'https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/research/Seed-1.8-Modelcard.pdf#page=7'],
