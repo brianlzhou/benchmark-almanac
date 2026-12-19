@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { key, githubHeaders, readJson, dataPath, daysAgo } from '../util.ts';
 import { parseSitemap } from './sites.ts';
-import { FROM, GENERAL, NICHE, KNOWN_ORGS, seen, knownId, names, hubStageA, humanize, arxivId, githubRepo, type Reader } from './core.ts';
+import { FROM, GENERAL, NICHE, KNOWN_ORGS, seen, knownId, names, hubStageA, humanize, arxivId, githubRepo, isoDate, type Reader } from './core.ts';
 
 export async function epochHub(r: Reader) {
   const zipBytes = await r.bytes('https://epoch.ai/data/benchmark_data.zip', { timeout: 100_000 });
@@ -441,6 +441,44 @@ export function resultsModels(card: string): { models: number; labs: number } {
   return { models: hits.length, labs: new Set(hits.map((m) => m.lab)).size };
 }
 
+// Finish the newest-first listing before reading any cards. A broken later page
+// must leave the last successful window intact.
+async function hfBenchmarkIds(r: Reader) {
+  const feed = 'https://huggingface.co/api/datasets?filter=benchmark&sort=createdAt&direction=-1&limit=1000';
+  const ids = new Set<string>();
+  const pages = new Set<string>();
+  let url = feed;
+  while (true) {
+    if (pages.has(url)) throw new Error('Repeated Hugging Face dataset cursor');
+    pages.add(url);
+    const res = await r.request(url);
+    const page = await res.json();
+    if (!Array.isArray(page) || !page.length) throw new Error('Empty or invalid Hugging Face dataset page');
+    let older = false;
+    for (const d of page) {
+      const date = typeof d?.createdAt === 'string' && isoDate(d.createdAt);
+      if (!date || date !== d.createdAt.slice(0, 10) || typeof d.id !== 'string' || !/^[\w-][\w.-]*\/[\w-][\w.-]*$/.test(d.id))
+        throw new Error('Invalid Hugging Face dataset ID or creation date');
+      if (date < FROM) older = true;
+      else if (older) throw new Error('Unordered Hugging Face dataset window');
+      else ids.add(d.id);
+    }
+    if (older) break;
+    const links = res.headers.get('link') ?? '';
+    const next = links.match(/<([^>]+)>\s*;\s*rel\s*=\s*"?next\b/i)?.[1];
+    if (!next) {
+      if (page.length >= 1000 || /rel\s*=\s*"?next\b/i.test(links)) throw new Error('Incomplete Hugging Face dataset window');
+      break;
+    }
+    const link = new URL(next, url);
+    const cursor = link.searchParams.get('cursor');
+    if (link.origin !== 'https://huggingface.co' || link.pathname !== '/api/datasets' || !cursor)
+      throw new Error('Unexpected Hugging Face dataset continuation');
+    url = feed + '&cursor=' + encodeURIComponent(cursor);
+  }
+  return [...ids];
+}
+
 // New Hugging Face datasets tagged "benchmark" whose card reports results for current models. About 60 datasets a
 // day get the tag, most of them uploads with no results. A card table that names at least three current models
 // from at least two labs marks a benchmark someone has run. Added 2026-11-05, after the scan missed ShadowBench,
@@ -448,17 +486,20 @@ export function resultsModels(card: string): { models: number; labs: number } {
 // before, this found about two datasets a day, from lab releases to personal projects, so a find counts as one
 // feed: it goes to the watch list until a second source names it or the org is a known one.
 export async function hfBenchmarkResults(r: Reader) {
-  type D = { id: string; createdAt?: string };
-  const list = (await r.json<D[]>('https://huggingface.co/api/datasets?filter=benchmark&sort=createdAt&direction=-1&limit=1000')).filter((d) => (d.createdAt ?? '').slice(0, 10) >= FROM);
-  const ids = list.map((d) => d.id);
+  const ids = await hfBenchmarkIds(r);
+  const deferred = new Set<string>();
   // every dataset in the window is new on the first run, since the window itself bounds the work
   const fresh = await r.fresh('hfBenchmarkResults', ids, async () => []);
   for (const id of fresh) {
     // model outputs from a benchmark ("tale_suite_trajectories", "PAT-leaderboard-results") are not a new benchmark
     if (/[-_](?:trajector(?:y|ies)|traces?|outputs?|responses|generations|predictions|completions|logs?|results)$/i.test(id)) continue;
-    const card = await r.text(`https://huggingface.co/datasets/${id}/raw/main/README.md`).catch(() => '');
+    const card = await r.text(`https://huggingface.co/datasets/${id}/raw/main/README.md`).catch(() => undefined);
+    r.signal.throwIfAborted();
+    if (!card?.trim() || /^\s*(?:<!doctype html\b|<html\b)/i.test(card)) {
+      deferred.add(id);
+      continue;
+    }
     r.read();
-    if (!card) continue;
     const { models, labs } = resultsModels(card);
     if (models < 3 || labs < 2) continue;
     const pretty = card.match(/^pretty_name:\s*["']?([^"'\n]+)/m)?.[1]?.trim();
@@ -474,7 +515,9 @@ export async function hfBenchmarkResults(r: Reader) {
       { feed: 'Hugging Face datasets with results' },
     );
   }
-  r.remember('hfBenchmarkResults', ids);
+  // Only a complete listing reaches this point. Keep the rolling window, except for cards to retry.
+  if (deferred.size) r.note(`deferred ${deferred.size} unreadable Hugging Face dataset cards`);
+  r.remember('hfBenchmarkResults', ids.filter(id => !deferred.has(id)));
 }
 
 // Hugging Face Spaces hosting standalone benchmark leaderboards.
