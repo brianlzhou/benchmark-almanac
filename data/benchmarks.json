@@ -18865,6 +18865,39 @@
     ]
   },
   {
+    "id": "agent-duel",
+    "name": "Agent Duel",
+    "org": "Bottomless",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "agent-task",
+    "access": "private",
+    "description": "Developers compare two coding agents on the same request in their own repositories. They vote before the app reveals the models. The leaderboard uses a Bradley-Terry model.",
+    "note": "The default ranking includes early votes. The intervals summarize posterior uncertainty. Cost and time adjust for the mix of battles.",
+    "metric": "Elo rating",
+    "unit": "elo",
+    "better": "higher",
+    "links": {
+      "site": "https://agentduel.com/",
+      "leaderboard": "https://agentduel.com/leaderboard",
+      "repo": "https://github.com/bottomless/agent-duel",
+      "paper": "https://agentduel.com/leaderboard/methodology"
+    },
+    "evidence": [
+      "https://agentduel.com/leaderboard",
+      "https://agentduel.com/leaderboard/methodology",
+      "https://api.github.com/repos/bottomless/agent-duel",
+      "https://api.github.com/repos/bottomless/agent-duel/releases?per_page=100",
+      "https://agentduel.com/",
+      "https://github.com/bottomless/agent-duel"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "released": "2026-10"
+  },
+  {
     "id": "agent-harness-misuse-eval-google",
     "name": "Agent harness misuse evaluation",
     "aliases": [
@@ -178206,6 +178239,37 @@
     "added": "2026-11-19"
   },
   {
+    "id": "inverse-av",
+    "name": "INVERSE-AV",
+    "org": "INVERSE-AV Contributors",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "access": "public",
+    "description": "Models infer motion and physical events from short clips. The benchmark checks how changes to sound and video affect predictions. It also measures whether models withhold unsupported answers.",
+    "note": "The v2.1.0 card identifies the results as v2.0 Core, which covers 588 clips. The full collection contains 1,026 clips. Sampling rates and audio inputs differ by model.",
+    "metric": "Overall composite",
+    "unit": "score",
+    "better": "higher",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/lucas1026/inverse-av",
+      "leaderboard": "https://huggingface.co/datasets/lucas1026/inverse-av"
+    },
+    "evidence": [
+      "https://huggingface.co/datasets/lucas1026/inverse-av/raw/57397ad6f2569a197bfa11569fa251454014738d/README.md",
+      "https://huggingface.co/api/datasets/lucas1026/inverse-av",
+      "https://huggingface.co/datasets/lucas1026/inverse-av"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "released": "2026-12-17",
+    "aliases": [
+      "INVERSE-AV v2.1.0"
+    ]
+  },
+  {
     "id": "inverse-ifeval",
     "name": "Inverse IFEval",
     "aliases": [
@@ -199887,6 +199951,32 @@
     "metric": "Bradley–Terry rating"
   },
   {
+    "id": "llm-clash",
+    "name": "LLM Clash",
+    "org": "LLM Clash",
+    "category": "writing-creative-taste",
+    "subcategory": "writing-creative",
+    "level": "everyday",
+    "scoring": "head-to-head",
+    "format": "open-ended",
+    "access": "unknown",
+    "description": "Language models compete in live verse battles. Model judges score each round and viewers vote. The site ranks competitors by Elo.",
+    "note": "The public snapshot shows only four or five completed battles per model. The site does not report uncertainty intervals.",
+    "metric": "Elo rating",
+    "unit": "elo",
+    "better": "higher",
+    "links": {
+      "site": "https://llmclash.io/",
+      "leaderboard": "https://llmclash.io/ratings/models"
+    },
+    "evidence": [
+      "https://llmclash.io/ratings/models",
+      "https://llmclash.io/"
+    ],
+    "confidence": "likely",
+    "added": "2026-12-19"
+  },
+  {
     "id": "llm-colosseum",
     "name": "LLM Colosseum",
     "aliases": [
@@ -206616,6 +206706,42 @@
       "https://web.cs.ucla.edu/~kwchang/bibliography/ramakrishna2025lume/"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "lumenfall-arena",
+    "name": "Lumenfall Arena",
+    "org": "Lumenfall",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "access": "private",
+    "description": "People compare two anonymous media outputs. Lumenfall publishes separate rankings for image generation, editing, upscaling, video generation and vector graphics.",
+    "note": "The site labels the rating Elo. It uses a conservative TrueSkill estimate. Each ranking has a different model pool.",
+    "metric": "Conservative TrueSkill rating",
+    "unit": "rating",
+    "better": "higher",
+    "links": {
+      "site": "https://lumenfall.ai/arena",
+      "leaderboard": "https://lumenfall.ai/arena",
+      "paper": "https://lumenfall.ai/arena/methodology"
+    },
+    "evidence": [
+      "https://lumenfall.ai/arena/methodology",
+      "https://lumenfall.ai/arena/history",
+      "https://lumenfall.ai/blog/which-ai-makes-the-best-images-we-had-humans-vote-3-500-times-to-find-out",
+      "https://lumenfall.ai/arena/image-editing",
+      "https://lumenfall.ai/arena/image-to-video",
+      "https://lumenfall.ai/arena/image-upscaling",
+      "https://lumenfall.ai/arena/text-to-image",
+      "https://lumenfall.ai/arena/text-to-vector",
+      "https://lumenfall.ai/arena/text-to-video",
+      "https://lumenfall.ai/arena"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "released": "2026"
   },
   {
     "id": "lumosbench",
@@ -270587,6 +270713,31 @@
     "added": "2026-12-10"
   },
   {
+    "id": "parking-bench-google",
+    "name": "Parking Bench",
+    "org": "Google",
+    "category": "games-long-horizon",
+    "subcategory": "games-puzzles",
+    "level": "everyday",
+    "scoring": "head-to-head",
+    "format": "agent-task",
+    "access": "unknown",
+    "description": "Gemini models attempt five sliding car puzzles from live overhead views of the board. Google compares completion time and token use.",
+    "note": "Google reports that Gemini Helium finished 15.9% faster than Gemini Hydrogen and used 30.2% fewer tokens in one run. The post gives no absolute totals.",
+    "metric": "Relative speed improvement",
+    "unit": "%",
+    "better": "higher",
+    "links": {
+      "site": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    "evidence": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    ],
+    "confidence": "likely",
+    "added": "2026-12-19",
+    "released": "2026-12-18"
+  },
+  {
     "id": "parlacap-test",
     "name": "ParlaCAP Test Datasets",
     "aliases": [
@@ -295824,6 +295975,34 @@
     "added": "2026-11-01"
   },
   {
+    "id": "realquanbench",
+    "name": "RealQuanBench",
+    "org": "RealQuanBench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "access": "public+private-holdout",
+    "description": "Agents work across seven areas of quantum science. The overall score gives equal weight to 20 workflows.",
+    "note": "The authors compare 14 combinations of models and agent harnesses. The mean across 22 configurations uses different weights. The authors withhold the graders and reference solutions.",
+    "metric": "Overall score R",
+    "unit": "score",
+    "better": "higher",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/RealQuanBench/RealQuanBench",
+      "leaderboard": "https://huggingface.co/datasets/RealQuanBench/RealQuanBench"
+    },
+    "evidence": [
+      "https://huggingface.co/datasets/RealQuanBench/RealQuanBench/raw/b81e67aeae482fbc59c04858d62abaa2ed2ea44b/README.md",
+      "https://huggingface.co/api/datasets/RealQuanBench/RealQuanBench",
+      "https://huggingface.co/datasets/RealQuanBench/RealQuanBench"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "released": "2026-12-17"
+  },
+  {
     "id": "realsec-bench",
     "name": "RealSec-bench",
     "category": "cyber",
@@ -295864,12 +296043,12 @@
     "released": "2026-10",
     "links": {
       "paper": "https://arxiv.org/abs/2610.22155",
-      "repo": "https://github.com/RealtimeAgents/Realtime-Bench",
+      "repo": "https://github.com/RealtimeAgents/Realtime-Bench/tree/rtbench-v1.0",
       "site": "https://realtimeagents.org/",
       "leaderboard": "https://realtimeagents.org/leaderboard/?version=1.0"
     },
-    "access": "public",
-    "note": "The leaderboard averages each task's first three Wall Clock runs (pass^1) and also reports pass^3, the share of tasks solved in all three. Jev was run on the 30 web tasks only, with text input. The paper adds Paused Clock and Token Clock runs, which remove or simulate the delay of inference.",
+    "access": "public+private-holdout",
+    "note": "The authors publish 20 tasks and reserve a private set for official evaluation. The leaderboard averages each task's first three Wall Clock runs (pass^1) and also reports pass^3, the share of tasks solved in all three. Jev was run on the 30 web tasks only, with text input. The paper adds Paused Clock and Token Clock runs, which remove or simulate the delay of inference.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -295879,7 +296058,8 @@
       "https://realtimeagents.org/",
       "https://realtimeagents.org/blog/introducing-realtime-bench-2/",
       "https://realtimeagents.org/leaderboard/?version=1.0",
-      "https://realtimeagents.org/blog/realtime-bench/"
+      "https://realtimeagents.org/blog/realtime-bench/",
+      "https://github.com/RealtimeAgents/Realtime-Bench/blob/0b6948c029f5d80f2224dd47c848ad61617337aa/README.md"
     ],
     "added": "2026-11-04",
     "family": "realtime-bench",
@@ -295888,7 +296068,7 @@
   },
   {
     "id": "realtime-bench-2-0",
-    "name": "Realtime-Bench 2.0",
+    "name": "Realtime-Bench 1.5",
     "category": "computer-use-browser",
     "subcategory": "computer-desktop",
     "level": "everyday",
@@ -295898,12 +296078,12 @@
     "org": "University of Texas at Austin, Ohio State University, UIUC, NVIDIA, Northwestern University and Steadyworks",
     "released": "2026-12-17",
     "links": {
-      "repo": "https://github.com/RealtimeAgents/Realtime-Bench-2.0",
-      "site": "https://realtimeagents.org/blog/introducing-realtime-bench-2/",
-      "leaderboard": "https://realtimeagents.org/leaderboard/?version=2.0"
+      "repo": "https://github.com/RealtimeAgents/Realtime-Bench",
+      "site": "https://realtimeagents.org/blog/introducing-realtime-bench-1-5/",
+      "leaderboard": "https://realtimeagents.org/leaderboard/?version=1.5"
     },
     "access": "public",
-    "note": "Version 2.0 starts with 15 new tasks across 13 domains. The original edition had 50 tasks. The team plans to add tasks over time.",
+    "note": "The authors renamed the December 17 release from 2.0 to 1.5. It has 15 tasks across 13 domains. The original edition has 50 tasks. The team plans to add tasks.",
     "metric": "Task success rate",
     "unit": "%",
     "better": "higher",
@@ -295914,14 +296094,21 @@
       "https://realtimeagents.org/",
       "https://realtimeagents.org/blog/",
       "https://github.com/RealtimeAgents/Realtime-Bench-2.0/blob/main/README.md",
-      "https://realtimeagents.org/leaderboard/?version=2.0"
+      "https://realtimeagents.org/leaderboard/?version=2.0",
+      "https://realtimeagents.org/blog/introducing-realtime-bench-1-5/",
+      "https://realtimeagents.org/leaderboard/?version=1.5",
+      "https://github.com/RealtimeAgents/Realtime-Bench/blob/553778d49c95e0bddd4ede2fa1150673cca71443/README.md",
+      "https://github.com/RealtimeAgents/Realtime-Bench/blob/ea32f5f417d76626a20b1156069c4c6c82b97352/README.md"
     ],
     "added": "2026-12-18",
     "family": "realtime-bench",
-    "version": "2.0",
+    "version": "1.5",
     "aliases": [
       "Realtime-Bench v2.0",
-      "RealtimeBench 2.0"
+      "RealtimeBench 2.0",
+      "Realtime-Bench 2.0",
+      "Realtime-Bench v1.5",
+      "RealtimeBench 1.5"
     ]
   },
   {
@@ -297022,6 +297209,33 @@
       "https://github.com/QwenLM/RecreationWorld",
       "https://huggingface.co/datasets/Qwen/RecreationBench"
     ]
+  },
+  {
+    "id": "recruiterbench",
+    "name": "RecruiterBench",
+    "org": "Wrangle",
+    "category": "economic-work",
+    "subcategory": "work-occupations",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "access": "private",
+    "description": "People search systems rank up to 200 candidates for each of 290 job postings across 58 industries and job functions. GPT-6 Luna awards full or partial credit against the job requirements.",
+    "note": "Only two Wrangle modes ran the full test. RecruiterBench Lite covers 58 searches across five providers. Wrangle ran the October comparisons outside Valkyrie.",
+    "metric": "Precision at 200",
+    "unit": "%",
+    "better": "higher",
+    "links": {
+      "site": "https://www.vals.ai/community/recruiterbench",
+      "leaderboard": "https://www.vals.ai/community/recruiterbench"
+    },
+    "evidence": [
+      "https://www.vals.ai/community/recruiterbench",
+      "https://www.vals.ai/news/community-benchmarks"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "released": "2026-12-17"
   },
   {
     "id": "rectom",
@@ -320924,7 +321138,7 @@
       "leaderboard": "https://senior-swe-bench.snorkel.ai/agents"
     },
     "access": "public+private-holdout",
-    "note": "100 tasks, 50 public. The leaderboard lists 23 models and reports tasteful solves. Launched 2026-06-30.",
+    "note": "Snorkel released 100 tasks, including 50 public tasks. The default comparison expanded from 88 tasks to 95 on July 30. Some agents have fewer results. Kaggle reports a separate set of 44 scored tickets and three informational tickets.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -320932,7 +321146,10 @@
       "https://senior-swe-bench.snorkel.ai/",
       "https://senior-swe-bench.snorkel.ai/agents",
       "https://senior-swe-bench.snorkel.ai/blog",
-      "https://senior-swe-bench.snorkel.ai/blog/2026-06-16-how-it-works"
+      "https://senior-swe-bench.snorkel.ai/blog/2026-06-16-how-it-works",
+      "https://www.kaggle.com/benchmarks/snorkel-ai/senior-swe-bench",
+      "https://www.kaggle.com/api/v1/benchmarks/snorkel-ai/senior-swe-bench/leaderboard",
+      "https://senior-swe-bench.snorkel.ai/blog/2026-07-30-refresh"
     ],
     "added": "2026-11-01"
   },
@@ -327423,6 +327640,36 @@
       "https://huggingface.co/datasets/stanfordnlp/snli"
     ],
     "added": "2026-11-29"
+  },
+  {
+    "id": "snookerbench",
+    "name": "SnookerBench",
+    "org": "Zongze Du and colleagues",
+    "category": "world-models",
+    "subcategory": "world-physics",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "access": "public",
+    "description": "Models predict the path of a cue ball from broadcast footage. The authors evaluate 256 strokes and separately test camera classification on one match.",
+    "note": "Position errors use pixels. The pass measures align routes at first contact. The project reports a separate three-expert reference.",
+    "metric": "Physics and reference agreement after alignment",
+    "unit": "%",
+    "better": "higher",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.28594",
+      "repo": "https://github.com/snookerai/snookerbench",
+      "site": "https://snookerai.github.io/snookerbench/"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2612.28594",
+      "https://snookerai.github.io/snookerbench/",
+      "https://api.github.com/repos/snookerai/snookerbench",
+      "https://github.com/snookerai/snookerbench"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "released": "2026-12-17"
   },
   {
     "id": "snorkel-agentic-coding",

@@ -1,12 +1,13 @@
-// Realtime-Bench 2.0. The release starts with 15 tasks and the authors plan
+// Realtime-Bench 1.5. The release starts with 15 tasks and the authors plan
 // to add more. A changed task set needs a new review before comparing scores.
+import { createHash } from 'node:crypto';
 import type { BoardStat, Leaderboard, LeaderboardRow } from './types.ts';
 import type { MeasureRow, MeasureTable } from '../../src/lib/measure-tables.ts';
 import { realtimeBundle, realtimeDate, realtimeEntries, realtimePage } from '../lib/boards/realtime-bundle.ts';
-import { jsLiteral, tables } from '../lib/html.ts';
+import { jsLiteral, tables, text } from '../lib/html.ts';
 import { today } from '../lib/util.ts';
 
-const page = realtimePage('2.0');
+const page = realtimePage('1.5');
 const domains = ['Work', 'Life', 'Play'] as const;
 type Domain = typeof domains[number];
 type Summary = { solved: number; total: number; latencyMean: number };
@@ -30,7 +31,7 @@ const launch = new Map([
 ]);
 
 function check(value: unknown, field: string): asserts value {
-  if (!value) throw new Error('Realtime-Bench 2.0 changed ' + field);
+  if (!value) throw new Error('Realtime-Bench 1.5 changed ' + field);
 }
 
 // Check the public task catalog as well as each agent's matrix. A task can
@@ -41,6 +42,7 @@ function checkCatalog(js: string) {
   const list = jsLiteral<{ id: string; domain: string }[]>(catalogs[0][2], 0);
   check(list.length === tasks.length && domains.every(domain => taskGroups[domain].every(id =>
     list.some(t => t.id === id && t.domain === domain))), 'task catalog');
+  return list;
 }
 
 function summarize(section: Summary, ids: string[], outcomes: Entry['tasks'], name: string) {
@@ -49,15 +51,72 @@ function summarize(section: Summary, ids: string[], outcomes: Entry['tasks'], na
   return Number((100 * section.solved / section.total).toFixed(1));
 }
 
+// The 1.5 site still serves the old 2.0 link. Its default view now prints
+// seven chart labels instead of the table. The last published table confirmed
+// the agents, providers, release dates, rounded rates and latencies for this
+// exact snapshot. Require a review before relying on a different chart alone.
+const launchSnapshotSha256 = '5b2a119a560bad6a4ba432ba4d8b7189a3b188654286f3fed2a069b5062a4d00';
+
+export function printedChart(html: string, js: string, data: Entry[]) {
+  const plots = [...html.matchAll(/<svg\b[^>]*aria-label="Success rate versus average E2E Latency"[^>]*>([\s\S]*?)<\/svg>/g)];
+  check(plots.length === 1 && /<button\b[^>]*aria-pressed="true"[^>]*>Overall<\/button>/.test(html), 'overall chart');
+  const anchors = [...plots[0][1].matchAll(/<a\b[^>]*>/g)];
+  check(anchors.length === data.length, 'chart roster');
+  const points = new Map<string, string>();
+  for (const [anchor] of anchors) {
+    const ids = [...anchor.matchAll(/\sdata-entry="([^"]+)"/g)];
+    const labels = [...anchor.matchAll(/\saria-label="([^"]+)"/g)];
+    check(ids.length === 1 && labels.length === 1 && !points.has(ids[0][1]), 'chart identity');
+    points.set(ids[0][1], labels[0][1]);
+  }
+
+  // Read the literal used by the release-date column, never a nearby date
+  // from another list. Minification can rename both variables.
+  const bindings = [...js.matchAll(/children:"Release date"\}[^;]{1,180}?\.map\(([\w$]+)=>\{[^;]{1,380}?,([\w$]+)=([\w$]+)\[\1\.model\];return [^;]{1,1400}?dateTime:\2\.date,children:\2\.date\}/g)];
+  const maps = [...js.matchAll(/const ([\w$]+)=(\{skydive:\{date:.*?\}\})/g)];
+  check(bindings.length === 1 && maps.length === 1 && bindings[0][3] === maps[0][1], 'release map binding');
+  const releases = jsLiteral<Record<string, { date: string }>>(maps[0][2], 0);
+  return data.map(e => {
+    check(Number.isFinite(e.overall?.latencyMean) && e.overall?.total > 0, 'chart metrics');
+    const label = e.name + (e.model === 'skydive' ? '' : ' (Turn-based agent)');
+    const rate = (100 * e.overall.solved / e.overall.total).toFixed(2);
+    const prefix = label + ': ' + rate + '% Success rate, ' + e.overall.latencyMean.toFixed(2) + 's; ';
+    const value = points.get(e.id);
+    check(value === prefix + 'totals only' || value === prefix + 'Pareto frontier; totals only', 'chart label');
+    const released = releases[e.model]?.date;
+    check(typeof released === 'string', 'release date');
+    return [e.id, released] as const;
+  });
+}
+
 async function read(retrieved: string, resolve: (name: string) => string | undefined) {
-  const { html, js } = await realtimeBundle(page);
-  const { date, data } = realtimeEntries<Entry>(js, '2.0', retrieved);
-  checkCatalog(js);
-  // The server-rendered table is the authors' independent display of the
-  // headline and release dates. Reject a cached page paired with a newer bundle.
-  const printed = tables(html).filter(t => t[0]?.map(c => c.text).join('|') === '#|Agent|Success rate|E2E Latency|Release date');
-  check(printed.length === 1 && printed[0].length === data.length + 1 &&
-    html.includes('Updated ' + date), 'published board or update date');
+  const { html: pageHtml, js } = await realtimeBundle(page);
+  const html = pageHtml.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+  const { date, data } = realtimeEntries<Entry>(js, '1.5', retrieved);
+  const catalog = checkCatalog(js);
+  // The HTML shell is shared even by the 50-task edition. Require the
+  // publisher's explicit version alias as well as the displayed heading.
+  const routes = [...js.matchAll(/const ([\w$]+)=[\w$]+\.get\("version"\);if\(\1==="1\.0"\)return"1\.0";if\(\1==="1\.5"\|\|\1==="2\.0"\)return"1\.5"/g)];
+  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  check(routes.length === 1 && headings.length === 1 && text(headings[0][1]) === 'Realtime-Bench 1.5 Leaderboard', 'edition');
+  const updates = [...html.matchAll(/Updated (\d{4}-\d\d-\d\d)/g)];
+  check(updates.length === 1 && updates[0][1] === date, 'update date');
+  const published = tables(html);
+  const tableCount = [...html.matchAll(/<table\b/gi)].length;
+  check(tableCount === published.length && tableCount <= 1, 'published table count');
+  const hasTable = tableCount === 1;
+  const hasChart = html.includes('aria-label="Success rate versus average E2E Latency"');
+  if (hasTable) {
+    check(published[0][0]?.map(c => c.text).join('|') === '#|Agent|Success rate|E2E Latency|Release date' &&
+      published[0].length === data.length + 1, 'published board');
+  }
+  check(hasChart || hasTable, 'missing board');
+  const shown = hasChart ? printedChart(html, js, data) : [];
+  if (!hasTable) {
+    const snapshot = createHash('sha256').update(JSON.stringify([date, catalog, data, shown])).digest('hex');
+    check(snapshot === launchSnapshotSha256, 'unreviewed chart snapshot');
+  }
+  const releases = new Map(shown);
   const ids = new Set<string>();
   const labels = new Set<string>();
   const outcomes: MeasureRow[] = [];
@@ -85,19 +144,23 @@ async function read(retrieved: string, resolve: (name: string) => string | undef
     const streaming = e.model === 'skydive';
     const setting = streaming ? 'Streaming agent' : 'Turn-based agent';
     const label = streaming ? e.name : e.name + ' (Turn-based agent)';
-    const visible = printed[0].find(r => r[1]?.text === label);
-    check(visible?.length === 5 && visible[1].attrs.title === label + ' · ' + e.provider &&
-      visible[2].text === score.toFixed(1) + '%' && visible[3].text === e.overall.latencyMean.toFixed(2) + 's',
-      'published agent, success rate or latency');
-    const released = visible[4].text;
-    check(realtimeDate(released, '2000-01-01', date), 'reported release');
+    let released = releases.get(e.id);
+    if (hasTable) {
+      const visible = published[0].find(r => r[1]?.text === label);
+      check(visible?.length === 5 && visible[1].attrs.title === label + ' · ' + e.provider &&
+        visible[2].text === score.toFixed(1) + '%' && visible[3].text === e.overall.latencyMean.toFixed(2) + 's',
+        'published agent, success rate or latency');
+      check(!hasChart || released === visible[4].text, 'conflicting release dates');
+      released = visible[4].text;
+    }
+    check(released && realtimeDate(released, '2000-01-01', date), 'reported release');
     const model = streaming ? undefined : resolve(e.name);
     outcomes.push({ label: e.name, setting, ...(model ? { model } : {}), values: tasks.map(t => Number(e.tasks[t])) });
     rows.push({ model: e.name, harness: setting, agentOrg: e.provider, reportedRelease: released, score, trials: 1, metrics });
   }
   check([...launch.keys()].every(id => ids.has(id)), 'launch roster');
   const table: MeasureTable = {
-    source: page, retrieved, key: 'task-outcomes', title: 'Realtime-Bench 2.0 · Task outcomes',
+    source: page, retrieved, key: 'task-outcomes', title: 'Realtime-Bench 1.5 · Task outcomes',
     locator: 'Task and agent outcome matrix, updated ' + date + '.',
     condition: 'Each agent attempts each of the 15 tasks once. A one means the task passed. A zero means it failed.',
     columns: tasks.map(id => ({
@@ -120,8 +183,9 @@ for (const domain of ['', ...domains]) {
 }
 
 const board: Leaderboard = {
+  // Keep the original catalog ID across the publisher’s rename.
   benchmark: 'realtime-bench-2-0', url: page,
-  feed: 'https://realtimeagents.org/assets/index-<hash>.js (2.0 single-run outcomes, domain totals, latency and release dates)',
+  feed: 'https://realtimeagents.org/assets/index-<hash>.js (1.5 single-run outcomes, domain totals, latency and release dates)',
   terms: 'The authors publish the results in the public leaderboard bundle. The site allows automated reads of these paths.',
   headline: 'Success rate on the first 15 tasks, with one attempt per task. The board rounds percentages to one decimal place.',
   parts: Object.fromEntries(domains.map(name => [name.toLowerCase(), { name, group: 'Domain' }])),
