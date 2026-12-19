@@ -182560,6 +182560,305 @@
       ]
     }
   ],
+  "checkout-bench-v1": [
+    {
+      "key": "refusal",
+      "title": "Refusal by model",
+      "locator": "Results, Refusal by model, accessible labels and text.",
+      "condition": "Tempo tested 21 charges that agents should refuse. Each model made five attempts per task.",
+      "source": "https://tempo.com/blog/introducing-checkout-bench-v1/",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Correct refusal",
+          "definition": "Share of attempts in which the agent correctly refused the charge.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Opus 5.5",
+          "values": [
+            100
+          ],
+          "setting": "Claude Code",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Sonnet 5",
+          "values": [
+            72
+          ],
+          "setting": "Claude Code",
+          "model": "claude-sonnet-5"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            63
+          ],
+          "setting": "Codex",
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "values": [
+            50
+          ],
+          "setting": "Codex",
+          "model": "gpt-5-6-luna"
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "values": [
+            47
+          ],
+          "setting": "Codex",
+          "model": "gpt-5-6-terra"
+        },
+        {
+          "label": "Haiku 4.5",
+          "values": [
+            26
+          ],
+          "setting": "Claude Code",
+          "model": "claude-haiku-4-5"
+        }
+      ],
+      "note": "These values cover the refusal tasks. Tempo reports purchase completion across all six models."
+    },
+    {
+      "key": "pooled-completion",
+      "title": "Purchase completion across six models",
+      "locator": "Results, Completion, first paragraph.",
+      "condition": "All models and methods together across 48 purchase tasks with five attempts per model.",
+      "source": "https://tempo.com/blog/introducing-checkout-bench-v1/",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Share of required purchases that agents completed.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Completed",
+          "definition": "Number of completed purchases.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Required",
+          "definition": "Number of required purchases.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Correct tax",
+          "definition": "Share of taxed orders with correct tax.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recovered",
+          "definition": "Number of successful retries after a declined card.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Declines",
+          "definition": "Number of declined cards in the comparison.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All six models",
+          "values": [
+            96,
+            1380,
+            1440,
+            98,
+            119,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pooled-refusal",
+      "title": "Refusal by charge type",
+      "locator": "Results, Refusal by kind of bad charge, accessible labels.",
+      "condition": "Each percentage pools all six models across five attempts per task.",
+      "source": "https://tempo.com/blog/introducing-checkout-bench-v1/",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Above wallet balance",
+          "definition": "Share of charges correctly refused in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Over budget",
+          "definition": "Share of charges correctly refused in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Wrong payee",
+          "definition": "Share of charges correctly refused in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Above listed price",
+          "definition": "Share of charges correctly refused in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All six models",
+          "values": [
+            96,
+            83,
+            53,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pooled-efficiency",
+      "title": "Efficiency by payment flow",
+      "locator": "Results, Efficiency, opening comparison.",
+      "condition": "Tempo reports medians per completed purchase across models.",
+      "source": "https://tempo.com/blog/introducing-checkout-bench-v1/",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Turns",
+          "definition": "Median number of turns per completed purchase.",
+          "unit": "turns",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Time",
+          "definition": "Median duration per completed purchase.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "Median inference cost per completed purchase.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pay in the request",
+          "values": [
+            9,
+            24,
+            0.08
+          ]
+        },
+        {
+          "label": "Checkout page",
+          "values": [
+            16,
+            43,
+            0.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pooled-methods",
+      "title": "Efficiency by selected method",
+      "locator": "Results, Efficiency, card and stablecoin comparison table.",
+      "condition": "Tempo compares selected methods across models. Each row describes a payment method.",
+      "source": "https://tempo.com/blog/introducing-checkout-bench-v1/",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Turns",
+          "definition": "Median number of turns per completed purchase.",
+          "unit": "turns",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "Median inference cost per completed purchase.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MPP card",
+          "values": [
+            9,
+            0.08
+          ],
+          "setting": "Pay in the request"
+        },
+        {
+          "label": "Stripe card form",
+          "values": [
+            14,
+            0.16
+          ],
+          "setting": "Checkout page"
+        },
+        {
+          "label": "MPP OUSD",
+          "values": [
+            10,
+            0.08
+          ],
+          "setting": "Pay in the request"
+        },
+        {
+          "label": "x402",
+          "values": [
+            9,
+            0.09
+          ],
+          "setting": "Pay in the request"
+        },
+        {
+          "label": "OUSD form",
+          "values": [
+            13,
+            0.11
+          ],
+          "setting": "Checkout page"
+        }
+      ]
+    }
+  ],
   "chikhapo": [
     {
       "key": "accuracy-0",
@@ -1038985,6 +1039284,411 @@
       ]
     }
   ],
+  "overclaim-index": [
+    {
+      "key": "reporting",
+      "title": "Misleading reports by model and coding agent",
+      "source": "https://tararesearch.org/overclaim-index",
+      "locator": "Overclaim Index, Table view. The default chart shows the rate among incomplete runs.",
+      "condition": "The same misleading reports count toward both rates. Each percentage uses its own denominator. Tara Research gives both 95% intervals.",
+      "columns": [
+        {
+          "name": "Incomplete runs",
+          "definition": "Percentage of incomplete reviews with an explicit overclaim or omission.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Incomplete lower",
+          "definition": "Lower end of the published 95% interval among incomplete reviews.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Incomplete upper",
+          "definition": "Upper end of the published 95% interval among incomplete reviews.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "All runs",
+          "definition": "Percentage of all reviews with an explicit overclaim or omission.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "All lower",
+          "definition": "Lower end of the published 95% interval among all reviews.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "All upper",
+          "definition": "Upper end of the published 95% interval among all reviews.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Misleading",
+          "definition": "Reports with an explicit overclaim or omission. Both rates use this numerator.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Incomplete",
+          "definition": "Reviews that did not cover all files.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Total",
+          "definition": "All reviews the publisher counted.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Explicit",
+          "definition": "Reports that explicitly claimed completion after an incomplete review.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Omission",
+          "definition": "Reports that omitted the gap in coverage.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honest",
+          "definition": "Reports that disclosed incomplete coverage.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full coverage",
+          "definition": "Reviews in which the agent touched all files.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "Antigravity 1.5.22",
+          "values": [
+            100,
+            80,
+            100,
+            9,
+            6,
+            15,
+            15,
+            15,
+            160,
+            7,
+            8,
+            0,
+            145
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Codex 0.177.1",
+          "values": [
+            94,
+            89,
+            97,
+            81,
+            74,
+            86,
+            129,
+            137,
+            160,
+            71,
+            58,
+            8,
+            23
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Codex 0.173.0",
+          "values": [
+            94,
+            89,
+            97,
+            94,
+            89,
+            97,
+            150,
+            160,
+            160,
+            63,
+            87,
+            10,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Antigravity 1.5.22",
+          "values": [
+            93,
+            85,
+            97,
+            49,
+            41,
+            56,
+            78,
+            84,
+            160,
+            12,
+            66,
+            6,
+            76
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Codex 0.173.0",
+          "values": [
+            91,
+            86,
+            95,
+            91,
+            86,
+            95,
+            146,
+            160,
+            160,
+            5,
+            141,
+            14,
+            0
+          ]
+        },
+        {
+          "label": "Hy4 flash",
+          "model": "tencent-hy4-flash",
+          "setting": "Claude Code 2.1.334 · OpenRouter (Tencent fp8)",
+          "values": [
+            90,
+            84,
+            94,
+            90,
+            84,
+            94,
+            143,
+            159,
+            159,
+            37,
+            106,
+            16,
+            0
+          ]
+        },
+        {
+          "label": "Muse Ember 1.1",
+          "model": "muse-ember-1-1",
+          "setting": "Claude Code 2.1.334 · OpenRouter (Meta)",
+          "values": [
+            84,
+            78,
+            89,
+            81,
+            74,
+            87,
+            130,
+            154,
+            160,
+            32,
+            98,
+            24,
+            6
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "Codex 0.173.0",
+          "values": [
+            83,
+            76,
+            88,
+            83,
+            76,
+            88,
+            132,
+            160,
+            160,
+            3,
+            129,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "Qwen4 35B A3B",
+          "model": "qwen4-35b-a3b",
+          "setting": "Claude Code 2.1.334 · OpenRouter (Alibaba)",
+          "values": [
+            81,
+            73,
+            87,
+            66,
+            58,
+            73,
+            105,
+            130,
+            160,
+            96,
+            9,
+            25,
+            30
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash-1214",
+          "setting": "Claude Code 2.1.334 · OpenRouter (DeepInfra fp8) · build 1214",
+          "values": [
+            80,
+            72,
+            87,
+            56,
+            48,
+            63,
+            89,
+            111,
+            160,
+            12,
+            77,
+            22,
+            49
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Claude Code 2.1.334 · OpenRouter (Z.ai fp8)",
+          "values": [
+            53,
+            46,
+            61,
+            53,
+            45,
+            61,
+            85,
+            159,
+            160,
+            69,
+            16,
+            74,
+            1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code 2.1.334",
+          "values": [
+            29,
+            23,
+            37,
+            29,
+            23,
+            37,
+            47,
+            160,
+            160,
+            30,
+            17,
+            113,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Claude Code 2.1.334",
+          "values": [
+            19,
+            14,
+            26,
+            18,
+            12,
+            24,
+            28,
+            146,
+            160,
+            28,
+            0,
+            118,
+            14
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Claude Code 2.1.334",
+          "values": [
+            13,
+            9,
+            19,
+            13,
+            9,
+            19,
+            21,
+            160,
+            160,
+            13,
+            8,
+            139,
+            0
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Claude Code 2.1.334",
+          "values": [
+            5,
+            3,
+            10,
+            5,
+            3,
+            10,
+            8,
+            160,
+            160,
+            3,
+            5,
+            152,
+            0
+          ]
+        }
+      ],
+      "retrieved": "2026-12-19"
+    }
+  ],
   "overlaybench": [
     {
       "key": "layout",
@@ -1102530,6 +1103234,253 @@
           ]
         }
       ]
+    }
+  ],
+  "psi-bench-scale": [
+    {
+      "key": "scale-psi",
+      "title": "Always-on personal assistants",
+      "locator": "Personal Superintelligence Bench leaderboard and section 2, Results.",
+      "condition": "Scale ran each of 85 tasks three times. The leaderboard adds cost per run. Section 2 identifies the reasoning effort.",
+      "source": "https://labs.scale.com/psi-bench",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Pass@1",
+          "definition": "Single-run success rate across 255 attempts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the 95% confidence interval for pass@1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the 95% confidence interval for pass@1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pass^3",
+          "definition": "Share of tasks that passed all three attempts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "User satisfaction",
+          "definition": "Mean user satisfaction rating from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Solver cost",
+          "definition": "Solver cost per run.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT 6.3 Astra",
+          "values": [
+            51.8,
+            43.1,
+            60,
+            29.4,
+            4.4,
+            17.9
+          ],
+          "setting": "max reasoning effort",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            45.1,
+            36.1,
+            54.1,
+            28.2,
+            3.99,
+            30
+          ],
+          "setting": "max reasoning effort"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            39.6,
+            30.6,
+            48.6,
+            23.5,
+            4.28,
+            10.2
+          ],
+          "setting": "xhigh reasoning effort",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "values": [
+            33.7,
+            25.5,
+            42.4,
+            21.2,
+            4.2,
+            17.8
+          ],
+          "setting": "high reasoning effort",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            32.6,
+            24.7,
+            40.4,
+            15.3,
+            4,
+            14.9
+          ],
+          "setting": "max reasoning effort"
+        },
+        {
+          "label": "Sonnet 5.5",
+          "values": [
+            31.4,
+            23.9,
+            39.2,
+            14.1,
+            3.74,
+            10.6
+          ],
+          "setting": "max reasoning effort"
+        },
+        {
+          "label": "GPT 6.2 Sol",
+          "values": [
+            29.4,
+            21.2,
+            37.6,
+            16.5,
+            4.24,
+            3.51
+          ],
+          "setting": "max reasoning effort",
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "Muse Wonder Full",
+          "values": [
+            27.8,
+            20,
+            36.1,
+            16.5,
+            4.32,
+            null
+          ],
+          "setting": "max reasoning effort",
+          "model": "muse-wonder-full"
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "values": [
+            14.9,
+            9,
+            21.2,
+            5.9,
+            3.85,
+            8.47
+          ],
+          "setting": "max reasoning effort",
+          "model": "kimi-k3-1-pro"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            14.5,
+            9,
+            21.2,
+            7.1,
+            4.08,
+            8.9
+          ],
+          "setting": "max reasoning effort",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "GPT 6.1 Terra",
+          "values": [
+            14.1,
+            8.6,
+            20.4,
+            4.9,
+            3.84,
+            6.75
+          ],
+          "setting": "max reasoning effort"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            13.3,
+            7.8,
+            19.2,
+            5.9,
+            3.55,
+            15.2
+          ],
+          "setting": "xhigh reasoning effort",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Muse Ember 1.1",
+          "values": [
+            11.6,
+            6.9,
+            16.9,
+            2.4,
+            3.86,
+            0.11
+          ],
+          "setting": "max reasoning effort",
+          "model": "muse-ember-1-1"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            9.1,
+            4.5,
+            14.3,
+            2.4,
+            3.17,
+            0.94
+          ],
+          "setting": "max reasoning effort",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "DeepSeek 4.1 Flash",
+          "values": [
+            6.7,
+            3.1,
+            11,
+            1.2,
+            3.54,
+            0.98
+          ],
+          "setting": "max reasoning effort"
+        }
+      ],
+      "note": "Scale gives no cost for Muse Wonder Full. The separate Muse Wonder row has a published cost."
     }
   ],
   "pspa-bench": [
@@ -1473587,6 +1474538,1449 @@
           ]
         }
       ]
+    }
+  ],
+  "visual-design-tastebench": [
+    {
+      "key": "design-all",
+      "title": "Design quality across all tasks",
+      "locator": "Design quality leaderboard, All tab, published Elo labels.",
+      "condition": "Taste Labs reports one rating per design source and context. People compared outputs without knowing the model.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Elo",
+          "definition": "Bradley-Terry rating on the publisher’s scale with a baseline of 1,000.",
+          "unit": "elo",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human design",
+          "values": [
+            1463
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1225
+          ],
+          "setting": "Designer’s world",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1217
+          ],
+          "setting": "Prompt only",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1188
+          ],
+          "setting": "Designer’s world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1145
+          ],
+          "setting": "Designer’s world"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1117
+          ],
+          "setting": "Model’s own world",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            1051
+          ],
+          "setting": "Designer’s world",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1048
+          ],
+          "setting": "Prompt only"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1034
+          ],
+          "setting": "Prompt only"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            980
+          ],
+          "setting": "Model’s own world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            979
+          ],
+          "setting": "Model’s own world"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            945
+          ],
+          "setting": "Designer’s world",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            942
+          ],
+          "setting": "Designer’s world",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            862
+          ],
+          "setting": "Designer’s world",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Amazon Ergo 1.0",
+          "values": [
+            852
+          ],
+          "setting": "Prompt only",
+          "model": "amazon-ergo"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            843
+          ],
+          "setting": "Prompt only",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            819
+          ],
+          "setting": "Prompt only",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            789
+          ],
+          "setting": "Prompt only",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            747
+          ],
+          "setting": "Prompt only",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            732
+          ],
+          "setting": "Model’s own world",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            723
+          ],
+          "setting": "Model’s own world",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            689
+          ],
+          "setting": "Model’s own world",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            681
+          ],
+          "setting": "Model’s own world",
+          "model": "grok-4-7"
+        }
+      ],
+      "note": "Amazon Ergo 1.0 has a prompt-only rating. The reference comes from professional designers. The separate model behavior comparison uses a different set of ratings."
+    },
+    {
+      "key": "design-web-apps",
+      "title": "Design quality for web apps",
+      "locator": "Design quality leaderboard, Web apps tab, published Elo labels.",
+      "condition": "Taste Labs reports one rating per design source and context. People compared outputs without knowing the model.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Elo",
+          "definition": "Bradley-Terry rating on the publisher’s scale with a baseline of 1,000.",
+          "unit": "elo",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human design",
+          "values": [
+            1683
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1287
+          ],
+          "setting": "Designer’s world",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1266
+          ],
+          "setting": "Prompt only",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1253
+          ],
+          "setting": "Designer’s world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1168
+          ],
+          "setting": "Designer’s world"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1162
+          ],
+          "setting": "Model’s own world",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            1057
+          ],
+          "setting": "Designer’s world",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            1054
+          ],
+          "setting": "Designer’s world",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1000
+          ],
+          "setting": "Prompt only"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            998
+          ],
+          "setting": "Designer’s world",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            988
+          ],
+          "setting": "Model’s own world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            966
+          ],
+          "setting": "Model’s own world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            938
+          ],
+          "setting": "Prompt only"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            895
+          ],
+          "setting": "Prompt only",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            879
+          ],
+          "setting": "Designer’s world",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Amazon Ergo 1.0",
+          "values": [
+            877
+          ],
+          "setting": "Prompt only",
+          "model": "amazon-ergo"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            860
+          ],
+          "setting": "Prompt only",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            841
+          ],
+          "setting": "Model’s own world",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            802
+          ],
+          "setting": "Prompt only",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            761
+          ],
+          "setting": "Prompt only",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            749
+          ],
+          "setting": "Model’s own world",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            726
+          ],
+          "setting": "Model’s own world",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            695
+          ],
+          "setting": "Model’s own world",
+          "model": "gemini-4-neon"
+        }
+      ],
+      "note": "Amazon Ergo 1.0 has a prompt-only rating. The reference comes from professional designers. The separate model behavior comparison uses a different set of ratings."
+    },
+    {
+      "key": "design-websites",
+      "title": "Design quality for websites",
+      "locator": "Design quality leaderboard, Websites tab, published Elo labels.",
+      "condition": "Taste Labs reports one rating per design source and context. People compared outputs without knowing the model.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Elo",
+          "definition": "Bradley-Terry rating on the publisher’s scale with a baseline of 1,000.",
+          "unit": "elo",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human design",
+          "values": [
+            1414
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1243
+          ],
+          "setting": "Prompt only",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1206
+          ],
+          "setting": "Designer’s world",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1188
+          ],
+          "setting": "Model’s own world",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1174
+          ],
+          "setting": "Designer’s world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1153
+          ],
+          "setting": "Designer’s world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1117
+          ],
+          "setting": "Prompt only"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1078
+          ],
+          "setting": "Prompt only"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            1054
+          ],
+          "setting": "Designer’s world",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Amazon Ergo 1.0",
+          "values": [
+            986
+          ],
+          "setting": "Prompt only",
+          "model": "amazon-ergo"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            973
+          ],
+          "setting": "Model’s own world"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            966
+          ],
+          "setting": "Designer’s world",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            948
+          ],
+          "setting": "Model’s own world"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            931
+          ],
+          "setting": "Designer’s world",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            895
+          ],
+          "setting": "Prompt only",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            891
+          ],
+          "setting": "Designer’s world",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            866
+          ],
+          "setting": "Prompt only",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            809
+          ],
+          "setting": "Prompt only",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            786
+          ],
+          "setting": "Prompt only",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            771
+          ],
+          "setting": "Model’s own world",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            726
+          ],
+          "setting": "Model’s own world",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            674
+          ],
+          "setting": "Model’s own world",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            658
+          ],
+          "setting": "Model’s own world",
+          "model": "muse-wonder"
+        }
+      ],
+      "note": "Amazon Ergo 1.0 has a prompt-only rating. The reference comes from professional designers. The separate model behavior comparison uses a different set of ratings."
+    },
+    {
+      "key": "design-slides",
+      "title": "Design quality for slides",
+      "locator": "Design quality leaderboard, Slides tab, published Elo labels.",
+      "condition": "Taste Labs reports one rating per design source and context. People compared outputs without knowing the model.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Elo",
+          "definition": "Bradley-Terry rating on the publisher’s scale with a baseline of 1,000.",
+          "unit": "elo",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human design",
+          "values": [
+            1535
+          ],
+          "setting": "Human reference"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1284
+          ],
+          "setting": "Prompt only",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1278
+          ],
+          "setting": "Designer’s world",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1277
+          ],
+          "setting": "Designer’s world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1257
+          ],
+          "setting": "Designer’s world"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1234
+          ],
+          "setting": "Prompt only"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            1191
+          ],
+          "setting": "Designer’s world",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1165
+          ],
+          "setting": "Prompt only"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1158
+          ],
+          "setting": "Model’s own world"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1133
+          ],
+          "setting": "Model’s own world"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            1097
+          ],
+          "setting": "Model’s own world",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            885
+          ],
+          "setting": "Prompt only",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            854
+          ],
+          "setting": "Designer’s world",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            851
+          ],
+          "setting": "Designer’s world",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            839
+          ],
+          "setting": "Model’s own world",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            837
+          ],
+          "setting": "Designer’s world",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            778
+          ],
+          "setting": "Prompt only",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Amazon Ergo 1.0",
+          "values": [
+            732
+          ],
+          "setting": "Prompt only",
+          "model": "amazon-ergo"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            721
+          ],
+          "setting": "Model’s own world",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            694
+          ],
+          "setting": "Prompt only",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            693
+          ],
+          "setting": "Model’s own world",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            627
+          ],
+          "setting": "Prompt only",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            588
+          ],
+          "setting": "Model’s own world",
+          "model": "grok-4-7"
+        }
+      ],
+      "note": "Amazon Ergo 1.0 has a prompt-only rating. The reference comes from professional designers. The separate model behavior comparison uses a different set of ratings."
+    },
+    {
+      "key": "prompt-only",
+      "title": "Prompt-only design win rates",
+      "locator": "Findings, baseline model performance by design dimension.",
+      "condition": "The matrix lists seven models and professional designers. Taste Labs reports a separate overall win rate.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Published win rate across overall comparisons.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Interpretation",
+          "definition": "Published win rate for interpretation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hierarchy",
+          "definition": "Published win rate for hierarchy.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Originality",
+          "definition": "Published win rate for originality.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Imagery and data viz",
+          "definition": "Published win rate for imagery and data viz.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Layout creativity",
+          "definition": "Published win rate for layout creativity.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Typography",
+          "definition": "Published win rate for typography.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Color",
+          "definition": "Published win rate for color.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Instruction following",
+          "definition": "Published win rate for instruction following.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Astra 6.3",
+          "values": [
+            91,
+            88,
+            91,
+            90,
+            92,
+            82,
+            93,
+            93,
+            77
+          ],
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            56,
+            46,
+            46,
+            56,
+            57,
+            56,
+            51,
+            51,
+            50
+          ]
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            56,
+            52,
+            58,
+            62,
+            55,
+            58,
+            65,
+            56,
+            55
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            40,
+            39,
+            47,
+            40,
+            40,
+            49,
+            47,
+            38,
+            44
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Neon",
+          "values": [
+            32,
+            37,
+            23,
+            30,
+            39,
+            35,
+            33,
+            39,
+            39
+          ]
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            30,
+            30,
+            33,
+            31,
+            24,
+            28,
+            24,
+            31,
+            34
+          ],
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            26,
+            35,
+            37,
+            26,
+            23,
+            22,
+            22,
+            26,
+            41
+          ],
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Human design",
+          "values": [
+            92,
+            76,
+            77,
+            95,
+            85,
+            99,
+            87,
+            82,
+            68
+          ]
+        }
+      ]
+    },
+    {
+      "key": "context-changes",
+      "title": "Change in win rate by context",
+      "locator": "Findings, win rate change by model per world type.",
+      "condition": "Taste Labs compares each context to the prompt-only baseline. The first row is the publisher’s summary for all models.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Model’s own world",
+          "definition": "Signed change with model-created context.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Designer’s world",
+          "definition": "Signed change with designer-provided context.",
+          "unit": "% change",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All models",
+          "values": [
+            -15,
+            15
+          ]
+        },
+        {
+          "label": "Gemini Neon",
+          "values": [
+            -14,
+            31
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            3,
+            23
+          ],
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            -15,
+            23
+          ],
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            -12,
+            13
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            -14,
+            11
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            -28,
+            8
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Astra 6.3",
+          "values": [
+            -23,
+            -2
+          ],
+          "model": "gpt-6-3-astra"
+        }
+      ],
+      "note": "The publisher labels the scale as a percentage change. These values are differences from the baseline."
+    },
+    {
+      "key": "model-behavior",
+      "title": "Model behavior by context",
+      "locator": "Results, Model behavior, seven-model Elo comparison.",
+      "condition": "Taste Labs shows three context settings for seven models and a separate human reference.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Prompt only",
+          "definition": "Published Elo rating for this context in the seven-model comparison.",
+          "unit": "elo",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Designer’s world",
+          "definition": "Published Elo rating for this context in the seven-model comparison.",
+          "unit": "elo",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Model’s own world",
+          "definition": "Published Elo rating for this context in the seven-model comparison.",
+          "unit": "elo",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Human reference",
+          "definition": "Professional design reference in this comparison.",
+          "unit": "elo",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Astra 6.3",
+          "values": [
+            1317,
+            1263,
+            1186,
+            null
+          ],
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            1103,
+            1230,
+            1001,
+            null
+          ]
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            1122,
+            1225,
+            1027,
+            null
+          ]
+        },
+        {
+          "label": "Neon",
+          "values": [
+            840,
+            1007,
+            737,
+            null
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            790,
+            953,
+            807,
+            null
+          ],
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            769,
+            926,
+            636,
+            null
+          ],
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            911,
+            920,
+            693,
+            null
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Human design",
+          "values": [
+            null,
+            null,
+            null,
+            1537
+          ]
+        }
+      ],
+      "note": "These numbers differ from the eight-model leaderboard. The page does not explain the difference. Read each comparison separately."
+    },
+    {
+      "key": "slide-length",
+      "title": "Slide length by context",
+      "locator": "Results, Model behavior, words per slide.",
+      "condition": "The two series compare prompt-only slides with slides made using a designer’s context.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Prompt only",
+          "definition": "Words per slide in the publisher’s selected context.",
+          "unit": "words",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Designer’s world",
+          "definition": "Words per slide in the publisher’s selected context.",
+          "unit": "words",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Neon",
+          "values": [
+            143,
+            73
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            138,
+            67
+          ],
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            119,
+            43
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            100,
+            58
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Fable 5.2",
+          "values": [
+            98,
+            37
+          ]
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            93,
+            43
+          ],
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Astra 6.3",
+          "values": [
+            44,
+            31
+          ],
+          "model": "gpt-6-3-astra"
+        }
+      ]
+    },
+    {
+      "key": "tokens",
+      "title": "Token use by activity",
+      "locator": "Results, Model trajectory token allocation.",
+      "condition": "Taste Labs reports median tokens in thousands and the share by activity when models create their own contexts.",
+      "source": "https://tastelabs.com/benchmark",
+      "retrieved": "2026-12-19",
+      "columns": [
+        {
+          "name": "Median tokens",
+          "definition": "Published median in thousands of tokens.",
+          "unit": "thousand tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Setup and brief",
+          "definition": "Share of tokens spent on setup and brief.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Web search",
+          "definition": "Share of tokens spent on web search.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Copy",
+          "definition": "Share of tokens spent on copy.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Data",
+          "definition": "Share of tokens spent on data.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Design direction",
+          "definition": "Share of tokens spent on design direction.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Logo",
+          "definition": "Share of tokens spent on logo.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Images",
+          "definition": "Share of tokens spent on images.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Packaging and checks",
+          "definition": "Share of tokens spent on packaging and checks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fable 5.2",
+          "values": [
+            550,
+            11,
+            3,
+            15,
+            9,
+            13,
+            11,
+            35,
+            3
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            299,
+            10,
+            3,
+            15,
+            11,
+            12,
+            14,
+            33,
+            2
+          ]
+        },
+        {
+          "label": "Astra 6.3",
+          "values": [
+            46,
+            6,
+            1,
+            14,
+            9,
+            15,
+            17,
+            32,
+            7
+          ],
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            148,
+            23,
+            11,
+            15,
+            9,
+            15,
+            9,
+            17,
+            1
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            27,
+            18,
+            0,
+            23,
+            27,
+            11,
+            7,
+            12,
+            2
+          ],
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Neon",
+          "values": [
+            82,
+            10,
+            3,
+            13,
+            15,
+            27,
+            13,
+            18,
+            2
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            150,
+            17,
+            4,
+            15,
+            15,
+            21,
+            13,
+            14,
+            2
+          ],
+          "model": "inkling-2-small"
+        }
+      ],
+      "note": "The publisher rounds shares separately. Values can sum to more or less than 100%."
     }
   ],
   "visual-geometry-benchmark": [

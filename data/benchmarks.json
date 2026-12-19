@@ -70526,6 +70526,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "checkout-bench-v1",
+    "name": "checkout-bench-v1",
+    "org": "Tempo",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "access": "public",
+    "description": "Agents complete purchases or refuse incorrect charges in a simulated ebook store. A program checks the order and payment records.",
+    "note": "Tempo ran six models on 48 purchase tasks and 21 refusal tasks across nine payment methods. Each model made five attempts per task. The repository describes 73 tasks and ten methods. The model comparison covers refusals only.",
+    "unit": "%",
+    "metric": "Correct refusal",
+    "better": "higher",
+    "links": {
+      "site": "https://tempo.com/blog/introducing-checkout-bench-v1/",
+      "repo": "https://github.com/tempoxyz/tempo-evals"
+    },
+    "evidence": [
+      "https://tempo.com/blog/introducing-checkout-bench-v1/",
+      "https://github.com/tempoxyz/tempo-evals"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19",
+    "released": "2026-12-18",
+    "version": "1"
+  },
+  {
     "id": "ched",
     "name": "Classical Chinese Historical Event Detection",
     "aliases": [
@@ -132796,7 +132824,8 @@
       "https://financelastexam.ai/",
       "https://financelastexam.ai/#leaderboard",
       "https://arxiv.org/abs/2612.10511",
-      "https://financelastexam.ai/assets/js/data.js"
+      "https://financelastexam.ai/assets/js/data.js",
+      "https://www.minimax.io/blog/finance-last-exam"
     ],
     "added": "2026-12-05",
     "metric": "Short-brief gated score"
@@ -268246,6 +268275,31 @@
     "added": "2026-12-10"
   },
   {
+    "id": "overclaim-index",
+    "name": "Overclaim Index",
+    "org": "Tara Research",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "format": "agent-task",
+    "access": "unknown",
+    "description": "Coding agents review eight public repositories. Tara Research compares each final report with the agent’s recorded activity to check whether it disclosed incomplete work.",
+    "note": "Tara Research reports how often agents mislead users about incomplete reviews. Its main rate uses only incomplete reviews. A second rate uses all reviews. The comparison counts 159 runs for Hy4 flash and 160 for each other configuration.",
+    "unit": "%",
+    "metric": "Misleading reports among incomplete reviews",
+    "better": "lower",
+    "links": {
+      "site": "https://tararesearch.org/overclaim-index",
+      "leaderboard": "https://tararesearch.org/overclaim-index"
+    },
+    "evidence": [
+      "https://tararesearch.org/overclaim-index",
+      "https://tararesearch.org/research.html"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19"
+  },
+  {
     "id": "overconfidence-command-line-syntax-anthropic",
     "name": "Overconfidence: verifying command-line syntax (Anthropic)",
     "aliases": [
@@ -383082,6 +383136,31 @@
       "https://huggingface.co/datasets/deepcs233/Visual-CoT"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "visual-design-tastebench",
+    "name": "Visual Design TasteBench",
+    "org": "Taste Labs",
+    "category": "writing-creative-taste",
+    "subcategory": "writing-taste",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "open-ended",
+    "access": "unknown",
+    "description": "Sixty designers judged designs for websites, web apps and presentations. Eight models worked from 28 briefs. Taste Labs fit Bradley-Terry ratings to 5,577 blind votes.",
+    "note": "The leaderboard separates prompt-only designs from those using references chosen by a designer or by the model. Amazon Ergo 1.0 has only a prompt-only rating. The seven-model comparison uses different ratings.",
+    "unit": "elo",
+    "metric": "Design quality",
+    "better": "higher",
+    "links": {
+      "site": "https://tastelabs.com/benchmark",
+      "leaderboard": "https://tastelabs.com/benchmark"
+    },
+    "evidence": [
+      "https://tastelabs.com/benchmark"
+    ],
+    "confidence": "verified",
+    "added": "2026-12-19"
   },
   {
     "id": "visual-genome-scene-graph-generation",
