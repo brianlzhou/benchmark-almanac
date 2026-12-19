@@ -160703,13 +160703,14 @@
       "feed": "https://hf-audio-open-asr-leaderboard.hf.space/config",
       "terms": "The Open ASR Leaderboard publishes its results in public Gradio tables without a separate score license.",
       "host": "Open ASR Leaderboard",
-      "headline": "Long-form word error rate on the entire 159-hour CORAAL corpus across all locations, as evaluated by the Open ASR Leaderboard.",
-      "retrieved": "2026-12-17",
+      "headline": "Long-form word error rate on the entire 159-hour CORAAL corpus across all locations, as evaluated by the Open ASR Leaderboard. Odesa-1 Pro without the ensemble label is the earlier API run.",
+      "retrieved": "2026-12-18",
       "rows": 6,
       "unmatched": [
         "OpenWhispr/ribbon-1",
         "OtterAI/speech-v3.1",
         "SperoAI/odesa-1-pro",
+        "SperoAI/odesa-1-pro (ensemble)",
         "TheStageAI/thewhisper-large-v3-turbo",
         "assemblyai/assemblyai-stt-3-7",
         "distil-whisper/distil-large-v3.5",
@@ -450455,7 +450456,7 @@
       "url": "https://arxiv.org/abs/2503.03750",
       "feed": "https://arxiv.org/html/2503.03750",
       "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
-      "retrieved": "2026-11-18",
+      "retrieved": "2026-12-18",
       "rows": 22,
       "unmatched": [
         "deepseek-r1 (snapshot unspecified)",
@@ -572802,8 +572803,8 @@
       "url": "https://omnicompass.netlify.app/#leaderboard",
       "feed": "https://omnicompass.netlify.app/data/leaderboards.json",
       "terms": "Public static leaderboard published by PolyU VCLab and OPPO Research Institute.",
-      "retrieved": "2026-12-17",
-      "rows": 52,
+      "retrieved": "2026-12-18",
+      "rows": 53,
       "unmatched": [
         "LLaVA-OneVision-2-8B",
         "LLaVA-Video-7B",
@@ -572840,6 +572841,32 @@
           "name": "Reference-image prompt",
           "group": "Prompt",
           "unit": "score"
+        }
+      },
+      "stats": {
+        "eligible": {
+          "name": "Eligible requests",
+          "unit": "count"
+        },
+        "expected": {
+          "name": "Expected requests",
+          "unit": "count"
+        },
+        "emptyZero": {
+          "name": "Empty responses scored zero",
+          "unit": "count"
+        },
+        "unparseableZero": {
+          "name": "Unparseable responses scored zero",
+          "unit": "count"
+        },
+        "excludedRefusals": {
+          "name": "Refusals excluded",
+          "unit": "count"
+        },
+        "unresolved": {
+          "name": "Unresolved requests",
+          "unit": "count"
         }
       }
     },
@@ -746695,7 +746722,7 @@
       "feed": "https://arxiv.org/html/2601.20354",
       "terms": "The authors publish the results under the terms linked at https://arxiv.org/abs/2601.20354.",
       "static": "paper",
-      "retrieved": "2026-11-24",
+      "retrieved": "2026-12-18",
       "rows": 20,
       "unmatched": [
         "FLUX.1-krea",
@@ -753088,10 +753115,11 @@
       "feed": "https://hf-audio-open-asr-leaderboard.hf.space/config",
       "terms": "The public Space is subject to the Hugging Face terms at https://huggingface.co/terms-of-service.",
       "host": "Open ASR Leaderboard",
-      "retrieved": "2026-12-17",
+      "retrieved": "2026-12-18",
       "rows": 16,
       "unmatched": [
         "AISpeech/aispeech-ASR-1206-hf",
+        "AISpeech/aispeech-ASR-pro-1212-hf (ensemble)",
         "Banafo/Kroko-ASR-XL-EN-Offline (fast-gpu-asr)",
         "Banafo/KrokoMusci",
         "Edge0/ARK-ASR-0.6B",
@@ -753100,6 +753128,7 @@
         "FluidVoice-Labs/fluid-speech-pro",
         "HojoAI/Hojo-ASR-V1.5",
         "Musci-research/Musci-ASR-qwen-1019-hf",
+        "Nondual-Observer/Whisper-Large-v3-DOT-Cuckoo",
         "OpenLLM-France/Luciole-8B-Audio-1.0",
         "OpenMOSS-Team/MOSS-Transcribe-Diarize",
         "OpenWhispr/ribbon-1",
@@ -753112,6 +753141,8 @@
         "SperoAI/odesa-1-fast",
         "SperoAI/odesa-1-mini",
         "SperoAI/odesa-1-pro",
+        "SperoAI/odesa-1-pro (ensemble)",
+        "TelegramMessenger/TinyASR",
         "TheStageAI/thewhisper-large-v3-turbo",
         "abr-ai/niagara-84m-batch.en",
         "assemblyai/assemblyai-stt-3-7",
@@ -753128,6 +753159,7 @@
         "ibm-granite/granite-speech-4.1-2b-nar",
         "ibm-granite/granite-speech-5.0-470m-turboctc",
         "ishiki-labs/ishiki-asr-1.0",
+        "kiefer/sophea-asr-k2 (ensemble)",
         "lokutor/conv-2.0",
         "microsoft/VibeVoice-ASR-HF",
         "microsoft/azure-speech-09-2026",
@@ -753168,7 +753200,8 @@
           "better": "higher",
           "note": "Average transcription speed across the Open ASR suite."
         }
-      }
+      },
+      "headline": "Normalized word error rate on the SPGISpeech test set. Odesa-1 Pro without the ensemble label is the earlier API run."
     },
     "sphere-vlm": {
       "url": "https://arxiv.org/abs/2412.12693",
@@ -766019,7 +766052,7 @@
       "url": "https://www.superclueai.com/generalpage",
       "feed": "https://www.superclueai.com/data/generalboard/<round>.xlsx (总排行榜 sheet, 总分; round from the GeneralBoardPage chunk)",
       "terms": "Public Excel files the superclueai.com boards load; the site serves no robots.txt rules (the path returns the app) and publishes no terms of use.",
-      "retrieved": "2026-12-17",
+      "retrieved": "2026-12-18",
       "rows": 18,
       "unmatched": [
         "Darwin-180B-RSI-R3",
