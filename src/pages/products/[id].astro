@@ -7,13 +7,14 @@ import EntityMark from '../../components/EntityMark.astro';
 import LabMark from '../../components/LabMark.astro';
 import ModelName from '../../components/ModelName.astro';
 import { PRODUCT_KINDS } from '../../lib/types.ts';
-import { products } from '../../lib/data.ts';
+import { benchById, cards, measureOf, modelById, products, systemCards } from '../../lib/data.ts';
+import { productReportsFor } from '../../lib/product-analytics.ts';
 import {
   PRODUCT_BACKING_LABEL,
   PRODUCT_TOOL_LABEL,
   productDetail,
 } from '../../lib/entity-detail.ts';
-import { hostname, humanDate, monthYear, score as fmt } from '../../lib/format.ts';
+import { fullDate, hostname, humanDate, monthYear, score as fmt } from '../../lib/format.ts';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { id: p.id } }));
@@ -23,6 +24,7 @@ const { id } = Astro.params;
 const detail = productDetail(id!)!;
 const { product: p, scorecard: sc, makerHasLabPage, linkedHarness, lifts, benchmarks: benchRows, peers } = detail;
 
+const labResults = productReportsFor(p, [...cards, ...systemCards]);
 const { label: kindLabel, plural: kindPlural } = PRODUCT_KINDS[p.kind];
 const backingLabel = PRODUCT_BACKING_LABEL[p.backing] ?? p.backing;
 const toolsText = sc.tools.map((t) => PRODUCT_TOOL_LABEL[t] ?? t).join(', ');
@@ -140,6 +142,7 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
             Latest run <b>{shortDate(sc.latestRunDate)}{sc.latestRunDateApprox ? '*' : ''}</b>
           </span>
         )}
+        {labResults.length > 0 && <a href="#lab-results"><b>{labResults.length}</b> {labResults.length === 1 ? 'lab result' : 'lab results'}</a>}
         {p.url && <a href={p.url}>{hostname(p.url)}</a>}
         {linkedHarness && (
           <span>
@@ -239,7 +242,7 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
 
     <section id="benchmarks">
       <div class="sh">
-        <h2>Every benchmark score for {p.name}</h2>
+        <h2>{labResults.length ? 'Leaderboard scores for' : 'Every benchmark score for'} {p.name}</h2>
         <p>{benchCaption}</p>
       </div>
       {
@@ -316,6 +319,48 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
         )
       }
     </section>
+
+    {
+      labResults.length > 0 && (
+        <section id="lab-results">
+          <div class="sh">
+            <h2>Lab-reported results</h2>
+            <p>Labs report these scores in launch posts and longer reports. We exclude them from leaderboard counts and product comparisons.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="t lab-table" data-sort>
+              <thead>
+                <tr><th>Benchmark</th><th>Product in report</th><th class="r">Score</th><th>Source</th></tr>
+              </thead>
+              <tbody>
+                {labResults.map(({ card, result }) => {
+                  const model = modelById.get(card.model)?.name ?? card.model;
+                  const href = '/benchmarks/' + result.benchmark + '/#' + (card.kind === 'launch' ? 'launch-results' : 'document-results');
+                  return (
+                    <tr>
+                      <td>
+                        <a href={href}>{benchById.get(result.benchmark)?.name ?? result.benchmark}</a>
+                        <div class="lab-model muted">{model}</div>
+                        {result.measure && <div class="muted">{measureOf(result.benchmark, result.measure)?.name ?? result.measure}</div>}
+                        {result.as_written && <details><summary>Run details</summary><p>{result.as_written}</p></details>}
+                      </td>
+                      <td>{model}</td>
+                      <td class="r num nowrap" data-v={result.score}>
+                        {result.score}{result.unit === '%' ? '%' : result.unit ? ' ' + result.unit : ''}
+                      </td>
+                      <td data-v={card.date}>
+                        <a href={card.url ?? `/cards/#${card.release ?? card.id}`}>{card.kind === 'launch' ? 'Launch post' : card.doc && card.doc !== 'system card' ? card.doc : 'System card'}</a>
+                        <div class="muted">{fullDate(card.date)}</div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )
+    }
 
     {
       peers.length > 0 && (
@@ -495,6 +540,37 @@ const metaDescription = `${p.name} (${kindLabel.toLowerCase()} by ${sc.makerName
   }
   .dp-peer-all {
     color: var(--ink-2);
+  }
+  .lab-model {
+    display: none;
+  }
+  .lab-table summary {
+    cursor: pointer;
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+  .lab-table details p {
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 680px) {
+    .lab-table :is(th, td):nth-child(2) {
+      display: none;
+    }
+    .lab-model {
+      display: block;
+      font-size: 12px;
+    }
+    .lab-table :is(th, td) {
+      padding-inline: 5px;
+    }
+    .lab-table td:first-child {
+      overflow-wrap: anywhere;
+    }
+    .lab-table td:last-child {
+      width: 7.5em;
+      font-size: 12px;
+    }
   }
   .nowrap {
     white-space: nowrap;

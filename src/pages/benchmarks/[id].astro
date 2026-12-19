@@ -64,7 +64,7 @@ import ProductNote from '../../components/ProductNote.astro';
 import GymNote from '../../components/GymNote.astro';
 import { harnessEvalById } from '../../lib/harnesses.ts';
 import { productEvalById } from '../../lib/products.ts';
-import { isKaggleCompetitionBoard } from '../../lib/product-analytics.ts';
+import { isKaggleCompetitionBoard, matchesProductReport, PRODUCT_MODEL_IDS } from '../../lib/product-analytics.ts';
 import { resolveSiteEntityHref } from '../../lib/entity-marks-runtime.ts';
 import { isDedicatedHarnessEval, isProductOnlyEval } from '../../lib/eval-kind.ts';
 import { gymForBenchmark } from '../../lib/gyms.ts';
@@ -88,8 +88,12 @@ const separateTasks = (suiteScores.get(b.id) ?? []).flatMap((key) => {
   return task && benchSummary(key).shown.length ? [task] : [];
 });
 const descriptiveOnly = taskTables.length > 0 && !taskTables.some(isScoredTable) && !s.shown.length;
-const launchRows = citationRows(s.cites);
-const docRows = citationRows(s.docCites);
+function withProduct(row: ReturnType<typeof citationRows>[number]) {
+  const product = productById.get(PRODUCT_MODEL_IDS[row.card.model]);
+  return { ...row, product: matchesProductReport(product, row.card.model, row.result) ? product : undefined };
+}
+const launchRows = citationRows(s.cites).map(withProduct);
+const docRows = citationRows(s.docCites).map(withProduct);
 const hasLaunchMeasures = launchRows.some(({ result }) => result.measure);
 const hasDocMeasures = docRows.some(({ result }) => result.measure);
 const reported = reportedSection(s.cites, s.docCites);
@@ -1500,7 +1504,7 @@ const cite = {
                 <tr><th>Date</th><th>Launch post</th>{hasLaunchMeasures && <th>Measure</th>}<th class="r">Score</th><th>As the post writes it</th></tr>
               </thead>
               <tbody>
-                {launchRows.map(({ card, result }) => (
+                {launchRows.map(({ card, result, product }) => (
                   <tr>
                     <td class="muted num nowrap">{fullDate(card.date)}</td>
                     <td><a class="card-l" href={card.url ?? `/cards/#${card.id}`}><LabMark lab={card.lab} size={15} />{modelById.get(card.model)?.name}</a></td>
@@ -1512,6 +1516,7 @@ const cite = {
                     <td class="r">{result.score !== null ? (result.harnessId || result.mixedHarnesses ? String(result.score) : shortNum(result.score)) + (result.measure && result.unit === '%' ? '%' : '') : ''}</td>
                     <td class="muted">
                       {result.as_written}
+                      {product && <div><a href={`/products/${product.id}/#lab-results`}>{product.name} lab results</a></div>}
                       {result.mixedHarnesses ? <div>Multiple harnesses</div> : result.harnessId && <div><a href={`/harnesses/${result.harnessId}/#lab-results`}>{harnessById.get(result.harnessId)?.name}</a></div>}
                     </td>
                   </tr>
@@ -1542,7 +1547,7 @@ const cite = {
                 <tr><th>Date</th><th>Document</th>{hasDocMeasures && <th>Measure</th>}<th class="r">Score</th><th>As the document writes it</th><th>Section</th></tr>
               </thead>
               <tbody>
-                {docRows.map(({ card, result }) => (
+                {docRows.map(({ card, result, product }) => (
                   <tr>
                     <td class="muted num nowrap">{fullDate(card.date)}</td>
                     <td class="docc">
@@ -1560,6 +1565,7 @@ const cite = {
                     <td class="r">{result.score !== null ? (result.harnessId || result.mixedHarnesses ? String(result.score) : shortNum(result.score)) + (result.measure && result.unit === '%' ? '%' : '') : ''}</td>
                     <td class="muted">
                       {result.as_written}
+                      {product && <div><a href={`/products/${product.id}/#lab-results`}>{product.name} lab results</a></div>}
                       {result.mixedHarnesses ? <div>Multiple harnesses</div> : result.harnessId && <div><a href={`/harnesses/${result.harnessId}/#lab-results`}>{harnessById.get(result.harnessId)?.name}</a></div>}
                     </td>
                     <td class="muted nowrap">{result.section ? (SECTION_NAMES[result.section] ?? result.section) : ''}</td>
