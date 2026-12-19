@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
-import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './lib/epoch-mapping.ts';
+import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch, researchName, researchFile } from './lib/epoch-mapping.ts';
 import { proofBenchEdition, proofFile, proofSource, retainsProofRuns, type ProofShard } from './lib/epoch-proofbench.ts';
 import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
 import { provenance, excludedEpochFeed, type Via } from './lib/epoch-provenance.ts';
@@ -53,6 +53,7 @@ const NON_PCT: Record<string, string> = {
   ForecastBench: 'brier',
   'BTF-3': 'score',
   AlgoTune: 'speedup',
+  [researchName]: 'score',
 };
 // names for Epoch benchmarks the registry does not have yet
 const EPOCH_NAME: Record<string, string> = {
@@ -204,6 +205,20 @@ const rows = prior.rows.filter(retain);
 const others = (prior.others ?? []).filter(retain);
 const skipped: Record<string, number> = {};
 const skip = (why: string) => (skipped[why] = (skipped[why] ?? 0) + 1);
+// FutureSearch has a different unit and publisher from USTC's identically titled benchmark.
+// Reserve the title and feed before fuzzy matching. Stage the copies until every prior result is accounted for.
+const researchId = epochRecord(researchName)!;
+const research = benchmarks.find(b => b.id === researchId);
+if (!research || research.unit !== 'score') throw new Error('Missing FutureSearch benchmark or wrong unit');
+const researchKey = (name: string) => key(name) === key(researchName) || key(name) === key(research.name);
+const researchHeaders = bmeta.filter(m => researchKey(m.benchmark) || m.source_file === researchFile);
+const researchCopies: EpochRow[] = [];
+// Never discard unexpected unlisted or legacy USTC tuples if only part of the catalog migration landed.
+if (prior.rows.some(r => r[0] === 'deepresearch-bench') ||
+    prior.others?.some(r => r[0] === researchId || r[0] === 'deepresearch-bench'))
+  throw new Error('Review the FutureSearch and USTC copies before refreshing Epoch');
+const knownResearch = prior.rows.filter(r => r[0] === researchId);
+let researchExpected = 0;
 // Unmarked ProofBench runs can only be placed after resolving each model.
 const proofCopies: EpochRow[] = [];
 const proofShard = readJson<ProofShard>(dataPath('scores', 'rows', 'p.json'));
@@ -213,6 +228,10 @@ const viaCount = new Map<string, Partial<Record<Via, number>>>();
 
 for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some((r) => r.benchmark === n)).map((n) => ({ benchmark: n }) as Record<string, string>)]) {
   const ename = m.benchmark;
+  if (researchHeaders.includes(m) && (researchHeaders.length !== 1 || ename !== researchName ||
+      m.source_file !== researchFile || m.score_column !== 'Average score' || Number(m.scale) !== 1 ||
+      !m.random_baseline?.trim() || Number(m.random_baseline) !== 0 || Number(m.score_ceiling) !== 1 ||
+      m.in_eci !== 'True')) continue;
   let [f, col] = m.source_file && m.score_column ? [m.source_file, m.score_column] : (FILE_GUESS[ename] ?? ['', '']);
   if (excludedEpochFeed(ename, m.source_file || f)) {
     skip('excluded Artificial Analysis feed');
@@ -220,6 +239,13 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
   }
   col = epochScoreColumn(ename, col);
   const data = f ? file(f) : null;
+  if (ename === researchName) {
+    if (!data?.length || new Set(data.map(r => r.id)).size !== data.length ||
+        data.some(r => !r.id?.trim() || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(r['Release date']) ||
+          futureSearchScore(r) === undefined ||
+          !byGroup.has(meta.get(r['Model version'])?.model_group ?? ''))) continue;
+    researchExpected = data.length;
+  }
   // Stage ProofBench separately. Missing, partial or ambiguous exports leave
   // the last reviewed copies in place without blocking other benchmarks.
   if (ename === 'ProofBench' || f === proofFile) {
@@ -312,8 +338,13 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
       : tb1 && (r['Run date'] || r.Created || '9999') < '2025-11-01' ? tb1 : b;
     if (!target) throw new Error(`Epoch row requires missing benchmark ${targetId}; add its reviewed catalog record first`);
     const { via, from } = provenance(f, r);
-    const output: EpochRow = [target.id, model?.id ?? sourceName, setting, harness, Math.round(value * 100) / 100,
+    const score = ename === researchName ? futureSearchScore(r)! : Math.round(value * 100) / 100;
+    const output: EpochRow = [target.id, model?.id ?? sourceName, setting, harness, score,
       (r['Release date'] || mm.date || '').slice(0, 10) || null, epochSecondaryMetrics(ename, r), via, from];
+    if (ename === researchName) {
+      if (model && target === research && via === 'board') researchCopies.push(output);
+      continue;
+    }
     if (ename === 'ProofBench') {
       proofCopies.push(output);
       continue;
@@ -322,6 +353,7 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const vc = viaCount.get(target.id) ?? viaCount.set(target.id, {}).get(target.id)!;
     vc[via] = (vc[via] ?? 0) + 1;
   }
+  if (ename === researchName) continue;
   const rb = Number(m.random_baseline || 0);
   const ceil = Number(m.score_ceiling || 1);
   b.unit = unit;
@@ -332,6 +364,19 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     in_eci: m.in_eci === 'True',
   };
   if (ename === 'ForecastBench' || ename === 'BTF-3') b.better = 'lower';
+}
+
+const researchFresh = researchExpected > 0 && researchCopies.length === researchExpected &&
+  retainsFutureSearch(knownResearch, researchCopies);
+if (researchFresh) {
+  rows.push(...researchCopies);
+  viaCount.set(researchId, { board: researchCopies.length });
+  research.epoch = { epoch_name: researchName, random: 0, ceiling: 1, runs: 'external', in_eci: true };
+} else {
+  if (!knownResearch.length) throw new Error('No reviewed FutureSearch scores to retain');
+  rows.push(...knownResearch);
+  skip('FutureSearch needs review, kept the previous copies');
+  console.warn('::warning::Epoch FutureSearch export needs review. Kept the previous records.');
 }
 
 const isProof = (r: EpochRow) => (r[0] === 'proofbench' || r[0] === 'proofbench-1-1') &&
@@ -355,7 +400,14 @@ if (proofExpected > 0 && proofCopies.length === proofExpected &&
 }
 others.push(...unlistedProof);
 
-for (const r of file('edi_scores.csv') ?? []) {
+const difficulty = file('edi_scores.csv') ?? [];
+const researchDifficulty = difficulty.filter(r => researchKey(r.benchmark_name));
+for (const r of difficulty) {
+  if (researchKey(r.benchmark_name)) {
+    if (researchFresh && researchDifficulty.length === 1 && r.benchmark_name === researchName &&
+        r.edi?.trim() && Number.isFinite(Number(r.edi))) research.edi = Math.round(Number(r.edi) * 100) / 100;
+    continue;
+  }
   const b = byEpoch.get(r.benchmark_name) ?? benchByKey.get(key(EPOCH_NAME[r.benchmark_name] ?? r.benchmark_name));
   if (b) b.edi = Math.round(Number(r.edi) * 100) / 100;
 }

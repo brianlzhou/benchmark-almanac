@@ -105,11 +105,43 @@ const EPOCH_RECORD: Record<string, string> = {
   CursorBench: 'cursorbench-4-1',
   PostTrainBench: 'posttrainbench-1-2',
   'APEX-Agents': 'apex-agents-1-1',
+  // https://epoch.ai/benchmarks/deepresearchbench identifies FutureSearch. USTC uses the same title.
+  'DeepResearch Bench': 'deep-research-bench-futuresearch',
 };
 
-/** The record an Epoch benchmark's name, metadata and rows belong on, when it isn't the family's first version. */
+/** Resolve Epoch's benchmark name before matching catalog titles or guessing an edition. */
 export function epochRecord(benchmark: string): string | undefined {
   return EPOCH_RECORD[benchmark];
+}
+
+export const researchName = 'DeepResearch Bench';
+export const researchFile = 'deepresearchbench_external.csv';
+
+// Epoch's export uses a fraction. Some cells contain binary noise, such as 0.5529999999999999.
+// Four older results name only the leaderboard in Source, with its original URL in Source link.
+export function futureSearchScore(row: Record<string, string>): number | undefined {
+  const link = row['Source link'];
+  const old = 'https://drb.futuresearch.ai';
+  if (row.Source === 'DeepResearchBench Leaderboard' ? link !== old
+    : row.Source !== 'https://evals.futuresearch.ai/#drb' || (link !== '' && link !== old)) return;
+  const raw = row['Average score']?.trim();
+  if (!raw || !/^(?:0|1)(?:\.\d+)?$/.test(raw) || Number(raw) > 1) return;
+  return Number(Number(raw).toPrecision(15));
+}
+
+// Count each copy separately. Two Gemini versions share a catalog model and setting but have different dates.
+export function retainsFutureSearch(previous: readonly unknown[][], next: readonly unknown[][]): boolean {
+  const counts = new Map<string, number>();
+  for (const row of next) {
+    const key = JSON.stringify(row);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return previous.every(row => {
+    const key = JSON.stringify(row);
+    const left = counts.get(key) ?? 0;
+    counts.set(key, left - 1);
+    return left > 0;
+  });
 }
 
 /**

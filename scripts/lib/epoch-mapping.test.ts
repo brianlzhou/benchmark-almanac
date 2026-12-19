@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord } from './epoch-mapping.ts';
+import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch } from './epoch-mapping.ts';
 
 test('Aider experimental Gemini stays unmatched without changing other sources', () => {
   assert.deepEqual(epochModelOverride('Aider polyglot', 'gemini-exp-1206'), { unmatched: 'gemini-exp-1206' });
@@ -56,6 +56,31 @@ test('OSWorld 2.0 rows for models from July 2026 go to the August patch release'
   assert.equal(epochBenchmarkOverride('OSWorld 2.0', { 'Release date': '2026-07-24' }), 'osworld-2-0-2026-08-08');
   assert.equal(epochBenchmarkOverride('OSWorld 2.0', { 'Release date': '2026-05-28' }), undefined);
   assert.equal(epochBenchmarkOverride('OSWorld 2.0', {}), undefined);
+});
+
+test('FutureSearch fractions require evidence from the current or historical board', () => {
+  assert.equal(epochRecord('DeepResearch Bench'), 'deep-research-bench-futuresearch');
+  assert.equal(epochRecord('DeepResearch-Bench'), undefined);
+  const row = { 'Average score': '0.5529999999999999', Source: 'https://evals.futuresearch.ai/#drb', 'Source link': '' };
+  assert.equal(futureSearchScore(row), 0.553);
+  const old = { 'Average score': '0.436', Source: 'DeepResearchBench Leaderboard', 'Source link': 'https://drb.futuresearch.ai' };
+  assert.equal(futureSearchScore(old), 0.436);
+  for (const link of ['', 'https://deepresearch-bench.github.io/', 'https://drb.futuresearch.ai.example.org'])
+    assert.equal(futureSearchScore({ ...old, 'Source link': link }), undefined);
+  assert.equal(futureSearchScore({ ...row, Source: 'https://evals.futuresearch.ai/#btf3' }), undefined);
+  for (const bad of ['', ' ', 'NaN', '43.6', '1.001', '-0.1'])
+    assert.equal(futureSearchScore({ ...old, 'Average score': bad }), undefined);
+  for (const endpoint of ['0', '1'])
+    assert.equal(futureSearchScore({ ...old, 'Average score': endpoint }), Number(endpoint));
+});
+
+test('FutureSearch copies retain repeated identities, dates and multiplicity', () => {
+  const a = ['gemini-2-5-pro-jun-2025', null, 0.428, '2025-06-05'];
+  const b = ['gemini-2-5-pro-jun-2025', null, 0.415, '2025-06-17'];
+  assert.ok(retainsFutureSearch([a, b], [b, a]));
+  assert.ok(!retainsFutureSearch([a, b], [a, a]));
+  assert.ok(!retainsFutureSearch([a, a], [a, b]));
+  assert.ok(!retainsFutureSearch([b], [[...b.slice(0, 3), a[3]]]));
 });
 
 test('whole Epoch files pinned to the version they hold', () => {

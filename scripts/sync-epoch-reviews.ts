@@ -28,6 +28,8 @@ const SLUGS: Record<string, string> = {
   'berkeley-function-calling-leaderboard': 'bfcl-v4',
   // Epoch's benchmark page: "CursorBench 4.0" (no review page)
   cursorbench: 'cursorbench-4-0',
+  // Epoch's /benchmarks/deepresearchbench identifies the FutureSearch board.
+  deepresearchbench: 'deep-research-bench-futuresearch',
   // Epoch's benchmark page: "FrontierCode 1.1" (no review page)
   frontiercode: 'frontiercode-1-1',
   // no page yet; Cognition's FrontierCode 2.0
