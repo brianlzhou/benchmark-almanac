@@ -86,6 +86,18 @@ test('refresh a reviewed table once without altering precision in a separate tab
   assert.equal(sync(updated, latest), updated);
   assert.equal(sync(raw, source), raw);
 });
+test('a refresh cannot silently add, replace or drop an explicit table link', () => {
+  for (const field of ['harnessId', 'productId'] as const) {
+    const linked = structuredClone(source);
+    linked.original[0].rows[0][field] = 'one';
+    const stored = JSON.stringify(linked, null, 2);
+    assert.equal(sync(stored, linked), stored);
+    assert.throws(() => sync(raw, linked), /changed scope/);
+    assert.throws(() => sync(stored, source), /changed scope/);
+    linked.original[0].rows[0][field] = 'two';
+    assert.throws(() => sync(stored, linked), /changed scope/);
+  }
+});
 test('review changes to table scope, model, date, fields and previously published cells before replacing rows', () => {
   const t = source.original[0];
   for (const patch of [{key:'new'}, {source:'https://other.org/'}, {retrieved:'2025-12-12'},

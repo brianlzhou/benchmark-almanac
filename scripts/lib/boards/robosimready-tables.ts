@@ -1,5 +1,6 @@
 import type { MeasureColumn, MeasureRow, MeasureTable } from '../../../src/lib/measure-tables.ts';
 import { engines, launchers, roboFeed, roboFigures, tracks, type Figures, type Summary } from './robosimready.ts';
+import { simulationHarness } from './simulation-harness.ts';
 
 const stat = (name: string, definition: string, unit: string): MeasureColumn =>
   ({ name, definition, unit, better: null, kind: 'stat' });
@@ -67,7 +68,8 @@ export function roboTables(d: Summary, f: Figures, resolve: (s: string) => strin
   const agent = (id: string, values: MeasureRow['values'], detail?: string): MeasureRow => {
     const label = d.agents[id];
     const model = resolve(label);
-    return { label, ...(model ? { model } : {}), setting: [launchers[id], detail].filter(Boolean).join(' · '), values };
+    const harnessId = simulationHarness('robosimready', launchers[id]);
+    return { label, ...(model ? { model } : {}), setting: [launchers[id], detail].filter(Boolean).join(' · '), harnessId, values };
   };
   const add = (source: string, key: string, title: string, locator: string, condition: string,
     columns: MeasureColumn[], rows: MeasureRow[], note?: string) => {

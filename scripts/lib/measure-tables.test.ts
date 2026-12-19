@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkHarnessComparison, checkMeasureTables, parseMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
+import { checkHarnessComparison, checkMeasureTables, measureRowAnchor, parseMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
 
 test('a second benchmark key cannot hide an earlier set of tables', () => {
   const source = String.raw`{"demo":[{"key":"a"}], "d\u0065mo": [{"key":"b"}]}`;
@@ -36,6 +36,33 @@ test('separate measures keep zero, null, repeat settings and unlisted labels dis
   check(d);
   assert.deepEqual(d, ok);
 });
+test('table links use explicit registry IDs and keep the model, source values and duplicate key intact', () => {
+  const tables = structuredClone(ok);
+  const rows = tables.demo[0].rows;
+  rows[0].harnessId = 'cli';
+  rows[0].productId = 'app';
+  rows[2].productId = 'app';
+  const registries = { harnessIds: new Set(['cli']), productIds: new Set(['app']) };
+  const ids = new Set(['demo']);
+  const linked = structuredClone(tables);
+  checkMeasureTables(tables, ids, ids, registries);
+  assert.deepEqual(tables, linked);
+  assert.equal(measureRowAnchor('part-a', 0), 'measure-part-a-row-1');
+  assert.equal(measureRowAnchor('part-a', 2), 'measure-part-a-row-3');
+  for (const field of ['harnessId', 'productId'] as const) {
+    for (const value of [null, false, 0, {}, '', ' ', 'a b', ' bad', 'bad ', 'a/b', '../other']) {
+      const invalid = structuredClone(tables);
+      Object.assign(invalid.demo[0].rows[0], { [field]: value });
+      assert.throws(() => check(invalid), new RegExp(field));
+    }
+    const wrong = structuredClone(tables);
+    wrong.demo[0].rows[0][field] = field === 'productId' ? 'cli' : 'app';
+    assert.throws(() => checkMeasureTables(wrong, ids, ids, registries), new RegExp(field));
+  }
+  rows.push({ ...rows[0], harnessId: undefined, productId: undefined });
+  assert.throws(() => checkMeasureTables(tables, ids, ids, registries), /duplicate system/);
+});
+
 test('bad collections and benchmark ids fail validation', () => {
   for (const data of [null, [], { demo: [] }, { missing: ok.demo }, { demo: [...ok.demo, ...ok.demo] }]) {
     assert.throws(() => check(data));

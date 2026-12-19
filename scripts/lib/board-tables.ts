@@ -23,6 +23,7 @@ export function refreshBoardTables(
       if (!old || old.source !== table.source || !isDeepStrictEqual(old.columns, table.columns) ||
           old.retrieved > table.retrieved || old.rows.some(r => !table.rows.some(v =>
             v.label === r.label && v.setting === r.setting && v.model === r.model &&
+            v.harnessId === r.harnessId && v.productId === r.productId &&
             r.values.every((x, i) => x === null || v.values[i] !== null)))) {
         throw new Error('Review changed scope for ' + id + '/' + table.key);
       }

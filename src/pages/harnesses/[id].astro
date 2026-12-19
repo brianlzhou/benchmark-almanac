@@ -1,6 +1,8 @@
 ---
 // Individual detail page for every canonical agent harness, scaffold or framework in data/harnesses.json.
 import { boardLabel } from '../../lib/fixed-sources.ts';
+import ParticipantStudies from '../../components/ParticipantStudies.astro';
+import { studiesFor } from '../../lib/measure-table-data.ts';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import AreaMark from '../../components/AreaMark.astro';
@@ -25,7 +27,9 @@ const { harness: h, scorecard: sc, makerHasLabPage, linkedProducts, lifts, bench
 
 const protocols = benchmarks.filter((b) => b.referenceHarness?.id === h.id);
 const reports = benchmarks.filter((b) => b.descriptiveHarnesses?.includes(h.id));
+const studies = studiesFor('harness', h.id);
 const labResults = harnessReports.get(h.id) ?? [];
+const hasOtherResults = Boolean(protocols.length || reports.length || labResults.length || studies.length);
 const kindLabel = HARNESS_KIND_LABEL[h.kind] ?? h.kind;
 const kindPlural = HARNESS_KIND_PLURAL[h.kind] ?? 'harnesses';
 
@@ -65,6 +69,7 @@ const lede = (() => {
     if (protocols.length) return `${sc.makerName} provides ${h.name} as the reference harness for ${protocols.map((b) => b.name).join(', ')}.`;
     if (labResults.length) return `${sc.makerName} makes ${h.name}. Labs report ${labResults.length} ${labResults.length === 1 ? 'result' : 'results'} using this harness.`;
     if (reports.length) return `${sc.makerName} makes ${h.name}. ${reports.length === 1 ? 'One report includes' : reports.length + ' reports include'} this harness in a comparison.`;
+    if (studies.length) return `${sc.makerName} makes ${h.name}. The tables below show results for individual tasks and settings.`;
     return `${h.name} is a canonical ${kindLabel.toLowerCase()} from ${sc.makerName} in the Benchmark Almanac harness registry.`;
   }
   const bits = [
@@ -102,7 +107,7 @@ const benchCaption = (() => {
 })();
 
 const trail = [{ href: '/harnesses/', label: 'Harnesses' }];
-const metaDescription = (protocols.length || reports.length || labResults.length) && !sc.benchmarksCovered ? lede : `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): evaluated across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} (${sc.entries.toLocaleString('en-US')} entries)${sc.avgLiftVsOther !== null ? `, averaging ${fmtSigned(sc.avgLiftVsOther)} same-model lift` : ''}.`;
+const metaDescription = hasOtherResults && !sc.benchmarksCovered ? lede : `${h.name} (${kindLabel.toLowerCase()} by ${sc.makerName}): evaluated across ${sc.benchmarksCovered} ${sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} (${sc.entries.toLocaleString('en-US')} entries)${sc.avgLiftVsOther !== null ? `, averaging ${fmtSigned(sc.avgLiftVsOther)} same-model lift` : ''}.`;
 ---
 
 <Base
@@ -141,11 +146,12 @@ const metaDescription = (protocols.length || reports.length || labResults.length
         <span>Kind <b>{kindLabel}</b></span>
         {protocols.length > 0 && <a href="#protocols"><b>{protocols.length}</b> {protocols.length === 1 ? 'benchmark protocol' : 'benchmark protocols'}</a>}
         {reports.length > 0 && <a href="#comparisons"><b>{reports.length}</b> {reports.length === 1 ? 'descriptive comparison' : 'descriptive comparisons'}</a>}
+        {studies.length > 0 && <a href="#study-results"><b>{studies.length}</b> {studies.length === 1 ? 'task table' : 'task tables'}</a>}
         {labResults.length > 0 && <a href="#lab-results"><b>{labResults.length}</b> {labResults.length === 1 ? 'lab result' : 'lab results'}</a>}
-        {(sc.entries > 0 || (!protocols.length && !reports.length && !labResults.length)) && (
+        {(sc.entries > 0 || !hasOtherResults) && (
           <>
             <span><b>{sc.benchmarksCovered}</b> {sc.benchmarksCovered === 1 ? 'benchmark' : 'benchmarks'} {reports.length ? 'with scores' : 'covered'}</span>
-            <span><b>{sc.entries.toLocaleString('en-US')}</b> {labResults.length ? 'leaderboard' : 'scored'} {sc.entries === 1 ? 'entry' : 'entries'}</span>
+            <span><b>{sc.entries.toLocaleString('en-US')}</b> {labResults.length || studies.length ? 'leaderboard' : 'scored'} {sc.entries === 1 ? 'entry' : 'entries'}</span>
           </>
         )}
         {sc.trackedModels > 0 && (
@@ -340,10 +346,10 @@ const metaDescription = (protocols.length || reports.length || labResults.length
       </section>
     )}
 
-    {(benchRows.length > 0 || (!protocols.length && !reports.length && !labResults.length)) && (
+    {(benchRows.length > 0 || !hasOtherResults) && (
     <section id="benchmarks">
       <div class="sh">
-        <h2>{labResults.length ? 'Leaderboard results for' : reports.length ? 'Benchmarks with scores for' : 'Every benchmark evaluated with'} {h.name}</h2>
+        <h2>{labResults.length || studies.length ? 'Leaderboard results for' : reports.length ? 'Benchmarks with scores for' : 'Every benchmark evaluated with'} {h.name}</h2>
         <p>{benchCaption}</p>
       </div>
       {
@@ -407,6 +413,8 @@ const metaDescription = (protocols.length || reports.length || labResults.length
       }
     </section>
     )}
+
+    <ParticipantStudies studies={studies} />
 
     {
       peers.length > 0 && (
@@ -483,6 +491,15 @@ const metaDescription = (protocols.length || reports.length || labResults.length
 </script>
 
 <style>
+  .seg[data-lift-dir] {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .seg[data-lift-dir] label {
+    position: relative;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .with-mark {
     display: flex;
     align-items: center;

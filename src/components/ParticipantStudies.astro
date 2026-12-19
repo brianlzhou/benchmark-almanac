@@ -1,0 +1,51 @@
+---
+import { benchById } from '../lib/data.ts';
+import type { ParticipantStudy } from '../lib/measure-participants.ts';
+
+interface Props {
+  studies: ParticipantStudy[];
+}
+const { studies } = Astro.props;
+---
+
+{studies.length > 0 && (
+  <section id="study-results">
+    <div class="sh">
+      <h2>Results by task and setting</h2>
+      <p>Each link opens the exact row in the benchmark’s results table. These comparisons do not affect leaderboard rankings.</p>
+    </div>
+    {studies.map(({ benchmark, table, entries }) => (
+      <details class="participant-study" open={studies.length === 1 && entries.length <= 6}>
+        <summary>
+          <b>{benchById.get(benchmark)?.name ?? benchmark}</b> · {table.title}
+          <span class="muted">{entries.length} {entries.length === 1 ? 'row' : 'rows'}</span>
+        </summary>
+        <p>{table.condition} <a href={table.source}>{table.locator}</a></p>
+        <ul>
+          {entries.map(({ row, anchor }) => (
+            <li>
+              <a href={`/benchmarks/${benchmark}/#${anchor}`}>
+                {row.label}{row.setting && <span> · {row.setting}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </section>
+)}
+
+<style>
+  .participant-study {
+    border-block-start: 1px solid var(--grid);
+    overflow-wrap: anywhere;
+  }
+  .participant-study:last-child { border-block-end: 1px solid var(--grid); }
+  summary { padding: 14px 0; cursor: pointer; line-height: 1.5; }
+  summary .muted { font-size: 13px; white-space: nowrap; margin-inline-start: 8px; }
+  p { font-size: 14px; line-height: 1.5; max-width: 78ch; margin: 0 0 12px; }
+  ul { list-style: none; margin: 0 0 16px; padding: 0; }
+  li { border-block-start: 1px solid var(--grid); }
+  li a { display: block; font-size: 14px; padding: 10px 0; }
+  li span { color: var(--ink-2); }
+</style>

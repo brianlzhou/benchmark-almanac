@@ -233,6 +233,8 @@ export const TABLES: Table[] = [
       c('locator', 'TEXT', 'Table, figure or section.'),
       c('retrieved', 'TEXT', 'Day we read the source, YYYY-MM-DD.'),
       c('target', 'REAL', 'Published reference value for scores where closer to a target is better.'),
+      c('harness_id', 'TEXT', 'Harness named for this result (harnesses.id), if known.'),
+      c('product_id', 'TEXT', 'Hosted product named for this result (products.id), if known.'),
     ],
   },
   {

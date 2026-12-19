@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { MeasureColumn, MeasureRow, MeasureTable } from '../../../src/lib/measure-tables.ts';
+import { simulationHarness } from './simulation-harness.ts';
 
 // The public results page loads both files. The paper defines five tiers and no
 // aggregate over all 100 levels. Never promote either panel into a ranking.
@@ -103,9 +104,11 @@ export function escapeTables(page: string, js: string, json: string, retrieved: 
       // Section 4 specifies the serving method and DeepSeek's mixed effort.
       const effort = name !== deepseek ? 'medium' : main ? 'high, first 15 at medium' : 'high';
       const serving = name === 'Qwen3.8-27B' ? 'Self-hosted' : 'API';
-      const setting = [harnesses.get(name), serving, effort].join(' · ');
+      const harness = harnesses.get(name);
+      const harnessId = simulationHarness('roboescape-fudan', harness);
+      const setting = [harness, serving, effort].join(' · ');
       const model = resolve(name);
-      return { label: name, ...(model ? { model } : {}), setting, values: [n, ...ends, ...incidents] };
+      return { label: name, ...(model ? { model } : {}), setting, harnessId, values: [n, ...ends, ...incidents] };
     });
     check(expected.size === 0, 'missing outcomes');
     const threshold = main ? 'five consecutive near-stationary commands on the 80 multi-room levels.' :
@@ -130,9 +133,9 @@ export function escapeTables(page: string, js: string, json: string, retrieved: 
         name, definition: 'Escapes on 20 ' + name + ' levels.', unit: 'count', better: 'higher', kind: 'score',
       })),
     ],
-    rows: tables[1].rows.map(({ label, model }) => {
+    rows: tables[1].rows.map(({ label, model, harnessId }) => {
       const pair = rates.get(label)!;
-      return { label, ...(model ? { model } : {}), setting: harnesses.get(label),
+      return { label, ...(model ? { model } : {}), setting: harnesses.get(label), harnessId,
         values: [pair[0], pair[1] ?? null, ...tiers.map((_, i) => counts.get(label)?.[i] ?? null)] };
     }),
   };
