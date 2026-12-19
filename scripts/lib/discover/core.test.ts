@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { paperLocation } from '../paper-location.ts';
+import { reviewedLinkLookup } from '../../../src/lib/discovery-links.ts';
 import { papersForCatalog, TODAY, knownFind, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
 
 test('a cataloged benchmark with no paper link meets a paper with its name as known', () => {
@@ -110,4 +111,52 @@ test('a reviewed LightEval file only clears the matching registry entry', () => 
   assert.equal(knownFind({ ...entry, feeds: ['arXiv'] }), undefined);
   assert.equal(knownFind({ ...entry, curated: [{ source: 'Collection', url }] }), undefined);
   assert.equal(knownFind({ ...entry, registries: [{ source: 'Other registry', url }] }), undefined);
+});
+
+test('reviewed links distinguish Scale and peer review from their namesakes on ingestion and recheck', () => {
+  const scale = { name: 'PSI Bench', org: 'Scale Labs', url: 'https://labs.scale.com/leaderboard/psi-bench' };
+  const review = {
+    name: 'ReviewBench', title: 'ReviewGrounder: Improving Review Substantiveness with Rubric-Guided, Tool-Integrated Agents',
+    url: 'https://aclanthology.org/2026.acl-long.1477/', repo: 'https://github.com/EigenTom/ReviewGrounder',
+  };
+  for (const [lead, feed, twin, target] of [
+    [scale, 'X (via Grok)', 'psi-bench', 'psi-bench-scale'],
+    [review, 'ACL 2026', 'reviewbench-github', 'reviewbench-peer-review'],
+  ] as const) {
+    assert.equal(knownFind({ ...lead, introduced: true }), target);
+    assert.equal(knownFind({ ...lead, introduced: true }, { feed: 'Other' }), undefined);
+    assert.equal(knownFind({ ...lead, introduced: true }, { curated: { source: 'Other', url: lead.url } }), undefined);
+    assert.equal(knownFind({ ...lead, feeds: [feed], sameNameAs: twin }), target);
+    assert.equal(knownFind({ ...lead, feeds: [feed], introduced: true }), target);
+    assert.equal(knownFind({ ...lead, introduced: true, url: lead.url + '?edition=2' }), undefined);
+    assert.equal(knownFind({ ...lead, introduced: true, arxiv: '2701.99999' }), undefined);
+  }
+  const launch = 'Scale Labs introduced PSI Bench, a benchmark of always-on personal AI assistants over days to weeks of simulated life';
+  assert.equal(knownFind({ ...scale, introduced: true, title: launch + ', where GPT-6.3 Astra passed 51.8% of tasks' }), 'psi-bench-scale');
+  assert.equal(knownFind({ ...scale, introduced: true, title: launch + ', where a second edition starts' }), undefined);
+  assert.equal(knownFind({ ...scale, introduced: true, title: launch + ' (version 2)' }), undefined);
+  assert.equal(knownFind({ ...scale, introduced: true, org: 'Another lab' }), undefined);
+  assert.equal(knownFind({ name: 'PSI Bench', arxiv: '2604.25840' }), 'psi-bench');
+  assert.equal(knownFind({ name: 'PSI Bench', introduced: true, org: 'Scale Labs' }), undefined);
+  assert.equal(knownFind({ name: 'TPI-Train', url: 'https://aclanthology.org/2026.acl-long.1902/' }), undefined);
+});
+
+test('a reviewed paper title requires one exact primary link and no conflicting evidence', () => {
+  const url = 'https://aclanthology.org/2026.emnlp-main.1844/';
+  const title = 'Benchmarking Language Models for Statistical Problem Formulation';
+  const c = { name: title, title, url };
+  const b = { id: 'statformbench', name: 'StatFormBench', links: { paper: url }, evidence: [url] };
+  const find = reviewedLinkLookup([b], []);
+  assert.equal(knownFind(c), b.id);
+  assert.equal(find(c), b.id);
+  for (const extra of [
+    { name: 'Another evaluation' }, { title: title + ' II' }, { url: url + '#split' }, { org: 'Another lab' },
+    { repo: 'https://github.com/example/other' }, { site: 'https://example.org' }, { arxiv: '2701.99999' },
+    { feeds: ['EMNLP 2026', 'Other'] }, { curated: [{}] }, { registries: [{}] }, { sameNameAs: b.id },
+  ]) assert.equal(find({ ...c, ...extra }), undefined);
+  assert.equal(reviewedLinkLookup([b, { ...b, id: 'other' }], [])(c), undefined);
+  assert.equal(reviewedLinkLookup([b, { ...b, id: 'other', links: {} }], [])(c), undefined);
+  assert.equal(reviewedLinkLookup([b], [{ url }])(c), undefined);
+  for (const changed of [{ links: {} }, { id: 'other' }, { version: '2' }, { successor: 'next' }])
+    assert.equal(reviewedLinkLookup([{ ...b, ...changed }], [])(c), undefined);
 });

@@ -3,6 +3,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { githubRequest } from './github.ts';
 import { spaceLookup } from '../../../src/lib/hf-spaces.ts';
+import { reviewedLinkLookup } from '../../../src/lib/discovery-links.ts';
 import { pausedURL } from '../../../src/lib/source-pauses.ts';
 import { existsSync } from 'node:fs';
 import { paperLocation } from '../paper-location.ts';
@@ -99,6 +100,7 @@ const reviewedLightEval = new Map<string, string>();
 const reviewedPath = dataPath('reviewed.json');
 const reviewed = existsSync(reviewedPath) ? readJson<{ rejected?: { name: string; url?: string }[] }>(reviewedPath) : {};
 const knownSpace = spaceLookup(registry, reviewed.rejected ?? []);
+const knownLink = reviewedLinkLookup(registry, reviewed.rejected ?? []);
 if (reviewed.rejected) {
   for (const r of reviewed.rejected) {
     const file = /^LightEval module ([\w-]+\.py)$/.exec(r.name)?.[1];
@@ -162,8 +164,8 @@ function namedIds(name: string): string[] {
   const all = spellings(name).flatMap((sp) => knownAll.get(key(sp)) ?? []);
   return [...new Set([id, ...all])];
 }
-/** The registry id (or left-out mark) for a find, by the paper behind it or by its name. */
-export function knownFind(c: Lookup): string | undefined {
+/** The registry id (or left-out mark) for a find, by its paper, a reviewed link or its name. */
+export function knownFind(c: Lookup, how?: How): string | undefined {
   const ax = (c.arxiv ?? arxivId(c.url) ?? '').replace(/v\d+$/, '');
   const paper = knownPapers.get(ax);
   if (paper) {
@@ -173,6 +175,8 @@ export function knownFind(c: Lookup): string | undefined {
       return b && catalogPaper(b) === ax;
     }) ?? paper;
   }
+  const linked = knownLink(c, how);
+  if (linked) return linked;
   if (c.url && !ax && !c.introduced && !c.org && !c.repo && !c.site &&
       !c.feeds?.length && !c.curated?.length && !c.registries?.some((r) => r.source !== 'lighteval') &&
       reviewedLightEval.get(c.url) === key(c.name)) return 'left-out:' + key(c.url);
@@ -180,8 +184,8 @@ export function knownFind(c: Lookup): string | undefined {
   return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(c, id))) ?? knownSpace(c);
 }
 /** The cataloged record a find shares its name with, when the find is a different test. */
-export function sameNameAs(c: Lookup): string | undefined {
-  if (knownFind(c)) return undefined;
+export function sameNameAs(c: Lookup, how?: How): string | undefined {
+  if (knownFind(c, how)) return undefined;
   return namedIds(c.name).find((id) => !id.startsWith('left-out:'));
 }
 
@@ -398,9 +402,9 @@ for (const c of store.items) {
 
 /** Adds a find to the queue, or more evidence to a find already there. Names already cataloged are skipped. */
 function upsert(c: Find, how: How): { known: string } | { candidate: Candidate } {
-  const k = knownFind(c);
+  const k = knownFind(c, how);
   if (k) return { known: k };
-  const twin = sameNameAs(c);
+  const twin = sameNameAs(c, how);
   const cur =
     byKey.get(c.key) ??
     byKey.get(key(c.name)) ??
