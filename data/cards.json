@@ -65724,5 +65724,156 @@
         "measure": "speech-to-speech-five-category-mean"
       }
     ]
+  },
+  {
+    "id": "nvidia-alpamayo2-edge-robotics-2026-12-01",
+    "lab": "nvidia",
+    "model": "alpamayo2-edge-robotics",
+    "date": "2026-12-01",
+    "title": "Alpamayo2-Edge-Robotics (Hugging Face model card)",
+    "url": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
+    "tier": "open-weights",
+    "notes": "The score is Alpamayo2-Edge-Robotics's own closed-loop Habitat navigation success rate from the Quantitative Evaluation Benchmarks table on the Hugging Face model card, evaluated with a front-facing RGB camera and ten flow-matching steps on all 3,000 episodes of the val_unseen split. The HM3D-OVON val_seen split is left out because only one result per benchmark is recorded. R2R-CE, the English-only RxR-CE split, and Isaac Sim INSIGHT-Bench are left out because they are not in the catalog, and the two VLNVerse rows are left out because they cover only partial instruction subsets of the five-task benchmark.",
+    "results": [
+      {
+        "benchmark": "hm3d-ovon",
+        "score": 63.27,
+        "unit": "%",
+        "as_written": "HM3D-OVON, val_unseen (3,000 episodes), Success rate (%)"
+      }
+    ]
+  },
+  {
+    "id": "infix-ai-infix-v1-base-2026-12-01",
+    "lab": "infix-ai",
+    "model": "infix-v1-base",
+    "date": "2026-12-01",
+    "title": "InfiX-V1-base (Hugging Face model card)",
+    "url": "https://huggingface.co/InfiX-ai/InfiX-V1-base",
+    "tier": "open-weights",
+    "notes": "Scores are InfiX-V1-base's own results from the Evaluation table on the Hugging Face model card, which match Table 4 of the linked technical report. The maker ran every base checkpoint in its internal framework with greedy decoding and the few-shot settings listed in Table 4, and LiveCodeBench is recorded under the window-unspecified measure because neither page names a release window. AGIEval is left out because the maker averages its English and Chinese subsets, and DROP is left out because the maker scores it by exact match instead of F1. Ape210K and the 23-benchmark average are left out because they are not in the catalog.",
+    "results": [
+      {
+        "benchmark": "big-bench-hard",
+        "score": 88.07,
+        "unit": "%",
+        "as_written": "BBH (InfiX-V1 209.6B / A14.4B, 3-shot CoT, EM, greedy)"
+      },
+      {
+        "benchmark": "hellaswag",
+        "score": 86.53,
+        "unit": "%",
+        "as_written": "HellaSwag (InfiX-V1 209.6B / A14.4B, 10-shot, PPL, greedy)"
+      },
+      {
+        "benchmark": "winogrande",
+        "score": 79.01,
+        "unit": "%",
+        "as_written": "WinoGrande (InfiX-V1 209.6B / A14.4B, 3-shot, EM, greedy)"
+      },
+      {
+        "benchmark": "squad",
+        "score": 82.41,
+        "unit": "%",
+        "as_written": "SQuAD (InfiX-V1 209.6B / A14.4B, 3-shot, EM, greedy)"
+      },
+      {
+        "benchmark": "c3",
+        "score": 97.2,
+        "unit": "%",
+        "as_written": "C3 (InfiX-V1 209.6B / A14.4B, 5-shot, EM, greedy)"
+      },
+      {
+        "benchmark": "mmlu-redux",
+        "score": 91.13,
+        "unit": "%",
+        "as_written": "MMLU-Redux (InfiX-V1 209.6B / A14.4B, 5-shot, EM, greedy)"
+      },
+      {
+        "benchmark": "mmlu-pro",
+        "score": 69.37,
+        "unit": "%",
+        "as_written": "MMLU-Pro (InfiX-V1 209.6B / A14.4B, 5-shot CoT, EM, greedy)"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 60.61,
+        "unit": "%",
+        "as_written": "GPQA-Diamond (InfiX-V1 209.6B / A14.4B, 5-shot CoT, EM, greedy)"
+      },
+      {
+        "benchmark": "supergpqa",
+        "score": 43.69,
+        "unit": "%",
+        "as_written": "SuperGPQA (InfiX-V1 209.6B / A14.4B, 5-shot CoT, EM, greedy)"
+      },
+      {
+        "benchmark": "triviaqa",
+        "score": 84.48,
+        "unit": "%",
+        "as_written": "TriviaQA (InfiX-V1 209.6B / A14.4B, 5-shot, EM, greedy)"
+      },
+      {
+        "benchmark": "arc-challenge",
+        "score": 95.65,
+        "unit": "%",
+        "as_written": "ARC-Challenge (InfiX-V1 209.6B / A14.4B, 25-shot, EM, greedy)"
+      },
+      {
+        "benchmark": "c-eval",
+        "score": 93.31,
+        "unit": "%",
+        "as_written": "C-Eval (InfiX-V1 209.6B / A14.4B, 5-shot, EM, greedy)"
+      },
+      {
+        "benchmark": "cmmlu",
+        "score": 91.21,
+        "unit": "%",
+        "as_written": "CMMLU (InfiX-V1 209.6B / A14.4B, 5-shot, EM, greedy)"
+      },
+      {
+        "benchmark": "gsm8k",
+        "score": 96.29,
+        "unit": "%",
+        "as_written": "GSM8K (InfiX-V1 209.6B / A14.4B, 4-shot CoT, EM, greedy)"
+      },
+      {
+        "benchmark": "math",
+        "score": 64.1,
+        "unit": "%",
+        "as_written": "MATH (InfiX-V1 209.6B / A14.4B, 4-shot CoT, EM, greedy)"
+      },
+      {
+        "benchmark": "math23k",
+        "score": 95.2,
+        "unit": "%",
+        "as_written": "Math23K (InfiX-V1 209.6B / A14.4B, 3-shot CoT, EM, greedy)"
+      },
+      {
+        "benchmark": "cruxeval",
+        "score": 80.07,
+        "unit": "%",
+        "as_written": "CRUXEval‡, average of CRUXEval-I and CRUXEval-O (InfiX-V1 209.6B / A14.4B, 2-shot CoT, Pass@1, greedy)"
+      },
+      {
+        "benchmark": "humaneval-plus",
+        "score": 84.76,
+        "unit": "%",
+        "as_written": "HumanEval+ (InfiX-V1 209.6B / A14.4B, 3-shot, Pass@1, greedy)"
+      },
+      {
+        "benchmark": "mbpp-plus",
+        "score": 77.78,
+        "unit": "%",
+        "as_written": "MBPP+ (InfiX-V1 209.6B / A14.4B, 3-shot, Pass@1, greedy)"
+      },
+      {
+        "benchmark": "livecodebench",
+        "score": 41.98,
+        "unit": "%",
+        "as_written": "LiveCodeBench (InfiX-V1 209.6B / A14.4B, 2-shot, Pass@1, greedy)",
+        "measure": "window-unspecified"
+      }
+    ]
   }
 ]
