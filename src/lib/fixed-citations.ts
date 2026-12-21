@@ -307,6 +307,7 @@ export const reportSources = new Map<string, string>([
   ['qwenchinesebench', 'https://qwen.ai/blog?id=qwen3.6-max-preview'],
   ['qwenwebbench', 'https://qwen.ai/blog?id=qwen3.6-27b'],
   ['rad-restruct', 'https://github.com/ChantalMP/Rad-ReStruct#updated-results'],
+  ['radaibench', 'https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/README.md#overall-imaging-discrimination-6-tracks-high-reasoning-effort'],
   ['rawsci-bench', 'https://github.com/kejunying-lab/RawSci-Bench/blob/ae4aef06a7a78b8e9f7e22ecc431a0c9576fb1a7/README.md#frontier-leaderboard'],
   ['rd-tablebench', 'https://reducto.ai/blog/rd-tablebench'],
   ['readability-perplexity', 'https://www.perplexity.ai/hub/blog/meet-new-sonar'],

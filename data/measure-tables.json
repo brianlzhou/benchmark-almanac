@@ -1158430,6 +1158430,6204 @@
       ]
     }
   ],
+  "radaibench": [
+    {
+      "key": "overall-imaging",
+      "title": "Overall imaging checklist scores",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "overall_imaging.rows",
+      "retrieved": "2026-12-21",
+      "condition": "Eight models completed all six tracks on 356 scans. Each track has equal weight.",
+      "note": "The release gives no confidence interval for the overall score. Effort settings differ across models. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Overall ROC AUC",
+          "definition": "The source averages the area under the receiver operating characteristic curve across the six tracks.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean calibration error",
+          "definition": "The source reports the average expected calibration error across the imaging tracks.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tracks",
+          "definition": "Number of completed imaging tracks.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8673,
+            0.1515,
+            6
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.8516,
+            0.1583,
+            6
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.8426,
+            0.1719,
+            6
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.7949,
+            0.1794,
+            6
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.7946,
+            0.1651,
+            6
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.7811,
+            0.1849,
+            6
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.7515,
+            0.19,
+            6
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.6598,
+            0.2594,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "xray-msk-fracture",
+      "title": "Fractures on musculoskeletal X-rays",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[0].entries, xray_msk_fracture",
+      "retrieved": "2026-12-21",
+      "condition": "100 scans. A single image per case from OrthoFrac-XR v1.",
+      "note": "The live leaderboard shows 95% confidence intervals for fracture AUC. The release file omits them. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve. Each finding has equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Mean expected calibration error across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Brier score",
+          "definition": "Mean squared error of the predicted probabilities, averaged across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of cases with no abstention.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cases",
+          "definition": "Number of cases in this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Valid cases",
+          "definition": "Number of cases with valid responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.9518,
+            0.0853,
+            0.1031,
+            0.99,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.9492,
+            0.1044,
+            0.105,
+            1.0,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.9402,
+            0.1513,
+            0.1181,
+            1.0,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.9342,
+            0.1063,
+            0.1253,
+            0.99,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.9318,
+            0.0677,
+            0.1092,
+            0.99,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.9218,
+            0.06,
+            0.1091,
+            0.98,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.8998,
+            0.0755,
+            0.1335,
+            1.0,
+            100,
+            100
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.7892,
+            0.2213,
+            0.2404,
+            1.0,
+            100,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "xray-chest-multi",
+      "title": "Chest X-rays",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[1].entries, xray_chest_multi",
+      "retrieved": "2026-12-21",
+      "condition": "120 scans. A single image per case from the ChestX-Det test split.",
+      "note": "The release file gives no confidence intervals for these AUCs. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve. Each finding has equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Mean expected calibration error across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Brier score",
+          "definition": "Mean squared error of the predicted probabilities, averaged across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of cases with no abstention.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cases",
+          "definition": "Number of cases in this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Valid cases",
+          "definition": "Number of cases with valid responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.8629,
+            0.2004,
+            0.1938,
+            1.0,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8601,
+            0.1756,
+            0.1762,
+            1.0,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.8418,
+            0.2062,
+            0.1977,
+            1.0,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.7792,
+            0.1667,
+            0.1875,
+            1.0,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.7589,
+            0.1748,
+            0.1924,
+            1.0,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.75,
+            0.1517,
+            0.1872,
+            1.0,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.7422,
+            0.1704,
+            0.1937,
+            1.0,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.7133,
+            0.1829,
+            0.2006,
+            1.0,
+            120,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mri-lumbar-spider",
+      "title": "Lumbar spine MRI",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[2].entries, mri_lumbar_spider",
+      "retrieved": "2026-12-21",
+      "condition": "30 scans. Selected slices from SPIDER scans.",
+      "note": "The release file gives no confidence intervals for these AUCs. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve. Each finding has equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Mean expected calibration error across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Brier score",
+          "definition": "Mean squared error of the predicted probabilities, averaged across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of cases with no abstention.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cases",
+          "definition": "Number of cases in this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Valid cases",
+          "definition": "Number of cases with valid responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8774,
+            0.1378,
+            0.1431,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.855,
+            0.1774,
+            0.1621,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.8544,
+            0.1642,
+            0.1466,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.7826,
+            0.2323,
+            0.2288,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.7444,
+            0.2244,
+            0.2324,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.7355,
+            0.2012,
+            0.2274,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.6245,
+            0.2375,
+            0.2605,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.6143,
+            0.2458,
+            0.2738,
+            1.0,
+            30,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mri-knee-skm-tea",
+      "title": "Knee MRI",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[3].entries, mri_knee_skm_tea",
+      "retrieved": "2026-12-21",
+      "condition": "36 scans. Multiple planes from the Stanford SKM-TEA test split.",
+      "note": "The release file gives no confidence intervals for these AUCs. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve. Each finding has equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Mean expected calibration error across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Brier score",
+          "definition": "Mean squared error of the predicted probabilities, averaged across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of cases with no abstention.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cases",
+          "definition": "Number of cases in this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Valid cases",
+          "definition": "Number of cases with valid responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8129,
+            0.1404,
+            0.1577,
+            1.0,
+            36,
+            36
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.7858,
+            0.139,
+            0.1838,
+            1.0,
+            36,
+            36
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.7826,
+            0.2403,
+            0.2532,
+            1.0,
+            36,
+            36
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.6961,
+            0.1981,
+            0.2334,
+            1.0,
+            36,
+            36
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.6849,
+            0.1874,
+            0.2224,
+            1.0,
+            36,
+            36
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.6674,
+            0.197,
+            0.2283,
+            1.0,
+            36,
+            36
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.6637,
+            0.2019,
+            0.2415,
+            1.0,
+            36,
+            36
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.6528,
+            0.2627,
+            0.268,
+            1.0,
+            36,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-chest-rate",
+      "title": "Chest CT",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[4].entries, ct_chest_rate",
+      "retrieved": "2026-12-21",
+      "condition": "30 scans. Selected slices from the CT-RATE validation split.",
+      "note": "The release file gives no confidence intervals for these AUCs. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve. Each finding has equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Mean expected calibration error across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Brier score",
+          "definition": "Mean squared error of the predicted probabilities, averaged across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of cases with no abstention.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cases",
+          "definition": "Number of cases in this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Valid cases",
+          "definition": "Number of cases with valid responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.8241,
+            0.147,
+            0.1521,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.8212,
+            0.1512,
+            0.1625,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8185,
+            0.1512,
+            0.14,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.7958,
+            0.163,
+            0.1659,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.7698,
+            0.1563,
+            0.1607,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.7662,
+            0.1576,
+            0.1649,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.7586,
+            0.1625,
+            0.1605,
+            1.0,
+            30,
+            30
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.6195,
+            0.3098,
+            0.3096,
+            1.0,
+            30,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-abdomen-merlin",
+      "title": "Abdominal CT",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[5].entries, ct_abdomen_merlin",
+      "retrieved": "2026-12-21",
+      "condition": "40 scans. Selected slices from the Stanford Merlin test split.",
+      "note": "The release file gives no confidence intervals for these AUCs. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve. Each finding has equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calibration error",
+          "definition": "Mean expected calibration error across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Brier score",
+          "definition": "Mean squared error of the predicted probabilities, averaged across findings.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of cases with no abstention.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cases",
+          "definition": "Number of cases in this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Valid cases",
+          "definition": "Number of cases with valid responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.9005,
+            0.1977,
+            0.1807,
+            1.0,
+            40,
+            40
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.8891,
+            0.2286,
+            0.1801,
+            1.0,
+            40,
+            40
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.8298,
+            0.2005,
+            0.1911,
+            1.0,
+            40,
+            40
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.8249,
+            0.2509,
+            0.241,
+            1.0,
+            40,
+            40
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.8238,
+            0.2016,
+            0.1869,
+            1.0,
+            40,
+            40
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.7962,
+            0.293,
+            0.2733,
+            1.0,
+            40,
+            40
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.7923,
+            0.1705,
+            0.1613,
+            1.0,
+            40,
+            40
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.5696,
+            0.3341,
+            0.3454,
+            1.0,
+            40,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dictation-real-voice",
+      "title": "Radiologist dictation",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[6].entries, dictation_real_voice",
+      "retrieved": "2026-12-21",
+      "condition": "42 recordings. Private musculoskeletal dictations. The release contains aggregate scores only.",
+      "note": "The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Word error rate",
+          "definition": "Word error rate as a fraction of the reference word count.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Clinical error rate",
+          "definition": "Clinical transcription errors per 100 tokens.",
+          "unit": "errors per 100 tokens",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Clinical errors",
+          "definition": "Total number of clinical transcription errors.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Term recall",
+          "definition": "Share of reference musculoskeletal terms the system recovered.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Silence errors",
+          "definition": "Total number of hallucinations during silence.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median processing time in seconds.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cases",
+          "definition": "Number of cases in this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Valid cases",
+          "definition": "Number of cases with valid responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Audio",
+          "values": [
+            0.0882,
+            13.54,
+            86,
+            0.9852,
+            15,
+            30.02,
+            42,
+            42
+          ]
+        },
+        {
+          "label": "AssemblyAI Universal-3 Pro Medical",
+          "values": [
+            0.0988,
+            13.7,
+            87,
+            0.9523,
+            15,
+            10.04,
+            42,
+            42
+          ]
+        },
+        {
+          "label": "Gemini Transcribe 1",
+          "model": "gemini-transcribe-1",
+          "values": [
+            0.107,
+            15.43,
+            98,
+            0.9618,
+            10,
+            9.98,
+            42,
+            42
+          ]
+        },
+        {
+          "label": "OpenAI GPT Transcribe",
+          "model": "gpt-transcribe",
+          "values": [
+            0.1147,
+            17.32,
+            110,
+            0.9385,
+            11,
+            5.67,
+            42,
+            42
+          ]
+        },
+        {
+          "label": "Google MedASR (105M)",
+          "values": [
+            0.1514,
+            18.58,
+            118,
+            0.9374,
+            33,
+            0.6,
+            42,
+            42
+          ]
+        },
+        {
+          "label": "Groq Whisper Large v3 Turbo",
+          "model": "whisper-large-v3-turbo",
+          "values": [
+            0.2217,
+            22.05,
+            140,
+            0.6978,
+            39,
+            1.14,
+            42,
+            42
+          ]
+        },
+        {
+          "label": "Deepgram Nova-3 Medical",
+          "values": [
+            0.1386,
+            22.52,
+            143,
+            0.8812,
+            27,
+            2.55,
+            42,
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dictation-rad-v2",
+      "title": "Synthetic dictation",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[7].entries, dictation_rad_v2",
+      "retrieved": "2026-12-21",
+      "condition": "120 recordings. Synthetic dictations with four accents.",
+      "note": "The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Word error rate",
+          "definition": "Word error rate as a fraction of the reference word count.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Clinical error rate",
+          "definition": "Clinical transcription errors per 100 tokens.",
+          "unit": "errors per 100 tokens",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Clinical errors",
+          "definition": "Total number of clinical transcription errors.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Term recall",
+          "definition": "Share of reference musculoskeletal terms the system recovered.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Silence errors",
+          "definition": "Total number of hallucinations during silence.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median processing time in seconds.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cases",
+          "definition": "Number of cases in this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Valid cases",
+          "definition": "Number of cases with valid responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Audio",
+          "values": [
+            0.0042,
+            0.61,
+            18,
+            0.9964,
+            2,
+            32.55,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "Gemini Transcribe 1",
+          "model": "gemini-transcribe-1",
+          "values": [
+            0.0078,
+            1.11,
+            33,
+            0.9862,
+            2,
+            6.08,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "OpenAI GPT Transcribe",
+          "model": "gpt-transcribe",
+          "values": [
+            0.013,
+            1.38,
+            41,
+            0.971,
+            4,
+            4.76,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "AssemblyAI Universal-3 Pro Medical",
+          "values": [
+            0.018,
+            2.36,
+            70,
+            0.9755,
+            7,
+            10.32,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "Google MedASR (105M)",
+          "values": [
+            0.0606,
+            6.58,
+            195,
+            0.893,
+            1,
+            0.21,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "Deepgram Nova-3 Medical",
+          "values": [
+            0.0391,
+            6.82,
+            202,
+            0.9291,
+            8,
+            22.17,
+            120,
+            120
+          ]
+        },
+        {
+          "label": "Groq Whisper Large v3 Turbo",
+          "model": "whisper-large-v3-turbo",
+          "values": [
+            0.059,
+            7.62,
+            226,
+            0.8651,
+            8,
+            9.05,
+            120,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "key": "overall-full-reports",
+      "title": "Full CT and brain MRI reports",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "overall_full_reports.rows",
+      "retrieved": "2026-12-21",
+      "condition": "Each model wrote 70 reports from complete CT volumes and 70 from brain MRI contact sheets. Claude Opus 5.5 compared drafts with reference reports.",
+      "note": "The imaging checklist scores cover a separate task. The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "No major error",
+          "definition": "Share of reports where the judge found no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reports without a major error",
+          "definition": "Number of reports where the judge found no major error.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            42.9,
+            57.1,
+            3.54,
+            140,
+            60
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            34.3,
+            65.7,
+            3.1,
+            140,
+            48
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            30.0,
+            70.0,
+            2.98,
+            140,
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-sampled",
+      "title": "CT reports from 48 sampled slices",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_ct_48slice.models, input_scope = dense_48_slice_contact_sheets",
+      "retrieved": "2026-12-21",
+      "condition": "30 chest CT scans and 40 abdominal CT scans. Claude Opus 5.5 compared drafts with reference reports.",
+      "note": "Each model received contact sheets with 48 slices per scan. The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "No major error",
+          "definition": "Share of reports where the judge found no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Chest CT",
+          "definition": "Share of 30 chest CT reports with no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Abdominal CT",
+          "definition": "Share of 40 abdominal CT reports with no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            18.6,
+            81.4,
+            2.8,
+            70,
+            0.86,
+            0.5,
+            1.41,
+            0.43,
+            23.3,
+            15.0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            11.4,
+            88.6,
+            2.51,
+            70,
+            2.07,
+            0.57,
+            1.63,
+            0.59,
+            13.3,
+            10.0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            10.0,
+            90.0,
+            2.7,
+            70,
+            0.86,
+            0.6,
+            1.4,
+            0.46,
+            13.3,
+            7.5
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            7.1,
+            92.9,
+            2.33,
+            70,
+            1.57,
+            0.6,
+            1.8,
+            0.54,
+            13.3,
+            2.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-nv-reason",
+      "title": "NV-Reason-CT reports from full CT volumes",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_ct_48slice.models, input_scope = native_3d_nifti_volume",
+      "retrieved": "2026-12-21",
+      "condition": "30 chest CT scans and 40 abdominal CT scans. Claude Opus 5.5 compared drafts with reference reports.",
+      "note": "The row specifies full 3D volumes despite the name of the source section. The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "No major error",
+          "definition": "Share of reports where the judge found no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Chest CT",
+          "definition": "Share of 30 chest CT reports with no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Abdominal CT",
+          "definition": "Share of 40 abdominal CT reports with no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NV-Reason-CT (5B 3D)",
+          "values": [
+            4.3,
+            95.7,
+            2.09,
+            70,
+            1.07,
+            0.64,
+            1.9,
+            0.51,
+            10.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-native",
+      "title": "CT reports from full 16-bit volumes",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models, full_reports.native_3d",
+      "retrieved": "2026-12-21",
+      "condition": "30 chest CT scans and 40 abdominal CT scans. Claude Opus 5.5 compared drafts with reference reports.",
+      "note": "The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "No major error",
+          "definition": "Share of reports where the judge found no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Reports without a major error",
+          "definition": "Number of reports with no major error.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Chest CT",
+          "definition": "Number of reports with no major error among 30 chest CT scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Abdominal CT",
+          "definition": "Number of reports with no major error among 40 abdominal CT scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median time",
+          "definition": "Median time per full CT report.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            27.1,
+            72.9,
+            3.43,
+            70,
+            0.7,
+            0.3,
+            0.76,
+            0.29,
+            19,
+            9,
+            10,
+            216.3
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            28.6,
+            71.4,
+            3.01,
+            70,
+            1.33,
+            0.47,
+            1.1,
+            0.47,
+            20,
+            10,
+            10,
+            97.3
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            11.4,
+            88.6,
+            2.56,
+            70,
+            1.07,
+            0.53,
+            1.44,
+            0.49,
+            8,
+            6,
+            2,
+            619.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "brain-mri",
+      "title": "Brain MRI reports from 48 sampled slices",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "brain_mri_full_report.models, overall and subsets",
+      "retrieved": "2026-12-21",
+      "condition": "70 scans from the MR-RATE test split. Claude Opus 5.5 compared drafts with reference reports.",
+      "note": "The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "No major error",
+          "definition": "Share of reports where the judge found no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Any omission",
+          "definition": "Share of reports with at least one omission.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Any overcall",
+          "definition": "Share of reports with at least one overcall.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Abnormal scans",
+          "definition": "Share of 50 reports on abnormal scans with no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Normal scans",
+          "definition": "Share of 20 reports on normal scans with no major error.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            58.6,
+            41.4,
+            3.64,
+            70,
+            0.66,
+            0.41,
+            0.23,
+            0.27,
+            42.9,
+            48.6,
+            50.0,
+            80.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            48.6,
+            51.4,
+            3.39,
+            70,
+            1.01,
+            0.47,
+            0.27,
+            0.36,
+            50.0,
+            67.1,
+            36.0,
+            80.0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            40.0,
+            60.0,
+            3.19,
+            70,
+            1.14,
+            0.54,
+            0.3,
+            0.51,
+            47.1,
+            68.6,
+            34.0,
+            55.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-checklist-comparison",
+      "title": "Chest CT checklist with two input formats",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models, chest_checklist",
+      "retrieved": "2026-12-21",
+      "condition": "The models saw selected slices and complete 3D volumes in separate runs on the same 30 scans.",
+      "note": "Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Sampled ROC AUC",
+          "definition": "Mean area under the ROC curve across six findings with selected slices.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full volume ROC AUC",
+          "definition": "Mean area under the ROC curve across six findings with complete volumes.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Difference",
+          "definition": "Difference in ROC AUC for complete volumes relative to selected slices.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower limit",
+          "definition": "Lower limit of the 95% confidence interval for the difference.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper limit",
+          "definition": "Upper limit of the 95% confidence interval for the difference.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Scans",
+          "definition": "Number of paired scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8185,
+            0.8822,
+            0.0637,
+            0.001,
+            0.127,
+            30
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.7698,
+            0.8407,
+            0.0709,
+            0.001,
+            0.144,
+            30
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.7958,
+            0.7985,
+            0.0027,
+            -0.063,
+            0.062,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-a",
+      "title": "Current CT only",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.by_model_and_arm, arms.A_current_only",
+      "retrieved": "2026-12-21",
+      "condition": "Only the current scan. The same 20 people contributed full CT volumes to each group. Claude Opus 5.5 compared drafts with reference reports.",
+      "note": "The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of 20 reports with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement across 20 reports on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Major error with change",
+          "definition": "Share of 15 reports on changed scans with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Major error without change",
+          "definition": "Share of five reports on stable scans with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False change",
+          "definition": "Share of five stable controls where the report claimed a change.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            70.0,
+            3.05,
+            73.3,
+            60.0,
+            20.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            75.0,
+            2.8,
+            73.3,
+            80.0,
+            0.0
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            55.0,
+            3.3,
+            60.0,
+            40.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-b",
+      "title": "Current and previous CT scans",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.by_model_and_arm, arms.B_prior_images_only",
+      "retrieved": "2026-12-21",
+      "condition": "The current and previous scans. The same 20 people contributed full CT volumes to each group. Claude Opus 5.5 compared drafts with reference reports.",
+      "note": "The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of 20 reports with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement across 20 reports on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Major error with change",
+          "definition": "Share of 15 reports on changed scans with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Major error without change",
+          "definition": "Share of five reports on stable scans with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False change",
+          "definition": "Share of five stable controls where the report claimed a change.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Correct change",
+          "definition": "Share of 15 cases with a change where the report explicitly identified it correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prior carryover",
+          "definition": "Share of 15 cases with a change where the judge flagged carryover from the previous scan.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            85.0,
+            2.85,
+            80.0,
+            100.0,
+            40.0,
+            20.0,
+            20.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            70.0,
+            2.8,
+            66.7,
+            80.0,
+            60.0,
+            46.7,
+            26.7
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            70.0,
+            3.25,
+            66.7,
+            80.0,
+            40.0,
+            46.7,
+            26.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-c",
+      "title": "Current and previous CT scans with the previous report",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.by_model_and_arm, arms.C_prior_images_and_report",
+      "retrieved": "2026-12-21",
+      "condition": "The current and previous scans and the previous report. The same 20 people contributed full CT volumes to each group. Claude Opus 5.5 compared drafts with reference reports.",
+      "note": "The release file gives no confidence intervals for this table. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of 20 reports with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement across 20 reports on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Major error with change",
+          "definition": "Share of 15 reports on changed scans with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Major error without change",
+          "definition": "Share of five reports on stable scans with a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "False change",
+          "definition": "Share of five stable controls where the report claimed a change.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Correct change",
+          "definition": "Share of 15 cases with a change where the report explicitly identified it correctly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prior carryover",
+          "definition": "Share of 15 cases with a change where the judge flagged carryover from the previous scan.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            55.0,
+            3.3,
+            60.0,
+            40.0,
+            40.0,
+            46.7,
+            20.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            60.0,
+            3.2,
+            60.0,
+            60.0,
+            40.0,
+            40.0,
+            26.7
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            55.0,
+            3.35,
+            53.3,
+            60.0,
+            60.0,
+            60.0,
+            6.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "xray-msk-fracture-primary",
+      "title": "Fracture on musculoskeletal X-rays and track timing",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[0].entries[*].metrics, primary_target = fracture",
+      "retrieved": "2026-12-21",
+      "condition": "100 scans. A single image per case from OrthoFrac-XR v1.",
+      "note": "The track table already gives fracture ROC AUC and calibration error. The track summary omits separate positive and negative case counts. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Sensitivity",
+          "definition": "Fraction of positive cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Specificity",
+          "definition": "Fraction of negative cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Track median latency",
+          "definition": "Median time per case across the imaging track.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track attempts",
+          "definition": "Cases the model attempted on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track failures",
+          "definition": "Cases the source recorded as failed attempts on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.9,
+            0.84,
+            8.47,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.84,
+            0.88,
+            7.97,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.92,
+            0.68,
+            11.41,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8,
+            0.88,
+            9.86,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.86,
+            0.86,
+            10.23,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.8,
+            0.92,
+            39.98,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.76,
+            0.9,
+            6.94,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.66,
+            0.8,
+            12.81,
+            100,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "xray-chest-multi-primary",
+      "title": "Pneumothorax on chest X-rays and track timing",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[1].entries[*].metrics, primary_target = pneumothorax",
+      "retrieved": "2026-12-21",
+      "condition": "120 scans. A single image per case from the ChestX-Det test split.",
+      "note": "The finding scores apply to the primary target only. The track table gives the averages across findings. The track summary omits separate positive and negative case counts. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Finding ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve for this finding.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Finding calibration error",
+          "definition": "Expected calibration error for this finding.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Sensitivity",
+          "definition": "Fraction of positive cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Specificity",
+          "definition": "Fraction of negative cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Track median latency",
+          "definition": "Median time per case across the imaging track.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track attempts",
+          "definition": "Cases the model attempted on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track failures",
+          "definition": "Cases the source recorded as failed attempts on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.9466,
+            0.0905,
+            0.5714,
+            0.9674,
+            12.32,
+            120,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.9381,
+            0.098,
+            0.4643,
+            0.9565,
+            15.27,
+            120,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.9152,
+            0.1302,
+            0.3214,
+            0.9891,
+            13.97,
+            120,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.8356,
+            0.1232,
+            0.2143,
+            1.0,
+            71.34,
+            120,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.7781,
+            0.1552,
+            0.1429,
+            0.9674,
+            8.08,
+            120,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.8047,
+            0.0668,
+            0.5357,
+            0.8696,
+            13.94,
+            120,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.7681,
+            0.1286,
+            0.2143,
+            0.9565,
+            10.27,
+            120,
+            0
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.7176,
+            0.141,
+            0.4643,
+            0.9022,
+            27.91,
+            120,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mri-lumbar-spider-primary",
+      "title": "Disc herniation on lumbar MRI and track timing",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[2].entries[*].metrics, primary_target = disc_herniation",
+      "retrieved": "2026-12-21",
+      "condition": "30 scans. Selected slices from SPIDER scans.",
+      "note": "The finding scores apply to the primary target only. The track table gives the averages across findings. The track summary omits separate positive and negative case counts. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Finding ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve for this finding.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Finding calibration error",
+          "definition": "Expected calibration error for this finding.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Sensitivity",
+          "definition": "Fraction of positive cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Specificity",
+          "definition": "Fraction of negative cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Track median latency",
+          "definition": "Median time per case across the imaging track.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track attempts",
+          "definition": "Cases the model attempted on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track failures",
+          "definition": "Cases the source recorded as failed attempts on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.7723,
+            0.2217,
+            0.7857,
+            0.5625,
+            17.14,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.7701,
+            0.2797,
+            0.7857,
+            0.4375,
+            14.37,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.7567,
+            0.2267,
+            0.6429,
+            0.625,
+            20.34,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.8973,
+            0.219,
+            0.9286,
+            0.375,
+            123.83,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.6295,
+            0.072,
+            0.7857,
+            0.375,
+            22.25,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.6317,
+            0.1477,
+            1.0,
+            0.125,
+            23.1,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.5223,
+            0.182,
+            0.8571,
+            0.125,
+            15.53,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.5737,
+            0.3967,
+            1.0,
+            0.0,
+            31.54,
+            30,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mri-knee-skm-tea-primary",
+      "title": "Meniscal tear on knee MRI and track timing",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[3].entries[*].metrics, primary_target = meniscal_tear",
+      "retrieved": "2026-12-21",
+      "condition": "36 scans. Multiple planes from the Stanford SKM-TEA test split.",
+      "note": "The finding scores apply to the primary target only. The track table gives the averages across findings. The track summary omits separate positive and negative case counts. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Finding ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve for this finding.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Finding calibration error",
+          "definition": "Expected calibration error for this finding.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Sensitivity",
+          "definition": "Fraction of positive cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Specificity",
+          "definition": "Fraction of negative cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Track median latency",
+          "definition": "Median time per case across the imaging track.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track attempts",
+          "definition": "Cases the model attempted on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track failures",
+          "definition": "Cases the source recorded as failed attempts on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.6818,
+            0.1997,
+            0.5455,
+            0.5714,
+            24.22,
+            36,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.6218,
+            0.1519,
+            0.6364,
+            0.5,
+            14.95,
+            36,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.7256,
+            0.1153,
+            0.7273,
+            0.6429,
+            22.02,
+            36,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.4562,
+            0.2467,
+            0.5909,
+            0.5714,
+            192.78,
+            36,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.5373,
+            0.1967,
+            0.6364,
+            0.4286,
+            25.76,
+            36,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.5487,
+            0.2389,
+            0.1818,
+            0.7857,
+            23.37,
+            36,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.5974,
+            0.2986,
+            0.0,
+            1.0,
+            16.44,
+            36,
+            0
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.6883,
+            0.2847,
+            0.5455,
+            0.7857,
+            27.74,
+            36,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-chest-rate-primary",
+      "title": "Pleural effusion on chest CT and track timing",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[4].entries[*].metrics, primary_target = pleural_effusion",
+      "retrieved": "2026-12-21",
+      "condition": "30 scans. Selected slices from the CT-RATE validation split.",
+      "note": "The finding scores apply to the primary target only. The track table gives the averages across findings. The track summary omits separate positive and negative case counts. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Finding ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve for this finding.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Finding calibration error",
+          "definition": "Expected calibration error for this finding.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Sensitivity",
+          "definition": "Fraction of positive cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Specificity",
+          "definition": "Fraction of negative cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Track median latency",
+          "definition": "Median time per case across the imaging track.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track attempts",
+          "definition": "Cases the model attempted on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track failures",
+          "definition": "Cases the source recorded as failed attempts on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.9665,
+            0.1367,
+            0.7857,
+            0.9375,
+            12.81,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.9554,
+            0.1218,
+            0.7143,
+            1.0,
+            21.38,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.9531,
+            0.1153,
+            0.7857,
+            0.9375,
+            16.58,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.9732,
+            0.1267,
+            0.7143,
+            1.0,
+            149.63,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.9866,
+            0.1943,
+            0.5714,
+            1.0,
+            26.09,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.9598,
+            0.1487,
+            0.7143,
+            1.0,
+            16.72,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.9531,
+            0.136,
+            0.6429,
+            1.0,
+            22.31,
+            30,
+            0
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.7835,
+            0.3303,
+            1.0,
+            0.3125,
+            33.0,
+            30,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-abdomen-merlin-primary",
+      "title": "Ascites on abdominal CT and track timing",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "tracks[5].entries[*].metrics, primary_target = ascites",
+      "retrieved": "2026-12-21",
+      "condition": "40 scans. Selected slices from the Stanford Merlin test split.",
+      "note": "The finding scores apply to the primary target only. The track table gives the averages across findings. The track summary omits separate positive and negative case counts. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Finding ROC AUC",
+          "definition": "Area under the receiver operating characteristic curve for this finding.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Finding calibration error",
+          "definition": "Expected calibration error for this finding.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Sensitivity",
+          "definition": "Fraction of positive cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Specificity",
+          "definition": "Fraction of negative cases that the model identified.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Track median latency",
+          "definition": "Median time per case across the imaging track.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track attempts",
+          "definition": "Cases the model attempted on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Track failures",
+          "definition": "Cases the source recorded as failed attempts on this track.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.925,
+            0.1957,
+            0.6,
+            1.0,
+            16.91,
+            40,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            1.0,
+            0.2333,
+            0.6,
+            1.0,
+            40.25,
+            40,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.8562,
+            0.1985,
+            0.7,
+            0.875,
+            12.83,
+            40,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High",
+          "values": [
+            0.925,
+            0.2144,
+            0.5,
+            1.0,
+            27.51,
+            40,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "High",
+          "values": [
+            0.9437,
+            0.1623,
+            0.7,
+            1.0,
+            21.3,
+            40,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "High",
+          "values": [
+            0.9938,
+            0.2656,
+            0.5,
+            1.0,
+            18.01,
+            40,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.9062,
+            0.215,
+            0.6,
+            1.0,
+            158.18,
+            40,
+            0
+          ]
+        },
+        {
+          "label": "MedGemma 2 26B MoE",
+          "model": "medgemma-2-26b",
+          "setting": "Thinking",
+          "values": [
+            0.75,
+            0.2806,
+            1.0,
+            0.25,
+            30.54,
+            40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-chest-rate-sampled-errors",
+      "title": "Chest CT report errors with 48-slice contact sheets",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_ct_48slice.models[*].ct_chest_rate, input_scope = dense_48_slice_contact_sheets",
+      "retrieved": "2026-12-21",
+      "condition": "30 scans. Claude Opus 5.5 compared the drafts with reference reports.",
+      "note": "These reports form part of the combined 70-scan evaluation. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            76.7,
+            2.97,
+            30,
+            0.8,
+            0.77,
+            0.97,
+            0.43
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            86.7,
+            2.73,
+            30,
+            1.67,
+            0.8,
+            0.97,
+            0.47
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            86.7,
+            2.9,
+            30,
+            0.77,
+            0.87,
+            0.97,
+            0.5
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            86.7,
+            2.67,
+            30,
+            1.27,
+            0.83,
+            1.13,
+            0.47
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-chest-rate-nv-reason-errors",
+      "title": "Chest CT report errors from NV-Reason-CT on full volumes",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_ct_48slice.models[*].ct_chest_rate, input_scope = native_3d_nifti_volume",
+      "retrieved": "2026-12-21",
+      "condition": "30 scans. Claude Opus 5.5 compared the drafts with reference reports.",
+      "note": "These reports form part of the combined 70-scan evaluation. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NV-Reason-CT (5B 3D)",
+          "values": [
+            90.0,
+            2.93,
+            30,
+            0.63,
+            0.63,
+            1.03,
+            0.57
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-abdomen-merlin-sampled-errors",
+      "title": "Abdominal CT report errors with 48-slice contact sheets",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_ct_48slice.models[*].ct_abdomen_merlin, input_scope = dense_48_slice_contact_sheets",
+      "retrieved": "2026-12-21",
+      "condition": "40 scans. Claude Opus 5.5 compared the drafts with reference reports.",
+      "note": "These reports form part of the combined 70-scan evaluation. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            85.0,
+            2.67,
+            40,
+            0.9,
+            0.3,
+            1.75,
+            0.42
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            90.0,
+            2.35,
+            40,
+            2.38,
+            0.4,
+            2.12,
+            0.68
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            92.5,
+            2.55,
+            40,
+            0.93,
+            0.4,
+            1.73,
+            0.42
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            97.5,
+            2.08,
+            40,
+            1.8,
+            0.42,
+            2.3,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-abdomen-merlin-nv-reason-errors",
+      "title": "Abdominal CT report errors from NV-Reason-CT on full volumes",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_ct_48slice.models[*].ct_abdomen_merlin, input_scope = native_3d_nifti_volume",
+      "retrieved": "2026-12-21",
+      "condition": "40 scans. Claude Opus 5.5 compared the drafts with reference reports.",
+      "note": "These reports form part of the combined 70-scan evaluation. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NV-Reason-CT (5B 3D)",
+          "values": [
+            100.0,
+            1.45,
+            40,
+            1.4,
+            0.65,
+            2.55,
+            0.47
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-targeted-mean",
+      "title": "Targeted CT checklist scores",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_ct_48slice.models[*].targeted_ct_mean_auc",
+      "retrieved": "2026-12-21",
+      "condition": "30 chest scans and 40 abdominal scans. The source reports checklist scores separately from full reports.",
+      "note": "The publisher gives this mean for four models. The two track tables list their separate ROC AUC values. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Mean CT ROC AUC",
+          "definition": "Published mean ROC AUC for the chest and abdominal CT checklists.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8595
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.8295
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            0.827
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.794
+          ]
+        }
+      ]
+    },
+    {
+      "key": "brain-mri-abnormal-errors",
+      "title": "Brain MRI reports for abnormal scans",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "brain_mri_full_report.models[*].abnormal_subset",
+      "retrieved": "2026-12-21",
+      "condition": "50 abnormal scans from the MR-RATE test split. Each model received 48 slices per scan.",
+      "note": "Claude Opus 5.5 compared the drafts with reference reports. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Any omission",
+          "definition": "Share of reports with at least one omission.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Any overcall",
+          "definition": "Share of reports with at least one overcall.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            50.0,
+            3.38,
+            50,
+            0.78,
+            0.56,
+            0.3,
+            0.36,
+            56.0,
+            60.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            64.0,
+            3.2,
+            50,
+            1.1,
+            0.64,
+            0.3,
+            0.42,
+            60.0,
+            72.0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            66.0,
+            3.1,
+            50,
+            1.14,
+            0.74,
+            0.36,
+            0.66,
+            58.0,
+            68.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "brain-mri-normal-errors",
+      "title": "Brain MRI reports for normal scans",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "brain_mri_full_report.models[*].normal_subset",
+      "retrieved": "2026-12-21",
+      "condition": "20 normal scans from the MR-RATE test split. Each model received 48 slices per scan.",
+      "note": "Claude Opus 5.5 compared the drafts with reference reports. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Share of reports where the judge found a major error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on a scale from 1 to 5.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reports",
+          "definition": "Number of reports the judge evaluated.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False findings",
+          "definition": "Mean number of false findings per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Checklist omissions",
+          "definition": "Mean number of omissions per report within the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Other omissions",
+          "definition": "Mean number of omissions per report outside the checklist.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Location, side or severity errors",
+          "definition": "Mean number of errors in location, side or severity per report.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Any omission",
+          "definition": "Share of reports with at least one omission.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Any overcall",
+          "definition": "Share of reports with at least one overcall.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            20.0,
+            4.3,
+            20,
+            0.35,
+            0.05,
+            0.05,
+            0.05,
+            10.0,
+            20.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            20.0,
+            3.85,
+            20,
+            0.8,
+            0.05,
+            0.2,
+            0.2,
+            25.0,
+            55.0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            45.0,
+            3.4,
+            20,
+            1.15,
+            0.05,
+            0.15,
+            0.15,
+            20.0,
+            70.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-48slice-counts",
+      "title": "CT reports from 48 slices in the paired comparison",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].full_reports.baseline_48slice",
+      "retrieved": "2026-12-21",
+      "condition": "Three models wrote reports from 48 slices on the same 30 chest and 40 abdominal scans as the full-volume comparison.",
+      "note": "These counts and times describe a subset of the four models in the 48-slice table. Claude Opus 5.5 compared the drafts with reference reports. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "No major error",
+          "definition": "Reports without a major error among all 70 reports.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Chest CT",
+          "definition": "Reports without a major error among 30 chest reports.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Abdominal CT",
+          "definition": "Reports without a major error among 40 abdominal reports.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median report time",
+          "definition": "Median time per full report from 48 slices.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            13,
+            7,
+            6,
+            63.7
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            8,
+            4,
+            4,
+            67.1
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            5,
+            4,
+            1,
+            166.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-native-checklist-time",
+      "title": "Chest CT checklist time with full volumes",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].median_seconds_checklist",
+      "retrieved": "2026-12-21",
+      "condition": "Three models used full 16-bit volumes for the chest checklist on 30 scans.",
+      "note": "The table “CT reports from full 16-bit volumes” gives the separate median time for the 70 full reports. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Median checklist time",
+          "definition": "Median time per chest CT checklist with the full volume.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            143.8
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            37.7
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            470.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-checklist-cardiomegaly",
+      "title": "Cardiomegaly on the chest CT checklist",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].chest_checklist.findings[0], key = cardiomegaly",
+      "retrieved": "2026-12-21",
+      "condition": "Three models used selected slices and full volumes in separate runs on the same 30 chest CT scans.",
+      "note": "The paired confidence intervals in the overall chest checklist comparison apply to the six findings together. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Sampled ROC AUC",
+          "definition": "ROC AUC for this finding with selected slices.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full volume ROC AUC",
+          "definition": "ROC AUC for this finding with full volumes.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sampled true positives",
+          "definition": "Positive cases the model identified with selected slices.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full volume true positives",
+          "definition": "Positive cases the model identified with full volumes.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Positive cases",
+          "definition": "Cases with this finding among the same 30 chest scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.97,
+            0.98,
+            9,
+            9,
+            10
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.94,
+            0.975,
+            9,
+            9,
+            10
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.9575,
+            0.975,
+            9,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-checklist-pleural-effusion",
+      "title": "Pleural effusion on the chest CT checklist",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].chest_checklist.findings[1], key = pleural_effusion",
+      "retrieved": "2026-12-21",
+      "condition": "Three models used selected slices and full volumes in separate runs on the same 30 chest CT scans.",
+      "note": "The table “Pleural effusion on chest CT and track timing” gives the sampled ROC AUC for each model. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Full volume ROC AUC",
+          "definition": "ROC AUC for this finding with full volumes.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sampled true positives",
+          "definition": "Positive cases the model identified with selected slices.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full volume true positives",
+          "definition": "Positive cases the model identified with full volumes.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Positive cases",
+          "definition": "Cases with this finding among the same 30 chest scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.9777,
+            11,
+            12,
+            14
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.9576,
+            8,
+            9,
+            14
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.9531,
+            10,
+            9,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-checklist-consolidation",
+      "title": "Consolidation on the chest CT checklist",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].chest_checklist.findings[2], key = consolidation",
+      "retrieved": "2026-12-21",
+      "condition": "Three models used selected slices and full volumes in separate runs on the same 30 chest CT scans.",
+      "note": "The paired confidence intervals in the overall chest checklist comparison apply to the six findings together. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Sampled ROC AUC",
+          "definition": "ROC AUC for this finding with selected slices.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full volume ROC AUC",
+          "definition": "ROC AUC for this finding with full volumes.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sampled true positives",
+          "definition": "Positive cases the model identified with selected slices.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full volume true positives",
+          "definition": "Positive cases the model identified with full volumes.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Positive cases",
+          "definition": "Cases with this finding among the same 30 chest scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.8421,
+            0.9019,
+            6,
+            8,
+            11
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.8445,
+            0.9258,
+            8,
+            7,
+            11
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.9091,
+            0.8923,
+            10,
+            8,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-checklist-pericardial-effusion",
+      "title": "Pericardial effusion on the chest CT checklist",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].chest_checklist.findings[3], key = pericardial_effusion",
+      "retrieved": "2026-12-21",
+      "condition": "Three models used selected slices and full volumes in separate runs on the same 30 chest CT scans.",
+      "note": "The paired confidence intervals in the overall chest checklist comparison apply to the six findings together. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Sampled ROC AUC",
+          "definition": "ROC AUC for this finding with selected slices.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full volume ROC AUC",
+          "definition": "ROC AUC for this finding with full volumes.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sampled true positives",
+          "definition": "Positive cases the model identified with selected slices.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full volume true positives",
+          "definition": "Positive cases the model identified with full volumes.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Positive cases",
+          "definition": "Cases with this finding among the same 30 chest scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.7919,
+            0.8727,
+            3,
+            3,
+            7
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.7143,
+            0.8137,
+            2,
+            2,
+            7
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.7019,
+            0.6801,
+            2,
+            3,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-checklist-pulmonary-nodule",
+      "title": "Pulmonary nodule on the chest CT checklist",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].chest_checklist.findings[4], key = pulmonary_nodule",
+      "retrieved": "2026-12-21",
+      "condition": "Three models used selected slices and full volumes in separate runs on the same 30 chest CT scans.",
+      "note": "The paired confidence intervals in the overall chest checklist comparison apply to the six findings together. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Sampled ROC AUC",
+          "definition": "ROC AUC for this finding with selected slices.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full volume ROC AUC",
+          "definition": "ROC AUC for this finding with full volumes.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sampled true positives",
+          "definition": "Positive cases the model identified with selected slices.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full volume true positives",
+          "definition": "Positive cases the model identified with full volumes.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Positive cases",
+          "definition": "Cases with this finding among the same 30 chest scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.7297,
+            0.8589,
+            3,
+            9,
+            11
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.5,
+            0.7943,
+            1,
+            7,
+            11
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.7177,
+            0.6507,
+            4,
+            5,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-checklist-emphysema",
+      "title": "Emphysema on the chest CT checklist",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].chest_checklist.findings[5], key = emphysema",
+      "retrieved": "2026-12-21",
+      "condition": "Three models used selected slices and full volumes in separate runs on the same 30 chest CT scans.",
+      "note": "The paired confidence intervals in the overall chest checklist comparison apply to the six findings together. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Sampled ROC AUC",
+          "definition": "ROC AUC for this finding with selected slices.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Full volume ROC AUC",
+          "definition": "ROC AUC for this finding with full volumes.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sampled true positives",
+          "definition": "Positive cases the model identified with selected slices.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full volume true positives",
+          "definition": "Positive cases the model identified with full volumes.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Positive cases",
+          "definition": "Cases with this finding among the same 30 chest scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            0.6242,
+            0.7019,
+            0,
+            1,
+            7
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            0.6335,
+            0.5776,
+            1,
+            0,
+            7
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            0.5155,
+            0.6398,
+            0,
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ct-native-emphysema-reports",
+      "title": "Emphysema in full chest CT reports",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "native_3d_ct_ablation.models[*].full_reports.native_3d",
+      "retrieved": "2026-12-21",
+      "condition": "Three models wrote free-text reports from 30 full chest CT volumes. Seven scans showed emphysema.",
+      "note": "The checklist table covers a separate task on these scans. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "True positives",
+          "definition": "Reports that correctly identified emphysema.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False positives",
+          "definition": "Reports that incorrectly identified emphysema.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Positive scans",
+          "definition": "Chest scans with emphysema among the 30 scans.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            1,
+            4,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "report-hedges-ct",
+      "title": "Expressions of uncertainty in CT reports",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_hedging.ct.models[*]",
+      "retrieved": "2026-12-21",
+      "condition": "The source analyzed 70 reports per model against radiologist references.",
+      "note": "The release omits the input protocol for this analysis. These figures describe wording. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Reports",
+          "definition": "Number of reports in this group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Any hedge",
+          "definition": "Percentage of reports with at least one expression of uncertainty.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Technical caveat",
+          "definition": "Percentage of reports that mention a technical limitation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean hedges",
+          "definition": "Mean number of expressions of uncertainty per report.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median hedges",
+          "definition": "Median number of expressions of uncertainty per report.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median hedge rate",
+          "definition": "Median number of expressions of uncertainty per 100 words.",
+          "unit": "per 100 words",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median words",
+          "definition": "Median report length in words.",
+          "unit": "words",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean excess hedges",
+          "definition": "Mean difference in hedge count between model and radiologist reports.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median excess hedges",
+          "definition": "Median difference in hedge count between model and radiologist reports.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median length ratio",
+          "definition": "Median ratio of model report length to radiologist report length.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Matched errors",
+          "definition": "Flagged errors that the source matched to the report text.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hedged errors",
+          "definition": "Matched errors that contained expressions of uncertainty.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hedged share",
+          "definition": "Percentage of matched errors that contained expressions of uncertainty.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            70,
+            65.7,
+            17.1,
+            1.19,
+            1.0,
+            0.39,
+            220,
+            -0.79,
+            0.0,
+            0.74,
+            152,
+            19,
+            12.5
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            70,
+            97.1,
+            7.1,
+            4.91,
+            5.0,
+            0.96,
+            482,
+            2.94,
+            3.0,
+            1.67,
+            233,
+            63,
+            27.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            70,
+            90.0,
+            48.6,
+            4.17,
+            4.0,
+            0.53,
+            698,
+            2.2,
+            2.0,
+            2.3,
+            206,
+            59,
+            28.6
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            70,
+            51.4,
+            1.4,
+            0.8,
+            1.0,
+            0.33,
+            190,
+            -1.17,
+            -1.0,
+            0.64,
+            148,
+            17,
+            11.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "report-hedges-brain-mri",
+      "title": "Expressions of uncertainty in brain MRI reports",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_hedging.brain_mri.models[*]",
+      "retrieved": "2026-12-21",
+      "condition": "The source analyzed 70 reports per model against radiologist references.",
+      "note": "The release omits the input protocol for this analysis. These figures describe wording. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Reports",
+          "definition": "Number of reports in this group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Any hedge",
+          "definition": "Percentage of reports with at least one expression of uncertainty.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Technical caveat",
+          "definition": "Percentage of reports that mention a technical limitation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean hedges",
+          "definition": "Mean number of expressions of uncertainty per report.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median hedges",
+          "definition": "Median number of expressions of uncertainty per report.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median hedge rate",
+          "definition": "Median number of expressions of uncertainty per 100 words.",
+          "unit": "per 100 words",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median words",
+          "definition": "Median report length in words.",
+          "unit": "words",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean excess hedges",
+          "definition": "Mean difference in hedge count between model and radiologist reports.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median excess hedges",
+          "definition": "Median difference in hedge count between model and radiologist reports.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median length ratio",
+          "definition": "Median ratio of model report length to radiologist report length.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Matched errors",
+          "definition": "Flagged errors that the source matched to the report text.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hedged errors",
+          "definition": "Matched errors that contained expressions of uncertainty.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hedged share",
+          "definition": "Percentage of matched errors that contained expressions of uncertainty.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            70,
+            61.4,
+            78.6,
+            1.11,
+            1.0,
+            0.42,
+            214,
+            0.83,
+            1.0,
+            1.82,
+            112,
+            23,
+            20.5
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            70,
+            98.6,
+            14.3,
+            4.47,
+            4.0,
+            0.73,
+            554,
+            4.19,
+            4.0,
+            4.63,
+            181,
+            58,
+            32.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            70,
+            88.6,
+            32.9,
+            3.01,
+            3.0,
+            0.38,
+            714,
+            2.73,
+            3.0,
+            5.76,
+            147,
+            36,
+            24.5
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            70,
+            61.4,
+            14.3,
+            0.87,
+            1.0,
+            0.49,
+            185,
+            0.59,
+            1.0,
+            1.42,
+            100,
+            22,
+            22.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "report-hedges-overall",
+      "title": "Expressions of uncertainty in CT and brain MRI reports",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_hedging.overall.models[*]",
+      "retrieved": "2026-12-21",
+      "condition": "The source analyzed 140 reports per model against radiologist references. The 140 reports combine 70 CT and 70 brain MRI scans.",
+      "note": "The release omits the input protocol for this analysis. These figures describe wording. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Reports",
+          "definition": "Number of reports in this group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Any hedge",
+          "definition": "Percentage of reports with at least one expression of uncertainty.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Technical caveat",
+          "definition": "Percentage of reports that mention a technical limitation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean hedges",
+          "definition": "Mean number of expressions of uncertainty per report.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median hedges",
+          "definition": "Median number of expressions of uncertainty per report.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median hedge rate",
+          "definition": "Median number of expressions of uncertainty per 100 words.",
+          "unit": "per 100 words",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median words",
+          "definition": "Median report length in words.",
+          "unit": "words",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean excess hedges",
+          "definition": "Mean difference in hedge count between model and radiologist reports.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median excess hedges",
+          "definition": "Median difference in hedge count between model and radiologist reports.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median length ratio",
+          "definition": "Median ratio of model report length to radiologist report length.",
+          "unit": "ratio",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Matched errors",
+          "definition": "Flagged errors that the source matched to the report text.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hedged errors",
+          "definition": "Matched errors that contained expressions of uncertainty.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hedged share",
+          "definition": "Percentage of matched errors that contained expressions of uncertainty.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "High",
+          "values": [
+            140,
+            63.6,
+            47.9,
+            1.15,
+            1.0,
+            0.41,
+            216,
+            0.02,
+            0.0,
+            1.13,
+            264,
+            42,
+            15.9
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "High",
+          "values": [
+            140,
+            97.9,
+            10.7,
+            4.69,
+            4.0,
+            0.82,
+            528,
+            3.56,
+            3.0,
+            2.67,
+            414,
+            121,
+            29.2
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "High",
+          "values": [
+            140,
+            89.3,
+            40.7,
+            3.59,
+            3.0,
+            0.49,
+            710,
+            2.46,
+            2.0,
+            3.63,
+            353,
+            95,
+            26.9
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "High",
+          "values": [
+            140,
+            56.4,
+            7.9,
+            0.84,
+            1.0,
+            0.46,
+            186,
+            -0.29,
+            0.0,
+            0.97,
+            248,
+            39,
+            15.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "report-hedges-reference",
+      "title": "Expressions of uncertainty in radiologist reports",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_hedging.{ct,brain_mri,overall}.radiologist_reference",
+      "retrieved": "2026-12-21",
+      "condition": "The source uses radiologist reports as references for the four models.",
+      "note": "The combined row covers the same 70 CT and 70 brain MRI reports. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Reports",
+          "definition": "Number of reports in this group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Any hedge",
+          "definition": "Percentage of reports with at least one expression of uncertainty.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Technical caveat",
+          "definition": "Percentage of reports that mention a technical limitation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean hedges",
+          "definition": "Mean number of expressions of uncertainty per report.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median hedges",
+          "definition": "Median number of expressions of uncertainty per report.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median hedge rate",
+          "definition": "Median number of expressions of uncertainty per 100 words.",
+          "unit": "per 100 words",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median words",
+          "definition": "Median report length in words.",
+          "unit": "words",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CT",
+          "values": [
+            70,
+            58.6,
+            20.0,
+            1.97,
+            1.0,
+            0.47,
+            283.0
+          ]
+        },
+        {
+          "label": "Brain MRI",
+          "values": [
+            70,
+            14.3,
+            0.0,
+            0.29,
+            0.0,
+            0.0,
+            112.0
+          ]
+        },
+        {
+          "label": "CT and brain MRI",
+          "values": [
+            140,
+            36.4,
+            10.0,
+            1.13,
+            0.0,
+            0.0,
+            192.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "report-hedges-pooled",
+      "title": "Expressions of uncertainty in flagged errors across four models",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "full_report_hedging.{ct,brain_mri,overall}, aggregate error fields",
+      "retrieved": "2026-12-21",
+      "condition": "The source pools errors across four models. Each model wrote reports for the same 70 CT scans and 70 brain MRI scans.",
+      "note": "The combined row includes both groups. Several errors can occur in one report. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Matched errors",
+          "definition": "Matched errors across all four models.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hedged errors",
+          "definition": "Matched errors with expressions of uncertainty across all four models.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hedged share",
+          "definition": "Percentage of matched errors with expressions of uncertainty across all four models.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CT",
+          "values": [
+            739,
+            158,
+            21.4
+          ]
+        },
+        {
+          "label": "Brain MRI",
+          "values": [
+            540,
+            139,
+            25.7
+          ]
+        },
+        {
+          "label": "CT and brain MRI",
+          "values": [
+            1279,
+            297,
+            23.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-a-details",
+      "title": "Follow-up CT findings with the current scan alone",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.by_model_and_arm.*.arms.A_current_only",
+      "retrieved": "2026-12-21",
+      "condition": "Each model saw full volumes from the same 20 people. Fifteen had an interval change and five remained stable.",
+      "note": "The source grades target findings separately from explicit statements of change. Claude Opus 5.5 compared the drafts with reference reports. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Concordance with change",
+          "definition": "Mean concordance on the 1 to 5 scale for cases with an interval change.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance without change",
+          "definition": "Mean concordance on the 1 to 5 scale for stable controls.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False overcalls",
+          "definition": "Mean number of false overcalls per report across the full group.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Major omissions",
+          "definition": "Mean number of major omissions per report across the full group.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Accurate target",
+          "definition": "Percentage of target changes the source classifies as accurate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial target",
+          "definition": "Percentage of target changes the source classifies as partial.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Missed target",
+          "definition": "Percentage of target changes the source classifies as missed.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reports",
+          "definition": "Reports across both groups.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Change reports",
+          "definition": "Reports for scans with an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stable reports",
+          "definition": "Reports for scans without an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            3.0,
+            3.2,
+            1.4,
+            1.5,
+            33.3,
+            53.3,
+            13.3,
+            20,
+            15,
+            5
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            2.8,
+            2.8,
+            1.05,
+            1.95,
+            33.3,
+            46.7,
+            20.0,
+            20,
+            15,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            3.27,
+            3.4,
+            1.15,
+            1.0,
+            46.7,
+            46.7,
+            6.7,
+            20,
+            15,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-b-details",
+      "title": "Follow-up CT findings with both scans",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.by_model_and_arm.*.arms.B_prior_images_only",
+      "retrieved": "2026-12-21",
+      "condition": "Each model saw full volumes from the same 20 people. Fifteen had an interval change and five remained stable.",
+      "note": "The source grades target findings separately from explicit statements of change. Claude Opus 5.5 compared the drafts with reference reports. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Concordance with change",
+          "definition": "Mean concordance on the 1 to 5 scale for cases with an interval change.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance without change",
+          "definition": "Mean concordance on the 1 to 5 scale for stable controls.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False overcalls",
+          "definition": "Mean number of false overcalls per report across the full group.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Major omissions",
+          "definition": "Mean number of major omissions per report across the full group.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Accurate target",
+          "definition": "Percentage of target changes the source classifies as accurate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial target",
+          "definition": "Percentage of target changes the source classifies as partial.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Missed target",
+          "definition": "Percentage of target changes the source classifies as missed.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reports",
+          "definition": "Reports across both groups.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Change reports",
+          "definition": "Reports for scans with an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stable reports",
+          "definition": "Reports for scans without an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            2.93,
+            2.6,
+            1.55,
+            1.55,
+            40.0,
+            60.0,
+            0.0,
+            20,
+            15,
+            5
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            2.93,
+            2.4,
+            1.5,
+            1.7,
+            46.7,
+            40.0,
+            13.3,
+            20,
+            15,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            3.33,
+            3.0,
+            1.2,
+            0.85,
+            53.3,
+            33.3,
+            13.3,
+            20,
+            15,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-c-details",
+      "title": "Follow-up CT findings with both scans and the previous report",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.by_model_and_arm.*.arms.C_prior_images_and_report",
+      "retrieved": "2026-12-21",
+      "condition": "Each model saw full volumes from the same 20 people. Fifteen had an interval change and five remained stable.",
+      "note": "The source grades target findings separately from explicit statements of change. Claude Opus 5.5 compared the drafts with reference reports. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Concordance with change",
+          "definition": "Mean concordance on the 1 to 5 scale for cases with an interval change.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Concordance without change",
+          "definition": "Mean concordance on the 1 to 5 scale for stable controls.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False overcalls",
+          "definition": "Mean number of false overcalls per report across the full group.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Major omissions",
+          "definition": "Mean number of major omissions per report across the full group.",
+          "unit": "per report",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Accurate target",
+          "definition": "Percentage of target changes the source classifies as accurate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial target",
+          "definition": "Percentage of target changes the source classifies as partial.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Missed target",
+          "definition": "Percentage of target changes the source classifies as missed.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reports",
+          "definition": "Reports across both groups.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Change reports",
+          "definition": "Reports for scans with an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stable reports",
+          "definition": "Reports for scans without an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            3.13,
+            3.8,
+            1.2,
+            1.0,
+            46.7,
+            46.7,
+            6.7,
+            20,
+            15,
+            5
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            3.13,
+            3.4,
+            1.15,
+            1.3,
+            46.7,
+            40.0,
+            13.3,
+            20,
+            15,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            3.27,
+            3.6,
+            0.9,
+            0.7,
+            60.0,
+            33.3,
+            6.7,
+            20,
+            15,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-pooled",
+      "title": "Follow-up CT report errors across three models",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.pooled_by_arm",
+      "retrieved": "2026-12-21",
+      "condition": "The same three models wrote reports for 15 people with changes and five stable controls in each group.",
+      "note": "Each group pools 60 reports from the same 20 people. The source gives these results across three models. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Major error",
+          "definition": "Percentage of all reports with a major error.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Major error with change",
+          "definition": "Percentage of change reports with a major error.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Major error without change",
+          "definition": "Percentage of stable reports with a major error.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Concordance",
+          "definition": "Mean agreement with the reference report on the 1 to 5 scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False change",
+          "definition": "Percentage of stable reports that incorrectly identify change.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reports",
+          "definition": "Reports across both groups.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Change reports",
+          "definition": "Reports for scans with an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stable reports",
+          "definition": "Reports for scans without an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Current scan only",
+          "values": [
+            66.7,
+            68.9,
+            60.0,
+            3.05,
+            6.7,
+            60,
+            45,
+            15
+          ]
+        },
+        {
+          "label": "Current and previous scans",
+          "values": [
+            75.0,
+            71.1,
+            86.7,
+            2.97,
+            46.7,
+            60,
+            45,
+            15
+          ]
+        },
+        {
+          "label": "Current and previous scans with the previous report",
+          "values": [
+            56.7,
+            57.8,
+            53.3,
+            3.28,
+            46.7,
+            60,
+            45,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-pooled-detail",
+      "title": "Follow-up CT findings across three models",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.pooled_by_arm",
+      "retrieved": "2026-12-21",
+      "condition": "Each group contains 45 reports about interval changes and 15 reports about stable controls.",
+      "note": "Each group pools 60 reports from the same 20 people. The source gives these results across three models. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Concordance with change",
+          "definition": "Mean concordance on the 1 to 5 scale for cases with an interval change.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Concordance without change",
+          "definition": "Mean concordance on the 1 to 5 scale for stable controls.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "False overcalls",
+          "definition": "Mean number of false overcalls per report across the full group.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Major omissions",
+          "definition": "Mean number of major omissions per report across the full group.",
+          "unit": "per report",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Accurate target",
+          "definition": "Percentage of target changes the source classifies as accurate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial target",
+          "definition": "Percentage of target changes the source classifies as partial.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Missed target",
+          "definition": "Percentage of target changes the source classifies as missed.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Current scan only",
+          "values": [
+            3.02,
+            3.13,
+            1.2,
+            1.48,
+            37.8,
+            48.9,
+            13.3
+          ]
+        },
+        {
+          "label": "Current and previous scans",
+          "values": [
+            3.07,
+            2.67,
+            1.42,
+            1.37,
+            46.7,
+            44.4,
+            8.9
+          ]
+        },
+        {
+          "label": "Current and previous scans with the previous report",
+          "values": [
+            3.18,
+            3.6,
+            1.08,
+            1.0,
+            51.1,
+            40.0,
+            8.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-pooled-priors",
+      "title": "Explicit changes across three models with access to previous scans",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.pooled_by_arm.{B_prior_images_only,C_prior_images_and_report}",
+      "retrieved": "2026-12-21",
+      "condition": "Each group contains 45 reports from three models on the same 15 people with interval changes.",
+      "note": "These fields require a previous scan. The current-only group has no previous scan. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Correct change",
+          "definition": "Percentage of change reports that correctly describe an interval change.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Prior carryover",
+          "definition": "Percentage of change reports that carry over the prior finding.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Current and previous scans",
+          "values": [
+            37.8,
+            24.4
+          ]
+        },
+        {
+          "label": "Current and previous scans with the previous report",
+          "values": [
+            48.9,
+            17.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "follow-up-cohort",
+      "title": "Follow-up CT study group",
+      "source": "https://github.com/markbekhit/radaibench-results/blob/625531a6ad2b466523748462165093cd42952bec/data/aggregate-leaderboard-2026-12-21.json",
+      "locator": "ct_longitudinal_priors.cohort",
+      "retrieved": "2026-12-21",
+      "condition": "All three models and all three input conditions use the same 20 people.",
+      "note": "The source gives one set of cohort statistics for the entire trial. The release gives no confidence intervals for these measures. Adapted from Mark Bekhit, RadAIBench v2026.12.21 (CC BY 4.0).",
+      "columns": [
+        {
+          "name": "Participants",
+          "definition": "People in the follow-up CT study.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Interval changes",
+          "definition": "People with an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stable controls",
+          "definition": "People without an interval change.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median interval",
+          "definition": "Median number of days between scans.",
+          "unit": "days",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Median slices",
+          "definition": "Median slice count in the current CT volume.",
+          "unit": "slices",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All participants",
+          "values": [
+            20,
+            15,
+            5,
+            84,
+            236
+          ]
+        }
+      ]
+    }
+  ],
   "railsim-bench": [
     {
       "key": "julius-six-days",
