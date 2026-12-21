@@ -362722,6 +362722,2263 @@
           ]
         }
       ]
+    },
+    {
+      "key": "study-2026-09-30-osworld-50",
+      "title": "Historical study, September 30, 2026 · OSWorld, 50 tasks",
+      "source": "https://arxiv.org/html/2609.40284v1#A5.T7",
+      "locator": "Aggarwal et al., Tables 5, 7 and 8",
+      "retrieved": "2026-12-21",
+      "condition": "The authors tested 56 configurations on 50 of 295 OSWorld tasks. The two low-effort Astra results each average five seeds.",
+      "note": "The paper marks configurations on the joint frontier for score, time and cost. Its results can differ from the live board.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "Mean model API cost per task in US dollars. The authors exclude hosting, setup and separate grading calls.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Batches",
+          "definition": "Mean action batches per task. A batch can include several actions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actions",
+          "definition": "Mean individual desktop actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Responses",
+          "definition": "Mean completed model responses per task, including those with no computer action.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Generated tokens",
+          "definition": "Mean generated tokens per task, including reasoning and other output.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "xhigh, ID 1, joint frontier",
+          "values": [
+            91.6,
+            126.8,
+            0.708,
+            7.14,
+            19.9,
+            null,
+            2060
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "low, ID 2, joint frontier",
+          "values": [
+            91.6,
+            127.1,
+            0.108,
+            16.6,
+            20.02,
+            18.52,
+            1564
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "high, ID 3",
+          "values": [
+            91.6,
+            136,
+            0.661,
+            19.92,
+            26.92,
+            20.62,
+            3735
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "medium, ID 4",
+          "values": [
+            91.6,
+            250.1,
+            0.221,
+            27.16,
+            34.7,
+            29.1,
+            5365
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "medium, ID 5",
+          "values": [
+            89.6,
+            90.2,
+            0.6,
+            6.3,
+            19.26,
+            null,
+            1366
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "high, ID 6",
+          "values": [
+            89.6,
+            100.8,
+            0.636,
+            6.52,
+            19.76,
+            null,
+            1593
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "low, Fast I/O, five-seed mean, ID 7",
+          "values": [
+            90.4,
+            99,
+            0.908,
+            8.2,
+            27.1,
+            null,
+            1328
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "high, ID 8",
+          "values": [
+            89.6,
+            140.8,
+            0.309,
+            20.24,
+            29.2,
+            22.28,
+            4840
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "medium, ID 9",
+          "values": [
+            89.6,
+            198.9,
+            0.944,
+            19.44,
+            23.34,
+            21.36,
+            3594
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "high, ID 10",
+          "values": [
+            89.6,
+            254.3,
+            1.412,
+            24.26,
+            28.3,
+            26.2,
+            5731
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "max, batched tools, ID 11",
+          "values": [
+            89.6,
+            443.7,
+            0.503,
+            11.7,
+            53.58,
+            11.68,
+            10435
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "low, ID 12, joint frontier",
+          "values": [
+            87.6,
+            85.9,
+            0.39,
+            14.04,
+            23.8,
+            16.08,
+            1795
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "low, standard I/O, five-seed mean, ID 13, joint frontier",
+          "values": [
+            90.8,
+            89.5,
+            0.531,
+            5.86,
+            19.1,
+            null,
+            1579
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "low, ID 14",
+          "values": [
+            87.6,
+            207.3,
+            0.926,
+            18.24,
+            20.88,
+            20.14,
+            2944
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "high, ID 15",
+          "values": [
+            87.6,
+            347.7,
+            0.347,
+            37.18,
+            51.46,
+            39.08,
+            8789
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "medium, direct API, ID 16, joint frontier",
+          "values": [
+            75.6,
+            118.9,
+            0.019,
+            14.42,
+            48.88,
+            15.34,
+            1751
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "xhigh, ID 17",
+          "values": [
+            81.6,
+            108.3,
+            0.527,
+            12.66,
+            36.78,
+            13.62,
+            2402
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "high, single tool, ID 18",
+          "values": [
+            81.6,
+            305.1,
+            0.414,
+            8.92,
+            113.6,
+            10.7,
+            7567
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "medium, ID 19",
+          "values": [
+            79.6,
+            121.3,
+            0.539,
+            12.72,
+            42.64,
+            13.68,
+            2717
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "codex",
+          "setting": "high, Codex, ID 20",
+          "values": [
+            79.6,
+            324.8,
+            0.076,
+            15.58,
+            39.8,
+            null,
+            8637
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "high, batched tools, ID 21",
+          "values": [
+            79.6,
+            358.1,
+            0.382,
+            8.76,
+            60.2,
+            9.2,
+            7125
+          ]
+        },
+        {
+          "label": "Muse Spark 1.1",
+          "model": "muse-spark-1-1",
+          "setting": "xhigh, ID 22",
+          "values": [
+            79.6,
+            417.2,
+            1.685,
+            69.82,
+            145.56,
+            26.02,
+            10701
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "codex",
+          "setting": "xhigh, Codex, ID 23",
+          "values": [
+            77.6,
+            297.2,
+            0.063,
+            13.88,
+            33.1,
+            null,
+            8160
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "xhigh, ID 24",
+          "values": [
+            77.6,
+            612.1,
+            0.161,
+            56.58,
+            86.72,
+            30.62,
+            11505
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "medium, ID 25",
+          "values": [
+            77.5,
+            397.6,
+            0.126,
+            41.54,
+            69.32,
+            26.1,
+            8952
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "low, ID 26",
+          "values": [
+            75.8,
+            129.4,
+            0.294,
+            21.24,
+            29.5,
+            24.16,
+            3468
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "codex",
+          "setting": "low, Codex, ID 27",
+          "values": [
+            75.6,
+            144.8,
+            0.025,
+            7.22,
+            26.44,
+            null,
+            3191
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "setting": "thinking_off, ID 28",
+          "values": [
+            75.6,
+            253.8,
+            null,
+            34.32,
+            51.1,
+            35.14,
+            null
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "high, direct API, ID 29, joint frontier",
+          "values": [
+            81.6,
+            160.5,
+            0.029,
+            18.28,
+            53.88,
+            19.24,
+            3358
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "low, batched tools, ID 30",
+          "values": [
+            73.6,
+            149.5,
+            0.174,
+            5.74,
+            30,
+            6.9,
+            1865
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "high, ID 31",
+          "values": [
+            73.6,
+            506.9,
+            0.148,
+            51.3,
+            84.78,
+            28.98,
+            10538
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "low, single tool, ID 32",
+          "values": [
+            71.6,
+            176.6,
+            0.28,
+            8.12,
+            55.1,
+            9.62,
+            3171
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "setting": "thinking_on, ID 33",
+          "values": [
+            69.6,
+            345.1,
+            null,
+            35,
+            55.3,
+            35.94,
+            null
+          ]
+        },
+        {
+          "label": "Muse Spark 1.1",
+          "model": "muse-spark-1-1",
+          "setting": "medium, ID 34",
+          "values": [
+            69.6,
+            359.8,
+            1.379,
+            54.36,
+            114,
+            22.82,
+            7352
+          ]
+        },
+        {
+          "label": "Muse Spark 1.1",
+          "model": "muse-spark-1-1",
+          "setting": "high, ID 35",
+          "values": [
+            69.6,
+            368.5,
+            1.706,
+            69.9,
+            126.88,
+            25.66,
+            10132
+          ]
+        },
+        {
+          "label": "Muse Spark 1.1",
+          "model": "muse-spark-1-1",
+          "setting": "low, ID 36",
+          "values": [
+            69.6,
+            370.4,
+            1.312,
+            58.48,
+            149.86,
+            22.12,
+            6526
+          ]
+        },
+        {
+          "label": "Muse Spark 1.2",
+          "model": "muse-spark-1-2",
+          "setting": "xhigh, ID 37",
+          "values": [
+            69.6,
+            720.9,
+            0.244,
+            66.54,
+            200.52,
+            43.08,
+            17198
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "codex",
+          "setting": "medium, Codex, ID 38",
+          "values": [
+            67.6,
+            188.8,
+            0.035,
+            9.5,
+            25.64,
+            null,
+            4524
+          ]
+        },
+        {
+          "label": "Muse Spark 1.1",
+          "model": "muse-spark-1-1",
+          "setting": "minimal, ID 39",
+          "values": [
+            67.6,
+            318.5,
+            1.184,
+            53.44,
+            131.68,
+            20.62,
+            5957
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "low, ID 40",
+          "values": [
+            67.6,
+            361,
+            0.107,
+            40.5,
+            71.82,
+            23.54,
+            6747
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "low, ID 41, joint frontier",
+          "values": [
+            65.8,
+            100.1,
+            0.319,
+            11.2,
+            45.34,
+            12.16,
+            1236
+          ]
+        },
+        {
+          "label": "Muse Spark 1.2",
+          "model": "muse-spark-1-2",
+          "setting": "low, ID 42",
+          "values": [
+            63.6,
+            363.6,
+            0.105,
+            31.12,
+            137.82,
+            23.94,
+            4723
+          ]
+        },
+        {
+          "label": "Muse Spark 1.2",
+          "model": "muse-spark-1-2",
+          "setting": "medium, ID 43",
+          "values": [
+            63.6,
+            466.2,
+            0.136,
+            44.2,
+            152.84,
+            28.34,
+            7789
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "low, direct API, ID 44, joint frontier",
+          "values": [
+            61.8,
+            73.6,
+            0.011,
+            10.12,
+            37.66,
+            11.06,
+            1063
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "minimal, ID 45",
+          "values": [
+            61.6,
+            264.4,
+            0.079,
+            32.04,
+            59.52,
+            19.76,
+            3792
+          ]
+        },
+        {
+          "label": "Muse Spark 1.2",
+          "model": "muse-spark-1-2",
+          "setting": "high, ID 46",
+          "values": [
+            61.6,
+            669.8,
+            0.174,
+            45.72,
+            145.58,
+            33.74,
+            9551
+          ]
+        },
+        {
+          "label": "Gemini 3 Flash Preview",
+          "model": "gemini-3-flash",
+          "setting": "high, ID 47",
+          "values": [
+            59.6,
+            337.2,
+            0.809,
+            33.28,
+            34.56,
+            37.86,
+            5167
+          ]
+        },
+        {
+          "label": "GLM-5V Turbo",
+          "model": "glm-5v-turbo",
+          "setting": "thinking_off, ID 48",
+          "values": [
+            57.8,
+            752.4,
+            0.22,
+            16.86,
+            21.52,
+            17.54,
+            8150
+          ]
+        },
+        {
+          "label": "Gemini 3 Flash Preview",
+          "model": "gemini-3-flash",
+          "setting": "medium, ID 49",
+          "values": [
+            57.6,
+            268,
+            0.592,
+            28.26,
+            30.68,
+            32.52,
+            4125
+          ]
+        },
+        {
+          "label": "GLM-5V Turbo",
+          "model": "glm-5v-turbo",
+          "setting": "thinking_on, ID 50",
+          "values": [
+            53.8,
+            359.2,
+            0.235,
+            17.86,
+            19.24,
+            18.62,
+            8563
+          ]
+        },
+        {
+          "label": "Muse Spark 1.2",
+          "model": "muse-spark-1-2",
+          "setting": "minimal, ID 51",
+          "values": [
+            53.6,
+            248.8,
+            0.07,
+            23.2,
+            87.38,
+            18.72,
+            2379
+          ]
+        },
+        {
+          "label": "Gemini 3 Flash Preview",
+          "model": "gemini-3-flash",
+          "setting": "low, ID 52",
+          "values": [
+            33.6,
+            492.2,
+            1.401,
+            39.52,
+            40.26,
+            56.02,
+            1598
+          ]
+        },
+        {
+          "label": "Yutori n2",
+          "model": "navigator-n2",
+          "setting": "none, ID 53",
+          "values": [
+            75.6,
+            298.5,
+            0.081,
+            18.74,
+            56.54,
+            20.9,
+            3652
+          ]
+        },
+        {
+          "label": "Yutori n2",
+          "model": "navigator-n2",
+          "setting": "low, ID 54",
+          "values": [
+            77.6,
+            331,
+            0.157,
+            22.96,
+            58.72,
+            25.32,
+            12188
+          ]
+        },
+        {
+          "label": "Yutori n2",
+          "model": "navigator-n2",
+          "setting": "medium, ID 55",
+          "values": [
+            67.6,
+            265.4,
+            0.11,
+            19.06,
+            55.14,
+            21.12,
+            7562
+          ]
+        },
+        {
+          "label": "Yutori n2",
+          "model": "navigator-n2",
+          "setting": "xhigh, ID 56",
+          "values": [
+            79.6,
+            225,
+            0.104,
+            17.56,
+            48.16,
+            19.72,
+            7499
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-osworld2-52",
+      "title": "Historical study, September 30, 2026 · OSWorld 2.0, 52 tasks",
+      "source": "https://arxiv.org/html/2609.40284v1#A5.T9",
+      "locator": "Aggarwal et al., Tables 6 and 9",
+      "retrieved": "2026-12-21",
+      "condition": "The authors tested 21 configurations on 52 of 63 OSWorld 2.0 tasks. Each mean includes unsuccessful tasks.",
+      "note": "The paper marks configurations on the joint frontier for score, time and cost. Its results can differ from the live board.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "Mean model API cost per task in US dollars. The authors exclude hosting, setup and separate grading calls.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Batches",
+          "definition": "Mean action batches per task. A batch can include several actions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actions",
+          "definition": "Mean individual desktop actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Responses",
+          "definition": "Mean completed model responses per task, including those with no computer action.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Generated tokens",
+          "definition": "Mean generated tokens per task, including reasoning and other output.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "xhigh, ID 1, joint frontier",
+          "values": [
+            76.9,
+            1237.3,
+            8.175,
+            52.81,
+            194.1,
+            null,
+            18332
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "high, ID 2, joint frontier",
+          "values": [
+            75,
+            914,
+            7.391,
+            51.29,
+            149.02,
+            null,
+            14146
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "low, ID 3, joint frontier",
+          "values": [
+            68.2,
+            904.2,
+            6.336,
+            42.58,
+            151.4,
+            null,
+            10190
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "medium, ID 4, joint frontier",
+          "values": [
+            67.2,
+            828.1,
+            6.519,
+            45.46,
+            151.08,
+            null,
+            11382
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "high, ID 5, joint frontier",
+          "values": [
+            60.2,
+            3058.8,
+            5.019,
+            216.54,
+            331.88,
+            218.48,
+            72149
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "medium, ID 6, joint frontier",
+          "values": [
+            59.9,
+            2051.8,
+            2.915,
+            167.79,
+            252.65,
+            169.65,
+            49532
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "low, ID 7",
+          "values": [
+            52.1,
+            1385.7,
+            10.006,
+            146.52,
+            316.17,
+            158.29,
+            30820
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "low, ID 8",
+          "values": [
+            39.1,
+            1993.6,
+            8.863,
+            237.25,
+            378.54,
+            253.5,
+            57018
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "low, ID 9, joint frontier",
+          "values": [
+            35.3,
+            1386.7,
+            1.875,
+            127.04,
+            200.75,
+            128.83,
+            19840
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "minimal, ID 10, joint frontier",
+          "values": [
+            34,
+            1516,
+            0.39,
+            115.35,
+            488.06,
+            66.02,
+            16150
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "low, ID 11",
+          "values": [
+            33.7,
+            2280.8,
+            0.503,
+            130.5,
+            655.08,
+            80.73,
+            25131
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "medium, ID 12",
+          "values": [
+            32.3,
+            2292.1,
+            0.588,
+            149.81,
+            832.44,
+            89.75,
+            41149
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "xhigh, ID 13",
+          "values": [
+            32.2,
+            2261,
+            0.64,
+            147.29,
+            832.75,
+            93.96,
+            52628
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "high, ID 14",
+          "values": [
+            31.5,
+            2179.3,
+            0.599,
+            151.21,
+            754.98,
+            89.83,
+            44241
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "low, ID 15",
+          "values": [
+            19.2,
+            1860.9,
+            2.088,
+            47.25,
+            313.75,
+            49.17,
+            21852
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "setting": "thinking_on, ID 16",
+          "values": [
+            4.1,
+            1673.2,
+            null,
+            97.56,
+            407.33,
+            98.62,
+            null
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "setting": "thinking_off, ID 17",
+          "values": [
+            3.2,
+            1446.9,
+            null,
+            98.54,
+            368.62,
+            98.65,
+            null
+          ]
+        },
+        {
+          "label": "GLM-5V Turbo",
+          "model": "glm-5v-turbo",
+          "setting": "thinking_off, ID 18",
+          "values": [
+            1.5,
+            1979.4,
+            0.739,
+            49.15,
+            79.35,
+            48.38,
+            28558
+          ]
+        },
+        {
+          "label": "GLM-5V Turbo",
+          "model": "glm-5v-turbo",
+          "setting": "thinking_on, ID 19",
+          "values": [
+            1.5,
+            2641.9,
+            0.725,
+            47.75,
+            91.75,
+            47.12,
+            28385
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "high, ID 20",
+          "values": [
+            22.6,
+            3733.9,
+            4.517,
+            58.77,
+            350.06,
+            59.04,
+            81494
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "max, ID 21",
+          "values": [
+            28.5,
+            4825.1,
+            5.625,
+            66.38,
+            386.56,
+            60.79,
+            123603
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-mypcbench-38",
+      "title": "Historical study, September 30, 2026 · MyPCBench, 38 tasks",
+      "source": "https://arxiv.org/html/2609.40284v1#A5.T10",
+      "locator": "Aggarwal et al., Table 10, MyPCBench",
+      "retrieved": "2026-12-21",
+      "condition": "The authors ran GPT-6 Astra through Codex on 38 MyPCBench tasks with a limit of 100 action batches per task.",
+      "note": "Each column reports a mean across all tasks, including unsuccessful attempts.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "Mean model API cost per task in US dollars. The authors exclude hosting, setup and separate grading calls.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Low effort",
+          "values": [
+            89.9,
+            514,
+            4.57
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Medium effort",
+          "values": [
+            88.3,
+            495,
+            4.33
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "High effort",
+          "values": [
+            88.6,
+            568,
+            4.81
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Xhigh effort",
+          "values": [
+            93.6,
+            619,
+            4.81
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-cua-world-26",
+      "title": "Historical study, September 30, 2026 · CUA-World, 26 tasks",
+      "source": "https://arxiv.org/html/2609.40284v1#A5.T10",
+      "locator": "Aggarwal et al., Table 10, CUA-World",
+      "retrieved": "2026-12-21",
+      "condition": "The authors ran GPT-6 Astra through Codex on 26 CUA-World tasks with a limit of 500 action batches per task.",
+      "note": "Each column reports a mean across all tasks, including unsuccessful attempts.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "Mean model API cost per task in US dollars. The authors exclude hosting, setup and separate grading calls.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Low effort",
+          "values": [
+            90.3,
+            807,
+            9.29
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Medium effort",
+          "values": [
+            86.7,
+            810,
+            8.42
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "High effort",
+          "values": [
+            94.2,
+            1108,
+            11.11
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Xhigh effort",
+          "values": [
+            93,
+            1515,
+            15.06
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-osworld-seeds",
+      "title": "Historical study, September 30, 2026 · OSWorld runs by seed",
+      "source": "https://arxiv.org/html/2609.40284v1#A6.T11",
+      "locator": "Aggarwal et al., Tables 4 and 11",
+      "retrieved": "2026-12-21",
+      "condition": "Each run uses GPT-6 Astra through Codex at low effort on the same 50 tasks with a 500-step limit.",
+      "note": "The authors vary the task seeds under standard and fast input and output. The mean rows reproduce their five-run averages.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Agent time",
+          "definition": "Time spent on model requests and other processing by the agent.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Batches",
+          "definition": "Mean action batches per task. A batch can include several actions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Environment time",
+          "definition": "Time to execute actions and return observations, including requested waits.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Waits",
+          "definition": "Time the agent explicitly requested to wait.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Other environment time",
+          "definition": "Environment time after the authors subtract the requested waits.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, run 1",
+          "values": [
+            87.62,
+            86.11,
+            72.9,
+            5.9,
+            13.209,
+            1.328,
+            11.881
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, run 2",
+          "values": [
+            91.62,
+            89.56,
+            75.31,
+            5.82,
+            14.248,
+            1.082,
+            13.166
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, run 3",
+          "values": [
+            91.62,
+            90.13,
+            76.52,
+            5.88,
+            13.606,
+            1.04,
+            12.566
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, run 4",
+          "values": [
+            91.62,
+            89.81,
+            75.78,
+            5.78,
+            14.033,
+            1.152,
+            12.881
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, run 5",
+          "values": [
+            91.62,
+            92.1,
+            78.19,
+            5.94,
+            13.914,
+            1.012,
+            12.902
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, five-run mean",
+          "values": [
+            90.82,
+            89.54,
+            75.74,
+            5.86,
+            13.802,
+            1.123,
+            12.679
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, run 1",
+          "values": [
+            91.62,
+            103.96,
+            98.07,
+            8.68,
+            5.891,
+            5.553,
+            0.338
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, run 2",
+          "values": [
+            91.62,
+            93.98,
+            89.02,
+            8.04,
+            4.955,
+            4.628,
+            0.327
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, run 3",
+          "values": [
+            91.62,
+            96.48,
+            91.67,
+            7.96,
+            4.812,
+            4.488,
+            0.324
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, run 4",
+          "values": [
+            87.62,
+            100.22,
+            95.28,
+            8.2,
+            4.934,
+            4.604,
+            0.33
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, run 5",
+          "values": [
+            89.62,
+            100.46,
+            95.68,
+            8.12,
+            4.785,
+            4.424,
+            0.361
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, five-run mean",
+          "values": [
+            90.42,
+            99.02,
+            93.94,
+            8.2,
+            5.075,
+            4.739,
+            0.336
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-osworld-deviations",
+      "title": "Historical study, September 30, 2026 · OSWorld variation across seeds",
+      "source": "https://arxiv.org/html/2609.40284v1#A6.T11",
+      "locator": "Aggarwal et al., Tables 4 and 11, SD rows",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report sample standard deviations across five runs on the same 50 tasks for each input and output mode.",
+      "note": "Each run uses GPT-6 Astra through Codex at low effort. Score variation uses percentage points.",
+      "columns": [
+        {
+          "name": "Score SD",
+          "definition": "Sample standard deviation across the five run means for score.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Time SD",
+          "definition": "Sample standard deviation across the five run means for time.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Agent time SD",
+          "definition": "Sample standard deviation across the five run means for agent time.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Batches SD",
+          "definition": "Sample standard deviation across the five run means for batches.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Environment time SD",
+          "definition": "Sample standard deviation across the five run means for environment time.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Waits SD",
+          "definition": "Sample standard deviation across the five run means for waits.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Other environment time SD",
+          "definition": "Sample standard deviation across the five run means for other environment time.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O",
+          "values": [
+            1.79,
+            2.16,
+            1.93,
+            0.06,
+            0.405,
+            0.126,
+            0.494
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O",
+          "values": [
+            1.79,
+            3.87,
+            3.58,
+            0.28,
+            0.462,
+            0.462,
+            0.015
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-osworld-repeatability",
+      "title": "Historical study, September 30, 2026 · OSWorld repeatability",
+      "source": "https://arxiv.org/html/2609.40284v1#A6.T12",
+      "locator": "Aggarwal et al., Table 12",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare groups of k runs from five seeds on 50 tasks. GPT-6 Astra uses Codex at low effort.",
+      "note": "Each value averages all groups of the stated size and then all tasks.",
+      "columns": [
+        {
+          "name": "Pass@k",
+          "definition": "Share of tasks that receive full credit at least once in a group of k attempts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Best of k",
+          "definition": "Mean of the highest partial score on each task across k attempts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, k = 1",
+          "values": [
+            87.2,
+            90.82
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, k = 2",
+          "values": [
+            88,
+            91.62
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, k = 3",
+          "values": [
+            88,
+            91.62
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, k = 4",
+          "values": [
+            88,
+            91.62
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Standard I/O, k = 5",
+          "values": [
+            88,
+            91.62
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, k = 1",
+          "values": [
+            86.8,
+            90.42
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, k = 2",
+          "values": [
+            88.8,
+            92.42
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, k = 3",
+          "values": [
+            89.2,
+            92.82
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, k = 4",
+          "values": [
+            89.6,
+            93.22
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Fast I/O, k = 5",
+          "values": [
+            90,
+            93.62
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-osworld-action-batching",
+      "title": "Historical study, September 30, 2026 · OSWorld action batching",
+      "source": "https://arxiv.org/html/2609.40284v1#A11.T22",
+      "locator": "Aggarwal et al., Table 22",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare different action rules on the same 50 tasks. Compare rows at the same model and effort.",
+      "note": "Astra requests an image after each single action. A single Kimi tool call can still execute several actions.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Batches",
+          "definition": "Mean action batches per task. A batch can include several actions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actions",
+          "definition": "Mean individual desktop actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Generated tokens",
+          "definition": "Mean generated tokens per task, including reasoning and other output.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "xhigh, Batched",
+          "values": [
+            91.62,
+            126.82,
+            7.14,
+            19.9,
+            2060
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "xhigh, One action + image",
+          "values": [
+            91.62,
+            182.73,
+            16.5,
+            16.5,
+            2559
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "low, Single tool",
+          "values": [
+            71.62,
+            176.61,
+            8.12,
+            55.1,
+            3171
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "low, Batched tools",
+          "values": [
+            73.62,
+            149.5,
+            5.74,
+            30,
+            1865
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "high, Single tool",
+          "values": [
+            81.62,
+            305.07,
+            8.92,
+            113.6,
+            7567
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "high, Batched tools",
+          "values": [
+            79.62,
+            358.13,
+            8.76,
+            60.2,
+            7125
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "max, Single tool",
+          "values": [
+            85.62,
+            606.27,
+            12.18,
+            61.24,
+            14359
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "max, Batched tools",
+          "values": [
+            89.62,
+            443.74,
+            11.7,
+            53.58,
+            10435
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-osworld2-completed-gemini-3-8-flash",
+      "title": "Historical study, September 30, 2026 · OSWorld 2.0, Gemini 3.8 Flash on 5 completed tasks",
+      "source": "https://arxiv.org/html/2609.40284v1#A11.T23",
+      "locator": "Aggarwal et al., Table 23, Gemini 3.8 Flash",
+      "retrieved": "2026-12-21",
+      "condition": "The authors keep only the 5 tasks where Gemini 3.8 Flash earns full credit at every tested effort.",
+      "note": "Each model has a different task set. Compare effort settings only within this table.",
+      "columns": [
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Batches",
+          "definition": "Mean action batches per task. A batch can include several actions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actions",
+          "definition": "Mean individual desktop actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Generated tokens",
+          "definition": "Mean generated tokens per task, including reasoning and other output.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Token rate",
+          "definition": "Total generated tokens divided by total agent time.",
+          "unit": "tokens/s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "low",
+          "values": [
+            1291,
+            116.4,
+            171.6,
+            29596,
+            47.57
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "medium",
+          "values": [
+            1363.9,
+            112.6,
+            158.4,
+            34446,
+            43.1
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "high",
+          "values": [
+            3024.5,
+            190.6,
+            246.6,
+            73578,
+            42.18
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-osworld2-completed-gpt-6-astra",
+      "title": "Historical study, September 30, 2026 · OSWorld 2.0, GPT-6 Astra on 13 completed tasks",
+      "source": "https://arxiv.org/html/2609.40284v1#A11.T23",
+      "locator": "Aggarwal et al., Table 23, GPT-6 Astra",
+      "retrieved": "2026-12-21",
+      "condition": "The authors keep only the 13 tasks where GPT-6 Astra earns full credit at every tested effort.",
+      "note": "Each model has a different task set. Compare effort settings only within this table.",
+      "columns": [
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Batches",
+          "definition": "Mean action batches per task. A batch can include several actions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actions",
+          "definition": "Mean individual desktop actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Generated tokens",
+          "definition": "Mean generated tokens per task, including reasoning and other output.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Token rate",
+          "definition": "Total generated tokens divided by total agent time.",
+          "unit": "tokens/s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "low",
+          "values": [
+            791.8,
+            47.08,
+            146.69,
+            7878,
+            15.18
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "medium",
+          "values": [
+            752.6,
+            47.15,
+            138.85,
+            8376,
+            17.07
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "high",
+          "values": [
+            817.3,
+            53.15,
+            171.23,
+            11001,
+            21.31
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "xhigh",
+          "values": [
+            1131.6,
+            55.38,
+            223.46,
+            14359,
+            18.04
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-2026-09-30-osworld2-completed-muse-spark-1-3",
+      "title": "Historical study, September 30, 2026 · OSWorld 2.0, Muse Spark 1.3 on 2 completed tasks",
+      "source": "https://arxiv.org/html/2609.40284v1#A11.T23",
+      "locator": "Aggarwal et al., Table 23, Muse Spark 1.3",
+      "retrieved": "2026-12-21",
+      "condition": "The authors keep only the 2 tasks where Muse Spark 1.3 earns full credit at every tested effort.",
+      "note": "Each model has a different task set. Compare effort settings only within this table.",
+      "columns": [
+        {
+          "name": "Time",
+          "definition": "Mean seconds per task from instruction to completion or timeout.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Batches",
+          "definition": "Mean action batches per task. A batch can include several actions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Actions",
+          "definition": "Mean individual desktop actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Generated tokens",
+          "definition": "Mean generated tokens per task, including reasoning and other output.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Token rate",
+          "definition": "Total generated tokens divided by total agent time.",
+          "unit": "tokens/s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "minimal",
+          "values": [
+            833.1,
+            82,
+            195,
+            7521,
+            15.04
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "low",
+          "values": [
+            1183.3,
+            99.5,
+            291,
+            12997,
+            16.79
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "medium",
+          "values": [
+            1008.8,
+            78.5,
+            235,
+            14621,
+            21.55
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "high",
+          "values": [
+            907.3,
+            68.5,
+            246,
+            14095,
+            22.87
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "setting": "xhigh",
+          "values": [
+            1546.2,
+            109.5,
+            400,
+            23362,
+            21.77
+          ]
+        }
+      ]
     }
   ],
   "cultural-dominance-llm": [
