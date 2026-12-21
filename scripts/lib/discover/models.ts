@@ -405,6 +405,9 @@ export function launchedModel(title: string, lead: string): string | undefined {
   if (!MODEL_WORD.test(lead)) return undefined;
   const t = title.replace(/\s*[|–—]\s*[^|–—]*$/, '').trim();
   const intro = t.match(LAUNCH_TITLE)?.[1];
+  // A program can be the headline while its first model is named only in the announcement.
+  const offer = lead.match(/(?:^|[.!?]\s+)The first model we(?:['’]re| are) making available through ([A-Z][\w-]*) is (GPT-[A-Z][a-z]{1,23})\s*(?:[.!?](?:\s|$)|$)/);
+  if (offer && intro === `OpenAI ${offer[1]}`) return offer[2];
   const colon = t.match(/^([^:]{2,40}):\s*(.+)$/);
   const head = colon?.[1].trim();
   // "CellGemma: Predicting cell responses…" says model only in the lead: "we're releasing CellGemma, our open model"
@@ -454,6 +457,28 @@ export function launchedModels(titles: string[], lead: string): string[] {
   return [first, ...opening.filter((n) => n !== first && n.split(/[\s-]/)[0] === family)].filter((n) => !dateName(n)).slice(0, 4);
 }
 
+// OpenAI sometimes introduces a program in one post and names its model only
+// in companion stories. Require a second, distinct story about OpenAI using the
+// same model that day. Cite the story naming it, never infer a program link.
+function openAIHeadlines(posts: LabPost[], fresh: LabPost[], x: ModelReader) {
+  const days = new Set(fresh.map(p => p.date));
+  const articles = posts.filter(p => p.date && days.has(p.date) && /^https:\/\/openai\.com\/index\/[\w-]+\/?$/.test(p.url))
+    .map(p => ({ url: p.url, path: p.url.replace(/\/$/, ''), date: p.date, fresh: fresh.includes(p),
+      title: plainHyphens(p.title ?? ''), summary: plainHyphens(p.summary ?? '') }))
+    .filter(p => !NOT_YET.test(p.title + ' ' + p.summary));
+  const found = new Set<string>();
+  for (const p of articles) {
+    const name = p.title.match(/^(GPT-[A-Z][a-z]{1,23}) [a-z]/)?.[1];
+    if (!name || found.has(name) || !new RegExp('\\b' + name + '(?![\\w-])').test(p.summary)) continue;
+    const corroborated = articles.some(q =>
+      q.date === p.date && q.path !== p.path && (p.fresh || q.fresh) &&
+      (q.summary.startsWith('OpenAI used ' + name + ' to ') || q.summary.startsWith('OpenAI uses ' + name + ' to ')));
+    if (!corroborated) continue;
+    found.add(name);
+    x.add({ name, url: p.url, org: 'OpenAI', created: p.date }, { source: 'OpenAI site', kind: 'lab-post', url: p.url });
+  }
+}
+
 const DATE_NAME = /\b(?:January|February|March|April|June|July|August|September|October|November|December)\s+\d{1,2}\b|\b20\d\d\.\d{1,2}\.\d{1,2}\b/;
 /**
  * True when a name is a date that a page prints beside its title: a byline ("Reflection October 16, 2026") or a
@@ -499,7 +524,9 @@ export async function labSites(x: ModelReader) {
     x.r.read(posts.length);
     const prev = x.seen[k] ? new Set(x.seen[k]) : null;
     const rules = `rules:${site.list}`;
-    const again = !!prev && x.seen[rules]?.[0] !== SITE_RULES;
+    // Revisit only OpenAI's recent feed items for the new headline rule.
+    const version = site.lab === 'OpenAI' ? SITE_RULES + '-openai-1' : SITE_RULES;
+    const again = !!prev && x.seen[rules]?.[0] !== version;
     // the first run takes posts dated inside the window; an undated list starts as a baseline. After a change of
     // rules, the posts of the last two weeks are due once more, behind the new ones.
     const isNew = (p: LabPost) => (prev ? !prev.has(p.url) : !!p.date && p.date >= x.from);
@@ -528,8 +555,9 @@ export async function labSites(x: ModelReader) {
       }
       for (const name of found) x.add({ name, url: p.url, org: site.lab, created: p.date }, { source: `${site.lab} site`, kind: 'lab-post', url: p.url });
     }
+    if (site.lab === 'OpenAI') openAIHeadlines(posts, fresh, x);
     x.seen[k] = posts.filter((p) => !unread.has(p.url)).map((p) => p.url);
-    x.seen[rules] = [SITE_RULES];
+    x.seen[rules] = [version];
   }
 }
 
