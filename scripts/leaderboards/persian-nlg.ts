@@ -1,7 +1,7 @@
 // Persian NLG ranks multilingual generation with an aggregate of translation, summarization and question generation measures. Read MIZAN’s JSONL and display points on its 100-point scale.
 import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { mizanAliases } from './mizan-persian-llm-leaderboard.ts';
+import { mizanAliases, mizanSetting } from './mizan-persian-llm-leaderboard.ts';
 
 const FEED = "https://huggingface.co/spaces/MCINext/mizan-llm-leaderboard/raw/main/leaderboard/boards_data/persian_nlg.jsonl";
 const board: Leaderboard = {
@@ -174,9 +174,9 @@ const board: Leaderboard = {
       const metrics = Object.fromEntries(Object.entries(r).filter(([,v]) => typeof v === 'object' && v !== null)
         .flatMap(([,v]) => Object.entries(v as Record<string, number>).map(([key,value]) => [key, 100 * value])));
       if (!model || !Number.isFinite(r.nlg_score) || Object.keys(board.parts!).some(key => !Number.isFinite(metrics[key]))) throw new Error('Incomplete Persian NLG result');
-      const effort = model.match(/-(low|minimal)-reasoning$/)?.[1];
+      const setting = mizanSetting(model, r.thinking_method);
       return { model, score: 100 * r.nlg_score, metrics, open: r.source_type === 'Open-Source',
-        params: Number(r.parameters_count) / 1e9 || undefined, setting: effort ? effort + ' reasoning' : r.thinking_method.includes('✔') ? 'Thinking' : 'Non-thinking' };
+        params: Number(r.parameters_count) / 1e9 || undefined, setting };
     });
     if (rows.length < 45) throw new Error('Missing Persian NLG configurations');
     return rows;

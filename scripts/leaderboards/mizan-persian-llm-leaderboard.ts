@@ -11,14 +11,25 @@ export const mizanAliases = {
   'llama4:scout': 'llama-4-scout', 'c4ai-command-a-03-2025': 'cohere-command-a',
   'c4ai-command-r-v01': 'command-r-03-2024', 'c4ai-command-r-plus': 'command-r-plus',
 };
+// MIZAN marks reasoning with either check mark. The parenthesized effort is
+// explicit even on IFEval, whose older hyphenated names keep their existing flag.
+export function mizanSetting(model: string, mark: string, board?: 'ifeval'): string {
+  const enabled = mark === '✔️' || mark === '✔' || mark === '✅';
+  if (!enabled && mark !== '❌') throw new Error('Unknown MIZAN thinking marker');
+  const effort = model.match(/ \((low|minimal)-reasoning\)$/)?.[1]
+    ?? (board === 'ifeval' ? undefined : model.match(/-(low|minimal)-reasoning$/)?.[1]);
+  if (effort && !enabled) throw new Error('Conflicting MIZAN reasoning labels');
+  return effort ? effort + ' reasoning' : enabled ? 'Thinking' : 'Non-thinking';
+}
+
 export async function mizanRows(feed: string, headline: string, parts: Record<string,string>, scale: number, min: number): Promise<LeaderboardRow[]> {
   const rows = (await fetchText(feed)).trim().split(/\r?\n/).map(line => {
     const r = JSON.parse(line);
     const model = r['Model Name'];
     if (!model || !Number.isFinite(r[headline]) || !Object.values(parts).every(k => k in r && (r[k] === null || Number.isFinite(r[k])))) throw new Error('Incomplete MIZAN result');
-    const effort = model.match(/-(low|minimal)-reasoning$/)?.[1];
+    const setting = mizanSetting(model, r.thinking_method);
     return { model, score: scale * r[headline], open: r.source_type === 'Open-Source',
-      setting: effort ? effort + ' reasoning' : r.thinking_method.includes('✔') ? 'Thinking' : 'Non-thinking',
+      setting,
       params: Number(r.parameters_count) > 0 ? Number(r.parameters_count) / 1e9 : undefined,
       metrics: Object.fromEntries(Object.entries(parts).filter(([,name]) => r[name] !== null).map(([k, name]) => [k, scale * r[name]])) };
   });

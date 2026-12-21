@@ -27,7 +27,7 @@ const board: Leaderboard = {
   benchmark: 'tinybird-ai-sql-benchmark',
   url: URL,
   feed: URL,
-  terms: 'Tinybird publishes this open-source benchmark leaderboard with no robots.txt restrictions. The repository MIT license and site terms apply.',
+  terms: 'Tinybird publishes this open-source benchmark leaderboard with no robots.txt restrictions. The project README offers CC BY 4.0 or Apache 2.0 with attribution. https://github.com/tinybirdco/llm-benchmark#license',
   aliases: {
     'gemini-2.5-pro-preview-05-06': 'gemini-2-5-pro-may-2025',
     'deepseek-chat-v3.1': 'deepseek-v3-1',
@@ -81,8 +81,8 @@ const board: Leaderboard = {
         model = 'qwen-plus (snapshot unspecified)';
       } else if (/^qwen-plus-2025-07-28$/i.test(raw)) {
         model = 'qwen-plus-2025-07-28 (jul-2025)';
-      } else if (/^gemini-neon-latest$/i.test(raw)) {
-        model = 'gemini-neon-latest (moving alias)';
+      } else if (/^gemini-(neon|helium)-latest$/i.test(raw)) {
+        model = raw + ' (moving alias)';
       } else if (hasDated4oMini && /^gpt-4o-mini$/i.test(raw)) {
         model = 'gpt-4o-mini (undated)';
       }
