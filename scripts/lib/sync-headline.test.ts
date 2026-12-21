@@ -332,3 +332,32 @@ test('--only updates two IDs in a legacy index without moving other rows or bypa
   assert.equal(index.retrieved, '2000-01-01');
   assert.ok(text('leaderboards').includes(preserved));
 });
+
+test('fixed boards can retain the labels on reported intervals without ranking them as new parts', (t) => {
+  const { root, put, read } = fixture(t);
+  const make = (id: string, fixed: boolean, enabled: boolean) => put('scripts/leaderboards/' + id + '.ts',
+    'export default ' + JSON.stringify({
+      benchmark: id, url: 'https://example.org/' + id, static: fixed ? 'paper' : undefined,
+      preserveSpreadLabels: enabled,
+      parts: { hr: { name: 'Human Resources' } },
+      stats: { hr: { name: 'Wrong part label' }, hrStd: { name: 'Standard deviation', unit: '%' },
+        reportLow: { name: 'Lower bound', unit: 'count' }, unusedLow: { name: 'Missing' }, count: { name: 'Count' } },
+    }).slice(0, -1) + ',async fetch() { return [{ model:"Example", score:2, metrics:{hr:2,hrStd:1,reportLow:1,count:3} }]; }}');
+  function selected() {
+    const result = spawnSync(process.execPath, ['scripts/sync-leaderboards.ts', '--only', 'dynamic,fixed'], {
+      cwd: root, env: process.env, encoding: 'utf8',
+    });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    return read('leaderboards').boards;
+  }
+  make('dynamic', false, true);
+  make('fixed', true, true);
+  const { dynamic, fixed } = selected();
+  assert.deepEqual(Object.keys(dynamic.stats), ['count']);
+  assert.deepEqual(fixed.parts, { hr: { name: 'Human Resources' } });
+  assert.deepEqual(Object.keys(fixed.stats), ['hrStd', 'reportLow', 'count']);
+  assert.equal(fixed.stats.hrStd.unit, '%');
+  assert.equal(fixed.stats.reportLow.unit, 'count');
+  make('fixed', true, false);
+  assert.deepEqual(Object.keys(selected().fixed.stats), ['count']);
+});

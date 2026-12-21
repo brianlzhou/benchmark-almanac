@@ -175,10 +175,14 @@ function measuresOf(board: Leaderboard, rows: Row[]): Record<string, string> | u
 // skips the same keys)
 const SPREAD = /^(low|high|lo|hi|lower|upper|ci\d*|ciLow|ciHigh|stderr|std|sd|se|var|variance|rankLow|rankHigh)$|^(low|high|lo|hi|lower|upper|ci\d*|stderr|std|sd|se|var|variance)[:_\s-]|(^|[_\s:-])(lo|hi|low|high|lower|upper|ci\d*|se|sd|std|stderr|var|variance)$|[a-zA-Z0-9](Lo|Hi|Low|High|Lower|Upper|Ci\d*|Se|Sd|Std|Stderr|Var|Variance|LowerBound|UpperBound)$/;
 
-// a board's other measures as stored: each declared stat the rows actually keep, leaving out parts and spreads
+// Keep declared stats present in the rows. Parts have their own labels.
 function statsOf(board: Leaderboard, rows: Row[], parts: Record<string, unknown> | undefined): Leaderboard['stats'] {
   const kept = new Set(rows.flatMap((r) => Object.keys(r[8] ?? {})));
-  const out = Object.entries(board.stats ?? {}).filter(([k]) => (kept.has(k) || k === 'cost' || k === 'tokens') && !(parts && k in parts) && !SPREAD.test(k));
+  // AlphaEval's fixed tables name each interval endpoint and its unit.
+  // Preserve those labels without making the endpoints separate rankings.
+  const labels = board.static === 'paper' && !board.sources && board.preserveSpreadLabels;
+  const out = Object.entries(board.stats ?? {}).filter(([k]) =>
+    (kept.has(k) || k === 'cost' || k === 'tokens') && !(parts && k in parts) && (labels || !SPREAD.test(k)));
   return out.length ? Object.fromEntries(out) : undefined;
 }
 

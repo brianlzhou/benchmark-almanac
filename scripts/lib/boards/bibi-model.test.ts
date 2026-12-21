@@ -119,9 +119,33 @@ test('BiBi checks every job and both published rankings against the visible page
   }
 });
 
+// Restore the publisher's exact row and field order from the CC BY fixture.
+function release() {
+  const rows = fixture().blindGradedScores;
+  const order = [
+    0, 1, 2, 3, 4, 5, 10, 11, 13, 14, 20, 21, 8, 27, 19, 15, 12, 6, 28, 7, 23, 17, 34, 16,
+    26, 18, 24, 30, 35, 33, 32, 22, 25, 9, 31, 39, 37, 42, 40, 45, 46, 43, 29, 36, 38, 41, 44,
+  ];
+  const csv = ['model,category,job,bibi_score,blind_quality,reliability_pct,cost_per_usable_usd,unit,last_checked,source_url'];
+  const lines = order.map(i => {
+    const { model, slug, category, job, jobUrl, unit, lastChecked,
+      bibiScore, blindQuality, reliability, costPerUsableUsd, costPerUsableUsdLabel } = rows[i];
+    const canonicalUrl = 'https://www.bibimodel.com' + jobUrl;
+    csv.push([JSON.stringify(model), category, JSON.stringify(job), bibiScore, blindQuality, reliability,
+      costPerUsableUsd, JSON.stringify('USD ' + unit), lastChecked, canonicalUrl].join(','));
+    return JSON.stringify({ model, slug, category, job, jobUrl, bibiScore, blindQuality, reliability,
+      costPerUsableUsd, costPerUsableUsdLabel, unit, lastChecked, canonicalUrl });
+  });
+  return { json: lines.join('\n') + '\n', csv: csv.join('\n') + '\n' };
+}
+
 test('BiBi shares the two public reads and replays the field inventory for the second board', async t => {
-  const d = fixture();
+  const { json, csv } = release();
   const image = bibiModel('Image'), video = bibiModel('Video');
+  assert.equal(image.static, 'paper');
+  assert.equal(video.static, 'paper');
+  assert.match(image.feed, /\/raw\/34b854af4b87b9fb3ef66f5cbc51db5cab9d62b3\/data\/blind_scores\.jsonl$/);
+  const csvUrl = image.feed.replace('.jsonl', '.csv');
   const observed: string[] = [];
   const hook = (u: string) => observed.push(u);
   bodyHooks.push(hook);
@@ -129,22 +153,24 @@ test('BiBi shares the two public reads and replays the field inventory for the s
   const fetch = t.mock.method(globalThis, 'fetch', async (u: string, options: RequestInit) => {
     assert.equal(options.redirect, 'error');
     assert.equal(options.credentials, 'omit');
-    assert.ok(u === image.feed || u === image.url);
-    return new Response(u === image.feed ? JSON.stringify(d) : page(d));
+    assert.ok(u === image.feed || u === csvUrl);
+    return new Response(u === image.feed ? json : csv);
   });
-  assert.equal((await image.fetch()).length, 6);
-  assert.equal((await video.fetch()).length, 7);
+  const d = fixture();
+  const live = readBiBi(JSON.stringify(d), page(d));
+  assert.deepEqual(await image.fetch(), live.Image);
+  assert.deepEqual(await video.fetch(), live.Video);
   assert.equal(fetch.mock.callCount(), 2);
-  assert.deepEqual(observed, [image.feed, image.url, video.feed, video.url]);
+  assert.deepEqual(observed, [image.feed, csvUrl, video.feed, csvUrl]);
 });
 
 test('BiBi shares access failures across categories and can retry the pair on the next sync', async t => {
-  const d = fixture();
+  const { json, csv } = release();
   const image = bibiModel('Image'), video = bibiModel('Video');
   let denied = true;
   const fetch = t.mock.method(globalThis, 'fetch', async (u: string) => {
     if (denied) return new Response('', { status: 403 });
-    return new Response(u === image.feed ? JSON.stringify(d) : page(d));
+    return new Response(u === image.feed ? json : csv);
   });
   await assert.rejects(video.fetch(), /403/);
   await assert.rejects(image.fetch(), /403/);
@@ -153,4 +179,17 @@ test('BiBi shares access failures across categories and can retry the pair on th
   assert.equal((await video.fetch()).length, 7);
   assert.equal((await image.fetch()).length, 6);
   assert.equal(fetch.mock.callCount(), 3);
+});
+
+test('BiBi rejects changed releases and the v2 schema for both boards', async t => {
+  const image = bibiModel('Image'), video = bibiModel('Video');
+  const { json, csv } = release();
+  let bodies = [json, csv];
+  t.mock.method(globalThis, 'fetch', async (u: string) => new Response(bodies[Number(u !== image.feed)]));
+  for (const changed of [[json, csv.replace('0.025', '0.026')], [json.replace('GPT Image 2.5', 'new'), csv],
+    [JSON.stringify({ schemaVersion: '2.0.0' }), csv]]) {
+    bodies = changed;
+    await assert.rejects(image.fetch(), /v1 release changed/);
+    await assert.rejects(video.fetch(), /v1 release changed/);
+  }
 });
