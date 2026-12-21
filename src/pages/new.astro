@@ -8,8 +8,7 @@ import reviewedJson from '../../data/reviewed.json';
 import { benchmarks, benchById, models, labById } from '../lib/data.ts';
 import { fullDate, monthYear, humanDate } from '../lib/format.ts';
 import { CATEGORY_NAMES } from '../lib/taxonomy.ts';
-import { spaceLookup } from '../lib/hf-spaces.ts';
-import { reviewedLinkLookup } from '../lib/discovery-links.ts';
+import { discoveryQueue, nameKey as key } from '../lib/tasks.ts';
 import { REPO } from '../lib/criteria.ts';
 
 interface Candidate {
@@ -40,28 +39,8 @@ interface Reviewed {
 const d = discoveredJson as unknown as { updated: string | null; items: Candidate[] };
 const rv = reviewedJson as Reviewed;
 
-// the same name key the data scripts use, so a candidate that is now cataloged or left out drops off the queue
-const key = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/\+/g, 'plus')
-    .replace(/(\d)\.0\b/g, '$1')
-    .replace(/\b(benchmark|the)\b/g, '')
-    .replace(/[^a-z0-9]/g, '');
-// name key -> the records with that name or alias, and the arXiv ids of cataloged papers
-const idsByName = new Map<string, string[]>();
-for (const b of benchmarks) for (const n of [b.name, ...(b.aliases ?? [])]) idsByName.set(key(n), [...(idsByName.get(key(n)) ?? []), b.id]);
-const papers = new Set(benchmarks.map((b) => b.links?.paper?.match(/(\d{4}\.\d{4,5})/)?.[1]).filter(Boolean));
 const nameOf = new Map(benchmarks.map((b) => [b.id, b.name]));
-// a find that shares a cataloged name but is a different test (the scan marks it) counts only another record
-const cataloged = (c: Candidate) => (!!c.arxiv && papers.has(c.arxiv)) || (idsByName.get(key(c.name)) ?? []).some((id) => id !== c.sameNameAs);
-const leftOut = new Set(rv.rejected.map((r) => key(r.name)));
-const knownSpace = spaceLookup(benchmarks, rv.rejected);
-const knownLink = reviewedLinkLookup(benchmarks, rv.rejected);
-const open = d.items.filter((c) => !cataloged(c) && !leftOut.has(key(c.name)) && !knownSpace(c) && !knownLink(c));
-const top = open.filter((c) => c.decision === 'catalog');
-const watch = open.filter((c) => c.decision === 'watch');
+const { ready: top, watch } = discoveryQueue(d.items, benchmarks, rv.rejected);
 const FEED: Record<string, string> = { hf: 'Hugging Face papers', 'hf-daily-papers': 'Hugging Face papers', arxiv: 'arXiv', bluesky: 'Bluesky' };
 const where = (c: Candidate) => [...c.curated.map((s) => s.source), ...c.registries.map((s) => s.source), ...c.feeds.map((f) => FEED[f] ?? f)];
 const twin = (c: Candidate) => (c.sameNameAs && nameOf.has(c.sameNameAs) ? `Not the cataloged ${nameOf.get(c.sameNameAs)}, which has the same name` : '');

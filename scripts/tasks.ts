@@ -31,7 +31,7 @@ const docs = [...cards, ...readJson<Doc[]>(dataPath('system-cards.json'))];
 const lb = readScores() as unknown as Rows & { retrieved?: string | null; boards: Record<string, TaskBoard>; unread?: Record<string, UnreadBoard> };
 const epoch = readJson<Rows & { eci: { model: string; eci: number | null }[] }>(dataPath('scores', 'epoch.json'));
 const discovered = readJson<{ items: Find[] }>(dataPath('discovered.json'));
-const reviewed = readJson<{ rejected: { name: string }[] }>(dataPath('reviewed.json'));
+const reviewed = readJson<{ rejected: { name: string; url?: string | null }[] }>(dataPath('reviewed.json'));
 const audits = readJson<{ items: AuditFind[] }>(dataPath('discovered-audits.json'));
 const levels = readJson<{ levels: { name: string }[] }>(dataPath('taxonomy.json')).levels.map((l) => l.name);
 
@@ -64,7 +64,7 @@ const groups = openTasks({
   modelScores: scores,
   levels,
   finds: discovered.items,
-  rejected: reviewed.rejected.map((r) => r.name),
+  rejected: reviewed.rejected,
   audits: audits.items,
 });
 

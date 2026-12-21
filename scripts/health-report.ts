@@ -10,7 +10,8 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { dataPath, readJson, today } from './lib/util.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
-import { nameKey } from '../src/lib/tasks.ts';
+import { discoveryQueue, type Find, type TaskInput } from '../src/lib/tasks.ts';
+import type { Benchmark } from '../src/lib/types.ts';
 
 const opt = <T>(path: string, fallback: T): T => (existsSync(path) ? readJson<T>(path) : fallback);
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
@@ -35,31 +36,10 @@ const flagged = Object.entries(review).sort((a, b) => b[1].length - a[1].length)
 const kinds = new Map<string, number>();
 for (const [, fs] of flagged) for (const f of fs) kinds.set(f.kind, (kinds.get(f.kind) ?? 0) + 1);
 
-// a find stays in the discovery queue after someone catalogs or rejects it, so align with src/lib/tasks.ts
-const norm = (u: string) => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
-const catalog = readJson<{ id: string; name: string; aliases?: string[]; links?: Record<string, string>; evidence?: string[] }[]>(dataPath('benchmarks.json'));
-const catalogLinks = catalog.flatMap((b) => [...Object.values(b.links ?? {}), ...(b.evidence ?? [])]);
-const idsByName = new Map<string, string[]>();
-for (const b of catalog) {
-  for (const n of [b.name, ...(b.aliases ?? [])]) {
-    const k = nameKey(n);
-    idsByName.set(k, [...(idsByName.get(k) ?? []), b.id]);
-  }
-}
-const linked = new Set(catalogLinks.map(norm));
-const arxivIds = new Set(catalogLinks.flatMap((u) => u.match(/\d{4}\.\d{4,5}/g) ?? []));
-const reviewed = opt<{ rejected?: (string | { name: string })[] }>(dataPath('reviewed.json'), {});
-const rejected = new Set((reviewed.rejected ?? []).map((r) => nameKey(typeof r === 'string' ? r : r.name)));
-const handled = (x: { name: string; url: string; repo?: string; arxiv?: string; sameNameAs?: string }) => {
-  const nk = nameKey(x.name);
-  return (
-    rejected.has(nk) ||
-    (idsByName.get(nk) ?? []).some((id) => id !== x.sameNameAs) ||
-    Boolean(x.arxiv && arxivIds.has(x.arxiv)) ||
-    [x.url, x.repo].some((u) => u && linked.has(norm(u)))
-  );
-};
-const found = opt<{ items: { name: string; url: string; repo?: string; arxiv?: string; sameNameAs?: string; decision?: string }[] }>(dataPath('discovered.json'), { items: [] }).items.filter((x) => x.decision === 'catalog' && !handled(x));
+const catalog = readJson<Benchmark[]>(dataPath('benchmarks.json'));
+const reviewed = opt<{ rejected?: TaskInput['rejected'] }>(dataPath('reviewed.json'), {});
+const discovered = opt<{ items: Find[] }>(dataPath('discovered.json'), { items: [] });
+const { ready: found } = discoveryQueue(discovered.items, catalog, reviewed.rejected ?? []);
 const audits = opt<{ items: { title: string; url: string }[] }>(dataPath('discovered-audits.json'), { items: [] }).items;
 const links = opt<{ results: Record<string, { ok: boolean; status?: number; note?: string }> }>(dataPath('audits', 'link-health.json'), { results: {} }).results;
 const broken = Object.entries(links).filter(([, r]) => r.ok === false && r.status !== 403 && r.status !== 429);

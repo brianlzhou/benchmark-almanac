@@ -30,7 +30,7 @@ export function siteTasks(): TaskGroup[] {
     modelScores,
     levels: LEVELS.map((l) => l.name),
     finds: (discoveredJson as unknown as { items: Find[] }).items,
-    rejected: (reviewedJson as unknown as { rejected: { name: string }[] }).rejected.map((r) => r.name),
+    rejected: (reviewedJson as unknown as { rejected: { name: string; url?: string | null }[] }).rejected,
     audits: (auditFindsJson as unknown as { items: AuditFind[] }).items,
   });
   return cached;
