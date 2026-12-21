@@ -1,12 +1,54 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchArxivHtml, firstNum, guardSnapshot, isRefRow, parseAllTables, round } from '../lib/boards/np-ax4-tables.ts';
+import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import { firstNum, guardSnapshot, round } from '../lib/boards/np-ax4-tables.ts';
+import { publishedTables } from '../lib/boards/published-arxiv.ts';
+
+// The unversioned URL now serves v2. Keep the reviewed v1 methods and their matching reset experiment.
+const feed = 'https://arxiv.org/html/2606.26094v1';
+
+export function revengeRows(html: string): LeaderboardRow[] {
+  const tables = publishedTables(html);
+  function table(anchor: string, digest: string, figureDigest: string) {
+    const matches = tables.filter(t => t.anchor === anchor);
+    if (matches.length !== 1 || matches[0].digest !== digest || matches[0].figureDigest !== figureDigest)
+      throw new Error('Changed RevengeBench v1 table ' + anchor);
+    return matches[0].rows;
+  }
+  const methods = table('S4.T3', 'd0320a3349d8f9dbc0a2', '9f56af557919a66904f4');
+  const closed = table('S5.T4', '670ddf8bd35de7b82b04', 'e4b94db76f2b36ea2a81');
+  const agreement = (distance: number) => round((1 - distance) * 100, 1);
+  const rows: LeaderboardRow[] = [];
+  for (const [name, method, ...cells] of methods) {
+    if (method !== 'Probe (Active)') continue;
+    const [bs, ha, pk, rc, rr, mean] = cells.map(firstNum);
+    const alternative = (label: string) => firstNum(methods.find(r => r[0] === name && r[1] === label)?.[7]);
+    const passive = alternative('No Probe'), description = alternative('Desc-Only');
+    if (bs === undefined || ha === undefined || pk === undefined || rc === undefined || rr === undefined ||
+        mean === undefined || passive === undefined || description === undefined) {
+      throw new Error('Incomplete RevengeBench v1 methods for ' + name);
+    }
+    // Table 4 includes only two of Table 3's four models. It cannot supply additional headline scores.
+    const pair = closed.find(r => r[0] === name);
+    rows.push({
+      model: guardSnapshot(name), score: agreement(mean),
+      metrics: {
+        battleSnake: agreement(bs), halite: agreement(ha), poker: agreement(pk),
+        roboCode: agreement(rc), robotRumble: agreement(rr), meanDistance: mean,
+        noProbeAgreement: agreement(passive), descOnlyAgreement: agreement(description),
+        ...(pair ? { persistentClosed: Number(pair[1]), resetClosed: Number(pair[2]) } : {}),
+      },
+    });
+  }
+  if (rows.length !== 4) throw new Error('Incomplete RevengeBench v1 model coverage');
+  return rows;
+}
 
 const board: Leaderboard = {
   benchmark: 'revengebench',
   static: 'paper',
-  url: 'https://arxiv.org/abs/2606.26094',
-  feed: 'https://arxiv.org/html/2606.26094',
-  terms: 'Tables 3 and 4 from the RevEngeBench paper (arXiv:2606.26094, CC BY 4.0).',
+  url: 'https://arxiv.org/abs/2606.26094v1',
+  feed,
+  terms: 'RevengeBench v1, Tables 3 and 4 (arXiv:2606.26094v1, CC BY 4.0). arXiv robots.txt allows /html with a 15-second crawl delay.',
   headline: 'Held-out action agreement (100 minus mean best action distance) under active probing across five CodeClash games.',
   parts: {
     battleSnake: { name: 'BattleSnake', group: 'Game' },
@@ -22,63 +64,8 @@ const board: Leaderboard = {
     persistentClosed: { name: 'Initial distance closed (persistent)', unit: '%', better: 'higher' },
     resetClosed: { name: 'Initial distance closed (reset)', unit: '%', better: 'higher' },
   },
-  async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchArxivHtml('2606.26094');
-    const tables = parseAllTables(html);
-    const t3 = tables.find((t) => t.rows.some((r) => /Pool Mean/i.test(r[0] ?? '')) && t.rows.some((r) => /Probe \(Active\)/i.test(r[1] ?? '')));
-    if (!t3) throw new Error('RevEngeBench Table 3 not found');
-    const t4 = tables.find((t) => /Table\s+4\b/i.test(t.caption) && /Persistent/i.test(t.caption));
-    const closedMap = new Map<string, { pers: number; reset: number }>();
-    if (t4) {
-      for (const r of t4.rows) {
-        const name = r[0]?.trim() ?? '';
-        const pers = firstNum(r[1]);
-        const reset = firstNum(r[2]);
-        if (name && pers !== undefined && reset !== undefined && !isRefRow(name)) {
-          closedMap.set(name, { pers, reset });
-        }
-      }
-    }
-    const byModel = new Map<string, { probe?: number[]; noProbe?: number; descOnly?: number }>();
-    for (const r of t3.rows) {
-      const name = r[0]?.trim() ?? '';
-      const method = r[1]?.trim() ?? '';
-      if (!name || /Pool Mean/i.test(name) || isRefRow(name)) continue;
-      const mean = firstNum(r[7]);
-      if (mean === undefined) continue;
-      const entry = byModel.get(name) ?? {};
-      if (/^Probe \(Active\)$/i.test(method)) {
-        const vals = [2, 3, 4, 5, 6, 7].map((i) => firstNum(r[i]));
-        if (vals.every((v) => v !== undefined)) entry.probe = vals as number[];
-      } else if (/^No Probe$/i.test(method)) {
-        entry.noProbe = round((1 - mean) * 100, 1);
-      } else if (/^Desc-Only$/i.test(method)) {
-        entry.descOnly = round((1 - mean) * 100, 1);
-      }
-      byModel.set(name, entry);
-    }
-    const rows: LeaderboardRow[] = [];
-    for (const [name, d] of byModel) {
-      if (!d.probe) continue;
-      const [bs, ha, pk, rc, rr, mean] = d.probe;
-      const closed = closedMap.get(name);
-      rows.push({
-        model: guardSnapshot(name),
-        score: round((1 - mean) * 100, 1),
-        metrics: {
-          battleSnake: round((1 - bs) * 100, 1),
-          halite: round((1 - ha) * 100, 1),
-          poker: round((1 - pk) * 100, 1),
-          roboCode: round((1 - rc) * 100, 1),
-          robotRumble: round((1 - rr) * 100, 1),
-          meanDistance: mean,
-          ...(d.noProbe !== undefined ? { noProbeAgreement: d.noProbe } : {}),
-          ...(d.descOnly !== undefined ? { descOnlyAgreement: d.descOnly } : {}),
-          ...(closed ? { persistentClosed: closed.pers, resetClosed: closed.reset } : {}),
-        },
-      });
-    }
-    return rows;
+  async fetch() {
+    return revengeRows(await paperHtml(feed));
   },
 };
 
