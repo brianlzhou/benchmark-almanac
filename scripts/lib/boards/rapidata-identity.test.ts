@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { identityRows, previousEditors } from './rapidata-identity.ts';
+import { identityFit, previousEditors } from './rapidata-identity.ts';
+
+const identityRows = (input: unknown, page: string) => identityFit(input, page).rows;
 
 function fixture() {
   const benchmarkId = 'bmk_1ZqZJsP7VXHeeH';
@@ -89,4 +91,32 @@ test('Rapidata omits the reviewed zero-response registration only while it is un
   const f = fixture();
   f.items[26].id = 'replacement';
   assert.throws(() => identityRows(f.queries, f.page), /missing historical/);
+});
+
+test('only the published, scored Muse Image 2 can still be gathering votes', () => {
+  const f = fixture();
+  const item = { ...f.items[0], name: 'Muse Image 2', id: 'par_1dwVigBQM28jYr', lab: 'Meta', isEvaluating: true,
+    score: -20, cost: { unit: 'UsdPerImage', amountUsd: 0.01 } };
+  const header = '# Rank Logo Model Organization Score ↓ 95% CI ↑ Interval 500 1000 1500 Responses ↓ ';
+  f.state.data.total = f.state.data.pageSize = 28;
+  f.state.data.totalResponses = 280;
+  f.items.push(item);
+  const page = f.page.replace('270 responses', '280 responses').replace('54 matches', '56 matches')
+    .replace('Categories Organization Score 95% CI Interval Responses ', 'Muse Image 2 #28 Categories ' + header)
+    .replace('Show all 27', 'Show all 28');
+  const sortable = page.split(header)[0] + header +
+    f.items.slice(0, 12).map((r, i) => [i + 1, r.name, r.name, 'Studio', 10 - i, '±2 —'].join(' ')).join(' ') + ' Show all 28 models';
+  const fit = identityFit(f.queries, sortable);
+  assert.equal(fit.evaluating, true);
+  assert.equal(fit.rows.at(-1)?.score, -20);
+  assert.throws(() => identityFit(f.queries, page), /visible standings/);
+  for (const change of [{ lab: 'Other' }, { id: 'changed' }, { name: 'Other' }, { score: null }, { isCandidate: true },
+    { isPartiallyEvaluated: true }, { responseCount: 0 }]) {
+    f.items[27] = Object.assign({ ...item }, change);
+    assert.throws(() => identityFit(f.queries, sortable), /Rapidata/);
+  }
+  f.items[27] = { ...item, isEvaluating: false };
+  assert.equal(identityFit(f.queries, sortable).evaluating, false);
+  f.items[0].isEvaluating = true;
+  assert.throws(() => identityFit(f.queries, sortable), /invalid participant/);
 });

@@ -154,3 +154,42 @@ test('Rapidata rejects a swap of public participant IDs even when the names stay
   [f.items[0].id, f.items[1].id] = [f.items[1].id, f.items[0].id];
   assert.throws(() => read(f), /participant ID changed/);
 });
+
+test('Rapidata verifies both model labels and the complete sortable preview', () => {
+  const old = 'Organization Score 95% CI Interval Responses ';
+  const header = '# Rank Logo Model Organization Score ↓ 95% CI ↑ Interval 500 1000 Responses ↓ ';
+  for (const archived of [false, true]) {
+    const f = fixture(archived);
+    const expected = read(f);
+    const page = f.page.replace(old, header).replace(/(First|Second|Third) Lab/g, '$1 $1 Lab');
+    assert.deepEqual(read({ ...f, page }), expected);
+    for (const [from, to] of [
+      [header, old], [header, header + header], [header, old + header], [header, header + 'Dimensions '],
+      ['↓ 95%', '↑ 95%'], ['First First', 'First'], ['First First', 'First Other'], ['First First', 'Other First'],
+      ['1 First', 'First'], ['Lab 1000', 'Lab 999'], ['±1', '±2'], ['Show all 3', 'Show all 4'],
+    ]) assert.throws(() => read({ ...f, page: page.replace(from, to) }), /Rapidata/);
+    if (!archived) assert.throws(() => read({ ...f, page: page.replace('1 Second', '2 Second') }), /Rapidata/);
+  }
+});
+
+test('Rapidata treats a price on a registration as evidence of neither votes nor Elo', () => {
+  const f = fixture();
+  const price = { unit: 'UsdPerMillionTokens' as const, amountUsd: 1.2 };
+  f.spec.unscored = ['d', 'Fourth', 'Lab', price];
+  const data = f.selected.state.data;
+  const row = { ...f.items[0], name: 'Fourth', id: 'd', score: null, confidenceInterval: '$undefined',
+    cost: { ...price }, wins: 0, responseCount: 0, totalMatches: 0 };
+  data.items.push(row);
+  data.total = data.pageSize = data.items.length;
+  const header = '# Rank Logo Model Organization Score ↓ 95% CI ↑ Interval 750 1000 1250 Responses ↓ ';
+  f.page = f.page.replace('Organization Score 95% CI Interval Responses ', header)
+    .replace(/(First|Second|Third) Lab/g, '$1 $1 Lab');
+  assert.equal(read(f).rows.length, 3);
+  assert.match(read(f).headline, /no score for Fourth/);
+  for (const change of [{ cost: null }, { id: 'other' }, { name: 'Other' }, { lab: 'Other' },
+    { cost: { ...price, amountUsd: 1.1 } }, { cost: { ...price, unit: 'UsdPerSample' } },
+    { responseCount: 1 }, { wins: 0.5 }, { isEvaluating: true }, { confidenceInterval: null }]) {
+    data.items[data.items.length - 1] = { ...row, ...change };
+    assert.throws(() => read(f), /Rapidata/);
+  }
+});

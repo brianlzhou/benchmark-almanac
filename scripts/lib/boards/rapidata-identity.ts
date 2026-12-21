@@ -1,4 +1,5 @@
 import type { LeaderboardRow } from '../../leaderboards/types.ts';
+import { rapidataPreview } from './rapidata-preview.ts';
 import type { RapidataParticipant } from './rapidata-rsc.ts';
 
 const benchmark = 'bmk_1ZqZJsP7VXHeeH';
@@ -47,7 +48,7 @@ const label = (v: unknown): v is string => typeof v === 'string' && v.length > 0
 
 // Keep the filters and the response total attached to their own query. The page
 // also includes an independent fit with deprecated models and a mobile preview.
-export function identityRows(input: unknown, page: string): LeaderboardRow[] {
+export function identityFit(input: unknown, page: string) {
   check(Array.isArray(input) && /Results correspond to Multi-Step Image Editing \(Identity Drift\) v1(?:, last updated on \d{4}-\d\d-\d\d)?\. Data & export/.test(page) &&
     page.includes('199 photographs of real people'), 'unrecognized edition');
   const queries = input as Query[];
@@ -77,19 +78,25 @@ export function identityRows(input: unknown, page: string): LeaderboardRow[] {
     Array.isArray(items) && items.length === total && Number.isSafeInteger(totalResponses) && totalResponses > 0,
     'incomplete standings');
   const ids = new Map<string, string>(), names = new Set<string>();
+  let evaluating = false;
   let responses = 0, credit = 0, prior = Infinity;
   const rows: (LeaderboardRow & { low: number; high: number })[] = [];
   for (const r of items as (RapidataParticipant & { status: string })[]) {
     const { id, name, lab, score, wins, totalMatches, responseCount, confidenceInterval: ci, cost } = r;
+    const muse = id === 'par_1dwVigBQM28jYr' && name === 'Muse Image 2' && lab === 'Meta';
+    if (id === 'par_1dwVigBQM28jYr' || name === 'Muse Image 2') check(muse, 'changed Muse Image 2 identity');
     check(label(id) && !ids.has(id) && label(name) && !names.has(name) && label(lab) &&
       r.benchmarkId === benchmark && r.status === 'Idle' && r.isPublic === true && r.isDeprecated === false &&
-      r.isCandidate === false && r.isEvaluating === false && r.isPartiallyEvaluated === false, 'invalid participant');
+      r.isCandidate === false && r.isPartiallyEvaluated === false &&
+      (r.isEvaluating === false || (muse && r.isEvaluating === true && numeric(score))), 'invalid participant');
+    // The public model selector now ranks Muse Image 2 while votes are still arriving.
+    if (r.isEvaluating) evaluating = true;
     ids.set(id, name);
     names.add(name);
     // The public filter and ranking omit this zero-response registration. The decoded
     // Next.js stream uses a literal "$undefined" for its absent confidence interval.
     if (score === null) {
-      check(id === 'par_1dwVigBQM28jYr' && name === 'Muse Image 2' && lab === 'Meta' &&
+      check(muse &&
         wins === 0 && totalMatches === 0 && responseCount === 0 && (ci as unknown) === '$undefined' &&
         cost?.unit === 'UsdPerImage' && cost.amountUsd === 0.01, 'unreviewed unranked participant');
       continue;
@@ -116,9 +123,11 @@ export function identityRows(input: unknown, page: string): LeaderboardRow[] {
   check(previousEditors.every(([id, name]) => ids.get(id) === name), 'missing historical participant');
   check(responses === 2 * totalResponses && Math.abs(5 * credit - totalResponses) < 1e-5, 'vote totals do not balance');
   const ranks = rows.map((r, i) => r.model + ' #' + (i + 1)).join(' ');
-  const preview = rows.slice(0, 12).map((r, i) => [i + 1, r.model, r.submitter, r.score, '±' + (r.high - r.score), '—'].join(' ')).join(' ');
-  check(page.includes('All models ' + ranks + ' Categories') &&
-    page.includes('Organization Score 95% CI Interval Responses ' + preview + ' Show all ' + rows.length + ' models') &&
+  const table = rapidataPreview(page, false);
+  const preview = rows.slice(0, 12).map((r, i) => [
+    i + 1, r.model, ...(table.logo ? [r.model] : []), r.submitter, r.score, '±' + (r.high - r.score), '—',
+  ].join(' ')).join(' ');
+  check(page.includes('All models ' + ranks + ' Categories') && table.text === preview && table.count === rows.length &&
     page.includes(totalResponses.toLocaleString('en-US') + ' responses collected across '), 'visible standings disagree');
-  return rows;
+  return { rows, evaluating };
 }
