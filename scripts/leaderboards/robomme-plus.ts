@@ -87,7 +87,15 @@ const board: Leaderboard = {
 
     const rows: LeaderboardRow[] = [];
     const keys = Object.values(SUITES).flat();
+    const seen = new Set<string>();
     for (const m of data.methods ?? []) {
+      // The scoped GPS-VLA alias belongs to the 1× checkpoint only.
+      if (!m.id || seen.has(m.id) ||
+          (m.name === 'GPS-VLA') !== (m.id === 'gps-vla-1x') ||
+          (m.name === 'GPS-VLA (2.2×)') !== (m.id === 'gps-vla-extra-data') ||
+          (m.id.startsWith('gps-vla-') && !['gps-vla-1x', 'gps-vla-extra-data'].includes(m.id)))
+        throw new Error('RoboMME-Plus: review checkpoint identity');
+      seen.add(m.id);
       // The published Overall column requires every task. A partial average is a different measure.
       const taskVals = keys.map(k => m.results?.[k]);
       if (!m.name || Object.keys(m.results ?? {}).length !== keys.length ||
